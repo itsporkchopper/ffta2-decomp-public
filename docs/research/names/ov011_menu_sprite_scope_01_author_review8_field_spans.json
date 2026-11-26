@@ -1,0 +1,446 @@
+{
+  "status": "SOURCE_ARM32_FIELD_MATH_NO_COMPILER",
+  "fields": [
+    {
+      "owner": "MenuUnitList_GetSelectedIndex",
+      "scope": "field:G.b144",
+      "new": "selectedEntryIndex",
+      "name": "b144",
+      "offset": 324,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declaration_offset": 64,
+      "declared_type": "s8",
+      "array_count": null,
+      "path": "b144"
+    },
+    {
+      "owner": "MenuUnitList_GetCount",
+      "scope": "field:G.b145",
+      "new": "entryCount",
+      "name": "b145",
+      "offset": 325,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declaration_offset": 77,
+      "declared_type": "s8",
+      "array_count": null,
+      "path": "b145"
+    },
+    {
+      "owner": "MenuUnitList_GetEntries",
+      "scope": "field:G.w8",
+      "new": "entries",
+      "name": "w8",
+      "offset": 8,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 61,
+      "declared_type": "u32",
+      "array_count": null,
+      "path": "w8"
+    },
+    {
+      "owner": "MenuUnitList_GetExtraEntry",
+      "scope": "field:G.wc",
+      "new": "extraEntry",
+      "name": "wc",
+      "offset": 12,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 73,
+      "declared_type": "u32",
+      "array_count": null,
+      "path": "wc"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Obj.w144",
+      "new": "animationFlags",
+      "name": "w144",
+      "offset": 324,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 65,
+      "declared_type": "u32",
+      "array_count": null,
+      "path": "w144"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Self.p0",
+      "new": "unit",
+      "name": "p0",
+      "offset": 0,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 106,
+      "declared_type": "void*",
+      "array_count": null,
+      "path": "p0"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Self.p58",
+      "new": "animation",
+      "name": "p58",
+      "offset": 88,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 142,
+      "declared_type": "Obj*",
+      "array_count": null,
+      "path": "p58"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Self.h6c",
+      "new": "animationId",
+      "name": "h6c",
+      "offset": 108,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "declaration_offset": 182,
+      "declared_type": "u16",
+      "array_count": null,
+      "path": "h6c"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:G.p10",
+      "new": "animationManager",
+      "name": "p10",
+      "offset": 16,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 242,
+      "declared_type": "void*",
+      "array_count": null,
+      "path": "p10"
+    },
+    {
+      "owner": "MenuUnitList_InitializeRuntime",
+      "scope": "field:G.h0",
+      "new": "lifecycleState",
+      "name": "h0",
+      "offset": 0,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "declaration_offset": 45,
+      "declared_type": "u16",
+      "array_count": null,
+      "path": "h0"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.b0",
+      "new": "templateId",
+      "name": "b0",
+      "offset": 0,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declaration_offset": 44,
+      "declared_type": "u8",
+      "array_count": null,
+      "path": "b0"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.b1",
+      "new": "unitType",
+      "name": "b1",
+      "offset": 1,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declaration_offset": 55,
+      "declared_type": "u8",
+      "array_count": null,
+      "path": "b1"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.b2",
+      "new": "lowerGrowthBound",
+      "name": "b2",
+      "offset": 2,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declaration_offset": 66,
+      "declared_type": "u8",
+      "array_count": null,
+      "path": "b2"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.b3",
+      "new": "upperGrowthBound",
+      "name": "b3",
+      "offset": 3,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declaration_offset": 77,
+      "declared_type": "u8",
+      "array_count": null,
+      "path": "b3"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Loc.b0",
+      "new": "templateId",
+      "name": "b0",
+      "offset": 0,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declaration_offset": 136,
+      "declared_type": "u8",
+      "array_count": null,
+      "path": "b0"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Loc.b1",
+      "new": "unitType",
+      "name": "b1",
+      "offset": 1,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declaration_offset": 147,
+      "declared_type": "u8",
+      "array_count": null,
+      "path": "b1"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Loc.b3",
+      "new": "growthAdvanceLimit",
+      "name": "b3",
+      "offset": 3,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declaration_offset": 169,
+      "declared_type": "u8",
+      "array_count": null,
+      "path": "b3"
+    },
+    {
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.e8",
+      "new": "entries",
+      "name": "e8",
+      "offset": 8,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 106,
+      "declared_type": "Ent*",
+      "array_count": null,
+      "path": "e8"
+    },
+    {
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.b145",
+      "new": "entryCount",
+      "name": "b145",
+      "offset": 325,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declaration_offset": 144,
+      "declared_type": "s8",
+      "array_count": null,
+      "path": "b145"
+    },
+    {
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.b146",
+      "new": "creationCursor",
+      "name": "b146",
+      "offset": 326,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declaration_offset": 157,
+      "declared_type": "s8",
+      "array_count": null,
+      "path": "b146"
+    },
+    {
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.b147",
+      "new": "batchSpan",
+      "name": "b147",
+      "offset": 327,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declaration_offset": 170,
+      "declared_type": "s8",
+      "array_count": null,
+      "path": "b147"
+    },
+    {
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "field:Self.fn",
+      "new": "pendingQueueCallback",
+      "name": "fn",
+      "offset": 12,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 66,
+      "declared_type": "function pointer",
+      "array_count": null,
+      "path": "fn"
+    },
+    {
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "field:Big.p9db8",
+      "new": "updateTask",
+      "name": "p9db8",
+      "offset": 40376,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 133,
+      "declared_type": "void*",
+      "array_count": null,
+      "path": "p9db8"
+    },
+    {
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "field:Big.p9dbc",
+      "new": "drawTask",
+      "name": "p9dbc",
+      "offset": 40380,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 150,
+      "declared_type": "void*",
+      "array_count": null,
+      "path": "p9dbc"
+    },
+    {
+      "owner": "MenuSprites_StartContextCreationTask",
+      "scope": "field:Obj.w8",
+      "new": "heapId",
+      "name": "w8",
+      "offset": 8,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 61,
+      "declared_type": "s32",
+      "array_count": null,
+      "path": "w8"
+    }
+  ],
+  "count": 25,
+  "record_parents": 14,
+  "all_record_sizes": {
+    "MenuUnitList_GetSelectedIndex": {
+      "G": {
+        "size": 326,
+        "alignment": 1
+      }
+    },
+    "MenuUnitList_GetCount": {
+      "G": {
+        "size": 326,
+        "alignment": 1
+      }
+    },
+    "MenuUnitList_GetEntries": {
+      "G": {
+        "size": 324,
+        "alignment": 4
+      }
+    },
+    "MenuUnitList_GetExtraEntry": {
+      "G": {
+        "size": 324,
+        "alignment": 4
+      }
+    },
+    "MenuUnitSprite_CreateProjectedAnimation": {
+      "Obj": {
+        "size": 328,
+        "alignment": 4
+      },
+      "Self": {
+        "size": 112,
+        "alignment": 4
+      },
+      "G": {
+        "size": 324,
+        "alignment": 4
+      }
+    },
+    "MenuUnitList_InitializeRuntime": {
+      "G": {
+        "size": 2,
+        "alignment": 2
+      }
+    },
+    "MenuUnitList_InitializeTemplateUnit": {
+      "Ent": {
+        "size": 60,
+        "alignment": 1
+      },
+      "Loc": {
+        "size": 28,
+        "alignment": 1
+      }
+    },
+    "MenuUnitList_ProcessSpriteCreationBatch": {
+      "Ent": {
+        "size": 112,
+        "alignment": 1
+      },
+      "G": {
+        "size": 328,
+        "alignment": 4
+      }
+    },
+    "MenuSprites_AllocFromHeap": {},
+    "MenuSprites_DestroyContextTask": {
+      "Self": {
+        "size": 16,
+        "alignment": 4
+      },
+      "Big": {
+        "size": 40384,
+        "alignment": 4
+      }
+    },
+    "MenuSprites_StartContextCreationTask": {
+      "Obj": {
+        "size": 12,
+        "alignment": 4
+      }
+    },
+    "MenuSprites_HasContext": {},
+    "MenuSprites_IsContextMissing": {},
+    "MenuSprites_StartContextDestructionTask": {},
+    "MenuSprites_IsResourceLoadQueueEmpty": {
+      "Big": {
+        "size": 15828,
+        "alignment": 4
+      }
+    },
+    "MenuSprites_GetAnimationManager": {}
+  },
+  "source_macro_definitions": 0,
+  "header": {
+    "original": {
+      "path": "include/types.h",
+      "sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+      "bytes": 479
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/inputs/include/types.h",
+      "sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+      "bytes": 479
+    }
+  },
+  "header_macros4": [
+    "#define FFTA2_TYPES_H",
+    "#define TRUE 1",
+    "#define FALSE 0",
+    "#define NULL ((void *)0)"
+  ],
+  "private_type_freecaptures": 0,
+  "associated_physical_tags": 0
+}

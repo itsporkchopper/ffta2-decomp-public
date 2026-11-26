@@ -1,0 +1,452 @@
+{
+  "status": "PASS_EARLY_SEMANTIC_GO_PENDING_FINAL_ENCLOSURE",
+  "approved_map": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/map.tsv",
+    "sha256": "9b935d08784f1710b40360999759b034df256102458a8e58ced2713b51eeceb7",
+    "bytes": 12875
+  },
+  "selected_core": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/independent_sdk/selected_core.json",
+    "sha256": "dab2d27f5f8b824788a7cecdd1ce073a9082dd1636b1989f5aaa7be131f5f9eb",
+    "bytes": 61088
+  },
+  "blind_contracts": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/independent_sdk/blind_contracts.json",
+    "sha256": "62e50b04ffcdccdd74851553ed4c9899f49ef9cf2a62dbd46889ebfcdb33408c",
+    "bytes": 22447
+  },
+  "receiver_reuse": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/independent_sdk/receiver_semantic_reuse.json",
+    "sha256": "1b7a5de121c06f28663a3a9cbd3e3ea0fbf7518a0b9069471b0ae0cc62756efa",
+    "bytes": 28808
+  },
+  "additional_reuses": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/independent_sdk/additional_semantic_reuses.json",
+    "sha256": "81f9fd27afead1658c35efeddc68a6493908bae8a3f3115c52331c5e6d63478d",
+    "bytes": 3348
+  },
+  "decisions": [
+    {
+      "owner": "MenuUnitList_GetSelectedIndex",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuUnitSelectionAccess",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_GetSelectedIndex",
+      "scope": "field:G.b144",
+      "old": "b144",
+      "new": "selectedEntryIndex",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_GetCount",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuUnitCountAccess",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_GetCount",
+      "scope": "field:G.b145",
+      "old": "b145",
+      "new": "entryCount",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_GetEntries",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuUnitEntriesAccess",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_GetEntries",
+      "scope": "field:G.w8",
+      "old": "w8",
+      "new": "entries",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_GetExtraEntry",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuUnitExtraEntryAccess",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_GetExtraEntry",
+      "scope": "field:G.wc",
+      "old": "wc",
+      "new": "extraEntry",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "type",
+      "old": "Obj",
+      "new": "MenuUnitAnimationFlagsAccess",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "type",
+      "old": "Self",
+      "new": "MenuUnitSpriteEntryAccess",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuUnitAnimationContextAccess",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Obj.w144",
+      "old": "w144",
+      "new": "animationFlags",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Self.p0",
+      "old": "p0",
+      "new": "unit",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Self.p58",
+      "old": "p58",
+      "new": "animation",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Self.h6c",
+      "old": "h6c",
+      "new": "animationId",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:G.p10",
+      "old": "p10",
+      "new": "animationManager",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "param:fl",
+      "old": "o",
+      "new": "unit",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "param:fl",
+      "old": "m",
+      "new": "flagMask",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "local:MenuUnitSprite_CreateProjectedAnimation:line40",
+      "old": "g",
+      "new": "runtimeAccess",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "local:MenuUnitSprite_CreateProjectedAnimation:line41",
+      "old": "a",
+      "new": "animationResourceId",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "local:MenuUnitSprite_CreateProjectedAnimation:line41",
+      "old": "b",
+      "new": "paletteOffset",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_InitializeRuntime",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuUnitLifecycleAccess",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_InitializeRuntime",
+      "scope": "field:G.h0",
+      "old": "h0",
+      "new": "lifecycleState",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "type",
+      "old": "Ent",
+      "new": "MenuUnitTemplateBoundsAccess",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "type",
+      "old": "Loc",
+      "new": "MenuUnitCreationConfigAccess",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.b0",
+      "old": "b0",
+      "new": "templateId",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.b1",
+      "old": "b1",
+      "new": "unitType",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.b2",
+      "old": "b2",
+      "new": "lowerGrowthBound",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.b3",
+      "old": "b3",
+      "new": "upperGrowthBound",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Loc.b0",
+      "old": "b0",
+      "new": "templateId",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Loc.b1",
+      "old": "b1",
+      "new": "unitType",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Loc.b3",
+      "old": "b3",
+      "new": "growthAdvanceLimit",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "local:MenuUnitList_InitializeTemplateUnit:line30",
+      "old": "l",
+      "new": "creationConfig",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "local:MenuUnitList_InitializeTemplateUnit:line31",
+      "old": "lp",
+      "new": "config",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "local:MenuUnitList_InitializeTemplateUnit:line32",
+      "old": "base",
+      "new": "templateEntries",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "local:MenuUnitList_InitializeTemplateUnit:line33",
+      "old": "e",
+      "new": "templateEntry",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "local:MenuUnitList_InitializeTemplateUnit:line34",
+      "old": "d",
+      "new": "constructedUnit",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "type",
+      "old": "Ent",
+      "new": "MenuUnitEntryStrideAccess",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuUnitCreationBatchAccess",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.e8",
+      "old": "e8",
+      "new": "entries",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.b145",
+      "old": "b145",
+      "new": "entryCount",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.b146",
+      "old": "b146",
+      "new": "creationCursor",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.b147",
+      "old": "b147",
+      "new": "batchSpan",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "local:MenuUnitList_ProcessSpriteCreationBatch:line21",
+      "old": "g",
+      "new": "batchState",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "local:MenuUnitList_ProcessSpriteCreationBatch:line22",
+      "old": "ret",
+      "new": "attemptedCreation",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuSprites_AllocFromHeap",
+      "scope": "local:MenuSprites_AllocFromHeap:line5",
+      "old": "n",
+      "new": "allocationSize",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuSprites_AllocFromHeap",
+      "scope": "local:MenuSprites_AllocFromHeap:line5",
+      "old": "sg",
+      "new": "sizeIsNonnegative",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuSprites_AllocFromHeap",
+      "scope": "local:MenuSprites_AllocFromHeap:line5",
+      "old": "k",
+      "new": "heapId",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "type",
+      "old": "Self",
+      "new": "MenuSpriteDestructionTaskAccess",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "type",
+      "old": "Big",
+      "new": "MenuSpriteTaskHandlesAccess",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "field:Self.fn",
+      "old": "fn",
+      "new": "pendingQueueCallback",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "field:Big.p9db8",
+      "old": "p9db8",
+      "new": "updateTask",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "field:Big.p9dbc",
+      "old": "p9dbc",
+      "new": "drawTask",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuSprites_StartContextCreationTask",
+      "scope": "type",
+      "old": "Obj",
+      "new": "MenuSpriteCreationTaskAccess",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuSprites_StartContextCreationTask",
+      "scope": "field:Obj.w8",
+      "old": "w8",
+      "new": "heapId",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuSprites_StartContextCreationTask",
+      "scope": "param:MenuSprites_StartContextCreationTask",
+      "old": "arg",
+      "new": "heapId",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuSprites_StartContextCreationTask",
+      "scope": "local:MenuSprites_StartContextCreationTask:line13",
+      "old": "o",
+      "new": "task",
+      "decision": "keep"
+    },
+    {
+      "owner": "MenuSprites_IsResourceLoadQueueEmpty",
+      "scope": "type",
+      "old": "Big",
+      "new": "MenuSpriteResourceQueueAccess",
+      "decision": "keep"
+    }
+  ],
+  "names": 58,
+  "name_fixes": [],
+  "reason_fixes": [],
+  "fields": 25,
+  "record_parents": 14,
+  "associated_tags": 0,
+  "retained": 34,
+  "scope_limits": [
+    "36byte header/Unit284/anonymousstate16 remain separate; wider private G access views/type sizes unchanged.",
+    "Manager pointer role only; no5fc8vs5fcc whole-manager extent claim.",
+    "requestHead3dd0/w140 rawwords and unconsumed tails/selectors remain; no numeric enum classification.",
+    "Animation flags generic word only,bit policies unclassified; all existing masks/constants/widths unchanged.",
+    "GrowthAdvanceLimit counts constructor attempts,not finalstage;flags0 average,no bias,existing sequential reversed-bound behavior.",
+    "PerTU void/s32/pointer callback and return mismatches,hiddenr1 attachment forwarding,layeru32\u2192u8palette offset,negative/volatile/INT_MIN/null/missingallocation behaviors exact."
+  ],
+  "no_compiler_native_actions": 0
+}

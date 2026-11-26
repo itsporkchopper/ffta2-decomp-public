@@ -1,0 +1,1379 @@
+{
+  "status": "PASS_AUTHOR_LEXICAL_INVERSE_EXTERNAL_ROOT_AST_NATIVE",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/map.tsv",
+    "sha256": "9b935d08784f1710b40360999759b034df256102458a8e58ced2713b51eeceb7",
+    "bytes": 12875
+  },
+  "receipt": {
+    "original": {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/receipt.json",
+      "sha256": "a29b70e3740625654800bf6a8be72dba6a2877eb288326f1fa6ec54070015096",
+      "bytes": 4808
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/inputs/build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/receipt.json",
+      "sha256": "a29b70e3740625654800bf6a8be72dba6a2877eb288326f1fa6ec54070015096",
+      "bytes": 4808
+    }
+  },
+  "log": {
+    "original": {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/rebind.log",
+      "sha256": "4067a1e955503de34c7ad98da744bc919526844cbd53f717c7fe15930d36f2c1",
+      "bytes": 78
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/inputs/build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/rebind.log",
+      "sha256": "4067a1e955503de34c7ad98da744bc919526844cbd53f717c7fe15930d36f2c1",
+      "bytes": 78
+    }
+  },
+  "files": [
+    {
+      "owner": "MenuUnitList_GetSelectedIndex",
+      "original": {
+        "path": "src/ov011/MenuUnitList_GetSelectedIndex.c",
+        "sha256": "723ca1bfd1bd2963f47119676e53ec257ac0af30a382c26a11855105e82b55bc",
+        "bytes": 215
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/scratch/ov011/MenuUnitList_GetSelectedIndex.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/Root_scratch/ov011/MenuUnitList_GetSelectedIndex.c",
+        "sha256": "ea7aa5e2554b2be4dbb9669a542f00d8684ff9b0d7baffd1ecc970971b560007",
+        "bytes": 287
+      },
+      "changes": [
+        {
+          "old_offset": 64,
+          "new_offset": 64,
+          "old": "b144",
+          "new": "selectedEntryIndex"
+        },
+        {
+          "old_offset": 85,
+          "new_offset": 99,
+          "old": "G",
+          "new": "MenuUnitSelectionAccess"
+        },
+        {
+          "old_offset": 96,
+          "new_offset": 132,
+          "old": "G",
+          "new": "MenuUnitSelectionAccess"
+        },
+        {
+          "old_offset": 207,
+          "new_offset": 265,
+          "old": "b144",
+          "new": "selectedEntryIndex"
+        }
+      ],
+      "identifier_edits": 4,
+      "exact_inverse": true
+    },
+    {
+      "owner": "MenuUnitList_GetCount",
+      "original": {
+        "path": "src/ov011/MenuUnitList_GetCount.c",
+        "sha256": "eb45a1a1af8e5ef2c5e7f75bcb087aec2e476eb744992e5be79cabe9c5cc35d2",
+        "bytes": 207
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/scratch/ov011/MenuUnitList_GetCount.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/Root_scratch/ov011/MenuUnitList_GetCount.c",
+        "sha256": "c9233236536a8e32985f8b25d95d1beb229e187275288b6ba22f40c4d37607c7",
+        "bytes": 255
+      },
+      "changes": [
+        {
+          "old_offset": 77,
+          "new_offset": 77,
+          "old": "b145",
+          "new": "entryCount"
+        },
+        {
+          "old_offset": 85,
+          "new_offset": 91,
+          "old": "G",
+          "new": "MenuUnitCountAccess"
+        },
+        {
+          "old_offset": 96,
+          "new_offset": 120,
+          "old": "G",
+          "new": "MenuUnitCountAccess"
+        },
+        {
+          "old_offset": 199,
+          "new_offset": 241,
+          "old": "b145",
+          "new": "entryCount"
+        }
+      ],
+      "identifier_edits": 4,
+      "exact_inverse": true
+    },
+    {
+      "owner": "MenuUnitList_GetEntries",
+      "original": {
+        "path": "src/ov011/MenuUnitList_GetEntries.c",
+        "sha256": "c7d65c1aedeaf66dd3f991e8f7acbfee773fe085cb99ffb524d6e7320e7c4966",
+        "bytes": 243
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/scratch/ov011/MenuUnitList_GetEntries.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/Root_scratch/ov011/MenuUnitList_GetEntries.c",
+        "sha256": "0de0fadc8febae1e5312eeb7793397eb8b61a7b6964e6211b4528713bc41b1b9",
+        "bytes": 293
+      },
+      "changes": [
+        {
+          "old_offset": 61,
+          "new_offset": 61,
+          "old": "w8",
+          "new": "entries"
+        },
+        {
+          "old_offset": 121,
+          "new_offset": 126,
+          "old": "G",
+          "new": "MenuUnitEntriesAccess"
+        },
+        {
+          "old_offset": 132,
+          "new_offset": 157,
+          "old": "G",
+          "new": "MenuUnitEntriesAccess"
+        },
+        {
+          "old_offset": 237,
+          "new_offset": 282,
+          "old": "w8",
+          "new": "entries"
+        }
+      ],
+      "identifier_edits": 4,
+      "exact_inverse": true
+    },
+    {
+      "owner": "MenuUnitList_GetExtraEntry",
+      "original": {
+        "path": "src/ov011/MenuUnitList_GetExtraEntry.c",
+        "sha256": "cf65869e6567532f331a473f0f2c6c6e63dff562bfa701eb3efe67b49d470fe3",
+        "bytes": 246
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/scratch/ov011/MenuUnitList_GetExtraEntry.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/Root_scratch/ov011/MenuUnitList_GetExtraEntry.c",
+        "sha256": "2604790deb4fafeb931c5d42569f7f36beb2d0931897b093700bad323e0f43aa",
+        "bytes": 308
+      },
+      "changes": [
+        {
+          "old_offset": 73,
+          "new_offset": 73,
+          "old": "wc",
+          "new": "extraEntry"
+        },
+        {
+          "old_offset": 121,
+          "new_offset": 129,
+          "old": "G",
+          "new": "MenuUnitExtraEntryAccess"
+        },
+        {
+          "old_offset": 132,
+          "new_offset": 163,
+          "old": "G",
+          "new": "MenuUnitExtraEntryAccess"
+        },
+        {
+          "old_offset": 240,
+          "new_offset": 294,
+          "old": "wc",
+          "new": "extraEntry"
+        }
+      ],
+      "identifier_edits": 4,
+      "exact_inverse": true
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "original": {
+        "path": "src/ov011/MenuUnitSprite_CreateProjectedAnimation.c",
+        "sha256": "9bf869fe77f13d587058fcf02ad25f396fef0fba350f9a85af7ab17abd65d268",
+        "bytes": 1929
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/scratch/ov011/MenuUnitSprite_CreateProjectedAnimation.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/Root_scratch/ov011/MenuUnitSprite_CreateProjectedAnimation.c",
+        "sha256": "f64726ea851ec49ee5d1d0b40259abf8440e1162adde762269972ec4e3249bda",
+        "bytes": 2478
+      },
+      "changes": [
+        {
+          "old_offset": 65,
+          "new_offset": 65,
+          "old": "w144",
+          "new": "animationFlags"
+        },
+        {
+          "old_offset": 73,
+          "new_offset": 83,
+          "old": "Obj",
+          "new": "MenuUnitAnimationFlagsAccess"
+        },
+        {
+          "old_offset": 106,
+          "new_offset": 141,
+          "old": "p0",
+          "new": "unit"
+        },
+        {
+          "old_offset": 137,
+          "new_offset": 174,
+          "old": "Obj",
+          "new": "MenuUnitAnimationFlagsAccess"
+        },
+        {
+          "old_offset": 142,
+          "new_offset": 204,
+          "old": "p58",
+          "new": "animation"
+        },
+        {
+          "old_offset": 182,
+          "new_offset": 250,
+          "old": "h6c",
+          "new": "animationId"
+        },
+        {
+          "old_offset": 189,
+          "new_offset": 265,
+          "old": "Self",
+          "new": "MenuUnitSpriteEntryAccess"
+        },
+        {
+          "old_offset": 242,
+          "new_offset": 339,
+          "old": "p10",
+          "new": "animationManager"
+        },
+        {
+          "old_offset": 291,
+          "new_offset": 401,
+          "old": "G",
+          "new": "MenuUnitAnimationContextAccess"
+        },
+        {
+          "old_offset": 302,
+          "new_offset": 441,
+          "old": "G",
+          "new": "MenuUnitAnimationContextAccess"
+        },
+        {
+          "old_offset": 513,
+          "new_offset": 681,
+          "old": "Obj",
+          "new": "MenuUnitAnimationFlagsAccess"
+        },
+        {
+          "old_offset": 847,
+          "new_offset": 1040,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "old_offset": 854,
+          "new_offset": 1050,
+          "old": "m",
+          "new": "flagMask"
+        },
+        {
+          "old_offset": 888,
+          "new_offset": 1091,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "old_offset": 896,
+          "new_offset": 1102,
+          "old": "m",
+          "new": "flagMask"
+        },
+        {
+          "old_offset": 953,
+          "new_offset": 1166,
+          "old": "Self",
+          "new": "MenuUnitSpriteEntryAccess"
+        },
+        {
+          "old_offset": 971,
+          "new_offset": 1205,
+          "old": "G",
+          "new": "MenuUnitAnimationContextAccess"
+        },
+        {
+          "old_offset": 974,
+          "new_offset": 1237,
+          "old": "g",
+          "new": "runtimeAccess"
+        },
+        {
+          "old_offset": 1015,
+          "new_offset": 1290,
+          "old": "a",
+          "new": "animationResourceId"
+        },
+        {
+          "old_offset": 1018,
+          "new_offset": 1311,
+          "old": "b",
+          "new": "paletteOffset"
+        },
+        {
+          "old_offset": 1035,
+          "new_offset": 1340,
+          "old": "p58",
+          "new": "animation"
+        },
+        {
+          "old_offset": 1063,
+          "new_offset": 1374,
+          "old": "h6c",
+          "new": "animationId"
+        },
+        {
+          "old_offset": 1126,
+          "new_offset": 1445,
+          "old": "p0",
+          "new": "unit"
+        },
+        {
+          "old_offset": 1149,
+          "new_offset": 1470,
+          "old": "p0",
+          "new": "unit"
+        },
+        {
+          "old_offset": 1182,
+          "new_offset": 1505,
+          "old": "h6c",
+          "new": "animationId"
+        },
+        {
+          "old_offset": 1206,
+          "new_offset": 1537,
+          "old": "g",
+          "new": "runtimeAccess"
+        },
+        {
+          "old_offset": 1289,
+          "new_offset": 1632,
+          "old": "p0",
+          "new": "unit"
+        },
+        {
+          "old_offset": 1305,
+          "new_offset": 1650,
+          "old": "h6c",
+          "new": "animationId"
+        },
+        {
+          "old_offset": 1378,
+          "new_offset": 1731,
+          "old": "a",
+          "new": "animationResourceId"
+        },
+        {
+          "old_offset": 1409,
+          "new_offset": 1780,
+          "old": "p0",
+          "new": "unit"
+        },
+        {
+          "old_offset": 1424,
+          "new_offset": 1797,
+          "old": "b",
+          "new": "paletteOffset"
+        },
+        {
+          "old_offset": 1455,
+          "new_offset": 1840,
+          "old": "p0",
+          "new": "unit"
+        },
+        {
+          "old_offset": 1476,
+          "new_offset": 1863,
+          "old": "p58",
+          "new": "animation"
+        },
+        {
+          "old_offset": 1500,
+          "new_offset": 1893,
+          "old": "g",
+          "new": "runtimeAccess"
+        },
+        {
+          "old_offset": 1503,
+          "new_offset": 1908,
+          "old": "p10",
+          "new": "animationManager"
+        },
+        {
+          "old_offset": 1508,
+          "new_offset": 1926,
+          "old": "a",
+          "new": "animationResourceId"
+        },
+        {
+          "old_offset": 1517,
+          "new_offset": 1953,
+          "old": "h6c",
+          "new": "animationId"
+        },
+        {
+          "old_offset": 1547,
+          "new_offset": 1991,
+          "old": "g",
+          "new": "runtimeAccess"
+        },
+        {
+          "old_offset": 1550,
+          "new_offset": 2006,
+          "old": "p10",
+          "new": "animationManager"
+        },
+        {
+          "old_offset": 1561,
+          "new_offset": 2030,
+          "old": "p58",
+          "new": "animation"
+        },
+        {
+          "old_offset": 1603,
+          "new_offset": 2078,
+          "old": "p58",
+          "new": "animation"
+        },
+        {
+          "old_offset": 1668,
+          "new_offset": 2149,
+          "old": "p58",
+          "new": "animation"
+        },
+        {
+          "old_offset": 1676,
+          "new_offset": 2163,
+          "old": "b",
+          "new": "paletteOffset"
+        },
+        {
+          "old_offset": 1728,
+          "new_offset": 2227,
+          "old": "p0",
+          "new": "unit"
+        },
+        {
+          "old_offset": 1819,
+          "new_offset": 2320,
+          "old": "h6c",
+          "new": "animationId"
+        },
+        {
+          "old_offset": 1840,
+          "new_offset": 2349,
+          "old": "h6c",
+          "new": "animationId"
+        },
+        {
+          "old_offset": 1866,
+          "new_offset": 2383,
+          "old": "p58",
+          "new": "animation"
+        },
+        {
+          "old_offset": 1871,
+          "new_offset": 2394,
+          "old": "w144",
+          "new": "animationFlags"
+        },
+        {
+          "old_offset": 1900,
+          "new_offset": 2433,
+          "old": "p58",
+          "new": "animation"
+        },
+        {
+          "old_offset": 1905,
+          "new_offset": 2444,
+          "old": "w144",
+          "new": "animationFlags"
+        }
+      ],
+      "identifier_edits": 50,
+      "exact_inverse": true
+    },
+    {
+      "owner": "MenuUnitList_InitializeRuntime",
+      "original": {
+        "path": "src/ov011/MenuUnitList_InitializeRuntime.c",
+        "sha256": "8374bac0019cb211d8a8379c504f96d6400aee1d7671f32394514db7dbaecba7",
+        "bytes": 800
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/scratch/ov011/MenuUnitList_InitializeRuntime.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/Root_scratch/ov011/MenuUnitList_InitializeRuntime.c",
+        "sha256": "aa052e8221a9391bf4901e095bbafd986841355adea96e51639f1e0abeb04ac6",
+        "bytes": 868
+      },
+      "changes": [
+        {
+          "old_offset": 45,
+          "new_offset": 45,
+          "old": "h0",
+          "new": "lifecycleState"
+        },
+        {
+          "old_offset": 51,
+          "new_offset": 63,
+          "old": "G",
+          "new": "MenuUnitLifecycleAccess"
+        },
+        {
+          "old_offset": 62,
+          "new_offset": 96,
+          "old": "G",
+          "new": "MenuUnitLifecycleAccess"
+        },
+        {
+          "old_offset": 517,
+          "new_offset": 573,
+          "old": "h0",
+          "new": "lifecycleState"
+        }
+      ],
+      "identifier_edits": 4,
+      "exact_inverse": true
+    },
+    {
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "original": {
+        "path": "src/ov011/MenuUnitList_InitializeTemplateUnit.c",
+        "sha256": "7e5746742a812766fd9a69f20864e1f2138f0e15fd020e838d67a21bc17c8d8a",
+        "bytes": 1066
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/scratch/ov011/MenuUnitList_InitializeTemplateUnit.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/Root_scratch/ov011/MenuUnitList_InitializeTemplateUnit.c",
+        "sha256": "466a3e67df872bac1c4f18a34497fdbbaac4bd2287ddcef0898a7664946ae40e",
+        "bytes": 1689
+      },
+      "changes": [
+        {
+          "old_offset": 44,
+          "new_offset": 44,
+          "old": "b0",
+          "new": "templateId"
+        },
+        {
+          "old_offset": 55,
+          "new_offset": 63,
+          "old": "b1",
+          "new": "unitType"
+        },
+        {
+          "old_offset": 66,
+          "new_offset": 80,
+          "old": "b2",
+          "new": "lowerGrowthBound"
+        },
+        {
+          "old_offset": 77,
+          "new_offset": 105,
+          "old": "b3",
+          "new": "upperGrowthBound"
+        },
+        {
+          "old_offset": 106,
+          "new_offset": 148,
+          "old": "Ent",
+          "new": "MenuUnitTemplateBoundsAccess"
+        },
+        {
+          "old_offset": 136,
+          "new_offset": 203,
+          "old": "b0",
+          "new": "templateId"
+        },
+        {
+          "old_offset": 147,
+          "new_offset": 222,
+          "old": "b1",
+          "new": "unitType"
+        },
+        {
+          "old_offset": 169,
+          "new_offset": 250,
+          "old": "b3",
+          "new": "growthAdvanceLimit"
+        },
+        {
+          "old_offset": 198,
+          "new_offset": 295,
+          "old": "Loc",
+          "new": "MenuUnitCreationConfigAccess"
+        },
+        {
+          "old_offset": 245,
+          "new_offset": 367,
+          "old": "Ent",
+          "new": "MenuUnitTemplateBoundsAccess"
+        },
+        {
+          "old_offset": 638,
+          "new_offset": 785,
+          "old": "Loc",
+          "new": "MenuUnitCreationConfigAccess"
+        },
+        {
+          "old_offset": 642,
+          "new_offset": 814,
+          "old": "l",
+          "new": "creationConfig"
+        },
+        {
+          "old_offset": 649,
+          "new_offset": 834,
+          "old": "Loc",
+          "new": "MenuUnitCreationConfigAccess"
+        },
+        {
+          "old_offset": 654,
+          "new_offset": 864,
+          "old": "lp",
+          "new": "config"
+        },
+        {
+          "old_offset": 662,
+          "new_offset": 876,
+          "old": "Ent",
+          "new": "MenuUnitTemplateBoundsAccess"
+        },
+        {
+          "old_offset": 667,
+          "new_offset": 906,
+          "old": "base",
+          "new": "templateEntries"
+        },
+        {
+          "old_offset": 695,
+          "new_offset": 945,
+          "old": "Ent",
+          "new": "MenuUnitTemplateBoundsAccess"
+        },
+        {
+          "old_offset": 700,
+          "new_offset": 975,
+          "old": "e",
+          "new": "templateEntry"
+        },
+        {
+          "old_offset": 711,
+          "new_offset": 998,
+          "old": "d",
+          "new": "constructedUnit"
+        },
+        {
+          "old_offset": 741,
+          "new_offset": 1042,
+          "old": "lp",
+          "new": "config"
+        },
+        {
+          "old_offset": 747,
+          "new_offset": 1052,
+          "old": "l",
+          "new": "creationConfig"
+        },
+        {
+          "old_offset": 766,
+          "new_offset": 1084,
+          "old": "lp",
+          "new": "config"
+        },
+        {
+          "old_offset": 784,
+          "new_offset": 1106,
+          "old": "e",
+          "new": "templateEntry"
+        },
+        {
+          "old_offset": 788,
+          "new_offset": 1122,
+          "old": "base",
+          "new": "templateEntries"
+        },
+        {
+          "old_offset": 830,
+          "new_offset": 1175,
+          "old": "lp",
+          "new": "config"
+        },
+        {
+          "old_offset": 834,
+          "new_offset": 1183,
+          "old": "e",
+          "new": "templateEntry"
+        },
+        {
+          "old_offset": 842,
+          "new_offset": 1203,
+          "old": "lp",
+          "new": "config"
+        },
+        {
+          "old_offset": 846,
+          "new_offset": 1211,
+          "old": "b3",
+          "new": "growthAdvanceLimit"
+        },
+        {
+          "old_offset": 903,
+          "new_offset": 1284,
+          "old": "lp",
+          "new": "config"
+        },
+        {
+          "old_offset": 907,
+          "new_offset": 1292,
+          "old": "b3",
+          "new": "growthAdvanceLimit"
+        },
+        {
+          "old_offset": 912,
+          "new_offset": 1313,
+          "old": "e",
+          "new": "templateEntry"
+        },
+        {
+          "old_offset": 915,
+          "new_offset": 1328,
+          "old": "b2",
+          "new": "lowerGrowthBound"
+        },
+        {
+          "old_offset": 919,
+          "new_offset": 1346,
+          "old": "lp",
+          "new": "config"
+        },
+        {
+          "old_offset": 923,
+          "new_offset": 1354,
+          "old": "b3",
+          "new": "growthAdvanceLimit"
+        },
+        {
+          "old_offset": 928,
+          "new_offset": 1375,
+          "old": "e",
+          "new": "templateEntry"
+        },
+        {
+          "old_offset": 931,
+          "new_offset": 1390,
+          "old": "b2",
+          "new": "lowerGrowthBound"
+        },
+        {
+          "old_offset": 943,
+          "new_offset": 1416,
+          "old": "lp",
+          "new": "config"
+        },
+        {
+          "old_offset": 947,
+          "new_offset": 1424,
+          "old": "b3",
+          "new": "growthAdvanceLimit"
+        },
+        {
+          "old_offset": 952,
+          "new_offset": 1445,
+          "old": "e",
+          "new": "templateEntry"
+        },
+        {
+          "old_offset": 955,
+          "new_offset": 1460,
+          "old": "b3",
+          "new": "upperGrowthBound"
+        },
+        {
+          "old_offset": 959,
+          "new_offset": 1478,
+          "old": "lp",
+          "new": "config"
+        },
+        {
+          "old_offset": 963,
+          "new_offset": 1486,
+          "old": "b3",
+          "new": "growthAdvanceLimit"
+        },
+        {
+          "old_offset": 968,
+          "new_offset": 1507,
+          "old": "e",
+          "new": "templateEntry"
+        },
+        {
+          "old_offset": 971,
+          "new_offset": 1522,
+          "old": "b3",
+          "new": "upperGrowthBound"
+        },
+        {
+          "old_offset": 995,
+          "new_offset": 1560,
+          "old": "d",
+          "new": "constructedUnit"
+        },
+        {
+          "old_offset": 998,
+          "new_offset": 1577,
+          "old": "lp",
+          "new": "config"
+        },
+        {
+          "old_offset": 1032,
+          "new_offset": 1615,
+          "old": "d",
+          "new": "constructedUnit"
+        },
+        {
+          "old_offset": 1057,
+          "new_offset": 1654,
+          "old": "d",
+          "new": "constructedUnit"
+        },
+        {
+          "old_offset": 1060,
+          "new_offset": 1671,
+          "old": "e",
+          "new": "templateEntry"
+        }
+      ],
+      "identifier_edits": 49,
+      "exact_inverse": true
+    },
+    {
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "original": {
+        "path": "src/ov011/MenuUnitList_ProcessSpriteCreationBatch.c",
+        "sha256": "2831ccc131df2dba2a2d238f2b65fbfe75ed933c38dbc8104ea4d3eca51003e9",
+        "bytes": 718
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/scratch/ov011/MenuUnitList_ProcessSpriteCreationBatch.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/Root_scratch/ov011/MenuUnitList_ProcessSpriteCreationBatch.c",
+        "sha256": "d07b8341f11a9a2c91ee03107711fc2634692c9f6a910028f16c67d90f0579e7",
+        "bytes": 1087
+      },
+      "changes": [
+        {
+          "old_offset": 58,
+          "new_offset": 58,
+          "old": "Ent",
+          "new": "MenuUnitEntryStrideAccess"
+        },
+        {
+          "old_offset": 101,
+          "new_offset": 123,
+          "old": "Ent",
+          "new": "MenuUnitEntryStrideAccess"
+        },
+        {
+          "old_offset": 106,
+          "new_offset": 150,
+          "old": "e8",
+          "new": "entries"
+        },
+        {
+          "old_offset": 144,
+          "new_offset": 193,
+          "old": "b145",
+          "new": "entryCount"
+        },
+        {
+          "old_offset": 157,
+          "new_offset": 212,
+          "old": "b146",
+          "new": "creationCursor"
+        },
+        {
+          "old_offset": 170,
+          "new_offset": 235,
+          "old": "b147",
+          "new": "batchSpan"
+        },
+        {
+          "old_offset": 178,
+          "new_offset": 248,
+          "old": "G",
+          "new": "MenuUnitCreationBatchAccess"
+        },
+        {
+          "old_offset": 189,
+          "new_offset": 285,
+          "old": "G",
+          "new": "MenuUnitCreationBatchAccess"
+        },
+        {
+          "old_offset": 271,
+          "new_offset": 393,
+          "old": "Ent",
+          "new": "MenuUnitEntryStrideAccess"
+        },
+        {
+          "old_offset": 371,
+          "new_offset": 515,
+          "old": "G",
+          "new": "MenuUnitCreationBatchAccess"
+        },
+        {
+          "old_offset": 374,
+          "new_offset": 544,
+          "old": "g",
+          "new": "batchState"
+        },
+        {
+          "old_offset": 415,
+          "new_offset": 594,
+          "old": "ret",
+          "new": "attemptedCreation"
+        },
+        {
+          "old_offset": 443,
+          "new_offset": 636,
+          "old": "g",
+          "new": "batchState"
+        },
+        {
+          "old_offset": 446,
+          "new_offset": 648,
+          "old": "b146",
+          "new": "creationCursor"
+        },
+        {
+          "old_offset": 454,
+          "new_offset": 666,
+          "old": "g",
+          "new": "batchState"
+        },
+        {
+          "old_offset": 457,
+          "new_offset": 678,
+          "old": "b145",
+          "new": "entryCount"
+        },
+        {
+          "old_offset": 481,
+          "new_offset": 708,
+          "old": "g",
+          "new": "batchState"
+        },
+        {
+          "old_offset": 484,
+          "new_offset": 720,
+          "old": "b146",
+          "new": "creationCursor"
+        },
+        {
+          "old_offset": 524,
+          "new_offset": 770,
+          "old": "g",
+          "new": "batchState"
+        },
+        {
+          "old_offset": 527,
+          "new_offset": 782,
+          "old": "b145",
+          "new": "entryCount"
+        },
+        {
+          "old_offset": 589,
+          "new_offset": 850,
+          "old": "g",
+          "new": "batchState"
+        },
+        {
+          "old_offset": 592,
+          "new_offset": 862,
+          "old": "e8",
+          "new": "entries"
+        },
+        {
+          "old_offset": 604,
+          "new_offset": 879,
+          "old": "ret",
+          "new": "attemptedCreation"
+        },
+        {
+          "old_offset": 640,
+          "new_offset": 929,
+          "old": "g",
+          "new": "batchState"
+        },
+        {
+          "old_offset": 643,
+          "new_offset": 941,
+          "old": "b146",
+          "new": "creationCursor"
+        },
+        {
+          "old_offset": 650,
+          "new_offset": 958,
+          "old": "g",
+          "new": "batchState"
+        },
+        {
+          "old_offset": 653,
+          "new_offset": 970,
+          "old": "b147",
+          "new": "batchSpan"
+        },
+        {
+          "old_offset": 680,
+          "new_offset": 1002,
+          "old": "g",
+          "new": "batchState"
+        },
+        {
+          "old_offset": 683,
+          "new_offset": 1014,
+          "old": "b146",
+          "new": "creationCursor"
+        },
+        {
+          "old_offset": 691,
+          "new_offset": 1032,
+          "old": "g",
+          "new": "batchState"
+        },
+        {
+          "old_offset": 694,
+          "new_offset": 1044,
+          "old": "b147",
+          "new": "batchSpan"
+        },
+        {
+          "old_offset": 711,
+          "new_offset": 1066,
+          "old": "ret",
+          "new": "attemptedCreation"
+        }
+      ],
+      "identifier_edits": 32,
+      "exact_inverse": true
+    },
+    {
+      "owner": "MenuSprites_AllocFromHeap",
+      "original": {
+        "path": "src/ov011/MenuSprites_AllocFromHeap.c",
+        "sha256": "17145a7d5b512ab34f1e4b9b27577c8ab37c3032361478ca6187e9f00b8f5128",
+        "bytes": 308
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/scratch/ov011/MenuSprites_AllocFromHeap.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/Root_scratch/ov011/MenuSprites_AllocFromHeap.c",
+        "sha256": "48754f9f44caf90544f7135e1d2a250180fe42eb66c5e4e43c899cd023ca9ea9",
+        "bytes": 459
+      },
+      "changes": [
+        {
+          "old_offset": 154,
+          "new_offset": 154,
+          "old": "n",
+          "new": "allocationSize"
+        },
+        {
+          "old_offset": 157,
+          "new_offset": 170,
+          "old": "sg",
+          "new": "sizeIsNonnegative"
+        },
+        {
+          "old_offset": 161,
+          "new_offset": 189,
+          "old": "k",
+          "new": "heapId"
+        },
+        {
+          "old_offset": 168,
+          "new_offset": 201,
+          "old": "k",
+          "new": "heapId"
+        },
+        {
+          "old_offset": 196,
+          "new_offset": 234,
+          "old": "n",
+          "new": "allocationSize"
+        },
+        {
+          "old_offset": 206,
+          "new_offset": 257,
+          "old": "sg",
+          "new": "sizeIsNonnegative"
+        },
+        {
+          "old_offset": 227,
+          "new_offset": 293,
+          "old": "n",
+          "new": "allocationSize"
+        },
+        {
+          "old_offset": 249,
+          "new_offset": 328,
+          "old": "n",
+          "new": "allocationSize"
+        },
+        {
+          "old_offset": 256,
+          "new_offset": 348,
+          "old": "n",
+          "new": "allocationSize"
+        },
+        {
+          "old_offset": 261,
+          "new_offset": 366,
+          "old": "n",
+          "new": "allocationSize"
+        },
+        {
+          "old_offset": 293,
+          "new_offset": 411,
+          "old": "k",
+          "new": "heapId"
+        },
+        {
+          "old_offset": 296,
+          "new_offset": 419,
+          "old": "n",
+          "new": "allocationSize"
+        },
+        {
+          "old_offset": 302,
+          "new_offset": 438,
+          "old": "sg",
+          "new": "sizeIsNonnegative"
+        }
+      ],
+      "identifier_edits": 13,
+      "exact_inverse": true
+    },
+    {
+      "owner": "MenuSprites_DestroyContextTask",
+      "original": {
+        "path": "src/ov011/MenuSprites_DestroyContextTask.c",
+        "sha256": "d720e9cb780b4e6ef63abb028c0dc5386f579ead231dd28be88c4f9b34f515bb",
+        "bytes": 857
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/scratch/ov011/MenuSprites_DestroyContextTask.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/Root_scratch/ov011/MenuSprites_DestroyContextTask.c",
+        "sha256": "72a293e70328a18491624e9a15e59aab22ed3a3d14d64b4f38b2f3f7d150500c",
+        "bytes": 1011
+      },
+      "changes": [
+        {
+          "old_offset": 66,
+          "new_offset": 66,
+          "old": "fn",
+          "new": "pendingQueueCallback"
+        },
+        {
+          "old_offset": 78,
+          "new_offset": 96,
+          "old": "Self",
+          "new": "MenuSpriteDestructionTaskAccess"
+        },
+        {
+          "old_offset": 133,
+          "new_offset": 178,
+          "old": "p9db8",
+          "new": "updateTask"
+        },
+        {
+          "old_offset": 150,
+          "new_offset": 200,
+          "old": "p9dbc",
+          "new": "drawTask"
+        },
+        {
+          "old_offset": 159,
+          "new_offset": 212,
+          "old": "Big",
+          "new": "MenuSpriteTaskHandlesAccess"
+        },
+        {
+          "old_offset": 172,
+          "new_offset": 249,
+          "old": "Big",
+          "new": "MenuSpriteTaskHandlesAccess"
+        },
+        {
+          "old_offset": 441,
+          "new_offset": 542,
+          "old": "Self",
+          "new": "MenuSpriteDestructionTaskAccess"
+        },
+        {
+          "old_offset": 503,
+          "new_offset": 631,
+          "old": "fn",
+          "new": "pendingQueueCallback"
+        },
+        {
+          "old_offset": 740,
+          "new_offset": 886,
+          "old": "p9db8",
+          "new": "updateTask"
+        },
+        {
+          "old_offset": 783,
+          "new_offset": 934,
+          "old": "p9dbc",
+          "new": "drawTask"
+        }
+      ],
+      "identifier_edits": 10,
+      "exact_inverse": true
+    },
+    {
+      "owner": "MenuSprites_StartContextCreationTask",
+      "original": {
+        "path": "src/ov011/MenuSprites_StartContextCreationTask.c",
+        "sha256": "b12840267469dfae8da6f7bf57cda00bbef30c0281ad4cb3a05c329ce48f37f8",
+        "bytes": 387
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/scratch/ov011/MenuSprites_StartContextCreationTask.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/Root_scratch/ov011/MenuSprites_StartContextCreationTask.c",
+        "sha256": "adc88002e6aff959542e5e9bd9e057b64354f9417dba297f7145408f0baa3c79",
+        "bytes": 488
+      },
+      "changes": [
+        {
+          "old_offset": 61,
+          "new_offset": 61,
+          "old": "w8",
+          "new": "heapId"
+        },
+        {
+          "old_offset": 67,
+          "new_offset": 71,
+          "old": "Obj",
+          "new": "MenuSpriteCreationTaskAccess"
+        },
+        {
+          "old_offset": 161,
+          "new_offset": 190,
+          "old": "Obj",
+          "new": "MenuSpriteCreationTaskAccess"
+        },
+        {
+          "old_offset": 249,
+          "new_offset": 303,
+          "old": "arg",
+          "new": "heapId"
+        },
+        {
+          "old_offset": 260,
+          "new_offset": 317,
+          "old": "Obj",
+          "new": "MenuSpriteCreationTaskAccess"
+        },
+        {
+          "old_offset": 265,
+          "new_offset": 347,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "old_offset": 301,
+          "new_offset": 386,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "old_offset": 317,
+          "new_offset": 405,
+          "old": "arg",
+          "new": "heapId"
+        },
+        {
+          "old_offset": 372,
+          "new_offset": 463,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "old_offset": 375,
+          "new_offset": 469,
+          "old": "w8",
+          "new": "heapId"
+        },
+        {
+          "old_offset": 380,
+          "new_offset": 478,
+          "old": "arg",
+          "new": "heapId"
+        }
+      ],
+      "identifier_edits": 11,
+      "exact_inverse": true
+    },
+    {
+      "owner": "MenuSprites_IsResourceLoadQueueEmpty",
+      "original": {
+        "path": "src/ov011/MenuSprites_IsResourceLoadQueueEmpty.c",
+        "sha256": "9f958b78c04f61bc771a0c6a5499fb4aec22831f911ec6fe59896f52e7ddfe7a",
+        "bytes": 217
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/scratch/ov011/MenuSprites_IsResourceLoadQueueEmpty.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/Root_scratch/ov011/MenuSprites_IsResourceLoadQueueEmpty.c",
+        "sha256": "8a58b2b28f5f42abca5d1ebcac23837fcc1bbfef4e96547fbc0338eb17b6cdd1",
+        "bytes": 269
+      },
+      "changes": [
+        {
+          "old_offset": 82,
+          "new_offset": 82,
+          "old": "Big",
+          "new": "MenuSpriteResourceQueueAccess"
+        },
+        {
+          "old_offset": 95,
+          "new_offset": 121,
+          "old": "Big",
+          "new": "MenuSpriteResourceQueueAccess"
+        }
+      ],
+      "identifier_edits": 2,
+      "exact_inverse": true
+    }
+  ],
+  "identifier_edits": 187,
+  "files_count": 12,
+  "all_nonidentifier_bytes_exact": true,
+  "source_macros0_header4_exact": true,
+  "independent_scope_binding_reconstruction": "Separate SDK final review required;author lexical pair audit is not selfapproval.",
+  "Root_historical_verdict_field": "Points to author earlycomponent;not independent peer verdict.",
+  "author_compiler_native_or_production_actions": 0
+}

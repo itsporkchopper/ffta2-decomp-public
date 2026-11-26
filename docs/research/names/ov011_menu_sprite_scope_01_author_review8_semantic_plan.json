@@ -1,0 +1,570 @@
+{
+  "status": "FROZEN_EARLY_SCOPE58_PLAN_NO_PROPOSED_SOURCE_OR_COMPILER",
+  "receipt": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/receipt.json",
+    "sha256": "7645bdd8bd7daf55ae17548bd6128e75f4fd031787083bbac9070247df0ea164",
+    "bytes": 11771
+  },
+  "rows": [
+    {
+      "function_symbol": "MenuUnitList_GetSelectedIndex",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuUnitSelectionAccess",
+      "evidence": "Private per-file access view only; existing widths/order/raw gaps and cross-boundary source layout remain unchanged. Not a canonical owner, original class/TU or manager/object extent.",
+      "observation_index": 3,
+      "declared_type": "struct G"
+    },
+    {
+      "function_symbol": "MenuUnitList_GetSelectedIndex",
+      "scope": "field:G.b144",
+      "old": "b144",
+      "new": "selectedEntryIndex",
+      "evidence": "Whole signed byte at runtime+144 returned with sign extension; lies in separate anonymous state16, not inside the36-byte header. No bounds/range promise.",
+      "observation_index": 1,
+      "declared_type": "s8"
+    },
+    {
+      "function_symbol": "MenuUnitList_GetCount",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuUnitCountAccess",
+      "evidence": "Private per-file access view only; existing widths/order/raw gaps and cross-boundary source layout remain unchanged. Not a canonical owner, original class/TU or manager/object extent.",
+      "observation_index": 7,
+      "declared_type": "struct G"
+    },
+    {
+      "function_symbol": "MenuUnitList_GetCount",
+      "scope": "field:G.b145",
+      "old": "b145",
+      "new": "entryCount",
+      "evidence": "Whole signed byte at runtime+145 returned unchanged; existing negative/overflow values and separate anonymous state16 remain.",
+      "observation_index": 6,
+      "declared_type": "s8"
+    },
+    {
+      "function_symbol": "MenuUnitList_GetEntries",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuUnitEntriesAccess",
+      "evidence": "Private per-file access view only; existing widths/order/raw gaps and cross-boundary source layout remain unchanged. Not a canonical owner, original class/TU or manager/object extent.",
+      "observation_index": 13,
+      "declared_type": "struct G"
+    },
+    {
+      "function_symbol": "MenuUnitList_GetEntries",
+      "scope": "field:G.w8",
+      "old": "w8",
+      "new": "entries",
+      "evidence": "Whole originalu32 entry-base pointer carrier at header+8; receiver/caller representations retained, no pointer type/layout repair or pointee length guarantee.",
+      "observation_index": 9,
+      "declared_type": "u32"
+    },
+    {
+      "function_symbol": "MenuUnitList_GetExtraEntry",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuUnitExtraEntryAccess",
+      "evidence": "Private per-file access view only; existing widths/order/raw gaps and cross-boundary source layout remain unchanged. Not a canonical owner, original class/TU or manager/object extent.",
+      "observation_index": 19,
+      "declared_type": "struct G"
+    },
+    {
+      "function_symbol": "MenuUnitList_GetExtraEntry",
+      "scope": "field:G.wc",
+      "old": "wc",
+      "new": "extraEntry",
+      "evidence": "Whole originalu32 optional appended-entry pointer carrier at header+c; source view still extends beyond the physical36-byte header, with all unconsumed fields raw.",
+      "observation_index": 16,
+      "declared_type": "u32"
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "type",
+      "old": "Obj",
+      "new": "MenuUnitAnimationFlagsAccess",
+      "evidence": "Private per-file access view only; existing widths/order/raw gaps and cross-boundary source layout remain unchanged. Not a canonical owner, original class/TU or manager/object extent.",
+      "observation_index": 22,
+      "declared_type": "struct Obj"
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "type",
+      "old": "Self",
+      "new": "MenuUnitSpriteEntryAccess",
+      "evidence": "Private per-file access view only; existing widths/order/raw gaps and cross-boundary source layout remain unchanged. Not a canonical owner, original class/TU or manager/object extent.",
+      "observation_index": 28,
+      "declared_type": "struct Self"
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuUnitAnimationContextAccess",
+      "evidence": "Private per-file access view only; existing widths/order/raw gaps and cross-boundary source layout remain unchanged. Not a canonical owner, original class/TU or manager/object extent.",
+      "observation_index": 33,
+      "declared_type": "struct G"
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Obj.w144",
+      "old": "w144",
+      "new": "animationFlags",
+      "evidence": "Whole originalu32 animation flag word: certified creator initializes8001, this owner ORs400/clears200. Individual bit meanings and all other bits remain unclassified, no policy enum.",
+      "observation_index": 21,
+      "declared_type": "u32"
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Self.p0",
+      "old": "p0",
+      "new": "unit",
+      "evidence": "Whole existing pointer forwarded to unit property/data APIs; no unit-record extent/lifetime claim.",
+      "observation_index": 23,
+      "declared_type": "void *"
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Self.p58",
+      "old": "p58",
+      "new": "animation",
+      "evidence": "Whole pointer written from SpriteAnim_Create, used by manager registration/instance/layer APIs; no allocation or success guarantee.",
+      "observation_index": 25,
+      "declared_type": "Obj *"
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Self.h6c",
+      "old": "h6c",
+      "new": "animationId",
+      "evidence": "Wholeu16 supplied as animation selector to SpriteAnim_Create and compared against raw1/19. No gameplay/flag taxonomy or value validity inferred.",
+      "observation_index": 27,
+      "declared_type": "u16"
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:G.p10",
+      "old": "p10",
+      "new": "animationManager",
+      "evidence": "Whole pointer at header+10 forwarded to SpriteAnim_Create/registration; no manager size/layout or ownership claim.",
+      "observation_index": 30,
+      "declared_type": "void *"
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "param:fl",
+      "old": "o",
+      "new": "unit",
+      "evidence": "Exact existing Unit_GetProperty operand; inline helper scope distinct from owner parameters.",
+      "observation_index": 34,
+      "declared_type": "void *"
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "param:fl",
+      "old": "m",
+      "new": "flagMask",
+      "evidence": "Raw property8 bit mask; no named flag domain/policy.",
+      "observation_index": 35,
+      "declared_type": "u32"
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "local:MenuUnitSprite_CreateProjectedAnimation:line40",
+      "old": "g",
+      "new": "runtimeAccess",
+      "evidence": "Existing access view beginning at header but spanning Unit284 into state16; no wider global owner/type grant.",
+      "observation_index": 37,
+      "declared_type": "G *"
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "local:MenuUnitSprite_CreateProjectedAnimation:line41",
+      "old": "a",
+      "new": "animationResourceId",
+      "evidence": "Wholeu32 Unit data property53 is forwarded to animation resource/selector APIs; downstream narrowing and per-TU declarations stay exact, no archive subtype/range claim.",
+      "observation_index": 38,
+      "declared_type": "u32"
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "local:MenuUnitSprite_CreateProjectedAnimation:line41",
+      "old": "b",
+      "new": "paletteOffset",
+      "evidence": "Wholeu32 data property57 forwarded to layer palette-offset setter; actualreceiver consumesu8 byte5b, not repaired to an index or widened. No palette identity/range promise.",
+      "observation_index": 39,
+      "declared_type": "u32"
+    },
+    {
+      "function_symbol": "MenuUnitList_InitializeRuntime",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuUnitLifecycleAccess",
+      "evidence": "Private per-file access view only; existing widths/order/raw gaps and cross-boundary source layout remain unchanged. Not a canonical owner, original class/TU or manager/object extent.",
+      "observation_index": 41,
+      "declared_type": "struct G"
+    },
+    {
+      "function_symbol": "MenuUnitList_InitializeRuntime",
+      "scope": "field:G.h0",
+      "old": "h0",
+      "new": "lifecycleState",
+      "evidence": "Wholeu16 set1 after existing14c clear; same storage is read as s16 in other access views. Raw statecodes and per-TU signedness unchanged; clear is not a36-byte owner extent.",
+      "observation_index": 40,
+      "declared_type": "u16"
+    },
+    {
+      "function_symbol": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "type",
+      "old": "Ent",
+      "new": "MenuUnitTemplateBoundsAccess",
+      "evidence": "Private per-file access view only; existing widths/order/raw gaps and cross-boundary source layout remain unchanged. Not a canonical owner, original class/TU or manager/object extent.",
+      "observation_index": 47,
+      "declared_type": "struct Ent"
+    },
+    {
+      "function_symbol": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "type",
+      "old": "Loc",
+      "new": "MenuUnitCreationConfigAccess",
+      "evidence": "Private per-file access view only; existing widths/order/raw gaps and cross-boundary source layout remain unchanged. Not a canonical owner, original class/TU or manager/object extent.",
+      "observation_index": 53,
+      "declared_type": "struct Loc"
+    },
+    {
+      "function_symbol": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.b0",
+      "old": "b0",
+      "new": "templateId",
+      "evidence": "Whole template byte0 is copied by certified963e8 into configbyte0 and read by Unit_InitRecord as templateId; no new template array ownership.",
+      "observation_index": 42,
+      "declared_type": "u8"
+    },
+    {
+      "function_symbol": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.b1",
+      "old": "b1",
+      "new": "unitType",
+      "evidence": "Whole templatebyte1 copies to configbyte1 used as existing unitType/override by Unit_InitRecord; no enum/range meaning added.",
+      "observation_index": 43,
+      "declared_type": "u8"
+    },
+    {
+      "function_symbol": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.b2",
+      "old": "b2",
+      "new": "lowerGrowthBound",
+      "evidence": "Wholeu8 is the existing first lower comparison bound for config growth-advance limit; bounds may be reversed and are not validated.",
+      "observation_index": 44,
+      "declared_type": "u8"
+    },
+    {
+      "function_symbol": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.b3",
+      "old": "b3",
+      "new": "upperGrowthBound",
+      "evidence": "Wholeu8 is the existing second upper comparison bound; sequential comparisons preserved, no ordered-bound or resulting-stage guarantee.",
+      "observation_index": 45,
+      "declared_type": "u8"
+    },
+    {
+      "function_symbol": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Loc.b0",
+      "old": "b0",
+      "new": "templateId",
+      "evidence": "Whole configbyte0 is set by template copier and read by constructor as templateId; exact28-byte local view and other bytes remain unchanged.",
+      "observation_index": 48,
+      "declared_type": "u8"
+    },
+    {
+      "function_symbol": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Loc.b1",
+      "old": "b1",
+      "new": "unitType",
+      "evidence": "Whole configbyte1 is copied and consumed by constructor unit-type path; original fallback/override branches retained.",
+      "observation_index": 49,
+      "declared_type": "u8"
+    },
+    {
+      "function_symbol": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Loc.b3",
+      "old": "b3",
+      "new": "growthAdvanceLimit",
+      "evidence": "Wholeu8 passed to constructor as maximum loop attempts for Unit_AdvanceGrowthStage. May stop early; not an absolute/final stage guarantee. Averageflags0 applies no extra bias.",
+      "observation_index": 51,
+      "declared_type": "u8"
+    },
+    {
+      "function_symbol": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "local:MenuUnitList_InitializeTemplateUnit:line30",
+      "old": "l",
+      "new": "creationConfig",
+      "evidence": "Existing28-byte cleared creation input; no new struct or payload added.",
+      "observation_index": 54,
+      "declared_type": "Loc"
+    },
+    {
+      "function_symbol": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "local:MenuUnitList_InitializeTemplateUnit:line31",
+      "old": "lp",
+      "new": "config",
+      "evidence": "Alias of the existing cleared creation input.",
+      "observation_index": 55,
+      "declared_type": "Loc *"
+    },
+    {
+      "function_symbol": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "local:MenuUnitList_InitializeTemplateUnit:line32",
+      "old": "base",
+      "new": "templateEntries",
+      "evidence": "Existing returned template entry base indexed with rawscript selection and unchanged3c stride; no UI destination or length guarantee.",
+      "observation_index": 56,
+      "declared_type": "Ent *"
+    },
+    {
+      "function_symbol": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "local:MenuUnitList_InitializeTemplateUnit:line33",
+      "old": "e",
+      "new": "templateEntry",
+      "evidence": "Existing entry at raw script index; no selected gameplay scene or valid-index guarantee.",
+      "observation_index": 57,
+      "declared_type": "Ent *"
+    },
+    {
+      "function_symbol": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "local:MenuUnitList_InitializeTemplateUnit:line34",
+      "old": "d",
+      "new": "constructedUnit",
+      "evidence": "Existing destination gMenuConstructedUnit, the separately proved284-byte standard Unit prefix; source declaration staysu8 array and anonymous16-byte suffix remains excluded.",
+      "observation_index": 58,
+      "declared_type": "u8 *"
+    },
+    {
+      "function_symbol": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "type",
+      "old": "Ent",
+      "new": "MenuUnitEntryStrideAccess",
+      "evidence": "Private per-file access view only; existing widths/order/raw gaps and cross-boundary source layout remain unchanged. Not a canonical owner, original class/TU or manager/object extent.",
+      "observation_index": 60,
+      "declared_type": "struct Ent"
+    },
+    {
+      "function_symbol": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuUnitCreationBatchAccess",
+      "evidence": "Private per-file access view only; existing widths/order/raw gaps and cross-boundary source layout remain unchanged. Not a canonical owner, original class/TU or manager/object extent.",
+      "observation_index": 67,
+      "declared_type": "struct G"
+    },
+    {
+      "function_symbol": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.e8",
+      "old": "e8",
+      "new": "entries",
+      "evidence": "Whole pointer used for existing70-stride entry addressing; padding-named stride array stays raw, no array length/validity or full shared owner claim.",
+      "observation_index": 62,
+      "declared_type": "Ent *"
+    },
+    {
+      "function_symbol": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.b145",
+      "old": "b145",
+      "new": "entryCount",
+      "evidence": "Whole signedbyte count compared with cursor; no positivity, max bound or stable runtime guarantee.",
+      "observation_index": 64,
+      "declared_type": "s8"
+    },
+    {
+      "function_symbol": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.b146",
+      "old": "b146",
+      "new": "creationCursor",
+      "evidence": "Whole signedbyte supplies start index and advances by existing signed batchSpan even if negative/zero/overshooting; no completed-count guarantee.",
+      "observation_index": 65,
+      "declared_type": "s8"
+    },
+    {
+      "function_symbol": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.b147",
+      "old": "b147",
+      "new": "batchSpan",
+      "evidence": "Whole signedbyte is both loop span and cursor increment; does not guarantee that many new animations are allocated or attempted.",
+      "observation_index": 66,
+      "declared_type": "s8"
+    },
+    {
+      "function_symbol": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "local:MenuUnitList_ProcessSpriteCreationBatch:line21",
+      "old": "g",
+      "new": "batchState",
+      "evidence": "Existing mixed access view reaches anonymous state bytes146/147 outside36-byte header and Unit284; no global state16 name/owner grant.",
+      "observation_index": 68,
+      "declared_type": "G *"
+    },
+    {
+      "function_symbol": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "local:MenuUnitList_ProcessSpriteCreationBatch:line22",
+      "old": "ret",
+      "new": "attemptedCreation",
+      "evidence": "Exact0/1 return records whether creator was called at least once; callee may early-return without allocation, not successful creation/completion.",
+      "observation_index": 69,
+      "declared_type": "s32"
+    },
+    {
+      "function_symbol": "MenuSprites_AllocFromHeap",
+      "scope": "local:MenuSprites_AllocFromHeap:line5",
+      "old": "n",
+      "new": "allocationSize",
+      "evidence": "Existing signed size becomes absolute value before allocator; INT_MIN/overflow/zero/failure behavior unchanged, no positive-size guarantee.",
+      "observation_index": 72,
+      "declared_type": "s32"
+    },
+    {
+      "function_symbol": "MenuSprites_AllocFromHeap",
+      "scope": "local:MenuSprites_AllocFromHeap:line5",
+      "old": "sg",
+      "new": "sizeIsNonnegative",
+      "evidence": "Exact signed0/1 value of original size>=0 before absolute-value transform; allocator maps it to signed alignment, no extra allocation policy inferred.",
+      "observation_index": 73,
+      "declared_type": "s32"
+    },
+    {
+      "function_symbol": "MenuSprites_AllocFromHeap",
+      "scope": "local:MenuSprites_AllocFromHeap:line5",
+      "old": "k",
+      "new": "heapId",
+      "evidence": "Existing raw signed32 global heap ID forwarded to Mem_AllocFromHeap operand0; distinct from heapHandle, no range/type repair.",
+      "observation_index": 74,
+      "declared_type": "s32"
+    },
+    {
+      "function_symbol": "MenuSprites_DestroyContextTask",
+      "scope": "type",
+      "old": "Self",
+      "new": "MenuSpriteDestructionTaskAccess",
+      "evidence": "Private per-file access view only; existing widths/order/raw gaps and cross-boundary source layout remain unchanged. Not a canonical owner, original class/TU or manager/object extent.",
+      "observation_index": 77,
+      "declared_type": "struct Self"
+    },
+    {
+      "function_symbol": "MenuSprites_DestroyContextTask",
+      "scope": "type",
+      "old": "Big",
+      "new": "MenuSpriteTaskHandlesAccess",
+      "evidence": "Private per-file access view only; existing widths/order/raw gaps and cross-boundary source layout remain unchanged. Not a canonical owner, original class/TU or manager/object extent.",
+      "observation_index": 81,
+      "declared_type": "struct Big"
+    },
+    {
+      "function_symbol": "MenuSprites_DestroyContextTask",
+      "scope": "field:Self.fn",
+      "old": "fn",
+      "new": "pendingQueueCallback",
+      "evidence": "Whole existing void(s32) callback invoked with1 while queue predicate is false; no yield/time-unit or other callback-policy semantics inferred, no added null gate.",
+      "observation_index": 76,
+      "declared_type": "void (*)(s32)"
+    },
+    {
+      "function_symbol": "MenuSprites_DestroyContextTask",
+      "scope": "field:Big.p9db8",
+      "old": "p9db8",
+      "new": "updateTask",
+      "evidence": "Whole pointer at9db8 is assigned by certified creator using MenuSprites_UpdateTask callback and killed here; no task lifetime/kill-success guarantee.",
+      "observation_index": 79,
+      "declared_type": "void *"
+    },
+    {
+      "function_symbol": "MenuSprites_DestroyContextTask",
+      "scope": "field:Big.p9dbc",
+      "old": "p9dbc",
+      "new": "drawTask",
+      "evidence": "Whole pointer at9dbc is assigned by creator using exact draw callback and killed here; no manager extent/wholecontext type claim.",
+      "observation_index": 80,
+      "declared_type": "void *"
+    },
+    {
+      "function_symbol": "MenuSprites_StartContextCreationTask",
+      "scope": "type",
+      "old": "Obj",
+      "new": "MenuSpriteCreationTaskAccess",
+      "evidence": "Private per-file access view only; existing widths/order/raw gaps and cross-boundary source layout remain unchanged. Not a canonical owner, original class/TU or manager/object extent.",
+      "observation_index": 86,
+      "declared_type": "struct Obj"
+    },
+    {
+      "function_symbol": "MenuSprites_StartContextCreationTask",
+      "scope": "field:Obj.w8",
+      "old": "w8",
+      "new": "heapId",
+      "evidence": "Whole signed32 task payload receives input heapId and creator later forwards it to gMenuSpritesHeapId; original void*/s32 per-TU carriers unchanged.",
+      "observation_index": 85,
+      "declared_type": "s32"
+    },
+    {
+      "function_symbol": "MenuSprites_StartContextCreationTask",
+      "scope": "param:MenuSprites_StartContextCreationTask",
+      "old": "arg",
+      "new": "heapId",
+      "evidence": "Exact first Task_Create allocation operand and payload later used as menu-sprite heap ID; not heapHandle, no valid-range guarantee.",
+      "observation_index": 87,
+      "declared_type": "s32"
+    },
+    {
+      "function_symbol": "MenuSprites_StartContextCreationTask",
+      "scope": "local:MenuSprites_StartContextCreationTask:line13",
+      "old": "o",
+      "new": "task",
+      "evidence": "Existing returned task pointer immediately receives payload; no allocation/null guard added.",
+      "observation_index": 88,
+      "declared_type": "Obj *"
+    },
+    {
+      "function_symbol": "MenuSprites_IsResourceLoadQueueEmpty",
+      "scope": "type",
+      "old": "Big",
+      "new": "MenuSpriteResourceQueueAccess",
+      "evidence": "Private per-file access view only; existing widths/order/raw gaps and cross-boundary source layout remain unchanged. Not a canonical owner, original class/TU or manager/object extent.",
+      "observation_index": 91,
+      "declared_type": "struct Big"
+    }
+  ],
+  "primary": 58,
+  "categories": {
+    "type": 16,
+    "field": 25,
+    "param": 3,
+    "local": 14
+  },
+  "associated_tags": 0,
+  "observations": 92,
+  "retained": 34,
+  "productive": [
+    "MenuSprites_AllocFromHeap",
+    "MenuSprites_DestroyContextTask",
+    "MenuSprites_IsResourceLoadQueueEmpty",
+    "MenuSprites_StartContextCreationTask",
+    "MenuUnitList_GetCount",
+    "MenuUnitList_GetEntries",
+    "MenuUnitList_GetExtraEntry",
+    "MenuUnitList_GetSelectedIndex",
+    "MenuUnitList_InitializeRuntime",
+    "MenuUnitList_InitializeTemplateUnit",
+    "MenuUnitList_ProcessSpriteCreationBatch",
+    "MenuUnitSprite_CreateProjectedAnimation"
+  ],
+  "noops": [
+    "MenuSprites_HasContext",
+    "MenuSprites_IsContextMissing",
+    "MenuSprites_StartContextDestructionTask",
+    "MenuSprites_GetAnimationManager"
+  ],
+  "scope_limits": [
+    "36byte header/Unit284/anonymousstate16 remain separate; wider private G access views/type sizes unchanged.",
+    "Manager pointer role only; no5fc8vs5fcc whole-manager extent claim.",
+    "requestHead3dd0/w140 rawwords and unconsumed tails/selectors remain; no numeric enum classification.",
+    "Animation flags generic word only,bit policies unclassified; all existing masks/constants/widths unchanged.",
+    "GrowthAdvanceLimit counts constructor attempts,not finalstage;flags0 average,no bias,existing sequential reversed-bound behavior.",
+    "PerTU void/s32/pointer callback and return mismatches,hiddenr1 attachment forwarding,layeru32\u2192u8palette offset,negative/volatile/INT_MIN/null/missingallocation behaviors exact."
+  ]
+}

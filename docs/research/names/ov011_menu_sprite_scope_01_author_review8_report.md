@@ -1,0 +1,1 @@
+58primary16types25fields3params14locals/0tags;12productive4noops/92observations34retained. Root12scratch187token/AST/native MATCH;27complete models/currentordinaryaliasbridge and all25numeric spans pinned. All original ABI/mixedviews/rawfields/limits retained. Independent final review pending;no author compiler/native/production actions.

@@ -1,0 +1,50 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "9b935d08784f1710b40360999759b034df256102458a8e58ced2713b51eeceb7",
+  "verdict_sha256": "b3d148be00a5373b56469a8e27761310246dc38c8f8491a8f9569f636664a753",
+  "preceding_receipt_sha256": "6de61a8dece6e8cdee634e017fe0e980fadd8eca33b1477962f50ef840d2df84",
+  "originals": {
+    "src/ov011/MenuUnitList_GetSelectedIndex.c": "723ca1bfd1bd2963f47119676e53ec257ac0af30a382c26a11855105e82b55bc",
+    "src/ov011/MenuUnitList_GetCount.c": "eb45a1a1af8e5ef2c5e7f75bcb087aec2e476eb744992e5be79cabe9c5cc35d2",
+    "src/ov011/MenuUnitList_GetEntries.c": "c7d65c1aedeaf66dd3f991e8f7acbfee773fe085cb99ffb524d6e7320e7c4966",
+    "src/ov011/MenuUnitList_GetExtraEntry.c": "cf65869e6567532f331a473f0f2c6c6e63dff562bfa701eb3efe67b49d470fe3",
+    "src/ov011/MenuUnitSprite_CreateProjectedAnimation.c": "9bf869fe77f13d587058fcf02ad25f396fef0fba350f9a85af7ab17abd65d268",
+    "src/ov011/MenuUnitList_InitializeRuntime.c": "8374bac0019cb211d8a8379c504f96d6400aee1d7671f32394514db7dbaecba7",
+    "src/ov011/MenuUnitList_InitializeTemplateUnit.c": "7e5746742a812766fd9a69f20864e1f2138f0e15fd020e838d67a21bc17c8d8a",
+    "src/ov011/MenuUnitList_ProcessSpriteCreationBatch.c": "2831ccc131df2dba2a2d238f2b65fbfe75ed933c38dbc8104ea4d3eca51003e9",
+    "src/ov011/MenuSprites_AllocFromHeap.c": "17145a7d5b512ab34f1e4b9b27577c8ab37c3032361478ca6187e9f00b8f5128",
+    "src/ov011/MenuSprites_DestroyContextTask.c": "d720e9cb780b4e6ef63abb028c0dc5386f579ead231dd28be88c4f9b34f515bb",
+    "src/ov011/MenuSprites_StartContextCreationTask.c": "b12840267469dfae8da6f7bf57cda00bbef30c0281ad4cb3a05c329ce48f37f8",
+    "src/ov011/MenuSprites_IsResourceLoadQueueEmpty.c": "9f958b78c04f61bc771a0c6a5499fb4aec22831f911ec6fe59896f52e7ddfe7a"
+  },
+  "scratch": {
+    "ov011/MenuSprites_AllocFromHeap.c": "48754f9f44caf90544f7135e1d2a250180fe42eb66c5e4e43c899cd023ca9ea9",
+    "ov011/MenuSprites_DestroyContextTask.c": "72a293e70328a18491624e9a15e59aab22ed3a3d14d64b4f38b2f3f7d150500c",
+    "ov011/MenuSprites_IsResourceLoadQueueEmpty.c": "8a58b2b28f5f42abca5d1ebcac23837fcc1bbfef4e96547fbc0338eb17b6cdd1",
+    "ov011/MenuSprites_StartContextCreationTask.c": "adc88002e6aff959542e5e9bd9e057b64354f9417dba297f7145408f0baa3c79",
+    "ov011/MenuUnitList_GetCount.c": "c9233236536a8e32985f8b25d95d1beb229e187275288b6ba22f40c4d37607c7",
+    "ov011/MenuUnitList_GetEntries.c": "0de0fadc8febae1e5312eeb7793397eb8b61a7b6964e6211b4528713bc41b1b9",
+    "ov011/MenuUnitList_GetExtraEntry.c": "2604790deb4fafeb931c5d42569f7f36beb2d0931897b093700bad323e0f43aa",
+    "ov011/MenuUnitList_GetSelectedIndex.c": "ea7aa5e2554b2be4dbb9669a542f00d8684ff9b0d7baffd1ecc970971b560007",
+    "ov011/MenuUnitList_InitializeRuntime.c": "aa052e8221a9391bf4901e095bbafd986841355adea96e51639f1e0abeb04ac6",
+    "ov011/MenuUnitList_InitializeTemplateUnit.c": "466a3e67df872bac1c4f18a34497fdbbaac4bd2287ddcef0898a7664946ae40e",
+    "ov011/MenuUnitList_ProcessSpriteCreationBatch.c": "d07b8341f11a9a2c91ee03107711fc2634692c9f6a910028f16c67d90f0579e7",
+    "ov011/MenuUnitSprite_CreateProjectedAnimation.c": "f64726ea851ec49ee5d1d0b40259abf8440e1162adde762269972ec4e3249bda"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/scratch",
+  "sources": {
+    "src/ov011/MenuSprites_AllocFromHeap.c": "48754f9f44caf90544f7135e1d2a250180fe42eb66c5e4e43c899cd023ca9ea9",
+    "src/ov011/MenuSprites_DestroyContextTask.c": "72a293e70328a18491624e9a15e59aab22ed3a3d14d64b4f38b2f3f7d150500c",
+    "src/ov011/MenuSprites_IsResourceLoadQueueEmpty.c": "8a58b2b28f5f42abca5d1ebcac23837fcc1bbfef4e96547fbc0338eb17b6cdd1",
+    "src/ov011/MenuSprites_StartContextCreationTask.c": "adc88002e6aff959542e5e9bd9e057b64354f9417dba297f7145408f0baa3c79",
+    "src/ov011/MenuUnitList_GetCount.c": "c9233236536a8e32985f8b25d95d1beb229e187275288b6ba22f40c4d37607c7",
+    "src/ov011/MenuUnitList_GetEntries.c": "0de0fadc8febae1e5312eeb7793397eb8b61a7b6964e6211b4528713bc41b1b9",
+    "src/ov011/MenuUnitList_GetExtraEntry.c": "2604790deb4fafeb931c5d42569f7f36beb2d0931897b093700bad323e0f43aa",
+    "src/ov011/MenuUnitList_GetSelectedIndex.c": "ea7aa5e2554b2be4dbb9669a542f00d8684ff9b0d7baffd1ecc970971b560007",
+    "src/ov011/MenuUnitList_InitializeRuntime.c": "aa052e8221a9391bf4901e095bbafd986841355adea96e51639f1e0abeb04ac6",
+    "src/ov011/MenuUnitList_InitializeTemplateUnit.c": "466a3e67df872bac1c4f18a34497fdbbaac4bd2287ddcef0898a7664946ae40e",
+    "src/ov011/MenuUnitList_ProcessSpriteCreationBatch.c": "d07b8341f11a9a2c91ee03107711fc2634692c9f6a910028f16c67d90f0579e7",
+    "src/ov011/MenuUnitSprite_CreateProjectedAnimation.c": "f64726ea851ec49ee5d1d0b40259abf8440e1162adde762269972ec4e3249bda"
+  },
+  "log_sha256": "4067a1e955503de34c7ad98da744bc919526844cbd53f717c7fe15930d36f2c1"
+}

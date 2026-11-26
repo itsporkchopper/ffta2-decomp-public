@@ -1,0 +1,242 @@
+{
+  "status": "EXACT_CURRENT_QUALIFIED_LIFECYCLE_READER_REUSE",
+  "old_model": {
+    "old_owner": "func_ov011_02143350",
+    "current_owner": "func_ov011_02143350",
+    "source": {
+      "original": {
+        "path": "src/ov011/func_ov011_02143350.c",
+        "sha256": "3adf55d44f3cebfc9d99b6d74078f74e1385ad28a6808b843ae8f2d1cff59bdd",
+        "bytes": 7180
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/func_ov011_02143350.c",
+        "sha256": "3adf55d44f3cebfc9d99b6d74078f74e1385ad28a6808b843ae8f2d1cff59bdd",
+        "bytes": 7180
+      }
+    },
+    "old_certified_source": {
+      "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/func_ov011_02143350.c",
+      "sha256": "a7791849bf5da628b1c8ca582c2a8db2989f9bb8c00c595f6aa2f246ea25ff8d",
+      "bytes": 7076
+    },
+    "authority": {
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov011_party_data_recon_02/root_apply_v2/receipt.json",
+        "sha256": "546da92c4216781c200009b3dcbbdefe2e1569fa34cd7591140a8ddd48e7122a",
+        "bytes": 7042
+      },
+      "record": {
+        "owner": "func_ov011_02143350",
+        "path": "src/ov011/func_ov011_02143350.c",
+        "sha256": "a7791849bf5da628b1c8ca582c2a8db2989f9bb8c00c595f6aa2f246ea25ff8d",
+        "log_sha256": "e3e9adedebd22552c7a5f61967a7264067716c862e4f4aa27e6c5b217ba4621d",
+        "exit_code": 0
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov011_party_data_recon_02/root_apply_v2/func_ov011_02143350.match.txt",
+        "sha256": "e3e9adedebd22552c7a5f61967a7264067716c862e4f4aa27e6c5b217ba4621d",
+        "bytes": 40
+      },
+      "log_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_data_recon_02/root_apply_v2/func_ov011_02143350.match.txt",
+        "sha256": "e3e9adedebd22552c7a5f61967a7264067716c862e4f4aa27e6c5b217ba4621d",
+        "bytes": 40
+      }
+    },
+    "bridge": "EXACT_GLOBAL_IDENTIFIER_PROJECTION",
+    "original_envelope": {
+      "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/func_ov011_02143350.bin",
+      "sha256": "05eba47ac2c3485a335f3bcdbf61c3540d7c26b9433f8de55dfac51dc6f78406",
+      "bytes": 1288
+    },
+    "module": "ov011",
+    "address": 34878288,
+    "bytes": 1288
+  },
+  "old_capture": {
+    "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/current_capture.json",
+    "sha256": "b2b12a8b77ec6e3cf8fc7e98114c635fc01422e5bb1e58b998871d29fd6799c0",
+    "bytes": 54023
+  },
+  "old_coverage": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/final_metadata.json",
+    "sha256": "664cc776f5de50ca02a28a5cfc9029f016c1f4165304b1a47d387fd9834a62e0",
+    "bytes": 2230
+  },
+  "current": {
+    "path": "src/ov011/func_ov011_02143350.c",
+    "sha256": "d93f8c40d90de652d1e52c29b387aab948a809567c8e83db9a6df6d26cb1c6a8",
+    "bytes": 7494
+  },
+  "copy": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/receiver_sources/src/ov011/func_ov011_02143350.c",
+    "sha256": "d93f8c40d90de652d1e52c29b387aab948a809567c8e83db9a6df6d26cb1c6a8",
+    "bytes": 7494
+  },
+  "ordinary_global_identifier_projection_edits": [
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "func_ov011_02143ae0",
+      "new": "MenuSprites_StartContextCreationTask"
+    },
+    {
+      "old": "func_ov011_02143b14",
+      "new": "MenuSprites_HasContext"
+    },
+    {
+      "old": "func_ov011_02143b74",
+      "new": "MenuSprites_IsResourceLoadQueueEmpty"
+    },
+    {
+      "old": "func_ov011_02143b4c",
+      "new": "MenuSprites_StartContextDestructionTask"
+    },
+    {
+      "old": "func_ov011_02143b30",
+      "new": "MenuSprites_IsContextMissing"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "func_ov011_02143ae0",
+      "new": "MenuSprites_StartContextCreationTask"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "func_ov011_02143b14",
+      "new": "MenuSprites_HasContext"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "func_ov011_02143b74",
+      "new": "MenuSprites_IsResourceLoadQueueEmpty"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "func_ov011_02143b4c",
+      "new": "MenuSprites_StartContextDestructionTask"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    },
+    {
+      "old": "func_ov011_02143b30",
+      "new": "MenuSprites_IsContextMissing"
+    },
+    {
+      "old": "data_ov011_02143ca8",
+      "new": "gMenuUnitListRuntimeHeader"
+    }
+  ],
+  "contract": "Existing G.h0 at0 is s16; dispatches rawcases1..20 through map/resource/entry/sound/setup/teardown phases and updates sameword; InitializeRuntime sets1 with u16 view. No scene identity or enum labels derived.",
+  "no_compiler_or_new_body_scope": true,
+  "current_native_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/root_apply_combined/receipt.json",
+    "sha256": "2a523f8933aa6801b8a9b0760a18b8569bb68be6b65f2711920cfcab6e9d2928",
+    "bytes": 18245
+  },
+  "current_native_record": {
+    "owner": "func_ov011_02143350",
+    "path": "src/ov011/func_ov011_02143350.c",
+    "sha256": "d93f8c40d90de652d1e52c29b387aab948a809567c8e83db9a6df6d26cb1c6a8",
+    "log_sha256": "e3e9adedebd22552c7a5f61967a7264067716c862e4f4aa27e6c5b217ba4621d",
+    "exit_code": 0
+  },
+  "current_native_log": {
+    "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/root_apply_combined/func_ov011_02143350.match.txt",
+    "sha256": "e3e9adedebd22552c7a5f61967a7264067716c862e4f4aa27e6c5b217ba4621d",
+    "bytes": 40
+  }
+}

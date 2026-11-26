@@ -1,0 +1,1782 @@
+{
+  "status": "ALL92_ACCOUNTED",
+  "observations": [
+    {
+      "index": 0,
+      "owner": "MenuUnitList_GetSelectedIndex",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[324]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetSelectedIndex.decls.tsv",
+        "sha256": "8752a53f8c40ae3bed2abbc3b4f5a80fcead81cca7aac8ef08c8baaed25717db",
+        "bytes": 283
+      }
+    },
+    {
+      "index": 1,
+      "owner": "MenuUnitList_GetSelectedIndex",
+      "scope": "field:G.b144",
+      "old": "b144",
+      "type": "s8",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetSelectedIndex.decls.tsv",
+        "sha256": "8752a53f8c40ae3bed2abbc3b4f5a80fcead81cca7aac8ef08c8baaed25717db",
+        "bytes": 283
+      }
+    },
+    {
+      "index": 2,
+      "owner": "MenuUnitList_GetSelectedIndex",
+      "scope": "field:G.b145",
+      "old": "b145",
+      "type": "s8",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetSelectedIndex.decls.tsv",
+        "sha256": "8752a53f8c40ae3bed2abbc3b4f5a80fcead81cca7aac8ef08c8baaed25717db",
+        "bytes": 283
+      }
+    },
+    {
+      "index": 3,
+      "owner": "MenuUnitList_GetSelectedIndex",
+      "scope": "type",
+      "old": "G",
+      "type": "struct G",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetSelectedIndex.decls.tsv",
+        "sha256": "8752a53f8c40ae3bed2abbc3b4f5a80fcead81cca7aac8ef08c8baaed25717db",
+        "bytes": 283
+      }
+    },
+    {
+      "index": 4,
+      "owner": "MenuUnitList_GetCount",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[324]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetCount.decls.tsv",
+        "sha256": "4c4b6c664f029eaa8ef6f8ec19c64d853b03f166513095c4f38cf58dac96b6f4",
+        "bytes": 243
+      }
+    },
+    {
+      "index": 5,
+      "owner": "MenuUnitList_GetCount",
+      "scope": "field:G.b144",
+      "old": "b144",
+      "type": "s8",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetCount.decls.tsv",
+        "sha256": "4c4b6c664f029eaa8ef6f8ec19c64d853b03f166513095c4f38cf58dac96b6f4",
+        "bytes": 243
+      }
+    },
+    {
+      "index": 6,
+      "owner": "MenuUnitList_GetCount",
+      "scope": "field:G.b145",
+      "old": "b145",
+      "type": "s8",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetCount.decls.tsv",
+        "sha256": "4c4b6c664f029eaa8ef6f8ec19c64d853b03f166513095c4f38cf58dac96b6f4",
+        "bytes": 243
+      }
+    },
+    {
+      "index": 7,
+      "owner": "MenuUnitList_GetCount",
+      "scope": "type",
+      "old": "G",
+      "type": "struct G",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetCount.decls.tsv",
+        "sha256": "4c4b6c664f029eaa8ef6f8ec19c64d853b03f166513095c4f38cf58dac96b6f4",
+        "bytes": 243
+      }
+    },
+    {
+      "index": 8,
+      "owner": "MenuUnitList_GetEntries",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[8]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetEntries.decls.tsv",
+        "sha256": "d778c96a78c222ce13843bd72615fba2fb03115ffde2f7420a6852aecd4b389c",
+        "bytes": 343
+      }
+    },
+    {
+      "index": 9,
+      "owner": "MenuUnitList_GetEntries",
+      "scope": "field:G.w8",
+      "old": "w8",
+      "type": "u32",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetEntries.decls.tsv",
+        "sha256": "d778c96a78c222ce13843bd72615fba2fb03115ffde2f7420a6852aecd4b389c",
+        "bytes": 343
+      }
+    },
+    {
+      "index": 10,
+      "owner": "MenuUnitList_GetEntries",
+      "scope": "field:G.wc",
+      "old": "wc",
+      "type": "u32",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetEntries.decls.tsv",
+        "sha256": "d778c96a78c222ce13843bd72615fba2fb03115ffde2f7420a6852aecd4b389c",
+        "bytes": 343
+      }
+    },
+    {
+      "index": 11,
+      "owner": "MenuUnitList_GetEntries",
+      "scope": "field:G.pad10",
+      "old": "pad10",
+      "type": "u8[304]",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetEntries.decls.tsv",
+        "sha256": "d778c96a78c222ce13843bd72615fba2fb03115ffde2f7420a6852aecd4b389c",
+        "bytes": 343
+      }
+    },
+    {
+      "index": 12,
+      "owner": "MenuUnitList_GetEntries",
+      "scope": "field:G.w140",
+      "old": "w140",
+      "type": "u32",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetEntries.decls.tsv",
+        "sha256": "d778c96a78c222ce13843bd72615fba2fb03115ffde2f7420a6852aecd4b389c",
+        "bytes": 343
+      }
+    },
+    {
+      "index": 13,
+      "owner": "MenuUnitList_GetEntries",
+      "scope": "type",
+      "old": "G",
+      "type": "struct G",
+      "cli_line": 7,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetEntries.decls.tsv",
+        "sha256": "d778c96a78c222ce13843bd72615fba2fb03115ffde2f7420a6852aecd4b389c",
+        "bytes": 343
+      }
+    },
+    {
+      "index": 14,
+      "owner": "MenuUnitList_GetExtraEntry",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[8]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetExtraEntry.decls.tsv",
+        "sha256": "dd5a953f3a45dd96f8c6f9ca78ba53ae0c89a4b4b0b95bce162fd843226d11ff",
+        "bytes": 364
+      }
+    },
+    {
+      "index": 15,
+      "owner": "MenuUnitList_GetExtraEntry",
+      "scope": "field:G.w8",
+      "old": "w8",
+      "type": "u32",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetExtraEntry.decls.tsv",
+        "sha256": "dd5a953f3a45dd96f8c6f9ca78ba53ae0c89a4b4b0b95bce162fd843226d11ff",
+        "bytes": 364
+      }
+    },
+    {
+      "index": 16,
+      "owner": "MenuUnitList_GetExtraEntry",
+      "scope": "field:G.wc",
+      "old": "wc",
+      "type": "u32",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetExtraEntry.decls.tsv",
+        "sha256": "dd5a953f3a45dd96f8c6f9ca78ba53ae0c89a4b4b0b95bce162fd843226d11ff",
+        "bytes": 364
+      }
+    },
+    {
+      "index": 17,
+      "owner": "MenuUnitList_GetExtraEntry",
+      "scope": "field:G.pad10",
+      "old": "pad10",
+      "type": "u8[304]",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetExtraEntry.decls.tsv",
+        "sha256": "dd5a953f3a45dd96f8c6f9ca78ba53ae0c89a4b4b0b95bce162fd843226d11ff",
+        "bytes": 364
+      }
+    },
+    {
+      "index": 18,
+      "owner": "MenuUnitList_GetExtraEntry",
+      "scope": "field:G.w140",
+      "old": "w140",
+      "type": "u32",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetExtraEntry.decls.tsv",
+        "sha256": "dd5a953f3a45dd96f8c6f9ca78ba53ae0c89a4b4b0b95bce162fd843226d11ff",
+        "bytes": 364
+      }
+    },
+    {
+      "index": 19,
+      "owner": "MenuUnitList_GetExtraEntry",
+      "scope": "type",
+      "old": "G",
+      "type": "struct G",
+      "cli_line": 7,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetExtraEntry.decls.tsv",
+        "sha256": "dd5a953f3a45dd96f8c6f9ca78ba53ae0c89a4b4b0b95bce162fd843226d11ff",
+        "bytes": 364
+      }
+    },
+    {
+      "index": 20,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Obj.pad0",
+      "old": "pad0",
+      "type": "u8[324]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 21,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Obj.w144",
+      "old": "w144",
+      "type": "u32",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 22,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "type",
+      "old": "Obj",
+      "type": "struct Obj",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 23,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Self.p0",
+      "old": "p0",
+      "type": "void *",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 24,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Self.pad4",
+      "old": "pad4",
+      "type": "u8[84]",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 25,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Self.p58",
+      "old": "p58",
+      "type": "Obj *",
+      "cli_line": 7,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 26,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Self.pad5c",
+      "old": "pad5c",
+      "type": "u8[16]",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 27,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Self.h6c",
+      "old": "h6c",
+      "type": "u16",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 28,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "type",
+      "old": "Self",
+      "type": "struct Self",
+      "cli_line": 10,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 29,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[16]",
+      "cli_line": 11,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 30,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:G.p10",
+      "old": "p10",
+      "type": "void *",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 31,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:G.pad14",
+      "old": "pad14",
+      "type": "u8[300]",
+      "cli_line": 13,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 32,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:G.w140",
+      "old": "w140",
+      "type": "u32",
+      "cli_line": 14,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 33,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "type",
+      "old": "G",
+      "type": "struct G",
+      "cli_line": 15,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 34,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "param:fl",
+      "old": "o",
+      "type": "void *",
+      "cli_line": 16,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 35,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "param:fl",
+      "old": "m",
+      "type": "u32",
+      "cli_line": 17,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 36,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "param:MenuUnitSprite_CreateProjectedAnimation",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 18,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 37,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "local:MenuUnitSprite_CreateProjectedAnimation:line40",
+      "old": "g",
+      "type": "G *",
+      "cli_line": 19,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 38,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "local:MenuUnitSprite_CreateProjectedAnimation:line41",
+      "old": "a",
+      "type": "u32",
+      "cli_line": 20,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 39,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "local:MenuUnitSprite_CreateProjectedAnimation:line41",
+      "old": "b",
+      "type": "u32",
+      "cli_line": 21,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      }
+    },
+    {
+      "index": 40,
+      "owner": "MenuUnitList_InitializeRuntime",
+      "scope": "field:G.h0",
+      "old": "h0",
+      "type": "u16",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeRuntime.decls.tsv",
+        "sha256": "948bcde2b5465521904cd09620e847de7e40c3d23f331d153f955a58d939ba1f",
+        "bytes": 176
+      }
+    },
+    {
+      "index": 41,
+      "owner": "MenuUnitList_InitializeRuntime",
+      "scope": "type",
+      "old": "G",
+      "type": "struct G",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeRuntime.decls.tsv",
+        "sha256": "948bcde2b5465521904cd09620e847de7e40c3d23f331d153f955a58d939ba1f",
+        "bytes": 176
+      }
+    },
+    {
+      "index": 42,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.b0",
+      "old": "b0",
+      "type": "u8",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 43,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.b1",
+      "old": "b1",
+      "type": "u8",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 44,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.b2",
+      "old": "b2",
+      "type": "u8",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 45,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.b3",
+      "old": "b3",
+      "type": "u8",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 46,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.pad4",
+      "old": "pad4",
+      "type": "u8[56]",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 47,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "type",
+      "old": "Ent",
+      "type": "struct Ent",
+      "cli_line": 7,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 48,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Loc.b0",
+      "old": "b0",
+      "type": "u8",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 49,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Loc.b1",
+      "old": "b1",
+      "type": "u8",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 50,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Loc.b2",
+      "old": "b2",
+      "type": "u8",
+      "cli_line": 10,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 51,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Loc.b3",
+      "old": "b3",
+      "type": "u8",
+      "cli_line": 11,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 52,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Loc.pad4",
+      "old": "pad4",
+      "type": "u8[24]",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 53,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "type",
+      "old": "Loc",
+      "type": "struct Loc",
+      "cli_line": 13,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 54,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "local:MenuUnitList_InitializeTemplateUnit:line30",
+      "old": "l",
+      "type": "Loc",
+      "cli_line": 14,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 55,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "local:MenuUnitList_InitializeTemplateUnit:line31",
+      "old": "lp",
+      "type": "Loc *",
+      "cli_line": 15,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 56,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "local:MenuUnitList_InitializeTemplateUnit:line32",
+      "old": "base",
+      "type": "Ent *",
+      "cli_line": 16,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 57,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "local:MenuUnitList_InitializeTemplateUnit:line33",
+      "old": "e",
+      "type": "Ent *",
+      "cli_line": 17,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 58,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "local:MenuUnitList_InitializeTemplateUnit:line34",
+      "old": "d",
+      "type": "u8 *",
+      "cli_line": 18,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      }
+    },
+    {
+      "index": 59,
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:Ent.pad0",
+      "old": "pad0",
+      "type": "u8[112]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_ProcessSpriteCreationBatch.decls.tsv",
+        "sha256": "e730f946627db65ca2e198c932ac714e0bdb3690c093b6428ee8b5ccd32c2f35",
+        "bytes": 947
+      }
+    },
+    {
+      "index": 60,
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "type",
+      "old": "Ent",
+      "type": "struct Ent",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_ProcessSpriteCreationBatch.decls.tsv",
+        "sha256": "e730f946627db65ca2e198c932ac714e0bdb3690c093b6428ee8b5ccd32c2f35",
+        "bytes": 947
+      }
+    },
+    {
+      "index": 61,
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[8]",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_ProcessSpriteCreationBatch.decls.tsv",
+        "sha256": "e730f946627db65ca2e198c932ac714e0bdb3690c093b6428ee8b5ccd32c2f35",
+        "bytes": 947
+      }
+    },
+    {
+      "index": 62,
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.e8",
+      "old": "e8",
+      "type": "Ent *",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_ProcessSpriteCreationBatch.decls.tsv",
+        "sha256": "e730f946627db65ca2e198c932ac714e0bdb3690c093b6428ee8b5ccd32c2f35",
+        "bytes": 947
+      }
+    },
+    {
+      "index": 63,
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.pad0c",
+      "old": "pad0c",
+      "type": "u8[313]",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_ProcessSpriteCreationBatch.decls.tsv",
+        "sha256": "e730f946627db65ca2e198c932ac714e0bdb3690c093b6428ee8b5ccd32c2f35",
+        "bytes": 947
+      }
+    },
+    {
+      "index": 64,
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.b145",
+      "old": "b145",
+      "type": "s8",
+      "cli_line": 7,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_ProcessSpriteCreationBatch.decls.tsv",
+        "sha256": "e730f946627db65ca2e198c932ac714e0bdb3690c093b6428ee8b5ccd32c2f35",
+        "bytes": 947
+      }
+    },
+    {
+      "index": 65,
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.b146",
+      "old": "b146",
+      "type": "s8",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_ProcessSpriteCreationBatch.decls.tsv",
+        "sha256": "e730f946627db65ca2e198c932ac714e0bdb3690c093b6428ee8b5ccd32c2f35",
+        "bytes": 947
+      }
+    },
+    {
+      "index": 66,
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.b147",
+      "old": "b147",
+      "type": "s8",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_ProcessSpriteCreationBatch.decls.tsv",
+        "sha256": "e730f946627db65ca2e198c932ac714e0bdb3690c093b6428ee8b5ccd32c2f35",
+        "bytes": 947
+      }
+    },
+    {
+      "index": 67,
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "type",
+      "old": "G",
+      "type": "struct G",
+      "cli_line": 10,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_ProcessSpriteCreationBatch.decls.tsv",
+        "sha256": "e730f946627db65ca2e198c932ac714e0bdb3690c093b6428ee8b5ccd32c2f35",
+        "bytes": 947
+      }
+    },
+    {
+      "index": 68,
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "local:MenuUnitList_ProcessSpriteCreationBatch:line21",
+      "old": "g",
+      "type": "G *",
+      "cli_line": 11,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_ProcessSpriteCreationBatch.decls.tsv",
+        "sha256": "e730f946627db65ca2e198c932ac714e0bdb3690c093b6428ee8b5ccd32c2f35",
+        "bytes": 947
+      }
+    },
+    {
+      "index": 69,
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "local:MenuUnitList_ProcessSpriteCreationBatch:line22",
+      "old": "ret",
+      "type": "s32",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_ProcessSpriteCreationBatch.decls.tsv",
+        "sha256": "e730f946627db65ca2e198c932ac714e0bdb3690c093b6428ee8b5ccd32c2f35",
+        "bytes": 947
+      }
+    },
+    {
+      "index": 70,
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "local:MenuUnitList_ProcessSpriteCreationBatch:line23",
+      "old": "i",
+      "type": "s32",
+      "cli_line": 13,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_ProcessSpriteCreationBatch.decls.tsv",
+        "sha256": "e730f946627db65ca2e198c932ac714e0bdb3690c093b6428ee8b5ccd32c2f35",
+        "bytes": 947
+      }
+    },
+    {
+      "index": 71,
+      "owner": "MenuSprites_AllocFromHeap",
+      "scope": "param:MenuSprites_AllocFromHeap",
+      "old": "size",
+      "type": "s32",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_AllocFromHeap.decls.tsv",
+        "sha256": "2bfbd1db2cb0fd139b5778fba29497bdffdfd2f07ba6526f645c96fe44a1be8e",
+        "bytes": 353
+      }
+    },
+    {
+      "index": 72,
+      "owner": "MenuSprites_AllocFromHeap",
+      "scope": "local:MenuSprites_AllocFromHeap:line5",
+      "old": "n",
+      "type": "s32",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_AllocFromHeap.decls.tsv",
+        "sha256": "2bfbd1db2cb0fd139b5778fba29497bdffdfd2f07ba6526f645c96fe44a1be8e",
+        "bytes": 353
+      }
+    },
+    {
+      "index": 73,
+      "owner": "MenuSprites_AllocFromHeap",
+      "scope": "local:MenuSprites_AllocFromHeap:line5",
+      "old": "sg",
+      "type": "s32",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_AllocFromHeap.decls.tsv",
+        "sha256": "2bfbd1db2cb0fd139b5778fba29497bdffdfd2f07ba6526f645c96fe44a1be8e",
+        "bytes": 353
+      }
+    },
+    {
+      "index": 74,
+      "owner": "MenuSprites_AllocFromHeap",
+      "scope": "local:MenuSprites_AllocFromHeap:line5",
+      "old": "k",
+      "type": "s32",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_AllocFromHeap.decls.tsv",
+        "sha256": "2bfbd1db2cb0fd139b5778fba29497bdffdfd2f07ba6526f645c96fe44a1be8e",
+        "bytes": 353
+      }
+    },
+    {
+      "index": 75,
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "field:Self.pad0",
+      "old": "pad0",
+      "type": "u8[12]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_DestroyContextTask.decls.tsv",
+        "sha256": "2ed16687798a3b94a60838fca65096f687db022b99ed2b2bfe25bbfc93e1ef8c",
+        "bytes": 649
+      }
+    },
+    {
+      "index": 76,
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "field:Self.fn",
+      "old": "fn",
+      "type": "void (*)(s32)",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_DestroyContextTask.decls.tsv",
+        "sha256": "2ed16687798a3b94a60838fca65096f687db022b99ed2b2bfe25bbfc93e1ef8c",
+        "bytes": 649
+      }
+    },
+    {
+      "index": 77,
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "type",
+      "old": "Self",
+      "type": "struct Self",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_DestroyContextTask.decls.tsv",
+        "sha256": "2ed16687798a3b94a60838fca65096f687db022b99ed2b2bfe25bbfc93e1ef8c",
+        "bytes": 649
+      }
+    },
+    {
+      "index": 78,
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "field:Big.pad0",
+      "old": "pad0",
+      "type": "u8[40376]",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_DestroyContextTask.decls.tsv",
+        "sha256": "2ed16687798a3b94a60838fca65096f687db022b99ed2b2bfe25bbfc93e1ef8c",
+        "bytes": 649
+      }
+    },
+    {
+      "index": 79,
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "field:Big.p9db8",
+      "old": "p9db8",
+      "type": "void *",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_DestroyContextTask.decls.tsv",
+        "sha256": "2ed16687798a3b94a60838fca65096f687db022b99ed2b2bfe25bbfc93e1ef8c",
+        "bytes": 649
+      }
+    },
+    {
+      "index": 80,
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "field:Big.p9dbc",
+      "old": "p9dbc",
+      "type": "void *",
+      "cli_line": 7,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_DestroyContextTask.decls.tsv",
+        "sha256": "2ed16687798a3b94a60838fca65096f687db022b99ed2b2bfe25bbfc93e1ef8c",
+        "bytes": 649
+      }
+    },
+    {
+      "index": 81,
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "type",
+      "old": "Big",
+      "type": "struct Big",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_DestroyContextTask.decls.tsv",
+        "sha256": "2ed16687798a3b94a60838fca65096f687db022b99ed2b2bfe25bbfc93e1ef8c",
+        "bytes": 649
+      }
+    },
+    {
+      "index": 82,
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "param:MenuSprites_DestroyContextTask",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_DestroyContextTask.decls.tsv",
+        "sha256": "2ed16687798a3b94a60838fca65096f687db022b99ed2b2bfe25bbfc93e1ef8c",
+        "bytes": 649
+      }
+    },
+    {
+      "index": 83,
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "local:MenuSprites_DestroyContextTask:line22",
+      "old": "one",
+      "type": "s32",
+      "cli_line": 10,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_DestroyContextTask.decls.tsv",
+        "sha256": "2ed16687798a3b94a60838fca65096f687db022b99ed2b2bfe25bbfc93e1ef8c",
+        "bytes": 649
+      }
+    },
+    {
+      "index": 84,
+      "owner": "MenuSprites_StartContextCreationTask",
+      "scope": "field:Obj.pad0",
+      "old": "pad0",
+      "type": "u8[8]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_StartContextCreationTask.decls.tsv",
+        "sha256": "534b1f9b604c8c6edc71fe9dd5b0fa04238946f3ee426a3b726167acde75537c",
+        "bytes": 446
+      }
+    },
+    {
+      "index": 85,
+      "owner": "MenuSprites_StartContextCreationTask",
+      "scope": "field:Obj.w8",
+      "old": "w8",
+      "type": "s32",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_StartContextCreationTask.decls.tsv",
+        "sha256": "534b1f9b604c8c6edc71fe9dd5b0fa04238946f3ee426a3b726167acde75537c",
+        "bytes": 446
+      }
+    },
+    {
+      "index": 86,
+      "owner": "MenuSprites_StartContextCreationTask",
+      "scope": "type",
+      "old": "Obj",
+      "type": "struct Obj",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_StartContextCreationTask.decls.tsv",
+        "sha256": "534b1f9b604c8c6edc71fe9dd5b0fa04238946f3ee426a3b726167acde75537c",
+        "bytes": 446
+      }
+    },
+    {
+      "index": 87,
+      "owner": "MenuSprites_StartContextCreationTask",
+      "scope": "param:MenuSprites_StartContextCreationTask",
+      "old": "arg",
+      "type": "s32",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_StartContextCreationTask.decls.tsv",
+        "sha256": "534b1f9b604c8c6edc71fe9dd5b0fa04238946f3ee426a3b726167acde75537c",
+        "bytes": 446
+      }
+    },
+    {
+      "index": 88,
+      "owner": "MenuSprites_StartContextCreationTask",
+      "scope": "local:MenuSprites_StartContextCreationTask:line13",
+      "old": "o",
+      "type": "Obj *",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_StartContextCreationTask.decls.tsv",
+        "sha256": "534b1f9b604c8c6edc71fe9dd5b0fa04238946f3ee426a3b726167acde75537c",
+        "bytes": 446
+      }
+    },
+    {
+      "index": 89,
+      "owner": "MenuSprites_IsResourceLoadQueueEmpty",
+      "scope": "field:Big.pad0",
+      "old": "pad0",
+      "type": "u8[15824]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_IsResourceLoadQueueEmpty.decls.tsv",
+        "sha256": "27720fc00da74679bcd093b484e56ebeb826a8a81d7838c384f727fd911a4bfe",
+        "bytes": 271
+      }
+    },
+    {
+      "index": 90,
+      "owner": "MenuSprites_IsResourceLoadQueueEmpty",
+      "scope": "field:Big.wdd0",
+      "old": "wdd0",
+      "type": "s32",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_IsResourceLoadQueueEmpty.decls.tsv",
+        "sha256": "27720fc00da74679bcd093b484e56ebeb826a8a81d7838c384f727fd911a4bfe",
+        "bytes": 271
+      }
+    },
+    {
+      "index": 91,
+      "owner": "MenuSprites_IsResourceLoadQueueEmpty",
+      "scope": "type",
+      "old": "Big",
+      "type": "struct Big",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_IsResourceLoadQueueEmpty.decls.tsv",
+        "sha256": "27720fc00da74679bcd093b484e56ebeb826a8a81d7838c384f727fd911a4bfe",
+        "bytes": 271
+      }
+    }
+  ],
+  "primary": 58,
+  "associated_tags": 0,
+  "retained": [
+    {
+      "index": 0,
+      "owner": "MenuUnitList_GetSelectedIndex",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[324]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetSelectedIndex.decls.tsv",
+        "sha256": "8752a53f8c40ae3bed2abbc3b4f5a80fcead81cca7aac8ef08c8baaed25717db",
+        "bytes": 283
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 2,
+      "owner": "MenuUnitList_GetSelectedIndex",
+      "scope": "field:G.b145",
+      "old": "b145",
+      "type": "s8",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetSelectedIndex.decls.tsv",
+        "sha256": "8752a53f8c40ae3bed2abbc3b4f5a80fcead81cca7aac8ef08c8baaed25717db",
+        "bytes": 283
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 4,
+      "owner": "MenuUnitList_GetCount",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[324]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetCount.decls.tsv",
+        "sha256": "4c4b6c664f029eaa8ef6f8ec19c64d853b03f166513095c4f38cf58dac96b6f4",
+        "bytes": 243
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 5,
+      "owner": "MenuUnitList_GetCount",
+      "scope": "field:G.b144",
+      "old": "b144",
+      "type": "s8",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetCount.decls.tsv",
+        "sha256": "4c4b6c664f029eaa8ef6f8ec19c64d853b03f166513095c4f38cf58dac96b6f4",
+        "bytes": 243
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 8,
+      "owner": "MenuUnitList_GetEntries",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[8]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetEntries.decls.tsv",
+        "sha256": "d778c96a78c222ce13843bd72615fba2fb03115ffde2f7420a6852aecd4b389c",
+        "bytes": 343
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 10,
+      "owner": "MenuUnitList_GetEntries",
+      "scope": "field:G.wc",
+      "old": "wc",
+      "type": "u32",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetEntries.decls.tsv",
+        "sha256": "d778c96a78c222ce13843bd72615fba2fb03115ffde2f7420a6852aecd4b389c",
+        "bytes": 343
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 11,
+      "owner": "MenuUnitList_GetEntries",
+      "scope": "field:G.pad10",
+      "old": "pad10",
+      "type": "u8[304]",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetEntries.decls.tsv",
+        "sha256": "d778c96a78c222ce13843bd72615fba2fb03115ffde2f7420a6852aecd4b389c",
+        "bytes": 343
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 12,
+      "owner": "MenuUnitList_GetEntries",
+      "scope": "field:G.w140",
+      "old": "w140",
+      "type": "u32",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetEntries.decls.tsv",
+        "sha256": "d778c96a78c222ce13843bd72615fba2fb03115ffde2f7420a6852aecd4b389c",
+        "bytes": 343
+      },
+      "reason": "Existing raw display-policy word lies in separate anonymous state16; both classification and full-state owner remain held.",
+      "decision": "retain"
+    },
+    {
+      "index": 14,
+      "owner": "MenuUnitList_GetExtraEntry",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[8]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetExtraEntry.decls.tsv",
+        "sha256": "dd5a953f3a45dd96f8c6f9ca78ba53ae0c89a4b4b0b95bce162fd843226d11ff",
+        "bytes": 364
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 15,
+      "owner": "MenuUnitList_GetExtraEntry",
+      "scope": "field:G.w8",
+      "old": "w8",
+      "type": "u32",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetExtraEntry.decls.tsv",
+        "sha256": "dd5a953f3a45dd96f8c6f9ca78ba53ae0c89a4b4b0b95bce162fd843226d11ff",
+        "bytes": 364
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 17,
+      "owner": "MenuUnitList_GetExtraEntry",
+      "scope": "field:G.pad10",
+      "old": "pad10",
+      "type": "u8[304]",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetExtraEntry.decls.tsv",
+        "sha256": "dd5a953f3a45dd96f8c6f9ca78ba53ae0c89a4b4b0b95bce162fd843226d11ff",
+        "bytes": 364
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 18,
+      "owner": "MenuUnitList_GetExtraEntry",
+      "scope": "field:G.w140",
+      "old": "w140",
+      "type": "u32",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_GetExtraEntry.decls.tsv",
+        "sha256": "dd5a953f3a45dd96f8c6f9ca78ba53ae0c89a4b4b0b95bce162fd843226d11ff",
+        "bytes": 364
+      },
+      "reason": "Existing raw display-policy word lies in separate anonymous state16; both classification and full-state owner remain held.",
+      "decision": "retain"
+    },
+    {
+      "index": 20,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Obj.pad0",
+      "old": "pad0",
+      "type": "u8[324]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 24,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Self.pad4",
+      "old": "pad4",
+      "type": "u8[84]",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 26,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:Self.pad5c",
+      "old": "pad5c",
+      "type": "u8[16]",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 29,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[16]",
+      "cli_line": 11,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 31,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:G.pad14",
+      "old": "pad14",
+      "type": "u8[300]",
+      "cli_line": 13,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 32,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "field:G.w140",
+      "old": "w140",
+      "type": "u32",
+      "cli_line": 14,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      },
+      "reason": "Existing raw display-policy word lies in separate anonymous state16; both classification and full-state owner remain held.",
+      "decision": "retain"
+    },
+    {
+      "index": 36,
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "scope": "param:MenuUnitSprite_CreateProjectedAnimation",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 18,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitSprite_CreateProjectedAnimation.decls.tsv",
+        "sha256": "fc8946e8122256075363df3824ae054dd6060843d82e9358475881cb8c439b63",
+        "bytes": 1495
+      },
+      "reason": "Useful existing parameter/index/literal name retained without cosmetic recount.",
+      "decision": "retain"
+    },
+    {
+      "index": 46,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Ent.pad4",
+      "old": "pad4",
+      "type": "u8[56]",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 50,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Loc.b2",
+      "old": "b2",
+      "type": "u8",
+      "cli_line": 10,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 52,
+      "owner": "MenuUnitList_InitializeTemplateUnit",
+      "scope": "field:Loc.pad4",
+      "old": "pad4",
+      "type": "u8[24]",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_InitializeTemplateUnit.decls.tsv",
+        "sha256": "69c58cfe379cf6ade2c4bb59b06733adc2d18e17f4fccc80fa8240f3001f2d22",
+        "bytes": 1229
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 59,
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:Ent.pad0",
+      "old": "pad0",
+      "type": "u8[112]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_ProcessSpriteCreationBatch.decls.tsv",
+        "sha256": "e730f946627db65ca2e198c932ac714e0bdb3690c093b6428ee8b5ccd32c2f35",
+        "bytes": 947
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 61,
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[8]",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_ProcessSpriteCreationBatch.decls.tsv",
+        "sha256": "e730f946627db65ca2e198c932ac714e0bdb3690c093b6428ee8b5ccd32c2f35",
+        "bytes": 947
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 63,
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "field:G.pad0c",
+      "old": "pad0c",
+      "type": "u8[313]",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_ProcessSpriteCreationBatch.decls.tsv",
+        "sha256": "e730f946627db65ca2e198c932ac714e0bdb3690c093b6428ee8b5ccd32c2f35",
+        "bytes": 947
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 70,
+      "owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "scope": "local:MenuUnitList_ProcessSpriteCreationBatch:line23",
+      "old": "i",
+      "type": "s32",
+      "cli_line": 13,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuUnitList_ProcessSpriteCreationBatch.decls.tsv",
+        "sha256": "e730f946627db65ca2e198c932ac714e0bdb3690c093b6428ee8b5ccd32c2f35",
+        "bytes": 947
+      },
+      "reason": "Useful existing parameter/index/literal name retained without cosmetic recount.",
+      "decision": "retain"
+    },
+    {
+      "index": 71,
+      "owner": "MenuSprites_AllocFromHeap",
+      "scope": "param:MenuSprites_AllocFromHeap",
+      "old": "size",
+      "type": "s32",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_AllocFromHeap.decls.tsv",
+        "sha256": "2bfbd1db2cb0fd139b5778fba29497bdffdfd2f07ba6526f645c96fe44a1be8e",
+        "bytes": 353
+      },
+      "reason": "Useful existing parameter/index/literal name retained without cosmetic recount.",
+      "decision": "retain"
+    },
+    {
+      "index": 75,
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "field:Self.pad0",
+      "old": "pad0",
+      "type": "u8[12]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_DestroyContextTask.decls.tsv",
+        "sha256": "2ed16687798a3b94a60838fca65096f687db022b99ed2b2bfe25bbfc93e1ef8c",
+        "bytes": 649
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 78,
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "field:Big.pad0",
+      "old": "pad0",
+      "type": "u8[40376]",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_DestroyContextTask.decls.tsv",
+        "sha256": "2ed16687798a3b94a60838fca65096f687db022b99ed2b2bfe25bbfc93e1ef8c",
+        "bytes": 649
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 82,
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "param:MenuSprites_DestroyContextTask",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_DestroyContextTask.decls.tsv",
+        "sha256": "2ed16687798a3b94a60838fca65096f687db022b99ed2b2bfe25bbfc93e1ef8c",
+        "bytes": 649
+      },
+      "reason": "Useful existing parameter/index/literal name retained without cosmetic recount.",
+      "decision": "retain"
+    },
+    {
+      "index": 83,
+      "owner": "MenuSprites_DestroyContextTask",
+      "scope": "local:MenuSprites_DestroyContextTask:line22",
+      "old": "one",
+      "type": "s32",
+      "cli_line": 10,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_DestroyContextTask.decls.tsv",
+        "sha256": "2ed16687798a3b94a60838fca65096f687db022b99ed2b2bfe25bbfc93e1ef8c",
+        "bytes": 649
+      },
+      "reason": "Useful existing parameter/index/literal name retained without cosmetic recount.",
+      "decision": "retain"
+    },
+    {
+      "index": 84,
+      "owner": "MenuSprites_StartContextCreationTask",
+      "scope": "field:Obj.pad0",
+      "old": "pad0",
+      "type": "u8[8]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_StartContextCreationTask.decls.tsv",
+        "sha256": "534b1f9b604c8c6edc71fe9dd5b0fa04238946f3ee426a3b726167acde75537c",
+        "bytes": 446
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 89,
+      "owner": "MenuSprites_IsResourceLoadQueueEmpty",
+      "scope": "field:Big.pad0",
+      "old": "pad0",
+      "type": "u8[15824]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_IsResourceLoadQueueEmpty.decls.tsv",
+        "sha256": "27720fc00da74679bcd093b484e56ebeb826a8a81d7838c384f727fd911a4bfe",
+        "bytes": 271
+      },
+      "reason": "Unused/mixed/raw/partial or not independently classified field retained; no padding, enum or whole-owner inference.",
+      "decision": "retain"
+    },
+    {
+      "index": 90,
+      "owner": "MenuSprites_IsResourceLoadQueueEmpty",
+      "scope": "field:Big.wdd0",
+      "old": "wdd0",
+      "type": "s32",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/current/MenuSprites_IsResourceLoadQueueEmpty.decls.tsv",
+        "sha256": "27720fc00da74679bcd093b484e56ebeb826a8a81d7838c384f727fd911a4bfe",
+        "bytes": 271
+      },
+      "reason": "Preserve raw request-head word at3dd0; queue predicate testszero, but this scope does not reinterpret it as pending-count/state enum or normalize its signed32 declaration.",
+      "decision": "retain"
+    }
+  ],
+  "selected_indices": [
+    1,
+    3,
+    6,
+    7,
+    9,
+    13,
+    16,
+    19,
+    21,
+    22,
+    23,
+    25,
+    27,
+    28,
+    30,
+    33,
+    34,
+    35,
+    37,
+    38,
+    39,
+    40,
+    41,
+    42,
+    43,
+    44,
+    45,
+    47,
+    48,
+    49,
+    51,
+    53,
+    54,
+    55,
+    56,
+    57,
+    58,
+    60,
+    62,
+    64,
+    65,
+    66,
+    67,
+    68,
+    69,
+    72,
+    73,
+    74,
+    76,
+    77,
+    79,
+    80,
+    81,
+    85,
+    86,
+    87,
+    88,
+    91
+  ],
+  "productive": 12,
+  "noops": [
+    "MenuSprites_HasContext",
+    "MenuSprites_IsContextMissing",
+    "MenuSprites_StartContextDestructionTask",
+    "MenuSprites_GetAnimationManager"
+  ]
+}

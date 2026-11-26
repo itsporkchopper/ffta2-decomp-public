@@ -1,0 +1,69 @@
+{
+  "status": "PASS_TWO_EXACT_CURRENT_PRIOR_NATIVE_SEMANTIC_REUSES",
+  "records": [
+    {
+      "owner": "func_ov011_02143350",
+      "source": {
+        "path": "src/ov011/func_ov011_02143350.c",
+        "sha256": "d93f8c40d90de652d1e52c29b387aab948a809567c8e83db9a6df6d26cb1c6a8",
+        "bytes": 7494
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/independent_sdk/additional_receivers/src/ov011/func_ov011_02143350.c",
+        "sha256": "d93f8c40d90de652d1e52c29b387aab948a809567c8e83db9a6df6d26cb1c6a8",
+        "bytes": 7494
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/root_apply_combined/receipt.json",
+        "sha256": "2a523f8933aa6801b8a9b0760a18b8569bb68be6b65f2711920cfcab6e9d2928",
+        "bytes": 18245
+      },
+      "native_record": {
+        "owner": "func_ov011_02143350",
+        "path": "src/ov011/func_ov011_02143350.c",
+        "sha256": "d93f8c40d90de652d1e52c29b387aab948a809567c8e83db9a6df6d26cb1c6a8",
+        "log_sha256": "e3e9adedebd22552c7a5f61967a7264067716c862e4f4aa27e6c5b217ba4621d",
+        "exit_code": 0
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/root_apply_combined/func_ov011_02143350.match.txt",
+        "sha256": "e3e9adedebd22552c7a5f61967a7264067716c862e4f4aa27e6c5b217ba4621d",
+        "bytes": 40
+      },
+      "purpose": "Complete lifecycle switch confirms header+0 state role;rawstates/perTU s16/u16 unchanged."
+    },
+    {
+      "owner": "MenuUnitList_BuildEntries",
+      "source": {
+        "path": "src/ov011/MenuUnitList_BuildEntries.c",
+        "sha256": "2357a78588047cb73c7968c1390b2b0a3cb9f9a009838fdcfba8cbdd9a921d33",
+        "bytes": 2555
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/independent_sdk/additional_receivers/src/ov011/MenuUnitList_BuildEntries.c",
+        "sha256": "2357a78588047cb73c7968c1390b2b0a3cb9f9a009838fdcfba8cbdd9a921d33",
+        "bytes": 2555
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/root_apply_combined/receipt.json",
+        "sha256": "72f76f8ef538f4adffa8326ae09ee88ae2221c23f6228d5caf0eb047e50f7b29",
+        "bytes": 37492
+      },
+      "native_record": {
+        "owner": "MenuUnitList_BuildEntries",
+        "path": "src/ov011/MenuUnitList_BuildEntries.c",
+        "sha256": "2357a78588047cb73c7968c1390b2b0a3cb9f9a009838fdcfba8cbdd9a921d33",
+        "log_sha256": "3fae37451feeb6d6f1094778542945e5d1cd82ebf4996d91cd809c13be9286f7",
+        "exit_code": 0
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/root_apply_combined/MenuUnitList_BuildEntries.match.txt",
+        "sha256": "3fae37451feeb6d6f1094778542945e5d1cd82ebf4996d91cd809c13be9286f7",
+        "bytes": 46
+      },
+      "purpose": "Whole header+8 entry-pointer carrier,+c optional appended descriptor,+10 manager,+144selected,+145count,+146cursor,+147batchspan writers;unchecked signed/arithmetic/storage assumptions unchanged."
+    }
+  ],
+  "new_briefs_compiler_native_actions": 0,
+  "cohort_precision": "Peer semantic set has28 unique files=16 selected+10 receivers+these2;author cohort counts remain independently measured and unchanged."
+}

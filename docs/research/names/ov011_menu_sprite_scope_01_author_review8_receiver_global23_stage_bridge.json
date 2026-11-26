@@ -1,0 +1,56 @@
+{
+  "status": "PASS_EXACT_TWO_GLOBAL_IDENTIFIER_SUBSTITUTIONS_OLD_REUSE_OBSERVATION_PRESERVED",
+  "Root_actual_apply": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_04/root_apply_combined/receipt.json",
+    "sha256": "72f76f8ef538f4adffa8326ae09ee88ae2221c23f6228d5caf0eb047e50f7b29",
+    "bytes": 37492
+  },
+  "old_reuse_candidates": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/receiver_reuse_candidates.json",
+    "sha256": "1ff0ffdaad6a7668c0a5ac8f8c7e4093418058f6bb5f0a6b3761c3cb5fca9ef1",
+    "bytes": 19358
+  },
+  "old_complete_source": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/inputs/src/ov011/MenuSprites_CreateContextTask.c",
+    "sha256": "4a78e42cff9e4ee9bf79b7fe648ab7fffae95228e6fc54e0f4eaa9381e67e1e6",
+    "bytes": 1219
+  },
+  "current_source": {
+    "path": "src/ov011/MenuSprites_CreateContextTask.c",
+    "sha256": "bf8c8edea6de598c6f200c155700b6bf3043d771c4f1879a3a1e42bb20119af6",
+    "bytes": 1241
+  },
+  "current_copy": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/receiver_sources/src/ov011/MenuSprites_CreateContextTask.c",
+    "sha256": "bf8c8edea6de598c6f200c155700b6bf3043d771c4f1879a3a1e42bb20119af6",
+    "bytes": 1241
+  },
+  "projection_edits": 2,
+  "replacements": [
+    {
+      "old": "func_ov011_02143958",
+      "new": "MenuSprites_DrawTaskAnimations",
+      "offset": 317
+    },
+    {
+      "old": "func_ov011_02143958",
+      "new": "MenuSprites_DrawTaskAnimations",
+      "offset": 1135
+    }
+  ],
+  "current_native_record": {
+    "owner": "MenuSprites_CreateContextTask",
+    "path": "src/ov011/MenuSprites_CreateContextTask.c",
+    "sha256": "bf8c8edea6de598c6f200c155700b6bf3043d771c4f1879a3a1e42bb20119af6",
+    "log_sha256": "99f1b21477ec524b6fee7b540025d34491708bf20e7cdc684a2361c8aee37ae3",
+    "exit_code": 0
+  },
+  "current_native_log": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_04/root_apply_combined/MenuSprites_CreateContextTask.match.txt",
+    "sha256": "99f1b21477ec524b6fee7b540025d34491708bf20e7cdc684a2361c8aee37ae3",
+    "bytes": 49
+  },
+  "other9_receiver_sources_byte_exact": true,
+  "all16scoped_owner_sources_unchanged": true,
+  "no_new_compiler_or_body_scope_expansion": true
+}

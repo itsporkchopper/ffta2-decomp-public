@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "decision": "approve",
+  "blockers": [],
+  "approved_map": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/independent_sdk/reviewed.tsv",
+    "sha256": "9b935d08784f1710b40360999759b034df256102458a8e58ced2713b51eeceb7",
+    "bytes": 12875
+  },
+  "original_map": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/map.tsv",
+    "sha256": "9b935d08784f1710b40360999759b034df256102458a8e58ced2713b51eeceb7",
+    "bytes": 12875
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/final_metadata.json",
+    "sha256": "eca1d3ff6d2135f5cf01c4a073ef85499b3e2624ee0e249c212200aeed58ef6c",
+    "bytes": 5135
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/inventory.tsv",
+    "sha256": "4283eb192b3937bb748896a799f03f416be96fc23405c394a1c44b15415cde53",
+    "bytes": 45096
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/independent_sdk/proofs.json",
+    "sha256": "f41c9bacdbb15fdcf0e8f00b2d3af3379ea2fd8c2e688198e78486360bc7984e",
+    "bytes": 80150
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/independent_sdk/report.md",
+    "sha256": "29fc1ff311b4e7c2216ab5772b4cff4b50f2f02241fc8e6fe533068ade0c7977",
+    "bytes": 2220
+  },
+  "root_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_check/receipt.json",
+    "sha256": "a29b70e3740625654800bf6a8be72dba6a2877eb288326f1fa6ec54070015096",
+    "bytes": 4808
+  },
+  "primary": 58,
+  "fields": 25,
+  "field_parents": 14,
+  "associated_tags": 0,
+  "productive": 12,
+  "noops": 4,
+  "observations": 92,
+  "retained": 34,
+  "identifier_edits": 187,
+  "name_fixes": [],
+  "reason_fixes": [],
+  "drops": [],
+  "author_originals_immutable": true,
+  "map_bytes_unchanged": true,
+  "new_compiler_native_actions": 0
+}

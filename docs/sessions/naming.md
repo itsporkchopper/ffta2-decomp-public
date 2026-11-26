@@ -16,10 +16,13 @@ Live coverage is 3721/9961 named symbols, 3696 registry entries,
 3311 canonical rows (3216 accepts and 95 drops), and 8671 scoped
 bindings across 52 maps.
 
-Sprite/list Scope58 has 187 exact scratch edits in twelve files
-(a29b70e3) and independent reconstruction. Final evidence is pending.
-Helpers05 has twelve early candidates in review preparation. The
-eleven sort-key holds retain the latest evidence (297cc913).
+Sprite and unit-list Scope58 is applied in twelve files. The 187
+edits matched token, AST, and native checks (81aae900). After the
+ROM gate, scoped coverage reaches 8729 bindings in 53 maps.
+
+Helpers05 author review covers twelve neutral function names. The
+World Map overlay has a new 14-function investigation. Eleven
+sort-key holds retain their latest evidence (297cc913).
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
