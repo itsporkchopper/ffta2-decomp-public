@@ -2,7 +2,7 @@
 typedef struct {
     u32 pad0[2];
     u32 f8;
-} R;
+} MenuWidgetTextElementView;
 typedef struct {
     u8 pad[0x87];
     u8 f87;
@@ -18,24 +18,24 @@ typedef struct {
     u32 f5 : 1;
     s32 f6 : 1;
     u8 pad4[0x3e4 - 0x2f0];
-    u8 *p3e4;
-} S;
-extern R *UiElement_FindById(u32 a, u32 b);
-extern void UiText_SetString(R *r, u32 a, u32 b);
-u32 MenuWidget_DrawStringListRow(S *a, u32 b, u32 c, u32 d) {
-    R *r;
-    if (!a->f1) {
+    u8 *listState;
+} MenuWidgetStringListWindowView;
+extern MenuWidgetTextElementView *UiElement_FindById(u32 a, u32 b);
+extern void UiText_SetString(MenuWidgetTextElementView *r, u32 a, u32 b);
+u32 MenuWidget_DrawStringListRow(MenuWidgetStringListWindowView *window, u32 rowElements, u32 c, u32 rowIndex) {
+    MenuWidgetTextElementView *textElement;
+    if (!window->f1) {
         return 0;
     }
-    if (a->f87 != 0) {
+    if (window->f87 != 0) {
         return 0;
     }
-    r = UiElement_FindById(b, 0);
-    UiText_SetString(r, ((u32 *)((u8 *)a + d * 4))[0x1e0 / 4], a->f1dc);
-    if (a->f6) {
-        r->f8 &= ~0x400000;
-        *(u16 *)(a->p3e4 + 0xaa) = 0;
-        *(u32 *)(a->p3e4 + 0xc4) &= ~0x80;
+    textElement = UiElement_FindById(rowElements, 0);
+    UiText_SetString(textElement, ((u32 *)((u8 *)window + rowIndex * 4))[0x1e0 / 4], window->f1dc);
+    if (window->f6) {
+        textElement->f8 &= ~0x400000;
+        *(u16 *)(window->listState + 0xaa) = 0;
+        *(u32 *)(window->listState + 0xc4) &= ~0x80;
     }
     return 1;
 }

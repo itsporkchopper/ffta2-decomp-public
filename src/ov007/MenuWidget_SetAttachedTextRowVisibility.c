@@ -3,14 +3,14 @@ typedef struct {
     u8 pad[0x2ec];
     u32 f0 : 1;
     u32 f1 : 1;
-    s32 f2 : 1;
+    s32 textRowVisibilityRequest : 1;
     u8 pad2[0x3fc - 0x2f0];
-    void *p3fc;
-} S;
+    void *attachedTextRow;
+} MenuWidgetAttachedTextRowView;
 extern void MenuWidget_SetTextRowChildVisibility(void *a, s32 b);
-void MenuWidget_SetAttachedTextRowVisibility(S *a, u32 b) {
-    if (a->p3fc != 0) {
-        a->f2 = b;
-        MenuWidget_SetTextRowChildVisibility(a->p3fc, a->f2);
+void MenuWidget_SetAttachedTextRowVisibility(MenuWidgetAttachedTextRowView *window, u32 visibilityInput) {
+    if (window->attachedTextRow != 0) {
+        window->textRowVisibilityRequest = visibilityInput;
+        MenuWidget_SetTextRowChildVisibility(window->attachedTextRow, window->textRowVisibilityRequest);
     }
 }
