@@ -1,13 +1,13 @@
 #include "types.h"
-u32 SpriteAnim_HasDirectionBankLayers(u8 *o, u32 k)
+u32 SpriteAnim_HasDirectionBankLayers(u8 *bankData, u32 requestedBank)
 {
-    u8 w = k & 1;
-    u32 *p = (u32 *)(o + w * 16);
-    u32 i = 0;
+    u8 selectedBank = requestedBank & 1;
+    u32 *bankView = (u32 *)(bankData + selectedBank * 16);
+    u32 slotIndex = 0;
     for (;;) {
-        if (i >= 4) return 0;
-        if (p[4 + i] != 0xffffffff) return 1;
-        i++;
+        if (slotIndex >= 4) return 0;
+        if (bankView[4 + slotIndex] != 0xffffffff) return 1;
+        slotIndex++;
     }
     return 0;
 }

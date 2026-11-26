@@ -19,8 +19,8 @@ extern void func_02036784(void *p);
 extern void func_0202836c(void *p);
 extern void func_02029cf8(s32 a, s32 b, s32 c);
 extern u8 data_0212896c[];
-typedef struct { u16 id; u16 commandId; u32 v; u8 payload[4]; } M;
-void Efx_ParseResourceCommand(M *chunk, s32 chunkBytes)
+typedef struct { u16 id; u16 commandId; u32 v; u8 payload[4]; } EfxResourceCommandPrefix;
+void Efx_ParseResourceCommand(EfxResourceCommandPrefix *chunk, s32 chunkBytes)
 {
     u8 a;
     u8 metadataBuffer[0x40];

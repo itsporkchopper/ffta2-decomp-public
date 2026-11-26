@@ -1,18 +1,18 @@
 #include "types.h"
 typedef struct {
-    u32 a;
-    u32 b;
-    u32 c;
-    u8 idx : 6;
-} S;
-typedef void (*Fn)(u32, u32, u32);
-extern Fn data_0211a18c[];
+    u32 argument0;
+    u32 argument1;
+    u32 byteCount;
+    u8 dispatchIndex : 6;
+} GraphicsTransferEntryView;
+typedef void (*GraphicsTransferOperation)(u32, u32, u32);
+extern GraphicsTransferOperation data_0211a18c[];
 extern void DC_FlushRange(u32 a, u32 b);
-void GraphicsTransfer_ExecuteEntry(S *s)
+void GraphicsTransfer_ExecuteEntry(GraphicsTransferEntryView *entry)
 {
-    Fn fn = data_0211a18c[s->idx];
-    if (s->a != 0) {
-        DC_FlushRange(s->a, s->c);
+    GraphicsTransferOperation operation = data_0211a18c[entry->dispatchIndex];
+    if (entry->argument0 != 0) {
+        DC_FlushRange(entry->argument0, entry->byteCount);
     }
-    fn(s->a, s->b, s->c);
+    operation(entry->argument0, entry->argument1, entry->byteCount);
 }

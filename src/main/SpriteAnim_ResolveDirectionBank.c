@@ -1,19 +1,19 @@
 #include "types.h"
 
-u32 SpriteAnim_ResolveDirectionBank(u8 *o, u32 k)
+u32 SpriteAnim_ResolveDirectionBank(u8 *bankData, u32 requestedBank)
 {
-    u32 *p;
-    u32 w;
-    u32 i = 0;
-    w = k & 1;
-    p = (u32 *)(o + w * 16);
+    u32 *bankView;
+    u32 selectedBank;
+    u32 slotIndex = 0;
+    selectedBank = requestedBank & 1;
+    bankView = (u32 *)(bankData + selectedBank * 16);
     for (;;) {
-        if (i >= 4) {
-            w = 0;
+        if (slotIndex >= 4) {
+            selectedBank = 0;
             break;
         }
-        if (p[4 + i] != 0xffffffff) break;
-        i++;
+        if (bankView[4 + slotIndex] != 0xffffffff) break;
+        slotIndex++;
     }
-    return w;
+    return selectedBank;
 }

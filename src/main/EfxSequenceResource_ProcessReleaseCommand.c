@@ -2,8 +2,8 @@
 
 extern void EfxSequenceResource_Release(s32);
 
-u8 *EfxSequenceResource_ProcessReleaseCommand(u8 *p)
+u8 *EfxSequenceResource_ProcessReleaseCommand(u8 *commandBytes)
 {
-    EfxSequenceResource_Release(p[1]);
-    return p + 2;
+    EfxSequenceResource_Release(commandBytes[1]);
+    return commandBytes + 2;
 }

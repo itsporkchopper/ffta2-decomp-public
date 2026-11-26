@@ -1,25 +1,25 @@
 #include "types.h"
 typedef struct {
     u8 pad[0x1010];
-    u32 arr[0x80];
-    u16 count;
-} G;
-extern G *gGraphicsTransferState;
+    u32 deferredFreeValues[0x80];
+    u16 deferredFreeCount;
+} GraphicsTransferDeferredFreeView;
+extern GraphicsTransferDeferredFreeView *gGraphicsTransferState;
 extern void Mem_FreeAny(u32 a);
 void GraphicsTransferQueue_FreeDeferredSources(void)
 {
-    s32 i;
-    G *p;
+    s32 freeIndex;
+    GraphicsTransferDeferredFreeView *transferState;
     if (gGraphicsTransferState == 0) {
         return;
     }
-    i = 0;
+    freeIndex = 0;
     goto cond;
 body:
-    Mem_FreeAny(p->arr[i]);
-    i++;
+    Mem_FreeAny(transferState->deferredFreeValues[freeIndex]);
+    freeIndex++;
 cond:
-    p = gGraphicsTransferState;
-    if (i < p->count) goto body;
-    p->count = 0;
+    transferState = gGraphicsTransferState;
+    if (freeIndex < transferState->deferredFreeCount) goto body;
+    transferState->deferredFreeCount = 0;
 }
