@@ -554,3 +554,7 @@ held. All 21 affected C files matched after composing the earlier data
 renames. See the [reviewed names](ov004_auction_functions_03_reviewed.tsv),
 [research hold resolutions](ov004_auction_functions_03_research_hold_resolutions.json),
 and [application receipt](ov004_auction_functions_03_root_apply_receipt.json).
+
+The [third Auction function ROM gate](ov004_auction_functions_03_full_gate.json)
+passed at `91f1b47f`. It verified 21 source hashes, eleven function extents,
+and 385 linked data exports on the byte-identical rebuilt ROM.
