@@ -1,0 +1,38 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "26ad0795376bbd75724ceb766b937e52ef4345cca0854ec4e3700f34df96534a",
+  "verdict_sha256": "174108e2cce3074a44d616fd9a5dc1e13a90c56a53d663079b627ddb8f11f5c6",
+  "preceding_receipt_sha256": "8ea7e14e36a065091d5670b3077d58d4c4f5488c55f2fca62ed3b31cc1daa63b",
+  "originals": {
+    "src/ov007/MenuWidget_CreateList.c": "760d06f46a5b18d81edaef604739600c884a91a08f6b9ecfacee853b3c3f615f",
+    "src/ov007/MenuWidget_CreateNumberRow.c": "1c6eb8da996f326f35f601a27374ff58319dec2a6f06d814f678db4be0b913f5",
+    "src/ov007/MenuWidget_CreateTextChoice.c": "e489ee0e9f02cc331103f823c0e55f88f1877d6f2ee1877df6f5b2647cc2efc2",
+    "src/ov007/MenuWidget_DrawIndexedMessageRow.c": "7c2427c7e11fd20036722d0fb1a991c620b10a9aefcf39bd3729353112e2a109",
+    "src/ov007/MenuWidget_DrawStringListRow.c": "f48019eb28e32a0960b1797b2116e178e2b6e581d0fdf47357cfd349bb73b182",
+    "src/ov007/MenuWidget_MapTouchHitToPadInput.c": "645bc79a8873cb2f5f5c1bce9260995e98176d9a703fbb0e04b9e59ecf832f42",
+    "src/ov007/MenuWidget_SetAttachedTextRowVisibility.c": "0aa48ff462321cd73422fa76505313806f10e3f71282b3eab92435c3b115fe62",
+    "src/ov007/MenuWidget_HandleMessageRequestHostMessage.c": "2c466bf06fe8473806cd0f5c10fb4aa0b6c69b7f226a8e4da72f3d65d7b778a6"
+  },
+  "scratch": {
+    "ov007/MenuWidget_CreateList.c": "d4d8114fe237cf870fdbdef782250ca05f5f5345e761428002d686cfc6884935",
+    "ov007/MenuWidget_CreateNumberRow.c": "3d975770fa7399c16bee43858c40a2944216f34f2b0723198984925a403828db",
+    "ov007/MenuWidget_CreateTextChoice.c": "c105b1ce4864ab37f99f80bc76ca149576404ebe5e05d9a3e223abdea01ef969",
+    "ov007/MenuWidget_DrawIndexedMessageRow.c": "07a430d145e084c1674cd2fab0bbb18114549abd850f8285124b95bd254fdbb2",
+    "ov007/MenuWidget_DrawStringListRow.c": "8533d7cdef8ad3b889efedf4a76cbc271baf7095c57a7de1b7a1bc1edf17087e",
+    "ov007/MenuWidget_HandleMessageRequestHostMessage.c": "c3c5ff5a7e996668193523c6d34891b18611b5327fdadc9e228541b76d94b106",
+    "ov007/MenuWidget_MapTouchHitToPadInput.c": "7afd9149f9c2dfb8cedbe4de83eb83fa205f00c4558fd2c9d9bbadd632bc686e",
+    "ov007/MenuWidget_SetAttachedTextRowVisibility.c": "6850b61e81eee594ca8a5b0d300997c02b0d021dc696081f0475e3bb2b45500a"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/clan_pub_frontier_round_01/scope_root_apply/scratch",
+  "sources": {
+    "src/ov007/MenuWidget_CreateList.c": "d4d8114fe237cf870fdbdef782250ca05f5f5345e761428002d686cfc6884935",
+    "src/ov007/MenuWidget_CreateNumberRow.c": "3d975770fa7399c16bee43858c40a2944216f34f2b0723198984925a403828db",
+    "src/ov007/MenuWidget_CreateTextChoice.c": "c105b1ce4864ab37f99f80bc76ca149576404ebe5e05d9a3e223abdea01ef969",
+    "src/ov007/MenuWidget_DrawIndexedMessageRow.c": "07a430d145e084c1674cd2fab0bbb18114549abd850f8285124b95bd254fdbb2",
+    "src/ov007/MenuWidget_DrawStringListRow.c": "8533d7cdef8ad3b889efedf4a76cbc271baf7095c57a7de1b7a1bc1edf17087e",
+    "src/ov007/MenuWidget_HandleMessageRequestHostMessage.c": "c3c5ff5a7e996668193523c6d34891b18611b5327fdadc9e228541b76d94b106",
+    "src/ov007/MenuWidget_MapTouchHitToPadInput.c": "7afd9149f9c2dfb8cedbe4de83eb83fa205f00c4558fd2c9d9bbadd632bc686e",
+    "src/ov007/MenuWidget_SetAttachedTextRowVisibility.c": "6850b61e81eee594ca8a5b0d300997c02b0d021dc696081f0475e3bb2b45500a"
+  },
+  "log_sha256": "3d37069439e40b3846c948473a11d486ec238821861cefdce35958463c8b839b"
+}

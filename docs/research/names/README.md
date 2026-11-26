@@ -899,3 +899,9 @@ The ROM build at `01771f2b` matches the original byte for byte. The gate
 verified 42 source hashes, 14 function extents and 446 data exports. The
 scope inventory counted 10,868 primary bindings across 71 maps.
 [Combined ROM verification](widget_and_scene_data_01_full_gate.json)
+
+Eight OV007 widget files gained 49 scoped names covering constructors,
+row drawing, attached row visibility, touch-to-pad input and the message
+request host. Scope verification reproduced all 168 identifier edits.
+[Scope map](clan_pub_widget_scope_02_map.tsv)
+[Application receipt](clan_pub_widget_scope_02_root_apply.json)
