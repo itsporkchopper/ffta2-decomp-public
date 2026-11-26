@@ -439,3 +439,7 @@ draft that shares the registered assembly file's symbol. See the
 [OV008 review](ov008_shop_frontier_01_report.md),
 [application receipt](ov008_shop_frontier_01_root_apply_receipt.json),
 and [registered assembly check](ov008_shop_frontier_01_root_assembly_check_receipt.json).
+
+The [OV008 ROM gate](ov008_shop_frontier_01_full_gate.json) passed at
+`26626fd4`, verifying 32 registered source hashes, 24 function extents,
+and 370 linked data exports against the byte-identical rebuilt ROM.

@@ -3,7 +3,11 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main 363c9a1a. OV006 and ITCM landed 71 names with 66 exact
+Latest main 26626fd4. OV008 landed 24 names with 32 exact native
+sources, 24 function extents, and 370 linked data exports (01c50201).
+The dormant C draft was verified separately by exact identifier inverse.
+
+At 363c9a1a, OV006 and ITCM landed 71 names with 66 exact
 source hashes, 58 function extents, and 338 linked data exports.
 The rebuilt ROM matched byte for byte (97b132e8).
 
@@ -19,20 +23,16 @@ At aea4e148, twelve main data and twelve OV007 function
 names landed with 52 verified source hashes, 12 function extents,
 and 338 linked data exports (d4896d60).
 
-At d96a1119, the ItemInfo and heap pass landed 172 scoped
-bindings with 11 verified source hashes and 321 linked data exports.
-The rebuilt ROM matched byte for byte (f6cf5708).
-
-Landed coverage is 4081/9961 named symbols, 4056 registry entries,
-3671 canonical rows (3576 accepts and 95 drops), and 9867 scoped
+Landed coverage is 4105/9961 named symbols, 4080 registry entries,
+3695 canonical rows (3600 accepts and 95 drops), and 9867 scoped
 bindings across 60 maps.
 
 Pack001 retains 31 physical boundary questions and 73 raw trailing bytes.
 Three OV006 data extents remain held. All ITCM functions are named.
 The nine remaining OV003 holds were rechecked (3f81dcf4).
-OV008 applied 24 names with 32 native checks and one dormant C
-projection (2981fc78). The full ROM gate is pending.
-DTCM has 31 anonymous data symbols with exact linked extents.
+OV008 has a second batch of 24 native-matched functions in review.
+DTCM has 31 anonymous linked spans in review. Four SDK holds were rechecked.
+World Map overview scope has 258 declarations across five matched owners.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
