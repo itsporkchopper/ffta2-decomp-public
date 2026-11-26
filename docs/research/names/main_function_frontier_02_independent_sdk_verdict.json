@@ -1,0 +1,55 @@
+{
+  "decision": "APPROVE_EXACT21_FUNCTION_ALIASES_WITH_REASON_ONLY_PRECISION",
+  "status": "PASS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/final_metadata.json",
+    "sha256": "a3a3562fff24ae15fcddf69988f9c507567ec8a4255c53206693c255fb48d0b5",
+    "bytes": 4251
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/inventory.tsv",
+    "sha256": "15364e613eaa1b49b78b6f27e7871fc3be1a1c54f60b9d5bbd2cd2a9ac17bb31",
+    "bytes": 43314
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/reviewed.tsv",
+    "sha256": "cab990b7e91f9bd06a9099115c3f2a0b949c54ae34a051d70f44194455a4ba38",
+    "bytes": 9772
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/accepted.tsv",
+    "sha256": "8107c60c287001043814627425263bb4354355dc8550828a597b27f358733555",
+    "bytes": 8788
+  },
+  "held_table": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/held.tsv",
+    "sha256": "afc8555908e8a694a9b67dc3f06db7ef397a8a028043bc3a5506f1e848559bb8",
+    "bytes": 984
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/proofs.json",
+    "sha256": "2082b1a1f8769b700e58478655fa68ba5624aba5488f43cfa1b86785ed75f916",
+    "bytes": 3317
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/report.md",
+    "sha256": "ea00d35b8e9ce85063b0fc11c1ee458be00169267bb3128bed8e4d53a5d4ee51",
+    "bytes": 1312
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/durable_requirements.json",
+    "sha256": "27ba0d74a85067b8ca752aa498ab420eb49531154b052ced3c7555e0cc42590d",
+    "bytes": 3418
+  },
+  "erratum": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/erratum.json",
+    "sha256": "2084ebab414c9ab62fa3cc5a2b52b322bdf908a770323065265a7d9bee7cd30f",
+    "bytes": 2678
+  },
+  "keep": 21,
+  "holds": 3,
+  "name_changes": 0,
+  "reason_changes": 1,
+  "canonical_exception_rows": 0,
+  "compiler_native_cache_Git_production_calls": 0
+}

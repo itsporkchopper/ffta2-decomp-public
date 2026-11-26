@@ -1,0 +1,97 @@
+{
+  "status": "PASS_FOUR_EXACT_OLD_RESEARCH_ROWS_PRESERVED_BOUNDED_CLOSURES",
+  "rows": [
+    {
+      "table": {
+        "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/history/docs/research/names/main_ranked_pack004_author_sdk_history_game_extra_04_unresolved.tsv",
+        "sha256": "4154a821a828f301b155f3643a01dd2e907903874a4959c9c3e2b31a5832c5e6",
+        "bytes": 2781
+      },
+      "line": 5,
+      "row": "func\tfunc_021116a0\t\tdrop\tTransitions between item/unit and compatibility screens while setting selected unit; destination screen semantics and bool direction need complete mode-table review.",
+      "no_LF_sha256": "2f08db31fba2b1d456ca984deba418f8e239d496d3ed06c254d29d0d9d46ea26",
+      "LF_sha256": "2964f548526ddb4f3d3a7def6b107a66b416d8300f12b76aa493389097fcb4d6"
+    },
+    {
+      "table": {
+        "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/history/build/research/names/naming-pass1/game_extra_03_unresolved.tsv",
+        "sha256": "0ab1e33b832c6fb2824f25429d93f09e9267a51a23f08a9d158a554ee087134d",
+        "bytes": 1958
+      },
+      "line": 12,
+      "row": "func\tfunc_020d6cec\t\tdrop\tIncrements active fog-effect count before common effect initialization can fail; inspect common effect lifecycle/callers before promising successful creation.",
+      "no_LF_sha256": "29ccb88f1142745f727512644f574f10d2725a930780cca64bb6b01663a50248",
+      "LF_sha256": "63f0afae8cef89f5f5a7b859214062964da5c6dd5f471bc4e0a74a67a23603f9"
+    },
+    {
+      "table": {
+        "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/history/build/research/names/naming-pass1/game_extra_03_unresolved.tsv",
+        "sha256": "0ab1e33b832c6fb2824f25429d93f09e9267a51a23f08a9d158a554ee087134d",
+        "bytes": 1958
+      },
+      "line": 13,
+      "row": "func\tfunc_020d6f44\t\tdrop\tClears fog density/layer flags and decrements effect count; establish callback lifecycle/ownership before deciding release versus reset name.",
+      "no_LF_sha256": "264686dba154995a040002010a415bbf429d9e63919852d0f5c8f86a9f1e5e72",
+      "LF_sha256": "0287091931ba700754f183ece7d802a8f72d47d7c79e3ad9e4e3a57413d3844a"
+    },
+    {
+      "table": {
+        "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/history/build/research/names/naming-pass1/sound_extra_03_unresolved.tsv",
+        "sha256": "e5af4f0091d299119312c93c06d2b70feae14e76081ce2d54cf58b8b374410ca",
+        "bytes": 2841
+      },
+      "line": 13,
+      "row": "func\tfunc_0203a24c\t\tdrop\tNull-check-only command hook performs no release/free in actual body. Keep distinct from callers that free command records; do not name it destructor.",
+      "no_LF_sha256": "a3cb80eca8010738e5036a70b63c8686bc563c72bf8e793a57432fa674e512af",
+      "LF_sha256": "a865628cfdbfb223192b76ed668a0b0729080ff2c692ada1f72a580ed9c474b6"
+    }
+  ],
+  "unchanged_holds": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/held.tsv",
+    "sha256": "afc8555908e8a694a9b67dc3f06db7ef397a8a028043bc3a5506f1e848559bb8",
+    "bytes": 984
+  },
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "da35aa172ab40db3e1fb5e1ce517cc38db15435fea68064271461a4b61fa95c4",
+    "bytes": 755304
+  },
+  "canonical_target_hits": 0,
+  "canonical_exceptions": 0,
+  "noncanonical_closures": [
+    "Fog initializer attempted-only count++ before failure,not successful creation.",
+    "Fog cleanup actualD6callback beforeouterfree-list recycling,not elementfree or restoration.",
+    "ItemInfo request/store only; old destination/view/bool policy taxonomy stays unclassified."
+  ],
+  "preserved_noop": "func_0203a24c",
+  "UiWindow_prefix_evidence": {
+    "owner": "func_020e035c",
+    "root_global": "gUiWindows",
+    "global_offset": 32,
+    "role": "Stored values+child updates+ShowTree onexactroot,not a generic UiElement setter.",
+    "incoming_metadata": [
+      {
+        "source": "func_020733c8",
+        "module": "main",
+        "site": 34027280,
+        "kind": "arm_call",
+        "ambiguous": false
+      },
+      {
+        "source": "func_020733c8",
+        "module": "main",
+        "site": 34028312,
+        "kind": "arm_call",
+        "ambiguous": false
+      },
+      {
+        "source": "func_020733c8",
+        "module": "main",
+        "site": 34028620,
+        "kind": "arm_call",
+        "ambiguous": false
+      }
+    ],
+    "anonymous_caller_role_not_inferred": true
+  }
+}

@@ -23,11 +23,13 @@ Landed coverage is 3934/9961 named symbols, 3909 registry entries,
 3524 canonical rows (3429 accepts and 95 drops), and 9216 scoped
 bindings across 57 maps.
 
-The 31 Pack001 prefix questions remain open as physical boundaries.
-Separate base-storage name proposals have address-based evidence under
-review (771658eb). Main24 has 21 proposals and three holds (124d46b5).
-ItemInfo/heap scope has 632 declarations across 14 owners and seven
-additional native receiver proofs (d55b0c06).
+Pack001 base storage and Main24 applied 52 aliases with 57 native
+matches (7abc8038). Their combined ROM gate is pending. All 31
+physical boundary questions remain separate from the base labels.
+ItemInfo/heap scope has 172 new proposed bindings in 11 files. The
+24 prior identities and 11 macro captures are pinned for early review.
+Data05 has 32 distinct linked extents and World Map scope has 590
+declaration observations across five native-matched owners.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

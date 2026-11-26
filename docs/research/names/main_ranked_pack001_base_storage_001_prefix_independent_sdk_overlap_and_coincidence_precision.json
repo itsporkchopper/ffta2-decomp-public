@@ -1,0 +1,315 @@
+{
+  "status": "ADDRESS_QUALIFICATION_OVERRIDES_CONTENT_PREFIX_COINCIDENCES",
+  "same_section_overlapping_primary_symbols": 0,
+  "pairwise_physical_prefix_overlap": 0,
+  "zero_primary_objects": [
+    {
+      "owner": "data_0211bad0",
+      "known_primary_bytes": 1,
+      "all_primary_bytes_zero": true,
+      "role_source": "qualified parent field or exact narrow/wide fallback argument,not value matching"
+    },
+    {
+      "owner": "data_0211bd24",
+      "known_primary_bytes": 2,
+      "all_primary_bytes_zero": true,
+      "role_source": "qualified parent field or exact narrow/wide fallback argument,not value matching"
+    },
+    {
+      "owner": "data_0211bd28",
+      "known_primary_bytes": 1,
+      "all_primary_bytes_zero": true,
+      "role_source": "qualified parent field or exact narrow/wide fallback argument,not value matching"
+    }
+  ],
+  "code_prefix_coincidences": [
+    {
+      "owner": "data_0211bad0",
+      "known_prefix_bytes": 1,
+      "matching_code_entry_count": 584,
+      "examples": [
+        {
+          "name": "VBlankIntrWait",
+          "module": "main",
+          "address": 33554568
+        },
+        {
+          "name": "SoftReset",
+          "module": "main",
+          "address": 33555700
+        },
+        {
+          "name": "MIi_UncompressBackward",
+          "module": "main",
+          "address": 33556848
+        },
+        {
+          "name": "MTX_Identity22_",
+          "module": "main",
+          "address": 33557624
+        },
+        {
+          "name": "VEC_Add",
+          "module": "main",
+          "address": 33565948
+        },
+        {
+          "name": "VEC_Subtract",
+          "module": "main",
+          "address": 33566000
+        },
+        {
+          "name": "GXx_SetMasterBrightness_",
+          "module": "main",
+          "address": 33568264
+        },
+        {
+          "name": "G2x_SetBlendAlpha_",
+          "module": "main",
+          "address": 33573736
+        },
+        {
+          "name": "G2x_SetBlendBrightness_",
+          "module": "main",
+          "address": 33573764
+        },
+        {
+          "name": "G3X_SetFog",
+          "module": "main",
+          "address": 33574688
+        },
+        {
+          "name": "G3X_SetClearColor",
+          "module": "main",
+          "address": 33574868
+        },
+        {
+          "name": "GXi_NopClearFifo128_",
+          "module": "main",
+          "address": 33575244
+        }
+      ],
+      "meaning": "Coincidental equal bytes at executable entries; no role/identity evidence."
+    },
+    {
+      "owner": "data_0211bd24",
+      "known_prefix_bytes": 2,
+      "matching_code_entry_count": 199,
+      "examples": [
+        {
+          "name": "MIi_UncompressBackward",
+          "module": "main",
+          "address": 33556848
+        },
+        {
+          "name": "GXx_SetMasterBrightness_",
+          "module": "main",
+          "address": 33568264
+        },
+        {
+          "name": "G2x_SetBlendBrightness_",
+          "module": "main",
+          "address": 33573764
+        },
+        {
+          "name": "G3X_SetFog",
+          "module": "main",
+          "address": 33574688
+        },
+        {
+          "name": "OS_SetThreadStackWarningOffset",
+          "module": "main",
+          "address": 33584120
+        },
+        {
+          "name": "OS_IsRunOnEmulator",
+          "module": "main",
+          "address": 33584960
+        },
+        {
+          "name": "DC_InvalidateAll",
+          "module": "main",
+          "address": 33585880
+        },
+        {
+          "name": "DC_WaitWriteBufferEmpty",
+          "module": "main",
+          "address": 33586080
+        },
+        {
+          "name": "IC_InvalidateAll",
+          "module": "main",
+          "address": 33586092
+        },
+        {
+          "name": "OS_EnableInterrupts",
+          "module": "main",
+          "address": 33590040
+        },
+        {
+          "name": "OS_DisableInterrupts",
+          "module": "main",
+          "address": 33590060
+        },
+        {
+          "name": "OS_DisableInterrupts_IrqAndFiq",
+          "module": "main",
+          "address": 33590104
+        }
+      ],
+      "meaning": "Coincidental equal bytes at executable entries; no role/identity evidence."
+    },
+    {
+      "owner": "data_0211bd28",
+      "known_prefix_bytes": 1,
+      "matching_code_entry_count": 584,
+      "examples": [
+        {
+          "name": "VBlankIntrWait",
+          "module": "main",
+          "address": 33554568
+        },
+        {
+          "name": "SoftReset",
+          "module": "main",
+          "address": 33555700
+        },
+        {
+          "name": "MIi_UncompressBackward",
+          "module": "main",
+          "address": 33556848
+        },
+        {
+          "name": "MTX_Identity22_",
+          "module": "main",
+          "address": 33557624
+        },
+        {
+          "name": "VEC_Add",
+          "module": "main",
+          "address": 33565948
+        },
+        {
+          "name": "VEC_Subtract",
+          "module": "main",
+          "address": 33566000
+        },
+        {
+          "name": "GXx_SetMasterBrightness_",
+          "module": "main",
+          "address": 33568264
+        },
+        {
+          "name": "G2x_SetBlendAlpha_",
+          "module": "main",
+          "address": 33573736
+        },
+        {
+          "name": "G2x_SetBlendBrightness_",
+          "module": "main",
+          "address": 33573764
+        },
+        {
+          "name": "G3X_SetFog",
+          "module": "main",
+          "address": 33574688
+        },
+        {
+          "name": "G3X_SetClearColor",
+          "module": "main",
+          "address": 33574868
+        },
+        {
+          "name": "GXi_NopClearFifo128_",
+          "module": "main",
+          "address": 33575244
+        }
+      ],
+      "meaning": "Coincidental equal bytes at executable entries; no role/identity evidence."
+    }
+  ],
+  "decimal_leading_prefix_coincidences": [
+    {
+      "shorter": "data_0211bddc",
+      "longer": "data_0211bd30",
+      "shared_leading_digit_bytes": 1,
+      "distinct_original_addresses": true,
+      "full_NUL_terminated_objects_equal": false
+    },
+    {
+      "shorter": "data_0211bde0",
+      "longer": "data_0211bd60",
+      "shared_leading_digit_bytes": 1,
+      "distinct_original_addresses": true,
+      "full_NUL_terminated_objects_equal": false
+    },
+    {
+      "shorter": "data_0211bde0",
+      "longer": "data_0211bda0",
+      "shared_leading_digit_bytes": 1,
+      "distinct_original_addresses": true,
+      "full_NUL_terminated_objects_equal": false
+    },
+    {
+      "shorter": "data_0211bde0",
+      "longer": "data_0211bdc0",
+      "shared_leading_digit_bytes": 1,
+      "distinct_original_addresses": true,
+      "full_NUL_terminated_objects_equal": false
+    },
+    {
+      "shorter": "data_0211bde4",
+      "longer": "data_0211bdd8",
+      "shared_leading_digit_bytes": 1,
+      "distinct_original_addresses": true,
+      "full_NUL_terminated_objects_equal": false
+    }
+  ],
+  "negative_positive_suffix_equal_but_separate": [
+    {
+      "negative_owner": "data_0211bcf4",
+      "positive_owner": "gMslPrintfUppercaseInfinity",
+      "negative_primary_bytes": 5,
+      "positive_primary_bytes": 4,
+      "suffix_offset": 1,
+      "positive_address": 34716932,
+      "distinct_physical_owners": true,
+      "not_a_merge_or_interior_label": true
+    },
+    {
+      "negative_owner": "data_0211bcfc",
+      "positive_owner": "gMslPrintfLowercaseInfinity",
+      "negative_primary_bytes": 5,
+      "positive_primary_bytes": 4,
+      "suffix_offset": 1,
+      "positive_address": 34716936,
+      "distinct_physical_owners": true,
+      "not_a_merge_or_interior_label": true
+    },
+    {
+      "negative_owner": "data_0211bd0c",
+      "positive_owner": "gMslPrintfUppercaseNaN",
+      "negative_primary_bytes": 5,
+      "positive_primary_bytes": 4,
+      "suffix_offset": 1,
+      "positive_address": 34716956,
+      "distinct_physical_owners": true,
+      "not_a_merge_or_interior_label": true
+    },
+    {
+      "negative_owner": "data_0211bd14",
+      "positive_owner": "gMslPrintfLowercaseNaN",
+      "negative_primary_bytes": 5,
+      "positive_primary_bytes": 4,
+      "suffix_offset": 1,
+      "positive_address": 34716960,
+      "distinct_physical_owners": true,
+      "not_a_merge_or_interior_label": true
+    }
+  ],
+  "limits": [
+    "Equal zero prefixes,digit prefixes or signed/unsigned text suffixes do not establish identity,allocation or shared ownership.",
+    "No unnamed tail is assumed padding or absent from computed/wider reads.",
+    "Current configured interior labels0 doesnot establish exact source-object allocation or authorize a cut."
+  ]
+}

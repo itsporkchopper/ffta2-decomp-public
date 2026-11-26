@@ -1,0 +1,121 @@
+{
+  "archived": {
+    "main_ranked_pack001_base_storage_001_prefix_second_review_b1_reviewed.tsv": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_second_review_b1/reviewed.tsv",
+      "sha256": "771658eb1095460792c52ee712916f9c246c51e57e45e4c42afdcc1c987df11d",
+      "bytes": 18884
+    },
+    "main_ranked_pack001_base_storage_001_prefix_second_review_b1_proofs.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_second_review_b1/proofs.json",
+      "sha256": "b2414206f4a2c16859dda9bf6131dcaeab64f2fd01e784325b64e3cfb82f7ad7",
+      "bytes": 47328
+    },
+    "main_ranked_pack001_base_storage_001_prefix_second_review_b1_execution_precision.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_second_review_b1/execution_precision.json",
+      "sha256": "1f242943b9f616ec324023099771df123f25fbe4db4e61511788b2353ae2f19a",
+      "bytes": 3904
+    },
+    "main_ranked_pack001_base_storage_001_prefix_second_review_b1_preexecution_precision.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_second_review_b1/preexecution_precision.json",
+      "sha256": "21a495f225e6e3a3cf7e768bd0688d51e108062d42368a51d0abe4e7050489ef",
+      "bytes": 414
+    },
+    "main_ranked_pack001_base_storage_001_prefix_second_review_b1_report.md": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_second_review_b1/report.md",
+      "sha256": "538cbd39977aab639987e84e3b37bea311308ec55910908b046b4a54563da04a",
+      "bytes": 1903
+    },
+    "main_ranked_pack001_base_storage_001_prefix_independent_sdk_durable_requirements.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/durable_requirements.json",
+      "sha256": "ecd24a4706aa366671ccac30f2cb2e13989514da5c936afea44fb62f33c2c07c",
+      "bytes": 4206
+    },
+    "main_ranked_pack001_base_storage_001_prefix_independent_sdk_proposed_base_storage_aliases.tsv": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/proposed_base_storage_aliases.tsv",
+      "sha256": "771658eb1095460792c52ee712916f9c246c51e57e45e4c42afdcc1c987df11d",
+      "bytes": 18884
+    },
+    "main_ranked_pack001_base_storage_001_prefix_independent_sdk_row_assessments.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/row_assessments.json",
+      "sha256": "cd887bd7fd5b634d3e0a39c52b47f245852c71682ee397a4c35859c0eb271545",
+      "bytes": 89886
+    },
+    "main_ranked_pack001_base_storage_001_prefix_independent_sdk_overlap_and_coincidence_precision.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/overlap_and_coincidence_precision.json",
+      "sha256": "e9713f10d6d07266b82170701bf7c83d4e6852ec29d604433678e1e926879cd4",
+      "bytes": 8665
+    },
+    "main_ranked_pack001_base_storage_001_prefix_independent_sdk_proposal_component.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/proposal_component.json",
+      "sha256": "00d9928bdce06161e5a9fa1e5bbfb124a1599bf011ae54d6ddb78bdc10c34474",
+      "bytes": 1445
+    },
+    "main_ranked_pack001_base_storage_001_prefix_independent_sdk_inputs_held.tsv": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/inputs/held.tsv",
+      "sha256": "a500be4e6186247420747a7e6d9b8ef3c8d4d2d955e0bb8b085f131abdb49d3d",
+      "bytes": 14051
+    },
+    "main_ranked_pack001_base_storage_001_prefix_independent_sdk_inputs_out.tsv": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/inputs/out.tsv",
+      "sha256": "07522e4fb161d805edd2febddbb5129304ea23f9f256437746b59073b044547c",
+      "bytes": 14476
+    },
+    "main_ranked_pack001_base_storage_001_prefix_independent_sdk_inputs_prefix_tail_questions.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/inputs/prefix_tail_questions.json",
+      "sha256": "718ee2747fd3e0c4fb7e70fc710c3ee7c1d0a590dfde2cad2ec112a214991027",
+      "bytes": 35222
+    },
+    "main_ranked_pack001_base_storage_001_prefix_independent_sdk_inputs_tool_finding.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/inputs/tool_finding.json",
+      "sha256": "1dda8b94a30d42074c20dd098afc964aa0ccf9229996f7b9aed79f1730620722",
+      "bytes": 4227
+    },
+    "main_ranked_pack001_base_storage_001_prefix_independent_sdk_evidence.md": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/evidence.md",
+      "sha256": "e19d15a0112cc30448099eff7c23cf5532665bb5bb09dcdf3e590223e89d70d1",
+      "bytes": 4071
+    },
+    "main_ranked_pack001_base_storage_001_prefix_independent_sdk_report.md": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/report.md",
+      "sha256": "e6c1a20f6874074a6c7d0c42b1e0589dd12e0489259b75d14604e9cb6b98a80b",
+      "bytes": 434
+    },
+    "main_ranked_pack001_base_storage_001_prefix_second_review_b1_durable_requirements.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_second_review_b1/durable_requirements.json",
+      "sha256": "cb9fd876fdcb148e702d22a2c7f91feed8a777283de4537043d7bcbcd87de370",
+      "bytes": 6520
+    },
+    "main_ranked_pack001_base_storage_001_prefix_second_review_b1_verdict.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_second_review_b1/verdict.json",
+      "sha256": "6518c379b2a8f39df6105d1bf77ed8425e6bec25d29711b3fe77a8ce9660d666",
+      "bytes": 2030
+    },
+    "main_ranked_pack001_base_storage_001_prefix_independent_sdk_final_metadata.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/final_metadata.json",
+      "sha256": "acabb874896d58603023f3683212e7f40a95eed56cb84467d7532b027ac5197e",
+      "bytes": 4695
+    },
+    "main_ranked_pack001_base_storage_001_prefix_independent_sdk_inventory.tsv": {
+      "original": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/inventory.tsv",
+      "sha256": "9d12eb22ef4403fb4afb172809999607e20075972ad696b2b9c6ea870b4bfa65",
+      "bytes": 2638
+    }
+  },
+  "retained_proof_pins": [
+    {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/ordinary_identifier_projection.json",
+      "sha256": "ce63025ee3cfbc2c5c78fbccc4da4a22d681ec3b964643764683d98e8adc734a",
+      "bytes": 2000142
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/validation.json",
+      "sha256": "25fd3f75405cfa5052a47f50dd9494e2a17b121a87a0ed4a9276f7857c9cec66",
+      "bytes": 2223
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/lint_receipt.json",
+      "sha256": "e84df345dad4336bad0c831a1e3f4f918f86500c8ec5bd8c25f19ef8b6b43558",
+      "bytes": 1292
+    }
+  ]
+}

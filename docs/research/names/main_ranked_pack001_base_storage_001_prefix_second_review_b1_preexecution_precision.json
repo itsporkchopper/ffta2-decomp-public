@@ -1,0 +1,8 @@
+{
+  "actual_chunk": "1cd13f",
+  "actual_exit_code": 1,
+  "stage": "Python SyntaxError before any reader/semantic/projection execution",
+  "failed_helper_sha256": "cbad3d4fddc67e5e1c32bbd34926c49e40ad87502ae5c2c5a9805f61d347ed04",
+  "correction": "space in or16 plus make qualified-ref assertion explicit rather than conditional on absent target_address field",
+  "compiled_C_native_DSD_proposed_source_calls": 0
+}

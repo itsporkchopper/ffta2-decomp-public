@@ -1,0 +1,1197 @@
+{
+  "status": "PASS31_ORDINARY_ADDRESS_QUALIFIED_BASE_STORAGE_ALIASES_NO_BOUNDARY",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/final_metadata.json",
+    "sha256": "acabb874896d58603023f3683212e7f40a95eed56cb84467d7532b027ac5197e",
+    "bytes": 4695
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/inventory.tsv",
+    "sha256": "9d12eb22ef4403fb4afb172809999607e20075972ad696b2b9c6ea870b4bfa65",
+    "bytes": 2638
+  },
+  "author_artifacts": 15,
+  "exact_table": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/proposed_base_storage_aliases.tsv",
+    "sha256": "771658eb1095460792c52ee712916f9c246c51e57e45e4c42afdcc1c987df11d",
+    "bytes": 18884
+  },
+  "independent_ar_ELF32_whole_primary_sections31": [
+    {
+      "old": "data_0211b9e8",
+      "new": "gDgtHash2Test2ExpectedDigestStorage",
+      "address": 34716136,
+      "linked_interval_bytes": 24,
+      "role_at_base": "Exact SDK Hash2 test2 expected_digest address in the independently matched processor/vector group; metadata role only,not an assertion that the SDK test API is called by live ROM code.",
+      "primary_section": 11,
+      "primary_bytes": 21,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_13_reference/sdk_dgt_libdgt.a",
+        "sha256": "89e3b334a6f3c80b10c200c34a37c004a8cdc2daab39721736c2336924afd241",
+        "bytes": 20408
+      },
+      "member": "hash2.o",
+      "primary_symbol": "@8394",
+      "primary_sha256": "bba93370b35d0920e010c4f60d052f576053b4f41230685097ca22a666101f93",
+      "unclassified_tail_bytes": 3,
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211ba00",
+      "new": "gDgtHash2Test3ExpectedDigestStorage",
+      "address": 34716160,
+      "linked_interval_bytes": 24,
+      "role_at_base": "Exact SDK Hash2 test3 expected_digest address in the independently matched processor/vector group; metadata role only,not an assertion that the SDK test API is called by live ROM code.",
+      "primary_section": 12,
+      "primary_bytes": 21,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_13_reference/sdk_dgt_libdgt.a",
+        "sha256": "89e3b334a6f3c80b10c200c34a37c004a8cdc2daab39721736c2336924afd241",
+        "bytes": 20408
+      },
+      "member": "hash2.o",
+      "primary_symbol": "@8395",
+      "primary_sha256": "724ea4e79c82c034850e3850e9ac507d5f70990b10375ea098f271ac02e5f7aa",
+      "unclassified_tail_bytes": 3,
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211ba18",
+      "new": "gDgtHash2Test0ExpectedDigestStorage",
+      "address": 34716184,
+      "linked_interval_bytes": 24,
+      "role_at_base": "Exact SDK Hash2 test0 expected_digest address in the independently matched processor/vector group; metadata role only,not an assertion that the SDK test API is called by live ROM code.",
+      "primary_section": 13,
+      "primary_bytes": 21,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_13_reference/sdk_dgt_libdgt.a",
+        "sha256": "89e3b334a6f3c80b10c200c34a37c004a8cdc2daab39721736c2336924afd241",
+        "bytes": 20408
+      },
+      "member": "hash2.o",
+      "primary_symbol": "@8392",
+      "primary_sha256": "14d736d59d1afb75fc877024afd44c7e28f5d4983eec0cb815e2a9e5fd770375",
+      "unclassified_tail_bytes": 3,
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211ba30",
+      "new": "gDgtHash2Test1ExpectedDigestStorage",
+      "address": 34716208,
+      "linked_interval_bytes": 24,
+      "role_at_base": "Exact SDK Hash2 test1 expected_digest address in the independently matched processor/vector group; metadata role only,not an assertion that the SDK test API is called by live ROM code.",
+      "primary_section": 14,
+      "primary_bytes": 21,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_13_reference/sdk_dgt_libdgt.a",
+        "sha256": "89e3b334a6f3c80b10c200c34a37c004a8cdc2daab39721736c2336924afd241",
+        "bytes": 20408
+      },
+      "member": "hash2.o",
+      "primary_symbol": "@8393",
+      "primary_sha256": "62a922c335bf6ca171a9fc2f1872ad0c520089370ef82aa168076ff50339c07e",
+      "unclassified_tail_bytes": 3,
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211ba48",
+      "new": "gDgtHash2Test1InputStorage",
+      "address": 34716232,
+      "linked_interval_bytes": 60,
+      "role_at_base": "Exact SDK Hash2 test1 input address in the independently matched processor/vector group; metadata role only,not an assertion that the SDK test API is called by live ROM code.",
+      "primary_section": 16,
+      "primary_bytes": 57,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_13_reference/sdk_dgt_libdgt.a",
+        "sha256": "89e3b334a6f3c80b10c200c34a37c004a8cdc2daab39721736c2336924afd241",
+        "bytes": 20408
+      },
+      "member": "hash2.o",
+      "primary_symbol": "@8389",
+      "primary_sha256": "414b82d6bb8c084dbc9d50f3e68c5b2a9fa93d17d9c45954c3073239ab0dd241",
+      "unclassified_tail_bytes": 3,
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211ba84",
+      "new": "gDgtHash2Test3InputStorage",
+      "address": 34716292,
+      "linked_interval_bytes": 68,
+      "role_at_base": "Exact SDK Hash2 test3 input address in the independently matched processor/vector group; metadata role only,not an assertion that the SDK test API is called by live ROM code.",
+      "primary_section": 17,
+      "primary_bytes": 65,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_13_reference/sdk_dgt_libdgt.a",
+        "sha256": "89e3b334a6f3c80b10c200c34a37c004a8cdc2daab39721736c2336924afd241",
+        "bytes": 20408
+      },
+      "member": "hash2.o",
+      "primary_symbol": "@8391",
+      "primary_sha256": "7e91538c44e5ad502aaceef5fe1a9a144d359efb31c323572125ff45f49cfc25",
+      "unclassified_tail_bytes": 3,
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bad0",
+      "new": "gMslCLocaleTimeZoneStorage",
+      "address": 34716368,
+      "linked_interval_bytes": 4,
+      "role_at_base": "Exact typed C-locale Time.TimeZone pointer target; parent field offset28.",
+      "primary_section": 5,
+      "primary_bytes": 1,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "locale.o",
+      "primary_symbol": "@382",
+      "primary_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "unclassified_tail_bytes": 3,
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bad4",
+      "new": "gMslCLocaleTimeFormatStorage",
+      "address": 34716372,
+      "linked_interval_bytes": 4,
+      "role_at_base": "Exact typed C-locale Time.Time_Format pointer target; parent field offset16.",
+      "primary_section": 6,
+      "primary_bytes": 3,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "locale.o",
+      "primary_symbol": "@379",
+      "primary_sha256": "859aa01589ce94676ce1aaacdf98e26ad182b35db7b578b922b9bfc898ffa70f",
+      "unclassified_tail_bytes": 1,
+      "tail_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bad8",
+      "new": "gMslCLocaleAmPmStorage",
+      "address": 34716376,
+      "linked_interval_bytes": 8,
+      "role_at_base": "Exact typed C-locale Time.am_pm pointer target; parent field offset0.",
+      "primary_section": 7,
+      "primary_bytes": 6,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "locale.o",
+      "primary_symbol": "@375",
+      "primary_sha256": "9cdb164d5406d2b457f8e3a4984ac427c2e7ba810d054215743118e3eea70322",
+      "unclassified_tail_bytes": 2,
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bbd8",
+      "new": "gMslCLocaleDateFormatStorage",
+      "address": 34716632,
+      "linked_interval_bytes": 12,
+      "role_at_base": "Exact typed C-locale Time.Date_Format pointer target; parent field offset12.",
+      "primary_section": 10,
+      "primary_bytes": 9,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "locale.o",
+      "primary_symbol": "@378",
+      "primary_sha256": "ecaa3ec252e886b2586449b263c40df944854378f674b4031321bd220035c704",
+      "unclassified_tail_bytes": 3,
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bbfc",
+      "new": "gMslCLocaleDateTimeFormatStorage",
+      "address": 34716668,
+      "linked_interval_bytes": 16,
+      "role_at_base": "Exact typed C-locale Time.DateTime_Format pointer target; parent field offset4.",
+      "primary_section": 14,
+      "primary_bytes": 15,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "locale.o",
+      "primary_symbol": "@376",
+      "primary_sha256": "d13341349c33276766e1718cb2cacaa58b9f10a1f4b7369904886fdb4dac6c17",
+      "unclassified_tail_bytes": 1,
+      "tail_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bc0c",
+      "new": "gMslCLocaleDayNamesStorage",
+      "address": 34716684,
+      "linked_interval_bytes": 88,
+      "role_at_base": "Exact typed C-locale Time.Day_Names pointer target; parent field offset20.",
+      "primary_section": 15,
+      "primary_bytes": 85,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "locale.o",
+      "primary_symbol": "@380",
+      "primary_sha256": "49e14a52b7c09c7a1e68ec326e2b574b2820287f6988cb086ab38d855abe7f7c",
+      "unclassified_tail_bytes": 3,
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bc64",
+      "new": "gMslCLocaleMonthNamesStorage",
+      "address": 34716772,
+      "linked_interval_bytes": 136,
+      "role_at_base": "Exact typed C-locale Time.MonthNames pointer target; parent field offset24.",
+      "primary_section": 16,
+      "primary_bytes": 134,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "locale.o",
+      "primary_symbol": "@381",
+      "primary_sha256": "5e5e5531d919c932282a258c6eb143b5202cb701b47dd4f3778842f075b62a64",
+      "unclassified_tail_bytes": 2,
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bcec",
+      "new": "gMslPrintfHexFloatZeroStorage",
+      "address": 34716908,
+      "linked_interval_bytes": 8,
+      "role_at_base": "Complete current formatter/decoder proves hex-float zero-output fixed6-byte copy.",
+      "primary_section": 15,
+      "primary_bytes": 6,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "printf.o",
+      "primary_symbol": "@2297",
+      "primary_sha256": "f969da826c94ab0ba770df0187fd0a7c323f4a8cb5df612bce8dcfda0e7b55c1",
+      "unclassified_tail_bytes": 2,
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bcf4",
+      "new": "gMslPrintfNegativeUppercaseInfinityStorage",
+      "address": 34716916,
+      "linked_interval_bytes": 8,
+      "role_at_base": "Complete current formatter/decoder proves negative uppercase infinity fixed5-byte copies.",
+      "primary_section": 16,
+      "primary_bytes": 5,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "printf.o",
+      "primary_symbol": "@2298",
+      "primary_sha256": "5bbf963e69c91eab1082b553b4c637d10817e62ee254ea8bbe8f69b6f04eca02",
+      "unclassified_tail_bytes": 3,
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bcfc",
+      "new": "gMslPrintfNegativeLowercaseInfinityStorage",
+      "address": 34716924,
+      "linked_interval_bytes": 8,
+      "role_at_base": "Complete current formatter/decoder proves negative lowercase infinity fixed5-byte copies.",
+      "primary_section": 17,
+      "primary_bytes": 5,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "printf.o",
+      "primary_symbol": "@2299",
+      "primary_sha256": "16459024007f326d840a82dafa85c654935be3ff859dc2665fb8d75965572943",
+      "unclassified_tail_bytes": 3,
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bd0c",
+      "new": "gMslPrintfNegativeUppercaseNaNStorage",
+      "address": 34716940,
+      "linked_interval_bytes": 8,
+      "role_at_base": "Complete current formatter/decoder proves negative uppercase NaN fixed5-byte copies.",
+      "primary_section": 20,
+      "primary_bytes": 5,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "printf.o",
+      "primary_symbol": "@2302",
+      "primary_sha256": "28c4bafa487951ed7fe3375463e442fd084101691baae630021d17c6433cd25c",
+      "unclassified_tail_bytes": 3,
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bd14",
+      "new": "gMslPrintfNegativeLowercaseNaNStorage",
+      "address": 34716948,
+      "linked_interval_bytes": 8,
+      "role_at_base": "Complete current formatter/decoder proves negative lowercase NaN fixed5-byte copies.",
+      "primary_section": 21,
+      "primary_bytes": 5,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "printf.o",
+      "primary_symbol": "@2303",
+      "primary_sha256": "06da3f1a1cfd9bd01b31685427d0e039ae6a1d902dc1255b3435c6d51cd15099",
+      "unclassified_tail_bytes": 3,
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bd24",
+      "new": "gMslPrintfWideEmptyStorage",
+      "address": 34716964,
+      "linked_interval_bytes": 4,
+      "role_at_base": "Complete current formatter/decoder proves wide empty fallback passed to wcstombs.",
+      "primary_section": 33,
+      "primary_bytes": 2,
+      "section_alignment": 2,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "printf.o",
+      "primary_symbol": "@2702",
+      "primary_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "unclassified_tail_bytes": 2,
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bd28",
+      "new": "gMslPrintfNarrowEmptyStorage",
+      "address": 34716968,
+      "linked_interval_bytes": 4,
+      "role_at_base": "Complete current formatter/decoder proves narrow empty fallback used by format output.",
+      "primary_section": 34,
+      "primary_bytes": 1,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "printf.o",
+      "primary_symbol": "@2703",
+      "primary_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "unclassified_tail_bytes": 3,
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bd30",
+      "new": "gMslDecimalTwoToNegative64DigitsStorage",
+      "address": 34716976,
+      "linked_interval_bytes": 48,
+      "role_at_base": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-64 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "primary_section": 24,
+      "primary_bytes": 46,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1217",
+      "primary_sha256": "da7054e8f2740578ac055baec554938c69f07185930cecd9ab5bd54396767b32",
+      "unclassified_tail_bytes": 2,
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bd60",
+      "new": "gMslDecimalTwoToNegative53DigitsStorage",
+      "address": 34717024,
+      "linked_interval_bytes": 40,
+      "role_at_base": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-53 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "primary_section": 25,
+      "primary_bytes": 39,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1218",
+      "primary_sha256": "cd59394902f3238973a0d3d42b2ed063cadf56341ac169792ebc39305246883a",
+      "unclassified_tail_bytes": 1,
+      "tail_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bda0",
+      "new": "gMslDecimalTwoToNegative16DigitsStorage",
+      "address": 34717088,
+      "linked_interval_bytes": 16,
+      "role_at_base": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-16 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "primary_section": 27,
+      "primary_bytes": 13,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1220",
+      "primary_sha256": "b15e6a38db8bf3b76928ec718d85934634f46fc0e57a5cfae49e74d805275d9e",
+      "unclassified_tail_bytes": 3,
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bdb0",
+      "new": "gMslDecimalTwoToNegative8DigitsStorage",
+      "address": 34717104,
+      "linked_interval_bytes": 8,
+      "role_at_base": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-8 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "primary_section": 28,
+      "primary_bytes": 7,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1221",
+      "primary_sha256": "43cf151c621328f4aec8da9c592b5d090a2e7bc9230efddd821a91e416be1dd3",
+      "unclassified_tail_bytes": 1,
+      "tail_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bdb8",
+      "new": "gMslDecimalTwoToNegative7DigitsStorage",
+      "address": 34717112,
+      "linked_interval_bytes": 8,
+      "role_at_base": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-7 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "primary_section": 29,
+      "primary_bytes": 6,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1222",
+      "primary_sha256": "d9d4a3591520a8e22eaf4432de9f0e52959031721a981f2f33a603a14c300898",
+      "unclassified_tail_bytes": 2,
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bdc0",
+      "new": "gMslDecimalTwoToNegative6DigitsStorage",
+      "address": 34717120,
+      "linked_interval_bytes": 8,
+      "role_at_base": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-6 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "primary_section": 30,
+      "primary_bytes": 6,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1223",
+      "primary_sha256": "68c89424a1dfb5275202f4ccb04e590ef7696d36bf4d5fc2a92cc5f0cf6cf027",
+      "unclassified_tail_bytes": 2,
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bdc8",
+      "new": "gMslDecimalTwoToNegative5DigitsStorage",
+      "address": 34717128,
+      "linked_interval_bytes": 8,
+      "role_at_base": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-5 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "primary_section": 31,
+      "primary_bytes": 5,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1224",
+      "primary_sha256": "6508e7cf961a6f18a087eb0f3afe13e4851eba8d0b7c360322271c54db489432",
+      "unclassified_tail_bytes": 3,
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bdd8",
+      "new": "gMslDecimalTwoToNegative2DigitsStorage",
+      "address": 34717144,
+      "linked_interval_bytes": 4,
+      "role_at_base": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-2 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "primary_section": 34,
+      "primary_bytes": 3,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1227",
+      "primary_sha256": "5a57650459d61e02d68aff3d0bbe352cb3ca9fba7157bacd94464258a5adc10b",
+      "unclassified_tail_bytes": 1,
+      "tail_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bddc",
+      "new": "gMslDecimalTwoToNegative1DigitsStorage",
+      "address": 34717148,
+      "linked_interval_bytes": 4,
+      "role_at_base": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-1 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "primary_section": 35,
+      "primary_bytes": 2,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1228",
+      "primary_sha256": "166f829e016f2315a8099e3a8d2dbec6d91572379ff02c760ba4e0335789d47f",
+      "unclassified_tail_bytes": 2,
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bde0",
+      "new": "gMslDecimalTwoTo0DigitsStorage",
+      "address": 34717152,
+      "linked_interval_bytes": 4,
+      "role_at_base": "Complete current MslDecimal_ConvertPowerOfTwo explicit case0 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "primary_section": 36,
+      "primary_bytes": 2,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1229",
+      "primary_sha256": "e79e418e48623569d75e2a7b09ae88ed9b77b126a445b9ff9dc6989a08efa079",
+      "unclassified_tail_bytes": 2,
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    },
+    {
+      "old": "data_0211bde4",
+      "new": "gMslDecimalTwoTo1DigitsStorage",
+      "address": 34717156,
+      "linked_interval_bytes": 4,
+      "role_at_base": "Complete current MslDecimal_ConvertPowerOfTwo explicit case1 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "primary_section": 37,
+      "primary_bytes": 2,
+      "section_alignment": 1,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1230",
+      "primary_sha256": "913da1f8df6f8fd47593840d533ba0458cc9873996bf310460abb495b34c232a",
+      "unclassified_tail_bytes": 2,
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "full_interval_is_not_declared_payload_or_allocation": true
+    }
+  ],
+  "unclassified_tail_total_bytes": 73,
+  "qualified_original_refs35": [
+    [
+      "main",
+      33631708,
+      "load",
+      34716908
+    ],
+    [
+      "main",
+      33631712,
+      "load",
+      34716916
+    ],
+    [
+      "main",
+      33631716,
+      "load",
+      34716924
+    ],
+    [
+      "main",
+      33631728,
+      "load",
+      34716940
+    ],
+    [
+      "main",
+      33631732,
+      "load",
+      34716948
+    ],
+    [
+      "main",
+      33633896,
+      "load",
+      34716916
+    ],
+    [
+      "main",
+      33633900,
+      "load",
+      34716924
+    ],
+    [
+      "main",
+      33633912,
+      "load",
+      34716940
+    ],
+    [
+      "main",
+      33633916,
+      "load",
+      34716948
+    ],
+    [
+      "main",
+      33636008,
+      "load",
+      34716964
+    ],
+    [
+      "main",
+      33636012,
+      "load",
+      34716968
+    ],
+    [
+      "main",
+      33650500,
+      "load",
+      34716976
+    ],
+    [
+      "main",
+      33650504,
+      "load",
+      34717024
+    ],
+    [
+      "main",
+      33650512,
+      "load",
+      34717088
+    ],
+    [
+      "main",
+      33650516,
+      "load",
+      34717104
+    ],
+    [
+      "main",
+      33650520,
+      "load",
+      34717112
+    ],
+    [
+      "main",
+      33650524,
+      "load",
+      34717120
+    ],
+    [
+      "main",
+      33650528,
+      "load",
+      34717128
+    ],
+    [
+      "main",
+      33650540,
+      "load",
+      34717144
+    ],
+    [
+      "main",
+      33650544,
+      "load",
+      34717148
+    ],
+    [
+      "main",
+      33650548,
+      "load",
+      34717152
+    ],
+    [
+      "main",
+      33650552,
+      "load",
+      34717156
+    ],
+    [
+      "main",
+      34716084,
+      "load",
+      34716184
+    ],
+    [
+      "main",
+      34716088,
+      "load",
+      34716208
+    ],
+    [
+      "main",
+      34716092,
+      "load",
+      34716136
+    ],
+    [
+      "main",
+      34716096,
+      "load",
+      34716160
+    ],
+    [
+      "main",
+      34716104,
+      "load",
+      34716232
+    ],
+    [
+      "main",
+      34716112,
+      "load",
+      34716292
+    ],
+    [
+      "main",
+      34716408,
+      "load",
+      34716376
+    ],
+    [
+      "main",
+      34716412,
+      "load",
+      34716668
+    ],
+    [
+      "main",
+      34716420,
+      "load",
+      34716632
+    ],
+    [
+      "main",
+      34716424,
+      "load",
+      34716372
+    ],
+    [
+      "main",
+      34716428,
+      "load",
+      34716684
+    ],
+    [
+      "main",
+      34716432,
+      "load",
+      34716772
+    ],
+    [
+      "main",
+      34716436,
+      "load",
+      34716368
+    ]
+  ],
+  "typed_locale_parent_fields": {
+    "gMslCLocaleAmPmStorage": 0,
+    "gMslCLocaleDateTimeFormatStorage": 4,
+    "gMslCLocaleDateFormatStorage": 12,
+    "gMslCLocaleTimeFormatStorage": 16,
+    "gMslCLocaleDayNamesStorage": 20,
+    "gMslCLocaleMonthNamesStorage": 24,
+    "gMslCLocaleTimeZoneStorage": 28
+  },
+  "DGT_four_vectors": [
+    {
+      "test_index": 0,
+      "sample_address": "0x211b9e4",
+      "expected_address": "0x211ba18",
+      "repeat": 1,
+      "expected20_equal": true
+    },
+    {
+      "test_index": 1,
+      "sample_address": "0x211ba48",
+      "expected_address": "0x211ba30",
+      "repeat": 1,
+      "expected20_equal": true
+    },
+    {
+      "test_index": 2,
+      "sample_address": "0x211b9ac",
+      "expected_address": "0x211b9e8",
+      "repeat": 1000000,
+      "expected20_equal": true
+    },
+    {
+      "test_index": 3,
+      "sample_address": "0x211ba84",
+      "expected_address": "0x211ba00",
+      "repeat": 10,
+      "expected20_equal": true
+    }
+  ],
+  "decimal11_exact_literal_rationals": [
+    {
+      "old": "data_0211bd30",
+      "power": -64,
+      "digit_count": 45,
+      "decoder_exponent": -20,
+      "exact_literal_rational_equal_to_two_power": true,
+      "runtime_decoder_truncation_rounding_not_repaired": true
+    },
+    {
+      "old": "data_0211bd60",
+      "power": -53,
+      "digit_count": 38,
+      "decoder_exponent": -16,
+      "exact_literal_rational_equal_to_two_power": true,
+      "runtime_decoder_truncation_rounding_not_repaired": true
+    },
+    {
+      "old": "data_0211bda0",
+      "power": -16,
+      "digit_count": 12,
+      "decoder_exponent": -5,
+      "exact_literal_rational_equal_to_two_power": true,
+      "runtime_decoder_truncation_rounding_not_repaired": true
+    },
+    {
+      "old": "data_0211bdb0",
+      "power": -8,
+      "digit_count": 6,
+      "decoder_exponent": -3,
+      "exact_literal_rational_equal_to_two_power": true,
+      "runtime_decoder_truncation_rounding_not_repaired": true
+    },
+    {
+      "old": "data_0211bdb8",
+      "power": -7,
+      "digit_count": 5,
+      "decoder_exponent": -3,
+      "exact_literal_rational_equal_to_two_power": true,
+      "runtime_decoder_truncation_rounding_not_repaired": true
+    },
+    {
+      "old": "data_0211bdc0",
+      "power": -6,
+      "digit_count": 5,
+      "decoder_exponent": -2,
+      "exact_literal_rational_equal_to_two_power": true,
+      "runtime_decoder_truncation_rounding_not_repaired": true
+    },
+    {
+      "old": "data_0211bdc8",
+      "power": -5,
+      "digit_count": 4,
+      "decoder_exponent": -2,
+      "exact_literal_rational_equal_to_two_power": true,
+      "runtime_decoder_truncation_rounding_not_repaired": true
+    },
+    {
+      "old": "data_0211bdd8",
+      "power": -2,
+      "digit_count": 2,
+      "decoder_exponent": -1,
+      "exact_literal_rational_equal_to_two_power": true,
+      "runtime_decoder_truncation_rounding_not_repaired": true
+    },
+    {
+      "old": "data_0211bddc",
+      "power": -1,
+      "digit_count": 1,
+      "decoder_exponent": -1,
+      "exact_literal_rational_equal_to_two_power": true,
+      "runtime_decoder_truncation_rounding_not_repaired": true
+    },
+    {
+      "old": "data_0211bde0",
+      "power": 0,
+      "digit_count": 1,
+      "decoder_exponent": 0,
+      "exact_literal_rational_equal_to_two_power": true,
+      "runtime_decoder_truncation_rounding_not_repaired": true
+    },
+    {
+      "old": "data_0211bde4",
+      "power": 1,
+      "digit_count": 1,
+      "decoder_exponent": 0,
+      "exact_literal_rational_equal_to_two_power": true,
+      "runtime_decoder_truncation_rounding_not_repaired": true
+    }
+  ],
+  "current_complete_models6": [
+    {
+      "owner": "MslPrintf_FormatHexFloat",
+      "source": {
+        "path": "src/main/MslPrintf_FormatHexFloat.c",
+        "sha256": "5d7844ebbbcf4993335bc9d4ad1b6bd8fef6626909f594570047a6dbd407d1ad",
+        "bytes": 4025
+      },
+      "frozen_model": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/sources/src/main/MslPrintf_FormatHexFloat.c",
+        "sha256": "5d7844ebbbcf4993335bc9d4ad1b6bd8fef6626909f594570047a6dbd407d1ad",
+        "bytes": 4025
+      },
+      "prior_native_log": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/inputs/build/research/names/naming-pass1/main_ranked_packs_01/001_receivers/MslPrintf_FormatHexFloat.txt",
+        "sha256": "5eee47d489970b72c14063991df4b2f158d3e0d22954bf66cc95a22299f6d14f",
+        "bytes": 664
+      },
+      "current_source_exact": true,
+      "basis": "Exact current source reuse of retained native-backed full model,not a new native/compiler observation"
+    },
+    {
+      "owner": "MslPrintf_FormatDecimalFloat",
+      "source": {
+        "path": "src/main/MslPrintf_FormatDecimalFloat.c",
+        "sha256": "03a5ec80479b82575909b8cae499e44ac4e2bff7787b3d6a43b36d0005147934",
+        "bytes": 5731
+      },
+      "frozen_model": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/sources/src/main/MslPrintf_FormatDecimalFloat.c",
+        "sha256": "03a5ec80479b82575909b8cae499e44ac4e2bff7787b3d6a43b36d0005147934",
+        "bytes": 5731
+      },
+      "prior_native_log": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/inputs/build/research/names/naming-pass1/main_ranked_packs_01/001_receivers/MslPrintf_FormatDecimalFloat.txt",
+        "sha256": "1b155c93f7f5cf23b72e4dcada6b88f0fd01773d2f32da258f50dcaab5b8dc49",
+        "bytes": 518
+      },
+      "current_source_exact": true,
+      "basis": "Exact current source reuse of retained native-backed full model,not a new native/compiler observation"
+    },
+    {
+      "owner": "MslPrintf_FormatOutput",
+      "source": {
+        "path": "src/main/MslPrintf_FormatOutput.c",
+        "sha256": "7e9672a64af1f99caef5f403c18082cc100c79f19185d5fbb43b921329d276cb",
+        "bytes": 9921
+      },
+      "frozen_model": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/sources/src/main/MslPrintf_FormatOutput.c",
+        "sha256": "7e9672a64af1f99caef5f403c18082cc100c79f19185d5fbb43b921329d276cb",
+        "bytes": 9921
+      },
+      "prior_native_log": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/inputs/build/research/names/naming-pass1/main_ranked_packs_01/001_receivers/MslPrintf_FormatOutput.txt",
+        "sha256": "4ada46ec658dde37417611afde7ab9ebb028ab2e4a134000fa98c2c12c6110fe",
+        "bytes": 1359
+      },
+      "current_source_exact": true,
+      "basis": "Exact current source reuse of retained native-backed full model,not a new native/compiler observation"
+    },
+    {
+      "owner": "MslDecimal_ConvertPowerOfTwo",
+      "source": {
+        "path": "src/main/MslDecimal_ConvertPowerOfTwo.c",
+        "sha256": "e592762e42c5a3b41f80ce37ccd1d03e9b026babdea3e6f0fe7c5922ef7fdca4",
+        "bytes": 3319
+      },
+      "frozen_model": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/sources/src/main/MslDecimal_ConvertPowerOfTwo.c",
+        "sha256": "e592762e42c5a3b41f80ce37ccd1d03e9b026babdea3e6f0fe7c5922ef7fdca4",
+        "bytes": 3319
+      },
+      "prior_native_log": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/inputs/build/research/names/naming-pass1/main_ranked_packs_01/002_receivers/MslDecimal_ConvertPowerOfTwo.txt",
+        "sha256": "0eed5c4cee0dbc0e7a0f5d6df2e97cea98c747e25b1f1c0d33849c98182063fc",
+        "bytes": 519
+      },
+      "current_source_exact": true,
+      "basis": "Exact current source reuse of retained native-backed full model,not a new native/compiler observation"
+    },
+    {
+      "owner": "__str2dec",
+      "source": {
+        "path": "src/main/__str2dec.c",
+        "sha256": "5d5549b3b129134b033b0cdb47238930539cde7f864d36a004fffb3ed0d3dc7a",
+        "bytes": 832
+      },
+      "frozen_model": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/reused_sources/src/main/__str2dec.c",
+        "sha256": "5d5549b3b129134b033b0cdb47238930539cde7f864d36a004fffb3ed0d3dc7a",
+        "bytes": 832
+      },
+      "prior_snapshot": "build/research/names/naming-pass1/sdk_extra_12_source_snapshot.json",
+      "basis": "Existing exact primary/semantic full decoder reuse; not a new current brief"
+    },
+    {
+      "owner": "wcstombs",
+      "source": {
+        "path": "src/main/wcstombs.c",
+        "sha256": "bcf2c9fccc661f35be89abdc45476da873580ef68aa8cf0c39e9021710be919a",
+        "bytes": 504
+      },
+      "frozen_model": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/reused_sources/src/main/wcstombs.c",
+        "sha256": "bcf2c9fccc661f35be89abdc45476da873580ef68aa8cf0c39e9021710be919a",
+        "bytes": 504
+      },
+      "prior_snapshot": "build/research/names/naming-pass1/sdk_extra_12_source_snapshot.json",
+      "basis": "Existing exact primary/semantic full decoder reuse; not a new current brief"
+    }
+  ],
+  "original_holds": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/held.tsv",
+    "sha256": "a500be4e6186247420747a7e6d9b8ef3c8d4d2d955e0bb8b085f131abdb49d3d",
+    "bytes": 14051
+  },
+  "original_boundary_questions": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/prefix_tail_questions.json",
+    "sha256": "718ee2747fd3e0c4fb7e70fc710c3ee7c1d0a590dfde2cad2ec112a214991027",
+    "bytes": 35222
+  },
+  "current_linked289": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/linked_baseline_b567ccbd.json",
+    "sha256": "b5ad39edc9ed5e3c01437cbd1d467ae2243fca268cfb319f6fe64e31f7842529",
+    "bytes": 28606
+  },
+  "current_canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "da35aa172ab40db3e1fb5e1ce517cc38db15435fea68064271461a4b61fa95c4",
+    "bytes": 755304
+  },
+  "prior_canonical_target_rows": [],
+  "explicit_canonical_drop_revival_needed": false,
+  "whole_production_paths": 7711,
+  "effects": [
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "before_sha256": "4be36f3ab5bb524e1c8bf1abf32ada4523954bfa708c8b8a2ed8169056313461",
+      "projected_sha256": "a1f0760cab3ebd00cb61b2ad40b8530b52a97ecd48aed9bfefd021d78f896cb8",
+      "identifier_edits": 31,
+      "all_other_bytes_inverse_exact": true
+    },
+    {
+      "path": "src/main/MslDecimal_ConvertPowerOfTwo.c",
+      "before_sha256": "e592762e42c5a3b41f80ce37ccd1d03e9b026babdea3e6f0fe7c5922ef7fdca4",
+      "projected_sha256": "b745177e825e430660f845dec92705617d7b9a546e8039c491e976f2bca9856e",
+      "identifier_edits": 24,
+      "all_other_bytes_inverse_exact": true
+    },
+    {
+      "path": "src/main/MslPrintf_FormatDecimalFloat.c",
+      "before_sha256": "03a5ec80479b82575909b8cae499e44ac4e2bff7787b3d6a43b36d0005147934",
+      "projected_sha256": "c1599fdd08dbdc679f9e633010886e7497ef003c4a1218e74ae2bb339c80a3fc",
+      "identifier_edits": 8,
+      "all_other_bytes_inverse_exact": true
+    },
+    {
+      "path": "src/main/MslPrintf_FormatHexFloat.c",
+      "before_sha256": "5d7844ebbbcf4993335bc9d4ad1b6bd8fef6626909f594570047a6dbd407d1ad",
+      "projected_sha256": "981c869978acff521b36e7b169386e43038ba4682f9290795a5d2b4913d410b9",
+      "identifier_edits": 10,
+      "all_other_bytes_inverse_exact": true
+    },
+    {
+      "path": "src/main/MslPrintf_FormatOutput.c",
+      "before_sha256": "7e9672a64af1f99caef5f403c18082cc100c79f19185d5fbb43b921329d276cb",
+      "projected_sha256": "0d574035961c4e06b3f216afbd2430e65392310e3aa6f3f55ad49439dfc69a5e",
+      "identifier_edits": 4,
+      "all_other_bytes_inverse_exact": true
+    }
+  ],
+  "C_files": 4,
+  "C_tokens": 46,
+  "symbol_label_tokens": 31,
+  "moves_boundaries_new_symbols_types_ASM_macros_sidecar_changes": 0,
+  "base_role_vs_extent_contract": "Each symbol name identifies the proved role at its exact base. Existing full linked size remains an interval/export size, not evidence that every byte is classified payload or part of that semantic allocation. All73 trailing bytes and all31 exact-prefix/allocation/boundary questions remain unresolved.",
+  "own_compiler_native_DSD_Git_cache_production_actions": 0,
+  "execution_precision": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_second_review_b1/execution_precision.json",
+    "sha256": "1f242943b9f616ec324023099771df123f25fbe4db4e61511788b2353ae2f19a",
+    "bytes": 3904
+  }
+}

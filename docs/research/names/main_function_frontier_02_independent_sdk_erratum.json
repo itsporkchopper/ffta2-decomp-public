@@ -1,0 +1,51 @@
+{
+  "status": "MANDATORY_REASON_AND_METADATA_PRECISIONS_ORIGINALS_IMMUTABLE",
+  "original_table": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/out.tsv",
+    "sha256": "124d46b567ec32b78e31892c2bdfcf52d144b078d9f732ad3b106fdb159c5e7e",
+    "bytes": 9763
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/reviewed.tsv",
+    "sha256": "cab990b7e91f9bd06a9099115c3f2a0b949c54ae34a051d70f44194455a4ba38",
+    "bytes": 9772
+  },
+  "all_first_four_tuples_unchanged": true,
+  "row_reason_change": {
+    "owner": "func_020cb400",
+    "before": "Returns null when table0x11 is unavailable; otherwise clamps IDs0x19c..0x1ae and returns the corresponding eight-byte entry. Complete buy/sell consumers read base prices at+0/+2 and listing consumer uses word+6 in category7. Name identifies the lookup role, not a new data-owner alias or meaning for unconsumed word+4.",
+    "after": "Returns null when table0x11 is unavailable; otherwise clamps IDs0x19c..0x1ae and returns the corresponding eight-byte entry. Complete buy/sell consumers read base prices at+0/+2 and listing consumer reads the u16 at+6 in category7. Name identifies the lookup role, not a new data-owner alias or meaning for unconsumed u16 at+4.",
+    "proof": "Exact8-byte record is fouru16. ItemMenu_IsItemListed reads fieldd at+6; buy/sell read+0/+2. No+4 meaning is established."
+  },
+  "repeated_original_locations": [
+    "early_out.tsv",
+    "out.tsv",
+    "accepted_only.tsv",
+    "early_semantic_plan.json.rows[func_020cb400].reason"
+  ],
+  "metadata_precision": {
+    "original": "complete_models_ROM.models[].authority fresh20 current receipt on24records",
+    "actual": {
+      "targets24": 24,
+      "supports18": 18,
+      "prior_getter1": 1,
+      "author_models43": 43,
+      "peer_extra_event1": 1,
+      "peer_models44": 44
+    },
+    "scope": "Descriptive label stale; author structured counts and actual Root receipts correct. No compiler/source/record rewrite."
+  },
+  "lint_precision": "UiWindow root gUiWindows+0x20 storespercent/value andshowsits tree; UiElement calls update children. Prefix heuristic warning1/5 doesnot override exact root role.",
+  "guard_history": [
+    {
+      "chunk": "4fcb30",
+      "exit_code": 1,
+      "cause": "Read-only inspection used missing semantic_plan.json; actual frozen filename early_semantic_plan.json. No peer output/source/compiler variant."
+    },
+    {
+      "chunk": "6105bc",
+      "exit_code": 1,
+      "cause": "Read-only inspection assumed ABI_windows dict; actual schema list. Corrected inspection only. No source/compiler variant."
+    }
+  ]
+}

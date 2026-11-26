@@ -1,0 +1,34 @@
+{
+  "status": "PASS_ZERO_ERRORS_HEURISTIC_WARNING_RETAINED",
+  "actual_exit_code": 0,
+  "log": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/lint.log",
+    "sha256": "bc894a24e7aba0a696682b7f1901556fc05a1a4b0b655a077ea1719ee4d805cb",
+    "bytes": 142
+  },
+  "table": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/reviewed.tsv",
+    "sha256": "cab990b7e91f9bd06a9099115c3f2a0b949c54ae34a051d70f44194455a4ba38",
+    "bytes": 9772
+  },
+  "prefix_choice": "UiWindow root role independently supported; heuristics from child UiElement APIs are not ownership proofs.",
+  "Root_observed_warning": "func_020e035c -> UiWindow_SetPercentAndValue,prefix voteUiElement1/5",
+  "tools": [
+    {
+      "path": "tools/names.py",
+      "sha256": "c8d92e5dbca5eac825c45c5870c5bfe70491cfb40991c4d6fe11aab8659915ff",
+      "bytes": 26008
+    },
+    {
+      "path": "tools/namegraph.py",
+      "sha256": "259225c5e318674d3ac66ff58176183f9cba2bebe667b1f3bdc4fb113eb5a7e8",
+      "bytes": 9535
+    },
+    {
+      "path": "tools/rename.py",
+      "sha256": "d0a58b903c17876cf633434698ff7e85fd83f8003fba93a77fd66bfa7c53c71c",
+      "bytes": 9643
+    }
+  ],
+  "no_compiler_cache_or_alias_write": true
+}

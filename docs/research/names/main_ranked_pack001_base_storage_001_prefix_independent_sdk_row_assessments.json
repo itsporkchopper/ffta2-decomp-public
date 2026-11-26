@@ -1,0 +1,1968 @@
+{
+  "status": "31_BASE_STORAGE_ROLES_SUPPORTED_ZERO_BOUNDARY_AUTHORITY_PENDING_PEER",
+  "original_questions": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/prefix_tail_questions.json",
+    "sha256": "718ee2747fd3e0c4fb7e70fc710c3ee7c1d0a590dfde2cad2ec112a214991027",
+    "bytes": 35222
+  },
+  "original_tool_finding": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/tool_finding.json",
+    "sha256": "1dda8b94a30d42074c20dd098afc964aa0ccf9229996f7b9aed79f1730620722",
+    "bytes": 4227
+  },
+  "original_author_metadata": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/final_metadata.json",
+    "sha256": "93f2c3f63000db1aa2879473721a6f58acb3750910bb8cda0bc678158cebe2bb",
+    "bytes": 3755
+  },
+  "old_holds": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/held.tsv",
+    "sha256": "a500be4e6186247420747a7e6d9b8ef3c8d4d2d955e0bb8b085f131abdb49d3d",
+    "bytes": 14051
+  },
+  "old_holds_copy": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/inputs/held.tsv",
+    "sha256": "a500be4e6186247420747a7e6d9b8ef3c8d4d2d955e0bb8b085f131abdb49d3d",
+    "bytes": 14051
+  },
+  "linked_witness": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/linked_baseline_141d5291.json",
+    "sha256": "e6b02f41b385f802dccd3605a7bcc33c82c7f2434dc813d91da5dc9e3a9b0dda",
+    "bytes": 4988
+  },
+  "original_main_image": {
+    "path": "extract/usa/arm9/arm9.bin",
+    "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330",
+    "bytes": 1173728
+  },
+  "used_existing_readonly_ELF_reader": {
+    "path": "build/research/names/naming-pass1/sdk_extra_11_msl_inventory.py",
+    "sha256": "f6535c9e2bb4cbe1a3bd6b582a3f2f2a398a9ed4b09ab5a3f64d037c8173c4a2",
+    "bytes": 3340
+  },
+  "current_models6": [
+    {
+      "owner": "MslPrintf_FormatHexFloat",
+      "source": {
+        "path": "src/main/MslPrintf_FormatHexFloat.c",
+        "sha256": "5d7844ebbbcf4993335bc9d4ad1b6bd8fef6626909f594570047a6dbd407d1ad",
+        "bytes": 4025
+      },
+      "frozen_model": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/sources/src/main/MslPrintf_FormatHexFloat.c",
+        "sha256": "5d7844ebbbcf4993335bc9d4ad1b6bd8fef6626909f594570047a6dbd407d1ad",
+        "bytes": 4025
+      },
+      "prior_native_log": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/inputs/build/research/names/naming-pass1/main_ranked_packs_01/001_receivers/MslPrintf_FormatHexFloat.txt",
+        "sha256": "5eee47d489970b72c14063991df4b2f158d3e0d22954bf66cc95a22299f6d14f",
+        "bytes": 664
+      },
+      "current_source_exact": true,
+      "basis": "Exact current source reuse of retained native-backed full model,not a new native/compiler observation"
+    },
+    {
+      "owner": "MslPrintf_FormatDecimalFloat",
+      "source": {
+        "path": "src/main/MslPrintf_FormatDecimalFloat.c",
+        "sha256": "03a5ec80479b82575909b8cae499e44ac4e2bff7787b3d6a43b36d0005147934",
+        "bytes": 5731
+      },
+      "frozen_model": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/sources/src/main/MslPrintf_FormatDecimalFloat.c",
+        "sha256": "03a5ec80479b82575909b8cae499e44ac4e2bff7787b3d6a43b36d0005147934",
+        "bytes": 5731
+      },
+      "prior_native_log": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/inputs/build/research/names/naming-pass1/main_ranked_packs_01/001_receivers/MslPrintf_FormatDecimalFloat.txt",
+        "sha256": "1b155c93f7f5cf23b72e4dcada6b88f0fd01773d2f32da258f50dcaab5b8dc49",
+        "bytes": 518
+      },
+      "current_source_exact": true,
+      "basis": "Exact current source reuse of retained native-backed full model,not a new native/compiler observation"
+    },
+    {
+      "owner": "MslPrintf_FormatOutput",
+      "source": {
+        "path": "src/main/MslPrintf_FormatOutput.c",
+        "sha256": "7e9672a64af1f99caef5f403c18082cc100c79f19185d5fbb43b921329d276cb",
+        "bytes": 9921
+      },
+      "frozen_model": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/sources/src/main/MslPrintf_FormatOutput.c",
+        "sha256": "7e9672a64af1f99caef5f403c18082cc100c79f19185d5fbb43b921329d276cb",
+        "bytes": 9921
+      },
+      "prior_native_log": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/inputs/build/research/names/naming-pass1/main_ranked_packs_01/001_receivers/MslPrintf_FormatOutput.txt",
+        "sha256": "4ada46ec658dde37417611afde7ab9ebb028ab2e4a134000fa98c2c12c6110fe",
+        "bytes": 1359
+      },
+      "current_source_exact": true,
+      "basis": "Exact current source reuse of retained native-backed full model,not a new native/compiler observation"
+    },
+    {
+      "owner": "MslDecimal_ConvertPowerOfTwo",
+      "source": {
+        "path": "src/main/MslDecimal_ConvertPowerOfTwo.c",
+        "sha256": "e592762e42c5a3b41f80ce37ccd1d03e9b026babdea3e6f0fe7c5922ef7fdca4",
+        "bytes": 3319
+      },
+      "frozen_model": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/sources/src/main/MslDecimal_ConvertPowerOfTwo.c",
+        "sha256": "e592762e42c5a3b41f80ce37ccd1d03e9b026babdea3e6f0fe7c5922ef7fdca4",
+        "bytes": 3319
+      },
+      "prior_native_log": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/inputs/build/research/names/naming-pass1/main_ranked_packs_01/002_receivers/MslDecimal_ConvertPowerOfTwo.txt",
+        "sha256": "0eed5c4cee0dbc0e7a0f5d6df2e97cea98c747e25b1f1c0d33849c98182063fc",
+        "bytes": 519
+      },
+      "current_source_exact": true,
+      "basis": "Exact current source reuse of retained native-backed full model,not a new native/compiler observation"
+    },
+    {
+      "owner": "__str2dec",
+      "source": {
+        "path": "src/main/__str2dec.c",
+        "sha256": "5d5549b3b129134b033b0cdb47238930539cde7f864d36a004fffb3ed0d3dc7a",
+        "bytes": 832
+      },
+      "frozen_model": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/reused_sources/src/main/__str2dec.c",
+        "sha256": "5d5549b3b129134b033b0cdb47238930539cde7f864d36a004fffb3ed0d3dc7a",
+        "bytes": 832
+      },
+      "prior_snapshot": "build/research/names/naming-pass1/sdk_extra_12_source_snapshot.json",
+      "basis": "Existing exact primary/semantic full decoder reuse; not a new current brief"
+    },
+    {
+      "owner": "wcstombs",
+      "source": {
+        "path": "src/main/wcstombs.c",
+        "sha256": "bcf2c9fccc661f35be89abdc45476da873580ef68aa8cf0c39e9021710be919a",
+        "bytes": 504
+      },
+      "frozen_model": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/reused_sources/src/main/wcstombs.c",
+        "sha256": "bcf2c9fccc661f35be89abdc45476da873580ef68aa8cf0c39e9021710be919a",
+        "bytes": 504
+      },
+      "prior_snapshot": "build/research/names/naming-pass1/sdk_extra_12_source_snapshot.json",
+      "basis": "Existing exact primary/semantic full decoder reuse; not a new current brief"
+    }
+  ],
+  "rows31": [
+    {
+      "owner": "data_0211b9e8",
+      "proposed_base_storage_alias": "gDgtHash2Test2ExpectedDigestStorage",
+      "address": 34716136,
+      "linked_bytes": 24,
+      "linked_end": 34716160,
+      "known_primary_prefix_bytes": 21,
+      "unclassified_tail_bytes": 3,
+      "known_role": "Exact SDK Hash2 test2 expected_digest address in the independently matched processor/vector group; metadata role only,not an assertion that the SDK test API is called by live ROM code.",
+      "role_family": "DGT_VECTOR_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_13_reference/sdk_dgt_libdgt.a",
+        "sha256": "89e3b334a6f3c80b10c200c34a37c004a8cdc2daab39721736c2336924afd241",
+        "bytes": 20408
+      },
+      "member": "hash2.o",
+      "primary_symbol": "@8394",
+      "primary_section": 11,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 21,
+      "primary_section_bytes": 21,
+      "primary_section_alignment": 1,
+      "primary_sha256": "bba93370b35d0920e010c4f60d052f576053b4f41230685097ca22a666101f93",
+      "whole_current_sha256": "08f3ee09ef9fa3e39efcef794b55779f5100fcc2a45754a98836ba562f5b64cc",
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "tail_all_zero": true,
+      "original_linked_export": "0211b9e8 00000018 N data_0211b9e8",
+      "qualified_refs": [
+        {
+          "source": "gDgtHash2ProcessorAndTestVectors",
+          "module": "main",
+          "site": 34716092,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211b9e8",
+          "word": "0x211b9e8",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211b9e8",
+        "-",
+        "drop",
+        "Hold: known DGT Hash2 test 2 expected digest literal (20 digest bytes plus original literal terminator) occupies the exact 21-byte primary prefix of the current 24-byte linked export. The remaining 3 bytes at 0x211b9fd..0x211ba00 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211ba00",
+      "proposed_base_storage_alias": "gDgtHash2Test3ExpectedDigestStorage",
+      "address": 34716160,
+      "linked_bytes": 24,
+      "linked_end": 34716184,
+      "known_primary_prefix_bytes": 21,
+      "unclassified_tail_bytes": 3,
+      "known_role": "Exact SDK Hash2 test3 expected_digest address in the independently matched processor/vector group; metadata role only,not an assertion that the SDK test API is called by live ROM code.",
+      "role_family": "DGT_VECTOR_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_13_reference/sdk_dgt_libdgt.a",
+        "sha256": "89e3b334a6f3c80b10c200c34a37c004a8cdc2daab39721736c2336924afd241",
+        "bytes": 20408
+      },
+      "member": "hash2.o",
+      "primary_symbol": "@8395",
+      "primary_section": 12,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 21,
+      "primary_section_bytes": 21,
+      "primary_section_alignment": 1,
+      "primary_sha256": "724ea4e79c82c034850e3850e9ac507d5f70990b10375ea098f271ac02e5f7aa",
+      "whole_current_sha256": "5082a45efe2dc2a4a2a60937eee5cda3079d491afc2d3696301740e8c5c567b2",
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "tail_all_zero": true,
+      "original_linked_export": "0211ba00 00000018 N data_0211ba00",
+      "qualified_refs": [
+        {
+          "source": "gDgtHash2ProcessorAndTestVectors",
+          "module": "main",
+          "site": 34716096,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211ba00",
+          "word": "0x211ba00",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211ba00",
+        "-",
+        "drop",
+        "Hold: known DGT Hash2 test 3 expected digest literal (20 digest bytes plus original literal terminator) occupies the exact 21-byte primary prefix of the current 24-byte linked export. The remaining 3 bytes at 0x211ba15..0x211ba18 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211ba18",
+      "proposed_base_storage_alias": "gDgtHash2Test0ExpectedDigestStorage",
+      "address": 34716184,
+      "linked_bytes": 24,
+      "linked_end": 34716208,
+      "known_primary_prefix_bytes": 21,
+      "unclassified_tail_bytes": 3,
+      "known_role": "Exact SDK Hash2 test0 expected_digest address in the independently matched processor/vector group; metadata role only,not an assertion that the SDK test API is called by live ROM code.",
+      "role_family": "DGT_VECTOR_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_13_reference/sdk_dgt_libdgt.a",
+        "sha256": "89e3b334a6f3c80b10c200c34a37c004a8cdc2daab39721736c2336924afd241",
+        "bytes": 20408
+      },
+      "member": "hash2.o",
+      "primary_symbol": "@8392",
+      "primary_section": 13,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 21,
+      "primary_section_bytes": 21,
+      "primary_section_alignment": 1,
+      "primary_sha256": "14d736d59d1afb75fc877024afd44c7e28f5d4983eec0cb815e2a9e5fd770375",
+      "whole_current_sha256": "8640874119a60b5e0759ce69b58416a2f1934d5332252d052520c5ae2314566f",
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "tail_all_zero": true,
+      "original_linked_export": "0211ba18 00000018 N data_0211ba18",
+      "qualified_refs": [
+        {
+          "source": "gDgtHash2ProcessorAndTestVectors",
+          "module": "main",
+          "site": 34716084,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211ba18",
+          "word": "0x211ba18",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211ba18",
+        "-",
+        "drop",
+        "Hold: known DGT Hash2 test 0 expected digest literal (20 digest bytes plus original literal terminator) occupies the exact 21-byte primary prefix of the current 24-byte linked export. The remaining 3 bytes at 0x211ba2d..0x211ba30 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211ba30",
+      "proposed_base_storage_alias": "gDgtHash2Test1ExpectedDigestStorage",
+      "address": 34716208,
+      "linked_bytes": 24,
+      "linked_end": 34716232,
+      "known_primary_prefix_bytes": 21,
+      "unclassified_tail_bytes": 3,
+      "known_role": "Exact SDK Hash2 test1 expected_digest address in the independently matched processor/vector group; metadata role only,not an assertion that the SDK test API is called by live ROM code.",
+      "role_family": "DGT_VECTOR_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_13_reference/sdk_dgt_libdgt.a",
+        "sha256": "89e3b334a6f3c80b10c200c34a37c004a8cdc2daab39721736c2336924afd241",
+        "bytes": 20408
+      },
+      "member": "hash2.o",
+      "primary_symbol": "@8393",
+      "primary_section": 14,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 21,
+      "primary_section_bytes": 21,
+      "primary_section_alignment": 1,
+      "primary_sha256": "62a922c335bf6ca171a9fc2f1872ad0c520089370ef82aa168076ff50339c07e",
+      "whole_current_sha256": "880852973fe397912c1168bbc8402d7577896ccbc447211be75aa586dd9fe797",
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "tail_all_zero": true,
+      "original_linked_export": "0211ba30 00000018 N data_0211ba30",
+      "qualified_refs": [
+        {
+          "source": "gDgtHash2ProcessorAndTestVectors",
+          "module": "main",
+          "site": 34716088,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211ba30",
+          "word": "0x211ba30",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211ba30",
+        "-",
+        "drop",
+        "Hold: known DGT Hash2 test 1 expected digest literal (20 digest bytes plus original literal terminator) occupies the exact 21-byte primary prefix of the current 24-byte linked export. The remaining 3 bytes at 0x211ba45..0x211ba48 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211ba48",
+      "proposed_base_storage_alias": "gDgtHash2Test1InputStorage",
+      "address": 34716232,
+      "linked_bytes": 60,
+      "linked_end": 34716292,
+      "known_primary_prefix_bytes": 57,
+      "unclassified_tail_bytes": 3,
+      "known_role": "Exact SDK Hash2 test1 input address in the independently matched processor/vector group; metadata role only,not an assertion that the SDK test API is called by live ROM code.",
+      "role_family": "DGT_VECTOR_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_13_reference/sdk_dgt_libdgt.a",
+        "sha256": "89e3b334a6f3c80b10c200c34a37c004a8cdc2daab39721736c2336924afd241",
+        "bytes": 20408
+      },
+      "member": "hash2.o",
+      "primary_symbol": "@8389",
+      "primary_section": 16,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 57,
+      "primary_section_bytes": 57,
+      "primary_section_alignment": 1,
+      "primary_sha256": "414b82d6bb8c084dbc9d50f3e68c5b2a9fa93d17d9c45954c3073239ab0dd241",
+      "whole_current_sha256": "f0151dc998951c10d70f09292876fc9780ef187ed57f61ea3d0e391d1ff48c01",
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "tail_all_zero": true,
+      "original_linked_export": "0211ba48 0000003c N data_0211ba48",
+      "qualified_refs": [
+        {
+          "source": "gDgtHash2ProcessorAndTestVectors",
+          "module": "main",
+          "site": 34716104,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211ba48",
+          "word": "0x211ba48",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211ba48",
+        "-",
+        "drop",
+        "Hold: known DGT Hash2 test 1 sample input occupies the exact 57-byte primary prefix of the current 60-byte linked export. The remaining 3 bytes at 0x211ba81..0x211ba84 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211ba84",
+      "proposed_base_storage_alias": "gDgtHash2Test3InputStorage",
+      "address": 34716292,
+      "linked_bytes": 68,
+      "linked_end": 34716360,
+      "known_primary_prefix_bytes": 65,
+      "unclassified_tail_bytes": 3,
+      "known_role": "Exact SDK Hash2 test3 input address in the independently matched processor/vector group; metadata role only,not an assertion that the SDK test API is called by live ROM code.",
+      "role_family": "DGT_VECTOR_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_13_reference/sdk_dgt_libdgt.a",
+        "sha256": "89e3b334a6f3c80b10c200c34a37c004a8cdc2daab39721736c2336924afd241",
+        "bytes": 20408
+      },
+      "member": "hash2.o",
+      "primary_symbol": "@8391",
+      "primary_section": 17,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 65,
+      "primary_section_bytes": 65,
+      "primary_section_alignment": 1,
+      "primary_sha256": "7e91538c44e5ad502aaceef5fe1a9a144d359efb31c323572125ff45f49cfc25",
+      "whole_current_sha256": "c6d8071cf8921d4fed444e9e8f85f2422ee5dd8dbbebe27ee72480fad7814103",
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "tail_all_zero": true,
+      "original_linked_export": "0211ba84 00000044 N data_0211ba84",
+      "qualified_refs": [
+        {
+          "source": "gDgtHash2ProcessorAndTestVectors",
+          "module": "main",
+          "site": 34716112,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211ba84",
+          "word": "0x211ba84",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211ba84",
+        "-",
+        "drop",
+        "Hold: known DGT Hash2 test 3 sample input occupies the exact 65-byte primary prefix of the current 68-byte linked export. The remaining 3 bytes at 0x211bac5..0x211bac8 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bad0",
+      "proposed_base_storage_alias": "gMslCLocaleTimeZoneStorage",
+      "address": 34716368,
+      "linked_bytes": 4,
+      "linked_end": 34716372,
+      "known_primary_prefix_bytes": 1,
+      "unclassified_tail_bytes": 3,
+      "known_role": "Exact typed C-locale Time.TimeZone pointer target; parent field offset28.",
+      "role_family": "LOCALE_PARENT_FIELD_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "locale.o",
+      "primary_symbol": "@382",
+      "primary_section": 5,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 1,
+      "primary_section_bytes": 1,
+      "primary_section_alignment": 1,
+      "primary_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "whole_current_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bad0 00000004 N data_0211bad0",
+      "qualified_refs": [
+        {
+          "source": "gMslCLocaleTime",
+          "module": "main",
+          "site": 34716436,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bad0",
+          "word": "0x211bad0",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bad0",
+        "-",
+        "drop",
+        "Hold: known C-locale time component TimeZone literal occupies the exact 1-byte primary prefix of the current 4-byte linked export. The remaining 3 bytes at 0x211bad1..0x211bad4 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bad4",
+      "proposed_base_storage_alias": "gMslCLocaleTimeFormatStorage",
+      "address": 34716372,
+      "linked_bytes": 4,
+      "linked_end": 34716376,
+      "known_primary_prefix_bytes": 3,
+      "unclassified_tail_bytes": 1,
+      "known_role": "Exact typed C-locale Time.Time_Format pointer target; parent field offset16.",
+      "role_family": "LOCALE_PARENT_FIELD_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "locale.o",
+      "primary_symbol": "@379",
+      "primary_section": 6,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 3,
+      "primary_section_bytes": 3,
+      "primary_section_alignment": 1,
+      "primary_sha256": "859aa01589ce94676ce1aaacdf98e26ad182b35db7b578b922b9bfc898ffa70f",
+      "whole_current_sha256": "6d6809df9f9f5b88708e348ed1c0f50ecc3e48dbf93e4c30eaaff160a9b4349c",
+      "tail_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bad4 00000004 N data_0211bad4",
+      "qualified_refs": [
+        {
+          "source": "gMslCLocaleTime",
+          "module": "main",
+          "site": 34716424,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bad4",
+          "word": "0x211bad4",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bad4",
+        "-",
+        "drop",
+        "Hold: known C-locale time component Time_Format literal occupies the exact 3-byte primary prefix of the current 4-byte linked export. The remaining 1 bytes at 0x211bad7..0x211bad8 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bad8",
+      "proposed_base_storage_alias": "gMslCLocaleAmPmStorage",
+      "address": 34716376,
+      "linked_bytes": 8,
+      "linked_end": 34716384,
+      "known_primary_prefix_bytes": 6,
+      "unclassified_tail_bytes": 2,
+      "known_role": "Exact typed C-locale Time.am_pm pointer target; parent field offset0.",
+      "role_family": "LOCALE_PARENT_FIELD_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "locale.o",
+      "primary_symbol": "@375",
+      "primary_section": 7,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 6,
+      "primary_section_bytes": 6,
+      "primary_section_alignment": 1,
+      "primary_sha256": "9cdb164d5406d2b457f8e3a4984ac427c2e7ba810d054215743118e3eea70322",
+      "whole_current_sha256": "d6f232101fe093319ac0f47fcf618965c9fbf187eb52d319a7911fdaeceb6689",
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bad8 00000008 N data_0211bad8",
+      "qualified_refs": [
+        {
+          "source": "gMslCLocaleTime",
+          "module": "main",
+          "site": 34716408,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bad8",
+          "word": "0x211bad8",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bad8",
+        "-",
+        "drop",
+        "Hold: known C-locale time component am_pm literal occupies the exact 6-byte primary prefix of the current 8-byte linked export. The remaining 2 bytes at 0x211bade..0x211bae0 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bbd8",
+      "proposed_base_storage_alias": "gMslCLocaleDateFormatStorage",
+      "address": 34716632,
+      "linked_bytes": 12,
+      "linked_end": 34716644,
+      "known_primary_prefix_bytes": 9,
+      "unclassified_tail_bytes": 3,
+      "known_role": "Exact typed C-locale Time.Date_Format pointer target; parent field offset12.",
+      "role_family": "LOCALE_PARENT_FIELD_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "locale.o",
+      "primary_symbol": "@378",
+      "primary_section": 10,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 9,
+      "primary_section_bytes": 9,
+      "primary_section_alignment": 1,
+      "primary_sha256": "ecaa3ec252e886b2586449b263c40df944854378f674b4031321bd220035c704",
+      "whole_current_sha256": "bf378c0689ddc062ab3090b9fcd26797dda405d5c8d473f54c342885351d1462",
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bbd8 0000000c N data_0211bbd8",
+      "qualified_refs": [
+        {
+          "source": "gMslCLocaleTime",
+          "module": "main",
+          "site": 34716420,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bbd8",
+          "word": "0x211bbd8",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bbd8",
+        "-",
+        "drop",
+        "Hold: known C-locale time component Date_Format literal occupies the exact 9-byte primary prefix of the current 12-byte linked export. The remaining 3 bytes at 0x211bbe1..0x211bbe4 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bbfc",
+      "proposed_base_storage_alias": "gMslCLocaleDateTimeFormatStorage",
+      "address": 34716668,
+      "linked_bytes": 16,
+      "linked_end": 34716684,
+      "known_primary_prefix_bytes": 15,
+      "unclassified_tail_bytes": 1,
+      "known_role": "Exact typed C-locale Time.DateTime_Format pointer target; parent field offset4.",
+      "role_family": "LOCALE_PARENT_FIELD_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "locale.o",
+      "primary_symbol": "@376",
+      "primary_section": 14,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 15,
+      "primary_section_bytes": 15,
+      "primary_section_alignment": 1,
+      "primary_sha256": "d13341349c33276766e1718cb2cacaa58b9f10a1f4b7369904886fdb4dac6c17",
+      "whole_current_sha256": "ab8cf1ab8b4a1c0164e9301d1026c0491b14f59c8fa25c5831de927452cbf38e",
+      "tail_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bbfc 00000010 N data_0211bbfc",
+      "qualified_refs": [
+        {
+          "source": "gMslCLocaleTime",
+          "module": "main",
+          "site": 34716412,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bbfc",
+          "word": "0x211bbfc",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bbfc",
+        "-",
+        "drop",
+        "Hold: known C-locale time component DateTime_Format literal occupies the exact 15-byte primary prefix of the current 16-byte linked export. The remaining 1 bytes at 0x211bc0b..0x211bc0c stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bc0c",
+      "proposed_base_storage_alias": "gMslCLocaleDayNamesStorage",
+      "address": 34716684,
+      "linked_bytes": 88,
+      "linked_end": 34716772,
+      "known_primary_prefix_bytes": 85,
+      "unclassified_tail_bytes": 3,
+      "known_role": "Exact typed C-locale Time.Day_Names pointer target; parent field offset20.",
+      "role_family": "LOCALE_PARENT_FIELD_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "locale.o",
+      "primary_symbol": "@380",
+      "primary_section": 15,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 85,
+      "primary_section_bytes": 85,
+      "primary_section_alignment": 1,
+      "primary_sha256": "49e14a52b7c09c7a1e68ec326e2b574b2820287f6988cb086ab38d855abe7f7c",
+      "whole_current_sha256": "f3350f91c71f0febf52fea52d1e8255e9f14b5b7a2673220d94b660ebb08b01e",
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bc0c 00000058 N data_0211bc0c",
+      "qualified_refs": [
+        {
+          "source": "gMslCLocaleTime",
+          "module": "main",
+          "site": 34716428,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bc0c",
+          "word": "0x211bc0c",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bc0c",
+        "-",
+        "drop",
+        "Hold: known C-locale time component Day_Names literal occupies the exact 85-byte primary prefix of the current 88-byte linked export. The remaining 3 bytes at 0x211bc61..0x211bc64 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bc64",
+      "proposed_base_storage_alias": "gMslCLocaleMonthNamesStorage",
+      "address": 34716772,
+      "linked_bytes": 136,
+      "linked_end": 34716908,
+      "known_primary_prefix_bytes": 134,
+      "unclassified_tail_bytes": 2,
+      "known_role": "Exact typed C-locale Time.MonthNames pointer target; parent field offset24.",
+      "role_family": "LOCALE_PARENT_FIELD_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "locale.o",
+      "primary_symbol": "@381",
+      "primary_section": 16,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 134,
+      "primary_section_bytes": 134,
+      "primary_section_alignment": 1,
+      "primary_sha256": "5e5e5531d919c932282a258c6eb143b5202cb701b47dd4f3778842f075b62a64",
+      "whole_current_sha256": "bc90e6c457c8ee8806679b90844583b4e447769b5712f9a3dd5c1568fcf7c069",
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bc64 00000088 N data_0211bc64",
+      "qualified_refs": [
+        {
+          "source": "gMslCLocaleTime",
+          "module": "main",
+          "site": 34716432,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bc64",
+          "word": "0x211bc64",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bc64",
+        "-",
+        "drop",
+        "Hold: known C-locale time component MonthNames literal occupies the exact 134-byte primary prefix of the current 136-byte linked export. The remaining 2 bytes at 0x211bcea..0x211bcec stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bcec",
+      "proposed_base_storage_alias": "gMslPrintfHexFloatZeroStorage",
+      "address": 34716908,
+      "linked_bytes": 8,
+      "linked_end": 34716916,
+      "known_primary_prefix_bytes": 6,
+      "unclassified_tail_bytes": 2,
+      "known_role": "Complete current formatter/decoder proves hex-float zero-output fixed6-byte copy.",
+      "role_family": "PRINTF_LITERAL_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "printf.o",
+      "primary_symbol": "@2297",
+      "primary_section": 15,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 6,
+      "primary_section_bytes": 6,
+      "primary_section_alignment": 1,
+      "primary_sha256": "f969da826c94ab0ba770df0187fd0a7c323f4a8cb5df612bce8dcfda0e7b55c1",
+      "whole_current_sha256": "abcdffc3737aff1107165216c7f6da6f2e71fe6e4d02ecca50533e4fc7da3b58",
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bcec 00000008 N data_0211bcec",
+      "qualified_refs": [
+        {
+          "source": "MslPrintf_FormatHexFloat",
+          "module": "main",
+          "site": 33631708,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bcec",
+          "word": "0x211bcec",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bcec",
+        "-",
+        "drop",
+        "Hold: known hexadecimal floating zero output literal occupies the exact 6-byte primary prefix of the current 8-byte linked export. The remaining 2 bytes at 0x211bcf2..0x211bcf4 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bcf4",
+      "proposed_base_storage_alias": "gMslPrintfNegativeUppercaseInfinityStorage",
+      "address": 34716916,
+      "linked_bytes": 8,
+      "linked_end": 34716924,
+      "known_primary_prefix_bytes": 5,
+      "unclassified_tail_bytes": 3,
+      "known_role": "Complete current formatter/decoder proves negative uppercase infinity fixed5-byte copies.",
+      "role_family": "PRINTF_LITERAL_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "printf.o",
+      "primary_symbol": "@2298",
+      "primary_section": 16,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 5,
+      "primary_section_bytes": 5,
+      "primary_section_alignment": 1,
+      "primary_sha256": "5bbf963e69c91eab1082b553b4c637d10817e62ee254ea8bbe8f69b6f04eca02",
+      "whole_current_sha256": "acec872371a010bdc47be6bfa9a0b6b56ee6cf432e92243eb8bd4434ca042daf",
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bcf4 00000008 N data_0211bcf4",
+      "qualified_refs": [
+        {
+          "source": "MslPrintf_FormatHexFloat",
+          "module": "main",
+          "site": 33631712,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bcf4",
+          "word": "0x211bcf4",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "MslPrintf_FormatDecimalFloat",
+          "module": "main",
+          "site": 33633896,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bcf4",
+          "word": "0x211bcf4",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bcf4",
+        "-",
+        "drop",
+        "Hold: known negative uppercase infinity output literal occupies the exact 5-byte primary prefix of the current 8-byte linked export. The remaining 3 bytes at 0x211bcf9..0x211bcfc stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bcfc",
+      "proposed_base_storage_alias": "gMslPrintfNegativeLowercaseInfinityStorage",
+      "address": 34716924,
+      "linked_bytes": 8,
+      "linked_end": 34716932,
+      "known_primary_prefix_bytes": 5,
+      "unclassified_tail_bytes": 3,
+      "known_role": "Complete current formatter/decoder proves negative lowercase infinity fixed5-byte copies.",
+      "role_family": "PRINTF_LITERAL_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "printf.o",
+      "primary_symbol": "@2299",
+      "primary_section": 17,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 5,
+      "primary_section_bytes": 5,
+      "primary_section_alignment": 1,
+      "primary_sha256": "16459024007f326d840a82dafa85c654935be3ff859dc2665fb8d75965572943",
+      "whole_current_sha256": "39e4ec11ab9a640ca7cadcef9bab4e7eefb065d8cfc008e849869270078932cc",
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bcfc 00000008 N data_0211bcfc",
+      "qualified_refs": [
+        {
+          "source": "MslPrintf_FormatHexFloat",
+          "module": "main",
+          "site": 33631716,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bcfc",
+          "word": "0x211bcfc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "MslPrintf_FormatDecimalFloat",
+          "module": "main",
+          "site": 33633900,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bcfc",
+          "word": "0x211bcfc",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bcfc",
+        "-",
+        "drop",
+        "Hold: known negative lowercase infinity output literal occupies the exact 5-byte primary prefix of the current 8-byte linked export. The remaining 3 bytes at 0x211bd01..0x211bd04 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bd0c",
+      "proposed_base_storage_alias": "gMslPrintfNegativeUppercaseNaNStorage",
+      "address": 34716940,
+      "linked_bytes": 8,
+      "linked_end": 34716948,
+      "known_primary_prefix_bytes": 5,
+      "unclassified_tail_bytes": 3,
+      "known_role": "Complete current formatter/decoder proves negative uppercase NaN fixed5-byte copies.",
+      "role_family": "PRINTF_LITERAL_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "printf.o",
+      "primary_symbol": "@2302",
+      "primary_section": 20,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 5,
+      "primary_section_bytes": 5,
+      "primary_section_alignment": 1,
+      "primary_sha256": "28c4bafa487951ed7fe3375463e442fd084101691baae630021d17c6433cd25c",
+      "whole_current_sha256": "2830a405d2f8a3b9f5fca5a46d3814fe91d412317d0c017640bb6f560c2dbc0c",
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bd0c 00000008 N data_0211bd0c",
+      "qualified_refs": [
+        {
+          "source": "MslPrintf_FormatHexFloat",
+          "module": "main",
+          "site": 33631728,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bd0c",
+          "word": "0x211bd0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "MslPrintf_FormatDecimalFloat",
+          "module": "main",
+          "site": 33633912,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bd0c",
+          "word": "0x211bd0c",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bd0c",
+        "-",
+        "drop",
+        "Hold: known negative uppercase NaN output literal occupies the exact 5-byte primary prefix of the current 8-byte linked export. The remaining 3 bytes at 0x211bd11..0x211bd14 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bd14",
+      "proposed_base_storage_alias": "gMslPrintfNegativeLowercaseNaNStorage",
+      "address": 34716948,
+      "linked_bytes": 8,
+      "linked_end": 34716956,
+      "known_primary_prefix_bytes": 5,
+      "unclassified_tail_bytes": 3,
+      "known_role": "Complete current formatter/decoder proves negative lowercase NaN fixed5-byte copies.",
+      "role_family": "PRINTF_LITERAL_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "printf.o",
+      "primary_symbol": "@2303",
+      "primary_section": 21,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 5,
+      "primary_section_bytes": 5,
+      "primary_section_alignment": 1,
+      "primary_sha256": "06da3f1a1cfd9bd01b31685427d0e039ae6a1d902dc1255b3435c6d51cd15099",
+      "whole_current_sha256": "4819e91ed1a8335f558a0885f1188a85c1762cd733aa5a62050b0580edaf3295",
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bd14 00000008 N data_0211bd14",
+      "qualified_refs": [
+        {
+          "source": "MslPrintf_FormatHexFloat",
+          "module": "main",
+          "site": 33631732,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bd14",
+          "word": "0x211bd14",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "MslPrintf_FormatDecimalFloat",
+          "module": "main",
+          "site": 33633916,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bd14",
+          "word": "0x211bd14",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bd14",
+        "-",
+        "drop",
+        "Hold: known negative lowercase NaN output literal occupies the exact 5-byte primary prefix of the current 8-byte linked export. The remaining 3 bytes at 0x211bd19..0x211bd1c stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bd24",
+      "proposed_base_storage_alias": "gMslPrintfWideEmptyStorage",
+      "address": 34716964,
+      "linked_bytes": 4,
+      "linked_end": 34716968,
+      "known_primary_prefix_bytes": 2,
+      "unclassified_tail_bytes": 2,
+      "known_role": "Complete current formatter/decoder proves wide empty fallback passed to wcstombs.",
+      "role_family": "PRINTF_LITERAL_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "printf.o",
+      "primary_symbol": "@2702",
+      "primary_section": 33,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 2,
+      "primary_section_bytes": 2,
+      "primary_section_alignment": 2,
+      "primary_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "whole_current_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bd24 00000004 N data_0211bd24",
+      "qualified_refs": [
+        {
+          "source": "MslPrintf_FormatOutput",
+          "module": "main",
+          "site": 33636008,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bd24",
+          "word": "0x211bd24",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bd24",
+        "-",
+        "drop",
+        "Hold: known wide empty-string fallback occupies the exact 2-byte primary prefix of the current 4-byte linked export. The remaining 2 bytes at 0x211bd26..0x211bd28 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bd28",
+      "proposed_base_storage_alias": "gMslPrintfNarrowEmptyStorage",
+      "address": 34716968,
+      "linked_bytes": 4,
+      "linked_end": 34716972,
+      "known_primary_prefix_bytes": 1,
+      "unclassified_tail_bytes": 3,
+      "known_role": "Complete current formatter/decoder proves narrow empty fallback used by format output.",
+      "role_family": "PRINTF_LITERAL_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "printf.o",
+      "primary_symbol": "@2703",
+      "primary_section": 34,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 1,
+      "primary_section_bytes": 1,
+      "primary_section_alignment": 1,
+      "primary_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "whole_current_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bd28 00000004 N data_0211bd28",
+      "qualified_refs": [
+        {
+          "source": "MslPrintf_FormatOutput",
+          "module": "main",
+          "site": 33636012,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bd28",
+          "word": "0x211bd28",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bd28",
+        "-",
+        "drop",
+        "Hold: known narrow empty-string fallback occupies the exact 1-byte primary prefix of the current 4-byte linked export. The remaining 3 bytes at 0x211bd29..0x211bd2c stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bd30",
+      "proposed_base_storage_alias": "gMslDecimalTwoToNegative64DigitsStorage",
+      "address": 34716976,
+      "linked_bytes": 48,
+      "linked_end": 34717024,
+      "known_primary_prefix_bytes": 46,
+      "unclassified_tail_bytes": 2,
+      "known_role": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-64 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "role_family": "DECIMAL_SWITCH_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1217",
+      "primary_section": 24,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 46,
+      "primary_section_bytes": 46,
+      "primary_section_alignment": 1,
+      "primary_sha256": "da7054e8f2740578ac055baec554938c69f07185930cecd9ab5bd54396767b32",
+      "whole_current_sha256": "20ea8c9bfd21aab7762ebdd55d4568fcc33692ece88571a5c2c0f54c37c24649",
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bd30 00000030 N data_0211bd30",
+      "qualified_refs": [
+        {
+          "source": "MslDecimal_ConvertPowerOfTwo",
+          "module": "main",
+          "site": 33650500,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bd30",
+          "word": "0x211bd30",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bd30",
+        "-",
+        "drop",
+        "Hold: known decimal digit anchor for explicit power-of-two case -64 occupies the exact 46-byte primary prefix of the current 48-byte linked export. The remaining 2 bytes at 0x211bd5e..0x211bd60 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bd60",
+      "proposed_base_storage_alias": "gMslDecimalTwoToNegative53DigitsStorage",
+      "address": 34717024,
+      "linked_bytes": 40,
+      "linked_end": 34717064,
+      "known_primary_prefix_bytes": 39,
+      "unclassified_tail_bytes": 1,
+      "known_role": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-53 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "role_family": "DECIMAL_SWITCH_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1218",
+      "primary_section": 25,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 39,
+      "primary_section_bytes": 39,
+      "primary_section_alignment": 1,
+      "primary_sha256": "cd59394902f3238973a0d3d42b2ed063cadf56341ac169792ebc39305246883a",
+      "whole_current_sha256": "142e4e1d39d35fd7544a20ac6251dff1acd244fbeb8e7b1ae0dc3c92953ec6f6",
+      "tail_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bd60 00000028 N data_0211bd60",
+      "qualified_refs": [
+        {
+          "source": "MslDecimal_ConvertPowerOfTwo",
+          "module": "main",
+          "site": 33650504,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bd60",
+          "word": "0x211bd60",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bd60",
+        "-",
+        "drop",
+        "Hold: known decimal digit anchor for explicit power-of-two case -53 occupies the exact 39-byte primary prefix of the current 40-byte linked export. The remaining 1 bytes at 0x211bd87..0x211bd88 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bda0",
+      "proposed_base_storage_alias": "gMslDecimalTwoToNegative16DigitsStorage",
+      "address": 34717088,
+      "linked_bytes": 16,
+      "linked_end": 34717104,
+      "known_primary_prefix_bytes": 13,
+      "unclassified_tail_bytes": 3,
+      "known_role": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-16 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "role_family": "DECIMAL_SWITCH_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1220",
+      "primary_section": 27,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 13,
+      "primary_section_bytes": 13,
+      "primary_section_alignment": 1,
+      "primary_sha256": "b15e6a38db8bf3b76928ec718d85934634f46fc0e57a5cfae49e74d805275d9e",
+      "whole_current_sha256": "ddba0bd8ddc58481d2a41d65ebf86e56118a29c0cf91b0eaa59066f5b0ffd516",
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bda0 00000010 N data_0211bda0",
+      "qualified_refs": [
+        {
+          "source": "MslDecimal_ConvertPowerOfTwo",
+          "module": "main",
+          "site": 33650512,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bda0",
+          "word": "0x211bda0",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bda0",
+        "-",
+        "drop",
+        "Hold: known decimal digit anchor for explicit power-of-two case -16 occupies the exact 13-byte primary prefix of the current 16-byte linked export. The remaining 3 bytes at 0x211bdad..0x211bdb0 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bdb0",
+      "proposed_base_storage_alias": "gMslDecimalTwoToNegative8DigitsStorage",
+      "address": 34717104,
+      "linked_bytes": 8,
+      "linked_end": 34717112,
+      "known_primary_prefix_bytes": 7,
+      "unclassified_tail_bytes": 1,
+      "known_role": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-8 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "role_family": "DECIMAL_SWITCH_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1221",
+      "primary_section": 28,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 7,
+      "primary_section_bytes": 7,
+      "primary_section_alignment": 1,
+      "primary_sha256": "43cf151c621328f4aec8da9c592b5d090a2e7bc9230efddd821a91e416be1dd3",
+      "whole_current_sha256": "0b122c0d3e63b2738fd8f9f912cb6072d18afbc10a7a2ec0ac7b50ade586db96",
+      "tail_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bdb0 00000008 N data_0211bdb0",
+      "qualified_refs": [
+        {
+          "source": "MslDecimal_ConvertPowerOfTwo",
+          "module": "main",
+          "site": 33650516,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bdb0",
+          "word": "0x211bdb0",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bdb0",
+        "-",
+        "drop",
+        "Hold: known decimal digit anchor for explicit power-of-two case -8 occupies the exact 7-byte primary prefix of the current 8-byte linked export. The remaining 1 bytes at 0x211bdb7..0x211bdb8 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bdb8",
+      "proposed_base_storage_alias": "gMslDecimalTwoToNegative7DigitsStorage",
+      "address": 34717112,
+      "linked_bytes": 8,
+      "linked_end": 34717120,
+      "known_primary_prefix_bytes": 6,
+      "unclassified_tail_bytes": 2,
+      "known_role": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-7 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "role_family": "DECIMAL_SWITCH_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1222",
+      "primary_section": 29,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 6,
+      "primary_section_bytes": 6,
+      "primary_section_alignment": 1,
+      "primary_sha256": "d9d4a3591520a8e22eaf4432de9f0e52959031721a981f2f33a603a14c300898",
+      "whole_current_sha256": "34c76771f3e4757fe1580027a47535531783ee361543c1381bc79a666a68ebde",
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bdb8 00000008 N data_0211bdb8",
+      "qualified_refs": [
+        {
+          "source": "MslDecimal_ConvertPowerOfTwo",
+          "module": "main",
+          "site": 33650520,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bdb8",
+          "word": "0x211bdb8",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bdb8",
+        "-",
+        "drop",
+        "Hold: known decimal digit anchor for explicit power-of-two case -7 occupies the exact 6-byte primary prefix of the current 8-byte linked export. The remaining 2 bytes at 0x211bdbe..0x211bdc0 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bdc0",
+      "proposed_base_storage_alias": "gMslDecimalTwoToNegative6DigitsStorage",
+      "address": 34717120,
+      "linked_bytes": 8,
+      "linked_end": 34717128,
+      "known_primary_prefix_bytes": 6,
+      "unclassified_tail_bytes": 2,
+      "known_role": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-6 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "role_family": "DECIMAL_SWITCH_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1223",
+      "primary_section": 30,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 6,
+      "primary_section_bytes": 6,
+      "primary_section_alignment": 1,
+      "primary_sha256": "68c89424a1dfb5275202f4ccb04e590ef7696d36bf4d5fc2a92cc5f0cf6cf027",
+      "whole_current_sha256": "b94b64e990c67c9e88512e13f18d3bbb8fe416072a9b44b1b44791348b9606e9",
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bdc0 00000008 N data_0211bdc0",
+      "qualified_refs": [
+        {
+          "source": "MslDecimal_ConvertPowerOfTwo",
+          "module": "main",
+          "site": 33650524,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bdc0",
+          "word": "0x211bdc0",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bdc0",
+        "-",
+        "drop",
+        "Hold: known decimal digit anchor for explicit power-of-two case -6 occupies the exact 6-byte primary prefix of the current 8-byte linked export. The remaining 2 bytes at 0x211bdc6..0x211bdc8 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bdc8",
+      "proposed_base_storage_alias": "gMslDecimalTwoToNegative5DigitsStorage",
+      "address": 34717128,
+      "linked_bytes": 8,
+      "linked_end": 34717136,
+      "known_primary_prefix_bytes": 5,
+      "unclassified_tail_bytes": 3,
+      "known_role": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-5 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "role_family": "DECIMAL_SWITCH_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1224",
+      "primary_section": 31,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 5,
+      "primary_section_bytes": 5,
+      "primary_section_alignment": 1,
+      "primary_sha256": "6508e7cf961a6f18a087eb0f3afe13e4851eba8d0b7c360322271c54db489432",
+      "whole_current_sha256": "9d6baff97b61f3136551979eeb2e928160fe6fe376399837d27fd36427d33cfb",
+      "tail_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bdc8 00000008 N data_0211bdc8",
+      "qualified_refs": [
+        {
+          "source": "MslDecimal_ConvertPowerOfTwo",
+          "module": "main",
+          "site": 33650528,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bdc8",
+          "word": "0x211bdc8",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bdc8",
+        "-",
+        "drop",
+        "Hold: known decimal digit anchor for explicit power-of-two case -5 occupies the exact 5-byte primary prefix of the current 8-byte linked export. The remaining 3 bytes at 0x211bdcd..0x211bdd0 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bdd8",
+      "proposed_base_storage_alias": "gMslDecimalTwoToNegative2DigitsStorage",
+      "address": 34717144,
+      "linked_bytes": 4,
+      "linked_end": 34717148,
+      "known_primary_prefix_bytes": 3,
+      "unclassified_tail_bytes": 1,
+      "known_role": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-2 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "role_family": "DECIMAL_SWITCH_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1227",
+      "primary_section": 34,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 3,
+      "primary_section_bytes": 3,
+      "primary_section_alignment": 1,
+      "primary_sha256": "5a57650459d61e02d68aff3d0bbe352cb3ca9fba7157bacd94464258a5adc10b",
+      "whole_current_sha256": "e561fd638f2b9ca3b112290bfcf06cde0b90766d665773435fce24df0d357da3",
+      "tail_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bdd8 00000004 N data_0211bdd8",
+      "qualified_refs": [
+        {
+          "source": "MslDecimal_ConvertPowerOfTwo",
+          "module": "main",
+          "site": 33650540,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bdd8",
+          "word": "0x211bdd8",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bdd8",
+        "-",
+        "drop",
+        "Hold: known decimal digit anchor for explicit power-of-two case -2 occupies the exact 3-byte primary prefix of the current 4-byte linked export. The remaining 1 bytes at 0x211bddb..0x211bddc stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bddc",
+      "proposed_base_storage_alias": "gMslDecimalTwoToNegative1DigitsStorage",
+      "address": 34717148,
+      "linked_bytes": 4,
+      "linked_end": 34717152,
+      "known_primary_prefix_bytes": 2,
+      "unclassified_tail_bytes": 2,
+      "known_role": "Complete current MslDecimal_ConvertPowerOfTwo explicit case-1 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "role_family": "DECIMAL_SWITCH_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1228",
+      "primary_section": 35,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 2,
+      "primary_section_bytes": 2,
+      "primary_section_alignment": 1,
+      "primary_sha256": "166f829e016f2315a8099e3a8d2dbec6d91572379ff02c760ba4e0335789d47f",
+      "whole_current_sha256": "8432386e2c3b0e400891a239cc3678c90f26e43195559dda3e8111f692b880e5",
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bddc 00000004 N data_0211bddc",
+      "qualified_refs": [
+        {
+          "source": "MslDecimal_ConvertPowerOfTwo",
+          "module": "main",
+          "site": 33650544,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bddc",
+          "word": "0x211bddc",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bddc",
+        "-",
+        "drop",
+        "Hold: known decimal digit anchor for explicit power-of-two case -1 occupies the exact 2-byte primary prefix of the current 4-byte linked export. The remaining 2 bytes at 0x211bdde..0x211bde0 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bde0",
+      "proposed_base_storage_alias": "gMslDecimalTwoTo0DigitsStorage",
+      "address": 34717152,
+      "linked_bytes": 4,
+      "linked_end": 34717156,
+      "known_primary_prefix_bytes": 2,
+      "unclassified_tail_bytes": 2,
+      "known_role": "Complete current MslDecimal_ConvertPowerOfTwo explicit case0 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "role_family": "DECIMAL_SWITCH_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1229",
+      "primary_section": 36,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 2,
+      "primary_section_bytes": 2,
+      "primary_section_alignment": 1,
+      "primary_sha256": "e79e418e48623569d75e2a7b09ae88ed9b77b126a445b9ff9dc6989a08efa079",
+      "whole_current_sha256": "60864aae264519399c7a7379382e411d40a3bd0f1641e669fb73183d223f6bd0",
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bde0 00000004 N data_0211bde0",
+      "qualified_refs": [
+        {
+          "source": "MslDecimal_ConvertPowerOfTwo",
+          "module": "main",
+          "site": 33650548,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bde0",
+          "word": "0x211bde0",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bde0",
+        "-",
+        "drop",
+        "Hold: known decimal digit anchor for explicit power-of-two case 0 occupies the exact 2-byte primary prefix of the current 4-byte linked export. The remaining 2 bytes at 0x211bde2..0x211bde4 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    },
+    {
+      "owner": "data_0211bde4",
+      "proposed_base_storage_alias": "gMslDecimalTwoTo1DigitsStorage",
+      "address": 34717156,
+      "linked_bytes": 4,
+      "linked_end": 34717160,
+      "known_primary_prefix_bytes": 2,
+      "unclassified_tail_bytes": 2,
+      "known_role": "Complete current MslDecimal_ConvertPowerOfTwo explicit case1 passes this exact address to complete __str2dec. Raw conversion,32digit limit/rounding branches and exponent remain unchanged.",
+      "role_family": "DECIMAL_SWITCH_ADDRESS",
+      "base_alias_eligibility": "SUPPORTED_ADDRESS_QUALIFIED_BASE_ONLY_PENDING_SEPARATE_PEER",
+      "exact_prefix_object_or_allocation_claim": false,
+      "current_extent_preserved": true,
+      "boundary_change_authorized": false,
+      "allocation_or_padding_inference": false,
+      "archive": {
+        "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+        "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+        "bytes": 506416
+      },
+      "member": "ansi_fp.o",
+      "primary_symbol": "@1230",
+      "primary_section": 37,
+      "primary_offset": 0,
+      "primary_symbol_bytes": 2,
+      "primary_section_bytes": 2,
+      "primary_section_alignment": 1,
+      "primary_sha256": "913da1f8df6f8fd47593840d533ba0458cc9873996bf310460abb495b34c232a",
+      "whole_current_sha256": "85dd751867e3155c7f2e23e8446546906f5bf617d4d985ed474822613764d69e",
+      "tail_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "tail_all_zero": true,
+      "original_linked_export": "0211bde4 00000004 N data_0211bde4",
+      "qualified_refs": [
+        {
+          "source": "MslDecimal_ConvertPowerOfTwo",
+          "module": "main",
+          "site": 33650552,
+          "kind": "load",
+          "target_module": "main",
+          "target": "data_0211bde4",
+          "word": "0x211bde4",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "original_hold_row": [
+        "data",
+        "data_0211bde4",
+        "-",
+        "drop",
+        "Hold: known decimal digit anchor for explicit power-of-two case 1 occupies the exact 2-byte primary prefix of the current 4-byte linked export. The remaining 2 bytes at 0x211bde6..0x211bde8 stay unclassified. Zero suffix and no explicit tail-target relocation do not establish allocation, alignment, ownership or absence of wider/computed reads. Preserve original holds; boundary questions are separate, not apply authorization."
+      ],
+      "prior_hold_is_not_modified": true
+    }
+  ],
+  "qualified_refs": 35,
+  "primary_sections_outside_tail": true,
+  "DGT_parent_nine_fixups_equal": true,
+  "DGT_vectors": [
+    {
+      "index": 0,
+      "sample_address": 34716132,
+      "sample_bytes": 3,
+      "repetitions": 1,
+      "expected_address": 34716184,
+      "expected_bytes": 20,
+      "digest_equal": true
+    },
+    {
+      "index": 1,
+      "sample_address": 34716232,
+      "sample_bytes": 56,
+      "repetitions": 1,
+      "expected_address": 34716208,
+      "expected_bytes": 20,
+      "digest_equal": true
+    },
+    {
+      "index": 2,
+      "sample_address": 34716076,
+      "sample_bytes": 1,
+      "repetitions": 1000000,
+      "expected_address": 34716136,
+      "expected_bytes": 20,
+      "digest_equal": true
+    },
+    {
+      "index": 3,
+      "sample_address": 34716292,
+      "sample_bytes": 64,
+      "repetitions": 10,
+      "expected_address": 34716160,
+      "expected_bytes": 20,
+      "digest_equal": true
+    }
+  ],
+  "Time_parent_fields": [
+    {
+      "field": "am_pm",
+      "offset": 0,
+      "pointer_bytes": 4,
+      "target": "0x211bad8"
+    },
+    {
+      "field": "DateTime_Format",
+      "offset": 4,
+      "pointer_bytes": 4,
+      "target": "0x211bbfc"
+    },
+    {
+      "field": "Twelve_hr_format",
+      "offset": 8,
+      "pointer_bytes": 4,
+      "target": "0x211bbf0"
+    },
+    {
+      "field": "Date_Format",
+      "offset": 12,
+      "pointer_bytes": 4,
+      "target": "0x211bbd8"
+    },
+    {
+      "field": "Time_Format",
+      "offset": 16,
+      "pointer_bytes": 4,
+      "target": "0x211bad4"
+    },
+    {
+      "field": "Day_Names",
+      "offset": 20,
+      "pointer_bytes": 4,
+      "target": "0x211bc0c"
+    },
+    {
+      "field": "MonthNames",
+      "offset": 24,
+      "pointer_bytes": 4,
+      "target": "0x211bc64"
+    },
+    {
+      "field": "TimeZone",
+      "offset": 28,
+      "pointer_bytes": 4,
+      "target": "0x211bad0"
+    }
+  ],
+  "all_original_holds_unchanged": true,
+  "no_new_tool_fixture_compiler_native_Git_cache_config_production_action": true
+}

@@ -1,0 +1,177 @@
+{
+  "preexecution_failure": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_second_review_b1/preexecution_precision.json",
+    "sha256": "21a495f225e6e3a3cf7e768bd0688d51e108062d42368a51d0abe4e7050489ef",
+    "bytes": 414
+  },
+  "failed_helper": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_second_review_b1/review_preexecution_syntax.py",
+    "sha256": "cbad3d4fddc67e5e1c32bbd34926c49e40ad87502ae5c2c5a9805f61d347ed04",
+    "bytes": 15349
+  },
+  "successful_checker": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_second_review_b1/review.py",
+    "sha256": "54deca4fb851d3d8acd77ce1a0def0b24141d3aeda4e523b6cf62c09197b2253",
+    "bytes": 15350
+  },
+  "successful_actual_chunk": "94cdf3",
+  "successful_exit_code": 0,
+  "additional_section_type_checks": [
+    {
+      "owner": "data_0211b9e8",
+      "section": 11,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211ba00",
+      "section": 12,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211ba18",
+      "section": 13,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211ba30",
+      "section": 14,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211ba48",
+      "section": 16,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211ba84",
+      "section": 17,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bad0",
+      "section": 5,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bad4",
+      "section": 6,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bad8",
+      "section": 7,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bbd8",
+      "section": 10,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bbfc",
+      "section": 14,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bc0c",
+      "section": 15,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bc64",
+      "section": 16,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bcec",
+      "section": 15,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bcf4",
+      "section": 16,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bcfc",
+      "section": 17,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bd0c",
+      "section": 20,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bd14",
+      "section": 21,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bd24",
+      "section": 33,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bd28",
+      "section": 34,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bd30",
+      "section": 24,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bd60",
+      "section": 25,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bda0",
+      "section": 27,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bdb0",
+      "section": 28,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bdb8",
+      "section": 29,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bdc0",
+      "section": 30,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bdc8",
+      "section": 31,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bdd8",
+      "section": 34,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bddc",
+      "section": 35,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bde0",
+      "section": 36,
+      "ELF_SHT_PROGBITS": true
+    },
+    {
+      "owner": "data_0211bde4",
+      "section": 37,
+      "ELF_SHT_PROGBITS": true
+    }
+  ],
+  "compiler_native_DSD_calls": 0
+}

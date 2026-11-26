@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE31_ORDINARY_BASE_STORAGE_ALIASES_WITH_UNRESOLVED_TAILS",
+  "table": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_second_review_b1/reviewed.tsv",
+    "sha256": "771658eb1095460792c52ee712916f9c246c51e57e45e4c42afdcc1c987df11d",
+    "bytes": 18884
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/final_metadata.json",
+    "sha256": "acabb874896d58603023f3683212e7f40a95eed56cb84467d7532b027ac5197e",
+    "bytes": 4695
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/inventory.tsv",
+    "sha256": "9d12eb22ef4403fb4afb172809999607e20075972ad696b2b9c6ea870b4bfa65",
+    "bytes": 2638
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_second_review_b1/proofs.json",
+    "sha256": "b2414206f4a2c16859dda9bf6131dcaeab64f2fd01e784325b64e3cfb82f7ad7",
+    "bytes": 47328
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_second_review_b1/report.md",
+    "sha256": "538cbd39977aab639987e84e3b37bea311308ec55910908b046b4a54563da04a",
+    "bytes": 1903
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_second_review_b1/durable_requirements.json",
+    "sha256": "cb9fd876fdcb148e702d22a2c7f91feed8a777283de4537043d7bcbcd87de370",
+    "bytes": 6520
+  },
+  "accepted": 31,
+  "name_or_reason_changes": 0,
+  "old_boundary_holds_retained": 31,
+  "unclassified_tail_bytes": 73,
+  "canonical_drop_revivals": 0,
+  "boundary_or_size_authorizations": 0,
+  "own_compiler_native_DSD_Git_cache_production_actions": 0,
+  "execution_precision": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_second_review_b1/execution_precision.json",
+    "sha256": "1f242943b9f616ec324023099771df123f25fbe4db4e61511788b2353ae2f19a",
+    "bytes": 3904
+  }
+}

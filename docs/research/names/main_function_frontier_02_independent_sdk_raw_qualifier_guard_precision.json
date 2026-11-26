@@ -1,0 +1,28 @@
+{
+  "status": "INDEPENDENT_COMPARISON_NOTATION_PRECISION_ONLY",
+  "failed_script": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/review_final.py",
+    "sha256": "cf30b5b52e8c0917e8af490f6bb91b9d37236d19a939cb55b12ff080a7cc7b68"
+  },
+  "actual_failed_chunk": "4ba1f2",
+  "actual_exit_code": 1,
+  "phase": "After224inventory/all44original code+rawoutgoing checks;beforeROMproof/final verdict output.",
+  "cause": "Two raw author qualifier overlay(0) strings versus Graph canonical ov000. Addresses and words equal; comparison representation alone differed.",
+  "records": [
+    {
+      "module": "main",
+      "site": 34434400,
+      "word": "0xebfca240",
+      "raw_qualifier": "overlay(0)",
+      "canonical_Graph_module": "ov000"
+    },
+    {
+      "module": "main",
+      "site": 34434576,
+      "word": "0xebfca077",
+      "raw_qualifier": "overlay(0)",
+      "canonical_Graph_module": "ov000"
+    }
+  ],
+  "correction": "Parse exact single overlay(decimal) notation for comparison only; preserve all original raw/canonical records. No author/source/ROM changes or compiler/native replay."
+}

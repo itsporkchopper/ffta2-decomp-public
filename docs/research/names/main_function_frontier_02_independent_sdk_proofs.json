@@ -1,0 +1,80 @@
+{
+  "status": "PASS_FINAL_INDEPENDENT21_NAMES_3_HOLDS_ONE_REASON_PRECISION",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/final_metadata.json",
+    "sha256": "a3a3562fff24ae15fcddf69988f9c507567ec8a4255c53206693c255fb48d0b5",
+    "bytes": 4251
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/inventory.tsv",
+    "sha256": "15364e613eaa1b49b78b6f27e7871fc3be1a1c54f60b9d5bbd2cd2a9ac17bb31",
+    "bytes": 43314
+  },
+  "author_artifacts224_rehashed": true,
+  "original_table": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/out.tsv",
+    "sha256": "124d46b567ec32b78e31892c2bdfcf52d144b078d9f732ad3b106fdb159c5e7e",
+    "bytes": 9763
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/reviewed.tsv",
+    "sha256": "cab990b7e91f9bd06a9099115c3f2a0b949c54ae34a051d70f44194455a4ba38",
+    "bytes": 9772
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/accepted.tsv",
+    "sha256": "8107c60c287001043814627425263bb4354355dc8550828a597b27f358733555",
+    "bytes": 8788
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/held.tsv",
+    "sha256": "afc8555908e8a694a9b67dc3f06db7ef397a8a028043bc3a5506f1e848559bb8",
+    "bytes": 984
+  },
+  "erratum": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/erratum.json",
+    "sha256": "2084ebab414c9ab62fa3cc5a2b52b322bdf908a770323065265a7d9bee7cd30f",
+    "bytes": 2678
+  },
+  "raw_qualifier_precision": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/raw_qualifier_guard_precision.json",
+    "sha256": "7251fa29ad01fbd2b0148889fc5b389bea5614cc9d90ca21540cb1da7757ec2a",
+    "bytes": 1140
+  },
+  "original_ROM": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/original_ROM_and_ABI.json",
+    "sha256": "6b326f67debd44113b13836a117e9d2f809125c290468a7475a984245fafb93c",
+    "bytes": 239712
+  },
+  "source_projection": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/source_projection.json",
+    "sha256": "c9a2fde3c883c6570766ad5ad67e519bd82ebeaee78d3258eb8d69effd91c3b4",
+    "bytes": 2472637
+  },
+  "history": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/history_and_scope.json",
+    "sha256": "6aaf2f209427d5adc6a1a2e0a41502c4e3e46861a097a5b6235be80cfca9a3d8",
+    "bytes": 4522
+  },
+  "lint": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/lint_precision.json",
+    "sha256": "5cdf000a2050dabc698801878181596e04fb46ef7fc54bc3b95ba0d31117b2ad",
+    "bytes": 1266
+  },
+  "counts": {
+    "keep": 21,
+    "holds": 3,
+    "first_four_tuple_changes": 0,
+    "reason_changes": 1,
+    "author_models43": 43,
+    "peer_models44": 44,
+    "author_outgoing420": 420,
+    "peer_outgoing421": 421,
+    "cohort24_incoming70": 70,
+    "C_files53": 53,
+    "C_tokens114": 114,
+    "moves21": 21
+  },
+  "author_code_inputs_unchanged": true,
+  "compiler_native_AST_cache_Git_production_calls": 0
+}

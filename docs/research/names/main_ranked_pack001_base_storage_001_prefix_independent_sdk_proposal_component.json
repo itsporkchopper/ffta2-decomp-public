@@ -1,0 +1,34 @@
+{
+  "status": "FROZEN_SEPARATE31_BASE_STORAGE_PROPOSALS_PENDING_INDEPENDENT_REVIEW",
+  "table": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/proposed_base_storage_aliases.tsv",
+    "sha256": "771658eb1095460792c52ee712916f9c246c51e57e45e4c42afdcc1c987df11d",
+    "bytes": 18884
+  },
+  "rows": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/row_assessments.json",
+    "sha256": "cd887bd7fd5b634d3e0a39c52b47f245852c71682ee397a4c35859c0eb271545",
+    "bytes": 89886
+  },
+  "coincidences": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/overlap_and_coincidence_precision.json",
+    "sha256": "e9713f10d6d07266b82170701bf7c83d4e6852ec29d604433678e1e926879cd4",
+    "bytes": 8665
+  },
+  "static_projection": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/ordinary_identifier_projection.json",
+    "sha256": "ce63025ee3cfbc2c5c78fbccc4da4a22d681ec3b964643764683d98e8adc734a",
+    "bytes": 2000142
+  },
+  "original_hold31_unchanged": true,
+  "aliases31": 31,
+  "boundary_authorizations0": 0,
+  "tool_or_fixture_created": false,
+  "read_only_diagnostic_guard": {
+    "chunk": "7a10ee",
+    "exit_code": 1,
+    "kind": "inline diagnostic Python SyntaxError before execution/writes",
+    "corrected_chunk": "fbff7d",
+    "no_source_variant": true
+  }
+}

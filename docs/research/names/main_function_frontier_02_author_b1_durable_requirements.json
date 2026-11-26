@@ -1,0 +1,69 @@
+{
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/out.tsv",
+      "sha256": "124d46b567ec32b78e31892c2bdfcf52d144b078d9f732ad3b106fdb159c5e7e",
+      "bytes": 9763
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/held.tsv",
+      "sha256": "afc8555908e8a694a9b67dc3f06db7ef397a8a028043bc3a5506f1e848559bb8",
+      "bytes": 984
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/history_and_limits.json",
+      "sha256": "c05cb1d893b476b24e6f135f68aee07b6e327f51bf099dc72173477447ba21fb",
+      "bytes": 6152
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/script_dispatch_domain.json",
+      "sha256": "60cd880c58f1d7a961f3291cff200aae6d246b7608a6693d5665d537e22b5f24",
+      "bytes": 923
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/evidence.md",
+      "sha256": "7b367ba2bf0bcc5c3df210a4c2f9e0b93bda59a94b3c55b1b70b6fe3aec8e58f",
+      "bytes": 3346
+    }
+  ],
+  "retain_pins": [
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/initial_metadata.json",
+      "sha256": "19d9f708d6768b32ea32048b4ecedf3ab47c10bb03f77d5f5e2a48d8bc98a3d5",
+      "bytes": 44056
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/complete_models_ROM.json",
+      "sha256": "85fb5e65989b546b5c1a471274c8c8a2217631d35151a7303daf45878b69d5b2",
+      "bytes": 212258
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/source_effects_and_namespace.json",
+      "sha256": "3451b2f7921781dbea4d24ed68da1adf2c92e9833ae695938416076ac4853794",
+      "bytes": 2676707
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/current_stage.json",
+      "sha256": "b9f04dc4a29dbec893a32b77cf56d36cae2d20e1e2ec201d0e90f13f78103d1a",
+      "bytes": 11857
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/validation.json",
+      "sha256": "ec4938df64a3f39e187b6f190ee13b4d8c11fd5248144fc424f075b5fa9dc449",
+      "bytes": 1488
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/property_receiver_reuse.json",
+      "sha256": "e61ffe45b18f1083aa3be3710138668faea507cf39d3bebd2ebd414da112c2bd",
+      "bytes": 698
+    }
+  ],
+  "requirements": [
+    "Preserve full historical tables/rows including all4 original hold rows; no view/resource/category policy inferred.",
+    "Preserve exact prototype/hidden-register and raw flag/count/array/allocator behavior.",
+    "Final independent reviewed reasons/table govern any Root application; no author boundary/data permission.",
+    "Root actual native/current-source/fullROM gate separate from read-only future projection."
+  ]
+}

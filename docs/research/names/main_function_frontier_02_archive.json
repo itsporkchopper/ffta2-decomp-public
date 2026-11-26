@@ -1,0 +1,90 @@
+{
+  "archived": {
+    "main_function_frontier_02_independent_sdk_reviewed.tsv": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/reviewed.tsv",
+      "sha256": "cab990b7e91f9bd06a9099115c3f2a0b949c54ae34a051d70f44194455a4ba38",
+      "bytes": 9772
+    },
+    "main_function_frontier_02_independent_sdk_accepted.tsv": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/accepted.tsv",
+      "sha256": "8107c60c287001043814627425263bb4354355dc8550828a597b27f358733555",
+      "bytes": 8788
+    },
+    "main_function_frontier_02_independent_sdk_held.tsv": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/held.tsv",
+      "sha256": "afc8555908e8a694a9b67dc3f06db7ef397a8a028043bc3a5506f1e848559bb8",
+      "bytes": 984
+    },
+    "main_function_frontier_02_independent_sdk_erratum.json": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/erratum.json",
+      "sha256": "2084ebab414c9ab62fa3cc5a2b52b322bdf908a770323065265a7d9bee7cd30f",
+      "bytes": 2678
+    },
+    "main_function_frontier_02_independent_sdk_history_and_scope.json": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/history_and_scope.json",
+      "sha256": "6aaf2f209427d5adc6a1a2e0a41502c4e3e46861a097a5b6235be80cfca9a3d8",
+      "bytes": 4522
+    },
+    "main_function_frontier_02_independent_sdk_lint_precision.json": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/lint_precision.json",
+      "sha256": "5cdf000a2050dabc698801878181596e04fb46ef7fc54bc3b95ba0d31117b2ad",
+      "bytes": 1266
+    },
+    "main_function_frontier_02_independent_sdk_raw_qualifier_guard_precision.json": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/raw_qualifier_guard_precision.json",
+      "sha256": "7251fa29ad01fbd2b0148889fc5b389bea5614cc9d90ca21540cb1da7757ec2a",
+      "bytes": 1140
+    },
+    "main_function_frontier_02_independent_sdk_proofs.json": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/proofs.json",
+      "sha256": "2082b1a1f8769b700e58478655fa68ba5624aba5488f43cfa1b86785ed75f916",
+      "bytes": 3317
+    },
+    "main_function_frontier_02_independent_sdk_report.md": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/report.md",
+      "sha256": "ea00d35b8e9ce85063b0fc11c1ee458be00169267bb3128bed8e4d53a5d4ee51",
+      "bytes": 1312
+    },
+    "main_function_frontier_02_author_b1_durable_requirements.json": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/durable_requirements.json",
+      "sha256": "b7e567de3150618c38da1ea5ce534cf848593a65f72e3d24da92616c5fa56c2f",
+      "bytes": 2995
+    },
+    "main_function_frontier_02_author_b1_evidence.md": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/evidence.md",
+      "sha256": "7b367ba2bf0bcc5c3df210a4c2f9e0b93bda59a94b3c55b1b70b6fe3aec8e58f",
+      "bytes": 3346
+    },
+    "main_function_frontier_02_independent_sdk_durable_requirements.json": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/durable_requirements.json",
+      "sha256": "27ba0d74a85067b8ca752aa498ab420eb49531154b052ced3c7555e0cc42590d",
+      "bytes": 3418
+    },
+    "main_function_frontier_02_independent_sdk_verdict.json": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/verdict.json",
+      "sha256": "06334481ab527ec391406aae2129035c32a2cc85271e978e1e5a74d53affd5f9",
+      "bytes": 2318
+    },
+    "main_function_frontier_02_independent_sdk_inventory.tsv": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/inventory.tsv",
+      "sha256": "d6892d71082be1d979dfa7f100f59ab633749adf23582f82e0dc7e40ca5e16f8",
+      "bytes": 10835
+    },
+    "main_function_frontier_02_author_b1_final_metadata.json": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/final_metadata.json",
+      "sha256": "a3a3562fff24ae15fcddf69988f9c507567ec8a4255c53206693c255fb48d0b5",
+      "bytes": 4251
+    },
+    "main_function_frontier_02_author_b1_inventory.tsv": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/inventory.tsv",
+      "sha256": "15364e613eaa1b49b78b6f27e7871fc3be1a1c54f60b9d5bbd2cd2a9ac17bb31",
+      "bytes": 43314
+    },
+    "main_function_frontier_02_author_b1_out.tsv": {
+      "original": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/out.tsv",
+      "sha256": "124d46b567ec32b78e31892c2bdfcf52d144b078d9f732ad3b106fdb159c5e7e",
+      "bytes": 9763
+    }
+  },
+  "retained_proof_pins": []
+}

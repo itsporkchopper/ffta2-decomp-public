@@ -358,3 +358,11 @@ verifies 417 identifier edits across 31 native-matched C files.
 The [main function and battle script ROM gate](main_function_frontier01_scope144_full_gate.json)
 passed at `b567ccbd`, verifying 65 C source hashes, 17 function extents,
 and 289 linked data exports.
+
+[Main function frontier 02](main_function_frontier_02_independent_sdk_report.md)
+records 21 reviewed function names and three holds. The
+[MSL and DGT storage review](main_ranked_pack001_base_storage_001_prefix_independent_sdk_evidence.md)
+records 31 base-address names. The prior boundary findings and the 73
+unclassified trailing bytes remain documented. Their
+[application receipt](main_function_frontier02_prefix31_application.json)
+verifies 52 names and native matches across 57 C files.

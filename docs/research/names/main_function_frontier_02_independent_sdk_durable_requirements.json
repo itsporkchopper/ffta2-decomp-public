@@ -1,0 +1,70 @@
+{
+  "status": "FINAL_INDEPENDENT_REQUIREMENTS",
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/reviewed.tsv",
+      "sha256": "cab990b7e91f9bd06a9099115c3f2a0b949c54ae34a051d70f44194455a4ba38",
+      "bytes": 9772
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/accepted.tsv",
+      "sha256": "8107c60c287001043814627425263bb4354355dc8550828a597b27f358733555",
+      "bytes": 8788
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/held.tsv",
+      "sha256": "afc8555908e8a694a9b67dc3f06db7ef397a8a028043bc3a5506f1e848559bb8",
+      "bytes": 984
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/erratum.json",
+      "sha256": "2084ebab414c9ab62fa3cc5a2b52b322bdf908a770323065265a7d9bee7cd30f",
+      "bytes": 2678
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/history_and_scope.json",
+      "sha256": "6aaf2f209427d5adc6a1a2e0a41502c4e3e46861a097a5b6235be80cfca9a3d8",
+      "bytes": 4522
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/lint_precision.json",
+      "sha256": "5cdf000a2050dabc698801878181596e04fb46ef7fc54bc3b95ba0d31117b2ad",
+      "bytes": 1266
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/raw_qualifier_guard_precision.json",
+      "sha256": "7251fa29ad01fbd2b0148889fc5b389bea5614cc9d90ca21540cb1da7757ec2a",
+      "bytes": 1140
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/proofs.json",
+      "sha256": "2082b1a1f8769b700e58478655fa68ba5624aba5488f43cfa1b86785ed75f916",
+      "bytes": 3317
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/independent_sdk/report.md",
+      "sha256": "ea00d35b8e9ce85063b0fc11c1ee458be00169267bb3128bed8e4d53a5d4ee51",
+      "bytes": 1312
+    }
+  ],
+  "retain_author_requirements": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/durable_requirements.json",
+    "sha256": "b7e567de3150618c38da1ea5ce534cf848593a65f72e3d24da92616c5fa56c2f",
+    "bytes": 2995
+  },
+  "retain_author_full_evidence": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/evidence.md",
+    "sha256": "7b367ba2bf0bcc5c3df210a4c2f9e0b93bda59a94b3c55b1b70b6fe3aec8e58f",
+    "bytes": 3346
+  },
+  "limits": [
+    "Original124dtable/224boundary immutable; first4pairs unchanged21/3; only16bit reason precision supersedes ambiguous word wording in table/plan.",
+    "Preserve4oldfull research tables/rows and all3holds; no canonical exceptions or policy/taxonomy expansion.",
+    "Stale fresh20 authoritytag versusactual24+18fresh+1reuse43; peer fresh eventcallback44 separate.",
+    "Retain UiElement heuristic warning and exact UiWindow root qualification,never infer anonymous caller scene.",
+    "All hiddenABI,failedinitcounter/no-restoration/count0uninitializedpointer/zero-divisor/allocator/recursion/queue/palette-alias limits mandatory."
+  ],
+  "application": "Root guarded exact21reviewed pair apply,53Cnative/exactsourceprojection/fulloriginalROMgate; no semantic/type/behavior fixes."
+}

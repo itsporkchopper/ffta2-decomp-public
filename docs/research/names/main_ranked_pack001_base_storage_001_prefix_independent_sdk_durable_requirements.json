@@ -1,0 +1,82 @@
+{
+  "status": "SEPARATE_PROPOSAL_REQUIREMENTS_PENDING_PEER",
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/proposed_base_storage_aliases.tsv",
+      "sha256": "771658eb1095460792c52ee712916f9c246c51e57e45e4c42afdcc1c987df11d",
+      "bytes": 18884
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/row_assessments.json",
+      "sha256": "cd887bd7fd5b634d3e0a39c52b47f245852c71682ee397a4c35859c0eb271545",
+      "bytes": 89886
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/overlap_and_coincidence_precision.json",
+      "sha256": "e9713f10d6d07266b82170701bf7c83d4e6852ec29d604433678e1e926879cd4",
+      "bytes": 8665
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/proposal_component.json",
+      "sha256": "00d9928bdce06161e5a9fa1e5bbfb124a1599bf011ae54d6ddb78bdc10c34474",
+      "bytes": 1445
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/inputs/held.tsv",
+      "sha256": "a500be4e6186247420747a7e6d9b8ef3c8d4d2d955e0bb8b085f131abdb49d3d",
+      "bytes": 14051
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/inputs/out.tsv",
+      "sha256": "07522e4fb161d805edd2febddbb5129304ea23f9f256437746b59073b044547c",
+      "bytes": 14476
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/inputs/prefix_tail_questions.json",
+      "sha256": "718ee2747fd3e0c4fb7e70fc710c3ee7c1d0a590dfde2cad2ec112a214991027",
+      "bytes": 35222
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/inputs/tool_finding.json",
+      "sha256": "1dda8b94a30d42074c20dd098afc964aa0ccf9229996f7b9aed79f1730620722",
+      "bytes": 4227
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/evidence.md",
+      "sha256": "e19d15a0112cc30448099eff7c23cf5532665bb5bb09dcdf3e590223e89d70d1",
+      "bytes": 4071
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/report.md",
+      "sha256": "e6c1a20f6874074a6c7d0c42b1e0589dd12e0489259b75d14604e9cb6b98a80b",
+      "bytes": 434
+    }
+  ],
+  "retain_proof_pins": [
+    {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/ordinary_identifier_projection.json",
+      "sha256": "ce63025ee3cfbc2c5c78fbccc4da4a22d681ec3b964643764683d98e8adc734a",
+      "bytes": 2000142
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/validation.json",
+      "sha256": "25fd3f75405cfa5052a47f50dd9494e2a17b121a87a0ed4a9276f7857c9cec66",
+      "bytes": 2223
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_prefix_independent_sdk/lint_receipt.json",
+      "sha256": "e84df345dad4336bad0c831a1e3f4f918f86500c8ec5bd8c25f19ef8b6b43558",
+      "bytes": 1292
+    }
+  ],
+  "limits": [
+    "Base/storage labels preserve full existing linked intervals; known prefixes and unclassified1\u20133Btails are distinct. No exactprefixallocation,typedarray,padding,split/newlabel/extent change.",
+    "Old31researchholds/full32table immutable. These are separate new proposals and require independent review before any accepted31append; no oldhold deletion or canonicaldrop append.",
+    "Zero/codeprefix matches,decimal leading-prefix pairs,signed/positive suffix equality and parent sharing are not ownership/identity evidence.",
+    "No newtool/fixture. Ordinary existing rename flow only; boundary requests remain unapproved and separate.",
+    "Raw consumers,rounding/truncation,per-TUtypes,wide/narrow behavior and numeric references unchanged."
+  ],
+  "application": "Only Root ordinary guarded31alias apply after separate independent approval,then affectednative/exactprojection/fulloriginalROM gate. No boundary installation."
+}

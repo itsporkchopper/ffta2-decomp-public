@@ -1,0 +1,99 @@
+{
+  "status": "FULLFROZEN_AUTHOR_21_KEEP3_HOLDS",
+  "table": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/out.tsv",
+    "sha256": "124d46b567ec32b78e31892c2bdfcf52d144b078d9f732ad3b106fdb159c5e7e",
+    "bytes": 9763
+  },
+  "accepted_only": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/accepted_only.tsv",
+    "sha256": "33263230e0efe26b0324df79dc4c95d1a819666bddcdc230534051e4395397a9",
+    "bytes": 8779
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/inventory.tsv",
+    "sha256": "15364e613eaa1b49b78b6f27e7871fc3be1a1c54f60b9d5bbd2cd2a9ac17bb31",
+    "bytes": 43314
+  },
+  "inventory_entries": 224,
+  "pins": [
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/early_out.tsv",
+      "sha256": "124d46b567ec32b78e31892c2bdfcf52d144b078d9f732ad3b106fdb159c5e7e",
+      "bytes": 9763
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/early_semantic_plan.json",
+      "sha256": "5a8dcfd27d27fa787b7dc0e3bccbbb8b9debf7f3e41f389ab30c1f37252ed97f",
+      "bytes": 12716
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/initial_metadata.json",
+      "sha256": "19d9f708d6768b32ea32048b4ecedf3ab47c10bb03f77d5f5e2a48d8bc98a3d5",
+      "bytes": 44056
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/support_receipt.json",
+      "sha256": "d1b0aada604f799bc4176b7b2ca9d95640883e7f259e25e93d48fe3498e1c8fc",
+      "bytes": 6279
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/sprite_receipt.json",
+      "sha256": "ca471af68998caf73669c0d5ef27d16a4ed239664ebfcccd7c3771039ddb0242",
+      "bytes": 1877
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/property_receiver_reuse.json",
+      "sha256": "e61ffe45b18f1083aa3be3710138668faea507cf39d3bebd2ebd414da112c2bd",
+      "bytes": 698
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/complete_models_ROM.json",
+      "sha256": "85fb5e65989b546b5c1a471274c8c8a2217631d35151a7303daf45878b69d5b2",
+      "bytes": 212258
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/source_effects_and_namespace.json",
+      "sha256": "3451b2f7921781dbea4d24ed68da1adf2c92e9833ae695938416076ac4853794",
+      "bytes": 2676707
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/current_stage.json",
+      "sha256": "b9f04dc4a29dbec893a32b77cf56d36cae2d20e1e2ec201d0e90f13f78103d1a",
+      "bytes": 11857
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/script_dispatch_domain.json",
+      "sha256": "60cd880c58f1d7a961f3291cff200aae6d246b7608a6693d5665d537e22b5f24",
+      "bytes": 923
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/history_and_limits.json",
+      "sha256": "c05cb1d893b476b24e6f135f68aee07b6e327f51bf099dc72173477447ba21fb",
+      "bytes": 6152
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/evidence.md",
+      "sha256": "7b367ba2bf0bcc5c3df210a4c2f9e0b93bda59a94b3c55b1b70b6fe3aec8e58f",
+      "bytes": 3346
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/validation.json",
+      "sha256": "ec4938df64a3f39e187b6f190ee13b4d8c11fd5248144fc424f075b5fa9dc449",
+      "bytes": 1488
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/durable_requirements.json",
+      "sha256": "b7e567de3150618c38da1ea5ce534cf848593a65f72e3d24da92616c5fa56c2f",
+      "bytes": 2995
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/author_b1/linked_baseline.json",
+      "sha256": "b5ad39edc9ed5e3c01437cbd1d467ae2243fca268cfb319f6fe64e31f7842529",
+      "bytes": 28606
+    }
+  ],
+  "production_changes": 0,
+  "new_compiler_native_calls": 0,
+  "pending_final_peer": true
+}
