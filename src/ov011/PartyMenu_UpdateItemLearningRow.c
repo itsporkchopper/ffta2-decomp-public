@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct {
-    u32 w0;
+    u32 labelText;
     u16 h4;
     u16 h6;
     u32 lo : 8;
@@ -9,42 +9,42 @@ typedef struct {
     s32 b16 : 1;
     s32 b17 : 1;
     s32 b18 : 1;
-} Ent;
+} PartyMenuItemLearningRowAccess;
 
 typedef struct {
     u8 pad0[0x200];
-    u8 b200;
+    u8 paletteIndex;
     u8 pad201[3];
     s32 f204 : 1;
-} Sub;
+} PartyMenuLearningImageAccess;
 
 typedef struct {
     u8 pad0[8];
     u32 w8;
-} Obj;
+} PartyMenuLearningElementAccess;
 
 typedef struct {
     u8 pad0[8];
     u32 pad22 : 22;
     s32 f22 : 1;
-} Obj2;
+} PartyMenuLearningMarkerAccess;
 
 typedef struct {
     u8 pad0[0x84];
     u32 w84;
-} In;
+} PartyMenuLearningContextAccess;
 
 typedef struct {
     u8 pad0[0x7c];
-    void *rec;
+    void *listChild;
     u8 pad80[4];
-    In *in;
+    PartyMenuLearningContextAccess *context;
     u8 pad88[0x218 - 0x88];
-    u8 *tab;
-} Self;
+    u8 *rowStorage;
+} PartyMenuItemLearningWindowAccess;
 
 extern void func_020b491c(void *, s32, s32);
-extern Obj *UiElement_FindById(void *, s32);
+extern PartyMenuLearningElementAccess *UiElement_FindById(void *, s32);
 extern void UiText_SetString(void *, u32, s32);
 extern void UiElement_SetVisibleWithChildren(void *, u8);
 extern s32 AbilityProgress_GetDisplayValue(u32);
@@ -54,35 +54,35 @@ extern void func_020b0c04(void *, u32);
 extern void UiImage_QueueTextureUpload(void *, s32, void *, s32);
 extern void UiImage_SetPaletteIndex(void *, u32);
 
-s32 PartyMenu_UpdateItemLearningRow(Self *self, void *a, s32 b, s32 c) {
-    u8 *tab = self->tab;
-    Ent *e = (Ent *)(tab + 0x6a0) + (c + 1);
-    Sub *sub = (Sub *)(tab + 0x88) + c;
-    s32 x = e->b18;
-    Obj *o;
-    if (e->b16) {
-        x = 0;
+s32 PartyMenu_UpdateItemLearningRow(PartyMenuItemLearningWindowAccess *self, void *rowElements, s32 b, s32 rowIndex) {
+    u8 *rowStorage = self->rowStorage;
+    PartyMenuItemLearningRowAccess *learningRow = (PartyMenuItemLearningRowAccess *)(rowStorage + 0x6a0) + (rowIndex + 1);
+    PartyMenuLearningImageAccess *rowImage = (PartyMenuLearningImageAccess *)(rowStorage + 0x88) + rowIndex;
+    s32 progressVisibility = learningRow->b18;
+    PartyMenuLearningElementAccess *element;
+    if (learningRow->b16) {
+        progressVisibility = 0;
     }
-    func_020b491c(self->rec, b, c);
-    UiText_SetString(UiElement_FindById(a, 0xc), e->w0, 0);
-    o = UiElement_FindById(a, 0xd);
-    UiElement_SetVisibleWithChildren(o, x);
-    if (x != 0) {
-        UiNumber_SetValue(o, 0, AbilityProgress_GetDisplayValue(e->lo));
+    func_020b491c(self->listChild, b, rowIndex);
+    UiText_SetString(UiElement_FindById(rowElements, 0xc), learningRow->labelText, 0);
+    element = UiElement_FindById(rowElements, 0xd);
+    UiElement_SetVisibleWithChildren(element, progressVisibility);
+    if (progressVisibility != 0) {
+        UiNumber_SetValue(element, 0, AbilityProgress_GetDisplayValue(learningRow->lo));
     }
-    o = UiElement_FindById(a, 5);
-    UiElement_SetVisibleWithChildren(o, x);
-    if (x != 0) {
-        func_020afcdc(o, e->mid);
+    element = UiElement_FindById(rowElements, 5);
+    UiElement_SetVisibleWithChildren(element, progressVisibility);
+    if (progressVisibility != 0) {
+        func_020afcdc(element, learningRow->mid);
     }
-    o = UiElement_FindById(a, 0x11);
-    if (sub->f204) {
-        func_020b0c04(o, self->in->w84);
-        UiImage_QueueTextureUpload(o, 0, sub, 0x200);
-        sub->f204 = 0;
+    element = UiElement_FindById(rowElements, 0x11);
+    if (rowImage->f204) {
+        func_020b0c04(element, self->context->w84);
+        UiImage_QueueTextureUpload(element, 0, rowImage, 0x200);
+        rowImage->f204 = 0;
     }
-    UiImage_SetPaletteIndex(o, sub->b200);
-    o->w8 |= 0x400000;
-    ((Obj2 *)UiElement_FindById(a, 0x18))->f22 = e->b16;
+    UiImage_SetPaletteIndex(element, rowImage->paletteIndex);
+    element->w8 |= 0x400000;
+    ((PartyMenuLearningMarkerAccess *)UiElement_FindById(rowElements, 0x18))->f22 = learningRow->b16;
     return 1;
 }

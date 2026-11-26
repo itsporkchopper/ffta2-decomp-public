@@ -5,20 +5,20 @@ typedef struct {
     s32 lo : 20;
     s32 f20 : 1;
     s32 f21 : 1;
-} Self;
+} PartyMenuAbilityLabelAccess;
 
 extern void *UiElement_FindById(void *, s32);
 extern void UiText_Clear(void *);
 
-s32 PartyMenu_ClearAbilityListLabel(Self *self) {
+s32 PartyMenu_ClearAbilityListLabel(PartyMenuAbilityLabelAccess *self) {
     if (self->f21) {
-        void *p;
+        void *labelElement;
         if (self->f20) {
-            p = UiElement_FindById((u8 *)self + 0x24, 0x15);
+            labelElement = UiElement_FindById((u8 *)self + 0x24, 0x15);
         } else {
-            p = UiElement_FindById((u8 *)self + 0x24, 0x10);
+            labelElement = UiElement_FindById((u8 *)self + 0x24, 0x10);
         }
-        UiText_Clear(p);
+        UiText_Clear(labelElement);
     }
     return 0;
 }

@@ -1,9 +1,9 @@
 #include "types.h"
 
 typedef struct {
-    u32 w0;
-    u16 h4;
-    u16 h6;
+    u32 labelText;
+    u16 learningProgressSum;
+    u16 learningLimitSum;
     u32 id : 16;
     u32 pct : 8;
     u32 f24 : 1;
@@ -11,12 +11,12 @@ typedef struct {
     u32 f26 : 1;
     u32 f27 : 1;
     u32 rest : 4;
-} Item;
+} PartyMenuAbilityGroupRowAccess;
 
 typedef struct {
     u8 pad0[4];
     u8 fl4 : 1;
-} Ent;
+} PartyMenuAbilityGroupEligibilityAccess;
 
 typedef struct {
     u8 pad0[0x9e];
@@ -26,42 +26,42 @@ typedef struct {
     s16 ha4;
     s16 ha6;
     s16 ha8;
-} Obj;
+} PartyMenuAbilityGroupGridAccess;
 
 typedef struct {
     u8 pad0[0x1c];
-    s16 h1c;
+    s16 windowX;
     u16 pad1e;
-    u16 h20;
-    u16 h22;
+    u16 windowWidth;
+    u16 windowHeight;
     u8 x24[0x7c - 0x24];
-    Obj *o;
+    PartyMenuAbilityGroupGridAccess *listChild;
     u8 *p80;
-    u8 *p84;
+    u8 *context;
     u8 x88[0x1fe - 0x88];
-    s16 h1fe;
+    s16 rowCapacity;
     u8 pad200[8];
-    u32 w208;
+    u32 selectionGroupId;
     u8 pad20c[8];
-    s32 w214;
-    Item *p218;
+    s32 initialRowIndex;
+    PartyMenuAbilityGroupRowAccess *rows;
     u32 w21c;
-} Self;
+} PartyMenuAbilityGroupWindowAccess;
 
-extern void *PartyMenu_GetSelectedEntry(Self *);
-extern s32 func_ov011_021346bc(Self *, s32);
-extern void func_ov011_02134b48(Self *, s32);
-extern void func_ov011_02134c28(Self *);
-extern void func_ov011_0213af98(Item *, s32);
+extern void *PartyMenu_GetSelectedEntry(PartyMenuAbilityGroupWindowAccess *);
+extern s32 func_ov011_021346bc(PartyMenuAbilityGroupWindowAccess *, s32);
+extern void func_ov011_02134b48(PartyMenuAbilityGroupWindowAccess *, s32);
+extern void func_ov011_02134c28(PartyMenuAbilityGroupWindowAccess *);
+extern void func_ov011_0213af98(PartyMenuAbilityGroupRowAccess *, s32);
 extern s32 Unit_GetProperty(void *, s32);
 extern s32 func_020bc1e8(void *);
 extern void *Msg_GetString(u16, s32, s32);
 extern s32 Unit_SummarizeAbilityGroupLearning(void *, u8, u16 *);
-extern Ent *func_020cb02c(s32);
+extern PartyMenuAbilityGroupEligibilityAccess *func_020cb02c(s32);
 extern void AbilityGroup_CopyUnitMask(void *, void *);
 extern s32 BitArray_Test(void *, s32);
-extern void UiList_ConfigureGrid(Obj *, s16, s32, s32);
-extern void func_020b3be0(Obj *, s32, s32, s32);
+extern void UiList_ConfigureGrid(PartyMenuAbilityGroupGridAccess *, s16, s32, s32);
+extern void func_020b3be0(PartyMenuAbilityGroupGridAccess *, s32, s32, s32);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 ItemInfo_GetDetailView(void);
 extern void ItemInfo_ShowAbilityCategory(u32);
@@ -70,129 +70,129 @@ extern u8 *UiElement_FindById(void *, s32);
 extern void UiText_SetString(void *, void *, s32);
 extern s32 func_020e0ea0(s32);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
-extern void UiList_RebuildHitRects(Obj *, void *, s32, s32);
+extern void UiList_RebuildHitRects(PartyMenuAbilityGroupGridAccess *, void *, s32, s32);
 
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-s32 PartyMenu_BuildAbilityGroupRows(Self *self) {
-    Item *it;
-    Ent *e;
+s32 PartyMenu_BuildAbilityGroupRows(PartyMenuAbilityGroupWindowAccess *self) {
+    PartyMenuAbilityGroupRowAccess *row;
+    PartyMenuAbilityGroupEligibilityAccess *groupRecord;
     s32 i;
     s32 cnt;
-    s32 start;
-    s32 id;
-    void *obj;
-    s32 hasX;
-    u32 a4;
-    u32 c;
-    u16 sz[2];
-    u8 tmp[8];
-    s32 r;
+    s32 fixedPrefixCount;
+    s32 primaryGroupId;
+    void *unit;
+    s32 includeExtraGroup;
+    u32 unitMaskIndex;
+    u32 selectedGroupId;
+    u16 learningTotals[2];
+    u8 unitMask[8];
+    s32 markedAbilityCount;
 
-    obj = PartyMenu_GetSelectedEntry(self);
+    unit = PartyMenu_GetSelectedEntry(self);
     cnt = 0;
-    start = 0;
+    fixedPrefixCount = 0;
     {
-        s16 n = 0x20;
-        s16 m = 0xc;
-        self->h1fe = n;
-        func_ov011_021346bc(self, n * m);
+        s16 rowCapacity = 0x20;
+        s16 rowStride = 0xc;
+        self->rowCapacity = rowCapacity;
+        func_ov011_021346bc(self, rowCapacity * rowStride);
     }
     func_ov011_02134b48(self, 1);
     func_ov011_02134c28(self);
-    *(u16 *)(self->p84 + 0x600) = 5;
-    it = self->p218;
-    a4 = (u8)Unit_GetProperty(obj, 5);
-    id = (u8)Unit_GetProperty(obj, 0xa);
-    hasX = func_020bc1e8(obj);
+    *(u16 *)(self->context + 0x600) = 5;
+    row = self->rows;
+    unitMaskIndex = (u8)Unit_GetProperty(unit, 5);
+    primaryGroupId = (u8)Unit_GetProperty(unit, 0xa);
+    includeExtraGroup = func_020bc1e8(unit);
 
-    it[0].id = 0;
-    it[0].w0 = (u32)Msg_GetString(0x23d8, 0, 0);
-    it[0].f26 = 0;
-    it[0].f24 = 0;
-    it[0].f25 = 0;
-    it[1].id = id;
-    it[1].w0 = (u32)Msg_GetString(it[1].id + 0x7d0, 0, 0);
-    it[1].f25 = 0;
-    it[1].f26 = 1;
-    it[1].f27 = 1;
-    Unit_SummarizeAbilityGroupLearning(obj, (u8)it[1].id, sz);
+    row[0].id = 0;
+    row[0].labelText = (u32)Msg_GetString(0x23d8, 0, 0);
+    row[0].f26 = 0;
+    row[0].f24 = 0;
+    row[0].f25 = 0;
+    row[1].id = primaryGroupId;
+    row[1].labelText = (u32)Msg_GetString(row[1].id + 0x7d0, 0, 0);
+    row[1].f25 = 0;
+    row[1].f26 = 1;
+    row[1].f27 = 1;
+    Unit_SummarizeAbilityGroupLearning(unit, (u8)row[1].id, learningTotals);
     {
-        u16 t6 = sz[1];
-        it[1].h4 = sz[0];
-        it[1].h6 = t6;
+        u16 limitSum = learningTotals[1];
+        row[1].learningProgressSum = learningTotals[0];
+        row[1].learningLimitSum = limitSum;
     }
-    if (it[1].h4 == it[1].h6) {
-        it[1].f24 = 1;
+    if (row[1].learningProgressSum == row[1].learningLimitSum) {
+        row[1].f24 = 1;
     }
-    it[1].pct = it[1].h4 * 100 / it[1].h6;
-    it += 2;
+    row[1].pct = row[1].learningProgressSum * 100 / row[1].learningLimitSum;
+    row += 2;
     cnt = (u8)(cnt + 2);
-    start = (u8)(start + 2);
-    if (hasX != 0) {
-        it->id = 0x56;
-        it->w0 = (u32)Msg_GetString(it->id + 0x7d0, 0, 0);
-        it->f26 = 0;
-        it->f25 = 0;
-        it->f27 = 1;
-        Unit_SummarizeAbilityGroupLearning(obj, (u8)it->id, sz);
+    fixedPrefixCount = (u8)(fixedPrefixCount + 2);
+    if (includeExtraGroup != 0) {
+        row->id = 0x56;
+        row->labelText = (u32)Msg_GetString(row->id + 0x7d0, 0, 0);
+        row->f26 = 0;
+        row->f25 = 0;
+        row->f27 = 1;
+        Unit_SummarizeAbilityGroupLearning(unit, (u8)row->id, learningTotals);
         {
-            u16 t6 = sz[1];
-            it->h4 = sz[0];
-            it->h6 = t6;
+            u16 limitSum = learningTotals[1];
+            row->learningProgressSum = learningTotals[0];
+            row->learningLimitSum = limitSum;
         }
-        if (it->h4 == it->h6) {
-            it->f24 = 1;
+        if (row->learningProgressSum == row->learningLimitSum) {
+            row->f24 = 1;
         }
-        it->pct = it->h4 * 100 / it->h6;
-        it++;
+        row->pct = row->learningProgressSum * 100 / row->learningLimitSum;
+        row++;
         cnt = (u8)(cnt + 1);
-        start = (u8)(start + 1);
+        fixedPrefixCount = (u8)(fixedPrefixCount + 1);
     }
     i = 1;
     goto cond;
 body:
     {
-        if (cnt >= self->h1fe - start) {
+        if (cnt >= self->rowCapacity - fixedPrefixCount) {
             goto done;
         }
-        if (i == 0x58 || i == id) {
+        if (i == 0x58 || i == primaryGroupId) {
             goto next;
         }
-        if (i == 0x56 && hasX != 0) {
+        if (i == 0x56 && includeExtraGroup != 0) {
             goto next;
         }
-        e = func_020cb02c(i);
-        AbilityGroup_CopyUnitMask((u8 *)e + 4, tmp);
-        if (BitArray_Test(tmp, a4) == 0 && !e->fl4) {
+        groupRecord = func_020cb02c(i);
+        AbilityGroup_CopyUnitMask((u8 *)groupRecord + 4, unitMask);
+        if (BitArray_Test(unitMask, unitMaskIndex) == 0 && !groupRecord->fl4) {
             goto next;
         }
-        r = Unit_SummarizeAbilityGroupLearning(obj, (u8)i, sz);
-        if (i != id) {
-            if (!e->fl4 && r == 0) {
+        markedAbilityCount = Unit_SummarizeAbilityGroupLearning(unit, (u8)i, learningTotals);
+        if (i != primaryGroupId) {
+            if (!groupRecord->fl4 && markedAbilityCount == 0) {
                 goto next;
             }
         }
-        it->id = i;
-        it->w0 = (u32)Msg_GetString(it->id + 0x7d0, 0, 0);
+        row->id = i;
+        row->labelText = (u32)Msg_GetString(row->id + 0x7d0, 0, 0);
         {
-            u16 t4 = sz[0];
-            u16 t6 = sz[1];
-            it->h4 = t4;
-            it->h6 = t6;
+            u16 progressSum = learningTotals[0];
+            u16 limitSum = learningTotals[1];
+            row->learningProgressSum = progressSum;
+            row->learningLimitSum = limitSum;
         }
-        it->f26 = 1;
+        row->f26 = 1;
         if (i == 0x56) {
-            it->f26 = 0;
+            row->f26 = 0;
         }
-        if (i != id) {
-            it->f25 = 1;
+        if (i != primaryGroupId) {
+            row->f25 = 1;
         }
-        if (it->h4 == it->h6) {
-            it->f24 = 1;
+        if (row->learningProgressSum == row->learningLimitSum) {
+            row->f24 = 1;
         }
-        it->pct = it->h4 * 100 / it->h6;
-        it++;
+        row->pct = row->learningProgressSum * 100 / row->learningLimitSum;
+        row++;
         cnt = (u8)(cnt + 1);
     next:
         i++;
@@ -200,58 +200,58 @@ body:
 cond:
     if (i < 0x60) goto body;
 done:
-    func_ov011_0213af98(self->p218 + start, cnt - start);
-    UiList_ConfigureGrid(self->o, self->o->h9e, cnt, 0);
-    self->w214 = 0;
-    it = self->p218;
-    if ((u8)Unit_GetProperty(obj, 0xb) != 0) {
-        it->f25 = 1;
+    func_ov011_0213af98(self->rows + fixedPrefixCount, cnt - fixedPrefixCount);
+    UiList_ConfigureGrid(self->listChild, self->listChild->h9e, cnt, 0);
+    self->initialRowIndex = 0;
+    row = self->rows;
+    if ((u8)Unit_GetProperty(unit, 0xb) != 0) {
+        row->f25 = 1;
     }
     i = 0;
     goto cond2;
 body2:
-    if (it->id == self->w208) {
-        self->w214 = i;
+    if (row->id == self->selectionGroupId) {
+        self->initialRowIndex = i;
         goto done2;
     }
     i++;
-    it++;
+    row++;
 cond2:
     if (i < cnt) goto body2;
 done2:
-    func_020b3be0(self->o, 0, self->w214, 0);
-    if (self->w214 == 0) {
+    func_020b3be0(self->listChild, 0, self->initialRowIndex, 0);
+    if (self->initialRowIndex == 0) {
         UiTextPanel_SetNormalBrightnessById(0x24, 0);
     }
     {
-        Obj *o = self->o;
+        PartyMenuAbilityGroupGridAccess *listChild = self->listChild;
         s32 idx;
-        it = self->p218;
-        if (o == 0) {
+        row = self->rows;
+        if (listChild == 0) {
             idx = 0;
         } else {
-            idx = o->h9e * (o->ha6 + o->ha4) + (o->ha8 + o->ha2);
+            idx = listChild->h9e * (listChild->ha6 + listChild->ha4) + (listChild->ha8 + listChild->ha2);
         }
-        c = (u16)(u16)it[idx].id;
+        selectedGroupId = (u16)(u16)row[idx].id;
     }
     {
-        s32 x = ItemInfo_GetDetailView();
-        if (x != 4) {
-            ItemInfo_ShowAbilityCategory(c);
-        } else if (x == 4) {
-            ItemInfo_SetAbilityCategory(c);
+        s32 detailView = ItemInfo_GetDetailView();
+        if (detailView != 4) {
+            ItemInfo_ShowAbilityCategory(selectedGroupId);
+        } else if (detailView == 4) {
+            ItemInfo_SetAbilityCategory(selectedGroupId);
         }
     }
     {
-        u8 *p = UiElement_FindById(self->x24, 0x10);
-        UiText_SetString(p, Msg_GetString((u8)Unit_GetProperty(obj, 0xb) + 0x7d0, 0, 0), 0);
+        u8 *labelElement = UiElement_FindById(self->x24, 0x10);
+        UiText_SetString(labelElement, Msg_GetString((u8)Unit_GetProperty(unit, 0xb) + 0x7d0, 0, 0), 0);
     }
     {
-        u16 h22 = self->h22;
-        s16 y = func_020e0ea0(0) - h22 - 1;
-        UiObj_SetRect(self, self->h1c, y, self->h20, h22);
+        u16 windowHeight = self->windowHeight;
+        s16 y = func_020e0ea0(0) - windowHeight - 1;
+        UiObj_SetRect(self, self->windowX, y, self->windowWidth, windowHeight);
     }
-    UiList_RebuildHitRects(self->o, self->x88, 0xffff, 0);
+    UiList_RebuildHitRects(self->listChild, self->x88, 0xffff, 0);
     self->w21c |= 0x200000;
     return 0;
 }

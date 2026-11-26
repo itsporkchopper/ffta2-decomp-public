@@ -6,29 +6,29 @@ typedef struct {
     s16 cur;
     s16 h994;
     s16 h996;
-} Bank;
+} PartyMenuBankRecordAccess;
 
 typedef struct {
-    s8 bank;
-    volatile s8 n;
+    s8 selectedBankIndex;
+    volatile s8 bankCount;
     u8 pad[6];
-    Bank banks[8];
-} St;
+    PartyMenuBankRecordAccess banks[8];
+} PartyMenuBankSelectionStateAccess;
 
-typedef struct { u8 pad[0x218]; St *st; } Obj;
+typedef struct { u8 pad[0x218]; PartyMenuBankSelectionStateAccess *bankState; } PartyMenuBankWindowAccess;
 
-extern s32 func_ov011_02139c18(Obj *, s32);
+extern s32 func_ov011_02139c18(PartyMenuBankWindowAccess *, s32);
 
-s32 PartyMenu_AdvanceBankSelection(Obj *o)
+s32 PartyMenu_AdvanceBankSelection(PartyMenuBankWindowAccess *window)
 {
-    St *st = o->st;
-    s32 start = st->bank;
+    PartyMenuBankSelectionStateAccess *bankState = window->bankState;
+    s32 start = bankState->selectedBankIndex;
     s32 i = start;
     do {
-        i = (i + 1) % st->n;
+        i = (i + 1) % bankState->bankCount;
         if (i == start) {
             break;
         }
-    } while (st->banks[i].h990 == 0);
-    return func_ov011_02139c18(o, i);
+    } while (bankState->banks[i].h990 == 0);
+    return func_ov011_02139c18(window, i);
 }

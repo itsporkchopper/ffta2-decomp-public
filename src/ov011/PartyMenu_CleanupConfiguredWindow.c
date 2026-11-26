@@ -1,46 +1,46 @@
 #include "types.h"
 
-typedef struct O O;
-struct O {
+typedef struct PartyMenuCleanupChildAccess PartyMenuCleanupChildAccess;
+struct PartyMenuCleanupChildAccess {
     u8 pad0[0x24];
     u8 x24[0x7c - 0x24];
-    O *p7c;
+    PartyMenuCleanupChildAccess *p7c;
 };
 
 typedef struct {
     u8 pad620[0x620];
     s32 f0 : 1;
     s32 f1 : 1;
-} Q;
+} PartyMenuCleanupContextAccess;
 
-typedef struct Self Self;
-struct Self {
+typedef struct PartyMenuCleanupWindowAccess PartyMenuCleanupWindowAccess;
+struct PartyMenuCleanupWindowAccess {
     u8 pad0[0x7c];
-    O *o;
+    PartyMenuCleanupChildAccess *listChild;
     u32 w80;
-    Q *q;
+    PartyMenuCleanupContextAccess *context;
     u8 pad88[0x1dc - 0x88];
-    void (*f1dc)(Self *);
+    void (*cleanupCallback)(PartyMenuCleanupWindowAccess *);
 };
 
 extern void func_020b18dc(void *, s32);
 extern void UiElements_RebuildTextBuffers(void *);
-extern s32 PartyMenu_FreeWindowStorage(Self *);
+extern s32 PartyMenu_FreeWindowStorage(PartyMenuCleanupWindowAccess *);
 
-void PartyMenu_CleanupConfiguredWindow(Self *self) {
-    if (self->o != 0) {
-        O *p = self->o ? self->o->p7c : 0;
-        if (p != 0) {
-            func_020b18dc(p->x24, 0);
+void PartyMenu_CleanupConfiguredWindow(PartyMenuCleanupWindowAccess *self) {
+    if (self->listChild != 0) {
+        PartyMenuCleanupChildAccess *nestedChild = self->listChild ? self->listChild->p7c : 0;
+        if (nestedChild != 0) {
+            func_020b18dc(nestedChild->x24, 0);
         }
-        p = self->o ? self->o->p7c : 0;
-        if (p != 0) {
-            UiElements_RebuildTextBuffers(p->x24);
+        nestedChild = self->listChild ? self->listChild->p7c : 0;
+        if (nestedChild != 0) {
+            UiElements_RebuildTextBuffers(nestedChild->x24);
         }
     }
-    if (self->f1dc != 0) {
-        self->f1dc(self);
+    if (self->cleanupCallback != 0) {
+        self->cleanupCallback(self);
     }
     PartyMenu_FreeWindowStorage(self);
-    self->q->f1 = 0;
+    self->context->f1 = 0;
 }
