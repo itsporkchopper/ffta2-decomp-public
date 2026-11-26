@@ -1,0 +1,29 @@
+{
+  "main": "552acfb85baec18d6a8fe1f5fe339ff49429b815",
+  "original_main": "06f3f1d8f54320530dfebc9f0a28c881e98a3198",
+  "original_linked_baseline_sha256": "e99f82e4c3cf8788c94167b5e567b4099f23cee0e5974da4d30c3970506c67b5",
+  "split_expected_exports_sha256": "2b1531ad581cd83899593248e2b9d303ad85649142ea7e2f57a8f6ef954c3b9c",
+  "fixture_sha256": "c4533366dcedf0a535581c4c460de8bb858b1c446726a48d110a9b9e054bc41e",
+  "install_sha256": "992c25b367c4d7a5262df5feadc327b47950d7bbba0af4a51cf1c7c635e60ecb",
+  "full_gate_sha256": "8afc180dba6631c3a16d29c1e83a84bb956a08cb9030f8abc5e2f86bbade589d",
+  "pre_alias_pins": {
+    "approved_table": "038f0b127c7993b170b0a07bc5b71f6b90a13530a708196ab5aec743ed266c33",
+    "semantic_review": "c3f45a6c2806cfff5faffb91da813491813e4fe6fd41252545c89be5c483acb8",
+    "installed_dsd": "ecb4cc851cf12b5c82676ee696056dc21859b7a0f7ccb9e32109f58dc8278dc2",
+    "intermediate_rom": "c216245d873bb61d6e945b0e5379530fa38836eefc5605932f7fa1fa75cd00dd"
+  },
+  "bounds": {
+    "gMenuWidgetUnitPreviewIndicatorElementIds": {
+      "before_alias": "data_ov007_021426ca",
+      "address": "021426ca",
+      "size": "0000000c",
+      "nm_type": "N"
+    },
+    "gMenuWidgetContentListsVisibilityPreset": {
+      "before_alias": "data_ov007_021426d6",
+      "address": "021426d6",
+      "size": "00000006",
+      "nm_type": "N"
+    }
+  }
+}

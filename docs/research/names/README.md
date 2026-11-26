@@ -1110,3 +1110,10 @@ describe a gate bit. Four files matched after both edit groups.
 [Scope map](ov007_indicator_01_scope_map.tsv)
 [Scope review](ov007_indicator_01_scope_verdict.json)
 [Alias application receipt](ov007_indicator_01_alias_apply.json)
+
+The final ROM at `552acfb8` matches the original byte for byte.
+The gate verified 34 source hashes, 12 function extents and 504 tracked
+data exports, including both new data segments. The scope inventory
+counted 11,420 primary bindings across 77 maps.
+[ROM verification](ov007_indicator_01_full_gate.json)
+[Final split bounds](ov007_indicator_01_split_gate.json)
