@@ -208,3 +208,6 @@ remain research records.
 [OV011 Party Menu scope03](ov011_party_scope_03_evidence.md)
 records 99 bindings in nine files. Independent reconstruction reproduced
 424 edits and checked 34 field spans.
+
+The [scope03 ROM gate](ov011_party_scope_03_full_gate.json) passed at
+`2f696356`. It verified nine source hashes and all 20 OV011 data exports.
