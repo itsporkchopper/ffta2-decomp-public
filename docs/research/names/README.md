@@ -157,3 +157,7 @@ The [combined Name Entry, Staff Roll, and OV012 data ROM gate](ov012_ov015_name_
 [window transition presets](ov011_party_presets_01_evidence.md) record
 24 function names and five data names. The global names were applied
 with 42 native matches and 24 source moves.
+
+The [combined OV011, Title, and Staff Roll ROM gate](ov011_title_staff_combined_gate.json)
+passed at `8976e493`. All 60 affected source hashes and 42 linked export
+bounds agree with their recorded inputs.
