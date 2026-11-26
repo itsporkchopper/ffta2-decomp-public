@@ -56,10 +56,12 @@ Approximate, and marked so in the output:
   that already have names: 2026-11-25, right for 1539 of the 1842 with
   any vote (84%). A hint for the namer, never a name.
 - The `next` order is a heuristic: share of named references, then count.
-- The lines a brief marks "measured" (prefix, unit, shape, address
-  passed, callers pass) come from namesignal.py, which says what each is
-  and prints the numbers behind it (`names.py backtest`). They need the
-  facts cache (namefacts.py, clang); without clang a brief leaves them out.
+- The brief lines `prefix (measured)`, `unit`, `shape`, `address passed`
+  and `callers pass` come from namesignal.py, which says what each is,
+  prints the numbers behind it (`names.py backtest`) and records how the
+  prefix did on names landed later (about 6 in 7 at margin 1 and up).
+  They need the facts cache (namefacts.py, clang); without clang a brief
+  leaves out the lines read from source.
 - `lint` warns when a main source uses OLD's name for a reference whose
   relocation can also reach another overlay's symbol at the same address:
   renaming would put the new name on a call that may not go there.
@@ -166,8 +168,11 @@ class Evidence:
             src = self.g.by_name.get(fn)
             if src is None or src is sym or src in direct:
                 continue
+            # A call cannot land on data: only functions are real alternatives.
             others = _uniq(e.dst for e in self.g.out[src] if e.dst is not sym and e.dst.addr == sym.addr
-                           and e.dst.module != sym.module)
+                           and e.dst.module != sym.module and (e.dst.is_func or not e.is_call))
+            if not others and any(e.dst is sym for e in self.g.out[src]):
+                continue
             out.append((fn, others))
         return out
 
@@ -457,7 +462,9 @@ def measured_lines(ev: Evidence, sym: Sym) -> list[str]:
     if unit:
         members, data = unit
         named = [x.name for x in members if not x.anon and x is not sym]
-        out.append(f"unit (inferred source file, measured): {len(members)} functions {members[0].name} .. "
+        same, pairs = sg.unit_pairs()
+        out.append(f"unit (inferred source file; named pairs in one unit share a prefix "
+                   f"{100.0 * same / max(pairs, 1):.0f}% of the time): {len(members)} functions {members[0].name} .. "
                    f"{members[-1].name} share private data {_some([d.name for d in data], 3)}; "
                    f"named members ({len(named)}): {_some(named) or 'none'}")
     shape, detail = sg.shape(sym)
@@ -821,7 +828,7 @@ def lint_rows(ev: Evidence, rows: list[tuple[str, str, str]]) -> tuple[list[str]
                 warnings.append(f"{old} -> {new}: {fn}'s source uses this name, but its reference "
                                 + (f"can also reach {' '.join(o.name for o in others)}" if others
                                    else "is not a relocation to this symbol")
-                                + "; repoint that extern before renaming")
+                                + "; confirm which overlay it reaches before renaming")
         if is_sdk(sym) or SDK_PREFIX.match(new):
             continue
         if sym.is_func:

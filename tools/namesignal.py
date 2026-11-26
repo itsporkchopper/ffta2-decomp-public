@@ -8,6 +8,8 @@ already have names, at the moment it runs.
     namesignal.py predict SYM...    module prefix prediction for symbols
     namesignal.py units [--module M]  inferred translation units
     namesignal.py roles             where function addresses are passed
+    namesignal.py holdout OLDROOT   predict from an older checkout and score
+                                    against the names landed since
 
 Signals (all read from config/ and the matched sources):
 
@@ -24,18 +26,25 @@ Signals (all read from config/ and the matched sources):
             private data, named globals, callers, callees, table peers
             and the function that passes the address. Each signal is
             weighted by its own leave-one-out accuracy, and the result
-            is reported with the share of held-out names that were right
-            at the same strength. A second pass lets confident
-            predictions for anonymous functions vote ("propagated"),
-            with its own precision measured by hiding half the names.
+            is reported with the share of existing names a prediction
+            of the same strength agrees with. A second pass lets
+            confident predictions for anonymous functions vote
+            ("propagated"), scored by hiding half the names.
 
 Exact: units, roles, shapes and flows are facts of the ROM and sources.
 Approximate: the prefix prediction, and the reading of a unit as one
-source file (measured, not proven). The precision figures come from
-named functions, which sit in better-named regions than the anonymous
-ones; hiding half the names (backtest prints it) shows how far they
-hold. Nothing here proposes a name: a prefix is a place to start
-reading, and the code decides.
+source file (measured, not proven). The printed agreement is leave-one-
+out over existing names, and it overstates how often the next name
+landed will carry the predicted prefix: namers also open new prefixes
+and choose between sibling ones. `holdout` measures that. 2026-11-26,
+predicting from the tree of 11-25 (3,474 named) the 762 game functions
+named by 11-26: margin>=4 right 86/99 (87%, leave-one-out said 99%),
+>=3 66/75 (88%, said 93%), >=2 33/36 (92%), >=1 108/129 (84%), below
+57/265 (22%, said 45%), propagated 64/70 (91%, said 90%); 69 of the 762
+took a prefix that did not exist yet. So: margin 1 and up or propagated
+is a lead worth reading first (about 6 in 7), below 1 is noise. Nothing
+here proposes a name: a prefix is a place to start reading, and the
+code decides.
 """
 from __future__ import annotations
 import collections
@@ -86,6 +95,9 @@ class Signals:
         self._model = None
         self._prefixes = None
         self._callsites = None
+        self._shape_verbs = None
+        self._data_measure = None
+        self._unit_pairs = None
 
     @property
     def facts(self) -> dict:
@@ -136,6 +148,19 @@ class Signals:
         lo, hi, data = units[n]
         return self.funcs[lo:hi + 1], data
 
+    def unit_pairs(self) -> tuple[int, int]:
+        """(same prefix, all) over pairs of named functions in one unit."""
+        if self._unit_pairs is None:
+            pairs = same = 0
+            for lo, hi, _ in self.units():
+                labs = collections.Counter(p for p in (prefix_of(s.name) for s in self.funcs[lo:hi + 1]
+                                                       if not s.anon) if p)
+                n = sum(labs.values())
+                pairs += n * (n - 1) // 2
+                same += sum(c * (c - 1) // 2 for c in labs.values())
+            self._unit_pairs = (same, pairs)
+        return self._unit_pairs
+
     # -- roles ----------------------------------------------------------
     def passers(self) -> dict:
         """{function: [(passing function, how)]} from the sources."""
@@ -175,7 +200,9 @@ class Signals:
 
     def shape_verbs(self) -> dict:
         """{shape: Counter of verbs} over the named game functions."""
-        out = collections.defaultdict(collections.Counter)
+        if self._shape_verbs is not None:
+            return self._shape_verbs
+        out = self._shape_verbs = collections.defaultdict(collections.Counter)
         for s in self.funcs:
             if s.anon or not prefix_of(s.name):
                 continue
@@ -369,8 +396,8 @@ class Signals:
         if not r or not r["of"]:
             return ""
         note = "after confident predictions vote; " if r["how"] == "propagated" else ""
-        return (f"{r['prefix']} ({note}right for {r['right']}/{r['of']} = "
-                f"{100.0 * r['right'] / r['of']:.0f}% of held-out names at this strength; "
+        return (f"{r['prefix']} ({note}margin {r['margin']:.1f}, agrees with {r['right']}/{r['of']} = "
+                f"{100.0 * r['right'] / r['of']:.0f}% of existing names at this strength; "
                 f"from {', '.join(r['parts'])})")
 
     # -- data -------------------------------------------------------------
@@ -381,7 +408,9 @@ class Signals:
 
     def measure_data(self) -> dict:
         """{single-prefix?: [right, total]} for named gPrefix globals."""
-        out = {True: [0, 0], False: [0, 0]}
+        if self._data_measure is not None:
+            return self._data_measure
+        out = self._data_measure = {True: [0, 0], False: [0, 0]}
         for d in self.g.syms:
             if d.is_func or d.anon:
                 continue
@@ -421,7 +450,7 @@ def backtest(sg: Signals) -> list[str]:
         r = sg.predict(s)
         if r:
             reach[sg._bin(r["margin"]) if r["how"] == "direct" else "propagated"] += 1
-    out.append("  strength   held-out right    anonymous functions at this strength")
+    out.append("  strength   agrees (leave-one-out)   anonymous functions at this strength")
     for b in BINS:
         right, of = m["bins"][b]
         out.append(f"  margin>={b:<3} {right:>5}/{of:<5} {100.0 * right / max(of, 1):>3.0f}%  {reach[b]}")
@@ -430,13 +459,7 @@ def backtest(sg: Signals) -> list[str]:
                f"{100.0 * f_ok / max(f_n, 1):.0f}%; propagated {s_ok}/{s_n} "
                f"{100.0 * s_ok / max(s_n, 1):.0f}%  {reach['propagated']}")
     units = sg.units()
-    pairs = same = 0
-    for lo, hi, _ in units:
-        labs = [prefix_of(s.name) for s in sg.funcs[lo:hi + 1] if not s.anon and prefix_of(s.name)]
-        for i in range(len(labs)):
-            for j in range(i + 1, len(labs)):
-                pairs += 1
-                same += labs[i] == labs[j]
+    same, pairs = sg.unit_pairs()
     inside = sum(hi - lo + 1 for lo, hi, _ in units)
     anon_in = sum(1 for lo, hi, _ in units for s in sg.funcs[lo:hi + 1] if s.anon)
     out.append(f"units: {len(units)} hold {inside} functions ({anon_in} anonymous); named pairs in one unit "
@@ -467,12 +490,60 @@ def backtest(sg: Signals) -> list[str]:
     return out
 
 
+def holdout(old_root: Path, sg_now: Signals) -> list[str]:
+    """Predict from an older checkout; score against the current names."""
+    import namefacts
+    import names
+    old = Signals(names.Evidence(Graph.load(old_root)), namefacts.load(old_root))
+    now = {(s.module, s.addr): s for s in sg_now.g.syms if s.is_func}
+    known = {prefix_of(s.name) for s in old.g.syms if not s.anon}
+    res = collections.defaultdict(lambda: [0, 0])
+    said = {}
+    total = fresh = unit_ok = unit_n = 0
+    for s in old.funcs:
+        t = now.get((s.module, s.addr))
+        truth = prefix_of(t.name) if s.anon and t is not None and not t.anon else None
+        if not truth:
+            continue
+        total += 1
+        fresh += truth not in known
+        u = old.unit(s)
+        if u:
+            votes = collections.Counter(p for p in (prefix_of(x.name) for x in u[0] if not x.anon) if p)
+            if votes:
+                unit_n += 1
+                unit_ok += votes.most_common(1)[0][0] == truth
+        r = old.predict(s)
+        if not r:
+            res["no prediction"][1] += 1
+            continue
+        key = f"margin>={old._bin(r['margin']):g}" if r["how"] == "direct" else "propagated"
+        res[key][0] += r["prefix"] == truth
+        res[key][1] += 1
+        said[key] = (r["right"], r["of"])
+    out = [f"{total} game functions anonymous in {old_root} have a Module_ name now; "
+           f"{fresh} under a prefix that did not exist there",
+           "strength\tright\tof\tshare\tleave-one-out said"]
+    for key in [f"margin>={b:g}" for b in BINS] + ["propagated", "no prediction"]:
+        a, n = res[key]
+        if n:
+            c = said.get(key)
+            out.append(f"{key}\t{a}\t{n}\t{100.0 * a / n:.0f}%\t" + (f"{100.0 * c[0] / max(c[1], 1):.0f}%" if c else ""))
+    out.append(f"unit majority prefix\t{unit_ok}\t{unit_n}\t{100.0 * unit_ok / max(unit_n, 1):.0f}%\t")
+    return out
+
+
 def main(argv: list[str]) -> int:
     import names
-    if not argv or argv[0] not in ("backtest", "predict", "units", "roles"):
+    if not argv or argv[0] not in ("backtest", "predict", "units", "roles", "holdout"):
         print(__doc__, file=sys.stderr)
         return 2
     sg = Signals(names.Evidence())
+    if argv[0] == "holdout":
+        if len(argv) != 2 or not (Path(argv[1]) / "config").is_dir():
+            sys.exit("usage: namesignal.py holdout OLDROOT (a checkout with config/ and src/)")
+        print("\n".join(holdout(Path(argv[1]).resolve(), sg)))
+        return 0
     if argv[0] == "backtest":
         print("\n".join(backtest(sg)))
     elif argv[0] == "predict":

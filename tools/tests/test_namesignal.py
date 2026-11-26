@@ -83,7 +83,7 @@ class SignalTest(unittest.TestCase):
         self.assertEqual(dict(named["gdata"]), {"Task": 1})         # it loads gTaskList
         self.assertGreater(r["of"], 0)
         self.assertLessEqual(r["right"], r["of"])
-        self.assertIn("% of held-out names at this strength", self.sg.hint(self.sym["func_02030120"]))
+        self.assertIn("% of existing names at this strength", self.sg.hint(self.sym["func_02030120"]))
         m = self.sg.model()
         self.assertEqual(sum(n for _, n in m["bins"].values()), m["voted"])
 
@@ -104,7 +104,7 @@ class SignalTest(unittest.TestCase):
     def test_brief_carries_the_measured_lines(self):
         text = names.brief(self.ev, self.sym["func_02030120"], 0)
         self.assertIn("prefix (measured): Task (", text)
-        self.assertIn("unit (inferred source file, measured): 4 functions Task_Create .. Task_Sleep", text)
+        self.assertIn("100% of the time): 4 functions Task_Create .. Task_Sleep", text)
         self.assertIn("shape: getter gTaskList.f4; the 1 named getter functions start with: Sleep 1", text)
         text = names.brief(self.ev, self.sym["func_020301c0"], 0)
         self.assertIn("address passed: argument 0 of Task_Create in Shop_Open; 1 other functions go there, "
