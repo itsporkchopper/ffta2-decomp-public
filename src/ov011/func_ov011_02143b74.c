@@ -5,8 +5,8 @@ typedef struct {
     s32 wdd0;
 } Big;
 
-extern Big *data_ov011_02143df8;
+extern Big *gMenuSpritesContext;
 
 BOOL func_ov011_02143b74(void) {
-    return data_ov011_02143df8->wdd0 == 0;
+    return gMenuSpritesContext->wdd0 == 0;
 }

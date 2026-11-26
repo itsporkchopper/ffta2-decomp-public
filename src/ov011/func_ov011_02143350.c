@@ -10,8 +10,8 @@ typedef struct {
 } G;
 
 extern G data_ov011_02143ca8;
-extern u8 data_ov011_02143c84[];
-extern u8 data_ov011_02143c90[];
+extern u8 gBtStatusDslResourceName[];
+extern u8 gHelpDslResourceName[];
 extern void *data_0212f28c;
 extern void *data_0212f280;
 
@@ -111,8 +111,8 @@ s32 func_ov011_02143350(void) {
             ItemIcon_StartBankRead(2, g->w1c + 0x10000);
         }
         func_020887f8();
-        data_0212f28c = UiLayout_Load(data_ov011_02143c84, 2);
-        data_0212f280 = UiLayout_Load(data_ov011_02143c90, 2);
+        data_0212f28c = UiLayout_Load(gBtStatusDslResourceName, 2);
+        data_0212f280 = UiLayout_Load(gHelpDslResourceName, 2);
         func_ov011_02143ae0(6);
         data_ov011_02143ca8.h0 = 10;
         break;

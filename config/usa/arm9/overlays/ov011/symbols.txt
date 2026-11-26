@@ -246,11 +246,11 @@ gPartyMenuWindowTransitionPresets kind:data(any) addr:0x02143c4c
 gMenuSpritesDslName kind:data(any) addr:0x02143c60
 gMenuItemIconTextureCacheName kind:data(any) addr:0x02143c68
 gMenuSpritesSupplementalDslName kind:data(any) addr:0x02143c78
-data_ov011_02143c84 kind:data(any) addr:0x02143c84
-data_ov011_02143c90 kind:data(any) addr:0x02143c90
+gBtStatusDslResourceName kind:data(any) addr:0x02143c84
+gHelpDslResourceName kind:data(any) addr:0x02143c90
 gPartyMenu kind:bss addr:0x02143ca0
 data_ov011_02143ca8 kind:bss addr:0x02143ca8
 data_ov011_02143ccc kind:bss addr:0x02143ccc
-data_ov011_02143df8 kind:bss addr:0x02143df8
-data_ov011_02143dfc kind:bss addr:0x02143dfc
+gMenuSpritesContext kind:bss addr:0x02143df8
+gMenuSpritesHeapId kind:bss addr:0x02143dfc
 data_ov011_02143e00 kind:bss addr:0x02143e00
