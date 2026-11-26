@@ -122,7 +122,7 @@ OSi_WaitVCount0
 CP_SaveContext
 CPi_RestoreContext
 _ffix
-func_ov008_0213429c
+Shop_BuildRecipeGroupList
 RtcWaitBusy
 # 2026-11-23: the 18 NitroSDK BIOS call stubs in the secure area (Thumb
 # `svc #N; bx lr`, some with a mov before or after): each verified in
