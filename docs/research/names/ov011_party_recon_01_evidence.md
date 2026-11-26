@@ -26,3 +26,8 @@ passed native comparison.
 [Native verification](ov011_party_recon_01_native_receipt.json)
 [First evidence archive](ov011_party_recon_01a_archive.json)
 [Second evidence archive](ov011_party_recon_01b_archive.json)
+
+The full build at `4fcaafbf` reproduced the original ROM byte for byte.
+The gate also checked 48 source hashes and the original linked bounds
+of all 30 renamed functions.
+[Full ROM verification](ov011_party_recon_01_full_gate.json)
