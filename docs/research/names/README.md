@@ -955,3 +955,8 @@ natively after both changes.
 [Scope map](clan_pub_lists_01_scope_map.tsv)
 [Scope review](clan_pub_lists_01_scope_verdict.json)
 [Scope application receipt](clan_pub_lists_01_scope_apply.json)
+
+The ROM build at `eb589e6f` matches the original byte for byte. The gate
+verified 37 source hashes, 10 function extents and 472 data exports. The
+scope inventory counted 11,011 primary bindings across 73 maps.
+[Combined ROM verification](clan_pub_lists_01_full_gate.json)
