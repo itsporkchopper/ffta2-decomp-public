@@ -246,3 +246,7 @@ records 127 bindings, 32 field spans, and 470 reproduced identifier edits.
 [OV003 World Map resource key storage](ov003_worldmap_data_03_evidence.md)
 records 36 reviewed data names, exact linked storage bounds, and
 sixteen append-only resolutions. The depth-table owner stays held.
+
+The [World Map cursor scope ROM gate](ov003_worldmap_cursor_scope_02_full_gate.json)
+passed at `5eb41d00`, verifying twelve exact C source hashes and
+all 79 linked data exports.
