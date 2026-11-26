@@ -685,3 +685,18 @@ landed ClanPub dispatcher correction. See the
 The [channel measurement ROM gate](ov013_channel_measurement_01_full_gate.json)
 passed at `6e6c72d9`. The rebuilt ROM was byte-identical, with both source
 hashes, the new function extent, and 411 linked data exports verified.
+
+Eight OV005 Auction Sub data labels now describe transition presets and
+resource names. The counter preset uses 16 bytes of its 22-byte linked
+extent. The last six bytes and the following span remain unclassified.
+See the [reviewed data](ov005_auction_sub_data_01_peer_reviewed.tsv) and
+[independent review](ov005_auction_sub_data_01_peer_verdict.json).
+
+Five main functions now identify transition-idle state, sub-background
+heap release, message input setup, recipe-group table access, and kind-4
+effect table relocation. Seven proposals remain held. The recipe-group
+caller is registered assembly. Its adjacent C draft received the same
+symbol spelling substitutions. See the
+[reviewed functions](main_high_refs_01_peer_reviewed.tsv),
+[independent review](main_high_refs_01_peer_verdict.json), and
+[combined application receipt](auction_sub_and_main_global_01_apply_receipt.json).

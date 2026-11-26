@@ -1,0 +1,14 @@
+{
+  "status": "PASS_CURRENT_COMPLETE_SOURCE_PRIOR_NATIVE",
+  "receipt_path": "build/research/names/naming-pass1/ov012_data_recon_01_transition_slot_support/receipt.json",
+  "receipt_sha256": "626643f26bb3cb08be0a228a31dfa5a629a626621ef6d874f837c798b2b51018",
+  "native": {
+    "owner": "UiObj_ConfigureTransitionSlot",
+    "source_path": "src/main/UiObj_ConfigureTransitionSlot.c",
+    "sha256": "f2df19e6689ea63bc4d7a63bfb4a2f9d207a8f53fe2efeb31dc2d9722ffed213",
+    "log": "build/research/names/naming-pass1/ov012_data_recon_01_transition_slot_support/UiObj_ConfigureTransitionSlot.txt",
+    "log_sha256": "a3993009a42d59ef580092661e19daebdfa331fd7f83bc71a97c4921c5d8a726",
+    "exit_code": 0,
+    "matched": true
+  }
+}

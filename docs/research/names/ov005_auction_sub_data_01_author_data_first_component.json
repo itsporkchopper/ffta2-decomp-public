@@ -1,0 +1,47 @@
+{
+  "status": "FROZEN_DATA_FIRST_EARLY_COMPONENT_PENDING_INDEPENDENT_REVIEW",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_out.tsv",
+    "sha256": "f56b6e351f5fecbb344fd67db23ee7a82ab6f51b09c5402e0e6f686bc74af10d",
+    "bytes": 3539
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_accepted.tsv",
+    "sha256": "51b06ff6945df4c5eb2d6a11f5ab1360b2b6e66492b9753063cc67f42bc4ad40",
+    "bytes": 3200
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_held.tsv",
+    "sha256": "d87583e09f77c1f160e8d7179f995c521f363a7a3b516b6a7b2fbaad9810abc2",
+    "bytes": 339
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_proofs.json",
+    "sha256": "5e99c27af6784056109888169e3525eb743e131fa3ecc09d01474aef1de8b779",
+    "bytes": 19360
+  },
+  "effects": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_effects.json",
+    "sha256": "f55661091e5539eaf28ce3361a083a8def993a1e2ede18a09fef903f5a8fb223",
+    "bytes": 4223
+  },
+  "native16": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/native16_authority.json",
+    "sha256": "01436f824f3e64998227f6df7e28c494fc0272ef1eb2d2bd6408281a662e682a",
+    "bytes": 13408
+  },
+  "initial": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/initial_metadata.json",
+    "sha256": "b549f30018f3b0f496dde22c9fce1c44b276b958374470f8a5bffe25d32fab75",
+    "bytes": 53912
+  },
+  "counts": {
+    "keeps": 8,
+    "holds": 1,
+    "models": 12,
+    "C_sources": 3,
+    "moves": 0
+  },
+  "broader_work": "Remaining twelve functions and three data owners are still in author investigation; old335f8 canonical drop and two numeric-window holds remain exact. No expanded cohort names are included in this first component.",
+  "new_compiler_native_Git_cache_source_writes": 0
+}

@@ -1,0 +1,32 @@
+{
+  "status": "PASS_TWO_EXACT_CURRENT_COMPLETE_LOADER_RECEIVERS_PRIOR_NATIVE",
+  "records": [
+    {
+      "receipt_path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/first_receivers/receipt.json",
+      "receipt_sha256": "36b91124eba5bfe2873121d7364708f94b633f928f077fb25291211b0331001a",
+      "native": {
+        "owner": "func_020a4120",
+        "source_path": "src/main/func_020a4120.c",
+        "source_sha256": "ca462ab4bdc7109612ca338aa794d6a6b333be1794f190d8b3b2cea80d65e5ff",
+        "brief": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/first_receivers/func_020a4120.brief.txt",
+        "brief_sha256": "bc89794cef44f1bb98fc2e170fb8777b099294eee16b7efc425b472926e0bc22",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "receipt_path": "build/research/names/naming-pass1/ov011_party_data_recon_02/postinit_receivers/receipt.json",
+      "receipt_sha256": "a4c43620d964be7a1fd77798757acf26e13f000c1251a80d6dd3069860be0ee4",
+      "native": {
+        "owner": "UiDsl_RequestLoad",
+        "source_path": "src/main/UiDsl_RequestLoad.c",
+        "sha256": "37f862897ae913b4047606b459813d1aa270bcffc7a6f8db1c192fd06d0f0643",
+        "log": "build/research/names/naming-pass1/ov011_party_data_recon_02/postinit_receivers/UiDsl_RequestLoad.txt",
+        "log_sha256": "a9ac7f505ea6e00e8883addce0f3f407401c6bb90cf5fd2c11897a4c2571fc80",
+        "exit_code": 0,
+        "matched": true
+      }
+    }
+  ],
+  "chronology": "First lookup6d5e63 passed/read func020a4120 then stopped at wrong second receipt StopIteration before second body; corrected exact UiDsl_RequestLoad receipt here. No compile/native/source change."
+}

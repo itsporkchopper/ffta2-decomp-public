@@ -1,0 +1,529 @@
+{
+  "status": "PASS5_COMPLETE_OPERATION_ROLES7_UNCHANGED_HOLDS_AND_EXACT_PROJECTION",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_high_refs_01/author_sdk/final_metadata.json",
+    "sha256": "95bb71fac2b7f6523833f0db7b53cc08a910372a1adf61b51ae24c6ab9d893aa",
+    "bytes": 2419
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_high_refs_01/author_sdk/inventory.tsv",
+    "sha256": "6319e2902e4c5a2838d3346c003c741116f24e7f7f08a26c061ec7670832eac7",
+    "bytes": 6015
+  },
+  "all56_author_artifacts_exact": true,
+  "authority": {
+    "path": "build/research/names/naming-pass1/main_high_refs_01/independent_review8/initial_authority.json",
+    "sha256": "5049836ea00ff926b23c2f3dfceb6cdd0b6187dc65d43f1462e75ea9be5f3ef3",
+    "bytes": 12350
+  },
+  "original25_core_models": {
+    "path": "build/research/names/naming-pass1/main_high_refs_01/author_sdk/complete_models_ROM.json",
+    "sha256": "3fb981d979ed419748517f186a5faeec1c8e4fe7ae634738e0211e3cbcbca4ef",
+    "bytes": 118473
+  },
+  "independently_checked_outgoing": 207,
+  "independently_checked_incoming": 44,
+  "all21_peer_image_pins": {
+    "main": {
+      "base": 33554432,
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": 33521664,
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": 41811968,
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": 33533216,
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": 34811840,
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": 34811840,
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": 34811840,
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": 34811840,
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": 34811840,
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": 34811840,
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": 34811840,
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": 34811840,
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": 34811840,
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": 34811840,
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": 34811840,
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": 34811840,
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": 34811840,
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": 34811840,
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": 34861248,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "semantic_model_union": 26,
+  "extra_complete_prior_caller": {
+    "path": "build/research/names/naming-pass1/main_high_refs_01/author_sdk/ABI_and_scope_precision.json",
+    "sha256": "c616fd5fc06e08c6532eebb0c02f73a22bc66829539383a897bec4a8ca4477d4",
+    "bytes": 3693
+  },
+  "physical_r0_preserved": true,
+  "registered_ASM_source": {
+    "path": "src/ov008/Shop_BuildRecipeGroupList.s",
+    "sha256": "a42b4b69d7e7b9d1e4bf8112f44faabf3c2498416133434190d9fedb21c4e549",
+    "bytes": 9760
+  },
+  "dormant_C_semantic_or_native_authority": false,
+  "current_projection": {
+    "paths_examined": 7711,
+    "effects": [
+      {
+        "path": "config/usa/arm9/delinks.txt",
+        "projected_path": "config/usa/arm9/delinks.txt",
+        "before": "481163575137f14f531b4b6a484f7f0158d2bd365a141c91f68bb50a64219360",
+        "after": "4be8bffc808b929ec1ee6a162a30a9aea786db4c97c3958afafc0a5fe369f4f2",
+        "tokens": 5,
+        "registered_native_eligible": false,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "config/usa/arm9/symbols.txt",
+        "projected_path": "config/usa/arm9/symbols.txt",
+        "before": "3d673b4884951e8e6a764146a9eb91cf603c5a619aca10e14783ab87865679e9",
+        "after": "810d5f80d6a202c0f97e28f07a757721112c9f1aea9d0f3b595942f963699364",
+        "tokens": 5,
+        "registered_native_eligible": false,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/main/EfxNodeResource_RelocateByKind.c",
+        "projected_path": "src/main/EfxNodeResource_RelocateByKind.c",
+        "before": "b9798be1239275a9914c8da07df8e542b9834fa85e44a1e1cde7c5923410a6cb",
+        "after": "dd5ffd3cf112b222db8efb1095d776535d1d198c018189c5159b15ef359883d4",
+        "tokens": 2,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/main/ItemInfo_IsMenuTransitionIdle.c",
+        "projected_path": "src/main/ItemInfo_IsMenuTransitionIdle.c",
+        "before": "bb453c6166d7d3a897a9631164948675dd042d847398bd28b4b8df460a83ba9b",
+        "after": "47ea5c1df1536bfc9f1eae0c1715f66b370cbcacaa4760d9e6f19c4c1d5673c5",
+        "tokens": 2,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/main/ItemInfo_ReleaseItemIconTiles.c",
+        "projected_path": "src/main/ItemInfo_ReleaseItemIconTiles.c",
+        "before": "56ca652fb2714cf28816c0ae303e94fd1b976ec9ab53fbbf00c4f3fea5a82ed7",
+        "after": "62d0467efc7fc462c750edee2d66c3922be230ce9bda91fe86e9ad129cddad5c",
+        "tokens": 2,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/main/MenuGraphics_ReleaseSubBgCharacters.c",
+        "projected_path": "src/main/MenuGraphics_ReleaseSubBgCharacters.c",
+        "before": "e0ac6a107063bdb189006d2224936ccb96e1d8b3e91e5b0215109cf6fe197156",
+        "after": "2444c9287576337f52e0223d49d4ebaa65973d3bded06c4e719fdcedaf0ad09c",
+        "tokens": 2,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/main/func_0202c0ac.c",
+        "projected_path": "src/main/EfxNodeResource_RelocateKind4Tables.c",
+        "before": "984c71254a6a7c23f2f7401ade0edb9a1987a4883796026eae9e29c4c2db539d",
+        "after": "8763fe4d681398e9b0d286bdf361a28e064254f6e0f98f8ae7408f9ab310624b",
+        "tokens": 1,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/main/func_0204d684.c",
+        "projected_path": "src/main/Text_InitMessageInput.c",
+        "before": "afad2fc1339d85e6311cd5cff52a65c81f87fcb9620630e883d1a580aafdbd04",
+        "after": "f1e4fa8eb26ef42a8cbd5fe0483ea871db06f203ef132c359828e4f6b28352dc",
+        "tokens": 1,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/main/func_020a2190.c",
+        "projected_path": "src/main/SubBgChar_FreeAddress.c",
+        "before": "75f01eaa148b371e4745455510682f52644c93ded4e9078ee8b231e691d51784",
+        "after": "45bdd4ad31bd300ed8bb2f9c4acf1d8d599871f51921493f1147a5c37cccb54e",
+        "tokens": 1,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/main/func_020cb60c.c",
+        "projected_path": "src/main/Shop_GetRecipeGroupData.c",
+        "before": "5f2bef019fb6bc40de1807e247416114d19af923622139d30c6c8254af133b4e",
+        "after": "f0e1723da263a537a27c9e821188a527e95653f69445592f6582031efa3d7dc5",
+        "tokens": 1,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/main/func_02101b84.c",
+        "projected_path": "src/main/MenuTransition_IsIdle.c",
+        "before": "a2962c5e906ec0cd434f690fa3b13690fabfacd860812267ba7c81e2b850a0b4",
+        "after": "575dfb45f215630ca28048448e6171b6902d5fde330e8aeb5d2a41a5a059ff20",
+        "tokens": 1,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/ov003/WorldMap_CreateCursorAreaLabel.c",
+        "projected_path": "src/ov003/WorldMap_CreateCursorAreaLabel.c",
+        "before": "988399c4c1b3cddec17c5b3c7fa90e4c4bfbc0f0c829c73d89d6ccfd5263290b",
+        "after": "67c56bf3ea7a6e2857ac92ecbea3e56e85adb0a14f759dbe025f693866032b53",
+        "tokens": 2,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/ov003/WorldMap_UpdateNodeInfoPanel.c",
+        "projected_path": "src/ov003/WorldMap_UpdateNodeInfoPanel.c",
+        "before": "7bcac5f221148e99a47fb5c408cebe786b7127ddb290c210989950ae937068a7",
+        "after": "6b05d32788a3d858cf5be08a71c2ae1739615a9af7f56fe4a95f0576734e7a96",
+        "tokens": 2,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/ov006/WorldMapMini_UpdateAreaText.c",
+        "projected_path": "src/ov006/WorldMapMini_UpdateAreaText.c",
+        "before": "bc5a8c6c38c9e2096c2ec1b96074b10c1d7a9405e3f2216f76a5a39ae6802a46",
+        "after": "a3d9f61ffd77d5471e8a08758884ab9b9648ff808601fd42f825db3aaabb53cd",
+        "tokens": 2,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/ov008/Shop_BuildRecipeGroupList.c",
+        "projected_path": "src/ov008/Shop_BuildRecipeGroupList.c",
+        "before": "09f4bbbd16f770d5ff3dff36828da9f191a63891cd72542506431b6b8599a8b1",
+        "after": "effff2c2c769507c90a2ac94ba94ca9f622c27b4f17f79154cf97fa3857fa194",
+        "tokens": 2,
+        "registered_native_eligible": false,
+        "mechanical_only_dormant_source": true
+      },
+      {
+        "path": "src/ov008/Shop_BuildRecipeGroupList.s",
+        "projected_path": "src/ov008/Shop_BuildRecipeGroupList.s",
+        "before": "a42b4b69d7e7b9d1e4bf8112f44faabf3c2498416133434190d9fedb21c4e549",
+        "after": "23240b724a85ea893575004a3d02dd32b6b28dd2fc484151a8b9967c34c6a4e0",
+        "tokens": 2,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+        "projected_path": "src/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+        "before": "b7bca25c393ccbb80ac33337e3fe925e82bfbb334b59d3bc3f131f2dff8ad7c6",
+        "after": "7823b5787ac2de53b079d961ca672c79a5367b04bfcc5ad33cc06a8909c6064f",
+        "tokens": 2,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/ov008/Shop_ReleaseSubBgIconSlots.c",
+        "projected_path": "src/ov008/Shop_ReleaseSubBgIconSlots.c",
+        "before": "77385845ecade9c2beeb489c355a838f01ed0b8e156c98581fdb2fb6e48c2a6d",
+        "after": "cbd9cc856260091e37753f8cdcda7820f90d008f7bcccc25df629b80796b40dc",
+        "tokens": 2,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/ov008/Shop_RunRecipeSelectionMenu.c",
+        "projected_path": "src/ov008/Shop_RunRecipeSelectionMenu.c",
+        "before": "54e401ee40268432d2a70d8834dd74afd06ce4ee8edd03d5eb90b63819f1f560",
+        "after": "f46ad62691b33e32fc326bfb94c4676fc79f39c51465f4c3809c9f9920b9c410",
+        "tokens": 2,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/ov008/Shop_SetPreviewIngredient.c",
+        "projected_path": "src/ov008/Shop_SetPreviewIngredient.c",
+        "before": "ef3a13e63ac162c19b046c2e2576a19cde5b7cbceda0796aef7cde059ff73943",
+        "after": "2fad1d93e0450ca012b1b97eedff1070fb9c30dfa10ea6b3cd985ccaf29ab854",
+        "tokens": 2,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/ov008/Shop_SetPreviewRecipeGroup.c",
+        "projected_path": "src/ov008/Shop_SetPreviewRecipeGroup.c",
+        "before": "e23d9f2f7df85adcf921c65bbb660b4053bc32b64885b52eeec92d91cee7de56",
+        "after": "d11b669b19ce76b5e92c0952cf2b8540b776f003b2a7b0f9bac0dc11260b4787",
+        "tokens": 2,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_HandleBankedListMessage.c",
+        "projected_path": "src/ov011/PartyMenu_HandleBankedListMessage.c",
+        "before": "1230dad6220f313c4de8820f079c69381e0d56f14ac304004ef61f2bf7b3b846",
+        "after": "b8b862e270c7cf4d83b71b4fb2bdf8e97955e94dfc18c87a99473ac7f20de589",
+        "tokens": 2,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_HandleEquipmentMessage.c",
+        "projected_path": "src/ov011/PartyMenu_HandleEquipmentMessage.c",
+        "before": "5d00ccae61a08ecf1c883eb2156821d463f369c7b3b30c5b1ed7b0289ef25c09",
+        "after": "0efbdb8286177c1fa26b033fcbcd6af4c425677cce38f68a174a9d522a88debf",
+        "tokens": 2,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_HandlePreviewListMessage.c",
+        "projected_path": "src/ov011/PartyMenu_HandlePreviewListMessage.c",
+        "before": "e32bb8d5742e02c868b5f81bdaf1758b495cc3e76ae606a1996940fb60650d06",
+        "after": "e1a55ee94bb1f1d71c1ee25be65e173bdbaabe25feffd26e9359e7331598bd9f",
+        "tokens": 2,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ProcessTask.c",
+        "projected_path": "src/ov011/PartyMenu_ProcessTask.c",
+        "before": "4702b1e9dfdcc4457baed668c9897671371f0e22bf33b65e463151a8699d1cfc",
+        "after": "d4eed4aca36b16ea407ed29e7c12dd2fded273e37e774aabf8f8f9d491b92eab",
+        "tokens": 4,
+        "registered_native_eligible": true,
+        "mechanical_only_dormant_source": false
+      }
+    ],
+    "source_paths": 23,
+    "registered_C": 21,
+    "registered_ASM": 1,
+    "dormant_C": 1,
+    "native_eligible_sources": 22,
+    "whole_words": 53,
+    "config_files": 2,
+    "moves": 5,
+    "all_inverse_exact": true,
+    "Root_preflight": {
+      "path": "build/research/names/naming-pass1/main_high_refs_01/root_initial_projection.json",
+      "sha256": "1dc6856578273dbb28231ccf754cc00520840c9a1c732d259cfa9ac525edf5ed",
+      "bytes": 7824
+    }
+  },
+  "old_research_rows": [
+    {
+      "file": "docs/research/names/main_function_frontier_01_independent_review8_held.tsv",
+      "file_sha256": "72f141f70e919ee15f5289fcc367c4a9957896ca011656afbe65474a8737c9ef",
+      "line": 1,
+      "row": "func\tfunc_020918b4\t\tdrop\tReturns raw gEventScriptState byte+0x39. Current WorldMap consumers establish usage but no whole-domain producer/enum meaning is proved. Hold rather than name an area/event/policy from an offset or caller prefix.",
+      "row_sha256": "85337c10a43fcc48b81154930396b7ead9f2cd7bd558d3efb5d02384bd71f26e",
+      "canonical": false
+    },
+    {
+      "file": "docs/research/names/main_function_frontier_01_author_b1_out.tsv",
+      "file_sha256": "69c9f4e3c37536115c9e1857e95a4c4c25e40b6d57b55819427483d6a20370b3",
+      "line": 2,
+      "row": "func\tfunc_020918b4\t\tdrop\tReturns raw gEventScriptState byte+0x39. Current WorldMap consumers establish usage but no whole-domain producer/enum meaning is proved. Hold rather than name an area/event/policy from an offset or caller prefix.",
+      "row_sha256": "85337c10a43fcc48b81154930396b7ead9f2cd7bd558d3efb5d02384bd71f26e",
+      "canonical": false
+    },
+    {
+      "file": "docs/research/names/main_function_frontier_01_author_b1_early_out.tsv",
+      "file_sha256": "68d11a1e73d09bafadb6f77c8a90be572a88b2a2bbce23d00788def68340e181",
+      "line": 2,
+      "row": "func\tfunc_020918b4\t\tdrop\tReturns raw gEventScriptState byte+0x39. Current WorldMap consumers establish usage but no whole-domain producer/enum meaning is proved. Hold rather than name an area/event/policy from an offset or caller prefix.",
+      "row_sha256": "85337c10a43fcc48b81154930396b7ead9f2cd7bd558d3efb5d02384bd71f26e",
+      "canonical": false
+    },
+    {
+      "file": "docs/research/names/main_function_frontier_01_independent_review8_held.tsv",
+      "file_sha256": "72f141f70e919ee15f5289fcc367c4a9957896ca011656afbe65474a8737c9ef",
+      "line": 2,
+      "row": "func\tfunc_020bb714\t\tdrop\tPreserve prior durable metric hold: filters units by raw property6/nonzero and property8 masks1/4/0x20, computes maximum battle-slot property0x35, then collects matching maxima only when at least0x32. Metric meaning remains unknown. Existing signed max and one-past local/output writes remain exact; no readiness/charge/team interpretation.",
+      "row_sha256": "61f42a5c7b00ec94fa66d920dcd026e1f76eb6b565cdd5e659e77554d03b867e",
+      "canonical": false
+    },
+    {
+      "file": "docs/research/names/main_function_frontier_01_author_b1_out.tsv",
+      "file_sha256": "69c9f4e3c37536115c9e1857e95a4c4c25e40b6d57b55819427483d6a20370b3",
+      "line": 3,
+      "row": "func\tfunc_020bb714\t\tdrop\tPreserve prior durable metric hold: filters units by raw property6/nonzero and property8 masks1/4/0x20, computes maximum battle-slot property0x35, then collects matching maxima only when at least0x32. Metric meaning remains unknown. Existing signed max and one-past local/output writes remain exact; no readiness/charge/team interpretation.",
+      "row_sha256": "61f42a5c7b00ec94fa66d920dcd026e1f76eb6b565cdd5e659e77554d03b867e",
+      "canonical": false
+    },
+    {
+      "file": "docs/research/names/main_function_frontier_01_author_b1_early_out.tsv",
+      "file_sha256": "68d11a1e73d09bafadb6f77c8a90be572a88b2a2bbce23d00788def68340e181",
+      "line": 3,
+      "row": "func\tfunc_020bb714\t\tdrop\tPreserve prior durable metric hold: filters units by raw property6/nonzero and property8 masks1/4/0x20, computes maximum battle-slot property0x35, then collects matching maxima only when at least0x32. Metric meaning remains unknown. Existing signed max and one-past local/output writes remain exact; no readiness/charge/team interpretation.",
+      "row_sha256": "61f42a5c7b00ec94fa66d920dcd026e1f76eb6b565cdd5e659e77554d03b867e",
+      "canonical": false
+    },
+    {
+      "file": "docs/research/names/main_function_frontier_01_independent_review8_held.tsv",
+      "file_sha256": "72f141f70e919ee15f5289fcc367c4a9957896ca011656afbe65474a8737c9ef",
+      "line": 3,
+      "row": "func\tfunc_0201f578\t\tdrop\tWrites supplied32-bit value to third word(+8) of indexed12-byte gSceneTable record. Fresh Scene_UpdateTask consumes words0/+4 and fixed task ID0x80, not this word; no task-argument or stable semantic role follows. Preserve unchecked index and raw word hold.",
+      "row_sha256": "d07eff1cd5c923bf5303d0408fc9bbc134827d7feca9456b8b1dfef2e3f67746",
+      "canonical": false
+    },
+    {
+      "file": "docs/research/names/main_function_frontier_01_author_b1_out.tsv",
+      "file_sha256": "69c9f4e3c37536115c9e1857e95a4c4c25e40b6d57b55819427483d6a20370b3",
+      "line": 12,
+      "row": "func\tfunc_0201f578\t\tdrop\tWrites supplied32-bit value to third word(+8) of indexed12-byte gSceneTable record. Fresh Scene_UpdateTask consumes words0/+4 and fixed task ID0x80, not this word; no task-argument or stable semantic role follows. Preserve unchecked index and raw word hold.",
+      "row_sha256": "d07eff1cd5c923bf5303d0408fc9bbc134827d7feca9456b8b1dfef2e3f67746",
+      "canonical": false
+    },
+    {
+      "file": "docs/research/names/main_function_frontier_01_author_b1_early_out.tsv",
+      "file_sha256": "68d11a1e73d09bafadb6f77c8a90be572a88b2a2bbce23d00788def68340e181",
+      "line": 12,
+      "row": "func\tfunc_0201f578\t\tdrop\tWrites supplied32-bit value to third word(+8) of indexed12-byte gSceneTable record. Fresh Scene_UpdateTask consumes words0/+4 and fixed task ID0x80, not this word; no task-argument or stable semantic role follows. Preserve unchecked index and raw word hold.",
+      "row_sha256": "d07eff1cd5c923bf5303d0408fc9bbc134827d7feca9456b8b1dfef2e3f67746",
+      "canonical": false
+    },
+    {
+      "file": "docs/research/names/main_function_frontier_02_independent_sdk_held.tsv",
+      "file_sha256": "afc8555908e8a694a9b67dc3f06db7ef397a8a028043bc3a5506f1e848559bb8",
+      "line": 1,
+      "row": "func\tfunc_020afd00\t\tdrop\tTouches bit0x10 of byte+0x21 only in child records whose raw kind is2, over the original parent-relative child range. Actual draw/input/color meaning of that bit is unproved. Current named Title/WorldMap callers do not establish a whole-domain visibility/input label; retain raw role.",
+      "row_sha256": "829104375a76c7ee03fa440323233726d573313531961029146bf2af3c87c486",
+      "canonical": false
+    },
+    {
+      "file": "docs/research/names/main_function_frontier_02_independent_sdk_reviewed.tsv",
+      "file_sha256": "cab990b7e91f9bd06a9099115c3f2a0b949c54ae34a051d70f44194455a4ba38",
+      "line": 3,
+      "row": "func\tfunc_020afd00\t\tdrop\tTouches bit0x10 of byte+0x21 only in child records whose raw kind is2, over the original parent-relative child range. Actual draw/input/color meaning of that bit is unproved. Current named Title/WorldMap callers do not establish a whole-domain visibility/input label; retain raw role.",
+      "row_sha256": "829104375a76c7ee03fa440323233726d573313531961029146bf2af3c87c486",
+      "canonical": false
+    },
+    {
+      "file": "docs/research/names/main_function_frontier_02_author_b1_out.tsv",
+      "file_sha256": "124d46b567ec32b78e31892c2bdfcf52d144b078d9f732ad3b106fdb159c5e7e",
+      "line": 3,
+      "row": "func\tfunc_020afd00\t\tdrop\tTouches bit0x10 of byte+0x21 only in child records whose raw kind is2, over the original parent-relative child range. Actual draw/input/color meaning of that bit is unproved. Current named Title/WorldMap callers do not establish a whole-domain visibility/input label; retain raw role.",
+      "row_sha256": "829104375a76c7ee03fa440323233726d573313531961029146bf2af3c87c486",
+      "canonical": false
+    },
+    {
+      "file": "docs/research/names/main_data_frontier_05_names_main_ranked_pack004_author_sdk_history_game_extra_04_unresolved.tsv",
+      "file_sha256": "4154a821a828f301b155f3643a01dd2e907903874a4959c9c3e2b31a5832c5e6",
+      "line": 4,
+      "row": "func\tfunc_02111664\t\tdrop\tDispatches between transitions based on current view mode; trace both branches of 021116a0 and caller screen lifecycles before choosing a navigation name.",
+      "row_sha256": "7c066f3442b5da29ab92defdf976b43bd8eaa94a21b4682d47145b3321e6b874",
+      "canonical": false
+    },
+    {
+      "file": "docs/research/names/main_function_frontier_02_independent_sdk_held.tsv",
+      "file_sha256": "afc8555908e8a694a9b67dc3f06db7ef397a8a028043bc3a5506f1e848559bb8",
+      "line": 2,
+      "row": "func\tfunc_02113780\t\tdrop\tResolves low8-bit unit selector and returns unsigned division of Unit_GetProperty(0x1d)*100 by property0x1e. Exact prior getter maps these to raw u16+0x34/+0x36, but the stat/resource domain and denominator invariant remain unproved. No HP/MP/AP or clamped-percent name; multiplication and zero-divisor behavior remain.",
+      "row_sha256": "641fe93d474bdc01afed4922dd47c8da4d1df3c8c1dca1a6849ec9f9ca261251",
+      "canonical": false
+    },
+    {
+      "file": "docs/research/names/main_function_frontier_02_independent_sdk_reviewed.tsv",
+      "file_sha256": "cab990b7e91f9bd06a9099115c3f2a0b949c54ae34a051d70f44194455a4ba38",
+      "line": 10,
+      "row": "func\tfunc_02113780\t\tdrop\tResolves low8-bit unit selector and returns unsigned division of Unit_GetProperty(0x1d)*100 by property0x1e. Exact prior getter maps these to raw u16+0x34/+0x36, but the stat/resource domain and denominator invariant remain unproved. No HP/MP/AP or clamped-percent name; multiplication and zero-divisor behavior remain.",
+      "row_sha256": "641fe93d474bdc01afed4922dd47c8da4d1df3c8c1dca1a6849ec9f9ca261251",
+      "canonical": false
+    },
+    {
+      "file": "docs/research/names/main_function_frontier_02_author_b1_out.tsv",
+      "file_sha256": "124d46b567ec32b78e31892c2bdfcf52d144b078d9f732ad3b106fdb159c5e7e",
+      "line": 10,
+      "row": "func\tfunc_02113780\t\tdrop\tResolves low8-bit unit selector and returns unsigned division of Unit_GetProperty(0x1d)*100 by property0x1e. Exact prior getter maps these to raw u16+0x34/+0x36, but the stat/resource domain and denominator invariant remain unproved. No HP/MP/AP or clamped-percent name; multiplication and zero-divisor behavior remain.",
+      "row_sha256": "641fe93d474bdc01afed4922dd47c8da4d1df3c8c1dca1a6849ec9f9ca261251",
+      "canonical": false
+    }
+  ],
+  "old_six_holds_unchanged": true,
+  "seventh_loader_domain_held": true,
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "e9092b3ec76f99efd117b9036d986e3dc57d41e789a4b03dee6bf9cdb4458926",
+    "bytes": 898780
+  },
+  "no_old_drop_resolution_requested": true,
+  "new_compiler_native_graph_or_source_actions": 0
+}

@@ -1,0 +1,25 @@
+{
+  "status": "PASS_TWO_EXACT_CURRENT_NATIVE_RECEIVERS_BEFORE_BODY_READ",
+  "receipt_path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/decisive_receivers_01/receipt.json",
+  "receipt_sha256": "aae2871233ed75533bd2d7fef3e8e398f9517ffdba27ac799a0b65d147ffd12f",
+  "records": [
+    {
+      "owner": "func_ov005_021355c8",
+      "source_path": "src/ov005/func_ov005_021355c8.c",
+      "source_sha256": "5b87b3f2b3f4948922b730fcaf96398091e59f967f2fc422655f2de42eda12eb",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/decisive_receivers_01/func_ov005_021355c8.brief.txt",
+      "brief_sha256": "a938670e3842321705fef675329f782196c35041f09aa8206c05807f9a88e80e",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_ov005_02137b14",
+      "source_path": "src/ov005/func_ov005_02137b14.c",
+      "source_sha256": "403d827e8773ddc286391e2f83086fb2c33b99511accfa6c11d69c7bcfadac26",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/decisive_receivers_01/func_ov005_02137b14.brief.txt",
+      "brief_sha256": "8ccdc331a6a6ef9331bbc50bae22330835ef41f06a0aa2813b58d0ed330b5d55",
+      "exit_code": 0,
+      "matched": true
+    }
+  ]
+}

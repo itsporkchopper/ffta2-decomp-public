@@ -1,0 +1,3786 @@
+{
+  "status": "PASS25_COMPLETE_PINNED_MODELS_ORIGINAL_QUALIFIED_EDGES",
+  "models": [
+    {
+      "owner": "func_02101b84",
+      "module": "main",
+      "address": "0x2101b84",
+      "code_bytes": 28,
+      "source": "src/main/func_02101b84.c",
+      "source_sha256": "a2962c5e906ec0cd434f690fa3b13690fabfacd860812267ba7c81e2b850a0b4",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/func_02101b84.c",
+      "original_code_sha256": "b6c86ec353ebd976a28ffa27d89ee9d4e61407cb020645bd457ca71ff25e5564",
+      "qualified_outgoing": [
+        {
+          "source_owner": "func_02101b84",
+          "source_module": "main",
+          "at": "0x2101b9c",
+          "kind": "load",
+          "word": "0x2131cf0",
+          "decoded_target": "0x2131cf0",
+          "target_owner": "gMenuGraphicsControl",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020918b4",
+      "module": "main",
+      "address": "0x20918b4",
+      "code_bytes": 16,
+      "source": "src/main/func_020918b4.c",
+      "source_sha256": "c67cd766f72f938f36b11086ebaf45cb988712b78e9b38977f11b789458a3c32",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/func_020918b4.c",
+      "original_code_sha256": "b5f10602a433a4710c17cd9a28c0899c9d78447620991a4b67f5c513abf3551e",
+      "qualified_outgoing": [
+        {
+          "source_owner": "func_020918b4",
+          "source_module": "main",
+          "at": "0x20918c0",
+          "kind": "load",
+          "word": "0x212eed0",
+          "decoded_target": "0x212eed0",
+          "target_owner": "gEventScriptState",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020a2190",
+      "module": "main",
+      "address": "0x20a2190",
+      "code_bytes": 56,
+      "source": "src/main/func_020a2190.c",
+      "source_sha256": "75f01eaa148b371e4745455510682f52644c93ded4e9078ee8b231e691d51784",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/func_020a2190.c",
+      "original_code_sha256": "980750c355c58d0d8a28211065aed721a94d869f82197d43297a22419390fabb",
+      "qualified_outgoing": [
+        {
+          "source_owner": "func_020a2190",
+          "source_module": "main",
+          "at": "0x20a21b8",
+          "kind": "arm_call",
+          "word": "0xebff9104",
+          "decoded_target": "0x20865d0",
+          "target_owner": "Heap_FreeAddress",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_020a2190",
+          "source_module": "main",
+          "at": "0x20a21c0",
+          "kind": "load",
+          "word": "0x212f0dc",
+          "decoded_target": "0x212f0dc",
+          "target_owner": "gSubBgCharacterHeaps",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_020a2190",
+          "source_module": "main",
+          "at": "0x20a21c4",
+          "kind": "load",
+          "word": "0x212f054",
+          "decoded_target": "0x212f054",
+          "target_owner": "gHeapEntryPools",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020bb714",
+      "module": "main",
+      "address": "0x20bb714",
+      "code_bytes": 440,
+      "source": "src/main/func_020bb714.c",
+      "source_sha256": "52ceb3559320eed07cb33eabc63567f029947bbb2a2ab37c229fbcb62dd34469",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/func_020bb714.c",
+      "original_code_sha256": "ff87132a6e8a86b3f674189ca9fac15af159b2d1a3c4af769f1487d5b4b87596",
+      "qualified_outgoing": [
+        {
+          "source_owner": "func_020bb714",
+          "source_module": "main",
+          "at": "0x20bb724",
+          "kind": "arm_call",
+          "word": "0xeb0004da",
+          "decoded_target": "0x20bca94",
+          "target_owner": "BattleSlot_GetArray",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_020bb714",
+          "source_module": "main",
+          "at": "0x20bb744",
+          "kind": "arm_call",
+          "word": "0xebfd3792",
+          "decoded_target": "0x2009594",
+          "target_owner": "MI_CpuFill8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_020bb714",
+          "source_module": "main",
+          "at": "0x20bb768",
+          "kind": "arm_call",
+          "word": "0xebffe6c2",
+          "decoded_target": "0x20b5278",
+          "target_owner": "BattleSlot_GetProperty",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_020bb714",
+          "source_module": "main",
+          "at": "0x20bb774",
+          "kind": "arm_call",
+          "word": "0xebffe5a7",
+          "decoded_target": "0x20b4e18",
+          "target_owner": "Unit_GetProperty",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_020bb714",
+          "source_module": "main",
+          "at": "0x20bb7a0",
+          "kind": "arm_call",
+          "word": "0xebffe59c",
+          "decoded_target": "0x20b4e18",
+          "target_owner": "Unit_GetProperty",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_020bb714",
+          "source_module": "main",
+          "at": "0x20bb7c0",
+          "kind": "arm_call",
+          "word": "0xebffe594",
+          "decoded_target": "0x20b4e18",
+          "target_owner": "Unit_GetProperty",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_020bb714",
+          "source_module": "main",
+          "at": "0x20bb7e8",
+          "kind": "arm_call",
+          "word": "0xebffe58a",
+          "decoded_target": "0x20b4e18",
+          "target_owner": "Unit_GetProperty",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_020bb714",
+          "source_module": "main",
+          "at": "0x20bb850",
+          "kind": "arm_call",
+          "word": "0xebffe6f3",
+          "decoded_target": "0x20b5424",
+          "target_owner": "Unit_GetBattleSlotProperty",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_020bb714",
+          "source_module": "main",
+          "at": "0x20bb88c",
+          "kind": "arm_call",
+          "word": "0xebffe6e4",
+          "decoded_target": "0x20b5424",
+          "target_owner": "Unit_GetBattleSlotProperty",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0204d684",
+      "module": "main",
+      "address": "0x204d684",
+      "code_bytes": 88,
+      "source": "src/main/func_0204d684.c",
+      "source_sha256": "afad2fc1339d85e6311cd5cff52a65c81f87fcb9620630e883d1a580aafdbd04",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/func_0204d684.c",
+      "original_code_sha256": "4eb68336282045cdf192c782fe73b13d8e2ee957026d4283d122d0999ce93c08",
+      "qualified_outgoing": [
+        {
+          "source_owner": "func_0204d684",
+          "source_module": "main",
+          "at": "0x204d69c",
+          "kind": "arm_call",
+          "word": "0xebfeefbc",
+          "decoded_target": "0x2009594",
+          "target_owner": "MI_CpuFill8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0204d684",
+          "source_module": "main",
+          "at": "0x204d6d0",
+          "kind": "arm_call",
+          "word": "0xeb00de88",
+          "decoded_target": "0x20850f8",
+          "target_owner": "Msg_GetString",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020cb60c",
+      "module": "main",
+      "address": "0x20cb60c",
+      "code_bytes": 60,
+      "source": "src/main/func_020cb60c.c",
+      "source_sha256": "5f2bef019fb6bc40de1807e247416114d19af923622139d30c6c8254af133b4e",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/func_020cb60c.c",
+      "original_code_sha256": "ef6b6f4a239abdc5ae7771cf08b404a407670a80aeb9a3bf14638a55d8049355",
+      "qualified_outgoing": [
+        {
+          "source_owner": "func_020cb60c",
+          "source_module": "main",
+          "at": "0x20cb618",
+          "kind": "arm_call",
+          "word": "0xebfffe2c",
+          "decoded_target": "0x20caed0",
+          "target_owner": "SystemData_GetTable",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020f655c",
+      "module": "main",
+      "address": "0x20f655c",
+      "code_bytes": 92,
+      "source": "src/main/func_020f655c.c",
+      "source_sha256": "0052176fc25e8bebba58ba7bc6303cb670d0e55c68cede6c46c73630b2eae860",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/func_020f655c.c",
+      "original_code_sha256": "1ffef9850c11c518f95f720c5be5e89f67fd98cc7334aadc55c6076a09a9755d",
+      "qualified_outgoing": [
+        {
+          "source_owner": "func_020f655c",
+          "source_module": "main",
+          "at": "0x20f6568",
+          "kind": "arm_call",
+          "word": "0xebff51ff",
+          "decoded_target": "0x20cad6c",
+          "target_owner": "SystemData_LoadTable",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_020f655c",
+          "source_module": "main",
+          "at": "0x20f6574",
+          "kind": "arm_call",
+          "word": "0xebff51fc",
+          "decoded_target": "0x20cad6c",
+          "target_owner": "SystemData_LoadTable",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_020f655c",
+          "source_module": "main",
+          "at": "0x20f6580",
+          "kind": "arm_call",
+          "word": "0xebff51f9",
+          "decoded_target": "0x20cad6c",
+          "target_owner": "SystemData_LoadTable",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_020f655c",
+          "source_module": "main",
+          "at": "0x20f658c",
+          "kind": "arm_call",
+          "word": "0xebff51f6",
+          "decoded_target": "0x20cad6c",
+          "target_owner": "SystemData_LoadTable",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_020f655c",
+          "source_module": "main",
+          "at": "0x20f6598",
+          "kind": "arm_call",
+          "word": "0xebff51f3",
+          "decoded_target": "0x20cad6c",
+          "target_owner": "SystemData_LoadTable",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_020f655c",
+          "source_module": "main",
+          "at": "0x20f65a4",
+          "kind": "arm_call",
+          "word": "0xebff51f0",
+          "decoded_target": "0x20cad6c",
+          "target_owner": "SystemData_LoadTable",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_020f655c",
+          "source_module": "main",
+          "at": "0x20f65b0",
+          "kind": "arm_call",
+          "word": "0xebff51ed",
+          "decoded_target": "0x20cad6c",
+          "target_owner": "SystemData_LoadTable",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0201f578",
+      "module": "main",
+      "address": "0x201f578",
+      "code_bytes": 24,
+      "source": "src/main/func_0201f578.c",
+      "source_sha256": "075dac0355f7ebb62dac66e1d735d214d822838c4dd78b6cdb6cb85f8d83863c",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/func_0201f578.c",
+      "original_code_sha256": "c2039fc154d8b0d7d2f8a4d4aa95ced8a369ad7d2e17b3e1c781d351a358c19d",
+      "qualified_outgoing": [
+        {
+          "source_owner": "func_0201f578",
+          "source_module": "main",
+          "at": "0x201f58c",
+          "kind": "load",
+          "word": "0x21260d8",
+          "decoded_target": "0x21260d8",
+          "target_owner": "gSceneTable",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020afd00",
+      "module": "main",
+      "address": "0x20afd00",
+      "code_bytes": 104,
+      "source": "src/main/func_020afd00.c",
+      "source_sha256": "27582bbab52fca1e805aa6a76f61d918b0e6bb154db2be393cfd38fee65b37f6",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/func_020afd00.c",
+      "original_code_sha256": "6c2705c00e2593d8795d30ec3f7f1a362f2baa90a4b1ca00a33f5bc4a6e20b62",
+      "qualified_outgoing": []
+    },
+    {
+      "owner": "func_02111664",
+      "module": "main",
+      "address": "0x2111664",
+      "code_bytes": 60,
+      "source": "src/main/func_02111664.c",
+      "source_sha256": "d22383304ee1856e6067aed5aa26818654beae2e35de6b62e5d6196266dafa1d",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/func_02111664.c",
+      "original_code_sha256": "3c5bdb2acfed6f03554117857f547718add81667cab35e66d20b6bf393b67a40",
+      "qualified_outgoing": [
+        {
+          "source_owner": "func_02111664",
+          "source_module": "main",
+          "at": "0x211167c",
+          "kind": "arm_call",
+          "word": "0xeb000007",
+          "decoded_target": "0x21116a0",
+          "target_owner": "ItemInfo_RequestUnitTransition",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_02111664",
+          "source_module": "main",
+          "at": "0x2111694",
+          "kind": "arm_call",
+          "word": "0xeb000001",
+          "decoded_target": "0x21116a0",
+          "target_owner": "ItemInfo_RequestUnitTransition",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_02111664",
+          "source_module": "main",
+          "at": "0x211169c",
+          "kind": "load",
+          "word": "0x2132634",
+          "decoded_target": "0x2132634",
+          "target_owner": "gItemInfoState",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_02113780",
+      "module": "main",
+      "address": "0x2113780",
+      "code_bytes": 60,
+      "source": "src/main/func_02113780.c",
+      "source_sha256": "43a42599a498017aca4a645650b7a4dd27ae182d9681abf8e3da87267f0867ec",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/func_02113780.c",
+      "original_code_sha256": "5ee04963647a4649fbdb3e180cdf33eeb891e93ddbfd0ecfe817a1c78097a9e9",
+      "qualified_outgoing": [
+        {
+          "source_owner": "func_02113780",
+          "source_module": "main",
+          "at": "0x2113788",
+          "kind": "arm_call",
+          "word": "0xebfe0274",
+          "decoded_target": "0x2094160",
+          "target_owner": "Unit_ResolveSelector",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_02113780",
+          "source_module": "main",
+          "at": "0x2113794",
+          "kind": "arm_call",
+          "word": "0xebfe859f",
+          "decoded_target": "0x20b4e18",
+          "target_owner": "Unit_GetProperty",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_02113780",
+          "source_module": "main",
+          "at": "0x21137a4",
+          "kind": "arm_call",
+          "word": "0xebfe859b",
+          "decoded_target": "0x20b4e18",
+          "target_owner": "Unit_GetProperty",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_02113780",
+          "source_module": "main",
+          "at": "0x21137b4",
+          "kind": "arm_call",
+          "word": "0xebfc19e3",
+          "decoded_target": "0x2019f48",
+          "target_owner": "_u32_div_f",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0202c0ac",
+      "module": "main",
+      "address": "0x202c0ac",
+      "code_bytes": 60,
+      "source": "src/main/func_0202c0ac.c",
+      "source_sha256": "984c71254a6a7c23f2f7401ade0edb9a1987a4883796026eae9e29c4c2db539d",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/func_0202c0ac.c",
+      "original_code_sha256": "7a4d5eb5b3b350ff4c590f3488e6fb2de8e63c6ae2fe96c1e15aa8d45e52ccff",
+      "qualified_outgoing": [
+        {
+          "source_owner": "func_0202c0ac",
+          "source_module": "main",
+          "at": "0x202c0b8",
+          "kind": "arm_call",
+          "word": "0xeb0006dd",
+          "decoded_target": "0x202dc34",
+          "target_owner": "EfxNodeResource_RelocateCommonTables",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0202c0ac",
+          "source_module": "main",
+          "at": "0x202c0c4",
+          "kind": "arm_call",
+          "word": "0xebff4d5b",
+          "decoded_target": "0x1fff638",
+          "target_owner": "Curve_RelocateVectorTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0202c0ac",
+          "source_module": "main",
+          "at": "0x202c0d0",
+          "kind": "arm_call",
+          "word": "0xebff4d58",
+          "decoded_target": "0x1fff638",
+          "target_owner": "Curve_RelocateVectorTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0202c0ac",
+          "source_module": "main",
+          "at": "0x202c0dc",
+          "kind": "arm_call",
+          "word": "0xebff4d55",
+          "decoded_target": "0x1fff638",
+          "target_owner": "Curve_RelocateVectorTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "MenuTransition_Start",
+      "module": "main",
+      "address": "0x2101b20",
+      "code_bytes": 100,
+      "source": "src/main/MenuTransition_Start.c",
+      "source_sha256": "ad2b2449130f5df1c16aea5cdfd6591ac8cf2e5c9d179def0d3ffa2199265573",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/MenuTransition_Start.c",
+      "original_code_sha256": "b48223e43788f3747aae7e8f431587016017bc38c8bf90a64812cd62ea1c623b",
+      "qualified_outgoing": [
+        {
+          "source_owner": "MenuTransition_Start",
+          "source_module": "main",
+          "at": "0x2101b5c",
+          "kind": "arm_call",
+          "word": "0xebfc6ff3",
+          "decoded_target": "0x201db30",
+          "target_owner": "Task_Create",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "MenuTransition_Start",
+          "source_module": "main",
+          "at": "0x2101b70",
+          "kind": "arm_call",
+          "word": "0xebfffe45",
+          "decoded_target": "0x210148c",
+          "target_owner": "func_0210148c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "MenuTransition_Start",
+          "source_module": "main",
+          "at": "0x2101b7c",
+          "kind": "load",
+          "word": "0x2131cf0",
+          "decoded_target": "0x2131cf0",
+          "target_owner": "gMenuGraphicsControl",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "MenuTransition_Start",
+          "source_module": "main",
+          "at": "0x2101b80",
+          "kind": "load",
+          "word": "0x210148c",
+          "decoded_target": "0x210148c",
+          "target_owner": "func_0210148c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0210148c",
+      "module": "main",
+      "address": "0x210148c",
+      "code_bytes": 1684,
+      "source": "src/main/func_0210148c.c",
+      "source_sha256": "7041cce7aa087f94f44b4a9c9c138ea3613a1b57ede0c96c949e49e9184369e4",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/func_0210148c.c",
+      "original_code_sha256": "a564db91e8698d4fc03942e47052adc8e4b2cbe64cbee9a188d822bc9f97d08b",
+      "qualified_outgoing": [
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21014b8",
+          "kind": "arm_call",
+          "word": "0xebfe164f",
+          "decoded_target": "0x2086dfc",
+          "target_owner": "func_02086dfc",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21014c8",
+          "kind": "arm_call",
+          "word": "0xebfe1a6a",
+          "decoded_target": "0x2087e78",
+          "target_owner": "func_02087e78",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21014ec",
+          "kind": "arm_call",
+          "word": "0xebfe1af9",
+          "decoded_target": "0x20880d8",
+          "target_owner": "func_020880d8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21014f4",
+          "kind": "arm_call",
+          "word": "0xebfe1b03",
+          "decoded_target": "0x2088108",
+          "target_owner": "func_02088108",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101514",
+          "kind": "arm_call",
+          "word": "0xebfe1638",
+          "decoded_target": "0x2086dfc",
+          "target_owner": "func_02086dfc",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101520",
+          "kind": "arm_call",
+          "word": "0xebffffb3",
+          "decoded_target": "0x21013f4",
+          "target_owner": "MenuGraphics_ResetSubDisplay",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x210157c",
+          "kind": "arm_call",
+          "word": "0xebfea913",
+          "decoded_target": "0x20ab9d0",
+          "target_owner": "func_020ab9d0",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101594",
+          "kind": "arm_call",
+          "word": "0xeb004309",
+          "decoded_target": "0x21121c0",
+          "target_owner": "ItemInfo_IsReady",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21015a4",
+          "kind": "arm_call",
+          "word": "0xebfea90d",
+          "decoded_target": "0x20ab9e0",
+          "target_owner": "func_020ab9e0",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21015bc",
+          "kind": "arm_call",
+          "word": "0xebfea960",
+          "decoded_target": "0x20abb44",
+          "target_owner": "func_020abb44",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21015cc",
+          "kind": "arm_call",
+          "word": "0xebfea91e",
+          "decoded_target": "0x20aba4c",
+          "target_owner": "func_020aba4c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21015e4",
+          "kind": "arm_call",
+          "word": "0xeb0042f5",
+          "decoded_target": "0x21121c0",
+          "target_owner": "ItemInfo_IsReady",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21015f4",
+          "kind": "arm_call",
+          "word": "0xebfea918",
+          "decoded_target": "0x20aba5c",
+          "target_owner": "func_020aba5c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x210160c",
+          "kind": "arm_call",
+          "word": "0xebfea94c",
+          "decoded_target": "0x20abb44",
+          "target_owner": "func_020abb44",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x210161c",
+          "kind": "arm_call",
+          "word": "0xebfea92b",
+          "decoded_target": "0x20abad0",
+          "target_owner": "func_020abad0",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101634",
+          "kind": "arm_call",
+          "word": "0xebfea942",
+          "decoded_target": "0x20abb44",
+          "target_owner": "func_020abb44",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101644",
+          "kind": "arm_call",
+          "word": "0xebffff2e",
+          "decoded_target": "0x2101304",
+          "target_owner": "func_02101304",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101648",
+          "kind": "arm_call",
+          "word": "0xeb0042a9",
+          "decoded_target": "0x21120f4",
+          "target_owner": "ItemInfo_StartItemViewTask",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101660",
+          "kind": "arm_call",
+          "word": "0xeb0042d6",
+          "decoded_target": "0x21121c0",
+          "target_owner": "ItemInfo_IsReady",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101670",
+          "kind": "arm_call",
+          "word": "0xeb0042a7",
+          "decoded_target": "0x2112114",
+          "target_owner": "ItemInfo_StopItemView",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101678",
+          "kind": "arm_call",
+          "word": "0xebfe812f",
+          "decoded_target": "0x20a1b3c",
+          "target_owner": "Bg_ConfigureSubLayout",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x210167c",
+          "kind": "arm_call",
+          "word": "0xebffff3e",
+          "decoded_target": "0x210137c",
+          "target_owner": "func_0210137c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101694",
+          "kind": "arm_call",
+          "word": "0xebffa997",
+          "decoded_target": "0x20ebcf8",
+          "target_owner": "func_020ebcf8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21016a4",
+          "kind": "arm_call",
+          "word": "0xeb00429a",
+          "decoded_target": "0x2112114",
+          "target_owner": "ItemInfo_StopItemView",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21016bc",
+          "kind": "arm_call",
+          "word": "0xeb00432c",
+          "decoded_target": "0x2112374",
+          "target_owner": "ItemInfo_IsTaskActive",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21016d8",
+          "kind": "arm_call",
+          "word": "0xebfe8117",
+          "decoded_target": "0x20a1b3c",
+          "target_owner": "Bg_ConfigureSubLayout",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21016dc",
+          "kind": "arm_call",
+          "word": "0xeb004468",
+          "decoded_target": "0x2112884",
+          "target_owner": "func_02112884",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21016f4",
+          "kind": "arm_call",
+          "word": "0xeb0042b1",
+          "decoded_target": "0x21121c0",
+          "target_owner": "ItemInfo_IsReady",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101704",
+          "kind": "arm_call",
+          "word": "0xeb00446a",
+          "decoded_target": "0x21128b4",
+          "target_owner": "func_021128b4",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x210171c",
+          "kind": "arm_call",
+          "word": "0xeb004314",
+          "decoded_target": "0x2112374",
+          "target_owner": "ItemInfo_IsTaskActive",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101738",
+          "kind": "arm_call",
+          "word": "0xebfe80ff",
+          "decoded_target": "0x20a1b3c",
+          "target_owner": "Bg_ConfigureSubLayout",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x210173c",
+          "kind": "arm_call",
+          "word": "0xeb00426c",
+          "decoded_target": "0x21120f4",
+          "target_owner": "ItemInfo_StartItemViewTask",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101754",
+          "kind": "arm_call",
+          "word": "0xeb004299",
+          "decoded_target": "0x21121c0",
+          "target_owner": "ItemInfo_IsReady",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101764",
+          "kind": "arm_call",
+          "word": "0xeb004452",
+          "decoded_target": "0x21128b4",
+          "target_owner": "func_021128b4",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x210177c",
+          "kind": "arm_call",
+          "word": "0xeb0042fc",
+          "decoded_target": "0x2112374",
+          "target_owner": "ItemInfo_IsTaskActive",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101798",
+          "kind": "arm_call",
+          "word": "0xebfe80e7",
+          "decoded_target": "0x20a1b3c",
+          "target_owner": "Bg_ConfigureSubLayout",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x210179c",
+          "kind": "arm_call",
+          "word": "0xebfffef6",
+          "decoded_target": "0x210137c",
+          "target_owner": "func_0210137c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21017b4",
+          "kind": "arm_call",
+          "word": "0xebffa94f",
+          "decoded_target": "0x20ebcf8",
+          "target_owner": "func_020ebcf8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21017c4",
+          "kind": "arm_call",
+          "word": "0xebfffece",
+          "decoded_target": "0x2101304",
+          "target_owner": "func_02101304",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21017cc",
+          "kind": "arm_call",
+          "word": "0xebfe80da",
+          "decoded_target": "0x20a1b3c",
+          "target_owner": "Bg_ConfigureSubLayout",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21017d0",
+          "kind": "arm_call",
+          "word": "0xeb00dd23",
+          "decoded_target": "0x2138c64",
+          "target_owner": "Shop_OpenSelectedPreview",
+          "target_module": "ov008",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21017e8",
+          "kind": "arm_call",
+          "word": "0xeb00dd30",
+          "decoded_target": "0x2138cb0",
+          "target_owner": "Shop_IsPreviewReady",
+          "target_module": "ov008",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21017f8",
+          "kind": "arm_call",
+          "word": "0xeb00dd30",
+          "decoded_target": "0x2138cc0",
+          "target_owner": "Shop_StopSubDisplayPreview",
+          "target_module": "ov008",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101800",
+          "kind": "arm_call",
+          "word": "0xebfe80cd",
+          "decoded_target": "0x20a1b3c",
+          "target_owner": "Bg_ConfigureSubLayout",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101804",
+          "kind": "arm_call",
+          "word": "0xebfffedc",
+          "decoded_target": "0x210137c",
+          "target_owner": "func_0210137c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x210181c",
+          "kind": "arm_call",
+          "word": "0xebffa935",
+          "decoded_target": "0x20ebcf8",
+          "target_owner": "func_020ebcf8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x210182c",
+          "kind": "arm_call",
+          "word": "0xeb00dd23",
+          "decoded_target": "0x2138cc0",
+          "target_owner": "Shop_StopSubDisplayPreview",
+          "target_module": "ov008",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101830",
+          "kind": "arm_call",
+          "word": "0xeb00422f",
+          "decoded_target": "0x21120f4",
+          "target_owner": "ItemInfo_StartItemViewTask",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101848",
+          "kind": "arm_call",
+          "word": "0xeb00425c",
+          "decoded_target": "0x21121c0",
+          "target_owner": "ItemInfo_IsReady",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101858",
+          "kind": "arm_call",
+          "word": "0xeb00422d",
+          "decoded_target": "0x2112114",
+          "target_owner": "ItemInfo_StopItemView",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101870",
+          "kind": "arm_call",
+          "word": "0xeb0042bf",
+          "decoded_target": "0x2112374",
+          "target_owner": "ItemInfo_IsTaskActive",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101888",
+          "kind": "arm_call",
+          "word": "0xeb00dcf5",
+          "decoded_target": "0x2138c64",
+          "target_owner": "Shop_OpenSelectedPreview",
+          "target_module": "ov008",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21018a0",
+          "kind": "arm_call",
+          "word": "0xeb00dd02",
+          "decoded_target": "0x2138cb0",
+          "target_owner": "Shop_IsPreviewReady",
+          "target_module": "ov008",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21018b0",
+          "kind": "arm_call",
+          "word": "0xeb0043ff",
+          "decoded_target": "0x21128b4",
+          "target_owner": "func_021128b4",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21018c8",
+          "kind": "arm_call",
+          "word": "0xeb0042a9",
+          "decoded_target": "0x2112374",
+          "target_owner": "ItemInfo_IsTaskActive",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21018e4",
+          "kind": "arm_call",
+          "word": "0xebfe8094",
+          "decoded_target": "0x20a1b3c",
+          "target_owner": "Bg_ConfigureSubLayout",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21018e8",
+          "kind": "arm_call",
+          "word": "0xeb00dcdd",
+          "decoded_target": "0x2138c64",
+          "target_owner": "Shop_OpenSelectedPreview",
+          "target_module": "ov008",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101900",
+          "kind": "arm_call",
+          "word": "0xeb00dcea",
+          "decoded_target": "0x2138cb0",
+          "target_owner": "Shop_IsPreviewReady",
+          "target_module": "ov008",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101910",
+          "kind": "arm_call",
+          "word": "0xeb003ea7",
+          "decoded_target": "0x21113b4",
+          "target_owner": "ItemInfo_StopUnitView",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101928",
+          "kind": "arm_call",
+          "word": "0xeb004291",
+          "decoded_target": "0x2112374",
+          "target_owner": "ItemInfo_IsTaskActive",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101944",
+          "kind": "arm_call",
+          "word": "0xebfe807c",
+          "decoded_target": "0x20a1b3c",
+          "target_owner": "Bg_ConfigureSubLayout",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101948",
+          "kind": "arm_call",
+          "word": "0xeb0043cd",
+          "decoded_target": "0x2112884",
+          "target_owner": "func_02112884",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101960",
+          "kind": "arm_call",
+          "word": "0xeb004216",
+          "decoded_target": "0x21121c0",
+          "target_owner": "ItemInfo_IsReady",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101970",
+          "kind": "arm_call",
+          "word": "0xeb0043cf",
+          "decoded_target": "0x21128b4",
+          "target_owner": "func_021128b4",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101988",
+          "kind": "arm_call",
+          "word": "0xeb004279",
+          "decoded_target": "0x2112374",
+          "target_owner": "ItemInfo_IsTaskActive",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21019a4",
+          "kind": "arm_call",
+          "word": "0xebfe8064",
+          "decoded_target": "0x20a1b3c",
+          "target_owner": "Bg_ConfigureSubLayout",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21019a8",
+          "kind": "arm_call",
+          "word": "0xeb003e79",
+          "decoded_target": "0x2111394",
+          "target_owner": "ItemInfo_StartUnitViewTask",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21019c0",
+          "kind": "arm_call",
+          "word": "0xeb0041fe",
+          "decoded_target": "0x21121c0",
+          "target_owner": "ItemInfo_IsReady",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21019d0",
+          "kind": "arm_call",
+          "word": "0xeb003e77",
+          "decoded_target": "0x21113b4",
+          "target_owner": "ItemInfo_StopUnitView",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x21019e8",
+          "kind": "arm_call",
+          "word": "0xeb004261",
+          "decoded_target": "0x2112374",
+          "target_owner": "ItemInfo_IsTaskActive",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101a04",
+          "kind": "arm_call",
+          "word": "0xebfe804c",
+          "decoded_target": "0x20a1b3c",
+          "target_owner": "Bg_ConfigureSubLayout",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101a08",
+          "kind": "arm_call",
+          "word": "0xeb0041b9",
+          "decoded_target": "0x21120f4",
+          "target_owner": "ItemInfo_StartItemViewTask",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101a20",
+          "kind": "arm_call",
+          "word": "0xeb0041e6",
+          "decoded_target": "0x21121c0",
+          "target_owner": "ItemInfo_IsReady",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101a30",
+          "kind": "arm_call",
+          "word": "0xeb0041b7",
+          "decoded_target": "0x2112114",
+          "target_owner": "ItemInfo_StopItemView",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101a48",
+          "kind": "arm_call",
+          "word": "0xeb004249",
+          "decoded_target": "0x2112374",
+          "target_owner": "ItemInfo_IsTaskActive",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101a64",
+          "kind": "arm_call",
+          "word": "0xebfe8034",
+          "decoded_target": "0x20a1b3c",
+          "target_owner": "Bg_ConfigureSubLayout",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101a68",
+          "kind": "arm_call",
+          "word": "0xeb003e49",
+          "decoded_target": "0x2111394",
+          "target_owner": "ItemInfo_StartUnitViewTask",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101a80",
+          "kind": "arm_call",
+          "word": "0xeb0041ce",
+          "decoded_target": "0x21121c0",
+          "target_owner": "ItemInfo_IsReady",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101ac8",
+          "kind": "arm_call",
+          "word": "0xebfe197b",
+          "decoded_target": "0x20880bc",
+          "target_owner": "func_020880bc",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101ad0",
+          "kind": "arm_call",
+          "word": "0xebfe1986",
+          "decoded_target": "0x20880f0",
+          "target_owner": "func_020880f0",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101afc",
+          "kind": "arm_call",
+          "word": "0xebfe14be",
+          "decoded_target": "0x2086dfc",
+          "target_owner": "func_02086dfc",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101b18",
+          "kind": "load",
+          "word": "0x211e718",
+          "decoded_target": "0x211e718",
+          "target_owner": "data_0211e718",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "func_0210148c",
+          "source_module": "main",
+          "at": "0x2101b1c",
+          "kind": "load",
+          "word": "0x2131cf0",
+          "decoded_target": "0x2131cf0",
+          "target_owner": "gMenuGraphicsControl",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "Heap_FreeAddress",
+      "module": "main",
+      "address": "0x20865d0",
+      "code_bytes": 116,
+      "source": "src/main/Heap_FreeAddress.c",
+      "source_sha256": "4823ce0aa8cd8a80ce63ae7dd947284ce06620b400f68d937ed45fe0b8fad88a",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/Heap_FreeAddress.c",
+      "original_code_sha256": "ec221d792f0a4a985a834adb3e600ab52f8614939692bef0b9edd32f687239d3",
+      "qualified_outgoing": [
+        {
+          "source_owner": "Heap_FreeAddress",
+          "source_module": "main",
+          "at": "0x20865e8",
+          "kind": "arm_call",
+          "word": "0xebffff45",
+          "decoded_target": "0x2086304",
+          "target_owner": "Heap_FindRegionByAddress",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Heap_FreeAddress",
+          "source_module": "main",
+          "at": "0x2086604",
+          "kind": "arm_call",
+          "word": "0xebfffee5",
+          "decoded_target": "0x20861a0",
+          "target_owner": "Pool_AllocEntryThunk",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Heap_FreeAddress",
+          "source_module": "main",
+          "at": "0x2086620",
+          "kind": "arm_call",
+          "word": "0xebffff41",
+          "decoded_target": "0x208632c",
+          "target_owner": "Heap_InsertFreeRegion",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Heap_FreeAddress",
+          "source_module": "main",
+          "at": "0x208662c",
+          "kind": "arm_call",
+          "word": "0xebfffc9e",
+          "decoded_target": "0x20858ac",
+          "target_owner": "DList_Remove",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Heap_FreeAddress",
+          "source_module": "main",
+          "at": "0x2086638",
+          "kind": "arm_call",
+          "word": "0xebfffedb",
+          "decoded_target": "0x20861ac",
+          "target_owner": "Pool_FreeEntry",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "MenuGraphics_ReleaseSubBgCharacters",
+      "module": "main",
+      "address": "0x210221c",
+      "code_bytes": 160,
+      "source": "src/main/MenuGraphics_ReleaseSubBgCharacters.c",
+      "source_sha256": "e0ac6a107063bdb189006d2224936ccb96e1d8b3e91e5b0215109cf6fe197156",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/MenuGraphics_ReleaseSubBgCharacters.c",
+      "original_code_sha256": "d9948e272e49695f0dce47ea1a4d0d61d66112bcf5a96ff29d6b7d10da2d600b",
+      "qualified_outgoing": [
+        {
+          "source_owner": "MenuGraphics_ReleaseSubBgCharacters",
+          "source_module": "main",
+          "at": "0x2102248",
+          "kind": "arm_call",
+          "word": "0xebfe8026",
+          "decoded_target": "0x20a22e8",
+          "target_owner": "SubBgChar_GetAddress",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "MenuGraphics_ReleaseSubBgCharacters",
+          "source_module": "main",
+          "at": "0x2102254",
+          "kind": "arm_call",
+          "word": "0xebfc1cce",
+          "decoded_target": "0x2009594",
+          "target_owner": "MI_CpuFill8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "MenuGraphics_ReleaseSubBgCharacters",
+          "source_module": "main",
+          "at": "0x2102260",
+          "kind": "arm_call",
+          "word": "0xebfe7fca",
+          "decoded_target": "0x20a2190",
+          "target_owner": "func_020a2190",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "MenuGraphics_ReleaseSubBgCharacters",
+          "source_module": "main",
+          "at": "0x210228c",
+          "kind": "arm_call",
+          "word": "0xebfcb870",
+          "decoded_target": "0x2030454",
+          "target_owner": "Mem_FreeAny",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "MenuGraphics_ReleaseSubBgCharacters",
+          "source_module": "main",
+          "at": "0x21022a4",
+          "kind": "arm_call",
+          "word": "0xebfe0f9b",
+          "decoded_target": "0x2086118",
+          "target_owner": "func_02086118",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "MenuGraphics_ReleaseSubBgCharacters",
+          "source_module": "main",
+          "at": "0x21022ac",
+          "kind": "arm_call",
+          "word": "0xebfe0f96",
+          "decoded_target": "0x208610c",
+          "target_owner": "Mem_FreeThunk",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "Msg_GetString",
+      "module": "main",
+      "address": "0x20850f8",
+      "code_bytes": 300,
+      "source": "src/main/Msg_GetString.c",
+      "source_sha256": "d34826a0b0e384b8932e88492688e5a217b03d88da906820b4659e2bc9f2bf5f",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/Msg_GetString.c",
+      "original_code_sha256": "a3fbadcc62d4a3da69a69e52820e50aee7e18ad4209d224e3d948f3437c81662",
+      "qualified_outgoing": [
+        {
+          "source_owner": "Msg_GetString",
+          "source_module": "main",
+          "at": "0x2085124",
+          "kind": "arm_call",
+          "word": "0xeb01d460",
+          "decoded_target": "0x20fa2ac",
+          "target_owner": "Text_ResolveSubstitution",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Msg_GetString",
+          "source_module": "main",
+          "at": "0x2085140",
+          "kind": "arm_call",
+          "word": "0xeb01d459",
+          "decoded_target": "0x20fa2ac",
+          "target_owner": "Text_ResolveSubstitution",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Msg_GetString",
+          "source_module": "main",
+          "at": "0x2085168",
+          "kind": "arm_call",
+          "word": "0xeb01d44f",
+          "decoded_target": "0x20fa2ac",
+          "target_owner": "Text_ResolveSubstitution",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Msg_GetString",
+          "source_module": "main",
+          "at": "0x2085184",
+          "kind": "arm_call",
+          "word": "0xeb01d448",
+          "decoded_target": "0x20fa2ac",
+          "target_owner": "Text_ResolveSubstitution",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Msg_GetString",
+          "source_module": "main",
+          "at": "0x2085190",
+          "kind": "arm_call",
+          "word": "0xebfffdbc",
+          "decoded_target": "0x2084888",
+          "target_owner": "func_02084888",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Msg_GetString",
+          "source_module": "main",
+          "at": "0x2085194",
+          "kind": "arm_call",
+          "word": "0xebfffe3f",
+          "decoded_target": "0x2084a98",
+          "target_owner": "MsgGroup_GetLoadState",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Msg_GetString",
+          "source_module": "main",
+          "at": "0x20851ac",
+          "kind": "arm_call",
+          "word": "0xebfffda4",
+          "decoded_target": "0x2084844",
+          "target_owner": "MsgGroup_FindIndex",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Msg_GetString",
+          "source_module": "main",
+          "at": "0x20851c0",
+          "kind": "arm_call",
+          "word": "0xebfdf6be",
+          "decoded_target": "0x2002cc0",
+          "target_owner": "FX_ModS32",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Msg_GetString",
+          "source_module": "main",
+          "at": "0x20851fc",
+          "kind": "arm_call",
+          "word": "0xebfe1113",
+          "decoded_target": "0x2009650",
+          "target_owner": "MI_CpuCopy8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Msg_GetString",
+          "source_module": "main",
+          "at": "0x2085220",
+          "kind": "load",
+          "word": "0x212e4e8",
+          "decoded_target": "0x212e4e8",
+          "target_owner": "gMsgGroups",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "WorldMap_CreateCursorAreaLabel",
+      "module": "ov003",
+      "address": "0x2138524",
+      "code_bytes": 248,
+      "source": "src/ov003/WorldMap_CreateCursorAreaLabel.c",
+      "source_sha256": "988399c4c1b3cddec17c5b3c7fa90e4c4bfbc0f0c829c73d89d6ccfd5263290b",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/ov003/WorldMap_CreateCursorAreaLabel.c",
+      "original_code_sha256": "b2e877180ade67c35b34477c2073efb79b8b8620989f377587da32127e9ca6ac",
+      "qualified_outgoing": [
+        {
+          "source_owner": "WorldMap_CreateCursorAreaLabel",
+          "source_module": "ov003",
+          "at": "0x213854c",
+          "kind": "arm_call",
+          "word": "0xebfd64d8",
+          "decoded_target": "0x20918b4",
+          "target_owner": "func_020918b4",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "WorldMap_CreateCursorAreaLabel",
+          "source_module": "ov003",
+          "at": "0x213856c",
+          "kind": "arm_call",
+          "word": "0xebfe49ef",
+          "decoded_target": "0x20cad30",
+          "target_owner": "func_020cad30",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "WorldMap_CreateCursorAreaLabel",
+          "source_module": "ov003",
+          "at": "0x21385bc",
+          "kind": "arm_call",
+          "word": "0xebfc5430",
+          "decoded_target": "0x204d684",
+          "target_owner": "func_0204d684",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "WorldMap_CreateCursorAreaLabel",
+          "source_module": "ov003",
+          "at": "0x21385d8",
+          "kind": "arm_call",
+          "word": "0xebfc5084",
+          "decoded_target": "0x204c7f0",
+          "target_owner": "func_0204c7f0",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "WorldMap_CreateCursorAreaLabel",
+          "source_module": "ov003",
+          "at": "0x2138614",
+          "kind": "load",
+          "word": "0x213f0a0",
+          "decoded_target": "0x213f0a0",
+          "target_owner": "gWorldMap",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "WorldMap_CreateCursorAreaLabel",
+          "source_module": "ov003",
+          "at": "0x2138618",
+          "kind": "load",
+          "word": "0x213ee2c",
+          "decoded_target": "0x213ee2c",
+          "target_owner": "gWorldMapAreaPointIndices",
+          "target_module": "ov003",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "SystemData_GetTable",
+      "module": "main",
+      "address": "0x20caed0",
+      "code_bytes": 44,
+      "source": "src/main/SystemData_GetTable.c",
+      "source_sha256": "0b6c9a9ddb55fc030193dc2ecdad8017a2397a552b71497c21ca29d437f276dc",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/SystemData_GetTable.c",
+      "original_code_sha256": "3a084ec185dbe11bc6685554dc7c8a2c7cb27cedef626b05f3b305f95f80910b",
+      "qualified_outgoing": [
+        {
+          "source_owner": "SystemData_GetTable",
+          "source_module": "main",
+          "at": "0x20caef4",
+          "kind": "load",
+          "word": "0x213145c",
+          "decoded_target": "0x213145c",
+          "target_owner": "gSystemDataPendingRequests",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "SystemData_GetTable",
+          "source_module": "main",
+          "at": "0x20caef8",
+          "kind": "load",
+          "word": "0x2131458",
+          "decoded_target": "0x2131458",
+          "target_owner": "gSystemDataTables",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "SystemData_LoadTable",
+      "module": "main",
+      "address": "0x20cad6c",
+      "code_bytes": 204,
+      "source": "src/main/SystemData_LoadTable.c",
+      "source_sha256": "d69c6d7b518492ca9670f40ed9509190ff700a547a090498db422bb82a3a1a12",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/SystemData_LoadTable.c",
+      "original_code_sha256": "d754f2d64db93d948d5b790b381447bbc95c849287e5d8231e8dc13c339dd89c",
+      "qualified_outgoing": [
+        {
+          "source_owner": "SystemData_LoadTable",
+          "source_module": "main",
+          "at": "0x20cae08",
+          "kind": "arm_call",
+          "word": "0xebff647d",
+          "decoded_target": "0x20a4004",
+          "target_owner": "func_020a4004",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "SystemData_LoadTable",
+          "source_module": "main",
+          "at": "0x20cae28",
+          "kind": "load",
+          "word": "0x2131458",
+          "decoded_target": "0x2131458",
+          "target_owner": "gSystemDataTables",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "SystemData_LoadTable",
+          "source_module": "main",
+          "at": "0x20cae2c",
+          "kind": "load",
+          "word": "0x213145c",
+          "decoded_target": "0x213145c",
+          "target_owner": "gSystemDataPendingRequests",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "SystemData_LoadTable",
+          "source_module": "main",
+          "at": "0x20cae30",
+          "kind": "load",
+          "word": "0x2131444",
+          "decoded_target": "0x2131444",
+          "target_owner": "gSystemDataArchiveIndex",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "SystemData_LoadTable",
+          "source_module": "main",
+          "at": "0x20cae34",
+          "kind": "load",
+          "word": "0x211d4ec",
+          "decoded_target": "0x211d4ec",
+          "target_owner": "gSystemDataPakPath",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "EfxNodeResource_RelocateByKind",
+      "module": "main",
+      "address": "0x202dcf4",
+      "code_bytes": 128,
+      "source": "src/main/EfxNodeResource_RelocateByKind.c",
+      "source_sha256": "b9798be1239275a9914c8da07df8e542b9834fa85e44a1e1cde7c5923410a6cb",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/EfxNodeResource_RelocateByKind.c",
+      "original_code_sha256": "2eb263d62dc11369e96e1da9abccc981605e5e23d16da0f6b19427e27fb0014f",
+      "qualified_outgoing": [
+        {
+          "source_owner": "EfxNodeResource_RelocateByKind",
+          "source_module": "main",
+          "at": "0x202dd2c",
+          "kind": "arm_call",
+          "word": "0xebffffc0",
+          "decoded_target": "0x202dc34",
+          "target_owner": "EfxNodeResource_RelocateCommonTables",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateByKind",
+          "source_module": "main",
+          "at": "0x202dd34",
+          "kind": "arm_call",
+          "word": "0xeb0008db",
+          "decoded_target": "0x20300a8",
+          "target_owner": "func_020300a8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateByKind",
+          "source_module": "main",
+          "at": "0x202dd3c",
+          "kind": "arm_call",
+          "word": "0xebfff895",
+          "decoded_target": "0x202bf98",
+          "target_owner": "EfxNodeResource_RelocateKind2Tables",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateByKind",
+          "source_module": "main",
+          "at": "0x202dd44",
+          "kind": "arm_call",
+          "word": "0xeb0008ee",
+          "decoded_target": "0x2030104",
+          "target_owner": "EfxNodeResource_RelocateKind3Tables",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateByKind",
+          "source_module": "main",
+          "at": "0x202dd4c",
+          "kind": "arm_call",
+          "word": "0xebfff8d6",
+          "decoded_target": "0x202c0ac",
+          "target_owner": "func_0202c0ac",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateByKind",
+          "source_module": "main",
+          "at": "0x202dd54",
+          "kind": "arm_call",
+          "word": "0xebfff8a4",
+          "decoded_target": "0x202bfec",
+          "target_owner": "EfxNodeResource_RelocateKind5Tables",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateByKind",
+          "source_module": "main",
+          "at": "0x202dd5c",
+          "kind": "arm_call",
+          "word": "0xebfff8ba",
+          "decoded_target": "0x202c04c",
+          "target_owner": "EfxNodeResource_RelocateKind6Tables",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateByKind",
+          "source_module": "main",
+          "at": "0x202dd64",
+          "kind": "arm_call",
+          "word": "0xeb0008d4",
+          "decoded_target": "0x20300bc",
+          "target_owner": "func_020300bc",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateByKind",
+          "source_module": "main",
+          "at": "0x202dd6c",
+          "kind": "arm_call",
+          "word": "0xeb0008ab",
+          "decoded_target": "0x2030020",
+          "target_owner": "func_02030020",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "EfxNodeResource_RelocateCommonTables",
+      "module": "main",
+      "address": "0x202dc34",
+      "code_bytes": 192,
+      "source": "src/main/EfxNodeResource_RelocateCommonTables.c",
+      "source_sha256": "33623f05dac1dec915c4d7737050cf3e9d86bfd55524074bda75e17eb83581f4",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/EfxNodeResource_RelocateCommonTables.c",
+      "original_code_sha256": "56b54a3bce4b3b6dad1130d2275f3e5f2f21254c0d8604d7901c88b63aea7725",
+      "qualified_outgoing": [
+        {
+          "source_owner": "EfxNodeResource_RelocateCommonTables",
+          "source_module": "main",
+          "at": "0x202dc40",
+          "kind": "arm_call",
+          "word": "0xebff4483",
+          "decoded_target": "0x1ffee54",
+          "target_owner": "func_ov000_01ffee54",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateCommonTables",
+          "source_module": "main",
+          "at": "0x202dc4c",
+          "kind": "arm_call",
+          "word": "0xebff4480",
+          "decoded_target": "0x1ffee54",
+          "target_owner": "func_ov000_01ffee54",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateCommonTables",
+          "source_module": "main",
+          "at": "0x202dc58",
+          "kind": "arm_call",
+          "word": "0xebff447d",
+          "decoded_target": "0x1ffee54",
+          "target_owner": "func_ov000_01ffee54",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateCommonTables",
+          "source_module": "main",
+          "at": "0x202dc64",
+          "kind": "arm_call",
+          "word": "0xebff4529",
+          "decoded_target": "0x1fff110",
+          "target_owner": "Curve_RelocateChannelTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateCommonTables",
+          "source_module": "main",
+          "at": "0x202dc70",
+          "kind": "arm_call",
+          "word": "0xebff4526",
+          "decoded_target": "0x1fff110",
+          "target_owner": "Curve_RelocateChannelTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateCommonTables",
+          "source_module": "main",
+          "at": "0x202dc7c",
+          "kind": "arm_call",
+          "word": "0xebff4523",
+          "decoded_target": "0x1fff110",
+          "target_owner": "Curve_RelocateChannelTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateCommonTables",
+          "source_module": "main",
+          "at": "0x202dc88",
+          "kind": "arm_call",
+          "word": "0xebff4520",
+          "decoded_target": "0x1fff110",
+          "target_owner": "Curve_RelocateChannelTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateCommonTables",
+          "source_module": "main",
+          "at": "0x202dc94",
+          "kind": "arm_call",
+          "word": "0xebff4667",
+          "decoded_target": "0x1fff638",
+          "target_owner": "Curve_RelocateVectorTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateCommonTables",
+          "source_module": "main",
+          "at": "0x202dca0",
+          "kind": "arm_call",
+          "word": "0xebff4664",
+          "decoded_target": "0x1fff638",
+          "target_owner": "Curve_RelocateVectorTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateCommonTables",
+          "source_module": "main",
+          "at": "0x202dcac",
+          "kind": "arm_call",
+          "word": "0xebff4661",
+          "decoded_target": "0x1fff638",
+          "target_owner": "Curve_RelocateVectorTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateCommonTables",
+          "source_module": "main",
+          "at": "0x202dcb8",
+          "kind": "arm_call",
+          "word": "0xebff465e",
+          "decoded_target": "0x1fff638",
+          "target_owner": "Curve_RelocateVectorTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateCommonTables",
+          "source_module": "main",
+          "at": "0x202dcc4",
+          "kind": "arm_call",
+          "word": "0xebff465b",
+          "decoded_target": "0x1fff638",
+          "target_owner": "Curve_RelocateVectorTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateCommonTables",
+          "source_module": "main",
+          "at": "0x202dcd0",
+          "kind": "arm_call",
+          "word": "0xebff4658",
+          "decoded_target": "0x1fff638",
+          "target_owner": "Curve_RelocateVectorTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateCommonTables",
+          "source_module": "main",
+          "at": "0x202dcdc",
+          "kind": "arm_call",
+          "word": "0xebff4655",
+          "decoded_target": "0x1fff638",
+          "target_owner": "Curve_RelocateVectorTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "EfxNodeResource_RelocateCommonTables",
+          "source_module": "main",
+          "at": "0x202dce8",
+          "kind": "arm_call",
+          "word": "0xebff4743",
+          "decoded_target": "0x1fff9fc",
+          "target_owner": "func_ov000_01fff9fc",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "Curve_RelocateVectorTables",
+      "module": "ov000",
+      "address": "0x1fff638",
+      "code_bytes": 48,
+      "source": "src/ov000/Curve_RelocateVectorTables.c",
+      "source_sha256": "326d098ecb48f06ee552c1e99a41faa485b5e83b68b2e6ac0097514e3e83bfbd",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/ov000/Curve_RelocateVectorTables.c",
+      "original_code_sha256": "4580e4487066fde53deebf4d7875fd9a835b4cbad6c11cb6a0ad061746261d19",
+      "qualified_outgoing": [
+        {
+          "source_owner": "Curve_RelocateVectorTables",
+          "source_module": "ov000",
+          "at": "0x1fff644",
+          "kind": "arm_call",
+          "word": "0xebfffeb1",
+          "decoded_target": "0x1fff110",
+          "target_owner": "Curve_RelocateChannelTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Curve_RelocateVectorTables",
+          "source_module": "ov000",
+          "at": "0x1fff650",
+          "kind": "arm_call",
+          "word": "0xebfffeae",
+          "decoded_target": "0x1fff110",
+          "target_owner": "Curve_RelocateChannelTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Curve_RelocateVectorTables",
+          "source_module": "ov000",
+          "at": "0x1fff65c",
+          "kind": "arm_call",
+          "word": "0xebfffeab",
+          "decoded_target": "0x1fff110",
+          "target_owner": "Curve_RelocateChannelTables",
+          "target_module": "ov000",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "ItemInfo_RequestUnitTransition",
+      "module": "main",
+      "address": "0x21116a0",
+      "code_bytes": 84,
+      "source": "src/main/ItemInfo_RequestUnitTransition.c",
+      "source_sha256": "ae163f55857c025be63319dcd4b337aa7b92525008ad1709718513e0996b873a",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/main/ItemInfo_RequestUnitTransition.c",
+      "original_code_sha256": "c80dca23956437f3de0dfd40ce5372afacb4914e35bbf9ee3e6880eef32f91bd",
+      "qualified_outgoing": [
+        {
+          "source_owner": "ItemInfo_RequestUnitTransition",
+          "source_module": "main",
+          "at": "0x21116cc",
+          "kind": "arm_call",
+          "word": "0xebffc113",
+          "decoded_target": "0x2101b20",
+          "target_owner": "MenuTransition_Start",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "ItemInfo_RequestUnitTransition",
+          "source_module": "main",
+          "at": "0x21116d8",
+          "kind": "arm_call",
+          "word": "0xebffc110",
+          "decoded_target": "0x2101b20",
+          "target_owner": "MenuTransition_Start",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "ItemInfo_RequestUnitTransition",
+          "source_module": "main",
+          "at": "0x21116e4",
+          "kind": "arm_call",
+          "word": "0xebffff69",
+          "decoded_target": "0x2111490",
+          "target_owner": "ItemInfo_SetUnit",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "ItemInfo_RequestUnitTransition",
+          "source_module": "main",
+          "at": "0x21116f0",
+          "kind": "load",
+          "word": "0x2132634",
+          "decoded_target": "0x2132634",
+          "target_owner": "gItemInfoState",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "Shop_BuildRecipeGroupList",
+      "module": "ov008",
+      "address": "0x213429c",
+      "code_bytes": 1576,
+      "source": "src/ov008/Shop_BuildRecipeGroupList.s",
+      "source_sha256": "a42b4b69d7e7b9d1e4bf8112f44faabf3c2498416133434190d9fedb21c4e549",
+      "frozen_source": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/frozen/src/ov008/Shop_BuildRecipeGroupList.s",
+      "original_code_sha256": "0b635c88887035d571e8f25c4f8c126793f9030542386bbb3090656ad3219075",
+      "qualified_outgoing": [
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x21342d8",
+          "kind": "arm_call",
+          "word": "0xebfe7ddf",
+          "decoded_target": "0x20d3a5c",
+          "target_owner": "func_020d3a5c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x21342fc",
+          "kind": "arm_call",
+          "word": "0xebfef464",
+          "decoded_target": "0x20f1494",
+          "target_owner": "Inventory_FindEntry",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x213432c",
+          "kind": "arm_call",
+          "word": "0xebfb5498",
+          "decoded_target": "0x2009594",
+          "target_owner": "MI_CpuFill8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x2134350",
+          "kind": "arm_call",
+          "word": "0xebfe5cad",
+          "decoded_target": "0x20cb60c",
+          "target_owner": "func_020cb60c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x2134380",
+          "kind": "arm_call",
+          "word": "0xebfe721c",
+          "decoded_target": "0x20d0bf8",
+          "target_owner": "SaveData_GetFlag",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x2134400",
+          "kind": "arm_call",
+          "word": "0xebfe5c90",
+          "decoded_target": "0x20cb648",
+          "target_owner": "ItemRecipe_GetData",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x2134550",
+          "kind": "arm_call",
+          "word": "0xebfe5c3c",
+          "decoded_target": "0x20cb648",
+          "target_owner": "ItemRecipe_GetData",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x2134604",
+          "kind": "arm_call",
+          "word": "0xebfef693",
+          "decoded_target": "0x20f2058",
+          "target_owner": "func_020f2058",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x21346b4",
+          "kind": "arm_call",
+          "word": "0xebfb53b6",
+          "decoded_target": "0x2009594",
+          "target_owner": "MI_CpuFill8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x2134728",
+          "kind": "arm_call",
+          "word": "0xebfd4659",
+          "decoded_target": "0x2086094",
+          "target_owner": "Mem_AllocSigned",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x2134750",
+          "kind": "arm_call",
+          "word": "0xebfb725e",
+          "decoded_target": "0x20110d0",
+          "target_owner": "MATH_QSort",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x2134758",
+          "kind": "arm_call",
+          "word": "0xebfd466b",
+          "decoded_target": "0x208610c",
+          "target_owner": "Mem_FreeThunk",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x213477c",
+          "kind": "arm_call",
+          "word": "0xebfdfc10",
+          "decoded_target": "0x20b37c4",
+          "target_owner": "UiList_ConfigureGrid",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x2134834",
+          "kind": "arm_call",
+          "word": "0xebfdfc4b",
+          "decoded_target": "0x20b3968",
+          "target_owner": "UiList_GetVisibleRowCount",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x2134860",
+          "kind": "arm_call",
+          "word": "0xebfdfc40",
+          "decoded_target": "0x20b3968",
+          "target_owner": "UiList_GetVisibleRowCount",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x213489c",
+          "kind": "arm_call",
+          "word": "0xebfdfccf",
+          "decoded_target": "0x20b3be0",
+          "target_owner": "func_020b3be0",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x21348a8",
+          "kind": "arm_call",
+          "word": "0xebfffb84",
+          "decoded_target": "0x21336c0",
+          "target_owner": "Shop_RequestRecipeGroupHelpRefresh",
+          "target_module": "ov008",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x21348b4",
+          "kind": "load",
+          "word": "0x2139b40",
+          "decoded_target": "0x2139b40",
+          "target_owner": "gShop",
+          "target_module": "ov008",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source_owner": "Shop_BuildRecipeGroupList",
+          "source_module": "ov008",
+          "at": "0x21348c0",
+          "kind": "load",
+          "word": "0x2134284",
+          "decoded_target": "0x2134284",
+          "target_owner": "Shop_CompareRecipeGroupsForDisplay",
+          "target_module": "ov008",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    }
+  ],
+  "model_count": 25,
+  "images": [
+    {
+      "module": "main",
+      "base": "0x2000000",
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    {
+      "module": "ov003",
+      "base": "0x2132fc0",
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    {
+      "module": "ov000",
+      "base": "0x1ffad20",
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    {
+      "module": "ov008",
+      "base": "0x2132fc0",
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    {
+      "module": "ov011",
+      "base": "0x2132fc0",
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    {
+      "module": "ov006",
+      "base": "0x2132fc0",
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    {
+      "module": "ov004",
+      "base": "0x2132fc0",
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    {
+      "module": "ov005",
+      "base": "0x2132fc0",
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    {
+      "module": "ov010",
+      "base": "0x2132fc0",
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    }
+  ],
+  "target12_incoming": {
+    "func_02101b84": [
+      {
+        "source_owner": "ItemInfo_IsMenuTransitionIdle",
+        "source_module": "main",
+        "at": "0x21121bc",
+        "kind": "load",
+        "word": "0x2101b84",
+        "decoded_target": "0x2101b84",
+        "target_owner": "func_02101b84",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "Shop_RunRecipeSelectionMenu",
+        "source_module": "ov008",
+        "at": "0x2135a80",
+        "kind": "arm_call",
+        "word": "0xebff303f",
+        "decoded_target": "0x2101b84",
+        "target_owner": "func_02101b84",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "PartyMenu_HandleEquipmentMessage",
+        "source_module": "ov011",
+        "at": "0x213431c",
+        "kind": "arm_call",
+        "word": "0xebff3618",
+        "decoded_target": "0x2101b84",
+        "target_owner": "func_02101b84",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "PartyMenu_HandlePreviewListMessage",
+        "source_module": "ov011",
+        "at": "0x21386d8",
+        "kind": "arm_call",
+        "word": "0xebff2529",
+        "decoded_target": "0x2101b84",
+        "target_owner": "func_02101b84",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "PartyMenu_HandleBankedListMessage",
+        "source_module": "ov011",
+        "at": "0x213a224",
+        "kind": "arm_call",
+        "word": "0xebff1e56",
+        "decoded_target": "0x2101b84",
+        "target_owner": "func_02101b84",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "PartyMenu_ProcessTask",
+        "source_module": "ov011",
+        "at": "0x2141d24",
+        "kind": "arm_call",
+        "word": "0xebfeff96",
+        "decoded_target": "0x2101b84",
+        "target_owner": "func_02101b84",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "PartyMenu_ProcessTask",
+        "source_module": "ov011",
+        "at": "0x2141d4c",
+        "kind": "arm_call",
+        "word": "0xebfeff8c",
+        "decoded_target": "0x2101b84",
+        "target_owner": "func_02101b84",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "PartyMenu_ProcessTask",
+        "source_module": "ov011",
+        "at": "0x2141dc0",
+        "kind": "arm_call",
+        "word": "0xebfeff6f",
+        "decoded_target": "0x2101b84",
+        "target_owner": "func_02101b84",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      }
+    ],
+    "func_020918b4": [
+      {
+        "source_owner": "WorldMap_HandleMapViewMessage",
+        "source_module": "ov003",
+        "at": "0x2136be8",
+        "kind": "arm_call",
+        "word": "0xebfd6b31",
+        "decoded_target": "0x20918b4",
+        "target_owner": "func_020918b4",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "WorldMap_Init",
+        "source_module": "ov003",
+        "at": "0x2137c28",
+        "kind": "arm_call",
+        "word": "0xebfd6721",
+        "decoded_target": "0x20918b4",
+        "target_owner": "func_020918b4",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "WorldMap_CreateCursorAreaLabel",
+        "source_module": "ov003",
+        "at": "0x213854c",
+        "kind": "arm_call",
+        "word": "0xebfd64d8",
+        "decoded_target": "0x20918b4",
+        "target_owner": "func_020918b4",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "WorldMap_UpdateAuctionState",
+        "source_module": "ov003",
+        "at": "0x213b67c",
+        "kind": "arm_call",
+        "word": "0xebfd588c",
+        "decoded_target": "0x20918b4",
+        "target_owner": "func_020918b4",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "WorldMap_UpdateAuctionState",
+        "source_module": "ov003",
+        "at": "0x213b7c0",
+        "kind": "arm_call",
+        "word": "0xebfd583b",
+        "decoded_target": "0x20918b4",
+        "target_owner": "func_020918b4",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "WorldMap_Main",
+        "source_module": "ov003",
+        "at": "0x213e8b8",
+        "kind": "arm_call",
+        "word": "0xebfd4bfd",
+        "decoded_target": "0x20918b4",
+        "target_owner": "func_020918b4",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      }
+    ],
+    "func_020a2190": [
+      {
+        "source_owner": "MenuGraphics_ReleaseSubBgCharacters",
+        "source_module": "main",
+        "at": "0x2102260",
+        "kind": "arm_call",
+        "word": "0xebfe7fca",
+        "decoded_target": "0x20a2190",
+        "target_owner": "func_020a2190",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "ItemInfo_ReleaseItemIconTiles",
+        "source_module": "main",
+        "at": "0x210de00",
+        "kind": "arm_call",
+        "word": "0xebfe50e2",
+        "decoded_target": "0x20a2190",
+        "target_owner": "func_020a2190",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "Shop_ReleaseSubBgIconSlots",
+        "source_module": "ov008",
+        "at": "0x213772c",
+        "kind": "arm_call",
+        "word": "0xebfdaa97",
+        "decoded_target": "0x20a2190",
+        "target_owner": "func_020a2190",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      }
+    ],
+    "func_020bb714": [
+      {
+        "source_owner": "UnitList_CollectUnits",
+        "source_module": "main",
+        "at": "0x20bba84",
+        "kind": "arm_call",
+        "word": "0xebffff22",
+        "decoded_target": "0x20bb714",
+        "target_owner": "func_020bb714",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      }
+    ],
+    "func_0204d684": [
+      {
+        "source_owner": "WorldMap_CreateCursorAreaLabel",
+        "source_module": "ov003",
+        "at": "0x21385bc",
+        "kind": "arm_call",
+        "word": "0xebfc5430",
+        "decoded_target": "0x204d684",
+        "target_owner": "func_0204d684",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "WorldMap_UpdateNodeInfoPanel",
+        "source_module": "ov003",
+        "at": "0x213d01c",
+        "kind": "arm_call",
+        "word": "0xebfc4198",
+        "decoded_target": "0x204d684",
+        "target_owner": "func_0204d684",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "WorldMapMini_UpdateAreaText",
+        "source_module": "ov006",
+        "at": "0x2133a34",
+        "kind": "arm_call",
+        "word": "0xebfc6712",
+        "decoded_target": "0x204d684",
+        "target_owner": "func_0204d684",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      }
+    ],
+    "func_020cb60c": [
+      {
+        "source_owner": "Shop_BuildRecipeGroupList",
+        "source_module": "ov008",
+        "at": "0x2134350",
+        "kind": "arm_call",
+        "word": "0xebfe5cad",
+        "decoded_target": "0x20cb60c",
+        "target_owner": "func_020cb60c",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "Shop_SetPreviewRecipeGroup",
+        "source_module": "ov008",
+        "at": "0x2137b14",
+        "kind": "arm_call",
+        "word": "0xebfe4ebc",
+        "decoded_target": "0x20cb60c",
+        "target_owner": "func_020cb60c",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "Shop_SetPreviewIngredient",
+        "source_module": "ov008",
+        "at": "0x2137bf4",
+        "kind": "arm_call",
+        "word": "0xebfe4e84",
+        "decoded_target": "0x20cb60c",
+        "target_owner": "func_020cb60c",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "Shop_DrawSubDisplayPreviewSprites",
+        "source_module": "ov008",
+        "at": "0x21384a0",
+        "kind": "arm_call",
+        "word": "0xebfe4c59",
+        "decoded_target": "0x20cb60c",
+        "target_owner": "func_020cb60c",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      }
+    ],
+    "func_020f655c": [
+      {
+        "source_owner": "WorldMap_Init",
+        "source_module": "ov003",
+        "at": "0x2137fe0",
+        "kind": "arm_call",
+        "word": "0xebfef95d",
+        "decoded_target": "0x20f655c",
+        "target_owner": "func_020f655c",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "Auction_InitializeRuntimeResources",
+        "source_module": "ov004",
+        "at": "0x2137004",
+        "kind": "arm_call",
+        "word": "0xebfefd54",
+        "decoded_target": "0x20f655c",
+        "target_owner": "func_020f655c",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "AuctionSub_Initialize",
+        "source_module": "ov005",
+        "at": "0x213568c",
+        "kind": "arm_call",
+        "word": "0xebff03b2",
+        "decoded_target": "0x20f655c",
+        "target_owner": "func_020f655c",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "WorldMapMini_Initialize",
+        "source_module": "ov006",
+        "at": "0x21351b0",
+        "kind": "arm_call",
+        "word": "0xebff04e9",
+        "decoded_target": "0x20f655c",
+        "target_owner": "func_020f655c",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      }
+    ],
+    "func_0201f578": [
+      {
+        "source_owner": "WorldMap_RunMainMenu",
+        "source_module": "ov003",
+        "at": "0x21335a0",
+        "kind": "arm_call",
+        "word": "0xebfbaff4",
+        "decoded_target": "0x201f578",
+        "target_owner": "func_0201f578",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "WorldMap_RunMainMenu",
+        "source_module": "ov003",
+        "at": "0x21335dc",
+        "kind": "arm_call",
+        "word": "0xebfbafe5",
+        "decoded_target": "0x201f578",
+        "target_owner": "func_0201f578",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "WorldMap_RunNodeMenu",
+        "source_module": "ov003",
+        "at": "0x21348c0",
+        "kind": "arm_call",
+        "word": "0xebfbab2c",
+        "decoded_target": "0x201f578",
+        "target_owner": "func_0201f578",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "WorldMap_RunNodeMenu",
+        "source_module": "ov003",
+        "at": "0x21348f8",
+        "kind": "arm_call",
+        "word": "0xebfbab1e",
+        "decoded_target": "0x201f578",
+        "target_owner": "func_0201f578",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "WorldMap_RunNodeMenu",
+        "source_module": "ov003",
+        "at": "0x2134930",
+        "kind": "arm_call",
+        "word": "0xebfbab10",
+        "decoded_target": "0x201f578",
+        "target_owner": "func_0201f578",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "WorldMap_RunNodeMenu",
+        "source_module": "ov003",
+        "at": "0x21349b4",
+        "kind": "arm_call",
+        "word": "0xebfbaaef",
+        "decoded_target": "0x201f578",
+        "target_owner": "func_0201f578",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "WorldMap_ShipLineTravelTask",
+        "source_module": "ov003",
+        "at": "0x213e66c",
+        "kind": "arm_call",
+        "word": "0xebfb83c1",
+        "decoded_target": "0x201f578",
+        "target_owner": "func_0201f578",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      }
+    ],
+    "func_020afd00": [
+      {
+        "source_owner": "WorldMap_HandleAreaViewOverlayMessage",
+        "source_module": "ov003",
+        "at": "0x21367b4",
+        "kind": "arm_call",
+        "word": "0xebfde551",
+        "decoded_target": "0x20afd00",
+        "target_owner": "func_020afd00",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "Title_HandleMenuWindowMessage",
+        "source_module": "ov010",
+        "at": "0x213312c",
+        "kind": "arm_call",
+        "word": "0xebfdf2f3",
+        "decoded_target": "0x20afd00",
+        "target_owner": "func_020afd00",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "Title_HandleBinaryChoiceWindowMessage",
+        "source_module": "ov010",
+        "at": "0x2133790",
+        "kind": "arm_call",
+        "word": "0xebfdf15a",
+        "decoded_target": "0x20afd00",
+        "target_owner": "func_020afd00",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "Title_HandleLanguageChoiceWindowMessage",
+        "source_module": "ov010",
+        "at": "0x2133a44",
+        "kind": "arm_call",
+        "word": "0xebfdf0ad",
+        "decoded_target": "0x20afd00",
+        "target_owner": "func_020afd00",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      }
+    ],
+    "func_02111664": [
+      {
+        "source_owner": "PartyMenu_HandlePreviewListMessage",
+        "source_module": "ov011",
+        "at": "0x21388d0",
+        "kind": "arm_call",
+        "word": "0xebff6363",
+        "decoded_target": "0x2111664",
+        "target_owner": "func_02111664",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source_owner": "PartyMenu_HandleBankedListMessage",
+        "source_module": "ov011",
+        "at": "0x213a700",
+        "kind": "arm_call",
+        "word": "0xebff5bd7",
+        "decoded_target": "0x2111664",
+        "target_owner": "func_02111664",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      }
+    ],
+    "func_02113780": [
+      {
+        "source_owner": "gEventScriptValueQueries",
+        "source_module": "main",
+        "at": "0x211b8f4",
+        "kind": "load",
+        "word": "0x2113780",
+        "decoded_target": "0x2113780",
+        "target_owner": "func_02113780",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      }
+    ],
+    "func_0202c0ac": [
+      {
+        "source_owner": "EfxNodeResource_RelocateByKind",
+        "source_module": "main",
+        "at": "0x202dd4c",
+        "kind": "arm_call",
+        "word": "0xebfff8d6",
+        "decoded_target": "0x202c0ac",
+        "target_owner": "func_0202c0ac",
+        "target_module": "main",
+        "offset": 0,
+        "ambiguous": false
+      }
+    ]
+  },
+  "all_model_outgoing_count": 207,
+  "target12_incoming_count": 44,
+  "unique_physical_sites": 246,
+  "physical_edge_scope": "Union all25 outgoing plus12 target incoming, qualified overlay destinations retained separately",
+  "critical_selected5_code_words": {
+    "func_02101b84": [
+      {
+        "at": "0x2101b84",
+        "word": "0xe59f0010",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2101b88",
+        "word": "0xe5900008",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2101b8c",
+        "word": "0xe3500000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2101b90",
+        "word": "0x3a00001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2101b94",
+        "word": "0x13a00000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2101b98",
+        "word": "0xe12fff1e",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2101b9c",
+        "word": "0x2131cf0",
+        "classification": "literal_pool"
+      }
+    ],
+    "func_020a2190": [
+      {
+        "at": "0x20a2190",
+        "word": "0xe92d4008",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20a2194",
+        "word": "0xe3e02000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20a2198",
+        "word": "0xe1510002",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20a219c",
+        "word": "0x3a00000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20a21a0",
+        "word": "0x8bd8008",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20a21a4",
+        "word": "0xe59f3014",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20a21a8",
+        "word": "0xe3a02014",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20a21ac",
+        "word": "0xe0203092",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20a21b0",
+        "word": "0xe59f200c",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20a21b4",
+        "word": "0xe3a03003",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20a21b8",
+        "word": "0xebff9104",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20a21bc",
+        "word": "0xe8bd8008",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20a21c0",
+        "word": "0x212f0dc",
+        "classification": "literal_pool"
+      },
+      {
+        "at": "0x20a21c4",
+        "word": "0x212f054",
+        "classification": "literal_pool"
+      }
+    ],
+    "func_0204d684": [
+      {
+        "at": "0x204d684",
+        "word": "0xe92d4038",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d688",
+        "word": "0xe1a04001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d68c",
+        "word": "0xe1a05000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d690",
+        "word": "0xe1a00004",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d694",
+        "word": "0xe3a01000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d698",
+        "word": "0xe3a02e16",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d69c",
+        "word": "0xebfeefbc",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d6a0",
+        "word": "0xe5d4015c",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d6a4",
+        "word": "0xe3a0101f",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d6a8",
+        "word": "0xe59fc028",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d6ac",
+        "word": "0xe3c00001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d6b0",
+        "word": "0xe3800001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d6b4",
+        "word": "0xe5c4015c",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d6b8",
+        "word": "0xe1a00005",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d6bc",
+        "word": "0xe5c41150",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d6c0",
+        "word": "0xe2843c01",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d6c4",
+        "word": "0xe284100c",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d6c8",
+        "word": "0xe2842f52",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d6cc",
+        "word": "0xe1c3c5b2",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d6d0",
+        "word": "0xeb00de88",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d6d4",
+        "word": "0xe8bd8038",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d6d8",
+        "word": "0x7fff",
+        "classification": "literal_pool"
+      }
+    ],
+    "func_020cb60c": [
+      {
+        "at": "0x20cb60c",
+        "word": "0xe92d4010",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20cb610",
+        "word": "0xe1a04000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20cb614",
+        "word": "0xe3a00019",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20cb618",
+        "word": "0xebfffe2c",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20cb61c",
+        "word": "0xe3500000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20cb620",
+        "word": "0x3a00000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20cb624",
+        "word": "0x8bd8010",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20cb628",
+        "word": "0xe3540000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20cb62c",
+        "word": "0xb3a04000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20cb630",
+        "word": "0xba000001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20cb634",
+        "word": "0xe3540069",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20cb638",
+        "word": "0xc3a04069",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20cb63c",
+        "word": "0xe3a0102c",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20cb640",
+        "word": "0xe0200194",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20cb644",
+        "word": "0xe8bd8010",
+        "classification": "instruction"
+      }
+    ],
+    "func_0202c0ac": [
+      {
+        "at": "0x202c0ac",
+        "word": "0xe92d4038",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x202c0b0",
+        "word": "0xe1a05000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x202c0b4",
+        "word": "0xe1a04001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x202c0b8",
+        "word": "0xeb0006dd",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x202c0bc",
+        "word": "0xe1a01004",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x202c0c0",
+        "word": "0xe2850f9f",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x202c0c4",
+        "word": "0xebff4d5b",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x202c0c8",
+        "word": "0xe1a01004",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x202c0cc",
+        "word": "0xe2850e2b",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x202c0d0",
+        "word": "0xebff4d58",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x202c0d4",
+        "word": "0xe1a01004",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x202c0d8",
+        "word": "0xe2850fb9",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x202c0dc",
+        "word": "0xebff4d55",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x202c0e0",
+        "word": "0xe2850fc6",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x202c0e4",
+        "word": "0xe8bd8038",
+        "classification": "instruction"
+      }
+    ]
+  },
+  "limits": [
+    "Graph incoming records do not certify/read every incoming owner body",
+    "Image digests do not classify or reproduce game assets",
+    "Only registered Shop.s supplies native/semantic authority, dormant same-name C excluded",
+    "No signature/layout/ABI changes; main-to-OV000 Curve calls retain actual physical target"
+  ]
+}

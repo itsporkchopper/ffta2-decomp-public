@@ -1,0 +1,387 @@
+{
+  "base_head": "d2a207f556cacec0ea564061a50f6b9aeebcf6fc",
+  "input_pins": {
+    "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/independent_sdk/accepted.tsv": {
+      "table": "51b06ff6945df4c5eb2d6a11f5ab1360b2b6e66492b9753063cc67f42bc4ad40",
+      "verdict": "6897abb00cc67546e5f881ba95f6f63e746905c35812167cb838bc9c2b2ecd42"
+    },
+    "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_01/independent_review8/accepted.tsv": {
+      "table": "af731e9a293a35af5ebd094eb091d49a94ffd1c0efc5bba71eb23dcfd1128549",
+      "verdict": "adcac9372623b5c854c98b06ed6b3e0abf5fc44c4cc48446fda5de94797936e5"
+    }
+  },
+  "accepted_sha256": "e9bfebeee8d258a27e76c28f0c9891ef051c5b2bdab3fff224734db4faed3651",
+  "aliases": 13,
+  "moved": {
+    "src/main/func_0202c0ac.c": "src/main/EfxNodeResource_RelocateKind4Tables.c",
+    "src/main/func_0204d684.c": "src/main/Text_InitMessageInput.c",
+    "src/main/func_020a2190.c": "src/main/SubBgChar_FreeAddress.c",
+    "src/main/func_020cb60c.c": "src/main/Shop_GetRecipeGroupData.c",
+    "src/main/func_02101b84.c": "src/main/MenuTransition_IsIdle.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/delinks.txt": {
+      "projected_path": "config/usa/arm9/delinks.txt",
+      "before": "481163575137f14f531b4b6a484f7f0158d2bd365a141c91f68bb50a64219360",
+      "after": "4be8bffc808b929ec1ee6a162a30a9aea786db4c97c3958afafc0a5fe369f4f2",
+      "tokens": 5
+    },
+    "config/usa/arm9/overlays/ov005/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "before": "a129500a624a337540c02f2c5925d2588a61b1058829b8cd4e9654cac1a3342b",
+      "after": "390654ca099589d71ae465e2e3af2a9b50ae181eb8b97a6e76af8ad9a08b7bc5",
+      "tokens": 8
+    },
+    "config/usa/arm9/symbols.txt": {
+      "projected_path": "config/usa/arm9/symbols.txt",
+      "before": "3d673b4884951e8e6a764146a9eb91cf603c5a619aca10e14783ab87865679e9",
+      "after": "810d5f80d6a202c0f97e28f07a757721112c9f1aea9d0f3b595942f963699364",
+      "tokens": 5
+    },
+    "src/main/EfxNodeResource_RelocateByKind.c": {
+      "projected_path": "src/main/EfxNodeResource_RelocateByKind.c",
+      "before": "b9798be1239275a9914c8da07df8e542b9834fa85e44a1e1cde7c5923410a6cb",
+      "after": "dd5ffd3cf112b222db8efb1095d776535d1d198c018189c5159b15ef359883d4",
+      "tokens": 2
+    },
+    "src/main/ItemInfo_IsMenuTransitionIdle.c": {
+      "projected_path": "src/main/ItemInfo_IsMenuTransitionIdle.c",
+      "before": "bb453c6166d7d3a897a9631164948675dd042d847398bd28b4b8df460a83ba9b",
+      "after": "47ea5c1df1536bfc9f1eae0c1715f66b370cbcacaa4760d9e6f19c4c1d5673c5",
+      "tokens": 2
+    },
+    "src/main/ItemInfo_ReleaseItemIconTiles.c": {
+      "projected_path": "src/main/ItemInfo_ReleaseItemIconTiles.c",
+      "before": "56ca652fb2714cf28816c0ae303e94fd1b976ec9ab53fbbf00c4f3fea5a82ed7",
+      "after": "62d0467efc7fc462c750edee2d66c3922be230ce9bda91fe86e9ad129cddad5c",
+      "tokens": 2
+    },
+    "src/main/MenuGraphics_ReleaseSubBgCharacters.c": {
+      "projected_path": "src/main/MenuGraphics_ReleaseSubBgCharacters.c",
+      "before": "e0ac6a107063bdb189006d2224936ccb96e1d8b3e91e5b0215109cf6fe197156",
+      "after": "2444c9287576337f52e0223d49d4ebaa65973d3bded06c4e719fdcedaf0ad09c",
+      "tokens": 2
+    },
+    "src/main/func_0202c0ac.c": {
+      "projected_path": "src/main/EfxNodeResource_RelocateKind4Tables.c",
+      "before": "984c71254a6a7c23f2f7401ade0edb9a1987a4883796026eae9e29c4c2db539d",
+      "after": "8763fe4d681398e9b0d286bdf361a28e064254f6e0f98f8ae7408f9ab310624b",
+      "tokens": 1
+    },
+    "src/main/func_0204d684.c": {
+      "projected_path": "src/main/Text_InitMessageInput.c",
+      "before": "afad2fc1339d85e6311cd5cff52a65c81f87fcb9620630e883d1a580aafdbd04",
+      "after": "f1e4fa8eb26ef42a8cbd5fe0483ea871db06f203ef132c359828e4f6b28352dc",
+      "tokens": 1
+    },
+    "src/main/func_020a2190.c": {
+      "projected_path": "src/main/SubBgChar_FreeAddress.c",
+      "before": "75f01eaa148b371e4745455510682f52644c93ded4e9078ee8b231e691d51784",
+      "after": "45bdd4ad31bd300ed8bb2f9c4acf1d8d599871f51921493f1147a5c37cccb54e",
+      "tokens": 1
+    },
+    "src/main/func_020cb60c.c": {
+      "projected_path": "src/main/Shop_GetRecipeGroupData.c",
+      "before": "5f2bef019fb6bc40de1807e247416114d19af923622139d30c6c8254af133b4e",
+      "after": "f0e1723da263a537a27c9e821188a527e95653f69445592f6582031efa3d7dc5",
+      "tokens": 1
+    },
+    "src/main/func_02101b84.c": {
+      "projected_path": "src/main/MenuTransition_IsIdle.c",
+      "before": "a2962c5e906ec0cd434f690fa3b13690fabfacd860812267ba7c81e2b850a0b4",
+      "after": "575dfb45f215630ca28048448e6171b6902d5fde330e8aeb5d2a41a5a059ff20",
+      "tokens": 1
+    },
+    "src/ov003/WorldMap_CreateCursorAreaLabel.c": {
+      "projected_path": "src/ov003/WorldMap_CreateCursorAreaLabel.c",
+      "before": "988399c4c1b3cddec17c5b3c7fa90e4c4bfbc0f0c829c73d89d6ccfd5263290b",
+      "after": "67c56bf3ea7a6e2857ac92ecbea3e56e85adb0a14f759dbe025f693866032b53",
+      "tokens": 2
+    },
+    "src/ov003/WorldMap_UpdateNodeInfoPanel.c": {
+      "projected_path": "src/ov003/WorldMap_UpdateNodeInfoPanel.c",
+      "before": "7bcac5f221148e99a47fb5c408cebe786b7127ddb290c210989950ae937068a7",
+      "after": "6b05d32788a3d858cf5be08a71c2ae1739615a9af7f56fe4a95f0576734e7a96",
+      "tokens": 2
+    },
+    "src/ov005/AuctionSub_HandleActionChoiceListMessage.c": {
+      "projected_path": "src/ov005/AuctionSub_HandleActionChoiceListMessage.c",
+      "before": "3f49792e1e3a4b0addb1074d44252d521d0645eba4b865d56495663f13e5f30c",
+      "after": "63616ba02ff8e41f4d822fdfb863244b479c08743a3a6238d682806ce8f8e70e",
+      "tokens": 2
+    },
+    "src/ov005/AuctionSub_HandleItemPreviewMessage.c": {
+      "projected_path": "src/ov005/AuctionSub_HandleItemPreviewMessage.c",
+      "before": "80c56fcb4802e1f1b54699939e6cf525b66828d9b7440e588b3b17f65c6848af",
+      "after": "6a528e5657de552dd31735b0dfa83a0cd43dd66bff3115b07c616b520ec20047",
+      "tokens": 2
+    },
+    "src/ov005/AuctionSub_Initialize.c": {
+      "projected_path": "src/ov005/AuctionSub_Initialize.c",
+      "before": "834f8ef41a5bb04c09a6afd1c34c48fd170e729d2cf92b4a3c02fe67fb0c0bb9",
+      "after": "6c930bd2639b603f5fa3b52f314ada7253c60564499633f632cd00a13378ef40",
+      "tokens": 12
+    },
+    "src/ov006/WorldMapMini_UpdateAreaText.c": {
+      "projected_path": "src/ov006/WorldMapMini_UpdateAreaText.c",
+      "before": "bc5a8c6c38c9e2096c2ec1b96074b10c1d7a9405e3f2216f76a5a39ae6802a46",
+      "after": "a3d9f61ffd77d5471e8a08758884ab9b9648ff808601fd42f825db3aaabb53cd",
+      "tokens": 2
+    },
+    "src/ov008/Shop_BuildRecipeGroupList.c": {
+      "projected_path": "src/ov008/Shop_BuildRecipeGroupList.c",
+      "before": "09f4bbbd16f770d5ff3dff36828da9f191a63891cd72542506431b6b8599a8b1",
+      "after": "effff2c2c769507c90a2ac94ba94ca9f622c27b4f17f79154cf97fa3857fa194",
+      "tokens": 2
+    },
+    "src/ov008/Shop_BuildRecipeGroupList.s": {
+      "projected_path": "src/ov008/Shop_BuildRecipeGroupList.s",
+      "before": "a42b4b69d7e7b9d1e4bf8112f44faabf3c2498416133434190d9fedb21c4e549",
+      "after": "23240b724a85ea893575004a3d02dd32b6b28dd2fc484151a8b9967c34c6a4e0",
+      "tokens": 2
+    },
+    "src/ov008/Shop_DrawSubDisplayPreviewSprites.c": {
+      "projected_path": "src/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+      "before": "b7bca25c393ccbb80ac33337e3fe925e82bfbb334b59d3bc3f131f2dff8ad7c6",
+      "after": "7823b5787ac2de53b079d961ca672c79a5367b04bfcc5ad33cc06a8909c6064f",
+      "tokens": 2
+    },
+    "src/ov008/Shop_ReleaseSubBgIconSlots.c": {
+      "projected_path": "src/ov008/Shop_ReleaseSubBgIconSlots.c",
+      "before": "77385845ecade9c2beeb489c355a838f01ed0b8e156c98581fdb2fb6e48c2a6d",
+      "after": "cbd9cc856260091e37753f8cdcda7820f90d008f7bcccc25df629b80796b40dc",
+      "tokens": 2
+    },
+    "src/ov008/Shop_RunRecipeSelectionMenu.c": {
+      "projected_path": "src/ov008/Shop_RunRecipeSelectionMenu.c",
+      "before": "54e401ee40268432d2a70d8834dd74afd06ce4ee8edd03d5eb90b63819f1f560",
+      "after": "f46ad62691b33e32fc326bfb94c4676fc79f39c51465f4c3809c9f9920b9c410",
+      "tokens": 2
+    },
+    "src/ov008/Shop_SetPreviewIngredient.c": {
+      "projected_path": "src/ov008/Shop_SetPreviewIngredient.c",
+      "before": "ef3a13e63ac162c19b046c2e2576a19cde5b7cbceda0796aef7cde059ff73943",
+      "after": "2fad1d93e0450ca012b1b97eedff1070fb9c30dfa10ea6b3cd985ccaf29ab854",
+      "tokens": 2
+    },
+    "src/ov008/Shop_SetPreviewRecipeGroup.c": {
+      "projected_path": "src/ov008/Shop_SetPreviewRecipeGroup.c",
+      "before": "e23d9f2f7df85adcf921c65bbb660b4053bc32b64885b52eeec92d91cee7de56",
+      "after": "d11b669b19ce76b5e92c0952cf2b8540b776f003b2a7b0f9bac0dc11260b4787",
+      "tokens": 2
+    },
+    "src/ov011/PartyMenu_HandleBankedListMessage.c": {
+      "projected_path": "src/ov011/PartyMenu_HandleBankedListMessage.c",
+      "before": "1230dad6220f313c4de8820f079c69381e0d56f14ac304004ef61f2bf7b3b846",
+      "after": "b8b862e270c7cf4d83b71b4fb2bdf8e97955e94dfc18c87a99473ac7f20de589",
+      "tokens": 2
+    },
+    "src/ov011/PartyMenu_HandleEquipmentMessage.c": {
+      "projected_path": "src/ov011/PartyMenu_HandleEquipmentMessage.c",
+      "before": "5d00ccae61a08ecf1c883eb2156821d463f369c7b3b30c5b1ed7b0289ef25c09",
+      "after": "0efbdb8286177c1fa26b033fcbcd6af4c425677cce38f68a174a9d522a88debf",
+      "tokens": 2
+    },
+    "src/ov011/PartyMenu_HandlePreviewListMessage.c": {
+      "projected_path": "src/ov011/PartyMenu_HandlePreviewListMessage.c",
+      "before": "e32bb8d5742e02c868b5f81bdaf1758b495cc3e76ae606a1996940fb60650d06",
+      "after": "e1a55ee94bb1f1d71c1ee25be65e173bdbaabe25feffd26e9359e7331598bd9f",
+      "tokens": 2
+    },
+    "src/ov011/PartyMenu_ProcessTask.c": {
+      "projected_path": "src/ov011/PartyMenu_ProcessTask.c",
+      "before": "4702b1e9dfdcc4457baed668c9897671371f0e22bf33b65e463151a8699d1cfc",
+      "after": "d4eed4aca36b16ea407ed29e7c12dd2fded273e37e774aabf8f8f9d491b92eab",
+      "tokens": 4
+    }
+  },
+  "native": [
+    {
+      "owner": "EfxNodeResource_RelocateByKind",
+      "path": "src/main/EfxNodeResource_RelocateByKind.c",
+      "sha256": "dd5ffd3cf112b222db8efb1095d776535d1d198c018189c5159b15ef359883d4",
+      "log_sha256": "31584c7439bdd0961cf9e3c7ce66cb93bcf0757f5a6ef7ffb7df9a7a56d77dd7",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxNodeResource_RelocateKind4Tables",
+      "path": "src/main/EfxNodeResource_RelocateKind4Tables.c",
+      "sha256": "8763fe4d681398e9b0d286bdf361a28e064254f6e0f98f8ae7408f9ab310624b",
+      "log_sha256": "ec7eb879fd6bcc1acca4de19fec8a3cc191184ccb96fdf930a8cb809585fd67e",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemInfo_IsMenuTransitionIdle",
+      "path": "src/main/ItemInfo_IsMenuTransitionIdle.c",
+      "sha256": "47ea5c1df1536bfc9f1eae0c1715f66b370cbcacaa4760d9e6f19c4c1d5673c5",
+      "log_sha256": "c52407538a8017279fd0588f2388631437728e77805786ca9ddd09e04237c4ba",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemInfo_ReleaseItemIconTiles",
+      "path": "src/main/ItemInfo_ReleaseItemIconTiles.c",
+      "sha256": "62d0467efc7fc462c750edee2d66c3922be230ce9bda91fe86e9ad129cddad5c",
+      "log_sha256": "73ec6b35bb0af47ce4e401104e32cd20855301cbd853c6cc8b97eb33771f539a",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuGraphics_ReleaseSubBgCharacters",
+      "path": "src/main/MenuGraphics_ReleaseSubBgCharacters.c",
+      "sha256": "2444c9287576337f52e0223d49d4ebaa65973d3bded06c4e719fdcedaf0ad09c",
+      "log_sha256": "8074437294b6e2465cc1481e840a299d61dce226ec9cf939de231dec113be8eb",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuTransition_IsIdle",
+      "path": "src/main/MenuTransition_IsIdle.c",
+      "sha256": "575dfb45f215630ca28048448e6171b6902d5fde330e8aeb5d2a41a5a059ff20",
+      "log_sha256": "0bd56669ae3b5e92e3bc74afb6bbebe56f9437dd2b301ced193f0b328247be64",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_GetRecipeGroupData",
+      "path": "src/main/Shop_GetRecipeGroupData.c",
+      "sha256": "f0e1723da263a537a27c9e821188a527e95653f69445592f6582031efa3d7dc5",
+      "log_sha256": "925f42aa806083931eed6e3a28b479358d150093e92ceef4487d8829a6eb31d3",
+      "exit_code": 0
+    },
+    {
+      "owner": "SubBgChar_FreeAddress",
+      "path": "src/main/SubBgChar_FreeAddress.c",
+      "sha256": "45bdd4ad31bd300ed8bb2f9c4acf1d8d599871f51921493f1147a5c37cccb54e",
+      "log_sha256": "00937680f5157a00c792bb0f8ced66aad286974c36c64c475c677bf155fba544",
+      "exit_code": 0
+    },
+    {
+      "owner": "Text_InitMessageInput",
+      "path": "src/main/Text_InitMessageInput.c",
+      "sha256": "f1e4fa8eb26ef42a8cbd5fe0483ea871db06f203ef132c359828e4f6b28352dc",
+      "log_sha256": "7a7788a5c83ca4d62accb85926aecaa5a23c3bea83efa32e4731f80e7edb834c",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_CreateCursorAreaLabel",
+      "path": "src/ov003/WorldMap_CreateCursorAreaLabel.c",
+      "sha256": "67c56bf3ea7a6e2857ac92ecbea3e56e85adb0a14f759dbe025f693866032b53",
+      "log_sha256": "a6fb5cde7076623e9ad7e9f14651a68032cd234a4810668b69a461d83a70d58e",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "path": "src/ov003/WorldMap_UpdateNodeInfoPanel.c",
+      "sha256": "6b05d32788a3d858cf5be08a71c2ae1739615a9af7f56fe4a95f0576734e7a96",
+      "log_sha256": "6a1a231d62b640a9bc23317dde0f8a69929d1d59440e73997c6530422752a075",
+      "exit_code": 0
+    },
+    {
+      "owner": "AuctionSub_HandleActionChoiceListMessage",
+      "path": "src/ov005/AuctionSub_HandleActionChoiceListMessage.c",
+      "sha256": "63616ba02ff8e41f4d822fdfb863244b479c08743a3a6238d682806ce8f8e70e",
+      "log_sha256": "f0e8dee85c8d12ba59dcec5fdf8b2e0c4c10cf9327960f5e383954c8bd69b922",
+      "exit_code": 0
+    },
+    {
+      "owner": "AuctionSub_HandleItemPreviewMessage",
+      "path": "src/ov005/AuctionSub_HandleItemPreviewMessage.c",
+      "sha256": "6a528e5657de552dd31735b0dfa83a0cd43dd66bff3115b07c616b520ec20047",
+      "log_sha256": "1e4c0f5e6ed0df464bec2353b6babb7be3e7222ed7060ed3334a7c6b46a48222",
+      "exit_code": 0
+    },
+    {
+      "owner": "AuctionSub_Initialize",
+      "path": "src/ov005/AuctionSub_Initialize.c",
+      "sha256": "6c930bd2639b603f5fa3b52f314ada7253c60564499633f632cd00a13378ef40",
+      "log_sha256": "5897ec19e815680ce243bc60647a8c3602f89dfdfe734b37d21f7cd43aefb9b2",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_UpdateAreaText",
+      "path": "src/ov006/WorldMapMini_UpdateAreaText.c",
+      "sha256": "a3d9f61ffd77d5471e8a08758884ab9b9648ff808601fd42f825db3aaabb53cd",
+      "log_sha256": "9d523c85b902e6240cb48eee4fbfd025c1353d232351e4750c895eb9601aa0f9",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_BuildRecipeGroupList",
+      "path": "src/ov008/Shop_BuildRecipeGroupList.s",
+      "sha256": "23240b724a85ea893575004a3d02dd32b6b28dd2fc484151a8b9967c34c6a4e0",
+      "log_sha256": "bc4a96655340f155cc0b269505653ebc2ad43b6877082127d9818236828172bc",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "path": "src/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+      "sha256": "7823b5787ac2de53b079d961ca672c79a5367b04bfcc5ad33cc06a8909c6064f",
+      "log_sha256": "28000f6c8d3a9abd130628f2b461598e3d72472fc6cfa0e29520ab1094bf81ee",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_ReleaseSubBgIconSlots",
+      "path": "src/ov008/Shop_ReleaseSubBgIconSlots.c",
+      "sha256": "cbd9cc856260091e37753f8cdcda7820f90d008f7bcccc25df629b80796b40dc",
+      "log_sha256": "5db712e5b9d28728dc5964eb026e40166fe3c77519a0024d930b45d378621b89",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "path": "src/ov008/Shop_RunRecipeSelectionMenu.c",
+      "sha256": "f46ad62691b33e32fc326bfb94c4676fc79f39c51465f4c3809c9f9920b9c410",
+      "log_sha256": "1d79a1e1284bfac933a752df5a132f1e00125f69a1531a14cbe6b55e96556a15",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_SetPreviewIngredient",
+      "path": "src/ov008/Shop_SetPreviewIngredient.c",
+      "sha256": "2fad1d93e0450ca012b1b97eedff1070fb9c30dfa10ea6b3cd985ccaf29ab854",
+      "log_sha256": "d1ee6f82cc22af62aac2c92ac1fd69020f630eb46d27e862e0cc96d135ef3add",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_SetPreviewRecipeGroup",
+      "path": "src/ov008/Shop_SetPreviewRecipeGroup.c",
+      "sha256": "d11b669b19ce76b5e92c0952cf2b8540b776f003b2a7b0f9bac0dc11260b4787",
+      "log_sha256": "a023e5a73590fa90a939aae4cdc588e7d462cce61eb8c82e9c058ef49fa0b47f",
+      "exit_code": 0
+    },
+    {
+      "owner": "PartyMenu_HandleBankedListMessage",
+      "path": "src/ov011/PartyMenu_HandleBankedListMessage.c",
+      "sha256": "b8b862e270c7cf4d83b71b4fb2bdf8e97955e94dfc18c87a99473ac7f20de589",
+      "log_sha256": "0fc8878bed8794f832c8d1106ba5df2b6669280bf2205ad4d91d535eadb53688",
+      "exit_code": 0
+    },
+    {
+      "owner": "PartyMenu_HandleEquipmentMessage",
+      "path": "src/ov011/PartyMenu_HandleEquipmentMessage.c",
+      "sha256": "0efbdb8286177c1fa26b033fcbcd6af4c425677cce38f68a174a9d522a88debf",
+      "log_sha256": "8439eac525cb6b977819966f5f91c1d688283d940335f1c29b2e8b6ddbd91e51",
+      "exit_code": 0
+    },
+    {
+      "owner": "PartyMenu_HandlePreviewListMessage",
+      "path": "src/ov011/PartyMenu_HandlePreviewListMessage.c",
+      "sha256": "e1a55ee94bb1f1d71c1ee25be65e173bdbaabe25feffd26e9359e7331598bd9f",
+      "log_sha256": "1c5bdb9653f9687279c3365d38f02e088f99c289ce15d54651f62fb6655d56b8",
+      "exit_code": 0
+    },
+    {
+      "owner": "PartyMenu_ProcessTask",
+      "path": "src/ov011/PartyMenu_ProcessTask.c",
+      "sha256": "d4eed4aca36b16ea407ed29e7c12dd2fded273e37e774aabf8f8f9d491b92eab",
+      "log_sha256": "18757a70434ac43f18461c217d469c8b553ac0785a271c8e86ec1c47fe4dbee5",
+      "exit_code": 0
+    }
+  ],
+  "projected_only": [
+    {
+      "original_path": "src/ov008/Shop_BuildRecipeGroupList.c",
+      "path": "src/ov008/Shop_BuildRecipeGroupList.c",
+      "before": "09f4bbbd16f770d5ff3dff36828da9f191a63891cd72542506431b6b8599a8b1",
+      "after": "effff2c2c769507c90a2ac94ba94ca9f622c27b4f17f79154cf97fa3857fa194",
+      "native_checked": false,
+      "registered_source": "src/ov008/Shop_BuildRecipeGroupList.s",
+      "registered_source_sha256": "23240b724a85ea893575004a3d02dd32b6b28dd2fc484151a8b9967c34c6a4e0"
+    }
+  ],
+  "registry_sha256": "02908710db9b5fe740a91a67a72af05fe2c3c63260385f6ec91c0a32a339604a"
+}

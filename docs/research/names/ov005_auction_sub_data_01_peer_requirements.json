@@ -1,0 +1,71 @@
+{
+  "status": "REQUIRED_FOR_EXACT8_ORDINARY_ALIAS_APPLICATION",
+  "accepted8": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/independent_sdk/accepted.tsv",
+    "sha256": "51b06ff6945df4c5eb2d6a11f5ab1360b2b6e66492b9753063cc67f42bc4ad40",
+    "bytes": 3200
+  },
+  "full9": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/independent_sdk/reviewed.tsv",
+    "sha256": "f56b6e351f5fecbb344fd67db23ee7a82ab6f51b09c5402e0e6f686bc74af10d",
+    "bytes": 3539
+  },
+  "hold1": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/independent_sdk/held.tsv",
+    "sha256": "d87583e09f77c1f160e8d7179f995c521f363a7a3b516b6a7b2fbaad9810abc2",
+    "bytes": 339
+  },
+  "author_metadata": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_final/final_metadata.json",
+    "sha256": "519aab2a6d42ab363167c25ab782229e105d6786f6d8de8ebb4199482f2af98a",
+    "bytes": 2664
+  },
+  "author_requirements": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_final/requirements.json",
+    "sha256": "b927ac9ab88195b03f5dfa00f26b5ef8c0fe6621eb0a7b6db74c61fc4435a2c4",
+    "bytes": 4928
+  },
+  "independent_proofs": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/independent_sdk/proofs.json",
+    "sha256": "fc25f5dd0fb10c27c510812136d0294cbb3957a94d6097e6e7ae3df9220e9558",
+    "bytes": 72772
+  },
+  "required_companions": [
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/independent_sdk/input_native_pins.json",
+      "sha256": "154581d9392c0ae29d0c631e00f7066710bd8bedde5761cc7a16f833ebc1d4fa",
+      "bytes": 6077
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/linked_data.json",
+      "sha256": "336aeff8f0d1fbd807071514b03cab32c43e501d66403b5917193c0c1df26969",
+      "bytes": 1168
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/root_initial_projection.json",
+      "sha256": "e5d8add506217a1d15ea62029982572b6f85ffe4d7bbd1866375bca2c45af99b",
+      "bytes": 2159
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_effects.json",
+      "sha256": "f55661091e5539eaf28ce3361a083a8def993a1e2ede18a09fef903f5a8fb223",
+      "bytes": 4223
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_metadata_guard_precision.json",
+      "sha256": "e5bbe6b98e7c1c7e6754f474a10665415b32e93b48089cabde2c15012a4ed115",
+      "bytes": 473
+    }
+  ],
+  "limits": [
+    "Only8 ordinary initialized data labels, zero size/type/section/boundary/source-layout changes; wider anonymous function batch excluded",
+    "Keep all original9rows and accepted8 separate, with unchanged counter22-byte hold and separate outside20-byte gap",
+    "Two16-byte transition-storage records remain physically distinct, bytes7/15 unclassified; no inferred direction, padding or complete descriptor type",
+    "Six resource keys are existing whole storage with logical NUL prefix; all trailing zero suffixes remain unclassified, no asset-content/load-success or allocation guarantee",
+    "Preserve raw descriptor flags, signedness, conditional reads, texture cache/request returns and physicalr0 through void DSL/layout wrappers",
+    "Exact3 C16 identifier edits +overlay symbols8 =24 words across4paths, no moves; all replacements invert to exactpreimages",
+    "Root owns actual alias application/native3 checks and full original-ROM gate; no reviewer compiler/native claim",
+    "No prior canonical target rows were found and no other historic hold is resolved",
+    "Archive exactauthor54, accepted/full/held tables, linked extent receipt, current native/receiver reuse pins, author guard chronology and independentproofs"
+  ]
+}

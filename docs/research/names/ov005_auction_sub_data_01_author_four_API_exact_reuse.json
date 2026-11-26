@@ -1,0 +1,63 @@
+{
+  "status": "PASS4_EXACT_CURRENT_COMPLETE_SOURCE_AND_PRIOR_NATIVE_BEFORE_BODY_READ",
+  "records": [
+    {
+      "native": {
+        "owner": "UiDsl_SubmitLoadDescriptor",
+        "source_path": "src/main/UiDsl_SubmitLoadDescriptor.c",
+        "sha256": "1605bf30c03d4446db5eaa2d7e05ea7c98d59e358e9c0dff5ce47291b590276e",
+        "log": "build/research/names/naming-pass1/title_data_recon_01/resource_support/UiDsl_SubmitLoadDescriptor.txt",
+        "log_sha256": "ab55e4f1f3f1cb4d0f77a196b1e0ff58820f79cbd3eefb4d0fd8532ed1367d9e",
+        "exit_code": 0,
+        "matched": true
+      },
+      "receipt_path": "build/research/names/naming-pass1/title_data_recon_01/resource_support/receipt.json",
+      "receipt_sha256": "8fa538f6259acb2d6ba74add0f9113d48ca7a71a8db47571e38ffe9b7e949967",
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/support/src/main/UiDsl_SubmitLoadDescriptor.c"
+    },
+    {
+      "native": {
+        "owner": "UiTexture_GetOrLoad",
+        "source_path": "src/main/UiTexture_GetOrLoad.c",
+        "sha256": "76012ab1492d6eca5fa41768303ae2dc5e0e4421a04ba250ff8a59264cf45d87",
+        "log": "build/research/names/naming-pass1/title_data_recon_01/resource_support/UiTexture_GetOrLoad.txt",
+        "log_sha256": "0cf202854875183ddf65893b34d398d7313971d3ec22844575f182d04c602cf4",
+        "exit_code": 0,
+        "matched": true
+      },
+      "receipt_path": "build/research/names/naming-pass1/title_data_recon_01/resource_support/receipt.json",
+      "receipt_sha256": "8fa538f6259acb2d6ba74add0f9113d48ca7a71a8db47571e38ffe9b7e949967",
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/support/src/main/UiTexture_GetOrLoad.c"
+    },
+    {
+      "native": {
+        "owner": "UiObj_ConfigureTransitions",
+        "source_path": "src/main/UiObj_ConfigureTransitions.c",
+        "sha256": "6cc9efc9dfc929a09538841dfd3989408add31e4a7dc0a61177928d1507d322f",
+        "log": "build/research/names/naming-pass1/ov012_data_recon_01_transition_support/UiObj_ConfigureTransitions.txt",
+        "log_sha256": "46428496b2196ff72743db84375cb24bbb4c1d89712d1a5ba1a4f61dd735119d",
+        "exit_code": 0,
+        "matched": true
+      },
+      "receipt_path": "build/research/names/naming-pass1/ov012_data_recon_01_transition_support/receipt.json",
+      "receipt_sha256": "007b1bc0f6bb05890779a1eb4db6aa966e8f8a5bf48fb42ca082fcbd51f2bcb1",
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/support/src/main/UiObj_ConfigureTransitions.c"
+    },
+    {
+      "native": {
+        "owner": "UiLayout_Load",
+        "source_path": "src/main/UiLayout_Load.c",
+        "sha256": "78fad71098dd678ff896d7ed9d1fe3aab45f3f7ebbb91e0c498ccc4d9f773b90",
+        "log": "build/research/names/naming-pass1/ov011_party_data_recon_02/final_receivers/UiLayout_Load.txt",
+        "log_sha256": "d301764c690011cdb352caf17966755cc409a161fc44866656e415c1cc2eeef5",
+        "exit_code": 0,
+        "matched": true
+      },
+      "receipt_path": "build/research/names/naming-pass1/ov011_party_data_recon_02/final_receivers/receipt.json",
+      "receipt_sha256": "29905c4c87430f0c2ba119014ac884dc1b5533ebf803d02c5069360bf6348327",
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/support/src/main/UiLayout_Load.c"
+    }
+  ],
+  "diagnostic": "Initial metadata screening used source_sha256 against older sha256 schemas and returned false; no body was read until actual schema hashes/source/logs were measured here.",
+  "new_native": 0
+}

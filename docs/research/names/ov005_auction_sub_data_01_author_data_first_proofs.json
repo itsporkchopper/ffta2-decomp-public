@@ -1,0 +1,474 @@
+{
+  "status": "EARLY_COMPLETE_8_DATA_PROPOSALS_ONE_BOUNDED_HOLD",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_out.tsv",
+    "sha256": "f56b6e351f5fecbb344fd67db23ee7a82ab6f51b09c5402e0e6f686bc74af10d",
+    "bytes": 3539
+  },
+  "linked": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/linked_data.json",
+    "sha256": "336aeff8f0d1fbd807071514b03cab32c43e501d66403b5917193c0c1df26969",
+    "bytes": 1168
+  },
+  "original_image": {
+    "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov005.bin",
+    "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5",
+    "bytes": 24064
+  },
+  "records": [
+    {
+      "old": "data_ov005_02138cd6",
+      "linked_line": "02138cd6 00000010 N data_ov005_02138cd6",
+      "address": 34835670,
+      "bytes": 16,
+      "original_owner_sha256": "f801f74cf5c44ef3c4db6412161804acbe51bdbfe88e0f373692141e1ebc0ec2",
+      "qualified_refs": [
+        {
+          "source": "AuctionSub_HandleActionChoiceListMessage",
+          "source_module": "ov005",
+          "site": 34814920,
+          "original_word": "0x02138cd6",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "whole_copied_bytes": 16,
+      "logical_descriptor_slots": 2,
+      "slot_stride": 8,
+      "unclassified_record_bytes": [
+        7,
+        15
+      ],
+      "unclassified_owner_tail_bytes": 0
+    },
+    {
+      "old": "data_ov005_02138ce6",
+      "linked_line": "02138ce6 00000010 N data_ov005_02138ce6",
+      "address": 34835686,
+      "bytes": 16,
+      "original_owner_sha256": "e785019666e0903ad9c1cd75b2eafa02c383bcdf317aa701bcdf7318d6be1834",
+      "qualified_refs": [
+        {
+          "source": "AuctionSub_HandleItemPreviewMessage",
+          "source_module": "ov005",
+          "site": 34816776,
+          "original_word": "0x02138ce6",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "whole_copied_bytes": 16,
+      "logical_descriptor_slots": 2,
+      "slot_stride": 8,
+      "unclassified_record_bytes": [
+        7,
+        15
+      ],
+      "unclassified_owner_tail_bytes": 0
+    },
+    {
+      "old": "data_ov005_02138d16",
+      "linked_line": "02138d16 00000016 N data_ov005_02138d16",
+      "address": 34835734,
+      "bytes": 22,
+      "original_owner_sha256": "87cc0d6276715cd01a15e52c14f6b935425c478e1a6e755df13573451a320347",
+      "qualified_refs": [
+        {
+          "source": "AuctionSub_HandleCounterListMessage",
+          "source_module": "ov005",
+          "site": 34829180,
+          "original_word": "0x02138d16",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "whole_copied_bytes": 16,
+      "logical_descriptor_slots": 2,
+      "slot_stride": 8,
+      "unclassified_record_bytes": [
+        7,
+        15
+      ],
+      "unclassified_owner_tail_bytes": 6
+    },
+    {
+      "old": "data_ov005_02138d6c",
+      "linked_line": "02138d6c 00000008 N data_ov005_02138d6c",
+      "address": 34835820,
+      "bytes": 8,
+      "original_owner_sha256": "441c45e8250f29829bf59cc68089c613ed4cf48f0da4932ffb382da159be8f61",
+      "qualified_refs": [
+        {
+          "source": "AuctionSub_Initialize",
+          "source_module": "ov005",
+          "site": 34822592,
+          "original_word": "0x02138d6c",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "first_NUL": 7,
+      "trailing_bytes": 0,
+      "trailing_nonzero": 0,
+      "literal_payload_not_reproduced": true
+    },
+    {
+      "old": "data_ov005_02138d74",
+      "linked_line": "02138d74 0000000c N data_ov005_02138d74",
+      "address": 34835828,
+      "bytes": 12,
+      "original_owner_sha256": "e6e5fa55df81eac6debc371d93468fc69b0d2dcd48edf928211e370f47fab89b",
+      "qualified_refs": [
+        {
+          "source": "AuctionSub_Initialize",
+          "source_module": "ov005",
+          "site": 34822596,
+          "original_word": "0x02138d74",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "first_NUL": 10,
+      "trailing_bytes": 1,
+      "trailing_nonzero": 0,
+      "literal_payload_not_reproduced": true
+    },
+    {
+      "old": "data_ov005_02138d80",
+      "linked_line": "02138d80 00000014 N data_ov005_02138d80",
+      "address": 34835840,
+      "bytes": 20,
+      "original_owner_sha256": "1d78b66f96780498ce7d80d317c34b2a7aeef31a2a574d3b63bf42679cdf71d0",
+      "qualified_refs": [
+        {
+          "source": "AuctionSub_Initialize",
+          "source_module": "ov005",
+          "site": 34822600,
+          "original_word": "0x02138d80",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "first_NUL": 19,
+      "trailing_bytes": 0,
+      "trailing_nonzero": 0,
+      "literal_payload_not_reproduced": true
+    },
+    {
+      "old": "data_ov005_02138d94",
+      "linked_line": "02138d94 00000010 N data_ov005_02138d94",
+      "address": 34835860,
+      "bytes": 16,
+      "original_owner_sha256": "7d5ee60a2a5ed82aacfd58a7d3d62f1f66786720c255bdd53029a57876a4d59f",
+      "qualified_refs": [
+        {
+          "source": "AuctionSub_Initialize",
+          "source_module": "ov005",
+          "site": 34822604,
+          "original_word": "0x02138d94",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "first_NUL": 14,
+      "trailing_bytes": 1,
+      "trailing_nonzero": 0,
+      "literal_payload_not_reproduced": true
+    },
+    {
+      "old": "data_ov005_02138da4",
+      "linked_line": "02138da4 00000008 N data_ov005_02138da4",
+      "address": 34835876,
+      "bytes": 8,
+      "original_owner_sha256": "94f298b8debbb9424d172860b57733872914e0a9ca76abc8127b34aacbe9d796",
+      "qualified_refs": [
+        {
+          "source": "AuctionSub_Initialize",
+          "source_module": "ov005",
+          "site": 34822608,
+          "original_word": "0x02138da4",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "first_NUL": 7,
+      "trailing_bytes": 0,
+      "trailing_nonzero": 0,
+      "literal_payload_not_reproduced": true
+    },
+    {
+      "old": "data_ov005_02138dac",
+      "linked_line": "02138dac 00000014 N data_ov005_02138dac",
+      "address": 34835884,
+      "bytes": 20,
+      "original_owner_sha256": "8ad7835cb36389edc934426be733b0af0cef14b8801a4340fb345fd38394ea8b",
+      "qualified_refs": [
+        {
+          "source": "AuctionSub_Initialize",
+          "source_module": "ov005",
+          "site": 34822612,
+          "original_word": "0x02138dac",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "first_NUL": 4,
+      "trailing_bytes": 15,
+      "trailing_nonzero": 0,
+      "literal_payload_not_reproduced": true
+    }
+  ],
+  "complete_models": [
+    {
+      "owner": "AuctionSub_HandleActionChoiceListMessage",
+      "native": {
+        "owner": "AuctionSub_HandleActionChoiceListMessage",
+        "source_path": "src/ov005/AuctionSub_HandleActionChoiceListMessage.c",
+        "source_sha256": "3f49792e1e3a4b0addb1074d44252d521d0645eba4b865d56495663f13e5f30c",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/initial_native/AuctionSub_HandleActionChoiceListMessage.brief.txt",
+        "brief_sha256": "322d21a572e786fe424547128107ea0f48cc9743aafe011a40c941c20cecc458",
+        "exit_code": 0,
+        "matched": true
+      },
+      "source": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/sources/src/ov005/AuctionSub_HandleActionChoiceListMessage.c",
+        "sha256": "3f49792e1e3a4b0addb1074d44252d521d0645eba4b865d56495663f13e5f30c",
+        "bytes": 4451
+      }
+    },
+    {
+      "owner": "AuctionSub_HandleItemPreviewMessage",
+      "native": {
+        "owner": "AuctionSub_HandleItemPreviewMessage",
+        "source_path": "src/ov005/AuctionSub_HandleItemPreviewMessage.c",
+        "source_sha256": "80c56fcb4802e1f1b54699939e6cf525b66828d9b7440e588b3b17f65c6848af",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/initial_native/AuctionSub_HandleItemPreviewMessage.brief.txt",
+        "brief_sha256": "0546113d1d283b0be84826354d9629d5efc574d53f08ec997568db4f778a09d7",
+        "exit_code": 0,
+        "matched": true
+      },
+      "source": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/sources/src/ov005/AuctionSub_HandleItemPreviewMessage.c",
+        "sha256": "80c56fcb4802e1f1b54699939e6cf525b66828d9b7440e588b3b17f65c6848af",
+        "bytes": 1737
+      }
+    },
+    {
+      "owner": "AuctionSub_HandleCounterListMessage",
+      "native": {
+        "owner": "AuctionSub_HandleCounterListMessage",
+        "source_path": "src/ov005/AuctionSub_HandleCounterListMessage.c",
+        "source_sha256": "70e9997e5c0dace05ac4421a24da4a35e383e4898bf66090229b419119da20ef",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/initial_native/AuctionSub_HandleCounterListMessage.brief.txt",
+        "brief_sha256": "6fe4dee891a109e2dfdd5556d7c00979ffafe196360ea911104144418817b2dc",
+        "exit_code": 0,
+        "matched": true
+      },
+      "source": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/sources/src/ov005/AuctionSub_HandleCounterListMessage.c",
+        "sha256": "70e9997e5c0dace05ac4421a24da4a35e383e4898bf66090229b419119da20ef",
+        "bytes": 3028
+      }
+    },
+    {
+      "owner": "AuctionSub_Initialize",
+      "native": {
+        "owner": "AuctionSub_Initialize",
+        "source_path": "src/ov005/AuctionSub_Initialize.c",
+        "source_sha256": "834f8ef41a5bb04c09a6afd1c34c48fd170e729d2cf92b4a3c02fe67fb0c0bb9",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/initial_native/AuctionSub_Initialize.brief.txt",
+        "brief_sha256": "414e1b182218bbf735a8d647dcc1a4434250f61ea5058ed0cdaf7ff2df6c9658",
+        "exit_code": 0,
+        "matched": true
+      },
+      "source": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/sources/src/ov005/AuctionSub_Initialize.c",
+        "sha256": "834f8ef41a5bb04c09a6afd1c34c48fd170e729d2cf92b4a3c02fe67fb0c0bb9",
+        "bytes": 4823
+      }
+    },
+    {
+      "owner": "func_ov005_021355c8",
+      "native": {
+        "owner": "func_ov005_021355c8",
+        "source_path": "src/ov005/func_ov005_021355c8.c",
+        "source_sha256": "5b87b3f2b3f4948922b730fcaf96398091e59f967f2fc422655f2de42eda12eb",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/decisive_receivers_01/func_ov005_021355c8.brief.txt",
+        "brief_sha256": "a938670e3842321705fef675329f782196c35041f09aa8206c05807f9a88e80e",
+        "exit_code": 0,
+        "matched": true
+      },
+      "source": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/support/src/ov005/func_ov005_021355c8.c",
+        "sha256": "5b87b3f2b3f4948922b730fcaf96398091e59f967f2fc422655f2de42eda12eb",
+        "bytes": 574
+      }
+    },
+    {
+      "owner": "UiDsl_SubmitLoadDescriptor",
+      "native": {
+        "owner": "UiDsl_SubmitLoadDescriptor",
+        "source_path": "src/main/UiDsl_SubmitLoadDescriptor.c",
+        "sha256": "1605bf30c03d4446db5eaa2d7e05ea7c98d59e358e9c0dff5ce47291b590276e",
+        "log": "build/research/names/naming-pass1/title_data_recon_01/resource_support/UiDsl_SubmitLoadDescriptor.txt",
+        "log_sha256": "ab55e4f1f3f1cb4d0f77a196b1e0ff58820f79cbd3eefb4d0fd8532ed1367d9e",
+        "exit_code": 0,
+        "matched": true
+      },
+      "source": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/support/src/main/UiDsl_SubmitLoadDescriptor.c",
+        "sha256": "1605bf30c03d4446db5eaa2d7e05ea7c98d59e358e9c0dff5ce47291b590276e",
+        "bytes": 1108
+      },
+      "reuse_authority": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/four_API_exact_reuse.json",
+        "sha256": "a72b04711f3ea1f6ef69a23d3964d9c16fe4814abcdde95d54616ecb7c1e3c3a",
+        "bytes": 3582
+      }
+    },
+    {
+      "owner": "UiTexture_GetOrLoad",
+      "native": {
+        "owner": "UiTexture_GetOrLoad",
+        "source_path": "src/main/UiTexture_GetOrLoad.c",
+        "sha256": "76012ab1492d6eca5fa41768303ae2dc5e0e4421a04ba250ff8a59264cf45d87",
+        "log": "build/research/names/naming-pass1/title_data_recon_01/resource_support/UiTexture_GetOrLoad.txt",
+        "log_sha256": "0cf202854875183ddf65893b34d398d7313971d3ec22844575f182d04c602cf4",
+        "exit_code": 0,
+        "matched": true
+      },
+      "source": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/support/src/main/UiTexture_GetOrLoad.c",
+        "sha256": "76012ab1492d6eca5fa41768303ae2dc5e0e4421a04ba250ff8a59264cf45d87",
+        "bytes": 1463
+      },
+      "reuse_authority": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/four_API_exact_reuse.json",
+        "sha256": "a72b04711f3ea1f6ef69a23d3964d9c16fe4814abcdde95d54616ecb7c1e3c3a",
+        "bytes": 3582
+      }
+    },
+    {
+      "owner": "UiObj_ConfigureTransitions",
+      "native": {
+        "owner": "UiObj_ConfigureTransitions",
+        "source_path": "src/main/UiObj_ConfigureTransitions.c",
+        "sha256": "6cc9efc9dfc929a09538841dfd3989408add31e4a7dc0a61177928d1507d322f",
+        "log": "build/research/names/naming-pass1/ov012_data_recon_01_transition_support/UiObj_ConfigureTransitions.txt",
+        "log_sha256": "46428496b2196ff72743db84375cb24bbb4c1d89712d1a5ba1a4f61dd735119d",
+        "exit_code": 0,
+        "matched": true
+      },
+      "source": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/support/src/main/UiObj_ConfigureTransitions.c",
+        "sha256": "6cc9efc9dfc929a09538841dfd3989408add31e4a7dc0a61177928d1507d322f",
+        "bytes": 1246
+      },
+      "reuse_authority": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/four_API_exact_reuse.json",
+        "sha256": "a72b04711f3ea1f6ef69a23d3964d9c16fe4814abcdde95d54616ecb7c1e3c3a",
+        "bytes": 3582
+      }
+    },
+    {
+      "owner": "UiLayout_Load",
+      "native": {
+        "owner": "UiLayout_Load",
+        "source_path": "src/main/UiLayout_Load.c",
+        "sha256": "78fad71098dd678ff896d7ed9d1fe3aab45f3f7ebbb91e0c498ccc4d9f773b90",
+        "log": "build/research/names/naming-pass1/ov011_party_data_recon_02/final_receivers/UiLayout_Load.txt",
+        "log_sha256": "d301764c690011cdb352caf17966755cc409a161fc44866656e415c1cc2eeef5",
+        "exit_code": 0,
+        "matched": true
+      },
+      "source": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/support/src/main/UiLayout_Load.c",
+        "sha256": "78fad71098dd678ff896d7ed9d1fe3aab45f3f7ebbb91e0c498ccc4d9f773b90",
+        "bytes": 140
+      },
+      "reuse_authority": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/four_API_exact_reuse.json",
+        "sha256": "a72b04711f3ea1f6ef69a23d3964d9c16fe4814abcdde95d54616ecb7c1e3c3a",
+        "bytes": 3582
+      }
+    },
+    {
+      "owner": "UiObj_ConfigureTransitionSlot",
+      "native": {
+        "owner": "UiObj_ConfigureTransitionSlot",
+        "source_path": "src/main/UiObj_ConfigureTransitionSlot.c",
+        "sha256": "f2df19e6689ea63bc4d7a63bfb4a2f9d207a8f53fe2efeb31dc2d9722ffed213",
+        "log": "build/research/names/naming-pass1/ov012_data_recon_01_transition_slot_support/UiObj_ConfigureTransitionSlot.txt",
+        "log_sha256": "a3993009a42d59ef580092661e19daebdfa331fd7f83bc71a97c4921c5d8a726",
+        "exit_code": 0,
+        "matched": true
+      },
+      "source": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/support/src/main/UiObj_ConfigureTransitionSlot.c",
+        "sha256": "f2df19e6689ea63bc4d7a63bfb4a2f9d207a8f53fe2efeb31dc2d9722ffed213",
+        "bytes": 1463
+      },
+      "reuse_authority": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/transition_slot_exact_reuse.json",
+        "sha256": "a01b3194609c13edcff4ec0cdea78985108ddfb5540b9ce72d9deb2964b40b27",
+        "bytes": 722
+      }
+    },
+    {
+      "owner": "func_020a4120",
+      "native": {
+        "owner": "func_020a4120",
+        "source_path": "src/main/func_020a4120.c",
+        "source_sha256": "ca462ab4bdc7109612ca338aa794d6a6b333be1794f190d8b3b2cea80d65e5ff",
+        "brief": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/first_receivers/func_020a4120.brief.txt",
+        "brief_sha256": "bc89794cef44f1bb98fc2e170fb8777b099294eee16b7efc425b472926e0bc22",
+        "exit_code": 0,
+        "matched": true
+      },
+      "source": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/support/src/main/func_020a4120.c",
+        "sha256": "ca462ab4bdc7109612ca338aa794d6a6b333be1794f190d8b3b2cea80d65e5ff",
+        "bytes": 947
+      },
+      "reuse_authority": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/two_loader_exact_reuse.json",
+        "sha256": "ac1e502e777d5db2c9be055192e0f435c7c4c2cafdbddc843eff9e85e9545601",
+        "bytes": 1697
+      }
+    },
+    {
+      "owner": "UiDsl_RequestLoad",
+      "native": {
+        "owner": "UiDsl_RequestLoad",
+        "source_path": "src/main/UiDsl_RequestLoad.c",
+        "sha256": "37f862897ae913b4047606b459813d1aa270bcffc7a6f8db1c192fd06d0f0643",
+        "log": "build/research/names/naming-pass1/ov011_party_data_recon_02/postinit_receivers/UiDsl_RequestLoad.txt",
+        "log_sha256": "a9ac7f505ea6e00e8883addce0f3f407401c6bb90cf5fd2c11897a4c2571fc80",
+        "exit_code": 0,
+        "matched": true
+      },
+      "source": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/support/src/main/UiDsl_RequestLoad.c",
+        "sha256": "37f862897ae913b4047606b459813d1aa270bcffc7a6f8db1c192fd06d0f0643",
+        "bytes": 510
+      },
+      "reuse_authority": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/two_loader_exact_reuse.json",
+        "sha256": "ac1e502e777d5db2c9be055192e0f435c7c4c2cafdbddc843eff9e85e9545601",
+        "bytes": 1697
+      }
+    }
+  ],
+  "counts": {
+    "data_targets": 9,
+    "keeps": 8,
+    "holds": 1,
+    "complete_models": 12
+  },
+  "limits": [
+    "All old symbol boundaries and source types retained. Only ordinary aliases requested; no DSD,split,relocation change or copied asset payload.",
+    "Two descriptor slots occupy existing16 copied bytes; byte7 of each descriptor is unclassified,flag truncation and duration-zero behavior stay exact.",
+    "Resource keys name observed starting storage,not full logical owner content or successful loading; literal payloads are not reproduced.",
+    "Whole-role semantics remain insufficient for the22-byte counter transition owner."
+  ]
+}

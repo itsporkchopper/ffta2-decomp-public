@@ -1,0 +1,9 @@
+{
+  "first_chunk": "810943",
+  "first_exit": 1,
+  "failed_stage": "After exact9-row table emission, before proof/component; eager dict.get default evaluated missing native key although records list existed.",
+  "frozen_table_rows_preserved": true,
+  "failed_helper": "freeze_data_first_failed_get_default.py",
+  "correction": "Explicit records/native schema branch; existing emitted tables verified byte-identical without rewrite.",
+  "source_native_compiler_actions": 0
+}

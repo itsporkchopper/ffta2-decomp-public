@@ -1,0 +1,955 @@
+{
+  "status": "INITIAL12_METADATA_NO_CANDIDATE_BODY_READS",
+  "stated_root_main": "6e6c72d9",
+  "stdout_sha256": "15894c95494fe4a1a00821331e0936e783d7613019ededc5adbf58cf293ea937",
+  "candidates": [
+    {
+      "owner": "func_02101b84",
+      "module": "main",
+      "address": 34610052,
+      "code_bytes": 28,
+      "source": "src/main/func_02101b84.c",
+      "source_sha256": "a2962c5e906ec0cd434f690fa3b13690fabfacd860812267ba7c81e2b850a0b4",
+      "source_bytes": 161,
+      "registration": [
+        {
+          "path": "config/usa/arm9/delinks.txt",
+          "line": 19797,
+          "row": "src/main/func_02101b84.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "ItemInfo_IsMenuTransitionIdle",
+          "module": "main",
+          "site": 34677180,
+          "kind": "load",
+          "ambiguous": false
+        },
+        {
+          "source": "Shop_RunRecipeSelectionMenu",
+          "module": "ov008",
+          "site": 34822784,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_HandleEquipmentMessage",
+          "module": "ov011",
+          "site": 34816796,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_HandlePreviewListMessage",
+          "module": "ov011",
+          "site": 34834136,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_HandleBankedListMessage",
+          "module": "ov011",
+          "site": 34841124,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_ProcessTask",
+          "module": "ov011",
+          "site": 34872612,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_ProcessTask",
+          "module": "ov011",
+          "site": 34872652,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_ProcessTask",
+          "module": "ov011",
+          "site": 34872768,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "gMenuGraphicsControl",
+          "module": "main",
+          "site": 34610076,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020918b4",
+      "module": "main",
+      "address": 34150580,
+      "code_bytes": 16,
+      "source": "src/main/func_020918b4.c",
+      "source_sha256": "c67cd766f72f938f36b11086ebaf45cb988712b78e9b38977f11b789458a3c32",
+      "source_bytes": 315,
+      "registration": [
+        {
+          "path": "config/usa/arm9/delinks.txt",
+          "line": 11503,
+          "row": "src/main/func_020918b4.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "WorldMap_HandleMapViewMessage",
+          "module": "ov003",
+          "site": 34827240,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_Init",
+          "module": "ov003",
+          "site": 34831400,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_CreateCursorAreaLabel",
+          "module": "ov003",
+          "site": 34833740,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846332,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateAuctionState",
+          "module": "ov003",
+          "site": 34846656,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_Main",
+          "module": "ov003",
+          "site": 34859192,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "gEventScriptState",
+          "module": "main",
+          "site": 34150592,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020a2190",
+      "module": "main",
+      "address": 34218384,
+      "code_bytes": 56,
+      "source": "src/main/func_020a2190.c",
+      "source_sha256": "75f01eaa148b371e4745455510682f52644c93ded4e9078ee8b231e691d51784",
+      "source_bytes": 332,
+      "registration": [
+        {
+          "path": "config/usa/arm9/delinks.txt",
+          "line": 13295,
+          "row": "src/main/func_020a2190.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "MenuGraphics_ReleaseSubBgCharacters",
+          "module": "main",
+          "site": 34611808,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "ItemInfo_ReleaseItemIconTiles",
+          "module": "main",
+          "site": 34659840,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "Shop_ReleaseSubBgIconSlots",
+          "module": "ov008",
+          "site": 34830124,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "Heap_FreeAddress",
+          "module": "main",
+          "site": 34218424,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "gSubBgCharacterHeaps",
+          "module": "main",
+          "site": 34218432,
+          "kind": "load",
+          "ambiguous": false
+        },
+        {
+          "target": "gHeapEntryPools",
+          "module": "main",
+          "site": 34218436,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020bb714",
+      "module": "main",
+      "address": 34322196,
+      "code_bytes": 440,
+      "source": "src/main/func_020bb714.c",
+      "source_sha256": "52ceb3559320eed07cb33eabc63567f029947bbb2a2ab37c229fbcb62dd34469",
+      "source_bytes": 1631,
+      "registration": [
+        {
+          "path": "config/usa/arm9/delinks.txt",
+          "line": 15061,
+          "row": "src/main/func_020bb714.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "UnitList_CollectUnits",
+          "module": "main",
+          "site": 34323076,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "BattleSlot_GetArray",
+          "module": "main",
+          "site": 34322212,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "MI_CpuFill8",
+          "module": "main",
+          "site": 34322244,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "BattleSlot_GetProperty",
+          "module": "main",
+          "site": 34322280,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "Unit_GetProperty",
+          "module": "main",
+          "site": 34322292,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "Unit_GetProperty",
+          "module": "main",
+          "site": 34322336,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "Unit_GetProperty",
+          "module": "main",
+          "site": 34322368,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "Unit_GetProperty",
+          "module": "main",
+          "site": 34322408,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "Unit_GetBattleSlotProperty",
+          "module": "main",
+          "site": 34322512,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "Unit_GetBattleSlotProperty",
+          "module": "main",
+          "site": 34322572,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0204d684",
+      "module": "main",
+      "address": 33871492,
+      "code_bytes": 88,
+      "source": "src/main/func_0204d684.c",
+      "source_sha256": "afad2fc1339d85e6311cd5cff52a65c81f87fcb9620630e883d1a580aafdbd04",
+      "source_bytes": 406,
+      "registration": [
+        {
+          "path": "config/usa/arm9/delinks.txt",
+          "line": 6427,
+          "row": "src/main/func_0204d684.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "WorldMap_CreateCursorAreaLabel",
+          "module": "ov003",
+          "site": 34833852,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateNodeInfoPanel",
+          "module": "ov003",
+          "site": 34852892,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMapMini_UpdateAreaText",
+          "module": "ov006",
+          "site": 34814516,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "MI_CpuFill8",
+          "module": "main",
+          "site": 33871516,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "Msg_GetString",
+          "module": "main",
+          "site": 33871568,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020cb60c",
+      "module": "main",
+      "address": 34387468,
+      "code_bytes": 60,
+      "source": "src/main/func_020cb60c.c",
+      "source_sha256": "5f2bef019fb6bc40de1807e247416114d19af923622139d30c6c8254af133b4e",
+      "source_bytes": 287,
+      "registration": [
+        {
+          "path": "config/usa/arm9/delinks.txt",
+          "line": 16009,
+          "row": "src/main/func_020cb60c.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "Shop_BuildRecipeGroupList",
+          "module": "ov008",
+          "site": 34816848,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "Shop_SetPreviewRecipeGroup",
+          "module": "ov008",
+          "site": 34831124,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "Shop_SetPreviewIngredient",
+          "module": "ov008",
+          "site": 34831348,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "Shop_DrawSubDisplayPreviewSprites",
+          "module": "ov008",
+          "site": 34833568,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "SystemData_GetTable",
+          "module": "main",
+          "site": 34387480,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020f655c",
+      "module": "main",
+      "address": 34563420,
+      "code_bytes": 92,
+      "source": "src/main/func_020f655c.c",
+      "source_sha256": "0052176fc25e8bebba58ba7bc6303cb670d0e55c68cede6c46c73630b2eae860",
+      "source_bytes": 344,
+      "registration": [
+        {
+          "path": "config/usa/arm9/delinks.txt",
+          "line": 19369,
+          "row": "src/main/func_020f655c.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "WorldMap_Init",
+          "module": "ov003",
+          "site": 34832352,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "Auction_InitializeRuntimeResources",
+          "module": "ov004",
+          "site": 34828292,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_Initialize",
+          "module": "ov005",
+          "site": 34821772,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMapMini_Initialize",
+          "module": "ov006",
+          "site": 34820528,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "SystemData_LoadTable",
+          "module": "main",
+          "site": 34563432,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "SystemData_LoadTable",
+          "module": "main",
+          "site": 34563444,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "SystemData_LoadTable",
+          "module": "main",
+          "site": 34563456,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "SystemData_LoadTable",
+          "module": "main",
+          "site": 34563468,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "SystemData_LoadTable",
+          "module": "main",
+          "site": 34563480,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "SystemData_LoadTable",
+          "module": "main",
+          "site": 34563492,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "SystemData_LoadTable",
+          "module": "main",
+          "site": 34563504,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0201f578",
+      "module": "main",
+      "address": 33682808,
+      "code_bytes": 24,
+      "source": "src/main/func_0201f578.c",
+      "source_sha256": "075dac0355f7ebb62dac66e1d735d214d822838c4dd78b6cdb6cb85f8d83863c",
+      "source_bytes": 163,
+      "registration": [
+        {
+          "path": "config/usa/arm9/delinks.txt",
+          "line": 2931,
+          "row": "src/main/func_0201f578.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "WorldMap_RunMainMenu",
+          "module": "ov003",
+          "site": 34813344,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_RunMainMenu",
+          "module": "ov003",
+          "site": 34813404,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_RunNodeMenu",
+          "module": "ov003",
+          "site": 34818240,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_RunNodeMenu",
+          "module": "ov003",
+          "site": 34818296,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_RunNodeMenu",
+          "module": "ov003",
+          "site": 34818352,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_RunNodeMenu",
+          "module": "ov003",
+          "site": 34818484,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_ShipLineTravelTask",
+          "module": "ov003",
+          "site": 34858604,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "gSceneTable",
+          "module": "main",
+          "site": 33682828,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020afd00",
+      "module": "main",
+      "address": 34274560,
+      "code_bytes": 104,
+      "source": "src/main/func_020afd00.c",
+      "source_sha256": "27582bbab52fca1e805aa6a76f61d918b0e6bb154db2be393cfd38fee65b37f6",
+      "source_bytes": 718,
+      "registration": [
+        {
+          "path": "config/usa/arm9/delinks.txt",
+          "line": 14409,
+          "row": "src/main/func_020afd00.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "WorldMap_HandleAreaViewOverlayMessage",
+          "module": "ov003",
+          "site": 34826164,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "Title_HandleMenuWindowMessage",
+          "module": "ov010",
+          "site": 34812204,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "Title_HandleBinaryChoiceWindowMessage",
+          "module": "ov010",
+          "site": 34813840,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "Title_HandleLanguageChoiceWindowMessage",
+          "module": "ov010",
+          "site": 34814532,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "owner": "func_02111664",
+      "module": "main",
+      "address": 34674276,
+      "code_bytes": 60,
+      "source": "src/main/func_02111664.c",
+      "source_sha256": "d22383304ee1856e6067aed5aa26818654beae2e35de6b62e5d6196266dafa1d",
+      "source_bytes": 504,
+      "registration": [
+        {
+          "path": "config/usa/arm9/delinks.txt",
+          "line": 20965,
+          "row": "src/main/func_02111664.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "PartyMenu_HandlePreviewListMessage",
+          "module": "ov011",
+          "site": 34834640,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_HandleBankedListMessage",
+          "module": "ov011",
+          "site": 34842368,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "ItemInfo_RequestUnitTransition",
+          "module": "main",
+          "site": 34674300,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "ItemInfo_RequestUnitTransition",
+          "module": "main",
+          "site": 34674324,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "gItemInfoState",
+          "module": "main",
+          "site": 34674332,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_02113780",
+      "module": "main",
+      "address": 34682752,
+      "code_bytes": 60,
+      "source": "src/main/func_02113780.c",
+      "source_sha256": "43a42599a498017aca4a645650b7a4dd27ae182d9681abf8e3da87267f0867ec",
+      "source_bytes": 317,
+      "registration": [
+        {
+          "path": "config/usa/arm9/delinks.txt",
+          "line": 21317,
+          "row": "src/main/func_02113780.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "gEventScriptValueQueries",
+          "module": "main",
+          "site": 34715892,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "Unit_ResolveSelector",
+          "module": "main",
+          "site": 34682760,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "Unit_GetProperty",
+          "module": "main",
+          "site": 34682772,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "Unit_GetProperty",
+          "module": "main",
+          "site": 34682788,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "_u32_div_f",
+          "module": "main",
+          "site": 34682804,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0202c0ac",
+      "module": "main",
+      "address": 33734828,
+      "code_bytes": 60,
+      "source": "src/main/func_0202c0ac.c",
+      "source_sha256": "984c71254a6a7c23f2f7401ade0edb9a1987a4883796026eae9e29c4c2db539d",
+      "source_bytes": 447,
+      "registration": [
+        {
+          "path": "config/usa/arm9/delinks.txt",
+          "line": 4019,
+          "row": "src/main/func_0202c0ac.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "EfxNodeResource_RelocateByKind",
+          "module": "main",
+          "site": 33742156,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "EfxNodeResource_RelocateCommonTables",
+          "module": "main",
+          "site": 33734840,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "Curve_RelocateVectorTables",
+          "module": "ov000",
+          "site": 33734852,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "Curve_RelocateVectorTables",
+          "module": "ov000",
+          "site": 33734864,
+          "kind": "arm_call",
+          "ambiguous": false
+        },
+        {
+          "target": "Curve_RelocateVectorTables",
+          "module": "ov000",
+          "site": 33734876,
+          "kind": "arm_call",
+          "ambiguous": false
+        }
+      ]
+    }
+  ],
+  "direct_unique_history_tables": {
+    "func_02101b84": [],
+    "func_020918b4": [
+      {
+        "file": "docs/research/names/main_function_frontier_01_independent_review8_held.tsv",
+        "file_sha256": "72f141f70e919ee15f5289fcc367c4a9957896ca011656afbe65474a8737c9ef",
+        "line": 1,
+        "row": "func\tfunc_020918b4\t\tdrop\tReturns raw gEventScriptState byte+0x39. Current WorldMap consumers establish usage but no whole-domain producer/enum meaning is proved. Hold rather than name an area/event/policy from an offset or caller prefix.",
+        "row_sha256": "85337c10a43fcc48b81154930396b7ead9f2cd7bd558d3efb5d02384bd71f26e",
+        "canonical": false
+      },
+      {
+        "file": "docs/research/names/main_function_frontier_01_author_b1_out.tsv",
+        "file_sha256": "69c9f4e3c37536115c9e1857e95a4c4c25e40b6d57b55819427483d6a20370b3",
+        "line": 2,
+        "row": "func\tfunc_020918b4\t\tdrop\tReturns raw gEventScriptState byte+0x39. Current WorldMap consumers establish usage but no whole-domain producer/enum meaning is proved. Hold rather than name an area/event/policy from an offset or caller prefix.",
+        "row_sha256": "85337c10a43fcc48b81154930396b7ead9f2cd7bd558d3efb5d02384bd71f26e",
+        "canonical": false
+      },
+      {
+        "file": "docs/research/names/main_function_frontier_01_author_b1_early_out.tsv",
+        "file_sha256": "68d11a1e73d09bafadb6f77c8a90be572a88b2a2bbce23d00788def68340e181",
+        "line": 2,
+        "row": "func\tfunc_020918b4\t\tdrop\tReturns raw gEventScriptState byte+0x39. Current WorldMap consumers establish usage but no whole-domain producer/enum meaning is proved. Hold rather than name an area/event/policy from an offset or caller prefix.",
+        "row_sha256": "85337c10a43fcc48b81154930396b7ead9f2cd7bd558d3efb5d02384bd71f26e",
+        "canonical": false
+      }
+    ],
+    "func_020a2190": [],
+    "func_020bb714": [
+      {
+        "file": "docs/research/names/main_function_frontier_01_independent_review8_held.tsv",
+        "file_sha256": "72f141f70e919ee15f5289fcc367c4a9957896ca011656afbe65474a8737c9ef",
+        "line": 2,
+        "row": "func\tfunc_020bb714\t\tdrop\tPreserve prior durable metric hold: filters units by raw property6/nonzero and property8 masks1/4/0x20, computes maximum battle-slot property0x35, then collects matching maxima only when at least0x32. Metric meaning remains unknown. Existing signed max and one-past local/output writes remain exact; no readiness/charge/team interpretation.",
+        "row_sha256": "61f42a5c7b00ec94fa66d920dcd026e1f76eb6b565cdd5e659e77554d03b867e",
+        "canonical": false
+      },
+      {
+        "file": "docs/research/names/main_function_frontier_01_author_b1_out.tsv",
+        "file_sha256": "69c9f4e3c37536115c9e1857e95a4c4c25e40b6d57b55819427483d6a20370b3",
+        "line": 3,
+        "row": "func\tfunc_020bb714\t\tdrop\tPreserve prior durable metric hold: filters units by raw property6/nonzero and property8 masks1/4/0x20, computes maximum battle-slot property0x35, then collects matching maxima only when at least0x32. Metric meaning remains unknown. Existing signed max and one-past local/output writes remain exact; no readiness/charge/team interpretation.",
+        "row_sha256": "61f42a5c7b00ec94fa66d920dcd026e1f76eb6b565cdd5e659e77554d03b867e",
+        "canonical": false
+      },
+      {
+        "file": "docs/research/names/main_function_frontier_01_author_b1_early_out.tsv",
+        "file_sha256": "68d11a1e73d09bafadb6f77c8a90be572a88b2a2bbce23d00788def68340e181",
+        "line": 3,
+        "row": "func\tfunc_020bb714\t\tdrop\tPreserve prior durable metric hold: filters units by raw property6/nonzero and property8 masks1/4/0x20, computes maximum battle-slot property0x35, then collects matching maxima only when at least0x32. Metric meaning remains unknown. Existing signed max and one-past local/output writes remain exact; no readiness/charge/team interpretation.",
+        "row_sha256": "61f42a5c7b00ec94fa66d920dcd026e1f76eb6b565cdd5e659e77554d03b867e",
+        "canonical": false
+      }
+    ],
+    "func_0204d684": [],
+    "func_020cb60c": [],
+    "func_020f655c": [],
+    "func_0201f578": [
+      {
+        "file": "docs/research/names/main_function_frontier_01_independent_review8_held.tsv",
+        "file_sha256": "72f141f70e919ee15f5289fcc367c4a9957896ca011656afbe65474a8737c9ef",
+        "line": 3,
+        "row": "func\tfunc_0201f578\t\tdrop\tWrites supplied32-bit value to third word(+8) of indexed12-byte gSceneTable record. Fresh Scene_UpdateTask consumes words0/+4 and fixed task ID0x80, not this word; no task-argument or stable semantic role follows. Preserve unchecked index and raw word hold.",
+        "row_sha256": "d07eff1cd5c923bf5303d0408fc9bbc134827d7feca9456b8b1dfef2e3f67746",
+        "canonical": false
+      },
+      {
+        "file": "docs/research/names/main_function_frontier_01_author_b1_out.tsv",
+        "file_sha256": "69c9f4e3c37536115c9e1857e95a4c4c25e40b6d57b55819427483d6a20370b3",
+        "line": 12,
+        "row": "func\tfunc_0201f578\t\tdrop\tWrites supplied32-bit value to third word(+8) of indexed12-byte gSceneTable record. Fresh Scene_UpdateTask consumes words0/+4 and fixed task ID0x80, not this word; no task-argument or stable semantic role follows. Preserve unchecked index and raw word hold.",
+        "row_sha256": "d07eff1cd5c923bf5303d0408fc9bbc134827d7feca9456b8b1dfef2e3f67746",
+        "canonical": false
+      },
+      {
+        "file": "docs/research/names/main_function_frontier_01_author_b1_early_out.tsv",
+        "file_sha256": "68d11a1e73d09bafadb6f77c8a90be572a88b2a2bbce23d00788def68340e181",
+        "line": 12,
+        "row": "func\tfunc_0201f578\t\tdrop\tWrites supplied32-bit value to third word(+8) of indexed12-byte gSceneTable record. Fresh Scene_UpdateTask consumes words0/+4 and fixed task ID0x80, not this word; no task-argument or stable semantic role follows. Preserve unchecked index and raw word hold.",
+        "row_sha256": "d07eff1cd5c923bf5303d0408fc9bbc134827d7feca9456b8b1dfef2e3f67746",
+        "canonical": false
+      }
+    ],
+    "func_020afd00": [
+      {
+        "file": "docs/research/names/main_function_frontier_02_independent_sdk_held.tsv",
+        "file_sha256": "afc8555908e8a694a9b67dc3f06db7ef397a8a028043bc3a5506f1e848559bb8",
+        "line": 1,
+        "row": "func\tfunc_020afd00\t\tdrop\tTouches bit0x10 of byte+0x21 only in child records whose raw kind is2, over the original parent-relative child range. Actual draw/input/color meaning of that bit is unproved. Current named Title/WorldMap callers do not establish a whole-domain visibility/input label; retain raw role.",
+        "row_sha256": "829104375a76c7ee03fa440323233726d573313531961029146bf2af3c87c486",
+        "canonical": false
+      },
+      {
+        "file": "docs/research/names/main_function_frontier_02_independent_sdk_reviewed.tsv",
+        "file_sha256": "cab990b7e91f9bd06a9099115c3f2a0b949c54ae34a051d70f44194455a4ba38",
+        "line": 3,
+        "row": "func\tfunc_020afd00\t\tdrop\tTouches bit0x10 of byte+0x21 only in child records whose raw kind is2, over the original parent-relative child range. Actual draw/input/color meaning of that bit is unproved. Current named Title/WorldMap callers do not establish a whole-domain visibility/input label; retain raw role.",
+        "row_sha256": "829104375a76c7ee03fa440323233726d573313531961029146bf2af3c87c486",
+        "canonical": false
+      },
+      {
+        "file": "docs/research/names/main_function_frontier_02_author_b1_out.tsv",
+        "file_sha256": "124d46b567ec32b78e31892c2bdfcf52d144b078d9f732ad3b106fdb159c5e7e",
+        "line": 3,
+        "row": "func\tfunc_020afd00\t\tdrop\tTouches bit0x10 of byte+0x21 only in child records whose raw kind is2, over the original parent-relative child range. Actual draw/input/color meaning of that bit is unproved. Current named Title/WorldMap callers do not establish a whole-domain visibility/input label; retain raw role.",
+        "row_sha256": "829104375a76c7ee03fa440323233726d573313531961029146bf2af3c87c486",
+        "canonical": false
+      }
+    ],
+    "func_02111664": [
+      {
+        "file": "docs/research/names/main_data_frontier_05_names_main_ranked_pack004_author_sdk_history_game_extra_04_unresolved.tsv",
+        "file_sha256": "4154a821a828f301b155f3643a01dd2e907903874a4959c9c3e2b31a5832c5e6",
+        "line": 4,
+        "row": "func\tfunc_02111664\t\tdrop\tDispatches between transitions based on current view mode; trace both branches of 021116a0 and caller screen lifecycles before choosing a navigation name.",
+        "row_sha256": "7c066f3442b5da29ab92defdf976b43bd8eaa94a21b4682d47145b3321e6b874",
+        "canonical": false
+      }
+    ],
+    "func_02113780": [
+      {
+        "file": "docs/research/names/main_function_frontier_02_independent_sdk_held.tsv",
+        "file_sha256": "afc8555908e8a694a9b67dc3f06db7ef397a8a028043bc3a5506f1e848559bb8",
+        "line": 2,
+        "row": "func\tfunc_02113780\t\tdrop\tResolves low8-bit unit selector and returns unsigned division of Unit_GetProperty(0x1d)*100 by property0x1e. Exact prior getter maps these to raw u16+0x34/+0x36, but the stat/resource domain and denominator invariant remain unproved. No HP/MP/AP or clamped-percent name; multiplication and zero-divisor behavior remain.",
+        "row_sha256": "641fe93d474bdc01afed4922dd47c8da4d1df3c8c1dca1a6849ec9f9ca261251",
+        "canonical": false
+      },
+      {
+        "file": "docs/research/names/main_function_frontier_02_independent_sdk_reviewed.tsv",
+        "file_sha256": "cab990b7e91f9bd06a9099115c3f2a0b949c54ae34a051d70f44194455a4ba38",
+        "line": 10,
+        "row": "func\tfunc_02113780\t\tdrop\tResolves low8-bit unit selector and returns unsigned division of Unit_GetProperty(0x1d)*100 by property0x1e. Exact prior getter maps these to raw u16+0x34/+0x36, but the stat/resource domain and denominator invariant remain unproved. No HP/MP/AP or clamped-percent name; multiplication and zero-divisor behavior remain.",
+        "row_sha256": "641fe93d474bdc01afed4922dd47c8da4d1df3c8c1dca1a6849ec9f9ca261251",
+        "canonical": false
+      },
+      {
+        "file": "docs/research/names/main_function_frontier_02_author_b1_out.tsv",
+        "file_sha256": "124d46b567ec32b78e31892c2bdfcf52d144b078d9f732ad3b106fdb159c5e7e",
+        "line": 10,
+        "row": "func\tfunc_02113780\t\tdrop\tResolves low8-bit unit selector and returns unsigned division of Unit_GetProperty(0x1d)*100 by property0x1e. Exact prior getter maps these to raw u16+0x34/+0x36, but the stat/resource domain and denominator invariant remain unproved. No HP/MP/AP or clamped-percent name; multiplication and zero-divisor behavior remain.",
+        "row_sha256": "641fe93d474bdc01afed4922dd47c8da4d1df3c8c1dca1a6849ec9f9ca261251",
+        "canonical": false
+      }
+    ],
+    "func_0202c0ac": []
+  },
+  "native_receipt_pending": true
+}

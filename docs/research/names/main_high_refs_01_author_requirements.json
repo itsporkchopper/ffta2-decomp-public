@@ -1,0 +1,95 @@
+{
+  "status": "AUTHOR_REQUIREMENTS_FOR_EXACT5_IDENTIFIER_ONLY_NAMES",
+  "accepted5": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/early_accepted.tsv",
+    "sha256": "af731e9a293a35af5ebd094eb091d49a94ffd1c0efc5bba71eb23dcfd1128549",
+    "bytes": 2229
+  },
+  "full12": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/early_out.tsv",
+    "sha256": "7853843b3f2dac2a5af124d005cce837e2de95f459ff16d711dec1ea79b51f0d",
+    "bytes": 4338
+  },
+  "held7": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/early_held.tsv",
+    "sha256": "193938f9b77b9357b8957a09e14a107ec92f45a30452508555743658db25c528",
+    "bytes": 2109
+  },
+  "required_companions": [
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/early_out.tsv",
+      "sha256": "7853843b3f2dac2a5af124d005cce837e2de95f459ff16d711dec1ea79b51f0d",
+      "bytes": 4338
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/early_accepted.tsv",
+      "sha256": "af731e9a293a35af5ebd094eb091d49a94ffd1c0efc5bba71eb23dcfd1128549",
+      "bytes": 2229
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/early_held.tsv",
+      "sha256": "193938f9b77b9357b8957a09e14a107ec92f45a30452508555743658db25c528",
+      "bytes": 2109
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/semantic_contracts.json",
+      "sha256": "5ba5294b9bbcc4a6caccb8f7c8a933d4fb13d6fb6989b269cbd609b1bbd5714e",
+      "bytes": 21529
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/complete_models_ROM.json",
+      "sha256": "3fb981d979ed419748517f186a5faeec1c8e4fe7ae634738e0211e3cbcbca4ef",
+      "bytes": 118473
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/source_projection.json",
+      "sha256": "5fc97740b9e235adab18dd0272972dd11d72788002fc79b7231bb9c1740fb1e5",
+      "bytes": 20219
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/source_inventory.json",
+      "sha256": "de4c0522f58386c1dae622e2c3befbd480680321f1f89ff1a2e8ffbbc430cb14",
+      "bytes": 1264599
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/ABI_and_scope_precision.json",
+      "sha256": "c616fd5fc06e08c6532eebb0c02f73a22bc66829539383a897bec4a8ca4477d4",
+      "bytes": 3693
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/Root_projection_comparison.json",
+      "sha256": "42e1f55a56b03404cc1c9eef7182b1e05311ab779fe9c9445b70633baa45eb00",
+      "bytes": 1165
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/initial_native_pins.json",
+      "sha256": "4577425291bb1be1b70ff21cbbfc88c5d26ed5c692b7355ed7d8316d9c512b6a",
+      "bytes": 5875
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/support_native_pins.json",
+      "sha256": "960ab2887e4a10a2647e43edbc1b682a38e2f2887b2b8f51d1b753ccd2c6a971",
+      "bytes": 6964
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/metadata_and_prior_decisions.json",
+      "sha256": "dc7d37f659aa69095b760882be959487c13666ec4731e7b68ecdda6dee70e9f3",
+      "bytes": 31909
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/early_component.json",
+      "sha256": "4d5614a8764e636364784082ab6808a8e9832055a30b52cda9d66e1e82375b74",
+      "bytes": 3586
+    }
+  ],
+  "requirements": [
+    "Independent semantic approval of exact five pairs before production alias apply",
+    "All six earlier raw-role holds and their whole original decision tables remain untouched; new seven-table domain hold also remains research-only",
+    "Preserve exact function formal types/return types/ABI/physicalr0 and all per-TU views; no private type/field rename accompanies these global aliases",
+    "Registered Shop.s owns native semantics; dormant Shop C gets only its exact2 identifier substitutions and is not registered or moved",
+    "Apply exactly Root-comparable25 path projection with5owner moves and53whole-identifier edits; check all22 registered affected source owners natively, not dormant C",
+    "Full original-ROM gate remains Root-owned; no author compiler/native/proposed-code result is implied",
+    "Append accepted rows to registry/canonical only; zero old canonical target rows/revivals",
+    "Archive original early full/accepted/held tables, ABI precision, native source/log pins, complete original ROM proof and exact old history tables as durable evidence"
+  ]
+}

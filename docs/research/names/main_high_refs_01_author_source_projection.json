@@ -1,0 +1,638 @@
+{
+  "status": "PASS_EXACT5_IDENTIFIER_ONLY_PROJECTION_AND_INVERSE_NO_CANDIDATE_WRITES",
+  "accepted5_sha256": "af731e9a293a35af5ebd094eb091d49a94ffd1c0efc5bba71eb23dcfd1128549",
+  "scope_inventory_sha256": "de4c0522f58386c1dae622e2c3befbd480680321f1f89ff1a2e8ffbbc430cb14",
+  "examined_files": 7705,
+  "effects": [
+    {
+      "path": "config/usa/arm9/delinks.txt",
+      "proposed_path": "config/usa/arm9/delinks.txt",
+      "preimage_sha256": "481163575137f14f531b4b6a484f7f0158d2bd365a141c91f68bb50a64219360",
+      "postimage_sha256": "4be8bffc808b929ec1ee6a162a30a9aea786db4c97c3958afafc0a5fe369f4f2",
+      "preimage_bytes": 576558,
+      "postimage_bytes": 576614,
+      "identifier_occurrences": 5,
+      "edits": [
+        {
+          "byte": 94082,
+          "line": 4019,
+          "old": "func_0202c0ac",
+          "new": "EfxNodeResource_RelocateKind4Tables"
+        },
+        {
+          "byte": 151046,
+          "line": 6427,
+          "old": "func_0204d684",
+          "new": "Text_InitMessageInput"
+        },
+        {
+          "byte": 308426,
+          "line": 13295,
+          "old": "func_020a2190",
+          "new": "SubBgChar_FreeAddress"
+        },
+        {
+          "byte": 371487,
+          "line": 16009,
+          "old": "func_020cb60c",
+          "new": "Shop_GetRecipeGroupData"
+        },
+        {
+          "byte": 457741,
+          "line": 19797,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "proposed_path": "config/usa/arm9/symbols.txt",
+      "preimage_sha256": "3d673b4884951e8e6a764146a9eb91cf603c5a619aca10e14783ab87865679e9",
+      "postimage_sha256": "810d5f80d6a202c0f97e28f07a757721112c9f1aea9d0f3b595942f963699364",
+      "preimage_bytes": 483259,
+      "postimage_bytes": 483315,
+      "identifier_occurrences": 5,
+      "edits": [
+        {
+          "byte": 83371,
+          "line": 1302,
+          "old": "func_0202c0ac",
+          "new": "EfxNodeResource_RelocateKind4Tables"
+        },
+        {
+          "byte": 127919,
+          "line": 1990,
+          "old": "func_0204d684",
+          "new": "Text_InitMessageInput"
+        },
+        {
+          "byte": 247614,
+          "line": 3897,
+          "old": "func_020a2190",
+          "new": "SubBgChar_FreeAddress"
+        },
+        {
+          "byte": 303155,
+          "line": 4774,
+          "old": "func_020cb60c",
+          "new": "Shop_GetRecipeGroupData"
+        },
+        {
+          "byte": 369440,
+          "line": 5842,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/main/EfxNodeResource_RelocateByKind.c",
+      "proposed_path": "src/main/EfxNodeResource_RelocateByKind.c",
+      "preimage_sha256": "b9798be1239275a9914c8da07df8e542b9834fa85e44a1e1cde7c5923410a6cb",
+      "postimage_sha256": "dd5ffd3cf112b222db8efb1095d776535d1d198c018189c5159b15ef359883d4",
+      "preimage_bytes": 1308,
+      "postimage_bytes": 1352,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 259,
+          "line": 7,
+          "old": "func_0202c0ac",
+          "new": "EfxNodeResource_RelocateKind4Tables"
+        },
+        {
+          "byte": 943,
+          "line": 20,
+          "old": "func_0202c0ac",
+          "new": "EfxNodeResource_RelocateKind4Tables"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/main/ItemInfo_IsMenuTransitionIdle.c",
+      "proposed_path": "src/main/ItemInfo_IsMenuTransitionIdle.c",
+      "preimage_sha256": "bb453c6166d7d3a897a9631164948675dd042d847398bd28b4b8df460a83ba9b",
+      "postimage_sha256": "47ea5c1df1536bfc9f1eae0c1715f66b370cbcacaa4760d9e6f19c4c1d5673c5",
+      "preimage_bytes": 116,
+      "postimage_bytes": 132,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 32,
+          "line": 3,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        },
+        {
+          "byte": 97,
+          "line": 7,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/main/ItemInfo_ReleaseItemIconTiles.c",
+      "proposed_path": "src/main/ItemInfo_ReleaseItemIconTiles.c",
+      "preimage_sha256": "56ca652fb2714cf28816c0ae303e94fd1b976ec9ab53fbbf00c4f3fea5a82ed7",
+      "postimage_sha256": "62d0467efc7fc462c750edee2d66c3922be230ce9bda91fe86e9ad129cddad5c",
+      "preimage_bytes": 369,
+      "postimage_bytes": 385,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 71,
+          "line": 4,
+          "old": "func_020a2190",
+          "new": "SubBgChar_FreeAddress"
+        },
+        {
+          "byte": 199,
+          "line": 12,
+          "old": "func_020a2190",
+          "new": "SubBgChar_FreeAddress"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/main/MenuGraphics_ReleaseSubBgCharacters.c",
+      "proposed_path": "src/main/MenuGraphics_ReleaseSubBgCharacters.c",
+      "preimage_sha256": "e0ac6a107063bdb189006d2224936ccb96e1d8b3e91e5b0215109cf6fe197156",
+      "postimage_sha256": "2444c9287576337f52e0223d49d4ebaa65973d3bded06c4e719fdcedaf0ad09c",
+      "preimage_bytes": 1219,
+      "postimage_bytes": 1235,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 342,
+          "line": 8,
+          "old": "func_020a2190",
+          "new": "SubBgChar_FreeAddress"
+        },
+        {
+          "byte": 799,
+          "line": 19,
+          "old": "func_020a2190",
+          "new": "SubBgChar_FreeAddress"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/main/func_0202c0ac.c",
+      "proposed_path": "src/main/EfxNodeResource_RelocateKind4Tables.c",
+      "preimage_sha256": "984c71254a6a7c23f2f7401ade0edb9a1987a4883796026eae9e29c4c2db539d",
+      "postimage_sha256": "8763fe4d681398e9b0d286bdf361a28e064254f6e0f98f8ae7408f9ab310624b",
+      "preimage_bytes": 447,
+      "postimage_bytes": 469,
+      "identifier_occurrences": 1,
+      "edits": [
+        {
+          "byte": 207,
+          "line": 7,
+          "old": "func_0202c0ac",
+          "new": "EfxNodeResource_RelocateKind4Tables"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/main/func_0204d684.c",
+      "proposed_path": "src/main/Text_InitMessageInput.c",
+      "preimage_sha256": "afad2fc1339d85e6311cd5cff52a65c81f87fcb9620630e883d1a580aafdbd04",
+      "postimage_sha256": "f1e4fa8eb26ef42a8cbd5fe0483ea871db06f203ef132c359828e4f6b28352dc",
+      "preimage_bytes": 406,
+      "postimage_bytes": 414,
+      "identifier_occurrences": 1,
+      "edits": [
+        {
+          "byte": 210,
+          "line": 9,
+          "old": "func_0204d684",
+          "new": "Text_InitMessageInput"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/main/func_020a2190.c",
+      "proposed_path": "src/main/SubBgChar_FreeAddress.c",
+      "preimage_sha256": "75f01eaa148b371e4745455510682f52644c93ded4e9078ee8b231e691d51784",
+      "postimage_sha256": "45bdd4ad31bd300ed8bb2f9c4acf1d8d599871f51921493f1147a5c37cccb54e",
+      "preimage_bytes": 332,
+      "postimage_bytes": 340,
+      "identifier_occurrences": 1,
+      "edits": [
+        {
+          "byte": 179,
+          "line": 7,
+          "old": "func_020a2190",
+          "new": "SubBgChar_FreeAddress"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/main/func_020cb60c.c",
+      "proposed_path": "src/main/Shop_GetRecipeGroupData.c",
+      "preimage_sha256": "5f2bef019fb6bc40de1807e247416114d19af923622139d30c6c8254af133b4e",
+      "postimage_sha256": "f0e1723da263a537a27c9e821188a527e95653f69445592f6582031efa3d7dc5",
+      "preimage_bytes": 287,
+      "postimage_bytes": 297,
+      "identifier_occurrences": 1,
+      "edits": [
+        {
+          "byte": 65,
+          "line": 5,
+          "old": "func_020cb60c",
+          "new": "Shop_GetRecipeGroupData"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/main/func_02101b84.c",
+      "proposed_path": "src/main/MenuTransition_IsIdle.c",
+      "preimage_sha256": "a2962c5e906ec0cd434f690fa3b13690fabfacd860812267ba7c81e2b850a0b4",
+      "postimage_sha256": "575dfb45f215630ca28048448e6171b6902d5fde330e8aeb5d2a41a5a059ff20",
+      "preimage_bytes": 161,
+      "postimage_bytes": 169,
+      "identifier_occurrences": 1,
+      "edits": [
+        {
+          "byte": 96,
+          "line": 4,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov003/WorldMap_CreateCursorAreaLabel.c",
+      "proposed_path": "src/ov003/WorldMap_CreateCursorAreaLabel.c",
+      "preimage_sha256": "988399c4c1b3cddec17c5b3c7fa90e4c4bfbc0f0c829c73d89d6ccfd5263290b",
+      "postimage_sha256": "67c56bf3ea7a6e2857ac92ecbea3e56e85adb0a14f759dbe025f693866032b53",
+      "preimage_bytes": 1256,
+      "postimage_bytes": 1272,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 164,
+          "line": 7,
+          "old": "func_0204d684",
+          "new": "Text_InitMessageInput"
+        },
+        {
+          "byte": 912,
+          "line": 31,
+          "old": "func_0204d684",
+          "new": "Text_InitMessageInput"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov003/WorldMap_UpdateNodeInfoPanel.c",
+      "proposed_path": "src/ov003/WorldMap_UpdateNodeInfoPanel.c",
+      "preimage_sha256": "7bcac5f221148e99a47fb5c408cebe786b7127ddb290c210989950ae937068a7",
+      "postimage_sha256": "6b05d32788a3d858cf5be08a71c2ae1739615a9af7f56fe4a95f0576734e7a96",
+      "preimage_bytes": 4276,
+      "postimage_bytes": 4292,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 760,
+          "line": 15,
+          "old": "func_0204d684",
+          "new": "Text_InitMessageInput"
+        },
+        {
+          "byte": 2073,
+          "line": 46,
+          "old": "func_0204d684",
+          "new": "Text_InitMessageInput"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov006/WorldMapMini_UpdateAreaText.c",
+      "proposed_path": "src/ov006/WorldMapMini_UpdateAreaText.c",
+      "preimage_sha256": "bc5a8c6c38c9e2096c2ec1b96074b10c1d7a9405e3f2216f76a5a39ae6802a46",
+      "postimage_sha256": "a3d9f61ffd77d5471e8a08758884ab9b9648ff808601fd42f825db3aaabb53cd",
+      "preimage_bytes": 2740,
+      "postimage_bytes": 2756,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 588,
+          "line": 31,
+          "old": "func_0204d684",
+          "new": "Text_InitMessageInput"
+        },
+        {
+          "byte": 1358,
+          "line": 58,
+          "old": "func_0204d684",
+          "new": "Text_InitMessageInput"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov008/Shop_BuildRecipeGroupList.c",
+      "proposed_path": "src/ov008/Shop_BuildRecipeGroupList.c",
+      "preimage_sha256": "09f4bbbd16f770d5ff3dff36828da9f191a63891cd72542506431b6b8599a8b1",
+      "postimage_sha256": "effff2c2c769507c90a2ac94ba94ca9f622c27b4f17f79154cf97fa3857fa194",
+      "preimage_bytes": 4905,
+      "postimage_bytes": 4925,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 567,
+          "line": 25,
+          "old": "func_020cb60c",
+          "new": "Shop_GetRecipeGroupData"
+        },
+        {
+          "byte": 1662,
+          "line": 68,
+          "old": "func_020cb60c",
+          "new": "Shop_GetRecipeGroupData"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov008/Shop_BuildRecipeGroupList.s",
+      "proposed_path": "src/ov008/Shop_BuildRecipeGroupList.s",
+      "preimage_sha256": "a42b4b69d7e7b9d1e4bf8112f44faabf3c2498416133434190d9fedb21c4e549",
+      "postimage_sha256": "23240b724a85ea893575004a3d02dd32b6b28dd2fc484151a8b9967c34c6a4e0",
+      "preimage_bytes": 9760,
+      "postimage_bytes": 9780,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 366,
+          "line": 11,
+          "old": "func_020cb60c",
+          "new": "Shop_GetRecipeGroupData"
+        },
+        {
+          "byte": 1763,
+          "line": 71,
+          "old": "func_020cb60c",
+          "new": "Shop_GetRecipeGroupData"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+      "proposed_path": "src/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+      "preimage_sha256": "b7bca25c393ccbb80ac33337e3fe925e82bfbb334b59d3bc3f131f2dff8ad7c6",
+      "postimage_sha256": "7823b5787ac2de53b079d961ca672c79a5367b04bfcc5ad33cc06a8909c6064f",
+      "preimage_bytes": 6882,
+      "postimage_bytes": 6902,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 1160,
+          "line": 45,
+          "old": "func_020cb60c",
+          "new": "Shop_GetRecipeGroupData"
+        },
+        {
+          "byte": 4443,
+          "line": 154,
+          "old": "func_020cb60c",
+          "new": "Shop_GetRecipeGroupData"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov008/Shop_ReleaseSubBgIconSlots.c",
+      "proposed_path": "src/ov008/Shop_ReleaseSubBgIconSlots.c",
+      "preimage_sha256": "77385845ecade9c2beeb489c355a838f01ed0b8e156c98581fdb2fb6e48c2a6d",
+      "postimage_sha256": "cbd9cc856260091e37753f8cdcda7820f90d008f7bcccc25df629b80796b40dc",
+      "preimage_bytes": 294,
+      "postimage_bytes": 310,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 66,
+          "line": 4,
+          "old": "func_020a2190",
+          "new": "SubBgChar_FreeAddress"
+        },
+        {
+          "byte": 176,
+          "line": 11,
+          "old": "func_020a2190",
+          "new": "SubBgChar_FreeAddress"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov008/Shop_RunRecipeSelectionMenu.c",
+      "proposed_path": "src/ov008/Shop_RunRecipeSelectionMenu.c",
+      "preimage_sha256": "54e401ee40268432d2a70d8834dd74afd06ce4ee8edd03d5eb90b63819f1f560",
+      "postimage_sha256": "f46ad62691b33e32fc326bfb94c4676fc79f39c51465f4c3809c9f9920b9c410",
+      "preimage_bytes": 17508,
+      "postimage_bytes": 17524,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 3987,
+          "line": 114,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        },
+        {
+          "byte": 15388,
+          "line": 432,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov008/Shop_SetPreviewIngredient.c",
+      "proposed_path": "src/ov008/Shop_SetPreviewIngredient.c",
+      "preimage_sha256": "ef3a13e63ac162c19b046c2e2576a19cde5b7cbceda0796aef7cde059ff73943",
+      "postimage_sha256": "2fad1d93e0450ca012b1b97eedff1070fb9c30dfa10ea6b3cd985ccaf29ab854",
+      "preimage_bytes": 4702,
+      "postimage_bytes": 4722,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 622,
+          "line": 39,
+          "old": "func_020cb60c",
+          "new": "Shop_GetRecipeGroupData"
+        },
+        {
+          "byte": 1667,
+          "line": 76,
+          "old": "func_020cb60c",
+          "new": "Shop_GetRecipeGroupData"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov008/Shop_SetPreviewRecipeGroup.c",
+      "proposed_path": "src/ov008/Shop_SetPreviewRecipeGroup.c",
+      "preimage_sha256": "e23d9f2f7df85adcf921c65bbb660b4053bc32b64885b52eeec92d91cee7de56",
+      "postimage_sha256": "d11b669b19ce76b5e92c0952cf2b8540b776f003b2a7b0f9bac0dc11260b4787",
+      "preimage_bytes": 1044,
+      "postimage_bytes": 1064,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 281,
+          "line": 21,
+          "old": "func_020cb60c",
+          "new": "Shop_GetRecipeGroupData"
+        },
+        {
+          "byte": 485,
+          "line": 28,
+          "old": "func_020cb60c",
+          "new": "Shop_GetRecipeGroupData"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov011/PartyMenu_HandleBankedListMessage.c",
+      "proposed_path": "src/ov011/PartyMenu_HandleBankedListMessage.c",
+      "preimage_sha256": "1230dad6220f313c4de8820f079c69381e0d56f14ac304004ef61f2bf7b3b846",
+      "postimage_sha256": "b8b862e270c7cf4d83b71b4fb2bdf8e97955e94dfc18c87a99473ac7f20de589",
+      "preimage_bytes": 16590,
+      "postimage_bytes": 16606,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 3444,
+          "line": 126,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        },
+        {
+          "byte": 9694,
+          "line": 279,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov011/PartyMenu_HandleEquipmentMessage.c",
+      "proposed_path": "src/ov011/PartyMenu_HandleEquipmentMessage.c",
+      "preimage_sha256": "5d00ccae61a08ecf1c883eb2156821d463f369c7b3b30c5b1ed7b0289ef25c09",
+      "postimage_sha256": "0efbdb8286177c1fa26b033fcbcd6af4c425677cce38f68a174a9d522a88debf",
+      "preimage_bytes": 8796,
+      "postimage_bytes": 8812,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 2033,
+          "line": 69,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        },
+        {
+          "byte": 5941,
+          "line": 173,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov011/PartyMenu_HandlePreviewListMessage.c",
+      "proposed_path": "src/ov011/PartyMenu_HandlePreviewListMessage.c",
+      "preimage_sha256": "e32bb8d5742e02c868b5f81bdaf1758b495cc3e76ae606a1996940fb60650d06",
+      "postimage_sha256": "e1a55ee94bb1f1d71c1ee25be65e173bdbaabe25feffd26e9359e7331598bd9f",
+      "preimage_bytes": 8248,
+      "postimage_bytes": 8264,
+      "identifier_occurrences": 2,
+      "edits": [
+        {
+          "byte": 1702,
+          "line": 66,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        },
+        {
+          "byte": 3805,
+          "line": 119,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov011/PartyMenu_ProcessTask.c",
+      "proposed_path": "src/ov011/PartyMenu_ProcessTask.c",
+      "preimage_sha256": "4702b1e9dfdcc4457baed668c9897671371f0e22bf33b65e463151a8699d1cfc",
+      "postimage_sha256": "d4eed4aca36b16ea407ed29e7c12dd2fded273e37e774aabf8f8f9d491b92eab",
+      "preimage_bytes": 24108,
+      "postimage_bytes": 24140,
+      "identifier_occurrences": 4,
+      "edits": [
+        {
+          "byte": 3745,
+          "line": 114,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        },
+        {
+          "byte": 13329,
+          "line": 380,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        },
+        {
+          "byte": 13491,
+          "line": 384,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        },
+        {
+          "byte": 13897,
+          "line": 395,
+          "old": "func_02101b84",
+          "new": "MenuTransition_IsIdle"
+        }
+      ],
+      "inverse_exact": true
+    }
+  ],
+  "affected_C": 22,
+  "C_identifier_tokens": 41,
+  "moves": 5,
+  "all_identifier_tokens": 53,
+  "sidecar_occurrences": [],
+  "namespace_new_names_absent": true,
+  "proposed_source_files_written": false,
+  "limits": [
+    "Literal regex replacement models exact ordinary whole-identifier aliases including declarations/call operands; no compiler/native/AST claim",
+    "All function signatures and hidden physical operand/return behavior retained",
+    "Held owner functions may be affected callers; identifier rewrite does not accept their held roles"
+  ]
+}

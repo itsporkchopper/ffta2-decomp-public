@@ -1,0 +1,1 @@
+data	data_ov005_02138d16		drop	Hold: actual linked owner is22 bytes,not the graph42 estimate. Counter-list handler copies exactly the first16 bytes into two transition descriptors; final6 owner bytes remain unclassified. The following20-byte interval to next symbol is outside this linked owner and is not named,split or inferred padding.

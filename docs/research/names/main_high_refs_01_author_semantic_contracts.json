@@ -1,0 +1,295 @@
+{
+  "status": "EARLY5_SUPPORTED_7_PRECISE_HOLDS_NO_SOURCE_CHANGES",
+  "selected_count": 5,
+  "held_count": 7,
+  "prior_holds_preserved": 6,
+  "canonical_target_rows": 0,
+  "contracts": [
+    {
+      "owner": "func_02101b84",
+      "new_name": "MenuTransition_IsIdle",
+      "action": "keep",
+      "reason": "Returns 1 exactly when gMenuGraphicsControl word+8 is zero, otherwise 0. Exact MenuTransition_Start sets this word to1 before scheduling/directly invoking its transition worker; the certified complete worker clears it only after its raw mode dispatch and final waits. This is an idle query for that transition protocol, not a global graphics/readiness/success guarantee.",
+      "source_sha256": "a2962c5e906ec0cd434f690fa3b13690fabfacd860812267ba7c81e2b850a0b4",
+      "address": "0x2101b84",
+      "code_bytes": 28,
+      "prior_exact_rows": [],
+      "new_semantics_support": "complete13 current receiver contracts, exact current12 native source bodies; original-ROM checks separate",
+      "policy": "No prior direct target decision"
+    },
+    {
+      "owner": "func_020918b4",
+      "new_name": "",
+      "action": "drop",
+      "reason": "Returns raw gEventScriptState byte+0x39. Current WorldMap consumers establish usage but no whole-domain producer/enum meaning is proved. Hold rather than name an area/event/policy from an offset or caller prefix.",
+      "source_sha256": "c67cd766f72f938f36b11086ebaf45cb988712b78e9b38977f11b789458a3c32",
+      "address": "0x20918b4",
+      "code_bytes": 16,
+      "prior_exact_rows": [
+        {
+          "file": "docs/research/names/main_function_frontier_01_independent_review8_held.tsv",
+          "file_sha256": "72f141f70e919ee15f5289fcc367c4a9957896ca011656afbe65474a8737c9ef",
+          "line": 1,
+          "row": "func\tfunc_020918b4\t\tdrop\tReturns raw gEventScriptState byte+0x39. Current WorldMap consumers establish usage but no whole-domain producer/enum meaning is proved. Hold rather than name an area/event/policy from an offset or caller prefix.",
+          "row_sha256": "85337c10a43fcc48b81154930396b7ead9f2cd7bd558d3efb5d02384bd71f26e",
+          "canonical": false
+        },
+        {
+          "file": "docs/research/names/main_function_frontier_01_author_b1_out.tsv",
+          "file_sha256": "69c9f4e3c37536115c9e1857e95a4c4c25e40b6d57b55819427483d6a20370b3",
+          "line": 2,
+          "row": "func\tfunc_020918b4\t\tdrop\tReturns raw gEventScriptState byte+0x39. Current WorldMap consumers establish usage but no whole-domain producer/enum meaning is proved. Hold rather than name an area/event/policy from an offset or caller prefix.",
+          "row_sha256": "85337c10a43fcc48b81154930396b7ead9f2cd7bd558d3efb5d02384bd71f26e",
+          "canonical": false
+        },
+        {
+          "file": "docs/research/names/main_function_frontier_01_author_b1_early_out.tsv",
+          "file_sha256": "68d11a1e73d09bafadb6f77c8a90be572a88b2a2bbce23d00788def68340e181",
+          "line": 2,
+          "row": "func\tfunc_020918b4\t\tdrop\tReturns raw gEventScriptState byte+0x39. Current WorldMap consumers establish usage but no whole-domain producer/enum meaning is proved. Hold rather than name an area/event/policy from an offset or caller prefix.",
+          "row_sha256": "85337c10a43fcc48b81154930396b7ead9f2cd7bd558d3efb5d02384bd71f26e",
+          "canonical": false
+        }
+      ],
+      "new_semantics_support": "complete13 current receiver contracts, exact current12 native source bodies; original-ROM checks separate",
+      "policy": "Prior hold remains exact; no canonical target row exists"
+    },
+    {
+      "owner": "func_020a2190",
+      "new_name": "SubBgChar_FreeAddress",
+      "action": "keep",
+      "reason": "Returns0 for address word0xffffffff; otherwise returns Heap_FreeAddress on gSubBgCharacterHeaps[index] using the actual20-byte heap-record stride, gHeapEntryPools and raw pool index3. Complete release caller supplies the sub-BG character offset and separately invalidates its handle. Index is unchecked and release need not succeed; no VRAM clearing or heap/type/layout repair is implied.",
+      "source_sha256": "75f01eaa148b371e4745455510682f52644c93ded4e9078ee8b231e691d51784",
+      "address": "0x20a2190",
+      "code_bytes": 56,
+      "prior_exact_rows": [],
+      "new_semantics_support": "complete13 current receiver contracts, exact current12 native source bodies; original-ROM checks separate",
+      "policy": "No prior direct target decision"
+    },
+    {
+      "owner": "func_020bb714",
+      "new_name": "",
+      "action": "drop",
+      "reason": "Preserve prior durable metric hold: filters units by raw property6/nonzero and property8 masks1/4/0x20, computes maximum battle-slot property0x35, then collects matching maxima only when at least0x32. Metric meaning remains unknown. Existing signed max and one-past local/output writes remain exact; no readiness/charge/team interpretation.",
+      "source_sha256": "52ceb3559320eed07cb33eabc63567f029947bbb2a2ab37c229fbcb62dd34469",
+      "address": "0x20bb714",
+      "code_bytes": 440,
+      "prior_exact_rows": [
+        {
+          "file": "docs/research/names/main_function_frontier_01_independent_review8_held.tsv",
+          "file_sha256": "72f141f70e919ee15f5289fcc367c4a9957896ca011656afbe65474a8737c9ef",
+          "line": 2,
+          "row": "func\tfunc_020bb714\t\tdrop\tPreserve prior durable metric hold: filters units by raw property6/nonzero and property8 masks1/4/0x20, computes maximum battle-slot property0x35, then collects matching maxima only when at least0x32. Metric meaning remains unknown. Existing signed max and one-past local/output writes remain exact; no readiness/charge/team interpretation.",
+          "row_sha256": "61f42a5c7b00ec94fa66d920dcd026e1f76eb6b565cdd5e659e77554d03b867e",
+          "canonical": false
+        },
+        {
+          "file": "docs/research/names/main_function_frontier_01_author_b1_out.tsv",
+          "file_sha256": "69c9f4e3c37536115c9e1857e95a4c4c25e40b6d57b55819427483d6a20370b3",
+          "line": 3,
+          "row": "func\tfunc_020bb714\t\tdrop\tPreserve prior durable metric hold: filters units by raw property6/nonzero and property8 masks1/4/0x20, computes maximum battle-slot property0x35, then collects matching maxima only when at least0x32. Metric meaning remains unknown. Existing signed max and one-past local/output writes remain exact; no readiness/charge/team interpretation.",
+          "row_sha256": "61f42a5c7b00ec94fa66d920dcd026e1f76eb6b565cdd5e659e77554d03b867e",
+          "canonical": false
+        },
+        {
+          "file": "docs/research/names/main_function_frontier_01_author_b1_early_out.tsv",
+          "file_sha256": "68d11a1e73d09bafadb6f77c8a90be572a88b2a2bbce23d00788def68340e181",
+          "line": 3,
+          "row": "func\tfunc_020bb714\t\tdrop\tPreserve prior durable metric hold: filters units by raw property6/nonzero and property8 masks1/4/0x20, computes maximum battle-slot property0x35, then collects matching maxima only when at least0x32. Metric meaning remains unknown. Existing signed max and one-past local/output writes remain exact; no readiness/charge/team interpretation.",
+          "row_sha256": "61f42a5c7b00ec94fa66d920dcd026e1f76eb6b565cdd5e659e77554d03b867e",
+          "canonical": false
+        }
+      ],
+      "new_semantics_support": "complete13 current receiver contracts, exact current12 native source bodies; original-ROM checks separate",
+      "policy": "Prior hold remains exact; no canonical target row exists"
+    },
+    {
+      "owner": "func_0204d684",
+      "new_name": "Text_InitMessageInput",
+      "action": "keep",
+      "reason": "Clears exactly0x160 bytes of the supplied text input, sets bit mask1 at+0x15c, byte+0x150=0x1f and u16+0x152=0x7fff, then invokes Msg_GetString with destinations+0x0c and+0x148. Certified WorldMap caller passes this input onward to its label creator. Message lookup may fail or conditionally omit outputs; no asset text, complete private type or creation-success claim. Preserve current formal types/void-C and physical return register.",
+      "source_sha256": "afad2fc1339d85e6311cd5cff52a65c81f87fcb9620630e883d1a580aafdbd04",
+      "address": "0x204d684",
+      "code_bytes": 88,
+      "prior_exact_rows": [],
+      "new_semantics_support": "complete13 current receiver contracts, exact current12 native source bodies; original-ROM checks separate",
+      "policy": "No prior direct target decision"
+    },
+    {
+      "owner": "func_020cb60c",
+      "new_name": "Shop_GetRecipeGroupData",
+      "action": "keep",
+      "reason": "Obtains SystemData table25; returnsNULL if the table getter returnsNULL, else clamps the signed input index to0..105 and returns base+index*44. Registered Shop_BuildRecipeGroupList.s loops all106 group IDs, uses each returned group record to collect ten recipe IDs, and stores the group index plus pointer for the recipe-group list. Equal-to-bound and pending-table behavior remain; zero-formal caller prototypes/physicalr0 must remain unchanged.",
+      "source_sha256": "5f2bef019fb6bc40de1807e247416114d19af923622139d30c6c8254af133b4e",
+      "address": "0x20cb60c",
+      "code_bytes": 60,
+      "prior_exact_rows": [],
+      "new_semantics_support": "complete13 current receiver contracts, exact current12 native source bodies; original-ROM checks separate",
+      "policy": "No prior direct target decision"
+    },
+    {
+      "owner": "func_020f655c",
+      "new_name": "",
+      "action": "drop",
+      "reason": "Calls SystemData_LoadTable for raw IDs0x1b,0x1c,0x1d,0x1e,0x1f,0x21,0x22 with second argument-1. The certified loader proves duplicate/pending suppression and default raw request selector7 for these IDs, but no stable collective content role for the seven tables is established. Keep as a precise new research hold; no forced WorldMap/Auction/menu-table domain.",
+      "source_sha256": "0052176fc25e8bebba58ba7bc6303cb670d0e55c68cede6c46c73630b2eae860",
+      "address": "0x20f655c",
+      "code_bytes": 92,
+      "prior_exact_rows": [],
+      "new_semantics_support": "complete13 current receiver contracts, exact current12 native source bodies; original-ROM checks separate",
+      "policy": "No prior direct target decision"
+    },
+    {
+      "owner": "func_0201f578",
+      "new_name": "",
+      "action": "drop",
+      "reason": "Writes supplied32-bit value to third word(+8) of indexed12-byte gSceneTable record. Fresh Scene_UpdateTask consumes words0/+4 and fixed task ID0x80, not this word; no task-argument or stable semantic role follows. Preserve unchecked index and raw word hold.",
+      "source_sha256": "075dac0355f7ebb62dac66e1d735d214d822838c4dd78b6cdb6cb85f8d83863c",
+      "address": "0x201f578",
+      "code_bytes": 24,
+      "prior_exact_rows": [
+        {
+          "file": "docs/research/names/main_function_frontier_01_independent_review8_held.tsv",
+          "file_sha256": "72f141f70e919ee15f5289fcc367c4a9957896ca011656afbe65474a8737c9ef",
+          "line": 3,
+          "row": "func\tfunc_0201f578\t\tdrop\tWrites supplied32-bit value to third word(+8) of indexed12-byte gSceneTable record. Fresh Scene_UpdateTask consumes words0/+4 and fixed task ID0x80, not this word; no task-argument or stable semantic role follows. Preserve unchecked index and raw word hold.",
+          "row_sha256": "d07eff1cd5c923bf5303d0408fc9bbc134827d7feca9456b8b1dfef2e3f67746",
+          "canonical": false
+        },
+        {
+          "file": "docs/research/names/main_function_frontier_01_author_b1_out.tsv",
+          "file_sha256": "69c9f4e3c37536115c9e1857e95a4c4c25e40b6d57b55819427483d6a20370b3",
+          "line": 12,
+          "row": "func\tfunc_0201f578\t\tdrop\tWrites supplied32-bit value to third word(+8) of indexed12-byte gSceneTable record. Fresh Scene_UpdateTask consumes words0/+4 and fixed task ID0x80, not this word; no task-argument or stable semantic role follows. Preserve unchecked index and raw word hold.",
+          "row_sha256": "d07eff1cd5c923bf5303d0408fc9bbc134827d7feca9456b8b1dfef2e3f67746",
+          "canonical": false
+        },
+        {
+          "file": "docs/research/names/main_function_frontier_01_author_b1_early_out.tsv",
+          "file_sha256": "68d11a1e73d09bafadb6f77c8a90be572a88b2a2bbce23d00788def68340e181",
+          "line": 12,
+          "row": "func\tfunc_0201f578\t\tdrop\tWrites supplied32-bit value to third word(+8) of indexed12-byte gSceneTable record. Fresh Scene_UpdateTask consumes words0/+4 and fixed task ID0x80, not this word; no task-argument or stable semantic role follows. Preserve unchecked index and raw word hold.",
+          "row_sha256": "d07eff1cd5c923bf5303d0408fc9bbc134827d7feca9456b8b1dfef2e3f67746",
+          "canonical": false
+        }
+      ],
+      "new_semantics_support": "complete13 current receiver contracts, exact current12 native source bodies; original-ROM checks separate",
+      "policy": "Prior hold remains exact; no canonical target row exists"
+    },
+    {
+      "owner": "func_020afd00",
+      "new_name": "",
+      "action": "drop",
+      "reason": "Touches bit0x10 of byte+0x21 only in child records whose raw kind is2, over the original parent-relative child range. Actual draw/input/color meaning of that bit is unproved. Current named Title/WorldMap callers do not establish a whole-domain visibility/input label; retain raw role.",
+      "source_sha256": "27582bbab52fca1e805aa6a76f61d918b0e6bb154db2be393cfd38fee65b37f6",
+      "address": "0x20afd00",
+      "code_bytes": 104,
+      "prior_exact_rows": [
+        {
+          "file": "docs/research/names/main_function_frontier_02_independent_sdk_held.tsv",
+          "file_sha256": "afc8555908e8a694a9b67dc3f06db7ef397a8a028043bc3a5506f1e848559bb8",
+          "line": 1,
+          "row": "func\tfunc_020afd00\t\tdrop\tTouches bit0x10 of byte+0x21 only in child records whose raw kind is2, over the original parent-relative child range. Actual draw/input/color meaning of that bit is unproved. Current named Title/WorldMap callers do not establish a whole-domain visibility/input label; retain raw role.",
+          "row_sha256": "829104375a76c7ee03fa440323233726d573313531961029146bf2af3c87c486",
+          "canonical": false
+        },
+        {
+          "file": "docs/research/names/main_function_frontier_02_independent_sdk_reviewed.tsv",
+          "file_sha256": "cab990b7e91f9bd06a9099115c3f2a0b949c54ae34a051d70f44194455a4ba38",
+          "line": 3,
+          "row": "func\tfunc_020afd00\t\tdrop\tTouches bit0x10 of byte+0x21 only in child records whose raw kind is2, over the original parent-relative child range. Actual draw/input/color meaning of that bit is unproved. Current named Title/WorldMap callers do not establish a whole-domain visibility/input label; retain raw role.",
+          "row_sha256": "829104375a76c7ee03fa440323233726d573313531961029146bf2af3c87c486",
+          "canonical": false
+        },
+        {
+          "file": "docs/research/names/main_function_frontier_02_author_b1_out.tsv",
+          "file_sha256": "124d46b567ec32b78e31892c2bdfcf52d144b078d9f732ad3b106fdb159c5e7e",
+          "line": 3,
+          "row": "func\tfunc_020afd00\t\tdrop\tTouches bit0x10 of byte+0x21 only in child records whose raw kind is2, over the original parent-relative child range. Actual draw/input/color meaning of that bit is unproved. Current named Title/WorldMap callers do not establish a whole-domain visibility/input label; retain raw role.",
+          "row_sha256": "829104375a76c7ee03fa440323233726d573313531961029146bf2af3c87c486",
+          "canonical": false
+        }
+      ],
+      "new_semantics_support": "complete13 current receiver contracts, exact current12 native source bodies; original-ROM checks separate",
+      "policy": "Prior hold remains exact; no canonical target row exists"
+    },
+    {
+      "owner": "func_02111664",
+      "new_name": "",
+      "action": "drop",
+      "reason": "Dispatches between transitions based on current view mode; trace both branches of 021116a0 and caller screen lifecycles before choosing a navigation name.",
+      "source_sha256": "d22383304ee1856e6067aed5aa26818654beae2e35de6b62e5d6196266dafa1d",
+      "address": "0x2111664",
+      "code_bytes": 60,
+      "prior_exact_rows": [
+        {
+          "file": "docs/research/names/main_data_frontier_05_names_main_ranked_pack004_author_sdk_history_game_extra_04_unresolved.tsv",
+          "file_sha256": "4154a821a828f301b155f3643a01dd2e907903874a4959c9c3e2b31a5832c5e6",
+          "line": 4,
+          "row": "func\tfunc_02111664\t\tdrop\tDispatches between transitions based on current view mode; trace both branches of 021116a0 and caller screen lifecycles before choosing a navigation name.",
+          "row_sha256": "7c066f3442b5da29ab92defdf976b43bd8eaa94a21b4682d47145b3321e6b874",
+          "canonical": false
+        }
+      ],
+      "new_semantics_support": "complete13 current receiver contracts, exact current12 native source bodies; original-ROM checks separate",
+      "policy": "Prior hold remains exact; no canonical target row exists"
+    },
+    {
+      "owner": "func_02113780",
+      "new_name": "",
+      "action": "drop",
+      "reason": "Resolves low8-bit unit selector and returns unsigned division of Unit_GetProperty(0x1d)*100 by property0x1e. Exact prior getter maps these to raw u16+0x34/+0x36, but the stat/resource domain and denominator invariant remain unproved. No HP/MP/AP or clamped-percent name; multiplication and zero-divisor behavior remain.",
+      "source_sha256": "43a42599a498017aca4a645650b7a4dd27ae182d9681abf8e3da87267f0867ec",
+      "address": "0x2113780",
+      "code_bytes": 60,
+      "prior_exact_rows": [
+        {
+          "file": "docs/research/names/main_function_frontier_02_independent_sdk_held.tsv",
+          "file_sha256": "afc8555908e8a694a9b67dc3f06db7ef397a8a028043bc3a5506f1e848559bb8",
+          "line": 2,
+          "row": "func\tfunc_02113780\t\tdrop\tResolves low8-bit unit selector and returns unsigned division of Unit_GetProperty(0x1d)*100 by property0x1e. Exact prior getter maps these to raw u16+0x34/+0x36, but the stat/resource domain and denominator invariant remain unproved. No HP/MP/AP or clamped-percent name; multiplication and zero-divisor behavior remain.",
+          "row_sha256": "641fe93d474bdc01afed4922dd47c8da4d1df3c8c1dca1a6849ec9f9ca261251",
+          "canonical": false
+        },
+        {
+          "file": "docs/research/names/main_function_frontier_02_independent_sdk_reviewed.tsv",
+          "file_sha256": "cab990b7e91f9bd06a9099115c3f2a0b949c54ae34a051d70f44194455a4ba38",
+          "line": 10,
+          "row": "func\tfunc_02113780\t\tdrop\tResolves low8-bit unit selector and returns unsigned division of Unit_GetProperty(0x1d)*100 by property0x1e. Exact prior getter maps these to raw u16+0x34/+0x36, but the stat/resource domain and denominator invariant remain unproved. No HP/MP/AP or clamped-percent name; multiplication and zero-divisor behavior remain.",
+          "row_sha256": "641fe93d474bdc01afed4922dd47c8da4d1df3c8c1dca1a6849ec9f9ca261251",
+          "canonical": false
+        },
+        {
+          "file": "docs/research/names/main_function_frontier_02_author_b1_out.tsv",
+          "file_sha256": "124d46b567ec32b78e31892c2bdfcf52d144b078d9f732ad3b106fdb159c5e7e",
+          "line": 10,
+          "row": "func\tfunc_02113780\t\tdrop\tResolves low8-bit unit selector and returns unsigned division of Unit_GetProperty(0x1d)*100 by property0x1e. Exact prior getter maps these to raw u16+0x34/+0x36, but the stat/resource domain and denominator invariant remain unproved. No HP/MP/AP or clamped-percent name; multiplication and zero-divisor behavior remain.",
+          "row_sha256": "641fe93d474bdc01afed4922dd47c8da4d1df3c8c1dca1a6849ec9f9ca261251",
+          "canonical": false
+        }
+      ],
+      "new_semantics_support": "complete13 current receiver contracts, exact current12 native source bodies; original-ROM checks separate",
+      "policy": "Prior hold remains exact; no canonical target row exists"
+    },
+    {
+      "owner": "func_0202c0ac",
+      "new_name": "EfxNodeResource_RelocateKind4Tables",
+      "action": "keep",
+      "reason": "Exact node-resource dispatcher selects this wrapper only for raw kind4 at node+0x222. It invokes the common relocation and three vector relocations at+0x27c,+0x2b0,+0x2e4 with the same delta, then returns node+0x318. This is the kind4 table relocation operation; no effect subtype, allocation, bounds check or prototype repair is claimed.",
+      "source_sha256": "984c71254a6a7c23f2f7401ade0edb9a1987a4883796026eae9e29c4c2db539d",
+      "address": "0x202c0ac",
+      "code_bytes": 60,
+      "prior_exact_rows": [],
+      "new_semantics_support": "complete13 current receiver contracts, exact current12 native source bodies; original-ROM checks separate",
+      "policy": "No prior direct target decision"
+    }
+  ],
+  "limits": [
+    "All types/formals/hidden registers/field layout/ABI remain exact identifier-only",
+    "Heap receiver private view16 bytes and wrapper indexed record20 bytes are separate actual TU views, not harmonized",
+    "Msg_GetString direct call retains physical r0 despite void caller declaration",
+    "No table-ID content family inferred for seven-table load wrapper",
+    "Existing raw field/metric/scene/child-flag/ratio policies remain held",
+    "11664 receiver now proves raw dispatch to transition8/16 but caller lifecycle/whole current-view domain is not independently closed; prior hold retained"
+  ]
+}

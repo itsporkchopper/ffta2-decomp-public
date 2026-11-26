@@ -1,0 +1,57 @@
+{
+  "accepted_sha256": "51b06ff6945df4c5eb2d6a11f5ab1360b2b6e66492b9753063cc67f42bc4ad40",
+  "canonical_prior_rows": [],
+  "effects": {
+    "config/usa/arm9/overlays/ov005/symbols.txt": {
+      "after": "390654ca099589d71ae465e2e3af2a9b50ae181eb8b97a6e76af8ad9a08b7bc5",
+      "before": "a129500a624a337540c02f2c5925d2588a61b1058829b8cd4e9654cac1a3342b",
+      "projected_path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "tokens": 8
+    },
+    "src/ov005/AuctionSub_HandleActionChoiceListMessage.c": {
+      "after": "63616ba02ff8e41f4d822fdfb863244b479c08743a3a6238d682806ce8f8e70e",
+      "before": "3f49792e1e3a4b0addb1074d44252d521d0645eba4b865d56495663f13e5f30c",
+      "projected_path": "src/ov005/AuctionSub_HandleActionChoiceListMessage.c",
+      "tokens": 2
+    },
+    "src/ov005/AuctionSub_HandleItemPreviewMessage.c": {
+      "after": "6a528e5657de552dd31735b0dfa83a0cd43dd66bff3115b07c616b520ec20047",
+      "before": "80c56fcb4802e1f1b54699939e6cf525b66828d9b7440e588b3b17f65c6848af",
+      "projected_path": "src/ov005/AuctionSub_HandleItemPreviewMessage.c",
+      "tokens": 2
+    },
+    "src/ov005/AuctionSub_Initialize.c": {
+      "after": "6c930bd2639b603f5fa3b52f314ada7253c60564499633f632cd00a13378ef40",
+      "before": "834f8ef41a5bb04c09a6afd1c34c48fd170e729d2cf92b4a3c02fe67fb0c0bb9",
+      "projected_path": "src/ov005/AuctionSub_Initialize.c",
+      "tokens": 12
+    }
+  },
+  "head": "6e6c72d979a850a52860bd06f0069a760060af68",
+  "linked_data": {
+    "data_ov005_02138cd6": [
+      "02138cd6 00000010 N data_ov005_02138cd6"
+    ],
+    "data_ov005_02138ce6": [
+      "02138ce6 00000010 N data_ov005_02138ce6"
+    ],
+    "data_ov005_02138d6c": [
+      "02138d6c 00000008 N data_ov005_02138d6c"
+    ],
+    "data_ov005_02138d74": [
+      "02138d74 0000000c N data_ov005_02138d74"
+    ],
+    "data_ov005_02138d80": [
+      "02138d80 00000014 N data_ov005_02138d80"
+    ],
+    "data_ov005_02138d94": [
+      "02138d94 00000010 N data_ov005_02138d94"
+    ],
+    "data_ov005_02138da4": [
+      "02138da4 00000008 N data_ov005_02138da4"
+    ],
+    "data_ov005_02138dac": [
+      "02138dac 00000014 N data_ov005_02138dac"
+    ]
+  }
+}

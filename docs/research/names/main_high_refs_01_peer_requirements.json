@@ -1,0 +1,55 @@
+{
+  "status": "MANDATORY5_ACCEPTED7_HELD_PEER_EVIDENCE",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_high_refs_01/author_sdk/final_metadata.json",
+    "sha256": "95bb71fac2b7f6523833f0db7b53cc08a910372a1adf61b51ae24c6ab9d893aa",
+    "bytes": 2419
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_high_refs_01/author_sdk/inventory.tsv",
+    "sha256": "6319e2902e4c5a2838d3346c003c741116f24e7f7f08a26c061ec7670832eac7",
+    "bytes": 6015
+  },
+  "author_requirements": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/requirements.json",
+    "sha256": "58a4135ebdc2ae27294ac3260c03d65bc180f4f70314037bc9f0396d5d1c97ec",
+    "bytes": 5735
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/main_high_refs_01/independent_review8/reviewed.tsv",
+    "sha256": "7853843b3f2dac2a5af124d005cce837e2de95f459ff16d711dec1ea79b51f0d",
+    "bytes": 4338
+  },
+  "accepted5": {
+    "path": "build/research/names/naming-pass1/main_high_refs_01/independent_review8/accepted.tsv",
+    "sha256": "af731e9a293a35af5ebd094eb091d49a94ffd1c0efc5bba71eb23dcfd1128549",
+    "bytes": 2229
+  },
+  "held7": {
+    "path": "build/research/names/naming-pass1/main_high_refs_01/independent_review8/held.tsv",
+    "sha256": "193938f9b77b9357b8957a09e14a107ec92f45a30452508555743658db25c528",
+    "bytes": 2109
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_high_refs_01/independent_review8/proofs.json",
+    "sha256": "e41cef72ba9a4c79ca431dbedb1a128ac00621c7068a622fe6f2c7bebb60b699",
+    "bytes": 26690
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_high_refs_01/independent_review8/report.md",
+    "sha256": "7c800af2f7ff7767a7b837f10c018a855f1618087e9712aa00615091181d33ae",
+    "bytes": 1380
+  },
+  "mandatory_ABI_and_source_precedence": {
+    "path": "build/research/names/naming-pass1/main_high_refs_01/author_sdk/ABI_and_scope_precision.json",
+    "sha256": "c616fd5fc06e08c6532eebb0c02f73a22bc66829539383a897bec4a8ca4477d4",
+    "bytes": 3693
+  },
+  "preserve_author_originals_and_all_holds": true,
+  "prior_hold_resolution_authorized": false,
+  "Root_obligations": [
+    "Apply only five accepted pairs with exact current preimages.",
+    "Count21 registeredC+one registeredASM native sources; preserve exact projected dormantC bytes without calling it a native match.",
+    "Retain all return/prototype/hiddenr0/raw flag/unknown-domain limits and perform exact final native/full-ROM gate."
+  ]
+}

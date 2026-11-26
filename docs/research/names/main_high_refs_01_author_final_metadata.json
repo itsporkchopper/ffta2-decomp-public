@@ -1,0 +1,47 @@
+{
+  "status": "FULLY_FROZEN_AUTHOR5_KEEP_7_HOLD_PENDING_PEER",
+  "full_table": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/early_out.tsv",
+    "sha256": "7853843b3f2dac2a5af124d005cce837e2de95f459ff16d711dec1ea79b51f0d",
+    "bytes": 4338
+  },
+  "accepted5": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/early_accepted.tsv",
+    "sha256": "af731e9a293a35af5ebd094eb091d49a94ffd1c0efc5bba71eb23dcfd1128549",
+    "bytes": 2229
+  },
+  "held7": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/early_held.tsv",
+    "sha256": "193938f9b77b9357b8957a09e14a107ec92f45a30452508555743658db25c528",
+    "bytes": 2109
+  },
+  "requirements": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/requirements.json",
+    "sha256": "58a4135ebdc2ae27294ac3260c03d65bc180f4f70314037bc9f0396d5d1c97ec",
+    "bytes": 5735
+  },
+  "validation": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/validation.json",
+    "sha256": "397ad425eb50275b8eea0edb8c71442356c77ec3c39e3a85b66f4cf7ec216073",
+    "bytes": 5436
+  },
+  "inventory": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/inventory.tsv",
+    "sha256": "6319e2902e4c5a2838d3346c003c741116f24e7f7f08a26c061ec7670832eac7",
+    "bytes": 6015
+  },
+  "artifact_count": 56,
+  "semantic_model_union": 26,
+  "original_ROM_core_models": 25,
+  "ROM_outgoing": 207,
+  "target12_incoming": 44,
+  "images": 9,
+  "root_projection": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/root_initial_projection.json",
+    "sha256": "1dc6856578273dbb28231ccf754cc00520840c9a1c732d259cfa9ac525edf5ed",
+    "bytes": 7824
+  },
+  "independent_approval": "pending",
+  "root_native_apply_and_full_gate": "future Root work only; no author native run",
+  "scope": "Five global function identifiers only; all raw history, types, ABI, bounds and unrelated owners retained"
+}

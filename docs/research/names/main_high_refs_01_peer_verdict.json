@@ -1,0 +1,30 @@
+{
+  "status": "PASS",
+  "scope": "EXACT_MAIN_HIGH_REFS_FIRST5_WITH_SEVEN_UNCHANGED_HOLDS",
+  "author_table_sha256": "7853843b3f2dac2a5af124d005cce837e2de95f459ff16d711dec1ea79b51f0d",
+  "reviewed_table_sha256": "7853843b3f2dac2a5af124d005cce837e2de95f459ff16d711dec1ea79b51f0d",
+  "accepted_table_sha256": "af731e9a293a35af5ebd094eb091d49a94ffd1c0efc5bba71eb23dcfd1128549",
+  "accepted": 5,
+  "held": 7,
+  "name_changes": 0,
+  "reason_changes": 0,
+  "author_metadata_sha256": "95bb71fac2b7f6523833f0db7b53cc08a910372a1adf61b51ae24c6ab9d893aa",
+  "author_inventory_sha256": "6319e2902e4c5a2838d3346c003c741116f24e7f7f08a26c061ec7670832eac7",
+  "author_artifacts": 56,
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_high_refs_01/independent_review8/proofs.json",
+    "sha256": "e41cef72ba9a4c79ca431dbedb1a128ac00621c7068a622fe6f2c7bebb60b699",
+    "bytes": 26690
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/main_high_refs_01/independent_review8/requirements.json",
+    "sha256": "0dca4250167795c9c5adb54936728b15217ed90033becab17c3be9d8ecd6d5cb",
+    "bytes": 2592
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_high_refs_01/independent_review8/report.md",
+    "sha256": "7c800af2f7ff7767a7b837f10c018a855f1618087e9712aa00615091181d33ae",
+    "bytes": 1380
+  },
+  "production_application_or_ROM_result_not_claimed": true
+}

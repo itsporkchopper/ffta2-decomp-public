@@ -1,0 +1,65 @@
+{
+  "status": "PASS_EXACT8_ORDINARY_DATA_ALIASES_ONE_HOLD_UNCHANGED",
+  "author_final_metadata": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_final/final_metadata.json",
+    "sha256": "519aab2a6d42ab363167c25ab782229e105d6786f6d8de8ebb4199482f2af98a",
+    "bytes": 2664
+  },
+  "author_inventory": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_final/inventory.tsv",
+    "sha256": "1bd9d6c945c8efe079357c416713bfd05cc3b3d1f248c6d611fa868829ea6294",
+    "bytes": 9475
+  },
+  "author_table": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_out.tsv",
+    "sha256": "f56b6e351f5fecbb344fd67db23ee7a82ab6f51b09c5402e0e6f686bc74af10d",
+    "bytes": 3539
+  },
+  "reviewed_full9": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/independent_sdk/reviewed.tsv",
+    "sha256": "f56b6e351f5fecbb344fd67db23ee7a82ab6f51b09c5402e0e6f686bc74af10d",
+    "bytes": 3539
+  },
+  "accepted8": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/independent_sdk/accepted.tsv",
+    "sha256": "51b06ff6945df4c5eb2d6a11f5ab1360b2b6e66492b9753063cc67f42bc4ad40",
+    "bytes": 3200
+  },
+  "held1": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/independent_sdk/held.tsv",
+    "sha256": "d87583e09f77c1f160e8d7179f995c521f363a7a3b516b6a7b2fbaad9810abc2",
+    "bytes": 339
+  },
+  "independent_proofs": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/independent_sdk/proofs.json",
+    "sha256": "fc25f5dd0fb10c27c510812136d0294cbb3957a94d6097e6e7ae3df9220e9558",
+    "bytes": 72772
+  },
+  "requirements": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/independent_sdk/requirements.json",
+    "sha256": "1ead587f88c7b3fd8877b62d0c200952be2bbf26eef81e2cd831b557b1b4b58e",
+    "bytes": 4646
+  },
+  "inventory": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/independent_sdk/inventory.tsv",
+    "sha256": "1cd6e197a2f1c2b6721c6020c9774aab233bec17b01ca148e3dadf8e1b880d22",
+    "bytes": 2060
+  },
+  "author_inventory_entries": 54,
+  "complete_models": 12,
+  "qualified_original_outgoing": 135,
+  "physical_original_outgoing": 135,
+  "linked_bounds": 9,
+  "selected_literal_words": 9,
+  "affected_C": 3,
+  "C_identifier_edits": 16,
+  "config_label_edits": 8,
+  "moves": 0,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "issues": [],
+  "no_boundary_or_fixture_authority": true,
+  "old_holds_preserved": true,
+  "compiler_native_cache_git_production_actions": 0,
+  "root_apply_and_full_gate": "required after this semantic/static approval"
+}

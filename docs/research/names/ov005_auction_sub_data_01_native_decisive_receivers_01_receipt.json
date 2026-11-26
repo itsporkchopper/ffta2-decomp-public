@@ -1,0 +1,24 @@
+{
+  "head": "d2a207f556cacec0ea564061a50f6b9aeebcf6fc",
+  "targets_sha256": "fd43d5c51839e635828c4e9c2d736d3a65da620d25421f2116aaefeafe2ba24c",
+  "records": [
+    {
+      "owner": "func_ov005_021355c8",
+      "source_path": "src/ov005/func_ov005_021355c8.c",
+      "source_sha256": "5b87b3f2b3f4948922b730fcaf96398091e59f967f2fc422655f2de42eda12eb",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/decisive_receivers_01/func_ov005_021355c8.brief.txt",
+      "brief_sha256": "a938670e3842321705fef675329f782196c35041f09aa8206c05807f9a88e80e",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_ov005_02137b14",
+      "source_path": "src/ov005/func_ov005_02137b14.c",
+      "source_sha256": "403d827e8773ddc286391e2f83086fb2c33b99511accfa6c11d69c7bcfadac26",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/decisive_receivers_01/func_ov005_02137b14.brief.txt",
+      "brief_sha256": "8ccdc331a6a6ef9331bbc50bae22330835ef41f06a0aa2813b58d0ed330b5d55",
+      "exit_code": 0,
+      "matched": true
+    }
+  ]
+}

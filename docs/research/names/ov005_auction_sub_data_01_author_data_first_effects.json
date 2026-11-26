@@ -1,0 +1,145 @@
+{
+  "status": "IN_MEMORY_ORDINARY_SOURCE_ONLY_EFFECTS_NO_VARIANTS",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_out.tsv",
+    "sha256": "f56b6e351f5fecbb344fd67db23ee7a82ab6f51b09c5402e0e6f686bc74af10d",
+    "bytes": 3539
+  },
+  "effects": [
+    {
+      "before": {
+        "path": "src/ov005/AuctionSub_Initialize.c",
+        "sha256": "834f8ef41a5bb04c09a6afd1c34c48fd170e729d2cf92b4a3c02fe67fb0c0bb9",
+        "bytes": 4823
+      },
+      "after_sha256": "6c930bd2639b603f5fa3b52f314ada7253c60564499633f632cd00a13378ef40",
+      "edits": [
+        {
+          "offset": 265,
+          "line": 9,
+          "old": "data_ov005_02138d6c",
+          "new": "gAuctionSubBarTextureNameStorage"
+        },
+        {
+          "offset": 298,
+          "line": 10,
+          "old": "data_ov005_02138d74",
+          "new": "gAuctionSubComFigureTextureNameStorage"
+        },
+        {
+          "offset": 331,
+          "line": 11,
+          "old": "data_ov005_02138d80",
+          "new": "gAuctionSubFoundation4BitTextureNameStorage"
+        },
+        {
+          "offset": 364,
+          "line": 12,
+          "old": "data_ov005_02138d94",
+          "new": "gAuctionSubFoundationTextureNameStorage"
+        },
+        {
+          "offset": 397,
+          "line": 13,
+          "old": "data_ov005_02138da4",
+          "new": "gAuctionSubUiDslResourceNameStorage"
+        },
+        {
+          "offset": 430,
+          "line": 14,
+          "old": "data_ov005_02138dac",
+          "new": "gAuctionSubHelpLayoutNameStorage"
+        },
+        {
+          "offset": 3612,
+          "line": 98,
+          "old": "data_ov005_02138d6c",
+          "new": "gAuctionSubBarTextureNameStorage"
+        },
+        {
+          "offset": 3872,
+          "line": 105,
+          "old": "data_ov005_02138d74",
+          "new": "gAuctionSubComFigureTextureNameStorage"
+        },
+        {
+          "offset": 3927,
+          "line": 106,
+          "old": "data_ov005_02138d80",
+          "new": "gAuctionSubFoundation4BitTextureNameStorage"
+        },
+        {
+          "offset": 3963,
+          "line": 107,
+          "old": "data_ov005_02138d94",
+          "new": "gAuctionSubFoundationTextureNameStorage"
+        },
+        {
+          "offset": 4154,
+          "line": 114,
+          "old": "data_ov005_02138da4",
+          "new": "gAuctionSubUiDslResourceNameStorage"
+        },
+        {
+          "offset": 4328,
+          "line": 120,
+          "old": "data_ov005_02138dac",
+          "new": "gAuctionSubHelpLayoutNameStorage"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/AuctionSub_HandleActionChoiceListMessage.c",
+        "sha256": "3f49792e1e3a4b0addb1074d44252d521d0645eba4b865d56495663f13e5f30c",
+        "bytes": 4451
+      },
+      "after_sha256": "63616ba02ff8e41f4d822fdfb863244b479c08743a3a6238d682806ce8f8e70e",
+      "edits": [
+        {
+          "offset": 304,
+          "line": 11,
+          "old": "data_ov005_02138cd6",
+          "new": "gAuctionSubActionChoiceTransitionStorage"
+        },
+        {
+          "offset": 2568,
+          "line": 74,
+          "old": "data_ov005_02138cd6",
+          "new": "gAuctionSubActionChoiceTransitionStorage"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/AuctionSub_HandleItemPreviewMessage.c",
+        "sha256": "80c56fcb4802e1f1b54699939e6cf525b66828d9b7440e588b3b17f65c6848af",
+        "bytes": 1737
+      },
+      "after_sha256": "6a528e5657de552dd31735b0dfa83a0cd43dd66bff3115b07c616b520ec20047",
+      "edits": [
+        {
+          "offset": 209,
+          "line": 8,
+          "old": "data_ov005_02138ce6",
+          "new": "gAuctionSubItemPreviewTransitionStorage"
+        },
+        {
+          "offset": 1335,
+          "line": 42,
+          "old": "data_ov005_02138ce6",
+          "new": "gAuctionSubItemPreviewTransitionStorage"
+        }
+      ],
+      "inverse_exact": true
+    }
+  ],
+  "source_C": 3,
+  "source_word_edits": 16,
+  "config_symbol_words": 8,
+  "source_moves": 0,
+  "held_owner_preserved": true,
+  "Root_owns_full_ordinary_projection_lint_native_gate": true
+}

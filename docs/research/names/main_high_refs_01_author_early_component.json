@@ -1,0 +1,64 @@
+{
+  "status": "FROZEN_EARLY5_KEEP_7_HOLD_FOR_INDEPENDENT_REVIEW",
+  "initial_root_main": "6e6c72d9",
+  "native_head": "d2a207f556cacec0ea564061a50f6b9aeebcf6fc",
+  "table": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/early_out.tsv",
+    "sha256": "7853843b3f2dac2a5af124d005cce837e2de95f459ff16d711dec1ea79b51f0d"
+  },
+  "accepted5_sha256": "af731e9a293a35af5ebd094eb091d49a94ffd1c0efc5bba71eb23dcfd1128549",
+  "held7_sha256": "193938f9b77b9357b8957a09e14a107ec92f45a30452508555743658db25c528",
+  "models": 25,
+  "C_models": 24,
+  "registered_ASM_models": 1,
+  "dormant_C_read": false,
+  "inputs": [
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/early_out.tsv",
+      "sha256": "7853843b3f2dac2a5af124d005cce837e2de95f459ff16d711dec1ea79b51f0d",
+      "bytes": 4338
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/early_accepted.tsv",
+      "sha256": "af731e9a293a35af5ebd094eb091d49a94ffd1c0efc5bba71eb23dcfd1128549",
+      "bytes": 2229
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/early_held.tsv",
+      "sha256": "193938f9b77b9357b8957a09e14a107ec92f45a30452508555743658db25c528",
+      "bytes": 2109
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/semantic_contracts.json",
+      "sha256": "5ba5294b9bbcc4a6caccb8f7c8a933d4fb13d6fb6989b269cbd609b1bbd5714e",
+      "bytes": 21529
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/initial_native_pins.json",
+      "sha256": "4577425291bb1be1b70ff21cbbfc88c5d26ed5c692b7355ed7d8316d9c512b6a",
+      "bytes": 5875
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/support_native_pins.json",
+      "sha256": "960ab2887e4a10a2647e43edbc1b682a38e2f2887b2b8f51d1b753ccd2c6a971",
+      "bytes": 6964
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/metadata_and_prior_decisions.json",
+      "sha256": "dc7d37f659aa69095b760882be959487c13666ec4731e7b68ecdda6dee70e9f3",
+      "bytes": 31909
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/support_request.json",
+      "sha256": "e10feca6ea53352c89ccb2b8c98505787490b2f3c48787d54d3d883994459627",
+      "bytes": 7289
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/support_request02.json",
+      "sha256": "3571198be4b52c9e7ffb393f70ba0b3652a306861f3090a9f00b7a1ca7f753e3",
+      "bytes": 7026
+    }
+  ],
+  "compiler_native_git_source_actions": 0,
+  "read_only_disassembly_guard_history": "First inline decode_arm display callback accepted1argument but actual formatter passes2, raised TypeError before any evidence file was written; corrected display callback uses *args. Literal-pool words are data, never interpreted as executable semantics."
+}

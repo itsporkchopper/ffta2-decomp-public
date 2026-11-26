@@ -1,0 +1,28 @@
+{
+  "status": "PASS_EXACT25_PATHS_53_IDENTIFIER_OCCURRENCES_WITH_ROOT",
+  "root_projection": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/root_initial_projection.json",
+    "sha256": "1dc6856578273dbb28231ccf754cc00520840c9a1c732d259cfa9ac525edf5ed",
+    "bytes": 7824
+  },
+  "own_projection": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/source_projection.json",
+    "sha256": "5fc97740b9e235adab18dd0272972dd11d72788002fc79b7231bb9c1740fb1e5",
+    "bytes": 20219
+  },
+  "accepted5": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/author_sdk/early_accepted.tsv",
+    "sha256": "af731e9a293a35af5ebd094eb091d49a94ffd1c0efc5bba71eb23dcfd1128549",
+    "bytes": 2229
+  },
+  "effects": 25,
+  "ordinary_aliases": 5,
+  "held": 7,
+  "moves": 5,
+  "source_paths": 23,
+  "registered_C": 21,
+  "registered_ASM": 1,
+  "dormant_C_projection_only": 1,
+  "config_paths": 2,
+  "no_compiler_or_native_replay": true
+}

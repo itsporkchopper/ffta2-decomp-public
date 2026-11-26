@@ -1,0 +1,102 @@
+{
+  "status": "DATA_FIRST_DURABLE_REQUIREMENTS_PENDING_INDEPENDENT_REVIEW",
+  "required_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_out.tsv",
+      "sha256": "f56b6e351f5fecbb344fd67db23ee7a82ab6f51b09c5402e0e6f686bc74af10d",
+      "bytes": 3539
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_accepted.tsv",
+      "sha256": "51b06ff6945df4c5eb2d6a11f5ab1360b2b6e66492b9753063cc67f42bc4ad40",
+      "bytes": 3200
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_held.tsv",
+      "sha256": "d87583e09f77c1f160e8d7179f995c521f363a7a3b516b6a7b2fbaad9810abc2",
+      "bytes": 339
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_component.json",
+      "sha256": "cb918e4b5886a27a10f6ef25e28c97a25f1faa540f6fb24b51a6bc1d4342ab38",
+      "bytes": 2094
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_proofs.json",
+      "sha256": "5e99c27af6784056109888169e3525eb743e131fa3ecc09d01474aef1de8b779",
+      "bytes": 19360
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_effects.json",
+      "sha256": "f55661091e5539eaf28ce3361a083a8def993a1e2ede18a09fef903f5a8fb223",
+      "bytes": 4223
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/initial_metadata.json",
+      "sha256": "b549f30018f3b0f496dde22c9fce1c44b276b958374470f8a5bffe25d32fab75",
+      "bytes": 53912
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/native16_authority.json",
+      "sha256": "01436f824f3e64998227f6df7e28c494fc0272ef1eb2d2bd6408281a662e682a",
+      "bytes": 13408
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/four_API_exact_reuse.json",
+      "sha256": "a72b04711f3ea1f6ef69a23d3964d9c16fe4814abcdde95d54616ecb7c1e3c3a",
+      "bytes": 3582
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/transition_slot_exact_reuse.json",
+      "sha256": "a01b3194609c13edcff4ec0cdea78985108ddfb5540b9ce72d9deb2964b40b27",
+      "bytes": 722
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/two_loader_exact_reuse.json",
+      "sha256": "ac1e502e777d5db2c9be055192e0f435c7c4c2cafdbddc843eff9e85e9545601",
+      "bytes": 1697
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/two_decisive_authority.json",
+      "sha256": "fe3851a634efdd9ddd962bd882eba23ae99ba22375678c5aade4344762537d22",
+      "bytes": 1313
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_metadata_guard_precision.json",
+      "sha256": "e5bbe6b98e7c1c7e6754f474a10665415b32e93b48089cabde2c15012a4ed115",
+      "bytes": 473
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_final/original_models_and_ROM.json",
+      "sha256": "5fb31ed7ce26896bc4c1b4c347bafb617010bcb027594822c64fe6835cb1a39f",
+      "bytes": 53087
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/author_b1/data_first_final/report.md",
+      "sha256": "12cbbbf98cef70a4e104bbcc6348907ca2e87df8e450a7f2ea0959f4244d4531",
+      "bytes": 2468
+    }
+  ],
+  "linked": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/linked_data.json",
+    "sha256": "336aeff8f0d1fbd807071514b03cab32c43e501d66403b5917193c0c1df26969",
+    "bytes": 1168
+  },
+  "native16": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/initial_native/receipt.json",
+    "sha256": "bc0039aa408da1f7a4d9ce3088c69ed7c57dbaa52af60f1eeae24b0e286c881a",
+    "bytes": 8297
+  },
+  "new_receiver_native": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/decisive_receivers_01/receipt.json",
+    "sha256": "aae2871233ed75533bd2d7fef3e8e398f9517ffdba27ac799a0b65d147ffd12f",
+    "bytes": 1174
+  },
+  "scope": "Only first nine data rows; accept8,hold1. Do not append any second-packet function/data decision under this approval.",
+  "limits": [
+    "No padding/unused-capacity/format inference; existing linked sizes and all raw descriptor values/types remain exact.",
+    "The held22-byte transition owner and its following20-byte gap stay unchanged.",
+    "Current source snapshots remain immutable; any actual future identifier-only stage must be separately composed from Root receipts.",
+    "Root must validate/apply actual8 ordinary aliases,native3C and original-ROM gate."
+  ]
+}
