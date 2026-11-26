@@ -100,7 +100,7 @@ src/ov007/MenuWidget_SetContentListView.c:
     complete
     .text       start:0x0213a268 end:0x0213a280
 
-src/ov007/func_ov007_021391fc.c:
+src/ov007/MenuWidget_RefreshEntryContentPanel.c:
     complete
     .text       start:0x021391fc end:0x0213921c
 
@@ -136,7 +136,7 @@ src/ov007/func_ov007_0213d2c4.c:
     complete
     .text       start:0x0213d2c4 end:0x0213d2f0
 
-src/ov007/func_ov007_0213d2f0.c:
+src/ov007/MenuWidget_SetCompositeContentViewGate.c:
     complete
     .text       start:0x0213d2f0 end:0x0213d30c
 
@@ -252,7 +252,7 @@ src/ov007/func_ov007_0213e6b4.c:
     complete
     .text       start:0x0213e6b4 end:0x0213e70c
 
-src/ov007/func_ov007_0213e70c.c:
+src/ov007/MenuWidget_DestroyGridChildWhenClosed.c:
     complete
     .text       start:0x0213e70c end:0x0213e738
 
@@ -272,7 +272,7 @@ src/ov007/ClanPub_CopySlotEvaluationCodes.c:
     complete
     .text       start:0x02135800 end:0x02135874
 
-src/ov007/func_ov007_0213d3a8.c:
+src/ov007/MenuWidget_PollAndReleaseHostMessageRequest.c:
     complete
     .text       start:0x0213d3a8 end:0x0213d3dc
 
@@ -280,7 +280,7 @@ src/ov007/MenuWidget_StartOscillatingCellOverlayMove.c:
     complete
     .text       start:0x0213e7cc end:0x0213e888
 
-src/ov007/func_ov007_0213e888.c:
+src/ov007/MenuWidget_SetOscillatingCellOverlayOrigin.c:
     complete
     .text       start:0x0213e888 end:0x0213e8a4
 
@@ -288,7 +288,7 @@ src/ov007/MenuWidget_UpdateCellOverlayOscillation.c:
     complete
     .text       start:0x0213e8a4 end:0x0213e984
 
-src/ov007/func_ov007_0213e984.c:
+src/ov007/MenuWidget_SetOscillatingCellOverlayVisibility.c:
     complete
     .text       start:0x0213e984 end:0x0213e9b8
 
@@ -332,11 +332,11 @@ src/ov007/func_ov007_0213eca0.c:
     complete
     .text       start:0x0213eca0 end:0x0213ecbc
 
-src/ov007/func_ov007_0213ecbc.c:
+src/ov007/MenuWidget_SetCellOverlayVisibility.c:
     complete
     .text       start:0x0213ecbc end:0x0213ecf0
 
-src/ov007/func_ov007_02135ba8.c:
+src/ov007/MenuWidget_BuildMessageIndexOffsets.c:
     complete
     .text       start:0x02135ba8 end:0x02135bf0
 
@@ -376,11 +376,11 @@ src/ov007/MenuWidget_SetContentPanelVariant.c:
     complete
     .text       start:0x0213916c end:0x021391fc
 
-src/ov007/func_ov007_0213efcc.c:
+src/ov007/MenuWidget_SetScrollIndicatorVisibility.c:
     complete
     .text       start:0x0213efcc end:0x0213f03c
 
-src/ov007/func_ov007_0213f03c.c:
+src/ov007/MenuWidget_SetTextPanelHostMessage.c:
     complete
     .text       start:0x0213f03c end:0x0213f050
 
@@ -544,7 +544,7 @@ src/ov007/MenuWidget_DestroyObjectIfPresent.c:
     complete
     .text       start:0x02136140 end:0x02136154
 
-src/ov007/func_ov007_02136180.c:
+src/ov007/MenuWidget_GetTextChoiceCount.c:
     complete
     .text       start:0x02136180 end:0x021361a4
 
@@ -560,7 +560,7 @@ src/ov007/func_ov007_02136124.c:
     complete
     .text       start:0x02136124 end:0x02136140
 
-src/ov007/func_ov007_02136154.c:
+src/ov007/MenuWidget_DestroyObjectWhenClosed.c:
     complete
     .text       start:0x02136154 end:0x02136180
 
@@ -568,7 +568,7 @@ src/ov007/func_ov007_0213da58.c:
     complete
     .text       start:0x0213da58 end:0x0213daf0
 
-src/ov007/func_ov007_0213daf0.c:
+src/ov007/MenuWidget_ReconfigureCompositeMenu.c:
     complete
     .text       start:0x0213daf0 end:0x0213db68
 
@@ -584,7 +584,7 @@ src/ov007/ClanPub_CopyEntrySlots.c:
     complete
     .text       start:0x02134378 end:0x02134408
 
-src/ov007/func_ov007_021361d8.c:
+src/ov007/MenuWidget_GetListContentKind.c:
     complete
     .text       start:0x021361d8 end:0x0213622c
 
@@ -624,11 +624,11 @@ src/ov007/func_ov007_0213647c.c:
     complete
     .text       start:0x0213647c end:0x021364c0
 
-src/ov007/func_ov007_02137c60.c:
+src/ov007/MenuWidget_GetListPresetViewCount.c:
     complete
     .text       start:0x02137c60 end:0x02137c84
 
-src/ov007/func_ov007_02137c84.c:
+src/ov007/MenuWidget_GetListPresetView.c:
     complete
     .text       start:0x02137c84 end:0x02137cb8
 
@@ -652,7 +652,7 @@ src/ov007/ClanPub_CreatePresetContentLists.c:
     complete
     .text       start:0x0213dc38 end:0x0213dc44
 
-src/ov007/func_ov007_0213dd6c.c:
+src/ov007/MenuWidget_SetNestedListHitTestEnabled.c:
     complete
     .text       start:0x0213dd6c end:0x0213dd8c
 
