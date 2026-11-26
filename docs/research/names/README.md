@@ -250,3 +250,7 @@ sixteen append-only resolutions. The depth-table owner stays held.
 The [World Map cursor scope ROM gate](ov003_worldmap_cursor_scope_02_full_gate.json)
 passed at `5eb41d00`, verifying twelve exact C source hashes and
 all 79 linked data exports.
+
+The [World Map resource key ROM gate](ov003_worldmap_data_03_full_gate.json)
+passed at `26584983`, verifying three exact C source hashes and
+all 79 linked data exports against the preceding build.
