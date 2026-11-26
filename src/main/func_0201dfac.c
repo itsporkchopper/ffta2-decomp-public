@@ -6,7 +6,7 @@ typedef struct Q { s32 head; s32 pad; E e[32]; } Q;
 typedef struct Hd { u32 h; u32 a, b, c; } Hd;
 extern Q data_02125a3c[];
 extern u8 data_02125e50[];
-extern u8 data_027e0068[];
+extern u8 gCallbackQueueThread0Stack[];
 extern void OS_DestroyThread(void *t);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 s);
@@ -35,5 +35,5 @@ void func_0201dfac(Hd s0)
         q->head = (h + 1) % 32;
     }
     OS_RestoreInterrupts(s);
-    OS_CreateThread(data_02125e50 + off, func_0201def8, qi, data_027e0068 + (qi << 11) + 0x800, 0x800, qi + 0x14);
+    OS_CreateThread(data_02125e50 + off, func_0201def8, qi, gCallbackQueueThread0Stack + (qi << 11) + 0x800, 0x800, qi + 0x14);
 }

@@ -1,9 +1,9 @@
 #include "types.h"
 
-extern u32 data_027e0060[];
+extern u32 gOsIrqWaitQueue[];
 
 void OS_InitIrqTable(void)
 {
-    data_027e0060[1] = 0;
-    data_027e0060[0] = 0;
+    gOsIrqWaitQueue[1] = 0;
+    gOsIrqWaitQueue[0] = 0;
 }

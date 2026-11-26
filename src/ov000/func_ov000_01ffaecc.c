@@ -13,10 +13,10 @@ typedef struct {
     u32 capB;
     u32 nb;
 } Ctx;
-extern Ctx *data_027e1070;
+extern Ctx *gGraphicsCommandContext;
 
 void func_ov000_01ffaecc(u32 a, u32 b, u32 c) {
-    Ctx *p = data_027e1070;
+    Ctx *p = gGraphicsCommandContext;
     u32 n = p->na;
     ElemA *e;
     if (n + 1 >= p->capA) return;
@@ -24,5 +24,5 @@ void func_ov000_01ffaecc(u32 a, u32 b, u32 c) {
     p->a[n].a = a;
     e->b = b;
     e->c = c;
-    data_027e1070->na++;
+    gGraphicsCommandContext->na++;
 }

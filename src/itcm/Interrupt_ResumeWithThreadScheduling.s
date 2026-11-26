@@ -1,7 +1,7 @@
 ; Interrupt_ResumeWithThreadScheduling: hand-written assembly in the original; generated from the ROM by tools/asmsrc.py gen, do not edit.
     .text
     .extern gOsThreadInfo
-    .extern data_027e0060
+    .extern gOsIrqWaitQueue
     .extern CP_SaveContext
     .extern CPi_RestoreContext
     .global Interrupt_ResumeWithThreadScheduling
@@ -114,7 +114,7 @@ Interrupt_ResumeWithThreadScheduling:
     stmda sp!, {r0-r3, r12, lr}
     ldmfd sp!, {pc}
 .L_01ff81d4:
-    .word data_027e0060
+    .word gOsIrqWaitQueue
 .L_01ff81d8:
     .word gOsThreadInfo
 .L_01ff81dc:

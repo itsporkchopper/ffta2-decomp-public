@@ -72,9 +72,9 @@ static inline u32 pk(s32 hi, s32 lo)
     return ((u32)(u16)h << 16) | (u16)l;
 }
 
-extern Pool *data_027e1070;
-extern Blk data_027e117c;
-extern u32 data_027e1174[];
+extern Pool *gGraphicsCommandContext;
+extern Blk gGraphicsCommandTemplateHeader;
+extern u32 gGraphicsCommandTrailer[];
 extern u32 Graphics_AdvancePolygonId(void);
 extern void MI_Copy64B(u32, void *);
 extern u32 Scene_GetCurrentId(void);
@@ -99,10 +99,10 @@ void func_ov000_01ffc76c(Src *p, u32 a1, u16 *a2, u32 a3, u32 a5, u32 a6, u32 a9
     u32 q;
     Tmp t;
 
-    r4 = (Cmd *)data_027e1070->f8;
-    data_027e1070->f8 = (u32)r4 + 0x8c;
-    if (data_027e1070->f8 - data_027e1070->f0 > data_027e1070->f4) return;
-    *(Blk *)r4 = data_027e117c;
+    r4 = (Cmd *)gGraphicsCommandContext->f8;
+    gGraphicsCommandContext->f8 = (u32)r4 + 0x8c;
+    if (gGraphicsCommandContext->f8 - gGraphicsCommandContext->f0 > gGraphicsCommandContext->f4) return;
+    *(Blk *)r4 = gGraphicsCommandTemplateHeader;
     al = (a5 == 0x20) ? Graphics_AdvancePolygonId() : a5;
     if (p->b4 <= 1) return;
     if (p->b4 > 0x1f) p->b4 = 0x1f;
@@ -151,7 +151,7 @@ void func_ov000_01ffc76c(Src *p, u32 a1, u16 *a2, u32 a3, u32 a5, u32 a6, u32 a9
     r4->f74 = a2[8];
     r4->f7c = a2[9] | (a2[10] << 16);
     r4->f80 = a2[11];
-    { u32 e0 = data_027e1174[0]; u32 e1 = data_027e1174[1];
+    { u32 e0 = gGraphicsCommandTrailer[0]; u32 e1 = gGraphicsCommandTrailer[1];
     r4->f84 = e0;
     r4->f88 = e1; }
     do { } while (G3X_GetPositionTestResult(&t, &q) != 0);

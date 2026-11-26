@@ -13,22 +13,22 @@ typedef struct {
     u32 capB;
     u32 nb;
 } Ctx;
-extern Ctx *data_027e1070;
+extern Ctx *gGraphicsCommandContext;
 extern void Mem_FreeThunk(void *);
 extern void func_02041884(void);
 
 void func_ov000_01ffb324(void) {
-    if (data_027e1070 != NULL) {
-        if (data_027e1070->f0 != 0) {
-            Mem_FreeThunk((void *)data_027e1070->f0);
+    if (gGraphicsCommandContext != NULL) {
+        if (gGraphicsCommandContext->f0 != 0) {
+            Mem_FreeThunk((void *)gGraphicsCommandContext->f0);
         }
-        if (data_027e1070->a != NULL) {
-            Mem_FreeThunk(data_027e1070->a);
+        if (gGraphicsCommandContext->a != NULL) {
+            Mem_FreeThunk(gGraphicsCommandContext->a);
         }
-        if (data_027e1070->b != NULL) {
-            Mem_FreeThunk(data_027e1070->b);
+        if (gGraphicsCommandContext->b != NULL) {
+            Mem_FreeThunk(gGraphicsCommandContext->b);
         }
-        Mem_FreeThunk(data_027e1070);
+        Mem_FreeThunk(gGraphicsCommandContext);
     }
     func_02041884();
 }

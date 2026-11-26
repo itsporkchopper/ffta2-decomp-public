@@ -4,7 +4,7 @@ extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void OS_SleepThread(void *);
 extern u8 data_027e0000[];
-extern u8 data_027e0060[];
+extern u8 gOsIrqWaitQueue[];
 
 #pragma opt_propagation off
 void OS_WaitIrq(u32 a, u32 b)
@@ -20,6 +20,6 @@ void OS_WaitIrq(u32 a, u32 b)
         return;
     }
     do {
-        OS_SleepThread(data_027e0060);
+        OS_SleepThread(gOsIrqWaitQueue);
     } while (!(b & ((u32 *)base)[0xffe]));
 }

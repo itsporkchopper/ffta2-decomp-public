@@ -13,20 +13,20 @@ typedef struct {
     u32 capB;
     u32 nb;
 } Ctx;
-extern Ctx *data_027e1070;
+extern Ctx *gGraphicsCommandContext;
 extern void func_ov000_01ffada4(void);
 extern void G3X_SetToonTable(void *);
 extern void func_02041890(void);
-extern u8 data_027e1134[];
+extern u8 gGraphicsToonTable[];
 
 void func_ov000_01ffb390(s32 x) {
     func_ov000_01ffada4();
-    G3X_SetToonTable(data_027e1134);
+    G3X_SetToonTable(gGraphicsToonTable);
     if (x != 0) {
         *(vu32 *)0x4000540 = 1;
     }
     func_02041890();
-    data_027e1070->f8 = data_027e1070->f0;
-    data_027e1070->na = 0;
-    data_027e1070->nb = 0;
+    gGraphicsCommandContext->f8 = gGraphicsCommandContext->f0;
+    gGraphicsCommandContext->na = 0;
+    gGraphicsCommandContext->nb = 0;
 }

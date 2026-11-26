@@ -4,7 +4,7 @@ typedef struct { s32 x, y, z; } V3;
 extern void VEC_Normalize(V3 *, V3 *);
 extern u16 data_027e12c8[3];
 extern u16 data_027e12c0[3];
-extern s32 data_027e12b4[3];
+extern s32 gGraphicsNormalizedThirdColumn[3];
 
 static inline void set(V3 *v, s32 x, s32 y, s32 z) {
     v->x = x;
@@ -26,7 +26,7 @@ void func_ov000_01ffb3ec(s32 *s) {
     data_027e12c0[2] = v.z;
     set(&v, s[2], s[5], s[8]);
     VEC_Normalize(&v, &v);
-    data_027e12b4[0] = v.x;
-    data_027e12b4[1] = v.y;
-    data_027e12b4[2] = v.z;
+    gGraphicsNormalizedThirdColumn[0] = v.x;
+    gGraphicsNormalizedThirdColumn[1] = v.y;
+    gGraphicsNormalizedThirdColumn[2] = v.z;
 }

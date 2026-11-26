@@ -75,13 +75,13 @@ static inline u32 pk(s32 hi, s32 lo)
 }
 typedef struct { u32 a, b; } P8;
 typedef struct { u8 pad[8]; u32 f8; } Qd;
-extern Pool *data_027e1070;
-extern Blk data_027e117c;
-extern u32 data_027e1174[];
+extern Pool *gGraphicsCommandContext;
+extern Blk gGraphicsCommandTemplateHeader;
+extern u32 gGraphicsCommandTrailer[];
 typedef struct { u32 w[4]; } L4;
 extern L4 data_ov000_01fffd44;
-extern u8 data_027e1074[];
-extern u8 data_027e1244[];
+extern u8 gGraphicsClippedQuadProjectionMatrix[];
+extern u8 gGraphicsQuadViewMatrix[];
 extern u32 Graphics_AdvancePolygonId(void);
 extern void G3_LoadMtx44(void *);
 extern void G3_LoadMtx43(void *);
@@ -111,14 +111,14 @@ void func_ov000_01ffbfac(Src *p, u32 a1, Qd *q, s32 hw, s16 hh, u16 w1, Uv *uv, 
     s32 i;
 
     L = data_ov000_01fffd44;
-    r4 = (Cmd *)data_027e1070->f8;
-    data_027e1070->f8 = (u32)r4 + 0xa0;
-    if (data_027e1070->f8 - data_027e1070->f0 > data_027e1070->f4) return;
+    r4 = (Cmd *)gGraphicsCommandContext->f8;
+    gGraphicsCommandContext->f8 = (u32)r4 + 0xa0;
+    if (gGraphicsCommandContext->f8 - gGraphicsCommandContext->f0 > gGraphicsCommandContext->f4) return;
     *(vu32 *)0x4000440 = 0;
-    G3_LoadMtx44(data_027e1074);
+    G3_LoadMtx44(gGraphicsClippedQuadProjectionMatrix);
     *(vu32 *)0x4000440 = 2;
     *(vu32 *)0x4000444 = 0;
-    G3_LoadMtx43(data_027e1244);
+    G3_LoadMtx43(gGraphicsQuadViewMatrix);
     q->f8 += L.w[idx];
     G3_MultTransMtx33(a1, q);
     do { } while (G3X_GetClipMtx((u8 *)r4 + 0x14) != 0);
@@ -157,10 +157,10 @@ lc:
     goto wc;
 wb:
     {
-        r6 = (Cmd *)data_027e1070->f8;
-        data_027e1070->f8 = (u32)r6 + 0xa0;
-        if (data_027e1070->f8 - data_027e1070->f0 > data_027e1070->f4) return;
-        *(Blk *)r6 = *(&data_027e117c);
+        r6 = (Cmd *)gGraphicsCommandContext->f8;
+        gGraphicsCommandContext->f8 = (u32)r6 + 0xa0;
+        if (gGraphicsCommandContext->f8 - gGraphicsCommandContext->f0 > gGraphicsCommandContext->f4) return;
+        *(Blk *)r6 = *(&gGraphicsCommandTemplateHeader);
         r6->f4 = (p->f0 << 4) | 0xc0 | (Graphics_AdvancePolygonId() << 24) | (p->b4 << 16);
         r6->f8 = (p->f28 >> 3) | (p->fc << 26) | (p->f10 << 30) | (p->f14 << 20)
                | (p->f18 << 23) | (p->f1c << 16) | (p->f20 << 18) | (p->f24 << 29);
@@ -183,7 +183,7 @@ wb:
         r6->f88 = pk(r5->b[3], r5->a[3]);
         r6->f90 = (u16)r5->x[3] | ((u32)(u16)r5->y[3] << 16);
         r6->f94 = 0;
-        *(P8 *)&r6->f98 = *(P8 *)data_027e1174;
+        *(P8 *)&r6->f98 = *(P8 *)gGraphicsCommandTrailer;
         func_ov000_01ffaf1c(r6, 0xa0, q->f8, idx);
         r5++;
     }

@@ -13,7 +13,7 @@ typedef struct {
     u32 capB;
     u32 nb;
 } Ctx;
-extern Ctx *data_027e1070;
+extern Ctx *gGraphicsCommandContext;
 extern void func_ov000_01ffad40(void);
 extern void DC_FlushRange(u32, u32);
 extern void MI_SendGXCommand(s32, u32, u32);
@@ -36,31 +36,31 @@ void func_ov000_01ffada4(void)
     i = 0;
     goto c1;
 b1:
-    e = data_027e1070->b + i;
+    e = gGraphicsCommandContext->b + i;
     if (e->type == 0x11) goto n1;
     DC_FlushRange(e->a, e->b);
     MI_SendGXCommand(3, e->a, e->b);
 n1:
     i++;
 c1:
-    if (i < data_027e1070->nb) goto b1;
+    if (i < gGraphicsCommandContext->nb) goto b1;
     i = 0;
     goto c2;
 b2:
-    DC_FlushRange(data_027e1070->a[i].a, data_027e1070->a[i].b);
-    MI_SendGXCommand(3, data_027e1070->a[i].a, data_027e1070->a[i].b);
+    DC_FlushRange(gGraphicsCommandContext->a[i].a, gGraphicsCommandContext->a[i].b);
+    MI_SendGXCommand(3, gGraphicsCommandContext->a[i].a, gGraphicsCommandContext->a[i].b);
     i++;
 c2:
-    if (i < (*(Ctx *volatile *)&data_027e1070)->na) goto b2;
+    if (i < (*(Ctx *volatile *)&gGraphicsCommandContext)->na) goto b2;
     i = 0;
     goto c3;
 b3:
-    e3 = data_027e1070->b + i;
+    e3 = gGraphicsCommandContext->b + i;
     if (e3->type == 0x12) goto n3;
     DC_FlushRange(e3->a, e3->b);
     MI_SendGXCommand(3, e3->a, e3->b);
 n3:
     i++;
 c3:
-    if (i < data_027e1070->nb) goto b3;
+    if (i < gGraphicsCommandContext->nb) goto b3;
 }
