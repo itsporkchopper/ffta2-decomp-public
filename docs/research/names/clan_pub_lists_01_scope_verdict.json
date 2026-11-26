@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT_SCOPE94_UNCHANGED",
+  "map_sha256": "1ab7b0fcf3bb1256c6a0ae58fc1aa6378228a1f0d64cb9297af29d61dc0bb006",
+  "root_check_sha256": "1f2073a4f86c03f26156c7e9543c553d67b597ba66d2ab3f4680c2dda810e9a2",
+  "reviewed_map": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/scope_independent_sdk/reviewed_map.tsv",
+    "sha256": "1ab7b0fcf3bb1256c6a0ae58fc1aa6378228a1f0d64cb9297af29d61dc0bb006",
+    "bytes": 13374
+  },
+  "author_map": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/scope_author/proposed_map.tsv",
+    "sha256": "1ab7b0fcf3bb1256c6a0ae58fc1aa6378228a1f0d64cb9297af29d61dc0bb006",
+    "bytes": 13374
+  },
+  "author_finish": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/scope_author/finish.json",
+    "sha256": "286305ac527f88b904b0ffc3ad0f23f597c439f32dcdacebf3092c855fc87109",
+    "bytes": 2674
+  },
+  "author_actual_root_companion": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/scope_author/root_witness_companion.json",
+    "sha256": "9e76d7f7f01faa3281c716f51205cfd715e09c6eedb3c0e74a40edcbab4592c1",
+    "bytes": 881
+  },
+  "root_check": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/scope_root_check/receipt.json",
+    "sha256": "1f2073a4f86c03f26156c7e9543c553d67b597ba66d2ab3f4680c2dda810e9a2",
+    "bytes": 3312
+  },
+  "root_log": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/scope_root_check/rebind.log",
+    "sha256": "1c319a8f17c28b96c9a79646f91843aa4809d12fe0a8e5285b04cf7e28abf8c2",
+    "bytes": 76
+  },
+  "reconstruction": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/scope_independent_sdk/reconstruction.json",
+    "sha256": "3dfbe4000901df5fcde3c1a44fce903aaa87974436e10a714d572982281f1eab",
+    "bytes": 140373
+  },
+  "independent_numeric_fields": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/scope_independent_sdk/independent_field_spans.json",
+    "sha256": "a6a38cf08587658c9a0015d8f6964b8598de1f90ca5a0da2b17ec0a8b39fa384",
+    "bytes": 19651
+  },
+  "retained_declarations": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/scope_independent_sdk/retained_declarations.json",
+    "sha256": "523798ce5b03b5417b90b2037c59d8c75f7623272b65c9c3d5c5f57ef3973d5b",
+    "bytes": 29134
+  },
+  "guard_precision": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/scope_independent_sdk/guard_precision.json",
+    "sha256": "32591c14eef10c7558269ce88196cec90245c9f4a40c5b19437518c3f88e1574",
+    "bytes": 1021
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/scope_independent_sdk/evidence.md",
+    "sha256": "7911f8157333117fd88b21ede69a6fa8ce32f1227a22ae978c08e3cd29e4b94c",
+    "bytes": 2994
+  },
+  "counts": {
+    "primary": 94,
+    "associated_tags": 5,
+    "observed": 223,
+    "selected_observations": 99,
+    "retained": 124,
+    "productive_files": 8,
+    "identifier_edits": 375,
+    "numeric_fields": 43,
+    "physical_field_parents": 18
+  },
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "requirements": [
+    "Exact94 primary map only, with5 associated tags and124 retained CLI declarations.",
+    "Preserve source types, all layouts/offsets/widths/signed bitfields, raw counts/flags/operands, partial carriers and physicalr0 behavior.",
+    "Arrays1/4 remain declaration views, not runtime/allocation bounds; raw unitResourceKey has no intrinsic ID taxonomy.",
+    "Apply scope before separate e440 global alias, or require an exact independently checked source/declaration bridge.",
+    "Root owns actual scoped apply and original-ROM gate."
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "status": "PASS",
+  "accepted_sha256": "bc6f40edac6377ed439d2eab5aefd92587bd49c45cd84204a112a96f91bef3e5",
+  "accepted": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/data_independent_b1/accepted.tsv",
+    "sha256": "bc6f40edac6377ed439d2eab5aefd92587bd49c45cd84204a112a96f91bef3e5",
+    "bytes": 2794
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/data_independent_b1/held.tsv",
+    "sha256": "963b9f5014d4c27376c74d8c39c9c20132d9e626b02820e21fbba12fbb8f9194",
+    "bytes": 688
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/data_author/final_metadata.json",
+    "sha256": "ee41970b7069c4c39731c1cb10c843488d11df1b8934b63f57b2136176f8f9f1",
+    "bytes": 1655
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/data_author/requirements.json",
+    "sha256": "468d3e14a981fb8498c08846a0b966283d2b87ffa4ced6073eb5b2c0cdd807b2",
+    "bytes": 1247
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/data_independent_b1/proofs.json",
+    "sha256": "37d9702aa4ac53e7943db1cafc71ef631b9d88a12c8d6a2c7cfe4d1e93650562",
+    "bytes": 21399
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/data_independent_b1/evidence.md",
+    "sha256": "751669899c70e0882c97f11ba8cb4bc2e28b8a85d78ac35af82042293a55634f",
+    "bytes": 7119
+  },
+  "verifier": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/data_independent_b1/verify.py",
+    "sha256": "8625927f283d3b49b5551b60b826ed77f02f51d8956e2ae2ed4a3697fec173db",
+    "bytes": 10171
+  },
+  "initial_verifier": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/data_independent_b1/verify_initial.py",
+    "sha256": "58298ded80df8123ec806c34a0974dd670175e339c1789266f2c9d157c22a45e",
+    "bytes": 9416
+  },
+  "counts": {
+    "accepted": 11,
+    "held": 3,
+    "complete_models": 22,
+    "linked_targets": 14,
+    "live_exports": 472,
+    "qualified_incoming": 23,
+    "qualified_outgoing": 1,
+    "C_paths": 7,
+    "config_paths": 1,
+    "identifier_edits": 29,
+    "moves": 0
+  },
+  "name_changes": 0,
+  "reason_changes": 0,
+  "holds_changed": 0,
+  "history_rows_replaced": 0,
+  "requirements": [
+    "Retain original linked/config bounds, all declarations and original data bytes.",
+    "Keep all three holds exact; do not infer transition/key tails or visibility byte1 as padding or unused.",
+    "Keep raw evaluation/property/mode/flag meanings, indexing and arithmetic/ABI behavior unchanged.",
+    "No application/native/link/ROM result is claimed by this read-only peer review."
+  ]
+}

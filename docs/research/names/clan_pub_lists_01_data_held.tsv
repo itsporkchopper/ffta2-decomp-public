@@ -1,0 +1,3 @@
+data	data_ov007_021421e8		drop	Retain80-byte owner: two32-byte key/count/value records participate in a raw property6 compatibility test, but the final16 bytes and whole-owner identity remain unproved. No complete table or padding claim.
+data	data_ov007_0214226c		drop	Retain24-byte owner: only first16 bytes are copied as entry-header transition descriptors; final8 bytes are a distinct unclassified byte group, not proved transition data or padding.
+data	data_ov007_02142612		drop	Retain16-byte transition preset: full copy is proved, but the exact variant/content panel operation remains unidentified after its image/control helpers. No layout-number or guessed header/category alias.

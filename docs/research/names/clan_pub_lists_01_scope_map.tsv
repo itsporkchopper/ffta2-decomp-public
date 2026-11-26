@@ -1,0 +1,95 @@
+function_symbol	scope	old	new	evidence
+ClanPub_CreateEntryHeader	type	Args	ClanPubEntryHeaderInitStorage	Eight-byte initialization storage consumed by 02133c80 message 1; byte3 alignment remains unclassified
+ClanPub_CreateEntryHeader	field:Args.a	a	messageOffset	02133c80 adds 0xfa0 for message child0xc; complete declared span 0x0+0x1
+ClanPub_CreateEntryHeader	param:ClanPub_CreateEntryHeader	a	messageOffset	02133c80 adds 0xfa0 for message child0xc
+ClanPub_CreateEntryHeader	field:Args.b	b	entryIndex	SetState state10 supplies selected index; handler displays index+1; complete declared span 0x1+0x1
+ClanPub_CreateEntryHeader	param:ClanPub_CreateEntryHeader	b	entryIndex	SetState state10 supplies selected index; handler displays index+1
+ClanPub_CreateEntryHeader	field:Args.c	c	entryCount	SetState supplies entry count; handler displays it unchanged; complete declared span 0x2+0x1
+ClanPub_CreateEntryHeader	param:ClanPub_CreateEntryHeader	c	entryCount	SetState supplies entry count; handler displays it unchanged
+ClanPub_CreateEntryHeader	field:Args.d	d	layoutResource	Handler forwards to UiElements_BuildFromLayout selector0x10; complete declared span 0x4+0x4
+ClanPub_CreateEntryHeader	param:ClanPub_CreateEntryHeader	d	layoutResource	Handler forwards to UiElements_BuildFromLayout selector0x10
+ClanPub_CreateEntryHeader	local:ClanPub_CreateEntryHeader:line9	t	createMessage	Only word1 receives init pointer; outer words0/2 remain unwritten
+ClanPub_GetSelectedEntry	type	Ent7c	ClanPubEntryStorage	Opaque complete 0x7c-byte entry stride; no field taxonomy
+ClanPub_GetSelectedEntry	type	Sx	ClanPubEntrySelectionView	Declared0x148-byte selection access view; one-entry prefix is not capacity
+ClanPub_GetSelectedEntry	field:Sx.count	count	entryCount	Unsigned bound for selected index; complete declared span 0x82+0x1
+ClanPub_GetSelectedEntry	field:Sx.idx	idx	selectedEntryIndex	Selects returned 0xcc+index*0x7c record; complete declared span 0x83+0x1
+ClanPub_GetSelectedEntry	field:Sx.ents	ents	entries	Entire declared one-record prefix; actual index is not newly bounded to1; complete declared span 0xcc+0x7c
+ClanPub_GetSelectedEntry	param:ClanPub_GetSelectedEntry	a	window	Null-checked selection view
+ClanPub_CopyEntrySlots	type	E	ClanPubEntrySlotView	Complete32-byte slot access view within 0x7c-byte entry stride or working storage+0xac
+ClanPub_CopyEntrySlots	field:E.n	n	nonzeroSlotCount	Setter caches count of nonzero copied slots; getter returns cached value without recomputation; complete declared span 0x4+0x1
+ClanPub_CopyEntrySlots	field:E.ptr	ptr	slotValues	Entire six-u32 slot storage; raw values are not proved pointers or intrinsic unit IDs; complete declared span 0x8+0x18
+ClanPub_CopyEntrySlots	param:ClanPub_CopyEntrySlots	a	window	Byte-based window/entry owner; declared pointer unchanged
+ClanPub_CopyEntrySlots	param:ClanPub_CopyEntrySlots	idx	entrySelector	-1 uses working storage+0xac; copy otherwise resolves CURRENT selected entry after upper test
+ClanPub_CopyEntrySlots	param:ClanPub_CopyEntrySlots	cnt	requestedSlotCount	Signed requested count; copy loop caps at6 but fill/negative-count behavior unchanged
+ClanPub_CopyEntrySlots	local:ClanPub_CopyEntrySlots:line17	e	entry	Selected working or record slot view
+ClanPub_CopyEntrySlots	local:ClanPub_CopyEntrySlots:line18	i	slotIndex	Copy loop index with existing six-slot cap
+ClanPub_SetEntrySlots	type	E	ClanPubEntrySlotView	Complete32-byte slot access view within 0x7c-byte entry stride or working storage+0xac
+ClanPub_SetEntrySlots	field:E.n	n	nonzeroSlotCount	Setter caches count of nonzero copied slots; getter returns cached value without recomputation; complete declared span 0x4+0x1
+ClanPub_SetEntrySlots	field:E.ptr	ptr	slotValues	Entire six-u32 slot storage; raw values are not proved pointers or intrinsic unit IDs; complete declared span 0x8+0x18
+ClanPub_SetEntrySlots	param:ClanPub_SetEntrySlots	a	window	Byte-based window/entry owner; declared pointer unchanged
+ClanPub_SetEntrySlots	param:ClanPub_SetEntrySlots	idx	entryIndex	-1 working storage; other values use0xcc+index*0x7c with existing unchecked behavior
+ClanPub_SetEntrySlots	param:ClanPub_SetEntrySlots	cnt	requestedSlotCount	Signed requested count; copy loop caps at6 but fill/negative-count behavior unchanged
+ClanPub_SetEntrySlots	local:ClanPub_SetEntrySlots:line18	e	entry	Selected working or record slot view
+ClanPub_SetEntrySlots	local:ClanPub_SetEntrySlots:line20	i	slotIndex	Copy loop index with existing six-slot cap
+MenuWidget_CreateMessageRequestHost	type	A	MenuWidgetMessageRequestInitStorage	Complete2-byte raw request operand; no program identity
+MenuWidget_CreateMessageRequestHost	type	B	MenuWidgetCreateMessageStorage	Declared12-byte create carrier; only init pointer written
+MenuWidget_CreateMessageRequestHost	field:A.a	a	requestOperand	Forwarded rawu16 to message-request host; program purpose remains unresolved; complete declared span 0x0+0x2
+MenuWidget_CreateMessageRequestHost	field:B.p	p	initArgs	Pointer to stack initialization storage in message word1; complete declared span 0x4+0x4
+MenuWidget_CreateMessageRequestHost	param:MenuWidget_CreateMessageRequestHost	a	requestOperand	Rawu16 forwarded to host; no stronger program-domain claim
+MenuWidget_CreateMessageRequestHost	local:MenuWidget_CreateMessageRequestHost:line9	s	initStorage	Two-byte zero-filled initialization storage
+MenuWidget_CreateMessageRequestHost	local:MenuWidget_CreateMessageRequestHost:line10	t	createMessage	Partially written outer carrier; x/y remain unwritten
+MenuWidget_CreateCompositeMenu	type	P	MenuWidgetCompositeInputFlags	Signed one-bit input flags; policies remain raw
+MenuWidget_CreateCompositeMenu	type	Q	MenuWidgetCompositeInitFlags	Unsigned one-bit initialization flags; signed-to-unsigned copies preserved
+MenuWidget_CreateCompositeMenu	type	A	MenuWidgetCompositeInitStorage	Entire8-byte zero-filled init storage; raw byte/u16 unchanged
+MenuWidget_CreateCompositeMenu	type	B	MenuWidgetCompositeCreateMessage	Entire12-byte declared create carrier; word0 unwritten, word2 remains raw
+MenuWidget_CreateCompositeMenu	field:A.q	q	flags	Whole flag storage; individual signed/unsigned bit policy remains unnamed; complete declared span 0x4+0x4
+MenuWidget_CreateCompositeMenu	field:B.p	p	initArgs	Pointer in message word1 to eight-byte init storage; complete declared span 0x4+0x4
+MenuWidget_CreateCompositeMenu	param:MenuWidget_CreateCompositeMenu	p	inputFlags	Optional signed one-bit flag source; raw b0/b1 policies unchanged
+MenuWidget_CreateCompositeMenu	local:MenuWidget_CreateCompositeMenu:line11	s	initStorage	Entire8-byte zero-filled init storage
+MenuWidget_CreateCompositeMenu	local:MenuWidget_CreateCompositeMenu:line12	t	createMessage	Partial outer carrier; raw c remains unchanged
+MenuWidget_SetupIconTextList	type	Ent	MenuWidgetIconTextRow	Complete4-byte generated row; drawing callback consumes same stride
+MenuWidget_SetupIconTextList	type	Src	MenuWidgetIconTextSourceView	Declared10-byte source prefix; nested e[1] is not capacity
+MenuWidget_SetupIconTextList	type	Q	MenuWidgetListChildView	Declared0x80-byte child access view with pointer+0x7c
+MenuWidget_SetupIconTextList	type	P	MenuWidgetListElementView	Declared0x18-byte element access view with list pointer+0x14
+MenuWidget_SetupIconTextList	type	S	MenuWidgetIconTextListView	Declared0x404-byte window access view; opaque spans and raw bits unchanged
+MenuWidget_SetupIconTextList	field:Ent.id	id	messageId	Generated0xaffa or source offset+0x2af8; DrawIconTextListItem passes to UiText_SetMessage; complete declared span 0x0+0x2
+MenuWidget_SetupIconTextList	field:Ent.mode	mode	rowKind	Raw discriminant0/1 controls callback icon/value path; no named enum; complete declared span 0x2+0x1
+MenuWidget_SetupIconTextList	field:Ent.v	v	displayedValue	Callback forwards to UiNumber_UpdateDigitImages;0xff special-row marker preserved; complete declared span 0x3+0x1
+MenuWidget_SetupIconTextList	field:Src.cnt	cnt	sourceRowCount	Loop bound only; no new four-entry capacity assertion; complete declared span 0x5+0x1
+MenuWidget_SetupIconTextList	field:Src.id	id	messageOffset	Nested entry message offset added to0x2af8; complete declared span 0x6+0x2
+MenuWidget_SetupIconTextList	field:Src.v	v	displayedValue	Nested entry value copied to generated row numeric display; complete declared span 0x8+0x1
+MenuWidget_SetupIconTextList	field:Src.e	e	entries	Whole declared single-entry prefix only; complete declared span 0x6+0x4
+MenuWidget_SetupIconTextList	field:Q.p7c	p7c	childWindow	Child pointer subsequently used for element group+0x24; complete declared span 0x7c+0x4
+MenuWidget_SetupIconTextList	field:P.p14	p14	listState	Element0x65 payload passed to list APIs; complete declared span 0x14+0x4
+MenuWidget_SetupIconTextList	field:S.p2f0	p2f0	sourceData	Pointer consumed as row source; raw w0 optional-row value remains unnamed; complete declared span 0x2f0+0x4
+MenuWidget_SetupIconTextList	field:S.ents	ents	rows	Complete declared four-row array; unchecked producer count remains; complete declared span 0x2f4+0x10
+MenuWidget_SetupIconTextList	field:S.f308	f308	rowCount	Reset then incremented for each generated row including optional row; complete declared span 0x308+0x1
+MenuWidget_SetupIconTextList	field:S.p3ec	p3ec	listState	Element0x65 payload cached and passed to list APIs; complete declared span 0x3ec+0x4
+MenuWidget_SetupIconTextList	field:S.f3f6	f3f6	cachedVisibleRowCount	Zero-tested cache of u32 visible-row count narrowed tou8; complete declared span 0x3f6+0x1
+MenuWidget_SetupIconTextList	field:S.f400	f400	resourceLoadGroup	0213b45c stores ResourceLoad_Start result here; type11 query consumes it; complete declared span 0x400+0x4
+MenuWidget_SetupIconTextList	param:MenuWidget_SetupIconTextList	a	window	Icon/text list setup owner
+MenuWidget_SetupIconTextList	local:MenuWidget_SetupIconTextList:line54	e	row	Generated row pointer
+MenuWidget_SetupIconTextList	local:MenuWidget_SetupIconTextList:line55	t	childWindow	List child pointer used for group+0x24
+MenuWidget_SetupIconTextList	local:MenuWidget_SetupIconTextList:line56	i	sourceIndex	Source-entry loop index
+MenuWidget_SetupUnitPreviewList	type	Q	MenuWidgetListChildView	Declared0x80-byte list child access view
+MenuWidget_SetupUnitPreviewList	type	P	MenuWidgetPreviewListElementView	Declared0x18-byte element prefix; f10 meaning held
+MenuWidget_SetupUnitPreviewList	type	Ee	MenuWidgetUnitPreviewEntryStorage	Entire0x20-byte declared entry storage; only key+8 is named
+MenuWidget_SetupUnitPreviewList	type	S	MenuWidgetUnitPreviewListView	Declared0x408-byte access view; arrays4 are declarations not runtime capacity guarantees
+MenuWidget_SetupUnitPreviewList	field:Q.p7c	p7c	childWindow	List child pointer used for element group+0x24; complete declared span 0x7c+0x4
+MenuWidget_SetupUnitPreviewList	field:P.f12	f12	rowStepY	Copied to owner+0x312; callback uses as vertical row multiplier; complete declared span 0x12+0x2
+MenuWidget_SetupUnitPreviewList	field:P.p14	p14	listState	Element0x6e payload passed to list APIs; complete declared span 0x14+0x4
+MenuWidget_SetupUnitPreviewList	field:Ee.f8	f8	unitResourceKey	Raw entry word passed as type12 resource lookup key; callback also queries its unit properties; no intrinsic ID/range claim; complete declared span 0x8+0x4
+MenuWidget_SetupUnitPreviewList	field:S.f309	f309	previewCount	Helper return narrowed tou8; ignored third argument4 proves no capacity bound; complete declared span 0x309+0x1
+MenuWidget_SetupUnitPreviewList	field:S.f30c	f30c	mapViewX	Signed16 output of Map_GetViewPosition used by callback projected x; complete declared span 0x30c+0x2
+MenuWidget_SetupUnitPreviewList	field:S.f30e	f30e	mapViewY	Signed16 output of Map_GetViewPosition used by callback projected y; complete declared span 0x30e+0x2
+MenuWidget_SetupUnitPreviewList	field:S.f312	f312	rowStepY	Callback computes mapViewY+listY+rowStepY*(row+1)-0x10; complete declared span 0x312+0x2
+MenuWidget_SetupUnitPreviewList	field:S.f314	f314	previewEntries	Whole declared four entries of32bytes; counts remain unchecked; complete declared span 0x314+0x80
+MenuWidget_SetupUnitPreviewList	field:S.f394	f394	runtimeUnits	Whole four-u32 type12 lookup result array; passed to UnitActor_GetRenderInstanceByUnit; complete declared span 0x394+0x10
+MenuWidget_SetupUnitPreviewList	field:S.p3f0	p3f0	listState	Element0x6e payload cached for list operations; complete declared span 0x3f0+0x4
+MenuWidget_SetupUnitPreviewList	field:S.f3f7	f3f7	cachedVisibleRowCount	Zero-tested cache of u32 visible-row count narrowed tou8; complete declared span 0x3f7+0x1
+MenuWidget_SetupUnitPreviewList	field:S.f404	f404	resourceLoadGroup	0213b45c conditionally initializes from ResourceLoad_Start result; type12 query consumes group; complete declared span 0x404+0x4
+MenuWidget_SetupUnitPreviewList	param:MenuWidget_SetupUnitPreviewList	a	window	Unit preview list setup owner
+MenuWidget_SetupUnitPreviewList	local:MenuWidget_SetupUnitPreviewList:line51	t	childWindow	List child used for element group+0x24
+MenuWidget_SetupUnitPreviewList	local:MenuWidget_SetupUnitPreviewList:line52	i	previewIndex	Preview iteration index; no new count bound
+MenuWidget_SetupUnitPreviewList	local:MenuWidget_SetupUnitPreviewList:line53	p	listElement	Element0x6e prefix
+MenuWidget_SetupUnitPreviewList	local:MenuWidget_SetupUnitPreviewList:line55	v	unitResourceKey	Raw entry word used as type12 lookup key

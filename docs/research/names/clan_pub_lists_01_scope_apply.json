@@ -1,0 +1,38 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "1ab7b0fcf3bb1256c6a0ae58fc1aa6378228a1f0d64cb9297af29d61dc0bb006",
+  "verdict_sha256": "1f4b97a9bce47fd6037eee71845080db2b61dd9a024f2509b18217b8b16ed59b",
+  "preceding_receipt_sha256": "1f2073a4f86c03f26156c7e9543c553d67b597ba66d2ab3f4680c2dda810e9a2",
+  "originals": {
+    "src/ov007/ClanPub_CreateEntryHeader.c": "7418dd7e25ac76f5a340c3a5089283b91f8715f846855c7a5c75169cfbdcd21c",
+    "src/ov007/ClanPub_GetSelectedEntry.c": "bc0e32695ff7f615928f388fc60c0c8aa6cac1bd234e497f6edd2c024f8f16a3",
+    "src/ov007/ClanPub_CopyEntrySlots.c": "8df3e863127064276a95bb9acd302ad75f06deba8e0af460f301e49049af5775",
+    "src/ov007/ClanPub_SetEntrySlots.c": "afb3f9c213ee44ba5d10106da72fe3593f3a13c501ae78d0bc49011dc3c793bd",
+    "src/ov007/MenuWidget_CreateMessageRequestHost.c": "2452055a6ff63f44b43bf68c01cb5535fc33a1b6a5ca0064a2b8d02eb79db615",
+    "src/ov007/MenuWidget_CreateCompositeMenu.c": "96d96aae1de7d0b4b2adbe38b031b05ea256d0830201bc26d2d0949b2f6be96b",
+    "src/ov007/MenuWidget_SetupIconTextList.c": "e0afd57e765699a0d8102dea179b92c8634861fc0252ab40bef7c6c3729dca48",
+    "src/ov007/MenuWidget_SetupUnitPreviewList.c": "9a64697acb91d4d39c5a274e5185c6dd03e54ada12b25cf45f38e72160a09e25"
+  },
+  "scratch": {
+    "ov007/ClanPub_CopyEntrySlots.c": "cb60a062fa584ea0ba3c1e0cf948cd677271276d0dc0cc5a2ec0514137c4c250",
+    "ov007/ClanPub_CreateEntryHeader.c": "78cc72df37f9bd6e2e50e11e6c60da9b702294c30df7cadb16ec69193906b627",
+    "ov007/ClanPub_GetSelectedEntry.c": "dee0cc577fedb4e76775ed00c44cb086ec245c5fc126e4a06b2ecbd5126e8448",
+    "ov007/ClanPub_SetEntrySlots.c": "b780c1089e0531633e084be86f9c1a8c56b035fa2703d6487dd21eb436b2171f",
+    "ov007/MenuWidget_CreateCompositeMenu.c": "cda28c6ba8b46d55a6563607218733291ba74fb1bae0b2055e9299061bedebf5",
+    "ov007/MenuWidget_CreateMessageRequestHost.c": "c4512b6ef315430b377c3dfa1c2750cd6bb3cdad8179a76f1fc152a5d0982f78",
+    "ov007/MenuWidget_SetupIconTextList.c": "65b7d3962ec525fbb3853b1d184735f60c843ed4a1254ee02ef00a48e88762ee",
+    "ov007/MenuWidget_SetupUnitPreviewList.c": "3378109e7fc673a17a7792f7c752fa7d9406a04923191badb9c40d766998e585"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/clan_pub_lists_round_01/scope_root_apply/scratch",
+  "sources": {
+    "src/ov007/ClanPub_CopyEntrySlots.c": "cb60a062fa584ea0ba3c1e0cf948cd677271276d0dc0cc5a2ec0514137c4c250",
+    "src/ov007/ClanPub_CreateEntryHeader.c": "78cc72df37f9bd6e2e50e11e6c60da9b702294c30df7cadb16ec69193906b627",
+    "src/ov007/ClanPub_GetSelectedEntry.c": "dee0cc577fedb4e76775ed00c44cb086ec245c5fc126e4a06b2ecbd5126e8448",
+    "src/ov007/ClanPub_SetEntrySlots.c": "b780c1089e0531633e084be86f9c1a8c56b035fa2703d6487dd21eb436b2171f",
+    "src/ov007/MenuWidget_CreateCompositeMenu.c": "cda28c6ba8b46d55a6563607218733291ba74fb1bae0b2055e9299061bedebf5",
+    "src/ov007/MenuWidget_CreateMessageRequestHost.c": "c4512b6ef315430b377c3dfa1c2750cd6bb3cdad8179a76f1fc152a5d0982f78",
+    "src/ov007/MenuWidget_SetupIconTextList.c": "65b7d3962ec525fbb3853b1d184735f60c843ed4a1254ee02ef00a48e88762ee",
+    "src/ov007/MenuWidget_SetupUnitPreviewList.c": "3378109e7fc673a17a7792f7c752fa7d9406a04923191badb9c40d766998e585"
+  },
+  "log_sha256": "07c5c793c4225b0f27543cce3c996388532c9c7b2e994ada98799d25d12756d9"
+}

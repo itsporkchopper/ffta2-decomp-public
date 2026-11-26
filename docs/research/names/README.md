@@ -927,3 +927,31 @@ The ROM build at `229dc814` matches the original byte for byte. The gate
 verified 38 source hashes, 11 function extents and 458 data exports. The
 scope inventory counted 10,917 primary bindings across 72 maps.
 [Combined ROM verification](clan_pub_frontier_01_full_gate.json)
+
+## Clan Pub and list widgets
+
+Ten OV007 function names cover string and element collection, list
+refresh, indexed row drawing, entry initialization and text-panel
+lifecycle. Six entry and state wrappers still have open selector or
+ownership roles.
+[Function names](clan_pub_lists_01_functions_accepted.tsv)
+[Function review](clan_pub_lists_01_functions_verdict.json)
+[Open function labels](clan_pub_lists_01_functions_held.tsv)
+
+Eleven data names describe slot evaluation tables, resource descriptors
+and keys, image element IDs, visibility storage and a text-panel
+transition. Two data symbols have unclassified trailing bytes. A
+third has a verified transition use and an open panel operation.
+[Data names](clan_pub_lists_01_data_accepted.tsv)
+[Data review](clan_pub_lists_01_data_verdict.json)
+[Open data labels](clan_pub_lists_01_data_held.tsv)
+[Symbol application receipt](clan_pub_lists_01_alias_apply.json)
+
+Eight Clan Pub and widget sources gained 94 scoped names, including 43
+fields. Independent reconstruction reproduced all 375 identifier edits
+and accounted for 124 retained declarations. The scope edits preceded
+the collector rename in the unit-preview list source, which matched
+natively after both changes.
+[Scope map](clan_pub_lists_01_scope_map.tsv)
+[Scope review](clan_pub_lists_01_scope_verdict.json)
+[Scope application receipt](clan_pub_lists_01_scope_apply.json)

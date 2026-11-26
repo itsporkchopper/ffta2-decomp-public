@@ -1,0 +1,45 @@
+{
+  "status": "PASS",
+  "accepted": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/functions_independent_sdk/accepted.tsv",
+    "sha256": "4e2f0768c03e4dc7f0af2b2e1a74c313b7e9ab6ede790e7a2f01c7d61798699e",
+    "bytes": 2523
+  },
+  "reviewed_holds": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/functions_independent_sdk/held.tsv",
+    "sha256": "4226901234d63adcd33c4161338064e5ef73bfb870a6d081affc5eb8c0528c90",
+    "bytes": 2351
+  },
+  "author_ready": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/functions_author/ready.json",
+    "sha256": "ce591a9ff32167b973cba0a68c503531e7fcda106944e0c68729c7ce84dfb45f",
+    "bytes": 1541
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/functions_independent_sdk/proofs.json",
+    "sha256": "2e397cf9bed321aeac291ad0682ed64f039829f7ad2c0a2aa20845f99749ec98",
+    "bytes": 4730
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/clan_pub_lists_round_01/functions_independent_sdk/evidence.md",
+    "sha256": "887b25f164d93c3104ecc249f927984227eacf61342e32bf67a0fdabef84bb32",
+    "bytes": 2621
+  },
+  "counts": {
+    "candidates": 16,
+    "accepted": 10,
+    "held": 6,
+    "name_fixes": 0,
+    "reason_fixes": 0,
+    "complete_current_models": 32,
+    "all16_original_ARM_words": 473,
+    "all16_incoming": 35,
+    "all16_outgoing": 55
+  },
+  "requirements": [
+    "Apply only exact final10 table; keep all6 held dispositions and unrelated historical records.",
+    "Preserve all raw fields/modes/counts/indices, omitted operands, physicalr0 quirks, stack carriers, source types and behavior.",
+    "No allocation capacity, source type, lifetime, immediate-free, success or raw-policy interpretation is authorized.",
+    "Root owns actual identifier projection/native/application and full original-ROM gate."
+  ]
+}
