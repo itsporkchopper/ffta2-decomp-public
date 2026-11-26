@@ -1,0 +1,154 @@
+{
+  "status": "THIRTEEN_COMPLETE_EXISTING_FIELDS",
+  "fields": [
+    {
+      "type": "P",
+      "old": "f4",
+      "new": "sharedBuffer",
+      "byte_offset": 4,
+      "bytes": 4,
+      "declared_type": "u8 *",
+      "source_identifier_offset": 311,
+      "line": 25,
+      "whole_span_selected": true
+    },
+    {
+      "type": "P",
+      "old": "f10",
+      "new": "fifoReceiveBuffer",
+      "byte_offset": 16,
+      "bytes": 4,
+      "declared_type": "M *",
+      "source_identifier_offset": 338,
+      "line": 27,
+      "whole_span_selected": true
+    },
+    {
+      "type": "P",
+      "old": "f18",
+      "new": "commandCallbacks",
+      "byte_offset": 24,
+      "bytes": 176,
+      "declared_type": "Fn[44]",
+      "source_identifier_offset": 376,
+      "line": 30,
+      "whole_span_selected": true
+    },
+    {
+      "type": "P",
+      "old": "fc8",
+      "new": "indicationCallback",
+      "byte_offset": 200,
+      "bytes": 4,
+      "declared_type": "Fn",
+      "source_identifier_offset": 394,
+      "line": 31,
+      "whole_span_selected": true
+    },
+    {
+      "type": "P",
+      "old": "fcc",
+      "new": "portCallbacks",
+      "byte_offset": 204,
+      "bytes": 64,
+      "declared_type": "Fn[16]",
+      "source_identifier_offset": 406,
+      "line": 32,
+      "whole_span_selected": true
+    },
+    {
+      "type": "P",
+      "old": "f10c",
+      "new": "portCallbackArguments",
+      "byte_offset": 268,
+      "bytes": 64,
+      "declared_type": "u32[16]",
+      "source_identifier_offset": 423,
+      "line": 33,
+      "whole_span_selected": true
+    },
+    {
+      "type": "G",
+      "old": "p",
+      "new": "callbackState",
+      "byte_offset": 4,
+      "bytes": 4,
+      "declared_type": "P *",
+      "source_identifier_offset": 518,
+      "line": 41,
+      "whole_span_selected": true
+    },
+    {
+      "type": "G",
+      "old": "t50",
+      "new": "callbackType",
+      "byte_offset": 80,
+      "bytes": 2,
+      "declared_type": "u16",
+      "source_identifier_offset": 548,
+      "line": 43,
+      "whole_span_selected": true
+    },
+    {
+      "type": "G",
+      "old": "f54",
+      "new": "portEventCode",
+      "byte_offset": 84,
+      "bytes": 2,
+      "declared_type": "u16",
+      "source_identifier_offset": 558,
+      "line": 43,
+      "whole_span_selected": true
+    },
+    {
+      "type": "G",
+      "old": "f56",
+      "new": "portIndex",
+      "byte_offset": 86,
+      "bytes": 2,
+      "declared_type": "u16",
+      "source_identifier_offset": 563,
+      "line": 43,
+      "whole_span_selected": true
+    },
+    {
+      "type": "G",
+      "old": "f6c",
+      "new": "callbackArgument",
+      "byte_offset": 108,
+      "bytes": 4,
+      "declared_type": "u32",
+      "source_identifier_offset": 642,
+      "line": 48,
+      "whole_span_selected": true
+    },
+    {
+      "type": "G",
+      "old": "pad64",
+      "new": "portCallbackMetadata",
+      "byte_offset": 100,
+      "bytes": 6,
+      "declared_type": "u8[6]",
+      "source_identifier_offset": 611,
+      "line": 46,
+      "whole_span_selected": true
+    },
+    {
+      "type": "G",
+      "old": "pad74",
+      "new": "portCallbackTail",
+      "byte_offset": 116,
+      "bytes": 24,
+      "declared_type": "u8[24]",
+      "source_identifier_offset": 672,
+      "line": 50,
+      "whole_span_selected": true
+    }
+  ],
+  "parent_sizes": {
+    "M": 36,
+    "P": 340,
+    "G": 148
+  },
+  "limits": "Sizes describe existing32-bit ARM C access views only. No complete payload/allocation/unused-byte claim; all unselected fields stay exact."
+}

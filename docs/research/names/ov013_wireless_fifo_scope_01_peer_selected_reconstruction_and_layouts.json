@@ -1,0 +1,2821 @@
+{
+  "status": "PASS39_SCOPED_BINDINGS_FOUR_EXACT_SCRATCH_OUTPUTS_219_IDENTIFIERS",
+  "exact_map": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/map.tsv",
+    "sha256": "f8f03d0976f7c07285d4f2c90a03fd2069665835d52dc436fba4a6ab55f857ea",
+    "bytes": 7635
+  },
+  "exact_Root_check": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/receipt.json",
+    "sha256": "77cbeb047e870e2c4c148db241fb9d47f758a4e19e36d57ef25a4df965ff889d",
+    "bytes": 2258
+  },
+  "files": [
+    {
+      "owner": "WM_SetGameInfo",
+      "original_sha256": "42628a0f0e50cacdce4e8dc0cc8bdfa38babe3651679ce57f54ec36bbe16abc5",
+      "actual_scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/scratch/ov013/WM_SetGameInfo.c",
+        "sha256": "52201f1f719ec5fe479880453c7c75c76e6bf118dc5b9d897feb6d0f187ce675",
+        "bytes": 1018
+      },
+      "identifier_edits": 18,
+      "anchors": [
+        {
+          "offset": 366,
+          "old": "a",
+          "new": "callbackAddress",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 366
+        },
+        {
+          "offset": 375,
+          "old": "b",
+          "new": "gameInfo",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 389
+        },
+        {
+          "offset": 382,
+          "old": "c",
+          "new": "gameInfoLength",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 403
+        },
+        {
+          "offset": 415,
+          "old": "r",
+          "new": "result",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 449
+        },
+        {
+          "offset": 423,
+          "old": "r",
+          "new": "result",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 462
+        },
+        {
+          "offset": 462,
+          "old": "r",
+          "new": "result",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 506
+        },
+        {
+          "offset": 487,
+          "old": "r",
+          "new": "result",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 536
+        },
+        {
+          "offset": 504,
+          "old": "b",
+          "new": "gameInfo",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 558
+        },
+        {
+          "offset": 546,
+          "old": "c",
+          "new": "gameInfoLength",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 607
+        },
+        {
+          "offset": 600,
+          "old": "b",
+          "new": "gameInfo",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 674
+        },
+        {
+          "offset": 636,
+          "old": "c",
+          "new": "gameInfoLength",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 717
+        },
+        {
+          "offset": 691,
+          "old": "c",
+          "new": "gameInfoLength",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 785
+        },
+        {
+          "offset": 726,
+          "old": "a",
+          "new": "callbackAddress",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 833
+        },
+        {
+          "offset": 734,
+          "old": "r",
+          "new": "result",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 855
+        },
+        {
+          "offset": 796,
+          "old": "c",
+          "new": "gameInfoLength",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 922
+        },
+        {
+          "offset": 817,
+          "old": "r",
+          "new": "result",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 956
+        },
+        {
+          "offset": 835,
+          "old": "r",
+          "new": "result",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 979
+        },
+        {
+          "offset": 859,
+          "old": "r",
+          "new": "result",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 1008
+        }
+      ],
+      "exact_independent_projection": true,
+      "exact_inverse": true,
+      "macro_definitions_unchanged": true
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "original_sha256": "66564d999f9838238c8c6f2ca90985f06449a43ff39485d242b58202167df74f",
+      "actual_scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/scratch/ov013/WMi_SendCommand.c",
+        "sha256": "d7936f18fd760f05fa1dd8541596abb175d85f32e195f6aa616b1bb25cd7e24e",
+        "bytes": 1006
+      },
+      "identifier_edits": 21,
+      "anchors": [
+        {
+          "offset": 430,
+          "old": "n",
+          "new": "argumentCount",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 430
+        },
+        {
+          "offset": 452,
+          "old": "ap",
+          "new": "arguments",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 464
+        },
+        {
+          "offset": 461,
+          "old": "p",
+          "new": "commandBuffer",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 480
+        },
+        {
+          "offset": 468,
+          "old": "i",
+          "new": "argumentIndex",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 499
+        },
+        {
+          "offset": 475,
+          "old": "r",
+          "new": "fifoResult",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 518
+        },
+        {
+          "offset": 487,
+          "old": "p",
+          "new": "commandBuffer",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 539
+        },
+        {
+          "offset": 538,
+          "old": "p",
+          "new": "commandBuffer",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 602
+        },
+        {
+          "offset": 562,
+          "old": "ap",
+          "new": "arguments",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 638
+        },
+        {
+          "offset": 566,
+          "old": "n",
+          "new": "argumentCount",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 649
+        },
+        {
+          "offset": 579,
+          "old": "i",
+          "new": "argumentIndex",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 674
+        },
+        {
+          "offset": 586,
+          "old": "i",
+          "new": "argumentIndex",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 693
+        },
+        {
+          "offset": 590,
+          "old": "n",
+          "new": "argumentCount",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 709
+        },
+        {
+          "offset": 593,
+          "old": "i",
+          "new": "argumentIndex",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 724
+        },
+        {
+          "offset": 606,
+          "old": "p",
+          "new": "commandBuffer",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 749
+        },
+        {
+          "offset": 609,
+          "old": "i",
+          "new": "argumentIndex",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 764
+        },
+        {
+          "offset": 625,
+          "old": "ap",
+          "new": "arguments",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 792
+        },
+        {
+          "offset": 653,
+          "old": "p",
+          "new": "commandBuffer",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 827
+        },
+        {
+          "offset": 668,
+          "old": "r",
+          "new": "fifoResult",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 854
+        },
+        {
+          "offset": 695,
+          "old": "p",
+          "new": "commandBuffer",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 890
+        },
+        {
+          "offset": 730,
+          "old": "p",
+          "new": "commandBuffer",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 937
+        },
+        {
+          "offset": 745,
+          "old": "r",
+          "new": "fifoResult",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 964
+        }
+      ],
+      "exact_independent_projection": true,
+      "exact_inverse": true,
+      "macro_definitions_unchanged": true
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "original_sha256": "3d10a81154a5b8543d6f3038455a73875f2904949e768b207718a33beefc9879",
+      "actual_scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/scratch/ov013/WMi_SendCommandDirect.c",
+        "sha256": "d6b7095329fcddb86cdee0a025ab4c202c0a0362a138b8d8c6a1d236f30c22ab",
+        "bytes": 749
+      },
+      "identifier_edits": 15,
+      "anchors": [
+        {
+          "offset": 321,
+          "old": "src",
+          "new": "commandData",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 321
+        },
+        {
+          "offset": 330,
+          "old": "n",
+          "new": "commandLength",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 338
+        },
+        {
+          "offset": 344,
+          "old": "p",
+          "new": "commandBuffer",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 364
+        },
+        {
+          "offset": 355,
+          "old": "r",
+          "new": "fifoResult",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 387
+        },
+        {
+          "offset": 362,
+          "old": "p",
+          "new": "commandBuffer",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 403
+        },
+        {
+          "offset": 401,
+          "old": "p",
+          "new": "commandBuffer",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 454
+        },
+        {
+          "offset": 435,
+          "old": "src",
+          "new": "commandData",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 500
+        },
+        {
+          "offset": 440,
+          "old": "p",
+          "new": "commandBuffer",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 513
+        },
+        {
+          "offset": 443,
+          "old": "n",
+          "new": "commandLength",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 528
+        },
+        {
+          "offset": 465,
+          "old": "p",
+          "new": "commandBuffer",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 562
+        },
+        {
+          "offset": 468,
+          "old": "n",
+          "new": "commandLength",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 577
+        },
+        {
+          "offset": 476,
+          "old": "r",
+          "new": "fifoResult",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 597
+        },
+        {
+          "offset": 503,
+          "old": "p",
+          "new": "commandBuffer",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 633
+        },
+        {
+          "offset": 538,
+          "old": "p",
+          "new": "commandBuffer",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 680
+        },
+        {
+          "offset": 553,
+          "old": "r",
+          "new": "fifoResult",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 707
+        }
+      ],
+      "exact_independent_projection": true,
+      "exact_inverse": true,
+      "macro_definitions_unchanged": true
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "original_sha256": "b50870cb920f1dd61adb72b6fb33b533e1e4f4c20608bc650a8c005968b5cdd3",
+      "actual_scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/scratch/ov013/WmReceiveFifo.c",
+        "sha256": "58d01f0516b357e4c928e5e6a1bc9e1705e834a606103c918748716869dab182",
+        "bytes": 7274
+      },
+      "identifier_edits": 165,
+      "anchors": [
+        {
+          "offset": 27,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 27
+        },
+        {
+          "offset": 45,
+          "old": "Fn",
+          "new": "WmFifoCallback",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 69
+        },
+        {
+          "offset": 56,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 92
+        },
+        {
+          "offset": 78,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 138
+        },
+        {
+          "offset": 266,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 350
+        },
+        {
+          "offset": 311,
+          "old": "f4",
+          "new": "sharedBuffer",
+          "scope": "exact field:P.f4 declaration",
+          "after_offset": 419
+        },
+        {
+          "offset": 335,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 453
+        },
+        {
+          "offset": 338,
+          "old": "f10",
+          "new": "fifoReceiveBuffer",
+          "scope": "exact field:P.f10 declaration",
+          "after_offset": 480
+        },
+        {
+          "offset": 373,
+          "old": "Fn",
+          "new": "WmFifoCallback",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 529
+        },
+        {
+          "offset": 376,
+          "old": "f18",
+          "new": "commandCallbacks",
+          "scope": "exact field:P.f18 declaration",
+          "after_offset": 544
+        },
+        {
+          "offset": 391,
+          "old": "Fn",
+          "new": "WmFifoCallback",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 572
+        },
+        {
+          "offset": 394,
+          "old": "fc8",
+          "new": "indicationCallback",
+          "scope": "exact field:P.fc8 declaration",
+          "after_offset": 587
+        },
+        {
+          "offset": 403,
+          "old": "Fn",
+          "new": "WmFifoCallback",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 611
+        },
+        {
+          "offset": 406,
+          "old": "fcc",
+          "new": "portCallbacks",
+          "scope": "exact field:P.fcc declaration",
+          "after_offset": 626
+        },
+        {
+          "offset": 423,
+          "old": "f10c",
+          "new": "portCallbackArguments",
+          "scope": "exact field:P.f10c declaration",
+          "after_offset": 653
+        },
+        {
+          "offset": 463,
+          "old": "P",
+          "new": "WmFifoCallbackStateView",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 710
+        },
+        {
+          "offset": 515,
+          "old": "P",
+          "new": "WmFifoCallbackStateView",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 784
+        },
+        {
+          "offset": 518,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "exact field:G.p declaration",
+          "after_offset": 809
+        },
+        {
+          "offset": 548,
+          "old": "t50",
+          "new": "callbackType",
+          "scope": "exact field:G.t50 declaration",
+          "after_offset": 851
+        },
+        {
+          "offset": 558,
+          "old": "f54",
+          "new": "portEventCode",
+          "scope": "exact field:G.f54 declaration",
+          "after_offset": 870
+        },
+        {
+          "offset": 563,
+          "old": "f56",
+          "new": "portIndex",
+          "scope": "exact field:G.f56 declaration",
+          "after_offset": 885
+        },
+        {
+          "offset": 611,
+          "old": "pad64",
+          "new": "portCallbackMetadata",
+          "scope": "exact field:G.pad64 declaration",
+          "after_offset": 939
+        },
+        {
+          "offset": 642,
+          "old": "f6c",
+          "new": "callbackArgument",
+          "scope": "exact field:G.f6c declaration",
+          "after_offset": 985
+        },
+        {
+          "offset": 672,
+          "old": "pad74",
+          "new": "portCallbackTail",
+          "scope": "exact field:G.pad74 declaration",
+          "after_offset": 1028
+        },
+        {
+          "offset": 733,
+          "old": "G",
+          "new": "WmFifoDriverStateView",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 1100
+        },
+        {
+          "offset": 1142,
+          "old": "G",
+          "new": "WmFifoDriverStateView",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 1529
+        },
+        {
+          "offset": 1348,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 1755
+        },
+        {
+          "offset": 1355,
+          "old": "err",
+          "new": "fifoError",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 1768
+        },
+        {
+          "offset": 1366,
+          "old": "P",
+          "new": "WmFifoCallbackStateView",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 1785
+        },
+        {
+          "offset": 1369,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 1810
+        },
+        {
+          "offset": 1394,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "typed field:G.p member use",
+          "after_offset": 1847
+        },
+        {
+          "offset": 1405,
+          "old": "t",
+          "new": "commandId",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 1870
+        },
+        {
+          "offset": 1416,
+          "old": "r5",
+          "new": "portEventCode",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 1889
+        },
+        {
+          "offset": 1463,
+          "old": "r11",
+          "new": "portCallbackTailSource",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 1947
+        },
+        {
+          "offset": 1476,
+          "old": "src",
+          "new": "portCallbackMetadataSource",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 1979
+        },
+        {
+          "offset": 1513,
+          "old": "err",
+          "new": "fifoError",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2039
+        },
+        {
+          "offset": 1554,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2086
+        },
+        {
+          "offset": 1557,
+          "old": "f10",
+          "new": "fifoReceiveBuffer",
+          "scope": "typed field:P.f10 member use",
+          "after_offset": 2101
+        },
+        {
+          "offset": 1578,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2136
+        },
+        {
+          "offset": 1610,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2180
+        },
+        {
+          "offset": 1613,
+          "old": "f4",
+          "new": "sharedBuffer",
+          "scope": "typed field:P.f4 member use",
+          "after_offset": 2195
+        },
+        {
+          "offset": 1633,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2225
+        },
+        {
+          "offset": 1644,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2242
+        },
+        {
+          "offset": 1647,
+          "old": "f10",
+          "new": "fifoReceiveBuffer",
+          "scope": "typed field:P.f10 member use",
+          "after_offset": 2257
+        },
+        {
+          "offset": 1671,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2295
+        },
+        {
+          "offset": 1698,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2328
+        },
+        {
+          "offset": 1731,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2367
+        },
+        {
+          "offset": 1769,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2411
+        },
+        {
+          "offset": 1817,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2465
+        },
+        {
+          "offset": 1820,
+          "old": "fc8",
+          "new": "indicationCallback",
+          "scope": "typed field:P.fc8 member use",
+          "after_offset": 2480
+        },
+        {
+          "offset": 1830,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2505
+        },
+        {
+          "offset": 1833,
+          "old": "fc8",
+          "new": "indicationCallback",
+          "scope": "typed field:P.fc8 member use",
+          "after_offset": 2520
+        },
+        {
+          "offset": 1838,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 2540
+        },
+        {
+          "offset": 1842,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2568
+        },
+        {
+          "offset": 1873,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2605
+        },
+        {
+          "offset": 1902,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2640
+        },
+        {
+          "offset": 1905,
+          "old": "fcc",
+          "new": "portCallbacks",
+          "scope": "typed field:P.fcc member use",
+          "after_offset": 2655
+        },
+        {
+          "offset": 1918,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2678
+        },
+        {
+          "offset": 1959,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2725
+        },
+        {
+          "offset": 1971,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2743
+        },
+        {
+          "offset": 1974,
+          "old": "f10c",
+          "new": "portCallbackArguments",
+          "scope": "typed field:P.f10c member use",
+          "after_offset": 2758
+        },
+        {
+          "offset": 1988,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2789
+        },
+        {
+          "offset": 2022,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2829
+        },
+        {
+          "offset": 2034,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2847
+        },
+        {
+          "offset": 2087,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2912
+        },
+        {
+          "offset": 2104,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2935
+        },
+        {
+          "offset": 2107,
+          "old": "f4",
+          "new": "sharedBuffer",
+          "scope": "typed field:P.f4 member use",
+          "after_offset": 2950
+        },
+        {
+          "offset": 2136,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 2989
+        },
+        {
+          "offset": 2139,
+          "old": "fcc",
+          "new": "portCallbacks",
+          "scope": "typed field:P.fcc member use",
+          "after_offset": 3004
+        },
+        {
+          "offset": 2152,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3027
+        },
+        {
+          "offset": 2161,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 3042
+        },
+        {
+          "offset": 2165,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3070
+        },
+        {
+          "offset": 2210,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3121
+        },
+        {
+          "offset": 2235,
+          "old": "Fn",
+          "new": "WmFifoCallback",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 3152
+        },
+        {
+          "offset": 2238,
+          "old": "f",
+          "new": "packetCallback",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3167
+        },
+        {
+          "offset": 2261,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3203
+        },
+        {
+          "offset": 2282,
+          "old": "f",
+          "new": "packetCallback",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3230
+        },
+        {
+          "offset": 2288,
+          "old": "Fn",
+          "new": "WmFifoCallback",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 3249
+        },
+        {
+          "offset": 2294,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3267
+        },
+        {
+          "offset": 2321,
+          "old": "f",
+          "new": "packetCallback",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3300
+        },
+        {
+          "offset": 2329,
+          "old": "f",
+          "new": "packetCallback",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3321
+        },
+        {
+          "offset": 2332,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 3337
+        },
+        {
+          "offset": 2336,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3365
+        },
+        {
+          "offset": 2383,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3418
+        },
+        {
+          "offset": 2410,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3451
+        },
+        {
+          "offset": 2444,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3491
+        },
+        {
+          "offset": 2499,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3552
+        },
+        {
+          "offset": 2516,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3575
+        },
+        {
+          "offset": 2519,
+          "old": "f4",
+          "new": "sharedBuffer",
+          "scope": "typed field:P.f4 member use",
+          "after_offset": 3590
+        },
+        {
+          "offset": 2550,
+          "old": "t",
+          "new": "commandId",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3631
+        },
+        {
+          "offset": 2562,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3651
+        },
+        {
+          "offset": 2577,
+          "old": "t",
+          "new": "commandId",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3672
+        },
+        {
+          "offset": 2596,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3699
+        },
+        {
+          "offset": 2623,
+          "old": "Fn",
+          "new": "WmFifoCallback",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 3732
+        },
+        {
+          "offset": 2626,
+          "old": "h",
+          "new": "finishCallback",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3747
+        },
+        {
+          "offset": 2630,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3764
+        },
+        {
+          "offset": 2633,
+          "old": "f18",
+          "new": "commandCallbacks",
+          "scope": "typed field:P.f18 member use",
+          "after_offset": 3779
+        },
+        {
+          "offset": 2637,
+          "old": "t",
+          "new": "commandId",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3796
+        },
+        {
+          "offset": 2682,
+          "old": "h",
+          "new": "finishCallback",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3849
+        },
+        {
+          "offset": 2710,
+          "old": "h",
+          "new": "finishCallback",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3890
+        },
+        {
+          "offset": 2713,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 3906
+        },
+        {
+          "offset": 2717,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3934
+        },
+        {
+          "offset": 2763,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 3986
+        },
+        {
+          "offset": 2766,
+          "old": "f18",
+          "new": "commandCallbacks",
+          "scope": "typed field:P.f18 member use",
+          "after_offset": 4001
+        },
+        {
+          "offset": 2770,
+          "old": "t",
+          "new": "commandId",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4018
+        },
+        {
+          "offset": 2793,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4049
+        },
+        {
+          "offset": 2796,
+          "old": "f18",
+          "new": "commandCallbacks",
+          "scope": "typed field:P.f18 member use",
+          "after_offset": 4064
+        },
+        {
+          "offset": 2800,
+          "old": "t",
+          "new": "commandId",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4081
+        },
+        {
+          "offset": 2804,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 4093
+        },
+        {
+          "offset": 2808,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4121
+        },
+        {
+          "offset": 2898,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4217
+        },
+        {
+          "offset": 2916,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4241
+        },
+        {
+          "offset": 2952,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4283
+        },
+        {
+          "offset": 2978,
+          "old": "src",
+          "new": "portCallbackMetadataSource",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4315
+        },
+        {
+          "offset": 2984,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4344
+        },
+        {
+          "offset": 3009,
+          "old": "r5",
+          "new": "portEventCode",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4375
+        },
+        {
+          "offset": 3023,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4400
+        },
+        {
+          "offset": 3061,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4444
+        },
+        {
+          "offset": 3101,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4490
+        },
+        {
+          "offset": 3128,
+          "old": "r11",
+          "new": "portCallbackTailSource",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4523
+        },
+        {
+          "offset": 3134,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4548
+        },
+        {
+          "offset": 3198,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4618
+        },
+        {
+          "offset": 3239,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4665
+        },
+        {
+          "offset": 3281,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4713
+        },
+        {
+          "offset": 3309,
+          "old": "r5",
+          "new": "portEventCode",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4747
+        },
+        {
+          "offset": 3323,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4772
+        },
+        {
+          "offset": 3361,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4816
+        },
+        {
+          "offset": 3400,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4861
+        },
+        {
+          "offset": 3426,
+          "old": "r11",
+          "new": "portCallbackTailSource",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4893
+        },
+        {
+          "offset": 3464,
+          "old": "src",
+          "new": "portCallbackMetadataSource",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4950
+        },
+        {
+          "offset": 3470,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 4979
+        },
+        {
+          "offset": 3510,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 5025
+        },
+        {
+          "offset": 3551,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 5072
+        },
+        {
+          "offset": 3592,
+          "old": "r5",
+          "new": "portEventCode",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 5119
+        },
+        {
+          "offset": 3603,
+          "old": "r5",
+          "new": "portEventCode",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 5141
+        },
+        {
+          "offset": 3614,
+          "old": "r5",
+          "new": "portEventCode",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 5163
+        },
+        {
+          "offset": 3648,
+          "old": "r5",
+          "new": "portEventCode",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 5208
+        },
+        {
+          "offset": 3657,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 5228
+        },
+        {
+          "offset": 3667,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 5250
+        },
+        {
+          "offset": 3709,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 5304
+        },
+        {
+          "offset": 3719,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 5326
+        },
+        {
+          "offset": 3757,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 5376
+        },
+        {
+          "offset": 3882,
+          "old": "t50",
+          "new": "callbackType",
+          "scope": "typed field:G.t50 member use",
+          "after_offset": 5513
+        },
+        {
+          "offset": 3977,
+          "old": "f54",
+          "new": "portEventCode",
+          "scope": "typed field:G.f54 member use",
+          "after_offset": 5617
+        },
+        {
+          "offset": 3983,
+          "old": "r5",
+          "new": "portEventCode",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 5633
+        },
+        {
+          "offset": 4262,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 5923
+        },
+        {
+          "offset": 4396,
+          "old": "src",
+          "new": "portCallbackMetadataSource",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 6069
+        },
+        {
+          "offset": 4463,
+          "old": "r11",
+          "new": "portCallbackTailSource",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 6159
+        },
+        {
+          "offset": 4487,
+          "old": "r11",
+          "new": "portCallbackTailSource",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 6202
+        },
+        {
+          "offset": 4863,
+          "old": "f56",
+          "new": "portIndex",
+          "scope": "typed field:G.f56 member use",
+          "after_offset": 6597
+        },
+        {
+          "offset": 4897,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 6637
+        },
+        {
+          "offset": 4900,
+          "old": "fcc",
+          "new": "portCallbacks",
+          "scope": "typed field:P.fcc member use",
+          "after_offset": 6652
+        },
+        {
+          "offset": 4961,
+          "old": "f6c",
+          "new": "callbackArgument",
+          "scope": "typed field:G.f6c member use",
+          "after_offset": 6723
+        },
+        {
+          "offset": 4967,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 6742
+        },
+        {
+          "offset": 4970,
+          "old": "f10c",
+          "new": "portCallbackArguments",
+          "scope": "typed field:P.f10c member use",
+          "after_offset": 6757
+        },
+        {
+          "offset": 5004,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 6808
+        },
+        {
+          "offset": 5007,
+          "old": "fcc",
+          "new": "portCallbacks",
+          "scope": "typed field:P.fcc member use",
+          "after_offset": 6823
+        },
+        {
+          "offset": 5016,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView",
+          "scope": "private type and associated M tag declarations/uses",
+          "after_offset": 6842
+        },
+        {
+          "offset": 5220,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 7070
+        },
+        {
+          "offset": 5223,
+          "old": "f10",
+          "new": "fifoReceiveBuffer",
+          "scope": "typed field:P.f10 member use",
+          "after_offset": 7085
+        },
+        {
+          "offset": 5271,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 7147
+        },
+        {
+          "offset": 5282,
+          "old": "p",
+          "new": "callbackState",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 7164
+        },
+        {
+          "offset": 5285,
+          "old": "f10",
+          "new": "fifoReceiveBuffer",
+          "scope": "typed field:P.f10 member use",
+          "after_offset": 7179
+        },
+        {
+          "offset": 5310,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 7218
+        },
+        {
+          "offset": 5341,
+          "old": "m",
+          "new": "message",
+          "scope": "selected own-function parameter/local declaration/use",
+          "after_offset": 7255
+        }
+      ],
+      "exact_independent_projection": true,
+      "exact_inverse": true,
+      "macro_definitions_unchanged": true
+    }
+  ],
+  "identifier_edits": 219,
+  "selected_CLI": [
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "name": "a",
+      "type": "s32"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "name": "b",
+      "type": "void *"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "name": "c",
+      "type": "u32"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "local:WM_SetGameInfo:line13",
+      "name": "r",
+      "type": "s32"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "param:WMi_SendCommand",
+      "name": "n",
+      "type": "u16"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "local:WMi_SendCommand:line16",
+      "name": "ap",
+      "type": "va_list"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "local:WMi_SendCommand:line16",
+      "name": "p",
+      "type": "u16 *"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "local:WMi_SendCommand:line16",
+      "name": "i",
+      "type": "s32"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "local:WMi_SendCommand:line16",
+      "name": "r",
+      "type": "s32"
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "scope": "param:WMi_SendCommandDirect",
+      "name": "src",
+      "type": "void *"
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "scope": "param:WMi_SendCommandDirect",
+      "name": "n",
+      "type": "u32"
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "scope": "local:WMi_SendCommandDirect:line12",
+      "name": "p",
+      "type": "u16 *"
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "scope": "local:WMi_SendCommandDirect:line13",
+      "name": "r",
+      "type": "s32"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "type",
+      "name": "M",
+      "type": ""
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "type",
+      "name": "Fn",
+      "type": "void (*)(struct M *)"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "type",
+      "name": "M",
+      "type": ""
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "type",
+      "name": "M",
+      "type": "struct M"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:P.f4",
+      "name": "f4",
+      "type": "u8 *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:P.f10",
+      "name": "f10",
+      "type": "M *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:P.f18",
+      "name": "f18",
+      "type": "Fn[44]"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:P.fc8",
+      "name": "fc8",
+      "type": "Fn"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:P.fcc",
+      "name": "fcc",
+      "type": "Fn[16]"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:P.f10c",
+      "name": "f10c",
+      "type": "u32[16]"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "type",
+      "name": "P",
+      "type": "struct P"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.p",
+      "name": "p",
+      "type": "P *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.t50",
+      "name": "t50",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.f54",
+      "name": "f54",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.f56",
+      "name": "f56",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.pad64",
+      "name": "pad64",
+      "type": "u8[6]"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.f6c",
+      "name": "f6c",
+      "type": "u32"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.pad74",
+      "name": "pad74",
+      "type": "u8[24]"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "type",
+      "name": "G",
+      "type": "struct G"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:WmReceiveFifo",
+      "name": "m",
+      "type": "u8 *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:WmReceiveFifo",
+      "name": "err",
+      "type": "s32"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line72",
+      "name": "p",
+      "type": "P *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line73",
+      "name": "t",
+      "type": "u32"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line74",
+      "name": "r5",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line78",
+      "name": "r11",
+      "type": "u8 *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line79",
+      "name": "src",
+      "type": "u8 *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line98",
+      "name": "f",
+      "type": "Fn"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line109",
+      "name": "h",
+      "type": "Fn"
+    }
+  ],
+  "retained_CLI": [
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WMi_CheckStateEx",
+      "name": "a",
+      "type": "s32"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WMi_CheckStateEx",
+      "name": "b",
+      "type": "s32"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WMi_CheckStateEx",
+      "name": "c",
+      "type": "s32"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:MIi_CpuCopy16",
+      "name": "src",
+      "type": "void *"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:MIi_CpuCopy16",
+      "name": "dst",
+      "type": "void *"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:MIi_CpuCopy16",
+      "name": "n",
+      "type": "u32"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:DC_StoreRange",
+      "name": "p",
+      "type": "void *"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:DC_StoreRange",
+      "name": "n",
+      "type": "u32"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WMi_SetCallbackTable",
+      "name": "a",
+      "type": "s32"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WMi_SetCallbackTable",
+      "name": "b",
+      "type": "s32"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "name": "a",
+      "type": "s32"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "name": "b",
+      "type": "s32"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "name": "c",
+      "type": "void *"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "name": "d",
+      "type": "u32"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "name": "e",
+      "type": "u32"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "name": "f",
+      "type": "u32"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "name": "g",
+      "type": "u32"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "name": "d",
+      "type": "u32"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "name": "e",
+      "type": "u16"
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "name": "f",
+      "type": "u8"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "type",
+      "name": "va_list",
+      "type": "char *"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "param:DC_StoreRange",
+      "name": "p",
+      "type": "void *"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "param:DC_StoreRange",
+      "name": "n",
+      "type": "u32"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "param:PXI_SendWordByFifo",
+      "name": "a",
+      "type": "s32"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "param:PXI_SendWordByFifo",
+      "name": "b",
+      "type": "void *"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "param:PXI_SendWordByFifo",
+      "name": "c",
+      "type": "s32"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "param:OS_SendMessage",
+      "name": "a",
+      "type": "void *"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "param:OS_SendMessage",
+      "name": "b",
+      "type": "void *"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "param:OS_SendMessage",
+      "name": "c",
+      "type": "s32"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "param:WMi_SendCommand",
+      "name": "id",
+      "type": "u16"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "macro",
+      "name": "va_arg",
+      "type": ""
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "scope": "macro",
+      "name": "va_start",
+      "type": ""
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "scope": "param:MI_CpuCopy8",
+      "name": "src",
+      "type": "void *"
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "scope": "param:MI_CpuCopy8",
+      "name": "dst",
+      "type": "void *"
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "scope": "param:MI_CpuCopy8",
+      "name": "n",
+      "type": "u32"
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "scope": "param:DC_StoreRange",
+      "name": "p",
+      "type": "void *"
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "scope": "param:DC_StoreRange",
+      "name": "n",
+      "type": "u32"
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "scope": "param:PXI_SendWordByFifo",
+      "name": "a",
+      "type": "s32"
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "scope": "param:PXI_SendWordByFifo",
+      "name": "b",
+      "type": "void *"
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "scope": "param:PXI_SendWordByFifo",
+      "name": "c",
+      "type": "s32"
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "scope": "param:OS_SendMessage",
+      "name": "a",
+      "type": "void *"
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "scope": "param:OS_SendMessage",
+      "name": "b",
+      "type": "void *"
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "scope": "param:OS_SendMessage",
+      "name": "c",
+      "type": "s32"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:M.type",
+      "name": "type",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:M.f2",
+      "name": "f2",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:M.f4",
+      "name": "f4",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:M.f6",
+      "name": "f6",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:M.f8",
+      "name": "f8",
+      "type": "u8 *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:M.fa",
+      "name": "fa",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:M.fc",
+      "name": "fc",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:M.fe",
+      "name": "fe",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:M.f10",
+      "name": "f10",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:M.f12",
+      "name": "f12",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:M.f14",
+      "name": "f14",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:M.pad16",
+      "name": "pad16",
+      "type": "u8[6]"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:M.f1c",
+      "name": "f1c",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:M.pad1e",
+      "name": "pad1e",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:P.pad0",
+      "name": "pad0",
+      "type": "u8[4]"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:P.pad8",
+      "name": "pad8",
+      "type": "u8[8]"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:P.f14",
+      "name": "f14",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:P.f16",
+      "name": "f16",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:P.f14c",
+      "name": "f14c",
+      "type": "u32"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:P.f150",
+      "name": "f150",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.flag",
+      "name": "flag",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.pad",
+      "name": "pad",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.pad8",
+      "name": "pad8",
+      "type": "u8[72]"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.f52",
+      "name": "f52",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.f58",
+      "name": "f58",
+      "type": "u32"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.f5c",
+      "name": "f5c",
+      "type": "u32"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.f60",
+      "name": "f60",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.f62",
+      "name": "f62",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.f6a",
+      "name": "f6a",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.f70",
+      "name": "f70",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.f72",
+      "name": "f72",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.f8c",
+      "name": "f8c",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.pad8e",
+      "name": "pad8e",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.f90",
+      "name": "f90",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "field:G.f92",
+      "name": "f92",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:DC_InvalidateRange",
+      "name": "p",
+      "type": "void *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:DC_InvalidateRange",
+      "name": "n",
+      "type": "u32"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:DC_StoreRange",
+      "name": "p",
+      "type": "void *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:DC_StoreRange",
+      "name": "n",
+      "type": "u32"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:MI_CpuFill8",
+      "name": "p",
+      "type": "void *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:MI_CpuFill8",
+      "name": "v",
+      "type": "s32"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:MI_CpuFill8",
+      "name": "n",
+      "type": "u32"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:MI_CpuCopy8",
+      "name": "src",
+      "type": "void *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:MI_CpuCopy8",
+      "name": "dst",
+      "type": "void *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:MI_CpuCopy8",
+      "name": "n",
+      "type": "u32"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:MIi_CpuCopy16",
+      "name": "a",
+      "type": "void *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:MIi_CpuCopy16",
+      "name": "b",
+      "type": "void *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:MIi_CpuCopy16",
+      "name": "n",
+      "type": "s32"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:MIi_CpuClear16",
+      "name": "a",
+      "type": "void *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:MIi_CpuClear16",
+      "name": "b",
+      "type": "void *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:MIi_CpuClear16",
+      "name": "n",
+      "type": "s32"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "param:WmReceiveFifo",
+      "name": "unused",
+      "type": "void *"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line75",
+      "name": "r6",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line76",
+      "name": "r7",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line77",
+      "name": "w",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line80",
+      "name": "r8",
+      "type": "u16"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line81",
+      "name": "r9",
+      "type": "u16"
+    }
+  ],
+  "primary_operations": 39,
+  "selected_CLI_observations": 41,
+  "retained_CLI_observations": 100,
+  "M_type_observation_limit": "One selected typedef/type operation includes same-tag forward declaration anddefinition observations; no newtag/type operation.",
+  "ARM32_source_layouts": {
+    "M": {
+      "size": 36,
+      "alignment": 4,
+      "fields": {
+        "type": {
+          "offset": 0,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f2": {
+          "offset": 2,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f4": {
+          "offset": 4,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f6": {
+          "offset": 6,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f8": {
+          "offset": 8,
+          "bytes": 4,
+          "type": "u8",
+          "pointer": true,
+          "elements": 1
+        },
+        "fa": {
+          "offset": 12,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "fc": {
+          "offset": 14,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "fe": {
+          "offset": 16,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f10": {
+          "offset": 18,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f12": {
+          "offset": 20,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f14": {
+          "offset": 22,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "pad16": {
+          "offset": 24,
+          "bytes": 6,
+          "type": "u8",
+          "pointer": false,
+          "elements": 6
+        },
+        "f1c": {
+          "offset": 30,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "pad1e": {
+          "offset": 32,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        }
+      }
+    },
+    "P": {
+      "size": 340,
+      "alignment": 4,
+      "fields": {
+        "pad0": {
+          "offset": 0,
+          "bytes": 4,
+          "type": "u8",
+          "pointer": false,
+          "elements": 4
+        },
+        "f4": {
+          "offset": 4,
+          "bytes": 4,
+          "type": "u8",
+          "pointer": true,
+          "elements": 1
+        },
+        "pad8": {
+          "offset": 8,
+          "bytes": 8,
+          "type": "u8",
+          "pointer": false,
+          "elements": 8
+        },
+        "f10": {
+          "offset": 16,
+          "bytes": 4,
+          "type": "M",
+          "pointer": true,
+          "elements": 1
+        },
+        "f14": {
+          "offset": 20,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f16": {
+          "offset": 22,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f18": {
+          "offset": 24,
+          "bytes": 176,
+          "type": "Fn",
+          "pointer": false,
+          "elements": 44
+        },
+        "fc8": {
+          "offset": 200,
+          "bytes": 4,
+          "type": "Fn",
+          "pointer": false,
+          "elements": 1
+        },
+        "fcc": {
+          "offset": 204,
+          "bytes": 64,
+          "type": "Fn",
+          "pointer": false,
+          "elements": 16
+        },
+        "f10c": {
+          "offset": 268,
+          "bytes": 64,
+          "type": "u32",
+          "pointer": false,
+          "elements": 16
+        },
+        "f14c": {
+          "offset": 332,
+          "bytes": 4,
+          "type": "u32",
+          "pointer": false,
+          "elements": 1
+        },
+        "f150": {
+          "offset": 336,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        }
+      }
+    },
+    "G": {
+      "size": 148,
+      "alignment": 4,
+      "fields": {
+        "flag": {
+          "offset": 0,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "pad": {
+          "offset": 2,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "p": {
+          "offset": 4,
+          "bytes": 4,
+          "type": "P",
+          "pointer": true,
+          "elements": 1
+        },
+        "pad8": {
+          "offset": 8,
+          "bytes": 72,
+          "type": "u8",
+          "pointer": false,
+          "elements": 72
+        },
+        "t50": {
+          "offset": 80,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f52": {
+          "offset": 82,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f54": {
+          "offset": 84,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f56": {
+          "offset": 86,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f58": {
+          "offset": 88,
+          "bytes": 4,
+          "type": "u32",
+          "pointer": false,
+          "elements": 1
+        },
+        "f5c": {
+          "offset": 92,
+          "bytes": 4,
+          "type": "u32",
+          "pointer": false,
+          "elements": 1
+        },
+        "f60": {
+          "offset": 96,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f62": {
+          "offset": 98,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "pad64": {
+          "offset": 100,
+          "bytes": 6,
+          "type": "u8",
+          "pointer": false,
+          "elements": 6
+        },
+        "f6a": {
+          "offset": 106,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f6c": {
+          "offset": 108,
+          "bytes": 4,
+          "type": "u32",
+          "pointer": false,
+          "elements": 1
+        },
+        "f70": {
+          "offset": 112,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f72": {
+          "offset": 114,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "pad74": {
+          "offset": 116,
+          "bytes": 24,
+          "type": "u8",
+          "pointer": false,
+          "elements": 24
+        },
+        "f8c": {
+          "offset": 140,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "pad8e": {
+          "offset": 142,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f90": {
+          "offset": 144,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        },
+        "f92": {
+          "offset": 146,
+          "bytes": 2,
+          "type": "u16",
+          "pointer": false,
+          "elements": 1
+        }
+      }
+    }
+  },
+  "selected13_whole_spans_exact": true,
+  "macro_definitions_and_va_list_unchanged": true
+}

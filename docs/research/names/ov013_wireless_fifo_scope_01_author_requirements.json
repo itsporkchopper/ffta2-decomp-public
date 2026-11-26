@@ -1,0 +1,79 @@
+{
+  "status": "AUTHOR_SCOPE39_FROZEN_PENDING_INDEPENDENT_REVIEW",
+  "required_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/map.tsv",
+      "sha256": "f8f03d0976f7c07285d4f2c90a03fd2069665835d52dc436fba4a6ab55f857ea",
+      "bytes": 7635
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/semantic_plan.json",
+      "sha256": "dd10272a043f40cee1acd4bc72b5107d75a0263e333a907d8471c2b42e53300c",
+      "bytes": 53584
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/field_spans.json",
+      "sha256": "4ae4361eb6e996bd5cb13969f1812e4a46e58d9468104b5a3ad19dde42791d89",
+      "bytes": 3540
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/early_component.json",
+      "sha256": "0325f75eb52d9a99220afb576369f3d5732b3657d29c4ee0fb7b25dad76a4443",
+      "bytes": 1604
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/access_view_precision.json",
+      "sha256": "f8f32844f8ab49fbec639f3777d1901e46ba7389c3a3e8de0f0b7bb194b158ae",
+      "bytes": 1846
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/current_authority.json",
+      "sha256": "e30ebadd82a613f016bff2cae9ce0e9db3bacf3b586151e75c80a07513764a4e",
+      "bytes": 3538
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/receiver_authority.json",
+      "sha256": "b93a4571d28a744140a79f5d200d3d931dfd5c0172410e968819f07b43ea323d",
+      "bytes": 1747
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/actual_scratch_projection.json",
+      "sha256": "94f130eb768114a4c0ea2fdebaf77e5cd774df0d69faba418e5970290f514f62",
+      "bytes": 39975
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/complete_models_ROM.json",
+      "sha256": "0b1b545bb6e30de2bbc657a89d1d92b0ecd9a49007c6acfab731dc2448d0fab5",
+      "bytes": 27317
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/stage_and_namespace.json",
+      "sha256": "30455a0caf3ab4d5d91a3283d9e1711fe73614fcb5687eb540b4273d55ac6c2f",
+      "bytes": 2640
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/report.md",
+      "sha256": "381219b5692aae6c53898322d3be12f734370d1f5657e66b0282def0fa28e059",
+      "bytes": 1547
+    }
+  ],
+  "actual_root_receipt": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/receipt.json",
+    "sha256": "77cbeb047e870e2c4c148db241fb9d47f758a4e19e36d57ef25a4df965ff889d",
+    "bytes": 2258
+  },
+  "actual_root_log": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/check.log",
+    "sha256": "f0e01d643897b06a9890395e34fdbdfc371d4eebc480d989b24e6623302c88fe",
+    "bytes": 76
+  },
+  "primary_history": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/primary_history.json",
+    "sha256": "7ed483a64d27061fb6f5f2d15e5dce063f50878bc6747ad108b59ed21faa498e",
+    "bytes": 183
+  },
+  "preserve_original_map_and_precision": true,
+  "preserve_all_100_unselected_declarations": true,
+  "macro_definition_edits_authorized": false,
+  "next": "Independent exact semantic/binding/output review,then Root current-preimage checks and ordinary scope application followed by complete original-ROM gate. No production or integration approval is implied by this author seal."
+}

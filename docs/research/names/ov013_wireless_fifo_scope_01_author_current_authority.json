@@ -1,0 +1,57 @@
+{
+  "status": "PASS_FOUR_CURRENT_NATIVE_DECL_SOURCE_PINS_BEFORE_FULL_BODY_READ",
+  "receipt_path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/receipt.json",
+  "receipt_sha256": "88d217ae477d7f5dac1da76b6226a3c58e56d74f8833c2a7b2898279c1dc1ba6",
+  "records": [
+    {
+      "owner": "WmReceiveFifo",
+      "source_path": "src/ov013/WmReceiveFifo.c",
+      "source_sha256": "b50870cb920f1dd61adb72b6fb33b533e1e4f4c20608bc650a8c005968b5cdd3",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/WmReceiveFifo.brief.txt",
+      "brief_sha256": "6200513fab3227c309a1a140844470920b620f317a75c1b766f5e35cacb54e27",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/WmReceiveFifo.decls.tsv",
+      "decls_sha256": "09a0c24977613ef1e1dd519c7e053b1b93e972f44cbadc8353e4fd938257f64f",
+      "decls_rows": 85
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "source_path": "src/ov013/WM_SetGameInfo.c",
+      "source_sha256": "42628a0f0e50cacdce4e8dc0cc8bdfa38babe3651679ce57f54ec36bbe16abc5",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/WM_SetGameInfo.brief.txt",
+      "brief_sha256": "819aa5e852e5ac65fc36913217b5c7a744a87f7427690bd9f8a38740783881c2",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/WM_SetGameInfo.decls.tsv",
+      "decls_sha256": "7249b0ae08cdc703fae96f91621a63c75419d9e8b57ee1d90765834f08fccaab",
+      "decls_rows": 24
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "source_path": "src/ov013/WMi_SendCommand.c",
+      "source_sha256": "66564d999f9838238c8c6f2ca90985f06449a43ff39485d242b58202167df74f",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/WMi_SendCommand.brief.txt",
+      "brief_sha256": "ad3a703faa3b2edeeacb0fa957de869fff290227c1df1a5ed3097657a44a52e2",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/WMi_SendCommand.decls.tsv",
+      "decls_sha256": "4c59173f293377a0c04daa947723ac6672b1e7975703636ae08cfdc3fb64e8dc",
+      "decls_rows": 17
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "source_path": "src/ov013/WMi_SendCommandDirect.c",
+      "source_sha256": "3d10a81154a5b8543d6f3038455a73875f2904949e768b207718a33beefc9879",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/WMi_SendCommandDirect.brief.txt",
+      "brief_sha256": "5d829ae27ed0e339af36ab672f920b18ebd02437aa96c07ca2826db0b8fb0383",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/WMi_SendCommandDirect.decls.tsv",
+      "decls_sha256": "53f8cadc4ad249b992cfdd58788a65862c1f2bdb772bf369698351929e6ab0b2",
+      "decls_rows": 15
+    }
+  ],
+  "history_path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/primary_history.json",
+  "history_sha256": "7ed483a64d27061fb6f5f2d15e5dce063f50878bc6747ad108b59ed21faa498e"
+}

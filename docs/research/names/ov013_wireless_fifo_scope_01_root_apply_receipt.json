@@ -1,0 +1,16 @@
+{
+  "head": "d719ac09e32c8b6cc81b6339d8959a2d3135bcc6",
+  "exit_code": 0,
+  "map_sha256": "f8f03d0976f7c07285d4f2c90a03fd2069665835d52dc436fba4a6ab55f857ea",
+  "sources": {
+    "src/ov013/WM_SetGameInfo.c": "52201f1f719ec5fe479880453c7c75c76e6bf118dc5b9d897feb6d0f187ce675",
+    "src/ov013/WMi_SendCommand.c": "d7936f18fd760f05fa1dd8541596abb175d85f32e195f6aa616b1bb25cd7e24e",
+    "src/ov013/WMi_SendCommandDirect.c": "d6b7095329fcddb86cdee0a025ab4c202c0a0362a138b8d8c6a1d236f30c22ab",
+    "src/ov013/WmReceiveFifo.c": "58d01f0516b357e4c928e5e6a1bc9e1705e834a606103c918748716869dab182"
+  },
+  "tokens": 219,
+  "tool_sha256": "8f6c001be54c9b0c9e1d645409127bd6dfce5da2e808fec114524e62c41839c7",
+  "log_sha256": "2e25d8fd2d4df6a15bd15ebfa08798a9f2597a911c112f5000fd9d3f1f837670",
+  "prior_check_sha256": "77cbeb047e870e2c4c148db241fb9d47f758a4e19e36d57ef25a4df965ff889d",
+  "independent_verdict_sha256": "42a31191f261685e196549019df59c00070fcbebc41e9161ae903b292cd6e94f"
+}

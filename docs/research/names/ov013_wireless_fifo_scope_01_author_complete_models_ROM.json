@@ -1,0 +1,802 @@
+{
+  "status": "PASS_SEVEN_CURRENT_NATIVE_COMPLETE_MODELS_ORIGINAL_ENVELOPES_AND_REFS",
+  "models": [
+    {
+      "owner": "WmReceiveFifo",
+      "source": {
+        "path": "src/ov013/WmReceiveFifo.c",
+        "sha256": "b50870cb920f1dd61adb72b6fb33b533e1e4f4c20608bc650a8c005968b5cdd3",
+        "bytes": 5354
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/sources/src/ov013/WmReceiveFifo.c",
+        "sha256": "b50870cb920f1dd61adb72b6fb33b533e1e4f4c20608bc650a8c005968b5cdd3",
+        "bytes": 5354
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/receipt.json",
+        "sha256": "88d217ae477d7f5dac1da76b6226a3c58e56d74f8833c2a7b2898279c1dc1ba6",
+        "bytes": 3208
+      },
+      "native_record": {
+        "owner": "WmReceiveFifo",
+        "source_path": "src/ov013/WmReceiveFifo.c",
+        "source_sha256": "b50870cb920f1dd61adb72b6fb33b533e1e4f4c20608bc650a8c005968b5cdd3",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/WmReceiveFifo.brief.txt",
+        "brief_sha256": "6200513fab3227c309a1a140844470920b620f317a75c1b766f5e35cacb54e27",
+        "exit_code": 0,
+        "matched": true,
+        "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/WmReceiveFifo.decls.tsv",
+        "decls_sha256": "09a0c24977613ef1e1dd519c7e053b1b93e972f44cbadc8353e4fd938257f64f",
+        "decls_rows": 85
+      },
+      "address": 34824900,
+      "original_code_bytes": 940,
+      "original_code_sha256": "71eddf4cc211d9dad5f00d2eea8d26bea6deee5a230cb1dc962e2d115c970916",
+      "qualified_outgoing": [
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34824940,
+          "kind": "arm_call",
+          "word": "0xebfb4614",
+          "target": "DC_InvalidateRange",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34824964,
+          "kind": "arm_call",
+          "word": "0xebfb460e",
+          "target": "DC_InvalidateRange",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34824988,
+          "kind": "arm_call",
+          "word": "0xebfb4608",
+          "target": "DC_InvalidateRange",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825024,
+          "kind": "arm_call",
+          "word": "0xebfb4ad4",
+          "target": "OS_Terminate",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825108,
+          "kind": "arm_call",
+          "word": "0xebfb45ea",
+          "target": "DC_InvalidateRange",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825236,
+          "kind": "arm_call",
+          "word": "0xebfb45ca",
+          "target": "DC_InvalidateRange",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825268,
+          "kind": "arm_call",
+          "word": "0xebfffee1",
+          "target": "WM_Finish",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825524,
+          "kind": "arm_call",
+          "word": "0xebfb4c16",
+          "target": "MI_CpuFill8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825608,
+          "kind": "arm_call",
+          "word": "0xebfb4c30",
+          "target": "MI_CpuCopy8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825632,
+          "kind": "arm_call",
+          "word": "0xebfb4b8e",
+          "target": "MIi_CpuCopy16",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825648,
+          "kind": "arm_call",
+          "word": "0xebfb4b80",
+          "target": "MIi_CpuClear16",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825764,
+          "kind": "arm_call",
+          "word": "0xebfb4546",
+          "target": "DC_InvalidateRange",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825768,
+          "kind": "arm_call",
+          "word": "0xeb000010",
+          "target": "WmClearFifoRecvFlag",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825808,
+          "kind": "arm_call",
+          "word": "0xebfb4542",
+          "target": "DC_StoreRange",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825820,
+          "kind": "load",
+          "word": "0x0213f5c0",
+          "target": "gWirelessDriverState",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825824,
+          "kind": "load",
+          "word": "0x0213f610",
+          "target": "gWirelessPortCallbackHeaderStorage",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825832,
+          "kind": "load",
+          "word": "0x0213f624",
+          "target": "gWirelessPortCallbackMetadataStorage",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825836,
+          "kind": "load",
+          "word": "0x0213f634",
+          "target": "gWirelessPortCallbackTailStorage",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "WM_SetGameInfo",
+      "source": {
+        "path": "src/ov013/WM_SetGameInfo.c",
+        "sha256": "42628a0f0e50cacdce4e8dc0cc8bdfa38babe3651679ce57f54ec36bbe16abc5",
+        "bytes": 864
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/sources/src/ov013/WM_SetGameInfo.c",
+        "sha256": "42628a0f0e50cacdce4e8dc0cc8bdfa38babe3651679ce57f54ec36bbe16abc5",
+        "bytes": 864
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/receipt.json",
+        "sha256": "88d217ae477d7f5dac1da76b6226a3c58e56d74f8833c2a7b2898279c1dc1ba6",
+        "bytes": 3208
+      },
+      "native_record": {
+        "owner": "WM_SetGameInfo",
+        "source_path": "src/ov013/WM_SetGameInfo.c",
+        "source_sha256": "42628a0f0e50cacdce4e8dc0cc8bdfa38babe3651679ce57f54ec36bbe16abc5",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/WM_SetGameInfo.brief.txt",
+        "brief_sha256": "819aa5e852e5ac65fc36913217b5c7a744a87f7427690bd9f8a38740783881c2",
+        "exit_code": 0,
+        "matched": true,
+        "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/WM_SetGameInfo.decls.tsv",
+        "decls_sha256": "7249b0ae08cdc703fae96f91621a63c75419d9e8b57ee1d90765834f08fccaab",
+        "decls_rows": 24
+      },
+      "address": 34832512,
+      "original_code_bytes": 184,
+      "original_code_sha256": "84556d67602a3b4db3a0c5189c9c0e8bdaa509871cb8908396a40e2522e43f96",
+      "qualified_outgoing": [
+        {
+          "source": "WM_SetGameInfo",
+          "module": "ov013",
+          "site": 34832548,
+          "kind": "arm_call",
+          "word": "0xebfff861",
+          "target": "WMi_CheckStateEx",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetGameInfo",
+          "module": "ov013",
+          "site": 34832608,
+          "kind": "arm_call",
+          "word": "0xebfb44be",
+          "target": "MIi_CpuCopy16",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetGameInfo",
+          "module": "ov013",
+          "site": 34832620,
+          "kind": "arm_call",
+          "word": "0xebfb3e9b",
+          "target": "DC_StoreRange",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetGameInfo",
+          "module": "ov013",
+          "site": 34832632,
+          "kind": "arm_call",
+          "word": "0xebfff7cc",
+          "target": "WMi_SetCallbackTable",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetGameInfo",
+          "module": "ov013",
+          "site": 34832672,
+          "kind": "arm_call",
+          "word": "0xebfff7de",
+          "target": "WMi_SendCommand",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetGameInfo",
+          "module": "ov013",
+          "site": 34832692,
+          "kind": "load",
+          "word": "0x02140060",
+          "target": "gWirelessGameInfoStagingStorage",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "source": {
+        "path": "src/ov013/WMi_SendCommand.c",
+        "sha256": "66564d999f9838238c8c6f2ca90985f06449a43ff39485d242b58202167df74f",
+        "bytes": 778
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/sources/src/ov013/WMi_SendCommand.c",
+        "sha256": "66564d999f9838238c8c6f2ca90985f06449a43ff39485d242b58202167df74f",
+        "bytes": 778
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/receipt.json",
+        "sha256": "88d217ae477d7f5dac1da76b6226a3c58e56d74f8833c2a7b2898279c1dc1ba6",
+        "bytes": 3208
+      },
+      "native_record": {
+        "owner": "WMi_SendCommand",
+        "source_path": "src/ov013/WMi_SendCommand.c",
+        "source_sha256": "66564d999f9838238c8c6f2ca90985f06449a43ff39485d242b58202167df74f",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/WMi_SendCommand.brief.txt",
+        "brief_sha256": "ad3a703faa3b2edeeacb0fa957de869fff290227c1df1a5ed3097657a44a52e2",
+        "exit_code": 0,
+        "matched": true,
+        "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/WMi_SendCommand.decls.tsv",
+        "decls_sha256": "4c59173f293377a0c04daa947723ac6672b1e7975703636ae08cfdc3fb64e8dc",
+        "decls_rows": 17
+      },
+      "address": 34824352,
+      "original_code_bytes": 172,
+      "original_code_sha256": "0f4e402301e57010ff0fcc781f2e57317951b706e2e3fe64946780ace5a8ff8c",
+      "qualified_outgoing": [
+        {
+          "source": "WMi_SendCommand",
+          "module": "ov013",
+          "site": 34824364,
+          "kind": "arm_call",
+          "word": "0xebffffe5",
+          "target": "WmGetCommandBuffer4Arm7",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WMi_SendCommand",
+          "module": "ov013",
+          "site": 34824456,
+          "kind": "arm_call",
+          "word": "0xebfb4694",
+          "target": "DC_StoreRange",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WMi_SendCommand",
+          "module": "ov013",
+          "site": 34824472,
+          "kind": "arm_call",
+          "word": "0xebfb52df",
+          "target": "PXI_SendWordByFifo",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WMi_SendCommand",
+          "module": "ov013",
+          "site": 34824492,
+          "kind": "arm_call",
+          "word": "0xebfb4595",
+          "target": "OS_SendMessage",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WMi_SendCommand",
+          "module": "ov013",
+          "site": 34824520,
+          "kind": "load",
+          "word": "0x0213f5c8",
+          "target": "bufMsgQ",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "source": {
+        "path": "src/ov013/WMi_SendCommandDirect.c",
+        "sha256": "3d10a81154a5b8543d6f3038455a73875f2904949e768b207718a33beefc9879",
+        "bytes": 586
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/sources/src/ov013/WMi_SendCommandDirect.c",
+        "sha256": "3d10a81154a5b8543d6f3038455a73875f2904949e768b207718a33beefc9879",
+        "bytes": 586
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/receipt.json",
+        "sha256": "88d217ae477d7f5dac1da76b6226a3c58e56d74f8833c2a7b2898279c1dc1ba6",
+        "bytes": 3208
+      },
+      "native_record": {
+        "owner": "WMi_SendCommandDirect",
+        "source_path": "src/ov013/WMi_SendCommandDirect.c",
+        "source_sha256": "3d10a81154a5b8543d6f3038455a73875f2904949e768b207718a33beefc9879",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/WMi_SendCommandDirect.brief.txt",
+        "brief_sha256": "5d829ae27ed0e339af36ab672f920b18ebd02437aa96c07ca2826db0b8fb0383",
+        "exit_code": 0,
+        "matched": true,
+        "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/WMi_SendCommandDirect.decls.tsv",
+        "decls_sha256": "53f8cadc4ad249b992cfdd58788a65862c1f2bdb772bf369698351929e6ab0b2",
+        "decls_rows": 15
+      },
+      "address": 34824524,
+      "original_code_bytes": 112,
+      "original_code_sha256": "8558519232eae8858677c7baa5469d939efb7523fbb06c2b1ff47d48bdc7d7e3",
+      "qualified_outgoing": [
+        {
+          "source": "WMi_SendCommandDirect",
+          "module": "ov013",
+          "site": 34824536,
+          "kind": "arm_call",
+          "word": "0xebffffba",
+          "target": "WmGetCommandBuffer4Arm7",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WMi_SendCommandDirect",
+          "module": "ov013",
+          "site": 34824564,
+          "kind": "arm_call",
+          "word": "0xebfb4d35",
+          "target": "MI_CpuCopy8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WMi_SendCommandDirect",
+          "module": "ov013",
+          "site": 34824576,
+          "kind": "arm_call",
+          "word": "0xebfb4676",
+          "target": "DC_StoreRange",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WMi_SendCommandDirect",
+          "module": "ov013",
+          "site": 34824592,
+          "kind": "arm_call",
+          "word": "0xebfb52c1",
+          "target": "PXI_SendWordByFifo",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WMi_SendCommandDirect",
+          "module": "ov013",
+          "site": 34824612,
+          "kind": "arm_call",
+          "word": "0xebfb4577",
+          "target": "OS_SendMessage",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WMi_SendCommandDirect",
+          "module": "ov013",
+          "site": 34824632,
+          "kind": "load",
+          "word": "0x0213f5c8",
+          "target": "bufMsgQ",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "WMi_SetCallbackTable",
+      "source": {
+        "path": "src/ov013/WMi_SetCallbackTable.c",
+        "sha256": "eb070efa399a82f3d7d75590db528d52b1f21217a0e97449c99c46f197e4b7f2",
+        "bytes": 253
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/sources/src/ov013/WMi_SetCallbackTable.c",
+        "sha256": "eb070efa399a82f3d7d75590db528d52b1f21217a0e97449c99c46f197e4b7f2",
+        "bytes": 253
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/receivers/receipt.json",
+        "sha256": "aadf214384fc97432152f513eb359b48edb443e01645da7398afbd591a66dc00",
+        "bytes": 1631
+      },
+      "native_record": {
+        "owner": "WMi_SetCallbackTable",
+        "source_path": "src/ov013/WMi_SetCallbackTable.c",
+        "source_sha256": "eb070efa399a82f3d7d75590db528d52b1f21217a0e97449c99c46f197e4b7f2",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/receivers/WMi_SetCallbackTable.brief.txt",
+        "brief_sha256": "73c4d19f2a488b1618313a84342ec0255d14671c0844cc258c45909779b28b4c",
+        "exit_code": 0,
+        "matched": true
+      },
+      "address": 34824240,
+      "original_code_bytes": 24,
+      "original_code_sha256": "e3ef00af716d4d5207fdfda4db5dbc0f7f844c8c27c14bf1f6212989efbf8883",
+      "qualified_outgoing": [
+        {
+          "source": "WMi_SetCallbackTable",
+          "module": "ov013",
+          "site": 34824260,
+          "kind": "load",
+          "word": "0x0213f5c0",
+          "target": "gWirelessDriverState",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "WM_SetIndCallback",
+      "source": {
+        "path": "src/ov013/WM_SetIndCallback.c",
+        "sha256": "32f076b38fe1169f67bdcc579641096dcdadf241e984a695f9fe79d9f6a48031",
+        "bytes": 490
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/sources/src/ov013/WM_SetIndCallback.c",
+        "sha256": "32f076b38fe1169f67bdcc579641096dcdadf241e984a695f9fe79d9f6a48031",
+        "bytes": 490
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/receivers/receipt.json",
+        "sha256": "aadf214384fc97432152f513eb359b48edb443e01645da7398afbd591a66dc00",
+        "bytes": 1631
+      },
+      "native_record": {
+        "owner": "WM_SetIndCallback",
+        "source_path": "src/ov013/WM_SetIndCallback.c",
+        "source_sha256": "32f076b38fe1169f67bdcc579641096dcdadf241e984a695f9fe79d9f6a48031",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/receivers/WM_SetIndCallback.brief.txt",
+        "brief_sha256": "330f41b175d05a4e14b5dbb80c12d1e1d2170ea98466d7588c52eeab2f79648c",
+        "exit_code": 0,
+        "matched": true
+      },
+      "address": 34826036,
+      "original_code_bytes": 68,
+      "original_code_sha256": "efb7a8f8667724d4fead3f40769b0f14df98cb126ef35658eaaacc01955f1088",
+      "qualified_outgoing": [
+        {
+          "source": "WM_SetIndCallback",
+          "module": "ov013",
+          "site": 34826044,
+          "kind": "arm_call",
+          "word": "0xebfb48fa",
+          "target": "OS_DisableInterrupts",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetIndCallback",
+          "module": "ov013",
+          "site": 34826052,
+          "kind": "arm_call",
+          "word": "0xebfffea0",
+          "target": "WMi_CheckInitialized",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetIndCallback",
+          "module": "ov013",
+          "site": 34826068,
+          "kind": "arm_call",
+          "word": "0xebfb48f9",
+          "target": "OS_RestoreInterrupts",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetIndCallback",
+          "module": "ov013",
+          "site": 34826080,
+          "kind": "arm_call",
+          "word": "0xebfffe95",
+          "target": "WMi_GetSystemWork",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetIndCallback",
+          "module": "ov013",
+          "site": 34826092,
+          "kind": "arm_call",
+          "word": "0xebfb48f3",
+          "target": "OS_RestoreInterrupts",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "WM_SetPortCallback",
+      "source": {
+        "path": "src/ov013/WM_SetPortCallback.c",
+        "sha256": "40e67d41f69d3e5dc23ea812c1dcf6dcabb357d6cef1819beeb146c86a01d7f6",
+        "bytes": 1371
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/sources/src/ov013/WM_SetPortCallback.c",
+        "sha256": "40e67d41f69d3e5dc23ea812c1dcf6dcabb357d6cef1819beeb146c86a01d7f6",
+        "bytes": 1371
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/receivers/receipt.json",
+        "sha256": "aadf214384fc97432152f513eb359b48edb443e01645da7398afbd591a66dc00",
+        "bytes": 1631
+      },
+      "native_record": {
+        "owner": "WM_SetPortCallback",
+        "source_path": "src/ov013/WM_SetPortCallback.c",
+        "source_sha256": "40e67d41f69d3e5dc23ea812c1dcf6dcabb357d6cef1819beeb146c86a01d7f6",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/receivers/WM_SetPortCallback.brief.txt",
+        "brief_sha256": "9dc9eb9773141a4be6b6ebc1190c06b3c3fdbe6abb87daf5d31cbd20534a0836",
+        "exit_code": 0,
+        "matched": true
+      },
+      "address": 34826104,
+      "original_code_bytes": 216,
+      "original_code_sha256": "8899bc274325263c5c1af42dfddbe3d97230f23efe5ec216b4f0bb1c8c310555",
+      "qualified_outgoing": [
+        {
+          "source": "WM_SetPortCallback",
+          "module": "ov013",
+          "site": 34826140,
+          "kind": "arm_call",
+          "word": "0xebfb4b7c",
+          "target": "MI_CpuFill8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetPortCallback",
+          "module": "ov013",
+          "site": 34826204,
+          "kind": "arm_call",
+          "word": "0xebfb4954",
+          "target": "OS_GetMacAddress",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetPortCallback",
+          "module": "ov013",
+          "site": 34826208,
+          "kind": "arm_call",
+          "word": "0xebfb48d1",
+          "target": "OS_DisableInterrupts",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetPortCallback",
+          "module": "ov013",
+          "site": 34826216,
+          "kind": "arm_call",
+          "word": "0xebfffe77",
+          "target": "WMi_CheckInitialized",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetPortCallback",
+          "module": "ov013",
+          "site": 34826232,
+          "kind": "arm_call",
+          "word": "0xebfb48d0",
+          "target": "OS_RestoreInterrupts",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetPortCallback",
+          "module": "ov013",
+          "site": 34826248,
+          "kind": "arm_call",
+          "word": "0xebfffe6b",
+          "target": "WMi_GetSystemWork",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetPortCallback",
+          "module": "ov013",
+          "site": 34826272,
+          "kind": "arm_call",
+          "word": "0xebffffa5",
+          "target": "WM_GetConnectedAIDs",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetPortCallback",
+          "module": "ov013",
+          "site": 34826280,
+          "kind": "arm_call",
+          "word": "0xebffff97",
+          "target": "WM_GetAID",
+          "target_module": "ov013",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WM_SetPortCallback",
+          "module": "ov013",
+          "site": 34826300,
+          "kind": "arm_call",
+          "word": "0xebfb48bf",
+          "target": "OS_RestoreInterrupts",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    }
+  ],
+  "image": {
+    "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov013.bin",
+    "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9",
+    "bytes": 21024
+  },
+  "counts": {
+    "models": 7,
+    "outgoing_qualified": 50,
+    "outgoing_physical": 50
+  },
+  "scope": "Private bindings only; no function/global aliases,relocation or section changes. Shared numeric addresses in other overlays are not reinterpreted."
+}

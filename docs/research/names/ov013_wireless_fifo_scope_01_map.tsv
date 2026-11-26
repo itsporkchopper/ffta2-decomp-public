@@ -1,0 +1,40 @@
+function_symbol	scope	old	new	evidence
+WmReceiveFifo	type	M	WmFifoCallbackMessageView	Private callback argument view only. Preserve all raw member spellings and the actual0x24 declared span; actual callback packets can be larger and old member suffixes do not reliably state offsets.
+WmReceiveFifo	type	Fn	WmFifoCallback	Exact existing void callback taking the private message view pointer; no signature or physical argument change.
+WmReceiveFifo	type	P	WmFifoCallbackStateView	Private0x154-byte access view containing buffers and callback tables. No full allocation or unknown flag policy claim.
+WmReceiveFifo	type	G	WmFifoDriverStateView	Private0x94-byte existing driver/header access view. Preserves unclassified bytes and existing overlaid notification-storage identities.
+WmReceiveFifo	field:P.f4	f4	sharedBuffer	Complete declared member at actual offset0x4,span0x4,typeu8 *. Pointer invalidated for0x800 bytes under existing raw f16 gate,and used as source of the existing length field+0x72. No buffer allocation/ownership or flag-policy inference.
+WmReceiveFifo	field:P.f10	f10	fifoReceiveBuffer	Complete declared member at actual offset0x10,span0x4,typeM *. Pointer to the existing0x100-byte invalidated FIFO receive buffer; packet identity controls final store/ack behavior. No complete allocation claim.
+WmReceiveFifo	field:P.f18	f18	commandCallbacks	Complete declared member at actual offset0x18,span0xb0,typeFn[44]. All44 callback-pointer slots are indexed only for command ID<0x2c here. Certified WMi_SetCallbackTable writes the same original+0x18 table; no bounds guard added to that setter.
+WmReceiveFifo	field:P.fc8	fc8	indicationCallback	Complete declared member at actual offset0xc8,span0x4,typeFn. Exact callback slot used for packet type0x80; certified WM_SetIndCallback writes the same+0xc8 slot.
+WmReceiveFifo	field:P.fcc	fcc	portCallbacks	Complete declared member at actual offset0xcc,span0x40,typeFn[16]. Complete16 callback-pointer array. Certified WM_SetPortCallback writes this same array; receive dispatch retains unchecked packet port indices and original loop0..15.
+WmReceiveFifo	field:P.f10c	f10c	portCallbackArguments	Complete declared member at actual offset0x10c,span0x40,typeu32[16]. Complete16 raw u32 argument slots set by WM_SetPortCallback and copied into each matching callback message. No pointer type or user-data ownership inference.
+WmReceiveFifo	field:G.p	p	callbackState	Complete declared member at actual offset0x4,span0x4,typeP *. Exact pointer used to access the existing callback/buffer state in this receiver. Does not name any unmodeled parent allocation.
+WmReceiveFifo	field:G.t50	t50	callbackType	Complete declared member at actual offset0x50,span0x2,typeu16. Whole first u16 of the overlaid port callback header is assigned literal0x82 before dispatch.
+WmReceiveFifo	field:G.f54	f54	portEventCode	Complete declared member at actual offset0x54,span0x2,typeu16. Whole u16 event code copied from the original packet-derived code after tests7/9/0x1a. Raw code policy remains unclassified.
+WmReceiveFifo	field:G.f56	f56	portIndex	Complete declared member at actual offset0x56,span0x2,typeu16. Whole u16 set to the actual0..15 port callback loop index before invoking each callback.
+WmReceiveFifo	field:G.f6c	f6c	callbackArgument	Complete declared member at actual offset0x6c,span0x4,typeu32. Whole u32 copied from the indexed port callback argument array before dispatch; same physical message member as WM_SetPortCallback +0x1c.
+WmReceiveFifo	field:G.pad64	pad64	portCallbackMetadata	Complete declared member at actual offset0x64,span0x6,typeu8[6]. Whole six-byte member is overlaid by existing metadata-storage alias and copied exactly6 bytes before notification. No interpretation of metadata contents or larger owner suffix.
+WmReceiveFifo	field:G.pad74	pad74	portCallbackTail	Complete declared member at actual offset0x74,span0x18,typeu8[24]. Whole24-byte member is overlaid by existing callback-tail storage prefix; receives exactly0x18-byte copy or clear. Unknown contents and storage beyond this declared member remain unclassified.
+WmReceiveFifo	param:WmReceiveFifo	m	message	Existing incoming FIFO packet pointer; all raw offsets,casts and acknowledgement stores remain unchanged.
+WmReceiveFifo	param:WmReceiveFifo	err	fifoError	Existing signed FIFO error operand; nonzero returns before cache or callback work. Raw values retained.
+WmReceiveFifo	local:WmReceiveFifo	p	callbackState	Existing local pointer loaded from driver state and used for callback/buffer access.
+WmReceiveFifo	local:WmReceiveFifo	t	commandId	Raw first u16 packet code promoted to u32 and used to index the command callback table below0x2c.
+WmReceiveFifo	local:WmReceiveFifo	r5	portEventCode	Raw packet-derived u16 code tested against7/9/0x1a and copied into the port notification header; no event enum invented.
+WmReceiveFifo	local:WmReceiveFifo	r11	portCallbackTailSource	Existing pointer to packet+0x14 for one notification layout,or0 for the other; selects exact24-byte copy versus clear.
+WmReceiveFifo	local:WmReceiveFifo	src	portCallbackMetadataSource	Existing pointer to six copied packet bytes in either raw layout; no MAC/content taxonomy needed.
+WmReceiveFifo	local:WmReceiveFifo	f	packetCallback	Callback function pointer taken from original packet+0x1c for raw type0x81; retains type rewrite0xf and nullable dispatch.
+WmReceiveFifo	local:WmReceiveFifo	h	finishCallback	Command2 callback captured before WM_Finish and invoked afterward if nonnull,with original early returns.
+WM_SetGameInfo	param:WM_SetGameInfo	a	callbackAddress	Existing signed32-bit callback address operand registered in command callback slot0x18. No function-pointer type repair.
+WM_SetGameInfo	param:WM_SetGameInfo	b	gameInfo	Original input game-info pointer copied into the existing staging storage; null check retained.
+WM_SetGameInfo	param:WM_SetGameInfo	c	gameInfoLength	Original u32 length passed to copy/store and command argument; exact upper-bound0x70,odd-length/alignment/failure behavior unchanged.
+WM_SetGameInfo	local:WM_SetGameInfo	r	result	Original state/send result; preserves6/2 translations and all raw status values.
+WMi_SendCommand	param:WMi_SendCommand	n	argumentCount	Original u16 count of u32 variadic command arguments; no command-buffer capacity validation added.
+WMi_SendCommand	local:WMi_SendCommand	ap	arguments	Existing char-pointer va_list cursor. Only invocation operands change; va_start/va_arg formal names,operators and private va_list type remain byte-exact.
+WMi_SendCommand	local:WMi_SendCommand	p	commandBuffer	Original buffer from WmGetCommandBuffer4Arm7; first u16 stores id and u32 arguments begin at word1. Unwritten bytes and whole0x100 cache store retained.
+WMi_SendCommand	local:WMi_SendCommand	i	argumentIndex	Existing signed index iterating the u16 argument count; no bounds repair.
+WMi_SendCommand	local:WMi_SendCommand	r	fifoResult	Original signed PXI result tested for negativity after unconditional buffer-queue publication; return8/2 preserved.
+WMi_SendCommandDirect	param:WMi_SendCommandDirect	src	commandData	Original untyped command data source copied into the command buffer; no packet-schema inference.
+WMi_SendCommandDirect	param:WMi_SendCommandDirect	n	commandLength	Original u32 copy/store length; preserve unchecked length and source pointers.
+WMi_SendCommandDirect	local:WMi_SendCommandDirect	p	commandBuffer	Existing command-buffer pointer published through FIFO then message queue regardless of signed FIFO failure.
+WMi_SendCommandDirect	local:WMi_SendCommandDirect	r	fifoResult	Original signed FIFO result; queue side effect and return8/2 ordering unchanged.

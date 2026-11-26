@@ -1,0 +1,34 @@
+{
+  "status": "PASS3_CURRENT_NATIVE_RECEIVERS_BEFORE_FULL_READ",
+  "receipt_path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/receivers/receipt.json",
+  "receipt_sha256": "aadf214384fc97432152f513eb359b48edb443e01645da7398afbd591a66dc00",
+  "records": [
+    {
+      "owner": "WMi_SetCallbackTable",
+      "source_path": "src/ov013/WMi_SetCallbackTable.c",
+      "source_sha256": "eb070efa399a82f3d7d75590db528d52b1f21217a0e97449c99c46f197e4b7f2",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/receivers/WMi_SetCallbackTable.brief.txt",
+      "brief_sha256": "73c4d19f2a488b1618313a84342ec0255d14671c0844cc258c45909779b28b4c",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "WM_SetIndCallback",
+      "source_path": "src/ov013/WM_SetIndCallback.c",
+      "source_sha256": "32f076b38fe1169f67bdcc579641096dcdadf241e984a695f9fe79d9f6a48031",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/receivers/WM_SetIndCallback.brief.txt",
+      "brief_sha256": "330f41b175d05a4e14b5dbb80c12d1e1d2170ea98466d7588c52eeab2f79648c",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "WM_SetPortCallback",
+      "source_path": "src/ov013/WM_SetPortCallback.c",
+      "source_sha256": "40e67d41f69d3e5dc23ea812c1dcf6dcabb357d6cef1819beeb146c86a01d7f6",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/receivers/WM_SetPortCallback.brief.txt",
+      "brief_sha256": "9dc9eb9773141a4be6b6ebc1190c06b3c3fdbe6abb87daf5d31cbd20534a0836",
+      "exit_code": 0,
+      "matched": true
+    }
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "status": "MANDATORY_EXACT_SCOPE39_FINAL_PEER_EVIDENCE",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/map.tsv",
+    "sha256": "f8f03d0976f7c07285d4f2c90a03fd2069665835d52dc436fba4a6ab55f857ea",
+    "bytes": 7635
+  },
+  "root_check": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/receipt.json",
+    "sha256": "77cbeb047e870e2c4c148db241fb9d47f758a4e19e36d57ef25a4df965ff889d",
+    "bytes": 2258
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/final_metadata.json",
+    "sha256": "3842736a5d8b00c0ffab6b459dd4e6803257e0f49a4332f2e787ded70715fefd",
+    "bytes": 2691
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/inventory.tsv",
+    "sha256": "719f5292ba475da3fe72f570a53138af1acd236b97f08b843c0740103eb35912",
+    "bytes": 8752
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/requirements.json",
+    "sha256": "add64082ad97a1502f64eb08057d14df9378b6cb15d6ecae6031837033e9c388",
+    "bytes": 3676
+  },
+  "selected_reconstruction": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/independent_review8/selected_reconstruction_and_layouts.json",
+    "sha256": "c754ae01e481bf0b712df92b1dfaf79bc0d53a6dc1bbd28959c0f7085f7d2bda",
+    "bytes": 73377
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/independent_review8/proofs.json",
+    "sha256": "8e892e7a9339c5097fcd2bb910c76cd2548181ba1b16a5b2cbc204495e3bb858",
+    "bytes": 4229
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/independent_review8/report.md",
+    "sha256": "e7843c17cf99bd41274043cc84bdd44f245b59c04b6a1f6733806000d8ac87f1",
+    "bytes": 1329
+  },
+  "mandatory_access_view_precision": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/access_view_precision.json",
+    "sha256": "f8f32844f8ab49fbec639f3777d1901e46ba7389c3a3e8de0f0b7bb194b158ae",
+    "bytes": 1846
+  },
+  "preserve_all100_retained_and_original_author_files": true,
+  "Root_obligations": [
+    "Recheck exactfourcurrentpreimages andapplyexactmap only.",
+    "Preserve allABI/layout/macros/rawlimits andseparatenamedstoragebounds.",
+    "Native/sourcepostimage/fullbyte-identicalROMvalidation."
+  ]
+}

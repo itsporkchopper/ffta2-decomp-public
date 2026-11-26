@@ -1,0 +1,10 @@
+{
+  "primary_maps": 66,
+  "primary_rows": 10580,
+  "owner_hits": {
+    "WM_SetGameInfo": [],
+    "WMi_SendCommand": [],
+    "WMi_SendCommandDirect": [],
+    "WmReceiveFifo": []
+  }
+}

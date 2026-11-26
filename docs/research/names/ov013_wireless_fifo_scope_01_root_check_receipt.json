@@ -1,0 +1,41 @@
+{
+  "head": "2dbd810e44e04f16cb1ea44d372f9d5169443024",
+  "exit": 0,
+  "sources_unchanged": true,
+  "map_sha256": "f8f03d0976f7c07285d4f2c90a03fd2069665835d52dc436fba4a6ab55f857ea",
+  "records": [
+    {
+      "owner": "WM_SetGameInfo",
+      "source": "src/ov013/WM_SetGameInfo.c",
+      "before": "42628a0f0e50cacdce4e8dc0cc8bdfa38babe3651679ce57f54ec36bbe16abc5",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/scratch/ov013/WM_SetGameInfo.c",
+      "proposal_sha256": "52201f1f719ec5fe479880453c7c75c76e6bf118dc5b9d897feb6d0f187ce675"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "source": "src/ov013/WMi_SendCommand.c",
+      "before": "66564d999f9838238c8c6f2ca90985f06449a43ff39485d242b58202167df74f",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/scratch/ov013/WMi_SendCommand.c",
+      "proposal_sha256": "d7936f18fd760f05fa1dd8541596abb175d85f32e195f6aa616b1bb25cd7e24e"
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "source": "src/ov013/WMi_SendCommandDirect.c",
+      "before": "3d10a81154a5b8543d6f3038455a73875f2904949e768b207718a33beefc9879",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/scratch/ov013/WMi_SendCommandDirect.c",
+      "proposal_sha256": "d6b7095329fcddb86cdee0a025ab4c202c0a0362a138b8d8c6a1d236f30c22ab"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "source": "src/ov013/WmReceiveFifo.c",
+      "before": "b50870cb920f1dd61adb72b6fb33b533e1e4f4c20608bc650a8c005968b5cdd3",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/scratch/ov013/WmReceiveFifo.c",
+      "proposal_sha256": "58d01f0516b357e4c928e5e6a1bc9e1705e834a606103c918748716869dab182"
+    }
+  ],
+  "rows": 39,
+  "tokens": 219,
+  "tool_sha256": "8f6c001be54c9b0c9e1d645409127bd6dfce5da2e808fec114524e62c41839c7",
+  "log_sha256": "f0e01d643897b06a9890395e34fdbdfc371d4eebc480d989b24e6623302c88fe",
+  "native_receipt_sha256": "88d217ae477d7f5dac1da76b6226a3c58e56d74f8833c2a7b2898279c1dc1ba6"
+}

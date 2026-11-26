@@ -1,0 +1,41 @@
+{
+  "status": "FROZEN_EARLY39_FOR_INDEPENDENT_REVIEW",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/map.tsv",
+    "sha256": "f8f03d0976f7c07285d4f2c90a03fd2069665835d52dc436fba4a6ab55f857ea",
+    "bytes": 7635
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/semantic_plan.json",
+    "sha256": "dd10272a043f40cee1acd4bc72b5107d75a0263e333a907d8471c2b42e53300c",
+    "bytes": 53584
+  },
+  "field_spans": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/field_spans.json",
+    "sha256": "4ae4361eb6e996bd5cb13969f1812e4a46e58d9468104b5a3ad19dde42791d89",
+    "bytes": 3540
+  },
+  "authority": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/current_authority.json",
+    "sha256": "e30ebadd82a613f016bff2cae9ce0e9db3bacf3b586151e75c80a07513764a4e",
+    "bytes": 3538
+  },
+  "receiver_authority": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/receiver_authority.json",
+    "sha256": "b93a4571d28a744140a79f5d200d3d931dfd5c0172410e968819f07b43ea323d",
+    "bytes": 1747
+  },
+  "primary_history": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/primary_history.json",
+    "sha256": "7ed483a64d27061fb6f5f2d15e5dce063f50878bc6747ad108b59ed21faa498e",
+    "bytes": 183
+  },
+  "counts": {
+    "primary": 39,
+    "field_spans": 13,
+    "parent_records": 3,
+    "selected_CLI": 41,
+    "retained_CLI": 100
+  },
+  "source_proposals_or_compilers_run": false
+}

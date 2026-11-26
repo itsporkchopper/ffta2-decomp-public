@@ -1,0 +1,34 @@
+{
+  "status": "ADDITIVE_EARLY_ACCESS_VIEW_BOUNDARIES_AND_MACRO_LIMITS",
+  "exact_map_sha256": "f8f03d0976f7c07285d4f2c90a03fd2069665835d52dc436fba4a6ab55f857ea",
+  "current_qualified_views": {
+    "gWirelessDriverState": {
+      "module": "ov013",
+      "address": 34862528,
+      "automatic_interval": 8
+    },
+    "gWirelessPortCallbackHeaderStorage": {
+      "module": "ov013",
+      "address": 34862608,
+      "automatic_interval": 20
+    },
+    "gWirelessPortCallbackMetadataStorage": {
+      "module": "ov013",
+      "address": 34862628,
+      "automatic_interval": 16
+    },
+    "gWirelessPortCallbackTailStorage": {
+      "module": "ov013",
+      "address": 34862644,
+      "automatic_interval": 44
+    }
+  },
+  "important_limits": [
+    "G existing0x94 C span crosses existing driver/header/metadata/tail identities; its name is a file-local access view,not a0x94-byte named allocation or ownership assertion. No BSS owner,section,boundary or source type changes.",
+    "G.pad64 whole6 bytes correspond exactly to the first6 bytes of existing16-byte metadata storage; remaining10 storage bytes are outside this selected member and remain unclassified.",
+    "G.pad74 whole24 bytes correspond exactly to the first24 bytes of existing44-byte tail storage; remaining20 storage bytes are outside this selected member and remain unclassified.",
+    "M pointer member at+8 shifts following apparent hexadecimal-suffix fields:actualfa is+0xc,not+0xa. Every M member name stays exact; callback-view type rename does not assert a common complete packet schema.",
+    "va_start/va_arg have only their original formal parameters and retained private va_list type spelling; selected locals/parameter names occur as invocation operands only. No definition token is authorized to change."
+  ],
+  "author_source_native_compiler_Git_cache_actions": 0
+}

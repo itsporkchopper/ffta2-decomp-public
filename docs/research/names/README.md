@@ -750,3 +750,12 @@ setter. Two raw script-state operations remain held. See the
 The [third Auction Sub and main ROM gate](auction_sub_and_main_global_03_full_gate.json)
 passed at `2dbd810e`. It verified 45 source hashes, 30 function extents,
 and 425 linked data exports. The rebuilt ROM was byte-identical.
+
+The OV013 wireless FIFO pass names 39 bindings across four files for
+callback dispatch, command preparation, and game-info packet staging.
+Its driver type describes an access view over several linked storage
+labels. The review records the consumed prefixes and unknown suffixes.
+All 219 identifier edits passed token, Clang AST, and native checks.
+See the [scope map](ov013_wireless_fifo_scope_01_map.tsv),
+[independent review](ov013_wireless_fifo_scope_01_verdict.json), and
+[application receipt](ov013_wireless_fifo_scope_01_root_apply_receipt.json).

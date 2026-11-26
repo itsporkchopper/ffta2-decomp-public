@@ -1,0 +1,2099 @@
+{
+  "status": "EARLY39_PRIMARY_BINDINGS_PENDING_INDEPENDENT_SEMANTIC_REVIEW",
+  "rows": [
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "type",
+      "old": "M",
+      "new": "WmFifoCallbackMessageView",
+      "evidence": "Private callback argument view only. Preserve all raw member spellings and the actual0x24 declared span; actual callback packets can be larger and old member suffixes do not reliably state offsets.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "type",
+          "old": "M",
+          "type": ""
+        },
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "type",
+          "old": "M",
+          "type": ""
+        },
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "type",
+          "old": "M",
+          "type": "struct M"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "type",
+      "old": "Fn",
+      "new": "WmFifoCallback",
+      "evidence": "Exact existing void callback taking the private message view pointer; no signature or physical argument change.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "type",
+          "old": "Fn",
+          "type": "void (*)(struct M *)"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "type",
+      "old": "P",
+      "new": "WmFifoCallbackStateView",
+      "evidence": "Private0x154-byte access view containing buffers and callback tables. No full allocation or unknown flag policy claim.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "type",
+          "old": "P",
+          "type": "struct P"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "type",
+      "old": "G",
+      "new": "WmFifoDriverStateView",
+      "evidence": "Private0x94-byte existing driver/header access view. Preserves unclassified bytes and existing overlaid notification-storage identities.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "type",
+          "old": "G",
+          "type": "struct G"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.f4",
+      "old": "f4",
+      "new": "sharedBuffer",
+      "evidence": "Complete declared member at actual offset0x4,span0x4,typeu8 *. Pointer invalidated for0x800 bytes under existing raw f16 gate,and used as source of the existing length field+0x72. No buffer allocation/ownership or flag-policy inference.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "field:P.f4",
+          "old": "f4",
+          "type": "u8 *"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.f10",
+      "old": "f10",
+      "new": "fifoReceiveBuffer",
+      "evidence": "Complete declared member at actual offset0x10,span0x4,typeM *. Pointer to the existing0x100-byte invalidated FIFO receive buffer; packet identity controls final store/ack behavior. No complete allocation claim.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "field:P.f10",
+          "old": "f10",
+          "type": "M *"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.f18",
+      "old": "f18",
+      "new": "commandCallbacks",
+      "evidence": "Complete declared member at actual offset0x18,span0xb0,typeFn[44]. All44 callback-pointer slots are indexed only for command ID<0x2c here. Certified WMi_SetCallbackTable writes the same original+0x18 table; no bounds guard added to that setter.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "field:P.f18",
+          "old": "f18",
+          "type": "Fn[44]"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.fc8",
+      "old": "fc8",
+      "new": "indicationCallback",
+      "evidence": "Complete declared member at actual offset0xc8,span0x4,typeFn. Exact callback slot used for packet type0x80; certified WM_SetIndCallback writes the same+0xc8 slot.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "field:P.fc8",
+          "old": "fc8",
+          "type": "Fn"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.fcc",
+      "old": "fcc",
+      "new": "portCallbacks",
+      "evidence": "Complete declared member at actual offset0xcc,span0x40,typeFn[16]. Complete16 callback-pointer array. Certified WM_SetPortCallback writes this same array; receive dispatch retains unchecked packet port indices and original loop0..15.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "field:P.fcc",
+          "old": "fcc",
+          "type": "Fn[16]"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.f10c",
+      "old": "f10c",
+      "new": "portCallbackArguments",
+      "evidence": "Complete declared member at actual offset0x10c,span0x40,typeu32[16]. Complete16 raw u32 argument slots set by WM_SetPortCallback and copied into each matching callback message. No pointer type or user-data ownership inference.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "field:P.f10c",
+          "old": "f10c",
+          "type": "u32[16]"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.p",
+      "old": "p",
+      "new": "callbackState",
+      "evidence": "Complete declared member at actual offset0x4,span0x4,typeP *. Exact pointer used to access the existing callback/buffer state in this receiver. Does not name any unmodeled parent allocation.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "field:G.p",
+          "old": "p",
+          "type": "P *"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.t50",
+      "old": "t50",
+      "new": "callbackType",
+      "evidence": "Complete declared member at actual offset0x50,span0x2,typeu16. Whole first u16 of the overlaid port callback header is assigned literal0x82 before dispatch.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "field:G.t50",
+          "old": "t50",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f54",
+      "old": "f54",
+      "new": "portEventCode",
+      "evidence": "Complete declared member at actual offset0x54,span0x2,typeu16. Whole u16 event code copied from the original packet-derived code after tests7/9/0x1a. Raw code policy remains unclassified.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "field:G.f54",
+          "old": "f54",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f56",
+      "old": "f56",
+      "new": "portIndex",
+      "evidence": "Complete declared member at actual offset0x56,span0x2,typeu16. Whole u16 set to the actual0..15 port callback loop index before invoking each callback.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "field:G.f56",
+          "old": "f56",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f6c",
+      "old": "f6c",
+      "new": "callbackArgument",
+      "evidence": "Complete declared member at actual offset0x6c,span0x4,typeu32. Whole u32 copied from the indexed port callback argument array before dispatch; same physical message member as WM_SetPortCallback +0x1c.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "field:G.f6c",
+          "old": "f6c",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.pad64",
+      "old": "pad64",
+      "new": "portCallbackMetadata",
+      "evidence": "Complete declared member at actual offset0x64,span0x6,typeu8[6]. Whole six-byte member is overlaid by existing metadata-storage alias and copied exactly6 bytes before notification. No interpretation of metadata contents or larger owner suffix.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "field:G.pad64",
+          "old": "pad64",
+          "type": "u8[6]"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.pad74",
+      "old": "pad74",
+      "new": "portCallbackTail",
+      "evidence": "Complete declared member at actual offset0x74,span0x18,typeu8[24]. Whole24-byte member is overlaid by existing callback-tail storage prefix; receives exactly0x18-byte copy or clear. Unknown contents and storage beyond this declared member remain unclassified.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "field:G.pad74",
+          "old": "pad74",
+          "type": "u8[24]"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:WmReceiveFifo",
+      "old": "m",
+      "new": "message",
+      "evidence": "Existing incoming FIFO packet pointer; all raw offsets,casts and acknowledgement stores remain unchanged.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "param:WmReceiveFifo",
+          "old": "m",
+          "type": "u8 *"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:WmReceiveFifo",
+      "old": "err",
+      "new": "fifoError",
+      "evidence": "Existing signed FIFO error operand; nonzero returns before cache or callback work. Raw values retained.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "param:WmReceiveFifo",
+          "old": "err",
+          "type": "s32"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo",
+      "old": "p",
+      "new": "callbackState",
+      "evidence": "Existing local pointer loaded from driver state and used for callback/buffer access.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "local:WmReceiveFifo:line72",
+          "old": "p",
+          "type": "P *"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo",
+      "old": "t",
+      "new": "commandId",
+      "evidence": "Raw first u16 packet code promoted to u32 and used to index the command callback table below0x2c.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "local:WmReceiveFifo:line73",
+          "old": "t",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo",
+      "old": "r5",
+      "new": "portEventCode",
+      "evidence": "Raw packet-derived u16 code tested against7/9/0x1a and copied into the port notification header; no event enum invented.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "local:WmReceiveFifo:line74",
+          "old": "r5",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo",
+      "old": "r11",
+      "new": "portCallbackTailSource",
+      "evidence": "Existing pointer to packet+0x14 for one notification layout,or0 for the other; selects exact24-byte copy versus clear.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "local:WmReceiveFifo:line78",
+          "old": "r11",
+          "type": "u8 *"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo",
+      "old": "src",
+      "new": "portCallbackMetadataSource",
+      "evidence": "Existing pointer to six copied packet bytes in either raw layout; no MAC/content taxonomy needed.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "local:WmReceiveFifo:line79",
+          "old": "src",
+          "type": "u8 *"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo",
+      "old": "f",
+      "new": "packetCallback",
+      "evidence": "Callback function pointer taken from original packet+0x1c for raw type0x81; retains type rewrite0xf and nullable dispatch.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "local:WmReceiveFifo:line98",
+          "old": "f",
+          "type": "Fn"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo",
+      "old": "h",
+      "new": "finishCallback",
+      "evidence": "Command2 callback captured before WM_Finish and invoked afterward if nonnull,with original early returns.",
+      "declarations": [
+        {
+          "function_symbol": "WmReceiveFifo",
+          "scope": "local:WmReceiveFifo:line109",
+          "old": "h",
+          "type": "Fn"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "old": "a",
+      "new": "callbackAddress",
+      "evidence": "Existing signed32-bit callback address operand registered in command callback slot0x18. No function-pointer type repair.",
+      "declarations": [
+        {
+          "function_symbol": "WM_SetGameInfo",
+          "scope": "param:WM_SetGameInfo",
+          "old": "a",
+          "type": "s32"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "old": "b",
+      "new": "gameInfo",
+      "evidence": "Original input game-info pointer copied into the existing staging storage; null check retained.",
+      "declarations": [
+        {
+          "function_symbol": "WM_SetGameInfo",
+          "scope": "param:WM_SetGameInfo",
+          "old": "b",
+          "type": "void *"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "old": "c",
+      "new": "gameInfoLength",
+      "evidence": "Original u32 length passed to copy/store and command argument; exact upper-bound0x70,odd-length/alignment/failure behavior unchanged.",
+      "declarations": [
+        {
+          "function_symbol": "WM_SetGameInfo",
+          "scope": "param:WM_SetGameInfo",
+          "old": "c",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "local:WM_SetGameInfo",
+      "old": "r",
+      "new": "result",
+      "evidence": "Original state/send result; preserves6/2 translations and all raw status values.",
+      "declarations": [
+        {
+          "function_symbol": "WM_SetGameInfo",
+          "scope": "local:WM_SetGameInfo:line13",
+          "old": "r",
+          "type": "s32"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:WMi_SendCommand",
+      "old": "n",
+      "new": "argumentCount",
+      "evidence": "Original u16 count of u32 variadic command arguments; no command-buffer capacity validation added.",
+      "declarations": [
+        {
+          "function_symbol": "WMi_SendCommand",
+          "scope": "param:WMi_SendCommand",
+          "old": "n",
+          "type": "u16"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "local:WMi_SendCommand",
+      "old": "ap",
+      "new": "arguments",
+      "evidence": "Existing char-pointer va_list cursor. Only invocation operands change; va_start/va_arg formal names,operators and private va_list type remain byte-exact.",
+      "declarations": [
+        {
+          "function_symbol": "WMi_SendCommand",
+          "scope": "local:WMi_SendCommand:line16",
+          "old": "ap",
+          "type": "va_list"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "local:WMi_SendCommand",
+      "old": "p",
+      "new": "commandBuffer",
+      "evidence": "Original buffer from WmGetCommandBuffer4Arm7; first u16 stores id and u32 arguments begin at word1. Unwritten bytes and whole0x100 cache store retained.",
+      "declarations": [
+        {
+          "function_symbol": "WMi_SendCommand",
+          "scope": "local:WMi_SendCommand:line16",
+          "old": "p",
+          "type": "u16 *"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "local:WMi_SendCommand",
+      "old": "i",
+      "new": "argumentIndex",
+      "evidence": "Existing signed index iterating the u16 argument count; no bounds repair.",
+      "declarations": [
+        {
+          "function_symbol": "WMi_SendCommand",
+          "scope": "local:WMi_SendCommand:line16",
+          "old": "i",
+          "type": "s32"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "local:WMi_SendCommand",
+      "old": "r",
+      "new": "fifoResult",
+      "evidence": "Original signed PXI result tested for negativity after unconditional buffer-queue publication; return8/2 preserved.",
+      "declarations": [
+        {
+          "function_symbol": "WMi_SendCommand",
+          "scope": "local:WMi_SendCommand:line16",
+          "old": "r",
+          "type": "s32"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:WMi_SendCommandDirect",
+      "old": "src",
+      "new": "commandData",
+      "evidence": "Original untyped command data source copied into the command buffer; no packet-schema inference.",
+      "declarations": [
+        {
+          "function_symbol": "WMi_SendCommandDirect",
+          "scope": "param:WMi_SendCommandDirect",
+          "old": "src",
+          "type": "void *"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:WMi_SendCommandDirect",
+      "old": "n",
+      "new": "commandLength",
+      "evidence": "Original u32 copy/store length; preserve unchecked length and source pointers.",
+      "declarations": [
+        {
+          "function_symbol": "WMi_SendCommandDirect",
+          "scope": "param:WMi_SendCommandDirect",
+          "old": "n",
+          "type": "u32"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "local:WMi_SendCommandDirect",
+      "old": "p",
+      "new": "commandBuffer",
+      "evidence": "Existing command-buffer pointer published through FIFO then message queue regardless of signed FIFO failure.",
+      "declarations": [
+        {
+          "function_symbol": "WMi_SendCommandDirect",
+          "scope": "local:WMi_SendCommandDirect:line12",
+          "old": "p",
+          "type": "u16 *"
+        }
+      ]
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "local:WMi_SendCommandDirect",
+      "old": "r",
+      "new": "fifoResult",
+      "evidence": "Original signed FIFO result; queue side effect and return8/2 ordering unchanged.",
+      "declarations": [
+        {
+          "function_symbol": "WMi_SendCommandDirect",
+          "scope": "local:WMi_SendCommandDirect:line13",
+          "old": "r",
+          "type": "s32"
+        }
+      ]
+    }
+  ],
+  "counts": {
+    "primary": 39,
+    "types": 4,
+    "fields": 13,
+    "locals": 14,
+    "parameters": 8,
+    "selected_CLI_rows": 41,
+    "retained_CLI_rows": 100,
+    "total_CLI_rows": 141
+  },
+  "all_decl_rows": [
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "type",
+      "old": "M",
+      "type": ""
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "type",
+      "old": "Fn",
+      "type": "void (*)(struct M *)"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "type",
+      "old": "M",
+      "type": ""
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.type",
+      "old": "type",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.f2",
+      "old": "f2",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.f4",
+      "old": "f4",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.f6",
+      "old": "f6",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.f8",
+      "old": "f8",
+      "type": "u8 *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.fa",
+      "old": "fa",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.fc",
+      "old": "fc",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.fe",
+      "old": "fe",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.f10",
+      "old": "f10",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.f12",
+      "old": "f12",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.f14",
+      "old": "f14",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.pad16",
+      "old": "pad16",
+      "type": "u8[6]"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.f1c",
+      "old": "f1c",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.pad1e",
+      "old": "pad1e",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "type",
+      "old": "M",
+      "type": "struct M"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.pad0",
+      "old": "pad0",
+      "type": "u8[4]"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.f4",
+      "old": "f4",
+      "type": "u8 *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.pad8",
+      "old": "pad8",
+      "type": "u8[8]"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.f10",
+      "old": "f10",
+      "type": "M *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.f14",
+      "old": "f14",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.f16",
+      "old": "f16",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.f18",
+      "old": "f18",
+      "type": "Fn[44]"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.fc8",
+      "old": "fc8",
+      "type": "Fn"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.fcc",
+      "old": "fcc",
+      "type": "Fn[16]"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.f10c",
+      "old": "f10c",
+      "type": "u32[16]"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.f14c",
+      "old": "f14c",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.f150",
+      "old": "f150",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "type",
+      "old": "P",
+      "type": "struct P"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.flag",
+      "old": "flag",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.pad",
+      "old": "pad",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.p",
+      "old": "p",
+      "type": "P *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.pad8",
+      "old": "pad8",
+      "type": "u8[72]"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.t50",
+      "old": "t50",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f52",
+      "old": "f52",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f54",
+      "old": "f54",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f56",
+      "old": "f56",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f58",
+      "old": "f58",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f5c",
+      "old": "f5c",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f60",
+      "old": "f60",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f62",
+      "old": "f62",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.pad64",
+      "old": "pad64",
+      "type": "u8[6]"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f6a",
+      "old": "f6a",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f6c",
+      "old": "f6c",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f70",
+      "old": "f70",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f72",
+      "old": "f72",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.pad74",
+      "old": "pad74",
+      "type": "u8[24]"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f8c",
+      "old": "f8c",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.pad8e",
+      "old": "pad8e",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f90",
+      "old": "f90",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f92",
+      "old": "f92",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "type",
+      "old": "G",
+      "type": "struct G"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:DC_InvalidateRange",
+      "old": "p",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:DC_InvalidateRange",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:DC_StoreRange",
+      "old": "p",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:DC_StoreRange",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MI_CpuFill8",
+      "old": "p",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MI_CpuFill8",
+      "old": "v",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MI_CpuFill8",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MI_CpuCopy8",
+      "old": "src",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MI_CpuCopy8",
+      "old": "dst",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MI_CpuCopy8",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MIi_CpuCopy16",
+      "old": "a",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MIi_CpuCopy16",
+      "old": "b",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MIi_CpuCopy16",
+      "old": "n",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MIi_CpuClear16",
+      "old": "a",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MIi_CpuClear16",
+      "old": "b",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MIi_CpuClear16",
+      "old": "n",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:WmReceiveFifo",
+      "old": "unused",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:WmReceiveFifo",
+      "old": "m",
+      "type": "u8 *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:WmReceiveFifo",
+      "old": "err",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line72",
+      "old": "p",
+      "type": "P *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line73",
+      "old": "t",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line74",
+      "old": "r5",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line75",
+      "old": "r6",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line76",
+      "old": "r7",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line77",
+      "old": "w",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line78",
+      "old": "r11",
+      "type": "u8 *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line79",
+      "old": "src",
+      "type": "u8 *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line80",
+      "old": "r8",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line81",
+      "old": "r9",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line98",
+      "old": "f",
+      "type": "Fn"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line109",
+      "old": "h",
+      "type": "Fn"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_CheckStateEx",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_CheckStateEx",
+      "old": "b",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_CheckStateEx",
+      "old": "c",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:MIi_CpuCopy16",
+      "old": "src",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:MIi_CpuCopy16",
+      "old": "dst",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:MIi_CpuCopy16",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:DC_StoreRange",
+      "old": "p",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:DC_StoreRange",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SetCallbackTable",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SetCallbackTable",
+      "old": "b",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "old": "b",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "old": "c",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "old": "d",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "old": "e",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "old": "f",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "old": "g",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "old": "b",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "old": "c",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "old": "d",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "old": "e",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "old": "f",
+      "type": "u8"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "local:WM_SetGameInfo:line13",
+      "old": "r",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "type",
+      "old": "va_list",
+      "type": "char *"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:DC_StoreRange",
+      "old": "p",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:DC_StoreRange",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:PXI_SendWordByFifo",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:PXI_SendWordByFifo",
+      "old": "b",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:PXI_SendWordByFifo",
+      "old": "c",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:OS_SendMessage",
+      "old": "a",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:OS_SendMessage",
+      "old": "b",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:OS_SendMessage",
+      "old": "c",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:WMi_SendCommand",
+      "old": "id",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:WMi_SendCommand",
+      "old": "n",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "local:WMi_SendCommand:line16",
+      "old": "ap",
+      "type": "va_list"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "local:WMi_SendCommand:line16",
+      "old": "p",
+      "type": "u16 *"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "local:WMi_SendCommand:line16",
+      "old": "i",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "local:WMi_SendCommand:line16",
+      "old": "r",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "macro",
+      "old": "va_arg",
+      "type": ""
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "macro",
+      "old": "va_start",
+      "type": ""
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:MI_CpuCopy8",
+      "old": "src",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:MI_CpuCopy8",
+      "old": "dst",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:MI_CpuCopy8",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:DC_StoreRange",
+      "old": "p",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:DC_StoreRange",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:PXI_SendWordByFifo",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:PXI_SendWordByFifo",
+      "old": "b",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:PXI_SendWordByFifo",
+      "old": "c",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:OS_SendMessage",
+      "old": "a",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:OS_SendMessage",
+      "old": "b",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:OS_SendMessage",
+      "old": "c",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:WMi_SendCommandDirect",
+      "old": "src",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:WMi_SendCommandDirect",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "local:WMi_SendCommandDirect:line12",
+      "old": "p",
+      "type": "u16 *"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "local:WMi_SendCommandDirect:line13",
+      "old": "r",
+      "type": "s32"
+    }
+  ],
+  "retained": [
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.type",
+      "old": "type",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.f2",
+      "old": "f2",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.f4",
+      "old": "f4",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.f6",
+      "old": "f6",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.f8",
+      "old": "f8",
+      "type": "u8 *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.fa",
+      "old": "fa",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.fc",
+      "old": "fc",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.fe",
+      "old": "fe",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.f10",
+      "old": "f10",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.f12",
+      "old": "f12",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.f14",
+      "old": "f14",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.pad16",
+      "old": "pad16",
+      "type": "u8[6]"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.f1c",
+      "old": "f1c",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:M.pad1e",
+      "old": "pad1e",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.pad0",
+      "old": "pad0",
+      "type": "u8[4]"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.pad8",
+      "old": "pad8",
+      "type": "u8[8]"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.f14",
+      "old": "f14",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.f16",
+      "old": "f16",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.f14c",
+      "old": "f14c",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:P.f150",
+      "old": "f150",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.flag",
+      "old": "flag",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.pad",
+      "old": "pad",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.pad8",
+      "old": "pad8",
+      "type": "u8[72]"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f52",
+      "old": "f52",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f58",
+      "old": "f58",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f5c",
+      "old": "f5c",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f60",
+      "old": "f60",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f62",
+      "old": "f62",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f6a",
+      "old": "f6a",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f70",
+      "old": "f70",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f72",
+      "old": "f72",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f8c",
+      "old": "f8c",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.pad8e",
+      "old": "pad8e",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f90",
+      "old": "f90",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "field:G.f92",
+      "old": "f92",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:DC_InvalidateRange",
+      "old": "p",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:DC_InvalidateRange",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:DC_StoreRange",
+      "old": "p",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:DC_StoreRange",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MI_CpuFill8",
+      "old": "p",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MI_CpuFill8",
+      "old": "v",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MI_CpuFill8",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MI_CpuCopy8",
+      "old": "src",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MI_CpuCopy8",
+      "old": "dst",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MI_CpuCopy8",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MIi_CpuCopy16",
+      "old": "a",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MIi_CpuCopy16",
+      "old": "b",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MIi_CpuCopy16",
+      "old": "n",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MIi_CpuClear16",
+      "old": "a",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MIi_CpuClear16",
+      "old": "b",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:MIi_CpuClear16",
+      "old": "n",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "param:WmReceiveFifo",
+      "old": "unused",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line75",
+      "old": "r6",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line76",
+      "old": "r7",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line77",
+      "old": "w",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line80",
+      "old": "r8",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WmReceiveFifo",
+      "scope": "local:WmReceiveFifo:line81",
+      "old": "r9",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_CheckStateEx",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_CheckStateEx",
+      "old": "b",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_CheckStateEx",
+      "old": "c",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:MIi_CpuCopy16",
+      "old": "src",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:MIi_CpuCopy16",
+      "old": "dst",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:MIi_CpuCopy16",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:DC_StoreRange",
+      "old": "p",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:DC_StoreRange",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SetCallbackTable",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SetCallbackTable",
+      "old": "b",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "old": "b",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "old": "c",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "old": "d",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "old": "e",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "old": "f",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WMi_SendCommand",
+      "old": "g",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "old": "d",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "old": "e",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WM_SetGameInfo",
+      "scope": "param:WM_SetGameInfo",
+      "old": "f",
+      "type": "u8"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "type",
+      "old": "va_list",
+      "type": "char *"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:DC_StoreRange",
+      "old": "p",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:DC_StoreRange",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:PXI_SendWordByFifo",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:PXI_SendWordByFifo",
+      "old": "b",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:PXI_SendWordByFifo",
+      "old": "c",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:OS_SendMessage",
+      "old": "a",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:OS_SendMessage",
+      "old": "b",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:OS_SendMessage",
+      "old": "c",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "param:WMi_SendCommand",
+      "old": "id",
+      "type": "u16"
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "macro",
+      "old": "va_arg",
+      "type": ""
+    },
+    {
+      "function_symbol": "WMi_SendCommand",
+      "scope": "macro",
+      "old": "va_start",
+      "type": ""
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:MI_CpuCopy8",
+      "old": "src",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:MI_CpuCopy8",
+      "old": "dst",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:MI_CpuCopy8",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:DC_StoreRange",
+      "old": "p",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:DC_StoreRange",
+      "old": "n",
+      "type": "u32"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:PXI_SendWordByFifo",
+      "old": "a",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:PXI_SendWordByFifo",
+      "old": "b",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:PXI_SendWordByFifo",
+      "old": "c",
+      "type": "s32"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:OS_SendMessage",
+      "old": "a",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:OS_SendMessage",
+      "old": "b",
+      "type": "void *"
+    },
+    {
+      "function_symbol": "WMi_SendCommandDirect",
+      "scope": "param:OS_SendMessage",
+      "old": "c",
+      "type": "s32"
+    }
+  ],
+  "holds": [
+    "M members all held: actual offsets differ from apparent suffixes and most unused in typed access; type rename means callback view only.",
+    "P.f14/f16/f14c/f150 and all unselected flags/unknown buffer policies retained.",
+    "G flags,zero-only fields,raw parameters/masks and unknown byte spans remain exact.",
+    "r6 switches from association-bit index to callback-loop port index; r7/w/r8/r9 raw protocol values held.",
+    "WM_SetGameInfo d/e/f raw command operands and widths held; extern-prototype parameters unchanged.",
+    "WMi_SendCommand id and conventional va_list remain; both macrodefinitions/formals/operators byte-exact."
+  ],
+  "macro_plan": {
+    "definitions": [
+      "va_start(ap,p)",
+      "va_arg(ap,t)"
+    ],
+    "selected_free_definition_tokens": [],
+    "selected_invocation_operands": [
+      "ap at va_start and va_arg",
+      "n at va_start"
+    ],
+    "retained_type_capture": "va_list",
+    "all_definition_bytes_unchanged": true
+  },
+  "authority": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/current_authority.json",
+    "sha256": "e30ebadd82a613f016bff2cae9ce0e9db3bacf3b586151e75c80a07513764a4e",
+    "bytes": 3538
+  },
+  "receivers": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/receiver_authority.json",
+    "sha256": "b93a4571d28a744140a79f5d200d3d931dfd5c0172410e968819f07b43ea323d",
+    "bytes": 1747
+  },
+  "history": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/primary_history.json",
+    "sha256": "7ed483a64d27061fb6f5f2d15e5dce063f50878bc6747ad108b59ed21faa498e",
+    "bytes": 183
+  },
+  "new_compiler_native_rebind_source_Git_actions": 0
+}

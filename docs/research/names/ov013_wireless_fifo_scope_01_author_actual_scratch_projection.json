@@ -1,0 +1,1629 @@
+{
+  "status": "PASS_AUTHOR_TOKEN_PAIR_AND_FULL_FILE_INVERSE_ON_ACTUAL_ROOT_OUTPUT",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/map.tsv",
+    "sha256": "f8f03d0976f7c07285d4f2c90a03fd2069665835d52dc436fba4a6ab55f857ea",
+    "bytes": 7635
+  },
+  "actual_root_receipt": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/receipt.json",
+    "sha256": "77cbeb047e870e2c4c148db241fb9d47f758a4e19e36d57ef25a4df965ff889d",
+    "bytes": 2258
+  },
+  "actual_root_log": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/check.log",
+    "sha256": "f0e01d643897b06a9890395e34fdbdfc371d4eebc480d989b24e6623302c88fe",
+    "bytes": 76
+  },
+  "files": [
+    {
+      "owner": "WM_SetGameInfo",
+      "base": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/sources/src/ov013/WM_SetGameInfo.c",
+        "sha256": "42628a0f0e50cacdce4e8dc0cc8bdfa38babe3651679ce57f54ec36bbe16abc5",
+        "bytes": 864
+      },
+      "actual_scratch": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/scratch/ov013/WM_SetGameInfo.c",
+        "sha256": "52201f1f719ec5fe479880453c7c75c76e6bf118dc5b9d897feb6d0f187ce675",
+        "bytes": 1018
+      },
+      "edits": [
+        {
+          "before_offset": 366,
+          "after_offset": 366,
+          "line": 11,
+          "old": "a",
+          "new": "callbackAddress"
+        },
+        {
+          "before_offset": 375,
+          "after_offset": 389,
+          "line": 11,
+          "old": "b",
+          "new": "gameInfo"
+        },
+        {
+          "before_offset": 382,
+          "after_offset": 403,
+          "line": 11,
+          "old": "c",
+          "new": "gameInfoLength"
+        },
+        {
+          "before_offset": 415,
+          "after_offset": 449,
+          "line": 13,
+          "old": "r",
+          "new": "result"
+        },
+        {
+          "before_offset": 423,
+          "after_offset": 462,
+          "line": 15,
+          "old": "r",
+          "new": "result"
+        },
+        {
+          "before_offset": 462,
+          "after_offset": 506,
+          "line": 16,
+          "old": "r",
+          "new": "result"
+        },
+        {
+          "before_offset": 487,
+          "after_offset": 536,
+          "line": 17,
+          "old": "r",
+          "new": "result"
+        },
+        {
+          "before_offset": 504,
+          "after_offset": 558,
+          "line": 19,
+          "old": "b",
+          "new": "gameInfo"
+        },
+        {
+          "before_offset": 546,
+          "after_offset": 607,
+          "line": 22,
+          "old": "c",
+          "new": "gameInfoLength"
+        },
+        {
+          "before_offset": 600,
+          "after_offset": 674,
+          "line": 25,
+          "old": "b",
+          "new": "gameInfo"
+        },
+        {
+          "before_offset": 636,
+          "after_offset": 717,
+          "line": 25,
+          "old": "c",
+          "new": "gameInfoLength"
+        },
+        {
+          "before_offset": 691,
+          "after_offset": 785,
+          "line": 26,
+          "old": "c",
+          "new": "gameInfoLength"
+        },
+        {
+          "before_offset": 726,
+          "after_offset": 833,
+          "line": 27,
+          "old": "a",
+          "new": "callbackAddress"
+        },
+        {
+          "before_offset": 734,
+          "after_offset": 855,
+          "line": 28,
+          "old": "r",
+          "new": "result"
+        },
+        {
+          "before_offset": 796,
+          "after_offset": 922,
+          "line": 28,
+          "old": "c",
+          "new": "gameInfoLength"
+        },
+        {
+          "before_offset": 817,
+          "after_offset": 956,
+          "line": 29,
+          "old": "r",
+          "new": "result"
+        },
+        {
+          "before_offset": 835,
+          "after_offset": 979,
+          "line": 30,
+          "old": "r",
+          "new": "result"
+        },
+        {
+          "before_offset": 859,
+          "after_offset": 1008,
+          "line": 32,
+          "old": "r",
+          "new": "result"
+        }
+      ],
+      "inverse_exact": true,
+      "all_other_tokens_comments_strings_and_spacing_exact": true,
+      "macro_definitions_byte_exact": true
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "base": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/sources/src/ov013/WMi_SendCommand.c",
+        "sha256": "66564d999f9838238c8c6f2ca90985f06449a43ff39485d242b58202167df74f",
+        "bytes": 778
+      },
+      "actual_scratch": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/scratch/ov013/WMi_SendCommand.c",
+        "sha256": "d7936f18fd760f05fa1dd8541596abb175d85f32e195f6aa616b1bb25cd7e24e",
+        "bytes": 1006
+      },
+      "edits": [
+        {
+          "before_offset": 430,
+          "after_offset": 430,
+          "line": 14,
+          "old": "n",
+          "new": "argumentCount"
+        },
+        {
+          "before_offset": 452,
+          "after_offset": 464,
+          "line": 16,
+          "old": "ap",
+          "new": "arguments"
+        },
+        {
+          "before_offset": 461,
+          "after_offset": 480,
+          "line": 16,
+          "old": "p",
+          "new": "commandBuffer"
+        },
+        {
+          "before_offset": 468,
+          "after_offset": 499,
+          "line": 16,
+          "old": "i",
+          "new": "argumentIndex"
+        },
+        {
+          "before_offset": 475,
+          "after_offset": 518,
+          "line": 16,
+          "old": "r",
+          "new": "fifoResult"
+        },
+        {
+          "before_offset": 487,
+          "after_offset": 539,
+          "line": 17,
+          "old": "p",
+          "new": "commandBuffer"
+        },
+        {
+          "before_offset": 538,
+          "after_offset": 602,
+          "line": 18,
+          "old": "p",
+          "new": "commandBuffer"
+        },
+        {
+          "before_offset": 562,
+          "after_offset": 638,
+          "line": 19,
+          "old": "ap",
+          "new": "arguments"
+        },
+        {
+          "before_offset": 566,
+          "after_offset": 649,
+          "line": 19,
+          "old": "n",
+          "new": "argumentCount"
+        },
+        {
+          "before_offset": 579,
+          "after_offset": 674,
+          "line": 20,
+          "old": "i",
+          "new": "argumentIndex"
+        },
+        {
+          "before_offset": 586,
+          "after_offset": 693,
+          "line": 20,
+          "old": "i",
+          "new": "argumentIndex"
+        },
+        {
+          "before_offset": 590,
+          "after_offset": 709,
+          "line": 20,
+          "old": "n",
+          "new": "argumentCount"
+        },
+        {
+          "before_offset": 593,
+          "after_offset": 724,
+          "line": 20,
+          "old": "i",
+          "new": "argumentIndex"
+        },
+        {
+          "before_offset": 606,
+          "after_offset": 749,
+          "line": 20,
+          "old": "p",
+          "new": "commandBuffer"
+        },
+        {
+          "before_offset": 609,
+          "after_offset": 764,
+          "line": 20,
+          "old": "i",
+          "new": "argumentIndex"
+        },
+        {
+          "before_offset": 625,
+          "after_offset": 792,
+          "line": 20,
+          "old": "ap",
+          "new": "arguments"
+        },
+        {
+          "before_offset": 653,
+          "after_offset": 827,
+          "line": 21,
+          "old": "p",
+          "new": "commandBuffer"
+        },
+        {
+          "before_offset": 668,
+          "after_offset": 854,
+          "line": 22,
+          "old": "r",
+          "new": "fifoResult"
+        },
+        {
+          "before_offset": 695,
+          "after_offset": 890,
+          "line": 22,
+          "old": "p",
+          "new": "commandBuffer"
+        },
+        {
+          "before_offset": 730,
+          "after_offset": 937,
+          "line": 23,
+          "old": "p",
+          "new": "commandBuffer"
+        },
+        {
+          "before_offset": 745,
+          "after_offset": 964,
+          "line": 24,
+          "old": "r",
+          "new": "fifoResult"
+        }
+      ],
+      "inverse_exact": true,
+      "all_other_tokens_comments_strings_and_spacing_exact": true,
+      "macro_definitions_byte_exact": true
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "base": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/sources/src/ov013/WMi_SendCommandDirect.c",
+        "sha256": "3d10a81154a5b8543d6f3038455a73875f2904949e768b207718a33beefc9879",
+        "bytes": 586
+      },
+      "actual_scratch": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/scratch/ov013/WMi_SendCommandDirect.c",
+        "sha256": "d6b7095329fcddb86cdee0a025ab4c202c0a0362a138b8d8c6a1d236f30c22ab",
+        "bytes": 749
+      },
+      "edits": [
+        {
+          "before_offset": 321,
+          "after_offset": 321,
+          "line": 10,
+          "old": "src",
+          "new": "commandData"
+        },
+        {
+          "before_offset": 330,
+          "after_offset": 338,
+          "line": 10,
+          "old": "n",
+          "new": "commandLength"
+        },
+        {
+          "before_offset": 344,
+          "after_offset": 364,
+          "line": 12,
+          "old": "p",
+          "new": "commandBuffer"
+        },
+        {
+          "before_offset": 355,
+          "after_offset": 387,
+          "line": 13,
+          "old": "r",
+          "new": "fifoResult"
+        },
+        {
+          "before_offset": 362,
+          "after_offset": 403,
+          "line": 14,
+          "old": "p",
+          "new": "commandBuffer"
+        },
+        {
+          "before_offset": 401,
+          "after_offset": 454,
+          "line": 15,
+          "old": "p",
+          "new": "commandBuffer"
+        },
+        {
+          "before_offset": 435,
+          "after_offset": 500,
+          "line": 16,
+          "old": "src",
+          "new": "commandData"
+        },
+        {
+          "before_offset": 440,
+          "after_offset": 513,
+          "line": 16,
+          "old": "p",
+          "new": "commandBuffer"
+        },
+        {
+          "before_offset": 443,
+          "after_offset": 528,
+          "line": 16,
+          "old": "n",
+          "new": "commandLength"
+        },
+        {
+          "before_offset": 465,
+          "after_offset": 562,
+          "line": 17,
+          "old": "p",
+          "new": "commandBuffer"
+        },
+        {
+          "before_offset": 468,
+          "after_offset": 577,
+          "line": 17,
+          "old": "n",
+          "new": "commandLength"
+        },
+        {
+          "before_offset": 476,
+          "after_offset": 597,
+          "line": 18,
+          "old": "r",
+          "new": "fifoResult"
+        },
+        {
+          "before_offset": 503,
+          "after_offset": 633,
+          "line": 18,
+          "old": "p",
+          "new": "commandBuffer"
+        },
+        {
+          "before_offset": 538,
+          "after_offset": 680,
+          "line": 19,
+          "old": "p",
+          "new": "commandBuffer"
+        },
+        {
+          "before_offset": 553,
+          "after_offset": 707,
+          "line": 20,
+          "old": "r",
+          "new": "fifoResult"
+        }
+      ],
+      "inverse_exact": true,
+      "all_other_tokens_comments_strings_and_spacing_exact": true,
+      "macro_definitions_byte_exact": true
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "base": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/sources/src/ov013/WmReceiveFifo.c",
+        "sha256": "b50870cb920f1dd61adb72b6fb33b533e1e4f4c20608bc650a8c005968b5cdd3",
+        "bytes": 5354
+      },
+      "actual_scratch": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/scratch/ov013/WmReceiveFifo.c",
+        "sha256": "58d01f0516b357e4c928e5e6a1bc9e1705e834a606103c918748716869dab182",
+        "bytes": 7274
+      },
+      "edits": [
+        {
+          "before_offset": 27,
+          "after_offset": 27,
+          "line": 3,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView"
+        },
+        {
+          "before_offset": 45,
+          "after_offset": 69,
+          "line": 4,
+          "old": "Fn",
+          "new": "WmFifoCallback"
+        },
+        {
+          "before_offset": 56,
+          "after_offset": 92,
+          "line": 4,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView"
+        },
+        {
+          "before_offset": 78,
+          "after_offset": 138,
+          "line": 6,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView"
+        },
+        {
+          "before_offset": 266,
+          "after_offset": 350,
+          "line": 21,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView"
+        },
+        {
+          "before_offset": 311,
+          "after_offset": 419,
+          "line": 25,
+          "old": "f4",
+          "new": "sharedBuffer"
+        },
+        {
+          "before_offset": 335,
+          "after_offset": 453,
+          "line": 27,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView"
+        },
+        {
+          "before_offset": 338,
+          "after_offset": 480,
+          "line": 27,
+          "old": "f10",
+          "new": "fifoReceiveBuffer"
+        },
+        {
+          "before_offset": 373,
+          "after_offset": 529,
+          "line": 30,
+          "old": "Fn",
+          "new": "WmFifoCallback"
+        },
+        {
+          "before_offset": 376,
+          "after_offset": 544,
+          "line": 30,
+          "old": "f18",
+          "new": "commandCallbacks"
+        },
+        {
+          "before_offset": 391,
+          "after_offset": 572,
+          "line": 31,
+          "old": "Fn",
+          "new": "WmFifoCallback"
+        },
+        {
+          "before_offset": 394,
+          "after_offset": 587,
+          "line": 31,
+          "old": "fc8",
+          "new": "indicationCallback"
+        },
+        {
+          "before_offset": 403,
+          "after_offset": 611,
+          "line": 32,
+          "old": "Fn",
+          "new": "WmFifoCallback"
+        },
+        {
+          "before_offset": 406,
+          "after_offset": 626,
+          "line": 32,
+          "old": "fcc",
+          "new": "portCallbacks"
+        },
+        {
+          "before_offset": 423,
+          "after_offset": 653,
+          "line": 33,
+          "old": "f10c",
+          "new": "portCallbackArguments"
+        },
+        {
+          "before_offset": 463,
+          "after_offset": 710,
+          "line": 36,
+          "old": "P",
+          "new": "WmFifoCallbackStateView"
+        },
+        {
+          "before_offset": 515,
+          "after_offset": 784,
+          "line": 41,
+          "old": "P",
+          "new": "WmFifoCallbackStateView"
+        },
+        {
+          "before_offset": 518,
+          "after_offset": 809,
+          "line": 41,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 548,
+          "after_offset": 851,
+          "line": 43,
+          "old": "t50",
+          "new": "callbackType"
+        },
+        {
+          "before_offset": 558,
+          "after_offset": 870,
+          "line": 43,
+          "old": "f54",
+          "new": "portEventCode"
+        },
+        {
+          "before_offset": 563,
+          "after_offset": 885,
+          "line": 43,
+          "old": "f56",
+          "new": "portIndex"
+        },
+        {
+          "before_offset": 611,
+          "after_offset": 939,
+          "line": 46,
+          "old": "pad64",
+          "new": "portCallbackMetadata"
+        },
+        {
+          "before_offset": 642,
+          "after_offset": 985,
+          "line": 48,
+          "old": "f6c",
+          "new": "callbackArgument"
+        },
+        {
+          "before_offset": 672,
+          "after_offset": 1028,
+          "line": 50,
+          "old": "pad74",
+          "new": "portCallbackTail"
+        },
+        {
+          "before_offset": 733,
+          "after_offset": 1100,
+          "line": 54,
+          "old": "G",
+          "new": "WmFifoDriverStateView"
+        },
+        {
+          "before_offset": 1142,
+          "after_offset": 1529,
+          "line": 65,
+          "old": "G",
+          "new": "WmFifoDriverStateView"
+        },
+        {
+          "before_offset": 1348,
+          "after_offset": 1755,
+          "line": 70,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 1355,
+          "after_offset": 1768,
+          "line": 70,
+          "old": "err",
+          "new": "fifoError"
+        },
+        {
+          "before_offset": 1366,
+          "after_offset": 1785,
+          "line": 72,
+          "old": "P",
+          "new": "WmFifoCallbackStateView"
+        },
+        {
+          "before_offset": 1369,
+          "after_offset": 1810,
+          "line": 72,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 1394,
+          "after_offset": 1847,
+          "line": 72,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 1405,
+          "after_offset": 1870,
+          "line": 73,
+          "old": "t",
+          "new": "commandId"
+        },
+        {
+          "before_offset": 1416,
+          "after_offset": 1889,
+          "line": 74,
+          "old": "r5",
+          "new": "portEventCode"
+        },
+        {
+          "before_offset": 1463,
+          "after_offset": 1947,
+          "line": 78,
+          "old": "r11",
+          "new": "portCallbackTailSource"
+        },
+        {
+          "before_offset": 1476,
+          "after_offset": 1979,
+          "line": 79,
+          "old": "src",
+          "new": "portCallbackMetadataSource"
+        },
+        {
+          "before_offset": 1513,
+          "after_offset": 2039,
+          "line": 82,
+          "old": "err",
+          "new": "fifoError"
+        },
+        {
+          "before_offset": 1554,
+          "after_offset": 2086,
+          "line": 83,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 1557,
+          "after_offset": 2101,
+          "line": 83,
+          "old": "f10",
+          "new": "fifoReceiveBuffer"
+        },
+        {
+          "before_offset": 1578,
+          "after_offset": 2136,
+          "line": 84,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 1610,
+          "after_offset": 2180,
+          "line": 84,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 1613,
+          "after_offset": 2195,
+          "line": 84,
+          "old": "f4",
+          "new": "sharedBuffer"
+        },
+        {
+          "before_offset": 1633,
+          "after_offset": 2225,
+          "line": 85,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 1644,
+          "after_offset": 2242,
+          "line": 85,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 1647,
+          "after_offset": 2257,
+          "line": 85,
+          "old": "f10",
+          "new": "fifoReceiveBuffer"
+        },
+        {
+          "before_offset": 1671,
+          "after_offset": 2295,
+          "line": 85,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 1698,
+          "after_offset": 2328,
+          "line": 86,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 1731,
+          "after_offset": 2367,
+          "line": 87,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 1769,
+          "after_offset": 2411,
+          "line": 88,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 1817,
+          "after_offset": 2465,
+          "line": 89,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 1820,
+          "after_offset": 2480,
+          "line": 89,
+          "old": "fc8",
+          "new": "indicationCallback"
+        },
+        {
+          "before_offset": 1830,
+          "after_offset": 2505,
+          "line": 89,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 1833,
+          "after_offset": 2520,
+          "line": 89,
+          "old": "fc8",
+          "new": "indicationCallback"
+        },
+        {
+          "before_offset": 1838,
+          "after_offset": 2540,
+          "line": 89,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView"
+        },
+        {
+          "before_offset": 1842,
+          "after_offset": 2568,
+          "line": 89,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 1873,
+          "after_offset": 2605,
+          "line": 90,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 1902,
+          "after_offset": 2640,
+          "line": 91,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 1905,
+          "after_offset": 2655,
+          "line": 91,
+          "old": "fcc",
+          "new": "portCallbacks"
+        },
+        {
+          "before_offset": 1918,
+          "after_offset": 2678,
+          "line": 91,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 1959,
+          "after_offset": 2725,
+          "line": 92,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 1971,
+          "after_offset": 2743,
+          "line": 92,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 1974,
+          "after_offset": 2758,
+          "line": 92,
+          "old": "f10c",
+          "new": "portCallbackArguments"
+        },
+        {
+          "before_offset": 1988,
+          "after_offset": 2789,
+          "line": 92,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2022,
+          "after_offset": 2829,
+          "line": 93,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2034,
+          "after_offset": 2847,
+          "line": 93,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 2087,
+          "after_offset": 2912,
+          "line": 94,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2104,
+          "after_offset": 2935,
+          "line": 94,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 2107,
+          "after_offset": 2950,
+          "line": 94,
+          "old": "f4",
+          "new": "sharedBuffer"
+        },
+        {
+          "before_offset": 2136,
+          "after_offset": 2989,
+          "line": 95,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 2139,
+          "after_offset": 3004,
+          "line": 95,
+          "old": "fcc",
+          "new": "portCallbacks"
+        },
+        {
+          "before_offset": 2152,
+          "after_offset": 3027,
+          "line": 95,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2161,
+          "after_offset": 3042,
+          "line": 95,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView"
+        },
+        {
+          "before_offset": 2165,
+          "after_offset": 3070,
+          "line": 95,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2210,
+          "after_offset": 3121,
+          "line": 97,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2235,
+          "after_offset": 3152,
+          "line": 98,
+          "old": "Fn",
+          "new": "WmFifoCallback"
+        },
+        {
+          "before_offset": 2238,
+          "after_offset": 3167,
+          "line": 98,
+          "old": "f",
+          "new": "packetCallback"
+        },
+        {
+          "before_offset": 2261,
+          "after_offset": 3203,
+          "line": 99,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2282,
+          "after_offset": 3230,
+          "line": 100,
+          "old": "f",
+          "new": "packetCallback"
+        },
+        {
+          "before_offset": 2288,
+          "after_offset": 3249,
+          "line": 100,
+          "old": "Fn",
+          "new": "WmFifoCallback"
+        },
+        {
+          "before_offset": 2294,
+          "after_offset": 3267,
+          "line": 100,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2321,
+          "after_offset": 3300,
+          "line": 101,
+          "old": "f",
+          "new": "packetCallback"
+        },
+        {
+          "before_offset": 2329,
+          "after_offset": 3321,
+          "line": 101,
+          "old": "f",
+          "new": "packetCallback"
+        },
+        {
+          "before_offset": 2332,
+          "after_offset": 3337,
+          "line": 101,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView"
+        },
+        {
+          "before_offset": 2336,
+          "after_offset": 3365,
+          "line": 101,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2383,
+          "after_offset": 3418,
+          "line": 104,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2410,
+          "after_offset": 3451,
+          "line": 104,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2444,
+          "after_offset": 3491,
+          "line": 104,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2499,
+          "after_offset": 3552,
+          "line": 105,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2516,
+          "after_offset": 3575,
+          "line": 105,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 2519,
+          "after_offset": 3590,
+          "line": 105,
+          "old": "f4",
+          "new": "sharedBuffer"
+        },
+        {
+          "before_offset": 2550,
+          "after_offset": 3631,
+          "line": 107,
+          "old": "t",
+          "new": "commandId"
+        },
+        {
+          "before_offset": 2562,
+          "after_offset": 3651,
+          "line": 107,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2577,
+          "after_offset": 3672,
+          "line": 108,
+          "old": "t",
+          "new": "commandId"
+        },
+        {
+          "before_offset": 2596,
+          "after_offset": 3699,
+          "line": 108,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2623,
+          "after_offset": 3732,
+          "line": 109,
+          "old": "Fn",
+          "new": "WmFifoCallback"
+        },
+        {
+          "before_offset": 2626,
+          "after_offset": 3747,
+          "line": 109,
+          "old": "h",
+          "new": "finishCallback"
+        },
+        {
+          "before_offset": 2630,
+          "after_offset": 3764,
+          "line": 109,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 2633,
+          "after_offset": 3779,
+          "line": 109,
+          "old": "f18",
+          "new": "commandCallbacks"
+        },
+        {
+          "before_offset": 2637,
+          "after_offset": 3796,
+          "line": 109,
+          "old": "t",
+          "new": "commandId"
+        },
+        {
+          "before_offset": 2682,
+          "after_offset": 3849,
+          "line": 111,
+          "old": "h",
+          "new": "finishCallback"
+        },
+        {
+          "before_offset": 2710,
+          "after_offset": 3890,
+          "line": 112,
+          "old": "h",
+          "new": "finishCallback"
+        },
+        {
+          "before_offset": 2713,
+          "after_offset": 3906,
+          "line": 112,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView"
+        },
+        {
+          "before_offset": 2717,
+          "after_offset": 3934,
+          "line": 112,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2763,
+          "after_offset": 3986,
+          "line": 115,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 2766,
+          "after_offset": 4001,
+          "line": 115,
+          "old": "f18",
+          "new": "commandCallbacks"
+        },
+        {
+          "before_offset": 2770,
+          "after_offset": 4018,
+          "line": 115,
+          "old": "t",
+          "new": "commandId"
+        },
+        {
+          "before_offset": 2793,
+          "after_offset": 4049,
+          "line": 116,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 2796,
+          "after_offset": 4064,
+          "line": 116,
+          "old": "f18",
+          "new": "commandCallbacks"
+        },
+        {
+          "before_offset": 2800,
+          "after_offset": 4081,
+          "line": 116,
+          "old": "t",
+          "new": "commandId"
+        },
+        {
+          "before_offset": 2804,
+          "after_offset": 4093,
+          "line": 116,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView"
+        },
+        {
+          "before_offset": 2808,
+          "after_offset": 4121,
+          "line": 116,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2898,
+          "after_offset": 4217,
+          "line": 119,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2916,
+          "after_offset": 4241,
+          "line": 119,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2952,
+          "after_offset": 4283,
+          "line": 120,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 2978,
+          "after_offset": 4315,
+          "line": 121,
+          "old": "src",
+          "new": "portCallbackMetadataSource"
+        },
+        {
+          "before_offset": 2984,
+          "after_offset": 4344,
+          "line": 121,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 3009,
+          "after_offset": 4375,
+          "line": 122,
+          "old": "r5",
+          "new": "portEventCode"
+        },
+        {
+          "before_offset": 3023,
+          "after_offset": 4400,
+          "line": 122,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 3061,
+          "after_offset": 4444,
+          "line": 123,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 3101,
+          "after_offset": 4490,
+          "line": 124,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 3128,
+          "after_offset": 4523,
+          "line": 125,
+          "old": "r11",
+          "new": "portCallbackTailSource"
+        },
+        {
+          "before_offset": 3134,
+          "after_offset": 4548,
+          "line": 125,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 3198,
+          "after_offset": 4618,
+          "line": 127,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 3239,
+          "after_offset": 4665,
+          "line": 128,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 3281,
+          "after_offset": 4713,
+          "line": 129,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 3309,
+          "after_offset": 4747,
+          "line": 130,
+          "old": "r5",
+          "new": "portEventCode"
+        },
+        {
+          "before_offset": 3323,
+          "after_offset": 4772,
+          "line": 130,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 3361,
+          "after_offset": 4816,
+          "line": 131,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 3400,
+          "after_offset": 4861,
+          "line": 132,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 3426,
+          "after_offset": 4893,
+          "line": 133,
+          "old": "r11",
+          "new": "portCallbackTailSource"
+        },
+        {
+          "before_offset": 3464,
+          "after_offset": 4950,
+          "line": 134,
+          "old": "src",
+          "new": "portCallbackMetadataSource"
+        },
+        {
+          "before_offset": 3470,
+          "after_offset": 4979,
+          "line": 134,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 3510,
+          "after_offset": 5025,
+          "line": 135,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 3551,
+          "after_offset": 5072,
+          "line": 136,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 3592,
+          "after_offset": 5119,
+          "line": 138,
+          "old": "r5",
+          "new": "portEventCode"
+        },
+        {
+          "before_offset": 3603,
+          "after_offset": 5141,
+          "line": 138,
+          "old": "r5",
+          "new": "portEventCode"
+        },
+        {
+          "before_offset": 3614,
+          "after_offset": 5163,
+          "line": 138,
+          "old": "r5",
+          "new": "portEventCode"
+        },
+        {
+          "before_offset": 3648,
+          "after_offset": 5208,
+          "line": 139,
+          "old": "r5",
+          "new": "portEventCode"
+        },
+        {
+          "before_offset": 3657,
+          "after_offset": 5228,
+          "line": 139,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 3667,
+          "after_offset": 5250,
+          "line": 139,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 3709,
+          "after_offset": 5304,
+          "line": 140,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 3719,
+          "after_offset": 5326,
+          "line": 140,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 3757,
+          "after_offset": 5376,
+          "line": 141,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 3882,
+          "after_offset": 5513,
+          "line": 143,
+          "old": "t50",
+          "new": "callbackType"
+        },
+        {
+          "before_offset": 3977,
+          "after_offset": 5617,
+          "line": 145,
+          "old": "f54",
+          "new": "portEventCode"
+        },
+        {
+          "before_offset": 3983,
+          "after_offset": 5633,
+          "line": 145,
+          "old": "r5",
+          "new": "portEventCode"
+        },
+        {
+          "before_offset": 4262,
+          "after_offset": 5923,
+          "line": 151,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 4396,
+          "after_offset": 6069,
+          "line": 154,
+          "old": "src",
+          "new": "portCallbackMetadataSource"
+        },
+        {
+          "before_offset": 4463,
+          "after_offset": 6159,
+          "line": 155,
+          "old": "r11",
+          "new": "portCallbackTailSource"
+        },
+        {
+          "before_offset": 4487,
+          "after_offset": 6202,
+          "line": 155,
+          "old": "r11",
+          "new": "portCallbackTailSource"
+        },
+        {
+          "before_offset": 4863,
+          "after_offset": 6597,
+          "line": 163,
+          "old": "f56",
+          "new": "portIndex"
+        },
+        {
+          "before_offset": 4897,
+          "after_offset": 6637,
+          "line": 164,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 4900,
+          "after_offset": 6652,
+          "line": 164,
+          "old": "fcc",
+          "new": "portCallbacks"
+        },
+        {
+          "before_offset": 4961,
+          "after_offset": 6723,
+          "line": 165,
+          "old": "f6c",
+          "new": "callbackArgument"
+        },
+        {
+          "before_offset": 4967,
+          "after_offset": 6742,
+          "line": 165,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 4970,
+          "after_offset": 6757,
+          "line": 165,
+          "old": "f10c",
+          "new": "portCallbackArguments"
+        },
+        {
+          "before_offset": 5004,
+          "after_offset": 6808,
+          "line": 166,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 5007,
+          "after_offset": 6823,
+          "line": 166,
+          "old": "fcc",
+          "new": "portCallbacks"
+        },
+        {
+          "before_offset": 5016,
+          "after_offset": 6842,
+          "line": 166,
+          "old": "M",
+          "new": "WmFifoCallbackMessageView"
+        },
+        {
+          "before_offset": 5220,
+          "after_offset": 7070,
+          "line": 174,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 5223,
+          "after_offset": 7085,
+          "line": 174,
+          "old": "f10",
+          "new": "fifoReceiveBuffer"
+        },
+        {
+          "before_offset": 5271,
+          "after_offset": 7147,
+          "line": 176,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 5282,
+          "after_offset": 7164,
+          "line": 176,
+          "old": "p",
+          "new": "callbackState"
+        },
+        {
+          "before_offset": 5285,
+          "after_offset": 7179,
+          "line": 176,
+          "old": "f10",
+          "new": "fifoReceiveBuffer"
+        },
+        {
+          "before_offset": 5310,
+          "after_offset": 7218,
+          "line": 177,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "before_offset": 5341,
+          "after_offset": 7255,
+          "line": 178,
+          "old": "m",
+          "new": "message"
+        }
+      ],
+      "inverse_exact": true,
+      "all_other_tokens_comments_strings_and_spacing_exact": true,
+      "macro_definitions_byte_exact": true
+    }
+  ],
+  "total_identifier_edits": 219,
+  "binding_and_typed_AST_authority": "Actual Root check validated39 rows/4 files and native MATCH; this author check replays token/inverse/macro evidence only,with no compiler or additional proposed files.",
+  "preserved_M_declaration_spellings": "Three selected CLI M rows are the forward struct declaration,struct definition and typedef; the single primary type map row preserves all three identity-linked spellings.",
+  "original_100_retained_CLI_bindings_and_all_raw_ABI_limits_required": true
+}

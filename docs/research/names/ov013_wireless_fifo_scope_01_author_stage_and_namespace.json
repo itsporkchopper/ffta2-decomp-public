@@ -1,0 +1,60 @@
+{
+  "status": "SOURCE_EXACT_BETWEEN_INITIAL_NATIVE_AND_ACTUAL_ROOT_SCRATCH",
+  "initial_native_head": "bb705dbe0aba746dbb6d2e0b5914af9c4cd06240",
+  "actual_check_head": "2dbd810e44e04f16cb1ea44d372f9d5169443024",
+  "initial_native": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/initial_native/receipt.json",
+    "sha256": "88d217ae477d7f5dac1da76b6226a3c58e56d74f8833c2a7b2898279c1dc1ba6",
+    "bytes": 3208
+  },
+  "actual_root_check": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/root_check_01/receipt.json",
+    "sha256": "77cbeb047e870e2c4c148db241fb9d47f758a4e19e36d57ef25a4df965ff889d",
+    "bytes": 2258
+  },
+  "all_four_sources_byte_exact": true,
+  "primary_history": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/primary_history.json",
+    "sha256": "7ed483a64d27061fb6f5f2d15e5dce063f50878bc6747ad108b59ed21faa498e",
+    "bytes": 183
+  },
+  "namespace": [
+    {
+      "current": {
+        "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+        "sha256": "451595d163d06f5eaad80df64a54b7e4d6429aaca2e5e032eae23296049073b6",
+        "bytes": 12187
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/namespace/config/usa/arm9/overlays/ov013/symbols.txt",
+        "sha256": "451595d163d06f5eaad80df64a54b7e4d6429aaca2e5e032eae23296049073b6",
+        "bytes": 12187
+      }
+    },
+    {
+      "current": {
+        "path": "config/usa/arm9/overlays/ov013/relocs.txt",
+        "sha256": "834969db3c22fbd5cde7be4f47e76e2382abab193b8031cc6c3019e5c36c0a0c",
+        "bytes": 46650
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/namespace/config/usa/arm9/overlays/ov013/relocs.txt",
+        "sha256": "834969db3c22fbd5cde7be4f47e76e2382abab193b8031cc6c3019e5c36c0a0c",
+        "bytes": 46650
+      }
+    },
+    {
+      "current": {
+        "path": "config/usa/arm9/overlays/ov013/delinks.txt",
+        "sha256": "7d5409493192a08221accaa9fc3849311919f6521af77838ef3a55674a23bc62",
+        "bytes": 13468
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_fifo_scope_01/author_b1/namespace/config/usa/arm9/overlays/ov013/delinks.txt",
+        "sha256": "7d5409493192a08221accaa9fc3849311919f6521af77838ef3a55674a23bc62",
+        "bytes": 13468
+      }
+    }
+  ],
+  "next": "Root pending global aliases are separate. Recheck exact four source hashes and compose only actual disjoint stages before applying scope39; no later namespace or application is claimed here."
+}
