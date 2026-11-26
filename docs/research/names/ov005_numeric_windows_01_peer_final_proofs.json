@@ -1,0 +1,396 @@
+{
+  "status": "PASS",
+  "author": {
+    "final_metadata.json": {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/final_metadata.json",
+      "sha256": "8a77db5920c0ef73105b2ec88a2f4854fc5ff6b6c2a52c801f054f8188b804c9",
+      "bytes": 2693
+    },
+    "inventory.tsv": {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/inventory.tsv",
+      "sha256": "3cbe782d29edb71df4ed3313d2922aa6d8bb48b9e99fc7a9426f8011bc226f60",
+      "bytes": 21072
+    },
+    "accepted.tsv": {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/accepted.tsv",
+      "sha256": "b58f57ff22a56f481cd150507296bbb5f9d82b8fcd931653d33094c695c8f1fe",
+      "bytes": 1874
+    },
+    "out.tsv": {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/out.tsv",
+      "sha256": "cdbf963bdcec8d8c4a5420e09e17b0ed391c3df386917978bf6189daaeceb286",
+      "bytes": 2265
+    },
+    "requirements.json": {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/requirements.json",
+      "sha256": "acf0950a98270799fdbee993b2992ef49c2489d7499fc08917659f21d4b3c83b",
+      "bytes": 3236
+    },
+    "prior_hold_resolution_request.json": {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/prior_hold_resolution_request.json",
+      "sha256": "3421b30f871c6863caa7e268147e3359c16a27ce081556bd04c200f32f38757a",
+      "bytes": 1355
+    },
+    "root_initial_projection.json": {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/root_initial_projection.json",
+      "sha256": "2003b68354681e3c87eb1e8dce4933433b58cd393bc0d3a60dfebfd0cc0d10f3",
+      "bytes": 2412
+    }
+  },
+  "inventory_entries": 102,
+  "author_inventory_contains_existing_peer_dependencies": [
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/current_archive_native_pins.json",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/four_prior_model_reuses.json",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/frozen/src/main/Text_FormatEncodedValue.c",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/frozen/src/main/Text_FormatValueToBuffer.c",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/frozen/src/main/Text_ResolveSubstitution.c",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/frozen/src/main/UiObj_ConfigureTransitionSlot.c",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/frozen/src/main/UiObj_ConfigureTransitions.c",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/frozen/src/main/func_020bd270.c",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/frozen/src/main/func_020bd290.c",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/frozen/src/ov004/Auction_ProcessProgressThresholdEvents.c",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/frozen/src/ov005/AuctionSub_InitializeTypeValueRows.c",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/frozen/src/ov005/AuctionSub_Main.c",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/frozen/src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/frozen/src/ov005/func_ov005_0213430c.c",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/frozen/src/ov005/func_ov005_021343f4.c",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/frozen/src/ov005/func_ov005_021363c8.c",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/frozen/src/ov005/func_ov005_021364c8.c"
+  ],
+  "author_only_inventory_entries": 85,
+  "independent_blind_contracts": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/blind_contracts.json",
+    "sha256": "1be0ab935ec9a465ced2c5facd19b717747da54cf9278ca243185b386e4a66af",
+    "bytes": 2570
+  },
+  "native_authorities": [
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/current_archive_native_pins.json",
+      "sha256": "a35bc8bfb5b22586d616c57679b2bc08e477f1d992ce6cd2af4b1eb609ea9b42",
+      "bytes": 16108
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/four_prior_model_reuses.json",
+      "sha256": "f4479ca64c7d03b8783f18c343a2278553e6e8a0f0b8da1b7c7a60096b3092c3",
+      "bytes": 9430
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/table32_getter_exact_reuse.json",
+      "sha256": "724ea4269fffb784159bf2e1086c620564b11c4dffa993f7493785bf534089a4",
+      "bytes": 1692
+    }
+  ],
+  "models": [
+    {
+      "owner": "Text_FormatEncodedValue",
+      "current_owner": "Text_FormatEncodedValue",
+      "module": "main",
+      "address": "0x204af24",
+      "code_sha256": "c742bfba8ce7608830c8bcea41c08b496beacf2a31d474c272739d5f14420c1a",
+      "outgoing": 30
+    },
+    {
+      "owner": "Text_FormatValueToBuffer",
+      "current_owner": "Text_FormatValueToBuffer",
+      "module": "main",
+      "address": "0x20fa74c",
+      "code_sha256": "93db55c4f7caacf6f700d839c28e1cbcfc7ebf5b7d7691027e701385f7e6ca10",
+      "outgoing": 2
+    },
+    {
+      "owner": "Text_ResolveSubstitution",
+      "current_owner": "Text_ResolveSubstitution",
+      "module": "main",
+      "address": "0x20fa2ac",
+      "code_sha256": "4d77b4d17f424f35ca9a7cc66a8f7fefd18e7a09eba0489c0c293bf82fafe7a6",
+      "outgoing": 74
+    },
+    {
+      "owner": "UiObj_ConfigureTransitionSlot",
+      "current_owner": "UiObj_ConfigureTransitionSlot",
+      "module": "main",
+      "address": "0x20b24fc",
+      "code_sha256": "61745dcc1e87e888156e0cc6966deec61220718516188fab2da13b4b2c4a01c8",
+      "outgoing": 0
+    },
+    {
+      "owner": "UiObj_ConfigureTransitions",
+      "current_owner": "UiObj_ConfigureTransitions",
+      "module": "main",
+      "address": "0x20b2574",
+      "code_sha256": "db324f00f097a6e3540256ff90690de8a5f85e773e99f189e6387580f949f286",
+      "outgoing": 4
+    },
+    {
+      "owner": "func_020bd270",
+      "current_owner": "func_020bd270",
+      "module": "main",
+      "address": "0x20bd270",
+      "code_sha256": "55f0af21647aaf7cbfb451cbfd45e2ee4bc85a34959311c92900219b978e2c2f",
+      "outgoing": 1
+    },
+    {
+      "owner": "func_020bd290",
+      "current_owner": "func_020bd290",
+      "module": "main",
+      "address": "0x20bd290",
+      "code_sha256": "97c8356fafeced4ed7654eb863c4d69f147c8f0ff01feeadadcdefd7df9ad81d",
+      "outgoing": 1
+    },
+    {
+      "owner": "func_020cb7a8",
+      "current_owner": "func_020cb7a8",
+      "module": "main",
+      "address": "0x20cb7a8",
+      "code_sha256": "334a51ebef1e1103cef3b07fd2e6c31d783f5d1a0a0fe6d74b197fd5a5054b38",
+      "outgoing": 1
+    },
+    {
+      "owner": "Auction_ProcessProgressThresholdEvents",
+      "current_owner": "Auction_ProcessProgressThresholdEvents",
+      "module": "ov004",
+      "address": "0x213bf1c",
+      "code_sha256": "ce66fa89a2c71c64b55877cafa61798054c71bbf05656e21a453fb0822406701",
+      "outgoing": 33
+    },
+    {
+      "owner": "AuctionSub_InitializeTypeValueRows",
+      "current_owner": "AuctionSub_InitializeTypeValueRows",
+      "module": "ov005",
+      "address": "0x2136e74",
+      "code_sha256": "f6a9b9b908b99ba0fc431cc01beb98a1f1cc341f80ae790a3fed8b6511b608be",
+      "outgoing": 10
+    },
+    {
+      "owner": "AuctionSub_Main",
+      "current_owner": "AuctionSub_Main",
+      "module": "ov005",
+      "address": "0x21388cc",
+      "code_sha256": "00f2c106bb5e65aa5ed1ccba772f9a36da9a4c7c1d5af13486caf1a5daf64094",
+      "outgoing": 31
+    },
+    {
+      "owner": "AuctionSub_PrepareInfoWindowsAndMessage",
+      "current_owner": "AuctionSub_PrepareInfoWindowsAndMessage",
+      "module": "ov005",
+      "address": "0x21344ec",
+      "code_sha256": "3743cbc78fd88c6db473148448372d277ed5a4ed4f6de123dbec56d3b96532d6",
+      "outgoing": 12
+    },
+    {
+      "owner": "func_ov005_0213430c",
+      "current_owner": "func_ov005_0213430c",
+      "module": "ov005",
+      "address": "0x213430c",
+      "code_sha256": "0c00e9cf334ab254f6090311d54922efba794c651932f21d9d4f324efa0a4a47",
+      "outgoing": 10
+    },
+    {
+      "owner": "func_ov005_021343f4",
+      "current_owner": "func_ov005_021343f4",
+      "module": "ov005",
+      "address": "0x21343f4",
+      "code_sha256": "613b422fcc3724cef8dceeb40fd0c21bde0df156403aca4d3aecb607c3c41ac9",
+      "outgoing": 9
+    },
+    {
+      "owner": "AuctionSub_ApplyDisplayedValueDeduction",
+      "current_owner": "AuctionSub_ApplyDisplayedValueDeduction",
+      "module": "ov005",
+      "address": "0x21363c8",
+      "code_sha256": "431032053e3634ca9f59ceac277a471fe81afe5eed6ef72ec785a7ec198e82dc",
+      "outgoing": 2
+    },
+    {
+      "owner": "AuctionSub_RunThreeChoiceWindow",
+      "current_owner": "AuctionSub_RunThreeChoiceWindow",
+      "module": "ov005",
+      "address": "0x21364c8",
+      "code_sha256": "97133db21a50c09237051d2a582816183c858b39f4303c49e10f86d57066c014",
+      "outgoing": 47
+    }
+  ],
+  "original_image_count": 21,
+  "physical_outgoing_words": 267,
+  "bounds": [
+    {
+      "owner": "data_ov005_02138cf6",
+      "module": "ov005",
+      "address": "0x2138cf6",
+      "linked_size": 16,
+      "incoming": 1,
+      "kind": "data"
+    },
+    {
+      "owner": "data_ov005_02138d06",
+      "module": "ov005",
+      "address": "0x2138d06",
+      "linked_size": 16,
+      "incoming": 1,
+      "kind": "data"
+    },
+    {
+      "owner": "data_02131cd8",
+      "module": "main",
+      "address": "0x2131cd8",
+      "linked_size": 8,
+      "incoming": 5,
+      "kind": "bss"
+    }
+  ],
+  "current_stage": {
+    "actual_apply": {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/frozen/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/root_combined_aliases_03/receipt.json",
+      "sha256": "cc39de0950e22c8ec0d304fdc8d7d8d605deecf77f399aa2baa79357850036a7",
+      "bytes": 33030
+    },
+    "actual_gate": {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/auction_sub_and_main_full_gate_03.json",
+      "sha256": "3276121c3398e029505b55479d62f8e6fcfe7e66abfa03eaf23a077f3e9c5a99",
+      "bytes": 47772
+    },
+    "three_identifier_only_changed_models": [
+      {
+        "before": {
+          "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/frozen/src/ov005/AuctionSub_Main.c",
+          "sha256": "1dd3b27f3c75170c40b48e3d17e1eb3a83c5c5bc35855d25bd7eea79f54d7723",
+          "bytes": 3387
+        },
+        "current": {
+          "path": "src/ov005/AuctionSub_Main.c",
+          "sha256": "17d873f0988cefa7aea11ea1728493d7269cf651dc6777d9773328a802614963",
+          "bytes": 3425
+        },
+        "tokens": 4,
+        "substitutions": {
+          "func_ov005_02135004": "AuctionSub_RebuildDetailDisplay",
+          "func_ov005_021361b4": "AuctionSub_BuildBidderList"
+        }
+      },
+      {
+        "before": {
+          "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/frozen/src/ov005/func_ov005_021363c8.c",
+          "sha256": "798746767069cc5e58a7ec0f1673bba304c9cfeee65f7ab4e661a5260f6f17c8",
+          "bytes": 565
+        },
+        "current": {
+          "path": "src/ov005/AuctionSub_ApplyDisplayedValueDeduction.c",
+          "sha256": "81533bb09ae0b32f764afdc0c1b84c45f9f9e76a3f39bf299884f7bd62254b3c",
+          "bytes": 585
+        },
+        "tokens": 1,
+        "substitutions": {
+          "func_ov005_021363c8": "AuctionSub_ApplyDisplayedValueDeduction"
+        }
+      },
+      {
+        "before": {
+          "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/frozen/src/ov005/func_ov005_021364c8.c",
+          "sha256": "5904f96beec424a811081847b1fb98074b8ad50a66484b25d414095c917c3ddb",
+          "bytes": 4745
+        },
+        "current": {
+          "path": "src/ov005/AuctionSub_RunThreeChoiceWindow.c",
+          "sha256": "86fb4ee8c9a3d9a1029a5008fd301f0f684737d6b3bf04673493e4bae5d256fa",
+          "bytes": 4899
+        },
+        "tokens": 12,
+        "substitutions": {
+          "data_ov005_02138ccc": "gAuctionSubChoiceResultMessageIds",
+          "func_ov005_021364a0": "AuctionSub_ClearBidderResultFlags",
+          "func_ov005_02136458": "AuctionSub_WaitMessageState",
+          "func_ov005_021363c8": "AuctionSub_ApplyDisplayedValueDeduction",
+          "func_ov005_021364c8": "AuctionSub_RunThreeChoiceWindow"
+        }
+      }
+    ],
+    "other_models_byte_exact": 13
+  },
+  "projection": [
+    {
+      "path": "config/usa/arm9/overlays/ov005/delinks.txt",
+      "before": "a3d631009273a78775583e9fe7a14133b56e6a5fb0feb1ad4df8c82fc16140d1",
+      "after": "9372dbe27757c3aa99d77332341e6c1a706eceffc333268177e9f3e296b7b61a",
+      "projected_path": "config/usa/arm9/overlays/ov005/delinks.txt",
+      "tokens": 2
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "before": "fe7fa8f1b624c262cda387b52bb8054d040620c20dc537cd147083aacd4d70ce",
+      "after": "4aa02c329e9bbb86c83617b2b1d6f05b550833fc67b9c11d81d740f9e8643d21",
+      "projected_path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "tokens": 4
+    },
+    {
+      "path": "src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c",
+      "before": "337f3fe149cf4849e66e949068f94e3bef31b15801178dade55a5b125ec9a4ad",
+      "after": "6065446a0bff9c10ec7b140af88c6606c745ebf79233568df4150dd9e8ea6457",
+      "projected_path": "src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c",
+      "tokens": 4
+    },
+    {
+      "path": "src/ov005/func_ov005_0213430c.c",
+      "before": "512dde608b1f1fabcf92e9f4620aad25954cce3c5d2c4121c96440b2bb12990d",
+      "after": "de30ba4d3c5793efd6edb16a4f9f3e5a2b4ec9b2e36118bb773330c969fd4329",
+      "projected_path": "src/ov005/AuctionSub_HandleChargeAmountWindowMessage.c",
+      "tokens": 3
+    },
+    {
+      "path": "src/ov005/func_ov005_021343f4.c",
+      "before": "e9f7d5fc2cb9704b2902d1c394879939ff1b0b5a90dac3533a1d0d6e1f64081e",
+      "after": "70b0c9d161e765f3ba624f8559ba48ce10a0387362ea6bf921b23015ff26d571",
+      "projected_path": "src/ov005/AuctionSub_HandleAvailableBalanceWindowMessage.c",
+      "tokens": 3
+    }
+  ],
+  "root_projection": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/root_initial_projection.json",
+    "sha256": "2003b68354681e3c87eb1e8dce4933433b58cd393bc0d3a60dfebfd0cc0d10f3",
+    "bytes": 2412
+  },
+  "projection_totals": {
+    "paths": 5,
+    "C_paths": 3,
+    "C_identifier_tokens": 10,
+    "config_identifier_tokens": 6,
+    "tokens": 16,
+    "moves": 2
+  },
+  "old_hold_resolutions": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/old_hold_resolutions.json",
+    "sha256": "49d45cf6018c42f11e257061f1c904caa6dd09b46933312708df5588a3f6471d",
+    "bytes": 14940
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/accepted.tsv",
+    "sha256": "b58f57ff22a56f481cd150507296bbb5f9d82b8fcd931653d33094c695c8f1fe",
+    "bytes": 1874
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/reviewed.tsv",
+    "sha256": "cdbf963bdcec8d8c4a5420e09e17b0ed391c3df386917978bf6189daaeceb286",
+    "bytes": 2265
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/held.tsv",
+    "sha256": "134416d4aca77a099d602a7afba18ce7c55206e97d0f6aa57e2184aafdd067c2",
+    "bytes": 391
+  },
+  "issues": [],
+  "guard_chronology": [
+    "Initial inline inventory replay wrongly assumed no peer dependencies; stopped on first dependency; all102 were subsequently hash/size checked,17 dependencies explicitly recorded.",
+    "Initial bounded schema print treated outgoing count as list; stopped without mutation; corrected schema inspection and full independent verification completed.",
+    "Initial final checker keyed two renamed sources by current metadata path instead of original frozen path; stopped at first lookup, then keyed by exact frozen original paths; original helper preserved."
+  ],
+  "compiler_native_Git_cache_production_mutations": 0,
+  "canonical_current": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "197ddbbf9d401a54f1a10bd9ee0a8e487a75b6fc1440f9afb021cdf99b931731",
+    "bytes": 926866
+  },
+  "canonical335f8_row340_retained": {
+    "row_sha256_with_LF": "584f616949a8c8a385c651eeec618fe1249c7012eba0c6cfa4ac536d426ceaf7",
+    "prior_bare_row_sha256": "214b950bbf34601b6b2b30831d0c57a1227330f0f7ade70b54bda83f3878c3ff"
+  },
+  "canonical_target_rows": []
+}

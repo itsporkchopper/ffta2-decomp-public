@@ -1,0 +1,68 @@
+{
+  "status": "AUTHOR_FOUR_CONDITIONAL_KEEP_ONE_HOLD_PENDING_INDEPENDENT_REVIEW",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/out.tsv",
+    "sha256": "cdbf963bdcec8d8c4a5420e09e17b0ed391c3df386917978bf6189daaeceb286",
+    "bytes": 2265
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/accepted.tsv",
+    "sha256": "b58f57ff22a56f481cd150507296bbb5f9d82b8fcd931653d33094c695c8f1fe",
+    "bytes": 1874
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/held.tsv",
+    "sha256": "134416d4aca77a099d602a7afba18ce7c55206e97d0f6aa57e2184aafdd067c2",
+    "bytes": 391
+  },
+  "mandatory": [
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/complete_models_and_bounds.json",
+      "sha256": "b210ab9885e4891b3b7c4e806f21c8c2b2f33bedef9c0d972ed7821d838fdb94",
+      "bytes": 106825
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/quantity_and_window_role_proof.json",
+      "sha256": "eda806382617900258cf29264a33600f55d3a3347aadaaae536c7f532bb9e4bb",
+      "bytes": 3000
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/source_projection.json",
+      "sha256": "82e41ec9493d5ecc36f2f5fd82a09c593146cdc2dab9761900c50d08b7ba8c8b",
+      "bytes": 3355
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/prior_hold_resolution_request.json",
+      "sha256": "3421b30f871c6863caa7e268147e3359c16a27ce081556bd04c200f32f38757a",
+      "bytes": 1355
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/actual_global31_stage_bridge.json",
+      "sha256": "a32831c582f11abc8256caac073864566c30bbf260b5f4ab545aba565278b96d",
+      "bytes": 6643
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/metadata_guard_chronology.json",
+      "sha256": "42e38decffcba420d7656074f3ada89d59f259ebb0ad16b006dc86e5f53d1e1a",
+      "bytes": 1186
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/prior_hold_history.json",
+      "sha256": "748d1b59c400ee497b78a56aa6c5680c8c8a1684672336f027702055f49e7dd1",
+      "bytes": 12187
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/report.md",
+      "sha256": "f3fe2d81e5becf30acc7a847956f3dbac7406a1ac9e14a2b0bc6db1283c0fc4d",
+      "bytes": 1610
+    }
+  ],
+  "all_old_holds_preserved_until_independent_resolution": true,
+  "global8_alias_or_boundary_not_authorized": true,
+  "no_intrinsic_currency_CP_or_policy_claim": true,
+  "Root_obligations": [
+    "Independent exact four-row semantic/ABI/storage/old-holdreview.",
+    "Append-only accepted resolution preserving allpriorrows; keep main8held.",
+    "Recheck currentpreimages,normalrename,nativeandfulloriginal-ROMgate."
+  ]
+}

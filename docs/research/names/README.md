@@ -759,3 +759,13 @@ All 219 identifier edits passed token, Clang AST, and native checks.
 See the [scope map](ov013_wireless_fifo_scope_01_map.tsv),
 [independent review](ov013_wireless_fifo_scope_01_verdict.json), and
 [application receipt](ov013_wireless_fifo_scope_01_root_apply_receipt.json).
+
+The two numeric-window handlers now identify the charge amount and the
+available balance. Each name includes its corresponding 16-byte
+transition table. The verified choice path compares the two values,
+deducts the charge, and commits the balance. Four earlier research holds
+are preserved with separate resolutions. The shared 8-byte main owner
+remains held because its upper word is unclassified. See the
+[reviewed aliases](ov005_numeric_windows_01_peer_accepted.tsv),
+[prior hold resolutions](ov005_numeric_windows_01_peer_old_hold_resolutions.json),
+and [application receipt](ov005_numeric_windows_01_root_apply_receipt.json).

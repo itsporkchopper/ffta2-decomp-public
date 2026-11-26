@@ -1,0 +1,72 @@
+{
+  "base_head": "3419998467e666226d7f11f02a4fb7215fefb698",
+  "input_pins": {
+    "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/accepted.tsv": {
+      "table": "b58f57ff22a56f481cd150507296bbb5f9d82b8fcd931653d33094c695c8f1fe",
+      "verdict": "ed10f3b4dab6e3a04347c4cd083241655eab0c3e80222c5a72b7b9458b71411e"
+    }
+  },
+  "accepted_sha256": "b58f57ff22a56f481cd150507296bbb5f9d82b8fcd931653d33094c695c8f1fe",
+  "aliases": 4,
+  "moved": {
+    "src/ov005/func_ov005_0213430c.c": "src/ov005/AuctionSub_HandleChargeAmountWindowMessage.c",
+    "src/ov005/func_ov005_021343f4.c": "src/ov005/AuctionSub_HandleAvailableBalanceWindowMessage.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/overlays/ov005/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov005/delinks.txt",
+      "before": "a3d631009273a78775583e9fe7a14133b56e6a5fb0feb1ad4df8c82fc16140d1",
+      "after": "9372dbe27757c3aa99d77332341e6c1a706eceffc333268177e9f3e296b7b61a",
+      "tokens": 2
+    },
+    "config/usa/arm9/overlays/ov005/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "before": "fe7fa8f1b624c262cda387b52bb8054d040620c20dc537cd147083aacd4d70ce",
+      "after": "4aa02c329e9bbb86c83617b2b1d6f05b550833fc67b9c11d81d740f9e8643d21",
+      "tokens": 4
+    },
+    "src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c": {
+      "projected_path": "src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c",
+      "before": "337f3fe149cf4849e66e949068f94e3bef31b15801178dade55a5b125ec9a4ad",
+      "after": "6065446a0bff9c10ec7b140af88c6606c745ebf79233568df4150dd9e8ea6457",
+      "tokens": 4
+    },
+    "src/ov005/func_ov005_0213430c.c": {
+      "projected_path": "src/ov005/AuctionSub_HandleChargeAmountWindowMessage.c",
+      "before": "512dde608b1f1fabcf92e9f4620aad25954cce3c5d2c4121c96440b2bb12990d",
+      "after": "de30ba4d3c5793efd6edb16a4f9f3e5a2b4ec9b2e36118bb773330c969fd4329",
+      "tokens": 3
+    },
+    "src/ov005/func_ov005_021343f4.c": {
+      "projected_path": "src/ov005/AuctionSub_HandleAvailableBalanceWindowMessage.c",
+      "before": "e9f7d5fc2cb9704b2902d1c394879939ff1b0b5a90dac3533a1d0d6e1f64081e",
+      "after": "70b0c9d161e765f3ba624f8559ba48ce10a0387362ea6bf921b23015ff26d571",
+      "tokens": 3
+    }
+  },
+  "native": [
+    {
+      "owner": "AuctionSub_HandleAvailableBalanceWindowMessage",
+      "path": "src/ov005/AuctionSub_HandleAvailableBalanceWindowMessage.c",
+      "sha256": "70b0c9d161e765f3ba624f8559ba48ce10a0387362ea6bf921b23015ff26d571",
+      "log_sha256": "783dfc266871edd303d12b48b34b645f453eba6fc6f0d820b1a5ca13499088a8",
+      "exit_code": 0
+    },
+    {
+      "owner": "AuctionSub_HandleChargeAmountWindowMessage",
+      "path": "src/ov005/AuctionSub_HandleChargeAmountWindowMessage.c",
+      "sha256": "de30ba4d3c5793efd6edb16a4f9f3e5a2b4ec9b2e36118bb773330c969fd4329",
+      "log_sha256": "f75788694a206296fec74713adcf1c71674b552ee7ab9c9b57f629183018cf77",
+      "exit_code": 0
+    },
+    {
+      "owner": "AuctionSub_PrepareInfoWindowsAndMessage",
+      "path": "src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c",
+      "sha256": "6065446a0bff9c10ec7b140af88c6606c745ebf79233568df4150dd9e8ea6457",
+      "log_sha256": "bab5385eb9486760e1fbc87b8ce23387df36f79ac211fdf0716b05c7da57312f",
+      "exit_code": 0
+    }
+  ],
+  "projected_only": [],
+  "registry_sha256": "bbb349b3c1cba2cb753a686e18e11f89d6df5c3fe97f48e1b9f2acfc81829937"
+}

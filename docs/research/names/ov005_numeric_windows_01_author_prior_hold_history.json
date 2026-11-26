@@ -1,0 +1,146 @@
+{
+  "status": "PRESERVED_PRIOR_HOLDS_NO_RESOLUTION_AUTHORIZED",
+  "pack002_held_sha256": "8844178c1678fd7209d13ec39e69eb0f349a53a80441bf51c36034be518998ba",
+  "durable_rows": [
+    {
+      "path": "docs/research/names/ov005_auction_sub_frontier_01_held.tsv",
+      "whole_sha256": "c832cac6a193b2804f9bd121d93a47056a2e17aaba2a3a3dc5ea3e4c346bbec0",
+      "line": 1,
+      "row": "func\tfunc_ov005_021343f4\t\tdrop\tHold: layout2 displays the saved u16 value copied from main-block+25e0 into context+158. Affordability-style comparisons alone do not prove its gameplay identity or a distinct meaningful numeric-window label.\n",
+      "row_sha256": "f329e272db9e9ebc0a10df63eaa6d4c53f851f51503779c4a91fd82ef84bcd8f"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_frontier_01_held.tsv",
+      "whole_sha256": "c832cac6a193b2804f9bd121d93a47056a2e17aaba2a3a3dc5ea3e4c346bbec0",
+      "line": 2,
+      "row": "func\tfunc_ov005_0213430c\t\tdrop\tHold: layout3 displays shared data02131cd8. Its numeric use in threshold/choice comparisons is insufficient to name the entire window by an established gameplay quantity; keep the original raw owner.\n",
+      "row_sha256": "df00a9d6bc35e3af515adef3e033d784ee03e738ddbc0fd7a8a60d32d1bf8a0b"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_frontier_01_reviewed.tsv",
+      "whole_sha256": "fe1ec240a48faa5772a439f70c7db28d386b59a9e52d3bdea56bdd161bd5b55d",
+      "line": 8,
+      "row": "func\tfunc_ov005_021343f4\t\tdrop\tHold: layout2 displays the saved u16 value copied from main-block+25e0 into context+158. Affordability-style comparisons alone do not prove its gameplay identity or a distinct meaningful numeric-window label.\n",
+      "row_sha256": "f329e272db9e9ebc0a10df63eaa6d4c53f851f51503779c4a91fd82ef84bcd8f"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_frontier_01_reviewed.tsv",
+      "whole_sha256": "fe1ec240a48faa5772a439f70c7db28d386b59a9e52d3bdea56bdd161bd5b55d",
+      "line": 14,
+      "row": "func\tfunc_ov005_0213430c\t\tdrop\tHold: layout3 displays shared data02131cd8. Its numeric use in threshold/choice comparisons is insufficient to name the entire window by an established gameplay quantity; keep the original raw owner.\n",
+      "row_sha256": "df00a9d6bc35e3af515adef3e033d784ee03e738ddbc0fd7a8a60d32d1bf8a0b"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_functions_02_author_early_held.tsv",
+      "whole_sha256": "8844178c1678fd7209d13ec39e69eb0f349a53a80441bf51c36034be518998ba",
+      "line": 2,
+      "row": "func\tfunc_ov005_0213430c\t\tdrop\tPreserve prior numeric-window hold verbatim in history: layout3 displays shared data02131cd8. Numeric threshold/choice comparisons still do not establish its gameplay identity or a distinct meaningful whole-window role.\n",
+      "row_sha256": "7c7d014dfd31d9bfd05a9adb7850e7f0aaa9ff179bd2356893dcb4e3bca0ea8f"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_functions_02_author_early_held.tsv",
+      "whole_sha256": "8844178c1678fd7209d13ec39e69eb0f349a53a80441bf51c36034be518998ba",
+      "line": 3,
+      "row": "func\tfunc_ov005_021343f4\t\tdrop\tPreserve prior numeric-window hold verbatim in history: layout2 displays the saved u16 value copied from main-block+0x25e0 to context+0x158. Affordability-style comparisons still do not establish its gameplay identity or a distinct meaningful whole-window role.\n",
+      "row_sha256": "05c7b5269e61d429c82ab10c8176448442394192ea0a7b1e7d12c3423039aa10"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_functions_02_author_early_held.tsv",
+      "whole_sha256": "8844178c1678fd7209d13ec39e69eb0f349a53a80441bf51c36034be518998ba",
+      "line": 4,
+      "row": "data\tdata_ov005_02138cf6\t\tdrop\tHold exact16-byte numeric-window transition storage: whole bytes are copied/passed as transition descriptors,but the associated layout3 window still lacks an independently meaningful displayed-quantity role. Do not introduce an ordinal or guessed-currency label under this packet.\n",
+      "row_sha256": "85a79c2d5cfc7630ee92ab28c54e47ab4fac3092abafc9aaf27da499a9f24450"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_functions_02_author_early_held.tsv",
+      "whole_sha256": "8844178c1678fd7209d13ec39e69eb0f349a53a80441bf51c36034be518998ba",
+      "line": 5,
+      "row": "data\tdata_ov005_02138d06\t\tdrop\tHold exact16-byte numeric-window transition storage: whole bytes are copied/passed as transition descriptors,but the associated layout2 saved-value window still lacks an independently meaningful displayed-quantity role. Preserve the complete span and raw descriptor bytes without an ordinal/gameplay label.\n",
+      "row_sha256": "859a55ca26e0703491f2bd0ae4a82432cbf41f6f9d6300b792dfb22f4ac7a736"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_functions_02_author_early_out.tsv",
+      "whole_sha256": "45c376bed0e79cc09aebe8f31a84bec238422bcf69a61e70ece73486f2baea99",
+      "line": 9,
+      "row": "func\tfunc_ov005_0213430c\t\tdrop\tPreserve prior numeric-window hold verbatim in history: layout3 displays shared data02131cd8. Numeric threshold/choice comparisons still do not establish its gameplay identity or a distinct meaningful whole-window role.\n",
+      "row_sha256": "7c7d014dfd31d9bfd05a9adb7850e7f0aaa9ff179bd2356893dcb4e3bca0ea8f"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_functions_02_author_early_out.tsv",
+      "whole_sha256": "45c376bed0e79cc09aebe8f31a84bec238422bcf69a61e70ece73486f2baea99",
+      "line": 10,
+      "row": "func\tfunc_ov005_021343f4\t\tdrop\tPreserve prior numeric-window hold verbatim in history: layout2 displays the saved u16 value copied from main-block+0x25e0 to context+0x158. Affordability-style comparisons still do not establish its gameplay identity or a distinct meaningful whole-window role.\n",
+      "row_sha256": "05c7b5269e61d429c82ab10c8176448442394192ea0a7b1e7d12c3423039aa10"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_functions_02_author_early_out.tsv",
+      "whole_sha256": "45c376bed0e79cc09aebe8f31a84bec238422bcf69a61e70ece73486f2baea99",
+      "line": 13,
+      "row": "data\tdata_ov005_02138cf6\t\tdrop\tHold exact16-byte numeric-window transition storage: whole bytes are copied/passed as transition descriptors,but the associated layout3 window still lacks an independently meaningful displayed-quantity role. Do not introduce an ordinal or guessed-currency label under this packet.\n",
+      "row_sha256": "85a79c2d5cfc7630ee92ab28c54e47ab4fac3092abafc9aaf27da499a9f24450"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_functions_02_author_early_out.tsv",
+      "whole_sha256": "45c376bed0e79cc09aebe8f31a84bec238422bcf69a61e70ece73486f2baea99",
+      "line": 14,
+      "row": "data\tdata_ov005_02138d06\t\tdrop\tHold exact16-byte numeric-window transition storage: whole bytes are copied/passed as transition descriptors,but the associated layout2 saved-value window still lacks an independently meaningful displayed-quantity role. Preserve the complete span and raw descriptor bytes without an ordinal/gameplay label.\n",
+      "row_sha256": "859a55ca26e0703491f2bd0ae4a82432cbf41f6f9d6300b792dfb22f4ac7a736"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_functions_02_peer_held.tsv",
+      "whole_sha256": "8844178c1678fd7209d13ec39e69eb0f349a53a80441bf51c36034be518998ba",
+      "line": 2,
+      "row": "func\tfunc_ov005_0213430c\t\tdrop\tPreserve prior numeric-window hold verbatim in history: layout3 displays shared data02131cd8. Numeric threshold/choice comparisons still do not establish its gameplay identity or a distinct meaningful whole-window role.\n",
+      "row_sha256": "7c7d014dfd31d9bfd05a9adb7850e7f0aaa9ff179bd2356893dcb4e3bca0ea8f"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_functions_02_peer_held.tsv",
+      "whole_sha256": "8844178c1678fd7209d13ec39e69eb0f349a53a80441bf51c36034be518998ba",
+      "line": 3,
+      "row": "func\tfunc_ov005_021343f4\t\tdrop\tPreserve prior numeric-window hold verbatim in history: layout2 displays the saved u16 value copied from main-block+0x25e0 to context+0x158. Affordability-style comparisons still do not establish its gameplay identity or a distinct meaningful whole-window role.\n",
+      "row_sha256": "05c7b5269e61d429c82ab10c8176448442394192ea0a7b1e7d12c3423039aa10"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_functions_02_peer_held.tsv",
+      "whole_sha256": "8844178c1678fd7209d13ec39e69eb0f349a53a80441bf51c36034be518998ba",
+      "line": 4,
+      "row": "data\tdata_ov005_02138cf6\t\tdrop\tHold exact16-byte numeric-window transition storage: whole bytes are copied/passed as transition descriptors,but the associated layout3 window still lacks an independently meaningful displayed-quantity role. Do not introduce an ordinal or guessed-currency label under this packet.\n",
+      "row_sha256": "85a79c2d5cfc7630ee92ab28c54e47ab4fac3092abafc9aaf27da499a9f24450"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_functions_02_peer_held.tsv",
+      "whole_sha256": "8844178c1678fd7209d13ec39e69eb0f349a53a80441bf51c36034be518998ba",
+      "line": 5,
+      "row": "data\tdata_ov005_02138d06\t\tdrop\tHold exact16-byte numeric-window transition storage: whole bytes are copied/passed as transition descriptors,but the associated layout2 saved-value window still lacks an independently meaningful displayed-quantity role. Preserve the complete span and raw descriptor bytes without an ordinal/gameplay label.\n",
+      "row_sha256": "859a55ca26e0703491f2bd0ae4a82432cbf41f6f9d6300b792dfb22f4ac7a736"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_functions_02_peer_reviewed.tsv",
+      "whole_sha256": "31dabdb28fa8289c2e03543d935b5b8ef46deb3c69d1f570ee0ccd5597602223",
+      "line": 9,
+      "row": "func\tfunc_ov005_0213430c\t\tdrop\tPreserve prior numeric-window hold verbatim in history: layout3 displays shared data02131cd8. Numeric threshold/choice comparisons still do not establish its gameplay identity or a distinct meaningful whole-window role.\n",
+      "row_sha256": "7c7d014dfd31d9bfd05a9adb7850e7f0aaa9ff179bd2356893dcb4e3bca0ea8f"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_functions_02_peer_reviewed.tsv",
+      "whole_sha256": "31dabdb28fa8289c2e03543d935b5b8ef46deb3c69d1f570ee0ccd5597602223",
+      "line": 10,
+      "row": "func\tfunc_ov005_021343f4\t\tdrop\tPreserve prior numeric-window hold verbatim in history: layout2 displays the saved u16 value copied from main-block+0x25e0 to context+0x158. Affordability-style comparisons still do not establish its gameplay identity or a distinct meaningful whole-window role.\n",
+      "row_sha256": "05c7b5269e61d429c82ab10c8176448442394192ea0a7b1e7d12c3423039aa10"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_functions_02_peer_reviewed.tsv",
+      "whole_sha256": "31dabdb28fa8289c2e03543d935b5b8ef46deb3c69d1f570ee0ccd5597602223",
+      "line": 13,
+      "row": "data\tdata_ov005_02138cf6\t\tdrop\tHold exact16-byte numeric-window transition storage: whole bytes are copied/passed as transition descriptors,but the associated layout3 window still lacks an independently meaningful displayed-quantity role. Do not introduce an ordinal or guessed-currency label under this packet.\n",
+      "row_sha256": "85a79c2d5cfc7630ee92ab28c54e47ab4fac3092abafc9aaf27da499a9f24450"
+    },
+    {
+      "path": "docs/research/names/ov005_auction_sub_functions_02_peer_reviewed.tsv",
+      "whole_sha256": "31dabdb28fa8289c2e03543d935b5b8ef46deb3c69d1f570ee0ccd5597602223",
+      "line": 14,
+      "row": "data\tdata_ov005_02138d06\t\tdrop\tHold exact16-byte numeric-window transition storage: whole bytes are copied/passed as transition descriptors,but the associated layout2 saved-value window still lacks an independently meaningful displayed-quantity role. Preserve the complete span and raw descriptor bytes without an ordinal/gameplay label.\n",
+      "row_sha256": "859a55ca26e0703491f2bd0ae4a82432cbf41f6f9d6300b792dfb22f4ac7a736"
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "status": "REQUIRED_FOR_EXACT_FOUR_ALIAS_ACCEPTANCE",
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/accepted.tsv",
+    "sha256": "b58f57ff22a56f481cd150507296bbb5f9d82b8fcd931653d33094c695c8f1fe",
+    "bytes": 1874
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/requirements.json",
+    "sha256": "acf0950a98270799fdbee993b2992ef49c2489d7499fc08917659f21d4b3c83b",
+    "bytes": 3236
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/final_metadata.json",
+    "sha256": "8a77db5920c0ef73105b2ec88a2f4854fc5ff6b6c2a52c801f054f8188b804c9",
+    "bytes": 2693
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/final_proofs.json",
+    "sha256": "a7554a9cf920222352d5f1ecb182ad9d27273f8134a7d0323585d137427e0fe6",
+    "bytes": 17982
+  },
+  "old_hold_resolutions": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/independent_sdk/old_hold_resolutions.json",
+    "sha256": "49d45cf6018c42f11e257061f1c904caa6dd09b46933312708df5588a3f6471d",
+    "bytes": 14940
+  },
+  "conditions": [
+    "Approve only four exact aliases in accepted.tsv; reviewed.tsv remains full five-row keep/hold evidence.",
+    "Authorize each of the four old research-hold resolutions only by appending new acceptance evidence; preserve all20 original observations and their full tables. No canonical target revival. Preserve canonical335f8 row340 and all unrelated holds.",
+    "Keep data_02131cd8 as the complete raw8-byte owner; upper4 unclassified, no global quantity alias,split,extent or type change.",
+    "ChargeAmount is scoped to table32u16+4 charged on accepted choice0; AvailableBalance is tracked context+0x158 seeded/refreshed from u16 at (SaveData_GetMainBlock()+0x80)+0x25e0 and committed low16 only on accepted path. No currency or global/range invariant.",
+    "AvailableBalance handler initialization does not initialize its numeric element; message8 is the refresh.",
+    "Two equal-byte16-byte transition owners remain physically distinct; bytes7/15 copied but unconsumed by certified slot configurator, not classified as padding.",
+    "Preserve every callback,argument,type,signedness,rawflag,variadic/physical-r0 behavior and null/range assumption. Adjustment narrows to s16 before clamp; do not infer a universal balance range or guaranteed termination.",
+    "Use exact current2dbd preimages and5-path16-token2-move projection; preserve original native sources separately from the3 identifier-only global31 bridges. Root owns actual apply/native/ROM gate.",
+    "Retain102-entry author envelope unchanged. Its inventory consists of85 entries outside this peer folder and17 existing peer dependencies; it is not102 author-only artifacts."
+  ],
+  "no_compiler_native_Git_cache_production_actions": true
+}

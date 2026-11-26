@@ -1,0 +1,130 @@
+{
+  "status": "PASS16_FROZEN_NATIVE_PREIMAGES_EXACT_CURRENT_ALIAS_ONLY_COMPOSITION",
+  "actual_apply": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/frozen/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/root_combined_aliases_03/receipt.json",
+    "sha256": "cc39de0950e22c8ec0d304fdc8d7d8d605deecf77f399aa2baa79357850036a7",
+    "bytes": 33030
+  },
+  "models": [
+    {
+      "original_path": "src/main/Text_FormatEncodedValue.c",
+      "current_path": "src/main/Text_FormatEncodedValue.c",
+      "original_sha256": "e8840ead1d16f255bc82afcaa6d572fa4d87627c81f903bcd2fe0c15806025be",
+      "current_sha256": "e8840ead1d16f255bc82afcaa6d572fa4d87627c81f903bcd2fe0c15806025be",
+      "ordinary_identifiers_changed": false
+    },
+    {
+      "original_path": "src/main/Text_FormatValueToBuffer.c",
+      "current_path": "src/main/Text_FormatValueToBuffer.c",
+      "original_sha256": "9bb78dcfacf67483255e81c94a3e6154f1b21c87acdac67419795a3dfb47f65e",
+      "current_sha256": "9bb78dcfacf67483255e81c94a3e6154f1b21c87acdac67419795a3dfb47f65e",
+      "ordinary_identifiers_changed": false
+    },
+    {
+      "original_path": "src/main/Text_ResolveSubstitution.c",
+      "current_path": "src/main/Text_ResolveSubstitution.c",
+      "original_sha256": "a1a0fc0b96f1843aee8b7049fac03fd30abb5e87b70e2dbf56c9edd47c5a498f",
+      "current_sha256": "a1a0fc0b96f1843aee8b7049fac03fd30abb5e87b70e2dbf56c9edd47c5a498f",
+      "ordinary_identifiers_changed": false
+    },
+    {
+      "original_path": "src/main/UiObj_ConfigureTransitionSlot.c",
+      "current_path": "src/main/UiObj_ConfigureTransitionSlot.c",
+      "original_sha256": "f2df19e6689ea63bc4d7a63bfb4a2f9d207a8f53fe2efeb31dc2d9722ffed213",
+      "current_sha256": "f2df19e6689ea63bc4d7a63bfb4a2f9d207a8f53fe2efeb31dc2d9722ffed213",
+      "ordinary_identifiers_changed": false
+    },
+    {
+      "original_path": "src/main/UiObj_ConfigureTransitions.c",
+      "current_path": "src/main/UiObj_ConfigureTransitions.c",
+      "original_sha256": "6cc9efc9dfc929a09538841dfd3989408add31e4a7dc0a61177928d1507d322f",
+      "current_sha256": "6cc9efc9dfc929a09538841dfd3989408add31e4a7dc0a61177928d1507d322f",
+      "ordinary_identifiers_changed": false
+    },
+    {
+      "original_path": "src/main/func_020bd270.c",
+      "current_path": "src/main/func_020bd270.c",
+      "original_sha256": "62c47491b710ec0b4ef50e7db4448700de043f960e605d7ae58f6bdef319f207",
+      "current_sha256": "62c47491b710ec0b4ef50e7db4448700de043f960e605d7ae58f6bdef319f207",
+      "ordinary_identifiers_changed": false
+    },
+    {
+      "original_path": "src/main/func_020bd290.c",
+      "current_path": "src/main/func_020bd290.c",
+      "original_sha256": "4b8130c772270e8795c7f0ae3a0db54fd9cc2f42c242591b8fd5f10a24c6aa8c",
+      "current_sha256": "4b8130c772270e8795c7f0ae3a0db54fd9cc2f42c242591b8fd5f10a24c6aa8c",
+      "ordinary_identifiers_changed": false
+    },
+    {
+      "original_path": "src/main/func_020cb7a8.c",
+      "current_path": "src/main/func_020cb7a8.c",
+      "original_sha256": "8052a8ef2faf51e6ebc35e7ec89fbb032bdad6fdc4906ee9d77fb8d513400a95",
+      "current_sha256": "8052a8ef2faf51e6ebc35e7ec89fbb032bdad6fdc4906ee9d77fb8d513400a95",
+      "ordinary_identifiers_changed": false
+    },
+    {
+      "original_path": "src/ov004/Auction_ProcessProgressThresholdEvents.c",
+      "current_path": "src/ov004/Auction_ProcessProgressThresholdEvents.c",
+      "original_sha256": "df9e7bb22698b891eb6eed4285c085d1a56b8e2a7f506b3976a562cbfddf5feb",
+      "current_sha256": "df9e7bb22698b891eb6eed4285c085d1a56b8e2a7f506b3976a562cbfddf5feb",
+      "ordinary_identifiers_changed": false
+    },
+    {
+      "original_path": "src/ov005/AuctionSub_InitializeTypeValueRows.c",
+      "current_path": "src/ov005/AuctionSub_InitializeTypeValueRows.c",
+      "original_sha256": "00bd78f19a41fc2f2716ee8a0017b4fb8388ea914c36af02e77de8e6b9f1962f",
+      "current_sha256": "00bd78f19a41fc2f2716ee8a0017b4fb8388ea914c36af02e77de8e6b9f1962f",
+      "ordinary_identifiers_changed": false
+    },
+    {
+      "original_path": "src/ov005/AuctionSub_Main.c",
+      "current_path": "src/ov005/AuctionSub_Main.c",
+      "original_sha256": "1dd3b27f3c75170c40b48e3d17e1eb3a83c5c5bc35855d25bd7eea79f54d7723",
+      "current_sha256": "17d873f0988cefa7aea11ea1728493d7269cf651dc6777d9773328a802614963",
+      "ordinary_identifiers_changed": true
+    },
+    {
+      "original_path": "src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c",
+      "current_path": "src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c",
+      "original_sha256": "337f3fe149cf4849e66e949068f94e3bef31b15801178dade55a5b125ec9a4ad",
+      "current_sha256": "337f3fe149cf4849e66e949068f94e3bef31b15801178dade55a5b125ec9a4ad",
+      "ordinary_identifiers_changed": false
+    },
+    {
+      "original_path": "src/ov005/func_ov005_0213430c.c",
+      "current_path": "src/ov005/func_ov005_0213430c.c",
+      "original_sha256": "512dde608b1f1fabcf92e9f4620aad25954cce3c5d2c4121c96440b2bb12990d",
+      "current_sha256": "512dde608b1f1fabcf92e9f4620aad25954cce3c5d2c4121c96440b2bb12990d",
+      "ordinary_identifiers_changed": false
+    },
+    {
+      "original_path": "src/ov005/func_ov005_021343f4.c",
+      "current_path": "src/ov005/func_ov005_021343f4.c",
+      "original_sha256": "e9f7d5fc2cb9704b2902d1c394879939ff1b0b5a90dac3533a1d0d6e1f64081e",
+      "current_sha256": "e9f7d5fc2cb9704b2902d1c394879939ff1b0b5a90dac3533a1d0d6e1f64081e",
+      "ordinary_identifiers_changed": false
+    },
+    {
+      "original_path": "src/ov005/func_ov005_021363c8.c",
+      "current_path": "src/ov005/AuctionSub_ApplyDisplayedValueDeduction.c",
+      "original_sha256": "798746767069cc5e58a7ec0f1673bba304c9cfeee65f7ab4e661a5260f6f17c8",
+      "current_sha256": "81533bb09ae0b32f764afdc0c1b84c45f9f9e76a3f39bf299884f7bd62254b3c",
+      "ordinary_identifiers_changed": true
+    },
+    {
+      "original_path": "src/ov005/func_ov005_021364c8.c",
+      "current_path": "src/ov005/AuctionSub_RunThreeChoiceWindow.c",
+      "original_sha256": "5904f96beec424a811081847b1fb98074b8ad50a66484b25d414095c917c3ddb",
+      "current_sha256": "86fb4ee8c9a3d9a1029a5008fd301f0f684737d6b3bf04673493e4bae5d256fa",
+      "ordinary_identifiers_changed": true
+    }
+  ],
+  "actual_gate": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/auction_sub_and_main_full_gate_03.json",
+    "sha256": "3276121c3398e029505b55479d62f8e6fcfe7e66abfa03eaf23a077f3e9c5a99",
+    "bytes": 47772
+  },
+  "unchanged_models": 13,
+  "projected_models": 3,
+  "no_relabeling_of_original_native_receipts": true
+}

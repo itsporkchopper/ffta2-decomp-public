@@ -1,0 +1,53 @@
+{
+  "alias_pairs": {
+    "data_ov005_02138cf6": "gAuctionSubChargeAmountWindowTransitions",
+    "data_ov005_02138d06": "gAuctionSubAvailableBalanceWindowTransitions",
+    "func_ov005_0213430c": "AuctionSub_HandleChargeAmountWindowMessage",
+    "func_ov005_021343f4": "AuctionSub_HandleAvailableBalanceWindowMessage"
+  },
+  "canonical_prior_rows": [],
+  "effects": {
+    "config/usa/arm9/overlays/ov005/delinks.txt": {
+      "after": "9372dbe27757c3aa99d77332341e6c1a706eceffc333268177e9f3e296b7b61a",
+      "before": "a3d631009273a78775583e9fe7a14133b56e6a5fb0feb1ad4df8c82fc16140d1",
+      "projected_path": "config/usa/arm9/overlays/ov005/delinks.txt",
+      "tokens": 2
+    },
+    "config/usa/arm9/overlays/ov005/symbols.txt": {
+      "after": "4aa02c329e9bbb86c83617b2b1d6f05b550833fc67b9c11d81d740f9e8643d21",
+      "before": "fe7fa8f1b624c262cda387b52bb8054d040620c20dc537cd147083aacd4d70ce",
+      "projected_path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "tokens": 4
+    },
+    "src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c": {
+      "after": "6065446a0bff9c10ec7b140af88c6606c745ebf79233568df4150dd9e8ea6457",
+      "before": "337f3fe149cf4849e66e949068f94e3bef31b15801178dade55a5b125ec9a4ad",
+      "projected_path": "src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c",
+      "tokens": 4
+    },
+    "src/ov005/func_ov005_0213430c.c": {
+      "after": "de30ba4d3c5793efd6edb16a4f9f3e5a2b4ec9b2e36118bb773330c969fd4329",
+      "before": "512dde608b1f1fabcf92e9f4620aad25954cce3c5d2c4121c96440b2bb12990d",
+      "projected_path": "src/ov005/AuctionSub_HandleChargeAmountWindowMessage.c",
+      "tokens": 3
+    },
+    "src/ov005/func_ov005_021343f4.c": {
+      "after": "70b0c9d161e765f3ba624f8559ba48ce10a0387362ea6bf921b23015ff26d571",
+      "before": "e9f7d5fc2cb9704b2902d1c394879939ff1b0b5a90dac3533a1d0d6e1f64081e",
+      "projected_path": "src/ov005/AuctionSub_HandleAvailableBalanceWindowMessage.c",
+      "tokens": 3
+    }
+  },
+  "head": "2dbd810e44e04f16cb1ea44d372f9d5169443024",
+  "linked_data": {
+    "data_ov005_02138cf6": [
+      "02138cf6 00000010 N data_ov005_02138cf6"
+    ],
+    "data_ov005_02138d06": [
+      "02138d06 00000010 N data_ov005_02138d06"
+    ]
+  },
+  "pinned_tables": {
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/accepted.tsv": "b58f57ff22a56f481cd150507296bbb5f9d82b8fcd931653d33094c695c8f1fe"
+  }
+}

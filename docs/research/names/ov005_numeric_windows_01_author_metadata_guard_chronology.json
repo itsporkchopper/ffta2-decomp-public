@@ -1,0 +1,28 @@
+{
+  "status": "READ_ONLY_METADATA_GUARDS_TRUTHFULLY_RETAINED",
+  "guards": [
+    {
+      "chunk": "c68111",
+      "exit": 1,
+      "reason": "Original finalizer refused replacing immutable old Main snapshot with new same-path postimage; three candidate tables already exact,stage proof not written. Failed helper retained; corrected stage copy uses separate current_stage path and exact table resume guard. No production/native action."
+    },
+    {
+      "chunk": "37be49",
+      "exit": 1,
+      "reason": "UppercaseMATCH predicate failed against valid exact priorbrief diff: match; source/log/native alreadyexact; no bodyread/copy beforeguard; corrected b8c869."
+    },
+    {
+      "chunk": "a3f6f0",
+      "exit": 1,
+      "reason": "Inspection attempted len(receipt.aliases),but aliases is integer; before any writes/bodyreads."
+    },
+    {
+      "chunk": "8f873e",
+      "exit": 1,
+      "reason": "Inline metadata schema print SyntaxError from missing space beforefor in comprehension; no statements executed; corrected706246."
+    }
+  ],
+  "stderr_persistence": "Toolresponses only,no separately redirectedrawlog claimed",
+  "compiler_native_jobs": 0,
+  "source_variants": 0
+}

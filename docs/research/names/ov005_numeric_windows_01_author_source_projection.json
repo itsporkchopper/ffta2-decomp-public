@@ -1,0 +1,70 @@
+{
+  "status": "PASS_FOUR_ORDINARY_ALIASES_STRICT_INVERSE_NO_TYPES_OR_BOUNDS",
+  "paths_examined": 7711,
+  "effects": [
+    {
+      "path": "config/usa/arm9/overlays/ov005/delinks.txt",
+      "before": "a3d631009273a78775583e9fe7a14133b56e6a5fb0feb1ad4df8c82fc16140d1",
+      "after": "9372dbe27757c3aa99d77332341e6c1a706eceffc333268177e9f3e296b7b61a",
+      "projected_path": "config/usa/arm9/overlays/ov005/delinks.txt",
+      "tokens": 2,
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/frozen/config/usa/arm9/overlays/ov005/delinks.txt",
+        "sha256": "a3d631009273a78775583e9fe7a14133b56e6a5fb0feb1ad4df8c82fc16140d1",
+        "bytes": 8251
+      }
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "before": "fe7fa8f1b624c262cda387b52bb8054d040620c20dc537cd147083aacd4d70ce",
+      "after": "4aa02c329e9bbb86c83617b2b1d6f05b550833fc67b9c11d81d740f9e8643d21",
+      "projected_path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "tokens": 4,
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/frozen/config/usa/arm9/overlays/ov005/symbols.txt",
+        "sha256": "fe7fa8f1b624c262cda387b52bb8054d040620c20dc537cd147083aacd4d70ce",
+        "bytes": 6666
+      }
+    },
+    {
+      "path": "src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c",
+      "before": "337f3fe149cf4849e66e949068f94e3bef31b15801178dade55a5b125ec9a4ad",
+      "after": "6065446a0bff9c10ec7b140af88c6606c745ebf79233568df4150dd9e8ea6457",
+      "projected_path": "src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c",
+      "tokens": 4,
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/frozen/src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c",
+        "sha256": "337f3fe149cf4849e66e949068f94e3bef31b15801178dade55a5b125ec9a4ad",
+        "bytes": 1307
+      }
+    },
+    {
+      "path": "src/ov005/func_ov005_0213430c.c",
+      "before": "512dde608b1f1fabcf92e9f4620aad25954cce3c5d2c4121c96440b2bb12990d",
+      "after": "de30ba4d3c5793efd6edb16a4f9f3e5a2b4ec9b2e36118bb773330c969fd4329",
+      "projected_path": "src/ov005/AuctionSub_HandleChargeAmountWindowMessage.c",
+      "tokens": 3,
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/frozen/src/ov005/func_ov005_0213430c.c",
+        "sha256": "512dde608b1f1fabcf92e9f4620aad25954cce3c5d2c4121c96440b2bb12990d",
+        "bytes": 1179
+      }
+    },
+    {
+      "path": "src/ov005/func_ov005_021343f4.c",
+      "before": "e9f7d5fc2cb9704b2902d1c394879939ff1b0b5a90dac3533a1d0d6e1f64081e",
+      "after": "70b0c9d161e765f3ba624f8559ba48ce10a0387362ea6bf921b23015ff26d571",
+      "projected_path": "src/ov005/AuctionSub_HandleAvailableBalanceWindowMessage.c",
+      "tokens": 3,
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/frozen/src/ov005/func_ov005_021343f4.c",
+        "sha256": "e9f7d5fc2cb9704b2902d1c394879939ff1b0b5a90dac3533a1d0d6e1f64081e",
+        "bytes": 1215
+      }
+    }
+  ],
+  "words": 16,
+  "moves": 2,
+  "held_main8_untouched": true,
+  "compiler_native_jobs": 0
+}

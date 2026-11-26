@@ -1,0 +1,29 @@
+{
+  "status": "REQUEST_INDEPENDENT_APPEND_ONLY_FOUR_PRIOR_RESEARCH_HOLD_RESOLUTIONS",
+  "accepted_candidates": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/accepted.tsv",
+    "sha256": "b58f57ff22a56f481cd150507296bbb5f9d82b8fcd931653d33094c695c8f1fe",
+    "bytes": 1874
+  },
+  "prior_exact_rows": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/prior_hold_history.json",
+    "sha256": "748d1b59c400ee497b78a56aa6c5680c8c8a1684672336f027702055f49e7dd1",
+    "bytes": 12187
+  },
+  "prior_twenty_observations_exact": true,
+  "old_tables_and_rows_never_edited": true,
+  "candidate_owners": [
+    "func_ov005_0213430c",
+    "func_ov005_021343f4",
+    "data_ov005_02138cf6",
+    "data_ov005_02138d06"
+  ],
+  "new_actionable_evidence": [
+    "Exact Main seed/deduction/accepted-branchcommit gives tracked spendable balance role.",
+    "Table32u16+4 is exact chargedoperand onchoice0 path,without currency orbroader entry-policy claim.",
+    "Associated handlers distinguish chargeamount versusrefreshableavailablebalance; two16B transition storage roles follow actual owners."
+  ],
+  "global8_not_resolved": true,
+  "canonical_drop_resolution_not_claimed": true,
+  "requires_independent_semantic_acceptance_and_Root_append_only_decision": true
+}

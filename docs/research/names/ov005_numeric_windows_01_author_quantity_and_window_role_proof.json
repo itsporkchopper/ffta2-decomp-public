@@ -1,0 +1,58 @@
+{
+  "status": "FOUR_NARROW_OPERATION_ROLES_PROPOSED_ONE_ADDITIONAL_STORAGE_HOLD",
+  "saved_balance": {
+    "qualified_base": "020bd270 returns SaveData_GetMainBlock()+0x80",
+    "member_offset": 9696,
+    "absolute_main_offset": 9824,
+    "Main_read": "u16 copied to context+0x158 at entry and each choice iteration",
+    "adjustment": "363c8 subtracts requested signed amount in chunks from context+158 with cooperative callback(1),then sound0x15/callback8; no new amount validation or timeunit",
+    "Main_commit": "case0 successful branch stores low16 ofcontext+158 to same savedmember",
+    "secondary_adjuster": "020bd290 adds input with intermediate s16 narrowing,then clamps0..9999 and returns surplus/negative remainder",
+    "intrinsic_currency_or_CP_domain_not_established": true
+  },
+  "charge_amount": {
+    "OV005_seed": "InitializeTypeValueRows reads u16 table32 row+4 through clamp0..7 stride16 getter into shared wordcd8",
+    "actual_use": "RunThreeChoiceWindow d0 path accepts only balance>=sharedword and calls deduction before continuing; words and branch policy remain raw",
+    "name_limit": "ChargeAmount means this exact operand/commit use,not entry policy or global intrinsic field identity"
+  },
+  "handler3": {
+    "message1": "layout3,element2 set from cd8,u32 argument,rect fromlayout,T16 stackcopy,ConfigureTransitions,ShowTree",
+    "others": "Stub_ReturnZero(o,0)",
+    "existing_NULL_path_dereference_not_repaired": true
+  },
+  "handler2": {
+    "message1": "layout2,rect,T16 copy,ConfigureTransitions,ShowTree; no numeric refresh in this case",
+    "message8": "element2 refreshed fromcontext+158 then Stub_ReturnZero",
+    "all_other_messages": "Stub_ReturnZero(o,0)",
+    "type_and_callback_signature_mismatches_preserved": true
+  },
+  "transitions": {
+    "linked_bytes_each": 16,
+    "copy": "T16 contains8u16 copied by eachhandler",
+    "receiver": "ConfigureTransitions forwards descriptors anddescriptors+8 to slot0/1; slotreads u16duration,s16offsets+2/+4,byte+6",
+    "unconsumed_stride_bytes": [
+      7,
+      15
+    ],
+    "unconsumed_not_claimed_padding": true,
+    "no_movement_direction_or_transition_policy_name": true
+  },
+  "global8_hold": {
+    "firstword": "OV005 chargedrequirement;OV004 type10 progress-eventamount;Substitutions14/31 numericformat",
+    "format": "Text_FormatValueToBuffer type2/mode0\u2192Text_FormatEncodedValue reads exactlyones32 atoperand",
+    "upperbytes": [
+      4,
+      5,
+      6,
+      7
+    ],
+    "upperbytes_unknown": true,
+    "no_whole8_numeric_type_or_alias_or_split": true
+  },
+  "prior_wording_precision": "Earlier main-block+25e0 prose omitted helper+80 qualification; original rows are preserved unchanged,with this additive precisebase.",
+  "source_stage": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/numeric_window_recon_01/actual_global31_stage_bridge.json",
+    "sha256": "a32831c582f11abc8256caac073864566c30bbf260b5f4ab545aba565278b96d",
+    "bytes": 6643
+  }
+}
