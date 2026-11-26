@@ -1,0 +1,44 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "a5629f42db27cc99f7021bdd8a8b575df90fcf25474959f5318af1a9c2eeecae",
+  "verdict_sha256": "47f720d9fd7116ba8fb8c9164f4061939323a51d149c294c1ae6869dc44c7075",
+  "preceding_receipt_sha256": "5beab648aa591269965b4c21a04c2a0ece03b6b5ddbab25ae5f816cb984d25c5",
+  "originals": {
+    "src/main/Efx_ParseResourceCommand.c": "10711c266aeca1fe341db8fd8800f61bf45165304b949ea0cab1cadfe8b1d9d2",
+    "src/main/EfxSequenceResource_ProcessReleaseCommand.c": "66ba4d87483777c4c1b912f879c7d5335fa11a76edc6a6111e7afbdd766743c2",
+    "src/main/EfxSequenceResource_ProcessCommandRelease.c": "da8b84a97c736f9a6776c90a02faf654242d22f8918a00315be4d8d12369e174",
+    "src/main/GraphicsTransferQueue_HasNoPendingTransfersOrFrees.c": "5e71637fa78d64487b78ce72a383c569b5f7da85d7efb62cf8b0013a51425082",
+    "src/itcm/GraphicsTransferQueue_ProcessVBlank.c": "63cbb2f826a875f2077fb4152986c69d3607dc0536042298033c9c7298153564",
+    "src/itcm/GraphicsTransfer_ExecuteEntry.c": "11d45a00e172272987b6e7f0977bf99954ce8ac67327eb86f7f4978b3a51a59e",
+    "src/itcm/GraphicsTransferQueue_FreeDeferredSources.c": "74c94e1e0617ebe4a97574bfcd4d18012bfe28615c983fd5317a3628fb0203ee",
+    "src/main/EfxElement_QueueMainBg3TilemapClear.c": "3e8852f684aa963f3fb626c1e07faa6ef44b9f9588808f144be62c82f49c2c77",
+    "src/main/SpriteAnim_ResolveDirectionBank.c": "051d69b343f67134cec1f33663176b470b561dd61a4bdab695ffd17c4a81dc94",
+    "src/main/SpriteAnim_HasDirectionBankLayers.c": "2f0df0e5ffa29925359a1f0990d0bd5a47c25b129e26504be1faf6c3be5bd6fc"
+  },
+  "scratch": {
+    "itcm/GraphicsTransferQueue_FreeDeferredSources.c": "904023cba078c8e1cda3af4678db889f4909d4a684a704ef4db6faa7f0e6cb45",
+    "itcm/GraphicsTransferQueue_ProcessVBlank.c": "69d314d08be077ce04aa8ada2fb07d1f4f7154222242542495150ffe01edb1bd",
+    "itcm/GraphicsTransfer_ExecuteEntry.c": "8552c2f15b2903368a612f72a2e6c8b4a7f3a6bb6e515f0ca8a3a20c90158d98",
+    "main/EfxElement_QueueMainBg3TilemapClear.c": "69a07c8e431178829f8ee275c3928f595283a3376c0991fe8373146b07c499c5",
+    "main/EfxSequenceResource_ProcessCommandRelease.c": "59d3e854e2d9f339bbac53906c2b30cfe0be917641c67fa2887c9da8de629d49",
+    "main/EfxSequenceResource_ProcessReleaseCommand.c": "f00a3a953b1adb7138c76bb62d668663cd7f19b364035112be6021361b12705a",
+    "main/Efx_ParseResourceCommand.c": "e78a95c2b677a23f63215e082ec234c6c4154cbf5730e00106f3ed53ea5e9946",
+    "main/GraphicsTransferQueue_HasNoPendingTransfersOrFrees.c": "284f7f2ed0026c03fed040747d94310deaffb44dc868567a99c85b3728eea309",
+    "main/SpriteAnim_HasDirectionBankLayers.c": "3e1bde2b512ca29c699e4096fb4d3f7dbf95a5e182af499307ce1f5ecd3312ed",
+    "main/SpriteAnim_ResolveDirectionBank.c": "2754a70e0f2e70a186a971b50d11ad22f2fd25f243458a6a7a84c331bcc08ccf"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/data_transform_scope_round_01/scope_combined_root_apply/scratch",
+  "sources": {
+    "src/itcm/GraphicsTransferQueue_FreeDeferredSources.c": "904023cba078c8e1cda3af4678db889f4909d4a684a704ef4db6faa7f0e6cb45",
+    "src/itcm/GraphicsTransferQueue_ProcessVBlank.c": "69d314d08be077ce04aa8ada2fb07d1f4f7154222242542495150ffe01edb1bd",
+    "src/itcm/GraphicsTransfer_ExecuteEntry.c": "8552c2f15b2903368a612f72a2e6c8b4a7f3a6bb6e515f0ca8a3a20c90158d98",
+    "src/main/EfxElement_QueueMainBg3TilemapClear.c": "69a07c8e431178829f8ee275c3928f595283a3376c0991fe8373146b07c499c5",
+    "src/main/EfxSequenceResource_ProcessCommandRelease.c": "59d3e854e2d9f339bbac53906c2b30cfe0be917641c67fa2887c9da8de629d49",
+    "src/main/EfxSequenceResource_ProcessReleaseCommand.c": "f00a3a953b1adb7138c76bb62d668663cd7f19b364035112be6021361b12705a",
+    "src/main/Efx_ParseResourceCommand.c": "e78a95c2b677a23f63215e082ec234c6c4154cbf5730e00106f3ed53ea5e9946",
+    "src/main/GraphicsTransferQueue_HasNoPendingTransfersOrFrees.c": "284f7f2ed0026c03fed040747d94310deaffb44dc868567a99c85b3728eea309",
+    "src/main/SpriteAnim_HasDirectionBankLayers.c": "3e1bde2b512ca29c699e4096fb4d3f7dbf95a5e182af499307ce1f5ecd3312ed",
+    "src/main/SpriteAnim_ResolveDirectionBank.c": "2754a70e0f2e70a186a971b50d11ad22f2fd25f243458a6a7a84c331bcc08ccf"
+  },
+  "log_sha256": "bb29dd81167949c3b23696b293e284c2f14e0f8e7341fbf2b0c76460009b88c7"
+}

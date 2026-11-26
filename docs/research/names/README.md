@@ -859,3 +859,11 @@ unclassified bytes or uncertain storage roles.
 [Data aliases](shop_and_audio_data_01_accepted.tsv)
 [Open data labels](shop_and_audio_data_01_held.tsv)
 [Combined application receipt](ov000_transform_and_data_01_root_apply.json)
+
+Ten graphics, sprite and effects files gained 48 scoped names covering
+transfer entries, deferred frees, direction banks and command bytes.
+The scope check verified 179 identifier edits. The transfer review traced
+API operands through the queue entry to the dispatcher.
+[Scope map](graphics_and_effects_scope_01_map.tsv)
+[Operand order evidence](graphics_and_effects_scope_01_argument_order.json)
+[Application receipt](graphics_and_effects_scope_01_root_apply.json)

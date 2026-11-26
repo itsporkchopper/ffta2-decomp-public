@@ -1,0 +1,60 @@
+{
+  "status": "GOVERNING_REASON_ONLY_PRECISION",
+  "author_map_sha256": "3991dcb5195c89dbd9d09ce651abdef4579b2613129ccb5b8ab4735a304d53f4",
+  "reviewed_map_sha256": "a5629f42db27cc99f7021bdd8a8b575df90fcf25474959f5318af1a9c2eeecae",
+  "selected_executable_rows_unchanged": true,
+  "corrected_peer_observation": "Initial peer blind argument-order caution conflated TransferQueue_Push operand order with entry callback operand order. Author evidence02 repeated it. The original observations stay immutable; this correction governs both.",
+  "exact_assignment": "TransferQueue_Push(kind,b,c,d) invokes Submit(state,kind,b,c,d,0). Submit formal c becomes entry.b; formal d becomes entry.a; formal e becomes entry.c.",
+  "kind12_example": "02041890 calls Push(0x12,offset,buffer,count). Entry argument0 is buffer, argument1 offset. This is an example only, not blanket pointee ownership or universal operand-domain proof.",
+  "native_support_receipt_sha256": "036534a271eabf6bd8a37c9aa8fd1457c1c5e001dbb4f97e4028fb0c3757d52d",
+  "required_originals_preserved": [
+    "proposed_map.tsv",
+    "proposed_map02.tsv",
+    "evidence02.md",
+    "blind_graphics_contracts.json"
+  ],
+  "reason_cells": [
+    {
+      "owner": "GraphicsTransferQueue_ProcessVBlank",
+      "scope": "type",
+      "old": "E",
+      "before": "Complete queued entry representation with kind-dependent first two operands and raw flag; private declared ARM32 view, sizeof0x10; unknown storage unchanged, no allocation extent inferred",
+      "after": "Complete queued entry representation with original first two dispatcher operands and raw flag; private declared ARM32 view, sizeof0x10; unknown storage unchanged, no allocation extent inferred"
+    },
+    {
+      "owner": "GraphicsTransferQueue_ProcessVBlank",
+      "scope": "field:E.a",
+      "old": "a",
+      "before": "First dispatcher operand; may be numeric offset or address depending on kind; copied to deferred-free values only under original raw flag; whole declared u32 at+0x0 size0x4",
+      "after": "First dispatcher operand, stored from Submit formal d; copied to deferred-free values only under original raw flag; no additional per-kind pointee taxonomy; whole declared u32 at+0x0 size0x4"
+    },
+    {
+      "owner": "GraphicsTransferQueue_ProcessVBlank",
+      "scope": "field:E.b",
+      "old": "b",
+      "before": "Second dispatcher operand; may be numeric offset or buffer pointer depending on kind; whole declared u32 at+0x4 size0x4",
+      "after": "Second dispatcher operand, stored from Submit formal c; no additional per-kind pointer or offset taxonomy; whole declared u32 at+0x4 size0x4"
+    },
+    {
+      "owner": "GraphicsTransfer_ExecuteEntry",
+      "scope": "type",
+      "old": "S",
+      "before": "Dispatcher entry access view; first/second operands remain kind-dependent and all six selector bits remain; private declared ARM32 view, sizeof0x10; unknown storage unchanged, no allocation extent inferred",
+      "after": "Dispatcher entry access view; first/second operands remain raw and all six selector bits remain; private declared ARM32 view, sizeof0x10; unknown storage unchanged, no allocation extent inferred"
+    },
+    {
+      "owner": "GraphicsTransfer_ExecuteEntry",
+      "scope": "field:S.a",
+      "old": "a",
+      "before": "First raw dispatcher operand; DC_FlushRange still receives it for nonzero values even when kind-specific use is numeric; whole declared u32 at+0x0 size0x4",
+      "after": "First raw dispatcher operand, stored from Submit formal d; DC_FlushRange receives this value whenever nonzero, without a new per-kind interpretation; whole declared u32 at+0x0 size0x4"
+    },
+    {
+      "owner": "GraphicsTransfer_ExecuteEntry",
+      "scope": "field:S.b",
+      "old": "b",
+      "before": "Second raw dispatcher operand, whose pointer/offset meaning varies by kind; whole declared u32 at+0x4 size0x4",
+      "after": "Second raw dispatcher operand, stored from Submit formal c; its original callback position and raw width remain; whole declared u32 at+0x4 size0x4"
+    }
+  ]
+}
