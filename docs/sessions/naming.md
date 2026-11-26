@@ -3,7 +3,11 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main aea4e148. Twelve main data and twelve OV007 function
+Latest main 0be3ea38. The World Map lifecycle pass landed 245 scoped
+bindings in five files with 338 verified linked data exports and a
+byte-identical rebuilt ROM (b63e54f8).
+
+At aea4e148, twelve main data and twelve OV007 function
 names landed with 52 verified source hashes, 12 function extents,
 and 338 linked data exports (d4896d60).
 
@@ -19,18 +23,14 @@ At b567ccbd, seventeen main function names and 144 battle script
 bindings landed. The build verified 65 C source hashes, 17 function
 extents, and 289 data exports (47cd8059).
 
-The gate at dcc7e1bc landed 20 DGT and BSS names and verified 14
-native C sources and 289 data exports (56895754).
-
 Landed coverage is 4010/9961 named symbols, 3985 registry entries,
-3600 canonical rows (3505 accepts and 95 drops), and 9388 scoped
-bindings across 58 maps.
+3600 canonical rows (3505 accepts and 95 drops), and 9633 scoped
+bindings across 59 maps.
 
 Pack001 retains 31 physical boundary questions and 73 raw trailing bytes.
-World Map applied 245 bindings in five native-matched C files
-(22996063). The full ROM gate is pending.
 OV006 has 37 native-matched functions and 17 linked data extents.
 Item Menu has 234 proposed bindings across five native-matched owners.
+The nine remaining OV003 symbols are in a review of their earlier holds.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

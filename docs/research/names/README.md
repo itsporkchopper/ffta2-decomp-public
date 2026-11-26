@@ -400,3 +400,7 @@ files, with nine associated record tags. All 1,050 source identifier
 edits matched natively. See the [scope map](ov003_worldmap_lifecycle_scope_03_map.tsv),
 [independent review](ov003_worldmap_lifecycle_scope_03_final_report.md)
 and [application receipt](ov003_worldmap_lifecycle_scope_03_root_apply_receipt.json).
+
+The [World Map lifecycle ROM gate](ov003_worldmap_lifecycle_scope_03_full_gate.json)
+passed at `0be3ea38`, verifying all five source hashes and 338 linked
+data exports against the byte-identical rebuilt ROM.
