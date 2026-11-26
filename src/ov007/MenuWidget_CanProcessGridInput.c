@@ -3,7 +3,7 @@
 typedef struct Fl { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1; s32 f3 : 1; } Fl;
 extern BOOL MenuWidget_IsGridScrollInProgress(u8 *p);
 
-BOOL func_ov007_02140b24(u8 *p)
+BOOL MenuWidget_CanProcessGridInput(u8 *p)
 {
     Fl *a;
     Fl *b;

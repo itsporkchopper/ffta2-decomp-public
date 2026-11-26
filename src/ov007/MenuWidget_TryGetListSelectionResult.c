@@ -2,7 +2,7 @@
 extern u16 MenuWidget_GetListPayloadValue(u32 a);
 typedef struct E { u8 a[12]; } E;
 typedef struct S { u8 n; u8 cur; u8 pad[0x402]; E e[1]; } S;
-u32 func_ov007_02138ba4(u8 *a, u8 *out)
+u32 MenuWidget_TryGetListSelectionResult(u8 *a, u8 *out)
 {
     u8 v = a[0x87];
     if (v == 0) {

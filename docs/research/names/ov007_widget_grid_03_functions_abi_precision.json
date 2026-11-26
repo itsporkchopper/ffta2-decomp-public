@@ -1,0 +1,49 @@
+{
+  "status": "GOVERNING_ABI_AND_LIMITS",
+  "accepted_sha256": "1a1b9ea45eb58505b80315d3b429ec306a897f4c4a0498fadf64147fd3b3fd28",
+  "roles": {
+    "4116c": "Callback itself is u32 and returns0 or Stub_ReturnZero. The early reason phrase void/physical return behavior refers only to unchanged constructor/callee forwarding in this operation, not a void callback. No ABI/type/prototype repair is proposed.",
+    "3ef98": "Separate certified constructor is void C, calls UiObj_Create with requested0x84 bytes and exact EE54 callback. Parent consumes physical r0 through its existing u32 declaration; local carrier b/d remain unwritten as originally declared.",
+    "409f0": "C first callee prototype lists only r0; original ASM saves incoming r1/r2 in r7/r6 and reaches BL3f8b4 with r1/r2 unmodified. Fresh full receiver1f57a3ef proves s16 origin+1c/+1e and negated signed viewport bounds+94/+96 with widths0x100/0xc0. Preserve all formal declarations and physical operands.",
+    "4018c": "Signed bitfield1 compares the full incoming s32 before truncating into signed one bit. No normalized boolean rewrite; draw support consumes bit2, not this bit1. Held.",
+    "38ba4": "Current caller declaration returns u16 for the existing list payload getter while the exact receiver returns u32. Result is stored as u16 at output+2 unchanged. Null output allowed; no consume/reset.",
+    "40bd0": "Return remains u16 from s16 local, with raw line-stepper duration. Exact threshold formula uses sz[0]*(sz[0]*2), not width/height hypotenuse. No time-unit/range guarantee. Fixed signed viewport thresholds and narrowing preserved.",
+    "40fd0": "No extra message-table index bound or null-factory-result guard introduced.52-byte record clears including overlapping0x24 clear remain exact; physical r0 factory-result forwarding preserved.",
+    "40eb8_409f0": "Two-pointer guard checks masked-list720 and oscillating overlay718; regular overlay71c remains unchecked. Does not imply uniform null safety.",
+    "41e88": "Nonzero hidden request can return on phase flags; zero only recreates after existing phase state. Name describes request, not unconditional synchronous visibility.",
+    "40f18": "Index validity is [0,400), emptyffff still selected; child display eligibility predicates remain raw. No success implies owned/usable/actionable item.",
+    "34a88": "Packed one-byte fields truncate record bytes3/5 to3/2 bits.020f506c checks020f2330 before copy to target+3 and conditionally sets3-bit field;020f5530 zeroes byte1, optionally sets3-bit field and calls raw4240. Initial5520 result ignored. No persisted save, disk-write, success or intrinsic unknown flag claim."
+  },
+  "whole_role_exclusions": [
+    "40258 callback control policy and40504 constructor remain held verbatim.",
+    "EE54 only scroll-indicator host; no scene/layout-program taxonomy.",
+    "No function outside selected15 receives an alias; six prior models and10 fresh supports are evidence only."
+  ],
+  "original_word_evidence": {
+    "source": "original_ROM_and_references.json",
+    "whole31_source_models": "complete_models_and_outgoing_ROM.json"
+  },
+  "guard_chronology": [
+    {
+      "chunk": "f2d5d3",
+      "exit_code": 1,
+      "action": "Original metadata helper mistakenly treated graph-only CreateMaskedIconList as one of selected15 asm owners; no output. Exact failed helper preserved, corrected selected-owner filter succeeded in chunk020c8a (ORIGINAL PASS15/25incoming155outgoing)."
+    },
+    {
+      "chunk": "2d3daa",
+      "exit_code": 1,
+      "action": "Metadata projection stopped before output on live symbols-only boundary-alias drift; failed helper preserved. Actual d8eb08ce receipt/inverse/both orders closes it; corrected c783f4 exits0."
+    },
+    {
+      "chunk": "579bd8",
+      "exit_code": 1,
+      "action": "Inline metadata source-aggregation eager default attempted get on receipt path string before output. No file/helper/raw stderr separately persisted; tool response retained. Corrected explicit schema branch."
+    },
+    {
+      "chunk": "6213cb",
+      "exit_code": 1,
+      "action": "Metadata model helper assumed by_name returned list; actual Sym schema stopped before output. Failed helper preserved; corrected a42880 exits0."
+    }
+  ],
+  "no_compiler_native_or_production_actions": true
+}

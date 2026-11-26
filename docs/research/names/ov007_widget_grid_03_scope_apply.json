@@ -1,0 +1,41 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "80b009e4827d8e49862ec28e4e490ec13add8bddda31ffbff92c9530cf0ecee1",
+  "verdict_sha256": "4f517dbef817bd097c7224019202ce02d0605cde1a91d52f23caf189c542e3b4",
+  "preceding_receipt_sha256": "6f3170ab4fa0c7231021e2c48f8292e419993098b73c4baac2aadb8e93f865d9",
+  "originals": {
+    "src/ov007/MenuWidget_BuildEntryGrid.c": "ab812aa11045dfa23ca753ed359243e67162a639779eab9713136f209ef50bb1",
+    "src/ov007/MenuWidget_StepGridScroll.c": "750ad0ebb089e88b056e479e0bc1d64192c074b7b389dc2d629389bdd768d888",
+    "src/ov007/MenuWidget_GetListPayloadValue.c": "331c6023ed9cb9ed82864f4267a4f61fa633d8675a2fffe00c0b80979fad1c3f",
+    "src/ov007/MenuWidget_GetListPresetCode.c": "c4685633e30c94729748706f63adadddcad076f27454ccc61fbdf889ab3e264c",
+    "src/ov007/MenuWidget_CopyGridSelectionAndScroll.c": "766d6467efe9ce93e1656dff451985f343ad03efcc99bbd2c459124cf252ab23",
+    "src/ov007/MenuWidget_IsGridScrollInProgress.c": "2a2a98f1acfcba2428c452f62a463cf365535fb90d73eaf53deddfe683679c75",
+    "src/ov007/MenuWidget_GetGridObjectCloseFlag.c": "eed7859c74247039aae7d144a25790ac461ca59c3174b01092685f5a6b7aaebc",
+    "src/ov007/MenuWidget_DestroyGridObjectIfPresent.c": "18db8d531364df007644bd3d3e72ea1d15eb3f0a4a0735779237cf959932a428",
+    "src/ov007/MenuWidget_GetObjectCloseFlag.c": "9de20ef4f833486f89260f10dfcca978b5214a4b8d7374c5af6a2383dbd2e2b0"
+  },
+  "scratch": {
+    "ov007/MenuWidget_BuildEntryGrid.c": "405a7b3566c44f9253b535adc03b88f6dc098f9cde3c1cd2b205779f5e76184b",
+    "ov007/MenuWidget_CopyGridSelectionAndScroll.c": "e65ac0e0b7cab0ed5cb0e6c1772608e9819989915dd757013ecd3a4b50176875",
+    "ov007/MenuWidget_DestroyGridObjectIfPresent.c": "21a67b4220fd6f7019ef46dca137bfbaddbf3147caf8203ac61b340c146027ab",
+    "ov007/MenuWidget_GetGridObjectCloseFlag.c": "9475001cb9014aa3205e5b90e2ba521020c91de05d93e051e4954f4698ab2620",
+    "ov007/MenuWidget_GetListPayloadValue.c": "accb66d51878e2306095a0a00856c64ca3d21872e347e5ca300411335313ab71",
+    "ov007/MenuWidget_GetListPresetCode.c": "c852ca41bc87458c6a9f951e940560093c594cc6d2d6960dd67bd38dbf57c41d",
+    "ov007/MenuWidget_GetObjectCloseFlag.c": "843709b7ed7bf25527bd793fed93eb1377c705425369f358a170ac29260a65ef",
+    "ov007/MenuWidget_IsGridScrollInProgress.c": "c7239028882f4d7746a43ee6fb41a835985d78c21ff157e110a568cb12cb1c54",
+    "ov007/MenuWidget_StepGridScroll.c": "75326d0c44931f92c8b7a24e744c6b1b1a8dd55b604d28b2e422022d0d74ed55"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov007_clan_boundary_round_02/scope_root_apply/scratch",
+  "sources": {
+    "src/ov007/MenuWidget_BuildEntryGrid.c": "405a7b3566c44f9253b535adc03b88f6dc098f9cde3c1cd2b205779f5e76184b",
+    "src/ov007/MenuWidget_CopyGridSelectionAndScroll.c": "e65ac0e0b7cab0ed5cb0e6c1772608e9819989915dd757013ecd3a4b50176875",
+    "src/ov007/MenuWidget_DestroyGridObjectIfPresent.c": "21a67b4220fd6f7019ef46dca137bfbaddbf3147caf8203ac61b340c146027ab",
+    "src/ov007/MenuWidget_GetGridObjectCloseFlag.c": "9475001cb9014aa3205e5b90e2ba521020c91de05d93e051e4954f4698ab2620",
+    "src/ov007/MenuWidget_GetListPayloadValue.c": "accb66d51878e2306095a0a00856c64ca3d21872e347e5ca300411335313ab71",
+    "src/ov007/MenuWidget_GetListPresetCode.c": "c852ca41bc87458c6a9f951e940560093c594cc6d2d6960dd67bd38dbf57c41d",
+    "src/ov007/MenuWidget_GetObjectCloseFlag.c": "843709b7ed7bf25527bd793fed93eb1377c705425369f358a170ac29260a65ef",
+    "src/ov007/MenuWidget_IsGridScrollInProgress.c": "c7239028882f4d7746a43ee6fb41a835985d78c21ff157e110a568cb12cb1c54",
+    "src/ov007/MenuWidget_StepGridScroll.c": "75326d0c44931f92c8b7a24e744c6b1b1a8dd55b604d28b2e422022d0d74ed55"
+  },
+  "log_sha256": "e2dbae3d3eafb96f7e2ef91ffd2ca4c98dc510b929c67edb6a05521908903579"
+}

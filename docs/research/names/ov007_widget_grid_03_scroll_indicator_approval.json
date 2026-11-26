@@ -1,0 +1,84 @@
+{
+  "status": "PASS_APPEND_ONLY_EE54_RESEARCH_HOLD_RESOLUTION",
+  "accepted_sha256": "1a1b9ea45eb58505b80315d3b429ec306a897f4c4a0498fadf64147fd3b3fd28",
+  "old_rows": [
+    {
+      "path": "docs/research/names/ov007_frontier_functions_01_held.tsv",
+      "line": 1,
+      "old_row_sha256_with_LF": "80bf6e97031e33890db4f3f5a75cc6a327fd13a07409ef1e3a59fbe0729b52e3",
+      "decision": "APPEND_NEW_ACCEPTANCE_ONLY_KEEP_OLD_ROW_BYTE_IDENTICAL",
+      "old_symbol": "func_ov007_0213ee54",
+      "approved_new_symbol": "MenuWidget_HandleScrollIndicatorMessage"
+    },
+    {
+      "path": "docs/research/names/ov007_clan_menu_frontier_01_author_sdk_held.tsv",
+      "line": 1,
+      "old_row_sha256_with_LF": "80bf6e97031e33890db4f3f5a75cc6a327fd13a07409ef1e3a59fbe0729b52e3",
+      "decision": "APPEND_NEW_ACCEPTANCE_ONLY_KEEP_OLD_ROW_BYTE_IDENTICAL",
+      "old_symbol": "func_ov007_0213ee54",
+      "approved_new_symbol": "MenuWidget_HandleScrollIndicatorMessage"
+    },
+    {
+      "path": "docs/research/names/ov007_indicator_01_functions_held.tsv",
+      "line": 1,
+      "old_row_sha256_with_LF": "2264b0b638e63c87258fe6aa4ecc779efef0063a7740fe130fecbb7409089359",
+      "decision": "APPEND_NEW_ACCEPTANCE_ONLY_KEEP_OLD_ROW_BYTE_IDENTICAL",
+      "old_symbol": "func_ov007_0213ee54",
+      "approved_new_symbol": "MenuWidget_HandleScrollIndicatorMessage"
+    },
+    {
+      "path": "docs/research/names/ov007_callbacks_01_functions_held.tsv",
+      "line": 1,
+      "old_row_sha256_with_LF": "80bf6e97031e33890db4f3f5a75cc6a327fd13a07409ef1e3a59fbe0729b52e3",
+      "decision": "APPEND_NEW_ACCEPTANCE_ONLY_KEEP_OLD_ROW_BYTE_IDENTICAL",
+      "old_symbol": "func_ov007_0213ee54",
+      "approved_new_symbol": "MenuWidget_HandleScrollIndicatorMessage"
+    },
+    {
+      "path": "docs/research/names/ov007_clan_menu_frontier_01_author_sdk_out.tsv",
+      "line": 9,
+      "old_row_sha256_with_LF": "80bf6e97031e33890db4f3f5a75cc6a327fd13a07409ef1e3a59fbe0729b52e3",
+      "decision": "APPEND_NEW_ACCEPTANCE_ONLY_KEEP_OLD_ROW_BYTE_IDENTICAL",
+      "old_symbol": "func_ov007_0213ee54",
+      "approved_new_symbol": "MenuWidget_HandleScrollIndicatorMessage"
+    },
+    {
+      "path": "docs/research/names/ov007_clan_menu_frontier_01_reviewed.tsv",
+      "line": 9,
+      "old_row_sha256_with_LF": "80bf6e97031e33890db4f3f5a75cc6a327fd13a07409ef1e3a59fbe0729b52e3",
+      "decision": "APPEND_NEW_ACCEPTANCE_ONLY_KEEP_OLD_ROW_BYTE_IDENTICAL",
+      "old_symbol": "func_ov007_0213ee54",
+      "approved_new_symbol": "MenuWidget_HandleScrollIndicatorMessage"
+    }
+  ],
+  "positive_original_proof_sha256": "1addf738573c1d20e3bf6237da3f586b80bd20ab086c813bedbf2a98590a39db",
+  "positive_chain": {
+    "original_callback_pointer": "0x0213efc8->0x0213ee54",
+    "constructor_r0_preserved": "Original postBL addsp/pop does not alter returnedr0; Cvoid constructor unchanged.",
+    "actual_parent_r0_stores": [
+      {
+        "owner": "func_ov007_0214116c",
+        "call": "0x2141448",
+        "postcall_store": "0xe585070c",
+        "destination_offset": "0x70c"
+      },
+      {
+        "owner": "func_ov007_02141e88",
+        "call": "0x2141fa0",
+        "postcall_store": "0xe584070c",
+        "destination_offset": "0x70c"
+      }
+    ],
+    "same_four_element_ids": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "element_id_slice_sha256": "245bbd9d484dcf27c714e2690cd6544973de5d54aa9cd82eab23d6046a65faa8",
+    "offset_owner_identity": "Same grid+70c child passed to four signed-bound comparisons and exact prior visibility setter; resolves old missing-operation-identity observation.",
+    "approval_scope": "Append-only new acceptance; all six prior durable rows unchanged."
+  },
+  "no_other_old_hold_resolution": true,
+  "no_existing_row_or_config_change_by_peer": true
+}

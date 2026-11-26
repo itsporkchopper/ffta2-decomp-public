@@ -5,13 +5,13 @@ typedef struct {
     s32 b0 : 1;
     s32 b1 : 1;
     s32 b2 : 1;
-    s32 b3 : 1;
-} S;
+    s32 closeFlag : 1;
+} MenuWidgetObjectCloseFlagAccess;
 
-s32 MenuWidget_GetObjectCloseFlag(S *s)
+s32 MenuWidget_GetObjectCloseFlag(MenuWidgetObjectCloseFlagAccess *object)
 {
-    if (s != 0) {
-        return s->b3;
+    if (object != 0) {
+        return object->closeFlag;
     }
     return 1;
 }

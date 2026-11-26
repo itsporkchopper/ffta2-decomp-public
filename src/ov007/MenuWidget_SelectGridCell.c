@@ -2,10 +2,10 @@
 
 extern void MenuWidget_PopulateItemIconTextList(u32 o, u32 id);
 extern void MenuWidget_SetTextPanelHostVisibility(u32 o, u32 v);
-extern u16 func_ov007_02140bd0(u8 *p, u32 a, u32 b);
-extern void func_ov007_02140eb8(u8 *p, s32 a, u32 b);
+extern u16 MenuWidget_ScrollGridSelectionIntoView(u8 *p, u32 a, u32 b);
+extern void MenuWidget_StartGridCellOverlayMove(u8 *p, s32 a, u32 b);
 
-BOOL func_ov007_02140f18(u8 *p, s32 idx, u32 c)
+BOOL MenuWidget_SelectGridCell(u8 *p, s32 idx, u32 c)
 {
     u16 id;
     u32 r;
@@ -25,11 +25,11 @@ BOOL func_ov007_02140f18(u8 *p, s32 idx, u32 c)
     if (*(u32 *)(p + 0x714) != 0) {
         MenuWidget_SetTextPanelHostVisibility(*(u32 *)(p + 0x714), id != 0xffff);
     }
-    r = func_ov007_02140bd0(p, 1, c);
+    r = MenuWidget_ScrollGridSelectionIntoView(p, 1, c);
     if (r == 0) {
         r = 4;
     }
-    func_ov007_02140eb8(p, idx, r);
+    MenuWidget_StartGridCellOverlayMove(p, idx, r);
     *(u16 *)(p + 0x704) = idx;
     if (id != 0xffff) {
         *(u16 *)(p + 0x86) = id;

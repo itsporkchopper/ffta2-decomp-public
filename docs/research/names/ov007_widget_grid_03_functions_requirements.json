@@ -1,0 +1,47 @@
+{
+  "status": "REQUIRED_EXACT_COMPANIONS",
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/functions_independent_sdk/accepted.tsv",
+    "sha256": "1a1b9ea45eb58505b80315d3b429ec306a897f4c4a0498fadf64147fd3b3fd28",
+    "bytes": 4177
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/functions_independent_sdk/held.tsv",
+    "sha256": "6d571928869a4df58cbe6d3508aebb01090ca9f113c935726652a63ecca9449c",
+    "bytes": 1032
+  },
+  "author_semantic_precisions": [
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/functions_author/ABI_and_guard_precision.json",
+      "sha256": "5ac894b3592a3b735aa988e60657ae3defecce26a51d83733a0770240ef17eb2",
+      "bytes": 4307
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/functions_author/late_scope40_and_reason_precision.json",
+      "sha256": "273f576066de8c0d72fed6cbc4ea1973bca12d2a1cc5f29e23fee038eeb3c674",
+      "bytes": 4605
+    }
+  ],
+  "EE54_append_only_approval": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/functions_independent_sdk/EE54_append_only_approval.json",
+    "sha256": "022aa83bf3371e8135d2dc5bb268e006cb40272b637f44a6ef554d372543870f",
+    "bytes": 3773
+  },
+  "current_stage_bridge": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/functions_independent_sdk/current_stage_bridge.json",
+    "sha256": "30a16c527a74a92a551266a1f2a4a7953c2afa5e643f8420a241484c8858de43",
+    "bytes": 3869
+  },
+  "root_final_preflight": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/function_final_preapply_projection.json",
+    "sha256": "f320d584ad821369c3fe710f16c67dd51b51fb97e30d833a921abc98030738bf",
+    "bytes": 8068
+  },
+  "required_limits": [
+    "Preserve original12 pairs,3 current holds and all9 historical rows; EE54 approval only appends new acceptance against six exact old LF rows.",
+    "4116c callback remainsu32; void3ef98 physicalr0 and409f0 underdeclared forwarding remain unchanged.",
+    "40f18 additional store is only-1 at+6cc; no cache-identity proof is asserted.",
+    "Actual Scope40 five-model bridge and exact one-source global composition must govern live application.",
+    "Root verifies21 affected sources/native, namespace/config/moves and original-ROM full gate."
+  ]
+}

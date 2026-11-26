@@ -31,11 +31,11 @@ extern void *MenuWidget_CreateItemIconTextList(u32 a, u32 b);
 extern void *MenuWidget_CreateTextPanelHost(u32 a, u32 b, u32 c);
 extern void *MenuWidget_CreateOscillatingCellOverlay(u32 a);
 extern void *MenuWidget_CreateCellOverlay(u32 a);
-extern void func_ov007_02140eb8(void *s, s32 a, u32 b);
+extern void MenuWidget_StartGridCellOverlayMove(void *s, s32 a, u32 b);
 extern void MenuWidget_SetOscillatingCellOverlayOrigin(void *o, s32 a, s32 b);
 extern void func_ov007_0213eca0(void *o, s32 a, s32 b);
 
-void func_ov007_02141e88(S *s, s32 flag)
+void MenuWidget_RequestGridDetailsHidden(S *s, s32 flag)
 {
     u32 r;
     s32 x, y;
@@ -66,7 +66,7 @@ void func_ov007_02141e88(S *s, s32 flag)
         s->c[2] = MenuWidget_CreateTextPanelHost(0x233b, s->h86 != 0xffff, r);
         s->c[3] = MenuWidget_CreateOscillatingCellOverlay(r);
         s->c[4] = MenuWidget_CreateCellOverlay(r);
-        func_ov007_02140eb8(s, *(s16 *)((u8 *)s + 0x704), 0);
+        MenuWidget_StartGridCellOverlayMove(s, *(s16 *)((u8 *)s + 0x704), 0);
         x = (s16)-*(s16 *)((u8 *)s + 0x706);
         y = (s16)-*(s16 *)((u8 *)s + 0x708);
         MenuWidget_SetOscillatingCellOverlayOrigin(s->c[3], x, y);

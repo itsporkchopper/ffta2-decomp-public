@@ -105,7 +105,7 @@ extern void MenuWidget_CopyGridSelectionAndScroll(s32, void *);
 extern s32 func_ov007_02142158(s32);
 extern u32 func_0210533c(S *);
 extern void func_ov007_02142130(s32, u32);
-extern s32 func_ov007_02141e5c(s32);
+extern s32 MenuWidget_DestroyGridObjectWhenClosed(s32);
 extern s32 func_0208a5bc(void);
 
 s32 func_02105a00(S *s)
@@ -336,7 +336,7 @@ s32 func_02105a00(S *s)
         if (*(u8 *)&x4 == 5) break;
         return 0xe;
     case 15:
-        s->fa0 = func_ov007_02141e5c(s->fa0);
+        s->fa0 = MenuWidget_DestroyGridObjectWhenClosed(s->fa0);
         if (s->fa0 != 0) break;
         return 3;
     case 21:
@@ -350,7 +350,7 @@ s32 func_02105a00(S *s)
     case 22:
         if (func_0208a5bc() == 0) break;
         s->f9c = MenuWidget_DestroyIfClosed(s->f9c);
-        s->fa0 = func_ov007_02141e5c(s->fa0);
+        s->fa0 = MenuWidget_DestroyGridObjectWhenClosed(s->fa0);
         if (s->f9c == 0 && s->fa0 == 0) return 0x17;
         break;
     }
