@@ -411,3 +411,7 @@ natively, including two identifiers in the `WAITC` macro definition.
 See the [scope map](main_item_menu_list_scope_01_map.tsv),
 [independent review](main_item_menu_list_scope_01_report.md), and
 [application receipt](main_item_menu_list_scope_01_root_apply_receipt.json).
+
+The [Item Menu ROM gate](main_item_menu_list_scope_01_full_gate.json)
+passed at `7a265c38`, verifying all five source hashes and 338 linked
+data exports against the byte-identical rebuilt ROM.
