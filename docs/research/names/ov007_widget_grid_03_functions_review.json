@@ -1,0 +1,94 @@
+{
+  "status": "PASS",
+  "accepted_sha256": "1a1b9ea45eb58505b80315d3b429ec306a897f4c4a0498fadf64147fd3b3fd28",
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/functions_independent_sdk/accepted.tsv",
+    "sha256": "1a1b9ea45eb58505b80315d3b429ec306a897f4c4a0498fadf64147fd3b3fd28",
+    "bytes": 4177
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/functions_independent_sdk/held.tsv",
+    "sha256": "6d571928869a4df58cbe6d3508aebb01090ca9f113c935726652a63ecca9449c",
+    "bytes": 1032
+  },
+  "author_final": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/functions_author/final_metadata.json",
+    "sha256": "c25ffd7370a30bc5567b4ceea2b562affa8c34706467fcee23d74338b978f373",
+    "bytes": 1648
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/functions_author/inventory.tsv",
+    "sha256": "cb42d89d8a6c9f9e21c126279f3c572b5d059f91ba9d0a8d1bc6e073b45e844b",
+    "bytes": 3386
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/functions_author/requirements.json",
+    "sha256": "470a52a0536c1f651c75bfbc5834306e0c0b44295b5a98ae3b94bde3abd52902",
+    "bytes": 2428
+  },
+  "required_semantic_precisions": [
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/functions_author/ABI_and_guard_precision.json",
+      "sha256": "5ac894b3592a3b735aa988e60657ae3defecce26a51d83733a0770240ef17eb2",
+      "bytes": 4307
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/functions_author/late_scope40_and_reason_precision.json",
+      "sha256": "273f576066de8c0d72fed6cbc4ea1973bca12d2a1cc5f29e23fee038eeb3c674",
+      "bytes": 4605
+    }
+  ],
+  "current_function_preflight": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/function_final_preapply_projection.json",
+    "sha256": "f320d584ad821369c3fe710f16c67dd51b51fb97e30d833a921abc98030738bf",
+    "bytes": 8068
+  },
+  "actual_scope_apply": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/scope_root_apply/receipt.json",
+    "sha256": "4c38f9f85123d0c812d44a44eeafc710639dd35d5ecec88fd1a7239972931762",
+    "bytes": 3760
+  },
+  "EE54_append_only_approval": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/functions_independent_sdk/EE54_append_only_approval.json",
+    "sha256": "022aa83bf3371e8135d2dc5bb268e006cb40272b637f44a6ef554d372543870f",
+    "bytes": 3773
+  },
+  "independent_proofs": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/functions_independent_sdk/proofs.json",
+    "sha256": "a2f7d95a32482931087b7247881d42833afcc3ba791c3e0e21a2056ca9a276bc",
+    "bytes": 2996
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/functions_independent_sdk/requirements.json",
+    "sha256": "126de2e7f4d534e6cdcdcff21549b2019bffaebad72de4707535e84f3aa41eb3",
+    "bytes": 2409
+  },
+  "counts": {
+    "candidates": 15,
+    "accepted": 12,
+    "held": 3,
+    "author_artifacts": 33,
+    "author_models": 31,
+    "peer_only_extra_models": 1,
+    "peer_pinned_union": 32,
+    "selected_outgoing": 155,
+    "selected_incoming": 25,
+    "ambiguous_selected_incoming": 0,
+    "author_all31_outgoing": 198,
+    "peer_all32_outgoing": 219,
+    "preserved_historical_rows": 9,
+    "EE54_append_only_old_rows": 6,
+    "function_effect_paths": 23,
+    "source_paths": 21,
+    "tokens": 78,
+    "moves": 12,
+    "changed_scope_support_models": 5,
+    "function_source_scope_overlap": 1
+  },
+  "name_or_pair_fixes": [],
+  "governing_reason_precisions": [
+    "U32 callback4116c distinguished from void-C constructor3ef98 and physical forwarding.",
+    "40f18 stores-1 at+6cc; cache identity not asserted."
+  ],
+  "no_production_native_compiler_cache_or_git_actions": true
+}

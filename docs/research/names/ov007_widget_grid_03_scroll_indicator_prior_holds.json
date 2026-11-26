@@ -1,0 +1,153 @@
+{
+  "status": "APPEND_ONLY_RESEARCH_HOLD_RESOLUTION_PROPOSAL",
+  "old_symbol": "func_ov007_0213ee54",
+  "proposed_symbol": "MenuWidget_HandleScrollIndicatorMessage",
+  "accepted_sha256": "1a1b9ea45eb58505b80315d3b429ec306a897f4c4a0498fadf64147fd3b3fd28",
+  "prior_rows_retained_verbatim": [
+    {
+      "path": "docs/research/names/ov007_frontier_functions_01_held.tsv",
+      "table_sha256": "7fa1a208cbf8c3b3220a9f8907e1c135731b6d94c824a1468e5ee90b512fbef9",
+      "line": 1,
+      "row": [
+        "func",
+        "func_ov007_0213ee54",
+        "",
+        "drop",
+        "Hold: complete kind11/layout6 lifecycle callback is known, including initially clearing four configured element visibility bits, showing the tree, raw flag handling and conditional destruction. No operation-level identity distinguishing this window from neighboring shared layout wrappers is established. Do not invent a scene, message category or image domain from layout index/element IDs."
+      ],
+      "exact_row_with_line_ending_sha256": "80bf6e97031e33890db4f3f5a75cc6a327fd13a07409ef1e3a59fbe0729b52e3",
+      "row_ending": "LF"
+    },
+    {
+      "path": "docs/research/names/ov007_clan_menu_frontier_01_author_sdk_held.tsv",
+      "table_sha256": "9dc22e67999646ffdf4cb03051672721faaef9008ce79424cd8ea4fb32a13532",
+      "line": 1,
+      "row": [
+        "func",
+        "func_ov007_0213ee54",
+        "",
+        "drop",
+        "Hold: complete kind11/layout6 lifecycle callback is known, including initially clearing four configured element visibility bits, showing the tree, raw flag handling and conditional destruction. No operation-level identity distinguishing this window from neighboring shared layout wrappers is established. Do not invent a scene, message category or image domain from layout index/element IDs."
+      ],
+      "exact_row_with_line_ending_sha256": "80bf6e97031e33890db4f3f5a75cc6a327fd13a07409ef1e3a59fbe0729b52e3",
+      "row_ending": "LF"
+    },
+    {
+      "path": "docs/research/names/ov007_indicator_01_functions_held.tsv",
+      "table_sha256": "d91bbb98375d87ba3e6ce8799d8417d53c4efca23bb5890a67a246e2583a2570",
+      "line": 1,
+      "row": [
+        "func",
+        "func_ov007_0213ee54",
+        "",
+        "drop",
+        "Retain prior hold: full lifecycle and four initially hidden element IDs are known, but the parent only proves an auxiliary window, not a distinguishing whole operation. Require positive element-update/display consumers; do not name by kind11/layout6, scene or adjacency."
+      ],
+      "exact_row_with_line_ending_sha256": "2264b0b638e63c87258fe6aa4ecc779efef0063a7740fe130fecbb7409089359",
+      "row_ending": "LF"
+    },
+    {
+      "path": "docs/research/names/ov007_callbacks_01_functions_held.tsv",
+      "table_sha256": "cbaae1dd3219f04141e6de8cf007e86d3e43942df08fe4314ebe312909a518b7",
+      "line": 1,
+      "row": [
+        "func",
+        "func_ov007_0213ee54",
+        "",
+        "drop",
+        "Hold: complete kind11/layout6 lifecycle callback is known, including initially clearing four configured element visibility bits, showing the tree, raw flag handling and conditional destruction. No operation-level identity distinguishing this window from neighboring shared layout wrappers is established. Do not invent a scene, message category or image domain from layout index/element IDs."
+      ],
+      "exact_row_with_line_ending_sha256": "80bf6e97031e33890db4f3f5a75cc6a327fd13a07409ef1e3a59fbe0729b52e3",
+      "row_ending": "LF"
+    },
+    {
+      "path": "docs/research/names/ov007_clan_menu_frontier_01_author_sdk_out.tsv",
+      "table_sha256": "a009a374be87c91dbf964174dbb6d593217b779e9abee878f4b5e831d55bee16",
+      "line": 9,
+      "row": [
+        "func",
+        "func_ov007_0213ee54",
+        "",
+        "drop",
+        "Hold: complete kind11/layout6 lifecycle callback is known, including initially clearing four configured element visibility bits, showing the tree, raw flag handling and conditional destruction. No operation-level identity distinguishing this window from neighboring shared layout wrappers is established. Do not invent a scene, message category or image domain from layout index/element IDs."
+      ],
+      "exact_row_with_line_ending_sha256": "80bf6e97031e33890db4f3f5a75cc6a327fd13a07409ef1e3a59fbe0729b52e3",
+      "row_ending": "LF"
+    },
+    {
+      "path": "docs/research/names/ov007_clan_menu_frontier_01_reviewed.tsv",
+      "table_sha256": "a009a374be87c91dbf964174dbb6d593217b779e9abee878f4b5e831d55bee16",
+      "line": 9,
+      "row": [
+        "func",
+        "func_ov007_0213ee54",
+        "",
+        "drop",
+        "Hold: complete kind11/layout6 lifecycle callback is known, including initially clearing four configured element visibility bits, showing the tree, raw flag handling and conditional destruction. No operation-level identity distinguishing this window from neighboring shared layout wrappers is established. Do not invent a scene, message category or image domain from layout index/element IDs."
+      ],
+      "exact_row_with_line_ending_sha256": "80bf6e97031e33890db4f3f5a75cc6a327fd13a07409ef1e3a59fbe0729b52e3",
+      "row_ending": "LF"
+    }
+  ],
+  "positive_chain": [
+    {
+      "path": "src/ov007/func_ov007_0213ef98.c",
+      "lines": [
+        6,
+        11
+      ],
+      "contract": "Current certified void constructor installs exact EE54 callback with requested object bytes0x84; returned physical r0 consumed by parent is preserved."
+    },
+    {
+      "path": "src/ov007/func_ov007_0214116c.c",
+      "lines": [
+        143
+      ],
+      "contract": "Certified EntryGrid lifecycle stores constructor result as obj[0], actual offset0x70c."
+    },
+    {
+      "path": "src/ov007/func_ov007_021409f0.c",
+      "lines": [
+        17,
+        18,
+        19,
+        20
+      ],
+      "contract": "Same child0x70c gets selector0/1 from negated X offset and signed X bounds, selector2/3 from negated Y and signed Y bounds."
+    },
+    {
+      "path": "src/ov007/MenuWidget_SetScrollIndicatorVisibility.c",
+      "lines": [
+        8,
+        22
+      ],
+      "contract": "Exact-current prior native setter maps selectors0..3 to corresponding element IDs and writes visible bit22."
+    },
+    {
+      "path": "src/ov007/func_ov007_0213ee54.c",
+      "lines": [
+        32,
+        35,
+        38,
+        41
+      ],
+      "contract": "Callback builds owner layout then initially hides exactly the same four element IDs."
+    }
+  ],
+  "original_numeric_control_table": {
+    "symbol_line": "gMenuWidgetLayout6HiddenElementIds kind:data(any) addr:0x021427b0",
+    "address": "0x21427b0",
+    "element_type": "u16",
+    "read_bytes": 8,
+    "values": [
+      0,
+      1,
+      2,
+      3
+    ],
+    "slice_sha256": "245bbd9d484dcf27c714e2690cd6544973de5d54aa9cd82eab23d6046a65faa8",
+    "limits": "Technical element selectors only; no game text/assets copied or whole allocation/type change."
+  },
+  "independent_approval_required": true,
+  "exclusions": "No scene/category inference, no constructor alias in this packet, no type/layout/ABI correction, 40258/40504 held unchanged."
+}

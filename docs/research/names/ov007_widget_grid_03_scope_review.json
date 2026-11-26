@@ -1,0 +1,33 @@
+{
+  "status": "PASS",
+  "accepted_map_sha256": "80b009e4827d8e49862ec28e4e490ec13add8bddda31ffbff92c9530cf0ecee1",
+  "reviewed_map_sha256": "80b009e4827d8e49862ec28e4e490ec13add8bddda31ffbff92c9530cf0ecee1",
+  "author_map_sha256": "13f47710e97d4ff67c043966e1d169c92ce0de64edd020dc00379bed047ac969",
+  "root_scratch_receipt_sha256": "6f3170ab4fa0c7231021e2c48f8292e419993098b73c4baac2aadb8e93f865d9",
+  "original_root_scratch_receipt_sha256": "46798719cd3fbc2ccc693915b330532e0a18af48041fa48c0b6195cb4db8ae77",
+  "author_finish_sha256": "129f824560181466b64fa5751256043e57efc6b28c6b18ab132a78d6358f4206",
+  "author_inventory_sha256": "03da39eb1baf84cf51ea1cce96bf9fdb54aac08105601fe22a1f62a6a202d672",
+  "proofs_sha256": "b69bbfce1d51e00f307396929064bcb156180321e1dc277b59ededde32867d9a",
+  "evidence_sha256": "aa41b455462edb98d54fb8fec6df20b1260e86cd551046a6b7c324aab126e303",
+  "independent_projection_sha256": "eaaee107e72a8d7f08f4329acaeeb29e20250c7a02f1eb7ef39bf653fdf7e5c7",
+  "mandatory_reason_precision_sha256": "ffdbf4fc8da43990e8cbab4c7e9cafa66daf158ccc90e76d7654af16d1fe809f",
+  "counts": {
+    "primary": 40,
+    "types": 5,
+    "fields": 4,
+    "parameters": 12,
+    "locals": 19,
+    "associated_tags": 2,
+    "CLI": 83,
+    "selected": 42,
+    "retained": 41,
+    "productive_files": 9,
+    "identifier_edits": 197
+  },
+  "name_fixes": 0,
+  "reason_only_changes": 2,
+  "all_actual_root_outputs_match_independent_lexical_typed_projection_and_inverse": true,
+  "prior_decisions_unchanged": true,
+  "scope_only": true,
+  "no_production_compiler_native_git_or_cache_actions_by_peer": true
+}

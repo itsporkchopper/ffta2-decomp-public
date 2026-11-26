@@ -1,0 +1,41 @@
+function_symbol	scope	old	new	evidence
+MenuWidget_BuildEntryGrid	type	E	MenuWidgetEntryGridCell	Entire original4-byte cell access view; raw low nibble and three policy bits retained without taxonomy
+MenuWidget_BuildEntryGrid	field:E.id	id	entryId	Entire u16 setFFFF or populated by the entry-ID grid producer; no live/valid guarantee
+MenuWidget_BuildEntryGrid	field:E.m	m	neighborMask	Entire u8 mask tested/cleared across all eight neighbor directions; grid bounds and target-bit policy unchanged
+MenuWidget_BuildEntryGrid	param:MenuWidget_BuildEntryGrid	p	grid	Original raw owner byte pointer;400cells at+88 and extrema fields at+6c8/+6ca; no pointer/type/layout repair
+MenuWidget_BuildEntryGrid	local:MenuWidget_BuildEntryGrid:line16	k	cellByteOffset	Original signed i<<2 offset for the four-byte cell initialization loop
+MenuWidget_BuildEntryGrid	local:MenuWidget_BuildEntryGrid:line17	i	scanIndex	Same signed carrier reused for400cell initialization,512raw entry IDs and eight neighbor directions; no single-domain claim
+MenuWidget_BuildEntryGrid	local:MenuWidget_BuildEntryGrid:line18	e	cell	Original4-byte cell pointer reused for initialization and grid scan
+MenuWidget_BuildEntryGrid	local:MenuWidget_BuildEntryGrid:line19	x	column	Original signed0..19 horizontal grid coordinate
+MenuWidget_BuildEntryGrid	local:MenuWidget_BuildEntryGrid:line20	y	row	Original signed0..19 vertical grid coordinate
+MenuWidget_BuildEntryGrid	local:MenuWidget_BuildEntryGrid:line21	b0	cells	Original typed pointer at owner+88 to the grid cells; declaration unchanged
+MenuWidget_BuildEntryGrid	local:MenuWidget_BuildEntryGrid:line22	nx	neighborColumn	Original signed column plus the s16 neighbor delta; existing0..19 bounds retained
+MenuWidget_BuildEntryGrid	local:MenuWidget_BuildEntryGrid:line23	ny	neighborRow	Original signed row plus the s16 neighbor delta; existing0..19 bounds retained
+MenuWidget_BuildEntryGrid	local:MenuWidget_BuildEntryGrid:line24	b	cellBytes	Original raw byte pointer at owner+88; duplicate assignments and pointer arithmetic unchanged
+MenuWidget_BuildEntryGrid	local:MenuWidget_BuildEntryGrid:line25	yoff	rowBaseIndex	Original row*20 linear base index
+MenuWidget_BuildEntryGrid	local:MenuWidget_BuildEntryGrid:line26	mn	minimumMetric	Original signed minimum accumulator seeded0x200 (512) and compared with raw020f5e4c result; metric taxonomy retained
+MenuWidget_BuildEntryGrid	local:MenuWidget_BuildEntryGrid:line26	mx	maximumMetric	Original signed maximum accumulator seeded-1; same raw metric ordering retained
+MenuWidget_BuildEntryGrid	local:MenuWidget_BuildEntryGrid:line26	mnIdx	minimumMetricCellIndex	Original signed cell-index carrier assigned only on strict lower comparison; possibly unwritten empty result remains
+MenuWidget_BuildEntryGrid	local:MenuWidget_BuildEntryGrid:line26	mxIdx	maximumMetricCellIndex	Original signed cell-index carrier assigned only on strict greater comparison; possibly unwritten empty result remains
+MenuWidget_BuildEntryGrid	local:MenuWidget_BuildEntryGrid:line27	idx	cellIndex	Original column+row*20 linear index
+MenuWidget_BuildEntryGrid	local:MenuWidget_BuildEntryGrid:line83	v	entryMetric	Original signed020f5e4c return used only for min/max ordering; no property or gameplay identity
+MenuWidget_StepGridScroll	param:MenuWidget_StepGridScroll	p	grid	Original unchecked raw owner pointer containing two axis LineSteppers and nested child; no new null guard
+MenuWidget_StepGridScroll	local:MenuWidget_StepGridScroll:line11	r	axisStepped	Original signed0/1 carrier marks whether either axis was stepped; countdown decrements only when neither was stepped
+MenuWidget_GetListPayloadValue	type	T	MenuWidgetListPayloadIndexAccess	Original170-byte partial index-state access view; all signed coordinate members and unknown arrays retained raw
+MenuWidget_GetListPayloadValue	param:MenuWidget_GetListPayloadValue	p	window	Original owner byte pointer; coordinate-list pointer at+1d8 and raw payload pointer at+90; no new extent/null guard
+MenuWidget_GetListPayloadValue	param:calc	t	indexState	Original nullable inline index-state pointer; exact signed arithmetic before u32 return unchanged
+MenuWidget_GetListPayloadValue	local:MenuWidget_GetListPayloadValue:line17	t	indexState	Original pointer loaded from owner+1d8; null guard and all raw coordinate fields unchanged
+MenuWidget_GetListPayloadValue	local:MenuWidget_GetListPayloadValue:line18	cur	payloadIndex	Original u32 linear-index carrier from signed16 arithmetic; unchecked indexing and width-selected payload reads retained
+MenuWidget_GetListPresetCode	type	E	MenuWidgetListPresetStrideAccess	Original10-byte stride view anchored at first code byte; full f[10] remains raw because only count-bounded code prefix is classified
+MenuWidget_GetListPresetCode	param:MenuWidget_GetListPresetCode	i	presetIndex	Original u32 preset selector multiplied by10; no added mode bound or change to biased base
+MenuWidget_GetListPresetCode	param:MenuWidget_GetListPresetCode	j	codeIndex	Original u32 index compared unsigned with current text-choice count; out-of-range still returnsB
+MenuWidget_CopyGridSelectionAndScroll	param:MenuWidget_CopyGridSelectionAndScroll	s	grid	Original nullable raw owner requiring kind byte10; reads six bytes at+704 unchanged
+MenuWidget_CopyGridSelectionAndScroll	param:MenuWidget_CopyGridSelectionAndScroll	src	selectionAndScrollOut	Original physical r1 destination for six-byte MI_CpuCopy8 from owner+704; misleading extern parameter labels and void pointer type retained
+MenuWidget_IsGridScrollInProgress	param:MenuWidget_IsGridScrollInProgress	p	grid	Original nullable grid owner; tests original signed-counter completion of both axes
+MenuWidget_GetGridObjectCloseFlag	type	S	MenuWidgetGridCloseFlagAccess	Original132-byte partial object access view; signed bitfield carrier and unknown members unchanged
+MenuWidget_GetGridObjectCloseFlag	field:S.f3	f3	closeFlag	Entire signed one-bit field at byte80 bit3; physical sign extension yields-1 when set, while null owner yields1
+MenuWidget_GetGridObjectCloseFlag	param:MenuWidget_GetGridObjectCloseFlag	s	gridObject	Original nullable grid object access pointer; no normalized boolean or ownership claim
+MenuWidget_DestroyGridObjectIfPresent	param:MenuWidget_DestroyGridObjectIfPresent	p	gridObject	Original nullable void object pointer forwarded to UiObj_Destroy; return type and physical ABI unchanged
+MenuWidget_GetObjectCloseFlag	type	S	MenuWidgetObjectCloseFlagAccess	Original132-byte partial object access view; signed one-bit neighbors and unclassified array bytes retained
+MenuWidget_GetObjectCloseFlag	field:S.b3	b3	closeFlag	Entire signed one-bit field at byte80 bit3; set-bit result remains-1 and null result remains1
+MenuWidget_GetObjectCloseFlag	param:MenuWidget_GetObjectCloseFlag	s	object	Original nullable object access pointer used by the generic close-poll wrapper

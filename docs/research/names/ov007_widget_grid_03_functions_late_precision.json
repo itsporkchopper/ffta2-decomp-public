@@ -1,0 +1,79 @@
+{
+  "status": "PASS_ACTUAL_SCOPE40_AND_GOVERNING_REASON_PRECISION",
+  "accepted_sha256": "1a1b9ea45eb58505b80315d3b429ec306a897f4c4a0498fadf64147fd3b3fd28",
+  "scope_apply_sha256": "4c38f9f85123d0c812d44a44eeafc710639dd35d5ecec88fd1a7239972931762",
+  "reviewed_scope_map_path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/scope_independent_b1/reviewed_map.tsv",
+  "reviewed_scope_map_sha256": "80b009e4827d8e49862ec28e4e490ec13add8bddda31ffbff92c9530cf0ecee1",
+  "preceding_root_scratch_receipt_sha256": "6f3170ab4fa0c7231021e2c48f8292e419993098b73c4baac2aadb8e93f865d9",
+  "current_source_model_changes": [
+    {
+      "owner": "MenuWidget_DestroyGridObjectIfPresent",
+      "original_sha256": "18db8d531364df007644bd3d3e72ea1d15eb3f0a4a0735779237cf959932a428",
+      "current_sha256": "21a67b4220fd6f7019ef46dca137bfbaddbf3147caf8203ac61b340c146027ab",
+      "frozen_original_path": "MenuWidget_DestroyGridObjectIfPresent_before_scope40.c",
+      "only_approved_scope_identifier_tokens_changed": true,
+      "token_changes": 3
+    },
+    {
+      "owner": "MenuWidget_GetGridObjectCloseFlag",
+      "original_sha256": "eed7859c74247039aae7d144a25790ac461ca59c3174b01092685f5a6b7aaebc",
+      "current_sha256": "9475001cb9014aa3205e5b90e2ba521020c91de05d93e051e4954f4698ab2620",
+      "frozen_original_path": "MenuWidget_GetGridObjectCloseFlag_before_scope40.c",
+      "only_approved_scope_identifier_tokens_changed": true,
+      "token_changes": 8
+    },
+    {
+      "owner": "MenuWidget_GetListPayloadValue",
+      "original_sha256": "331c6023ed9cb9ed82864f4267a4f61fa633d8675a2fffe00c0b80979fad1c3f",
+      "current_sha256": "accb66d51878e2306095a0a00856c64ca3d21872e347e5ca300411335313ab71",
+      "frozen_original_path": "MenuWidget_GetListPayloadValue_before_scope40.c",
+      "only_approved_scope_identifier_tokens_changed": true,
+      "token_changes": 25
+    },
+    {
+      "owner": "MenuWidget_IsGridScrollInProgress",
+      "original_sha256": "2a2a98f1acfcba2428c452f62a463cf365535fb90d73eaf53deddfe683679c75",
+      "current_sha256": "c7239028882f4d7746a43ee6fb41a835985d78c21ff157e110a568cb12cb1c54",
+      "frozen_original_path": "MenuWidget_IsGridScrollInProgress_before_scope40.c",
+      "only_approved_scope_identifier_tokens_changed": true,
+      "token_changes": 4
+    },
+    {
+      "owner": "MenuWidget_StepGridScroll",
+      "original_sha256": "750ad0ebb089e88b056e479e0bc1d64192c074b7b389dc2d629389bdd768d888",
+      "current_sha256": "75326d0c44931f92c8b7a24e744c6b1b1a8dd55b604d28b2e422022d0d74ed55",
+      "frozen_original_path": "MenuWidget_StepGridScroll_before_scope40.c",
+      "only_approved_scope_identifier_tokens_changed": true,
+      "token_changes": 17
+    }
+  ],
+  "current_final_function_preflight_sha256": "f320d584ad821369c3fe710f16c67dd51b51fb97e30d833a921abc98030738bf",
+  "function_projection_changed_paths": [
+    {
+      "path": "src/ov007/MenuWidget_StepGridScroll.c",
+      "old": {
+        "before": "750ad0ebb089e88b056e479e0bc1d64192c074b7b389dc2d629389bdd768d888",
+        "after": "b9c6646b325e6cf6adc8ccca1c619b25a1b351eec1194028b1245e4ae59eb5a0",
+        "tokens": 4,
+        "projected_path": "src/ov007/MenuWidget_StepGridScroll.c"
+      },
+      "current": {
+        "after": "73cc39761a848d1b1e82d8e9f205af7cae972a9dba3fd5bc789c007b8b65cc8c",
+        "before": "75326d0c44931f92c8b7a24e744c6b1b1a8dd55b604d28b2e422022d0d74ed55",
+        "projected_path": "src/ov007/MenuWidget_StepGridScroll.c",
+        "tokens": 4
+      }
+    }
+  ],
+  "all_other_function_effects_exact": true,
+  "governing_corrections": [
+    "Earlier only-StepGridScroll source-stage statements concern the21 function effect sources, not the31 semantic model union:5 prior reused models receive Scope40 identifier substitutions; all are precisely preserved/bridged here.",
+    "Earlier source_stage_chronology shorthand6f3170ab is a root scratch receipt digest, not a source postimage digest. Actual StepGridScroll postimage is75326d0c44931f92c8b7a24e744c6b1b1a8dd55b604d28b2e422022d0d74ed55.",
+    "40f18 cache invalidation shorthand is governed as exact writes-1 to original+0x6cc carrier; no positive current consumer cache identity is asserted or needed for SelectGridCell."
+  ],
+  "late_freeze_guard": {
+    "chunk": "14ca64",
+    "exit_code": 1,
+    "effect": "Requirements file written, final inventory/metadata not emitted. Immutable source guard discovered5 actual prior-model scope changes; no false final claim. Existing original evidence retained, exact five-source read-only Git snapshots and approved identifier comparison close stage."
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "status": "REASON_ONLY_NO_EXECUTABLE_TUPLE_CHANGE",
+  "author_map_sha256": "13f47710e97d4ff67c043966e1d169c92ce0de64edd020dc00379bed047ac969",
+  "reviewed_map_sha256": "80b009e4827d8e49862ec28e4e490ec13add8bddda31ffbff92c9530cf0ecee1",
+  "changes": [
+    {
+      "owner": "MenuWidget_BuildEntryGrid",
+      "scope": "local:MenuWidget_BuildEntryGrid:line26",
+      "old": "mn",
+      "before": "Original signed minimum accumulator seeded200 and compared with raw020f5e4c result; metric taxonomy retained",
+      "after": "Original signed minimum accumulator seeded0x200 (512) and compared with raw020f5e4c result; metric taxonomy retained"
+    },
+    {
+      "owner": "MenuWidget_GetObjectCloseFlag",
+      "scope": "type",
+      "old": "S",
+      "before": "Original132-byte partial object access view; signed one-bit neighbors and raw padding retained",
+      "after": "Original132-byte partial object access view; signed one-bit neighbors and unclassified array bytes retained"
+    }
+  ],
+  "governs_repeated_author_evidence": true
+}

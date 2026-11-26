@@ -1335,3 +1335,26 @@ including the two named ranges, the two-byte anonymous tail, the
 original biased base and the following resource-load descriptor.
 [Named ROM verification](ov007_clan_boundary_02_full_gate.json)
 [Final bounds](ov007_clan_boundary_02_final_bounds.json)
+
+## OV007 widget callbacks, grid movement and scoped names
+
+Twelve function names cover grid callbacks, input readiness, scroll and
+selection movement, details messages and applying ClanPub evaluation
+results. The scroll-indicator callback now has an operation-level name
+from the checked constructor and four visibility updates. All six
+earlier hold rows remain in the record. Three unrelated functions
+remain held. The ABI evidence records the entry-grid callback return
+type and the constructor's register forwarding.
+[Function names](ov007_widget_grid_03_functions_accepted.tsv)
+[Held functions](ov007_widget_grid_03_functions_held.tsv)
+[Function review](ov007_widget_grid_03_functions_review.json)
+[Scroll-indicator approval](ov007_widget_grid_03_scroll_indicator_approval.json)
+[ABI evidence](ov007_widget_grid_03_functions_abi_precision.json)
+
+Forty scoped bindings change 197 identifiers across nine files. The
+independent review corrected two evidence descriptions and reproduced
+all nine source images. The combined scope and function edits passed
+native matching on the grid-scroll step.
+[Scope map](ov007_widget_grid_03_scope_map.tsv)
+[Scope review](ov007_widget_grid_03_scope_review.json)
+[Application receipt](ov007_widget_grid_03_scope_apply.json)
