@@ -3,78 +3,78 @@
 
 typedef struct {
     u8 pad0[0x44];
-    u16 h44[5];
-} Obj;
+    u16 equipmentSlots[5];
+} PartyMenuEquipmentUnitAccess;
 
 typedef struct {
-    Obj *o;
+    PartyMenuEquipmentUnitAccess *unit;
     u8 pad4[0x66 - 4];
-    u16 h66;
-} P6;
+    u16 changedSlotMask;
+} PartyMenuEquipmentEntryAccess;
 
 typedef struct {
     u8 pad[0x6c];
-    P6 *p6c;
-} Ctx;
+    PartyMenuEquipmentEntryAccess *selectedEntry;
+} PartyMenuEquipmentContextAccess;
 
 typedef struct {
     u8 pad[0x7c];
-    Ctx *ctx;
+    PartyMenuEquipmentContextAccess *context;
     u8 pad80[0xc];
-    u32 lo : 16;
+    u32 replacementItemId : 16;
     u32 hi : 16;
-    u32 w90;
+    u32 equipmentSlotIndex;
     u8 b94[5];
-    u8 b99;
-    u8 b9a;
+    u8 phase;
+    u8 delayCounter;
     u8 pad9b;
     s32 f0 : 1;
     s32 f1 : 1;
-} Self;
+} PartyMenuEquipmentReplacementAccess;
 
 extern void func_ov011_02140f58(void *, u8, s32);
-extern void *Unit_GetProperty(Obj *, s32);
+extern void *Unit_GetProperty(PartyMenuEquipmentUnitAccess *, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
-extern u32 Unit_ClearEquipmentForReplacement(Obj *, u8, u16, s32);
-extern void Unit_SetEquipmentSlot(Obj *, u8, u16, s32);
+extern u32 Unit_ClearEquipmentForReplacement(PartyMenuEquipmentUnitAccess *, u8, u16, s32);
+extern void Unit_SetEquipmentSlot(PartyMenuEquipmentUnitAccess *, u8, u16, s32);
 extern void func_ov011_02140f20(void *, u16);
 extern void func_0210a748(s32);
-extern void func_021116a0(Obj *, s32);
+extern void func_021116a0(PartyMenuEquipmentUnitAccess *, s32);
 
-void PartyMenu_ApplyEquipmentReplacement(Self *self) {
-    Obj *o;
+void PartyMenu_ApplyEquipmentReplacement(PartyMenuEquipmentReplacementAccess *self) {
+    PartyMenuEquipmentUnitAccess *unit;
     s32 i;
-    u32 m;
-    u16 save;
-    u16 buf[5];
+    u32 changedSlotMask;
+    u16 equipmentItemId;
+    u16 previousEquipmentSlots[5];
 
-    o = self->ctx->p6c->o;
-    func_ov011_02140f58(self->ctx->p6c, (u8)self->w90, 1);
-    MI_CpuCopy8(Unit_GetProperty(o, 0x25), buf, 10);
-    m = Unit_ClearEquipmentForReplacement(o, (u8)self->w90, (u16)self->lo, 0);
-    if (m != 0) {
+    unit = self->context->selectedEntry->unit;
+    func_ov011_02140f58(self->context->selectedEntry, (u8)self->equipmentSlotIndex, 1);
+    MI_CpuCopy8(Unit_GetProperty(unit, 0x25), previousEquipmentSlots, 10);
+    changedSlotMask = Unit_ClearEquipmentForReplacement(unit, (u8)self->equipmentSlotIndex, (u16)self->replacementItemId, 0);
+    if (changedSlotMask != 0) {
         i = 0;
         goto cond;
 body:
-        if (i != self->w90 && (m & (1 << i))) {
-            save = o->h44[i];
-            o->h44[i] = buf[i];
-            func_ov011_02140f58(self->ctx->p6c, (u8)i, 1);
-            o->h44[i] = save;
+        if (i != self->equipmentSlotIndex && (changedSlotMask & (1 << i))) {
+            equipmentItemId = unit->equipmentSlots[i];
+            unit->equipmentSlots[i] = previousEquipmentSlots[i];
+            func_ov011_02140f58(self->context->selectedEntry, (u8)i, 1);
+            unit->equipmentSlots[i] = equipmentItemId;
         }
         i++;
 cond:
         if (i < 5) goto body;
     }
-    save = self->lo;
-    Unit_SetEquipmentSlot(o, (u8)self->w90, save, 0);
-    func_ov011_02140f20(self->ctx->p6c, save);
-    self->ctx->p6c->h66 |= (u16)m;
+    equipmentItemId = self->replacementItemId;
+    Unit_SetEquipmentSlot(unit, (u8)self->equipmentSlotIndex, equipmentItemId, 0);
+    func_ov011_02140f20(self->context->selectedEntry, equipmentItemId);
+    self->context->selectedEntry->changedSlotMask |= (u16)changedSlotMask;
     func_0210a748(0);
-    self->b99 = 5;
-    self->b9a = 0x20;
+    self->phase = 5;
+    self->delayCounter = 0x20;
     if (self->f1) {
-        func_021116a0(o, 0);
+        func_021116a0(unit, 0);
         self->f1 = 0;
     }
 }

@@ -1,10 +1,10 @@
 #include "types.h"
 
-typedef struct O O;
-struct O {
+typedef struct PartyMenuSizingListAccess PartyMenuSizingListAccess;
+struct PartyMenuSizingListAccess {
     u8 pad0[0x24];
     u8 x24[0x7c - 0x24];
-    O *p7c;
+    PartyMenuSizingListAccess *layoutChild;
     u8 pad80[0xae - 0x80];
     u16 hae;
     u8 padb0[0xc4 - 0xb0];
@@ -13,26 +13,26 @@ struct O {
 
 typedef struct {
     u8 pad0[0x88];
-    void *p88;
+    void *text;
     u8 pad8c[0x94 - 0x8c];
-} E;
+} PartyMenuTextRowAccess;
 
 typedef struct {
-    void *p;
+    void *text;
     u32 w;
-} E8;
+} PartyMenuCompactTextRowAccess;
 
 typedef struct {
     u8 pad0[0x20];
-    u16 h20;
-    u16 h22;
+    u16 width;
+    u16 height;
     s16 *p24;
     u8 pad28[0x7c - 0x28];
-    O *o;
+    PartyMenuSizingListAccess *listChild;
     u8 pad80[0x88 - 0x80];
     u8 x88[0x218 - 0x88];
-    void *p218;
-} Self;
+    void *rowStorage;
+} PartyMenuListSizingWindowAccess;
 
 extern s32 Text_GetLineWidth(void *, s32);
 extern u8 *UiElement_FindById(void *, s32);
@@ -43,61 +43,61 @@ extern void UiList_RebuildHitRects(void *, void *, s32, s32);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-void PartyMenu_SizeListWindowToRows(Self *self, s32 n, s32 idx, s32 flag) {
+void PartyMenu_SizeListWindowToRows(PartyMenuListSizingWindowAccess *self, s32 n, s32 elementId, s32 compactRows) {
     s32 i;
-    s32 m = 0x58;
+    s32 rowWidth = 0x58;
     s32 k;
     s16 x;
-    s32 *q;
-    u16 h22;
-    if (flag != 0) {
-        m = 0x6c;
+    s32 *layoutOwnerWords;
+    u16 height;
+    if (compactRows != 0) {
+        rowWidth = 0x6c;
     }
     k = i = 0;
     goto cond;
 body:
     {
-        s32 r;
-        void *v;
-        if (flag != 0) {
-            v = ((E8 *)self->p218)[i].p;
+        s32 textWidth;
+        void *rowText;
+        if (compactRows != 0) {
+            rowText = ((PartyMenuCompactTextRowAccess *)self->rowStorage)[i].text;
         } else {
-            v = ((E *)self->p218)[i].p88;
+            rowText = ((PartyMenuTextRowAccess *)self->rowStorage)[i].text;
         }
-        r = Text_GetLineWidth(v, k);
-        if (i == 5 && flag == 0) {
-            r = (s16)(r - 0x10);
+        textWidth = Text_GetLineWidth(rowText, k);
+        if (i == 5 && compactRows == 0) {
+            textWidth = (s16)(textWidth - 0x10);
         }
-        if (r > m) {
-            m = r;
+        if (textWidth > rowWidth) {
+            rowWidth = textWidth;
         }
         i++;
     }
 cond:
     if (i < n) goto body;
-    m += 8;
-    m = (s16)m;
+    rowWidth += 8;
+    rowWidth = (s16)rowWidth;
     {
-        O *o = self->o;
-        if (o != 0) {
-            o->fl = (o->fl & ~3) | 1;
-            o->hae = m;
+        PartyMenuSizingListAccess *list = self->listChild;
+        if (list != 0) {
+            list->fl = (list->fl & ~3) | 1;
+            list->hae = rowWidth;
         }
     }
     {
-        O *p = self->o ? self->o->p7c : 0;
-        q = *(s32 **)(UiElement_FindById(p->x24, idx) + 4);
+        PartyMenuSizingListAccess *layoutChild = self->listChild ? self->listChild->layoutChild : 0;
+        layoutOwnerWords = *(s32 **)(UiElement_FindById(layoutChild->x24, elementId) + 4);
     }
     {
-        s32 t = UiElement_GetLayoutRelativeX();
-        s32 a = *(s16 *)(*(u8 **)q + 4);
-        s32 b = self->p24[2];
-        h22 = self->h22;
-        x = m + (s16)(a + t - b);
+        s32 elementRelativeX = UiElement_GetLayoutRelativeX();
+        s32 layoutBaseX = *(s16 *)(*(u8 **)layoutOwnerWords + 4);
+        s32 referenceX = self->p24[2];
+        height = self->height;
+        x = rowWidth + (s16)(layoutBaseX + elementRelativeX - referenceX);
     }
     {
-        s32 t = func_020e0ea0(0);
-        UiObj_SetRect(self, (s16)(0x100 - x), (s16)(t - h22 - 1), self->h20, h22);
+        s32 bottomBoundary = func_020e0ea0(0);
+        UiObj_SetRect(self, (s16)(0x100 - x), (s16)(bottomBoundary - height - 1), self->width, height);
     }
-    UiList_RebuildHitRects(self->o, self->x88, 0xffff, 0);
+    UiList_RebuildHitRects(self->listChild, self->x88, 0xffff, 0);
 }
