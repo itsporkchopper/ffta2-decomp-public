@@ -20,3 +20,7 @@ identifier substitutions.
 [Native checks](ov011_party_data_recon_01_native_receipt.json)
 [Linked data baseline](ov011_party_data_recon_01_linked_baseline.json)
 [Exact review decision](ov011_party_data_recon_01_ready_receipt.json)
+
+The full build at `87e0c4da` reproduced the original ROM byte for byte
+and verified four source hashes and all 18 linked OV011 data exports.
+[Full ROM verification](ov011_party_data_recon_01_full_gate.json)

@@ -1,0 +1,116 @@
+{
+  "main": "87e0c4da9e7ec7cb05cad7824091f553c2cf00ef",
+  "baseline": "965ca6bf0999a130b2a81aadcc987eab33aee690",
+  "land_session": 57420,
+  "land_exit": 0,
+  "byte_cmp_exit": 0,
+  "rom_sha1": "7ec7646c527be6af87e3c7ab0ed454f952842001",
+  "link_seconds": 40,
+  "functions_matched": 7626,
+  "matched_code_bytes": 1508502,
+  "source_pins": {
+    "src/ov011/PartyMenu_InitConfiguredWindow.c": "3d576d4229327f1076753a17fcc10a8ab2da8307ad4818b1d263753c93559f26",
+    "src/ov011/func_ov011_02132fc0.c": "dc846e84b72f2cbc0fd3ff1ebf7a85eaae8e1b3d102120cc44102f8950ab8db2",
+    "src/ov011/func_ov011_0213fc90.c": "e56238d22811244079cde0eb9996d6bd6224d6e91e4e2aece289be211f51bf07",
+    "src/ov011/func_ov011_02140778.c": "d66d91ec4ec315366dc7c0e03d4c0d746fcee5ce17995cdb10e217e87533fc2f"
+  },
+  "function_exports": {},
+  "data_exports": {
+    "data_ov011_02143bb0": [
+      "02143bb0",
+      "00000010",
+      "N"
+    ],
+    "data_ov011_02143bc0": [
+      "02143bc0",
+      "00000010",
+      "N"
+    ],
+    "data_ov011_02143bd0": [
+      "02143bd0",
+      "00000010",
+      "N"
+    ],
+    "data_ov011_02143be0": [
+      "02143be0",
+      "00000010",
+      "N"
+    ],
+    "data_ov011_02143bf0": [
+      "02143bf0",
+      "00000010",
+      "N"
+    ],
+    "data_ov011_02143c84": [
+      "02143c84",
+      "0000000c",
+      "N"
+    ],
+    "data_ov011_02143c90": [
+      "02143c90",
+      "00000010",
+      "N"
+    ],
+    "data_ov011_02143ca8": [
+      "02143ca8",
+      "00000024",
+      "N"
+    ],
+    "data_ov011_02143ccc": [
+      "02143ccc",
+      "0000012c",
+      "N"
+    ],
+    "data_ov011_02143df8": [
+      "02143df8",
+      "00000004",
+      "N"
+    ],
+    "data_ov011_02143dfc": [
+      "02143dfc",
+      "00000024",
+      "N"
+    ],
+    "gMenuItemIconTextureCacheName": [
+      "02143c68",
+      "00000010",
+      "N"
+    ],
+    "gMenuSpritesDslName": [
+      "02143c60",
+      "00000008",
+      "N"
+    ],
+    "gMenuSpritesSupplementalDslName": [
+      "02143c78",
+      "0000000c",
+      "N"
+    ],
+    "gPartyMenu": [
+      "02143ca0",
+      "00000008",
+      "N"
+    ],
+    "gPartyMenuEntryTextureName": [
+      "02143c40",
+      "0000000c",
+      "N"
+    ],
+    "gPartyMenuWindowTransitionPresets": [
+      "02143c4c",
+      "00000014",
+      "N"
+    ],
+    "gUnitSortComparators": [
+      "02143c00",
+      "0000003c",
+      "N"
+    ]
+  },
+  "input_pins": {
+    "build/research/names/naming-pass1/ov011_party_data_recon_01/root_apply/receipt.json": "840384ecf5c09d1fc5fa436a4ad17547cf1f0818c3295b0f0d763b63325d1cf6",
+    "build/research/names/naming-pass1/ov011_party_data_recon_01/linked_baseline_965ca6bf.json": "175183d54bee1ba8cf16ccd1162f9549f033fda300c39cec39892dadb1bb4e12"
+  },
+  "log": "/Users/jocole/misc-repos/ffta2-decomp-land-20261125-204521.log",
+  "log_sha256": "23391ac635f07cc38f1a463d64870ef7e0969ee6c0463b207abf99b78e8487d3"
+}
