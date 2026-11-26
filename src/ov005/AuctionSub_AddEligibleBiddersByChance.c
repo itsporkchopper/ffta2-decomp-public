@@ -6,7 +6,7 @@ typedef struct { u8 pad[8]; s32 cap; s32 lim; } G;
 extern G *gAuctionSub;
 extern s32 func_020e8b6c(void);
 extern u32 func_020d3a5c(void);
-extern E *func_020cb6c4(s32);
+extern E *Auction_GetBidderData(s32);
 extern s32 SaveData_GetFlag(u16);
 extern s32 func_020cad30(s32);
 extern u32 Rand_NextU32(s32);
@@ -28,7 +28,7 @@ b1:
     goto c2;
 b2:
     {
-        p = func_020cb6c4(i);
+        p = Auction_GetBidderData(i);
         v = 1;
         if (p->h0 != 0) {
             if (p->h0 > lim) v = 0;

@@ -5,7 +5,7 @@ typedef struct R { u8 pad[0x2a]; u16 h2a; } R;
 extern G *gWorldMap;
 extern u8 data_021318e4[];
 extern s32 data_021318a8;
-extern R *func_020cb6c4(void);
+extern R *Auction_GetBidderData(void);
 extern s32 SaveData_GetFlag(u32 a);
 extern s32 func_020e8b6c(void);
 
@@ -13,7 +13,7 @@ extern s32 func_020e8b6c(void);
 void WorldMap_TryAddBidder(u32 a)
 {
     s32 i;
-    u32 h = func_020cb6c4()->h2a;
+    u32 h = Auction_GetBidderData()->h2a;
     if (h != 0 && SaveData_GetFlag(h) != 0) return;
     i = 0;
     goto cond;

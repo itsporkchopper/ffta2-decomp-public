@@ -3,8 +3,8 @@
 extern u8 *gAuctionSub;
 extern s32 func_020cad30(s32);
 extern s32 func_020e88e8(s32);
-extern u8 *func_020cb738(s32);
-extern u8 *func_020cb6c4(s32);
+extern u8 *Auction_GetAssignmentCountWeights(s32);
+extern u8 *Auction_GetBidderData(s32);
 extern u32 Rand_NextU32(s32);
 extern void AuctionSub_TryAddBidder(s32);
 
@@ -19,9 +19,9 @@ void AuctionSub_TryAddAssignedBidderByChance(s32 v, s32 k)
     if (func_020cad30(v) == 0) return;
     idx = func_020e88e8(v);
     if (idx == 0x20) return;
-    p = func_020cb738((gAuctionSub + idx)[0x10]);
+    p = Auction_GetAssignmentCountWeights((gAuctionSub + idx)[0x10]);
     sum = p[0];
-    q = func_020cb6c4(idx);
+    q = Auction_GetBidderData(idx);
     if (k == 2) sum += q[5];
     if (k == 5) sum += q[6];
     if (k == 9) sum += q[7];

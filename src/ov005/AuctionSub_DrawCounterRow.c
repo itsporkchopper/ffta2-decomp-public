@@ -7,7 +7,7 @@ typedef struct R { Z *p; u8 pad[4]; u32 fl; u8 pad2[4]; s16 s10; } R;
 typedef struct H { u16 s[10]; } H;
 typedef struct G { u8 pad[0x3f4]; u32 v; } G;
 extern G *gAuctionSub;
-extern u8 *func_020cb700(s32);
+extern u8 *Auction_GetProgressCounterData(s32);
 extern void *UiElement_FindById(void *, s32);
 extern void UiText_SetMessage(void *, u16, s32);
 extern H *func_020e89a0(void);
@@ -24,7 +24,7 @@ s32 AuctionSub_DrawCounterRow(void *unused, void *w, void *unused2, u32 idx)
     s32 v;
     s32 lim;
     Z *z;
-    t = func_020cb700(0);
+    t = Auction_GetProgressCounterData(0);
     q = UiElement_FindById(w, 0);
     UiText_SetMessage(q, idx + 0x1bd8, 0);
     q->f = gAuctionSub->v;

@@ -3,7 +3,7 @@
 extern u8 *gAuctionSub;
 extern u8 data_021318e4[];
 extern s32 data_021318a8;
-extern u8 *func_020cb6c4(s32);
+extern u8 *Auction_GetBidderData(s32);
 extern s32 SaveData_GetFlag(s32);
 extern s32 func_020e8b6c(void);
 
@@ -11,7 +11,7 @@ extern s32 func_020e8b6c(void);
 void AuctionSub_TryAddBidder(u8 v)
 {
     s32 i;
-    u8 *p = func_020cb6c4(v);
+    u8 *p = Auction_GetBidderData(v);
     u32 h = *(u16 *)(p + 0x2a);
     if (h != 0) {
         if (SaveData_GetFlag(h) != 0) return;

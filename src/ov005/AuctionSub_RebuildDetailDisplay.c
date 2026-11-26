@@ -21,7 +21,7 @@ extern void AuctionSub_UpdateDetailRowPalettes(s32);
 extern void AuctionSub_Write2x3TilePattern(void *, s32, s32, s32);
 extern void AuctionSub_Write2x2TilePattern(void *, s32, s32, s32, s32);
 extern void MenuGraphics_QueueSubBgTilemap(void *, s32);
-extern void func_02102670(void *, s32);
+extern void MenuGraphics_QueueSubBgTilemapUpdate(void *, s32);
 
 #define PUSH(r) do { \
     u8 *gg = gAuctionSub; \
@@ -204,11 +204,11 @@ c6:
     if (*(s32 *)(s0c + 0x14) == 0) {
         MenuGraphics_QueueSubBgTilemap(s0c, 2);
     } else {
-        func_02102670(s0c, 2);
+        MenuGraphics_QueueSubBgTilemapUpdate(s0c, 2);
     }
     if (*(s32 *)(gAuctionSub + 0xc8) == 0) {
         MenuGraphics_QueueSubBgTilemap(gAuctionSub + 0xb4, 0);
     } else {
-        func_02102670(gAuctionSub + 0xb4, 0);
+        MenuGraphics_QueueSubBgTilemapUpdate(gAuctionSub + 0xb4, 0);
     }
 }

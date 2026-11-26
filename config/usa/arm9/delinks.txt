@@ -12600,7 +12600,7 @@ src/main/func_0209fa30.c:
     complete
     .text       start:0x0209fa30 end:0x0209fa44
 
-src/main/func_0209faa4.c:
+src/main/EventScript_QueueUnitAnimationWait.c:
     complete
     .text       start:0x0209faa4 end:0x0209fac8
 
@@ -12732,7 +12732,7 @@ src/main/func_0209f7e4.c:
     complete
     .text       start:0x0209f7e4 end:0x0209f7f8
 
-src/main/func_0209d890.c:
+src/main/EventScript_AdjustInventoryQuantity.c:
     complete
     .text       start:0x0209d890 end:0x0209d8d8
 
@@ -12768,7 +12768,7 @@ src/main/func_0209d954.c:
     complete
     .text       start:0x0209d954 end:0x0209d978
 
-src/main/func_0209fb6c.c:
+src/main/EventScript_StoreMatchingUnitCount.c:
     complete
     .text       start:0x0209fb6c end:0x0209fbb0
 
@@ -12932,7 +12932,7 @@ src/main/func_0209e8cc.c:
     complete
     .text       start:0x0209e8cc end:0x0209e918
 
-src/main/func_0209e918.c:
+src/main/EventScript_OrUnitFlags.c:
     complete
     .text       start:0x0209e918 end:0x0209e96c
 
@@ -16018,15 +16018,15 @@ src/main/func_020cb688.c:
     complete
     .text       start:0x020cb688 end:0x020cb6c4
 
-src/main/func_020cb6c4.c:
+src/main/Auction_GetBidderData.c:
     complete
     .text       start:0x020cb6c4 end:0x020cb700
 
-src/main/func_020cb700.c:
+src/main/Auction_GetProgressCounterData.c:
     complete
     .text       start:0x020cb700 end:0x020cb738
 
-src/main/func_020cb738.c:
+src/main/Auction_GetAssignmentCountWeights.c:
     complete
     .text       start:0x020cb738 end:0x020cb770
 
@@ -20042,7 +20042,7 @@ src/main/MenuGraphics_ReleaseSubBgTilemap.c:
     complete
     .text       start:0x021025a8 end:0x02102670
 
-src/main/func_02102670.c:
+src/main/MenuGraphics_QueueSubBgTilemapUpdate.c:
     complete
     .text       start:0x02102670 end:0x021026a4
 

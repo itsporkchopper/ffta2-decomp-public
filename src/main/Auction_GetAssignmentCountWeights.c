@@ -2,9 +2,9 @@
 
 extern u8 *SystemData_GetTable(u32 id);
 
-u8 *func_020cb6c4(s32 idx)
+u8 *Auction_GetAssignmentCountWeights(s32 idx)
 {
-    u8 *t = SystemData_GetTable(28);
+    u8 *t = SystemData_GetTable(30);
     if (t == 0) {
         return 0;
     }
@@ -13,5 +13,5 @@ u8 *func_020cb6c4(s32 idx)
     } else if (idx > 31) {
         idx = 31;
     }
-    return t + (idx) * 48;
+    return t + (idx) * 4;
 }

@@ -9,11 +9,11 @@ extern s32 func_020e8b6c(void);
 extern WorldMapAuctionGroupMetadataAccess *func_020cb7a8(u32 a);
 extern u32 func_020e89b4(u32 a);
 extern u32 func_020d3a5c(void);
-extern WorldMapBidderCandidateMetadataAccess *func_020cb6c4(u32 a);
+extern WorldMapBidderCandidateMetadataAccess *Auction_GetBidderData(u32 a);
 extern s32 SaveData_GetFlag(u16 a);
 extern s32 func_020cad30(u32 a);
 extern s32 SaveData_GetByteVariable(u16 a);
-extern u8 *func_020cb738(u32 a);
+extern u8 *Auction_GetAssignmentCountWeights(u32 a);
 extern u32 Rand_NextU32(u32 a);
 extern void WorldMap_TryAddBidder(u32 a);
 
@@ -40,7 +40,7 @@ pbody:
         goto icond;
 ibody:
         {
-            metadataRow = (WorldMapAuctionGroupMetadataAccess *)func_020cb6c4(idx);
+            metadataRow = (WorldMapAuctionGroupMetadataAccess *)Auction_GetBidderData(idx);
             t = 1;
             if (((WorldMapBidderCandidateMetadataAccess *)metadataRow)->h0 != 0 && ((WorldMapBidderCandidateMetadataAccess *)metadataRow)->h0 > lim) t = 0;
             if (((WorldMapBidderCandidateMetadataAccess *)metadataRow)->prerequisiteFlagIndex != 0 && SaveData_GetFlag(((WorldMapBidderCandidateMetadataAccess *)metadataRow)->prerequisiteFlagIndex + 0x2e0) == 0) t = 0;
@@ -86,7 +86,7 @@ rel2body:
 rel2cond:
             if (t < 8) goto rel2body;
             if (found != 0) {
-                candidateWeight += *func_020cb738(*(gWorldMap + idx + 0x888a));
+                candidateWeight += *Auction_GetAssignmentCountWeights(*(gWorldMap + idx + 0x888a));
             }
             if (pass == 5 && candidateWeight > 0) candidateWeight = 100;
             if (candidateWeight == 0) goto inext;

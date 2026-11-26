@@ -2,16 +2,16 @@
 
 extern u8 *SystemData_GetTable(u32 id);
 
-u8 *func_020cb700(s32 idx)
+u8 *Auction_GetBidderData(s32 idx)
 {
-    u8 *t = SystemData_GetTable(29);
+    u8 *t = SystemData_GetTable(28);
     if (t == 0) {
         return 0;
     }
     if (idx < 0) {
         idx = 0;
-    } else if (idx > 9) {
-        idx = 9;
+    } else if (idx > 31) {
+        idx = 31;
     }
-    return t + (idx) * 4;
+    return t + (idx) * 48;
 }

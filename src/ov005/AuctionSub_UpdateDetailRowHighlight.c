@@ -17,7 +17,7 @@ extern s32 func_ov005_021335f8(void);
 extern s32 func_020e88e8(s32);
 extern void AuctionSub_SetDetailRowPalette(void *, s32, s32);
 extern void MenuGraphics_QueueSubBgTilemap(void *, s32);
-extern void func_02102670(void *, s32);
+extern void MenuGraphics_QueueSubBgTilemapUpdate(void *, s32);
 
 void AuctionSub_UpdateDetailRowHighlight(s32 sel, s32 flag)
 {
@@ -64,5 +64,5 @@ cond:
         MenuGraphics_QueueSubBgTilemap(g->fb4, 0);
         return;
     }
-    func_02102670(g->fb4, 0);
+    MenuGraphics_QueueSubBgTilemapUpdate(g->fb4, 0);
 }

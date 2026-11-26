@@ -9,8 +9,8 @@ extern u8 *gWorldMap;
 extern u8 data_021318e4[];
 extern WorldMapAuctionAssignmentSaveAccess *func_020e89a0(void);
 extern u8 *func_020cb7a8(u32 a);
-extern u8 *func_020cb738(u32 a);
-extern WorldMapBidderSlotWeightsAccess *func_020cb6c4(u32 a);
+extern u8 *Auction_GetAssignmentCountWeights(u32 a);
+extern WorldMapBidderSlotWeightsAccess *Auction_GetBidderData(u32 a);
 extern void WorldMap_BuildAuctionBidderList(s32 a, s32 b, u32 c);
 extern s32 func_020e8b6c(void);
 extern u32 Rand_NextU32(u32 a);
@@ -77,8 +77,8 @@ sbody:
         selectedBidderId = bidderId;
         goto sdone;
     }
-    selectionWeight = func_020cb738(*(gWorldMap + bidderId + 0x888a))[1];
-    bidderWeights = func_020cb6c4(bidderId);
+    selectionWeight = Auction_GetAssignmentCountWeights(*(gWorldMap + bidderId + 0x888a))[1];
+    bidderWeights = Auction_GetBidderData(bidderId);
     switch (assignmentSlot) {
     case 1: selectionWeight += bidderWeights->slotWeights[0]; break;
     case 2: selectionWeight += bidderWeights->slotWeights[1]; break;

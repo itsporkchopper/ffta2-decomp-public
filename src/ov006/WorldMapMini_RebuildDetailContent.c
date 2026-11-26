@@ -43,7 +43,7 @@ extern void WorldMapMini_Write2x3TilePattern(u16 *map, s32 x, s32 y, s32 kind);
 extern void WorldMapMini_Write2x2TilePattern(u16 *map, s32 x, s32 y, s32 n, u32 pal);
 extern u32 WorldMapMini_CreateTileTextWithCenterFlag(u32 a, s32 x, s32 y, u32 f);
 extern void MenuGraphics_QueueSubBgTilemap(WorldMapMiniTilemapResourceView *, s32);
-extern void func_02102670(WorldMapMiniTilemapResourceView *, s32);
+extern void MenuGraphics_QueueSubBgTilemapUpdate(WorldMapMiniTilemapResourceView *, s32);
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -240,11 +240,11 @@ c9:
     if (tilemapResource->tilemapByteCount == 0) {
         MenuGraphics_QueueSubBgTilemap(tilemapResource, 2);
     } else {
-        func_02102670(tilemapResource, 2);
+        MenuGraphics_QueueSubBgTilemapUpdate(tilemapResource, 2);
     }
     if (data_ov006_02136200->tilemapResources[0].tilemapByteCount == 0) {
         MenuGraphics_QueueSubBgTilemap(&data_ov006_02136200->tilemapResources[0], 0);
     } else {
-        func_02102670(&data_ov006_02136200->tilemapResources[0], 0);
+        MenuGraphics_QueueSubBgTilemapUpdate(&data_ov006_02136200->tilemapResources[0], 0);
     }
 }
