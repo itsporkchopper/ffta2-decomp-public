@@ -1,0 +1,93 @@
+{
+  "status": "MANDATORY_EXACT_TWO_PHASE_SIDECAR_PROJECTION",
+  "ordinary_rename_tool": {
+    "path": "tools/rename.py",
+    "sha256": "d0a58b903c17876cf633434698ff7e85fd83f8003fba93a77fd66bfa7c53c71c",
+    "bytes": 9643
+  },
+  "integration_tool": {
+    "path": "tools/integrate.sh",
+    "sha256": "d935da891b3761bbb2b782f96b4c519c57c359972b777cea7345f08356d9ba2c",
+    "bytes": 1241
+  },
+  "rename_rule": "tree_files suffix whitelist c/h/s excludes .c.b; same2normal source moves.",
+  "integration_rule": "Broad grep/perl over src/config after registry append rewrites6 free function identifier tokens in tracked backup.",
+  "sidecars": [
+    {
+      "path": "src/ov003/WorldMap_BuildRouteTree.c.b",
+      "preimage_sha256": "10fa9a44842a3090a9cd8910f105e985ead0cfef570a5dc6814a15c151a41e43",
+      "rename_phase_sha256": "10fa9a44842a3090a9cd8910f105e985ead0cfef570a5dc6814a15c151a41e43",
+      "integration_phase_sha256": "e0dba6a5eaeb616b0907f31c0c4936193b0e25828bb734b4c58291d8ce2fd181",
+      "identifier_edits": [
+        {
+          "offset": 259,
+          "old": "func_ov003_0213c4d0",
+          "new": "WorldMap_TestWorldRoutePointFlag"
+        },
+        {
+          "offset": 298,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        },
+        {
+          "offset": 1692,
+          "old": "func_ov003_0213c4d0",
+          "new": "WorldMap_TestWorldRoutePointFlag"
+        },
+        {
+          "offset": 1748,
+          "old": "func_ov003_0213c4d0",
+          "new": "WorldMap_TestWorldRoutePointFlag"
+        },
+        {
+          "offset": 1837,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        },
+        {
+          "offset": 1899,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        }
+      ],
+      "inverse": true,
+      "immutable_preimage_copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/independent_sdk/inputs/src/ov003/WorldMap_BuildRouteTree.c.b",
+        "sha256": "10fa9a44842a3090a9cd8910f105e985ead0cfef570a5dc6814a15c151a41e43",
+        "bytes": 2365
+      }
+    }
+  ],
+  "actual_current_sidecar_is_preimage": true,
+  "integration_afterimage_is_prediction_not_applied": true,
+  "source_and_byte_extent_ABI_unchanged": true,
+  "initial_peer_guard": {
+    "script": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/independent_sdk/review_initial_delink_count_guard.py",
+      "sha256": "44e9a343cde02a12f1257972504074aae8c0f33b6cf6ddba0553498145f51ca5",
+      "bytes": 17059
+    },
+    "session": 97667,
+    "terminal_chunk": "c44d25",
+    "exit_code": 1,
+    "point": "Full-source scan rejected unexpected non-C suffix before final outputs."
+  },
+  "diagnostic_peer_guard": {
+    "script": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/independent_sdk/review_diagnostic_sidecar_guard.py",
+      "sha256": "39a3abc7f59bc84dcb247c05f67030926827585aee014c3feb19c733985768eb",
+      "bytes": 17122
+    },
+    "session": 62344,
+    "terminal_chunk": "7624a8",
+    "exit_code": 1,
+    "point": "Exact .c.b6token effect identified before final outputs."
+  },
+  "author228_and7C27token_claim_preserved_as_rename_phase": true,
+  "no_compiler_native_or_source_variant": true,
+  "root_current_basis": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/root_current_authorization_basis.json",
+    "sha256": "75fe4c78e98f55e6d7cf76b401f45c5e22eca95a4e19564c1541729fd8fd111d",
+    "bytes": 2848
+  }
+}

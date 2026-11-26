@@ -1,0 +1,18 @@
+{
+  "status": "READ_ONLY_PEER_METADATA_GUARDS_NO_COMPILER_OR_SOURCE_VARIANT",
+  "initial_failed_script": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/diagnostics/01_inventory_header_guard/check.py",
+    "sha256": "b9a3be8756d90ca8ff0dbf62e5be627470c9bca1b9d2519bf89c026a50995952",
+    "bytes": 17208
+  },
+  "initial_failed_log": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/diagnostics/01_inventory_header_guard/check_run.log",
+    "sha256": "d4dace0de3126dd18a6613088be11229406afd8421d37aed0a326281ed3dca1f",
+    "bytes": 323
+  },
+  "actual_initial_chunk": "442717",
+  "actual_initial_exit": 1,
+  "boundary": "Initial guard treated headerless263inventory as DictReader-header263 and stopped before inventory replay/ROM/projection. Corrected parser handles explicit and headerless rows without altering author input.",
+  "earlier_ad_hoc_guard": "Read-only authority discovery first assumed initial receipt flat instead of original/copy dict; KeyError before source reads/copies. Corrected lookup then verified31current/copy pairs and Root receipts before semantic reads.",
+  "compiler_native_actions": 0
+}

@@ -1,0 +1,43 @@
+{
+  "status": "APPROVE_TWO_INDIVIDUAL_APPEND_ONLY_ACCEPTANCES",
+  "original_request": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/append_only_authorization_request.json",
+    "sha256": "afe4222a26fab3de91a76ee7d08dbb8ae9dcdb90923effed05c4fcbe4da79e12",
+    "bytes": 3105
+  },
+  "canonical_current": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "21d43909afe589f60a2b25f5e61df1b4373d36202000d4ee14e23f8f53335ae5",
+    "bytes": 683073
+  },
+  "authorizations": [
+    {
+      "owner": "func_ov003_0213c4e0",
+      "decision": "APPROVE_APPEND_ONLY_ACCEPTANCE",
+      "prior_line": 185,
+      "prior_row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+      "prior_sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+      "prior_sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa",
+      "accepted_row": "func\tfunc_ov003_0213c4e0\tWorldMap_TestAreaRouteNodeFlag\tkeep\tQueries the existing global area-node route flag at raw index+0x6a: all qualified callers use it for area-route endpoint filtering or nearest/cycle node cursor eligibility. It is one prerequisite, not full edge passability, visibility or unlock policy. Preserves low16 narrowing, raw flag return and per-TU signatures. Conditional on explicit append-only authorization preserving the old canonical drop.",
+      "grounds": "Complete actual callers establish stable route-point or global area-node input domain and exact raw flag-test operation. This is stronger than bank arithmetic alone; unknown visited/unlock/passability policy remains deliberately unclassified. All known endpoint/cursor/mapped candidate call sites and physical return forwarding verified.",
+      "preserve_original_drop": true
+    },
+    {
+      "owner": "func_ov003_0213c4d0",
+      "decision": "APPROVE_APPEND_ONLY_ACCEPTANCE",
+      "prior_line": 186,
+      "prior_row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+      "prior_sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+      "prior_sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9",
+      "accepted_row": "func\tfunc_ov003_0213c4d0\tWorldMap_TestWorldRoutePointFlag\tkeep\tQueries the existing saved flag for a world-route point: world-route search callers test both edge endpoints, while the area-point jump-list caller tests each mapped candidate point after a separate reciprocal-link predicate. Preserves +1 then backend+0x50 arithmetic, low16 narrowing and raw flag return; no visited/unlocked/passable guarantee. Original definition remains void while callers read physical r0 from the unchanged tail-query chain. Conditional on explicit append-only authorization preserving the old canonical drop.",
+      "grounds": "Complete actual callers establish stable route-point or global area-node input domain and exact raw flag-test operation. This is stronger than bank arithmetic alone; unknown visited/unlock/passability policy remains deliberately unclassified. All known endpoint/cursor/mapped candidate call sites and physical return forwarding verified.",
+      "preserve_original_drop": true
+    }
+  ],
+  "other_holds_preserved": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/held.tsv",
+    "sha256": "5333b8fb72dbe40149dd94f43fb3fcf0e08cea61a5574c4bf3f4503ce9784bfc",
+    "bytes": 2501
+  },
+  "no_new_canonical_drops_authorized": true
+}

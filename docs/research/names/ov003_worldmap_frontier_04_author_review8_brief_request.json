@@ -1,0 +1,18 @@
+{
+  "status": "BOUNDED_DECISIVE_RECEIVERS_REQUESTED_PENDING_AUTHORITY",
+  "owners": [
+    {
+      "owner": "WorldMap_SearchShortestRoute",
+      "module": "ov003",
+      "address": 34851464,
+      "why": "Complete route eligibility consumer for canonical c4d0/c4e0 arithmetic holds."
+    },
+    {
+      "owner": "WorldMap_HandleMapViewMessage",
+      "module": "ov003",
+      "address": 34826320,
+      "why": "Complete actual node-flag visibility/control consumer for337f4/3380c neutral role."
+    }
+  ],
+  "no_new_target_briefs_requested": "All10 have prior full native-backed model candidates; current exact projection screen above precedes semantic reuse."
+}

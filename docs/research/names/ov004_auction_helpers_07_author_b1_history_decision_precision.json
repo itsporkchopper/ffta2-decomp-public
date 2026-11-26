@@ -1,0 +1,28 @@
+{
+  "status": "QUALIFIED_HISTORY_CLASSIFICATION",
+  "broad_scan_is_raw_path_or_content_observation": true,
+  "actual_function_decision_rows": [
+    {
+      "source": {
+        "path": "build/research/names/naming-pass1/overlay_extra_02_unresolved.tsv",
+        "sha256": "ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131",
+        "bytes": 1603
+      },
+      "line": 1,
+      "row": "func\tfunc_ov004_021381f0\t\tdrop\tCallback initializes layout0 and rectangle/priority/show state on event1,but actual widget role is unproved. Do not assign title/background/category solely from layout number."
+    },
+    {
+      "source": {
+        "path": "build/research/names/naming-pass1/overlay_extra_02_unresolved.tsv",
+        "sha256": "ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131",
+        "bytes": 1603
+      },
+      "line": 3,
+      "row": "func\tfunc_ov004_0213864c\t\tdrop\tLayout4 callback toggles child fields and refreshes selected-message text;whole widget/context meaning remains unproved."
+    }
+  ],
+  "canonical_direct_rows": [],
+  "own_current_worklist": "self-discovery metadata, not prior accepted decision",
+  "inventory_source_paths": "artifact observations, not semantic holds or name approvals",
+  "durable_old_rows": "Exact Markdown function holds for381f0/3864c remain independently retained in history_and_incoming.json and full copied evidence"
+}

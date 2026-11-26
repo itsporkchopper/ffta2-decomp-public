@@ -18,8 +18,12 @@ bindings across 55 maps.
 
 Ten OV009 Save Menu data names passed independent review and were
 applied in six matched C files (c3e1edd1). Their ROM gate is pending.
-The two-byte return-code owner remains anonymous. The World Map
-frontier wrappers, OV004 Auction helpers, and OV012 data are in review.
+The two-byte return-code owner remains anonymous.
+
+Two World Map route queries and thirteen Auction functions are applied
+with 23 native matches (ec414f02). The next ROM gate also checks six
+identifier edits in the uncompiled World Map route-tree sidecar.
+OV012 descriptors and the next Auction cohort are in review.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

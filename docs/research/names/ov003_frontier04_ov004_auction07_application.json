@@ -1,0 +1,367 @@
+{
+  "base_head": "199e6a5cd290b7ea4513a26dbb5545b4360d8528",
+  "input_pins": {
+    "build/research/names/naming-pass1/ov003_worldmap_frontier_04/independent_sdk/reviewed.tsv": {
+      "table": "86867d4718954417398cb95b7e7ccff3589ba4ef1c5785e06e0bcb6f51fe88e8",
+      "verdict": "bb567dfb4cc4d5aa31dbe9cf05b45d5c47ffda895eb7cb2bd3a1927aef3fa311"
+    },
+    "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/reviewed.tsv": {
+      "table": "970b7b440280b19c51082fa514f4a0686b7a823b610d4a7cfcab8049520e9782",
+      "verdict": "50432fcf0ff0c933c428bc45edeb5c3c5251ab2ddd987c67c4a8019382404259"
+    }
+  },
+  "accepted_sha256": "a7521c71c79f89595ac092bf2a81d499490ec22003d47cbb03fc814c1a464163",
+  "aliases": 15,
+  "moved": {
+    "src/ov003/func_ov003_0213c4d0.c": "src/ov003/WorldMap_TestWorldRoutePointFlag.c",
+    "src/ov003/func_ov003_0213c4e0.c": "src/ov003/WorldMap_TestAreaRouteNodeFlag.c",
+    "src/ov004/func_ov004_021355c8.c": "src/ov004/Auction_ShowMessageAndWaitForInput.c",
+    "src/ov004/func_ov004_021356f0.c": "src/ov004/Auction_ShowMessageAndWaitForClose.c",
+    "src/ov004/func_ov004_02136420.c": "src/ov004/Auction_HandleBlinkIndicatorMessage.c",
+    "src/ov004/func_ov004_021377fc.c": "src/ov004/Auction_ReleaseRuntimeResources.c",
+    "src/ov004/func_ov004_02139790.c": "src/ov004/Auction_IncrementSpecialBidderOrderCounter.c",
+    "src/ov004/func_ov004_02139eac.c": "src/ov004/Auction_RunBlinkSpriteMessageSequence.c",
+    "src/ov004/func_ov004_0213a964.c": "src/ov004/Auction_RunPendingBidderSlotEffects.c",
+    "src/ov004/func_ov004_0213ad30.c": "src/ov004/Auction_InitializeBidderCountdowns.c",
+    "src/ov004/func_ov004_0213b380.c": "src/ov004/Auction_HandleProgressDetailListMessage.c",
+    "src/ov004/func_ov004_0213b554.c": "src/ov004/Auction_DrawProgressCounterListItem.c",
+    "src/ov004/func_ov004_0213b74c.c": "src/ov004/Auction_HandleProgressCounterListMessage.c",
+    "src/ov004/func_ov004_0213c4cc.c": "src/ov004/Auction_RunProgressCounterResults.c",
+    "src/ov004/func_ov004_0213cb64.c": "src/ov004/Auction_HandleRoundExitChoiceInput.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/overlays/ov003/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov003/delinks.txt",
+      "before": "34cca02b9a77e8088821ccd7f27bde39941c9034f1163f97bcbf452120e67494",
+      "after": "f59c450e48b3f9ece3119542ffc0d171c6474c6f4f1f38ef8da93d085ea235e1",
+      "tokens": 2
+    },
+    "config/usa/arm9/overlays/ov003/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "before": "03117a61313e5f208f51ca69207b921f0e091204b1a22c5223b06523baf2d933",
+      "after": "ccd9f1d0ed7ab71ac1597efd3d9a589f793200164999fb7c2524f84951a8f272",
+      "tokens": 2
+    },
+    "config/usa/arm9/overlays/ov004/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov004/delinks.txt",
+      "before": "776d818ff2c9b9e1c7497087005501673d8dcaaf3eb87fd12444a2d317035cab",
+      "after": "b28abecee8155ada04a06c4a976390fe8346f520a0bb2ab842edcfac366a399b",
+      "tokens": 13
+    },
+    "config/usa/arm9/overlays/ov004/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "before": "2875d16658310d5c0047a373d128b824353306442229198c0fc4802602012d74",
+      "after": "f4a03c75025dc0c0feddbc3e369164a74df3d797c5f52061047adae1837c4770",
+      "tokens": 13
+    },
+    "src/ov003/WorldMap_BuildAreaJumpList.c": {
+      "projected_path": "src/ov003/WorldMap_BuildAreaJumpList.c",
+      "before": "630120fd8da59ffe4c267fd4a5385adf165b84e3382bdef4297fa701f410cc79",
+      "after": "034f8711da3bb063de819567f4c090a49cda368fe639377ec14777902fd1b9bc",
+      "tokens": 3
+    },
+    "src/ov003/WorldMap_BuildRouteTree.c": {
+      "projected_path": "src/ov003/WorldMap_BuildRouteTree.c",
+      "before": "395a5df5c059b2aed62ae7023b5c16b718773c53140992c7444cd44e2a0675c4",
+      "after": "d87c3728422a7e50b9937440db5b3eeb650793ae5b84aaa7b624d015e4ef2529",
+      "tokens": 6
+    },
+    "src/ov003/WorldMap_FindRoute.c": {
+      "projected_path": "src/ov003/WorldMap_FindRoute.c",
+      "before": "dbe63a338e9fc5fcd69ef743b715e88f0d3d3f5c491860faf45e7a7965af9e35",
+      "after": "173913f0e74d6df4e49cb967cca1224fa009efc44fdb78b87bf2bbd8197c86da",
+      "tokens": 6
+    },
+    "src/ov003/WorldMap_SearchShortestRoute.c": {
+      "projected_path": "src/ov003/WorldMap_SearchShortestRoute.c",
+      "before": "7bc8baac2e004d3fc0dd029f71affb83012c55095d296e807d194442192eb28b",
+      "after": "09b3df5694d0c7db8f28a98e77dd27963eca9a6e582033f75355f791be2bce0a",
+      "tokens": 6
+    },
+    "src/ov003/WorldMap_UpdateAreaCursor.c": {
+      "projected_path": "src/ov003/WorldMap_UpdateAreaCursor.c",
+      "before": "2d1753ad478f2fce287cdabb4944441f3e76d172e921f98568b253f05e1374a1",
+      "after": "22dddcd5bc0464aa8c92a5409867337328dc1738420d2f5d11d65d6257541a53",
+      "tokens": 4
+    },
+    "src/ov003/func_ov003_0213c4d0.c": {
+      "projected_path": "src/ov003/WorldMap_TestWorldRoutePointFlag.c",
+      "before": "ca9484966cc22035e066c0e42a829b6887882cfe261f8a560d43b587cda7cd85",
+      "after": "7947f25b6b7b2fc8cb3635c8fc16d2210ad1e7c0c54e65da693b1dd329e326e6",
+      "tokens": 1
+    },
+    "src/ov003/func_ov003_0213c4e0.c": {
+      "projected_path": "src/ov003/WorldMap_TestAreaRouteNodeFlag.c",
+      "before": "04efe213fbc799507084841c1f607750896d47b0773e22d0466e26ab6252f026",
+      "after": "c7501a5c95037f805f02a5457abb04583941ee490d228bf0ac416c8fe0898263",
+      "tokens": 1
+    },
+    "src/ov004/Auction_Main.c": {
+      "projected_path": "src/ov004/Auction_Main.c",
+      "before": "3622b40c8801f957e81d88b95db256d1e2a2a6ae66e6b9ce072844c938183f47",
+      "after": "6cfdf6f6591b9d6c042e0816fd89990e13c5aacb533d7a3cbf8d06b7ee27bdda",
+      "tokens": 17
+    },
+    "src/ov004/func_ov004_021355c8.c": {
+      "projected_path": "src/ov004/Auction_ShowMessageAndWaitForInput.c",
+      "before": "4130b2f7ad5f3fbb97b8161bea0912feb5524e6fef98edf7512d559b4da4ea1b",
+      "after": "d099541e37c7190e4fd331392b21f5df39ae70b10dca98c555fcd4d1943f9f9a",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_021356f0.c": {
+      "projected_path": "src/ov004/Auction_ShowMessageAndWaitForClose.c",
+      "before": "0c7a862f2d1b694ebb3c48e492e00ebbb7753d9eb20be9b0e4902ac2da89d1e9",
+      "after": "406b9fe58e677844bf73d26a31c28897be4069975587588d052580665e778775",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_02136420.c": {
+      "projected_path": "src/ov004/Auction_HandleBlinkIndicatorMessage.c",
+      "before": "69b5083b89cc140b931831639b09bdce4d4bbb8a9250e7241925464ccf05be31",
+      "after": "28ac6e4f9b3d0d71b18ae26a13765745d1125dab20fb8b643d1984cafbfc310b",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_021377fc.c": {
+      "projected_path": "src/ov004/Auction_ReleaseRuntimeResources.c",
+      "before": "14bbddfee29977cd5dc36a57442883b977e2f48f0c425e2aa1e4285a0a842c42",
+      "after": "ec9fddf13db2a1c9f057c47aa378faea3671b752c81e4cf8d783e7abac9d632d",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_02139790.c": {
+      "projected_path": "src/ov004/Auction_IncrementSpecialBidderOrderCounter.c",
+      "before": "eb5e84d8a15b00e66cfddf128b9833f2edea03e5cfca9d61c8cb4585a888a167",
+      "after": "cc38d48d531886f53d20d0be53ca6cc5754abd625b047d7ac43484c0c428a77c",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_02139840.c": {
+      "projected_path": "src/ov004/func_ov004_02139840.c",
+      "before": "aedb5a5e6cdda04d25030d1a51369d1c3d8df8a4de5ee2a7043ad7ebe7e46412",
+      "after": "5a41d75a30893d0354bbf98cbdbc11ef017a2ac9c8263974faf726c28a66c4ac",
+      "tokens": 2
+    },
+    "src/ov004/func_ov004_02139de4.c": {
+      "projected_path": "src/ov004/func_ov004_02139de4.c",
+      "before": "a4ae4f257c1e6d708403b69df850886a749f1894033f226d6805ecd97d879086",
+      "after": "d5d1f54fc9f128d69abe60e37c2459153ed7976889860ddcdceaf893eee4e0bc",
+      "tokens": 3
+    },
+    "src/ov004/func_ov004_02139eac.c": {
+      "projected_path": "src/ov004/Auction_RunBlinkSpriteMessageSequence.c",
+      "before": "dfc683a5edb872481fd946f6c4d6f470eb5a1db561ff16256b4120cdaba5e03b",
+      "after": "5bfcfe555cef7226b81ac86715d6dd9b16f220f7296992a87271de81cef67e9f",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_0213a964.c": {
+      "projected_path": "src/ov004/Auction_RunPendingBidderSlotEffects.c",
+      "before": "1d7d0c6d915fda200d396d19c38684e5edcac2cc717fa818c50ac921fe92127a",
+      "after": "5573cef2ebbd65b14aa1879bf2abe42a18abcdefa820c7dd8b5da4a5d0ca3ec2",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_0213ad30.c": {
+      "projected_path": "src/ov004/Auction_InitializeBidderCountdowns.c",
+      "before": "326d928708bfb376db3af5f47dbbec904022053cbae3da69cb06e6809200e000",
+      "after": "06f981f35b440dc1c1d2b201a973c5028553c9575ad86b1ec14d1a3ed58edf2b",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_0213b380.c": {
+      "projected_path": "src/ov004/Auction_HandleProgressDetailListMessage.c",
+      "before": "27585f84f7ebe85b0c983f040ae549b6c8572295fb05a6c1be90c0555e56127d",
+      "after": "bacb28803398ead882c82bb8f227b771836b8e0277649e3f67ff1b8c0b7e2bb0",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_0213b554.c": {
+      "projected_path": "src/ov004/Auction_DrawProgressCounterListItem.c",
+      "before": "e04bd25e9377d32be60f801f5be97bc277d3f98355c4f4860b2fd525f85a02c6",
+      "after": "d9a05b578d5862507421ea108c4ae8048329c842d9d321faf30b5f0885c288f1",
+      "tokens": 1
+    },
+    "src/ov004/func_ov004_0213b74c.c": {
+      "projected_path": "src/ov004/Auction_HandleProgressCounterListMessage.c",
+      "before": "440cd933ccb8bdb9ae5f21010443a88cf0d5411ea15ed53b7586e6eb26f0a6e4",
+      "after": "6bed3b8fe3b0e0ee73f533919f067820dae76e49cb079e27668dc90978ea45b3",
+      "tokens": 3
+    },
+    "src/ov004/func_ov004_0213c4cc.c": {
+      "projected_path": "src/ov004/Auction_RunProgressCounterResults.c",
+      "before": "e54eccf8433eab77afb04cb5e68c92dd13eb43396fa716c7de48f9aea67499f6",
+      "after": "64f3c85aab78f966966d73d871a3b790bf8b6e9a69118dddb1ed9fca1cda3899",
+      "tokens": 5
+    },
+    "src/ov004/func_ov004_0213cb64.c": {
+      "projected_path": "src/ov004/Auction_HandleRoundExitChoiceInput.c",
+      "before": "f22fcc0acd7d0460da8f73f6c08b073ac0a8938bd04ec00f60457dacbc7aae97",
+      "after": "7af6bb0767f431a5009f3ea24310a8e6149d2c2c2220db6d1a8feae2207f6160",
+      "tokens": 1
+    }
+  },
+  "native": [
+    {
+      "owner": "WorldMap_BuildAreaJumpList",
+      "path": "src/ov003/WorldMap_BuildAreaJumpList.c",
+      "sha256": "034f8711da3bb063de819567f4c090a49cda368fe639377ec14777902fd1b9bc",
+      "log_sha256": "c908b5a7e3ba3ff6029052a6eae6f1baaec804d533d654eff0d82ffa1346f820",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_BuildRouteTree",
+      "path": "src/ov003/WorldMap_BuildRouteTree.c",
+      "sha256": "d87c3728422a7e50b9937440db5b3eeb650793ae5b84aaa7b624d015e4ef2529",
+      "log_sha256": "9d9fa8af84cca4ac1f0276fe45ef089ff2d15a6ae9c1a2d3f63d88c09187dd77",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_FindRoute",
+      "path": "src/ov003/WorldMap_FindRoute.c",
+      "sha256": "173913f0e74d6df4e49cb967cca1224fa009efc44fdb78b87bf2bbd8197c86da",
+      "log_sha256": "33d05acc1e901be319f33a5e0210341667bf3e6951b8e79e06a85b40e2ceee89",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_SearchShortestRoute",
+      "path": "src/ov003/WorldMap_SearchShortestRoute.c",
+      "sha256": "09b3df5694d0c7db8f28a98e77dd27963eca9a6e582033f75355f791be2bce0a",
+      "log_sha256": "68ddd8a9f52d439634c04c2039c48065475b75a06511f0bd688ff6e181a85838",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_UpdateAreaCursor",
+      "path": "src/ov003/WorldMap_UpdateAreaCursor.c",
+      "sha256": "22dddcd5bc0464aa8c92a5409867337328dc1738420d2f5d11d65d6257541a53",
+      "log_sha256": "ca1a8ed5039465f0046dcaee6b65a1c9c7021dea43e92c480e24040c862344fc",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_TestWorldRoutePointFlag",
+      "path": "src/ov003/WorldMap_TestWorldRoutePointFlag.c",
+      "sha256": "7947f25b6b7b2fc8cb3635c8fc16d2210ad1e7c0c54e65da693b1dd329e326e6",
+      "log_sha256": "906d72e580aa080cb2ff848257ea072c3006d12079d4c1ca2d876c4d5e40b198",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_TestAreaRouteNodeFlag",
+      "path": "src/ov003/WorldMap_TestAreaRouteNodeFlag.c",
+      "sha256": "c7501a5c95037f805f02a5457abb04583941ee490d228bf0ac416c8fe0898263",
+      "log_sha256": "25645c5b5a4e04df6d1c1b71c316e38b28f0288f4cfa3f4c82013587b2d1bec7",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_Main",
+      "path": "src/ov004/Auction_Main.c",
+      "sha256": "6cfdf6f6591b9d6c042e0816fd89990e13c5aacb533d7a3cbf8d06b7ee27bdda",
+      "log_sha256": "81393a6024a9db329e6bbbb032de86d2cc8ed49a134c68a81df15d4e76596238",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_ShowMessageAndWaitForInput",
+      "path": "src/ov004/Auction_ShowMessageAndWaitForInput.c",
+      "sha256": "d099541e37c7190e4fd331392b21f5df39ae70b10dca98c555fcd4d1943f9f9a",
+      "log_sha256": "78a5d779fd21db111e2fe9882f7a6802200c8246503d62dc14899bba4abf7973",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_ShowMessageAndWaitForClose",
+      "path": "src/ov004/Auction_ShowMessageAndWaitForClose.c",
+      "sha256": "406b9fe58e677844bf73d26a31c28897be4069975587588d052580665e778775",
+      "log_sha256": "73cb14f26c9308714a1dd4cd44463de0935bfdfee314372fca7cea2e05c21099",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_HandleBlinkIndicatorMessage",
+      "path": "src/ov004/Auction_HandleBlinkIndicatorMessage.c",
+      "sha256": "28ac6e4f9b3d0d71b18ae26a13765745d1125dab20fb8b643d1984cafbfc310b",
+      "log_sha256": "b401f4fa107ed6b5f3547bf04f2cd3a8b7ceeacea4d647d94bfb5f1d839e0ac0",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_ReleaseRuntimeResources",
+      "path": "src/ov004/Auction_ReleaseRuntimeResources.c",
+      "sha256": "ec9fddf13db2a1c9f057c47aa378faea3671b752c81e4cf8d783e7abac9d632d",
+      "log_sha256": "db8681faa5a7697d6beb181de55ad13f2602c375641cd764f5303567130545bf",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_IncrementSpecialBidderOrderCounter",
+      "path": "src/ov004/Auction_IncrementSpecialBidderOrderCounter.c",
+      "sha256": "cc38d48d531886f53d20d0be53ca6cc5754abd625b047d7ac43484c0c428a77c",
+      "log_sha256": "b1adcbf4e9010d8570846a56a189e32124e8c0343a83197718eefc30f7ce9783",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov004_02139840",
+      "path": "src/ov004/func_ov004_02139840.c",
+      "sha256": "5a41d75a30893d0354bbf98cbdbc11ef017a2ac9c8263974faf726c28a66c4ac",
+      "log_sha256": "ccfe0be78e15f6d8702343343ff447f4616c97dbf341b447636a2b0bb9d7c6b7",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov004_02139de4",
+      "path": "src/ov004/func_ov004_02139de4.c",
+      "sha256": "d5d1f54fc9f128d69abe60e37c2459153ed7976889860ddcdceaf893eee4e0bc",
+      "log_sha256": "3cf495143417bdd40380f15e6f08bd5fd9f08b53601a515962ea3f82fd9f7b68",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_RunBlinkSpriteMessageSequence",
+      "path": "src/ov004/Auction_RunBlinkSpriteMessageSequence.c",
+      "sha256": "5bfcfe555cef7226b81ac86715d6dd9b16f220f7296992a87271de81cef67e9f",
+      "log_sha256": "efc1491ee09ceab4d50f4155bd49c9a2b9f6cfb262e21b5837ce2a1fbcfb56c2",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_RunPendingBidderSlotEffects",
+      "path": "src/ov004/Auction_RunPendingBidderSlotEffects.c",
+      "sha256": "5573cef2ebbd65b14aa1879bf2abe42a18abcdefa820c7dd8b5da4a5d0ca3ec2",
+      "log_sha256": "b323c0804b604b74309c6141789e1409ecf46c79362cab86d0aeeeea02779c10",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_InitializeBidderCountdowns",
+      "path": "src/ov004/Auction_InitializeBidderCountdowns.c",
+      "sha256": "06f981f35b440dc1c1d2b201a973c5028553c9575ad86b1ec14d1a3ed58edf2b",
+      "log_sha256": "fac96789cea3a8b00321d4ecd5da4f0f0df22323f53fbcc46f0e65572dd24769",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_HandleProgressDetailListMessage",
+      "path": "src/ov004/Auction_HandleProgressDetailListMessage.c",
+      "sha256": "bacb28803398ead882c82bb8f227b771836b8e0277649e3f67ff1b8c0b7e2bb0",
+      "log_sha256": "73a1f1d339f530db971c15d3a3a09721f668fedf9f19ca675e6f5faa8ed9dc1c",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_DrawProgressCounterListItem",
+      "path": "src/ov004/Auction_DrawProgressCounterListItem.c",
+      "sha256": "d9a05b578d5862507421ea108c4ae8048329c842d9d321faf30b5f0885c288f1",
+      "log_sha256": "ccda5dc665d8a41ccfff46840b27da58bb2e38629915a4877aff20f9a8cb3f02",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_HandleProgressCounterListMessage",
+      "path": "src/ov004/Auction_HandleProgressCounterListMessage.c",
+      "sha256": "6bed3b8fe3b0e0ee73f533919f067820dae76e49cb079e27668dc90978ea45b3",
+      "log_sha256": "0cdce1452ea80ae13c2416f218d733024a6c14b350d1cb215c848411905945ea",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_RunProgressCounterResults",
+      "path": "src/ov004/Auction_RunProgressCounterResults.c",
+      "sha256": "64f3c85aab78f966966d73d871a3b790bf8b6e9a69118dddb1ed9fca1cda3899",
+      "log_sha256": "e4424ce2c627fb9b1fc1e93be4e8300584cb768de82eb16e08233008dbdcdf67",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_HandleRoundExitChoiceInput",
+      "path": "src/ov004/Auction_HandleRoundExitChoiceInput.c",
+      "sha256": "7af6bb0767f431a5009f3ea24310a8e6149d2c2c2220db6d1a8feae2207f6160",
+      "log_sha256": "29ed2020576fcb1de15246df76e268348f471889d350023464ec98e49a77fece",
+      "exit_code": 0
+    }
+  ],
+  "integration_only": {
+    "src/ov003/WorldMap_BuildRouteTree.c.b": {
+      "before": "10fa9a44842a3090a9cd8910f105e985ead0cfef570a5dc6814a15c151a41e43",
+      "after": "e0dba6a5eaeb616b0907f31c0c4936193b0e25828bb734b4c58291d8ce2fd181",
+      "tokens": 6
+    }
+  },
+  "registry_sha256": "4be6420ab64b8f47c8c5b09c3d3476d598984fe770f9fa65cf852d7b56c98028"
+}

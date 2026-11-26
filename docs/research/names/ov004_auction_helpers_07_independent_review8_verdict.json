@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "approved": "EXACT13_AUCTION_FUNCTION_IDENTIFIER_ALIASES_ONLY",
+  "author_metadata_sha256": "89f51f2ec739dce927462f30681a51b2d778ec6b0def00818e0d2956f02321e2",
+  "author_inventory_sha256": "76c64ee167a5e1b38e1c7efe0dff2cdf331687b6d1ec2bf197731efa52b4baaa",
+  "original_table_sha256": "33e70345e632f806d903941ed2beef6f4607db16255cd136f2f31a8354c16535",
+  "reviewed_table_sha256": "970b7b440280b19c51082fa514f4a0686b7a823b610d4a7cfcab8049520e9782",
+  "accepted_table_sha256": "8c33243d6416fe493d5c7a31af7d5b2425425a454bf21d47bacea059c3ebb056",
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/reviewed.tsv",
+    "sha256": "970b7b440280b19c51082fa514f4a0686b7a823b610d4a7cfcab8049520e9782",
+    "bytes": 6980
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/accepted.tsv",
+    "sha256": "8c33243d6416fe493d5c7a31af7d5b2425425a454bf21d47bacea059c3ebb056",
+    "bytes": 6376
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/proofs.json",
+    "sha256": "3665cabdf505c81799cecc86a16cd9b49abc0d0fc49f52e389fa99c8f133c9b0",
+    "bytes": 257598
+  },
+  "semantic_review": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/semantic_review.json",
+    "sha256": "2bb5bb7e614d935fff58ebb8f7cd19da03e543f53da4aa282fbbecaa2c2184a8",
+    "bytes": 2631
+  },
+  "reason_precision": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/reason_precision.json",
+    "sha256": "1695cc740517315387344e24eeccbb557283404e239e445d8c253dc459cbe672",
+    "bytes": 3260
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/requirements.json",
+    "sha256": "cbae5b06f0502d40c55618d2fc80aaab3389ab478761051eea228b4362f3f38f",
+    "bytes": 4036
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/report.md",
+    "sha256": "3fec26e8be098a9b69420be43a3ce81fead72de0f54185cccb5f3a93e5adb869",
+    "bytes": 1295
+  },
+  "keep": 13,
+  "hold": 2,
+  "pair_fixes": 0,
+  "reason_precisions": 2,
+  "C_files": 16,
+  "identifier_edits": 41,
+  "moves": 13,
+  "complete_author_models": 31,
+  "separate_prior_producer_models": 2,
+  "author_artifacts": 263,
+  "original_images": 21,
+  "qualified_outgoing": 512,
+  "qualified_selected_incoming": 17,
+  "no_production_application_or_gate_claim": true,
+  "independent_compiler_native_cache_Git_mutation_production_actions": 0
+}

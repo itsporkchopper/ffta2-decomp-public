@@ -274,3 +274,12 @@ eleven function extents, and 117 linked data exports.
 records ten reviewed aliases across seven resource keys, two buffer
 pointers, and a backup lock ID. The two-byte return-code export
 remains open pending evidence for its second byte.
+
+[World Map route flag tests](ov003_worldmap_frontier_04_independent_sdk_report.md)
+records two names backed by route and cursor callers. Eight function
+holds and both earlier ledger rows are preserved.
+
+[Auction helpers](ov004_auction_helpers_07_author_b1_evidence.md)
+records thirteen function names and two historical holds. The
+[joint application receipt](ov003_frontier04_ov004_auction07_application.json)
+verifies 23 affected C files and the six sidecar edits expected during landing.

@@ -1,0 +1,90 @@
+{
+  "status": "ESSENTIAL_FOR_APPLICATION",
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/reviewed.tsv",
+      "sha256": "970b7b440280b19c51082fa514f4a0686b7a823b610d4a7cfcab8049520e9782",
+      "bytes": 6980
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/accepted.tsv",
+      "sha256": "8c33243d6416fe493d5c7a31af7d5b2425425a454bf21d47bacea059c3ebb056",
+      "bytes": 6376
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/held.tsv",
+      "sha256": "b0f64a30bfdf9ae1699662d216b7772dbf9632c372d7dfc4897b22fb6ec56146",
+      "bytes": 604
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/reason_precision.json",
+      "sha256": "1695cc740517315387344e24eeccbb557283404e239e445d8c253dc459cbe672",
+      "bytes": 3260
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/proofs.json",
+      "sha256": "3665cabdf505c81799cecc86a16cd9b49abc0d0fc49f52e389fa99c8f133c9b0",
+      "bytes": 257598
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/semantic_review.json",
+      "sha256": "2bb5bb7e614d935fff58ebb8f7cd19da03e543f53da4aa282fbbecaa2c2184a8",
+      "bytes": 2631
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/helper_precision.json",
+      "sha256": "449ab7b03eb50752862b15720d0d05183ac591e238eea1fe492388630d1652bd",
+      "bytes": 1204
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/report.md",
+      "sha256": "3fec26e8be098a9b69420be43a3ce81fead72de0f54185cccb5f3a93e5adb869",
+      "bytes": 1295
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/evidence.md",
+      "sha256": "4a74f1e412920a58df2ba945b02ebd25e0989bb1b5ae154aaed71fb6da31c2b3",
+      "bytes": 8886
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/report.md",
+      "sha256": "51fb008efc4c7cf6b63666062a890be3c741000e66f7e24dced1738115cd8793",
+      "bytes": 968
+    }
+  ],
+  "required_author_companions": [
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/historical_holds.json",
+      "sha256": "d157b278a85c3f2c1a2fa425a49bfab49cee1d1c69c818e907e813140127cbd9",
+      "bytes": 951
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/history_decision_precision.json",
+      "sha256": "280e44370b29f1d78e034f91f5d406156a1ed61fe4ecb1a396e8abcd87b92857",
+      "bytes": 1404
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/reused_prior_ABI.json",
+      "sha256": "5f91e567085335d89967c619872c79da688a803bc29eaac621ecc3606b2a2164",
+      "bytes": 3812
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/partial_namespace_observation.json",
+      "sha256": "77c53cb462bacf1c75a05a54b7052e83bade98cf26e398ca57d94e4b806d7245",
+      "bytes": 425
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/data10_disjoint_stage.json",
+      "sha256": "7f69019c289eb128ced66198a2463d9ec22ed1810060c8c7929dec2362b7a5ee",
+      "bytes": 1443
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_producer_reuse_precision/producer_reuse_precision.json",
+      "sha256": "bd8c7b8fd67f4df081be63b43c5137d5739fa8a44f169e9c8a6ea84db2292798",
+      "bytes": 4791
+    }
+  ],
+  "application": "Only13accepted function aliases using normal Rootrename check/apply, current-source composition/native and full ROM gate. Preserve two research holds and all author originals; no canonical rewriting or private/ABI/extent changes."
+}

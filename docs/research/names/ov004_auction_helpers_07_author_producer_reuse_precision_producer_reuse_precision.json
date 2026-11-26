@@ -1,0 +1,108 @@
+{
+  "status": "PASS_ADDITIVE_EXACT_PRIOR_PRODUCER_REUSE_NO_COMPILER",
+  "frozen_author_metadata": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/final_metadata.json",
+    "sha256": "89f51f2ec739dce927462f30681a51b2d778ec6b0def00818e0d2956f02321e2",
+    "bytes": 4853
+  },
+  "author263_unchanged": true,
+  "models": [
+    {
+      "current": {
+        "path": "src/main/ScriptVm_Destroy.c",
+        "sha256": "f39aaf00599f8416ae9d799b12790858043e099ca57f7fac5790fcd1e6519105",
+        "bytes": 499
+      },
+      "retained_exact": {
+        "path": "build/research/names/naming-pass1/overlay_extra_02_sources/src/main/ScriptVm_Destroy.c",
+        "sha256": "f39aaf00599f8416ae9d799b12790858043e099ca57f7fac5790fcd1e6519105",
+        "bytes": 499
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_producer_reuse_precision/ScriptVm_Destroy.c",
+        "sha256": "f39aaf00599f8416ae9d799b12790858043e099ca57f7fac5790fcd1e6519105",
+        "bytes": 499
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/overlay_extra_02_validation.json",
+        "sha256": "5172cc48ca1058d353c8a8dbe8e3282e1ed1f6de14d54488fc63a8ab7f9189f0",
+        "bytes": 176097
+      },
+      "semantic_limit": "loads original vm+0x2c4 into saved r5, frees VM, returns that word; this addendum does not independently assign a pointee taxonomy to the returned word"
+    },
+    {
+      "current": {
+        "path": "src/ov004/Auction_StartBlinkSprite.c",
+        "sha256": "be48f32ee52cc779c9ec79354812842bdeb7cbe8d63b25acb73829a3a16e04d9",
+        "bytes": 624
+      },
+      "retained_exact": {
+        "path": "build/research/names/naming-pass1/auction_locals_01_proposed/src/ov004/Auction_StartBlinkSprite.c",
+        "sha256": "be48f32ee52cc779c9ec79354812842bdeb7cbe8d63b25acb73829a3a16e04d9",
+        "bytes": 624
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_producer_reuse_precision/Auction_StartBlinkSprite.c",
+        "sha256": "be48f32ee52cc779c9ec79354812842bdeb7cbe8d63b25acb73829a3a16e04d9",
+        "bytes": 624
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/auction_locals_01_manifest.json",
+        "sha256": "d37204d528ceeda4e7237927776f75dccef8f1b7f6ad467beac896b6336ddb83",
+        "bytes": 13506
+      },
+      "accepted_scope_identity": {
+        "function_symbol": "Auction_StartBlinkSprite",
+        "path": "src/ov004/Auction_StartBlinkSprite.c",
+        "status": "changed",
+        "base_sha256": "6aad02db45436f9f1709bb8331907fef78eb2c283a9f4762e18d762ae7d20beb",
+        "proposed_sha256": "be48f32ee52cc779c9ec79354812842bdeb7cbe8d63b25acb73829a3a16e04d9",
+        "renamed_bindings": 10,
+        "identifier_token_edits": 25,
+        "base_bytes": 306,
+        "proposed_bytes": 624
+      },
+      "independent_scope_proof": {
+        "path": "build/research/names/naming-pass1/auction_locals_01_independent_audit.json",
+        "sha256": "f0d01d02badbd82c840b30843dd7b7298912e38cdd207dca65b9cc7810d4788e",
+        "bytes": 1935
+      },
+      "semantic_limit": "source remains void; do not repair actual hidden result ABI"
+    }
+  ],
+  "separate_counts": "31 fresh complete C models remain unchanged; these2 prior-source reuse companions are not fresh native observations; ScriptVm_Destroy also belongs to previously listed4 full API ROM envelope reuses",
+  "producer_original": {
+    "image": {
+      "path": "extract/usa/arm9_overlays/ov004.bin",
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8",
+      "bytes": 45312
+    },
+    "start": "0x21343f4",
+    "bytes": 56,
+    "sha256": "14e2cb9872e3e5b157f34fd92dc6eb970f9982e647a2535f7026584fb5da162b",
+    "raw_words": [
+      "0xe92d4070",
+      "0xe1a06000",
+      "0xe1a05001",
+      "0xe1a04002",
+      "0xebffffe7",
+      "0xe3a01001",
+      "0xe5c01000",
+      "0xe1c060b4",
+      "0xe1c050b6",
+      "0xe3a01000",
+      "0xe5c01002",
+      "0xe5c01003",
+      "0xe5c04001",
+      "0xe8bd8070"
+    ],
+    "decoded_finder_target": "0x21343a8",
+    "proof": "BL returns finder pointer in r0. All following instructions modify r1 or store through r0; r0 is never replaced before POP return. Current caller exact MOV r2 setup then saved MOV r0 preserved in author proof."
+  },
+  "agreed_review_precision": {
+    "b380": "unconditionally installs item draw callback whose labels depend on persistent flags, not flag-selected function pointer",
+    "377fc": "conditionally calls script destruction then frees the original returned vm+0x2c4 field value via physical r0; no independently added program-pointee taxonomy"
+  },
+  "source_or_prototype_changes": 0,
+  "compiler_native_calls": 0
+}

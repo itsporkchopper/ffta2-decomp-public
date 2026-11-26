@@ -1,0 +1,35 @@
+{
+  "status": "EXACT_TWO_FIFTH_COLUMN_PRECISIONS_NO_PAIR_OR_SOURCE_CHANGE",
+  "original": {
+    "original": {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/out.tsv",
+      "sha256": "33e70345e632f806d903941ed2beef6f4607db16255cd136f2f31a8354c16535",
+      "bytes": 6881
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/inputs/build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/out.tsv",
+      "sha256": "33e70345e632f806d903941ed2beef6f4607db16255cd136f2f31a8354c16535",
+      "bytes": 6881
+    }
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/reviewed.tsv",
+    "sha256": "970b7b440280b19c51082fa514f4a0686b7a823b610d4a7cfcab8049520e9782",
+    "bytes": 6980
+  },
+  "corrections": [
+    {
+      "owner": "func_ov004_0213b380",
+      "original": "Creates the actual detail-list layout8, installs its flag-selected item draw callback, initializes and registers/unregisters its hit rectangles, routes message12 input and refreshes three description segments on message13. The complete callbacks read the same persistent progress flags. Preserve raw selection/message policy, partial declared hit-rectangle array and original input/NULL paths.",
+      "reviewed": "Creates the actual detail-list layout8, installs the fixed item draw callback whose labels depend on the persistent progress flags, initializes and registers/unregisters its hit rectangles, routes message12 input and refreshes three description segments on message13. The complete callbacks read the same persistent progress flags. Preserve raw selection/message policy, partial declared hit-rectangle array and original input/NULL paths.",
+      "reason": "Callback pointer is unconditionally b090; persistent flags choose displayed labels."
+    },
+    {
+      "owner": "func_ov004_021377fc",
+      "original": "Releases main/aux graphics, waits for the exact UI absence predicate, marks eight tasks for kill, releases bank/load/runtime resources and destroys/frees the optional script program, then frees stored allocations and clears the Auction state pointer before graphics-heap shutdown. Main separately destroys the sprite system before this call. Preserve implicit ScriptVm_Destroy r0 forwarding into underdeclared Mem_Free, task-kill timing, NULL/free behavior and the existing no-arg/extra-operand ABI.",
+      "reviewed": "Releases main/aux graphics, waits for the exact UI absence predicate, marks eight tasks for kill, releases bank/load/runtime resources and conditionally invokes script destruction and frees its original returned field value at VM+0x2c4, then frees stored allocations and clears the Auction state pointer before graphics-heap shutdown. Main separately destroys the sprite system before this call. Preserve implicit ScriptVm_Destroy r0 forwarding into underdeclared Mem_Free, task-kill timing, NULL/free behavior and the existing no-arg/extra-operand ABI.",
+      "reason": "Exact complete destructor returns saved input+2c4 after freeing VM; preserve original physical forwarding without stronger pointee taxonomy."
+    }
+  ],
+  "all_first_four_columns_and_order_exact": true
+}

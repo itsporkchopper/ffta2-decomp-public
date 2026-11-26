@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "decision": "APPROVED_TWO_NEUTRAL_ALIASES_WITH_EXPLICIT_APPEND_ONLY_OLD_DROP_RESOLUTIONS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/final_metadata.json",
+    "sha256": "4e5b6aad6ef62fb0b6c483e4046e79dd27160c67d41f9c404d2abf2bd6a1d521",
+    "bytes": 3782
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/inventory.tsv",
+    "sha256": "3df99c7594e761cef0f84d76339d083acee55548a5157cb953c801f08d8b9cbd",
+    "bytes": 44302
+  },
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/out.tsv",
+    "sha256": "5bd7ecb58716422cfe2edafe258ac433dadc1e1aa293987734736450e8fdf827",
+    "bytes": 1010
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/independent_sdk/reviewed.tsv",
+    "sha256": "86867d4718954417398cb95b7e7ccff3589ba4ef1c5785e06e0bcb6f51fe88e8",
+    "bytes": 1060
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/independent_sdk/proofs.json",
+    "sha256": "0a046be82ab126ca89df82106222a4f02582386bb0744ccbcf374ff67aaa778c",
+    "bytes": 32788
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/independent_sdk/report.md",
+    "sha256": "4b1fdc7b1c960bb95faa8b775acdb28b3d580c8cafc341e5293a6550e79000cf",
+    "bytes": 1337
+  },
+  "historical_resolutions": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/independent_sdk/historical_resolutions.json",
+    "sha256": "cc2e2daef13e61d9d480478b0f6ef154d8ca9cd1d8b5bb956c49dea1af82f18d",
+    "bytes": 3722
+  },
+  "mandatory_reason_erratum": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/independent_sdk/reason_erratum.json",
+    "sha256": "64e8822849cdef07d4325cc41b350328b43ac13a708632f470f771c7789a9e64",
+    "bytes": 2424
+  },
+  "mandatory_sidecar_phase_precision": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/independent_sdk/sidecar_phase_precision.json",
+    "sha256": "2a4ca5e53da1552c85ddc3eb72fc0d2ef816959acdd585abe362c7987b5f405d",
+    "bytes": 3583
+  },
+  "accepted": 2,
+  "held": 8,
+  "name_fixes": 0,
+  "reason_fixes": 1,
+  "integration": "Apply exact two pairs only after normal current/native guards; append the reviewed acceptance rows while retaining both original drops and all other holds. No new hold/drop append, policy inference or ABI/source repair."
+}

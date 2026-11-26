@@ -1,0 +1,277 @@
+{
+  "status": "STATIC_ORDINARY_ALIAS_IDENTIFIER_PROJECTION_NO_PROPOSED_FILES",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/out.tsv",
+    "sha256": "5bd7ecb58716422cfe2edafe258ac433dadc1e1aa293987734736450e8fdf827",
+    "bytes": 1010
+  },
+  "C_files": 7,
+  "identifier_edits": 27,
+  "moves": 2,
+  "files": [
+    {
+      "source": {
+        "original": {
+          "path": "src/ov003/WorldMap_BuildAreaJumpList.c",
+          "sha256": "630120fd8da59ffe4c267fd4a5385adf165b84e3382bdef4297fa701f410cc79",
+          "bytes": 2836
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/effect_inputs/src/ov003/WorldMap_BuildAreaJumpList.c",
+          "sha256": "630120fd8da59ffe4c267fd4a5385adf165b84e3382bdef4297fa701f410cc79",
+          "bytes": 2836
+        }
+      },
+      "after_sha256": "034f8711da3bb063de819567f4c090a49cda368fe639377ec14777902fd1b9bc",
+      "tokens": [
+        {
+          "offset": 521,
+          "old": "func_ov003_0213c4d0",
+          "new": "WorldMap_TestWorldRoutePointFlag"
+        },
+        {
+          "offset": 1349,
+          "old": "func_ov003_0213c4d0",
+          "new": "WorldMap_TestWorldRoutePointFlag"
+        },
+        {
+          "offset": 2183,
+          "old": "func_ov003_0213c4d0",
+          "new": "WorldMap_TestWorldRoutePointFlag"
+        }
+      ],
+      "identifier_edits": 3
+    },
+    {
+      "source": {
+        "original": {
+          "path": "src/ov003/WorldMap_BuildRouteTree.c",
+          "sha256": "395a5df5c059b2aed62ae7023b5c16b718773c53140992c7444cd44e2a0675c4",
+          "bytes": 2391
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/effect_inputs/src/ov003/WorldMap_BuildRouteTree.c",
+          "sha256": "395a5df5c059b2aed62ae7023b5c16b718773c53140992c7444cd44e2a0675c4",
+          "bytes": 2391
+        }
+      },
+      "after_sha256": "d87c3728422a7e50b9937440db5b3eeb650793ae5b84aaa7b624d015e4ef2529",
+      "tokens": [
+        {
+          "offset": 285,
+          "old": "func_ov003_0213c4d0",
+          "new": "WorldMap_TestWorldRoutePointFlag"
+        },
+        {
+          "offset": 324,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        },
+        {
+          "offset": 1718,
+          "old": "func_ov003_0213c4d0",
+          "new": "WorldMap_TestWorldRoutePointFlag"
+        },
+        {
+          "offset": 1774,
+          "old": "func_ov003_0213c4d0",
+          "new": "WorldMap_TestWorldRoutePointFlag"
+        },
+        {
+          "offset": 1863,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        },
+        {
+          "offset": 1925,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        }
+      ],
+      "identifier_edits": 6
+    },
+    {
+      "source": {
+        "original": {
+          "path": "src/ov003/WorldMap_FindRoute.c",
+          "sha256": "dbe63a338e9fc5fcd69ef743b715e88f0d3d3f5c491860faf45e7a7965af9e35",
+          "bytes": 2573
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/effect_inputs/src/ov003/WorldMap_FindRoute.c",
+          "sha256": "dbe63a338e9fc5fcd69ef743b715e88f0d3d3f5c491860faf45e7a7965af9e35",
+          "bytes": 2573
+        }
+      },
+      "after_sha256": "173913f0e74d6df4e49cb967cca1224fa009efc44fdb78b87bf2bbd8197c86da",
+      "tokens": [
+        {
+          "offset": 376,
+          "old": "func_ov003_0213c4d0",
+          "new": "WorldMap_TestWorldRoutePointFlag"
+        },
+        {
+          "offset": 415,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        },
+        {
+          "offset": 1001,
+          "old": "func_ov003_0213c4d0",
+          "new": "WorldMap_TestWorldRoutePointFlag"
+        },
+        {
+          "offset": 1054,
+          "old": "func_ov003_0213c4d0",
+          "new": "WorldMap_TestWorldRoutePointFlag"
+        },
+        {
+          "offset": 1690,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        },
+        {
+          "offset": 1747,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        }
+      ],
+      "identifier_edits": 6
+    },
+    {
+      "source": {
+        "original": {
+          "path": "src/ov003/WorldMap_SearchShortestRoute.c",
+          "sha256": "7bc8baac2e004d3fc0dd029f71affb83012c55095d296e807d194442192eb28b",
+          "bytes": 3465
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/effect_inputs/src/ov003/WorldMap_SearchShortestRoute.c",
+          "sha256": "7bc8baac2e004d3fc0dd029f71affb83012c55095d296e807d194442192eb28b",
+          "bytes": 3465
+        }
+      },
+      "after_sha256": "09b3df5694d0c7db8f28a98e77dd27963eca9a6e582033f75355f791be2bce0a",
+      "tokens": [
+        {
+          "offset": 374,
+          "old": "func_ov003_0213c4d0",
+          "new": "WorldMap_TestWorldRoutePointFlag"
+        },
+        {
+          "offset": 413,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        },
+        {
+          "offset": 1236,
+          "old": "func_ov003_0213c4d0",
+          "new": "WorldMap_TestWorldRoutePointFlag"
+        },
+        {
+          "offset": 1288,
+          "old": "func_ov003_0213c4d0",
+          "new": "WorldMap_TestWorldRoutePointFlag"
+        },
+        {
+          "offset": 1365,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        },
+        {
+          "offset": 1440,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        }
+      ],
+      "identifier_edits": 6
+    },
+    {
+      "source": {
+        "original": {
+          "path": "src/ov003/WorldMap_UpdateAreaCursor.c",
+          "sha256": "2d1753ad478f2fce287cdabb4944441f3e76d172e921f98568b253f05e1374a1",
+          "bytes": 5744
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/effect_inputs/src/ov003/WorldMap_UpdateAreaCursor.c",
+          "sha256": "2d1753ad478f2fce287cdabb4944441f3e76d172e921f98568b253f05e1374a1",
+          "bytes": 5744
+        }
+      },
+      "after_sha256": "22dddcd5bc0464aa8c92a5409867337328dc1738420d2f5d11d65d6257541a53",
+      "tokens": [
+        {
+          "offset": 331,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        },
+        {
+          "offset": 897,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        },
+        {
+          "offset": 1743,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        },
+        {
+          "offset": 2205,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        }
+      ],
+      "identifier_edits": 4
+    },
+    {
+      "source": {
+        "original": {
+          "path": "src/ov003/func_ov003_0213c4d0.c",
+          "sha256": "ca9484966cc22035e066c0e42a829b6887882cfe261f8a560d43b587cda7cd85",
+          "bytes": 115
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/effect_inputs/src/ov003/func_ov003_0213c4d0.c",
+          "sha256": "ca9484966cc22035e066c0e42a829b6887882cfe261f8a560d43b587cda7cd85",
+          "bytes": 115
+        }
+      },
+      "after_sha256": "7947f25b6b7b2fc8cb3635c8fc16d2210ad1e7c0c54e65da693b1dd329e326e6",
+      "tokens": [
+        {
+          "offset": 58,
+          "old": "func_ov003_0213c4d0",
+          "new": "WorldMap_TestWorldRoutePointFlag"
+        }
+      ],
+      "identifier_edits": 1
+    },
+    {
+      "source": {
+        "original": {
+          "path": "src/ov003/func_ov003_0213c4e0.c",
+          "sha256": "04efe213fbc799507084841c1f607750896d47b0773e22d0466e26ab6252f026",
+          "bytes": 125
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/effect_inputs/src/ov003/func_ov003_0213c4e0.c",
+          "sha256": "04efe213fbc799507084841c1f607750896d47b0773e22d0466e26ab6252f026",
+          "bytes": 125
+        }
+      },
+      "after_sha256": "c7501a5c95037f805f02a5457abb04583941ee490d228bf0ac416c8fe0898263",
+      "tokens": [
+        {
+          "offset": 59,
+          "old": "func_ov003_0213c4e0",
+          "new": "WorldMap_TestAreaRouteNodeFlag"
+        }
+      ],
+      "identifier_edits": 1
+    }
+  ],
+  "all_effect_owners_have_exact_complete_certified_basis": true,
+  "inverse_exact": true,
+  "limits": "No prototypes/types/arguments/constants/operators/definitions added; configuration names only, no extent changes. Actual normal rename.py and Root native/full ROM gate remain required after peer and append-only authorization."
+}

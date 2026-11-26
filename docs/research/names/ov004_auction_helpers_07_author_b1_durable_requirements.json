@@ -1,0 +1,55 @@
+{
+  "status": "AUTHOR_RECOMMENDATIONS_FINAL_PEER_AUTHORITATIVE",
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/out.tsv",
+      "sha256": "33e70345e632f806d903941ed2beef6f4607db16255cd136f2f31a8354c16535",
+      "bytes": 6881
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/held.tsv",
+      "sha256": "b0f64a30bfdf9ae1699662d216b7772dbf9632c372d7dfc4897b22fb6ec56146",
+      "bytes": 604
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/historical_holds.json",
+      "sha256": "d157b278a85c3f2c1a2fa425a49bfab49cee1d1c69c818e907e813140127cbd9",
+      "bytes": 951
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/history_decision_precision.json",
+      "sha256": "280e44370b29f1d78e034f91f5d406156a1ed61fe4ecb1a396e8abcd87b92857",
+      "bytes": 1404
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/data10_disjoint_stage.json",
+      "sha256": "7f69019c289eb128ced66198a2463d9ec22ed1810060c8c7929dec2362b7a5ee",
+      "bytes": 1443
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/reused_prior_ABI.json",
+      "sha256": "5f91e567085335d89967c619872c79da688a803bc29eaac621ecc3606b2a2164",
+      "bytes": 3812
+    }
+  ],
+  "full_embed": [
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/evidence.md",
+      "sha256": "4a74f1e412920a58df2ba945b02ebd25e0989bb1b5ae154aaed71fb6da31c2b3",
+      "bytes": 8886
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/report.md",
+      "sha256": "51fb008efc4c7cf6b63666062a890be3c741000e66f7e24dced1738115cd8793",
+      "bytes": 968
+    }
+  ],
+  "full_historical_table": {
+    "path": "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/history/overlay_extra_02_unresolved.tsv",
+    "sha256": "ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131",
+    "bytes": 1603
+  },
+  "retain_all_enclosing_and_projection_proof_pins": true,
+  "mandatory_limits": "two old research holds retained; special0x20 not player/win-loss; progress raw flags and thresholds; partial arrays/NULL/division bounds; signed/u16 wrap; marked comparison not answer/default; countdown not AI; hidden r0 and task timing; exact two stopped guards and disjoint Data10 stage",
+  "independent_report_verdict_errata_to_be_added": true
+}

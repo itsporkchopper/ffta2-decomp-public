@@ -1,0 +1,112 @@
+{
+  "status": "PASS_STABLE_MAIN26584983_AND_ACTUAL_HELPERS03_STAGE",
+  "stable_main": "26584983f4ca80b58c10a3d642d8c02f52ab5b6d",
+  "exclusion_table": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/reviewed.tsv",
+    "sha256": "c539a6ed32d3877a3282849491d0e8dcc5b7242ed2a721bcd86e30b2755283ed",
+    "bytes": 4928
+  },
+  "eleven_aliases": {
+    "func_ov003_0213a170": "WorldMap_ProcessNodeEventActions",
+    "func_ov003_0213d2dc": "WorldMap_HideMenuButtonOnAuctionPhaseMismatch",
+    "func_ov003_0213a978": "WorldMap_CountAssignmentsByBidder",
+    "func_ov003_02139e78": "WorldMap_ProcessPendingActions",
+    "func_ov003_0213ae04": "WorldMap_ResetAuctionPhaseFlags",
+    "func_ov003_02138920": "WorldMap_AreNodeRemovalTransitionsIdle",
+    "func_ov003_0213aa0c": "WorldMap_AddAuctionBidderCandidates",
+    "func_ov003_0213b054": "WorldMap_AssignAuctionBidders",
+    "func_ov003_0213a8f0": "WorldMap_TryAddAssignedBidder",
+    "func_ov003_0213a920": "WorldMap_SeedAuctionBidderList",
+    "func_ov003_0213add0": "WorldMap_BuildAuctionBidderList"
+  },
+  "Root_actual_apply": {
+    "original": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/receipt.json",
+      "sha256": "baf3d393fda2b5f5bca1c6d4e95f30bce4d3534e1a5984ca9cec3bee46c44553",
+      "bytes": 12107
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/inputs/build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/receipt.json",
+      "sha256": "baf3d393fda2b5f5bca1c6d4e95f30bce4d3534e1a5984ca9cec3bee46c44553",
+      "bytes": 12107
+    }
+  },
+  "current_ten_sources": [
+    {
+      "path": "src/ov003/func_ov003_02132fe8.c",
+      "sha256": "471cf7b10a521748c6dd6cb6b643bec42794fa68a64a47710b9daaa323af26b0",
+      "bytes": 3490
+    },
+    {
+      "path": "src/ov003/func_ov003_021337f4.c",
+      "sha256": "4e81c287a0299f4834882b86339fa20e4f3b3b4432640d175d01fdfe32ce5999",
+      "bytes": 125
+    },
+    {
+      "path": "src/ov003/func_ov003_0213380c.c",
+      "sha256": "dcea0effe2e562c1ede7914265924e5414b7f60046928042326f8d3bc4a68ffe",
+      "bytes": 130
+    },
+    {
+      "path": "src/ov003/func_ov003_02135b84.c",
+      "sha256": "8899a6d256ed91df746bcebbea08a28b3ff7d3c4e06e2ec7bda329957dd66c4b",
+      "bytes": 1136
+    },
+    {
+      "path": "src/ov003/func_ov003_02135c48.c",
+      "sha256": "d91d2fda58c74f0ab84ef57bd1eb58c36994b7db346f72dbc2445e6af217235d",
+      "bytes": 1696
+    },
+    {
+      "path": "src/ov003/func_ov003_02135d80.c",
+      "sha256": "defa02a1ed22e258ebd4e7d38eec1baac2683dd13ccc72dbc71e2504fedc8f7a",
+      "bytes": 1696
+    },
+    {
+      "path": "src/ov003/func_ov003_02135eb8.c",
+      "sha256": "52de184a2f37260eb71d75e0b8aff7b4d0c5050f799e933f3874641346fffa5e",
+      "bytes": 1696
+    },
+    {
+      "path": "src/ov003/func_ov003_02135ff0.c",
+      "sha256": "baa48066ff6632a2b631c1957b611367be0e58800b2301d63b1a480415796ce2",
+      "bytes": 1696
+    },
+    {
+      "path": "src/ov003/func_ov003_0213c4d0.c",
+      "sha256": "ca9484966cc22035e066c0e42a829b6887882cfe261f8a560d43b587cda7cd85",
+      "bytes": 115
+    },
+    {
+      "path": "src/ov003/func_ov003_0213c4e0.c",
+      "sha256": "04efe213fbc799507084841c1f607750896d47b0773e22d0466e26ab6252f026",
+      "bytes": 125
+    }
+  ],
+  "all_ten_exact_from_stable_main": true,
+  "qualification": "All10 current target sources are byte-exact to stable main, or exact accepted11 identifier projection as measured in metadata.json. Actual application is external Root authority; no frontier apply claimed.",
+  "canonical": {
+    "original": {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "5d9854242efb3e12c0fde829c936b9286e8424a5835aea111858e37cdd832376",
+      "bytes": 678281
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "5d9854242efb3e12c0fde829c936b9286e8424a5835aea111858e37cdd832376",
+      "bytes": 678281
+    }
+  },
+  "registry": {
+    "original": {
+      "path": "tools/renames.txt",
+      "sha256": "ee4a92c2290d44342b41085e0d4e6d2b12b4abb7489dd9eff3ff82b74444bdeb",
+      "bytes": 148988
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/inputs/tools/renames.txt",
+      "sha256": "ee4a92c2290d44342b41085e0d4e6d2b12b4abb7489dd9eff3ff82b74444bdeb",
+      "bytes": 148988
+    }
+  }
+}

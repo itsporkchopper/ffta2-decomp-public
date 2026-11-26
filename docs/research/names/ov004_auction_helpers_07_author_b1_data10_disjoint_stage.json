@@ -1,0 +1,34 @@
+{
+  "status": "PASS_EXACT_DATA10_NAMESPACE_COMPOSITION_ALL31MODELS_UNCHANGED",
+  "Root_apply": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/root_apply/receipt.json",
+    "sha256": "c3e1edd14cdf648a4a427d1624b07468246566c6ec04a6b461dc74f1a8a155ac",
+    "bytes": 4478
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/root_apply/accepted.tsv",
+    "sha256": "9df50c906113cc741e66b007574e60d8de136ea1506a982d692050f119db93fe",
+    "bytes": 4792
+  },
+  "namespace_changes": [
+    {
+      "path": "config/usa/arm9/overlays/ov009/symbols.txt",
+      "before": "bf0880ad0ce19d26ba9500e01c3c945cc59df0be481f697f4ddadf0956d8b32d",
+      "after": "bc4fafe5c053083e75e4edb1a9dbacfb7d009a2be3b0d388e9c30097e5a854f1"
+    },
+    {
+      "path": "tools/renames.txt",
+      "before": "ee4a92c2290d44342b41085e0d4e6d2b12b4abb7489dd9eff3ff82b74444bdeb",
+      "after": "0c84352d1c07fdd4b08e20aea0bfd80d52fed59b2c5e49f90eca6cdf32146031"
+    },
+    {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "before": "5d9854242efb3e12c0fde829c936b9286e8424a5835aea111858e37cdd832376",
+      "after": "21d43909afe589f60a2b25f5e61df1b4373d36202000d4ee14e23f8f53335ae5"
+    }
+  ],
+  "model_count": 31,
+  "no_model_changes": true,
+  "source_changes_exact_receipt": "six OV009 C paths only; no selected/support file overlap",
+  "original_initial_and_partial_namespace_preserved": true
+}

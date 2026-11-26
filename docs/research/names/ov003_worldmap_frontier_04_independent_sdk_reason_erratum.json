@@ -1,0 +1,29 @@
+{
+  "status": "MANDATORY_REASON_ONLY_PRECISION",
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/out.tsv",
+    "sha256": "5bd7ecb58716422cfe2edafe258ac433dadc1e1aa293987734736450e8fdf827",
+    "bytes": 1010
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/independent_sdk/reviewed.tsv",
+    "sha256": "86867d4718954417398cb95b7e7ccff3589ba4ef1c5785e06e0bcb6f51fe88e8",
+    "bytes": 1060
+  },
+  "owner": "func_ov003_0213c4d0",
+  "before": "func\tfunc_ov003_0213c4d0\tWorldMap_TestWorldRoutePointFlag\tkeep\tQueries the existing saved flag for a world-route point: all qualified callers use this result to gate both endpoints in world-route search or the mapped area-point jump list. Preserves +1 then backend+0x50 arithmetic, low16 narrowing and raw flag return; no visited/unlocked/passable guarantee. Original definition remains void while callers read physical r0 from the unchanged tail-query chain. Conditional on explicit append-only authorization preserving the old canonical drop.",
+  "after": "func\tfunc_ov003_0213c4d0\tWorldMap_TestWorldRoutePointFlag\tkeep\tQueries the existing saved flag for a world-route point: world-route search callers test both edge endpoints, while the area-point jump-list caller tests each mapped candidate point after a separate reciprocal-link predicate. Preserves +1 then backend+0x50 arithmetic, low16 narrowing and raw flag return; no visited/unlocked/passable guarantee. Original definition remains void while callers read physical r0 from the unchanged tail-query chain. Conditional on explicit append-only authorization preserving the old canonical drop.",
+  "first_four_tuples_and_row_order_unchanged": true,
+  "reason": "BuildAreaJumpList tests mapped candidate id1/id2 only after its separate reciprocal-link predicate. Both endpoint flag checks belong to the route-search loops, not to each jump-list edge.",
+  "source": {
+    "path": "src/ov003/WorldMap_BuildAreaJumpList.c",
+    "sha256": "630120fd8da59ffe4c267fd4a5385adf165b84e3382bdef4297fa701f410cc79",
+    "bytes": 2836
+  },
+  "original_author_report": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/report.md",
+    "sha256": "b50f3b22d09346fd8048270da9aeb1ac7435d73e2aa3ce1bac93320f02c4661b",
+    "bytes": 2079
+  },
+  "no_source_or_compiler_change": true
+}

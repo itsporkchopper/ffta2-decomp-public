@@ -1,0 +1,13 @@
+{
+  "status": "ACTUAL_NAMESPACE_GUARD_F59B20_EXIT1_NOT_SEALED",
+  "differences": [
+    {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "captured": "5d9854242efb3e12c0fde829c936b9286e8424a5835aea111858e37cdd832376",
+      "current": "21d43909afe589f60a2b25f5e61df1b4373d36202000d4ee14e23f8f53335ae5",
+      "old_rows": 3375,
+      "current_rows": 3385
+    }
+  ],
+  "no_compiler_or_source_changes": true
+}

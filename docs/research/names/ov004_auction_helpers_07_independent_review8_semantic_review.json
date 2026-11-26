@@ -1,0 +1,22 @@
+{
+  "status": "PASS_ALL13_NAMES_TWO_REASON_PRECISIONS_TWO_HOLDS",
+  "whole_bodies_read": 31,
+  "additional_prior_complete_producers_read": 2,
+  "findings": [
+    "36420 full fixed layout1 handler alternates0/7 only under bit2;24 enabled updates, signed counters, initially hidden, no tutorial/input purpose.",
+    "39790 special bidder20 is a raw identifier, not player identity. Tie-group start controls indices0..2;u16 increment wraps before greater-than999 clamp. Main passes exact persistent counters.",
+    "b380 callback pointer fixedb090; labels depend on saved flags. Three description segments/registered hit rectangles/raw message13 outcomes preserve partial f80[1] view.",
+    "b74c andb554 advance ten persistent counters toward captured values; found gating is sequential and can permit multiple already-started counters, no uniform one-counter-per-tick claim. Signed phase/cadence16,division andthreshold flags preserved.",
+    "355c8 waits actual state2 then callback30; pad low2 orvalid-position touchflag2; CloseAndDestroy flag0 requestsclose then polls5.356f0 flag1 skipsactiveclose and polls5, not proof of a particular automatic-close flag.",
+    "c4cc capture/persistent progress block and ten pairs match Main getter +29ec; sideeffect helper updates rawthresholdflags/resources. Input gating/detail loops preserve unbounded waits and original callback ABI.",
+    "a964 stack6 entries/task payload pointers; exact child EFX query\u2192busy0\u2192state2 pointedbyte increment cap255. No all-animation completion or extra capacity promise.",
+    "ad30 raw probability byte threshold and schedule difference produce delay; task decrementsnonzero tozero and requests animation, no timer units or AI policy.",
+    "cb64 mask8only,marked comparison choice, task/sprite pause/resume and conditionalrelease; no yes/no/cancel claim.",
+    "39eac actual original blink producer leaves finder result inr0 through stores/pop despite void definition; caller saves and laterdeactivates raw value. Four message calls and indicatorvisibility are exact; no tutorial completion.",
+    "377fc Main destroys sprite system separately. Runtime cleanup requests taskkill without join, polls exactregistry predicate, then destroys VM and frees its returned +2c4 value; original argument/type quirks remain.",
+    "381f0/3864c prior research holds remain exact; shared creating caller does not classify whole widget/scene. No new canonical drops for retained research holds."
+  ],
+  "scope": "Global function identifiers only;no private type/member renaming or ABI repair.",
+  "holds_unchanged": true,
+  "compiler_native_actions": 0
+}

@@ -1,0 +1,16 @@
+{
+  "status": "AUTHOR_METADATA_GUARD_CORRECTION_ONLY",
+  "initial_script": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/diagnostics/01_root_apply_schema/author.py",
+    "sha256": "904cc50be714bdce9404ef3c74be71b3ad52383970d4132739f706172e72bdf2",
+    "bytes": 14874
+  },
+  "initial_log": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/diagnostics/01_root_apply_schema/author_run.log",
+    "sha256": "d4ead293605f7482539298f0fc50adc3c5405b71ad58cde51bffe920b22eeb2b",
+    "bytes": 291
+  },
+  "initial_chunk": "8864a8",
+  "initial_exit_code": 1,
+  "correction": "Root actual global application receipt has native[] perowner exit codes and aliases11, not a top-level exit_code. Corrected guard checks actual schema. Initial stop occurred before source effects, ROM or final inventory;0compiler/native/source variants."
+}

@@ -1,0 +1,1446 @@
+{
+  "status": "PASS_ORIGINAL_QUALIFIED_TARGET_ENVELOPES_AND_WRAPPER_ABI",
+  "images21": {
+    "main": {
+      "base": 33554432,
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": 33521664,
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": 41811968,
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": 33533216,
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": 34811840,
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": 34811840,
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": 34811840,
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": 34811840,
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": 34811840,
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": 34811840,
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": 34811840,
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": 34811840,
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": 34811840,
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": 34811840,
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": 34811840,
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": 34811840,
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": 34811840,
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": 34811840,
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": 34861248,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "envelopes": [
+    {
+      "owner": "func_ov003_02132fe8",
+      "module": "ov003",
+      "address": 34811880,
+      "bytes": 772,
+      "code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/original_ROM/ov003/func_ov003_02132fe8.bin",
+        "sha256": "41659ee6014ed16975d3bf87940f3f98d75e19fe4bef1ff1fec07cc8c3061d89",
+        "bytes": 772
+      }
+    },
+    {
+      "owner": "func_ov003_021337f4",
+      "module": "ov003",
+      "address": 34813940,
+      "bytes": 24,
+      "code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/original_ROM/ov003/func_ov003_021337f4.bin",
+        "sha256": "46c0e5e9281b613520a317dac26fc2d74892b379463fe0646f6eabdd997684ef",
+        "bytes": 24
+      }
+    },
+    {
+      "owner": "func_ov003_0213380c",
+      "module": "ov003",
+      "address": 34813964,
+      "bytes": 24,
+      "code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/original_ROM/ov003/func_ov003_0213380c.bin",
+        "sha256": "6a8c710476b01111ce7597ba99691f42336eef48a68ab6d2a7155f00d65dd13b",
+        "bytes": 24
+      }
+    },
+    {
+      "owner": "func_ov003_02135b84",
+      "module": "ov003",
+      "address": 34823044,
+      "bytes": 196,
+      "code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/original_ROM/ov003/func_ov003_02135b84.bin",
+        "sha256": "d0c291b7f858c506181aab5561962668f56afdb224abd67029ab6a3891473e04",
+        "bytes": 196
+      }
+    },
+    {
+      "owner": "func_ov003_02135c48",
+      "module": "ov003",
+      "address": 34823240,
+      "bytes": 312,
+      "code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/original_ROM/ov003/func_ov003_02135c48.bin",
+        "sha256": "1cca46806e09a9eb24ba384b13243ea996089cc16e28d2a1a58e2bf208d19787",
+        "bytes": 312
+      }
+    },
+    {
+      "owner": "func_ov003_02135d80",
+      "module": "ov003",
+      "address": 34823552,
+      "bytes": 312,
+      "code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/original_ROM/ov003/func_ov003_02135d80.bin",
+        "sha256": "1a5a826dde0ff04dd68660019a14f7d8cc2ad84f1ac47e3299fcb05d69b22740",
+        "bytes": 312
+      }
+    },
+    {
+      "owner": "func_ov003_02135eb8",
+      "module": "ov003",
+      "address": 34823864,
+      "bytes": 312,
+      "code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/original_ROM/ov003/func_ov003_02135eb8.bin",
+        "sha256": "a6f108f3b626fe79e7723b0685cba5680d9e7952c7eff0fc10fc55ffea696d83",
+        "bytes": 312
+      }
+    },
+    {
+      "owner": "func_ov003_02135ff0",
+      "module": "ov003",
+      "address": 34824176,
+      "bytes": 312,
+      "code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/original_ROM/ov003/func_ov003_02135ff0.bin",
+        "sha256": "1d0db9ec6fe248e8344db28bf536bf7a73da9a9c27180ddce08c0d751e624cee",
+        "bytes": 312
+      }
+    },
+    {
+      "owner": "func_ov003_0213c4d0",
+      "module": "ov003",
+      "address": 34850000,
+      "bytes": 16,
+      "code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/original_ROM/ov003/func_ov003_0213c4d0.bin",
+        "sha256": "05ee14094e8d00f83f195b833e1cb14f1ca83a309ca7bc325a6be76d7c8da3cb",
+        "bytes": 16
+      }
+    },
+    {
+      "owner": "func_ov003_0213c4e0",
+      "module": "ov003",
+      "address": 34850016,
+      "bytes": 24,
+      "code": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/original_ROM/ov003/func_ov003_0213c4e0.bin",
+        "sha256": "433cc687cbee96843f4368d4950a6557117bc4e5a45d54bf1db5b7e6a32dc7e3",
+        "bytes": 24
+      }
+    }
+  ],
+  "target_outgoing": [
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34811920,
+      "word": "0xebfb595f",
+      "kind": "arm_call",
+      "target": "MI_CpuFill8",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812036,
+      "word": "0xebfb5942",
+      "kind": "arm_call",
+      "target": "MI_CpuFill8",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812064,
+      "word": "0xebfd4814",
+      "kind": "arm_call",
+      "target": "Msg_GetString",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812096,
+      "word": "0xebfd480c",
+      "kind": "arm_call",
+      "target": "Msg_GetString",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812128,
+      "word": "0xebfd4804",
+      "kind": "arm_call",
+      "target": "Msg_GetString",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812164,
+      "word": "0xebfc8a69",
+      "kind": "arm_call",
+      "target": "func_02055ab0",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812172,
+      "word": "0xebfba942",
+      "kind": "arm_call",
+      "target": "func_0201d61c",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812192,
+      "word": "0xebfc826e",
+      "kind": "arm_call",
+      "target": "Obj_FindItemIndexById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812204,
+      "word": "0xebfc8d56",
+      "kind": "arm_call",
+      "target": "Obj_DisableChoiceById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812208,
+      "word": "0xebfba93d",
+      "kind": "arm_call",
+      "target": "func_0201d62c",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812228,
+      "word": "0xebfc8265",
+      "kind": "arm_call",
+      "target": "Obj_FindItemIndexById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812240,
+      "word": "0xebfc8d4d",
+      "kind": "arm_call",
+      "target": "Obj_DisableChoiceById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812248,
+      "word": "0xebfc816b",
+      "kind": "arm_call",
+      "target": "Obj_RequestOpenById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812260,
+      "word": "0xebfc80fc",
+      "kind": "arm_call",
+      "target": "Obj_GetStateById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812308,
+      "word": "0xebfe76ad",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812320,
+      "word": "0xeb00118a",
+      "kind": "arm_call",
+      "target": "WorldMap_ReleaseListedEffects",
+      "module": "ov003",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812324,
+      "word": "0xeb00114b",
+      "kind": "arm_call",
+      "target": "WorldMap_CreateEffectList",
+      "module": "ov003",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812336,
+      "word": "0xebfe5e53",
+      "kind": "arm_call",
+      "target": "func_020cab04",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812356,
+      "word": "0xebfc81c5",
+      "kind": "arm_call",
+      "target": "Obj_SetCurrentById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812372,
+      "word": "0xebfc80e0",
+      "kind": "arm_call",
+      "target": "Obj_GetStateById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812392,
+      "word": "0xebfc80db",
+      "kind": "arm_call",
+      "target": "Obj_GetStateById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812424,
+      "word": "0xebfc81c5",
+      "kind": "arm_call",
+      "target": "Obj_ClearCurrentById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812432,
+      "word": "0xebfc8210",
+      "kind": "arm_call",
+      "target": "Obj_GetChoiceIndexById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812452,
+      "word": "0xebfbad78",
+      "kind": "arm_call",
+      "target": "Obj_CloseAndDestroy",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812508,
+      "word": "0xebfe5e28",
+      "kind": "arm_call",
+      "target": "func_020cab04",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812528,
+      "word": "0xebff6713",
+      "kind": "arm_call",
+      "target": "func_0210cec4",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812540,
+      "word": "0xebfe5e00",
+      "kind": "arm_call",
+      "target": "func_020caa84",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812556,
+      "word": "0xebfe5e1c",
+      "kind": "arm_call",
+      "target": "func_020cab04",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812576,
+      "word": "0xebff6707",
+      "kind": "arm_call",
+      "target": "func_0210cec4",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812588,
+      "word": "0xebfe5df4",
+      "kind": "arm_call",
+      "target": "func_020caa84",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812628,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "module": "ov003",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812632,
+      "word": "0x213143d",
+      "kind": "load",
+      "target": "data_0213143d",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02132fe8",
+      "site": 34812648,
+      "word": "0x213143f",
+      "kind": "load",
+      "target": "data_0213143f",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_021337f4",
+      "site": 34813960,
+      "word": "0x20d0c20",
+      "kind": "load",
+      "target": "SaveData_SetFlag",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213380c",
+      "site": 34813984,
+      "word": "0x20d0bf8",
+      "kind": "load",
+      "target": "SaveData_GetFlag",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135b84",
+      "site": 34823116,
+      "word": "0xebfded2c",
+      "kind": "arm_call",
+      "target": "UiElements_BuildFromLayout",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135b84",
+      "site": 34823148,
+      "word": "0xebfdf2e6",
+      "kind": "arm_call",
+      "target": "UiObj_SetRect",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135b84",
+      "site": 34823172,
+      "word": "0xebfdf2ee",
+      "kind": "arm_call",
+      "target": "UiObj_SetDrawPriority",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135b84",
+      "site": 34823196,
+      "word": "0xebfdef19",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135b84",
+      "site": 34823200,
+      "word": "0xebfde850",
+      "kind": "arm_call",
+      "target": "UiElement_UpdateImagePolygonIds",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135b84",
+      "site": 34823212,
+      "word": "0xebfdf2f1",
+      "kind": "arm_call",
+      "target": "Stub_ReturnZero",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135b84",
+      "site": 34823236,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "module": "ov003",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135c48",
+      "site": 34823312,
+      "word": "0xebfdecfb",
+      "kind": "arm_call",
+      "target": "UiElements_BuildFromLayout",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135c48",
+      "site": 34823344,
+      "word": "0xebfdf2b5",
+      "kind": "arm_call",
+      "target": "UiObj_SetRect",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135c48",
+      "site": 34823368,
+      "word": "0xebfdf2bd",
+      "kind": "arm_call",
+      "target": "UiObj_SetDrawPriority",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135c48",
+      "site": 34823392,
+      "word": "0xebfdeee8",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135c48",
+      "site": 34823448,
+      "word": "0xebfde791",
+      "kind": "arm_call",
+      "target": "UiElement_SetVisibleWithChildren",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135c48",
+      "site": 34823488,
+      "word": "0xebfde79e",
+      "kind": "arm_call",
+      "target": "func_020afbc0",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135c48",
+      "site": 34823508,
+      "word": "0xebfdeecb",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135c48",
+      "site": 34823512,
+      "word": "0xebfde802",
+      "kind": "arm_call",
+      "target": "UiElement_UpdateImagePolygonIds",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135c48",
+      "site": 34823524,
+      "word": "0xebfdf2a3",
+      "kind": "arm_call",
+      "target": "Stub_ReturnZero",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135c48",
+      "site": 34823548,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "module": "ov003",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135d80",
+      "site": 34823624,
+      "word": "0xebfdecad",
+      "kind": "arm_call",
+      "target": "UiElements_BuildFromLayout",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135d80",
+      "site": 34823656,
+      "word": "0xebfdf267",
+      "kind": "arm_call",
+      "target": "UiObj_SetRect",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135d80",
+      "site": 34823680,
+      "word": "0xebfdf26f",
+      "kind": "arm_call",
+      "target": "UiObj_SetDrawPriority",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135d80",
+      "site": 34823704,
+      "word": "0xebfdee9a",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135d80",
+      "site": 34823760,
+      "word": "0xebfde743",
+      "kind": "arm_call",
+      "target": "UiElement_SetVisibleWithChildren",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135d80",
+      "site": 34823800,
+      "word": "0xebfde750",
+      "kind": "arm_call",
+      "target": "func_020afbc0",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135d80",
+      "site": 34823820,
+      "word": "0xebfdee7d",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135d80",
+      "site": 34823824,
+      "word": "0xebfde7b4",
+      "kind": "arm_call",
+      "target": "UiElement_UpdateImagePolygonIds",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135d80",
+      "site": 34823836,
+      "word": "0xebfdf255",
+      "kind": "arm_call",
+      "target": "Stub_ReturnZero",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135d80",
+      "site": 34823860,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "module": "ov003",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135eb8",
+      "site": 34823936,
+      "word": "0xebfdec5f",
+      "kind": "arm_call",
+      "target": "UiElements_BuildFromLayout",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135eb8",
+      "site": 34823968,
+      "word": "0xebfdf219",
+      "kind": "arm_call",
+      "target": "UiObj_SetRect",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135eb8",
+      "site": 34823992,
+      "word": "0xebfdf221",
+      "kind": "arm_call",
+      "target": "UiObj_SetDrawPriority",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135eb8",
+      "site": 34824016,
+      "word": "0xebfdee4c",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135eb8",
+      "site": 34824072,
+      "word": "0xebfde6f5",
+      "kind": "arm_call",
+      "target": "UiElement_SetVisibleWithChildren",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135eb8",
+      "site": 34824112,
+      "word": "0xebfde702",
+      "kind": "arm_call",
+      "target": "func_020afbc0",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135eb8",
+      "site": 34824132,
+      "word": "0xebfdee2f",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135eb8",
+      "site": 34824136,
+      "word": "0xebfde766",
+      "kind": "arm_call",
+      "target": "UiElement_UpdateImagePolygonIds",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135eb8",
+      "site": 34824148,
+      "word": "0xebfdf207",
+      "kind": "arm_call",
+      "target": "Stub_ReturnZero",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135eb8",
+      "site": 34824172,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "module": "ov003",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135ff0",
+      "site": 34824248,
+      "word": "0xebfdec11",
+      "kind": "arm_call",
+      "target": "UiElements_BuildFromLayout",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135ff0",
+      "site": 34824280,
+      "word": "0xebfdf1cb",
+      "kind": "arm_call",
+      "target": "UiObj_SetRect",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135ff0",
+      "site": 34824304,
+      "word": "0xebfdf1d3",
+      "kind": "arm_call",
+      "target": "UiObj_SetDrawPriority",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135ff0",
+      "site": 34824328,
+      "word": "0xebfdedfe",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135ff0",
+      "site": 34824384,
+      "word": "0xebfde6a7",
+      "kind": "arm_call",
+      "target": "UiElement_SetVisibleWithChildren",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135ff0",
+      "site": 34824424,
+      "word": "0xebfde6b4",
+      "kind": "arm_call",
+      "target": "func_020afbc0",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135ff0",
+      "site": 34824444,
+      "word": "0xebfdede1",
+      "kind": "arm_call",
+      "target": "UiElement_FindById",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135ff0",
+      "site": 34824448,
+      "word": "0xebfde718",
+      "kind": "arm_call",
+      "target": "UiElement_UpdateImagePolygonIds",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135ff0",
+      "site": 34824460,
+      "word": "0xebfdf1b9",
+      "kind": "arm_call",
+      "target": "Stub_ReturnZero",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135ff0",
+      "site": 34824484,
+      "word": "0x213f0a0",
+      "kind": "load",
+      "target": "gWorldMap",
+      "module": "ov003",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4d0",
+      "site": 34850012,
+      "word": "0x20cad30",
+      "kind": "load",
+      "target": "func_020cad30",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4e0",
+      "site": 34850036,
+      "word": "0x20d0bf8",
+      "kind": "load",
+      "target": "SaveData_GetFlag",
+      "module": "main",
+      "addend": 0,
+      "ambiguous": false
+    }
+  ],
+  "target_incoming": [
+    {
+      "owner": "func_ov003_02132fe8",
+      "source": "WorldMap_RunMenu",
+      "module": "ov003",
+      "site": 34814140,
+      "word": "0xebfffdc9",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_021337f4",
+      "source": "WorldMap_TravelAreaRoute",
+      "module": "ov003",
+      "site": 34842532,
+      "word": "0xebffe412",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_021337f4",
+      "source": "WorldMap_RunAreaMap",
+      "module": "ov003",
+      "site": 34854308,
+      "word": "0xebffd892",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_021337f4",
+      "source": "WorldMap_RunAreaMap",
+      "module": "ov003",
+      "site": 34854444,
+      "word": "0xebffd870",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213380c",
+      "source": "WorldMap_HandleMapViewMessage",
+      "module": "ov003",
+      "site": 34827056,
+      "word": "0xebfff335",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213380c",
+      "source": "WorldMap_HandleMapViewMessage",
+      "module": "ov003",
+      "site": 34827148,
+      "word": "0xebfff31e",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213380c",
+      "source": "WorldMap_TestReciprocalAreaLink",
+      "module": "ov003",
+      "site": 34849856,
+      "word": "0xebffdcf1",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213380c",
+      "source": "WorldMap_IsRouteEdgePassable",
+      "module": "ov003",
+      "site": 34850132,
+      "word": "0xebffdcac",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213380c",
+      "source": "WorldMap_IsRouteEdgePassable",
+      "module": "ov003",
+      "site": 34850196,
+      "word": "0xebffdc9c",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135b84",
+      "source": "WorldMap_Init",
+      "module": "ov003",
+      "site": 34833656,
+      "word": "0x2135b84",
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135c48",
+      "source": "WorldMap_Init",
+      "module": "ov003",
+      "site": 34833660,
+      "word": "0x2135c48",
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135d80",
+      "source": "WorldMap_Init",
+      "module": "ov003",
+      "site": 34833664,
+      "word": "0x2135d80",
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135eb8",
+      "source": "WorldMap_Init",
+      "module": "ov003",
+      "site": 34833668,
+      "word": "0x2135eb8",
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_02135ff0",
+      "source": "WorldMap_Init",
+      "module": "ov003",
+      "site": 34833672,
+      "word": "0x2135ff0",
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4d0",
+      "source": "WorldMap_BuildRouteTree",
+      "module": "ov003",
+      "site": 34850396,
+      "word": "0xebffff9b",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4d0",
+      "source": "WorldMap_BuildRouteTree",
+      "module": "ov003",
+      "site": 34850416,
+      "word": "0xebffff96",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4d0",
+      "source": "WorldMap_SearchShortestRoute",
+      "module": "ov003",
+      "site": 34851624,
+      "word": "0xebfffe68",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4d0",
+      "source": "WorldMap_SearchShortestRoute",
+      "module": "ov003",
+      "site": 34851644,
+      "word": "0xebfffe63",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4d0",
+      "source": "WorldMap_FindRoute",
+      "module": "ov003",
+      "site": 34852284,
+      "word": "0xebfffdc3",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4d0",
+      "source": "WorldMap_FindRoute",
+      "module": "ov003",
+      "site": 34852304,
+      "word": "0xebfffdbe",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4d0",
+      "source": "WorldMap_BuildAreaJumpList",
+      "module": "ov003",
+      "site": 34857188,
+      "word": "0xebfff8f9",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4d0",
+      "source": "WorldMap_BuildAreaJumpList",
+      "module": "ov003",
+      "site": 34857436,
+      "word": "0xebfff8bb",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4e0",
+      "source": "WorldMap_UpdateAreaCursor",
+      "module": "ov003",
+      "site": 34848380,
+      "word": "0xeb000197",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4e0",
+      "source": "WorldMap_UpdateAreaCursor",
+      "module": "ov003",
+      "site": 34848656,
+      "word": "0xeb000152",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4e0",
+      "source": "WorldMap_UpdateAreaCursor",
+      "module": "ov003",
+      "site": 34848800,
+      "word": "0xeb00012e",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4e0",
+      "source": "WorldMap_BuildRouteTree",
+      "module": "ov003",
+      "site": 34850440,
+      "word": "0xebffff94",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4e0",
+      "source": "WorldMap_BuildRouteTree",
+      "module": "ov003",
+      "site": 34850464,
+      "word": "0xebffff8e",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4e0",
+      "source": "WorldMap_SearchShortestRoute",
+      "module": "ov003",
+      "site": 34851664,
+      "word": "0xebfffe62",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4e0",
+      "source": "WorldMap_SearchShortestRoute",
+      "module": "ov003",
+      "site": 34851688,
+      "word": "0xebfffe5c",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4e0",
+      "source": "WorldMap_FindRoute",
+      "module": "ov003",
+      "site": 34852452,
+      "word": "0xebfffd9d",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_ov003_0213c4e0",
+      "source": "WorldMap_FindRoute",
+      "module": "ov003",
+      "site": 34852476,
+      "word": "0xebfffd97",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    }
+  ],
+  "critical_words": {
+    "func_ov003_0213c4d0": [
+      "0xe59fc004",
+      "0xe2800001",
+      "0xe12fff1c",
+      "0x20cad30"
+    ],
+    "func_ov003_0213c4e0": [
+      "0xe280006a",
+      "0xe1a00800",
+      "0xe59fc004",
+      "0xe1a00820",
+      "0xe12fff1c",
+      "0x20d0bf8"
+    ],
+    "func_ov003_021337f4": [
+      "0xe2800e4e",
+      "0xe1a00800",
+      "0xe59fc004",
+      "0xe1a00820",
+      "0xe12fff1c",
+      "0x20d0c20"
+    ],
+    "func_ov003_0213380c": [
+      "0xe2800e4e",
+      "0xe1a00800",
+      "0xe59fc004",
+      "0xe1a00820",
+      "0xe12fff1c",
+      "0x20d0bf8"
+    ],
+    "func_020cad30": [
+      "0xe2800050",
+      "0xe1a00800",
+      "0xe59fc004",
+      "0xe1a00820",
+      "0xe12fff1c",
+      "0x20d0bf8"
+    ],
+    "SaveData_GetFlag": [
+      "0xe92d4010",
+      "0xe59f1018",
+      "0xe1a04000",
+      "0xe1540001",
+      "0x81a04001",
+      "0xebfffff4",
+      "0xe1a01004",
+      "0xebfee696",
+      "0xe8bd8010",
+      "0x7ff"
+    ],
+    "SaveData_SetFlag": [
+      "0xe92d4038",
+      "0xe59f2020",
+      "0xe1a05000",
+      "0xe1550002",
+      "0xe1a04001",
+      "0x81a05002",
+      "0xebffffe9",
+      "0xe1a01005",
+      "0xe1a02004",
+      "0xebfee696",
+      "0xe8bd8038",
+      "0x7ff"
+    ]
+  },
+  "c4d0": "LDRip/add r0,1/BXip to020cad30; that callee adds0x50,narrows16 and tails toGetFlag. Physical query result r0 returns to callers despite existing void-C definition. No signature fix.",
+  "c4e0": "ADD r0,0x6a, shifts narrow16, LDRip/BXip toSaveData_GetFlag. Existing per-TU signed/formal widths unchanged.",
+  "setter": "337f4 tail preserves r1 although one-formal C definition; callers pass1 and actualSaveData_SetFlag accepts second value. Retain hold and all original ABI.",
+  "flag_backend": "Exact original getter/setter clamps its raw index to0x7ff; no new caller validation or range promise."
+}

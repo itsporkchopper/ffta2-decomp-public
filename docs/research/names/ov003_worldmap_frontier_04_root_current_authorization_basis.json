@@ -1,0 +1,60 @@
+{
+  "head": "199e6a5cd290b7ea4513a26dbb5545b4360d8528",
+  "status": "VERIFIED_FRONTIER_PROJECTION_AND_OLD_DROPS",
+  "native_projections_pending": {
+    "src/ov003/WorldMap_BuildAreaJumpList.c": {
+      "before": "630120fd8da59ffe4c267fd4a5385adf165b84e3382bdef4297fa701f410cc79",
+      "after": "034f8711da3bb063de819567f4c090a49cda368fe639377ec14777902fd1b9bc",
+      "identifiers": 3
+    },
+    "src/ov003/WorldMap_BuildRouteTree.c": {
+      "before": "395a5df5c059b2aed62ae7023b5c16b718773c53140992c7444cd44e2a0675c4",
+      "after": "d87c3728422a7e50b9937440db5b3eeb650793ae5b84aaa7b624d015e4ef2529",
+      "identifiers": 6
+    },
+    "src/ov003/WorldMap_FindRoute.c": {
+      "before": "dbe63a338e9fc5fcd69ef743b715e88f0d3d3f5c491860faf45e7a7965af9e35",
+      "after": "173913f0e74d6df4e49cb967cca1224fa009efc44fdb78b87bf2bbd8197c86da",
+      "identifiers": 6
+    },
+    "src/ov003/WorldMap_SearchShortestRoute.c": {
+      "before": "7bc8baac2e004d3fc0dd029f71affb83012c55095d296e807d194442192eb28b",
+      "after": "09b3df5694d0c7db8f28a98e77dd27963eca9a6e582033f75355f791be2bce0a",
+      "identifiers": 6
+    },
+    "src/ov003/WorldMap_UpdateAreaCursor.c": {
+      "before": "2d1753ad478f2fce287cdabb4944441f3e76d172e921f98568b253f05e1374a1",
+      "after": "22dddcd5bc0464aa8c92a5409867337328dc1738420d2f5d11d65d6257541a53",
+      "identifiers": 4
+    },
+    "src/ov003/func_ov003_0213c4d0.c": {
+      "before": "ca9484966cc22035e066c0e42a829b6887882cfe261f8a560d43b587cda7cd85",
+      "after": "7947f25b6b7b2fc8cb3635c8fc16d2210ad1e7c0c54e65da693b1dd329e326e6",
+      "identifiers": 1
+    },
+    "src/ov003/func_ov003_0213c4e0.c": {
+      "before": "04efe213fbc799507084841c1f607750896d47b0773e22d0466e26ab6252f026",
+      "after": "c7501a5c95037f805f02a5457abb04583941ee490d228bf0ac416c8fe0898263",
+      "identifiers": 1
+    }
+  },
+  "keeps_candidate": 2,
+  "holds": 8,
+  "prior_drops": [
+    {
+      "line": 185,
+      "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+      "row_sha256_without_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+      "owner": "func_ov003_0213c4e0"
+    },
+    {
+      "line": 186,
+      "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+      "row_sha256_without_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+      "owner": "func_ov003_0213c4d0"
+    }
+  ],
+  "canonical_preapplication": "21d43909afe589f60a2b25f5e61df1b4373d36202000d4ee14e23f8f53335ae5",
+  "canonical_current_append_save_data10": "9df50c906113cc741e66b007574e60d8de136ea1506a982d692050f119db93fe",
+  "decision_pending_exact_independent_seal": true
+}
