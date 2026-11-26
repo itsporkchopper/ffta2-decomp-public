@@ -275,6 +275,10 @@ records ten reviewed aliases across seven resource keys, two buffer
 pointers, and a backup lock ID. The two-byte return-code export
 remains open pending evidence for its second byte.
 
+The [Save Menu ROM gate](ov009_save_menu_data_01_full_gate.json)
+passed at `199e6a5c`, verifying six C source hashes and 117 linked
+data exports.
+
 [World Map route flag tests](ov003_worldmap_frontier_04_independent_sdk_report.md)
 records two names backed by route and cursor callers. Eight function
 holds and both earlier ledger rows are preserved.
