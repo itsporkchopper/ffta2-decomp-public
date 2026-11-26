@@ -44,7 +44,7 @@ extern void UnitActor_QueueAnimationWaitByUnit(u32 id);
 extern void BattleVisual_QueueActorRenderCopyTransition(UnitActionStepStateAccess *o, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void UnitActor_QueueAnimationByUnit(u32 id, u32 a, u32 b, u32 c, u32 d);
 extern s32 func_0207da14(UnitVisualLinkAccess *e);
-extern void func_0206e668(u32 id, s32 b);
+extern void UnitActor_QueueAnimationPreloadByUnit(u32 id, s32 b);
 extern s32 func_0207da88(UnitVisualLinkAccess *e);
 extern void func_02021c9c(u32 v);
 extern void func_0206deec(u32 a, s16 *b);
@@ -202,7 +202,7 @@ tail:
         UnitVisualLinkAccess *nextLink = BattleVisual_FindUnitLink(visualState->actionContext, nextUnit, startIndex + 1);
         if (nextLink == 0) return -1;
         if (func_0207da14(nextLink) == 0) {
-            switch (nextLink->steps[0].animationId < 0xff) { default: func_0206e668(nextUnit, nextLink->steps[0].animationId); case 0: break; }
+            switch (nextLink->steps[0].animationId < 0xff) { default: UnitActor_QueueAnimationPreloadByUnit(nextUnit, nextLink->steps[0].animationId); case 0: break; }
         }
         if ((visualState->f28 << 24) >> 31) {
             if (nextLink->renderSourceUnit != 0) {

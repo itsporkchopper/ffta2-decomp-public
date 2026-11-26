@@ -7,7 +7,7 @@ extern s32 Unit_GetDirection(s32);
 extern void UnitActor_QueueAnimationByUnit(s32, s32, s32, s32, s32);
 extern void UnitActor_QueuePositionMoveByUnit(s32, s32, s32, s32, s32);
 
-s32 func_02096f28(s32 a, s32 f1, s32 f2, s32 n, s16 y0, s16 d, s32 last)
+s32 EventScript_QueueUnitPositionMove(s32 a, s32 f1, s32 f2, s32 n, s16 y0, s16 d, s32 last)
 {
     s32 h;
     s16 lx, lu, ly;

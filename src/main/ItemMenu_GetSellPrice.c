@@ -3,7 +3,7 @@
 typedef struct { u16 f0; u16 f2; u16 pad[6]; u16 baseSellPrice; } E;
 typedef struct { u16 f0; u16 baseSellPrice; } R;
 extern E *ItemData_GetRecord(u32);
-extern R *func_020cb400(u32);
+extern R *SystemData_GetShopItemEntry(u32);
 extern R *func_020cb444(u32);
 extern s32 func_0210ac3c(u32);
 #pragma opt_lifetimes off
@@ -22,7 +22,7 @@ u32 ItemMenu_GetSellPrice(u32 itemId)
     }
     if (itemId >= 0x19c && itemId < 0x1af) inRange = 1; else inRange = 0;
     if (inRange != 0) {
-        price = (float)func_020cb400(itemId)->baseSellPrice;
+        price = (float)SystemData_GetShopItemEntry(itemId)->baseSellPrice;
         price *= priceScale;
         return (u32)price;
     }

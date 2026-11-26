@@ -22,7 +22,7 @@ extern s32 func_02072a84(u32 *a, s32 n, u32 x, u32 y);
 extern s32 Unit_GetTilePosition(s32 o, u8 *x, u8 *y);
 extern void MapCursor_SetTilePosition(u8 x, u8 y);
 extern s32 func_02072ffc(u8 *g, u16 k, s32 obj, s32 obj2, s16 *p5, s16 *p6, u8 p7, u8 p8, s32 p9, void *buf, s32 cnt);
-extern void func_020e035c(u8 a, s16 b);
+extern void UiWindow_SetPercentAndValue(u8 a, s16 b);
 extern s32 func_020c37a8(s32 a);
 extern void func_02072e3c(u8 *g, s32 n, s32 obj, u16 r4v, s32 p5, u8 A, u8 B, u8 C, u8 D, s32 E, s32 F, s32 G, void *arr, s32 an);
 extern s32 func_020e02d4(s32 a);
@@ -140,7 +140,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
     if (p9 == 0 && cnt44 > 0) {
         t40 = func_02072ffc(g, wp->f0, obj, arr138[i9], &s64, &s62, p6, p7, p10 != 0, buf88, 4);
         if (func_02047068(wp->f0) == 0) {
-            func_020e035c(s64, s62);
+            UiWindow_SetPercentAndValue(s64, s62);
         }
     }
     flag30 = 0;
@@ -210,7 +210,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
                 }
                 Sound_PlayMenuEffect(6);
                 if (func_02047068(wp->f0) == 0) {
-                    func_020e035c(s60, s5e);
+                    UiWindow_SetPercentAndValue(s60, s5e);
                 }
             } else if (r10 & 0x220) {
                 i9 = (s32)((u32)i9 - 1);
@@ -223,7 +223,7 @@ s32 func_020733c8(u8 *outp, u8 *g, s32 obj, Pp *P, H *wp, u8 p6, u8 p7, s32 p8, 
                 }
                 Sound_PlayMenuEffect(6);
                 if (func_02047068(wp->f0) == 0) {
-                    func_020e035c(s60, s5e);
+                    UiWindow_SetPercentAndValue(s60, s5e);
                 }
             }
         }

@@ -16,7 +16,7 @@ extern u32 func_020582bc(u32, u32);
 extern AnimationCacheEntryAccess *List_FindByKey(AnimationCacheEntryAccess *, u32);
 extern AnimationCacheEntryAccess *List_Remove(AnimationCacheEntryAccess *, AnimationCacheEntryAccess *);
 extern AnimationCacheEntryAccess *List_Prepend(AnimationCacheEntryAccess *, AnimationCacheEntryAccess *);
-extern void func_0203f4bc(u32, SpriteAnimationFlagsAccess *, SpriteAnimationFlagsAccess *);
+extern void SpriteAnim_TransferRenderState(u32, SpriteAnimationFlagsAccess *, SpriteAnimationFlagsAccess *);
 extern void UnitActor_ApplyAnimationDirection(void *, AnimationCacheEntryAccess *, u32, u32);
 extern void func_0203ed18(SpriteAnimationFlagsAccess *, u32, u32);
 
@@ -41,7 +41,7 @@ body:
     manager->projectionCacheHeads[i] = List_Prepend(manager->projectionCacheHeads[i], entry);
     if (manager->projectionAnimationEntries[i] != 0) {
         manager->projectionAnimationEntries[i]->animation->animationFlags &= ~1;
-        func_0203f4bc(manager->spriteManager, entry->animation, manager->projectionAnimationEntries[i]->animation);
+        SpriteAnim_TransferRenderState(manager->spriteManager, entry->animation, manager->projectionAnimationEntries[i]->animation);
     }
     entry->animation->animationFlags |= 1;
     entry->animation->animationFlags &= ~0x80;

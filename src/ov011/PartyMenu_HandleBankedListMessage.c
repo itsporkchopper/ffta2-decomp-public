@@ -103,7 +103,7 @@ extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
 extern void *PartyMenu_GetSelectedEntry(PartyMenuBankedWindowAccess *);
 extern void func_021121a0(void);
-extern void func_021116a0(void *, u32);
+extern void ItemInfo_RequestUnitTransition(void *, u32);
 extern void func_02111714(void *);
 extern void func_020e639c(void);
 extern void func_0211218c(void);
@@ -127,7 +127,7 @@ extern s32 func_02101b84(void);
 extern void ItemInfo_RequestRefresh(void);
 extern void PartyMenu_PreviewEquipmentSelection(PartyMenuBankedWindowAccess *, s32);
 extern s32 HelpWindow_IsClosed(void);
-extern void func_020e0c38(u32, u32);
+extern void UiTextPanel_SetHitRectsEnabled(u32, u32);
 extern void func_020e0c78(u32, u32);
 extern void Sound_PlayMenuEffect(u32);
 extern void Sound_PlayMenuHenseiEffect(u32);
@@ -172,8 +172,8 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
             window->lo = 4;
             *(u32 *)window->messageWindowIdBytes = PartyMenu_CreateMessageWindow(window->messageId, 0, 1, (u8)window->lo, 0);
             UiObj_SetHitTestEnabled(window->listChild, 0);
-            func_020e0c38(0x49, 0);
-            func_020e0c38(0x24, 0);
+            UiTextPanel_SetHitRectsEnabled(0x49, 0);
+            UiTextPanel_SetHitRectsEnabled(0x24, 0);
         }
         break;
     case 4:
@@ -184,7 +184,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
             if (listState->b3 == 2) {
                 func_021121a0();
             } else {
-                func_021116a0(PartyMenu_GetSelectedEntry(window), 0);
+                ItemInfo_RequestUnitTransition(PartyMenu_GetSelectedEntry(window), 0);
             }
             window->f12 = 0;
         }
@@ -312,8 +312,8 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
                 window->f15 = 0;
                 window->f16 = 0;
                 window->b1fc = 6;
-                func_020e0c38(0x49, 1);
-                func_020e0c38(0x24, 1);
+                UiTextPanel_SetHitRectsEnabled(0x49, 1);
+                UiTextPanel_SetHitRectsEnabled(0x24, 1);
             }
         }
         break;

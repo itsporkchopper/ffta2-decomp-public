@@ -36,7 +36,7 @@ typedef struct {
     u8 buf[16];
 } W;
 
-void func_02112b20(u8 *o, s32 id, s16 v)
+void Obj_ShowMessageAndWaitForInput(u8 *o, s32 id, s16 v)
 {
     W w;
     s32 r;

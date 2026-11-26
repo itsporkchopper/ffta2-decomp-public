@@ -10,7 +10,7 @@ extern void BattleVisual_ApplyUnitVisualStateRecord(s32, void *, s32, E *, s32, 
 extern void BattleVisual_QueueUnitValueIndicators(void *, E *, s32);
 extern void UnitActor_QueueAnimationByUnit(void *, s32, s32, s32, s32);
 static inline BOOL lt(E *e) { return e->f0a < 0xff; }
-s32 func_02081e54(S *s, void *x)
+s32 BattleVisual_ApplyUnitVisualStateSequence(S *s, void *x)
 {
     u8 buf[8];
     E *e;

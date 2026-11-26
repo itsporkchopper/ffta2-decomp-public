@@ -22,7 +22,7 @@ extern void SpriteFrame_InitRuntime(P *, void *, u32, u32);
 extern void *SpriteFrame_QueueTextureUpload(void *, void *);
 extern s32 GraphicsTransferQueue_ContainsTransfer(void *, void *);
 extern void Mem_Free(void *);
-void func_020ecbb0(O *o, s32 b, T *t, u32 d)
+void BattleVisual_LoadArrowFrame(O *o, s32 b, T *t, u32 d)
 {
     char buf[0x104];
     void *h;

@@ -9,7 +9,7 @@ extern u32 FX_ModS32(s32, s32);
 extern void MI_CpuCopy8(u8 *, void *, u32);
 extern void Text_Copy(u8 *, u8 *);
 
-void func_02085620(void)
+void SaveData_SetMetadataTextFromMessage(void)
 {
     u8 *a;
     E *e;

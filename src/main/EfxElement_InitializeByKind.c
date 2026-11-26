@@ -8,7 +8,7 @@ extern s32 func_020e7f04(u8 *p, s32 a, s32 b);
 extern s32 func_0204a758(u8 *p, s32 a, s32 b);
 extern s32 func_020d1020(u8 *p, s32 a, s32 b);
 extern s32 func_020d6478(u8 *p, s32 a, s32 b);
-extern s32 func_020d6cec(u8 *p, s32 a, s32 b);
+extern s32 Fog_InitializeEffectState(u8 *p, s32 a, s32 b);
 extern s32 func_020f0214(u8 *p, s32 a, s32 b);
 extern s32 func_020f9ca8(u8 *p, s32 a, s32 b);
 s32 EfxElement_InitializeByKind(u8 *element, s32 nodeContext, s32 b)
@@ -23,7 +23,7 @@ s32 EfxElement_InitializeByKind(u8 *element, s32 nodeContext, s32 b)
     case 0xd2: return func_0204a758(element, nodeContext, b);
     case 0xd4: return func_020d1020(element, nodeContext, b);
     case 0xd5: return func_020d6478(element, nodeContext, b);
-    case 0xd6: return func_020d6cec(element, nodeContext, b);
+    case 0xd6: return Fog_InitializeEffectState(element, nodeContext, b);
     case 1: case 3: case 4: case 6: case 7: case 8: case 9: case 10: case 11: case 12: break;
     case 0xf: return func_020f0214(element, nodeContext, b);
     case 0x10: return func_020f9ca8(element, nodeContext, b);

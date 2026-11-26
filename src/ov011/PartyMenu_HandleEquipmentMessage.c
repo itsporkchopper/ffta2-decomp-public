@@ -64,7 +64,7 @@ extern void PartyMenu_PreviewStoredEquipmentItem(PartyMenuEquipmentWindowAccess 
 extern void func_0210a6e4(s32);
 extern void ItemInfo_ClearStatComparison(void);
 extern void ItemInfo_RequestRefresh(void);
-extern s32 func_021116a0(void *, s32);
+extern s32 ItemInfo_RequestUnitTransition(void *, s32);
 extern void ItemInfo_SetComparisonItem(u16);
 extern s32 func_02101b84(void);
 extern void UiObj_HideTree(void *);
@@ -159,7 +159,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
                 ItemInfo_ClearStatComparison();
                 ItemInfo_RequestRefresh();
                 if (self->f1) {
-                    func_021116a0(self->context->selectedEntryRecord->unit, 0);
+                    ItemInfo_RequestUnitTransition(self->context->selectedEntryRecord->unit, 0);
                     self->f1 = 0;
                 }
                 break;
@@ -228,7 +228,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
             break;
         case 0x8004:
             if (self->f1) {
-                if (func_021116a0(self->context->selectedEntryRecord->unit, 0) != 0) {
+                if (ItemInfo_RequestUnitTransition(self->context->selectedEntryRecord->unit, 0) != 0) {
                     self->f1 = 0;
                     self->f0 = 1;
                 }

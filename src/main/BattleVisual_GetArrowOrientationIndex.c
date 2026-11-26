@@ -4,7 +4,7 @@ extern void VEC_Subtract(s32, s32, V *);
 extern s32 FX_Atan2Idx(s32, s32);
 extern s32 VEC_Mag(V *);
 #pragma opt_propagation off
-u8 func_020eca98(s32 a, s32 b)
+u8 BattleVisual_GetArrowOrientationIndex(s32 a, s32 b)
 {
     V v, w;
     u32 r4;

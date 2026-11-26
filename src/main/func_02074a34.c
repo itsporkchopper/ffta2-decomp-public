@@ -8,7 +8,7 @@ extern u8 *UnitActor_FindByUnit(u8 *a, u32 b);
 extern u8 Unit_GetDirection(u32 a);
 extern void UnitActor_GetAnimationId(u8 *a);
 extern u8 MapCursor_GetMode(void);
-extern void func_02047dd8(void *a, u32 b);
+extern void BattleVisual_LoadDirectionCursorFrame(void *a, u32 b);
 extern u32 func_0206558c(u32 a);
 extern void func_020727a0(u32 a, u32 b, u32 c);
 extern u32 Unit_GetNthWeapon(u32 a, u32 b);
@@ -78,7 +78,7 @@ u32 func_02074a34(u32 a, u8 *b, u32 c, u32 *d, u32 x, u32 f8, u32 t)
     dir0 = Unit_GetDirection(c);
     UnitActor_GetAnimationId((u8 *)p);
     tk = MapCursor_GetMode();
-    func_02047dd8(&xx, *(u32 *)(b + 0xc000 + 0x90c));
+    BattleVisual_LoadDirectionCursorFrame(&xx, *(u32 *)(b + 0xc000 + 0x90c));
     if (func_0206558c(c) == 0) *(X **)(b + 0xc000 + 0x920) = &xx;
     {
         u16 h4 = p->h3c;

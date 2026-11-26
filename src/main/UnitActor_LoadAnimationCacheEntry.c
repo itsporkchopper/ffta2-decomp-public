@@ -22,7 +22,7 @@ extern AnimationCacheEntryAccess *List_Prepend(AnimationCacheEntryAccess *, Anim
 extern BOOL func_02040040(SpriteAnimationAccess *);
 extern void func_0203f2f8(SpriteAnimationAccess *, u32);
 extern void SpriteAnim_SetPaused(SpriteAnimationAccess *, u32);
-extern void func_0203f4bc(u32, SpriteAnimationAccess *, SpriteAnimationAccess *);
+extern void SpriteAnim_TransferRenderState(u32, SpriteAnimationAccess *, SpriteAnimationAccess *);
 extern void func_0203e0e0(u32, SpriteAnimationAccess *);
 extern BOOL func_0203eeb8(SpriteAnimationAccess *, u32);
 extern void UnitActorManager_SetAnimationFrame(ActorManagerAccess *, ActorAnimationAccess *, u32);
@@ -106,7 +106,7 @@ l790:
         goto l8c4;
     }
     if (actor->animationEntry != 0 && entry != actor->animationEntry) {
-        func_0203f4bc(manager->spriteManager, entry->animation, actor->animationEntry->animation);
+        SpriteAnim_TransferRenderState(manager->spriteManager, entry->animation, actor->animationEntry->animation);
     }
     if (preloadMode == 0 && actor->animationEntry != 0) {
         actor->animationEntry->animation->animationFlags &= ~1;
@@ -162,7 +162,7 @@ lcond:
     } else {
         if (func_02040040(entry->animation)) {
             if (actor->animationEntry != 0) {
-                func_0203f4bc(manager->spriteManager, entry->animation, actor->animationEntry->animation);
+                SpriteAnim_TransferRenderState(manager->spriteManager, entry->animation, actor->animationEntry->animation);
             }
             if (preloadMode == 0 && actor->animationEntry != 0) {
                 actor->animationEntry->animation->animationFlags &= ~1;

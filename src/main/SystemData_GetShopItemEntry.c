@@ -2,7 +2,7 @@
 
 extern u8 *SystemData_GetTable(u32 id);
 
-u8 *func_020cb400(s32 idx)
+u8 *SystemData_GetShopItemEntry(s32 idx)
 {
     u8 *t = SystemData_GetTable(17);
     if (t == 0) {

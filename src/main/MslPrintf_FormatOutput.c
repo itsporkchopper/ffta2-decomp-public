@@ -24,8 +24,8 @@ extern char *MslPrintf_FormatDecimalFloat(long double num, char *buff, Fmt f);
 extern char *MslPrintf_FormatHexFloat(long double num, char *buff, Fmt f);
 extern s32 wcstombs(char *dst, const void *src, u32 n);
 extern void *memchr(const void *s, int c, u32 n);
-extern const char data_0211bd24[];
-extern const char data_0211bd28[];
+extern const char gMslPrintfWideEmptyStorage[];
+extern const char gMslPrintfNarrowEmptyStorage[];
 
 #define VA32(ap) (*(s32 *)((ap += 4) - 4))
 
@@ -199,7 +199,7 @@ s32 MslPrintf_FormatOutput(WriteProc cb, void *ctx, const char *format_ptr, char
             if (format.len == 5) {
                 const void *ws = (const void *)VA32(arg);
                 if (ws == 0) {
-                    ws = data_0211bd24;
+                    ws = gMslPrintfWideEmptyStorage;
                 }
                 if (wcstombs(buff, ws, 512) < 0) {
                     goto conversion_error;
@@ -209,7 +209,7 @@ s32 MslPrintf_FormatOutput(WriteProc cb, void *ctx, const char *format_ptr, char
                 buff_ptr = (char *)VA32(arg);
             }
             if (buff_ptr == 0) {
-                buff_ptr = (char *)data_0211bd28;
+                buff_ptr = (char *)gMslPrintfNarrowEmptyStorage;
             }
             if (format.alt) {
                 num_chars = *(u8 *)buff_ptr++;

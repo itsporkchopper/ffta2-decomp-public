@@ -21,7 +21,7 @@ extern s32 GraphicsTransferQueue_ContainsTransfer(s32 a, s32 b);
 extern void Mem_Free(A *a);
 
 #pragma opt_lifetimes off
-void func_02047dd8(B **out, W *w)
+void BattleVisual_LoadDirectionCursorFrame(B **out, W *w)
 {
     s32 r6;
     s32 r7;

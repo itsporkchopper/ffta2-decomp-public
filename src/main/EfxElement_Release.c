@@ -23,7 +23,7 @@ extern void EfxTransform_ReleaseByKeyAndContext(s32, s32);
 extern void func_0204a83c();
 extern void func_020d29d4(Q *);
 extern void func_020d6b50(Q *);
-extern void func_020d6f44(Q *);
+extern void Fog_CleanupEffectState(Q *);
 extern void func_02041560(Q *);
 extern void func_020e8494(Q *);
 extern void func_020fa1f8(Q *);
@@ -44,7 +44,7 @@ void EfxElement_Release(Q *element, R *node)
         func_020d6b50(element);
         break;
     case 0xd6:
-        func_020d6f44(element);
+        Fog_CleanupEffectState(element);
         break;
     case 0xd:
         func_02041560(element);

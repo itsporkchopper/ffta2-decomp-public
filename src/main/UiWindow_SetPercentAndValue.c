@@ -30,7 +30,7 @@ extern void UiObj_ShowTree(O *o);
 extern u8 *UiTexture_GetRect(void *a, s32 b);
 
 #pragma opt_lifetimes off
-void func_020e035c(u8 v, s32 w)
+void UiWindow_SetPercentAndValue(u8 v, s32 w)
 {
     E *hs[3];
     s32 i;

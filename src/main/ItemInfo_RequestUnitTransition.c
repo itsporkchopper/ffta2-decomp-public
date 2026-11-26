@@ -4,7 +4,7 @@ extern struct { u8 f0, f1; u8 pad_a[2]; u16 h4; u8 pad_b[2]; u32 f8; u32 fc; u32
 extern s32 MenuTransition_Start(s32 a, s32 b);
 extern void ItemInfo_SetUnit(s32 a);
 
-s32 func_021116a0(s32 a, s32 b)
+s32 ItemInfo_RequestUnitTransition(s32 a, s32 b)
 {
     s32 r;
     if (gItemInfoState.f28 == 0) {

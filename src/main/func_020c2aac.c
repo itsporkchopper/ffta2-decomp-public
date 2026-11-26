@@ -28,7 +28,7 @@ extern s32 UnitList_CollectUnits(s32, s32, s32 *, s32);
 extern s32 Unit_GetProperty(s32, s32);
 extern s32 func_02062228(s32, s32);
 extern s32 func_020c2a20(s32);
-extern s32 func_020c292c(O *, const char *, s32, void *);
+extern s32 FileEntry_LoadFormattedBlocking(O *, const char *, s32, void *);
 extern s32 ScriptVm_GetContextSizeForProgram(s32, s32);
 extern s32 Mem_AllocHeap6OrHeap5Tail(s32);
 extern s32 Mem_AllocFromHeap(s32, s32, s32, s32);
@@ -133,7 +133,7 @@ c1:
     }
     avg = func_020c2a20(p0);
     t->f7e = (u8)avg;
-    n = (t->f18 = func_020c292c(p1, data_0211d4cc, avg, &t->fc));
+    n = (t->f18 = FileEntry_LoadFormattedBlocking(p1, data_0211d4cc, avg, &t->fc));
     i = 0;
     cnt = ScriptVm_GetContextSizeForProgram(n, 0x1000);
     if (cnt > 0) i = cnt;

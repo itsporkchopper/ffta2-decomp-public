@@ -39,7 +39,7 @@ extern u32 Unit_ClearEquipmentForReplacement(PartyMenuEquipmentUnitAccess *, u8,
 extern void Unit_SetEquipmentSlot(PartyMenuEquipmentUnitAccess *, u8, u16, s32);
 extern void func_ov011_02140f20(void *, u16);
 extern void func_0210a748(s32);
-extern void func_021116a0(PartyMenuEquipmentUnitAccess *, s32);
+extern void ItemInfo_RequestUnitTransition(PartyMenuEquipmentUnitAccess *, s32);
 
 void PartyMenu_ApplyEquipmentReplacement(PartyMenuEquipmentReplacementAccess *self) {
     PartyMenuEquipmentUnitAccess *unit;
@@ -74,7 +74,7 @@ cond:
     self->phase = 5;
     self->delayCounter = 0x20;
     if (self->f1) {
-        func_021116a0(unit, 0);
+        ItemInfo_RequestUnitTransition(unit, 0);
         self->f1 = 0;
     }
 }

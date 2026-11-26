@@ -31,12 +31,12 @@ typedef struct { char b[5]; } B5;
 typedef struct { char b[4]; } B4;
 
 extern const u16 gMslCharacterClasses[];
-extern const char data_0211bcf4[5];
-extern const char data_0211bcfc[5];
+extern const char gMslPrintfNegativeUppercaseInfinityStorage[5];
+extern const char gMslPrintfNegativeLowercaseInfinityStorage[5];
 extern const char gMslPrintfUppercaseInfinity[4];
 extern const char gMslPrintfLowercaseInfinity[4];
-extern const char data_0211bd0c[5];
-extern const char data_0211bd14[5];
+extern const char gMslPrintfNegativeUppercaseNaNStorage[5];
+extern const char gMslPrintfNegativeLowercaseNaNStorage[5];
 extern const char gMslPrintfUppercaseNaN[4];
 extern const char gMslPrintfLowercaseNaN[4];
 
@@ -92,7 +92,7 @@ char *MslPrintf_FormatDecimalFloat(double x, char *buff, Fmt f)
     case 'I':
         if (x < 0.0) {
             p = buff - 5;
-            if (ISUPPER(conv)) { sB5 = (const B5 *)data_0211bcf4; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)data_0211bcfc; *(B5 *)p = *sB5; }
+            if (ISUPPER(conv)) { sB5 = (const B5 *)gMslPrintfNegativeUppercaseInfinityStorage; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)gMslPrintfNegativeLowercaseInfinityStorage; *(B5 *)p = *sB5; }
         } else {
             p = buff - 4;
             if (ISUPPER(conv)) { sB4 = (const B4 *)gMslPrintfUppercaseInfinity; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)gMslPrintfLowercaseInfinity; *(B4 *)p = *sB4; }
@@ -101,7 +101,7 @@ char *MslPrintf_FormatDecimalFloat(double x, char *buff, Fmt f)
     case 'N':
         if (dec.sign) {
             p = buff - 5;
-            if (ISUPPER(conv)) { sB5 = (const B5 *)data_0211bd0c; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)data_0211bd14; *(B5 *)p = *sB5; }
+            if (ISUPPER(conv)) { sB5 = (const B5 *)gMslPrintfNegativeUppercaseNaNStorage; *(B5 *)p = *sB5; } else { sB5 = (const B5 *)gMslPrintfNegativeLowercaseNaNStorage; *(B5 *)p = *sB5; }
         } else {
             p = buff - 4;
             if (ISUPPER(conv)) { sB4 = (const B4 *)gMslPrintfUppercaseNaN; *(B4 *)p = *sB4; } else { sB4 = (const B4 *)gMslPrintfLowercaseNaN; *(B4 *)p = *sB4; }

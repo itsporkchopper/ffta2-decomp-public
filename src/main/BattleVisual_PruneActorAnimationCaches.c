@@ -3,7 +3,7 @@ extern u8 *Battle_GetContext(void);
 extern s32 UnitActor_GetAnimationIdOrNone(u8 *a);
 extern void UnitActor_PruneAnimationCaches(u8 *a, u8 *b, s32 c);
 
-void func_0206e60c(void)
+void BattleVisual_PruneActorAnimationCaches(void)
 {
     u8 *p = *(u8 **)(Battle_GetContext() + 0xc000 + 0x358);
     goto cond;

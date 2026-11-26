@@ -13,7 +13,7 @@ extern void GX_DisableBankForSubBGExtPltt(void);
 extern void GX_DisableBankForSubOBJExtPltt(void);
 extern void GX_DisableBankForLCDC(void);
 
-void func_0202107c(void)
+void Graphics_DisableVramBankMappings(void)
 {
     GX_DisableBankForBG();
     GX_DisableBankForOBJ();

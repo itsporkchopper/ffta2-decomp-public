@@ -9,7 +9,7 @@ extern void FileEntry_Close(s32);
 extern s32 Mem_AllocHeap5(void);
 extern void FileEntry_StartRead(s32, s32, s32);
 extern s32 FileEntry_IsDone(s32);
-s32 func_020c292c(O *o, s32 a, s32 b, T *t)
+s32 FileEntry_LoadFormattedBlocking(O *o, s32 a, s32 b, T *t)
 {
     u8 buf[0x104];
     s32 r;
@@ -21,7 +21,7 @@ s32 func_020c292c(O *o, s32 a, s32 b, T *t)
     if (r == 0) {
         FileEntry_Close(t->f0);
         t->f0 = 0;
-        return func_020c292c(o, a, b, t);
+        return FileEntry_LoadFormattedBlocking(o, a, b, t);
     }
     t->f4 = Mem_AllocHeap5();
     FileEntry_StartRead(t->f0, t->f4, r);

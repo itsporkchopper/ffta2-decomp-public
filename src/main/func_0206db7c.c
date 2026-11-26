@@ -2,7 +2,7 @@
 extern u8 *Battle_GetContext(void);
 extern void func_0206dbec(void);
 extern s32 func_020eca4c(u32, u32, u32, u32);
-extern void func_020ecbb0(u8 *, s32, u32, u32);
+extern void BattleVisual_LoadArrowFrame(u8 *, s32, u32, u32);
 void func_0206db7c(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f)
 {
     s32 r;
@@ -14,6 +14,6 @@ void func_0206db7c(u32 a, u32 b, u32 c, u32 d, u32 e, u32 f)
     }
     {
         u8 *p = Battle_GetContext();
-        func_020ecbb0(p + 0xc5e0, r, f, *(u32 *)(*(u8 **)(Battle_GetContext() + 0xc454) + 8));
+        BattleVisual_LoadArrowFrame(p + 0xc5e0, r, f, *(u32 *)(*(u8 **)(Battle_GetContext() + 0xc454) + 8));
     }
 }

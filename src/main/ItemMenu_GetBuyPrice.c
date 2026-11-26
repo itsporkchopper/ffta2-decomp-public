@@ -7,7 +7,7 @@ typedef struct { u16 baseBuyPrice; } C;
 extern u8 *func_020bd270(void);
 extern A *func_020cb2cc(u32 a);
 extern B *ItemData_GetRecord(u32 a);
-extern C *func_020cb400(u32 a);
+extern C *SystemData_GetShopItemEntry(u32 a);
 extern BOOL func_0210ac3c(void);
 
 u32 ItemMenu_GetBuyPrice(u32 itemId)
@@ -31,7 +31,7 @@ u32 ItemMenu_GetBuyPrice(u32 itemId)
         if (itemId >= 0x19c && itemId < 0x1af) inRange = 1; else inRange = 0;
         if (inRange == 0) return 0;
         {
-            float price = (float)func_020cb400(itemId)->baseBuyPrice;
+            float price = (float)SystemData_GetShopItemEntry(itemId)->baseBuyPrice;
             price *= priceScale;
             return (u32)price;
         }

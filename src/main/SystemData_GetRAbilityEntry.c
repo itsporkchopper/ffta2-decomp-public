@@ -1,6 +1,6 @@
 #include "types.h"
 extern u32 *SystemData_GetTable(s32 n);
-u32 *func_020cb0ac(s32 i)
+u32 *SystemData_GetRAbilityEntry(s32 i)
 {
     u32 *t = SystemData_GetTable(6);
     if (t == 0) return 0;

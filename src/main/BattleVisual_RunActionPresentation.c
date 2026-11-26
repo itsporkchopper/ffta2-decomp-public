@@ -21,7 +21,7 @@ extern void BattleVisual_QueueAnimationAndWaitForQueues(ActionPresentationContex
 extern void func_0206dbec(void);
 extern s32 func_0206ef30(void);
 extern void func_0206ed84(void);
-extern void func_0206e60c(void);
+extern void BattleVisual_PruneActorAnimationCaches(void);
 extern void func_020832e8(void);
 extern s32 func_02083314(void);
 extern void func_02042788(void);
@@ -91,7 +91,7 @@ b1:
     battleContext->task->yield(1);
 c1:
     if (*(s32 *)(Battle_GetContext() + 0x3dd0) != 0) goto b1;
-    func_0206e60c();
+    BattleVisual_PruneActorAnimationCaches();
     func_020832e8();
     goto c2;
 b2:

@@ -8,7 +8,7 @@ extern void G3X_SetFogTable(void *p);
 extern void func_0208ff48(s32 a, s32 b);
 extern u8 *Battle_GetContext(void);
 extern void UnitActor_SetFogEnabled(N *n, s32 v);
-void func_020d6f44(O *o)
+void Fog_CleanupEffectState(O *o)
 {
     u8 i = 0;
     R *r = o->f10;

@@ -14,7 +14,7 @@ extern BOOL func_02040040(u8 *o);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 *SpriteAnim_Create(u8 *a, u32 b, u32 c, u32 d, u32 e);
 extern void func_0203e0e0(u8 *a, u8 *o);
-extern void func_0203f4bc(u8 *a, u8 *o1, u8 *o2);
+extern void SpriteAnim_TransferRenderState(u8 *a, u8 *o1, u8 *o2);
 static inline BOOL bit2(u32 x) { return (x & 2) != 0; }
 BOOL Auction_ProcessSpriteAnimationCommand(u8 *spriteSystem, Ctx *context, Cmd *command) {
     Node *cacheEntry;
@@ -50,7 +50,7 @@ BOOL Auction_ProcessSpriteAnimationCommand(u8 *spriteSystem, Ctx *context, Cmd *
     cacheEntry->animation[0x5b] = context->f3a;
     if (context->currentSpriteEntry != 0) {
         *(u32 *)(context->currentSpriteEntry->animation + 0x144) &= ~1;
-        func_0203f4bc(spriteSystem + 0x1ec + 0x3c00, cacheEntry->animation, context->currentSpriteEntry->animation);
+        SpriteAnim_TransferRenderState(spriteSystem + 0x1ec + 0x3c00, cacheEntry->animation, context->currentSpriteEntry->animation);
     }
     context->currentSpriteEntry = cacheEntry;
     *(u32 *)(cacheEntry->animation + 0x144) |= 1;

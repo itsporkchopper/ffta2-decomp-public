@@ -12,7 +12,7 @@ typedef struct { u8 pad[8]; ArrowCurveVisualStateAccess *visualState; void (*yie
 typedef struct { u8 pad[8]; u16 soundId; } ItemEffectSoundAccess;
 
 extern V4 Curve_EvaluatePointF32(void *obj, s32 mode, float t);
-extern I3 *func_020eca98(I3 *a, I3 *b);
+extern I3 *BattleVisual_GetArrowOrientationIndex(I3 *a, I3 *b);
 extern s32 func_020ecb28(s32 a, s32 b);
 extern void Battle_ClearArrowCardInstances(void);
 extern void func_0206dc48(s32 a, s32 b, s32 c, u32 d, u32 e, u32 f);
@@ -79,7 +79,7 @@ void BattleVisual_RunArrowCurveTask(ArrowCurveTaskAccess *task) {
     sa.z = 100.0f * va.z;
     conv3(&ia, &sa);
     conv3(&ib, &sb);
-    arrowDirectionIndex = (s32)func_020eca98(&ia, &ib);
+    arrowDirectionIndex = (s32)BattleVisual_GetArrowOrientationIndex(&ia, &ib);
     t = 0.0f;
     goto cond;
 body:
@@ -87,7 +87,7 @@ body:
     conv3(&ia, &va);
     conv3(&ib, &vb);
     if (0.0f != t) {
-        segmentDirection = (s32)func_020eca98(&ia, &ib);
+        segmentDirection = (s32)BattleVisual_GetArrowOrientationIndex(&ia, &ib);
         arrowDirectionIndex = func_020ecb28(arrowDirectionIndex, segmentDirection);
     }
     Battle_ClearArrowCardInstances();

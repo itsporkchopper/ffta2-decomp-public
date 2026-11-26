@@ -18,7 +18,7 @@ extern u32 OS_AllocFromHeap(u32 a, u32 b, u32 c);
 extern u32 NNS_FndCreateExpHeapEx(u32 a, u32 b, u32 c);
 extern void NNS_FndSetAllocModeForExpHeap(u32 a, u32 b);
 
-void func_0201eed8(u32 a, u32 b, s32 c, u32 d)
+void Mem_InitializeArenaHeap(u32 a, u32 b, s32 c, u32 d)
 {
     s32 *tab = gArenaBackingHeapIds;
     E *e = Mem_GetHeapEntry(b);

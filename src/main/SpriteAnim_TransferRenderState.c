@@ -18,7 +18,7 @@ extern u32 SpriteAnim_ArePaletteUpdatesEnabled(O *c);
 extern void SpriteAnim_SetPaletteUpdatesEnabled(O *b, u32 v);
 
 #pragma opt_strength_reduction off
-void func_0203f4bc(A *a, O *b, O *c)
+void SpriteAnim_TransferRenderState(A *a, O *b, O *c)
 {
     E *pb;
     E *pc;

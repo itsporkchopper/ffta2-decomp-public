@@ -12,20 +12,20 @@ typedef struct {
 
 extern void __str2dec(decimal *, const char *, s16);
 extern void MslDecimal_MultiplySignificands(decimal *, const decimal *, const decimal *);
-extern const char data_0211bd30[];
-extern const char data_0211bd60[];
+extern const char gMslDecimalTwoToNegative64DigitsStorage[];
+extern const char gMslDecimalTwoToNegative53DigitsStorage[];
 extern const char gMslDecimalTwoToNegative32Digits[];
-extern const char data_0211bda0[];
-extern const char data_0211bdb0[];
-extern const char data_0211bdb8[];
-extern const char data_0211bdc0[];
-extern const char data_0211bdc8[];
+extern const char gMslDecimalTwoToNegative16DigitsStorage[];
+extern const char gMslDecimalTwoToNegative8DigitsStorage[];
+extern const char gMslDecimalTwoToNegative7DigitsStorage[];
+extern const char gMslDecimalTwoToNegative6DigitsStorage[];
+extern const char gMslDecimalTwoToNegative5DigitsStorage[];
 extern const char gMslDecimalTwoToNegative4Digits[];
 extern const char gMslDecimalTwoToNegative3Digits[];
-extern const char data_0211bdd8[];
-extern const char data_0211bddc[];
-extern const char data_0211bde0[];
-extern const char data_0211bde4[];
+extern const char gMslDecimalTwoToNegative2DigitsStorage[];
+extern const char gMslDecimalTwoToNegative1DigitsStorage[];
+extern const char gMslDecimalTwoTo0DigitsStorage[];
+extern const char gMslDecimalTwoTo1DigitsStorage[];
 extern const char data_0211bde8[];
 extern const char data_0211bdec[];
 extern const char data_0211bdf0[];
@@ -41,28 +41,28 @@ void MslDecimal_ConvertPowerOfTwo(decimal *result, s32 n)
 
     switch (n) {
     case -64:
-        __str2dec(result, data_0211bd30, -20);
+        __str2dec(result, gMslDecimalTwoToNegative64DigitsStorage, -20);
         return;
     case -53:
-        __str2dec(result, data_0211bd60, -16);
+        __str2dec(result, gMslDecimalTwoToNegative53DigitsStorage, -16);
         return;
     case -32:
         __str2dec(result, gMslDecimalTwoToNegative32Digits, -10);
         return;
     case -16:
-        __str2dec(result, data_0211bda0, -5);
+        __str2dec(result, gMslDecimalTwoToNegative16DigitsStorage, -5);
         return;
     case -8:
-        __str2dec(result, data_0211bdb0, -3);
+        __str2dec(result, gMslDecimalTwoToNegative8DigitsStorage, -3);
         return;
     case -7:
-        __str2dec(result, data_0211bdb8, -3);
+        __str2dec(result, gMslDecimalTwoToNegative7DigitsStorage, -3);
         return;
     case -6:
-        __str2dec(result, data_0211bdc0, -2);
+        __str2dec(result, gMslDecimalTwoToNegative6DigitsStorage, -2);
         return;
     case -5:
-        __str2dec(result, data_0211bdc8, -2);
+        __str2dec(result, gMslDecimalTwoToNegative5DigitsStorage, -2);
         return;
     case -4:
         __str2dec(result, gMslDecimalTwoToNegative4Digits, -2);
@@ -71,16 +71,16 @@ void MslDecimal_ConvertPowerOfTwo(decimal *result, s32 n)
         __str2dec(result, gMslDecimalTwoToNegative3Digits, -1);
         return;
     case -2:
-        __str2dec(result, data_0211bdd8, -1);
+        __str2dec(result, gMslDecimalTwoToNegative2DigitsStorage, -1);
         return;
     case -1:
-        __str2dec(result, data_0211bddc, -1);
+        __str2dec(result, gMslDecimalTwoToNegative1DigitsStorage, -1);
         return;
     case 0:
-        __str2dec(result, data_0211bde0, 0);
+        __str2dec(result, gMslDecimalTwoTo0DigitsStorage, 0);
         return;
     case 1:
-        __str2dec(result, data_0211bde4, 0);
+        __str2dec(result, gMslDecimalTwoTo1DigitsStorage, 0);
         return;
     case 2:
         __str2dec(result, data_0211bde8, 0);
@@ -109,9 +109,9 @@ void MslDecimal_ConvertPowerOfTwo(decimal *result, s32 n)
         if (n & 1) {
             d2 = *result;
             if (n > 0) {
-                __str2dec(&d1, data_0211bde4, 0);
+                __str2dec(&d1, gMslDecimalTwoTo1DigitsStorage, 0);
             } else {
-                __str2dec(&d1, data_0211bddc, -1);
+                __str2dec(&d1, gMslDecimalTwoToNegative1DigitsStorage, -1);
             }
             MslDecimal_MultiplySignificands(result, &d2, &d1);
         }

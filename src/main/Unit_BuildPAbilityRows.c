@@ -22,7 +22,7 @@ typedef struct {
 
 extern void MI_CpuFill8(void *p, s32 v, u32 n);
 extern u32 Unit_GetProperty(void *w, s32 k);
-extern AbilityProgressRecordView *func_020cb0fc(u32 id);
+extern AbilityProgressRecordView *SystemData_GetPAbilityEntry(u32 id);
 extern s32 Unit_TestAbilityLearningFilter(void *w, s32 id, s32 a, AbilityListQueryView *f, s32 *out);
 
 u32 Unit_BuildPAbilityRows(u32 clearRowCount, AbilityListRowView *out, void *unit, AbilityListQueryView *query)
@@ -41,7 +41,7 @@ u32 Unit_BuildPAbilityRows(u32 clearRowCount, AbilityListRowView *out, void *uni
     id = 0x353;
     goto cond;
 body:
-    if (func_020cb0fc(id)->progressIndex == 0xff) goto next;
+    if (SystemData_GetPAbilityEntry(id)->progressIndex == 0xff) goto next;
     buf = 0;
     if (query->f28 == 0 && equippedAbilityId != id) goto next;
     if (Unit_TestAbilityLearningFilter(unit, id, 0, query, &buf) == 0) goto next;

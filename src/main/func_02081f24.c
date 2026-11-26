@@ -30,7 +30,7 @@ extern s32 func_0205d368(void *, void *, s32, s32);
 extern s32 func_020fae00(void *, s32, s32);
 extern void func_020face4(void *, s32);
 extern void func_020ba308(void);
-extern void func_02081e54(void);
+extern void BattleVisual_ApplyUnitVisualStateSequence(void);
 void func_02081f24(u8 *s, void *list, T *t)
 {
     W w;
@@ -61,9 +61,9 @@ b0:
     w.o.f14 = n;
     w.o.f20 = w.b1;
     w.o.f1c = n;
-    w.o.f10 = (void *)func_02081e54;
+    w.o.f10 = (void *)BattleVisual_ApplyUnitVisualStateSequence;
     w.o.f21 = w.b0;
-    w.o.f18 = (void *)func_02081e54;
+    w.o.f18 = (void *)BattleVisual_ApplyUnitVisualStateSequence;
     func_020250a8(w.o.f24, Unit_GetDirection(n->f10));
     EfxPool_CreateInstance(&w.o);
 l1:

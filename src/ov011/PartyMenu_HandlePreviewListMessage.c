@@ -74,7 +74,7 @@ extern s32 PartyMenu_DispatchWindowCallback(PartyMenuPreviewWindowAccess *, Msg 
 extern void PartyMenu_CycleDisplayedAbilityGroup(PartyMenuPreviewWindowAccess *);
 extern void func_020e0c78(s32, s32);
 extern void *PartyMenu_GetSelectedEntry(PartyMenuPreviewWindowAccess *);
-extern s32 func_021116a0(void *, s32);
+extern s32 ItemInfo_RequestUnitTransition(void *, s32);
 extern s32 func_02111664(void *);
 extern s32 ItemInfo_RequestItemTransition(u16, s32, s32);
 extern void Sound_PlayMenuEffect(s32);
@@ -168,7 +168,7 @@ s32 PartyMenu_HandlePreviewListMessage(PartyMenuPreviewWindowAccess *self, Msg *
             func_020e0c78(0x20, 0);
             if (self->f12) {
                 if (self->context->f13) {
-                    if (func_021116a0(PartyMenu_GetSelectedEntry(self), 0) != 0) {
+                    if (ItemInfo_RequestUnitTransition(PartyMenu_GetSelectedEntry(self), 0) != 0) {
                         self->f12 = 0;
                         self->f13 = 1;
                     }
