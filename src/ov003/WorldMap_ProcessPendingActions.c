@@ -26,7 +26,7 @@ extern void func_020caa84(u32 *a, u32 b);
 extern void WorldMap_PlayFlaggedMusicAndEffect(u32 *a);
 extern s32 func_02100c54(void);
 
-u32 func_ov003_02139e78(u32 *a, s32 b, s32 c)
+u32 WorldMap_ProcessPendingActions(u32 *a, s32 b, s32 c)
 {
     u32 ret = 0;
     s8 saved = gWorldMap->b8391;

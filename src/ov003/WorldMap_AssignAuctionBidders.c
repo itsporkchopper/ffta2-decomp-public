@@ -11,7 +11,7 @@ extern W *func_020e89a0(void);
 extern u8 *func_020cb7a8(u32 a);
 extern u8 *func_020cb738(u32 a);
 extern P *func_020cb6c4(u32 a);
-extern void func_ov003_0213add0(s32 a, s32 b, u32 c);
+extern void WorldMap_BuildAuctionBidderList(s32 a, s32 b, u32 c);
 extern s32 func_020e8b6c(void);
 extern u32 Rand_NextU32(u32 a);
 extern void func_020e8948(s32 a, u32 b);
@@ -20,7 +20,7 @@ extern s32 func_020e8a70(u32 a);
 extern s32 func_020e88e8(u32 a);
 extern void SaveData_SetFlag(u32 a, u32 b);
 
-void func_ov003_0213b054(void)
+void WorldMap_AssignAuctionBidders(void)
 {
     s32 r5;
     s32 r6;
@@ -65,7 +65,7 @@ jbody:
         goto jnext;
     }
     sel = neg;
-    func_ov003_0213add0(r6, i, func_020cb7a8(i)[0]);
+    WorldMap_BuildAuctionBidderList(r6, i, func_020cb7a8(i)[0]);
     r5 = 0;
     goto pcond;
 pbody:

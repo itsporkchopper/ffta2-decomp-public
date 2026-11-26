@@ -5,7 +5,7 @@ typedef struct { u8 pad[0x8000]; u8 pad2[0x360]; E *e; s32 n; } G;
 extern G *gWorldMap;
 
 #pragma opt_strength_reduction off
-BOOL func_ov003_02138920(void)
+BOOL WorldMap_AreNodeRemovalTransitionsIdle(void)
 {
     G *g = gWorldMap;
     s32 i = 0;

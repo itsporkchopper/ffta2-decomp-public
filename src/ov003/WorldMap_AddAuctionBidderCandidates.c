@@ -17,7 +17,7 @@ extern u8 *func_020cb738(u32 a);
 extern u32 Rand_NextU32(u32 a);
 extern void WorldMap_TryAddBidder(u32 a);
 
-void func_ov003_0213aa0c(u32 a)
+void WorldMap_AddAuctionBidderCandidates(u32 a)
 {
     s32 t;
     s32 sc;

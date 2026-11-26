@@ -4,7 +4,7 @@ extern Q *func_020e89a0(void);
 extern u32 SaveData_GetByteVariable(u32 a);
 extern u32 func_020ef450(void);
 extern void WorldMap_SetMenuButtonVisible(u32 a);
-u32 func_ov003_0213d2dc(void)
+u32 WorldMap_HideMenuButtonOnAuctionPhaseMismatch(void)
 {
     u32 r4;
     if (!func_020e89a0()->f) {

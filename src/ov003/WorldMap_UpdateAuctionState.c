@@ -21,11 +21,11 @@ extern void WorldMap_DestroyNodeLabel(s32 x);
 extern void WorldMap_SetAreaInfoPanelVisible(s32 x);
 extern void WorldMap_SetNodeInfoPanelVisible(s32 x);
 extern void WorldMap_DestroyAreaLabel(void);
-extern void func_ov003_0213ae04(void);
+extern void WorldMap_ResetAuctionPhaseFlags(void);
 extern void WorldMap_ResetAuctions(void);
 extern void WorldMap_ShowMessageWaitInput(s32 a, s32 b, s32 c);
 extern void WorldMap_CreateCursorAreaLabel(void);
-extern void func_ov003_0213b054(void);
+extern void WorldMap_AssignAuctionBidders(void);
 
 #define S gWorldMap
 #define OBJ50 (*(s32 *)(*(u8 **)(S + 0x1bc) + 0x50))
@@ -47,7 +47,7 @@ void WorldMap_UpdateAuctionState(s32 a) {
             WorldMap_SetNodeInfoPanelVisible(0);
         }
         WorldMap_DestroyAreaLabel();
-        func_ov003_0213ae04();
+        WorldMap_ResetAuctionPhaseFlags();
         WorldMap_ResetAuctions();
         o->f0 = 1;
         o->g3 = 1;
@@ -78,7 +78,7 @@ void WorldMap_UpdateAuctionState(s32 a) {
         o->f0 = 0;
         o->g3 = 0;
         SaveData_SetByteVariable(0x1b3, 1);
-        func_ov003_0213b054();
+        WorldMap_AssignAuctionBidders();
         WorldMap_ShowMessageWaitInput(a, 0xabe2, 0x4a);
         if (func_020918b4() == 0) {
             OBJ50 = 1;

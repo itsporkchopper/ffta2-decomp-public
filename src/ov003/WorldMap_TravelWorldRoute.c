@@ -12,7 +12,7 @@ extern u8 *gWorldMap;
 extern s8 gWorldMapAreaPointIndices[];
 extern s32 SaveData_GetByteVariable(s32 x);
 extern void SaveData_SetByteVariable(s32 a, s32 b);
-extern void func_ov003_02139e78(WorldMapTravelContextAccess *c, s32 a, s32 b);
+extern void WorldMap_ProcessPendingActions(WorldMapTravelContextAccess *c, s32 a, s32 b);
 extern void WorldMap_ComputeCubicSpline(s16 *a, s32 n, void *scratch, void *table);
 extern float WorldMap_EvalCubicSpline(float u, s32 n, s16 *arr);
 extern s32 WorldMap_GetDirectionSequence(float x, float y, float px, float py);
@@ -58,7 +58,7 @@ BOOL WorldMap_TravelWorldRoute(WorldMapTravelContextAccess *ctx) {
     goto oc;
 ob:
     {
-        func_ov003_02139e78(ctx, 10, 0);
+        WorldMap_ProcessPendingActions(ctx, 10, 0);
         k = 0;
         routeSegment = (WorldMapRouteSegmentAccess *)routeSegmentBytes + G[0x7df8 + routeStepIndex];
         W(0x835c) = k;
@@ -147,7 +147,7 @@ mc:
             SaveData_SetByteVariable(0x15, (u8)nodeIndex);
         }
         func_020ef480();
-        func_ov003_02139e78(ctx, 0xb, 0);
+        WorldMap_ProcessPendingActions(ctx, 0xb, 0);
         WorldMap_BuildAreaJumpList();
         if (stopRequested != 0) goto end;
         WorldMap_UpdateAuctionState(ctx);

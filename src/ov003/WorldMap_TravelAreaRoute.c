@@ -17,15 +17,15 @@ typedef struct WorldMapAreaTravelAccess {
     u8 tabB[0x835c - 0x814c]; s32 n; WorldMapAreaNodeTravelAccess *nodeEntries;
 } WorldMapAreaTravelAccess;
 extern WorldMapAreaTravelAccess *gWorldMap;
-extern void func_ov003_02139e78(u32 *a, u32 b, u32 c);
+extern void WorldMap_ProcessPendingActions(u32 *a, u32 b, u32 c);
 extern void WorldMap_ComputeCubicSpline(void *a, s32 b, void *c, void *d);
 extern float WorldMap_EvalCubicSpline(float a, s32 b, void *c);
 extern s32 WorldMap_GetDirectionSequence(float a, float b, float c, float d);
 extern void WorldMap_ResetNodeEntryPositions(s32 a);
 extern void WorldMap_PlaySound(u32 a);
 extern void func_ov003_021337f4(u32 a, u32 b);
-extern u32 func_ov003_0213a170(u32 *a, s32 b, s32 c);
-extern u32 func_ov003_0213d2dc(void);
+extern u32 WorldMap_ProcessNodeEventActions(u32 *a, s32 b, s32 c);
+extern u32 WorldMap_HideMenuButtonOnAuctionPhaseMismatch(void);
 extern float _fsqrt(float a);
 extern float _fdiv(float a, float b);
 extern s32 Pad_GetPressed(void);
@@ -53,7 +53,7 @@ ibody:
         float px, py, accumulatedDistance;
         s32 nodeEffectKind;
         s32 globalNodeIndex;
-        func_ov003_02139e78(context, 7, 0);
+        WorldMap_ProcessPendingActions(context, 7, 0);
         routeSegment = &routeSegments[gWorldMap->seq[i]];
         j = 0;
         gWorldMap->n = 0;
@@ -133,8 +133,8 @@ jcond:
         nodeEffectKind = gWorldMap->b244[currentNodeIndex];
         if (nodeEffectKind == 0) nodeEffectKind = gWorldMap->nodeEntries[currentNodeIndex].kind;
         if (nodeEffectKind != 0xa && nodeEffectKind != 0xb) func_ov003_021337f4(globalNodeIndex, 1);
-        if ((func_ov003_0213a170(context, currentNodeIndex, 0) & 1) != 0) {
-            return func_ov003_0213d2dc();
+        if ((WorldMap_ProcessNodeEventActions(context, currentNodeIndex, 0) & 1) != 0) {
+            return WorldMap_HideMenuButtonOnAuctionPhaseMismatch();
         }
         if (stopRequested != 0) {
             gWorldMap->s10c = gWorldMap->s106;

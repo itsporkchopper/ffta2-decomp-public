@@ -7,7 +7,7 @@ extern s32 SaveData_GetByteVariable(u32 a);
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 
-void func_ov003_0213a978(void)
+void WorldMap_CountAssignmentsByBidder(void)
 {
     s32 t, j, i, k;
     i = 0;

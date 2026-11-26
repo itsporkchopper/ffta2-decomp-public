@@ -7,7 +7,7 @@ extern s32 func_020e8a70(u32 a);
 extern void SaveData_SetByteVariable(u32 a, u32 b);
 extern void SaveData_SetFlag(u32 a, u32 b);
 
-void func_ov003_0213ae04(void)
+void WorldMap_ResetAuctionPhaseFlags(void)
 {
     u8 *f;
     s32 n;

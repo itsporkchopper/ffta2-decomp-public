@@ -79,9 +79,9 @@ extern void WorldMap_LoadNodeGraTexture(s32, Self *);
 extern s32 func_02091f4c(s32);
 extern s32 func_02100c54(void);
 extern void WorldMap_SetMenuButtonVisible(s32);
-extern u32 func_ov003_0213d2dc(void);
+extern u32 WorldMap_HideMenuButtonOnAuctionPhaseMismatch(void);
 extern void func_020cab04(Self *, s32);
-extern void func_ov003_02139e78(Self *, s32, s32);
+extern void WorldMap_ProcessPendingActions(Self *, s32, s32);
 extern void WorldMap_UpdateAuctionState(Self *);
 extern s32 WorldMap_HasPendingNodeStateEffects(void);
 extern u16 Pad_GetPressed(void);
@@ -95,7 +95,7 @@ extern u16 WorldMap_AddAreaMapTouchDirectionKeys(u32);
 extern void WorldMap_RunMenu(Self *);
 extern s32 WorldMap_UpdateAreaCursor(u32, u16, u16 *, s32, s32 *, s32);
 extern void WorldMap_PlaySound(s32);
-extern u32 func_ov003_0213a170(Self *, s32, s32);
+extern u32 WorldMap_ProcessNodeEventActions(Self *, s32, s32);
 extern u32 WorldMap_PrepareLinkedAreaExit(E18 *);
 extern void WorldMap_UpdateNodeInfoPanel(E8 *, Self *, s32);
 extern void WorldMap_RunNodeMenu(Self *, s32, E18 *);
@@ -187,7 +187,7 @@ c1:
     if (func_02100c54() == 1 || i != 0) {
         WorldMap_SetMenuButtonVisible(0);
     }
-    func_ov003_0213d2dc();
+    WorldMap_HideMenuButtonOnAuctionPhaseMismatch();
     if (a1 == 0 && data_0213143e == 0 && data_0213143d == 0) {
         func_020cab04(self, 0);
     }
@@ -197,8 +197,8 @@ c1:
     gWorldMap->f2dc = 1;
     gWorldMap->f2d8 = 0;
     self->cb(2);
-    func_ov003_02139e78(self, 0xc, i);
-    func_ov003_0213d2dc();
+    WorldMap_ProcessPendingActions(self, 0xc, i);
+    WorldMap_HideMenuButtonOnAuctionPhaseMismatch();
     self->cb(1);
     gWorldMap->f1bc->f50 = 1;
     p3e = &data_0213143e;
@@ -259,8 +259,8 @@ c2:
         }
         if (res >= 0 && gWorldMap->h106 == idx && (fl & 1)) {
             gWorldMap->f1bc->f50 = 0;
-            if (func_ov003_0213a170(self, idx, 1) & 1) {
-                switch (func_ov003_0213d2dc()) { case 0: goto L_db18; }
+            if (WorldMap_ProcessNodeEventActions(self, idx, 1) & 1) {
+                switch (WorldMap_HideMenuButtonOnAuctionPhaseMismatch()) { case 0: goto L_db18; }
                 goto L_db28;
             }
             gWorldMap->f1bc->f50 = 1;

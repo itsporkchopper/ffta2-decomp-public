@@ -78,7 +78,7 @@ extern void WorldMap_RefreshAuctionLineup(u32);
 extern void EventScript_PopQueuedScript(void);
 extern void EventScript_Enqueue(s16);
 extern s32 func_02093acc(s32);
-extern u32 func_ov003_02139e78(Self *, s32, s32);
+extern u32 WorldMap_ProcessPendingActions(Self *, s32, s32);
 extern void WorldMap_UpdateAuctionState(Self *);
 
 void WorldMap_RunNodeMenu(Self *self, u32 unused, Fl *p)
@@ -232,7 +232,7 @@ void WorldMap_RunNodeMenu(Self *self, u32 unused, Fl *p)
             EventScript_PopQueuedScript();
             EventScript_Enqueue(2);
             func_02093acc(1);
-            func_ov003_02139e78(self, 0xd, 1);
+            WorldMap_ProcessPendingActions(self, 0xd, 1);
             WorldMap_UpdateAuctionState(self);
         }
     }

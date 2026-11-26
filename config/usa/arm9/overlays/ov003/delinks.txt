@@ -160,7 +160,7 @@ src/ov003/WorldMap_HasPendingNodeStateEffects.c:
     complete
     .text       start:0x021388c0 end:0x02138920
 
-src/ov003/func_ov003_02138920.c:
+src/ov003/WorldMap_AreNodeRemovalTransitionsIdle.c:
     complete
     .text       start:0x02138920 end:0x0213896c
 
@@ -172,7 +172,7 @@ src/ov003/WorldMap_PrepareLinkedAreaExit.c:
     complete
     .text       start:0x0213d2b0 end:0x0213d2dc
 
-src/ov003/func_ov003_02139e78.c:
+src/ov003/WorldMap_ProcessPendingActions.c:
     complete
     .text       start:0x02139e78 end:0x0213a170
 
@@ -184,7 +184,7 @@ src/ov003/WorldMap_UpdateNodeStateEffects.c:
     complete
     .text       start:0x02138e10 end:0x02138ea8
 
-src/ov003/func_ov003_0213a170.c:
+src/ov003/WorldMap_ProcessNodeEventActions.c:
     complete
     .text       start:0x0213a170 end:0x0213a300
 
@@ -192,7 +192,7 @@ src/ov003/WorldMap_Main.c:
     complete
     .text       start:0x0213e87c end:0x0213eb88
 
-src/ov003/func_ov003_0213d2dc.c:
+src/ov003/WorldMap_HideMenuButtonOnAuctionPhaseMismatch.c:
     complete
     .text       start:0x0213d2dc end:0x0213d348
 
@@ -252,11 +252,11 @@ src/ov003/WorldMap_TryAddBidder.c:
     complete
     .text       start:0x0213a858 end:0x0213a8f0
 
-src/ov003/func_ov003_0213a8f0.c:
+src/ov003/WorldMap_TryAddAssignedBidder.c:
     complete
     .text       start:0x0213a8f0 end:0x0213a920
 
-src/ov003/func_ov003_0213a920.c:
+src/ov003/WorldMap_SeedAuctionBidderList.c:
     complete
     .text       start:0x0213a920 end:0x0213a978
 
@@ -264,7 +264,7 @@ src/ov003/WorldMap_UpdateNodeStateEffect.c:
     complete
     .text       start:0x0213896c end:0x02138e10
 
-src/ov003/func_ov003_0213add0.c:
+src/ov003/WorldMap_BuildAuctionBidderList.c:
     complete
     .text       start:0x0213add0 end:0x0213ae04
 
@@ -316,7 +316,7 @@ src/ov003/WorldMap_ResetCursorToArea.c:
     complete
     .text       start:0x02134bc0 end:0x02134c18
 
-src/ov003/func_ov003_0213a978.c:
+src/ov003/WorldMap_CountAssignmentsByBidder.c:
     complete
     .text       start:0x0213a978 end:0x0213aa0c
 
@@ -328,7 +328,7 @@ src/ov003/WorldMap_ClampScrollOffsetToCursorX.c:
     complete
     .text       start:0x0213dd74 end:0x0213ddb0
 
-src/ov003/func_ov003_0213ae04.c:
+src/ov003/WorldMap_ResetAuctionPhaseFlags.c:
     complete
     .text       start:0x0213ae04 end:0x0213b054
 
@@ -408,7 +408,7 @@ src/ov003/WorldMap_LoadAreaMap.c:
     complete
     .text       start:0x02138fec end:0x02139924
 
-src/ov003/func_ov003_0213b054.c:
+src/ov003/WorldMap_AssignAuctionBidders.c:
     complete
     .text       start:0x0213b054 end:0x0213b58c
 
@@ -416,7 +416,7 @@ src/ov003/WorldMap_TravelWorldRoute.c:
     complete
     .text       start:0x0213b858 end:0x0213bd30
 
-src/ov003/func_ov003_0213aa0c.c:
+src/ov003/WorldMap_AddAuctionBidderCandidates.c:
     complete
     .text       start:0x0213aa0c end:0x0213add0
 
