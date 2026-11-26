@@ -894,3 +894,8 @@ Three heap presets have verified component sizes and open mode roles.
 [Data aliases](scene_and_ui_data_01_accepted.tsv)
 [Open heap labels](scene_and_ui_data_01_held.tsv)
 [Combined application receipt](ov007_widgets_and_scene_data_01_root_apply.json)
+
+The ROM build at `01771f2b` matches the original byte for byte. The gate
+verified 42 source hashes, 14 function extents and 446 data exports. The
+scope inventory counted 10,868 primary bindings across 71 maps.
+[Combined ROM verification](widget_and_scene_data_01_full_gate.json)

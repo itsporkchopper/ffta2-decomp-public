@@ -3,28 +3,26 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main db015df5 landed 14 OV000 transform and graphics functions,
-seven Shop, Item Menu and audio data names, and 48 graphics and effects
-bindings. The ROM gate checked 53 sources, 14 function extents and 430
-data exports (e0d797d4). All 7626 functions and 1508502 code bytes match.
-Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
+Latest main 01771f2b landed 14 OV007 widget helpers, 13 scene and UI
+data names and 71 scoped widget bindings. The ROM gate checked 42
+sources, 14 function extents and 446 data exports (aa9569ec). All 7626
+functions and 1508502 code bytes match. Original ROM SHA-1
+7ec7646c527be6af87e3c7ab0ed454f952842001.
 
-Coverage is 4438/9961 global symbols, 4413 registry entries, 4028
-canonical rows (3933 accepts and 95 drops), and 10797 scoped bindings
-across 70 maps (bb013852).
+Coverage is 4465/9961 global symbols, 4440 registry entries, 4055
+canonical rows (3960 accepts and 95 drops), and 10868 scoped bindings
+across 71 maps (d60b32f9).
 
-OV000 has 29/81 functions named. OV008 has all 70 functions named and
-21/35 data names. The Shop main-choice storage has a two-byte tail with
-an open role. The EfxMap owner has seven unclassified bytes, and the
-other open effects and RTC labels have precise reasons in the data hold
-table. The earlier overlay, script and menu holds also have separate
-records.
+OV007 has 55/295 functions and 1/88 data symbols named. The fullscreen
+message-request host has a verified lifecycle and an open raw program
+ID role. Three heap descriptors have verified component sizes and open
+mode roles. Their evidence is in scene_and_ui_data_01_held.tsv.
 
-At f52416dc 24 effects and menu names and 89 Name Entry bindings landed
-(21446a12). At a03963f3 nine globals and 41 Auction Sub bindings landed
-(e7c8e0c1). World Map has names for all 59 data symbols and 108/116
-functions.
+At db015df5 14 transform functions, seven Shop and audio data names and
+48 graphics bindings landed (e0d797d4). The EfxMap owner still has seven
+unclassified bytes. At f52416dc 24 effects and menu names and 89 Name
+Entry bindings landed (21446a12).
 
-Current receipts and linked baseline are in data_transform_scope_round_01/.
+Current receipts and linked baseline are in widget_data_round_01/.
 Root owns native checks, Git, config, caches and docs. Investigators
 write ignored evidence.
