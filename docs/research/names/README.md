@@ -655,3 +655,7 @@ retained two holds, including the shared-address overlay-7 calls. The
 19 affected C files matched. See the [reviewed table](ov013_wireless_names_04_peer_reviewed.tsv),
 [independent review](ov013_wireless_names_04_peer_verdict.json), and
 [application receipt](ov013_wireless_names_04_root_apply_receipt.json).
+
+The [fourth wireless naming ROM gate](ov013_wireless_names_04_full_gate.json)
+passed at `6b953517`. The rebuilt ROM was byte-identical, with 19 source
+hashes, 13 function extents, and 411 data exports verified.
