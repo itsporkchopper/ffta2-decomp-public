@@ -1,0 +1,77 @@
+{
+  "status": "PASS_ISOLATED_INSTALLED_DSD_PREVIEW",
+  "head": "d1591a352c7f64fccb17d0a5cd04795971b1e632",
+  "production_writes": 0,
+  "contract_sha256": "5d79d9dac8b8c1c0df24e86f7d00bd1f9a465717af34d4ddc06aedd3696b1885",
+  "dsd_sha256": "1bbb57fe66a37123a7e9a64459b174956ea69ea103ad3dfd2766f18ca63057c7",
+  "input_symbols_sha256": "3898170219745c0a9046fc3908279531ee063171d4a09dd388925ebefe33ddbc",
+  "projected_symbols_sha256": "3f9fe079a1349fe6dca4648282094dced2a21be133e53417487a3d41a2c083fc",
+  "objects_checked": 77,
+  "all_progbits_nobits_and_normalized_relocations_exact": true,
+  "bounds": {
+    "object": "_dsd_gap@ov012_2.o",
+    "section": [
+      ".bss",
+      8,
+      3,
+      0,
+      32,
+      1,
+      null
+    ],
+    "original": {
+      "name": "data_ov012_021375c0",
+      "value": 0,
+      "size": 8,
+      "bind": 1,
+      "type": 1,
+      "shndx": 1
+    },
+    "bounded": {
+      "name": "data_ov012_021375c0",
+      "value": 0,
+      "size": 4,
+      "bind": 1,
+      "type": 1,
+      "shndx": 1
+    },
+    "anonymous_tail": {
+      "name": "data_ov012_021375c4",
+      "value": 4,
+      "size": 4,
+      "bind": 1,
+      "type": 1,
+      "shndx": 1
+    },
+    "unchanged_successor": {
+      "name": "gNameEntryWindow",
+      "value": 8,
+      "size": 24,
+      "bind": 1,
+      "type": 1,
+      "shndx": 1
+    }
+  },
+  "before_lookup": {
+    "0x21375c0": "data_ov012_021375c0",
+    "0x21375c1": "data_ov012_021375c0 + 0x1",
+    "0x21375c2": "data_ov012_021375c0 + 0x2",
+    "0x21375c3": "data_ov012_021375c0 + 0x3",
+    "0x21375c4": "data_ov012_021375c0 + 0x4",
+    "0x21375c5": "data_ov012_021375c0 + 0x5",
+    "0x21375c6": "data_ov012_021375c0 + 0x6",
+    "0x21375c7": "data_ov012_021375c0 + 0x7",
+    "0x21375c8": "gNameEntryWindow"
+  },
+  "after_lookup": {
+    "0x21375c0": "data_ov012_021375c0",
+    "0x21375c1": "data_ov012_021375c0 + 0x1",
+    "0x21375c2": "data_ov012_021375c0 + 0x2",
+    "0x21375c3": "data_ov012_021375c0 + 0x3",
+    "0x21375c4": "data_ov012_021375c4",
+    "0x21375c5": "data_ov012_021375c4 + 0x1",
+    "0x21375c6": "data_ov012_021375c4 + 0x2",
+    "0x21375c7": "data_ov012_021375c4 + 0x3",
+    "0x21375c8": "gNameEntryWindow"
+  }
+}

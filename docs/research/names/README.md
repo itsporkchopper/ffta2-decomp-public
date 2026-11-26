@@ -138,3 +138,7 @@ The [Name Entry window and transition ROM gate](name_entry_remaining_01_gate.jso
 [Name Entry scoped naming](name_entry_locals_01_evidence.md) records 104 bindings across 21 files and one associated tag. The 492 edits passed token, AST, and native checks and were reconstructed independently.
 
 [OV012 message IDs and resource names](ov012_data_recon_02_evidence.md) records five reviewed data aliases with three native matches. The separate resource-load and lookup names retain their original storage.
+
+The [combined Name Entry, Staff Roll, and OV012 data ROM gate](ov012_ov015_name_entry_scope_gate.json) passed at `d1591a35`. All 26 affected source hashes and 29 linked data exports match their proofs.
+
+[Name Entry input table research](ov012_input_tables_01_held.tsv) records two address anchors within mixed records. The [CharaMake BSS preview](ov012_charamake_bss_01_dsd_preview.json) verified the proposed four-byte pointer boundary in isolated DSD fixtures.
