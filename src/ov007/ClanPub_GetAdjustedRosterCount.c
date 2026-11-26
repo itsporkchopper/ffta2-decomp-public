@@ -1,28 +1,28 @@
 #include "types.h"
 
-typedef struct Ent7c { u8 pad[0xd0 - 0xcc]; u8 f4; u8 rest[0x7c - 5]; } Ent7c;
-typedef struct Sx {
+typedef struct ClanPubEntrySlotCountAccess { u8 pad[0xd0 - 0xcc]; u8 nonzeroSlotCount; u8 rest[0x7c - 5]; } ClanPubEntrySlotCountAccess;
+typedef struct ClanPubEntrySelectionAccess {
     u8 pad0[0x82];
-    u8 count;
-    u8 idx;
+    u8 entryCount;
+    u8 selectedEntryIndex;
     u8 pad1[0xcc - 0x84];
-    Ent7c ents[1];
-} Sx;
+    ClanPubEntrySlotCountAccess entries[1];
+} ClanPubEntrySelectionAccess;
 
 extern u32 UnitList_CollectUnits(u32 a, u32 b, u32 *c, u32 d);
 
-u32 ClanPub_GetAdjustedRosterCount(Sx *a, s32 i)
+u32 ClanPub_GetAdjustedRosterCount(ClanPubEntrySelectionAccess *window, s32 entryIndex)
 {
-    u32 buf[24];
-    u32 r = UnitList_CollectUnits(7, 0, buf, 0x18);
-    if (i == -1) {
-        return r;
+    u32 collectedUnits[24];
+    u32 collectedUnitCount = UnitList_CollectUnits(7, 0, collectedUnits, 0x18);
+    if (entryIndex == -1) {
+        return collectedUnitCount;
     }
-    if (i < 0) {
-        return r;
+    if (entryIndex < 0) {
+        return collectedUnitCount;
     }
-    if (i >= a->count) {
-        return r;
+    if (entryIndex >= window->entryCount) {
+        return collectedUnitCount;
     }
-    return r + a->ents[i].f4;
+    return collectedUnitCount + window->entries[entryIndex].nonzeroSlotCount;
 }

@@ -1,25 +1,25 @@
 #include "types.h"
 
-typedef struct E12 { u32 v; u32 b; u32 c; } E12;
+typedef struct ClanPubUnitSlotAccess { u32 unit; u32 b; u32 c; } ClanPubUnitSlotAccess;
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 _u32_div_f(u32 a, u32 b);
 
 #pragma opt_strength_reduction off
-u8 ClanPub_CalculateAverageSlotGrowthStage(E12 *a)
+u8 ClanPub_CalculateAverageSlotGrowthStage(ClanPubUnitSlotAccess *slots)
 {
-    u32 sum;
-    u8 n;
-    s32 i;
-    i = sum = n = 0;
+    u32 growthStageSum;
+    u8 nonzeroSlotCount;
+    s32 slotIndex;
+    slotIndex = growthStageSum = nonzeroSlotCount = 0;
     goto cond;
 body:
-    if (a[i].v != 0) {
-        sum += Unit_GetProperty(a[i].v, 0xe);
-        n++;
+    if (slots[slotIndex].unit != 0) {
+        growthStageSum += Unit_GetProperty(slots[slotIndex].unit, 0xe);
+        nonzeroSlotCount++;
     }
-    i++;
+    slotIndex++;
 cond:
-    if (i < 6) goto body;
-    return _u32_div_f(sum, n);
+    if (slotIndex < 6) goto body;
+    return _u32_div_f(growthStageSum, nonzeroSlotCount);
 }
 #pragma opt_strength_reduction reset
