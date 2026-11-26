@@ -36,10 +36,10 @@ MI_Copy36B
 MI_Copy48B
 MI_Copy64B
 MI_CpuFill8
-func_01ff8000
-func_01ff8068
-func_01ff8218
-func_01ff82e4
+Interrupt_DispatchPendingHandler
+Interrupt_ResumeWithThreadScheduling
+Reset_ClearSharedStateAndJumpToEntry
+Reset_FillWords
 Entry
 INITi_CpuClear32
 MIi_UncompressBackward
