@@ -17,7 +17,7 @@ typedef struct {
     u32 f4 : 1;
     u32 f5 : 1;
     u32 f6 : 1;
-} Req;
+} PartyMenuMessageWindowRequest;
 
 extern void MI_CpuFill8(void *, s32, s32);
 extern void Msg_CopyRecord(s32, void *);
@@ -25,42 +25,42 @@ extern s32 func_02085774(s32);
 extern s32 Obj_CreateMessageWindow(void *, void *);
 extern void Obj_RequestOpenById(s32);
 
-s32 PartyMenu_CreateMessageWindow(s32 a, s32 *out, u32 f, u32 flags, u32 e) {
-    Req s;
-    u32 buf[4];
-    s32 r;
-    MI_CpuFill8(buf, 0, 0x10);
-    Msg_CopyRecord(a, buf);
-    if (out != 0) {
-        *out = func_02085774(a) != 0;
+s32 PartyMenu_CreateMessageWindow(s32 messageId, s32 *hasControl7Out, u32 f, u32 flags, u32 e) {
+    PartyMenuMessageWindowRequest request;
+    u32 messageRecord[4];
+    s32 windowId;
+    MI_CpuFill8(messageRecord, 0, 0x10);
+    Msg_CopyRecord(messageId, messageRecord);
+    if (hasControl7Out != 0) {
+        *hasControl7Out = func_02085774(messageId) != 0;
     }
-    MI_CpuFill8(&s, 0, 0x24);
-    s.w1c = 1;
-    s.w4 = 0;
-    s.f3 = 1;
-    s.h10 = 0x7fff;
-    s.w0 = 1;
-    s.w4 = 0;
-    s.w8 = 1;
-    s.wc = 0;
-    s.h12 = 0x10;
-    s.w18 = e;
+    MI_CpuFill8(&request, 0, 0x24);
+    request.w1c = 1;
+    request.w4 = 0;
+    request.f3 = 1;
+    request.h10 = 0x7fff;
+    request.w0 = 1;
+    request.w4 = 0;
+    request.w8 = 1;
+    request.wc = 0;
+    request.h12 = 0x10;
+    request.w18 = e;
     if (flags & 4) {
-        s.f5 = 1;
-        s.f3 = 0;
+        request.f5 = 1;
+        request.f3 = 0;
     }
-    if (out != 0) {
-        s.f1 = 1;
-        s.f0 = 1;
+    if (hasControl7Out != 0) {
+        request.f1 = 1;
+        request.f0 = 1;
     }
     if (flags & 1) {
-        s.f0 = 1;
+        request.f0 = 1;
     }
     if (flags & 2) {
-        s.f1 = 1;
+        request.f1 = 1;
     }
-    s.f6 = f;
-    r = Obj_CreateMessageWindow(&s, buf);
-    Obj_RequestOpenById(r);
-    return r;
+    request.f6 = f;
+    windowId = Obj_CreateMessageWindow(&request, messageRecord);
+    Obj_RequestOpenById(windowId);
+    return windowId;
 }

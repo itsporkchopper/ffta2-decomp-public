@@ -2,16 +2,16 @@
 
 typedef struct {
     u8 pad0[0x5ec];
-    u16 hec;
+    u16 viewCode;
     u8 pad5ee[0x620 - 0x5ee];
     s32 f0 : 1;
-} Q;
+} PartyMenuAbilityHelpContextAccess;
 
 typedef struct {
     u8 pad0[0x8c];
     u16 h8c;
-    u16 h8e;
-} E;
+    u16 abilityCategory;
+} PartyMenuAbilityCategoryEntryAccess;
 
 typedef struct {
     u8 pad0[0x9e];
@@ -21,53 +21,53 @@ typedef struct {
     s16 ha4;
     s16 ha6;
     s16 ha8;
-} O;
+} PartyMenuAbilityCategoryListAccess;
 
 typedef struct {
     u8 pad0[0x7c];
-    O *o;
+    PartyMenuAbilityCategoryListAccess *listChild;
     u8 pad80[0x84 - 0x80];
-    Q *q;
+    PartyMenuAbilityHelpContextAccess *context;
     u8 pad88[0x218 - 0x88];
-    u8 *e218;
-} Self;
+    u8 *rowStorage;
+} PartyMenuAbilityCategoryWindowAccess;
 
 extern void ItemInfo_SetAbilityCategory(u16);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 HelpWindow_IsClosed(void);
 extern s32 func_ov011_0213dcd8(void *, u16, s32, s32, s32);
 
-s32 PartyMenu_UpdateAbilityCategoryAndHelp(Self *self, u32 *msg) {
-    s32 t;
-    E *e;
-    u16 h;
-    s32 flag;
-    if (self->o == 0) {
-        t = 0;
+s32 PartyMenu_UpdateAbilityCategoryAndHelp(PartyMenuAbilityCategoryWindowAccess *self, u32 *msg) {
+    s32 rowIndex;
+    PartyMenuAbilityCategoryEntryAccess *categoryEntry;
+    u16 abilityCategory;
+    s32 helpRequestGate;
+    if (self->listChild == 0) {
+        rowIndex = 0;
     } else {
-        t = self->o->ha8 + self->o->ha2 + self->o->h9e * (self->o->ha6 + self->o->ha4);
+        rowIndex = self->listChild->ha8 + self->listChild->ha2 + self->listChild->h9e * (self->listChild->ha6 + self->listChild->ha4);
     }
-    e = (E *)(self->e218 + t * 0x94);
-    h = e->h8e;
-    flag = 1;
-    ItemInfo_SetAbilityCategory(h);
-    if (self->q->hec == 5) {
-        s32 b = flag;
-        if (e->h8c == 0) {
-            b = 0;
+    categoryEntry = (PartyMenuAbilityCategoryEntryAccess *)(self->rowStorage + rowIndex * 0x94);
+    abilityCategory = categoryEntry->abilityCategory;
+    helpRequestGate = 1;
+    ItemInfo_SetAbilityCategory(abilityCategory);
+    if (self->context->viewCode == 5) {
+        s32 normalBrightness = helpRequestGate;
+        if (categoryEntry->h8c == 0) {
+            normalBrightness = 0;
         }
-        if (h == 0x60 || h == 0x62) {
-            b = 0;
+        if (abilityCategory == 0x60 || abilityCategory == 0x62) {
+            normalBrightness = 0;
         }
-        UiTextPanel_SetNormalBrightnessById(0x22, b);
+        UiTextPanel_SetNormalBrightnessById(0x22, normalBrightness);
     }
     if (msg[1] != 0x8003) {
-        flag = 0;
+        helpRequestGate = 0;
     }
-    if (self->q->f0) {
+    if (self->context->f0) {
         if (HelpWindow_IsClosed() != 0) {
-            flag = 1;
+            helpRequestGate = 1;
         }
     }
-    return func_ov011_0213dcd8(self->q, h, 0, flag, 0);
+    return func_ov011_0213dcd8(self->context, abilityCategory, 0, helpRequestGate, 0);
 }

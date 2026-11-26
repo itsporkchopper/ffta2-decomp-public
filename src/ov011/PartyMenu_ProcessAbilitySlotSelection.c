@@ -4,90 +4,90 @@ typedef struct {
     u8 pad0[0xb9];
     s8 b9;
     s8 ba;
-} Map;
+} PartyMenuAbilityListGateAccess;
 
 typedef struct {
     u8 pad0[0x5ec];
-    u16 h5ec;
-} Rec;
+    u16 viewCode;
+} PartyMenuAbilityContextAccess;
 
 typedef struct {
     u32 w0;
-    u16 h4;
+    u16 abilityId;
     u16 h6;
     s32 pad8 : 17;
     s32 f17 : 1;
-} Ent;
+} PartyMenuAbilityEntryAccess;
 
 typedef struct {
     u8 pad0[0x7c];
-    Map *map;
+    PartyMenuAbilityListGateAccess *listChild;
     u8 pad80[4];
-    Rec *rec;
+    PartyMenuAbilityContextAccess *context;
     u8 pad88[0x208 - 0x88];
-    s32 w208;
+    s32 abilityListMode;
     u8 pad20c[6];
     u16 h212;
     u8 pad214[0x218 - 0x214];
-    u8 *tab;
-} Self;
+    u8 *rowStorage;
+} PartyMenuAbilityWindowAccess;
 
 typedef struct {
     u32 w0;
     u32 w4;
-    s32 w8;
-} Arg;
+    s32 rowIndex;
+} PartyMenuAbilitySelectionEvent;
 
-extern void *PartyMenu_GetSelectedEntry(Self *);
+extern void *PartyMenu_GetSelectedEntry(PartyMenuAbilityWindowAccess *);
 extern s32 Unit_GetProperty(void *, s32);
 extern s32 Unit_PreviewEquipmentAbilityChange(void *, u32);
 extern void Sound_PlayMenuHenseiEffect(s32);
-extern void func_ov011_02134638(Self *);
-extern void PartyMenu_ApplyAbilitySlotSelection(Self *, Arg *);
+extern void func_ov011_02134638(PartyMenuAbilityWindowAccess *);
+extern void PartyMenu_ApplyAbilitySlotSelection(PartyMenuAbilityWindowAccess *, PartyMenuAbilitySelectionEvent *);
 
-s32 PartyMenu_ProcessAbilitySlotSelection(Self *self, Arg *arg) {
-    void *o = PartyMenu_GetSelectedEntry(self);
-    Ent *e = (Ent *)(self->tab + 0x84 + arg->w8 * 12);
-    u32 v;
-    if (self->map != 0) {
-        self->map->b9 = -1;
+s32 PartyMenu_ProcessAbilitySlotSelection(PartyMenuAbilityWindowAccess *self, PartyMenuAbilitySelectionEvent *selectionEvent) {
+    void *unit = PartyMenu_GetSelectedEntry(self);
+    PartyMenuAbilityEntryAccess *abilityEntry = (PartyMenuAbilityEntryAccess *)(self->rowStorage + 0x84 + selectionEvent->rowIndex * 12);
+    u32 abilityId;
+    if (self->listChild != 0) {
+        self->listChild->b9 = -1;
     }
-    if (self->map != 0) {
-        self->map->ba = -1;
+    if (self->listChild != 0) {
+        self->listChild->ba = -1;
     }
-    if (self->w208 == 0x65) {
-        if (self->map != 0) {
-            self->map->ba = 10;
+    if (self->abilityListMode == 0x65) {
+        if (self->listChild != 0) {
+            self->listChild->ba = 10;
         }
         return 1;
     }
-    if (self->rec->h5ec != 0x10) {
-        if (self->map != 0) {
-            self->map->ba = 10;
+    if (self->context->viewCode != 0x10) {
+        if (self->listChild != 0) {
+            self->listChild->ba = 10;
         }
         return 1;
     }
-    if (e->f17) {
-        if (self->map != 0) {
-            self->map->ba = 10;
+    if (abilityEntry->f17) {
+        if (self->listChild != 0) {
+            self->listChild->ba = 10;
         }
         return 1;
     }
-    if (self->w208 == 0x64) {
-        v = e->h4;
-        if (v == (u16)Unit_GetProperty(o, 0x29)) {
+    if (self->abilityListMode == 0x64) {
+        abilityId = abilityEntry->abilityId;
+        if (abilityId == (u16)Unit_GetProperty(unit, 0x29)) {
             Sound_PlayMenuHenseiEffect(0);
             func_ov011_02134638(self);
             return 0;
         }
-        if (Unit_PreviewEquipmentAbilityChange(o, v) != 0) {
-            if (self->map != 0) {
-                self->map->ba = 11;
+        if (Unit_PreviewEquipmentAbilityChange(unit, abilityId) != 0) {
+            if (self->listChild != 0) {
+                self->listChild->ba = 11;
             }
             self->h212 = 0xcb26;
             return 2;
         }
     }
-    PartyMenu_ApplyAbilitySlotSelection(self, arg);
+    PartyMenu_ApplyAbilitySlotSelection(self, selectionEvent);
     return 0;
 }
