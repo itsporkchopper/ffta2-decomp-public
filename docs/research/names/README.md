@@ -1292,3 +1292,14 @@ and two additional sources with zero edits.
 [Scope map](ov007_clan_evaluation_01_scope_map.tsv)
 [Scope review](ov007_clan_evaluation_01_scope_verdict.json)
 [Scope application](ov007_clan_evaluation_01_scope_apply.json)
+
+## OV007 menu widget grid and preset helpers
+
+Nine names cover object close flags and destruction, list preset-code
+and payload reads, entry grid construction, scroll stepping, and
+selection and scroll copying. The preset accessor keeps its unsigned
+fallback and original indexing. Both record-type dispatch and message
+prefix selection use the returned code.
+[Function names](ov007_widget_grid_02_functions_accepted.tsv)
+[Independent review](ov007_widget_grid_02_functions_verdict.json)
+[Application receipt](ov007_widget_grid_02_functions_apply.json)

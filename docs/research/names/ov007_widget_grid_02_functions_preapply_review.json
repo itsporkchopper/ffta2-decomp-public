@@ -1,0 +1,11 @@
+{
+  "status": "PASS_EXACT_SOURCE_PROJECTION_COMPARISON",
+  "root_projection_sha256": "3ecc0a497da52bdb2a108099ac879fa922cf38fde8fd1f3b08835ee05307a961",
+  "independent_projection_sha256": "a06a1f00a2e2533d4f18f585b88b8931b3ad46d8d6c36745a070642eaecaf54d",
+  "identical_effect_paths": 18,
+  "later_stage_differences": [
+    "config/usa/arm9/overlays/ov007/delinks.txt",
+    "config/usa/arm9/overlays/ov007/symbols.txt"
+  ],
+  "policy": "Root prospective projection is corroboration only; independent projection was derived from current exact tree. Any later config stage must compose identifiers without changing source pre/post images."
+}

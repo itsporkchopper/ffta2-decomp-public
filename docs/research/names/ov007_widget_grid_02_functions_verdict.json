@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "accepted_sha256": "96cacc04a640deb9dad31bece89ff99e2642d468156302884c0f4e2cbf4fc5fa",
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov007_widget_grid_round_02/functions_independent_sdk/accepted.tsv",
+    "sha256": "96cacc04a640deb9dad31bece89ff99e2642d468156302884c0f4e2cbf4fc5fa",
+    "bytes": 2393
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov007_widget_grid_round_02/functions_independent_sdk/held.tsv",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "author_final": {
+    "path": "build/research/names/naming-pass1/ov007_widget_grid_round_02/functions_author/final_metadata.json",
+    "sha256": "c31e81b1af88a04ffc27523d40b109a761fb199620e7d82f75a9d57536f40c68",
+    "bytes": 3578
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov007_widget_grid_round_02/functions_author/inventory.json",
+    "sha256": "48257d695b765f3f48e98c5535473535916c6c740dcec07faf2796bd848a20a0",
+    "bytes": 4672
+  },
+  "author_stage_composition": {
+    "path": "build/research/names/naming-pass1/ov007_widget_grid_round_02/functions_author/current_stage_composition.json",
+    "sha256": "b597acfedbc995beb408e3e1902f34d7f2414e428343a14cd42d0fff9a75be74",
+    "bytes": 2026
+  },
+  "root_final_preflight": {
+    "path": "build/research/names/naming-pass1/ov007_widget_grid_round_02/final_preapply_projection.json",
+    "sha256": "4ce4c6122c5b99d1dcd4d13c62e78c2d9bae911e0b7f8448e9532818f04ae954",
+    "bytes": 6969
+  },
+  "independent_proofs": {
+    "path": "build/research/names/naming-pass1/ov007_widget_grid_round_02/functions_independent_sdk/proofs.json",
+    "sha256": "52a5ec3d59f030a7e32d9263e17abd267c4ccc6796a9f2c0e5108e55bd55b1d2",
+    "bytes": 2515
+  },
+  "counts": {
+    "accepted": 9,
+    "held": 0,
+    "author_artifacts": 20,
+    "author_native_models": 20,
+    "peer_native_pinned_union": 22,
+    "selected_original_outgoing": 19,
+    "selected_original_incoming": 12,
+    "selected_ambiguous_incoming": 0,
+    "peer_qualified_outgoing_union": 193,
+    "effect_paths": 20,
+    "source_paths": 18,
+    "occurrences": 50,
+    "moves": 9,
+    "old_durable_decision_rows": 0
+  },
+  "corrections": [],
+  "required_limits": [
+    "Exact accepted nine pairs/reasons only; preserve signed-1 flags/null1 sentinels, unchecked indices and metadata policy, raw preset code and all biased accesses.",
+    "Six-byte copy uses physical r0 source/r1 destination regardless of local parameter labels; no prototype/layout or behavior repair.",
+    "All old holds remain unchanged. Ordinary function aliases grant no storage-name or boundary authority.",
+    "Root applies against exact composed live preimages and verifies native results and original-ROM full gate."
+  ],
+  "no_production_native_compiler_cache_or_git_actions": true
+}

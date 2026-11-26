@@ -1,0 +1,274 @@
+{
+  "base_head": "e077caa1948b6243730293dee4bd3482a671b614",
+  "input_pins": {
+    "build/research/names/naming-pass1/ov007_widget_grid_round_02/functions_independent_sdk/accepted.tsv": {
+      "table": "96cacc04a640deb9dad31bece89ff99e2642d468156302884c0f4e2cbf4fc5fa",
+      "verdict": "470e5645607379f9c46e7ea7d5959e5eb1719f5bc72fd7f439965795e722340a"
+    }
+  },
+  "accepted_sha256": "96cacc04a640deb9dad31bece89ff99e2642d468156302884c0f4e2cbf4fc5fa",
+  "aliases": 9,
+  "moved": {
+    "src/ov007/func_ov007_02136124.c": "src/ov007/MenuWidget_GetObjectCloseFlag.c",
+    "src/ov007/func_ov007_021361a4.c": "src/ov007/MenuWidget_GetListPresetCode.c",
+    "src/ov007/func_ov007_02137b98.c": "src/ov007/MenuWidget_GetListPayloadValue.c",
+    "src/ov007/func_ov007_021407ac.c": "src/ov007/MenuWidget_BuildEntryGrid.c",
+    "src/ov007/func_ov007_02140ae0.c": "src/ov007/MenuWidget_IsGridScrollInProgress.c",
+    "src/ov007/func_ov007_02140e14.c": "src/ov007/MenuWidget_StepGridScroll.c",
+    "src/ov007/func_ov007_02141d40.c": "src/ov007/MenuWidget_CopyGridSelectionAndScroll.c",
+    "src/ov007/func_ov007_02141e2c.c": "src/ov007/MenuWidget_GetGridObjectCloseFlag.c",
+    "src/ov007/func_ov007_02141e48.c": "src/ov007/MenuWidget_DestroyGridObjectIfPresent.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/overlays/ov007/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov007/delinks.txt",
+      "before": "89423908dc1db284a5ddb1568b5284c6d8c3b6bee044e769c42e1c2c7a56984f",
+      "after": "dad42c46b7c35ca822025a7931412a3767e3f57380f421cd92b304f27994f387",
+      "tokens": 9
+    },
+    "config/usa/arm9/overlays/ov007/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "before": "f4442db926bc099b7bf92daee02a129b22d582a4361babdfdbcca7a5f92511d3",
+      "after": "53d21a797a7041507aa87f1059234761aebaa2a2d9155a4ce1fe9802689263ba",
+      "tokens": 9
+    },
+    "src/main/func_02105a00.c": {
+      "projected_path": "src/main/func_02105a00.c",
+      "before": "d2d6e04939170cf03e8f3ae3301620c4bcf0f50cfbde70a8132034cb253b78b9",
+      "after": "2210034b1c0dfb6e4f75351635aee5b43196227630d072165badf0826c6ecdac",
+      "tokens": 2
+    },
+    "src/ov007/MenuWidget_DestroyGridChildWhenClosed.c": {
+      "projected_path": "src/ov007/MenuWidget_DestroyGridChildWhenClosed.c",
+      "before": "3c21722b32e32ed54cc9d580e6a9e60c6b8d3267357b5b14c16ff500b521e884",
+      "after": "9466039b5f52ee8f5574bf292af7059eeda90399bdd69506f7f758c18f487184",
+      "tokens": 2
+    },
+    "src/ov007/MenuWidget_DestroyObjectWhenClosed.c": {
+      "projected_path": "src/ov007/MenuWidget_DestroyObjectWhenClosed.c",
+      "before": "5f8bbcd97a691c607eacffa67688be4398f03214dc0808aa52be9a87c1bcdda6",
+      "after": "8dbcbdd6fb8d09a0c49d54f25199c2913f99d0c70e63528d9d9c7349a8d5f92a",
+      "tokens": 2
+    },
+    "src/ov007/MenuWidget_HandleTextChoiceMessage.c": {
+      "projected_path": "src/ov007/MenuWidget_HandleTextChoiceMessage.c",
+      "before": "7cd2f6fbb2464760c1a4e6511a79e661a7c57b9ae60fb3d6151b4bf05322c7b4",
+      "after": "a73aa07f9e59d6d3f2487fc4d463bbcb40c977be64c7d475f4a62770f50c2c6c",
+      "tokens": 2
+    },
+    "src/ov007/func_ov007_02136124.c": {
+      "projected_path": "src/ov007/MenuWidget_GetObjectCloseFlag.c",
+      "before": "d5ececa780b6854ccb2984832bd90f2568689bedfdf815e8e270adf2a7d211b9",
+      "after": "9de20ef4f833486f89260f10dfcca978b5214a4b8d7374c5af6a2383dbd2e2b0",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_021361a4.c": {
+      "projected_path": "src/ov007/MenuWidget_GetListPresetCode.c",
+      "before": "5092f0e461bad02a174854cfe430c85d1a3945027beda87fdf608f1bd9e58e69",
+      "after": "c4685633e30c94729748706f63adadddcad076f27454ccc61fbdf889ab3e264c",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_02137b98.c": {
+      "projected_path": "src/ov007/MenuWidget_GetListPayloadValue.c",
+      "before": "5af446488fe8117cf0b06cd1c558c0a9faf3ccadfdff12dc4ee7d6b896f83fd4",
+      "after": "331c6023ed9cb9ed82864f4267a4f61fa633d8675a2fffe00c0b80979fad1c3f",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_02137d14.c": {
+      "projected_path": "src/ov007/func_ov007_02137d14.c",
+      "before": "d16d3701ebee0e9d4f5c6542c1746265ce4e83a8b033a95f312143cb65d6c6d8",
+      "after": "40c835f6b98d3db25573e6357c443588031f89a6f5b1cfbb6651de99f038235c",
+      "tokens": 2
+    },
+    "src/ov007/func_ov007_02138ba4.c": {
+      "projected_path": "src/ov007/func_ov007_02138ba4.c",
+      "before": "a98da02aa1b68d94ff1fde965524b7813dee12d15188890e03c11bb3e986a589",
+      "after": "2ce6aea480f218ed35bdbe13b2e764529f4096ef055430eeddd0683032419e48",
+      "tokens": 2
+    },
+    "src/ov007/func_ov007_021407ac.c": {
+      "projected_path": "src/ov007/MenuWidget_BuildEntryGrid.c",
+      "before": "73a7c68f46e662b78be91ab1705df0aed9f0a10b51b30944a2e2d9d439d1d466",
+      "after": "ab812aa11045dfa23ca753ed359243e67162a639779eab9713136f209ef50bb1",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_02140ae0.c": {
+      "projected_path": "src/ov007/MenuWidget_IsGridScrollInProgress.c",
+      "before": "5a3e03c358ebda4787e649962985535698185cc42f6de8ab330e57322d82c793",
+      "after": "2a2a98f1acfcba2428c452f62a463cf365535fb90d73eaf53deddfe683679c75",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_02140b24.c": {
+      "projected_path": "src/ov007/func_ov007_02140b24.c",
+      "before": "37a3c97474eff9052860cd5ef95894c398d343f1b0e9a3bfdaa1897f51761d17",
+      "after": "2d68b0eb6a7841ea97a44438aeb78600ee02f65a87743571f7c756f715ee21d3",
+      "tokens": 2
+    },
+    "src/ov007/func_ov007_02140e14.c": {
+      "projected_path": "src/ov007/MenuWidget_StepGridScroll.c",
+      "before": "d9cd6a2166e874e7a1af59ffa69aa626d81d43a1ddb4fcf75c07d361c4d3e112",
+      "after": "750ad0ebb089e88b056e479e0bc1d64192c074b7b389dc2d629389bdd768d888",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_0214116c.c": {
+      "projected_path": "src/ov007/func_ov007_0214116c.c",
+      "before": "5f1dd74476124f224f02dbc76a0072e6edce1243f7051110198e51a2d37206d0",
+      "after": "8458fff24e79b86d480f9a1951d942b768d94a3f707f235775119f45af5d93f0",
+      "tokens": 5
+    },
+    "src/ov007/func_ov007_02141d40.c": {
+      "projected_path": "src/ov007/MenuWidget_CopyGridSelectionAndScroll.c",
+      "before": "3759e9979167a425be2dde087a195bec9fa15e6d4a10e1a7d514c33c3c164b86",
+      "after": "766d6467efe9ce93e1656dff451985f343ad03efcc99bbd2c459124cf252ab23",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_02141e2c.c": {
+      "projected_path": "src/ov007/MenuWidget_GetGridObjectCloseFlag.c",
+      "before": "6d3369fd899e72158f4c1ed962c5602d44e97a06709aef3ebf40f0117809de8c",
+      "after": "eed7859c74247039aae7d144a25790ac461ca59c3174b01092685f5a6b7aaebc",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_02141e48.c": {
+      "projected_path": "src/ov007/MenuWidget_DestroyGridObjectIfPresent.c",
+      "before": "7ef372dfbe8192e538de6cbee7b0d5e9f9e51c4ffe3d3ce22f52f3c81417b8a8",
+      "after": "18db8d531364df007644bd3d3e72ea1d15eb3f0a4a0735779237cf959932a428",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_02141e5c.c": {
+      "projected_path": "src/ov007/func_ov007_02141e5c.c",
+      "before": "3aaca3a2e28f54199cd5ea90839270d0075b294e7f6a26186764e647c5775e3e",
+      "after": "6c3815d9f97eb6ee968e90554972d2ffa81da85b32b6d3e5bc1c2df874e5e315",
+      "tokens": 4
+    }
+  },
+  "native": [
+    {
+      "owner": "func_02105a00",
+      "path": "src/main/func_02105a00.c",
+      "sha256": "2210034b1c0dfb6e4f75351635aee5b43196227630d072165badf0826c6ecdac",
+      "log_sha256": "4d40cf19ff37239b46759d0f6df683e412ed7d3bbba641eafb28f65c28058c71",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_BuildEntryGrid",
+      "path": "src/ov007/MenuWidget_BuildEntryGrid.c",
+      "sha256": "ab812aa11045dfa23ca753ed359243e67162a639779eab9713136f209ef50bb1",
+      "log_sha256": "8ae6285bf494d5d065b717518cc5f75f1e37569a17ea15ebc6de44b41438dce6",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_CopyGridSelectionAndScroll",
+      "path": "src/ov007/MenuWidget_CopyGridSelectionAndScroll.c",
+      "sha256": "766d6467efe9ce93e1656dff451985f343ad03efcc99bbd2c459124cf252ab23",
+      "log_sha256": "fe7b7eb0c0c94371f79ec1f56648f771459c04add60b6a3c6e3790fa543fcfb6",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_DestroyGridChildWhenClosed",
+      "path": "src/ov007/MenuWidget_DestroyGridChildWhenClosed.c",
+      "sha256": "9466039b5f52ee8f5574bf292af7059eeda90399bdd69506f7f758c18f487184",
+      "log_sha256": "692794ffb4b6fc3af38938718d0c0e7a7f0921146075004eb811e93202d0bc6a",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_DestroyGridObjectIfPresent",
+      "path": "src/ov007/MenuWidget_DestroyGridObjectIfPresent.c",
+      "sha256": "18db8d531364df007644bd3d3e72ea1d15eb3f0a4a0735779237cf959932a428",
+      "log_sha256": "51eaa3e3a150663da09e7f616558471592de9a92986e4b03b5d6cfe062fd9d48",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_DestroyObjectWhenClosed",
+      "path": "src/ov007/MenuWidget_DestroyObjectWhenClosed.c",
+      "sha256": "8dbcbdd6fb8d09a0c49d54f25199c2913f99d0c70e63528d9d9c7349a8d5f92a",
+      "log_sha256": "6829641a33915b4237bc95f2a79c328aff8b47aa7fd2f2e69b5c356c60cb62e8",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_GetGridObjectCloseFlag",
+      "path": "src/ov007/MenuWidget_GetGridObjectCloseFlag.c",
+      "sha256": "eed7859c74247039aae7d144a25790ac461ca59c3174b01092685f5a6b7aaebc",
+      "log_sha256": "f1d2621786b0b141009776dc5013fc3e42a98fed59ad26c7faadb7904437b656",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_GetListPayloadValue",
+      "path": "src/ov007/MenuWidget_GetListPayloadValue.c",
+      "sha256": "331c6023ed9cb9ed82864f4267a4f61fa633d8675a2fffe00c0b80979fad1c3f",
+      "log_sha256": "c47e8163911a7309b8c875a1ddbd5f0a371e9f15c747b261e3b1c6029d49a0e0",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_GetListPresetCode",
+      "path": "src/ov007/MenuWidget_GetListPresetCode.c",
+      "sha256": "c4685633e30c94729748706f63adadddcad076f27454ccc61fbdf889ab3e264c",
+      "log_sha256": "da8105a2894badfb15b439c21435c2a6427c10d25d8110d75802115b848fee8c",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_GetObjectCloseFlag",
+      "path": "src/ov007/MenuWidget_GetObjectCloseFlag.c",
+      "sha256": "9de20ef4f833486f89260f10dfcca978b5214a4b8d7374c5af6a2383dbd2e2b0",
+      "log_sha256": "622aa8f9888246e69ad007a498b2ce58bdbb6cccb8ca49ae6653602263a60b4d",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_HandleTextChoiceMessage",
+      "path": "src/ov007/MenuWidget_HandleTextChoiceMessage.c",
+      "sha256": "a73aa07f9e59d6d3f2487fc4d463bbcb40c977be64c7d475f4a62770f50c2c6c",
+      "log_sha256": "5ee530f1961de3eb41f142c4889813ad4d65d60d785f5e0865405a4ee387ca08",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_IsGridScrollInProgress",
+      "path": "src/ov007/MenuWidget_IsGridScrollInProgress.c",
+      "sha256": "2a2a98f1acfcba2428c452f62a463cf365535fb90d73eaf53deddfe683679c75",
+      "log_sha256": "36ad0e3677d7ff54e8f61a174dabe9c76e834c4015718760a3fdb319e2a648e6",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_StepGridScroll",
+      "path": "src/ov007/MenuWidget_StepGridScroll.c",
+      "sha256": "750ad0ebb089e88b056e479e0bc1d64192c074b7b389dc2d629389bdd768d888",
+      "log_sha256": "0459f94b9ced1abe1d781420bf238731ef8b374c8a4045d36c8a2e180e25e095",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_02137d14",
+      "path": "src/ov007/func_ov007_02137d14.c",
+      "sha256": "40c835f6b98d3db25573e6357c443588031f89a6f5b1cfbb6651de99f038235c",
+      "log_sha256": "c91f70602d435302031a11a3f7926ce638815afabe04e023226143268aaee513",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_02138ba4",
+      "path": "src/ov007/func_ov007_02138ba4.c",
+      "sha256": "2ce6aea480f218ed35bdbe13b2e764529f4096ef055430eeddd0683032419e48",
+      "log_sha256": "a06e0fcaac73f8aa8d24450bcdd137d471bc1602ed39464b0f1ec6e1299279ff",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_02140b24",
+      "path": "src/ov007/func_ov007_02140b24.c",
+      "sha256": "2d68b0eb6a7841ea97a44438aeb78600ee02f65a87743571f7c756f715ee21d3",
+      "log_sha256": "dbc6a3df92e978ce0f7514011f1f4fd8f76d1dcc0b4777a6a0778b5257809fd8",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_0214116c",
+      "path": "src/ov007/func_ov007_0214116c.c",
+      "sha256": "8458fff24e79b86d480f9a1951d942b768d94a3f707f235775119f45af5d93f0",
+      "log_sha256": "174cd199dbc715c100f71767ffe5febc0cfd5c06c3e2ed33e245740745d95627",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_02141e5c",
+      "path": "src/ov007/func_ov007_02141e5c.c",
+      "sha256": "6c3815d9f97eb6ee968e90554972d2ffa81da85b32b6d3e5bc1c2df874e5e315",
+      "log_sha256": "955f4994f21d7d49854451a4be56371749c78d9cb04335b30934307b571d02aa",
+      "exit_code": 0
+    }
+  ],
+  "projected_only": [],
+  "registry_sha256": "7b5428e5e168d18011ce5c8a7b3c22acca49100e3a57020966c6e77bdb2ff435"
+}

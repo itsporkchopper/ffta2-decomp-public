@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "root_original_projection_sha256": "3ecc0a497da52bdb2a108099ac879fa922cf38fde8fd1f3b08835ee05307a961",
+  "actual_two_alias_apply_sha256": "16fb2f8bcebe49132798ad5de74690ce7b1a1ab5927caae99caddaa3080ff58a",
+  "actual_other_table_sha256": "d54567c81d00036eaa15ad7dc406015a1b63fd257c52afc056541f3393135146",
+  "config_composition": [
+    {
+      "path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "prior": {
+        "after": "934bd58f701bf7e8b4f84068a4bc1b946e36ea688a9fcecfd46aab8d5175b30b",
+        "before": "9da2d88328fe6be7d07b38e4275dae2bc1a00448b33209b27b217fe71ff6e916",
+        "projected_path": "config/usa/arm9/overlays/ov007/symbols.txt",
+        "tokens": 9
+      },
+      "current": {
+        "before": "f4442db926bc099b7bf92daee02a129b22d582a4361babdfdbcca7a5f92511d3",
+        "after": "53d21a797a7041507aa87f1059234761aebaa2a2d9155a4ce1fe9802689263ba",
+        "tokens": 9,
+        "projected_path": "config/usa/arm9/overlays/ov007/symbols.txt"
+      },
+      "exact_inverse_and_both_orders": true
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/delinks.txt",
+      "prior": {
+        "after": "5389739d7dc7c3cf467bcfbfcbbdd9b2ca9a5c1a5f403e77f66f336f2dc632ee",
+        "before": "17bc3e9c415cd76b195e39dd8dfb5dc37deabf86b12db9b860b49ef7e5352de9",
+        "projected_path": "config/usa/arm9/overlays/ov007/delinks.txt",
+        "tokens": 9
+      },
+      "current": {
+        "before": "89423908dc1db284a5ddb1568b5284c6d8c3b6bee044e769c42e1c2c7a56984f",
+        "after": "dad42c46b7c35ca822025a7931412a3767e3f57380f421cd92b304f27994f387",
+        "tokens": 9,
+        "projected_path": "config/usa/arm9/overlays/ov007/delinks.txt"
+      },
+      "exact_inverse_and_both_orders": true
+    }
+  ],
+  "all18_C_effects_unchanged": true,
+  "guard_chronology": "Own original projection guard8ab00a and diagnostic615b0a stopped before output on live two-config drift; original preflight retained, this exact additive composition closes drift without any map/source change."
+}
