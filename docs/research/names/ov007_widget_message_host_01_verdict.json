@@ -1,0 +1,46 @@
+{
+  "status": "PASS",
+  "decision": "keep_exact_one_row",
+  "accepted": {
+    "path": "build/research/names/naming-pass1/widget_data_round_01/ov007_message_host_independent_sdk/accepted.tsv",
+    "sha256": "f69ec61bf05f0dcb63b0e6ff908752541b66b71c7b574bb719e02f61a000e1ab",
+    "bytes": 425
+  },
+  "author_table": {
+    "path": "build/research/names/naming-pass1/widget_data_round_01/ov007_independent_review8/message_host_proposal/proposed.tsv",
+    "sha256": "f69ec61bf05f0dcb63b0e6ff908752541b66b71c7b574bb719e02f61a000e1ab",
+    "bytes": 425
+  },
+  "author_evidence": {
+    "path": "build/research/names/naming-pass1/widget_data_round_01/ov007_independent_review8/message_host_proposal/evidence.json",
+    "sha256": "246ac82242ebc224ee97b22e68710e3a7e76853717893861406c052cdae44a74",
+    "bytes": 6397
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/widget_data_round_01/ov007_message_host_independent_sdk/proofs.json",
+    "sha256": "18dd06f683d386cf08821cbe320f9081a5727d6d0b962b45253b32f3da93fceb",
+    "bytes": 8310
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/widget_data_round_01/ov007_message_host_independent_sdk/evidence.md",
+    "sha256": "7446e4c3c15eee06f634e47c3be60bcc16ac60d884825d54b32bc214321a7796",
+    "bytes": 1779
+  },
+  "preserved_original_hold": {
+    "path": "build/research/names/naming-pass1/widget_data_round_01/ov007_author/held.tsv",
+    "sha256": "2f54f87a9288287da09b5dda302c16ea130dbc90db5307014c4b7a44dd3497b3",
+    "bytes": 388
+  },
+  "counts": {
+    "accepted": 1,
+    "name_fixes": 0,
+    "reason_fixes": 0,
+    "complete_current_native_models": 9,
+    "original_relocation_sites": 15
+  },
+  "requirements": [
+    "Preserve original raw-program/content hold; this alias names only proved fullscreen host/child message request operation.",
+    "Keep every source type, raw operand, byte+a3 query, NULL behavior, conditional self-destruction and physicalr0 ABI unchanged.",
+    "Root owns actual ordinary rename, affected-source/native checks and ROM gate."
+  ]
+}

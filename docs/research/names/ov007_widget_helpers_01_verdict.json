@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "map_sha256": "3c37b5c3cc7c954e2bce22d8ef8517f73f6508acc8d7252df2b90aef060c4ef4",
+  "accepted_sha256": "b9463240a9eef71a6e5ced64e7d217896da1b83b9c5c9d6635791cb381e7bb03",
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/widget_data_round_01/ov007_independent_review8/accepted.tsv",
+    "sha256": "b9463240a9eef71a6e5ced64e7d217896da1b83b9c5c9d6635791cb381e7bb03",
+    "bytes": 3160
+  },
+  "held_sha256": "2f54f87a9288287da09b5dda302c16ea130dbc90db5307014c4b7a44dd3497b3",
+  "accepted_count": 13,
+  "held_count": 1,
+  "fixes": [],
+  "names_changed": 0,
+  "reasons_changed": 0,
+  "stable_twelve_unchanged": true,
+  "current_native_backed_sources": 36,
+  "projection": {
+    "paths": 27,
+    "words": 78,
+    "moves": 13
+  },
+  "exact_inverse": true,
+  "proof": {
+    "path": "build/research/names/naming-pass1/widget_data_round_01/ov007_independent_review8/proof.json",
+    "sha256": "e7a1315986435ff1472f6c739f52fef86e7ab7c3f957bfcf09d5d5643a872345",
+    "bytes": 20654
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/widget_data_round_01/ov007_independent_review8/evidence.md",
+    "sha256": "41a48808b715f55111e0e97e2561d10487e2094a58e88be35e1892aa3f71157c",
+    "bytes": 2509
+  },
+  "source_native_compiler_Git_cache_actions": 0,
+  "production_gate_claimed": false
+}

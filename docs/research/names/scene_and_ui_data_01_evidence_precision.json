@@ -1,0 +1,7 @@
+{
+  "status": "MANDATORY_EVIDENCE_ONLY_PRECISION",
+  "author_evidence_sha256": "760c1186b922c83663c034a30ebbe480cbebc004235c9069480bbc2a4b8eabfc",
+  "claim": "Author evidence says inline-graphic bypass IDs0x10/0x11",
+  "supported": "Certified UiInlineGraphic_DrawQuad explicitly switches on decimal10/11, i.e.0x0a/0x0b. The accepted palette-index-storage reason has no numeric bypass claim and is unchanged.",
+  "table_or_name_change": false
+}

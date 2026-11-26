@@ -879,3 +879,18 @@ repeat and held input. The application verified 337 identifier edits,
 and the review recorded eight associated tags separately.
 [Scope map](clan_pub_widget_scope_01_map.tsv)
 [Application receipt](clan_pub_widget_scope_01_root_apply.json)
+
+Fourteen OV007 names cover widget construction, row drawing and
+visibility, touch-to-pad input and the fullscreen message-request host.
+The host name follows the child request through creation, status polling
+and cleanup. The raw request program ID still has an open role.
+[Widget aliases](ov007_widget_helpers_01_accepted.tsv)
+[Host review](ov007_widget_message_host_01_verdict.json)
+[Earlier program hold](ov007_widget_message_host_01_prior_hold.tsv)
+
+Thirteen data names cover the scene camera vectors, resource-load
+records, window transitions and inline graphic and scrollbar storage.
+Three heap presets have verified component sizes and open mode roles.
+[Data aliases](scene_and_ui_data_01_accepted.tsv)
+[Open heap labels](scene_and_ui_data_01_held.tsv)
+[Combined application receipt](ov007_widgets_and_scene_data_01_root_apply.json)
