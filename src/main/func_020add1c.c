@@ -4,7 +4,7 @@ typedef struct { u8 b0 : 1; } Fl;
 extern struct { u8 pad[0xc0]; u32 fc0; u8 pad2[0x6d6 - 0xc4]; u8 f6d6; u8 pad3[0x76c - 0x6d7]; u8 f76c; } data_02130510;
 extern u32 data_02130c04[];
 extern Fl data_02130c64[];
-extern u32 func_ov013_021358a0(u32);
+extern u32 ClanPub_HasValueInOtherEntries(u32);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 u32 func_020add1c(void) {
@@ -49,7 +49,7 @@ u32 func_020add1c(void) {
             goto n3;
         }
         if (found != 0) {
-            if (func_ov013_021358a0(v) == 0) {
+            if (ClanPub_HasValueInOtherEntries(v) == 0) {
                 if (data_02130c64[i].b0 == 0) return v;
             }
         }
@@ -61,7 +61,7 @@ u32 func_020add1c(void) {
         goto c4;
     b4:
         v = data_02130c04[i];
-        if (func_ov013_021358a0(v) == 0) {
+        if (ClanPub_HasValueInOtherEntries(v) == 0) {
             if (data_02130c64[i].b0 == 0) return v;
         }
         i++;
