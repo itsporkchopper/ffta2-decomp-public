@@ -1,0 +1,2 @@
+data	data_ov007_0214226c	gClanPubEntryHeaderTransitions	keep	Future conditional name for exactly16-byte transition prefix only after independently reviewed/installed24-to16+6+2 split; preserve all biased accesses and unknown descriptor bytes.
+data	data_ov007_0214227c	gClanPubCompositeModesByDisplayVariant	keep	Future conditional name for exactly six raw bytes read through21c8+b4..b9 then indexed by existing display variant and passed as composite-constructor mode; no enum taxonomy or source rebase.

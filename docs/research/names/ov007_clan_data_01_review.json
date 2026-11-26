@@ -1,0 +1,89 @@
+{
+  "status": "PASS",
+  "scope": "OV007 Data14 hold-only ordinary dispositions; future226c semantic lead only",
+  "author_final_metadata": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_author/final_metadata.json",
+    "sha256": "009d46820f07de3cbe24c98fc853e0a74101a0dea8f8835d3fcc251072002457",
+    "bytes": 4618
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_author/inventory.json",
+    "sha256": "ffd2a18b7f1542f53564b49f36f4cbe48102dd67a8d19dfdaf7a848da98e818f",
+    "bytes": 2713
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_independent_b1/accepted.tsv",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "accepted_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "held": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_independent_b1/held.tsv",
+    "sha256": "45cb6edd2c7893b753566e4cd5e3d11c0cfcd809bacb243780235cf22d863163",
+    "bytes": 3620
+  },
+  "name_reason_corrections": 0,
+  "counts": {
+    "ordinary_aliases": 0,
+    "held": 14,
+    "linked_bounds": 14,
+    "author_artifacts_verified": 12,
+    "current_complete_models": 18,
+    "original_model_outgoing_observations": 301,
+    "selected_literals": 15,
+    "historical_rows_preserved": 18,
+    "ordinary_identifier_edits": 0,
+    "moves": 0
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_independent_b1/proofs.json",
+    "sha256": "590cd7725dc4d31993a5e4817198937e6ed10d2d7e71463f99fe501a51a3e8b5",
+    "bytes": 4870
+  },
+  "blind_contracts": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_independent_b1/blind_contracts.json",
+    "sha256": "b48ab55d60683767e5d0b8d16c1fe2487e30a22bedf5d20049e8548489266bde",
+    "bytes": 7123
+  },
+  "source_native_authority": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_independent_b1/current_authority.json",
+    "sha256": "cb86e56e66750a952319077b30e0b16566822b0f7cf601022590254ff27903fe",
+    "bytes": 11810
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_independent_b1/evidence.md",
+    "sha256": "bcc2d27a178e02aabe50226124604fc3e52a821efefcd5fe378b1e501c1f250e",
+    "bytes": 6934
+  },
+  "mandatory_author_method_precision": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_author/method_precision.json",
+    "sha256": "275384ae518cb688fbf8e6addb7989117d6c0519cb9a741bd1cd40acbec4b87b",
+    "bytes": 4384
+  },
+  "conditional226c": {
+    "lead": {
+      "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_author/boundary_226c_lead.json",
+      "sha256": "c66810ecc01eb01d5ee348b78c992374db8a46a610bc8251fa412c23af5f3614",
+      "bytes": 3110
+    },
+    "candidate_names": {
+      "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_author/conditional_226c_names.tsv",
+      "sha256": "21334c1554e8dd3441f747e218af46e1098e2668eca73a8f63bec0b7249753f1",
+      "bytes": 504
+    },
+    "semantic_parts_supported": [
+      16,
+      6,
+      2
+    ],
+    "whole24B_hold_retained": true,
+    "current_apply_authority": 0,
+    "requires": [
+      "Separate current copied DSD/normalized-relocation/lookup fixture",
+      "Guarded installed symbol geometry and exact linked exports",
+      "Current native application and full original-ROM gate",
+      "Preserve original biased sources/relocations; no source rebase or inferred padding"
+    ]
+  },
+  "production_actions": 0
+}

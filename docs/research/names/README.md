@@ -1258,3 +1258,19 @@ The final gate verified the one changed source and 538 linked exports,
 including the one-byte head, two-byte anonymous tail and one-byte successor.
 [ROM verification](ov007_preset_record_type_01_full_gate.json)
 [Final split bounds](ov007_preset_record_type_01_final_bounds.json)
+
+## OV007 mixed ClanPub and menu data
+
+Fourteen whole-owner names remain open after review of the original
+loads, linked ranges and existing evidence. The 24-byte owner at
+`0214226c` has a 16-byte entry-header transition prefix, six composite
+mode bytes indexed by display variant, and a two-byte unclassified tail.
+The six mode bytes are reached through the existing biased ClanPub base.
+
+A copied DSD preview preserved allocated storage and all 1,731
+relocations across 296 objects. The live owner remains 24 bytes.
+Installation requires review and proof on the exact installation stage.
+[Held names](ov007_clan_data_01_held.tsv)
+[Independent review](ov007_clan_data_01_review.json)
+[Conditional split](ov007_clan_data_01_boundary_lead.json)
+[Copied DSD preview](ov007_clan_data_01_copied_boundary_dsd.json)

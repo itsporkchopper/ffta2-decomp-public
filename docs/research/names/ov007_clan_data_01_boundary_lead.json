@@ -1,0 +1,96 @@
+{
+  "status": "FUTURE_CONDITIONAL_SEMANTIC_LEAD_ONLY",
+  "current_owner": {
+    "symbol": "data_ov007_0214226c",
+    "address": "0x0214226c",
+    "linked_bytes": 24
+  },
+  "candidate_names_sha256": "21334c1554e8dd3441f747e218af46e1098e2668eca73a8f63bec0b7249753f1",
+  "parts": [
+    {
+      "address": "0x0214226c",
+      "bytes": 16,
+      "candidate_name": "gClanPubEntryHeaderTransitions",
+      "role": "Exact two8-byte transition-descriptor copy; byte7/15 remain unclassified, no complete callback-program identity inferred"
+    },
+    {
+      "address": "0x0214227c",
+      "bytes": 6,
+      "candidate_name": "gClanPubCompositeModesByDisplayVariant",
+      "role": "Six raw constructor-mode bytes loaded through21c8+b4..b9 and indexed by exact0..5 display-variant query"
+    },
+    {
+      "address": "0x02142282",
+      "bytes": 2,
+      "candidate_name": null,
+      "role": "Unclassified anonymous tail; not padding or another value"
+    }
+  ],
+  "next_existing_symbol": "gClanPubResourceLoadDescriptors",
+  "next_address": "0x02142284",
+  "biased_reads": [
+    {
+      "instruction": "0x21345f0",
+      "word": "0xe5d180b4",
+      "base_register": 1,
+      "base_literal_site": "0x021349c0",
+      "base_address": "0x021421c8",
+      "byte_offset": 180,
+      "effective_address": "0x214227c"
+    },
+    {
+      "instruction": "0x21345f4",
+      "word": "0xe5d170b5",
+      "base_register": 1,
+      "base_literal_site": "0x021349c0",
+      "base_address": "0x021421c8",
+      "byte_offset": 181,
+      "effective_address": "0x214227d"
+    },
+    {
+      "instruction": "0x21345f8",
+      "word": "0xe5d1e0b6",
+      "base_register": 1,
+      "base_literal_site": "0x021349c0",
+      "base_address": "0x021421c8",
+      "byte_offset": 182,
+      "effective_address": "0x214227e"
+    },
+    {
+      "instruction": "0x21345fc",
+      "word": "0xe5d1c0b7",
+      "base_register": 1,
+      "base_literal_site": "0x021349c0",
+      "base_address": "0x021421c8",
+      "byte_offset": 183,
+      "effective_address": "0x214227f"
+    },
+    {
+      "instruction": "0x2134600",
+      "word": "0xe5d140b8",
+      "base_register": 1,
+      "base_literal_site": "0x021349c0",
+      "base_address": "0x021421c8",
+      "byte_offset": 184,
+      "effective_address": "0x2142280"
+    },
+    {
+      "instruction": "0x2134604",
+      "word": "0xe5d130b9",
+      "base_register": 1,
+      "base_literal_site": "0x021349c0",
+      "base_address": "0x021421c8",
+      "byte_offset": 185,
+      "effective_address": "0x2142281"
+    }
+  ],
+  "current_ordinary_hold_retained": true,
+  "current_apply_authority": 0,
+  "requirements": [
+    "Independent semantic and exact24\u219216+6+2 boundary review",
+    "Fresh current copied DSD/normalized relocations/whole-byte lookup viability only by Root",
+    "Guarded actual installed bounds/linked exports and no storage/relocation change before naming",
+    "Preserve all raw source bases21c8/226c, biased offsets, ABI and existing holds; no source rebasing",
+    "Root native application and original-ROM gate; no fixture or install authority supplied by this author"
+  ]
+}

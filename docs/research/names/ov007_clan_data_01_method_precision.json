@@ -1,0 +1,121 @@
+{
+  "status": "MANDATORY_AUTHOR_METHOD_PRECISION",
+  "native_schema_guard": "First inline verifier expected source_sha256/brief schema; current receipts use sha256/log. It stopped before complete source reads/output; corrected normalization verified both actual schemas without native actions.",
+  "rejected_offset_hypothesis": "A preliminary commentary used a remembered visibility-storage base23e0. Exact current Graph/config base230c was checked immediately, correction sent before tables/proofs were written. +2b4..b9 reaches25c0..25c5 and+3ce/+3cf reaches26da/26db, outside selected14; no2692/27ac refinement. The independently decoded21c8+b4..b9\u2192227c..2281 is valid.",
+  "corrected_outside_targets": [
+    {
+      "owner": "MenuWidget_ClassifyEntryGroupDeficits",
+      "base_symbol": "gMenuWidgetListRowVisibilityGroup0Storage",
+      "base": "0x214230c",
+      "offset": "0x2b4",
+      "effective_address": "0x21425c0",
+      "inside_selected14": false
+    },
+    {
+      "owner": "MenuWidget_ClassifyEntryGroupDeficits",
+      "base_symbol": "gMenuWidgetListRowVisibilityGroup0Storage",
+      "base": "0x214230c",
+      "offset": "0x2b5",
+      "effective_address": "0x21425c1",
+      "inside_selected14": false
+    },
+    {
+      "owner": "MenuWidget_ClassifyEntryGroupDeficits",
+      "base_symbol": "gMenuWidgetListRowVisibilityGroup0Storage",
+      "base": "0x214230c",
+      "offset": "0x2b6",
+      "effective_address": "0x21425c2",
+      "inside_selected14": false
+    },
+    {
+      "owner": "MenuWidget_ClassifyEntryGroupDeficits",
+      "base_symbol": "gMenuWidgetListRowVisibilityGroup0Storage",
+      "base": "0x214230c",
+      "offset": "0x2b7",
+      "effective_address": "0x21425c3",
+      "inside_selected14": false
+    },
+    {
+      "owner": "MenuWidget_ClassifyEntryGroupDeficits",
+      "base_symbol": "gMenuWidgetListRowVisibilityGroup0Storage",
+      "base": "0x214230c",
+      "offset": "0x2b8",
+      "effective_address": "0x21425c4",
+      "inside_selected14": false
+    },
+    {
+      "owner": "MenuWidget_ClassifyEntryGroupDeficits",
+      "base_symbol": "gMenuWidgetListRowVisibilityGroup0Storage",
+      "base": "0x214230c",
+      "offset": "0x2b9",
+      "effective_address": "0x21425c5",
+      "inside_selected14": false
+    },
+    {
+      "owner": "MenuWidget_AdjustListViewport",
+      "base_symbol": "gMenuWidgetListRowVisibilityGroup0Storage",
+      "base": "0x214230c",
+      "offset": "0x2ec",
+      "effective_address": "0x21425f8",
+      "inside_selected14": false
+    },
+    {
+      "owner": "MenuWidget_AdjustListViewport",
+      "base_symbol": "gMenuWidgetListRowVisibilityGroup0Storage",
+      "base": "0x214230c",
+      "offset": "0x2ed",
+      "effective_address": "0x21425f9",
+      "inside_selected14": false
+    },
+    {
+      "owner": "MenuWidget_AdjustListViewport",
+      "base_symbol": "gMenuWidgetListRowVisibilityGroup0Storage",
+      "base": "0x214230c",
+      "offset": "0x2ee",
+      "effective_address": "0x21425fa",
+      "inside_selected14": false
+    },
+    {
+      "owner": "MenuWidget_AdjustListViewport",
+      "base_symbol": "gMenuWidgetListRowVisibilityGroup0Storage",
+      "base": "0x214230c",
+      "offset": "0x2ef",
+      "effective_address": "0x21425fb",
+      "inside_selected14": false
+    },
+    {
+      "owner": "MenuWidget_AdjustListViewport",
+      "base_symbol": "gMenuWidgetListRowVisibilityGroup0Storage",
+      "base": "0x214230c",
+      "offset": "0x2f0",
+      "effective_address": "0x21425fc",
+      "inside_selected14": false
+    },
+    {
+      "owner": "MenuWidget_AdjustListViewport",
+      "base_symbol": "gMenuWidgetListRowVisibilityGroup0Storage",
+      "base": "0x214230c",
+      "offset": "0x2f1",
+      "effective_address": "0x21425fd",
+      "inside_selected14": false
+    },
+    {
+      "owner": "MenuWidget_HandleContentListsMessage",
+      "base_symbol": "gMenuWidgetListRowVisibilityGroup0Storage",
+      "base": "0x214230c",
+      "offset": "0x3ce",
+      "effective_address": "0x21426da",
+      "inside_selected14": false
+    },
+    {
+      "owner": "MenuWidget_HandleContentListsMessage",
+      "base_symbol": "gMenuWidgetListRowVisibilityGroup0Storage",
+      "base": "0x214230c",
+      "offset": "0x3cf",
+      "effective_address": "0x21426db",
+      "inside_selected14": false
+    }
+  ],
+  "source_tables_history_changes": 0,
+  "compiler_native_cache_actions": 0
+}
