@@ -13,7 +13,7 @@ typedef struct {
     u8 l, m, n, o;
 } S;
 
-void func_ov004_021357c8(u8 *self, s16 x, s32 pal, u32 tile, s32 value, s32 flag)
+void Auction_DrawDecimalDigits(u8 *self, s16 x, s32 pal, u32 tile, s32 value, s32 flag)
 {
     S s;
     s32 digits[16];

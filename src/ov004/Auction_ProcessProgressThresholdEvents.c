@@ -56,7 +56,7 @@ extern void SndPlayer_Stop(s32);
 extern void Auction_ReleaseItemIcon(s32);
 
 
-void func_ov004_0213bf1c(C *a)
+void Auction_ProcessProgressThresholdEvents(C *a)
 {
     s32 x;
     s32 found = 0;

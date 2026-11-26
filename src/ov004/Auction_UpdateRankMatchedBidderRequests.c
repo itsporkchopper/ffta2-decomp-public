@@ -12,7 +12,7 @@ extern int Auction_FindBidderOrderTieStart(int);
 #define P (gAuction.p)
 
 #pragma opt_strength_reduction off
-void func_ov004_02139b44(u32 sel, St *s)
+void Auction_UpdateRankMatchedBidderRequests(u32 sel, St *s)
 {
 /*D*/
     u8 *ent;

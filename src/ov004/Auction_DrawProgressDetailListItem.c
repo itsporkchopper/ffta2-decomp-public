@@ -33,7 +33,7 @@ extern void UiElement_SetVisibleWithChildren(void *, u8);
 extern Flags *func_020e89a0(void);
 extern void UiText_SetMessage(void *, u32, s32);
 
-s32 func_ov004_0213b090(Obj *o, void *a, s32 unused, s32 c)
+s32 Auction_DrawProgressDetailListItem(Obj *o, void *a, s32 unused, s32 c)
 {
     s32 v = 0x3e99;
     s32 sel;

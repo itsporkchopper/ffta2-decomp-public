@@ -8,7 +8,7 @@ extern void func_020e89b4(void);
 extern s32 func_020e8a70(void);
 extern void Auction_WriteFourTileGlyph(s32, s32, s32, s32, s32);
 
-void func_ov004_0213cfc4(void)
+void Auction_WriteSelectionStateGlyph(void)
 {
     SaveData_GetByteVariable(0x16);
     func_020e89b4();

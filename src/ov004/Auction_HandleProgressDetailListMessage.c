@@ -36,8 +36,8 @@ extern void UiObj_SetRect(Obj *, s32, s32, s32, s32);
 extern Item *UiElement_FindById(void *, s32);
 extern void UiList_SetItemDrawCallback(void *, void *);
 extern void UiList_InitHitRects(void *, void *, s32, s32);
-extern void func_ov004_0213b1cc(Obj *);
-extern void func_ov004_0213b090(void);
+extern void Auction_UpdateProgressDetailText(Obj *);
+extern void Auction_DrawProgressDetailListItem(void);
 extern void UiObj_ShowTree(Obj *);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
@@ -76,12 +76,12 @@ L1: {
         UiObj_SetRect(o, r->f4, r->f6, r->f8, r->fa);
         it = UiElement_FindById(o->sub + 0, 0x15);
         o->f7c = it->f14;
-        UiList_SetItemDrawCallback(o->f7c, func_ov004_0213b090);
+        UiList_SetItemDrawCallback(o->f7c, Auction_DrawProgressDetailListItem);
         if (o->f7c != 0) *(s8 *)(o->f7c + 0xb9) = -1;
         if (o->f7c != 0) *(s8 *)(o->f7c + 0xb8) = -1;
         UiList_InitHitRects(o->f7c, o->f80, 0xffff, 0);
         if (o->f7c != 0) o->f7c[0xbf] = 0x81;
-        func_ov004_0213b1cc(o);
+        Auction_UpdateProgressDetailText(o);
         UiObj_ShowTree(o);
         goto Lend;
     }
@@ -103,7 +103,7 @@ L12: {
         goto Lend;
     }
 L13:
-    func_ov004_0213b1cc(o);
+    Auction_UpdateProgressDetailText(o);
     switch (msg[1]) {
     case 0x8001:
         break;

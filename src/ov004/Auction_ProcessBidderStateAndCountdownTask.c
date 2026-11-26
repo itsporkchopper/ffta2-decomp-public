@@ -13,7 +13,7 @@ extern void func_ov004_0213a4c8(A *, int, int, int);
 extern void Auction_ConfigureBidderAnimationRequest(int);
 
 
-void func_ov004_0213abc8(A *arg)
+void Auction_ProcessBidderStateAndCountdownTask(A *arg)
 {
     int i;
     int n;

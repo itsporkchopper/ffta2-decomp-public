@@ -9,7 +9,7 @@ extern void func_ov004_0213ae9c(void);
 extern int _s32_div_f(int, int);
 extern void Auction_SnapshotBidderSlotValues(void);
 extern void func_ov004_02137b98(int, int);
-extern void func_ov004_02139b44(int, void *);
+extern void Auction_UpdateRankMatchedBidderRequests(int, void *);
 extern void Auction_WriteBidderSlotTilemap(void);
 extern void func_ov004_02133fb8(int);
 extern void Auction_QueueMainTilemaps(void);
@@ -18,7 +18,7 @@ extern void Auction_PlaySound(int);
 extern void Auction_ResetBidderSlotSelections(void);
 
 #pragma opt_strength_reduction off
-void func_ov004_0213af10(A *arg, int b)
+void Auction_RunBidderStepSequence(A *arg, int b)
 {
     int h;
     int i;
@@ -43,7 +43,7 @@ body:
         i++;
 cond:
         if (i < func_020e8b6c()) goto body;
-        func_ov004_02139b44(*(s8 *)(gAuction.p + 0x96d), 0);
+        Auction_UpdateRankMatchedBidderRequests(*(s8 *)(gAuction.p + 0x96d), 0);
         Auction_WriteBidderSlotTilemap();
         func_ov004_02133fb8(1);
         Auction_QueueMainTilemaps();

@@ -14,11 +14,11 @@ extern void UiObj_SaveRenderCounters(void *self);
 extern void UiObj_RestoreRenderCounters(void *self);
 extern s32 Stub_ReturnZero(void *self, s32 a);
 extern void Auction_PlaySound(s32 a);
-extern void func_ov004_021357c8(u8 *self, s16 x, s32 pal, u32 tile, s32 value, s32 flag);
+extern void Auction_DrawDecimalDigits(u8 *self, s16 x, s32 pal, u32 tile, s32 value, s32 flag);
 extern void func_ov004_02135920(u8 *self, s32 x, s32 y, u32 p, s32 n);
 extern void func_ov004_021359d8(u8 *self, s32 a, s32 b, s32 c);
 extern void func_ov004_02135a2c(u8 *self, s32 a, s32 b, s32 c);
-extern void func_ov004_02135b34(u8 *self);
+extern void Auction_DrawProgressGauge(u8 *self);
 extern void func_ov004_02138430(int a, int b, u8 *c, int d, int e, int f, int g);
 extern void func_020a4600(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h);
 
@@ -152,7 +152,7 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                     if (i < 0x10) goto ib;
                 }
                 y = base / 4096;
-                func_ov004_021357c8(self, 0x1a, (s16)(y + 0xd), (s16)(k * 0xc8 + 0x64), ent->count, 0);
+                Auction_DrawDecimalDigits(self, 0x1a, (s16)(y + 0xd), (s16)(k * 0xc8 + 0x64), ent->count, 0);
                 z = 0;
                 if (k == 0 && flag18 != 0 && W32(0x68) != 4) {
                     r4 = v14;
@@ -163,7 +163,7 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                         func_ov004_021359d8(self, (s16)r4, (s16)v10, 0xfa0);
                     }
                     func_ov004_02135920(self, (s16)(r4 + 0x10), (s16)(v10 + 0x1d), 0xfa0, W32(0x68));
-                    func_ov004_021357c8(self, (s16)(r4 + 0x2c), (s16)(v10 + 0x2c), 0x1388,
+                    Auction_DrawDecimalDigits(self, (s16)(r4 + 0x2c), (s16)(v10 + 0x2c), 0x1388,
                                         **(u8 **)((u8 *)ent + W32(0x68) * 4), 0);
                 }
                 {
@@ -215,7 +215,7 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
         k2c:
             if (k < 8) goto k2b;
         }
-        func_ov004_02135b34(self);
+        Auction_DrawProgressGauge(self);
         {
             u8 *e4 = *(u8 **)(Q + 0x954) + data_021318a6[0] * 0x1c;
             func_ov004_02138430(e4[0xa], e4[0x12], self, 0xb2, 0xd1, 0xd, 0x1388);

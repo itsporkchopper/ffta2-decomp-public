@@ -7,7 +7,7 @@ typedef struct { s32 x; s32 y; s32 busy; s32 st; s32 idx; } E;
 
 extern int func_020e8b6c(void);
 extern u8 *Task_Create(int, void *, int, int);
-extern void func_ov004_0213a670(void);
+extern void Auction_RunBidderSlotEffectTask(void);
 extern void Auction_PlaySound(int);
 extern void Auction_WriteBidderSlotTilemap(void);
 extern void Auction_QueueMainTilemaps(void);
@@ -37,7 +37,7 @@ b2:
         if (flags[i] != 0) {
             u8 *r;
             flags[i] = 0;
-            r = Task_Create(6, func_ov004_0213a670, 0x800, arg->x);
+            r = Task_Create(6, Auction_RunBidderSlotEffectTask, 0x800, arg->x);
             *(E **)(r + 8) = &e[i];
             e[i].busy = 1;
             e[i].st = 2;

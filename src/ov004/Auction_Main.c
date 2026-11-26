@@ -56,14 +56,14 @@ extern u8 *Task_Create(s32, void *, s32, s32);
 extern void Auction_ProcessBidderAnimationRequestsTask(void);
 extern void Auction_UploadMainGraphicsAndCreateText(C *);
 extern void func_ov004_02133d98(s32);
-extern void func_ov004_0213cfc4(void);
+extern void Auction_WriteSelectionStateGlyph(void);
 extern void Auction_QueueMainTilemaps(void);
 extern void Task_Pause(void *);
 extern s32 func_ov004_0213932c(C *);
 extern s32 UiObj_Create(s32, s32, void *, s32);
 extern void func_ov004_02135ca4(void);
 extern void Auction_HandleBlinkIndicatorMessage(void);
-extern void func_ov004_0213a02c(C *);
+extern void Auction_InitializeBidderDisplaySprites(C *);
 extern void Task_Resume(void *);
 extern s32 Auction_CreateTextObject(s32, s32, s32);
 extern void func_ov004_02133fb8(s32);
@@ -76,7 +76,7 @@ extern void func_ov004_0213ce44(C *);
 extern void SndPlayer_FadeVolume(s32, s32, s32);
 extern void func_ov004_0213d01c(void);
 extern void func_ov004_0213d064(void);
-extern void func_ov004_0213abc8(void);
+extern void Auction_ProcessBidderStateAndCountdownTask(void);
 extern s32 func_020d0f6c(s32, s32, s32);
 extern void func_020d0f7c(s32, s32);
 extern s32 Efx_GetHandleStatus(s32);
@@ -92,11 +92,11 @@ extern s32 HitRects_FindAt(void *, s32, s32, s32);
 extern void func_020ca4ac(void);
 extern void Auction_HandleBidderSlotInput(u32, u32);
 extern void func_ov004_02137a78(void *);
-extern void func_ov004_02139b44(s32, void *);
+extern void Auction_UpdateRankMatchedBidderRequests(s32, void *);
 extern void Auction_WriteBidderSlotTilemap(void);
 extern s32 func_ov004_02137c34(void);
 extern void Auction_UpdateBidderAnimationRequests(void);
-extern void func_ov004_0213a7ac(C *);
+extern void Auction_RunBidderRankEffects(C *);
 extern void Auction_RunPendingBidderSlotEffects(C *);
 extern s32 func_ov004_0213cf50(void);
 extern s32 Auction_HandleRoundExitChoiceInput(C *, u32);
@@ -174,7 +174,7 @@ fs:
     h14 = Task_Create(6, Auction_ProcessBidderAnimationRequestsTask, 0x1000, a->x);
     Auction_UploadMainGraphicsAndCreateText(a);
     func_ov004_02133d98(data_021318a6);
-    func_ov004_0213cfc4();
+    Auction_WriteSelectionStateGlyph();
     Auction_QueueMainTilemaps();
 top:
     Task_Pause(h14);
@@ -184,14 +184,14 @@ top:
     if (((FlagA1 *)(g + 0xa1))->bit4 == 0) {
         DD->h38 = UiObj_Create(0, 0x80, Auction_HandleBlinkIndicatorMessage, 0);
     }
-    func_ov004_0213a02c(a);
+    Auction_InitializeBidderDisplaySprites(a);
     Task_Resume(h14);
     {
         s32 hh = Auction_CreateTextObject(0x3e97, 0x17, 0x16);
         DD->stack[DD->sp++] = hh;
     }
     func_ov004_02133fb8(0);
-    func_ov004_0213cfc4();
+    Auction_WriteSelectionStateGlyph();
     Auction_QueueMainTilemaps();
     a->cb(4);
     func_020e8964(a, 0);
@@ -226,7 +226,7 @@ w3:
     DD->flag = 1;
     (*p10)++;
     if (*p10 > 999) *p10 = 999;
-    h0c = Task_Create(6, func_ov004_0213abc8, 0x1000, a->x);
+    h0c = Task_Create(6, Auction_ProcessBidderStateAndCountdownTask, 0x1000, a->x);
     Auction_InitializeBidderCountdowns();
     s18 = 0;
     a->cb(1);
@@ -262,7 +262,7 @@ loop:
         s32 t = DD->tab[DD->cur];
         if (t >= 0 && DD->cnt == t) {
             func_ov004_02137a78(p10);
-            func_ov004_02139b44(DD->cur, p10);
+            Auction_UpdateRankMatchedBidderRequests(DD->cur, p10);
             Auction_WriteBidderSlotTilemap();
             Auction_QueueMainTilemaps();
             DD->n = DD->n + 1;
@@ -275,7 +275,7 @@ w4:
                 a->cb(1);
                 goto w4;
             }
-            func_ov004_0213a7ac(a);
+            Auction_RunBidderRankEffects(a);
             Auction_RunPendingBidderSlotEffects(a);
 w5:
             if (Efx_GetHandleStatus(DD->d84) != 0) {

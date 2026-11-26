@@ -17,7 +17,7 @@ extern void Auction_WriteBidderSlotTilemap(void);
 extern void func_ov004_02133fb8(int);
 extern void func_ov004_02133d98(int);
 extern void func_ov004_02134178(int, int);
-extern void func_ov004_0213cfc4(void);
+extern void Auction_WriteSelectionStateGlyph(void);
 extern void Auction_QueueMainTilemaps(void);
 extern void func_ov004_02139198(void);
 extern void func_020e8964(O *, int);
@@ -72,7 +72,7 @@ int func_ov004_0213932c(O *o)
     func_ov004_02133fb8(1);
     func_ov004_02133d98(data_021318a6);
     func_ov004_02134178(*(s8 *)(gAuction.p + 0x972), *(s8 *)(gAuction.p + 0x973));
-    func_ov004_0213cfc4();
+    Auction_WriteSelectionStateGlyph();
     Auction_QueueMainTilemaps();
     func_ov004_02139198();
     o->fn(4);
@@ -127,7 +127,7 @@ int func_ov004_0213932c(O *o)
             gAuction.p[0x8d9c] = 1;
             func_ov004_02133d98(data_021318a6);
             func_ov004_02134178(*(s8 *)(gAuction.p + 0x972), *(s8 *)(gAuction.p + 0x973));
-            func_ov004_0213cfc4();
+            Auction_WriteSelectionStateGlyph();
             Auction_QueueMainTilemaps();
             o->fn(4);
             func_020e8964(o, 0);

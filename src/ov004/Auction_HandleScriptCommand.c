@@ -40,7 +40,7 @@ extern s32 Auction_FindPreviousActiveBidderSlot(s32 a, s32 b);
 #define TBL(i) (*(s8 *)(Q + 0x924 + (i) * 8))
 #define PAT(i) (*(s8 *)(Q + 0x127 + (i) * 0x118))
 
-s32 func_ov004_02134948(u8 *self, s32 id)
+s32 Auction_HandleScriptCommand(u8 *self, s32 id)
 {
     s32 e, op, a3, a2, a1;
     s32 e2, op2, b1, b2;

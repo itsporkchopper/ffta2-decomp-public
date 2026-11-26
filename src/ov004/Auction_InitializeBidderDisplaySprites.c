@@ -26,7 +26,7 @@ extern int Auction_IsSpriteCommandQueueEmpty(int);
 #pragma opt_lifetimes off
 #pragma opt_common_subs off
 #pragma opt_propagation off
-void func_ov004_0213a02c(A *arg)
+void Auction_InitializeBidderDisplaySprites(A *arg)
 {
     int base;
     int a;

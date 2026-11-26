@@ -14,7 +14,7 @@ extern void MTX_TransApply43(void *, void *, int, int, int);
 extern void MTX_ScaleApply43(void *, void *, int, int, int);
 extern int Efx_GetHandleStatus(int);
 
-void func_ov004_0213a670(A *arg)
+void Auction_RunBidderSlotEffectTask(A *arg)
 {
     u8 mat[48];
     int y;

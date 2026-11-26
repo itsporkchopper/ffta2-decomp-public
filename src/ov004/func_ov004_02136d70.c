@@ -68,7 +68,7 @@ extern void ScriptVm_BindProgram(s32 a, s32 b, s32 c, void *d);
 extern void ScriptVm_PrepareEntryCall(s32 a, void *b);
 extern void Task_SetPostCallback(void *self, void *b);
 extern void func_020e0f28(void);
-extern void func_ov004_02134948(void);
+extern void Auction_HandleScriptCommand(void);
 extern void Auction_UpdateScriptAndBlinkSprites(void);
 
 #define Q (gAuction.q)
@@ -236,7 +236,7 @@ ld:
     sg = ScriptVm_GetContextSizeForProgram(v2, 0x400);
     { s32 neg, a; a = sg; neg = sg < 0 ? 0 : (a = sg, 1); if (a < 0) a = -a; W32(0x5c) = (s32)Mem_AllocFromHeap(6, a, 3, neg); }
     MI_CpuFill8((void *)W32(0x5c), 0, sg);
-    ScriptVm_BindProgram(W32(0x5c), v2, 0x400, func_ov004_02134948);
+    ScriptVm_BindProgram(W32(0x5c), v2, 0x400, Auction_HandleScriptCommand);
     ScriptVm_PrepareEntryCall(W32(0x5c), data_ov004_0213e0b8);
     Task_SetPostCallback(self, Auction_UpdateScriptAndBlinkSprites);
     func_020e0f28();

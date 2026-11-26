@@ -29,7 +29,7 @@ extern void func_020e8964(C *, s32);
 extern void Pad_ClearPressed(void);
 extern Obj *UiObj_Create(s32, s32, void *, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
-extern void func_ov004_0213bf1c(C *);
+extern void Auction_ProcessProgressThresholdEvents(C *);
 extern void Auction_HandleProgressCounterListMessage(void);
 extern void Auction_HandleProgressDetailListMessage(void);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
@@ -82,7 +82,7 @@ w1:
         a->cb(k);
         goto w1;
     }
-    func_ov004_0213bf1c(a);
+    Auction_ProcessProgressThresholdEvents(a);
     r4 = UiObj_Create(0, 0x1c4, Auction_HandleProgressDetailListMessage, 0);
     flag = flag2 = *(s8 *)(gAuction.g + 0x8d9d);
     if (flag != 0) {

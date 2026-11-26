@@ -34,7 +34,7 @@ extern void *Msg_GetString(u16, s32, s32 *);
 extern void UiText_SetString(void *, void *, s32);
 extern void *Text_GetNextSegment(void *);
 
-void func_ov004_0213b1cc(Obj *o)
+void Auction_UpdateProgressDetailText(Obj *o)
 {
     s32 v = 0xac37;
     s32 cur;

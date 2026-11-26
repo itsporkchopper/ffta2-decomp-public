@@ -15,7 +15,7 @@ typedef struct {
     u8 l, m, n, o;
 } S135;
 
-void func_ov004_02135b34(u8 *self)
+void Auction_DrawProgressGauge(u8 *self)
 {
     u16 v2, v1, v0;
     S135 s;

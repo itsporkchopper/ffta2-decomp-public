@@ -27,7 +27,7 @@ extern void Auction_QueueMainTilemaps(void);
 extern void func_0208a55c(int, int, int);
 extern int func_0208a5bc(void);
 extern void func_ov004_0213cd34(int);
-extern void func_ov004_0213af10(O *, int);
+extern void Auction_RunBidderStepSequence(O *, int);
 extern void Auction_BuildBidderOrderWithRandomTies(void);
 extern void Obj_CloseAndDestroy(O *, int *, int);
 extern void Auction_QueueSpriteAnimationCommand(u32, int, int, int, int);
@@ -75,7 +75,7 @@ void func_ov004_02138cfc(O *o, u32 id, int val)
         o->fn(1);
     }
     func_ov004_0213cd34(0);
-    func_ov004_0213af10(o, val);
+    Auction_RunBidderStepSequence(o, val);
     Auction_BuildBidderOrderWithRandomTies();
     Obj_CloseAndDestroy(o, &h, 0);
     i = 1;
