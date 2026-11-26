@@ -36,7 +36,7 @@ extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *a, u8 *b);
 extern void Obj_CloseAndDestroy(void *self, u32 *h, s32 v);
 
-void func_ov004_021355c8(C *self, s32 id)
+void Auction_ShowMessageAndWaitForInput(C *self, s32 id)
 {
     U u;
     T t;

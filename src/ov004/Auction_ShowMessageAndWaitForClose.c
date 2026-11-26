@@ -33,7 +33,7 @@ extern void Obj_RequestOpenById(u32 h);
 extern void Obj_CloseAndDestroy(void *self, u32 *h, s32 v);
 #pragma opt_propagation off
 
-void func_ov004_021356f0(void *self, s32 id, s32 c)
+void Auction_ShowMessageAndWaitForClose(void *self, s32 id, s32 c)
 {
     U u;
     T t;

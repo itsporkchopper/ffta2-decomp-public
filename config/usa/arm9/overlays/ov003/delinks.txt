@@ -4,7 +4,7 @@
     .data       start:0x0213ed00 end:0x0213f0a0 kind:data align:32
     .bss        start:0x0213f0a0 end:0x0213f0c0 kind:bss align:32
 
-src/ov003/func_ov003_0213c4d0.c:
+src/ov003/WorldMap_TestWorldRoutePointFlag.c:
     complete
     .text       start:0x0213c4d0 end:0x0213c4e0
 
@@ -116,7 +116,7 @@ src/ov003/WorldMap_HandleNodeInfoPanelMessage.c:
     complete
     .text       start:0x0213599c end:0x02135b84
 
-src/ov003/func_ov003_0213c4e0.c:
+src/ov003/WorldMap_TestAreaRouteNodeFlag.c:
     complete
     .text       start:0x0213c4e0 end:0x0213c4f8
 

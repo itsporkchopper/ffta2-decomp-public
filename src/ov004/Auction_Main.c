@@ -62,14 +62,14 @@ extern void Task_Pause(void *);
 extern s32 func_ov004_0213932c(C *);
 extern s32 UiObj_Create(s32, s32, void *, s32);
 extern void func_ov004_02135ca4(void);
-extern void func_ov004_02136420(void);
+extern void Auction_HandleBlinkIndicatorMessage(void);
 extern void func_ov004_0213a02c(C *);
 extern void Task_Resume(void *);
 extern s32 Auction_CreateTextObject(s32, s32, s32);
 extern void func_ov004_02133fb8(s32);
 extern void func_020e8964(C *, s32);
 extern void func_ov004_02139de4(C *);
-extern void func_ov004_02139eac(C *);
+extern void Auction_RunBlinkSpriteMessageSequence(C *);
 extern void Auction_RegisterInputHitRects(void);
 extern s32 EventAudio_GetPlayer(s32);
 extern void func_ov004_0213ce44(C *);
@@ -83,7 +83,7 @@ extern s32 Efx_GetHandleStatus(s32);
 extern void Task_Kill(void *);
 extern void Auction_PlaySound(s32);
 extern void func_ov004_0213acc4(void);
-extern void func_ov004_0213ad30(void);
+extern void Auction_InitializeBidderCountdowns(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
@@ -97,27 +97,27 @@ extern void Auction_WriteBidderSlotTilemap(void);
 extern s32 func_ov004_02137c34(void);
 extern void Auction_UpdateBidderAnimationRequests(void);
 extern void func_ov004_0213a7ac(C *);
-extern void func_ov004_0213a964(C *);
+extern void Auction_RunPendingBidderSlotEffects(C *);
 extern s32 func_ov004_0213cf50(void);
-extern s32 func_ov004_0213cb64(C *, u32);
+extern s32 Auction_HandleRoundExitChoiceInput(C *, u32);
 extern void Auction_UnregisterInputHitRects(void);
 extern s32 func_020e8b6c(void);
 extern void func_ov004_0213a468(C *);
 extern void Auction_BuildBidderOrderWithRandomTies(void);
 extern void func_ov004_02139840(C *, s32, s32);
-extern void func_ov004_02139790(void *);
+extern void Auction_IncrementSpecialBidderOrderCounter(void *);
 extern void Auction_WaitAndReleaseBidderSpriteContexts(C *);
 extern void Auction_DestroyListedUiObjects(void);
 extern void UiObj_RequestDestroy(s32);
 extern void func_ov004_021390e0(C *, s32, s32);
 extern void func_ov004_0213cda0(void);
-extern void func_ov004_0213c4cc(C *);
+extern void Auction_RunProgressCounterResults(C *);
 extern s32 func_020d3a5c(void);
 extern s32 func_020ef450(void);
 extern void SaveData_SetByteVariable(s32, s32);
 extern void SaveData_SetFlag(s32, s32);
 extern void Auction_DestroySpriteSystem(void);
-extern void func_ov004_021377fc(C *);
+extern void Auction_ReleaseRuntimeResources(C *);
 
 #define DD (gAuction.d)
 #define REG (*(volatile u16 *)0x4000304)
@@ -182,7 +182,7 @@ top:
     DD->cnt = 0;
     DD->h34 = UiObj_Create(0, 0x7c, func_ov004_02135ca4, 0);
     if (((FlagA1 *)(g + 0xa1))->bit4 == 0) {
-        DD->h38 = UiObj_Create(0, 0x80, func_ov004_02136420, 0);
+        DD->h38 = UiObj_Create(0, 0x80, Auction_HandleBlinkIndicatorMessage, 0);
     }
     func_ov004_0213a02c(a);
     Task_Resume(h14);
@@ -196,7 +196,7 @@ top:
     a->cb(4);
     func_020e8964(a, 0);
     func_ov004_02139de4(a);
-    func_ov004_02139eac(a);
+    Auction_RunBlinkSpriteMessageSequence(a);
     Auction_RegisterInputHitRects();
     s8v = EventAudio_GetPlayer(0);
     func_ov004_0213ce44(a);
@@ -227,7 +227,7 @@ w3:
     (*p10)++;
     if (*p10 > 999) *p10 = 999;
     h0c = Task_Create(6, func_ov004_0213abc8, 0x1000, a->x);
-    func_ov004_0213ad30();
+    Auction_InitializeBidderCountdowns();
     s18 = 0;
     a->cb(1);
 loop:
@@ -276,7 +276,7 @@ w4:
                 goto w4;
             }
             func_ov004_0213a7ac(a);
-            func_ov004_0213a964(a);
+            Auction_RunPendingBidderSlotEffects(a);
 w5:
             if (Efx_GetHandleStatus(DD->d84) != 0) {
                 a->cb(1);
@@ -289,7 +289,7 @@ w5:
             }
             if (DD->cur + 1 == DD->lim) goto after;
             DD->cur = DD->cur + 1;
-            func_ov004_0213ad30();
+            Auction_InitializeBidderCountdowns();
         }
     }
     DD->cnt++;
@@ -299,7 +299,7 @@ w5:
         if (DD->cnt >= lim) DD->cnt = lim;
     }
     if (DD->cur + 1 != DD->lim) {
-        if (func_ov004_0213cb64(a, keys) != 0) {
+        if (Auction_HandleRoundExitChoiceInput(a, keys) != 0) {
             Auction_UnregisterInputHitRects();
             goto after;
         }
@@ -359,7 +359,7 @@ w8:
         }
         Auction_BuildBidderOrderWithRandomTies();
         func_ov004_02139840(a, 0, s18);
-        func_ov004_02139790(p10);
+        Auction_IncrementSpecialBidderOrderCounter(p10);
         func_020e8964(a, 1);
         REG &= ~0x8000;
     }
@@ -399,7 +399,7 @@ end:
     REG &= ~0x8000;
     Auction_UnregisterInputHitRects();
     Task_Kill(h14);
-    func_ov004_0213c4cc(a);
+    Auction_RunProgressCounterResults(a);
     if (func_020d3a5c() == 0x172) {
         SaveData_SetByteVariable(0xc3, func_020ef450());
     }
@@ -407,5 +407,5 @@ end:
     SaveData_SetFlag(0x711, 1);
     SaveData_SetFlag(0x4a, 1);
     Auction_DestroySpriteSystem();
-    func_ov004_021377fc(a);
+    Auction_ReleaseRuntimeResources(a);
 }

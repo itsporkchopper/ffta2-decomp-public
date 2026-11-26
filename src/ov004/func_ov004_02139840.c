@@ -21,7 +21,7 @@ extern void Text_SetPrimaryArgument(int);
 extern void func_02091b20(int);
 extern void Auction_PlaySound(u16);
 extern int Auction_LoadItemIconAndGetBankIndex(void *, int);
-extern void func_ov004_021356f0(void *, int, int);
+extern void Auction_ShowMessageAndWaitForClose(void *, int, int);
 extern void Auction_ReleaseItemIcon(int);
 extern void func_ov004_02139824(int, int);
 
@@ -97,7 +97,7 @@ d2:
     } else {
         w = 0x30;
     }
-    func_ov004_021356f0(a, v, w);
+    Auction_ShowMessageAndWaitForClose(a, v, w);
     Auction_ReleaseItemIcon(r);
     func_ov004_02139824(data_021318a6, B8(0x924));
     q[0xa1] |= 0x10;

@@ -49,7 +49,7 @@ extern void *UiElements_BuildFromLayout(void *, void *, s32, void *);
 extern void *UiElement_FindById(void *, s32);
 extern void UiList_SetItemDrawCallback(void *, void *);
 extern void UiObj_ShowTree(Obj *);
-extern void func_ov004_0213b554(void);
+extern void Auction_DrawProgressCounterListItem(void);
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
@@ -66,7 +66,7 @@ typedef struct {
     u8 *ctx2;
 } X;
 
-s32 func_ov004_0213b74c(Obj *o, s32 *msg)
+s32 Auction_HandleProgressCounterListMessage(Obj *o, s32 *msg)
 {
     switch (msg[0]) {
     case 1: {
@@ -85,7 +85,7 @@ s32 func_ov004_0213b74c(Obj *o, s32 *msg)
         it = UiElement_FindById((u8 *)o + 0x24, 0x15);
         o->f7c = *(Sub **)((u8 *)it + 0x14);
         if (o->f7c != 0) o->f7c->b6 = 1;
-        UiList_SetItemDrawCallback(o->f7c, func_ov004_0213b554);
+        UiList_SetItemDrawCallback(o->f7c, Auction_DrawProgressCounterListItem);
         UiObj_ShowTree(o);
         break;
     }

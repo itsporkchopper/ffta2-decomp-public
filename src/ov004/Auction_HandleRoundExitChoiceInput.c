@@ -20,7 +20,7 @@ extern void Efx_RequestHandleRelease(s32);
 extern void func_ov004_0213a468(C *);
 extern void Auction_RegisterInputHitRects(void);
 
-s32 func_ov004_0213cb64(C *a, u32 keys)
+s32 Auction_HandleRoundExitChoiceInput(C *a, u32 keys)
 {
     s32 r;
     s32 i;

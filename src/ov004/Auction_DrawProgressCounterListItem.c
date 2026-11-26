@@ -49,7 +49,7 @@ extern void UiNumber_SetValue(void *, s32, s32);
 extern s32 _s32_div_f(s32, s32);
 extern void UiImage_SetTextureRectIndex(void *, u8);
 
-s32 func_ov004_0213b554(void *unused, void *a, s32 unused2, s32 idx)
+s32 Auction_DrawProgressCounterListItem(void *unused, void *a, s32 unused2, s32 idx)
 {
     u32 v;
     u16 *tbl;

@@ -23,7 +23,7 @@ typedef struct {
     s8 f7d;
 } T;
 
-s32 func_ov004_02136420(T *self, s32 *msg)
+s32 Auction_HandleBlinkIndicatorMessage(T *self, s32 *msg)
 {
     switch (*msg) {
     case 1: {

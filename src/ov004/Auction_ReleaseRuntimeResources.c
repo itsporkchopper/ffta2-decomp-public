@@ -27,7 +27,7 @@ extern void ScriptVm_Destroy(void);
 extern void Mem_Free();
 extern void GraphicsHeap_Shutdown(void);
 
-void func_ov004_021377fc(u32 *arg)
+void Auction_ReleaseRuntimeResources(u32 *arg)
 {
     Auction_ReleaseMainGraphics();
     Auction_ReleaseAuxGraphics();

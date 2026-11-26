@@ -3,8 +3,8 @@ typedef struct { s16 endpointA; s16 endpointB; s32 pad; } WorldMapRouteEdgeAcces
 typedef struct { s32 edgeOffsetWords; s32 edgeCount; } WorldMapRouteHeaderAccess;
 typedef struct { u8 pad[0x7de8]; WorldMapRouteEdgeAccess *edges; s32 edgeCount; s32 res; s32 pad2; u8 idx; } WorldMapRouteSearchAccess;
 extern WorldMapRouteSearchAccess *gWorldMap;
-extern u32 func_ov003_0213c4d0(s32 x);
-extern u32 func_ov003_0213c4e0(s32 x);
+extern u32 WorldMap_TestWorldRoutePointFlag(s32 x);
+extern u32 WorldMap_TestAreaRouteNodeFlag(s32 x);
 extern BOOL WorldMap_TestReciprocalAreaLink(s32 a, s32 b);
 extern void WorldMap_PlaySound(s32 x);
 extern void WorldMap_SearchShortestRoute(void);
@@ -17,7 +17,7 @@ s32 WorldMap_FindRoute(WorldMapRouteHeaderAccess *routeHeader, s32 endpointA, s3
     if (mode == 0) {
         goto c0;
     b0:
-        if (func_ov003_0213c4d0(routeEdges[i].endpointA) != 0 && func_ov003_0213c4d0(routeEdges[i].endpointB) != 0) {
+        if (WorldMap_TestWorldRoutePointFlag(routeEdges[i].endpointA) != 0 && WorldMap_TestWorldRoutePointFlag(routeEdges[i].endpointB) != 0) {
             if (endpointA == routeEdges[i].endpointA && endpointB == routeEdges[i].endpointB) {
                 if (WorldMap_TestReciprocalAreaLink(endpointA, endpointB) != 0) goto done;
             }
@@ -34,7 +34,7 @@ s32 WorldMap_FindRoute(WorldMapRouteHeaderAccess *routeHeader, s32 endpointA, s3
         o = off;
         goto c1;
     b1:
-        if (func_ov003_0213c4e0(o + routeEdges[i].endpointA) != 0 && func_ov003_0213c4e0(o + routeEdges[i].endpointB) != 0) {
+        if (WorldMap_TestAreaRouteNodeFlag(o + routeEdges[i].endpointA) != 0 && WorldMap_TestAreaRouteNodeFlag(o + routeEdges[i].endpointB) != 0) {
             if (endpointA == routeEdges[i].endpointA && endpointB == routeEdges[i].endpointB) goto done;
             if (endpointB == routeEdges[i].endpointA && endpointA == routeEdges[i].endpointB) goto done;
         }

@@ -13,7 +13,7 @@ typedef struct {
     s32 spd;
 } St;
 extern St *gWorldMap;
-extern u32 func_ov003_0213c4e0(s32 x);
+extern u32 WorldMap_TestAreaRouteNodeFlag(s32 x);
 extern BOOL WorldMap_IsCursorCycleNodeKind(s32 x);
 extern void WorldMap_ClampAreaCursor(s32 *o);
 
@@ -36,7 +36,7 @@ s32 WorldMap_UpdateAreaCursor(u16 keys, u16 keys2, u16 *flag, s32 off, s32 *out,
     i = 0;
     goto lc;
 lb:
-    if (func_ov003_0213c4e0((s32)((u32)off + (u32)i)) != 0) {
+    if (WorldMap_TestAreaRouteNodeFlag((s32)((u32)off + (u32)i)) != 0) {
         It *it = &G->items[i];
         s32 dx = (s32)((u32)cx - (u32)it->x);
         s32 dy = (s32)((u32)cy - (u32)it->y);
@@ -63,7 +63,7 @@ lc:
                 idx++;
                 if (idx >= G->n) idx = 0;
                 if (G->cur == idx) break;
-                if (WorldMap_IsCursorCycleNodeKind(G->items[idx].f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
+                if (WorldMap_IsCursorCycleNodeKind(G->items[idx].f14) != 0 && WorldMap_TestAreaRouteNodeFlag((s32)((u32)off + (u32)idx)) != 0) {
                     fl = 1;
                     break;
                 }
@@ -75,7 +75,7 @@ lc:
                 idx--;
                 if (idx < 0) idx = (s16)((u32)G->n - 1u);
                 if (G->cur == idx) break;
-                if (WorldMap_IsCursorCycleNodeKind(G->items[idx].f14) != 0 && func_ov003_0213c4e0((s32)((u32)off + (u32)idx)) != 0) {
+                if (WorldMap_IsCursorCycleNodeKind(G->items[idx].f14) != 0 && WorldMap_TestAreaRouteNodeFlag((s32)((u32)off + (u32)idx)) != 0) {
                     fl = 1;
                     break;
                 }

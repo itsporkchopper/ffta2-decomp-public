@@ -6,8 +6,8 @@ typedef struct N { s16 id; u8 b2; u8 flag; struct N *kid[8]; struct N *parent; }
 typedef struct { s16 a; s16 b; s32 pad; } E;
 typedef struct { N nodes[0x200]; N *root; s32 cnt; E *edges; s32 ecount; } Pl;
 extern u8 *gWorldMap;
-extern u32 func_ov003_0213c4d0(s32 x);
-extern u32 func_ov003_0213c4e0(s32 x);
+extern u32 WorldMap_TestWorldRoutePointFlag(s32 x);
+extern u32 WorldMap_TestAreaRouteNodeFlag(s32 x);
 extern u32 WorldMap_IsRouteEdgePassable(s32 a, s32 b, s32 c, s32 d);
 extern s32 WorldMap_BuildRouteTree(s32 t, s32 end, N *par, s32 mode, s32 off, s32 extra);
 extern void WorldMap_SelectShortestRoute(N *n, s32 arg);
@@ -41,12 +41,12 @@ rc:
 mb:
     ok = 0;
     if (mode == 0) {
-        if (func_ov003_0213c4d0(e[i].a) != 0) {
-            if (func_ov003_0213c4d0(e[i].b) != 0) ok = 1;
+        if (WorldMap_TestWorldRoutePointFlag(e[i].a) != 0) {
+            if (WorldMap_TestWorldRoutePointFlag(e[i].b) != 0) ok = 1;
         }
     } else {
-        if (func_ov003_0213c4e0((s32)((u32)off + (u32)e[i].a)) != 0) {
-            if (func_ov003_0213c4e0((s32)((u32)off + (u32)e[i].b)) != 0) ok = 1;
+        if (WorldMap_TestAreaRouteNodeFlag((s32)((u32)off + (u32)e[i].a)) != 0) {
+            if (WorldMap_TestAreaRouteNodeFlag((s32)((u32)off + (u32)e[i].b)) != 0) ok = 1;
         }
     }
     if (ok == 0) goto next;

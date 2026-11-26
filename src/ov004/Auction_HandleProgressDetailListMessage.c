@@ -48,7 +48,7 @@ extern s32 Touch_GetFlags(void);
 extern void UiList_HandleInput(void *, s32, s32, s32, s32);
 extern s32 Stub_ReturnZero(Obj *, s32);
 
-s32 func_ov004_0213b380(Obj *o, s32 *msg)
+s32 Auction_HandleProgressDetailListMessage(Obj *o, s32 *msg)
 {
     s32 c = msg[0];
     if (c > 5) goto hi;

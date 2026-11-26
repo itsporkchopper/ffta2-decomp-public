@@ -15,7 +15,7 @@ extern void Auction_QueueMainTilemaps(void);
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_strength_reduction off
-void func_ov004_0213a964(Arg *arg)
+void Auction_RunPendingBidderSlotEffects(Arg *arg)
 {
     E e[6];
     int any = 0;

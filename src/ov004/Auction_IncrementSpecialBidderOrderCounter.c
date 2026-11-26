@@ -4,7 +4,7 @@ typedef struct { u16 a; u16 a2; u16 b; u16 c; u16 d; } S;
 extern void Auction_BuildBidderOrderWithRandomTies(void);
 extern int Auction_FindBidderOrderTieStart(int);
 
-void func_ov004_02139790(S *s)
+void Auction_IncrementSpecialBidderOrderCounter(S *s)
 {
     Auction_BuildBidderOrderWithRandomTies();
     switch (Auction_FindBidderOrderTieStart(0x20)) {

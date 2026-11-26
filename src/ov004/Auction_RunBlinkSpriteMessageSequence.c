@@ -10,7 +10,7 @@ extern int Auction_StartBlinkSprite(int, int, int);
 extern void Auction_DeactivateBlinkSprite(int);
 extern void UiObj_SetVisible(u32, int);
 
-void func_ov004_02139eac(void *a)
+void Auction_RunBlinkSpriteMessageSequence(void *a)
 {
     int h1;
     int h2;

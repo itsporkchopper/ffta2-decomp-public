@@ -16,7 +16,7 @@ extern int func_020e8b6c(void);
 extern u32 Rand_NextU32(int);
 
 #pragma opt_strength_reduction off
-void func_ov004_0213ad30(void)
+void Auction_InitializeBidderCountdowns(void)
 {
     int d;
     u32 r;

@@ -30,8 +30,8 @@ extern void Pad_ClearPressed(void);
 extern Obj *UiObj_Create(s32, s32, void *, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 extern void func_ov004_0213bf1c(C *);
-extern void func_ov004_0213b74c(void);
-extern void func_ov004_0213b380(void);
+extern void Auction_HandleProgressCounterListMessage(void);
+extern void Auction_HandleProgressDetailListMessage(void);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern void UiObj_SetVisible(Obj *, s32);
@@ -45,7 +45,7 @@ extern void UiObj_RequestDestroy(Obj *);
 extern s32 UiObj_TestRegistryAbsence(Obj *);
 extern u8 *SaveData_GetMainBlock(void);
 
-void func_ov004_0213c4cc(C *a)
+void Auction_RunProgressCounterResults(C *a)
 {
     s32 i;
     s32 z;
@@ -75,7 +75,7 @@ c1:
     *(u8 *)(gAuction.g + 0xd60) = 0;
     k = 1;
     *(s32 *)(gAuction.g + 0x8ef0) = k;
-    r11 = UiObj_Create(0, 0x1c4, func_ov004_0213b74c, 0);
+    r11 = UiObj_Create(0, 0x1c4, Auction_HandleProgressCounterListMessage, 0);
     UiObj_SetHitTestEnabled(r11->f7c, 0);
 w1:
     if (*(s8 *)(gAuction.g + 0xd60) == 0) {
@@ -83,7 +83,7 @@ w1:
         goto w1;
     }
     func_ov004_0213bf1c(a);
-    r4 = UiObj_Create(0, 0x1c4, func_ov004_0213b380, 0);
+    r4 = UiObj_Create(0, 0x1c4, Auction_HandleProgressDetailListMessage, 0);
     flag = flag2 = *(s8 *)(gAuction.g + 0x8d9d);
     if (flag != 0) {
         UiTextPanel_SetGroupOffset(0, 0, -0xac);
