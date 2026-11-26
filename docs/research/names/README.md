@@ -568,3 +568,7 @@ edits passed token, Clang AST, and native match checks. See the
 [effective map](ov004_auction_ui_scope_01_map.tsv),
 [independent review](ov004_auction_ui_scope_01_verdict.json), and
 [application receipt](ov004_auction_ui_scope_01_root_apply_receipt.json).
+
+The [Auction UI scope ROM gate](ov004_auction_ui_scope_01_full_gate.json)
+passed at `dc84129b`. All four source hashes and 385 linked data exports
+were verified on the byte-identical rebuilt ROM.
