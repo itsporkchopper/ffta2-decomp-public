@@ -616,3 +616,7 @@ passed token, Clang AST, and native match checks. See the
 [scope map](ov008_shop_ui_scope_01_map.tsv),
 [independent review](ov008_shop_ui_scope_01_verdict.json), and
 [application receipt](ov008_shop_ui_scope_01_root_apply_receipt.json).
+
+The [Shop UI scope ROM gate](ov008_shop_ui_scope_01_full_gate.json)
+passed at `1c7b72fa`. The rebuilt ROM was byte-identical, with all four
+source hashes and 411 linked data exports verified.
