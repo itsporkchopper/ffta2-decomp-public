@@ -1,0 +1,94 @@
+{
+  "status": "AUTHOR_ESSENTIAL_PENDING_PEER",
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/map.tsv",
+      "sha256": "7d9831cf15896e4faef6473c625fb9869581a1f4515d27602a97e3d33acf265d",
+      "bytes": 20614
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/semantic_plan.json",
+      "sha256": "e208b8d5131cc0f846d47df47a1658ba09606a09448fe9cd83fef249b539f969",
+      "bytes": 43851
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/coverage.json",
+      "sha256": "68edb6e10b8666ea6781ed13102097bc53f820b5258c694329c39a01c3644826",
+      "bytes": 166053
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/field_spans.json",
+      "sha256": "15a79f843e1b1fcd4a3d8f14760d03168f9020b5783aa3b87806879a4e6b12f5",
+      "bytes": 14137
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/source_capture.json",
+      "sha256": "5d775e29071f3378c40b9c8599dc9a0dcac973ad9b2a265df6cab926899ba28b",
+      "bytes": 41644
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM_and_ABI.json",
+      "sha256": "458e9a7f5ad927b3684169a4638dad6c919acd5a3aef3ddf250ae3111b85b547",
+      "bytes": 107807
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/incoming_physical_proof.json",
+      "sha256": "e75fabd51c9bd4e45531fb804d76510a4a983e5d069d26e38ffd1d898c4adb36",
+      "bytes": 10885
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/root_scratch_projection.json",
+      "sha256": "c9a14ee4ba76e7e71afac346ce33709c6f3096343a0fc175d9ef0a6e6f395c74",
+      "bytes": 68588
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/history_precision.json",
+      "sha256": "af746fcd5446ff2e5939be84f69b4a748889f53ac495616aacca90af15607f11",
+      "bytes": 12723
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/plan_chronology.json",
+      "sha256": "a8dad03c24ecba6da11a7d129ecc43ec4e2535409c287c42ab7b446362ca375a",
+      "bytes": 1740
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/evidence.md",
+      "sha256": "c249c81fa4edcb0a62cc0abc409baf2f5fec888b8f3f34efeae2e731ffa599dd",
+      "bytes": 4006
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/report.md",
+      "sha256": "0c6380607eb8ae3ab3317acf9d024afcbd4f4972442b2e803737356b64c71577",
+      "bytes": 351
+    }
+  ],
+  "external_receipts": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/root_check/receipt.json",
+      "sha256": "9e1754537b9c60846910453644a8546f5f608ad05af6517638153905c76b208c",
+      "bytes": 3815
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+      "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+      "bytes": 8791
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/support/receipt.json",
+      "sha256": "4f7dc30803b10a9c7879c54850f23928534c5ee80e12b0d7530a07534b36d3f8",
+      "bytes": 2582
+    }
+  ],
+  "preserve": [
+    "99primary+4associatedtags/212observations/109retained/9productive/3noops exact.",
+    "ProgressSum/limitSum semantics,marked high-bit count,all34whole spans/14parents;all original rawbitfields/partial arrays and type/ABI/negative/volatile quirks retained.",
+    "Cleanup O/Self same-context forward/definition tag links separate from primary aliases;no macro exception.",
+    "Prior51primary maps8572rows versus53historical files8791;initial6317subset count explicitly historical.",
+    "Actual pre-generation208wording\u21920x208(520) precision,allfirst4mapcolumns unchanged;no compiled olddraft.",
+    "Root scratch424actual edits/9MATCH evidence is external verification,not independent peer approval."
+  ],
+  "canonical_policy": "Append no global canonical decision for this scope; preserve global data/scene/callback holds.",
+  "application": "Root normal rebind application only after exact final independent verdict,with current original/scratch hashes matching this99row map."
+}

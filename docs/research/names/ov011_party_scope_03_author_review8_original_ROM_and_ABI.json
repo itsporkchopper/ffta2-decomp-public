@@ -1,0 +1,3042 @@
+{
+  "status": "FROZEN_METADATA_AND_PHYSICAL_WORDS_NO_PROPOSED_SOURCE",
+  "models": [
+    {
+      "owner": "PartyMenu_ClearAbilityListLabel",
+      "module": "ov011",
+      "address": 34831564,
+      "bytes": 68,
+      "source": {
+        "original": {
+          "path": "src/ov011/PartyMenu_ClearAbilityListLabel.c",
+          "sha256": "e3eaa7ac3347c4aa0067b4c8e5812a2e267f4d3db881901ad1019edf689b6028",
+          "bytes": 507
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_ClearAbilityListLabel.c",
+          "sha256": "e3eaa7ac3347c4aa0067b4c8e5812a2e267f4d3db881901ad1019edf689b6028",
+          "bytes": 507
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearAbilityListLabel.brief.txt",
+          "sha256": "82734d9e21510c49bccccf570b917e1c83001fa33d72a0c4eb04dbf40bbc07c0",
+          "bytes": 602
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearAbilityListLabel.brief.txt",
+          "sha256": "82734d9e21510c49bccccf570b917e1c83001fa33d72a0c4eb04dbf40bbc07c0",
+          "bytes": 602
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/ov011/PartyMenu_ClearAbilityListLabel.bin",
+        "sha256": "1147c1874e15abd64d75432170256870429efd7aebe4e62fb68583b3d73390a7",
+        "bytes": 68
+      }
+    },
+    {
+      "owner": "PartyMenu_AdvanceBankSelection",
+      "module": "ov011",
+      "address": 34839760,
+      "bytes": 80,
+      "source": {
+        "original": {
+          "path": "src/ov011/PartyMenu_AdvanceBankSelection.c",
+          "sha256": "5af464e0f52522ffcb83dd786afbbfac0909e7e9745e7ab7ed3a36869a83e1bb",
+          "bytes": 584
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_AdvanceBankSelection.c",
+          "sha256": "5af464e0f52522ffcb83dd786afbbfac0909e7e9745e7ab7ed3a36869a83e1bb",
+          "bytes": 584
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_AdvanceBankSelection.brief.txt",
+          "sha256": "7f397034ec05d95960b8f82ecbeaa241421b4badde8fb0d86a7b486c85c75638",
+          "bytes": 514
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_AdvanceBankSelection.brief.txt",
+          "sha256": "7f397034ec05d95960b8f82ecbeaa241421b4badde8fb0d86a7b486c85c75638",
+          "bytes": 514
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/ov011/PartyMenu_AdvanceBankSelection.bin",
+        "sha256": "93247702e02b850dd9d319affbbf95a657bd5545bf29b782d0a4067869abdba3",
+        "bytes": 80
+      }
+    },
+    {
+      "owner": "PartyMenu_ReleaseBankedPanelResources",
+      "module": "ov011",
+      "address": 34843804,
+      "bytes": 100,
+      "source": {
+        "original": {
+          "path": "src/ov011/PartyMenu_ReleaseBankedPanelResources.c",
+          "sha256": "908878858c217a8766da02400baeb7c526389b0c5eca9a76c15fc0a54afe937c",
+          "bytes": 588
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_ReleaseBankedPanelResources.c",
+          "sha256": "908878858c217a8766da02400baeb7c526389b0c5eca9a76c15fc0a54afe937c",
+          "bytes": 588
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ReleaseBankedPanelResources.brief.txt",
+          "sha256": "3bf1b9f77f0be361f22d2105b9784c04b24eb358f012f1ce015cace61ab94f3d",
+          "bytes": 539
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ReleaseBankedPanelResources.brief.txt",
+          "sha256": "3bf1b9f77f0be361f22d2105b9784c04b24eb358f012f1ce015cace61ab94f3d",
+          "bytes": 539
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/ov011/PartyMenu_ReleaseBankedPanelResources.bin",
+        "sha256": "86ea544226b781589ef439c1f6222bb21d64972f495ac744fc9455f356837adc",
+        "bytes": 100
+      }
+    },
+    {
+      "owner": "PartyMenu_ClearAbilityGroupLabel",
+      "module": "ov011",
+      "address": 34846092,
+      "bytes": 44,
+      "source": {
+        "original": {
+          "path": "src/ov011/PartyMenu_ClearAbilityGroupLabel.c",
+          "sha256": "ce54c9dcfe46d5b8e3657bfc254e01415d8c604034da068527a1eb28c5984c86",
+          "bytes": 361
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_ClearAbilityGroupLabel.c",
+          "sha256": "ce54c9dcfe46d5b8e3657bfc254e01415d8c604034da068527a1eb28c5984c86",
+          "bytes": 361
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearAbilityGroupLabel.brief.txt",
+          "sha256": "7119e9bc904c8898321aae8c63d4be2b45962ee46aad4a2e71094a6fbb635448",
+          "bytes": 602
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearAbilityGroupLabel.brief.txt",
+          "sha256": "7119e9bc904c8898321aae8c63d4be2b45962ee46aad4a2e71094a6fbb635448",
+          "bytes": 602
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/ov011/PartyMenu_ClearAbilityGroupLabel.bin",
+        "sha256": "1d9b8f5fed2c0715a356867a66cb4eefe6ebf57ef81f94db4b5ee9ef812e42c6",
+        "bytes": 44
+      }
+    },
+    {
+      "owner": "PartyMenu_ClearBankTabLabel",
+      "module": "ov011",
+      "address": 34853572,
+      "bytes": 28,
+      "source": {
+        "original": {
+          "path": "src/ov011/PartyMenu_ClearBankTabLabel.c",
+          "sha256": "fc577d91190ad185f719338433af670e5a12c35ac954f4c1397fc525acca8897",
+          "bytes": 218
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_ClearBankTabLabel.c",
+          "sha256": "fc577d91190ad185f719338433af670e5a12c35ac954f4c1397fc525acca8897",
+          "bytes": 218
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearBankTabLabel.brief.txt",
+          "sha256": "a546a4b877510d61b0f751c08a87e45e3369edd87c1a9893af42b4bba8c250ec",
+          "bytes": 581
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearBankTabLabel.brief.txt",
+          "sha256": "a546a4b877510d61b0f751c08a87e45e3369edd87c1a9893af42b4bba8c250ec",
+          "bytes": 581
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/ov011/PartyMenu_ClearBankTabLabel.bin",
+        "sha256": "27ed455f5bb46ab56e211774ef609f4e0b7eec21809759799f4d4f19f93e46f3",
+        "bytes": 28
+      }
+    },
+    {
+      "owner": "PartyMenu_ClearItemNameLabel",
+      "module": "ov011",
+      "address": 34853600,
+      "bytes": 28,
+      "source": {
+        "original": {
+          "path": "src/ov011/PartyMenu_ClearItemNameLabel.c",
+          "sha256": "85a7d95ce63e178d0e9c299f9de0990d40f0ec0ba2d67b270945c7f900176f0a",
+          "bytes": 219
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_ClearItemNameLabel.c",
+          "sha256": "85a7d95ce63e178d0e9c299f9de0990d40f0ec0ba2d67b270945c7f900176f0a",
+          "bytes": 219
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearItemNameLabel.brief.txt",
+          "sha256": "3b2676ab6fc1eb48770a77a810a534a8c94a063a5b2e8f5fde08b8211425ac58",
+          "bytes": 581
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearItemNameLabel.brief.txt",
+          "sha256": "3b2676ab6fc1eb48770a77a810a534a8c94a063a5b2e8f5fde08b8211425ac58",
+          "bytes": 581
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/ov011/PartyMenu_ClearItemNameLabel.bin",
+        "sha256": "040e3fa2f293bde936e22590d02795edc8a536a5ee762709a9d97084ee1337bf",
+        "bytes": 28
+      }
+    },
+    {
+      "owner": "PartyMenu_AdvanceUnitEntryIndex",
+      "module": "ov011",
+      "address": 34859112,
+      "bytes": 144,
+      "source": {
+        "original": {
+          "path": "src/ov011/PartyMenu_AdvanceUnitEntryIndex.c",
+          "sha256": "51ea340c8e6f3bef339bfad12412813c18fa4d8c122e1fde21c2ac51cd6041b2",
+          "bytes": 729
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_AdvanceUnitEntryIndex.c",
+          "sha256": "51ea340c8e6f3bef339bfad12412813c18fa4d8c122e1fde21c2ac51cd6041b2",
+          "bytes": 729
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_AdvanceUnitEntryIndex.brief.txt",
+          "sha256": "a7fb353b8688b03f068974bb7727509e9f21a49fe275d9482112a15cd67aafa9",
+          "bytes": 582
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_AdvanceUnitEntryIndex.brief.txt",
+          "sha256": "a7fb353b8688b03f068974bb7727509e9f21a49fe275d9482112a15cd67aafa9",
+          "bytes": 582
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/ov011/PartyMenu_AdvanceUnitEntryIndex.bin",
+        "sha256": "b46fa99164de6144e8eaac7531a1dbde9ea78ad86d43a9e5c610041e0303de34",
+        "bytes": 144
+      }
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "address": 34844620,
+      "bytes": 1472,
+      "source": {
+        "original": {
+          "path": "src/ov011/PartyMenu_BuildAbilityGroupRows.c",
+          "sha256": "b5aa2f31be6f895ded6a839383066f93a57111a0a530cc6937ab305318588381",
+          "bytes": 6135
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_BuildAbilityGroupRows.c",
+          "sha256": "b5aa2f31be6f895ded6a839383066f93a57111a0a530cc6937ab305318588381",
+          "bytes": 6135
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_BuildAbilityGroupRows.brief.txt",
+          "sha256": "d16ec82aa859d3c72dcecdc988d4a01152f6988a9283223768b3e7073a0f152e",
+          "bytes": 578
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_BuildAbilityGroupRows.brief.txt",
+          "sha256": "d16ec82aa859d3c72dcecdc988d4a01152f6988a9283223768b3e7073a0f152e",
+          "bytes": 578
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/ov011/PartyMenu_BuildAbilityGroupRows.bin",
+        "sha256": "e58abf8b05d04e446c1ac7949648935d9f7df1c92b1fb99d490714338a3adda8",
+        "bytes": 1472
+      }
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "module": "ov011",
+      "address": 34828512,
+      "bytes": 376,
+      "source": {
+        "original": {
+          "path": "src/ov011/PartyMenu_UpdateItemLearningRow.c",
+          "sha256": "bcfb96aba27c857633da4aa34d51272fea01cab88234f1a26c524af4c9acf52b",
+          "bytes": 2052
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_UpdateItemLearningRow.c",
+          "sha256": "bcfb96aba27c857633da4aa34d51272fea01cab88234f1a26c524af4c9acf52b",
+          "bytes": 2052
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_UpdateItemLearningRow.brief.txt",
+          "sha256": "11b190846fbf785f0bd555f3537a7dc1409bf1dcfce0e02ecab498106bc3fc88",
+          "bytes": 544
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_UpdateItemLearningRow.brief.txt",
+          "sha256": "11b190846fbf785f0bd555f3537a7dc1409bf1dcfce0e02ecab498106bc3fc88",
+          "bytes": 544
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/ov011/PartyMenu_UpdateItemLearningRow.bin",
+        "sha256": "378bd83d83b0be9d6218794e608745d847808785aea50a862ff820f83d2dac4e",
+        "bytes": 376
+      }
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "module": "ov011",
+      "address": 34817820,
+      "bytes": 40,
+      "source": {
+        "original": {
+          "path": "src/ov011/PartyMenu_FreeWindowStorage.c",
+          "sha256": "c175a343a703bae26346443bb51d19315053027bf32dae034b8a53cac0688d93",
+          "bytes": 240
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_FreeWindowStorage.c",
+          "sha256": "c175a343a703bae26346443bb51d19315053027bf32dae034b8a53cac0688d93",
+          "bytes": 240
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_FreeWindowStorage.brief.txt",
+          "sha256": "9f63536257e99a8470546916a84ff4cdd3f24775c88844a75e80b4455d898d66",
+          "bytes": 607
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_FreeWindowStorage.brief.txt",
+          "sha256": "9f63536257e99a8470546916a84ff4cdd3f24775c88844a75e80b4455d898d66",
+          "bytes": 607
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/ov011/PartyMenu_FreeWindowStorage.bin",
+        "sha256": "7ef5a95d9cc315be60a846ad9caefb6b207c264e2cff7707a1d946eb1514d90f",
+        "bytes": 40
+      }
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "module": "ov011",
+      "address": 34818540,
+      "bytes": 128,
+      "source": {
+        "original": {
+          "path": "src/ov011/PartyMenu_CleanupConfiguredWindow.c",
+          "sha256": "b191d9a32ae5803a8b845b88c58c1aa3c03ddef6f3de8970a3f955f1de9100dc",
+          "bytes": 918
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_CleanupConfiguredWindow.c",
+          "sha256": "b191d9a32ae5803a8b845b88c58c1aa3c03ddef6f3de8970a3f955f1de9100dc",
+          "bytes": 918
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_CleanupConfiguredWindow.brief.txt",
+          "sha256": "a9a72b34e5f44058d21401054ca176f17e694e5cd8910fa33b3ef135b16536dc",
+          "bytes": 578
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_CleanupConfiguredWindow.brief.txt",
+          "sha256": "a9a72b34e5f44058d21401054ca176f17e694e5cd8910fa33b3ef135b16536dc",
+          "bytes": 578
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/ov011/PartyMenu_CleanupConfiguredWindow.bin",
+        "sha256": "2a1623480c68d356e88d74c7a6d98846db9ec5260da885db0216d33dbca0d7f1",
+        "bytes": 128
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "module": "ov011",
+      "address": 34825300,
+      "bytes": 212,
+      "source": {
+        "original": {
+          "path": "src/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.c",
+          "sha256": "a69b105a14dd45f1a8a26df5db66b391ad2d4f2332084f5d85cf3854c7b45c8b",
+          "bytes": 1291
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.c",
+          "sha256": "a69b105a14dd45f1a8a26df5db66b391ad2d4f2332084f5d85cf3854c7b45c8b",
+          "bytes": 1291
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+          "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+          "bytes": 8791
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ProcessAbilityCategoryClearRequest.brief.txt",
+          "sha256": "cc1a5709432d1ddbe53b1b12640fd553726ed5dea84ff50be67717771726ad3d",
+          "bytes": 604
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ProcessAbilityCategoryClearRequest.brief.txt",
+          "sha256": "cc1a5709432d1ddbe53b1b12640fd553726ed5dea84ff50be67717771726ad3d",
+          "bytes": 604
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.bin",
+        "sha256": "b48ab5c480ed0c18c2fcce2ef4acedfd6bf5b9d03ac6865aa7ef83d2e46459f1",
+        "bytes": 212
+      }
+    },
+    {
+      "owner": "Unit_SummarizeAbilityGroupLearning",
+      "module": "main",
+      "address": 34307136,
+      "bytes": 468,
+      "source": {
+        "original": {
+          "path": "src/main/Unit_SummarizeAbilityGroupLearning.c",
+          "sha256": "cfa49e837e50cbc7135ce7666b87e0446a8bea6b3f4095f304830cc5cd5ce256",
+          "bytes": 2667
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/main/Unit_SummarizeAbilityGroupLearning.c",
+          "sha256": "cfa49e837e50cbc7135ce7666b87e0446a8bea6b3f4095f304830cc5cd5ce256",
+          "bytes": 2667
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/support/receipt.json",
+          "sha256": "4f7dc30803b10a9c7879c54850f23928534c5ee80e12b0d7530a07534b36d3f8",
+          "bytes": 2582
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/receipt.json",
+          "sha256": "4f7dc30803b10a9c7879c54850f23928534c5ee80e12b0d7530a07534b36d3f8",
+          "bytes": 2582
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/support/Unit_SummarizeAbilityGroupLearning.txt",
+          "sha256": "c231e125ae42f510eb5118864ed77a6c7ea4a344ba8ddf19e040ef8fde5e2040",
+          "bytes": 599
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/Unit_SummarizeAbilityGroupLearning.txt",
+          "sha256": "c231e125ae42f510eb5118864ed77a6c7ea4a344ba8ddf19e040ef8fde5e2040",
+          "bytes": 599
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/main/Unit_SummarizeAbilityGroupLearning.bin",
+        "sha256": "3fff4b0c7b8c4a730091d69ae28253a677330f8d7280bf2b23f7713a05d9bf51",
+        "bytes": 468
+      }
+    },
+    {
+      "owner": "AbilityGroup_CopyUnitMask",
+      "module": "main",
+      "address": 34308092,
+      "bytes": 32,
+      "source": {
+        "original": {
+          "path": "src/main/AbilityGroup_CopyUnitMask.c",
+          "sha256": "ea6d9bdf22aad9308e60a19b7f40984509331125143b8f743fc444fd8bddb0fb",
+          "bytes": 238
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/main/AbilityGroup_CopyUnitMask.c",
+          "sha256": "ea6d9bdf22aad9308e60a19b7f40984509331125143b8f743fc444fd8bddb0fb",
+          "bytes": 238
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/support/receipt.json",
+          "sha256": "4f7dc30803b10a9c7879c54850f23928534c5ee80e12b0d7530a07534b36d3f8",
+          "bytes": 2582
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/receipt.json",
+          "sha256": "4f7dc30803b10a9c7879c54850f23928534c5ee80e12b0d7530a07534b36d3f8",
+          "bytes": 2582
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/support/AbilityGroup_CopyUnitMask.txt",
+          "sha256": "ecbd5b0e37bebccf30c458b277d96bcc60e4352570fb441e36435b11fe6f821d",
+          "bytes": 531
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/AbilityGroup_CopyUnitMask.txt",
+          "sha256": "ecbd5b0e37bebccf30c458b277d96bcc60e4352570fb441e36435b11fe6f821d",
+          "bytes": 531
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/main/AbilityGroup_CopyUnitMask.bin",
+        "sha256": "c8820d89e9b463d48edda1c3c9c5156d2e308dc44d029a4a8a09e7b6fa4f7573",
+        "bytes": 32
+      }
+    },
+    {
+      "owner": "func_ov011_02139c18",
+      "module": "ov011",
+      "address": 34839576,
+      "bytes": 184,
+      "source": {
+        "original": {
+          "path": "src/ov011/func_ov011_02139c18.c",
+          "sha256": "6ecbe658f76bfd7f8316ffe5961ccbd9f55186d61fe0aa2cb13ad9a737261ce9",
+          "bytes": 984
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/func_ov011_02139c18.c",
+          "sha256": "6ecbe658f76bfd7f8316ffe5961ccbd9f55186d61fe0aa2cb13ad9a737261ce9",
+          "bytes": 984
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/support/receipt.json",
+          "sha256": "4f7dc30803b10a9c7879c54850f23928534c5ee80e12b0d7530a07534b36d3f8",
+          "bytes": 2582
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/receipt.json",
+          "sha256": "4f7dc30803b10a9c7879c54850f23928534c5ee80e12b0d7530a07534b36d3f8",
+          "bytes": 2582
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/support/func_ov011_02139c18.txt",
+          "sha256": "19c11b68bcf7d6738bc199c196ff6a791a8149d2a554ff711fd9a35848c6e1cf",
+          "bytes": 518
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/func_ov011_02139c18.txt",
+          "sha256": "19c11b68bcf7d6738bc199c196ff6a791a8149d2a554ff711fd9a35848c6e1cf",
+          "bytes": 518
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/ov011/func_ov011_02139c18.bin",
+        "sha256": "bcde32b5d00d6305aa1a944abc10cdb3672f03341373d33d6df0ac3790d8dad9",
+        "bytes": 184
+      }
+    },
+    {
+      "owner": "func_020b3be0",
+      "module": "main",
+      "address": 34290656,
+      "bytes": 112,
+      "source": {
+        "original": {
+          "path": "src/main/func_020b3be0.c",
+          "sha256": "396dce19226bdd3ebb45cfd15f02f406feff54f1fe7211392681767c5d8018b8",
+          "bytes": 612
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/main/func_020b3be0.c",
+          "sha256": "396dce19226bdd3ebb45cfd15f02f406feff54f1fe7211392681767c5d8018b8",
+          "bytes": 612
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/support/receipt.json",
+          "sha256": "4f7dc30803b10a9c7879c54850f23928534c5ee80e12b0d7530a07534b36d3f8",
+          "bytes": 2582
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/receipt.json",
+          "sha256": "4f7dc30803b10a9c7879c54850f23928534c5ee80e12b0d7530a07534b36d3f8",
+          "bytes": 2582
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/support/func_020b3be0.txt",
+          "sha256": "717e7c3b46565635d7ebd3161af89003525a684e5397c84f712105601341024c",
+          "bytes": 584
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/func_020b3be0.txt",
+          "sha256": "717e7c3b46565635d7ebd3161af89003525a684e5397c84f712105601341024c",
+          "bytes": 584
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/main/func_020b3be0.bin",
+        "sha256": "c24d5b3e587e48437c74529041a682bc195cc8af72eaa84c991d8e459952596f",
+        "bytes": 112
+      }
+    },
+    {
+      "owner": "func_020b0c04",
+      "module": "main",
+      "address": 34278404,
+      "bytes": 8,
+      "source": {
+        "original": {
+          "path": "src/main/func_020b0c04.c",
+          "sha256": "520358c3e719c8946f94a202dfbe899a060f9bfbcf4f5f9be8effe8712e4cbab",
+          "bytes": 285
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/main/func_020b0c04.c",
+          "sha256": "520358c3e719c8946f94a202dfbe899a060f9bfbcf4f5f9be8effe8712e4cbab",
+          "bytes": 285
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/support/receipt.json",
+          "sha256": "4f7dc30803b10a9c7879c54850f23928534c5ee80e12b0d7530a07534b36d3f8",
+          "bytes": 2582
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/receipt.json",
+          "sha256": "4f7dc30803b10a9c7879c54850f23928534c5ee80e12b0d7530a07534b36d3f8",
+          "bytes": 2582
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/support/func_020b0c04.txt",
+          "sha256": "568e2ae70b761009d931e7ba79c200b5f7e4833f1979530dbda506d3fc75d43b",
+          "bytes": 477
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/func_020b0c04.txt",
+          "sha256": "568e2ae70b761009d931e7ba79c200b5f7e4833f1979530dbda506d3fc75d43b",
+          "bytes": 477
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/main/func_020b0c04.bin",
+        "sha256": "f4bfd9dce3ac30a288ffc4f87ef48effc1ba54989f531403c4b48c8a2578f25b",
+        "bytes": 8
+      }
+    },
+    {
+      "owner": "func_020b491c",
+      "module": "main",
+      "address": 34294044,
+      "bytes": 204,
+      "source": {
+        "original": {
+          "path": "src/main/func_020b491c.c",
+          "sha256": "48b304f1c3867be951419856cbba37bb7dafadf1a6df4583524aa72d32a5db61",
+          "bytes": 1006
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/main/func_020b491c.c",
+          "sha256": "48b304f1c3867be951419856cbba37bb7dafadf1a6df4583524aa72d32a5db61",
+          "bytes": 1006
+        }
+      },
+      "authority": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/support/receipt.json",
+          "sha256": "4f7dc30803b10a9c7879c54850f23928534c5ee80e12b0d7530a07534b36d3f8",
+          "bytes": 2582
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/receipt.json",
+          "sha256": "4f7dc30803b10a9c7879c54850f23928534c5ee80e12b0d7530a07534b36d3f8",
+          "bytes": 2582
+        }
+      },
+      "native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/support/func_020b491c.txt",
+          "sha256": "f320704817ea515e8376c8046d8e14a0dd397bd56982e5303ba105589657e43b",
+          "bytes": 511
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/func_020b491c.txt",
+          "sha256": "f320704817ea515e8376c8046d8e14a0dd397bd56982e5303ba105589657e43b",
+          "bytes": 511
+        }
+      },
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM/main/func_020b491c.bin",
+        "sha256": "f406ade33251dc9fa8cdd07271ed6b755b5a9783ca4644dac0dcb238fa5a7a41",
+        "bytes": 204
+      }
+    }
+  ],
+  "models_count": 18,
+  "images21": {
+    "main": {
+      "base": 33554432,
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": 33521664,
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": 41811968,
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": 33533216,
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": 34811840,
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": 34811840,
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": 34811840,
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": 34811840,
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": 34811840,
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": 34811840,
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": 34811840,
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": 34811840,
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": 34811840,
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": 34811840,
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": 34811840,
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": 34811840,
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": 34811840,
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": 34811840,
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": 34861248,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "qualified_outgoing": [
+    {
+      "owner": "PartyMenu_ClearAbilityListLabel",
+      "module": "ov011",
+      "site": 34831604,
+      "word": "0xebfde6e3",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiElement_FindById",
+      "target_address": 34281608,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ClearAbilityListLabel",
+      "module": "ov011",
+      "site": 34831616,
+      "word": "0xebfde6e0",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiElement_FindById",
+      "target_address": 34281608,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ClearAbilityListLabel",
+      "module": "ov011",
+      "site": 34831620,
+      "word": "0xebfde1a4",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiText_Clear",
+      "target_address": 34276252,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_AdvanceBankSelection",
+      "module": "ov011",
+      "site": 34839792,
+      "word": "0xebfb8011",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "_s32_div_f",
+      "target_address": 33660220,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_AdvanceBankSelection",
+      "module": "ov011",
+      "site": 34839828,
+      "word": "0xebffffbf",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target": "func_ov011_02139c18",
+      "target_address": 34839576,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ReleaseBankedPanelResources",
+      "module": "ov011",
+      "site": 34843848,
+      "word": "0xebfd9af5",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Heap_FreeById",
+      "target_address": 34216100,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ReleaseBankedPanelResources",
+      "module": "ov011",
+      "site": 34843880,
+      "word": "0xebfdd5ab",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiText_Clear",
+      "target_address": 34276252,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ClearAbilityGroupLabel",
+      "module": "ov011",
+      "site": 34846120,
+      "word": "0xebfdd8b6",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiElement_FindById",
+      "target_address": 34281608,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ClearAbilityGroupLabel",
+      "module": "ov011",
+      "site": 34846124,
+      "word": "0xebfdd37a",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiText_Clear",
+      "target_address": 34276252,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ClearBankTabLabel",
+      "module": "ov011",
+      "site": 34853584,
+      "word": "0xebfdd16c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiElement_FindById",
+      "target_address": 34281608,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ClearBankTabLabel",
+      "module": "ov011",
+      "site": 34853588,
+      "word": "0xebfdcc30",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiText_Clear",
+      "target_address": 34276252,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ClearItemNameLabel",
+      "module": "ov011",
+      "site": 34853612,
+      "word": "0xebfdd165",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiElement_FindById",
+      "target_address": 34281608,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ClearItemNameLabel",
+      "module": "ov011",
+      "site": 34853616,
+      "word": "0xebfdcc29",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiText_Clear",
+      "target_address": 34276252,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_AdvanceUnitEntryIndex",
+      "module": "ov011",
+      "site": 34859152,
+      "word": "0xebfb6d29",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "_s32_div_f",
+      "target_address": 33660220,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_AdvanceUnitEntryIndex",
+      "module": "ov011",
+      "site": 34859204,
+      "word": "0xebfdd953",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Unit_GetProperty",
+      "target_address": 34295320,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34844632,
+      "word": "0xebffe57f",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target": "PartyMenu_GetSelectedEntry",
+      "target_address": 34817500,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34844672,
+      "word": "0xebffe5ad",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target": "func_ov011_021346bc",
+      "target_address": 34817724,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34844684,
+      "word": "0xebffe6cd",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target": "func_ov011_02134b48",
+      "target_address": 34818888,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34844692,
+      "word": "0xebffe703",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target": "func_ov011_02134c28",
+      "target_address": 34819112,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34844720,
+      "word": "0xebfde778",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Unit_GetProperty",
+      "target_address": 34295320,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34844740,
+      "word": "0xebfde773",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Unit_GetProperty",
+      "target_address": 34295320,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34844752,
+      "word": "0xebfe0464",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020bc1e8",
+      "target_address": 34324968,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34844792,
+      "word": "0xebfd281e",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Msg_GetString",
+      "target_address": 34099448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34844876,
+      "word": "0xebfd2809",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Msg_GetString",
+      "target_address": 34099448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34844920,
+      "word": "0xebfdf2d0",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Unit_SummarizeAbilityGroupLearning",
+      "target_address": 34307136,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34844976,
+      "word": "0xebfb7b01",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "_s32_div_f",
+      "target_address": 33660220,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845084,
+      "word": "0xebfd27d5",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Msg_GetString",
+      "target_address": 34099448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845132,
+      "word": "0xebfdf29b",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Unit_SummarizeAbilityGroupLearning",
+      "target_address": 34307136,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845188,
+      "word": "0xebfb7acc",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "_s32_div_f",
+      "target_address": 33660220,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845324,
+      "word": "0xebfe3f66",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020cb02c",
+      "target_address": 34385964,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845340,
+      "word": "0xebfdf356",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "AbilityGroup_CopyUnitMask",
+      "target_address": 34308092,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845352,
+      "word": "0xebfd3cf1",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "BitArray_Test",
+      "target_address": 34121332,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845392,
+      "word": "0xebfdf25a",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Unit_SummarizeAbilityGroupLearning",
+      "target_address": 34307136,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845476,
+      "word": "0xebfd2773",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Msg_GetString",
+      "target_address": 34099448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845584,
+      "word": "0xebfb7a69",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "_s32_div_f",
+      "target_address": 33660220,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845648,
+      "word": "0xebfffef0",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target": "func_ov011_0213af98",
+      "target_address": 34844568,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845668,
+      "word": "0xebfde0f6",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiList_ConfigureGrid",
+      "target_address": 34289604,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845692,
+      "word": "0xebfde685",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Unit_GetProperty",
+      "target_address": 34295320,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845776,
+      "word": "0xebfde1e2",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020b3be0",
+      "target_address": 34290656,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845800,
+      "word": "0xebfe95e3",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiTextPanel_SetNormalBrightnessById",
+      "target_address": 34475004,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845884,
+      "word": "0xebff5b43",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "ItemInfo_GetDetailView",
+      "target_address": 34677200,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845900,
+      "word": "0xebff5805",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "ItemInfo_ShowAbilityCategory",
+      "target_address": 34673896,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845916,
+      "word": "0xebff5854",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "ItemInfo_SetAbilityCategory",
+      "target_address": 34674228,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845928,
+      "word": "0xebfdd8e6",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiElement_FindById",
+      "target_address": 34281608,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845944,
+      "word": "0xebfde646",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Unit_GetProperty",
+      "target_address": 34295320,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845972,
+      "word": "0xebfd26f7",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Msg_GetString",
+      "target_address": 34099448,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34845988,
+      "word": "0xebfdd36c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiText_SetString",
+      "target_address": 34276060,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34846000,
+      "word": "0xebfe965a",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020e0ea0",
+      "target_address": 34475680,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34846036,
+      "word": "0xebfddc8c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_SetRect",
+      "target_address": 34285452,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "module": "ov011",
+      "site": 34846056,
+      "word": "0xebfde5c5",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiList_RebuildHitRects",
+      "target_address": 34294916,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "module": "ov011",
+      "site": 34828592,
+      "word": "0xebfdf5f9",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020b491c",
+      "target_address": 34294044,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "module": "ov011",
+      "site": 34828604,
+      "word": "0xebfde9d1",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiElement_FindById",
+      "target_address": 34281608,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "module": "ov011",
+      "site": 34828616,
+      "word": "0xebfde463",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiText_SetString",
+      "target_address": 34276060,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "module": "ov011",
+      "site": 34828628,
+      "word": "0xebfde9cb",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiElement_FindById",
+      "target_address": 34281608,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "module": "ov011",
+      "site": 34828640,
+      "word": "0xebfde27f",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiElement_SetVisibleWithChildren",
+      "target_address": 34274148,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "module": "ov011",
+      "site": 34828664,
+      "word": "0xebfe05fe",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "AbilityProgress_GetDisplayValue",
+      "target_address": 34310520,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "module": "ov011",
+      "site": 34828680,
+      "word": "0xebfde2ba",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiNumber_SetValue",
+      "target_address": 34274424,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "module": "ov011",
+      "site": 34828692,
+      "word": "0xebfde9bb",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiElement_FindById",
+      "target_address": 34281608,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "module": "ov011",
+      "site": 34828704,
+      "word": "0xebfde26f",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiElement_SetVisibleWithChildren",
+      "target_address": 34274148,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "module": "ov011",
+      "site": 34828732,
+      "word": "0xebfde2c6",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020afcdc",
+      "target_address": 34274524,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "module": "ov011",
+      "site": 34828744,
+      "word": "0xebfde9ae",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiElement_FindById",
+      "target_address": 34281608,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "module": "ov011",
+      "site": 34828776,
+      "word": "0xebfde685",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020b0c04",
+      "target_address": 34278404,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "module": "ov011",
+      "site": 34828796,
+      "word": "0xebfde6f4",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiImage_QueueTextureUpload",
+      "target_address": 34278868,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "module": "ov011",
+      "site": 34828820,
+      "word": "0xebfde658",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiImage_SetPaletteIndex",
+      "target_address": 34278268,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "module": "ov011",
+      "site": 34828844,
+      "word": "0xebfde995",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiElement_FindById",
+      "target_address": 34281608,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "module": "ov011",
+      "site": 34817840,
+      "word": "0xebfbaa94",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_Free",
+      "target_address": 33681800,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "module": "ov011",
+      "site": 34818584,
+      "word": "0xebfdf3af",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020b18dc",
+      "target_address": 34281692,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "module": "ov011",
+      "site": 34818616,
+      "word": "0xebfdf364",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiElements_RebuildTextBuffers",
+      "target_address": 34281424,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "module": "ov011",
+      "site": 34818644,
+      "word": "0xebffff30",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target": "PartyMenu_FreeWindowStorage",
+      "target_address": 34817820,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "module": "ov011",
+      "site": 34825376,
+      "word": "0xebfff84d",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target": "PartyMenu_GetSelectedEntry",
+      "target_address": 34817500,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "module": "ov011",
+      "site": 34825432,
+      "word": "0xebfdb182",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Sound_PlayMenuEffect",
+      "target_address": 34220776,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "module": "ov011",
+      "site": 34825456,
+      "word": "0xebfe08ae",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Unit_PreviewEquipmentAbilityChange",
+      "target_address": 34310064,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "module": "ov011",
+      "site": 34825496,
+      "word": "0xebffff7c",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target": "func_ov011_02136310",
+      "target_address": 34824976,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "Unit_SummarizeAbilityGroupLearning",
+      "module": "main",
+      "site": 34307172,
+      "word": "0xebfd464a",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuFill8",
+      "target_address": 33592724,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "Unit_SummarizeAbilityGroupLearning",
+      "module": "main",
+      "site": 34307184,
+      "word": "0xebfff468",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Unit_GetProperty",
+      "target_address": 34295320,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "Unit_SummarizeAbilityGroupLearning",
+      "module": "main",
+      "site": 34307232,
+      "word": "0xebfd9d23",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_AllocFromHeap",
+      "target_address": 33681716,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "Unit_SummarizeAbilityGroupLearning",
+      "module": "main",
+      "site": 34307252,
+      "word": "0xebfd4636",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuFill8",
+      "target_address": 33592724,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "Unit_SummarizeAbilityGroupLearning",
+      "module": "main",
+      "site": 34307304,
+      "word": "0xebfffb97",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Unit_BuildAbilityRows",
+      "target_address": 34302796,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "Unit_SummarizeAbilityGroupLearning",
+      "module": "main",
+      "site": 34307332,
+      "word": "0xebfff501",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020b5110",
+      "target_address": 34296080,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "Unit_SummarizeAbilityGroupLearning",
+      "module": "main",
+      "site": 34307360,
+      "word": "0xebfff43c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Unit_GetProperty",
+      "target_address": 34295320,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "Unit_SummarizeAbilityGroupLearning",
+      "module": "main",
+      "site": 34307420,
+      "word": "0xeb001021",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Unit_GetAbilityProgressPointer",
+      "target_address": 34323944,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "Unit_SummarizeAbilityGroupLearning",
+      "module": "main",
+      "site": 34307572,
+      "word": "0xebfd9ce3",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_Free",
+      "target_address": 33681800,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_020b3be0",
+      "module": "main",
+      "site": 34290700,
+      "word": "0xebfff708",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020b1834",
+      "target_address": 34281524,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_020b3be0",
+      "module": "main",
+      "site": 34290716,
+      "word": "0xebffff88",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020b3a44",
+      "target_address": 34290244,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_020b3be0",
+      "module": "main",
+      "site": 34290740,
+      "word": "0xebffff68",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiList_UpdateScrollOffset",
+      "target_address": 34290140,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_020b3be0",
+      "module": "main",
+      "site": 34290760,
+      "word": "0xebfffe78",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiList_SendIndexedControlEvent",
+      "target_address": 34289200,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_020b491c",
+      "module": "main",
+      "site": 34294140,
+      "word": "0xebffec78",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiElement_SetVisibleWithChildren",
+      "target_address": 34274148,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_020b491c",
+      "module": "main",
+      "site": 34294152,
+      "word": "0xebffed3f",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020afe8c",
+      "target_address": 34274956,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_020b491c",
+      "module": "main",
+      "site": 34294160,
+      "word": "0xebfff080",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020b0b98",
+      "target_address": 34278296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "func_020b491c",
+      "module": "main",
+      "site": 34294228,
+      "word": "0xebfff06d",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiImage_SetTextureRectIndex",
+      "target_address": 34278288,
+      "addend": 0,
+      "ambiguous": false
+    }
+  ],
+  "qualified_outgoing_count": 90,
+  "owner_incoming": [
+    {
+      "owner": "PartyMenu_ClearAbilityListLabel",
+      "source": "func_ov011_0213ca74",
+      "source_module": "ov011",
+      "site": 34853324,
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_AdvanceBankSelection",
+      "source": "PartyMenu_HandleBankedListMessage",
+      "source_module": "ov011",
+      "site": 34842020,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_AdvanceBankSelection",
+      "source": "PartyMenu_HandleBankedListMessage",
+      "source_module": "ov011",
+      "site": 34842052,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ReleaseBankedPanelResources",
+      "source": "func_ov011_0213ca74",
+      "source_module": "ov011",
+      "site": 34853276,
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ClearAbilityGroupLabel",
+      "source": "func_ov011_0213ca74",
+      "source_module": "ov011",
+      "site": 34853352,
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ClearBankTabLabel",
+      "source": "func_ov011_0213ca74",
+      "source_module": "ov011",
+      "site": 34853284,
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ClearItemNameLabel",
+      "source": "func_ov011_0213ca74",
+      "source_module": "ov011",
+      "site": 34853228,
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_AdvanceUnitEntryIndex",
+      "source": "func_ov011_0213e984",
+      "source_module": "ov011",
+      "site": 34859528,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "source": "func_ov011_0213ca74",
+      "source_module": "ov011",
+      "site": 34853348,
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "source": "func_ov011_0213ca74",
+      "source_module": "ov011",
+      "site": 34853236,
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "source": "PartyMenu_CleanupConfiguredWindow",
+      "source_module": "ov011",
+      "site": 34818644,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "source": "PartyMenu_HandleListMessage",
+      "source_module": "ov011",
+      "site": 34827480,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "source": "PartyMenu_HandlePreviewListMessage",
+      "source_module": "ov011",
+      "site": 34835092,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "source": "PartyMenu_HandleBankedListMessage",
+      "source_module": "ov011",
+      "site": 34842544,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "source": "PartyMenu_HandleBankedPanelMessage",
+      "source_module": "ov011",
+      "site": 34844444,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "source": "PartyMenu_HandleAbilityGroupListMessage",
+      "source_module": "ov011",
+      "site": 34847688,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "source": "PartyMenu_HandleUnitTypeListMessage",
+      "source_module": "ov011",
+      "site": 34851396,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "source": "PartyMenu_HandleListMessage",
+      "source_module": "ov011",
+      "site": 34826408,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "source": "PartyMenu_HandlePreviewListMessage",
+      "source_module": "ov011",
+      "site": 34834056,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "source": "PartyMenu_HandleBankedListMessage",
+      "source_module": "ov011",
+      "site": 34840552,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "source": "PartyMenu_HandleAbilityGroupListMessage",
+      "source_module": "ov011",
+      "site": 34846988,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "source": "PartyMenu_HandleUnitTypeListMessage",
+      "source_module": "ov011",
+      "site": 34850876,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "source": "func_ov011_0213ca74",
+      "source_module": "ov011",
+      "site": 34853312,
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false
+    }
+  ],
+  "owner_incoming_count": 23,
+  "configs63": [
+    {
+      "original": {
+        "path": "config/usa/arm9/symbols.txt",
+        "sha256": "1ad5ce844beadce381769620b7e57aca574469362cf65b41b0ab4a73c2aa0ddb",
+        "bytes": 479351
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/symbols.txt",
+        "sha256": "1ad5ce844beadce381769620b7e57aca574469362cf65b41b0ab4a73c2aa0ddb",
+        "bytes": 479351
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/relocs.txt",
+        "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+        "bytes": 1805378
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/relocs.txt",
+        "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+        "bytes": 1805378
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/delinks.txt",
+        "sha256": "6a4db27652c2e840eec13750a01b335b7d3b72e9787d4776beaa9834ac9b88ad",
+        "bytes": 575461
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/delinks.txt",
+        "sha256": "6a4db27652c2e840eec13750a01b335b7d3b72e9787d4776beaa9834ac9b88ad",
+        "bytes": 575461
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/itcm/symbols.txt",
+        "sha256": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+        "bytes": 3768
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/itcm/symbols.txt",
+        "sha256": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+        "bytes": 3768
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/itcm/relocs.txt",
+        "sha256": "74b89cf2a42a67eef20c725ee07fe06b31284087326068e97b764ff22d331e95",
+        "bytes": 10928
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/itcm/relocs.txt",
+        "sha256": "74b89cf2a42a67eef20c725ee07fe06b31284087326068e97b764ff22d331e95",
+        "bytes": 10928
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/itcm/delinks.txt",
+        "sha256": "35e5b47ed47e49ec4114d0ae6b3eefe06e1c869625d332e1853c5914431f7d8b",
+        "bytes": 5636
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/itcm/delinks.txt",
+        "sha256": "35e5b47ed47e49ec4114d0ae6b3eefe06e1c869625d332e1853c5914431f7d8b",
+        "bytes": 5636
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/dtcm/symbols.txt",
+        "sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+        "bytes": 1282
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/dtcm/symbols.txt",
+        "sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+        "bytes": 1282
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/dtcm/relocs.txt",
+        "sha256": "08472a677767bca0ea54a29e162166292ff7de72caa381f3c34de6c1171d3bca",
+        "bytes": 1144
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/dtcm/relocs.txt",
+        "sha256": "08472a677767bca0ea54a29e162166292ff7de72caa381f3c34de6c1171d3bca",
+        "bytes": 1144
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/dtcm/delinks.txt",
+        "sha256": "a62c1503db0b03f50d0316584dd99fdceb36fe0e58c6793dc8703dd39a68b9a5",
+        "bytes": 133
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/dtcm/delinks.txt",
+        "sha256": "a62c1503db0b03f50d0316584dd99fdceb36fe0e58c6793dc8703dd39a68b9a5",
+        "bytes": 133
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov000/symbols.txt",
+        "sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+        "bytes": 5779
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov000/symbols.txt",
+        "sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+        "bytes": 5779
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov000/relocs.txt",
+        "sha256": "70a64f0e7b54e6609d52976112ea6d32b5b0d5b3d0a802ebab7e4130ed860606",
+        "bytes": 21754
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov000/relocs.txt",
+        "sha256": "70a64f0e7b54e6609d52976112ea6d32b5b0d5b3d0a802ebab7e4130ed860606",
+        "bytes": 21754
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov000/delinks.txt",
+        "sha256": "9b31f6874b51e6fc403c8e944d8438ea3c0350b80b648705478050f26ce272c0",
+        "bytes": 7953
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov000/delinks.txt",
+        "sha256": "9b31f6874b51e6fc403c8e944d8438ea3c0350b80b648705478050f26ce272c0",
+        "bytes": 7953
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov001/symbols.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov001/symbols.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov001/relocs.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov001/relocs.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov001/delinks.txt",
+        "sha256": "6472fae5bfbb3e06320f8996c053ee1c91e2141671ccbf664f78433df53ab9e8",
+        "bytes": 134
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov001/delinks.txt",
+        "sha256": "6472fae5bfbb3e06320f8996c053ee1c91e2141671ccbf664f78433df53ab9e8",
+        "bytes": 134
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov002/symbols.txt",
+        "sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+        "bytes": 65
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov002/symbols.txt",
+        "sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+        "bytes": 65
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov002/relocs.txt",
+        "sha256": "dd6b4c1506d840201fa4beeb749f63efdbf15fc2f0700715093305827f19e510",
+        "bytes": 2296
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov002/relocs.txt",
+        "sha256": "dd6b4c1506d840201fa4beeb749f63efdbf15fc2f0700715093305827f19e510",
+        "bytes": 2296
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov002/delinks.txt",
+        "sha256": "4b7eead3fd54678e2a5830e0bb9c1fa5fb7fd182666dfa9bb0a4405bfb6b2fdb",
+        "bytes": 295
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov002/delinks.txt",
+        "sha256": "4b7eead3fd54678e2a5830e0bb9c1fa5fb7fd182666dfa9bb0a4405bfb6b2fdb",
+        "bytes": 295
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+        "sha256": "00b92d646cacdb56c72bfaee1208073fdc1f0838ccec72663d922a1d7d1f719d",
+        "bytes": 11397
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov003/symbols.txt",
+        "sha256": "00b92d646cacdb56c72bfaee1208073fdc1f0838ccec72663d922a1d7d1f719d",
+        "bytes": 11397
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov003/relocs.txt",
+        "sha256": "3b5252453fae91fa658489b9e49914352b511407ae7577c521f7210b6cc0fe80",
+        "bytes": 84894
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov003/relocs.txt",
+        "sha256": "3b5252453fae91fa658489b9e49914352b511407ae7577c521f7210b6cc0fe80",
+        "bytes": 84894
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov003/delinks.txt",
+        "sha256": "d75dba23a9048d5546961d55336e54307362b4a59d33022458fd082e6d88e737",
+        "bytes": 12047
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov003/delinks.txt",
+        "sha256": "d75dba23a9048d5546961d55336e54307362b4a59d33022458fd082e6d88e737",
+        "bytes": 12047
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+        "sha256": "2875d16658310d5c0047a373d128b824353306442229198c0fc4802602012d74",
+        "bytes": 13890
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov004/symbols.txt",
+        "sha256": "2875d16658310d5c0047a373d128b824353306442229198c0fc4802602012d74",
+        "bytes": 13890
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov004/relocs.txt",
+        "sha256": "7b1b5d091bf3fc781cb2c8627dbbcb17faa471e81dc8dd197da817cb1efa4840",
+        "bytes": 76522
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov004/relocs.txt",
+        "sha256": "7b1b5d091bf3fc781cb2c8627dbbcb17faa471e81dc8dd197da817cb1efa4840",
+        "bytes": 76522
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov004/delinks.txt",
+        "sha256": "776d818ff2c9b9e1c7497087005501673d8dcaaf3eb87fd12444a2d317035cab",
+        "bytes": 16188
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov004/delinks.txt",
+        "sha256": "776d818ff2c9b9e1c7497087005501673d8dcaaf3eb87fd12444a2d317035cab",
+        "bytes": 16188
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+        "sha256": "f21036c3d26e6bbf435637276f91c49f198e6a2921035f3b9a3715c968f3d412",
+        "bytes": 5629
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov005/symbols.txt",
+        "sha256": "f21036c3d26e6bbf435637276f91c49f198e6a2921035f3b9a3715c968f3d412",
+        "bytes": 5629
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov005/relocs.txt",
+        "sha256": "7bbbf6cf0791281406bfe492b1f07623bcb253f0a35ae155a14d01151fcfd118",
+        "bytes": 47916
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov005/relocs.txt",
+        "sha256": "7bbbf6cf0791281406bfe492b1f07623bcb253f0a35ae155a14d01151fcfd118",
+        "bytes": 47916
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov005/delinks.txt",
+        "sha256": "920309988189f23cae1b6fb9884b8f8f6398bc641991b676ea4c73bd0e9453d7",
+        "bytes": 7386
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov005/delinks.txt",
+        "sha256": "920309988189f23cae1b6fb9884b8f8f6398bc641991b676ea4c73bd0e9453d7",
+        "bytes": 7386
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov006/symbols.txt",
+        "sha256": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+        "bytes": 3285
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov006/symbols.txt",
+        "sha256": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+        "bytes": 3285
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov006/relocs.txt",
+        "sha256": "81f9413a656b9443c3e4cc16841be1c449fb27655c2e9be89513e16bce43035e",
+        "bytes": 23722
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov006/relocs.txt",
+        "sha256": "81f9413a656b9443c3e4cc16841be1c449fb27655c2e9be89513e16bce43035e",
+        "bytes": 23722
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov006/delinks.txt",
+        "sha256": "b03cbcfb42994f6e7be967330377eeb2e171eba0897d8dbbd30a1166bc27f83a",
+        "bytes": 3851
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov006/delinks.txt",
+        "sha256": "b03cbcfb42994f6e7be967330377eeb2e171eba0897d8dbbd30a1166bc27f83a",
+        "bytes": 3851
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov007/symbols.txt",
+        "sha256": "54b5e695faeb64b5c973951ef6f016a34fc497fc9c83d78304be5469ad0439a1",
+        "bytes": 23855
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov007/symbols.txt",
+        "sha256": "54b5e695faeb64b5c973951ef6f016a34fc497fc9c83d78304be5469ad0439a1",
+        "bytes": 23855
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov007/relocs.txt",
+        "sha256": "f61688254042afaaa127cd20200634757765e150328e21ae6ee145ccf1bded37",
+        "bytes": 99894
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov007/relocs.txt",
+        "sha256": "f61688254042afaaa127cd20200634757765e150328e21ae6ee145ccf1bded37",
+        "bytes": 99894
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov007/delinks.txt",
+        "sha256": "e0e76ce31ad1a4307846c8e408a496a9677bb5f2c32de420ea4526b33b22ca55",
+        "bytes": 28522
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov007/delinks.txt",
+        "sha256": "e0e76ce31ad1a4307846c8e408a496a9677bb5f2c32de420ea4526b33b22ca55",
+        "bytes": 28522
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov008/symbols.txt",
+        "sha256": "3e7c89c40b7a6e7f031ed101e2bde94d8c54c5ad03ce115e559f325efc99f0cc",
+        "bytes": 6220
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov008/symbols.txt",
+        "sha256": "3e7c89c40b7a6e7f031ed101e2bde94d8c54c5ad03ce115e559f325efc99f0cc",
+        "bytes": 6220
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov008/relocs.txt",
+        "sha256": "b7ef90a981ab17b4a7ee3b4f0c6c640f8cac393c49bd1cdc976daa2c0881a380",
+        "bytes": 50132
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov008/relocs.txt",
+        "sha256": "b7ef90a981ab17b4a7ee3b4f0c6c640f8cac393c49bd1cdc976daa2c0881a380",
+        "bytes": 50132
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov008/delinks.txt",
+        "sha256": "32d819e03363e4ab4dcc970f0f16263d62b9b3e3272ab7c42dba92cad167bb63",
+        "bytes": 6991
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov008/delinks.txt",
+        "sha256": "32d819e03363e4ab4dcc970f0f16263d62b9b3e3272ab7c42dba92cad167bb63",
+        "bytes": 6991
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov009/symbols.txt",
+        "sha256": "bf0880ad0ce19d26ba9500e01c3c945cc59df0be481f697f4ddadf0956d8b32d",
+        "bytes": 1863
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov009/symbols.txt",
+        "sha256": "bf0880ad0ce19d26ba9500e01c3c945cc59df0be481f697f4ddadf0956d8b32d",
+        "bytes": 1863
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov009/relocs.txt",
+        "sha256": "97336bc33e0cb217a35e2307cc189cf7867e180dadc376236043a93e7e0f0cbb",
+        "bytes": 20978
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov009/relocs.txt",
+        "sha256": "97336bc33e0cb217a35e2307cc189cf7867e180dadc376236043a93e7e0f0cbb",
+        "bytes": 20978
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov009/delinks.txt",
+        "sha256": "4415b7c6fd15b7327ea10267befc57ce47b7803a4093621cccdd75cab8a6ad68",
+        "bytes": 2089
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov009/delinks.txt",
+        "sha256": "4415b7c6fd15b7327ea10267befc57ce47b7803a4093621cccdd75cab8a6ad68",
+        "bytes": 2089
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov010/symbols.txt",
+        "sha256": "82a3f428f0abff91dd4569cedf829af399d7fab2e2917184ecccdae7c99a8478",
+        "bytes": 1422
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov010/symbols.txt",
+        "sha256": "82a3f428f0abff91dd4569cedf829af399d7fab2e2917184ecccdae7c99a8478",
+        "bytes": 1422
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov010/relocs.txt",
+        "sha256": "70cc5ce0f2443f7cdbb4163fab5831927785a993df14fbb0bb12bbc5597a21a6",
+        "bytes": 26574
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov010/relocs.txt",
+        "sha256": "70cc5ce0f2443f7cdbb4163fab5831927785a993df14fbb0bb12bbc5597a21a6",
+        "bytes": 26574
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov010/delinks.txt",
+        "sha256": "b0e423b33b9530c4ce5f51d52b223bca230f97ee1e655559e42bf980a3d77c51",
+        "bytes": 1897
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov010/delinks.txt",
+        "sha256": "b0e423b33b9530c4ce5f51d52b223bca230f97ee1e655559e42bf980a3d77c51",
+        "bytes": 1897
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+        "sha256": "2df47556cfa6929a7132fcb2c193625e9e801e230760274975c81ab34795695d",
+        "bytes": 17698
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov011/symbols.txt",
+        "sha256": "2df47556cfa6929a7132fcb2c193625e9e801e230760274975c81ab34795695d",
+        "bytes": 17698
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov011/relocs.txt",
+        "sha256": "998d20a5e38920300244046a98758543abe59ca782ba793214e0e804b7eb1513",
+        "bytes": 128086
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov011/relocs.txt",
+        "sha256": "998d20a5e38920300244046a98758543abe59ca782ba793214e0e804b7eb1513",
+        "bytes": 128086
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov011/delinks.txt",
+        "sha256": "efb3c52f452de6d2fe05508dd9bf635df8759baa20569e38c99ab75a4d1cc81e",
+        "bytes": 23957
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov011/delinks.txt",
+        "sha256": "efb3c52f452de6d2fe05508dd9bf635df8759baa20569e38c99ab75a4d1cc81e",
+        "bytes": 23957
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov012/symbols.txt",
+        "sha256": "33d0994a60c17464813b79199836da1127d5211f64697c9d360774964509c5be",
+        "bytes": 7156
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov012/symbols.txt",
+        "sha256": "33d0994a60c17464813b79199836da1127d5211f64697c9d360774964509c5be",
+        "bytes": 7156
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov012/relocs.txt",
+        "sha256": "a910231c1c8ec4525c255a7d045520bd796c26204a8e5877e10fef7e04518e0d",
+        "bytes": 27675
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov012/relocs.txt",
+        "sha256": "a910231c1c8ec4525c255a7d045520bd796c26204a8e5877e10fef7e04518e0d",
+        "bytes": 27675
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov012/delinks.txt",
+        "sha256": "e1ed39ef84d397913e669b307e6bbc4c28055f4de72f89deab682f40aeb7c2e1",
+        "bytes": 8363
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov012/delinks.txt",
+        "sha256": "e1ed39ef84d397913e669b307e6bbc4c28055f4de72f89deab682f40aeb7c2e1",
+        "bytes": 8363
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+        "sha256": "736dcc48fb8e3f64523f30139784e4ab2e7f4251a4852ad1c03e036390f6641b",
+        "bytes": 11894
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov013/symbols.txt",
+        "sha256": "736dcc48fb8e3f64523f30139784e4ab2e7f4251a4852ad1c03e036390f6641b",
+        "bytes": 11894
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov013/relocs.txt",
+        "sha256": "834969db3c22fbd5cde7be4f47e76e2382abab193b8031cc6c3019e5c36c0a0c",
+        "bytes": 46650
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov013/relocs.txt",
+        "sha256": "834969db3c22fbd5cde7be4f47e76e2382abab193b8031cc6c3019e5c36c0a0c",
+        "bytes": 46650
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov013/delinks.txt",
+        "sha256": "478f037e86bef29984a3de7b95996d2c5224dd919183bd8238519bb18be0f44c",
+        "bytes": 13324
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov013/delinks.txt",
+        "sha256": "478f037e86bef29984a3de7b95996d2c5224dd919183bd8238519bb18be0f44c",
+        "bytes": 13324
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov014/symbols.txt",
+        "sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+        "bytes": 275
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov014/symbols.txt",
+        "sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+        "bytes": 275
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov014/relocs.txt",
+        "sha256": "ae96853b98afb0dd5c968301a98ecd3e5951e8f1a53754c069f0133edf53484b",
+        "bytes": 2436
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov014/relocs.txt",
+        "sha256": "ae96853b98afb0dd5c968301a98ecd3e5951e8f1a53754c069f0133edf53484b",
+        "bytes": 2436
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov014/delinks.txt",
+        "sha256": "4878974166fc7b047b1f9a30678492a08c2282f0e676825e87fb92d05ef51981",
+        "bytes": 595
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov014/delinks.txt",
+        "sha256": "4878974166fc7b047b1f9a30678492a08c2282f0e676825e87fb92d05ef51981",
+        "bytes": 595
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov015/symbols.txt",
+        "sha256": "ce96cd56a7c4d9747e055c365641ae36c26f603ab86cc5f9505e2c1c8d30fc7a",
+        "bytes": 652
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov015/symbols.txt",
+        "sha256": "ce96cd56a7c4d9747e055c365641ae36c26f603ab86cc5f9505e2c1c8d30fc7a",
+        "bytes": 652
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov015/relocs.txt",
+        "sha256": "4d3080be8ce99954a18fb0dc36e62c886a15cb0f0979132876d82c1a0595665a",
+        "bytes": 3078
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov015/relocs.txt",
+        "sha256": "4d3080be8ce99954a18fb0dc36e62c886a15cb0f0979132876d82c1a0595665a",
+        "bytes": 3078
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov015/delinks.txt",
+        "sha256": "1a5622f60b26cd717707ab9ae992ccb549389000ee515dbe6043f4f730f21a31",
+        "bytes": 822
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov015/delinks.txt",
+        "sha256": "1a5622f60b26cd717707ab9ae992ccb549389000ee515dbe6043f4f730f21a31",
+        "bytes": 822
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov016/symbols.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov016/symbols.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov016/relocs.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov016/relocs.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov016/delinks.txt",
+        "sha256": "6472fae5bfbb3e06320f8996c053ee1c91e2141671ccbf664f78433df53ab9e8",
+        "bytes": 134
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov016/delinks.txt",
+        "sha256": "6472fae5bfbb3e06320f8996c053ee1c91e2141671ccbf664f78433df53ab9e8",
+        "bytes": 134
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov017/symbols.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov017/symbols.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov017/relocs.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov017/relocs.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov017/delinks.txt",
+        "sha256": "f8991715b11e82b0b048cc668586faf5208e5e26f85e48157fd2dbf7bcb83b9b",
+        "bytes": 134
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/config/usa/arm9/overlays/ov017/delinks.txt",
+        "sha256": "f8991715b11e82b0b048cc668586faf5208e5e26f85e48157fd2dbf7bcb83b9b",
+        "bytes": 134
+      }
+    }
+  ],
+  "allkind_symbols": 9961,
+  "tag_declaration_links": [
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "primary_type": "O",
+      "typedef_offset": 37,
+      "forward_tag_offset": 35,
+      "definition_tag_offset": 47,
+      "linkage": "same file-scope struct tag forward declaration -> definition; typedef aliases that exact tag, no other same-spelling declaration"
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "primary_type": "Self",
+      "typedef_offset": 208,
+      "forward_tag_offset": 203,
+      "definition_tag_offset": 221,
+      "linkage": "same file-scope struct tag forward declaration -> definition; typedef aliases that exact tag, no other same-spelling declaration"
+    }
+  ],
+  "source_macros": 0,
+  "ABI_preserved": [
+    "Cleanup callbacks retain exact void(Self*) signature and ordering before storage free;caller extra/omitted message operand conventions unchanged.",
+    "Onebit signed visibility -1 can becomeu8ff;notnormalizedBoolean.",
+    "u32unit/text carriers remainu32;request/progress/list/record types unchanged.",
+    "Learning progressSum/limitSum narrow to16 bits;division byzero and aggregation quirks retained;markedAbilityCount only exact high-bit hit count.",
+    "Volatile signed bank-count rereads,negative/zero modulus,unchecked list/pointer/row indexing,stale and raw flag behavior remain.",
+    "Item row callback b remains unchanged;certified highlight receiver ignores that operand. c is signedrowindex and remainsunchecked.",
+    "Raw context84 image operand remains unnamed:known receiver only writes image+14,insufficient resource subtype role.",
+    "All bitfields/partial arrays/gaps,including knownusefulid/pct,retain original spellings."
+  ],
+  "source_stage": "Per-file current hashes and native receipt authority; root comparator/scope gate status is not guessed. A later disjoint alias/config/canonical stage needs separate exact metadata bridge if these source snapshots are affected.",
+  "reviewer_or_author_compiler_native_DSD_Git_cache_production_actions": 0
+}

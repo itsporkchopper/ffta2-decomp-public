@@ -1,0 +1,11 @@
+Scope03 independent final PASS: all99 primary bindings and four associated tag declarations are supported unchanged. All212 CLI observations are accounted:99 primary+4 tags+109 retained; nine productive files and three no-op owners.
+
+Independent ARM32 source-layout math matches all34 field spans across14 record parents, including signed/volatile bank bytes, complete pointer arrays and Sub size0x208 (520). All18 full certified bodies and decisive receivers were read. The additional prior exact Heap_FreeById source contract supports the raw handle carrier without success or fixed physical-heap claims. Signed bitfields, partial arrays, raw flags, u32 carriers, division/modulo and callback/omitted-operand behavior remain unchanged.
+
+The independent declaration-offset/member-target/lexical-scope projection reconstructs all nine Root scratch files exactly:424 identifier edits, unchanged nonidentifier bytes and exact inverse. Four O/Self tag declaration edits belong to their two same-context typedefs. Root's pinned exit0 log independently records tokens/AST/native MATCH; this reviewer ran no compiler/native/rebind. Its historical verdict_sha256 field identifies the author early component, not a peer verdict.
+
+All188 author inventory entries and core pins were rehashed. Current18 source pins,21 original images,18 complete envelopes,90 outgoing and23 incoming qualified original ARM words,9961 symbols and63 config snapshots match. Prior51 primary maps/8572 rows and53 observation files/8791 rows have zero alias-normalized owner overlap. No global canonical acceptance belongs to this scope.
+
+Mandatory precision: bare offset/stride shorthand in the original map evidence denotes actual source hex constants:0x88,0x6a0,0x208=520 and0x94=148. The separate upload is512 bytes. The exact99-row map and all original artifacts remain unchanged. The original pre-generation wording draft and its stride clarification remain durable.
+
+Two initial read-only peer guards stopped before outputs: plain TSV header was initially counted as data, and retained observations were initially treated as integer indices rather than records. Original scripts/logs are preserved; corrected audit completed with exit0. An exploratory inspection also corrected images21's dict schema. No source variant, compiler or native replay occurred.

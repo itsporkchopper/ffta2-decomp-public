@@ -1,0 +1,12 @@
+{
+  "status": "AUTHOR_PRE_PROPOSAL_REASON_ONLY_PRECISION",
+  "original_map_sha256": "42d40bf6ebd8b2d1e15128e1099d30c655d8509c9146bc59a963278493259098",
+  "original_map_path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/drafts/01_before_stride_wording_precision/map.tsv",
+  "changed_identity": "PartyMenu_UpdateItemLearningRow/local:line60/sub",
+  "old": "Existing208-byte-stride image access",
+  "new": "Existing0x208-byte (520-byte) stride image access",
+  "basis": "Actual source-declared Sub size is512+1+3+4=520; upload count is separate512. No source/type/layout change.",
+  "first4columns_unchanged": true,
+  "bitfields_all_unrenamed": true,
+  "proposed_sources_or_compiler_runs": 0
+}

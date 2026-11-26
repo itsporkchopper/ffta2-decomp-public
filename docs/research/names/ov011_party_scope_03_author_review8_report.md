@@ -1,0 +1,1 @@
+99primary scoped declarations proposed unchanged after Root exact9file/424edit scratch MATCH. Categories7parameters/33locals/25types/34wholefields;4physical tags/109retained/3noops. Full18certified models,34numeric spans,original21images and90outgoing+23incoming words pinned. Await independent final approval; no author production/compiler activity.

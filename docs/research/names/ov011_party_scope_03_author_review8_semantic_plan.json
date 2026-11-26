@@ -1,0 +1,1342 @@
+{
+  "status": "FROZEN_EARLY_DECLARATION_PLAN_NO_PROPOSED_SOURCES_OR_COMPILER",
+  "current_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/current/receipt.json",
+    "sha256": "129e5db7b5f62d8356f911146ca89641b6e7774bc5cd342991d76a349244b77a",
+    "bytes": 8791
+  },
+  "support_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/support/receipt.json",
+    "sha256": "4f7dc30803b10a9c7879c54850f23928534c5ee80e12b0d7530a07534b36d3f8",
+    "bytes": 2582
+  },
+  "rows": [
+    {
+      "function_symbol": "PartyMenu_ClearAbilityListLabel",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuAbilityLabelAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        4
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ClearAbilityListLabel",
+      "scope": "local:PartyMenu_ClearAbilityListLabel:line15",
+      "old": "p",
+      "new": "labelElement",
+      "evidence": "Existing found element at raw ID15 or10 depending on unchanged bit20; cleared only behind raw bit21.",
+      "observation_indices": [
+        6
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceBankSelection",
+      "scope": "type",
+      "old": "Bank",
+      "new": "PartyMenuBankRecordAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        12
+      ],
+      "declared_types": [
+        "struct Bank"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceBankSelection",
+      "scope": "type",
+      "old": "St",
+      "new": "PartyMenuBankSelectionStateAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        17
+      ],
+      "declared_types": [
+        "struct St"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceBankSelection",
+      "scope": "type",
+      "old": "Obj",
+      "new": "PartyMenuBankWindowAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        20
+      ],
+      "declared_types": [
+        "struct Obj"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceBankSelection",
+      "scope": "field:St.bank",
+      "old": "bank",
+      "new": "selectedBankIndex",
+      "evidence": "Whole signed byte is starting bank and certified39c18 stores the requested bank index here; no range/validity guarantee.",
+      "observation_indices": [
+        13
+      ],
+      "declared_types": [
+        "s8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceBankSelection",
+      "scope": "field:St.n",
+      "old": "n",
+      "new": "bankCount",
+      "evidence": "Whole volatile signed byte is reread as modulo divisor; original zero/negative/division and volatile behavior remain.",
+      "observation_indices": [
+        14
+      ],
+      "declared_types": [
+        "volatile s8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceBankSelection",
+      "scope": "field:Obj.st",
+      "old": "st",
+      "new": "bankState",
+      "evidence": "Whole pointer at218 supplies the existing bank records/index/count. No allocation or pointee-size claim.",
+      "observation_indices": [
+        19
+      ],
+      "declared_types": [
+        "St *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceBankSelection",
+      "scope": "param:PartyMenu_AdvanceBankSelection",
+      "old": "o",
+      "new": "window",
+      "evidence": "Existing window access passed intact to bank-selection receiver.",
+      "observation_indices": [
+        21
+      ],
+      "declared_types": [
+        "Obj *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceBankSelection",
+      "scope": "local:PartyMenu_AdvanceBankSelection:line24",
+      "old": "st",
+      "new": "bankState",
+      "evidence": "Alias of the existing window+218 pointer; all bank-field raw offsets and record array remain unchanged.",
+      "observation_indices": [
+        22
+      ],
+      "declared_types": [
+        "St *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "type",
+      "old": "St",
+      "new": "PartyMenuBankedPanelResourceAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        28
+      ],
+      "declared_types": [
+        "struct St"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "type",
+      "old": "Obj",
+      "new": "PartyMenuBankedPanelWindowAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        31
+      ],
+      "declared_types": [
+        "struct Obj"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "field:St.p",
+      "old": "p",
+      "new": "textElements",
+      "evidence": "All four existing pointer slots are independently checked and forwarded to UiText_Clear in the complete0..3 loop; no pointee ownership/lifetime or destruction claim.",
+      "observation_indices": [
+        25
+      ],
+      "declared_types": [
+        "void *[4]"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "field:St.w50",
+      "old": "w50",
+      "new": "resourceHandle",
+      "evidence": "Whole signed32 at50 is passed by address to Heap_FreeById(1,...) when not-1 then reset-1; not converted to a pointer or normalized ID.",
+      "observation_indices": [
+        27
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "field:Obj.st",
+      "old": "st",
+      "new": "panelStorage",
+      "evidence": "Whole window+218 private storage pointer, with existing null gate and no global extent claim.",
+      "observation_indices": [
+        30
+      ],
+      "declared_types": [
+        "St *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "param:PartyMenu_ReleaseBankedPanelResources",
+      "old": "o",
+      "new": "window",
+      "evidence": "Existing configured-window pointer whose storage supplies the cleanup operation.",
+      "observation_indices": [
+        32
+      ],
+      "declared_types": [
+        "Obj *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "local:PartyMenu_ReleaseBankedPanelResources:line16",
+      "old": "st",
+      "new": "panelStorage",
+      "evidence": "Same existing storage pointer; optional handle release and text clear do not promise whole-resource destruction.",
+      "observation_indices": [
+        33
+      ],
+      "declared_types": [
+        "St *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ClearAbilityGroupLabel",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuAbilityGroupLabelAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        39
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "type",
+      "old": "Item",
+      "new": "PartyMenuUnitEntryAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        44
+      ],
+      "declared_types": [
+        "struct Item"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuUnitSelectionAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        51
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "field:Item.w0",
+      "old": "w0",
+      "new": "unit",
+      "evidence": "Whole original u32 carrier is passed unchanged to Unit_GetProperty; integer/pointer representation is not repaired.",
+      "observation_indices": [
+        43
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "field:Self.item",
+      "old": "item",
+      "new": "entryPointers",
+      "evidence": "Complete declared25-slot Item-pointer array used by selected-index access; homogeneous existing type retained. No live count, bounds, pointee extent or initialized-slot guarantee.",
+      "observation_indices": [
+        46
+      ],
+      "declared_types": [
+        "Item *[25]"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "field:Self.n",
+      "old": "n",
+      "new": "entryCount",
+      "evidence": "Whole signed byte supplies modulo divisor for entry selection; no positive/nonzero count guarantee.",
+      "observation_indices": [
+        49
+      ],
+      "declared_types": [
+        "s8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "field:Self.cur",
+      "old": "cur",
+      "new": "selectedEntryIndex",
+      "evidence": "Whole signed byte is current index and receives the found index only when different; all wrap/negative behavior preserved.",
+      "observation_indices": [
+        50
+      ],
+      "declared_types": [
+        "s8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "param:chk",
+      "old": "r",
+      "new": "unit",
+      "evidence": "Original u32 Unit_GetProperty argument, with its existing carrier type unchanged.",
+      "observation_indices": [
+        52
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "param:chk",
+      "old": "n",
+      "new": "propertyId",
+      "evidence": "Exact second operand of Unit_GetProperty in private inline helper; raw property codes are unchanged.",
+      "observation_indices": [
+        53
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "param:chk",
+      "old": "m",
+      "new": "propertyMask",
+      "evidence": "Existing raw AND mask applied to property value; no flag enum or policy named.",
+      "observation_indices": [
+        54
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "type",
+      "old": "Item",
+      "new": "PartyMenuAbilityGroupRowAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        68
+      ],
+      "declared_types": [
+        "struct Item"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "type",
+      "old": "Ent",
+      "new": "PartyMenuAbilityGroupEligibilityAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        71
+      ],
+      "declared_types": [
+        "struct Ent"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "type",
+      "old": "Obj",
+      "new": "PartyMenuAbilityGroupGridAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        79
+      ],
+      "declared_types": [
+        "struct Obj"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuAbilityGroupWindowAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        97
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Item.w0",
+      "old": "w0",
+      "new": "labelText",
+      "evidence": "Whole original u32 stores Msg_GetString return for this row; per-TU integer/pointer carrier stays exact.",
+      "observation_indices": [
+        58
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Item.h4",
+      "old": "h4",
+      "new": "learningProgressSum",
+      "evidence": "Whole u16 copies first summarizer output: sum of current progress contributions, not learned-ability count; accumulation/truncation unchanged.",
+      "observation_indices": [
+        59
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Item.h6",
+      "old": "h6",
+      "new": "learningLimitSum",
+      "evidence": "Whole u16 copies second summarizer output: sum of limit contributions, not total-ability count; original zero-denominator behavior retained.",
+      "observation_indices": [
+        60
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.h1c",
+      "old": "h1c",
+      "new": "windowX",
+      "evidence": "Whole signed16 passed as UiObj_SetRect X operand in this private view; no coordinate-unit or persistent global role claim.",
+      "observation_indices": [
+        81
+      ],
+      "declared_types": [
+        "s16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.h20",
+      "old": "h20",
+      "new": "windowWidth",
+      "evidence": "Whole u16 passed as UiObj_SetRect width; original caller/receiver widths unchanged.",
+      "observation_indices": [
+        83
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.h22",
+      "old": "h22",
+      "new": "windowHeight",
+      "evidence": "Whole u16 supplied as rectangle height and subtracted in existing signed16 Y calculation; narrowing/overflow unchanged.",
+      "observation_indices": [
+        84
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.o",
+      "old": "o",
+      "new": "listChild",
+      "evidence": "Whole pointer at7c goes to UiList grid/cursor/hit-rectangle APIs; raw pointed-to components remain unrenamed.",
+      "observation_indices": [
+        86
+      ],
+      "declared_types": [
+        "Obj *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.p84",
+      "old": "p84",
+      "new": "context",
+      "evidence": "Whole configured common-context pointer at84; only existing context+600 store is classified here; no full context ownership/type claim.",
+      "observation_indices": [
+        88
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.h1fe",
+      "old": "h1fe",
+      "new": "rowCapacity",
+      "evidence": "Whole signed16 set32 and used as bound for row construction; this is the existing logical limit, not proof of valid allocation/bounds.",
+      "observation_indices": [
+        90
+      ],
+      "declared_types": [
+        "s16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.w208",
+      "old": "w208",
+      "new": "selectionGroupId",
+      "evidence": "Whole rawu32 is compared with row group IDs to choose initial index; no producer, enum or successful lookup guarantee inferred.",
+      "observation_indices": [
+        92
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.w214",
+      "old": "w214",
+      "new": "initialRowIndex",
+      "evidence": "Whole signed32 initialized0 then first matching row index and passed to existing cursor/scroll helper. No invariant that it remains current selection afterward.",
+      "observation_indices": [
+        94
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.p218",
+      "old": "p218",
+      "new": "rows",
+      "evidence": "Whole existing row-base pointer; complete array/header/tail ownership and allocation success are not asserted.",
+      "observation_indices": [
+        95
+      ],
+      "declared_types": [
+        "Item *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line78",
+      "old": "it",
+      "new": "row",
+      "evidence": "Existing pointer through12-byte ability-group rows; id/pct/unknown flags stay literal.",
+      "observation_indices": [
+        99
+      ],
+      "declared_types": [
+        "Item *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line79",
+      "old": "e",
+      "new": "groupRecord",
+      "evidence": "Existing group metadata pointer provides raw eligibility flag and eight-byte mask source; no whole-record extent inferred.",
+      "observation_indices": [
+        100
+      ],
+      "declared_types": [
+        "Ent *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line82",
+      "old": "start",
+      "new": "fixedPrefixCount",
+      "evidence": "Counts the initial two rows and optional extra row; only suffix after this count is sorted. No meaning assigned to special group policy.",
+      "observation_indices": [
+        103
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line83",
+      "old": "id",
+      "new": "primaryGroupId",
+      "evidence": "Low8 of unit property0xa labels the fixed group row, skips duplicate loop row and feeds the certified summarizer; no broader unit-class interpretation.",
+      "observation_indices": [
+        104
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line84",
+      "old": "obj",
+      "new": "unit",
+      "evidence": "Exact selected-entry pointer forwarded to Unit property/learning APIs.",
+      "observation_indices": [
+        105
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line85",
+      "old": "hasX",
+      "new": "includeExtraGroup",
+      "evidence": "Raw predicate adds fixed group56 row and excludes its duplicate from loop; no ownership/learnability or flag policy promised.",
+      "observation_indices": [
+        106
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line86",
+      "old": "a4",
+      "new": "unitMaskIndex",
+      "evidence": "Low8 unit property5 used only as BitArray_Test index against copied group unit mask; no race/type enum or in-bounds guarantee.",
+      "observation_indices": [
+        107
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line87",
+      "old": "c",
+      "new": "selectedGroupId",
+      "evidence": "Existing u16-cast row ID from raw list-position expression forwarded to ItemInfo ability-category APIs.",
+      "observation_indices": [
+        108
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line88",
+      "old": "sz",
+      "new": "learningTotals",
+      "evidence": "Both existing u16 outputs are progressSum and limitSum in certified summarizer; whole4-byte array, not learned/total ability counts.",
+      "observation_indices": [
+        109
+      ],
+      "declared_types": [
+        "u16[2]"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line89",
+      "old": "tmp",
+      "new": "unitMask",
+      "evidence": "All eight declared bytes are written by certified two-u32 AbilityGroup_CopyUnitMask and read by BitArray_Test; no inferred larger mask/tail.",
+      "observation_indices": [
+        110
+      ],
+      "declared_types": [
+        "u8[8]"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line90",
+      "old": "r",
+      "new": "markedAbilityCount",
+      "evidence": "Certified summarizer return counts rows whose progress byte carries mask80; only nonzero gate used here. No all-learned/category policy inferred.",
+      "observation_indices": [
+        111
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line96",
+      "old": "n",
+      "new": "rowCapacity",
+      "evidence": "Existing s16 constant32 sets row limit and participates in12-byte-stride allocation request; no allocation success promise.",
+      "observation_indices": [
+        112
+      ],
+      "declared_types": [
+        "s16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line97",
+      "old": "m",
+      "new": "rowStride",
+      "evidence": "Existing s16 constant12 agrees with complete current row layout; multiplication and types stay exact.",
+      "observation_indices": [
+        113
+      ],
+      "declared_types": [
+        "s16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line121",
+      "old": "t6",
+      "new": "limitSum",
+      "evidence": "Second u16 summarizer result copied into row learning-limit field.",
+      "observation_indices": [
+        114
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line140",
+      "old": "t6",
+      "new": "limitSum",
+      "evidence": "Separate lexical block; same second u16 summarizer result, distinct declaration.",
+      "observation_indices": [
+        115
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line179",
+      "old": "t4",
+      "new": "progressSum",
+      "evidence": "First u16 summarizer result copied into row learning-progress field.",
+      "observation_indices": [
+        116
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line180",
+      "old": "t6",
+      "new": "limitSum",
+      "evidence": "Third distinct block-local second u16 summarizer result.",
+      "observation_indices": [
+        117
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line227",
+      "old": "o",
+      "new": "listChild",
+      "evidence": "Local alias of existing list pointer; null branch produces index0.",
+      "observation_indices": [
+        118
+      ],
+      "declared_types": [
+        "Obj *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line238",
+      "old": "x",
+      "new": "detailView",
+      "evidence": "Exact ItemInfo_GetDetailView result; raw value4 branching preserved.",
+      "observation_indices": [
+        120
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line246",
+      "old": "p",
+      "new": "labelElement",
+      "evidence": "Exact element found at raw ID10 and passed to text setter.",
+      "observation_indices": [
+        121
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line250",
+      "old": "h22",
+      "new": "windowHeight",
+      "evidence": "Local u16 copy of rectangle height used intact in existing Y/height calculation.",
+      "observation_indices": [
+        122
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "type",
+      "old": "Ent",
+      "new": "PartyMenuItemLearningRowAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        132
+      ],
+      "declared_types": [
+        "struct Ent"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "type",
+      "old": "Sub",
+      "new": "PartyMenuLearningImageAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        137
+      ],
+      "declared_types": [
+        "struct Sub"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "type",
+      "old": "Obj",
+      "new": "PartyMenuLearningElementAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        140
+      ],
+      "declared_types": [
+        "struct Obj"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "type",
+      "old": "Obj2",
+      "new": "PartyMenuLearningMarkerAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        144
+      ],
+      "declared_types": [
+        "struct Obj2"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "type",
+      "old": "In",
+      "new": "PartyMenuLearningContextAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        147
+      ],
+      "declared_types": [
+        "struct In"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuItemLearningWindowAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        154
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "field:Ent.w0",
+      "old": "w0",
+      "new": "labelText",
+      "evidence": "Whole originalu32 text operand forwarded to UiText_SetString; no pointer-type repair.",
+      "observation_indices": [
+        124
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "field:Sub.b200",
+      "old": "b200",
+      "new": "paletteIndex",
+      "evidence": "Whole u8 forwarded to UiImage_SetPaletteIndex; no range or palette-resource identity inferred.",
+      "observation_indices": [
+        134
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "field:Self.rec",
+      "old": "rec",
+      "new": "listChild",
+      "evidence": "Whole window+7c pointer sent to certified row-highlight helper; no whole-list extent claim.",
+      "observation_indices": [
+        149
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "field:Self.in",
+      "old": "in",
+      "new": "context",
+      "evidence": "Whole window+84 context access pointer; context w84 remains raw because receiver only establishes unchanged image+14 assignment.",
+      "observation_indices": [
+        151
+      ],
+      "declared_types": [
+        "In *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "field:Self.tab",
+      "old": "tab",
+      "new": "rowStorage",
+      "evidence": "Whole byte-base pointer for existing+6a0/12 and+88/208 row accesses; no array/header/payload extent inferred.",
+      "observation_indices": [
+        153
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "param:PartyMenu_UpdateItemLearningRow",
+      "old": "a",
+      "new": "rowElements",
+      "evidence": "Existing pointer acts as base for element IDs c/d/5/11/18 lookup; no independent allocation/lifetime or whole-owner extent claim.",
+      "observation_indices": [
+        156
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "param:PartyMenu_UpdateItemLearningRow",
+      "old": "c",
+      "new": "rowIndex",
+      "evidence": "Signed index drives both existing row offsets and certified row-highlight comparison; no range or validation added.",
+      "observation_indices": [
+        158
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "local:PartyMenu_UpdateItemLearningRow:line58",
+      "old": "tab",
+      "new": "rowStorage",
+      "evidence": "Local copy of existing mixed byte storage base.",
+      "observation_indices": [
+        159
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "local:PartyMenu_UpdateItemLearningRow:line59",
+      "old": "e",
+      "new": "learningRow",
+      "evidence": "Existing12-byte descriptor at storage+6a0+(rowIndex+1)*12; unknown flag fields unchanged.",
+      "observation_indices": [
+        160
+      ],
+      "declared_types": [
+        "Ent *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "local:PartyMenu_UpdateItemLearningRow:line60",
+      "old": "sub",
+      "new": "rowImage",
+      "evidence": "Existing0x208-byte (520-byte) stride image access at storage+88+rowIndex*208; only512-byte upload/palette/gate behavior known, raw gap bytes unchanged.",
+      "observation_indices": [
+        161
+      ],
+      "declared_types": [
+        "Sub *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "local:PartyMenu_UpdateItemLearningRow:line61",
+      "old": "x",
+      "new": "progressVisibility",
+      "evidence": "Raw signed one-bit source value unless cleared by other raw flag; nonzero test and u8 visibility narrowing are preserved, not normalized to Boolean.",
+      "observation_indices": [
+        162
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "local:PartyMenu_UpdateItemLearningRow:line62",
+      "old": "o",
+      "new": "element",
+      "evidence": "Reused UiElement_FindById result for number/progress/image elements; no changed per-TU access type.",
+      "observation_indices": [
+        163
+      ],
+      "declared_types": [
+        "Obj *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "type",
+      "old": "O",
+      "new": "PartyMenuCleanupChildAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        165,
+        166,
+        167
+      ],
+      "declared_types": [
+        "",
+        "struct O"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "type",
+      "old": "Q",
+      "new": "PartyMenuCleanupContextAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        174
+      ],
+      "declared_types": [
+        "struct Q"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuCleanupWindowAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        175,
+        176,
+        177
+      ],
+      "declared_types": [
+        "",
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "field:Self.o",
+      "old": "o",
+      "new": "listChild",
+      "evidence": "Whole configured pointer at7c; only nested existing+7c child is used for element cleanup.",
+      "observation_indices": [
+        179
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "field:Self.q",
+      "old": "q",
+      "new": "context",
+      "evidence": "Whole configured pointer at84; final raw one-bit clear remains unnamed, no global context invariant.",
+      "observation_indices": [
+        181
+      ],
+      "declared_types": [
+        "Q *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "field:Self.f1dc",
+      "old": "f1dc",
+      "new": "cleanupCallback",
+      "evidence": "Whole existing void(Self*) callback invoked before FreeWindowStorage; no full destruction guarantee or prototype repair.",
+      "observation_indices": [
+        183
+      ],
+      "declared_types": [
+        "void (*)(Self *)"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "local:PartyMenu_CleanupConfiguredWindow:line32",
+      "old": "p",
+      "new": "nestedChild",
+      "evidence": "Only the existing listChild+7c pointer and its+24 element access region are forwarded to cleanup/rebuild; no specific nested window class or pointee extent.",
+      "observation_indices": [
+        185
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "type",
+      "old": "Rec",
+      "new": "PartyMenuAbilityCategoryGridAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        193
+      ],
+      "declared_types": [
+        "struct Rec"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "type",
+      "old": "Inner",
+      "new": "PartyMenuAbilityCategoryContextAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        196
+      ],
+      "declared_types": [
+        "struct Inner"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuAbilityCategoryClearAccess",
+      "evidence": "Private per-file access role only; all existing declarations, raw gaps, types, field order, signed bits and ABI unchanged. No global extent, original class/TU or unknown-field classification.",
+      "observation_indices": [
+        205
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "field:Inner.h5ec",
+      "old": "h5ec",
+      "new": "viewCode",
+      "evidence": "Whole u16 context dispatch selector compared with raw5; matches established configured context, raw enum meanings remain held.",
+      "observation_indices": [
+        195
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "field:Self.rec",
+      "old": "rec",
+      "new": "listChild",
+      "evidence": "Whole configured list pointer provides unchanged raw grid index components; null uses index0.",
+      "observation_indices": [
+        198
+      ],
+      "declared_types": [
+        "Rec *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "field:Self.in",
+      "old": "in",
+      "new": "context",
+      "evidence": "Whole configured context pointer at84 supplies raw viewCode; no global extent/classification.",
+      "observation_indices": [
+        200
+      ],
+      "declared_types": [
+        "Inner *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "field:Self.tab",
+      "old": "tab",
+      "new": "rowStorage",
+      "evidence": "Whole byte-base pointer for unchanged index*94 row addressing; no whole storage/header/tail ownership.",
+      "observation_indices": [
+        204
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line35",
+      "old": "r",
+      "new": "listChild",
+      "evidence": "Local alias of raw list pointer; all grid components and index arithmetic remain unchanged.",
+      "observation_indices": [
+        208
+      ],
+      "declared_types": [
+        "Rec *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line37",
+      "old": "ent",
+      "new": "categoryRow",
+      "evidence": "Existing byte view at raw index*94; only u16+8c and+8e tests observed, no new row type/extent claim.",
+      "observation_indices": [
+        210
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line38",
+      "old": "o",
+      "new": "unit",
+      "evidence": "Exact selected-entry pointer sent to Unit_PreviewEquipmentAbilityChange with ability0; no successful change or completion guarantee.",
+      "observation_indices": [
+        211
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    }
+  ],
+  "primary": 99,
+  "categories": {
+    "type": 25,
+    "local": 33,
+    "field": 34,
+    "param": 7
+  },
+  "associated_tags": 4,
+  "observations": 212,
+  "selected_observations": 103,
+  "retained": 109,
+  "productive_owners": [
+    "PartyMenu_AdvanceBankSelection",
+    "PartyMenu_AdvanceUnitEntryIndex",
+    "PartyMenu_BuildAbilityGroupRows",
+    "PartyMenu_CleanupConfiguredWindow",
+    "PartyMenu_ClearAbilityGroupLabel",
+    "PartyMenu_ClearAbilityListLabel",
+    "PartyMenu_ProcessAbilityCategoryClearRequest",
+    "PartyMenu_ReleaseBankedPanelResources",
+    "PartyMenu_UpdateItemLearningRow"
+  ],
+  "noops": [
+    "PartyMenu_ClearBankTabLabel",
+    "PartyMenu_ClearItemNameLabel",
+    "PartyMenu_FreeWindowStorage"
+  ],
+  "limits": [
+    "All existing bitfield spellings, including useful id/pct, remain unchanged; no field-bit alias is proposed.",
+    "Summarizer outputs are progressSum/limitSum,not learned/total-ability counts;markedAbilityCount is exact high-bit hit counter,not guaranteed learning policy.",
+    "Zero denominators,volatile/signed modulo,unchecked arrays,raw flags/negative visibility,u32 pointer carriers and callback prototypes remain.",
+    "Both Cleanup O andSelf forward/definition tag chains are associated with their single typedef primary; physical tags counted separately.",
+    "Header/context/access names license no original class/TU or whole global ownership; partial byte arrays/unused fields remain raw."
+  ]
+}

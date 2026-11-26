@@ -1,0 +1,79 @@
+{
+  "status": "PASS",
+  "decision": "approve",
+  "blockers": [],
+  "approved_map": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/independent_sdk/reviewed.tsv",
+    "sha256": "7d9831cf15896e4faef6473c625fb9869581a1f4515d27602a97e3d33acf265d",
+    "bytes": 20614
+  },
+  "original_map": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/map.tsv",
+    "sha256": "7d9831cf15896e4faef6473c625fb9869581a1f4515d27602a97e3d33acf265d",
+    "bytes": 20614
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/final_metadata.json",
+    "sha256": "ff2f5495a01d113c38321809e31b9a674c42c6a1680ea46093c352366edc099d",
+    "bytes": 5030
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inventory.tsv",
+    "sha256": "79c27eb4e3d3fe35bfc37e676646a8aa7f1e566346108790510078be028b4d25",
+    "bytes": 36849
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/independent_sdk/proofs.json",
+    "sha256": "90c1611557a2b20f2196964407ceced4906c9a39e270cd0fde3b7975ed2bbaed",
+    "bytes": 173686
+  },
+  "semantic_review": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/independent_sdk/semantic_review.json",
+    "sha256": "46521cd9fab921c32d0dca189be7c03b1798cfa187dd6aa5412dea6fb9cc5561",
+    "bytes": 77731
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/independent_sdk/report.md",
+    "sha256": "90225f09b03b68a5150b8ba7e6810b53381917c6b375dc034292972c1ef7774a",
+    "bytes": 2332
+  },
+  "root_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/root_check/receipt.json",
+    "sha256": "9e1754537b9c60846910453644a8546f5f608ad05af6517638153905c76b208c",
+    "bytes": 3815
+  },
+  "root_log": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/root_check/rebind.log",
+    "sha256": "3d1ec5eec0f3294f7982992f7f5baa8d882fb65e91b3210c37311324b795b526",
+    "bytes": 76
+  },
+  "primary": 99,
+  "fields": 34,
+  "field_parents": 14,
+  "associated_tags": 4,
+  "productive_owners": 9,
+  "noops": 3,
+  "observations": 212,
+  "retained": 109,
+  "identifier_edits": 424,
+  "fixes": [],
+  "drops": [],
+  "map_bytes_unchanged": true,
+  "mandatory_evidence_precision": {
+    "offset_notation": "Where the map prose abbreviates88/208/6a0/94, interpret the actual hexadecimal source constants: tab+0x88+c*sizeof(Sub),sizeof(Sub)=0x208=520;tab+0x6a0+(c+1)*12;category row index*0x94=148. This statement overrides any decimal reading of abbreviated prose; all source expressions, selected names and first four table columns stay exact.",
+    "resource_release": "Caller always stores-1 after Heap_FreeById. No release-success guarantee or fixed actual heap1 invariant."
+  },
+  "stage": "Exact original and Root scratch hashes pinned; current18 source and63 configuration hashes independently verified. Later docs-only HEAD changes are not source changes.",
+  "actions": {
+    "compiler": 0,
+    "native": 0,
+    "rebind": 0,
+    "Git": 0,
+    "production_cache_writes": 0
+  },
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

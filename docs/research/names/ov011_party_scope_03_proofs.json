@@ -1,0 +1,6310 @@
+{
+  "status": "PASS",
+  "blockers": [],
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/final_metadata.json",
+    "sha256": "ff2f5495a01d113c38321809e31b9a674c42c6a1680ea46093c352366edc099d",
+    "bytes": 5030
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inventory.tsv",
+    "sha256": "79c27eb4e3d3fe35bfc37e676646a8aa7f1e566346108790510078be028b4d25",
+    "bytes": 36849
+  },
+  "artifact_count": 188,
+  "core": {
+    "map.tsv": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/map.tsv",
+      "sha256": "7d9831cf15896e4faef6473c625fb9869581a1f4515d27602a97e3d33acf265d",
+      "bytes": 20614
+    },
+    "semantic_plan.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/semantic_plan.json",
+      "sha256": "e208b8d5131cc0f846d47df47a1658ba09606a09448fe9cd83fef249b539f969",
+      "bytes": 43851
+    },
+    "coverage.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/coverage.json",
+      "sha256": "68edb6e10b8666ea6781ed13102097bc53f820b5258c694329c39a01c3644826",
+      "bytes": 166053
+    },
+    "field_spans.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/field_spans.json",
+      "sha256": "15a79f843e1b1fcd4a3d8f14760d03168f9020b5783aa3b87806879a4e6b12f5",
+      "bytes": 14137
+    },
+    "source_capture.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/source_capture.json",
+      "sha256": "5d775e29071f3378c40b9c8599dc9a0dcac973ad9b2a265df6cab926899ba28b",
+      "bytes": 41644
+    },
+    "original_ROM_and_ABI.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/original_ROM_and_ABI.json",
+      "sha256": "458e9a7f5ad927b3684169a4638dad6c919acd5a3aef3ddf250ae3111b85b547",
+      "bytes": 107807
+    },
+    "incoming_physical_proof.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/incoming_physical_proof.json",
+      "sha256": "e75fabd51c9bd4e45531fb804d76510a4a983e5d069d26e38ffd1d898c4adb36",
+      "bytes": 10885
+    },
+    "root_scratch_projection.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/root_scratch_projection.json",
+      "sha256": "c9a14ee4ba76e7e71afac346ce33709c6f3096343a0fc175d9ef0a6e6f395c74",
+      "bytes": 68588
+    },
+    "history_precision.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/history_precision.json",
+      "sha256": "af746fcd5446ff2e5939be84f69b4a748889f53ac495616aacca90af15607f11",
+      "bytes": 12723
+    },
+    "plan_chronology.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/plan_chronology.json",
+      "sha256": "a8dad03c24ecba6da11a7d129ecc43ec4e2535409c287c42ab7b446362ca375a",
+      "bytes": 1740
+    },
+    "early_component.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/early_component.json",
+      "sha256": "31a424d4a4cc45a5973c6947d429a103d962ed7f4e5e99ac27373f3ed9550815",
+      "bytes": 1445
+    },
+    "stride_wording_precision.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/stride_wording_precision.json",
+      "sha256": "7516311ca7d393f64dd3b1836d736835bacf5e8d0dc13a8cb9e2923a78e9c5f2",
+      "bytes": 718
+    },
+    "evidence.md": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/evidence.md",
+      "sha256": "c249c81fa4edcb0a62cc0abc409baf2f5fec888b8f3f34efeae2e731ffa599dd",
+      "bytes": 4006
+    },
+    "report.md": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/report.md",
+      "sha256": "0c6380607eb8ae3ab3317acf9d024afcbd4f4972442b2e803737356b64c71577",
+      "bytes": 351
+    },
+    "validation.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/validation.json",
+      "sha256": "49b6bffc1ed08b19ad48ca43512f4e4a6187b990c9e4243c10524caece3a4306",
+      "bytes": 1166
+    },
+    "requirements.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/requirements.json",
+      "sha256": "1ee32c838ded0e5b614f96d1d622271a3eba35225dab07b5051565ceffaa87e0",
+      "bytes": 4447
+    }
+  },
+  "map": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/map.tsv",
+    "sha256": "7d9831cf15896e4faef6473c625fb9869581a1f4515d27602a97e3d33acf265d",
+    "bytes": 20614
+  },
+  "selected_primary": 99,
+  "categories": {
+    "type": 25,
+    "local": 33,
+    "field": 34,
+    "param": 7
+  },
+  "coverage": {
+    "observations": 212,
+    "associated_tags": 4,
+    "retained": 109,
+    "productive": 9,
+    "noops": 3
+  },
+  "models": [
+    {
+      "owner": "PartyMenu_ClearAbilityListLabel",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_ClearAbilityListLabel.c",
+        "sha256": "e3eaa7ac3347c4aa0067b4c8e5812a2e267f4d3db881901ad1019edf689b6028",
+        "bytes": 507
+      },
+      "current": {
+        "path": "src/ov011/PartyMenu_ClearAbilityListLabel.c",
+        "sha256": "e3eaa7ac3347c4aa0067b4c8e5812a2e267f4d3db881901ad1019edf689b6028",
+        "bytes": 507
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearAbilityListLabel.brief.txt",
+        "sha256": "82734d9e21510c49bccccf570b917e1c83001fa33d72a0c4eb04dbf40bbc07c0",
+        "bytes": 602
+      }
+    },
+    {
+      "owner": "PartyMenu_AdvanceBankSelection",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_AdvanceBankSelection.c",
+        "sha256": "5af464e0f52522ffcb83dd786afbbfac0909e7e9745e7ab7ed3a36869a83e1bb",
+        "bytes": 584
+      },
+      "current": {
+        "path": "src/ov011/PartyMenu_AdvanceBankSelection.c",
+        "sha256": "5af464e0f52522ffcb83dd786afbbfac0909e7e9745e7ab7ed3a36869a83e1bb",
+        "bytes": 584
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_AdvanceBankSelection.brief.txt",
+        "sha256": "7f397034ec05d95960b8f82ecbeaa241421b4badde8fb0d86a7b486c85c75638",
+        "bytes": 514
+      }
+    },
+    {
+      "owner": "PartyMenu_ReleaseBankedPanelResources",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_ReleaseBankedPanelResources.c",
+        "sha256": "908878858c217a8766da02400baeb7c526389b0c5eca9a76c15fc0a54afe937c",
+        "bytes": 588
+      },
+      "current": {
+        "path": "src/ov011/PartyMenu_ReleaseBankedPanelResources.c",
+        "sha256": "908878858c217a8766da02400baeb7c526389b0c5eca9a76c15fc0a54afe937c",
+        "bytes": 588
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ReleaseBankedPanelResources.brief.txt",
+        "sha256": "3bf1b9f77f0be361f22d2105b9784c04b24eb358f012f1ce015cace61ab94f3d",
+        "bytes": 539
+      }
+    },
+    {
+      "owner": "PartyMenu_ClearAbilityGroupLabel",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_ClearAbilityGroupLabel.c",
+        "sha256": "ce54c9dcfe46d5b8e3657bfc254e01415d8c604034da068527a1eb28c5984c86",
+        "bytes": 361
+      },
+      "current": {
+        "path": "src/ov011/PartyMenu_ClearAbilityGroupLabel.c",
+        "sha256": "ce54c9dcfe46d5b8e3657bfc254e01415d8c604034da068527a1eb28c5984c86",
+        "bytes": 361
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearAbilityGroupLabel.brief.txt",
+        "sha256": "7119e9bc904c8898321aae8c63d4be2b45962ee46aad4a2e71094a6fbb635448",
+        "bytes": 602
+      }
+    },
+    {
+      "owner": "PartyMenu_ClearBankTabLabel",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_ClearBankTabLabel.c",
+        "sha256": "fc577d91190ad185f719338433af670e5a12c35ac954f4c1397fc525acca8897",
+        "bytes": 218
+      },
+      "current": {
+        "path": "src/ov011/PartyMenu_ClearBankTabLabel.c",
+        "sha256": "fc577d91190ad185f719338433af670e5a12c35ac954f4c1397fc525acca8897",
+        "bytes": 218
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearBankTabLabel.brief.txt",
+        "sha256": "a546a4b877510d61b0f751c08a87e45e3369edd87c1a9893af42b4bba8c250ec",
+        "bytes": 581
+      }
+    },
+    {
+      "owner": "PartyMenu_ClearItemNameLabel",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_ClearItemNameLabel.c",
+        "sha256": "85a7d95ce63e178d0e9c299f9de0990d40f0ec0ba2d67b270945c7f900176f0a",
+        "bytes": 219
+      },
+      "current": {
+        "path": "src/ov011/PartyMenu_ClearItemNameLabel.c",
+        "sha256": "85a7d95ce63e178d0e9c299f9de0990d40f0ec0ba2d67b270945c7f900176f0a",
+        "bytes": 219
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearItemNameLabel.brief.txt",
+        "sha256": "3b2676ab6fc1eb48770a77a810a534a8c94a063a5b2e8f5fde08b8211425ac58",
+        "bytes": 581
+      }
+    },
+    {
+      "owner": "PartyMenu_AdvanceUnitEntryIndex",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_AdvanceUnitEntryIndex.c",
+        "sha256": "51ea340c8e6f3bef339bfad12412813c18fa4d8c122e1fde21c2ac51cd6041b2",
+        "bytes": 729
+      },
+      "current": {
+        "path": "src/ov011/PartyMenu_AdvanceUnitEntryIndex.c",
+        "sha256": "51ea340c8e6f3bef339bfad12412813c18fa4d8c122e1fde21c2ac51cd6041b2",
+        "bytes": 729
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_AdvanceUnitEntryIndex.brief.txt",
+        "sha256": "a7fb353b8688b03f068974bb7727509e9f21a49fe275d9482112a15cd67aafa9",
+        "bytes": 582
+      }
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_BuildAbilityGroupRows.c",
+        "sha256": "b5aa2f31be6f895ded6a839383066f93a57111a0a530cc6937ab305318588381",
+        "bytes": 6135
+      },
+      "current": {
+        "path": "src/ov011/PartyMenu_BuildAbilityGroupRows.c",
+        "sha256": "b5aa2f31be6f895ded6a839383066f93a57111a0a530cc6937ab305318588381",
+        "bytes": 6135
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_BuildAbilityGroupRows.brief.txt",
+        "sha256": "d16ec82aa859d3c72dcecdc988d4a01152f6988a9283223768b3e7073a0f152e",
+        "bytes": 578
+      }
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_UpdateItemLearningRow.c",
+        "sha256": "bcfb96aba27c857633da4aa34d51272fea01cab88234f1a26c524af4c9acf52b",
+        "bytes": 2052
+      },
+      "current": {
+        "path": "src/ov011/PartyMenu_UpdateItemLearningRow.c",
+        "sha256": "bcfb96aba27c857633da4aa34d51272fea01cab88234f1a26c524af4c9acf52b",
+        "bytes": 2052
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_UpdateItemLearningRow.brief.txt",
+        "sha256": "11b190846fbf785f0bd555f3537a7dc1409bf1dcfce0e02ecab498106bc3fc88",
+        "bytes": 544
+      }
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_FreeWindowStorage.c",
+        "sha256": "c175a343a703bae26346443bb51d19315053027bf32dae034b8a53cac0688d93",
+        "bytes": 240
+      },
+      "current": {
+        "path": "src/ov011/PartyMenu_FreeWindowStorage.c",
+        "sha256": "c175a343a703bae26346443bb51d19315053027bf32dae034b8a53cac0688d93",
+        "bytes": 240
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_FreeWindowStorage.brief.txt",
+        "sha256": "9f63536257e99a8470546916a84ff4cdd3f24775c88844a75e80b4455d898d66",
+        "bytes": 607
+      }
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_CleanupConfiguredWindow.c",
+        "sha256": "b191d9a32ae5803a8b845b88c58c1aa3c03ddef6f3de8970a3f955f1de9100dc",
+        "bytes": 918
+      },
+      "current": {
+        "path": "src/ov011/PartyMenu_CleanupConfiguredWindow.c",
+        "sha256": "b191d9a32ae5803a8b845b88c58c1aa3c03ddef6f3de8970a3f955f1de9100dc",
+        "bytes": 918
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_CleanupConfiguredWindow.brief.txt",
+        "sha256": "a9a72b34e5f44058d21401054ca176f17e694e5cd8910fa33b3ef135b16536dc",
+        "bytes": 578
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.c",
+        "sha256": "a69b105a14dd45f1a8a26df5db66b391ad2d4f2332084f5d85cf3854c7b45c8b",
+        "bytes": 1291
+      },
+      "current": {
+        "path": "src/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.c",
+        "sha256": "a69b105a14dd45f1a8a26df5db66b391ad2d4f2332084f5d85cf3854c7b45c8b",
+        "bytes": 1291
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ProcessAbilityCategoryClearRequest.brief.txt",
+        "sha256": "cc1a5709432d1ddbe53b1b12640fd553726ed5dea84ff50be67717771726ad3d",
+        "bytes": 604
+      }
+    },
+    {
+      "owner": "Unit_SummarizeAbilityGroupLearning",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/main/Unit_SummarizeAbilityGroupLearning.c",
+        "sha256": "cfa49e837e50cbc7135ce7666b87e0446a8bea6b3f4095f304830cc5cd5ce256",
+        "bytes": 2667
+      },
+      "current": {
+        "path": "src/main/Unit_SummarizeAbilityGroupLearning.c",
+        "sha256": "cfa49e837e50cbc7135ce7666b87e0446a8bea6b3f4095f304830cc5cd5ce256",
+        "bytes": 2667
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/Unit_SummarizeAbilityGroupLearning.txt",
+        "sha256": "c231e125ae42f510eb5118864ed77a6c7ea4a344ba8ddf19e040ef8fde5e2040",
+        "bytes": 599
+      }
+    },
+    {
+      "owner": "AbilityGroup_CopyUnitMask",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/main/AbilityGroup_CopyUnitMask.c",
+        "sha256": "ea6d9bdf22aad9308e60a19b7f40984509331125143b8f743fc444fd8bddb0fb",
+        "bytes": 238
+      },
+      "current": {
+        "path": "src/main/AbilityGroup_CopyUnitMask.c",
+        "sha256": "ea6d9bdf22aad9308e60a19b7f40984509331125143b8f743fc444fd8bddb0fb",
+        "bytes": 238
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/AbilityGroup_CopyUnitMask.txt",
+        "sha256": "ecbd5b0e37bebccf30c458b277d96bcc60e4352570fb441e36435b11fe6f821d",
+        "bytes": 531
+      }
+    },
+    {
+      "owner": "func_ov011_02139c18",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/ov011/func_ov011_02139c18.c",
+        "sha256": "6ecbe658f76bfd7f8316ffe5961ccbd9f55186d61fe0aa2cb13ad9a737261ce9",
+        "bytes": 984
+      },
+      "current": {
+        "path": "src/ov011/func_ov011_02139c18.c",
+        "sha256": "6ecbe658f76bfd7f8316ffe5961ccbd9f55186d61fe0aa2cb13ad9a737261ce9",
+        "bytes": 984
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/func_ov011_02139c18.txt",
+        "sha256": "19c11b68bcf7d6738bc199c196ff6a791a8149d2a554ff711fd9a35848c6e1cf",
+        "bytes": 518
+      }
+    },
+    {
+      "owner": "func_020b3be0",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/main/func_020b3be0.c",
+        "sha256": "396dce19226bdd3ebb45cfd15f02f406feff54f1fe7211392681767c5d8018b8",
+        "bytes": 612
+      },
+      "current": {
+        "path": "src/main/func_020b3be0.c",
+        "sha256": "396dce19226bdd3ebb45cfd15f02f406feff54f1fe7211392681767c5d8018b8",
+        "bytes": 612
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/func_020b3be0.txt",
+        "sha256": "717e7c3b46565635d7ebd3161af89003525a684e5397c84f712105601341024c",
+        "bytes": 584
+      }
+    },
+    {
+      "owner": "func_020b0c04",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/main/func_020b0c04.c",
+        "sha256": "520358c3e719c8946f94a202dfbe899a060f9bfbcf4f5f9be8effe8712e4cbab",
+        "bytes": 285
+      },
+      "current": {
+        "path": "src/main/func_020b0c04.c",
+        "sha256": "520358c3e719c8946f94a202dfbe899a060f9bfbcf4f5f9be8effe8712e4cbab",
+        "bytes": 285
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/func_020b0c04.txt",
+        "sha256": "568e2ae70b761009d931e7ba79c200b5f7e4833f1979530dbda506d3fc75d43b",
+        "bytes": 477
+      }
+    },
+    {
+      "owner": "func_020b491c",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/src/main/func_020b491c.c",
+        "sha256": "48b304f1c3867be951419856cbba37bb7dafadf1a6df4583524aa72d32a5db61",
+        "bytes": 1006
+      },
+      "current": {
+        "path": "src/main/func_020b491c.c",
+        "sha256": "48b304f1c3867be951419856cbba37bb7dafadf1a6df4583524aa72d32a5db61",
+        "bytes": 1006
+      },
+      "native": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/support/func_020b491c.txt",
+        "sha256": "f320704817ea515e8376c8046d8e14a0dd397bd56982e5303ba105589657e43b",
+        "bytes": 511
+      }
+    }
+  ],
+  "fields": [
+    {
+      "owner": "PartyMenu_AdvanceBankSelection",
+      "scope": "field:St.bank",
+      "new": "selectedBankIndex",
+      "actual": {
+        "name": "bank",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 144,
+        "declared_type": "s8",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "St"
+      },
+      "parent_size": 19656
+    },
+    {
+      "owner": "PartyMenu_AdvanceBankSelection",
+      "scope": "field:St.n",
+      "new": "bankCount",
+      "actual": {
+        "name": "n",
+        "offset": 1,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 166,
+        "declared_type": "s8",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "St"
+      },
+      "parent_size": 19656
+    },
+    {
+      "owner": "PartyMenu_AdvanceBankSelection",
+      "scope": "field:Obj.st",
+      "new": "bankState",
+      "actual": {
+        "name": "st",
+        "offset": 536,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 246,
+        "declared_type": "St*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "Obj"
+      },
+      "parent_size": 540
+    },
+    {
+      "owner": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "field:St.p",
+      "new": "textElements",
+      "actual": {
+        "name": "p",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 128,
+        "declaration_offset": 47,
+        "declared_type": "void*",
+        "array_count": 4,
+        "signed": null,
+        "nested": null,
+        "actual_record": "St"
+      },
+      "parent_size": 84
+    },
+    {
+      "owner": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "field:St.w50",
+      "new": "resourceHandle",
+      "actual": {
+        "name": "w50",
+        "offset": 80,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 86,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "St"
+      },
+      "parent_size": 84
+    },
+    {
+      "owner": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "field:Obj.st",
+      "new": "panelStorage",
+      "actual": {
+        "name": "st",
+        "offset": 536,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 134,
+        "declared_type": "St*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "Obj"
+      },
+      "parent_size": 540
+    },
+    {
+      "owner": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "field:Item.w0",
+      "new": "unit",
+      "actual": {
+        "name": "w0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 45,
+        "declared_type": "u32",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "Item"
+      },
+      "parent_size": 4
+    },
+    {
+      "owner": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "field:Self.item",
+      "new": "entryPointers",
+      "actual": {
+        "name": "item",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 800,
+        "declaration_offset": 101,
+        "declared_type": "Item*",
+        "array_count": 25,
+        "signed": null,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 1548
+    },
+    {
+      "owner": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "field:Self.n",
+      "new": "entryCount",
+      "actual": {
+        "name": "n",
+        "offset": 1544,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 163,
+        "declared_type": "s8",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 1548
+    },
+    {
+      "owner": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "field:Self.cur",
+      "new": "selectedEntryIndex",
+      "actual": {
+        "name": "cur",
+        "offset": 1545,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 173,
+        "declared_type": "s8",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 1548
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Item.w0",
+      "new": "labelText",
+      "actual": {
+        "name": "w0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 45,
+        "declared_type": "u32",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "Item"
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Item.h4",
+      "new": "learningProgressSum",
+      "actual": {
+        "name": "h4",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 57,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "Item"
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Item.h6",
+      "new": "learningLimitSum",
+      "actual": {
+        "name": "h6",
+        "offset": 6,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 69,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "Item"
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.h1c",
+      "new": "windowX",
+      "actual": {
+        "name": "h1c",
+        "offset": 28,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 439,
+        "declared_type": "s16",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 544
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.h20",
+      "new": "windowWidth",
+      "actual": {
+        "name": "h20",
+        "offset": 32,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 467,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 544
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.h22",
+      "new": "windowHeight",
+      "actual": {
+        "name": "h22",
+        "offset": 34,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 480,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 544
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.o",
+      "new": "listChild",
+      "actual": {
+        "name": "o",
+        "offset": 124,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 519,
+        "declared_type": "Obj*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 544
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.p84",
+      "new": "context",
+      "actual": {
+        "name": "p84",
+        "offset": 132,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 543,
+        "declared_type": "u8*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 544
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.h1fe",
+      "new": "rowCapacity",
+      "actual": {
+        "name": "h1fe",
+        "offset": 510,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 582,
+        "declared_type": "s16",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 544
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.w208",
+      "new": "selectionGroupId",
+      "actual": {
+        "name": "w208",
+        "offset": 520,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 614,
+        "declared_type": "u32",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 544
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.w214",
+      "new": "initialRowIndex",
+      "actual": {
+        "name": "w214",
+        "offset": 532,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 646,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 544
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.p218",
+      "new": "rows",
+      "actual": {
+        "name": "p218",
+        "offset": 536,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 662,
+        "declared_type": "Item*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 544
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "scope": "field:Ent.w0",
+      "new": "labelText",
+      "actual": {
+        "name": "w0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 45,
+        "declared_type": "u32",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "Ent"
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "scope": "field:Sub.b200",
+      "new": "paletteIndex",
+      "actual": {
+        "name": "b200",
+        "offset": 512,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 209,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "Sub"
+      },
+      "parent_size": 520
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "scope": "field:Self.rec",
+      "new": "listChild",
+      "actual": {
+        "name": "rec",
+        "offset": 124,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 493,
+        "declared_type": "void*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 540
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "scope": "field:Self.in",
+      "new": "context",
+      "actual": {
+        "name": "in",
+        "offset": 132,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 523,
+        "declared_type": "In*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 540
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "scope": "field:Self.tab",
+      "new": "rowStorage",
+      "actual": {
+        "name": "tab",
+        "offset": 536,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 563,
+        "declared_type": "u8*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 540
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "field:Self.o",
+      "new": "listChild",
+      "actual": {
+        "name": "o",
+        "offset": 124,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 254,
+        "declared_type": "O*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 480
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "field:Self.q",
+      "new": "context",
+      "actual": {
+        "name": "q",
+        "offset": 132,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 277,
+        "declared_type": "Q*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 480
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "field:Self.f1dc",
+      "new": "cleanupCallback",
+      "actual": {
+        "name": "f1dc",
+        "offset": 476,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 319,
+        "declared_type": "function pointer",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 480
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "field:Inner.h5ec",
+      "new": "viewCode",
+      "actual": {
+        "name": "h5ec",
+        "offset": 1516,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 190,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "Inner"
+      },
+      "parent_size": 1518
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "field:Self.rec",
+      "new": "listChild",
+      "actual": {
+        "name": "rec",
+        "offset": 124,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 251,
+        "declared_type": "Rec*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 540
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "field:Self.in",
+      "new": "context",
+      "actual": {
+        "name": "in",
+        "offset": 132,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 284,
+        "declared_type": "Inner*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 540
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "field:Self.tab",
+      "new": "rowStorage",
+      "actual": {
+        "name": "tab",
+        "offset": 536,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 356,
+        "declared_type": "u8*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "Self"
+      },
+      "parent_size": 540
+    }
+  ],
+  "field_count": 34,
+  "field_parents": 14,
+  "layouts": {
+    "PartyMenu_ClearAbilityListLabel": {
+      "Self": {
+        "kind": "struct",
+        "size": 544,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 4320,
+            "declaration_offset": 44,
+            "declared_type": "u8",
+            "array_count": 540,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "lo",
+            "offset": 540,
+            "bit_offset": 0,
+            "width_bits": 20,
+            "declaration_offset": 65,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "f20",
+            "offset": 540,
+            "bit_offset": 20,
+            "width_bits": 1,
+            "declaration_offset": 82,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "f21",
+            "offset": 540,
+            "bit_offset": 21,
+            "width_bits": 1,
+            "declaration_offset": 99,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "PartyMenu_AdvanceBankSelection": {
+      "Bank": {
+        "kind": "struct",
+        "size": 2456,
+        "alignment": 2,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 19584,
+            "declaration_offset": 44,
+            "declared_type": "u8",
+            "array_count": 2448,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h990",
+            "offset": 2448,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 64,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "cur",
+            "offset": 2450,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 78,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "h994",
+            "offset": 2452,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 91,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "h996",
+            "offset": 2454,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 105,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      },
+      "St": {
+        "kind": "struct",
+        "size": 19656,
+        "alignment": 2,
+        "fields": [
+          {
+            "name": "bank",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 144,
+            "declared_type": "s8",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "n",
+            "offset": 1,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 166,
+            "declared_type": "s8",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad",
+            "offset": 2,
+            "bit_offset": 0,
+            "width_bits": 48,
+            "declaration_offset": 176,
+            "declared_type": "u8",
+            "array_count": 6,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "banks",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 157184,
+            "declaration_offset": 193,
+            "declared_type": "Bank",
+            "array_count": 8,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      },
+      "Obj": {
+        "kind": "struct",
+        "size": 540,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 4288,
+            "declaration_offset": 230,
+            "declared_type": "u8",
+            "array_count": 536,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "st",
+            "offset": 536,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 246,
+            "declared_type": "St*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "PartyMenu_ReleaseBankedPanelResources": {
+      "St": {
+        "kind": "struct",
+        "size": 84,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "p",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 128,
+            "declaration_offset": 47,
+            "declared_type": "void*",
+            "array_count": 4,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "pad",
+            "offset": 16,
+            "bit_offset": 0,
+            "width_bits": 512,
+            "declaration_offset": 60,
+            "declared_type": "u8",
+            "array_count": 64,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "w50",
+            "offset": 80,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 86,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      },
+      "Obj": {
+        "kind": "struct",
+        "size": 540,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 4288,
+            "declaration_offset": 118,
+            "declared_type": "u8",
+            "array_count": 536,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "st",
+            "offset": 536,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 134,
+            "declared_type": "St*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "PartyMenu_ClearAbilityGroupLabel": {
+      "Self": {
+        "kind": "struct",
+        "size": 544,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 288,
+            "declaration_offset": 44,
+            "declared_type": "u8",
+            "array_count": 36,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "x24",
+            "offset": 36,
+            "bit_offset": 0,
+            "width_bits": 4032,
+            "declaration_offset": 63,
+            "declared_type": "u8",
+            "array_count": 504,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "pad21c",
+            "offset": 540,
+            "bit_offset": 0,
+            "width_bits": 21,
+            "declaration_offset": 90,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "f21",
+            "offset": 540,
+            "bit_offset": 21,
+            "width_bits": 1,
+            "declaration_offset": 111,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "PartyMenu_ClearBankTabLabel": {},
+    "PartyMenu_ClearItemNameLabel": {},
+    "PartyMenu_AdvanceUnitEntryIndex": {
+      "Item": {
+        "kind": "struct",
+        "size": 4,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "w0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 45,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "Self": {
+        "kind": "struct",
+        "size": 1548,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 82,
+            "declared_type": "u8",
+            "array_count": 8,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "item",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 800,
+            "declaration_offset": 101,
+            "declared_type": "Item*",
+            "array_count": 25,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "w6c",
+            "offset": 108,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 123,
+            "declared_type": "Item*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "pad70",
+            "offset": 112,
+            "bit_offset": 0,
+            "width_bits": 11456,
+            "declaration_offset": 135,
+            "declared_type": "u8",
+            "array_count": 1432,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "n",
+            "offset": 1544,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 163,
+            "declared_type": "s8",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "cur",
+            "offset": 1545,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 173,
+            "declared_type": "s8",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "PartyMenu_BuildAbilityGroupRows": {
+      "Item": {
+        "kind": "struct",
+        "size": 12,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "w0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 45,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 57,
+            "declared_type": "u16",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h6",
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 69,
+            "declared_type": "u16",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "id",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 81,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "pct",
+            "offset": 8,
+            "bit_offset": 16,
+            "width_bits": 8,
+            "declaration_offset": 98,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f24",
+            "offset": 8,
+            "bit_offset": 24,
+            "width_bits": 1,
+            "declaration_offset": 115,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f25",
+            "offset": 8,
+            "bit_offset": 25,
+            "width_bits": 1,
+            "declaration_offset": 132,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f26",
+            "offset": 8,
+            "bit_offset": 26,
+            "width_bits": 1,
+            "declaration_offset": 149,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f27",
+            "offset": 8,
+            "bit_offset": 27,
+            "width_bits": 1,
+            "declaration_offset": 166,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "rest",
+            "offset": 8,
+            "bit_offset": 28,
+            "width_bits": 4,
+            "declaration_offset": 183,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "Ent": {
+        "kind": "struct",
+        "size": 5,
+        "alignment": 1,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 226,
+            "declared_type": "u8",
+            "array_count": 4,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "fl4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 242,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "Obj": {
+        "kind": "struct",
+        "size": 170,
+        "alignment": 2,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1264,
+            "declaration_offset": 283,
+            "declared_type": "u8",
+            "array_count": 158,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h9e",
+            "offset": 158,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 303,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad9f",
+            "offset": 160,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 315,
+            "declared_type": "u8",
+            "array_count": 2,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "ha2",
+            "offset": 162,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 343,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "ha4",
+            "offset": 164,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 356,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "ha6",
+            "offset": 166,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 369,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "ha8",
+            "offset": 168,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 382,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      },
+      "Self": {
+        "kind": "struct",
+        "size": 544,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 224,
+            "declaration_offset": 419,
+            "declared_type": "u8",
+            "array_count": 28,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h1c",
+            "offset": 28,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 439,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad1e",
+            "offset": 30,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 452,
+            "declared_type": "u16",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h20",
+            "offset": 32,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 467,
+            "declared_type": "u16",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h22",
+            "offset": 34,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 480,
+            "declared_type": "u16",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "x24",
+            "offset": 36,
+            "bit_offset": 0,
+            "width_bits": 704,
+            "declaration_offset": 492,
+            "declared_type": "u8",
+            "array_count": 88,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "o",
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 519,
+            "declared_type": "Obj*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "p80",
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 530,
+            "declared_type": "u8*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "p84",
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 543,
+            "declared_type": "u8*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "x88",
+            "offset": 136,
+            "bit_offset": 0,
+            "width_bits": 2992,
+            "declaration_offset": 555,
+            "declared_type": "u8",
+            "array_count": 374,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h1fe",
+            "offset": 510,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 582,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad200",
+            "offset": 512,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 595,
+            "declared_type": "u8",
+            "array_count": 8,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "w208",
+            "offset": 520,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 614,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "pad20c",
+            "offset": 524,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 627,
+            "declared_type": "u8",
+            "array_count": 8,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "w214",
+            "offset": 532,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 646,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "p218",
+            "offset": 536,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 662,
+            "declared_type": "Item*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "w21c",
+            "offset": 540,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 676,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "PartyMenu_UpdateItemLearningRow": {
+      "Ent": {
+        "kind": "struct",
+        "size": 12,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "w0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 45,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 57,
+            "declared_type": "u16",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h6",
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 69,
+            "declared_type": "u16",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "lo",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 81,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "mid",
+            "offset": 8,
+            "bit_offset": 8,
+            "width_bits": 8,
+            "declaration_offset": 97,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "b16",
+            "offset": 8,
+            "bit_offset": 16,
+            "width_bits": 1,
+            "declaration_offset": 114,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "b17",
+            "offset": 8,
+            "bit_offset": 17,
+            "width_bits": 1,
+            "declaration_offset": 131,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "b18",
+            "offset": 8,
+            "bit_offset": 18,
+            "width_bits": 1,
+            "declaration_offset": 148,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      },
+      "Sub": {
+        "kind": "struct",
+        "size": 520,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 4096,
+            "declaration_offset": 189,
+            "declared_type": "u8",
+            "array_count": 512,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "b200",
+            "offset": 512,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 209,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "pad201",
+            "offset": 513,
+            "bit_offset": 0,
+            "width_bits": 24,
+            "declaration_offset": 222,
+            "declared_type": "u8",
+            "array_count": 3,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f204",
+            "offset": 516,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 241,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      },
+      "Obj": {
+        "kind": "struct",
+        "size": 12,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 283,
+            "declared_type": "u8",
+            "array_count": 8,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "w8",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 300,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "Obj2": {
+        "kind": "struct",
+        "size": 12,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 336,
+            "declared_type": "u8",
+            "array_count": 8,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "pad22",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 22,
+            "declaration_offset": 353,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f22",
+            "offset": 8,
+            "bit_offset": 22,
+            "width_bits": 1,
+            "declaration_offset": 373,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      },
+      "In": {
+        "kind": "struct",
+        "size": 136,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1056,
+            "declaration_offset": 415,
+            "declared_type": "u8",
+            "array_count": 132,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "w84",
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 435,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "Self": {
+        "kind": "struct",
+        "size": 540,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 992,
+            "declaration_offset": 471,
+            "declared_type": "u8",
+            "array_count": 124,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "rec",
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 493,
+            "declared_type": "void*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "pad80",
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 505,
+            "declared_type": "u8",
+            "array_count": 4,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "in",
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 523,
+            "declared_type": "In*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "pad88",
+            "offset": 136,
+            "bit_offset": 0,
+            "width_bits": 3200,
+            "declaration_offset": 534,
+            "declared_type": "u8",
+            "array_count": 400,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "tab",
+            "offset": 536,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 563,
+            "declared_type": "u8*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "PartyMenu_FreeWindowStorage": {},
+    "PartyMenu_CleanupConfiguredWindow": {
+      "O": {
+        "kind": "struct",
+        "size": 128,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 288,
+            "declaration_offset": 58,
+            "declared_type": "u8",
+            "array_count": 36,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "x24",
+            "offset": 36,
+            "bit_offset": 0,
+            "width_bits": 704,
+            "declaration_offset": 77,
+            "declared_type": "u8",
+            "array_count": 88,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "p7c",
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 102,
+            "declared_type": "O*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      },
+      "Q": {
+        "kind": "struct",
+        "size": 1572,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad620",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 12544,
+            "declaration_offset": 135,
+            "declared_type": "u8",
+            "array_count": 1568,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f0",
+            "offset": 1568,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 158,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "f1",
+            "offset": 1568,
+            "bit_offset": 1,
+            "width_bits": 1,
+            "declaration_offset": 174,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      },
+      "Self": {
+        "kind": "struct",
+        "size": 480,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 992,
+            "declaration_offset": 235,
+            "declared_type": "u8",
+            "array_count": 124,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "o",
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 254,
+            "declared_type": "O*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "w80",
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 265,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "q",
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 277,
+            "declared_type": "Q*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "pad88",
+            "offset": 136,
+            "bit_offset": 0,
+            "width_bits": 2720,
+            "declaration_offset": 287,
+            "declared_type": "u8",
+            "array_count": 340,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f1dc",
+            "offset": 476,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 319,
+            "declared_type": "function pointer",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "PartyMenu_ProcessAbilityCategoryClearRequest": {
+      "Rec": {
+        "kind": "struct",
+        "size": 170,
+        "alignment": 2,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1264,
+            "declaration_offset": 44,
+            "declared_type": "u8",
+            "array_count": 158,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h9e",
+            "offset": 158,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 64,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad9",
+            "offset": 160,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 76,
+            "declared_type": "u8",
+            "array_count": 2,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "ha2",
+            "offset": 162,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 93,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "ha4",
+            "offset": 164,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 106,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "ha6",
+            "offset": 166,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 119,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "ha8",
+            "offset": 168,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 132,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      },
+      "Inner": {
+        "kind": "struct",
+        "size": 1518,
+        "alignment": 2,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 12128,
+            "declaration_offset": 169,
+            "declared_type": "u8",
+            "array_count": 1516,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h5ec",
+            "offset": 1516,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 190,
+            "declared_type": "u16",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "Self": {
+        "kind": "struct",
+        "size": 540,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 992,
+            "declaration_offset": 230,
+            "declared_type": "u8",
+            "array_count": 124,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "rec",
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 251,
+            "declared_type": "Rec*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "pad80",
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 263,
+            "declared_type": "u8",
+            "array_count": 4,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "in",
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 284,
+            "declared_type": "Inner*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "pad88",
+            "offset": 136,
+            "bit_offset": 0,
+            "width_bits": 3152,
+            "declaration_offset": 295,
+            "declared_type": "u8",
+            "array_count": 394,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h212",
+            "offset": 530,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 324,
+            "declared_type": "u16",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "pad214",
+            "offset": 532,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 337,
+            "declared_type": "u8",
+            "array_count": 4,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "tab",
+            "offset": 536,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 356,
+            "declared_type": "u8*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      }
+    }
+  },
+  "projection": [
+    {
+      "owner": "PartyMenu_AdvanceBankSelection",
+      "original": {
+        "path": "src/ov011/PartyMenu_AdvanceBankSelection.c",
+        "sha256": "5af464e0f52522ffcb83dd786afbbfac0909e7e9745e7ab7ed3a36869a83e1bb",
+        "bytes": 584
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_AdvanceBankSelection.c",
+        "sha256": "1a80e45262e7082e310fdfe59aad9f4d31bf11c6fd0c37941444c78f5cbef65c",
+        "bytes": 884
+      },
+      "identifier_edits": 21,
+      "changes": [
+        {
+          "offset": 113,
+          "old": "Bank",
+          "new": "PartyMenuBankRecordAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 144,
+          "old": "bank",
+          "new": "selectedBankIndex",
+          "scope": "field:St.bank"
+        },
+        {
+          "offset": 166,
+          "old": "n",
+          "new": "bankCount",
+          "scope": "field:St.n"
+        },
+        {
+          "offset": 188,
+          "old": "Bank",
+          "new": "PartyMenuBankRecordAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 205,
+          "old": "St",
+          "new": "PartyMenuBankSelectionStateAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 242,
+          "old": "St",
+          "new": "PartyMenuBankSelectionStateAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 246,
+          "old": "st",
+          "new": "bankState",
+          "scope": "field:Obj.st"
+        },
+        {
+          "offset": 252,
+          "old": "Obj",
+          "new": "PartyMenuBankWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 289,
+          "old": "Obj",
+          "new": "PartyMenuBankWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 338,
+          "old": "Obj",
+          "new": "PartyMenuBankWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 343,
+          "old": "o",
+          "new": "window",
+          "scope": "param:PartyMenu_AdvanceBankSelection"
+        },
+        {
+          "offset": 352,
+          "old": "St",
+          "new": "PartyMenuBankSelectionStateAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 356,
+          "old": "st",
+          "new": "bankState",
+          "scope": "local:PartyMenu_AdvanceBankSelection:line24"
+        },
+        {
+          "offset": 361,
+          "old": "o",
+          "new": "window",
+          "scope": "param:PartyMenu_AdvanceBankSelection"
+        },
+        {
+          "offset": 364,
+          "old": "st",
+          "new": "bankState",
+          "scope": "field:Obj.st"
+        },
+        {
+          "offset": 384,
+          "old": "st",
+          "new": "bankState",
+          "scope": "local:PartyMenu_AdvanceBankSelection:line24"
+        },
+        {
+          "offset": 388,
+          "old": "bank",
+          "new": "selectedBankIndex",
+          "scope": "field:St.bank"
+        },
+        {
+          "offset": 444,
+          "old": "st",
+          "new": "bankState",
+          "scope": "local:PartyMenu_AdvanceBankSelection:line24"
+        },
+        {
+          "offset": 448,
+          "old": "n",
+          "new": "bankCount",
+          "scope": "field:St.n"
+        },
+        {
+          "offset": 519,
+          "old": "st",
+          "new": "bankState",
+          "scope": "local:PartyMenu_AdvanceBankSelection:line24"
+        },
+        {
+          "offset": 575,
+          "old": "o",
+          "new": "window",
+          "scope": "param:PartyMenu_AdvanceBankSelection"
+        }
+      ],
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    },
+    {
+      "owner": "PartyMenu_AdvanceUnitEntryIndex",
+      "original": {
+        "path": "src/ov011/PartyMenu_AdvanceUnitEntryIndex.c",
+        "sha256": "51ea340c8e6f3bef339bfad12412813c18fa4d8c122e1fde21c2ac51cd6041b2",
+        "bytes": 729
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_AdvanceUnitEntryIndex.c",
+        "sha256": "4ba9b3b8a93496c1874d3d5bb784924eafb6e094937070d1f19fd12a97a18049",
+        "bytes": 1009
+      },
+      "identifier_edits": 24,
+      "changes": [
+        {
+          "offset": 45,
+          "old": "w0",
+          "new": "unit",
+          "scope": "field:Item.w0"
+        },
+        {
+          "offset": 51,
+          "old": "Item",
+          "new": "PartyMenuUnitEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 95,
+          "old": "Item",
+          "new": "PartyMenuUnitEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 101,
+          "old": "item",
+          "new": "entryPointers",
+          "scope": "field:Self.item"
+        },
+        {
+          "offset": 117,
+          "old": "Item",
+          "new": "PartyMenuUnitEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 163,
+          "old": "n",
+          "new": "entryCount",
+          "scope": "field:Self.n"
+        },
+        {
+          "offset": 173,
+          "old": "cur",
+          "new": "selectedEntryIndex",
+          "scope": "field:Self.cur"
+        },
+        {
+          "offset": 180,
+          "old": "Self",
+          "new": "PartyMenuUnitSelectionAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 254,
+          "old": "r",
+          "new": "unit",
+          "scope": "param:chk"
+        },
+        {
+          "offset": 261,
+          "old": "n",
+          "new": "propertyId",
+          "scope": "param:chk"
+        },
+        {
+          "offset": 268,
+          "old": "m",
+          "new": "propertyMask",
+          "scope": "param:chk"
+        },
+        {
+          "offset": 302,
+          "old": "r",
+          "new": "unit",
+          "scope": "param:chk"
+        },
+        {
+          "offset": 305,
+          "old": "n",
+          "new": "propertyId",
+          "scope": "param:chk"
+        },
+        {
+          "offset": 310,
+          "old": "m",
+          "new": "propertyMask",
+          "scope": "param:chk"
+        },
+        {
+          "offset": 359,
+          "old": "Self",
+          "new": "PartyMenuUnitSelectionAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 401,
+          "old": "cur",
+          "new": "selectedEntryIndex",
+          "scope": "field:Self.cur"
+        },
+        {
+          "offset": 449,
+          "old": "n",
+          "new": "entryCount",
+          "scope": "field:Self.n"
+        },
+        {
+          "offset": 475,
+          "old": "cur",
+          "new": "selectedEntryIndex",
+          "scope": "field:Self.cur"
+        },
+        {
+          "offset": 505,
+          "old": "item",
+          "new": "entryPointers",
+          "scope": "field:Self.item"
+        },
+        {
+          "offset": 514,
+          "old": "w0",
+          "new": "unit",
+          "scope": "field:Item.w0"
+        },
+        {
+          "offset": 585,
+          "old": "item",
+          "new": "entryPointers",
+          "scope": "field:Self.item"
+        },
+        {
+          "offset": 594,
+          "old": "w0",
+          "new": "unit",
+          "scope": "field:Item.w0"
+        },
+        {
+          "offset": 659,
+          "old": "cur",
+          "new": "selectedEntryIndex",
+          "scope": "field:Self.cur"
+        },
+        {
+          "offset": 680,
+          "old": "cur",
+          "new": "selectedEntryIndex",
+          "scope": "field:Self.cur"
+        }
+      ],
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "original": {
+        "path": "src/ov011/PartyMenu_BuildAbilityGroupRows.c",
+        "sha256": "b5aa2f31be6f895ded6a839383066f93a57111a0a530cc6937ab305318588381",
+        "bytes": 6135
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_BuildAbilityGroupRows.c",
+        "sha256": "63e5554b562ab5a074fb68fedc1eef6557c7bacb4a2d94906a1dab6ac0e96e75",
+        "bytes": 8079
+      },
+      "identifier_edits": 218,
+      "changes": [
+        {
+          "offset": 45,
+          "old": "w0",
+          "new": "labelText",
+          "scope": "field:Item.w0"
+        },
+        {
+          "offset": 57,
+          "old": "h4",
+          "new": "learningProgressSum",
+          "scope": "field:Item.h4"
+        },
+        {
+          "offset": 69,
+          "old": "h6",
+          "new": "learningLimitSum",
+          "scope": "field:Item.h6"
+        },
+        {
+          "offset": 195,
+          "old": "Item",
+          "new": "PartyMenuAbilityGroupRowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 253,
+          "old": "Ent",
+          "new": "PartyMenuAbilityGroupEligibilityAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 389,
+          "old": "Obj",
+          "new": "PartyMenuAbilityGroupGridAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 439,
+          "old": "h1c",
+          "new": "windowX",
+          "scope": "field:Self.h1c"
+        },
+        {
+          "offset": 467,
+          "old": "h20",
+          "new": "windowWidth",
+          "scope": "field:Self.h20"
+        },
+        {
+          "offset": 480,
+          "old": "h22",
+          "new": "windowHeight",
+          "scope": "field:Self.h22"
+        },
+        {
+          "offset": 514,
+          "old": "Obj",
+          "new": "PartyMenuAbilityGroupGridAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 519,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 543,
+          "old": "p84",
+          "new": "context",
+          "scope": "field:Self.p84"
+        },
+        {
+          "offset": 582,
+          "old": "h1fe",
+          "new": "rowCapacity",
+          "scope": "field:Self.h1fe"
+        },
+        {
+          "offset": 614,
+          "old": "w208",
+          "new": "selectionGroupId",
+          "scope": "field:Self.w208"
+        },
+        {
+          "offset": 646,
+          "old": "w214",
+          "new": "initialRowIndex",
+          "scope": "field:Self.w214"
+        },
+        {
+          "offset": 656,
+          "old": "Item",
+          "new": "PartyMenuAbilityGroupRowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 662,
+          "old": "p218",
+          "new": "rows",
+          "scope": "field:Self.p218"
+        },
+        {
+          "offset": 684,
+          "old": "Self",
+          "new": "PartyMenuAbilityGroupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 731,
+          "old": "Self",
+          "new": "PartyMenuAbilityGroupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 771,
+          "old": "Self",
+          "new": "PartyMenuAbilityGroupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 817,
+          "old": "Self",
+          "new": "PartyMenuAbilityGroupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 863,
+          "old": "Self",
+          "new": "PartyMenuAbilityGroupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 904,
+          "old": "Item",
+          "new": "PartyMenuAbilityGroupRowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1110,
+          "old": "Ent",
+          "new": "PartyMenuAbilityGroupEligibilityAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1262,
+          "old": "Obj",
+          "new": "PartyMenuAbilityGroupGridAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1311,
+          "old": "Obj",
+          "new": "PartyMenuAbilityGroupGridAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1743,
+          "old": "Obj",
+          "new": "PartyMenuAbilityGroupGridAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1860,
+          "old": "Self",
+          "new": "PartyMenuAbilityGroupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1878,
+          "old": "Item",
+          "new": "PartyMenuAbilityGroupRowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1884,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 1892,
+          "old": "Ent",
+          "new": "PartyMenuAbilityGroupEligibilityAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1897,
+          "old": "e",
+          "new": "groupRecord",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line79"
+        },
+        {
+          "offset": 1932,
+          "old": "start",
+          "new": "fixedPrefixCount",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line82"
+        },
+        {
+          "offset": 1947,
+          "old": "id",
+          "new": "primaryGroupId",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line83"
+        },
+        {
+          "offset": 1961,
+          "old": "obj",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line84"
+        },
+        {
+          "offset": 1974,
+          "old": "hasX",
+          "new": "includeExtraGroup",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line85"
+        },
+        {
+          "offset": 1988,
+          "old": "a4",
+          "new": "unitMaskIndex",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line86"
+        },
+        {
+          "offset": 2000,
+          "old": "c",
+          "new": "selectedGroupId",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line87"
+        },
+        {
+          "offset": 2011,
+          "old": "sz",
+          "new": "learningTotals",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line88"
+        },
+        {
+          "offset": 2025,
+          "old": "tmp",
+          "new": "unitMask",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line89"
+        },
+        {
+          "offset": 2041,
+          "old": "r",
+          "new": "markedAbilityCount",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line90"
+        },
+        {
+          "offset": 2049,
+          "old": "obj",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line84"
+        },
+        {
+          "offset": 2106,
+          "old": "start",
+          "new": "fixedPrefixCount",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line82"
+        },
+        {
+          "offset": 2135,
+          "old": "n",
+          "new": "rowCapacity",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line96"
+        },
+        {
+          "offset": 2157,
+          "old": "m",
+          "new": "rowStride",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line97"
+        },
+        {
+          "offset": 2180,
+          "old": "h1fe",
+          "new": "rowCapacity",
+          "scope": "field:Self.h1fe"
+        },
+        {
+          "offset": 2187,
+          "old": "n",
+          "new": "rowCapacity",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line96"
+        },
+        {
+          "offset": 2224,
+          "old": "n",
+          "new": "rowCapacity",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line96"
+        },
+        {
+          "offset": 2228,
+          "old": "m",
+          "new": "rowStride",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line97"
+        },
+        {
+          "offset": 2322,
+          "old": "p84",
+          "new": "context",
+          "scope": "field:Self.p84"
+        },
+        {
+          "offset": 2344,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2355,
+          "old": "p218",
+          "new": "rows",
+          "scope": "field:Self.p218"
+        },
+        {
+          "offset": 2365,
+          "old": "a4",
+          "new": "unitMaskIndex",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line86"
+        },
+        {
+          "offset": 2391,
+          "old": "obj",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line84"
+        },
+        {
+          "offset": 2404,
+          "old": "id",
+          "new": "primaryGroupId",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line83"
+        },
+        {
+          "offset": 2430,
+          "old": "obj",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line84"
+        },
+        {
+          "offset": 2445,
+          "old": "hasX",
+          "new": "includeExtraGroup",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line85"
+        },
+        {
+          "offset": 2466,
+          "old": "obj",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line84"
+        },
+        {
+          "offset": 2477,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2495,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2501,
+          "old": "w0",
+          "new": "labelText",
+          "scope": "field:Item.w0"
+        },
+        {
+          "offset": 2544,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2563,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2582,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2601,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2612,
+          "old": "id",
+          "new": "primaryGroupId",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line83"
+        },
+        {
+          "offset": 2620,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2626,
+          "old": "w0",
+          "new": "labelText",
+          "scope": "field:Item.w0"
+        },
+        {
+          "offset": 2650,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2679,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2698,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2717,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2771,
+          "old": "obj",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line84"
+        },
+        {
+          "offset": 2780,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2790,
+          "old": "sz",
+          "new": "learningTotals",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line88"
+        },
+        {
+          "offset": 2813,
+          "old": "t6",
+          "new": "limitSum",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line121"
+        },
+        {
+          "offset": 2818,
+          "old": "sz",
+          "new": "learningTotals",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line88"
+        },
+        {
+          "offset": 2833,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2839,
+          "old": "h4",
+          "new": "learningProgressSum",
+          "scope": "field:Item.h4"
+        },
+        {
+          "offset": 2844,
+          "old": "sz",
+          "new": "learningTotals",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line88"
+        },
+        {
+          "offset": 2859,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2865,
+          "old": "h6",
+          "new": "learningLimitSum",
+          "scope": "field:Item.h6"
+        },
+        {
+          "offset": 2870,
+          "old": "t6",
+          "new": "limitSum",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line121"
+        },
+        {
+          "offset": 2888,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2894,
+          "old": "h4",
+          "new": "learningProgressSum",
+          "scope": "field:Item.h4"
+        },
+        {
+          "offset": 2900,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2906,
+          "old": "h6",
+          "new": "learningLimitSum",
+          "scope": "field:Item.h6"
+        },
+        {
+          "offset": 2920,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2945,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2957,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2963,
+          "old": "h4",
+          "new": "learningProgressSum",
+          "scope": "field:Item.h4"
+        },
+        {
+          "offset": 2974,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 2980,
+          "old": "h6",
+          "new": "learningLimitSum",
+          "scope": "field:Item.h6"
+        },
+        {
+          "offset": 2988,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3026,
+          "old": "start",
+          "new": "fixedPrefixCount",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line82"
+        },
+        {
+          "offset": 3039,
+          "old": "start",
+          "new": "fixedPrefixCount",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line82"
+        },
+        {
+          "offset": 3059,
+          "old": "hasX",
+          "new": "includeExtraGroup",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line85"
+        },
+        {
+          "offset": 3080,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3103,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3107,
+          "old": "w0",
+          "new": "labelText",
+          "scope": "field:Item.w0"
+        },
+        {
+          "offset": 3131,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3162,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3183,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3204,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3260,
+          "old": "obj",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line84"
+        },
+        {
+          "offset": 3269,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3277,
+          "old": "sz",
+          "new": "learningTotals",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line88"
+        },
+        {
+          "offset": 3308,
+          "old": "t6",
+          "new": "limitSum",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line140"
+        },
+        {
+          "offset": 3313,
+          "old": "sz",
+          "new": "learningTotals",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line88"
+        },
+        {
+          "offset": 3332,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3336,
+          "old": "h4",
+          "new": "learningProgressSum",
+          "scope": "field:Item.h4"
+        },
+        {
+          "offset": 3341,
+          "old": "sz",
+          "new": "learningTotals",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line88"
+        },
+        {
+          "offset": 3360,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3364,
+          "old": "h6",
+          "new": "learningLimitSum",
+          "scope": "field:Item.h6"
+        },
+        {
+          "offset": 3369,
+          "old": "t6",
+          "new": "limitSum",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line140"
+        },
+        {
+          "offset": 3395,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3399,
+          "old": "h4",
+          "new": "learningProgressSum",
+          "scope": "field:Item.h4"
+        },
+        {
+          "offset": 3405,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3409,
+          "old": "h6",
+          "new": "learningLimitSum",
+          "scope": "field:Item.h6"
+        },
+        {
+          "offset": 3427,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3458,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3468,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3472,
+          "old": "h4",
+          "new": "learningProgressSum",
+          "scope": "field:Item.h4"
+        },
+        {
+          "offset": 3483,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3487,
+          "old": "h6",
+          "new": "learningLimitSum",
+          "scope": "field:Item.h6"
+        },
+        {
+          "offset": 3499,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 3542,
+          "old": "start",
+          "new": "fixedPrefixCount",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line82"
+        },
+        {
+          "offset": 3555,
+          "old": "start",
+          "new": "fixedPrefixCount",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line82"
+        },
+        {
+          "offset": 3636,
+          "old": "h1fe",
+          "new": "rowCapacity",
+          "scope": "field:Self.h1fe"
+        },
+        {
+          "offset": 3643,
+          "old": "start",
+          "new": "fixedPrefixCount",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line82"
+        },
+        {
+          "offset": 3715,
+          "old": "id",
+          "new": "primaryGroupId",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line83"
+        },
+        {
+          "offset": 3779,
+          "old": "hasX",
+          "new": "includeExtraGroup",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line85"
+        },
+        {
+          "offset": 3833,
+          "old": "e",
+          "new": "groupRecord",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line79"
+        },
+        {
+          "offset": 3895,
+          "old": "e",
+          "new": "groupRecord",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line79"
+        },
+        {
+          "offset": 3902,
+          "old": "tmp",
+          "new": "unitMask",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line89"
+        },
+        {
+          "offset": 3934,
+          "old": "tmp",
+          "new": "unitMask",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line89"
+        },
+        {
+          "offset": 3939,
+          "old": "a4",
+          "new": "unitMaskIndex",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line86"
+        },
+        {
+          "offset": 3952,
+          "old": "e",
+          "new": "groupRecord",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line79"
+        },
+        {
+          "offset": 4003,
+          "old": "r",
+          "new": "markedAbilityCount",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line90"
+        },
+        {
+          "offset": 4042,
+          "old": "obj",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line84"
+        },
+        {
+          "offset": 4054,
+          "old": "sz",
+          "new": "learningTotals",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line88"
+        },
+        {
+          "offset": 4076,
+          "old": "id",
+          "new": "primaryGroupId",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line83"
+        },
+        {
+          "offset": 4099,
+          "old": "e",
+          "new": "groupRecord",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line79"
+        },
+        {
+          "offset": 4109,
+          "old": "r",
+          "new": "markedAbilityCount",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line90"
+        },
+        {
+          "offset": 4178,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 4198,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 4202,
+          "old": "w0",
+          "new": "labelText",
+          "scope": "field:Item.w0"
+        },
+        {
+          "offset": 4226,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 4275,
+          "old": "t4",
+          "new": "progressSum",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line179"
+        },
+        {
+          "offset": 4280,
+          "old": "sz",
+          "new": "learningTotals",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line88"
+        },
+        {
+          "offset": 4303,
+          "old": "t6",
+          "new": "limitSum",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line180"
+        },
+        {
+          "offset": 4308,
+          "old": "sz",
+          "new": "learningTotals",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line88"
+        },
+        {
+          "offset": 4327,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 4331,
+          "old": "h4",
+          "new": "learningProgressSum",
+          "scope": "field:Item.h4"
+        },
+        {
+          "offset": 4336,
+          "old": "t4",
+          "new": "progressSum",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line179"
+        },
+        {
+          "offset": 4352,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 4356,
+          "old": "h6",
+          "new": "learningLimitSum",
+          "scope": "field:Item.h6"
+        },
+        {
+          "offset": 4361,
+          "old": "t6",
+          "new": "limitSum",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line180"
+        },
+        {
+          "offset": 4383,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 4433,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 4473,
+          "old": "id",
+          "new": "primaryGroupId",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line83"
+        },
+        {
+          "offset": 4491,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 4526,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 4530,
+          "old": "h4",
+          "new": "learningProgressSum",
+          "scope": "field:Item.h4"
+        },
+        {
+          "offset": 4536,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 4540,
+          "old": "h6",
+          "new": "learningLimitSum",
+          "scope": "field:Item.h6"
+        },
+        {
+          "offset": 4558,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 4589,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 4599,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 4603,
+          "old": "h4",
+          "new": "learningProgressSum",
+          "scope": "field:Item.h4"
+        },
+        {
+          "offset": 4614,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 4618,
+          "old": "h6",
+          "new": "learningLimitSum",
+          "scope": "field:Item.h6"
+        },
+        {
+          "offset": 4630,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 4765,
+          "old": "p218",
+          "new": "rows",
+          "scope": "field:Self.p218"
+        },
+        {
+          "offset": 4772,
+          "old": "start",
+          "new": "fixedPrefixCount",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line82"
+        },
+        {
+          "offset": 4785,
+          "old": "start",
+          "new": "fixedPrefixCount",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line82"
+        },
+        {
+          "offset": 4824,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 4833,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 4860,
+          "old": "w214",
+          "new": "initialRowIndex",
+          "scope": "field:Self.w214"
+        },
+        {
+          "offset": 4874,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 4885,
+          "old": "p218",
+          "new": "rows",
+          "scope": "field:Self.p218"
+        },
+        {
+          "offset": 4920,
+          "old": "obj",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line84"
+        },
+        {
+          "offset": 4946,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 5007,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 5023,
+          "old": "w208",
+          "new": "selectionGroupId",
+          "scope": "field:Self.w208"
+        },
+        {
+          "offset": 5045,
+          "old": "w214",
+          "new": "initialRowIndex",
+          "scope": "field:Self.w214"
+        },
+        {
+          "offset": 5094,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 5167,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 5179,
+          "old": "w214",
+          "new": "initialRowIndex",
+          "scope": "field:Self.w214"
+        },
+        {
+          "offset": 5203,
+          "old": "w214",
+          "new": "initialRowIndex",
+          "scope": "field:Self.w214"
+        },
+        {
+          "offset": 5290,
+          "old": "Obj",
+          "new": "PartyMenuAbilityGroupGridAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 5295,
+          "old": "o",
+          "new": "listChild",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line227"
+        },
+        {
+          "offset": 5305,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 5333,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 5344,
+          "old": "p218",
+          "new": "rows",
+          "scope": "field:Self.p218"
+        },
+        {
+          "offset": 5362,
+          "old": "o",
+          "new": "listChild",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line227"
+        },
+        {
+          "offset": 5428,
+          "old": "o",
+          "new": "listChild",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line227"
+        },
+        {
+          "offset": 5438,
+          "old": "o",
+          "new": "listChild",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line227"
+        },
+        {
+          "offset": 5447,
+          "old": "o",
+          "new": "listChild",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line227"
+        },
+        {
+          "offset": 5458,
+          "old": "o",
+          "new": "listChild",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line227"
+        },
+        {
+          "offset": 5467,
+          "old": "o",
+          "new": "listChild",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line227"
+        },
+        {
+          "offset": 5494,
+          "old": "c",
+          "new": "selectedGroupId",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line87"
+        },
+        {
+          "offset": 5508,
+          "old": "it",
+          "new": "row",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line78"
+        },
+        {
+          "offset": 5544,
+          "old": "x",
+          "new": "detailView",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line238"
+        },
+        {
+          "offset": 5586,
+          "old": "x",
+          "new": "detailView",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line238"
+        },
+        {
+          "offset": 5637,
+          "old": "c",
+          "new": "selectedGroupId",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line87"
+        },
+        {
+          "offset": 5660,
+          "old": "x",
+          "new": "detailView",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line238"
+        },
+        {
+          "offset": 5710,
+          "old": "c",
+          "new": "selectedGroupId",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line87"
+        },
+        {
+          "offset": 5748,
+          "old": "p",
+          "new": "labelElement",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line246"
+        },
+        {
+          "offset": 5814,
+          "old": "p",
+          "new": "labelElement",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line246"
+        },
+        {
+          "offset": 5852,
+          "old": "obj",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line84"
+        },
+        {
+          "offset": 5906,
+          "old": "h22",
+          "new": "windowHeight",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line250"
+        },
+        {
+          "offset": 5918,
+          "old": "h22",
+          "new": "windowHeight",
+          "scope": "field:Self.h22"
+        },
+        {
+          "offset": 5958,
+          "old": "h22",
+          "new": "windowHeight",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line250"
+        },
+        {
+          "offset": 6001,
+          "old": "h1c",
+          "new": "windowX",
+          "scope": "field:Self.h1c"
+        },
+        {
+          "offset": 6015,
+          "old": "h20",
+          "new": "windowWidth",
+          "scope": "field:Self.h20"
+        },
+        {
+          "offset": 6020,
+          "old": "h22",
+          "new": "windowHeight",
+          "scope": "local:PartyMenu_BuildAbilityGroupRows:line250"
+        },
+        {
+          "offset": 6065,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        }
+      ],
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "original": {
+        "path": "src/ov011/PartyMenu_CleanupConfiguredWindow.c",
+        "sha256": "b191d9a32ae5803a8b845b88c58c1aa3c03ddef6f3de8970a3f955f1de9100dc",
+        "bytes": 918
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_CleanupConfiguredWindow.c",
+        "sha256": "a41dceba8c1aa046c9ed2a181d1b94a0dc8187239f6f70b5ca9d68accb8eb69d",
+        "bytes": 1427
+      },
+      "identifier_edits": 31,
+      "changes": [
+        {
+          "offset": 35,
+          "old": "O",
+          "new": "PartyMenuCleanupChildAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 37,
+          "old": "O",
+          "new": "PartyMenuCleanupChildAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 47,
+          "old": "O",
+          "new": "PartyMenuCleanupChildAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 99,
+          "old": "O",
+          "new": "PartyMenuCleanupChildAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 184,
+          "old": "Q",
+          "new": "PartyMenuCleanupContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 203,
+          "old": "Self",
+          "new": "PartyMenuCleanupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 208,
+          "old": "Self",
+          "new": "PartyMenuCleanupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 221,
+          "old": "Self",
+          "new": "PartyMenuCleanupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 251,
+          "old": "O",
+          "new": "PartyMenuCleanupChildAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 254,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 274,
+          "old": "Q",
+          "new": "PartyMenuCleanupContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 277,
+          "old": "q",
+          "new": "context",
+          "scope": "field:Self.q"
+        },
+        {
+          "offset": 319,
+          "old": "f1dc",
+          "new": "cleanupCallback",
+          "scope": "field:Self.f1dc"
+        },
+        {
+          "offset": 325,
+          "old": "Self",
+          "new": "PartyMenuCleanupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 468,
+          "old": "Self",
+          "new": "PartyMenuCleanupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 517,
+          "old": "Self",
+          "new": "PartyMenuCleanupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 545,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 563,
+          "old": "O",
+          "new": "PartyMenuCleanupChildAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 566,
+          "old": "p",
+          "new": "nestedChild",
+          "scope": "local:PartyMenu_CleanupConfiguredWindow:line32"
+        },
+        {
+          "offset": 576,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 586,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 610,
+          "old": "p",
+          "new": "nestedChild",
+          "scope": "local:PartyMenu_CleanupConfiguredWindow:line32"
+        },
+        {
+          "offset": 646,
+          "old": "p",
+          "new": "nestedChild",
+          "scope": "local:PartyMenu_CleanupConfiguredWindow:line32"
+        },
+        {
+          "offset": 676,
+          "old": "p",
+          "new": "nestedChild",
+          "scope": "local:PartyMenu_CleanupConfiguredWindow:line32"
+        },
+        {
+          "offset": 686,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 696,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 720,
+          "old": "p",
+          "new": "nestedChild",
+          "scope": "local:PartyMenu_CleanupConfiguredWindow:line32"
+        },
+        {
+          "offset": 772,
+          "old": "p",
+          "new": "nestedChild",
+          "scope": "local:PartyMenu_CleanupConfiguredWindow:line32"
+        },
+        {
+          "offset": 811,
+          "old": "f1dc",
+          "new": "cleanupCallback",
+          "scope": "field:Self.f1dc"
+        },
+        {
+          "offset": 838,
+          "old": "f1dc",
+          "new": "cleanupCallback",
+          "scope": "field:Self.f1dc"
+        },
+        {
+          "offset": 905,
+          "old": "q",
+          "new": "context",
+          "scope": "field:Self.q"
+        }
+      ],
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    },
+    {
+      "owner": "PartyMenu_ClearAbilityGroupLabel",
+      "original": {
+        "path": "src/ov011/PartyMenu_ClearAbilityGroupLabel.c",
+        "sha256": "ce54c9dcfe46d5b8e3657bfc254e01415d8c604034da068527a1eb28c5984c86",
+        "bytes": 361
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_ClearAbilityGroupLabel.c",
+        "sha256": "86b596a39cd1e440816468eea7b96ee696c049d1dd5bbcaff6edddea4acbf221",
+        "bytes": 417
+      },
+      "identifier_edits": 2,
+      "changes": [
+        {
+          "offset": 122,
+          "old": "Self",
+          "new": "PartyMenuAbilityGroupLabelAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 245,
+          "old": "Self",
+          "new": "PartyMenuAbilityGroupLabelAccess",
+          "scope": "type"
+        }
+      ],
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    },
+    {
+      "owner": "PartyMenu_ClearAbilityListLabel",
+      "original": {
+        "path": "src/ov011/PartyMenu_ClearAbilityListLabel.c",
+        "sha256": "e3eaa7ac3347c4aa0067b4c8e5812a2e267f4d3db881901ad1019edf689b6028",
+        "bytes": 507
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_ClearAbilityListLabel.c",
+        "sha256": "79165c590a19dbbfbd03e2a390c869433eb7ca84d74f2245084e76d24207174a",
+        "bytes": 597
+      },
+      "identifier_edits": 6,
+      "changes": [
+        {
+          "offset": 110,
+          "old": "Self",
+          "new": "PartyMenuAbilityLabelAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 234,
+          "old": "Self",
+          "new": "PartyMenuAbilityLabelAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 283,
+          "old": "p",
+          "new": "labelElement",
+          "scope": "local:PartyMenu_ClearAbilityListLabel:line15"
+        },
+        {
+          "offset": 323,
+          "old": "p",
+          "new": "labelElement",
+          "scope": "local:PartyMenu_ClearAbilityListLabel:line15"
+        },
+        {
+          "offset": 401,
+          "old": "p",
+          "new": "labelElement",
+          "scope": "local:PartyMenu_ClearAbilityListLabel:line15"
+        },
+        {
+          "offset": 481,
+          "old": "p",
+          "new": "labelElement",
+          "scope": "local:PartyMenu_ClearAbilityListLabel:line15"
+        }
+      ],
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "original": {
+        "path": "src/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.c",
+        "sha256": "a69b105a14dd45f1a8a26df5db66b391ad2d4f2332084f5d85cf3854c7b45c8b",
+        "bytes": 1291
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.c",
+        "sha256": "a2c0748ede822895460e2024eddf56ff942c18f1065f94ac46539ef8d3c8fe5d",
+        "bytes": 1667
+      },
+      "identifier_edits": 31,
+      "changes": [
+        {
+          "offset": 139,
+          "old": "Rec",
+          "new": "PartyMenuAbilityCategoryGridAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 190,
+          "old": "h5ec",
+          "new": "viewCode",
+          "scope": "field:Inner.h5ec"
+        },
+        {
+          "offset": 198,
+          "old": "Inner",
+          "new": "PartyMenuAbilityCategoryContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 246,
+          "old": "Rec",
+          "new": "PartyMenuAbilityCategoryGridAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 251,
+          "old": "rec",
+          "new": "listChild",
+          "scope": "field:Self.rec"
+        },
+        {
+          "offset": 277,
+          "old": "Inner",
+          "new": "PartyMenuAbilityCategoryContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 284,
+          "old": "in",
+          "new": "context",
+          "scope": "field:Self.in"
+        },
+        {
+          "offset": 356,
+          "old": "tab",
+          "new": "rowStorage",
+          "scope": "field:Self.tab"
+        },
+        {
+          "offset": 363,
+          "old": "Self",
+          "new": "PartyMenuAbilityCategoryClearAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 610,
+          "old": "Self",
+          "new": "PartyMenuAbilityCategoryClearAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 635,
+          "old": "Rec",
+          "new": "PartyMenuAbilityCategoryGridAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 640,
+          "old": "r",
+          "new": "listChild",
+          "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line35"
+        },
+        {
+          "offset": 650,
+          "old": "rec",
+          "new": "listChild",
+          "scope": "field:Self.rec"
+        },
+        {
+          "offset": 676,
+          "old": "ent",
+          "new": "categoryRow",
+          "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line37"
+        },
+        {
+          "offset": 689,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line38"
+        },
+        {
+          "offset": 700,
+          "old": "r",
+          "new": "listChild",
+          "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line35"
+        },
+        {
+          "offset": 754,
+          "old": "r",
+          "new": "listChild",
+          "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line35"
+        },
+        {
+          "offset": 764,
+          "old": "r",
+          "new": "listChild",
+          "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line35"
+        },
+        {
+          "offset": 773,
+          "old": "r",
+          "new": "listChild",
+          "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line35"
+        },
+        {
+          "offset": 784,
+          "old": "r",
+          "new": "listChild",
+          "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line35"
+        },
+        {
+          "offset": 793,
+          "old": "r",
+          "new": "listChild",
+          "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line35"
+        },
+        {
+          "offset": 812,
+          "old": "ent",
+          "new": "categoryRow",
+          "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line37"
+        },
+        {
+          "offset": 824,
+          "old": "tab",
+          "new": "rowStorage",
+          "scope": "field:Self.tab"
+        },
+        {
+          "offset": 846,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line38"
+        },
+        {
+          "offset": 898,
+          "old": "in",
+          "new": "context",
+          "scope": "field:Self.in"
+        },
+        {
+          "offset": 902,
+          "old": "h5ec",
+          "new": "viewCode",
+          "scope": "field:Inner.h5ec"
+        },
+        {
+          "offset": 956,
+          "old": "ent",
+          "new": "categoryRow",
+          "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line37"
+        },
+        {
+          "offset": 985,
+          "old": "ent",
+          "new": "categoryRow",
+          "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line37"
+        },
+        {
+          "offset": 1017,
+          "old": "ent",
+          "new": "categoryRow",
+          "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line37"
+        },
+        {
+          "offset": 1116,
+          "old": "ent",
+          "new": "categoryRow",
+          "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line37"
+        },
+        {
+          "offset": 1174,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line38"
+        }
+      ],
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    },
+    {
+      "owner": "PartyMenu_ReleaseBankedPanelResources",
+      "original": {
+        "path": "src/ov011/PartyMenu_ReleaseBankedPanelResources.c",
+        "sha256": "908878858c217a8766da02400baeb7c526389b0c5eca9a76c15fc0a54afe937c",
+        "bytes": 588
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_ReleaseBankedPanelResources.c",
+        "sha256": "b8dd2ee9163b31886b76ef6a0e36eeccdd02638b2e03a80e31077e8304012aa1",
+        "bytes": 919
+      },
+      "identifier_edits": 23,
+      "changes": [
+        {
+          "offset": 47,
+          "old": "p",
+          "new": "textElements",
+          "scope": "field:St.p"
+        },
+        {
+          "offset": 86,
+          "old": "w50",
+          "new": "resourceHandle",
+          "scope": "field:St.w50"
+        },
+        {
+          "offset": 93,
+          "old": "St",
+          "new": "PartyMenuBankedPanelResourceAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 130,
+          "old": "St",
+          "new": "PartyMenuBankedPanelResourceAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 134,
+          "old": "st",
+          "new": "panelStorage",
+          "scope": "field:Obj.st"
+        },
+        {
+          "offset": 140,
+          "old": "Obj",
+          "new": "PartyMenuBankedPanelWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 263,
+          "old": "Obj",
+          "new": "PartyMenuBankedPanelWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 268,
+          "old": "o",
+          "new": "window",
+          "scope": "param:PartyMenu_ReleaseBankedPanelResources"
+        },
+        {
+          "offset": 277,
+          "old": "St",
+          "new": "PartyMenuBankedPanelResourceAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 281,
+          "old": "st",
+          "new": "panelStorage",
+          "scope": "local:PartyMenu_ReleaseBankedPanelResources:line16"
+        },
+        {
+          "offset": 286,
+          "old": "o",
+          "new": "window",
+          "scope": "param:PartyMenu_ReleaseBankedPanelResources"
+        },
+        {
+          "offset": 289,
+          "old": "st",
+          "new": "panelStorage",
+          "scope": "field:Obj.st"
+        },
+        {
+          "offset": 312,
+          "old": "st",
+          "new": "panelStorage",
+          "scope": "local:PartyMenu_ReleaseBankedPanelResources:line16"
+        },
+        {
+          "offset": 355,
+          "old": "st",
+          "new": "panelStorage",
+          "scope": "local:PartyMenu_ReleaseBankedPanelResources:line16"
+        },
+        {
+          "offset": 359,
+          "old": "w50",
+          "new": "resourceHandle",
+          "scope": "field:St.w50"
+        },
+        {
+          "offset": 398,
+          "old": "st",
+          "new": "panelStorage",
+          "scope": "local:PartyMenu_ReleaseBankedPanelResources:line16"
+        },
+        {
+          "offset": 402,
+          "old": "w50",
+          "new": "resourceHandle",
+          "scope": "field:St.w50"
+        },
+        {
+          "offset": 416,
+          "old": "st",
+          "new": "panelStorage",
+          "scope": "local:PartyMenu_ReleaseBankedPanelResources:line16"
+        },
+        {
+          "offset": 420,
+          "old": "w50",
+          "new": "resourceHandle",
+          "scope": "field:St.w50"
+        },
+        {
+          "offset": 476,
+          "old": "st",
+          "new": "panelStorage",
+          "scope": "local:PartyMenu_ReleaseBankedPanelResources:line16"
+        },
+        {
+          "offset": 480,
+          "old": "p",
+          "new": "textElements",
+          "scope": "field:St.p"
+        },
+        {
+          "offset": 514,
+          "old": "st",
+          "new": "panelStorage",
+          "scope": "local:PartyMenu_ReleaseBankedPanelResources:line16"
+        },
+        {
+          "offset": 518,
+          "old": "p",
+          "new": "textElements",
+          "scope": "field:St.p"
+        }
+      ],
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "original": {
+        "path": "src/ov011/PartyMenu_UpdateItemLearningRow.c",
+        "sha256": "bcfb96aba27c857633da4aa34d51272fea01cab88234f1a26c524af4c9acf52b",
+        "bytes": 2052
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_UpdateItemLearningRow.c",
+        "sha256": "e9e80f7ce2d3dd096d064d29fd0eefd63e2c345f00e6dcfded5d239fb088a357",
+        "bytes": 2897
+      },
+      "identifier_edits": 68,
+      "changes": [
+        {
+          "offset": 45,
+          "old": "w0",
+          "new": "labelText",
+          "scope": "field:Ent.w0"
+        },
+        {
+          "offset": 159,
+          "old": "Ent",
+          "new": "PartyMenuItemLearningRowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 209,
+          "old": "b200",
+          "new": "paletteIndex",
+          "scope": "field:Sub.b200"
+        },
+        {
+          "offset": 253,
+          "old": "Sub",
+          "new": "PartyMenuLearningImageAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 306,
+          "old": "Obj",
+          "new": "PartyMenuLearningElementAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 384,
+          "old": "Obj2",
+          "new": "PartyMenuLearningMarkerAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 442,
+          "old": "In",
+          "new": "PartyMenuLearningContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 493,
+          "old": "rec",
+          "new": "listChild",
+          "scope": "field:Self.rec"
+        },
+        {
+          "offset": 519,
+          "old": "In",
+          "new": "PartyMenuLearningContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 523,
+          "old": "in",
+          "new": "context",
+          "scope": "field:Self.in"
+        },
+        {
+          "offset": 563,
+          "old": "tab",
+          "new": "rowStorage",
+          "scope": "field:Self.tab"
+        },
+        {
+          "offset": 570,
+          "old": "Self",
+          "new": "PartyMenuItemLearningWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 629,
+          "old": "Obj",
+          "new": "PartyMenuLearningElementAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1104,
+          "old": "Self",
+          "new": "PartyMenuItemLearningWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1122,
+          "old": "a",
+          "new": "rowElements",
+          "scope": "param:PartyMenu_UpdateItemLearningRow"
+        },
+        {
+          "offset": 1136,
+          "old": "c",
+          "new": "rowIndex",
+          "scope": "param:PartyMenu_UpdateItemLearningRow"
+        },
+        {
+          "offset": 1149,
+          "old": "tab",
+          "new": "rowStorage",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line58"
+        },
+        {
+          "offset": 1161,
+          "old": "tab",
+          "new": "rowStorage",
+          "scope": "field:Self.tab"
+        },
+        {
+          "offset": 1170,
+          "old": "Ent",
+          "new": "PartyMenuItemLearningRowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1175,
+          "old": "e",
+          "new": "learningRow",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line59"
+        },
+        {
+          "offset": 1180,
+          "old": "Ent",
+          "new": "PartyMenuItemLearningRowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1187,
+          "old": "tab",
+          "new": "rowStorage",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line58"
+        },
+        {
+          "offset": 1203,
+          "old": "c",
+          "new": "rowIndex",
+          "scope": "param:PartyMenu_UpdateItemLearningRow"
+        },
+        {
+          "offset": 1215,
+          "old": "Sub",
+          "new": "PartyMenuLearningImageAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1220,
+          "old": "sub",
+          "new": "rowImage",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line60"
+        },
+        {
+          "offset": 1227,
+          "old": "Sub",
+          "new": "PartyMenuLearningImageAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1234,
+          "old": "tab",
+          "new": "rowStorage",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line58"
+        },
+        {
+          "offset": 1248,
+          "old": "c",
+          "new": "rowIndex",
+          "scope": "param:PartyMenu_UpdateItemLearningRow"
+        },
+        {
+          "offset": 1259,
+          "old": "x",
+          "new": "progressVisibility",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line61"
+        },
+        {
+          "offset": 1263,
+          "old": "e",
+          "new": "learningRow",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line59"
+        },
+        {
+          "offset": 1275,
+          "old": "Obj",
+          "new": "PartyMenuLearningElementAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1280,
+          "old": "o",
+          "new": "element",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line62"
+        },
+        {
+          "offset": 1291,
+          "old": "e",
+          "new": "learningRow",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line59"
+        },
+        {
+          "offset": 1309,
+          "old": "x",
+          "new": "progressVisibility",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line61"
+        },
+        {
+          "offset": 1346,
+          "old": "rec",
+          "new": "listChild",
+          "scope": "field:Self.rec"
+        },
+        {
+          "offset": 1354,
+          "old": "c",
+          "new": "rowIndex",
+          "scope": "param:PartyMenu_UpdateItemLearningRow"
+        },
+        {
+          "offset": 1398,
+          "old": "a",
+          "new": "rowElements",
+          "scope": "param:PartyMenu_UpdateItemLearningRow"
+        },
+        {
+          "offset": 1407,
+          "old": "e",
+          "new": "learningRow",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line59"
+        },
+        {
+          "offset": 1410,
+          "old": "w0",
+          "new": "labelText",
+          "scope": "field:Ent.w0"
+        },
+        {
+          "offset": 1422,
+          "old": "o",
+          "new": "element",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line62"
+        },
+        {
+          "offset": 1445,
+          "old": "a",
+          "new": "rowElements",
+          "scope": "param:PartyMenu_UpdateItemLearningRow"
+        },
+        {
+          "offset": 1491,
+          "old": "o",
+          "new": "element",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line62"
+        },
+        {
+          "offset": 1494,
+          "old": "x",
+          "new": "progressVisibility",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line61"
+        },
+        {
+          "offset": 1506,
+          "old": "x",
+          "new": "progressVisibility",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line61"
+        },
+        {
+          "offset": 1542,
+          "old": "o",
+          "new": "element",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line62"
+        },
+        {
+          "offset": 1580,
+          "old": "e",
+          "new": "learningRow",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line59"
+        },
+        {
+          "offset": 1599,
+          "old": "o",
+          "new": "element",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line62"
+        },
+        {
+          "offset": 1622,
+          "old": "a",
+          "new": "rowElements",
+          "scope": "param:PartyMenu_UpdateItemLearningRow"
+        },
+        {
+          "offset": 1666,
+          "old": "o",
+          "new": "element",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line62"
+        },
+        {
+          "offset": 1669,
+          "old": "x",
+          "new": "progressVisibility",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line61"
+        },
+        {
+          "offset": 1681,
+          "old": "x",
+          "new": "progressVisibility",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line61"
+        },
+        {
+          "offset": 1713,
+          "old": "o",
+          "new": "element",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line62"
+        },
+        {
+          "offset": 1716,
+          "old": "e",
+          "new": "learningRow",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line59"
+        },
+        {
+          "offset": 1735,
+          "old": "o",
+          "new": "element",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line62"
+        },
+        {
+          "offset": 1758,
+          "old": "a",
+          "new": "rowElements",
+          "scope": "param:PartyMenu_UpdateItemLearningRow"
+        },
+        {
+          "offset": 1776,
+          "old": "sub",
+          "new": "rowImage",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line60"
+        },
+        {
+          "offset": 1811,
+          "old": "o",
+          "new": "element",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line62"
+        },
+        {
+          "offset": 1820,
+          "old": "in",
+          "new": "context",
+          "scope": "field:Self.in"
+        },
+        {
+          "offset": 1865,
+          "old": "o",
+          "new": "element",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line62"
+        },
+        {
+          "offset": 1871,
+          "old": "sub",
+          "new": "rowImage",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line60"
+        },
+        {
+          "offset": 1892,
+          "old": "sub",
+          "new": "rowImage",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line60"
+        },
+        {
+          "offset": 1941,
+          "old": "o",
+          "new": "element",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line62"
+        },
+        {
+          "offset": 1944,
+          "old": "sub",
+          "new": "rowImage",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line60"
+        },
+        {
+          "offset": 1949,
+          "old": "b200",
+          "new": "paletteIndex",
+          "scope": "field:Sub.b200"
+        },
+        {
+          "offset": 1960,
+          "old": "o",
+          "new": "element",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line62"
+        },
+        {
+          "offset": 1985,
+          "old": "Obj2",
+          "new": "PartyMenuLearningMarkerAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 2011,
+          "old": "a",
+          "new": "rowElements",
+          "scope": "param:PartyMenu_UpdateItemLearningRow"
+        },
+        {
+          "offset": 2028,
+          "old": "e",
+          "new": "learningRow",
+          "scope": "local:PartyMenu_UpdateItemLearningRow:line59"
+        }
+      ],
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    }
+  ],
+  "identifier_edits": 424,
+  "category_token_edits": {
+    "type": 77,
+    "field": 111,
+    "param": 21,
+    "local": 215
+  },
+  "associated_tag_tokens": [
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "offset": 35,
+      "old": "O",
+      "new": "PartyMenuCleanupChildAccess"
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "offset": 47,
+      "old": "O",
+      "new": "PartyMenuCleanupChildAccess"
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "offset": 203,
+      "old": "Self",
+      "new": "PartyMenuCleanupWindowAccess"
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "offset": 221,
+      "old": "Self",
+      "new": "PartyMenuCleanupWindowAccess"
+    }
+  ],
+  "root_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/root_check/receipt.json",
+    "sha256": "9e1754537b9c60846910453644a8546f5f608ad05af6517638153905c76b208c",
+    "bytes": 3815
+  },
+  "root_log": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/root_check/rebind.log",
+    "sha256": "3d1ec5eec0f3294f7982992f7f5baa8d882fb65e91b3210c37311324b795b526",
+    "bytes": 76
+  },
+  "root_truth": "Root receipt exit_code=0 and log certifies tokens/AST/native MATCH for9 exact scratch files. verdict_sha256 denotes author early_component, not an independent verdict.",
+  "history": {
+    "primary_maps": 51,
+    "primary_rows": 8572,
+    "observation_files": 53,
+    "observation_rows": 8791,
+    "normalized_owner_hits": [],
+    "registry": {
+      "path": "tools/renames.txt",
+      "sha256": "9b988bdb5e9905eb5eefa2e0f23b43c5c65623c0226b2fb533adfff7f217a25b",
+      "bytes": 144563
+    }
+  },
+  "original_ROM": {
+    "images": {
+      "main": {
+        "base": 33554432,
+        "bytes": 1173728,
+        "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+      },
+      "itcm": {
+        "base": 33521664,
+        "bytes": 11552,
+        "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+      },
+      "dtcm": {
+        "base": 41811968,
+        "bytes": 96,
+        "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+      },
+      "ov000": {
+        "base": 33533216,
+        "bytes": 20608,
+        "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+      },
+      "ov001": {
+        "base": 34811840,
+        "bytes": 32,
+        "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+      },
+      "ov002": {
+        "base": 34811840,
+        "bytes": 416,
+        "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+      },
+      "ov003": {
+        "base": 34811840,
+        "bytes": 49376,
+        "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+      },
+      "ov004": {
+        "base": 34811840,
+        "bytes": 45312,
+        "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+      },
+      "ov005": {
+        "base": 34811840,
+        "bytes": 24064,
+        "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+      },
+      "ov006": {
+        "base": 34811840,
+        "bytes": 12864,
+        "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+      },
+      "ov007": {
+        "base": 34811840,
+        "bytes": 63904,
+        "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+      },
+      "ov008": {
+        "base": 34811840,
+        "bytes": 27520,
+        "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+      },
+      "ov009": {
+        "base": 34811840,
+        "bytes": 7840,
+        "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+      },
+      "ov010": {
+        "base": 34811840,
+        "bytes": 10208,
+        "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+      },
+      "ov011": {
+        "base": 34811840,
+        "bytes": 68832,
+        "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+      },
+      "ov012": {
+        "base": 34811840,
+        "bytes": 17920,
+        "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+      },
+      "ov013": {
+        "base": 34811840,
+        "bytes": 21024,
+        "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+      },
+      "ov014": {
+        "base": 34811840,
+        "bytes": 1120,
+        "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+      },
+      "ov015": {
+        "base": 34811840,
+        "bytes": 1728,
+        "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+      },
+      "ov016": {
+        "base": 34811840,
+        "bytes": 32,
+        "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+      },
+      "ov017": {
+        "base": 34861248,
+        "bytes": 32,
+        "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+      }
+    },
+    "envelopes": 18,
+    "outgoing": 90,
+    "incoming": 23,
+    "physical_words": [
+      {
+        "module": "ov011",
+        "site": 34831604,
+        "word": "0xebfde6e3",
+        "target": 34281608,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34831616,
+        "word": "0xebfde6e0",
+        "target": 34281608,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34831620,
+        "word": "0xebfde1a4",
+        "target": 34276252,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34839792,
+        "word": "0xebfb8011",
+        "target": 33660220,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34839828,
+        "word": "0xebffffbf",
+        "target": 34839576,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34843848,
+        "word": "0xebfd9af5",
+        "target": 34216100,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34843880,
+        "word": "0xebfdd5ab",
+        "target": 34276252,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34846120,
+        "word": "0xebfdd8b6",
+        "target": 34281608,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34846124,
+        "word": "0xebfdd37a",
+        "target": 34276252,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34853584,
+        "word": "0xebfdd16c",
+        "target": 34281608,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34853588,
+        "word": "0xebfdcc30",
+        "target": 34276252,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34853612,
+        "word": "0xebfdd165",
+        "target": 34281608,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34853616,
+        "word": "0xebfdcc29",
+        "target": 34276252,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34859152,
+        "word": "0xebfb6d29",
+        "target": 33660220,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34859204,
+        "word": "0xebfdd953",
+        "target": 34295320,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34844632,
+        "word": "0xebffe57f",
+        "target": 34817500,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34844672,
+        "word": "0xebffe5ad",
+        "target": 34817724,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34844684,
+        "word": "0xebffe6cd",
+        "target": 34818888,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34844692,
+        "word": "0xebffe703",
+        "target": 34819112,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34844720,
+        "word": "0xebfde778",
+        "target": 34295320,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34844740,
+        "word": "0xebfde773",
+        "target": 34295320,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34844752,
+        "word": "0xebfe0464",
+        "target": 34324968,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34844792,
+        "word": "0xebfd281e",
+        "target": 34099448,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34844876,
+        "word": "0xebfd2809",
+        "target": 34099448,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34844920,
+        "word": "0xebfdf2d0",
+        "target": 34307136,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34844976,
+        "word": "0xebfb7b01",
+        "target": 33660220,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845084,
+        "word": "0xebfd27d5",
+        "target": 34099448,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845132,
+        "word": "0xebfdf29b",
+        "target": 34307136,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845188,
+        "word": "0xebfb7acc",
+        "target": 33660220,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845324,
+        "word": "0xebfe3f66",
+        "target": 34385964,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845340,
+        "word": "0xebfdf356",
+        "target": 34308092,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845352,
+        "word": "0xebfd3cf1",
+        "target": 34121332,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845392,
+        "word": "0xebfdf25a",
+        "target": 34307136,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845476,
+        "word": "0xebfd2773",
+        "target": 34099448,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845584,
+        "word": "0xebfb7a69",
+        "target": 33660220,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845648,
+        "word": "0xebfffef0",
+        "target": 34844568,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845668,
+        "word": "0xebfde0f6",
+        "target": 34289604,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845692,
+        "word": "0xebfde685",
+        "target": 34295320,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845776,
+        "word": "0xebfde1e2",
+        "target": 34290656,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845800,
+        "word": "0xebfe95e3",
+        "target": 34475004,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845884,
+        "word": "0xebff5b43",
+        "target": 34677200,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845900,
+        "word": "0xebff5805",
+        "target": 34673896,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845916,
+        "word": "0xebff5854",
+        "target": 34674228,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845928,
+        "word": "0xebfdd8e6",
+        "target": 34281608,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845944,
+        "word": "0xebfde646",
+        "target": 34295320,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845972,
+        "word": "0xebfd26f7",
+        "target": 34099448,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34845988,
+        "word": "0xebfdd36c",
+        "target": 34276060,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34846000,
+        "word": "0xebfe965a",
+        "target": 34475680,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34846036,
+        "word": "0xebfddc8c",
+        "target": 34285452,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34846056,
+        "word": "0xebfde5c5",
+        "target": 34294916,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34828592,
+        "word": "0xebfdf5f9",
+        "target": 34294044,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34828604,
+        "word": "0xebfde9d1",
+        "target": 34281608,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34828616,
+        "word": "0xebfde463",
+        "target": 34276060,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34828628,
+        "word": "0xebfde9cb",
+        "target": 34281608,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34828640,
+        "word": "0xebfde27f",
+        "target": 34274148,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34828664,
+        "word": "0xebfe05fe",
+        "target": 34310520,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34828680,
+        "word": "0xebfde2ba",
+        "target": 34274424,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34828692,
+        "word": "0xebfde9bb",
+        "target": 34281608,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34828704,
+        "word": "0xebfde26f",
+        "target": 34274148,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34828732,
+        "word": "0xebfde2c6",
+        "target": 34274524,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34828744,
+        "word": "0xebfde9ae",
+        "target": 34281608,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34828776,
+        "word": "0xebfde685",
+        "target": 34278404,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34828796,
+        "word": "0xebfde6f4",
+        "target": 34278868,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34828820,
+        "word": "0xebfde658",
+        "target": 34278268,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34828844,
+        "word": "0xebfde995",
+        "target": 34281608,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34817840,
+        "word": "0xebfbaa94",
+        "target": 33681800,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34818584,
+        "word": "0xebfdf3af",
+        "target": 34281692,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34818616,
+        "word": "0xebfdf364",
+        "target": 34281424,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34818644,
+        "word": "0xebffff30",
+        "target": 34817820,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34825376,
+        "word": "0xebfff84d",
+        "target": 34817500,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34825432,
+        "word": "0xebfdb182",
+        "target": 34220776,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34825456,
+        "word": "0xebfe08ae",
+        "target": 34310064,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34825496,
+        "word": "0xebffff7c",
+        "target": 34824976,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34307172,
+        "word": "0xebfd464a",
+        "target": 33592724,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34307184,
+        "word": "0xebfff468",
+        "target": 34295320,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34307232,
+        "word": "0xebfd9d23",
+        "target": 33681716,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34307252,
+        "word": "0xebfd4636",
+        "target": 33592724,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34307304,
+        "word": "0xebfffb97",
+        "target": 34302796,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34307332,
+        "word": "0xebfff501",
+        "target": 34296080,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34307360,
+        "word": "0xebfff43c",
+        "target": 34295320,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34307420,
+        "word": "0xeb001021",
+        "target": 34323944,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34307572,
+        "word": "0xebfd9ce3",
+        "target": 33681800,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34290700,
+        "word": "0xebfff708",
+        "target": 34281524,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34290716,
+        "word": "0xebffff88",
+        "target": 34290244,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34290740,
+        "word": "0xebffff68",
+        "target": 34290140,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34290760,
+        "word": "0xebfffe78",
+        "target": 34289200,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34294140,
+        "word": "0xebffec78",
+        "target": 34274148,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34294152,
+        "word": "0xebffed3f",
+        "target": 34274956,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34294160,
+        "word": "0xebfff080",
+        "target": 34278296,
+        "kind": "arm_call"
+      },
+      {
+        "module": "main",
+        "site": 34294228,
+        "word": "0xebfff06d",
+        "target": 34278288,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34853324,
+        "word": "0x2137ccc",
+        "target": 34831564,
+        "kind": "load"
+      },
+      {
+        "module": "ov011",
+        "site": 34842020,
+        "word": "0xebfffdc9",
+        "target": 34839760,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34842052,
+        "word": "0xebfffdc1",
+        "target": 34839760,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34853276,
+        "word": "0x213ac9c",
+        "target": 34843804,
+        "kind": "load"
+      },
+      {
+        "module": "ov011",
+        "site": 34853352,
+        "word": "0x213b58c",
+        "target": 34846092,
+        "kind": "load"
+      },
+      {
+        "module": "ov011",
+        "site": 34853284,
+        "word": "0x213d2c4",
+        "target": 34853572,
+        "kind": "load"
+      },
+      {
+        "module": "ov011",
+        "site": 34853228,
+        "word": "0x213d2e0",
+        "target": 34853600,
+        "kind": "load"
+      },
+      {
+        "module": "ov011",
+        "site": 34859528,
+        "word": "0xebffff96",
+        "target": 34859112,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34853348,
+        "word": "0x213afcc",
+        "target": 34844620,
+        "kind": "load"
+      },
+      {
+        "module": "ov011",
+        "site": 34853236,
+        "word": "0x21370e0",
+        "target": 34828512,
+        "kind": "load"
+      },
+      {
+        "module": "ov011",
+        "site": 34818644,
+        "word": "0xebffff30",
+        "target": 34817820,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34827480,
+        "word": "0xebfff68f",
+        "target": 34817820,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34835092,
+        "word": "0xebffef20",
+        "target": 34817820,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34842544,
+        "word": "0xebffe7d9",
+        "target": 34817820,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34844444,
+        "word": "0xebffe5fe",
+        "target": 34817820,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34847688,
+        "word": "0xebffe2d3",
+        "target": 34817820,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34851396,
+        "word": "0xebffdf34",
+        "target": 34817820,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34826408,
+        "word": "0xebfff84f",
+        "target": 34818540,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34834056,
+        "word": "0xebfff0d7",
+        "target": 34818540,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34840552,
+        "word": "0xebffea7f",
+        "target": 34818540,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34846988,
+        "word": "0xebffe436",
+        "target": 34818540,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34850876,
+        "word": "0xebffe06a",
+        "target": 34818540,
+        "kind": "arm_call"
+      },
+      {
+        "module": "ov011",
+        "site": 34853312,
+        "word": "0x2136454",
+        "target": 34825300,
+        "kind": "load"
+      }
+    ],
+    "allkind_symbols": 9961,
+    "config_files": 63
+  },
+  "ABI_limits": [
+    "Cleanup callbacks retain exact void(Self*) signature and ordering before storage free;caller extra/omitted message operand conventions unchanged.",
+    "Onebit signed visibility -1 can becomeu8ff;notnormalizedBoolean.",
+    "u32unit/text carriers remainu32;request/progress/list/record types unchanged.",
+    "Learning progressSum/limitSum narrow to16 bits;division byzero and aggregation quirks retained;markedAbilityCount only exact high-bit hit count.",
+    "Volatile signed bank-count rereads,negative/zero modulus,unchecked list/pointer/row indexing,stale and raw flag behavior remain.",
+    "Item row callback b remains unchanged;certified highlight receiver ignores that operand. c is signedrowindex and remainsunchecked.",
+    "Raw context84 image operand remains unnamed:known receiver only writes image+14,insufficient resource subtype role.",
+    "All bitfields/partial arrays/gaps,including knownusefulid/pct,retain original spellings."
+  ],
+  "precision": {
+    "stride": "Sub sizeof0x208=520; raw source tab+0x88+c*sizeof(Sub),512-byte upload separate. Bare88/208/6a0/94 map prose is hexadecimal shorthand, not decimal arithmetic or a source change.",
+    "root_component_field": "Historical receipt verdict_sha256 is the author early component. This peer verdict is separately sealed.",
+    "layout_method": "Own prior independent ARM32 reader,volatile token replaced by equal-length whitespace solely for primitive parsing; original volatile qualifier/types stay unchanged.",
+    "exploratory_schema_guard": "A read-only inspection indexed dict images21 as list and stopped with KeyError before outputs; corrected to actual dict schema. No compiler/source/cache action."
+  },
+  "chronology": {
+    "draft": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/drafts/01_before_stride_wording_precision/map.tsv",
+      "sha256": "42d40bf6ebd8b2d1e15128e1099d30c655d8509c9146bc59a963278493259098",
+      "bytes": 20601
+    },
+    "final": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/map.tsv",
+      "sha256": "7d9831cf15896e4faef6473c625fb9869581a1f4515d27602a97e3d33acf265d",
+      "bytes": 20614
+    },
+    "changed_reason_rows": [
+      79
+    ],
+    "first4tuples_identical": true
+  },
+  "actions": {
+    "new_compiler_invocations": 0,
+    "native_replay": 0,
+    "production_Git_cache_writes": 0
+  },
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "audit_script": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov011_party_scope_03/independent_sdk/audit.py",
+    "sha256": "24bb647168b87e89766a7af19743998afb22ae24eb36f11fa1fd0c443832ba4f",
+    "bytes": 17258
+  },
+  "own_layout_reader": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/field_independent_sdk/layout_math.py",
+    "sha256": "79ce34ba549cb8d333ff6bceba9a1b5f618e42a8e6525970bf040d5ebbf22d74",
+    "bytes": 9593
+  }
+}

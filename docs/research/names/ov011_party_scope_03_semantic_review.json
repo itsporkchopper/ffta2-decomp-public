@@ -1,0 +1,1504 @@
+{
+  "status": "PASS",
+  "decisions": [
+    {
+      "function_symbol": "PartyMenu_ClearAbilityListLabel",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuAbilityLabelAccess",
+      "decision": "keep",
+      "observation_indices": [
+        4
+      ],
+      "declared_types": [
+        "struct Self"
+      ],
+      "whole_contract": "Signed flag gates exact label lookup/clear. Local pointer is a text element. Flags and existing optional branch remain raw."
+    },
+    {
+      "function_symbol": "PartyMenu_ClearAbilityListLabel",
+      "scope": "local:PartyMenu_ClearAbilityListLabel:line15",
+      "old": "p",
+      "new": "labelElement",
+      "decision": "keep",
+      "observation_indices": [
+        6
+      ],
+      "declared_types": [
+        "void *"
+      ],
+      "whole_contract": "Signed flag gates exact label lookup/clear. Local pointer is a text element. Flags and existing optional branch remain raw."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceBankSelection",
+      "scope": "type",
+      "old": "Bank",
+      "new": "PartyMenuBankRecordAccess",
+      "decision": "keep",
+      "observation_indices": [
+        12
+      ],
+      "declared_types": [
+        "struct Bank"
+      ],
+      "whole_contract": "Selected signed bank index and volatile signed bank count are whole distinct bytes0/1. Candidate cycles until initial bank or a record with nonzero rawh990; no valid count/bounds or nonempty guarantee. State pointer is whole window+0x218."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceBankSelection",
+      "scope": "type",
+      "old": "St",
+      "new": "PartyMenuBankSelectionStateAccess",
+      "decision": "keep",
+      "observation_indices": [
+        17
+      ],
+      "declared_types": [
+        "struct St"
+      ],
+      "whole_contract": "Selected signed bank index and volatile signed bank count are whole distinct bytes0/1. Candidate cycles until initial bank or a record with nonzero rawh990; no valid count/bounds or nonempty guarantee. State pointer is whole window+0x218."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceBankSelection",
+      "scope": "type",
+      "old": "Obj",
+      "new": "PartyMenuBankWindowAccess",
+      "decision": "keep",
+      "observation_indices": [
+        20
+      ],
+      "declared_types": [
+        "struct Obj"
+      ],
+      "whole_contract": "Selected signed bank index and volatile signed bank count are whole distinct bytes0/1. Candidate cycles until initial bank or a record with nonzero rawh990; no valid count/bounds or nonempty guarantee. State pointer is whole window+0x218."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceBankSelection",
+      "scope": "field:St.bank",
+      "old": "bank",
+      "new": "selectedBankIndex",
+      "decision": "keep",
+      "observation_indices": [
+        13
+      ],
+      "declared_types": [
+        "s8"
+      ],
+      "whole_contract": "Selected signed bank index and volatile signed bank count are whole distinct bytes0/1. Candidate cycles until initial bank or a record with nonzero rawh990; no valid count/bounds or nonempty guarantee. State pointer is whole window+0x218."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceBankSelection",
+      "scope": "field:St.n",
+      "old": "n",
+      "new": "bankCount",
+      "decision": "keep",
+      "observation_indices": [
+        14
+      ],
+      "declared_types": [
+        "volatile s8"
+      ],
+      "whole_contract": "Selected signed bank index and volatile signed bank count are whole distinct bytes0/1. Candidate cycles until initial bank or a record with nonzero rawh990; no valid count/bounds or nonempty guarantee. State pointer is whole window+0x218."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceBankSelection",
+      "scope": "field:Obj.st",
+      "old": "st",
+      "new": "bankState",
+      "decision": "keep",
+      "observation_indices": [
+        19
+      ],
+      "declared_types": [
+        "St *"
+      ],
+      "whole_contract": "Selected signed bank index and volatile signed bank count are whole distinct bytes0/1. Candidate cycles until initial bank or a record with nonzero rawh990; no valid count/bounds or nonempty guarantee. State pointer is whole window+0x218."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceBankSelection",
+      "scope": "param:PartyMenu_AdvanceBankSelection",
+      "old": "o",
+      "new": "window",
+      "decision": "keep",
+      "observation_indices": [
+        21
+      ],
+      "declared_types": [
+        "Obj *"
+      ],
+      "whole_contract": "Selected signed bank index and volatile signed bank count are whole distinct bytes0/1. Candidate cycles until initial bank or a record with nonzero rawh990; no valid count/bounds or nonempty guarantee. State pointer is whole window+0x218."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceBankSelection",
+      "scope": "local:PartyMenu_AdvanceBankSelection:line24",
+      "old": "st",
+      "new": "bankState",
+      "decision": "keep",
+      "observation_indices": [
+        22
+      ],
+      "declared_types": [
+        "St *"
+      ],
+      "whole_contract": "Selected signed bank index and volatile signed bank count are whole distinct bytes0/1. Candidate cycles until initial bank or a record with nonzero rawh990; no valid count/bounds or nonempty guarantee. State pointer is whole window+0x218."
+    },
+    {
+      "function_symbol": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "type",
+      "old": "St",
+      "new": "PartyMenuBankedPanelResourceAccess",
+      "decision": "keep",
+      "observation_indices": [
+        28
+      ],
+      "declared_types": [
+        "struct St"
+      ],
+      "whole_contract": "Four whole text-element pointers are each sent to UiText_Clear. Signed word+0x50 is a raw resource address/handle carrier: passed by address to Heap_FreeById and caller unconditionally sets-1 after the call. Heap API may remap heap1 to8 in scene9 and only self-invalidates on nonzero return. No success, physical heap or allocation guarantee."
+    },
+    {
+      "function_symbol": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "type",
+      "old": "Obj",
+      "new": "PartyMenuBankedPanelWindowAccess",
+      "decision": "keep",
+      "observation_indices": [
+        31
+      ],
+      "declared_types": [
+        "struct Obj"
+      ],
+      "whole_contract": "Four whole text-element pointers are each sent to UiText_Clear. Signed word+0x50 is a raw resource address/handle carrier: passed by address to Heap_FreeById and caller unconditionally sets-1 after the call. Heap API may remap heap1 to8 in scene9 and only self-invalidates on nonzero return. No success, physical heap or allocation guarantee."
+    },
+    {
+      "function_symbol": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "field:St.p",
+      "old": "p",
+      "new": "textElements",
+      "decision": "keep",
+      "observation_indices": [
+        25
+      ],
+      "declared_types": [
+        "void *[4]"
+      ],
+      "whole_contract": "Four whole text-element pointers are each sent to UiText_Clear. Signed word+0x50 is a raw resource address/handle carrier: passed by address to Heap_FreeById and caller unconditionally sets-1 after the call. Heap API may remap heap1 to8 in scene9 and only self-invalidates on nonzero return. No success, physical heap or allocation guarantee."
+    },
+    {
+      "function_symbol": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "field:St.w50",
+      "old": "w50",
+      "new": "resourceHandle",
+      "decision": "keep",
+      "observation_indices": [
+        27
+      ],
+      "declared_types": [
+        "s32"
+      ],
+      "whole_contract": "Four whole text-element pointers are each sent to UiText_Clear. Signed word+0x50 is a raw resource address/handle carrier: passed by address to Heap_FreeById and caller unconditionally sets-1 after the call. Heap API may remap heap1 to8 in scene9 and only self-invalidates on nonzero return. No success, physical heap or allocation guarantee."
+    },
+    {
+      "function_symbol": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "field:Obj.st",
+      "old": "st",
+      "new": "panelStorage",
+      "decision": "keep",
+      "observation_indices": [
+        30
+      ],
+      "declared_types": [
+        "St *"
+      ],
+      "whole_contract": "Four whole text-element pointers are each sent to UiText_Clear. Signed word+0x50 is a raw resource address/handle carrier: passed by address to Heap_FreeById and caller unconditionally sets-1 after the call. Heap API may remap heap1 to8 in scene9 and only self-invalidates on nonzero return. No success, physical heap or allocation guarantee."
+    },
+    {
+      "function_symbol": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "param:PartyMenu_ReleaseBankedPanelResources",
+      "old": "o",
+      "new": "window",
+      "decision": "keep",
+      "observation_indices": [
+        32
+      ],
+      "declared_types": [
+        "Obj *"
+      ],
+      "whole_contract": "Four whole text-element pointers are each sent to UiText_Clear. Signed word+0x50 is a raw resource address/handle carrier: passed by address to Heap_FreeById and caller unconditionally sets-1 after the call. Heap API may remap heap1 to8 in scene9 and only self-invalidates on nonzero return. No success, physical heap or allocation guarantee."
+    },
+    {
+      "function_symbol": "PartyMenu_ReleaseBankedPanelResources",
+      "scope": "local:PartyMenu_ReleaseBankedPanelResources:line16",
+      "old": "st",
+      "new": "panelStorage",
+      "decision": "keep",
+      "observation_indices": [
+        33
+      ],
+      "declared_types": [
+        "St *"
+      ],
+      "whole_contract": "Four whole text-element pointers are each sent to UiText_Clear. Signed word+0x50 is a raw resource address/handle carrier: passed by address to Heap_FreeById and caller unconditionally sets-1 after the call. Heap API may remap heap1 to8 in scene9 and only self-invalidates on nonzero return. No success, physical heap or allocation guarantee."
+    },
+    {
+      "function_symbol": "PartyMenu_ClearAbilityGroupLabel",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuAbilityGroupLabelAccess",
+      "decision": "keep",
+      "observation_indices": [
+        39
+      ],
+      "declared_types": [
+        "struct Self"
+      ],
+      "whole_contract": "Existing signed one-bit gate controls clearing label0x10 within the element-access region; only the private access type changes."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "type",
+      "old": "Item",
+      "new": "PartyMenuUnitEntryAccess",
+      "decision": "keep",
+      "observation_indices": [
+        44
+      ],
+      "declared_types": [
+        "struct Item"
+      ],
+      "whole_contract": "Complete25-pointer declared span at+8 and separate selected-entry pointer+0x6c remain distinct. Each row recordu32unit carrier reaches Unit_GetProperty. Signed entry count/index and modulo behavior unchanged. Helper propertyId/propertyMask are exact API operands; raw0x200 policy not named."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuUnitSelectionAccess",
+      "decision": "keep",
+      "observation_indices": [
+        51
+      ],
+      "declared_types": [
+        "struct Self"
+      ],
+      "whole_contract": "Complete25-pointer declared span at+8 and separate selected-entry pointer+0x6c remain distinct. Each row recordu32unit carrier reaches Unit_GetProperty. Signed entry count/index and modulo behavior unchanged. Helper propertyId/propertyMask are exact API operands; raw0x200 policy not named."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "field:Item.w0",
+      "old": "w0",
+      "new": "unit",
+      "decision": "keep",
+      "observation_indices": [
+        43
+      ],
+      "declared_types": [
+        "u32"
+      ],
+      "whole_contract": "Complete25-pointer declared span at+8 and separate selected-entry pointer+0x6c remain distinct. Each row recordu32unit carrier reaches Unit_GetProperty. Signed entry count/index and modulo behavior unchanged. Helper propertyId/propertyMask are exact API operands; raw0x200 policy not named."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "field:Self.item",
+      "old": "item",
+      "new": "entryPointers",
+      "decision": "keep",
+      "observation_indices": [
+        46
+      ],
+      "declared_types": [
+        "Item *[25]"
+      ],
+      "whole_contract": "Complete25-pointer declared span at+8 and separate selected-entry pointer+0x6c remain distinct. Each row recordu32unit carrier reaches Unit_GetProperty. Signed entry count/index and modulo behavior unchanged. Helper propertyId/propertyMask are exact API operands; raw0x200 policy not named."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "field:Self.n",
+      "old": "n",
+      "new": "entryCount",
+      "decision": "keep",
+      "observation_indices": [
+        49
+      ],
+      "declared_types": [
+        "s8"
+      ],
+      "whole_contract": "Complete25-pointer declared span at+8 and separate selected-entry pointer+0x6c remain distinct. Each row recordu32unit carrier reaches Unit_GetProperty. Signed entry count/index and modulo behavior unchanged. Helper propertyId/propertyMask are exact API operands; raw0x200 policy not named."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "field:Self.cur",
+      "old": "cur",
+      "new": "selectedEntryIndex",
+      "decision": "keep",
+      "observation_indices": [
+        50
+      ],
+      "declared_types": [
+        "s8"
+      ],
+      "whole_contract": "Complete25-pointer declared span at+8 and separate selected-entry pointer+0x6c remain distinct. Each row recordu32unit carrier reaches Unit_GetProperty. Signed entry count/index and modulo behavior unchanged. Helper propertyId/propertyMask are exact API operands; raw0x200 policy not named."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "param:chk",
+      "old": "r",
+      "new": "unit",
+      "decision": "keep",
+      "observation_indices": [
+        52
+      ],
+      "declared_types": [
+        "u32"
+      ],
+      "whole_contract": "Complete25-pointer declared span at+8 and separate selected-entry pointer+0x6c remain distinct. Each row recordu32unit carrier reaches Unit_GetProperty. Signed entry count/index and modulo behavior unchanged. Helper propertyId/propertyMask are exact API operands; raw0x200 policy not named."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "param:chk",
+      "old": "n",
+      "new": "propertyId",
+      "decision": "keep",
+      "observation_indices": [
+        53
+      ],
+      "declared_types": [
+        "s32"
+      ],
+      "whole_contract": "Complete25-pointer declared span at+8 and separate selected-entry pointer+0x6c remain distinct. Each row recordu32unit carrier reaches Unit_GetProperty. Signed entry count/index and modulo behavior unchanged. Helper propertyId/propertyMask are exact API operands; raw0x200 policy not named."
+    },
+    {
+      "function_symbol": "PartyMenu_AdvanceUnitEntryIndex",
+      "scope": "param:chk",
+      "old": "m",
+      "new": "propertyMask",
+      "decision": "keep",
+      "observation_indices": [
+        54
+      ],
+      "declared_types": [
+        "u32"
+      ],
+      "whole_contract": "Complete25-pointer declared span at+8 and separate selected-entry pointer+0x6c remain distinct. Each row recordu32unit carrier reaches Unit_GetProperty. Signed entry count/index and modulo behavior unchanged. Helper propertyId/propertyMask are exact API operands; raw0x200 policy not named."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "type",
+      "old": "Item",
+      "new": "PartyMenuAbilityGroupRowAccess",
+      "decision": "keep",
+      "observation_indices": [
+        68
+      ],
+      "declared_types": [
+        "struct Item"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "type",
+      "old": "Ent",
+      "new": "PartyMenuAbilityGroupEligibilityAccess",
+      "decision": "keep",
+      "observation_indices": [
+        71
+      ],
+      "declared_types": [
+        "struct Ent"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "type",
+      "old": "Obj",
+      "new": "PartyMenuAbilityGroupGridAccess",
+      "decision": "keep",
+      "observation_indices": [
+        79
+      ],
+      "declared_types": [
+        "struct Obj"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuAbilityGroupWindowAccess",
+      "decision": "keep",
+      "observation_indices": [
+        97
+      ],
+      "declared_types": [
+        "struct Self"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Item.w0",
+      "old": "w0",
+      "new": "labelText",
+      "decision": "keep",
+      "observation_indices": [
+        58
+      ],
+      "declared_types": [
+        "u32"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Item.h4",
+      "old": "h4",
+      "new": "learningProgressSum",
+      "decision": "keep",
+      "observation_indices": [
+        59
+      ],
+      "declared_types": [
+        "u16"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Item.h6",
+      "old": "h6",
+      "new": "learningLimitSum",
+      "decision": "keep",
+      "observation_indices": [
+        60
+      ],
+      "declared_types": [
+        "u16"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.h1c",
+      "old": "h1c",
+      "new": "windowX",
+      "decision": "keep",
+      "observation_indices": [
+        81
+      ],
+      "declared_types": [
+        "s16"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.h20",
+      "old": "h20",
+      "new": "windowWidth",
+      "decision": "keep",
+      "observation_indices": [
+        83
+      ],
+      "declared_types": [
+        "u16"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.h22",
+      "old": "h22",
+      "new": "windowHeight",
+      "decision": "keep",
+      "observation_indices": [
+        84
+      ],
+      "declared_types": [
+        "u16"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.o",
+      "old": "o",
+      "new": "listChild",
+      "decision": "keep",
+      "observation_indices": [
+        86
+      ],
+      "declared_types": [
+        "Obj *"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.p84",
+      "old": "p84",
+      "new": "context",
+      "decision": "keep",
+      "observation_indices": [
+        88
+      ],
+      "declared_types": [
+        "u8 *"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.h1fe",
+      "old": "h1fe",
+      "new": "rowCapacity",
+      "decision": "keep",
+      "observation_indices": [
+        90
+      ],
+      "declared_types": [
+        "s16"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.w208",
+      "old": "w208",
+      "new": "selectionGroupId",
+      "decision": "keep",
+      "observation_indices": [
+        92
+      ],
+      "declared_types": [
+        "u32"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.w214",
+      "old": "w214",
+      "new": "initialRowIndex",
+      "decision": "keep",
+      "observation_indices": [
+        94
+      ],
+      "declared_types": [
+        "s32"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "field:Self.p218",
+      "old": "p218",
+      "new": "rows",
+      "decision": "keep",
+      "observation_indices": [
+        95
+      ],
+      "declared_types": [
+        "Item *"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line78",
+      "old": "it",
+      "new": "row",
+      "decision": "keep",
+      "observation_indices": [
+        99
+      ],
+      "declared_types": [
+        "Item *"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line79",
+      "old": "e",
+      "new": "groupRecord",
+      "decision": "keep",
+      "observation_indices": [
+        100
+      ],
+      "declared_types": [
+        "Ent *"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line82",
+      "old": "start",
+      "new": "fixedPrefixCount",
+      "decision": "keep",
+      "observation_indices": [
+        103
+      ],
+      "declared_types": [
+        "s32"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line83",
+      "old": "id",
+      "new": "primaryGroupId",
+      "decision": "keep",
+      "observation_indices": [
+        104
+      ],
+      "declared_types": [
+        "s32"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line84",
+      "old": "obj",
+      "new": "unit",
+      "decision": "keep",
+      "observation_indices": [
+        105
+      ],
+      "declared_types": [
+        "void *"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line85",
+      "old": "hasX",
+      "new": "includeExtraGroup",
+      "decision": "keep",
+      "observation_indices": [
+        106
+      ],
+      "declared_types": [
+        "s32"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line86",
+      "old": "a4",
+      "new": "unitMaskIndex",
+      "decision": "keep",
+      "observation_indices": [
+        107
+      ],
+      "declared_types": [
+        "u32"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line87",
+      "old": "c",
+      "new": "selectedGroupId",
+      "decision": "keep",
+      "observation_indices": [
+        108
+      ],
+      "declared_types": [
+        "u32"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line88",
+      "old": "sz",
+      "new": "learningTotals",
+      "decision": "keep",
+      "observation_indices": [
+        109
+      ],
+      "declared_types": [
+        "u16[2]"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line89",
+      "old": "tmp",
+      "new": "unitMask",
+      "decision": "keep",
+      "observation_indices": [
+        110
+      ],
+      "declared_types": [
+        "u8[8]"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line90",
+      "old": "r",
+      "new": "markedAbilityCount",
+      "decision": "keep",
+      "observation_indices": [
+        111
+      ],
+      "declared_types": [
+        "s32"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line96",
+      "old": "n",
+      "new": "rowCapacity",
+      "decision": "keep",
+      "observation_indices": [
+        112
+      ],
+      "declared_types": [
+        "s16"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line97",
+      "old": "m",
+      "new": "rowStride",
+      "decision": "keep",
+      "observation_indices": [
+        113
+      ],
+      "declared_types": [
+        "s16"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line121",
+      "old": "t6",
+      "new": "limitSum",
+      "decision": "keep",
+      "observation_indices": [
+        114
+      ],
+      "declared_types": [
+        "u16"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line140",
+      "old": "t6",
+      "new": "limitSum",
+      "decision": "keep",
+      "observation_indices": [
+        115
+      ],
+      "declared_types": [
+        "u16"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line179",
+      "old": "t4",
+      "new": "progressSum",
+      "decision": "keep",
+      "observation_indices": [
+        116
+      ],
+      "declared_types": [
+        "u16"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line180",
+      "old": "t6",
+      "new": "limitSum",
+      "decision": "keep",
+      "observation_indices": [
+        117
+      ],
+      "declared_types": [
+        "u16"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line227",
+      "old": "o",
+      "new": "listChild",
+      "decision": "keep",
+      "observation_indices": [
+        118
+      ],
+      "declared_types": [
+        "Obj *"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line238",
+      "old": "x",
+      "new": "detailView",
+      "decision": "keep",
+      "observation_indices": [
+        120
+      ],
+      "declared_types": [
+        "s32"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line246",
+      "old": "p",
+      "new": "labelElement",
+      "decision": "keep",
+      "observation_indices": [
+        121
+      ],
+      "declared_types": [
+        "u8 *"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_BuildAbilityGroupRows",
+      "scope": "local:PartyMenu_BuildAbilityGroupRows:line250",
+      "old": "h22",
+      "new": "windowHeight",
+      "decision": "keep",
+      "observation_indices": [
+        122
+      ],
+      "declared_types": [
+        "u16"
+      ],
+      "whole_contract": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "type",
+      "old": "Ent",
+      "new": "PartyMenuItemLearningRowAccess",
+      "decision": "keep",
+      "observation_indices": [
+        132
+      ],
+      "declared_types": [
+        "struct Ent"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "type",
+      "old": "Sub",
+      "new": "PartyMenuLearningImageAccess",
+      "decision": "keep",
+      "observation_indices": [
+        137
+      ],
+      "declared_types": [
+        "struct Sub"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "type",
+      "old": "Obj",
+      "new": "PartyMenuLearningElementAccess",
+      "decision": "keep",
+      "observation_indices": [
+        140
+      ],
+      "declared_types": [
+        "struct Obj"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "type",
+      "old": "Obj2",
+      "new": "PartyMenuLearningMarkerAccess",
+      "decision": "keep",
+      "observation_indices": [
+        144
+      ],
+      "declared_types": [
+        "struct Obj2"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "type",
+      "old": "In",
+      "new": "PartyMenuLearningContextAccess",
+      "decision": "keep",
+      "observation_indices": [
+        147
+      ],
+      "declared_types": [
+        "struct In"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuItemLearningWindowAccess",
+      "decision": "keep",
+      "observation_indices": [
+        154
+      ],
+      "declared_types": [
+        "struct Self"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "field:Ent.w0",
+      "old": "w0",
+      "new": "labelText",
+      "decision": "keep",
+      "observation_indices": [
+        124
+      ],
+      "declared_types": [
+        "u32"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "field:Sub.b200",
+      "old": "b200",
+      "new": "paletteIndex",
+      "decision": "keep",
+      "observation_indices": [
+        134
+      ],
+      "declared_types": [
+        "u8"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "field:Self.rec",
+      "old": "rec",
+      "new": "listChild",
+      "decision": "keep",
+      "observation_indices": [
+        149
+      ],
+      "declared_types": [
+        "void *"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "field:Self.in",
+      "old": "in",
+      "new": "context",
+      "decision": "keep",
+      "observation_indices": [
+        151
+      ],
+      "declared_types": [
+        "In *"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "field:Self.tab",
+      "old": "tab",
+      "new": "rowStorage",
+      "decision": "keep",
+      "observation_indices": [
+        153
+      ],
+      "declared_types": [
+        "u8 *"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "param:PartyMenu_UpdateItemLearningRow",
+      "old": "a",
+      "new": "rowElements",
+      "decision": "keep",
+      "observation_indices": [
+        156
+      ],
+      "declared_types": [
+        "void *"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "param:PartyMenu_UpdateItemLearningRow",
+      "old": "c",
+      "new": "rowIndex",
+      "decision": "keep",
+      "observation_indices": [
+        158
+      ],
+      "declared_types": [
+        "s32"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "local:PartyMenu_UpdateItemLearningRow:line58",
+      "old": "tab",
+      "new": "rowStorage",
+      "decision": "keep",
+      "observation_indices": [
+        159
+      ],
+      "declared_types": [
+        "u8 *"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "local:PartyMenu_UpdateItemLearningRow:line59",
+      "old": "e",
+      "new": "learningRow",
+      "decision": "keep",
+      "observation_indices": [
+        160
+      ],
+      "declared_types": [
+        "Ent *"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "local:PartyMenu_UpdateItemLearningRow:line60",
+      "old": "sub",
+      "new": "rowImage",
+      "decision": "keep",
+      "observation_indices": [
+        161
+      ],
+      "declared_types": [
+        "Sub *"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "local:PartyMenu_UpdateItemLearningRow:line61",
+      "old": "x",
+      "new": "progressVisibility",
+      "decision": "keep",
+      "observation_indices": [
+        162
+      ],
+      "declared_types": [
+        "s32"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateItemLearningRow",
+      "scope": "local:PartyMenu_UpdateItemLearningRow:line62",
+      "old": "o",
+      "new": "element",
+      "decision": "keep",
+      "observation_indices": [
+        163
+      ],
+      "declared_types": [
+        "Obj *"
+      ],
+      "whole_contract": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged."
+    },
+    {
+      "function_symbol": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "type",
+      "old": "O",
+      "new": "PartyMenuCleanupChildAccess",
+      "decision": "keep",
+      "observation_indices": [
+        165,
+        166,
+        167
+      ],
+      "declared_types": [
+        "",
+        "struct O"
+      ],
+      "whole_contract": "Nested child is the existing listChild+0x7c pointer. Existing cleanup callback retains void(Self*) and ordering before window storage free, then clears raw context flag. Forward and definition tagsO/Self are linked to exact same-file typedef identities, four tags separate from25 primary types."
+    },
+    {
+      "function_symbol": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "type",
+      "old": "Q",
+      "new": "PartyMenuCleanupContextAccess",
+      "decision": "keep",
+      "observation_indices": [
+        174
+      ],
+      "declared_types": [
+        "struct Q"
+      ],
+      "whole_contract": "Nested child is the existing listChild+0x7c pointer. Existing cleanup callback retains void(Self*) and ordering before window storage free, then clears raw context flag. Forward and definition tagsO/Self are linked to exact same-file typedef identities, four tags separate from25 primary types."
+    },
+    {
+      "function_symbol": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuCleanupWindowAccess",
+      "decision": "keep",
+      "observation_indices": [
+        175,
+        176,
+        177
+      ],
+      "declared_types": [
+        "",
+        "struct Self"
+      ],
+      "whole_contract": "Nested child is the existing listChild+0x7c pointer. Existing cleanup callback retains void(Self*) and ordering before window storage free, then clears raw context flag. Forward and definition tagsO/Self are linked to exact same-file typedef identities, four tags separate from25 primary types."
+    },
+    {
+      "function_symbol": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "field:Self.o",
+      "old": "o",
+      "new": "listChild",
+      "decision": "keep",
+      "observation_indices": [
+        179
+      ],
+      "declared_types": [
+        "O *"
+      ],
+      "whole_contract": "Nested child is the existing listChild+0x7c pointer. Existing cleanup callback retains void(Self*) and ordering before window storage free, then clears raw context flag. Forward and definition tagsO/Self are linked to exact same-file typedef identities, four tags separate from25 primary types."
+    },
+    {
+      "function_symbol": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "field:Self.q",
+      "old": "q",
+      "new": "context",
+      "decision": "keep",
+      "observation_indices": [
+        181
+      ],
+      "declared_types": [
+        "Q *"
+      ],
+      "whole_contract": "Nested child is the existing listChild+0x7c pointer. Existing cleanup callback retains void(Self*) and ordering before window storage free, then clears raw context flag. Forward and definition tagsO/Self are linked to exact same-file typedef identities, four tags separate from25 primary types."
+    },
+    {
+      "function_symbol": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "field:Self.f1dc",
+      "old": "f1dc",
+      "new": "cleanupCallback",
+      "decision": "keep",
+      "observation_indices": [
+        183
+      ],
+      "declared_types": [
+        "void (*)(Self *)"
+      ],
+      "whole_contract": "Nested child is the existing listChild+0x7c pointer. Existing cleanup callback retains void(Self*) and ordering before window storage free, then clears raw context flag. Forward and definition tagsO/Self are linked to exact same-file typedef identities, four tags separate from25 primary types."
+    },
+    {
+      "function_symbol": "PartyMenu_CleanupConfiguredWindow",
+      "scope": "local:PartyMenu_CleanupConfiguredWindow:line32",
+      "old": "p",
+      "new": "nestedChild",
+      "decision": "keep",
+      "observation_indices": [
+        185
+      ],
+      "declared_types": [
+        "O *"
+      ],
+      "whole_contract": "Nested child is the existing listChild+0x7c pointer. Existing cleanup callback retains void(Self*) and ordering before window storage free, then clears raw context flag. Forward and definition tagsO/Self are linked to exact same-file typedef identities, four tags separate from25 primary types."
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "type",
+      "old": "Rec",
+      "new": "PartyMenuAbilityCategoryGridAccess",
+      "decision": "keep",
+      "observation_indices": [
+        193
+      ],
+      "declared_types": [
+        "struct Rec"
+      ],
+      "whole_contract": "Contextu16+0x5ec is raw viewCode checked against5. Row is a byte view with exact raw stride0x94=148 and tests+0x8c/+0x8e; no new row extent. Selected unit carrier goes to preview API with ability0. Raw category0x64 and callback/state word are not broadened to policy."
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "type",
+      "old": "Inner",
+      "new": "PartyMenuAbilityCategoryContextAccess",
+      "decision": "keep",
+      "observation_indices": [
+        196
+      ],
+      "declared_types": [
+        "struct Inner"
+      ],
+      "whole_contract": "Contextu16+0x5ec is raw viewCode checked against5. Row is a byte view with exact raw stride0x94=148 and tests+0x8c/+0x8e; no new row extent. Selected unit carrier goes to preview API with ability0. Raw category0x64 and callback/state word are not broadened to policy."
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuAbilityCategoryClearAccess",
+      "decision": "keep",
+      "observation_indices": [
+        205
+      ],
+      "declared_types": [
+        "struct Self"
+      ],
+      "whole_contract": "Contextu16+0x5ec is raw viewCode checked against5. Row is a byte view with exact raw stride0x94=148 and tests+0x8c/+0x8e; no new row extent. Selected unit carrier goes to preview API with ability0. Raw category0x64 and callback/state word are not broadened to policy."
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "field:Inner.h5ec",
+      "old": "h5ec",
+      "new": "viewCode",
+      "decision": "keep",
+      "observation_indices": [
+        195
+      ],
+      "declared_types": [
+        "u16"
+      ],
+      "whole_contract": "Contextu16+0x5ec is raw viewCode checked against5. Row is a byte view with exact raw stride0x94=148 and tests+0x8c/+0x8e; no new row extent. Selected unit carrier goes to preview API with ability0. Raw category0x64 and callback/state word are not broadened to policy."
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "field:Self.rec",
+      "old": "rec",
+      "new": "listChild",
+      "decision": "keep",
+      "observation_indices": [
+        198
+      ],
+      "declared_types": [
+        "Rec *"
+      ],
+      "whole_contract": "Contextu16+0x5ec is raw viewCode checked against5. Row is a byte view with exact raw stride0x94=148 and tests+0x8c/+0x8e; no new row extent. Selected unit carrier goes to preview API with ability0. Raw category0x64 and callback/state word are not broadened to policy."
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "field:Self.in",
+      "old": "in",
+      "new": "context",
+      "decision": "keep",
+      "observation_indices": [
+        200
+      ],
+      "declared_types": [
+        "Inner *"
+      ],
+      "whole_contract": "Contextu16+0x5ec is raw viewCode checked against5. Row is a byte view with exact raw stride0x94=148 and tests+0x8c/+0x8e; no new row extent. Selected unit carrier goes to preview API with ability0. Raw category0x64 and callback/state word are not broadened to policy."
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "field:Self.tab",
+      "old": "tab",
+      "new": "rowStorage",
+      "decision": "keep",
+      "observation_indices": [
+        204
+      ],
+      "declared_types": [
+        "u8 *"
+      ],
+      "whole_contract": "Contextu16+0x5ec is raw viewCode checked against5. Row is a byte view with exact raw stride0x94=148 and tests+0x8c/+0x8e; no new row extent. Selected unit carrier goes to preview API with ability0. Raw category0x64 and callback/state word are not broadened to policy."
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line35",
+      "old": "r",
+      "new": "listChild",
+      "decision": "keep",
+      "observation_indices": [
+        208
+      ],
+      "declared_types": [
+        "Rec *"
+      ],
+      "whole_contract": "Contextu16+0x5ec is raw viewCode checked against5. Row is a byte view with exact raw stride0x94=148 and tests+0x8c/+0x8e; no new row extent. Selected unit carrier goes to preview API with ability0. Raw category0x64 and callback/state word are not broadened to policy."
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line37",
+      "old": "ent",
+      "new": "categoryRow",
+      "decision": "keep",
+      "observation_indices": [
+        210
+      ],
+      "declared_types": [
+        "u8 *"
+      ],
+      "whole_contract": "Contextu16+0x5ec is raw viewCode checked against5. Row is a byte view with exact raw stride0x94=148 and tests+0x8c/+0x8e; no new row extent. Selected unit carrier goes to preview API with ability0. Raw category0x64 and callback/state word are not broadened to policy."
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "scope": "local:PartyMenu_ProcessAbilityCategoryClearRequest:line38",
+      "old": "o",
+      "new": "unit",
+      "decision": "keep",
+      "observation_indices": [
+        211
+      ],
+      "declared_types": [
+        "u8 *"
+      ],
+      "whole_contract": "Contextu16+0x5ec is raw viewCode checked against5. Row is a byte view with exact raw stride0x94=148 and tests+0x8c/+0x8e; no new row extent. Selected unit carrier goes to preview API with ability0. Raw category0x64 and callback/state word are not broadened to policy."
+    }
+  ],
+  "owner_contracts": {
+    "PartyMenu_ClearAbilityListLabel": "Signed flag gates exact label lookup/clear. Local pointer is a text element. Flags and existing optional branch remain raw.",
+    "PartyMenu_AdvanceBankSelection": "Selected signed bank index and volatile signed bank count are whole distinct bytes0/1. Candidate cycles until initial bank or a record with nonzero rawh990; no valid count/bounds or nonempty guarantee. State pointer is whole window+0x218.",
+    "PartyMenu_ReleaseBankedPanelResources": "Four whole text-element pointers are each sent to UiText_Clear. Signed word+0x50 is a raw resource address/handle carrier: passed by address to Heap_FreeById and caller unconditionally sets-1 after the call. Heap API may remap heap1 to8 in scene9 and only self-invalidates on nonzero return. No success, physical heap or allocation guarantee.",
+    "PartyMenu_ClearAbilityGroupLabel": "Existing signed one-bit gate controls clearing label0x10 within the element-access region; only the private access type changes.",
+    "PartyMenu_ClearBankTabLabel": "No-op scope owner: already meaningful self; exact fixed label0x1f clear and body retained.",
+    "PartyMenu_ClearItemNameLabel": "No-op scope owner: exact fixed label0x14 clear and body retained.",
+    "PartyMenu_AdvanceUnitEntryIndex": "Complete25-pointer declared span at+8 and separate selected-entry pointer+0x6c remain distinct. Each row recordu32unit carrier reaches Unit_GetProperty. Signed entry count/index and modulo behavior unchanged. Helper propertyId/propertyMask are exact API operands; raw0x200 policy not named.",
+    "PartyMenu_BuildAbilityGroupRows": "Complete12-byte rows store textu32,progress/limitu16 sums; rawid/pct/flags remain. Certified summarizer high-bit hit count is markedAbilityCount, not learned-total. Fixed prefix2/optional3 remains before suffix sort. Whole8-byte mask is written by two-u32 copy. Logical rowCapacity32/rowStride12 does not promise successful allocation. Window rectangle operands, context, list child, selectionGroupId, initialRowIndex and row pointer roles are use-bound; raw enum/overflow/zero denominator and unchecked indexing persist.",
+    "PartyMenu_UpdateItemLearningRow": "Descriptor stride12 from0x6a0 and image access stride0x208=520 from0x88 are separate. Upload uses0x200=512 bytes. Wholepaletteu8 goes to UiImage_SetPaletteIndex. Signed visibility bit may yield-1 and narrow tou8ff. Contextw84 remains raw because receiver only copies to image+0x14. The unused/opaque b operand, gaps and gate fields stay unchanged.",
+    "PartyMenu_FreeWindowStorage": "No-op scope owner: existing pointer at+0x218 is conditionally freed and cleared; no additional lifetime or whole-resource claim.",
+    "PartyMenu_CleanupConfiguredWindow": "Nested child is the existing listChild+0x7c pointer. Existing cleanup callback retains void(Self*) and ordering before window storage free, then clears raw context flag. Forward and definition tagsO/Self are linked to exact same-file typedef identities, four tags separate from25 primary types.",
+    "PartyMenu_ProcessAbilityCategoryClearRequest": "Contextu16+0x5ec is raw viewCode checked against5. Row is a byte view with exact raw stride0x94=148 and tests+0x8c/+0x8e; no new row extent. Selected unit carrier goes to preview API with ability0. Raw category0x64 and callback/state word are not broadened to policy."
+  },
+  "heap_receiver_semantic_reuse": {
+    "manifest": {
+      "path": "build/research/names/naming-pass1/ui_extra_05_final_models.json",
+      "sha256": "9215768a49d7c38e2597486a97e4c895c2d68fdea492315939627714a9e52386",
+      "bytes": 170802
+    },
+    "prior_full_source": {
+      "path": "build/research/names/naming-pass1/ui_extra_05_models/src/main/Heap_FreeById.c",
+      "sha256": "c73094d0e263ff38d7ba023fb21ed96fee54ababbb4de25ded8a4cb8619775f3",
+      "bytes": 627
+    },
+    "current_source": {
+      "path": "src/main/Heap_FreeById.c",
+      "sha256": "c73094d0e263ff38d7ba023fb21ed96fee54ababbb4de25ded8a4cb8619775f3",
+      "bytes": 627
+    },
+    "original_row": {
+      "name": "Heap_FreeById",
+      "module": "main",
+      "kind": "function(arm,size=0x98)",
+      "start": 34216100,
+      "end": 34216252,
+      "path": "src/main/Heap_FreeById.c",
+      "selected": false,
+      "registered_assembly": false,
+      "prior_UI221_source_reuse_candidate": {
+        "source_ref": "ui_extra_04_models/src/main/Heap_FreeById.c",
+        "source_sha256": "c73094d0e263ff38d7ba023fb21ed96fee54ababbb4de25ded8a4cb8619775f3",
+        "current_alias_composed_sha256": "c73094d0e263ff38d7ba023fb21ed96fee54ababbb4de25ded8a4cb8619775f3",
+        "current_actual_sha256": "c73094d0e263ff38d7ba023fb21ed96fee54ababbb4de25ded8a4cb8619775f3",
+        "actual_current_source_exact": true,
+        "actual_Clang_AST_reuse_not_yet_certified": true,
+        "known_prior_scope": "UI275 for selected34;exact unaffected support bytes otherwise",
+        "current_Unit24_aliases_applied_only_as_exact_registry_substitution": true
+      },
+      "sha256": "c73094d0e263ff38d7ba023fb21ed96fee54ababbb4de25ded8a4cb8619775f3",
+      "bytes": 627,
+      "full_source_copy": "ui_extra_05_models/src/main/Heap_FreeById.c",
+      "measured_prior_source_analysis_reuse": {
+        "current_complete_source_ref": "ui_extra_04_models/src/main/Heap_FreeById.c",
+        "current_source_byte_exact": true,
+        "source_sha256": "c73094d0e263ff38d7ba023fb21ed96fee54ababbb4de25ded8a4cb8619775f3",
+        "raw_analysis": {
+          "ast": {
+            "path": "ui_extra_04_ast/Heap_FreeById_base.json",
+            "sha256": "9996cceee88f6d3a90bfdc1a6d90393136a26800719d1c29af4f593da121a50f",
+            "reused": false
+          },
+          "layout": {
+            "path": "ui_extra_04_ast/Heap_FreeById_base.layout.txt",
+            "sha256": "55a8b63bcf4a13a0d19ebe43761f8eecc475ed86fe2e25ac3143836740d614da",
+            "reused": false
+          },
+          "tokens": {
+            "path": "ui_extra_04_ast/Heap_FreeById_base.tokens.txt",
+            "sha256": "b1d6cddaccab08444271dc7e3c068d30515a39ffeca06bfc1bf2ef078fcab4c9",
+            "reused": false
+          }
+        },
+        "actual_prior_compiler": {
+          "path": "/usr/bin/clang",
+          "resolved": "/usr/bin/clang",
+          "sha256": "179301dcb41ea78accc3fa0048a7e6f6710d891945a751a34addd622020c1818",
+          "version": "Apple clang version 21.0.0 (clang-2100.0.123.102)\nTarget: arm64-apple-darwin25.5.0\nThread model: posix\nInstalledDir: /Library/Developer/CommandLineTools/usr/bin\n",
+          "flags": [
+            "-x",
+            "c",
+            "-std=gnu89",
+            "-target",
+            "armv5te-none-eabi",
+            "-fno-builtin",
+            "-Wno-everything",
+            "-I/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/ui_extra_04_models/include"
+          ]
+        },
+        "actual_prior_header": "ui_extra_04_models/include/types.h",
+        "current_header_sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+        "exact_ast_reuse_candidate_not_yet_new_semantic_approval": true,
+        "no_new_compilation": true
+      }
+    },
+    "not_added_to_author18model_cohort": true,
+    "no_new_AST_or_native_claim": true
+  },
+  "mandatory_evidence_precision": {
+    "offset_notation": "Where the map prose abbreviates88/208/6a0/94, interpret the actual hexadecimal source constants: tab+0x88+c*sizeof(Sub),sizeof(Sub)=0x208=520;tab+0x6a0+(c+1)*12;category row index*0x94=148. This statement overrides any decimal reading of abbreviated prose; all source expressions, selected names and first four table columns stay exact.",
+    "resource_release": "Caller always stores-1 after Heap_FreeById. No release-success guarantee or fixed actual heap1 invariant."
+  },
+  "retained_observations": 109,
+  "associated_tags": 4,
+  "fixes": [],
+  "drops": [],
+  "new_source_compiler_native_actions": 0
+}

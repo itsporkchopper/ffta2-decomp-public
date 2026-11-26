@@ -1,0 +1,390 @@
+{
+  "status": "PASS_ALL23_SELECTED_OWNER_INCOMING_ORIGINAL_WORDS",
+  "records": [
+    {
+      "owner": "PartyMenu_ClearAbilityListLabel",
+      "source": "func_ov011_0213ca74",
+      "source_module": "ov011",
+      "site": 34853324,
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0x2137ccc",
+      "target_module": "ov011",
+      "target_address": 34831564
+    },
+    {
+      "owner": "PartyMenu_AdvanceBankSelection",
+      "source": "PartyMenu_HandleBankedListMessage",
+      "source_module": "ov011",
+      "site": 34842020,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0xebfffdc9",
+      "target_module": "ov011",
+      "target_address": 34839760
+    },
+    {
+      "owner": "PartyMenu_AdvanceBankSelection",
+      "source": "PartyMenu_HandleBankedListMessage",
+      "source_module": "ov011",
+      "site": 34842052,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0xebfffdc1",
+      "target_module": "ov011",
+      "target_address": 34839760
+    },
+    {
+      "owner": "PartyMenu_ReleaseBankedPanelResources",
+      "source": "func_ov011_0213ca74",
+      "source_module": "ov011",
+      "site": 34853276,
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0x213ac9c",
+      "target_module": "ov011",
+      "target_address": 34843804
+    },
+    {
+      "owner": "PartyMenu_ClearAbilityGroupLabel",
+      "source": "func_ov011_0213ca74",
+      "source_module": "ov011",
+      "site": 34853352,
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0x213b58c",
+      "target_module": "ov011",
+      "target_address": 34846092
+    },
+    {
+      "owner": "PartyMenu_ClearBankTabLabel",
+      "source": "func_ov011_0213ca74",
+      "source_module": "ov011",
+      "site": 34853284,
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0x213d2c4",
+      "target_module": "ov011",
+      "target_address": 34853572
+    },
+    {
+      "owner": "PartyMenu_ClearItemNameLabel",
+      "source": "func_ov011_0213ca74",
+      "source_module": "ov011",
+      "site": 34853228,
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0x213d2e0",
+      "target_module": "ov011",
+      "target_address": 34853600
+    },
+    {
+      "owner": "PartyMenu_AdvanceUnitEntryIndex",
+      "source": "func_ov011_0213e984",
+      "source_module": "ov011",
+      "site": 34859528,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0xebffff96",
+      "target_module": "ov011",
+      "target_address": 34859112
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "source": "func_ov011_0213ca74",
+      "source_module": "ov011",
+      "site": 34853348,
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0x213afcc",
+      "target_module": "ov011",
+      "target_address": 34844620
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "source": "func_ov011_0213ca74",
+      "source_module": "ov011",
+      "site": 34853236,
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0x21370e0",
+      "target_module": "ov011",
+      "target_address": 34828512
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "source": "PartyMenu_CleanupConfiguredWindow",
+      "source_module": "ov011",
+      "site": 34818644,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0xebffff30",
+      "target_module": "ov011",
+      "target_address": 34817820
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "source": "PartyMenu_HandleListMessage",
+      "source_module": "ov011",
+      "site": 34827480,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0xebfff68f",
+      "target_module": "ov011",
+      "target_address": 34817820
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "source": "PartyMenu_HandlePreviewListMessage",
+      "source_module": "ov011",
+      "site": 34835092,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0xebffef20",
+      "target_module": "ov011",
+      "target_address": 34817820
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "source": "PartyMenu_HandleBankedListMessage",
+      "source_module": "ov011",
+      "site": 34842544,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0xebffe7d9",
+      "target_module": "ov011",
+      "target_address": 34817820
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "source": "PartyMenu_HandleBankedPanelMessage",
+      "source_module": "ov011",
+      "site": 34844444,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0xebffe5fe",
+      "target_module": "ov011",
+      "target_address": 34817820
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "source": "PartyMenu_HandleAbilityGroupListMessage",
+      "source_module": "ov011",
+      "site": 34847688,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0xebffe2d3",
+      "target_module": "ov011",
+      "target_address": 34817820
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "source": "PartyMenu_HandleUnitTypeListMessage",
+      "source_module": "ov011",
+      "site": 34851396,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0xebffdf34",
+      "target_module": "ov011",
+      "target_address": 34817820
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "source": "PartyMenu_HandleListMessage",
+      "source_module": "ov011",
+      "site": 34826408,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0xebfff84f",
+      "target_module": "ov011",
+      "target_address": 34818540
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "source": "PartyMenu_HandlePreviewListMessage",
+      "source_module": "ov011",
+      "site": 34834056,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0xebfff0d7",
+      "target_module": "ov011",
+      "target_address": 34818540
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "source": "PartyMenu_HandleBankedListMessage",
+      "source_module": "ov011",
+      "site": 34840552,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0xebffea7f",
+      "target_module": "ov011",
+      "target_address": 34818540
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "source": "PartyMenu_HandleAbilityGroupListMessage",
+      "source_module": "ov011",
+      "site": 34846988,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0xebffe436",
+      "target_module": "ov011",
+      "target_address": 34818540
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "source": "PartyMenu_HandleUnitTypeListMessage",
+      "source_module": "ov011",
+      "site": 34850876,
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0xebffe06a",
+      "target_module": "ov011",
+      "target_address": 34818540
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "source": "func_ov011_0213ca74",
+      "source_module": "ov011",
+      "site": 34853312,
+      "kind": "load",
+      "addend": 0,
+      "ambiguous": false,
+      "word": "0x2136454",
+      "target_module": "ov011",
+      "target_address": 34825300
+    }
+  ],
+  "count": 23,
+  "original_images": {
+    "main": {
+      "base": 33554432,
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": 33521664,
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": 41811968,
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": 33533216,
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": 34811840,
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": 34811840,
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": 34811840,
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": 34811840,
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": 34811840,
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": 34811840,
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": 34811840,
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": 34811840,
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": 34811840,
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": 34811840,
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": 34811840,
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": 34811840,
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": 34811840,
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": 34811840,
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": 34861248,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "no_new_uncertified_body_reads": true
+}

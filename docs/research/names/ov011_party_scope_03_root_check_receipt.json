@@ -1,0 +1,41 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "7d9831cf15896e4faef6473c625fb9869581a1f4515d27602a97e3d33acf265d",
+  "verdict_sha256": "31a424d4a4cc45a5973c6947d429a103d962ed7f4e5e99ac27373f3ed9550815",
+  "preceding_receipt_sha256": "1ec6d05d3d96be545fbb412e8ae87512476041b3897c66f55fdb81664a76442c",
+  "originals": {
+    "src/ov011/PartyMenu_ClearAbilityListLabel.c": "e3eaa7ac3347c4aa0067b4c8e5812a2e267f4d3db881901ad1019edf689b6028",
+    "src/ov011/PartyMenu_AdvanceBankSelection.c": "5af464e0f52522ffcb83dd786afbbfac0909e7e9745e7ab7ed3a36869a83e1bb",
+    "src/ov011/PartyMenu_ReleaseBankedPanelResources.c": "908878858c217a8766da02400baeb7c526389b0c5eca9a76c15fc0a54afe937c",
+    "src/ov011/PartyMenu_ClearAbilityGroupLabel.c": "ce54c9dcfe46d5b8e3657bfc254e01415d8c604034da068527a1eb28c5984c86",
+    "src/ov011/PartyMenu_AdvanceUnitEntryIndex.c": "51ea340c8e6f3bef339bfad12412813c18fa4d8c122e1fde21c2ac51cd6041b2",
+    "src/ov011/PartyMenu_BuildAbilityGroupRows.c": "b5aa2f31be6f895ded6a839383066f93a57111a0a530cc6937ab305318588381",
+    "src/ov011/PartyMenu_UpdateItemLearningRow.c": "bcfb96aba27c857633da4aa34d51272fea01cab88234f1a26c524af4c9acf52b",
+    "src/ov011/PartyMenu_CleanupConfiguredWindow.c": "b191d9a32ae5803a8b845b88c58c1aa3c03ddef6f3de8970a3f955f1de9100dc",
+    "src/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.c": "a69b105a14dd45f1a8a26df5db66b391ad2d4f2332084f5d85cf3854c7b45c8b"
+  },
+  "scratch": {
+    "ov011/PartyMenu_AdvanceBankSelection.c": "1a80e45262e7082e310fdfe59aad9f4d31bf11c6fd0c37941444c78f5cbef65c",
+    "ov011/PartyMenu_AdvanceUnitEntryIndex.c": "4ba9b3b8a93496c1874d3d5bb784924eafb6e094937070d1f19fd12a97a18049",
+    "ov011/PartyMenu_BuildAbilityGroupRows.c": "63e5554b562ab5a074fb68fedc1eef6557c7bacb4a2d94906a1dab6ac0e96e75",
+    "ov011/PartyMenu_CleanupConfiguredWindow.c": "a41dceba8c1aa046c9ed2a181d1b94a0dc8187239f6f70b5ca9d68accb8eb69d",
+    "ov011/PartyMenu_ClearAbilityGroupLabel.c": "86b596a39cd1e440816468eea7b96ee696c049d1dd5bbcaff6edddea4acbf221",
+    "ov011/PartyMenu_ClearAbilityListLabel.c": "79165c590a19dbbfbd03e2a390c869433eb7ca84d74f2245084e76d24207174a",
+    "ov011/PartyMenu_ProcessAbilityCategoryClearRequest.c": "a2c0748ede822895460e2024eddf56ff942c18f1065f94ac46539ef8d3c8fe5d",
+    "ov011/PartyMenu_ReleaseBankedPanelResources.c": "b8dd2ee9163b31886b76ef6a0e36eeccdd02638b2e03a80e31077e8304012aa1",
+    "ov011/PartyMenu_UpdateItemLearningRow.c": "e9e80f7ce2d3dd096d064d29fd0eefd63e2c345f00e6dcfded5d239fb088a357"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch",
+  "sources": {
+    "src/ov011/PartyMenu_AdvanceBankSelection.c": "1a80e45262e7082e310fdfe59aad9f4d31bf11c6fd0c37941444c78f5cbef65c",
+    "src/ov011/PartyMenu_AdvanceUnitEntryIndex.c": "4ba9b3b8a93496c1874d3d5bb784924eafb6e094937070d1f19fd12a97a18049",
+    "src/ov011/PartyMenu_BuildAbilityGroupRows.c": "63e5554b562ab5a074fb68fedc1eef6557c7bacb4a2d94906a1dab6ac0e96e75",
+    "src/ov011/PartyMenu_CleanupConfiguredWindow.c": "a41dceba8c1aa046c9ed2a181d1b94a0dc8187239f6f70b5ca9d68accb8eb69d",
+    "src/ov011/PartyMenu_ClearAbilityGroupLabel.c": "86b596a39cd1e440816468eea7b96ee696c049d1dd5bbcaff6edddea4acbf221",
+    "src/ov011/PartyMenu_ClearAbilityListLabel.c": "79165c590a19dbbfbd03e2a390c869433eb7ca84d74f2245084e76d24207174a",
+    "src/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.c": "a2c0748ede822895460e2024eddf56ff942c18f1065f94ac46539ef8d3c8fe5d",
+    "src/ov011/PartyMenu_ReleaseBankedPanelResources.c": "b8dd2ee9163b31886b76ef6a0e36eeccdd02638b2e03a80e31077e8304012aa1",
+    "src/ov011/PartyMenu_UpdateItemLearningRow.c": "e9e80f7ce2d3dd096d064d29fd0eefd63e2c345f00e6dcfded5d239fb088a357"
+  },
+  "log_sha256": "3d1ec5eec0f3294f7982992f7f5baa8d882fb65e91b3210c37311324b795b526"
+}

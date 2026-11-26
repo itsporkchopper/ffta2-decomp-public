@@ -1,0 +1,2767 @@
+{
+  "status": "PASS_AUTHOR_LEXICAL_AND_INVERSE_AUDIT_EXTERNAL_ROOT_AST_NATIVE",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/map.tsv",
+    "sha256": "7d9831cf15896e4faef6473c625fb9869581a1f4515d27602a97e3d33acf265d",
+    "bytes": 20614
+  },
+  "receipt": {
+    "original": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/root_check/receipt.json",
+      "sha256": "9e1754537b9c60846910453644a8546f5f608ad05af6517638153905c76b208c",
+      "bytes": 3815
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/root_check/receipt.json",
+      "sha256": "9e1754537b9c60846910453644a8546f5f608ad05af6517638153905c76b208c",
+      "bytes": 3815
+    }
+  },
+  "log": {
+    "original": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/root_check/rebind.log",
+      "sha256": "3d1ec5eec0f3294f7982992f7f5baa8d882fb65e91b3210c37311324b795b526",
+      "bytes": 76
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_03/root_check/rebind.log",
+      "sha256": "3d1ec5eec0f3294f7982992f7f5baa8d882fb65e91b3210c37311324b795b526",
+      "bytes": 76
+    }
+  },
+  "files": [
+    {
+      "owner": "PartyMenu_ClearAbilityListLabel",
+      "original": {
+        "path": "src/ov011/PartyMenu_ClearAbilityListLabel.c",
+        "sha256": "e3eaa7ac3347c4aa0067b4c8e5812a2e267f4d3db881901ad1019edf689b6028",
+        "bytes": 507
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_ClearAbilityListLabel.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/root_scratch/ov011/PartyMenu_ClearAbilityListLabel.c",
+        "sha256": "79165c590a19dbbfbd03e2a390c869433eb7ca84d74f2245084e76d24207174a",
+        "bytes": 597
+      },
+      "scratch_sha256": "79165c590a19dbbfbd03e2a390c869433eb7ca84d74f2245084e76d24207174a",
+      "changes": [
+        {
+          "old_offset": 110,
+          "new_offset": 110,
+          "old": "Self",
+          "new": "PartyMenuAbilityLabelAccess"
+        },
+        {
+          "old_offset": 234,
+          "new_offset": 257,
+          "old": "Self",
+          "new": "PartyMenuAbilityLabelAccess"
+        },
+        {
+          "old_offset": 283,
+          "new_offset": 329,
+          "old": "p",
+          "new": "labelElement"
+        },
+        {
+          "old_offset": 323,
+          "new_offset": 380,
+          "old": "p",
+          "new": "labelElement"
+        },
+        {
+          "old_offset": 401,
+          "new_offset": 469,
+          "old": "p",
+          "new": "labelElement"
+        },
+        {
+          "old_offset": 481,
+          "new_offset": 560,
+          "old": "p",
+          "new": "labelElement"
+        }
+      ],
+      "identifier_edits": 6,
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    },
+    {
+      "owner": "PartyMenu_AdvanceBankSelection",
+      "original": {
+        "path": "src/ov011/PartyMenu_AdvanceBankSelection.c",
+        "sha256": "5af464e0f52522ffcb83dd786afbbfac0909e7e9745e7ab7ed3a36869a83e1bb",
+        "bytes": 584
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_AdvanceBankSelection.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/root_scratch/ov011/PartyMenu_AdvanceBankSelection.c",
+        "sha256": "1a80e45262e7082e310fdfe59aad9f4d31bf11c6fd0c37941444c78f5cbef65c",
+        "bytes": 884
+      },
+      "scratch_sha256": "1a80e45262e7082e310fdfe59aad9f4d31bf11c6fd0c37941444c78f5cbef65c",
+      "changes": [
+        {
+          "old_offset": 113,
+          "new_offset": 113,
+          "old": "Bank",
+          "new": "PartyMenuBankRecordAccess"
+        },
+        {
+          "old_offset": 144,
+          "new_offset": 165,
+          "old": "bank",
+          "new": "selectedBankIndex"
+        },
+        {
+          "old_offset": 166,
+          "new_offset": 200,
+          "old": "n",
+          "new": "bankCount"
+        },
+        {
+          "old_offset": 188,
+          "new_offset": 230,
+          "old": "Bank",
+          "new": "PartyMenuBankRecordAccess"
+        },
+        {
+          "old_offset": 205,
+          "new_offset": 268,
+          "old": "St",
+          "new": "PartyMenuBankSelectionStateAccess"
+        },
+        {
+          "old_offset": 242,
+          "new_offset": 336,
+          "old": "St",
+          "new": "PartyMenuBankSelectionStateAccess"
+        },
+        {
+          "old_offset": 246,
+          "new_offset": 371,
+          "old": "st",
+          "new": "bankState"
+        },
+        {
+          "old_offset": 252,
+          "new_offset": 384,
+          "old": "Obj",
+          "new": "PartyMenuBankWindowAccess"
+        },
+        {
+          "old_offset": 289,
+          "new_offset": 443,
+          "old": "Obj",
+          "new": "PartyMenuBankWindowAccess"
+        },
+        {
+          "old_offset": 338,
+          "new_offset": 514,
+          "old": "Obj",
+          "new": "PartyMenuBankWindowAccess"
+        },
+        {
+          "old_offset": 343,
+          "new_offset": 541,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "old_offset": 352,
+          "new_offset": 555,
+          "old": "St",
+          "new": "PartyMenuBankSelectionStateAccess"
+        },
+        {
+          "old_offset": 356,
+          "new_offset": 590,
+          "old": "st",
+          "new": "bankState"
+        },
+        {
+          "old_offset": 361,
+          "new_offset": 602,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "old_offset": 364,
+          "new_offset": 610,
+          "old": "st",
+          "new": "bankState"
+        },
+        {
+          "old_offset": 384,
+          "new_offset": 637,
+          "old": "st",
+          "new": "bankState"
+        },
+        {
+          "old_offset": 388,
+          "new_offset": 648,
+          "old": "bank",
+          "new": "selectedBankIndex"
+        },
+        {
+          "old_offset": 444,
+          "new_offset": 717,
+          "old": "st",
+          "new": "bankState"
+        },
+        {
+          "old_offset": 448,
+          "new_offset": 728,
+          "old": "n",
+          "new": "bankCount"
+        },
+        {
+          "old_offset": 519,
+          "new_offset": 807,
+          "old": "st",
+          "new": "bankState"
+        },
+        {
+          "old_offset": 575,
+          "new_offset": 870,
+          "old": "o",
+          "new": "window"
+        }
+      ],
+      "identifier_edits": 21,
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    },
+    {
+      "owner": "PartyMenu_ReleaseBankedPanelResources",
+      "original": {
+        "path": "src/ov011/PartyMenu_ReleaseBankedPanelResources.c",
+        "sha256": "908878858c217a8766da02400baeb7c526389b0c5eca9a76c15fc0a54afe937c",
+        "bytes": 588
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_ReleaseBankedPanelResources.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/root_scratch/ov011/PartyMenu_ReleaseBankedPanelResources.c",
+        "sha256": "b8dd2ee9163b31886b76ef6a0e36eeccdd02638b2e03a80e31077e8304012aa1",
+        "bytes": 919
+      },
+      "scratch_sha256": "b8dd2ee9163b31886b76ef6a0e36eeccdd02638b2e03a80e31077e8304012aa1",
+      "changes": [
+        {
+          "old_offset": 47,
+          "new_offset": 47,
+          "old": "p",
+          "new": "textElements"
+        },
+        {
+          "old_offset": 86,
+          "new_offset": 97,
+          "old": "w50",
+          "new": "resourceHandle"
+        },
+        {
+          "old_offset": 93,
+          "new_offset": 115,
+          "old": "St",
+          "new": "PartyMenuBankedPanelResourceAccess"
+        },
+        {
+          "old_offset": 130,
+          "new_offset": 184,
+          "old": "St",
+          "new": "PartyMenuBankedPanelResourceAccess"
+        },
+        {
+          "old_offset": 134,
+          "new_offset": 220,
+          "old": "st",
+          "new": "panelStorage"
+        },
+        {
+          "old_offset": 140,
+          "new_offset": 236,
+          "old": "Obj",
+          "new": "PartyMenuBankedPanelWindowAccess"
+        },
+        {
+          "old_offset": 263,
+          "new_offset": 388,
+          "old": "Obj",
+          "new": "PartyMenuBankedPanelWindowAccess"
+        },
+        {
+          "old_offset": 268,
+          "new_offset": 422,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "old_offset": 277,
+          "new_offset": 436,
+          "old": "St",
+          "new": "PartyMenuBankedPanelResourceAccess"
+        },
+        {
+          "old_offset": 281,
+          "new_offset": 472,
+          "old": "st",
+          "new": "panelStorage"
+        },
+        {
+          "old_offset": 286,
+          "new_offset": 487,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "old_offset": 289,
+          "new_offset": 495,
+          "old": "st",
+          "new": "panelStorage"
+        },
+        {
+          "old_offset": 312,
+          "new_offset": 528,
+          "old": "st",
+          "new": "panelStorage"
+        },
+        {
+          "old_offset": 355,
+          "new_offset": 581,
+          "old": "st",
+          "new": "panelStorage"
+        },
+        {
+          "old_offset": 359,
+          "new_offset": 595,
+          "old": "w50",
+          "new": "resourceHandle"
+        },
+        {
+          "old_offset": 398,
+          "new_offset": 645,
+          "old": "st",
+          "new": "panelStorage"
+        },
+        {
+          "old_offset": 402,
+          "new_offset": 659,
+          "old": "w50",
+          "new": "resourceHandle"
+        },
+        {
+          "old_offset": 416,
+          "new_offset": 684,
+          "old": "st",
+          "new": "panelStorage"
+        },
+        {
+          "old_offset": 420,
+          "new_offset": 698,
+          "old": "w50",
+          "new": "resourceHandle"
+        },
+        {
+          "old_offset": 476,
+          "new_offset": 765,
+          "old": "st",
+          "new": "panelStorage"
+        },
+        {
+          "old_offset": 480,
+          "new_offset": 779,
+          "old": "p",
+          "new": "textElements"
+        },
+        {
+          "old_offset": 514,
+          "new_offset": 824,
+          "old": "st",
+          "new": "panelStorage"
+        },
+        {
+          "old_offset": 518,
+          "new_offset": 838,
+          "old": "p",
+          "new": "textElements"
+        }
+      ],
+      "identifier_edits": 23,
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    },
+    {
+      "owner": "PartyMenu_ClearAbilityGroupLabel",
+      "original": {
+        "path": "src/ov011/PartyMenu_ClearAbilityGroupLabel.c",
+        "sha256": "ce54c9dcfe46d5b8e3657bfc254e01415d8c604034da068527a1eb28c5984c86",
+        "bytes": 361
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_ClearAbilityGroupLabel.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/root_scratch/ov011/PartyMenu_ClearAbilityGroupLabel.c",
+        "sha256": "86b596a39cd1e440816468eea7b96ee696c049d1dd5bbcaff6edddea4acbf221",
+        "bytes": 417
+      },
+      "scratch_sha256": "86b596a39cd1e440816468eea7b96ee696c049d1dd5bbcaff6edddea4acbf221",
+      "changes": [
+        {
+          "old_offset": 122,
+          "new_offset": 122,
+          "old": "Self",
+          "new": "PartyMenuAbilityGroupLabelAccess"
+        },
+        {
+          "old_offset": 245,
+          "new_offset": 273,
+          "old": "Self",
+          "new": "PartyMenuAbilityGroupLabelAccess"
+        }
+      ],
+      "identifier_edits": 2,
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    },
+    {
+      "owner": "PartyMenu_AdvanceUnitEntryIndex",
+      "original": {
+        "path": "src/ov011/PartyMenu_AdvanceUnitEntryIndex.c",
+        "sha256": "51ea340c8e6f3bef339bfad12412813c18fa4d8c122e1fde21c2ac51cd6041b2",
+        "bytes": 729
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_AdvanceUnitEntryIndex.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/root_scratch/ov011/PartyMenu_AdvanceUnitEntryIndex.c",
+        "sha256": "4ba9b3b8a93496c1874d3d5bb784924eafb6e094937070d1f19fd12a97a18049",
+        "bytes": 1009
+      },
+      "scratch_sha256": "4ba9b3b8a93496c1874d3d5bb784924eafb6e094937070d1f19fd12a97a18049",
+      "changes": [
+        {
+          "old_offset": 45,
+          "new_offset": 45,
+          "old": "w0",
+          "new": "unit"
+        },
+        {
+          "old_offset": 51,
+          "new_offset": 53,
+          "old": "Item",
+          "new": "PartyMenuUnitEntryAccess"
+        },
+        {
+          "old_offset": 95,
+          "new_offset": 117,
+          "old": "Item",
+          "new": "PartyMenuUnitEntryAccess"
+        },
+        {
+          "old_offset": 101,
+          "new_offset": 143,
+          "old": "item",
+          "new": "entryPointers"
+        },
+        {
+          "old_offset": 117,
+          "new_offset": 168,
+          "old": "Item",
+          "new": "PartyMenuUnitEntryAccess"
+        },
+        {
+          "old_offset": 163,
+          "new_offset": 234,
+          "old": "n",
+          "new": "entryCount"
+        },
+        {
+          "old_offset": 173,
+          "new_offset": 253,
+          "old": "cur",
+          "new": "selectedEntryIndex"
+        },
+        {
+          "old_offset": 180,
+          "new_offset": 275,
+          "old": "Self",
+          "new": "PartyMenuUnitSelectionAccess"
+        },
+        {
+          "old_offset": 254,
+          "new_offset": 373,
+          "old": "r",
+          "new": "unit"
+        },
+        {
+          "old_offset": 261,
+          "new_offset": 383,
+          "old": "n",
+          "new": "propertyId"
+        },
+        {
+          "old_offset": 268,
+          "new_offset": 399,
+          "old": "m",
+          "new": "propertyMask"
+        },
+        {
+          "old_offset": 302,
+          "new_offset": 444,
+          "old": "r",
+          "new": "unit"
+        },
+        {
+          "old_offset": 305,
+          "new_offset": 450,
+          "old": "n",
+          "new": "propertyId"
+        },
+        {
+          "old_offset": 310,
+          "new_offset": 464,
+          "old": "m",
+          "new": "propertyMask"
+        },
+        {
+          "old_offset": 359,
+          "new_offset": 524,
+          "old": "Self",
+          "new": "PartyMenuUnitSelectionAccess"
+        },
+        {
+          "old_offset": 401,
+          "new_offset": 590,
+          "old": "cur",
+          "new": "selectedEntryIndex"
+        },
+        {
+          "old_offset": 449,
+          "new_offset": 653,
+          "old": "n",
+          "new": "entryCount"
+        },
+        {
+          "old_offset": 475,
+          "new_offset": 688,
+          "old": "cur",
+          "new": "selectedEntryIndex"
+        },
+        {
+          "old_offset": 505,
+          "new_offset": 733,
+          "old": "item",
+          "new": "entryPointers"
+        },
+        {
+          "old_offset": 514,
+          "new_offset": 751,
+          "old": "w0",
+          "new": "unit"
+        },
+        {
+          "old_offset": 585,
+          "new_offset": 824,
+          "old": "item",
+          "new": "entryPointers"
+        },
+        {
+          "old_offset": 594,
+          "new_offset": 842,
+          "old": "w0",
+          "new": "unit"
+        },
+        {
+          "old_offset": 659,
+          "new_offset": 909,
+          "old": "cur",
+          "new": "selectedEntryIndex"
+        },
+        {
+          "old_offset": 680,
+          "new_offset": 945,
+          "old": "cur",
+          "new": "selectedEntryIndex"
+        }
+      ],
+      "identifier_edits": 24,
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "original": {
+        "path": "src/ov011/PartyMenu_BuildAbilityGroupRows.c",
+        "sha256": "b5aa2f31be6f895ded6a839383066f93a57111a0a530cc6937ab305318588381",
+        "bytes": 6135
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_BuildAbilityGroupRows.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/root_scratch/ov011/PartyMenu_BuildAbilityGroupRows.c",
+        "sha256": "63e5554b562ab5a074fb68fedc1eef6557c7bacb4a2d94906a1dab6ac0e96e75",
+        "bytes": 8079
+      },
+      "scratch_sha256": "63e5554b562ab5a074fb68fedc1eef6557c7bacb4a2d94906a1dab6ac0e96e75",
+      "changes": [
+        {
+          "old_offset": 45,
+          "new_offset": 45,
+          "old": "w0",
+          "new": "labelText"
+        },
+        {
+          "old_offset": 57,
+          "new_offset": 64,
+          "old": "h4",
+          "new": "learningProgressSum"
+        },
+        {
+          "old_offset": 69,
+          "new_offset": 93,
+          "old": "h6",
+          "new": "learningLimitSum"
+        },
+        {
+          "old_offset": 195,
+          "new_offset": 233,
+          "old": "Item",
+          "new": "PartyMenuAbilityGroupRowAccess"
+        },
+        {
+          "old_offset": 253,
+          "new_offset": 317,
+          "old": "Ent",
+          "new": "PartyMenuAbilityGroupEligibilityAccess"
+        },
+        {
+          "old_offset": 389,
+          "new_offset": 488,
+          "old": "Obj",
+          "new": "PartyMenuAbilityGroupGridAccess"
+        },
+        {
+          "old_offset": 439,
+          "new_offset": 566,
+          "old": "h1c",
+          "new": "windowX"
+        },
+        {
+          "old_offset": 467,
+          "new_offset": 598,
+          "old": "h20",
+          "new": "windowWidth"
+        },
+        {
+          "old_offset": 480,
+          "new_offset": 619,
+          "old": "h22",
+          "new": "windowHeight"
+        },
+        {
+          "old_offset": 514,
+          "new_offset": 662,
+          "old": "Obj",
+          "new": "PartyMenuAbilityGroupGridAccess"
+        },
+        {
+          "old_offset": 519,
+          "new_offset": 695,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 543,
+          "new_offset": 727,
+          "old": "p84",
+          "new": "context"
+        },
+        {
+          "old_offset": 582,
+          "new_offset": 770,
+          "old": "h1fe",
+          "new": "rowCapacity"
+        },
+        {
+          "old_offset": 614,
+          "new_offset": 809,
+          "old": "w208",
+          "new": "selectionGroupId"
+        },
+        {
+          "old_offset": 646,
+          "new_offset": 853,
+          "old": "w214",
+          "new": "initialRowIndex"
+        },
+        {
+          "old_offset": 656,
+          "new_offset": 874,
+          "old": "Item",
+          "new": "PartyMenuAbilityGroupRowAccess"
+        },
+        {
+          "old_offset": 662,
+          "new_offset": 906,
+          "old": "p218",
+          "new": "rows"
+        },
+        {
+          "old_offset": 684,
+          "new_offset": 928,
+          "old": "Self",
+          "new": "PartyMenuAbilityGroupWindowAccess"
+        },
+        {
+          "old_offset": 731,
+          "new_offset": 1004,
+          "old": "Self",
+          "new": "PartyMenuAbilityGroupWindowAccess"
+        },
+        {
+          "old_offset": 771,
+          "new_offset": 1073,
+          "old": "Self",
+          "new": "PartyMenuAbilityGroupWindowAccess"
+        },
+        {
+          "old_offset": 817,
+          "new_offset": 1148,
+          "old": "Self",
+          "new": "PartyMenuAbilityGroupWindowAccess"
+        },
+        {
+          "old_offset": 863,
+          "new_offset": 1223,
+          "old": "Self",
+          "new": "PartyMenuAbilityGroupWindowAccess"
+        },
+        {
+          "old_offset": 904,
+          "new_offset": 1293,
+          "old": "Item",
+          "new": "PartyMenuAbilityGroupRowAccess"
+        },
+        {
+          "old_offset": 1110,
+          "new_offset": 1525,
+          "old": "Ent",
+          "new": "PartyMenuAbilityGroupEligibilityAccess"
+        },
+        {
+          "old_offset": 1262,
+          "new_offset": 1712,
+          "old": "Obj",
+          "new": "PartyMenuAbilityGroupGridAccess"
+        },
+        {
+          "old_offset": 1311,
+          "new_offset": 1789,
+          "old": "Obj",
+          "new": "PartyMenuAbilityGroupGridAccess"
+        },
+        {
+          "old_offset": 1743,
+          "new_offset": 2249,
+          "old": "Obj",
+          "new": "PartyMenuAbilityGroupGridAccess"
+        },
+        {
+          "old_offset": 1860,
+          "new_offset": 2394,
+          "old": "Self",
+          "new": "PartyMenuAbilityGroupWindowAccess"
+        },
+        {
+          "old_offset": 1878,
+          "new_offset": 2441,
+          "old": "Item",
+          "new": "PartyMenuAbilityGroupRowAccess"
+        },
+        {
+          "old_offset": 1884,
+          "new_offset": 2473,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 1892,
+          "new_offset": 2482,
+          "old": "Ent",
+          "new": "PartyMenuAbilityGroupEligibilityAccess"
+        },
+        {
+          "old_offset": 1897,
+          "new_offset": 2522,
+          "old": "e",
+          "new": "groupRecord"
+        },
+        {
+          "old_offset": 1932,
+          "new_offset": 2567,
+          "old": "start",
+          "new": "fixedPrefixCount"
+        },
+        {
+          "old_offset": 1947,
+          "new_offset": 2593,
+          "old": "id",
+          "new": "primaryGroupId"
+        },
+        {
+          "old_offset": 1961,
+          "new_offset": 2619,
+          "old": "obj",
+          "new": "unit"
+        },
+        {
+          "old_offset": 1974,
+          "new_offset": 2633,
+          "old": "hasX",
+          "new": "includeExtraGroup"
+        },
+        {
+          "old_offset": 1988,
+          "new_offset": 2660,
+          "old": "a4",
+          "new": "unitMaskIndex"
+        },
+        {
+          "old_offset": 2000,
+          "new_offset": 2683,
+          "old": "c",
+          "new": "selectedGroupId"
+        },
+        {
+          "old_offset": 2011,
+          "new_offset": 2708,
+          "old": "sz",
+          "new": "learningTotals"
+        },
+        {
+          "old_offset": 2025,
+          "new_offset": 2734,
+          "old": "tmp",
+          "new": "unitMask"
+        },
+        {
+          "old_offset": 2041,
+          "new_offset": 2755,
+          "old": "r",
+          "new": "markedAbilityCount"
+        },
+        {
+          "old_offset": 2049,
+          "new_offset": 2780,
+          "old": "obj",
+          "new": "unit"
+        },
+        {
+          "old_offset": 2106,
+          "new_offset": 2838,
+          "old": "start",
+          "new": "fixedPrefixCount"
+        },
+        {
+          "old_offset": 2135,
+          "new_offset": 2878,
+          "old": "n",
+          "new": "rowCapacity"
+        },
+        {
+          "old_offset": 2157,
+          "new_offset": 2910,
+          "old": "m",
+          "new": "rowStride"
+        },
+        {
+          "old_offset": 2180,
+          "new_offset": 2941,
+          "old": "h1fe",
+          "new": "rowCapacity"
+        },
+        {
+          "old_offset": 2187,
+          "new_offset": 2955,
+          "old": "n",
+          "new": "rowCapacity"
+        },
+        {
+          "old_offset": 2224,
+          "new_offset": 3002,
+          "old": "n",
+          "new": "rowCapacity"
+        },
+        {
+          "old_offset": 2228,
+          "new_offset": 3016,
+          "old": "m",
+          "new": "rowStride"
+        },
+        {
+          "old_offset": 2322,
+          "new_offset": 3118,
+          "old": "p84",
+          "new": "context"
+        },
+        {
+          "old_offset": 2344,
+          "new_offset": 3144,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2355,
+          "new_offset": 3156,
+          "old": "p218",
+          "new": "rows"
+        },
+        {
+          "old_offset": 2365,
+          "new_offset": 3166,
+          "old": "a4",
+          "new": "unitMaskIndex"
+        },
+        {
+          "old_offset": 2391,
+          "new_offset": 3203,
+          "old": "obj",
+          "new": "unit"
+        },
+        {
+          "old_offset": 2404,
+          "new_offset": 3217,
+          "old": "id",
+          "new": "primaryGroupId"
+        },
+        {
+          "old_offset": 2430,
+          "new_offset": 3255,
+          "old": "obj",
+          "new": "unit"
+        },
+        {
+          "old_offset": 2445,
+          "new_offset": 3271,
+          "old": "hasX",
+          "new": "includeExtraGroup"
+        },
+        {
+          "old_offset": 2466,
+          "new_offset": 3305,
+          "old": "obj",
+          "new": "unit"
+        },
+        {
+          "old_offset": 2477,
+          "new_offset": 3317,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2495,
+          "new_offset": 3336,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2501,
+          "new_offset": 3343,
+          "old": "w0",
+          "new": "labelText"
+        },
+        {
+          "old_offset": 2544,
+          "new_offset": 3393,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2563,
+          "new_offset": 3413,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2582,
+          "new_offset": 3433,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2601,
+          "new_offset": 3453,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2612,
+          "new_offset": 3465,
+          "old": "id",
+          "new": "primaryGroupId"
+        },
+        {
+          "old_offset": 2620,
+          "new_offset": 3485,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2626,
+          "new_offset": 3492,
+          "old": "w0",
+          "new": "labelText"
+        },
+        {
+          "old_offset": 2650,
+          "new_offset": 3523,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2679,
+          "new_offset": 3553,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2698,
+          "new_offset": 3573,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2717,
+          "new_offset": 3593,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2771,
+          "new_offset": 3648,
+          "old": "obj",
+          "new": "unit"
+        },
+        {
+          "old_offset": 2780,
+          "new_offset": 3658,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2790,
+          "new_offset": 3669,
+          "old": "sz",
+          "new": "learningTotals"
+        },
+        {
+          "old_offset": 2813,
+          "new_offset": 3704,
+          "old": "t6",
+          "new": "limitSum"
+        },
+        {
+          "old_offset": 2818,
+          "new_offset": 3715,
+          "old": "sz",
+          "new": "learningTotals"
+        },
+        {
+          "old_offset": 2833,
+          "new_offset": 3742,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2839,
+          "new_offset": 3749,
+          "old": "h4",
+          "new": "learningProgressSum"
+        },
+        {
+          "old_offset": 2844,
+          "new_offset": 3771,
+          "old": "sz",
+          "new": "learningTotals"
+        },
+        {
+          "old_offset": 2859,
+          "new_offset": 3798,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2865,
+          "new_offset": 3805,
+          "old": "h6",
+          "new": "learningLimitSum"
+        },
+        {
+          "old_offset": 2870,
+          "new_offset": 3824,
+          "old": "t6",
+          "new": "limitSum"
+        },
+        {
+          "old_offset": 2888,
+          "new_offset": 3848,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2894,
+          "new_offset": 3855,
+          "old": "h4",
+          "new": "learningProgressSum"
+        },
+        {
+          "old_offset": 2900,
+          "new_offset": 3878,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2906,
+          "new_offset": 3885,
+          "old": "h6",
+          "new": "learningLimitSum"
+        },
+        {
+          "old_offset": 2920,
+          "new_offset": 3913,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2945,
+          "new_offset": 3939,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2957,
+          "new_offset": 3952,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2963,
+          "new_offset": 3959,
+          "old": "h4",
+          "new": "learningProgressSum"
+        },
+        {
+          "old_offset": 2974,
+          "new_offset": 3987,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 2980,
+          "new_offset": 3994,
+          "old": "h6",
+          "new": "learningLimitSum"
+        },
+        {
+          "old_offset": 2988,
+          "new_offset": 4016,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3026,
+          "new_offset": 4055,
+          "old": "start",
+          "new": "fixedPrefixCount"
+        },
+        {
+          "old_offset": 3039,
+          "new_offset": 4079,
+          "old": "start",
+          "new": "fixedPrefixCount"
+        },
+        {
+          "old_offset": 3059,
+          "new_offset": 4110,
+          "old": "hasX",
+          "new": "includeExtraGroup"
+        },
+        {
+          "old_offset": 3080,
+          "new_offset": 4144,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3103,
+          "new_offset": 4168,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3107,
+          "new_offset": 4173,
+          "old": "w0",
+          "new": "labelText"
+        },
+        {
+          "old_offset": 3131,
+          "new_offset": 4204,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3162,
+          "new_offset": 4236,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3183,
+          "new_offset": 4258,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3204,
+          "new_offset": 4280,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3260,
+          "new_offset": 4337,
+          "old": "obj",
+          "new": "unit"
+        },
+        {
+          "old_offset": 3269,
+          "new_offset": 4347,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3277,
+          "new_offset": 4356,
+          "old": "sz",
+          "new": "learningTotals"
+        },
+        {
+          "old_offset": 3308,
+          "new_offset": 4399,
+          "old": "t6",
+          "new": "limitSum"
+        },
+        {
+          "old_offset": 3313,
+          "new_offset": 4410,
+          "old": "sz",
+          "new": "learningTotals"
+        },
+        {
+          "old_offset": 3332,
+          "new_offset": 4441,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3336,
+          "new_offset": 4446,
+          "old": "h4",
+          "new": "learningProgressSum"
+        },
+        {
+          "old_offset": 3341,
+          "new_offset": 4468,
+          "old": "sz",
+          "new": "learningTotals"
+        },
+        {
+          "old_offset": 3360,
+          "new_offset": 4499,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3364,
+          "new_offset": 4504,
+          "old": "h6",
+          "new": "learningLimitSum"
+        },
+        {
+          "old_offset": 3369,
+          "new_offset": 4523,
+          "old": "t6",
+          "new": "limitSum"
+        },
+        {
+          "old_offset": 3395,
+          "new_offset": 4555,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3399,
+          "new_offset": 4560,
+          "old": "h4",
+          "new": "learningProgressSum"
+        },
+        {
+          "old_offset": 3405,
+          "new_offset": 4583,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3409,
+          "new_offset": 4588,
+          "old": "h6",
+          "new": "learningLimitSum"
+        },
+        {
+          "old_offset": 3427,
+          "new_offset": 4620,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3458,
+          "new_offset": 4652,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3468,
+          "new_offset": 4663,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3472,
+          "new_offset": 4668,
+          "old": "h4",
+          "new": "learningProgressSum"
+        },
+        {
+          "old_offset": 3483,
+          "new_offset": 4696,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3487,
+          "new_offset": 4701,
+          "old": "h6",
+          "new": "learningLimitSum"
+        },
+        {
+          "old_offset": 3499,
+          "new_offset": 4727,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 3542,
+          "new_offset": 4771,
+          "old": "start",
+          "new": "fixedPrefixCount"
+        },
+        {
+          "old_offset": 3555,
+          "new_offset": 4795,
+          "old": "start",
+          "new": "fixedPrefixCount"
+        },
+        {
+          "old_offset": 3636,
+          "new_offset": 4887,
+          "old": "h1fe",
+          "new": "rowCapacity"
+        },
+        {
+          "old_offset": 3643,
+          "new_offset": 4901,
+          "old": "start",
+          "new": "fixedPrefixCount"
+        },
+        {
+          "old_offset": 3715,
+          "new_offset": 4984,
+          "old": "id",
+          "new": "primaryGroupId"
+        },
+        {
+          "old_offset": 3779,
+          "new_offset": 5060,
+          "old": "hasX",
+          "new": "includeExtraGroup"
+        },
+        {
+          "old_offset": 3833,
+          "new_offset": 5127,
+          "old": "e",
+          "new": "groupRecord"
+        },
+        {
+          "old_offset": 3895,
+          "new_offset": 5199,
+          "old": "e",
+          "new": "groupRecord"
+        },
+        {
+          "old_offset": 3902,
+          "new_offset": 5216,
+          "old": "tmp",
+          "new": "unitMask"
+        },
+        {
+          "old_offset": 3934,
+          "new_offset": 5253,
+          "old": "tmp",
+          "new": "unitMask"
+        },
+        {
+          "old_offset": 3939,
+          "new_offset": 5263,
+          "old": "a4",
+          "new": "unitMaskIndex"
+        },
+        {
+          "old_offset": 3952,
+          "new_offset": 5287,
+          "old": "e",
+          "new": "groupRecord"
+        },
+        {
+          "old_offset": 4003,
+          "new_offset": 5348,
+          "old": "r",
+          "new": "markedAbilityCount"
+        },
+        {
+          "old_offset": 4042,
+          "new_offset": 5404,
+          "old": "obj",
+          "new": "unit"
+        },
+        {
+          "old_offset": 4054,
+          "new_offset": 5417,
+          "old": "sz",
+          "new": "learningTotals"
+        },
+        {
+          "old_offset": 4076,
+          "new_offset": 5451,
+          "old": "id",
+          "new": "primaryGroupId"
+        },
+        {
+          "old_offset": 4099,
+          "new_offset": 5486,
+          "old": "e",
+          "new": "groupRecord"
+        },
+        {
+          "old_offset": 4109,
+          "new_offset": 5506,
+          "old": "r",
+          "new": "markedAbilityCount"
+        },
+        {
+          "old_offset": 4178,
+          "new_offset": 5592,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 4198,
+          "new_offset": 5613,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 4202,
+          "new_offset": 5618,
+          "old": "w0",
+          "new": "labelText"
+        },
+        {
+          "old_offset": 4226,
+          "new_offset": 5649,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 4275,
+          "new_offset": 5699,
+          "old": "t4",
+          "new": "progressSum"
+        },
+        {
+          "old_offset": 4280,
+          "new_offset": 5713,
+          "old": "sz",
+          "new": "learningTotals"
+        },
+        {
+          "old_offset": 4303,
+          "new_offset": 5748,
+          "old": "t6",
+          "new": "limitSum"
+        },
+        {
+          "old_offset": 4308,
+          "new_offset": 5759,
+          "old": "sz",
+          "new": "learningTotals"
+        },
+        {
+          "old_offset": 4327,
+          "new_offset": 5790,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 4331,
+          "new_offset": 5795,
+          "old": "h4",
+          "new": "learningProgressSum"
+        },
+        {
+          "old_offset": 4336,
+          "new_offset": 5817,
+          "old": "t4",
+          "new": "progressSum"
+        },
+        {
+          "old_offset": 4352,
+          "new_offset": 5842,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 4356,
+          "new_offset": 5847,
+          "old": "h6",
+          "new": "learningLimitSum"
+        },
+        {
+          "old_offset": 4361,
+          "new_offset": 5866,
+          "old": "t6",
+          "new": "limitSum"
+        },
+        {
+          "old_offset": 4383,
+          "new_offset": 5894,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 4433,
+          "new_offset": 5945,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 4473,
+          "new_offset": 5986,
+          "old": "id",
+          "new": "primaryGroupId"
+        },
+        {
+          "old_offset": 4491,
+          "new_offset": 6016,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 4526,
+          "new_offset": 6052,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 4530,
+          "new_offset": 6057,
+          "old": "h4",
+          "new": "learningProgressSum"
+        },
+        {
+          "old_offset": 4536,
+          "new_offset": 6080,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 4540,
+          "new_offset": 6085,
+          "old": "h6",
+          "new": "learningLimitSum"
+        },
+        {
+          "old_offset": 4558,
+          "new_offset": 6117,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 4589,
+          "new_offset": 6149,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 4599,
+          "new_offset": 6160,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 4603,
+          "new_offset": 6165,
+          "old": "h4",
+          "new": "learningProgressSum"
+        },
+        {
+          "old_offset": 4614,
+          "new_offset": 6193,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 4618,
+          "new_offset": 6198,
+          "old": "h6",
+          "new": "learningLimitSum"
+        },
+        {
+          "old_offset": 4630,
+          "new_offset": 6224,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 4765,
+          "new_offset": 6360,
+          "old": "p218",
+          "new": "rows"
+        },
+        {
+          "old_offset": 4772,
+          "new_offset": 6367,
+          "old": "start",
+          "new": "fixedPrefixCount"
+        },
+        {
+          "old_offset": 4785,
+          "new_offset": 6391,
+          "old": "start",
+          "new": "fixedPrefixCount"
+        },
+        {
+          "old_offset": 4824,
+          "new_offset": 6441,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 4833,
+          "new_offset": 6458,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 4860,
+          "new_offset": 6493,
+          "old": "w214",
+          "new": "initialRowIndex"
+        },
+        {
+          "old_offset": 4874,
+          "new_offset": 6518,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 4885,
+          "new_offset": 6530,
+          "old": "p218",
+          "new": "rows"
+        },
+        {
+          "old_offset": 4920,
+          "new_offset": 6565,
+          "old": "obj",
+          "new": "unit"
+        },
+        {
+          "old_offset": 4946,
+          "new_offset": 6592,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 5007,
+          "new_offset": 6654,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 5023,
+          "new_offset": 6671,
+          "old": "w208",
+          "new": "selectionGroupId"
+        },
+        {
+          "old_offset": 5045,
+          "new_offset": 6705,
+          "old": "w214",
+          "new": "initialRowIndex"
+        },
+        {
+          "old_offset": 5094,
+          "new_offset": 6765,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 5167,
+          "new_offset": 6839,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 5179,
+          "new_offset": 6859,
+          "old": "w214",
+          "new": "initialRowIndex"
+        },
+        {
+          "old_offset": 5203,
+          "new_offset": 6894,
+          "old": "w214",
+          "new": "initialRowIndex"
+        },
+        {
+          "old_offset": 5290,
+          "new_offset": 6992,
+          "old": "Obj",
+          "new": "PartyMenuAbilityGroupGridAccess"
+        },
+        {
+          "old_offset": 5295,
+          "new_offset": 7025,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 5305,
+          "new_offset": 7043,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 5333,
+          "new_offset": 7079,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 5344,
+          "new_offset": 7091,
+          "old": "p218",
+          "new": "rows"
+        },
+        {
+          "old_offset": 5362,
+          "new_offset": 7109,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 5428,
+          "new_offset": 7183,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 5438,
+          "new_offset": 7201,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 5447,
+          "new_offset": 7218,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 5458,
+          "new_offset": 7237,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 5467,
+          "new_offset": 7254,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 5494,
+          "new_offset": 7289,
+          "old": "c",
+          "new": "selectedGroupId"
+        },
+        {
+          "old_offset": 5508,
+          "new_offset": 7317,
+          "old": "it",
+          "new": "row"
+        },
+        {
+          "old_offset": 5544,
+          "new_offset": 7354,
+          "old": "x",
+          "new": "detailView"
+        },
+        {
+          "old_offset": 5586,
+          "new_offset": 7405,
+          "old": "x",
+          "new": "detailView"
+        },
+        {
+          "old_offset": 5637,
+          "new_offset": 7465,
+          "old": "c",
+          "new": "selectedGroupId"
+        },
+        {
+          "old_offset": 5660,
+          "new_offset": 7502,
+          "old": "x",
+          "new": "detailView"
+        },
+        {
+          "old_offset": 5710,
+          "new_offset": 7561,
+          "old": "c",
+          "new": "selectedGroupId"
+        },
+        {
+          "old_offset": 5748,
+          "new_offset": 7613,
+          "old": "p",
+          "new": "labelElement"
+        },
+        {
+          "old_offset": 5814,
+          "new_offset": 7690,
+          "old": "p",
+          "new": "labelElement"
+        },
+        {
+          "old_offset": 5852,
+          "new_offset": 7739,
+          "old": "obj",
+          "new": "unit"
+        },
+        {
+          "old_offset": 5906,
+          "new_offset": 7794,
+          "old": "h22",
+          "new": "windowHeight"
+        },
+        {
+          "old_offset": 5918,
+          "new_offset": 7815,
+          "old": "h22",
+          "new": "windowHeight"
+        },
+        {
+          "old_offset": 5958,
+          "new_offset": 7864,
+          "old": "h22",
+          "new": "windowHeight"
+        },
+        {
+          "old_offset": 6001,
+          "new_offset": 7916,
+          "old": "h1c",
+          "new": "windowX"
+        },
+        {
+          "old_offset": 6015,
+          "new_offset": 7934,
+          "old": "h20",
+          "new": "windowWidth"
+        },
+        {
+          "old_offset": 6020,
+          "new_offset": 7947,
+          "old": "h22",
+          "new": "windowHeight"
+        },
+        {
+          "old_offset": 6065,
+          "new_offset": 8001,
+          "old": "o",
+          "new": "listChild"
+        }
+      ],
+      "identifier_edits": 218,
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "original": {
+        "path": "src/ov011/PartyMenu_UpdateItemLearningRow.c",
+        "sha256": "bcfb96aba27c857633da4aa34d51272fea01cab88234f1a26c524af4c9acf52b",
+        "bytes": 2052
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_UpdateItemLearningRow.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/root_scratch/ov011/PartyMenu_UpdateItemLearningRow.c",
+        "sha256": "e9e80f7ce2d3dd096d064d29fd0eefd63e2c345f00e6dcfded5d239fb088a357",
+        "bytes": 2897
+      },
+      "scratch_sha256": "e9e80f7ce2d3dd096d064d29fd0eefd63e2c345f00e6dcfded5d239fb088a357",
+      "changes": [
+        {
+          "old_offset": 45,
+          "new_offset": 45,
+          "old": "w0",
+          "new": "labelText"
+        },
+        {
+          "old_offset": 159,
+          "new_offset": 166,
+          "old": "Ent",
+          "new": "PartyMenuItemLearningRowAccess"
+        },
+        {
+          "old_offset": 209,
+          "new_offset": 243,
+          "old": "b200",
+          "new": "paletteIndex"
+        },
+        {
+          "old_offset": 253,
+          "new_offset": 295,
+          "old": "Sub",
+          "new": "PartyMenuLearningImageAccess"
+        },
+        {
+          "old_offset": 306,
+          "new_offset": 373,
+          "old": "Obj",
+          "new": "PartyMenuLearningElementAccess"
+        },
+        {
+          "old_offset": 384,
+          "new_offset": 478,
+          "old": "Obj2",
+          "new": "PartyMenuLearningMarkerAccess"
+        },
+        {
+          "old_offset": 442,
+          "new_offset": 561,
+          "old": "In",
+          "new": "PartyMenuLearningContextAccess"
+        },
+        {
+          "old_offset": 493,
+          "new_offset": 640,
+          "old": "rec",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 519,
+          "new_offset": 672,
+          "old": "In",
+          "new": "PartyMenuLearningContextAccess"
+        },
+        {
+          "old_offset": 523,
+          "new_offset": 704,
+          "old": "in",
+          "new": "context"
+        },
+        {
+          "old_offset": 563,
+          "new_offset": 749,
+          "old": "tab",
+          "new": "rowStorage"
+        },
+        {
+          "old_offset": 570,
+          "new_offset": 763,
+          "old": "Self",
+          "new": "PartyMenuItemLearningWindowAccess"
+        },
+        {
+          "old_offset": 629,
+          "new_offset": 851,
+          "old": "Obj",
+          "new": "PartyMenuLearningElementAccess"
+        },
+        {
+          "old_offset": 1104,
+          "new_offset": 1353,
+          "old": "Self",
+          "new": "PartyMenuItemLearningWindowAccess"
+        },
+        {
+          "old_offset": 1122,
+          "new_offset": 1400,
+          "old": "a",
+          "new": "rowElements"
+        },
+        {
+          "old_offset": 1136,
+          "new_offset": 1424,
+          "old": "c",
+          "new": "rowIndex"
+        },
+        {
+          "old_offset": 1149,
+          "new_offset": 1444,
+          "old": "tab",
+          "new": "rowStorage"
+        },
+        {
+          "old_offset": 1161,
+          "new_offset": 1463,
+          "old": "tab",
+          "new": "rowStorage"
+        },
+        {
+          "old_offset": 1170,
+          "new_offset": 1479,
+          "old": "Ent",
+          "new": "PartyMenuItemLearningRowAccess"
+        },
+        {
+          "old_offset": 1175,
+          "new_offset": 1511,
+          "old": "e",
+          "new": "learningRow"
+        },
+        {
+          "old_offset": 1180,
+          "new_offset": 1526,
+          "old": "Ent",
+          "new": "PartyMenuItemLearningRowAccess"
+        },
+        {
+          "old_offset": 1187,
+          "new_offset": 1560,
+          "old": "tab",
+          "new": "rowStorage"
+        },
+        {
+          "old_offset": 1203,
+          "new_offset": 1583,
+          "old": "c",
+          "new": "rowIndex"
+        },
+        {
+          "old_offset": 1215,
+          "new_offset": 1602,
+          "old": "Sub",
+          "new": "PartyMenuLearningImageAccess"
+        },
+        {
+          "old_offset": 1220,
+          "new_offset": 1632,
+          "old": "sub",
+          "new": "rowImage"
+        },
+        {
+          "old_offset": 1227,
+          "new_offset": 1644,
+          "old": "Sub",
+          "new": "PartyMenuLearningImageAccess"
+        },
+        {
+          "old_offset": 1234,
+          "new_offset": 1676,
+          "old": "tab",
+          "new": "rowStorage"
+        },
+        {
+          "old_offset": 1248,
+          "new_offset": 1697,
+          "old": "c",
+          "new": "rowIndex"
+        },
+        {
+          "old_offset": 1259,
+          "new_offset": 1715,
+          "old": "x",
+          "new": "progressVisibility"
+        },
+        {
+          "old_offset": 1263,
+          "new_offset": 1736,
+          "old": "e",
+          "new": "learningRow"
+        },
+        {
+          "old_offset": 1275,
+          "new_offset": 1758,
+          "old": "Obj",
+          "new": "PartyMenuLearningElementAccess"
+        },
+        {
+          "old_offset": 1280,
+          "new_offset": 1790,
+          "old": "o",
+          "new": "element"
+        },
+        {
+          "old_offset": 1291,
+          "new_offset": 1807,
+          "old": "e",
+          "new": "learningRow"
+        },
+        {
+          "old_offset": 1309,
+          "new_offset": 1835,
+          "old": "x",
+          "new": "progressVisibility"
+        },
+        {
+          "old_offset": 1346,
+          "new_offset": 1889,
+          "old": "rec",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 1354,
+          "new_offset": 1903,
+          "old": "c",
+          "new": "rowIndex"
+        },
+        {
+          "old_offset": 1398,
+          "new_offset": 1954,
+          "old": "a",
+          "new": "rowElements"
+        },
+        {
+          "old_offset": 1407,
+          "new_offset": 1973,
+          "old": "e",
+          "new": "learningRow"
+        },
+        {
+          "old_offset": 1410,
+          "new_offset": 1986,
+          "old": "w0",
+          "new": "labelText"
+        },
+        {
+          "old_offset": 1422,
+          "new_offset": 2005,
+          "old": "o",
+          "new": "element"
+        },
+        {
+          "old_offset": 1445,
+          "new_offset": 2034,
+          "old": "a",
+          "new": "rowElements"
+        },
+        {
+          "old_offset": 1491,
+          "new_offset": 2090,
+          "old": "o",
+          "new": "element"
+        },
+        {
+          "old_offset": 1494,
+          "new_offset": 2099,
+          "old": "x",
+          "new": "progressVisibility"
+        },
+        {
+          "old_offset": 1506,
+          "new_offset": 2128,
+          "old": "x",
+          "new": "progressVisibility"
+        },
+        {
+          "old_offset": 1542,
+          "new_offset": 2181,
+          "old": "o",
+          "new": "element"
+        },
+        {
+          "old_offset": 1580,
+          "new_offset": 2225,
+          "old": "e",
+          "new": "learningRow"
+        },
+        {
+          "old_offset": 1599,
+          "new_offset": 2254,
+          "old": "o",
+          "new": "element"
+        },
+        {
+          "old_offset": 1622,
+          "new_offset": 2283,
+          "old": "a",
+          "new": "rowElements"
+        },
+        {
+          "old_offset": 1666,
+          "new_offset": 2337,
+          "old": "o",
+          "new": "element"
+        },
+        {
+          "old_offset": 1669,
+          "new_offset": 2346,
+          "old": "x",
+          "new": "progressVisibility"
+        },
+        {
+          "old_offset": 1681,
+          "new_offset": 2375,
+          "old": "x",
+          "new": "progressVisibility"
+        },
+        {
+          "old_offset": 1713,
+          "new_offset": 2424,
+          "old": "o",
+          "new": "element"
+        },
+        {
+          "old_offset": 1716,
+          "new_offset": 2433,
+          "old": "e",
+          "new": "learningRow"
+        },
+        {
+          "old_offset": 1735,
+          "new_offset": 2462,
+          "old": "o",
+          "new": "element"
+        },
+        {
+          "old_offset": 1758,
+          "new_offset": 2491,
+          "old": "a",
+          "new": "rowElements"
+        },
+        {
+          "old_offset": 1776,
+          "new_offset": 2519,
+          "old": "sub",
+          "new": "rowImage"
+        },
+        {
+          "old_offset": 1811,
+          "new_offset": 2559,
+          "old": "o",
+          "new": "element"
+        },
+        {
+          "old_offset": 1820,
+          "new_offset": 2574,
+          "old": "in",
+          "new": "context"
+        },
+        {
+          "old_offset": 1865,
+          "new_offset": 2624,
+          "old": "o",
+          "new": "element"
+        },
+        {
+          "old_offset": 1871,
+          "new_offset": 2636,
+          "old": "sub",
+          "new": "rowImage"
+        },
+        {
+          "old_offset": 1892,
+          "new_offset": 2662,
+          "old": "sub",
+          "new": "rowImage"
+        },
+        {
+          "old_offset": 1941,
+          "new_offset": 2716,
+          "old": "o",
+          "new": "element"
+        },
+        {
+          "old_offset": 1944,
+          "new_offset": 2725,
+          "old": "sub",
+          "new": "rowImage"
+        },
+        {
+          "old_offset": 1949,
+          "new_offset": 2735,
+          "old": "b200",
+          "new": "paletteIndex"
+        },
+        {
+          "old_offset": 1960,
+          "new_offset": 2754,
+          "old": "o",
+          "new": "element"
+        },
+        {
+          "old_offset": 1985,
+          "new_offset": 2785,
+          "old": "Obj2",
+          "new": "PartyMenuLearningMarkerAccess"
+        },
+        {
+          "old_offset": 2011,
+          "new_offset": 2836,
+          "old": "a",
+          "new": "rowElements"
+        },
+        {
+          "old_offset": 2028,
+          "new_offset": 2863,
+          "old": "e",
+          "new": "learningRow"
+        }
+      ],
+      "identifier_edits": 68,
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "original": {
+        "path": "src/ov011/PartyMenu_CleanupConfiguredWindow.c",
+        "sha256": "b191d9a32ae5803a8b845b88c58c1aa3c03ddef6f3de8970a3f955f1de9100dc",
+        "bytes": 918
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_CleanupConfiguredWindow.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/root_scratch/ov011/PartyMenu_CleanupConfiguredWindow.c",
+        "sha256": "a41dceba8c1aa046c9ed2a181d1b94a0dc8187239f6f70b5ca9d68accb8eb69d",
+        "bytes": 1427
+      },
+      "scratch_sha256": "a41dceba8c1aa046c9ed2a181d1b94a0dc8187239f6f70b5ca9d68accb8eb69d",
+      "changes": [
+        {
+          "old_offset": 35,
+          "new_offset": 35,
+          "old": "O",
+          "new": "PartyMenuCleanupChildAccess"
+        },
+        {
+          "old_offset": 37,
+          "new_offset": 63,
+          "old": "O",
+          "new": "PartyMenuCleanupChildAccess"
+        },
+        {
+          "old_offset": 47,
+          "new_offset": 99,
+          "old": "O",
+          "new": "PartyMenuCleanupChildAccess"
+        },
+        {
+          "old_offset": 99,
+          "new_offset": 177,
+          "old": "O",
+          "new": "PartyMenuCleanupChildAccess"
+        },
+        {
+          "old_offset": 184,
+          "new_offset": 288,
+          "old": "Q",
+          "new": "PartyMenuCleanupContextAccess"
+        },
+        {
+          "old_offset": 203,
+          "new_offset": 335,
+          "old": "Self",
+          "new": "PartyMenuCleanupWindowAccess"
+        },
+        {
+          "old_offset": 208,
+          "new_offset": 364,
+          "old": "Self",
+          "new": "PartyMenuCleanupWindowAccess"
+        },
+        {
+          "old_offset": 221,
+          "new_offset": 401,
+          "old": "Self",
+          "new": "PartyMenuCleanupWindowAccess"
+        },
+        {
+          "old_offset": 251,
+          "new_offset": 455,
+          "old": "O",
+          "new": "PartyMenuCleanupChildAccess"
+        },
+        {
+          "old_offset": 254,
+          "new_offset": 484,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 274,
+          "new_offset": 512,
+          "old": "Q",
+          "new": "PartyMenuCleanupContextAccess"
+        },
+        {
+          "old_offset": 277,
+          "new_offset": 543,
+          "old": "q",
+          "new": "context"
+        },
+        {
+          "old_offset": 319,
+          "new_offset": 591,
+          "old": "f1dc",
+          "new": "cleanupCallback"
+        },
+        {
+          "old_offset": 325,
+          "new_offset": 608,
+          "old": "Self",
+          "new": "PartyMenuCleanupWindowAccess"
+        },
+        {
+          "old_offset": 468,
+          "new_offset": 775,
+          "old": "Self",
+          "new": "PartyMenuCleanupWindowAccess"
+        },
+        {
+          "old_offset": 517,
+          "new_offset": 848,
+          "old": "Self",
+          "new": "PartyMenuCleanupWindowAccess"
+        },
+        {
+          "old_offset": 545,
+          "new_offset": 900,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 563,
+          "new_offset": 926,
+          "old": "O",
+          "new": "PartyMenuCleanupChildAccess"
+        },
+        {
+          "old_offset": 566,
+          "new_offset": 955,
+          "old": "p",
+          "new": "nestedChild"
+        },
+        {
+          "old_offset": 576,
+          "new_offset": 975,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 586,
+          "new_offset": 993,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 610,
+          "new_offset": 1025,
+          "old": "p",
+          "new": "nestedChild"
+        },
+        {
+          "old_offset": 646,
+          "new_offset": 1071,
+          "old": "p",
+          "new": "nestedChild"
+        },
+        {
+          "old_offset": 676,
+          "new_offset": 1111,
+          "old": "p",
+          "new": "nestedChild"
+        },
+        {
+          "old_offset": 686,
+          "new_offset": 1131,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 696,
+          "new_offset": 1149,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 720,
+          "new_offset": 1181,
+          "old": "p",
+          "new": "nestedChild"
+        },
+        {
+          "old_offset": 772,
+          "new_offset": 1243,
+          "old": "p",
+          "new": "nestedChild"
+        },
+        {
+          "old_offset": 811,
+          "new_offset": 1292,
+          "old": "f1dc",
+          "new": "cleanupCallback"
+        },
+        {
+          "old_offset": 838,
+          "new_offset": 1330,
+          "old": "f1dc",
+          "new": "cleanupCallback"
+        },
+        {
+          "old_offset": 905,
+          "new_offset": 1408,
+          "old": "q",
+          "new": "context"
+        }
+      ],
+      "identifier_edits": 31,
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "original": {
+        "path": "src/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.c",
+        "sha256": "a69b105a14dd45f1a8a26df5db66b391ad2d4f2332084f5d85cf3854c7b45c8b",
+        "bytes": 1291
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_03/root_check/scratch/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/root_scratch/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.c",
+        "sha256": "a2c0748ede822895460e2024eddf56ff942c18f1065f94ac46539ef8d3c8fe5d",
+        "bytes": 1667
+      },
+      "scratch_sha256": "a2c0748ede822895460e2024eddf56ff942c18f1065f94ac46539ef8d3c8fe5d",
+      "changes": [
+        {
+          "old_offset": 139,
+          "new_offset": 139,
+          "old": "Rec",
+          "new": "PartyMenuAbilityCategoryGridAccess"
+        },
+        {
+          "old_offset": 190,
+          "new_offset": 221,
+          "old": "h5ec",
+          "new": "viewCode"
+        },
+        {
+          "old_offset": 198,
+          "new_offset": 233,
+          "old": "Inner",
+          "new": "PartyMenuAbilityCategoryContextAccess"
+        },
+        {
+          "old_offset": 246,
+          "new_offset": 313,
+          "old": "Rec",
+          "new": "PartyMenuAbilityCategoryGridAccess"
+        },
+        {
+          "old_offset": 251,
+          "new_offset": 349,
+          "old": "rec",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 277,
+          "new_offset": 381,
+          "old": "Inner",
+          "new": "PartyMenuAbilityCategoryContextAccess"
+        },
+        {
+          "old_offset": 284,
+          "new_offset": 420,
+          "old": "in",
+          "new": "context"
+        },
+        {
+          "old_offset": 356,
+          "new_offset": 497,
+          "old": "tab",
+          "new": "rowStorage"
+        },
+        {
+          "old_offset": 363,
+          "new_offset": 511,
+          "old": "Self",
+          "new": "PartyMenuAbilityCategoryClearAccess"
+        },
+        {
+          "old_offset": 610,
+          "new_offset": 789,
+          "old": "Self",
+          "new": "PartyMenuAbilityCategoryClearAccess"
+        },
+        {
+          "old_offset": 635,
+          "new_offset": 845,
+          "old": "Rec",
+          "new": "PartyMenuAbilityCategoryGridAccess"
+        },
+        {
+          "old_offset": 640,
+          "new_offset": 881,
+          "old": "r",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 650,
+          "new_offset": 899,
+          "old": "rec",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 676,
+          "new_offset": 931,
+          "old": "ent",
+          "new": "categoryRow"
+        },
+        {
+          "old_offset": 689,
+          "new_offset": 952,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "old_offset": 700,
+          "new_offset": 966,
+          "old": "r",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 754,
+          "new_offset": 1028,
+          "old": "r",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 764,
+          "new_offset": 1046,
+          "old": "r",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 773,
+          "new_offset": 1063,
+          "old": "r",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 784,
+          "new_offset": 1082,
+          "old": "r",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 793,
+          "new_offset": 1099,
+          "old": "r",
+          "new": "listChild"
+        },
+        {
+          "old_offset": 812,
+          "new_offset": 1126,
+          "old": "ent",
+          "new": "categoryRow"
+        },
+        {
+          "old_offset": 824,
+          "new_offset": 1146,
+          "old": "tab",
+          "new": "rowStorage"
+        },
+        {
+          "old_offset": 846,
+          "new_offset": 1175,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "old_offset": 898,
+          "new_offset": 1230,
+          "old": "in",
+          "new": "context"
+        },
+        {
+          "old_offset": 902,
+          "new_offset": 1239,
+          "old": "h5ec",
+          "new": "viewCode"
+        },
+        {
+          "old_offset": 956,
+          "new_offset": 1297,
+          "old": "ent",
+          "new": "categoryRow"
+        },
+        {
+          "old_offset": 985,
+          "new_offset": 1334,
+          "old": "ent",
+          "new": "categoryRow"
+        },
+        {
+          "old_offset": 1017,
+          "new_offset": 1374,
+          "old": "ent",
+          "new": "categoryRow"
+        },
+        {
+          "old_offset": 1116,
+          "new_offset": 1481,
+          "old": "ent",
+          "new": "categoryRow"
+        },
+        {
+          "old_offset": 1174,
+          "new_offset": 1547,
+          "old": "o",
+          "new": "unit"
+        }
+      ],
+      "identifier_edits": 31,
+      "exact_inverse": true,
+      "non_identifier_bytes_exact": true
+    }
+  ],
+  "owners": 9,
+  "identifier_edits": 424,
+  "all99_allowed_pairs_observed": true,
+  "all_comments_strings_numbers_operators_whitespace_exact": true,
+  "selected_binding_identity_authority": "Exact Root rebind AST check plus original live declaration selectors; this author lexical audit is not independent peer scope reconstruction.",
+  "historical_verdict_sha256_field": "Rootreceipt points to author early_component,not a peer verdict; final independent review still required.",
+  "source_macro_definitions": 0,
+  "header_macros4_exact": true,
+  "author_compiler_native_rebind_or_production_actions": 0
+}

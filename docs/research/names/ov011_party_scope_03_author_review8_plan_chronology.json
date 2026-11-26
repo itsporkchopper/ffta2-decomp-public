@@ -1,0 +1,39 @@
+{
+  "status": "ACTUAL_PRE_PROPOSAL_REASON_PRECISION_ONLY",
+  "initial_map": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/drafts/01_before_stride_wording_precision/map.tsv",
+    "sha256": "42d40bf6ebd8b2d1e15128e1099d30c655d8509c9146bc59a963278493259098",
+    "bytes": 20601
+  },
+  "final_map": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/map.tsv",
+    "sha256": "7d9831cf15896e4faef6473c625fb9869581a1f4515d27602a97e3d33acf265d",
+    "bytes": 20614
+  },
+  "first4columns_and_order_exact": true,
+  "reason_changes": [
+    {
+      "identity": {
+        "function_symbol": "PartyMenu_UpdateItemLearningRow",
+        "scope": "local:PartyMenu_UpdateItemLearningRow:line60",
+        "old": "sub",
+        "new": "rowImage"
+      },
+      "old_reason": "Existing208-byte-stride image access at storage+88+rowIndex*208; only512-byte upload/palette/gate behavior known, raw gap bytes unchanged.",
+      "new_reason": "Existing0x208-byte (520-byte) stride image access at storage+88+rowIndex*208; only512-byte upload/palette/gate behavior known, raw gap bytes unchanged."
+    }
+  ],
+  "first_draft_proposed_sources": 0,
+  "first_draft_compiler_runs": 0,
+  "metadata_history_precision": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/author_review8/history_precision.json",
+    "sha256": "af746fcd5446ff2e5939be84f69b4a748889f53ac495616aacca90af15607f11",
+    "bytes": 12723
+  },
+  "Root_actual_scratch": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/root_check/receipt.json",
+    "sha256": "9e1754537b9c60846910453644a8546f5f608ad05af6517638153905c76b208c",
+    "bytes": 3815
+  },
+  "author_compiler_native_actions": 0
+}

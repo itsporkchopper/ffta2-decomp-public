@@ -18,10 +18,14 @@ Live coverage is 3698/9961 named symbols, 3673 registry entries,
 3288 canonical rows (3193 accepts and 95 drops), and 8572
 scoped bindings across 51 maps.
 
-Scope03 has 99 proposed bindings in nine C files and full 424-edit
-scratch verification (9e175453). The exact author map is frozen and
-independent review is next. Comparator-key review, other OV011 helper
-research, and evidence holds remain open.
+Scope03 has 99 reviewed and applied bindings in nine C files.
+All 424 edits reproduced with token, AST, and native equality
+(c756e04b). The ROM gate will raise scoped coverage to 8671
+bindings across 52 maps.
+
+Two helper groups have 23 candidate function names and an exact
+55-source preview over Scope03 (de01049a). Independent review is
+underway. The comparator follow-up preserves all eleven holds.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

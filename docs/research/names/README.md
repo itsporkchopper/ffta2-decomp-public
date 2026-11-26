@@ -204,3 +204,7 @@ The [follow-up unit sort key review](ov011_unit_sort_keys_02_report.md)
 records the exact property, comparator and consumer behavior for the
 eleven unresolved keys. The [reviewed holds](ov011_unit_sort_keys_02_reviewed.tsv)
 remain research records.
+
+[OV011 Party Menu scope03](ov011_party_scope_03_evidence.md)
+records 99 bindings in nine files. Independent reconstruction reproduced
+424 edits and checked 34 field spans.

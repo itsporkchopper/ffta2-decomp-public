@@ -1,0 +1,150 @@
+{
+  "head": "9f8c8273712b50fe025725407f50b2384ffee294",
+  "targets_sha256": "8f29843f5e68ca6a51899613db66a2f8b8f030e51bc0c84ec0f97a6b52d8af37",
+  "records": [
+    {
+      "owner": "PartyMenu_ClearAbilityListLabel",
+      "source_path": "src/ov011/PartyMenu_ClearAbilityListLabel.c",
+      "source_sha256": "e3eaa7ac3347c4aa0067b4c8e5812a2e267f4d3db881901ad1019edf689b6028",
+      "brief": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearAbilityListLabel.brief.txt",
+      "brief_sha256": "82734d9e21510c49bccccf570b917e1c83001fa33d72a0c4eb04dbf40bbc07c0",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearAbilityListLabel.decls.tsv",
+      "decls_sha256": "da28000c5e17a6278eae7deeb372b1218d10d5462f8262f308aaa84883656b15",
+      "decls_rows": 7
+    },
+    {
+      "owner": "PartyMenu_AdvanceBankSelection",
+      "source_path": "src/ov011/PartyMenu_AdvanceBankSelection.c",
+      "source_sha256": "5af464e0f52522ffcb83dd786afbbfac0909e7e9745e7ab7ed3a36869a83e1bb",
+      "brief": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_AdvanceBankSelection.brief.txt",
+      "brief_sha256": "7f397034ec05d95960b8f82ecbeaa241421b4badde8fb0d86a7b486c85c75638",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_AdvanceBankSelection.decls.tsv",
+      "decls_sha256": "c91cd8241985a51e9b8d908be3dbb20bfaf8f5437b56e7293ac639be430ea12b",
+      "decls_rows": 18
+    },
+    {
+      "owner": "PartyMenu_ReleaseBankedPanelResources",
+      "source_path": "src/ov011/PartyMenu_ReleaseBankedPanelResources.c",
+      "source_sha256": "908878858c217a8766da02400baeb7c526389b0c5eca9a76c15fc0a54afe937c",
+      "brief": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ReleaseBankedPanelResources.brief.txt",
+      "brief_sha256": "3bf1b9f77f0be361f22d2105b9784c04b24eb358f012f1ce015cace61ab94f3d",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ReleaseBankedPanelResources.decls.tsv",
+      "decls_sha256": "508a8b5c887516dd6d40e714dd60888944a94725a2d0bc8712cbaa2fa490a870",
+      "decls_rows": 10
+    },
+    {
+      "owner": "PartyMenu_ClearAbilityGroupLabel",
+      "source_path": "src/ov011/PartyMenu_ClearAbilityGroupLabel.c",
+      "source_sha256": "ce54c9dcfe46d5b8e3657bfc254e01415d8c604034da068527a1eb28c5984c86",
+      "brief": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearAbilityGroupLabel.brief.txt",
+      "brief_sha256": "7119e9bc904c8898321aae8c63d4be2b45962ee46aad4a2e71094a6fbb635448",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearAbilityGroupLabel.decls.tsv",
+      "decls_sha256": "a0747331d7a073c3be8b56e4b745a2a1649f739c3339b0261db05425bf769341",
+      "decls_rows": 6
+    },
+    {
+      "owner": "PartyMenu_ClearBankTabLabel",
+      "source_path": "src/ov011/PartyMenu_ClearBankTabLabel.c",
+      "source_sha256": "fc577d91190ad185f719338433af670e5a12c35ac954f4c1397fc525acca8897",
+      "brief": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearBankTabLabel.brief.txt",
+      "brief_sha256": "a546a4b877510d61b0f751c08a87e45e3369edd87c1a9893af42b4bba8c250ec",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearBankTabLabel.decls.tsv",
+      "decls_sha256": "70a5112966a117d5fe2a762ad3ff00b95826a08bcd47c0642cb3d1cb20e1c57b",
+      "decls_rows": 1
+    },
+    {
+      "owner": "PartyMenu_ClearItemNameLabel",
+      "source_path": "src/ov011/PartyMenu_ClearItemNameLabel.c",
+      "source_sha256": "85a7d95ce63e178d0e9c299f9de0990d40f0ec0ba2d67b270945c7f900176f0a",
+      "brief": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearItemNameLabel.brief.txt",
+      "brief_sha256": "3b2676ab6fc1eb48770a77a810a534a8c94a063a5b2e8f5fde08b8211425ac58",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ClearItemNameLabel.decls.tsv",
+      "decls_sha256": "803cbb51a61f4495dfec7b45356f952c1d53cae05e029bc64f5604d7866c48a9",
+      "decls_rows": 1
+    },
+    {
+      "owner": "PartyMenu_AdvanceUnitEntryIndex",
+      "source_path": "src/ov011/PartyMenu_AdvanceUnitEntryIndex.c",
+      "source_sha256": "51ea340c8e6f3bef339bfad12412813c18fa4d8c122e1fde21c2ac51cd6041b2",
+      "brief": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_AdvanceUnitEntryIndex.brief.txt",
+      "brief_sha256": "a7fb353b8688b03f068974bb7727509e9f21a49fe275d9482112a15cd67aafa9",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_AdvanceUnitEntryIndex.decls.tsv",
+      "decls_sha256": "f8886119712210c82c2335d940ff6ab34f2f8896243283e4777a3b8482dff0d4",
+      "decls_rows": 15
+    },
+    {
+      "owner": "PartyMenu_BuildAbilityGroupRows",
+      "source_path": "src/ov011/PartyMenu_BuildAbilityGroupRows.c",
+      "source_sha256": "b5aa2f31be6f895ded6a839383066f93a57111a0a530cc6937ab305318588381",
+      "brief": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_BuildAbilityGroupRows.brief.txt",
+      "brief_sha256": "d16ec82aa859d3c72dcecdc988d4a01152f6988a9283223768b3e7073a0f152e",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_BuildAbilityGroupRows.decls.tsv",
+      "decls_sha256": "d1f5cca6500279b0516ac06fb7ce20640488de8ff3581368582d7b666e03e92a",
+      "decls_rows": 66
+    },
+    {
+      "owner": "PartyMenu_UpdateItemLearningRow",
+      "source_path": "src/ov011/PartyMenu_UpdateItemLearningRow.c",
+      "source_sha256": "bcfb96aba27c857633da4aa34d51272fea01cab88234f1a26c524af4c9acf52b",
+      "brief": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_UpdateItemLearningRow.brief.txt",
+      "brief_sha256": "11b190846fbf785f0bd555f3537a7dc1409bf1dcfce0e02ecab498106bc3fc88",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_UpdateItemLearningRow.decls.tsv",
+      "decls_sha256": "eec8205d5b1f97de9cd534fad6e3fad2cfc6c2c81f3fccf7e011bdcd821eaedd",
+      "decls_rows": 40
+    },
+    {
+      "owner": "PartyMenu_FreeWindowStorage",
+      "source_path": "src/ov011/PartyMenu_FreeWindowStorage.c",
+      "source_sha256": "c175a343a703bae26346443bb51d19315053027bf32dae034b8a53cac0688d93",
+      "brief": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_FreeWindowStorage.brief.txt",
+      "brief_sha256": "9f63536257e99a8470546916a84ff4cdd3f24775c88844a75e80b4455d898d66",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_FreeWindowStorage.decls.tsv",
+      "decls_sha256": "e8c3c1b6dd9ce6e1d2db42458f2804886b5f3d612156d42424f0542a870beb3e",
+      "decls_rows": 1
+    },
+    {
+      "owner": "PartyMenu_CleanupConfiguredWindow",
+      "source_path": "src/ov011/PartyMenu_CleanupConfiguredWindow.c",
+      "source_sha256": "b191d9a32ae5803a8b845b88c58c1aa3c03ddef6f3de8970a3f955f1de9100dc",
+      "brief": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_CleanupConfiguredWindow.brief.txt",
+      "brief_sha256": "a9a72b34e5f44058d21401054ca176f17e694e5cd8910fa33b3ef135b16536dc",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_CleanupConfiguredWindow.decls.tsv",
+      "decls_sha256": "9d5b1d7ee45f0a138234521f33a0f7d89d47a903f6495b8ad980a9d32ffa5466",
+      "decls_rows": 21
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "source_path": "src/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.c",
+      "source_sha256": "a69b105a14dd45f1a8a26df5db66b391ad2d4f2332084f5d85cf3854c7b45c8b",
+      "brief": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ProcessAbilityCategoryClearRequest.brief.txt",
+      "brief_sha256": "cc1a5709432d1ddbe53b1b12640fd553726ed5dea84ff50be67717771726ad3d",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov011_party_scope_03/current/PartyMenu_ProcessAbilityCategoryClearRequest.decls.tsv",
+      "decls_sha256": "9f9bf490736819ba34bd652dceeeb8800ecce0f23929648c77f1d9e62fbe9b9e",
+      "decls_rows": 26
+    }
+  ]
+}
