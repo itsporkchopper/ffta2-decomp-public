@@ -1,0 +1,116 @@
+{
+  "status": "PASS273_FROZEN_AUTHOR_AND_ACTUAL_CURRENT_STAGE",
+  "metadata": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/author_review8/final_metadata.json",
+    "sha256": "b67a0c1ddfa57c10c63439ac76f3eb12b5ca2487be9cd2ffb4d2e7a244f5644e",
+    "bytes": 3626
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/author_review8/inventory.tsv",
+    "sha256": "742e357bffd172d14a5084b129d3b3a394e492f65d05cdf281fc08997067d42c",
+    "bytes": 57952
+  },
+  "author_artifacts": 273,
+  "all_author_core_and_required_companions_hash_exact": true,
+  "direct_target_decisions": [],
+  "durable_tables_scanned": 405,
+  "backend_c37a8_original_full_prefix_and_rows": [
+    {
+      "original_full_table": {
+        "sha256": "88becf22a61d4522389a2655150b5755d9693d7a2d475c547e638d2fe7e1002b",
+        "bytes": 26069
+      },
+      "current_table": {
+        "path": "docs/research/names/C_main_high.tsv",
+        "sha256": "88becf22a61d4522389a2655150b5755d9693d7a2d475c547e638d2fe7e1002b",
+        "bytes": 26069
+      },
+      "original_prefix_exact": true,
+      "row": {
+        "path": "docs/research/names/C_main_high.tsv",
+        "table_sha256": "88becf22a61d4522389a2655150b5755d9693d7a2d475c547e638d2fe7e1002b",
+        "line": 160,
+        "cells": [
+          "func",
+          "func_020c37a8",
+          "Rec_HasFlag1Or4OrStatus",
+          "low",
+          "True when record property 8 has bit 1 or 4 set or func_020635d0(o, 0x1e/0x1d/0xa) is nonzero; meaning of the bits and ids not established."
+        ]
+      }
+    },
+    {
+      "original_full_table": {
+        "sha256": "c40e229f89d4dd48bb23d7cdb534b1d3c66685da56e4c287c5274cf8a268678a",
+        "bytes": 834807
+      },
+      "current_table": {
+        "path": "docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "68fe456ac75fa8399e0f9d526044226d8b75903e38d8ea4a2799268e9adb0d63",
+        "bytes": 842367
+      },
+      "original_prefix_exact": true,
+      "row": {
+        "path": "docs/research/names/verified-2026-11-23.tsv",
+        "table_sha256": "c40e229f89d4dd48bb23d7cdb534b1d3c66685da56e4c287c5274cf8a268678a",
+        "line": 468,
+        "cells": [
+          "func",
+          "func_020c37a8",
+          "",
+          "drop",
+          "The compound unit predicate combines record flags and three indexed unit bits whose common gameplay meaning is unproved; inspect its target-confirmation and AI callers."
+        ]
+      }
+    }
+  ],
+  "later_OV005_metadata_name_composition": [
+    {
+      "old_source": "func_ov005_0213387c",
+      "current_source": "AuctionSub_HandleActionChoiceListMessage",
+      "module": "ov005",
+      "site": 34814596,
+      "cause": "Exact reviewed OV005 alias changes metadata source spelling only; original address/word/qualification stays."
+    },
+    {
+      "old_source": "func_ov005_0213788c",
+      "current_source": "AuctionSub_RunCounterAndFlagLists",
+      "module": "ov005",
+      "site": 34831000,
+      "cause": "Exact reviewed OV005 alias changes metadata source spelling only; original address/word/qualification stays."
+    },
+    {
+      "old_source": "func_ov005_0213788c",
+      "current_source": "AuctionSub_RunCounterAndFlagLists",
+      "module": "ov005",
+      "site": 34831008,
+      "cause": "Exact reviewed OV005 alias changes metadata source spelling only; original address/word/qualification stays."
+    },
+    {
+      "old_source": "func_ov005_0213788c",
+      "current_source": "AuctionSub_RunCounterAndFlagLists",
+      "module": "ov005",
+      "site": 34830764,
+      "cause": "Exact reviewed OV005 alias changes metadata source spelling only; original address/word/qualification stays."
+    },
+    {
+      "old_source": "func_ov005_0213788c",
+      "current_source": "AuctionSub_RunCounterAndFlagLists",
+      "module": "ov005",
+      "site": 34830976,
+      "cause": "Exact reviewed OV005 alias changes metadata source spelling only; original address/word/qualification stays."
+    }
+  ],
+  "actual_later_gate": {
+    "path": "build/research/names/naming-pass1/main_sprite_lifecycle_scope_01/combined_auction_sprite_full_gate.json",
+    "sha256": "199f9e422f0fae3e3e0a1d07870d302228b45dbe22001c31110ee5cf88d0d57e",
+    "bytes": 42257
+  },
+  "original22ed_and_initial102_additive103_stages_preserved": true,
+  "exact_all16_names_reasons_dispositions_order_retained": true,
+  "Root_old_c0224_certification": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/affected_caller/receipt.json",
+    "sha256": "5535879089c7ce903e362667a1d47cd0b11ed56142a5c43a86d9e6cdbe44fe81"
+  },
+  "no_new_compiler_native_or_source_work": true
+}

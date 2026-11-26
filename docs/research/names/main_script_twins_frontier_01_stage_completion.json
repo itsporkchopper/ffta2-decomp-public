@@ -1,0 +1,122 @@
+{
+  "status": "PASS103_CURRENT_COMPLETE_MODELS_AND_ALL18_AFFECTED_C",
+  "original102": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/author_review8/complete102_ROM_models.json",
+    "sha256": "53b224345e25e9c4d1eb62b4f6d1703178784b3a4d3ea7a6be347ca3518ada5e",
+    "bytes": 1604956
+  },
+  "additive_caller": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/author_review8/affected1_models.json",
+    "sha256": "0fcf99aeeb4ef414ff5b8b1fe30a7ed9a9a1f288d0fbb9af90a403971231e1e9",
+    "bytes": 2453
+  },
+  "original_projection": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/author_review8/current_source_projection.json",
+    "sha256": "957576bb61663262e5f3a2ea5ff89a5416224b330c4e0fadca842b29378dfe62",
+    "bytes": 1275326
+  },
+  "native_caller_receipt": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/affected_caller/receipt.json",
+    "sha256": "5535879089c7ce903e362667a1d47cd0b11ed56142a5c43a86d9e6cdbe44fe81",
+    "bytes": 643
+  },
+  "all_current7711_input_pins_exact": true,
+  "all103_current_source_pins_exact": true,
+  "effects": [
+    {
+      "path": "src/main/func_02066d94.c",
+      "current_source_sha256": "6fc8170c8d716f88a58081f05c52ec91d2271fa1cd93dd8f5810bf440b4feb67",
+      "complete_model": "func_02066d94"
+    },
+    {
+      "path": "src/main/func_02066dc8.c",
+      "current_source_sha256": "6ed447b0516a617d2a76f99f68dc604911c447da4b769ce1b05720b4a07002b0",
+      "complete_model": "func_02066dc8"
+    },
+    {
+      "path": "src/main/func_02068af0.c",
+      "current_source_sha256": "9e67b75f5fa40d7c00e9077f5b38c9a287ad089d3b5f94762d37053e4f075180",
+      "complete_model": "func_02068af0"
+    },
+    {
+      "path": "src/main/func_02068b60.c",
+      "current_source_sha256": "1efa033b18913280a138cf6c5dc22342a619ea115beaf45a94cb2829972f39f0",
+      "complete_model": "func_02068b60"
+    },
+    {
+      "path": "src/main/func_020691c4.c",
+      "current_source_sha256": "87eea5b04b8769461f1ea19580ac8a2665f936d953e4036f7a937457f0318c8d",
+      "complete_model": "func_020691c4"
+    },
+    {
+      "path": "src/main/func_02069508.c",
+      "current_source_sha256": "9bdcd8d4fbe8fc5cb3bf6fd77d2ac006bee8fd55564b54082b9331e83b45abcc",
+      "complete_model": "func_02069508"
+    },
+    {
+      "path": "src/main/func_0206a370.c",
+      "current_source_sha256": "b4cc4955dc492c95cdc43ef85041f15fdcbf202e195c2598e276a3363794cbf4",
+      "complete_model": "func_0206a370"
+    },
+    {
+      "path": "src/main/func_0206a70c.c",
+      "current_source_sha256": "2713c66a29744497e5372978a4dff30b8f7c9a44a6a6e82253ea75f2a3dba1b0",
+      "complete_model": "func_0206a70c"
+    },
+    {
+      "path": "src/main/func_0206b21c.c",
+      "current_source_sha256": "7ab5bac0969f40b62ec359d0123982ae2588e183db9b38b830628553293db126",
+      "complete_model": "func_0206b21c"
+    },
+    {
+      "path": "src/main/func_0206b334.c",
+      "current_source_sha256": "c21db61cb6ac89146f0429dee97e6bbb778d89382e57251d29814b55b9982b79",
+      "complete_model": "func_0206b334"
+    },
+    {
+      "path": "src/main/func_0208a340.c",
+      "current_source_sha256": "cf797cfb6ead006792f3e4990a1415b6d985063ec47722a18368b0d31669ab67",
+      "complete_model": "func_0208a340"
+    },
+    {
+      "path": "src/main/func_0209ec04.c",
+      "current_source_sha256": "adce76217d4ccd87d5d7ae980849a9c9a51960d71af8c7c5044c1401c5328605",
+      "complete_model": "func_0209ec04"
+    },
+    {
+      "path": "src/main/func_0209ece4.c",
+      "current_source_sha256": "4dd28b0cc3dff5ac7c2fc6babaa8f8a857c127d2e71fc2261ae7cee8e4aff474",
+      "complete_model": "func_0209ece4"
+    },
+    {
+      "path": "src/main/func_020c0224.c",
+      "current_source_sha256": "8aa19bbea477ba0f63226d20b4eb81d93ec7ebda43291aba7a7c289b199731e5",
+      "complete_model": "func_020c0224"
+    },
+    {
+      "path": "src/main/func_020c2368.c",
+      "current_source_sha256": "b9995427a27f29f113e41d9eb951e84d3b3a94e683ad888599aa6885147579dc",
+      "complete_model": "func_020c2368"
+    },
+    {
+      "path": "src/main/func_020d9070.c",
+      "current_source_sha256": "675f4cf15a9d09f9ae0032e0d244ddf270e0776d6cf6b60a9ddcb1b0aed7270a",
+      "complete_model": "func_020d9070"
+    },
+    {
+      "path": "src/main/func_021138f0.c",
+      "current_source_sha256": "30da6df8fef740abe7405e6ea53f04cc07b1f1dd882206fd658844ec1873b5c7",
+      "complete_model": "func_021138f0"
+    },
+    {
+      "path": "src/main/func_02113908.c",
+      "current_source_sha256": "b6219472323a0c4656f5a0ef4089cdd151f321f02bd4cd3f850f641bd490cfb8",
+      "complete_model": "func_02113908"
+    }
+  ],
+  "limits": [
+    "The extra caller020c0224 is a zero-formal void-C wrapper of0208a340; it is not a new primary or a direction-query caller. Preserve the void declaration and physical return behavior.",
+    "Root identifies current5e7b77f2 as tools/rebind+tests only relative to production stage; this author rechecks actual103 source and7711 production pins rather than inferring tool or source equality from commit labels.",
+    "First43,20,25,10,4 and1 actual native authority stages remain distinct. Original102 and early missing-caller observation are not rewritten."
+  ]
+}

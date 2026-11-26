@@ -1,0 +1,74 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT16_FUNCTION_ALIASES_RETAIN27_HOLDS",
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/independent_sdk/reviewed.tsv",
+    "sha256": "031a697cbfede563209ed29348168e0486b3a940ad1a842fcb5ec8348644afe6",
+    "bytes": 10129
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/independent_sdk/accepted.tsv",
+    "sha256": "2789898d2b277681ef97609252c8d050b7bb8a4c40fb859b035267ac6dbd841e",
+    "bytes": 5541
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/independent_sdk/held.tsv",
+    "sha256": "f40358cfa0e28b0c8faab7150446451d1216635ccd2f4f6024316e04716ae717",
+    "bytes": 4588
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/author_review8/final_metadata.json",
+    "sha256": "b67a0c1ddfa57c10c63439ac76f3eb12b5ca2487be9cd2ffb4d2e7a244f5644e",
+    "bytes": 3626
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/author_review8/inventory.tsv",
+    "sha256": "742e357bffd172d14a5084b129d3b3a394e492f65d05cdf281fc08997067d42c",
+    "bytes": 57952
+  },
+  "core": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/independent_sdk/core_proofs.json",
+    "sha256": "0b6b7a65c6053279263ba06b17b0b82bfb6c0f2e62189ff6d8f51a8a2349ec9c",
+    "bytes": 903093
+  },
+  "enclosing_history": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/independent_sdk/enclosing_and_history_proofs.json",
+    "sha256": "980a7e7413a2f9126eb7d8f503e327aae9827c9fe53e40106fc8c31e2bf8a8f3",
+    "bytes": 4679
+  },
+  "precision": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/independent_sdk/peer_precision.json",
+    "sha256": "8610819274ee97fe598236e3c0087f5cf0f63b86c853bb60d75257a080a9f81a",
+    "bytes": 1314
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/independent_sdk/report.md",
+    "sha256": "2cae5c777557b4aaa88fbe92b747ffa7f0d47f5357c591d0e63872a5c315cf24",
+    "bytes": 1465
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/independent_sdk/durable_requirements.json",
+    "sha256": "935e932738f5c2a6940226957f81b1fb9b14dd50f6274c30ef5a45fba88b70b5",
+    "bytes": 8776
+  },
+  "counts": {
+    "candidates": 43,
+    "accepted": 16,
+    "research_holds": 27,
+    "author_artifacts": 273,
+    "complete_C_models": 103,
+    "original_images": 21,
+    "qualified_outgoing_records": 268,
+    "physical_outgoing_words": 266,
+    "incoming_metadata_records": 2013,
+    "affected_C": 18,
+    "source_identifier_edits": 20,
+    "C_moves": 16,
+    "config_files": 2,
+    "config_tokens": 32
+  },
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "no_old_drop_revival_requested": true,
+  "no_peer_compiler_native_Git_cache_source_actions": true
+}

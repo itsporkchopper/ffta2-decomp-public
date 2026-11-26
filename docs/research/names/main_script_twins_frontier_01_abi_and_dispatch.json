@@ -1,0 +1,1065 @@
+{
+  "status": "PASS_ORIGINAL_PHYSICAL_ARGUMENTS_AND_QUALIFIED_DISPATCH",
+  "hidden_r0_chains": [
+    {
+      "owner": "func_0208a5a4",
+      "callee": "func_02086dfc",
+      "call_site": 34121128,
+      "call_word": "0xebfff213",
+      "prefix_words": [
+        {
+          "at": 34121124,
+          "word": "0xe92d4008"
+        }
+      ],
+      "meaning": "Raw incoming query selector is preserved despite a zero-formal caller declaration; this owner remains held."
+    },
+    {
+      "owner": "func_021138f0",
+      "callee": "func_020f00d4",
+      "call_site": 34683124,
+      "call_word": "0xebff71f6",
+      "prefix_words": [
+        {
+          "at": 34683120,
+          "word": "0xe92d4010"
+        }
+      ],
+      "meaning": "Value-query input remains incoming r0; called receiver chooses one of four stock-item slots."
+    },
+    {
+      "owner": "func_02113908",
+      "callee": "func_020f00f8",
+      "call_site": 34683148,
+      "call_word": "0xebff71f9",
+      "prefix_words": [
+        {
+          "at": 34683144,
+          "word": "0xe92d4010"
+        }
+      ],
+      "meaning": "Value-query input remains incoming r0; called receiver implements exact reverse indexing."
+    },
+    {
+      "owner": "UnitActor_FindUnitAtTile",
+      "callee": "UnitActor_FindAtTile",
+      "call_site": 33936756,
+      "call_word": "0xebffffdf",
+      "prefix_words": [
+        {
+          "at": 33936752,
+          "word": "0xe92d4008"
+        }
+      ],
+      "meaning": "Manager/x/y remain r0/r1/r2 across zero-formal intermediate call; return is converted from actor to its bound unit."
+    },
+    {
+      "owner": "func_020f0078",
+      "callee": "func_020cb5d4",
+      "call_site": 34537600,
+      "call_word": "0xebff6d53",
+      "prefix_words": [
+        {
+          "at": 34537592,
+          "word": "0xe92d4010"
+        },
+        {
+          "at": 34537596,
+          "word": "0xe1a04001"
+        }
+      ],
+      "meaning": "Incoming row index remains r0 while slot r1 is saved in r4; no-formal declaration does not mean index0."
+    },
+    {
+      "owner": "func_020f591c",
+      "callee": "func_020f21b8",
+      "call_site": 34560292,
+      "call_word": "0xebfff223",
+      "prefix_words": [
+        {
+          "at": 34560284,
+          "word": "0xe92d4010"
+        },
+        {
+          "at": 34560288,
+          "word": "0xe1a04001"
+        }
+      ],
+      "meaning": "Incoming saved-entry index remains r0 while new value r1 is saved in r4."
+    },
+    {
+      "owner": "func_020e02d4",
+      "callee": "func_020de0cc",
+      "call_site": 34472668,
+      "call_word": "0xebfff77a",
+      "prefix_words": [
+        {
+          "at": 34472660,
+          "word": "0xe92d4010"
+        },
+        {
+          "at": 34472664,
+          "word": "0xe1a04000"
+        }
+      ],
+      "meaning": "Selector remains r0 and is saved in r4; selector0/1 are distinct lookup rows, not the same-object query."
+    }
+  ],
+  "text_result_windows": [
+    {
+      "owner": "func_021138f0",
+      "getter_call": 34683124,
+      "setter_call": 34683132,
+      "window": [
+        {
+          "at": 34683124,
+          "word": "0xebff71f6"
+        },
+        {
+          "at": 34683128,
+          "word": "0xe1a04000"
+        },
+        {
+          "at": 34683132,
+          "word": "0xebfdf866"
+        },
+        {
+          "at": 34683136,
+          "word": "0xe1a00004"
+        },
+        {
+          "at": 34683140,
+          "word": "0xe8bd8010"
+        }
+      ],
+      "meaning": "MOV r4,r0 preserves result for C return but leaves r0 unchanged into no-formal Text_SetPrimaryArgument; following MOV r0,r4 restores the original result. No prototype repair."
+    },
+    {
+      "owner": "func_02113908",
+      "getter_call": 34683148,
+      "setter_call": 34683156,
+      "window": [
+        {
+          "at": 34683148,
+          "word": "0xebff71f9"
+        },
+        {
+          "at": 34683152,
+          "word": "0xe1a04000"
+        },
+        {
+          "at": 34683156,
+          "word": "0xebfdf860"
+        },
+        {
+          "at": 34683160,
+          "word": "0xe1a00004"
+        },
+        {
+          "at": 34683164,
+          "word": "0xe8bd8010"
+        }
+      ],
+      "meaning": "MOV r4,r0 preserves result for C return but leaves r0 unchanged into no-formal Text_SetPrimaryArgument; following MOV r0,r4 restores the original result. No prototype repair."
+    }
+  ],
+  "primary_dispatch_records": [
+    {
+      "owner": "func_02069744",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709028,
+      "pointer_word": "0x2069744",
+      "target_module": "main",
+      "target_address": 33986372,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 289,
+      "key_site": 34709024,
+      "key_word": "0x121"
+    },
+    {
+      "owner": "func_0206b160",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709428,
+      "pointer_word": "0x206b160",
+      "target_module": "main",
+      "target_address": 33993056,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 350,
+      "key_site": 34709424,
+      "key_word": "0x15e"
+    },
+    {
+      "owner": "func_0206bf00",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709780,
+      "pointer_word": "0x206bf00",
+      "target_module": "main",
+      "target_address": 33996544,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 395,
+      "key_site": 34709776,
+      "key_word": "0x18b"
+    },
+    {
+      "owner": "func_02069ca4",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709084,
+      "pointer_word": "0x2069ca4",
+      "target_module": "main",
+      "target_address": 33987748,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 295,
+      "key_site": 34709080,
+      "key_word": "0x127"
+    },
+    {
+      "owner": "func_0206a178",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709188,
+      "pointer_word": "0x206a178",
+      "target_module": "main",
+      "target_address": 33988984,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 314,
+      "key_site": 34709184,
+      "key_word": "0x13a"
+    },
+    {
+      "owner": "func_0206a2a8",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709228,
+      "pointer_word": "0x206a2a8",
+      "target_module": "main",
+      "target_address": 33989288,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 319,
+      "key_site": 34709224,
+      "key_word": "0x13f"
+    },
+    {
+      "owner": "func_0206a308",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709244,
+      "pointer_word": "0x206a308",
+      "target_module": "main",
+      "target_address": 33989384,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 323,
+      "key_site": 34709240,
+      "key_word": "0x143"
+    },
+    {
+      "owner": "func_0206a320",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709252,
+      "pointer_word": "0x206a320",
+      "target_module": "main",
+      "target_address": 33989408,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 324,
+      "key_site": 34709248,
+      "key_word": "0x144"
+    },
+    {
+      "owner": "func_0206b2b4",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709476,
+      "pointer_word": "0x206b2b4",
+      "target_module": "main",
+      "target_address": 33993396,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 357,
+      "key_site": 34709472,
+      "key_word": "0x165"
+    },
+    {
+      "owner": "func_0206b334",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709508,
+      "pointer_word": "0x206b334",
+      "target_module": "main",
+      "target_address": 33993524,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 361,
+      "key_site": 34709504,
+      "key_word": "0x169"
+    },
+    {
+      "owner": "func_0206b694",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709620,
+      "pointer_word": "0x206b694",
+      "target_module": "main",
+      "target_address": 33994388,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 375,
+      "key_site": 34709616,
+      "key_word": "0x177"
+    },
+    {
+      "owner": "func_0206b6ac",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709628,
+      "pointer_word": "0x206b6ac",
+      "target_module": "main",
+      "target_address": 33994412,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 376,
+      "key_site": 34709624,
+      "key_word": "0x178"
+    },
+    {
+      "owner": "func_0206b6d4",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709644,
+      "pointer_word": "0x206b6d4",
+      "target_module": "main",
+      "target_address": 33994452,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 378,
+      "key_site": 34709640,
+      "key_word": "0x17a"
+    },
+    {
+      "owner": "func_0206b740",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709668,
+      "pointer_word": "0x206b740",
+      "target_module": "main",
+      "target_address": 33994560,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 381,
+      "key_site": 34709664,
+      "key_word": "0x17d"
+    },
+    {
+      "owner": "func_0206b7e4",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709684,
+      "pointer_word": "0x206b7e4",
+      "target_module": "main",
+      "target_address": 33994724,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 383,
+      "key_site": 34709680,
+      "key_word": "0x17f"
+    },
+    {
+      "owner": "func_0206c370",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709836,
+      "pointer_word": "0x206c370",
+      "target_module": "main",
+      "target_address": 33997680,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 402,
+      "key_site": 34709832,
+      "key_word": "0x192"
+    },
+    {
+      "owner": "func_020691c4",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34708916,
+      "pointer_word": "0x20691c4",
+      "target_module": "main",
+      "target_address": 33984964,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 270,
+      "key_site": 34708912,
+      "key_word": "0x10e"
+    },
+    {
+      "owner": "func_02069508",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34708980,
+      "pointer_word": "0x2069508",
+      "target_module": "main",
+      "target_address": 33985800,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 278,
+      "key_site": 34708976,
+      "key_word": "0x116"
+    },
+    {
+      "owner": "func_0206a70c",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709332,
+      "pointer_word": "0x206a70c",
+      "target_module": "main",
+      "target_address": 33990412,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 336,
+      "key_site": 34709328,
+      "key_word": "0x150"
+    },
+    {
+      "owner": "func_0206b194",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709436,
+      "pointer_word": "0x206b194",
+      "target_module": "main",
+      "target_address": 33993108,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 351,
+      "key_site": 34709432,
+      "key_word": "0x15f"
+    },
+    {
+      "owner": "func_0206b1f8",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709452,
+      "pointer_word": "0x206b1f8",
+      "target_module": "main",
+      "target_address": 33993208,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 354,
+      "key_site": 34709448,
+      "key_word": "0x162"
+    },
+    {
+      "owner": "func_0206b2cc",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709484,
+      "pointer_word": "0x206b2cc",
+      "target_module": "main",
+      "target_address": 33993420,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 358,
+      "key_site": 34709480,
+      "key_word": "0x166"
+    },
+    {
+      "owner": "func_020d9e40",
+      "table": "gBattleScriptNativeTable",
+      "table_module": "main",
+      "table_base": 34712544,
+      "pointer_site": 34713268,
+      "pointer_word": "0x20d9e40",
+      "target_module": "main",
+      "target_address": 34446912,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 1912,
+      "key_site": 34713264,
+      "key_word": "0x778"
+    },
+    {
+      "owner": "func_020d9f58",
+      "table": "gBattleScriptNativeTable",
+      "table_module": "main",
+      "table_base": 34712544,
+      "pointer_site": 34713308,
+      "pointer_word": "0x20d9f58",
+      "target_module": "main",
+      "target_address": 34447192,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 1917,
+      "key_site": 34713304,
+      "key_word": "0x77d"
+    },
+    {
+      "owner": "func_020da0ac",
+      "table": "gBattleScriptNativeTable",
+      "table_module": "main",
+      "table_base": 34712544,
+      "pointer_site": 34713348,
+      "pointer_word": "0x20da0ac",
+      "target_module": "main",
+      "target_address": 34447532,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 1923,
+      "key_site": 34713344,
+      "key_word": "0x783"
+    },
+    {
+      "owner": "func_02068af0",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34708804,
+      "pointer_word": "0x2068af0",
+      "target_module": "main",
+      "target_address": 33983216,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 320,
+      "key_site": 34708800,
+      "key_word": "0x140"
+    },
+    {
+      "owner": "func_0206a370",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709268,
+      "pointer_word": "0x206a370",
+      "target_module": "main",
+      "target_address": 33989488,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 326,
+      "key_site": 34709264,
+      "key_word": "0x146"
+    },
+    {
+      "owner": "func_02068b60",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34708820,
+      "pointer_word": "0x2068b60",
+      "target_module": "main",
+      "target_address": 33983328,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 261,
+      "key_site": 34708816,
+      "key_word": "0x105"
+    },
+    {
+      "owner": "func_0206b21c",
+      "table": "data_02119d20",
+      "table_module": "main",
+      "table_base": 34708768,
+      "pointer_site": 34709460,
+      "pointer_word": "0x206b21c",
+      "target_module": "main",
+      "target_address": 33993244,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 355,
+      "key_site": 34709456,
+      "key_word": "0x163"
+    },
+    {
+      "owner": "func_020d9070",
+      "table": "gBattleScriptNativeTable",
+      "table_module": "main",
+      "table_base": 34712544,
+      "pointer_site": 34712980,
+      "pointer_word": "0x20d9070",
+      "target_module": "main",
+      "target_address": 34443376,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 1877,
+      "key_site": 34712976,
+      "key_word": "0x755"
+    },
+    {
+      "owner": "func_02113acc",
+      "table": "gEventScriptValueQueries",
+      "table_module": "main",
+      "table_base": 34715872,
+      "pointer_site": 34715976,
+      "pointer_word": "0x2113acc",
+      "target_module": "main",
+      "target_address": 34683596,
+      "addend": 0,
+      "pointer_index": 26,
+      "entry_stride": 4
+    },
+    {
+      "owner": "func_02113c54",
+      "table": "gEventScriptValueQueries",
+      "table_module": "main",
+      "table_base": 34715872,
+      "pointer_site": 34716012,
+      "pointer_word": "0x2113c54",
+      "target_module": "main",
+      "target_address": 34683988,
+      "addend": 0,
+      "pointer_index": 35,
+      "entry_stride": 4
+    },
+    {
+      "owner": "func_0209ec04",
+      "table": "gEventScriptOpcodeHandlers",
+      "table_module": "main",
+      "table_base": 34710336,
+      "pointer_site": 34711200,
+      "pointer_word": "0x209ec04",
+      "target_module": "main",
+      "target_address": 34204676,
+      "addend": 0,
+      "pointer_index": 216,
+      "entry_stride": 4
+    },
+    {
+      "owner": "func_0209ece4",
+      "table": "gEventScriptOpcodeHandlers",
+      "table_module": "main",
+      "table_base": 34710336,
+      "pointer_site": 34711240,
+      "pointer_word": "0x209ece4",
+      "target_module": "main",
+      "target_address": 34204900,
+      "addend": 0,
+      "pointer_index": 226,
+      "entry_stride": 4
+    },
+    {
+      "owner": "func_020c2368",
+      "table": "data_0211aa80",
+      "table_module": "main",
+      "table_base": 34712192,
+      "pointer_site": 34712460,
+      "pointer_word": "0x20c2368",
+      "target_module": "main",
+      "target_address": 34349928,
+      "addend": 0,
+      "entry_stride": 8,
+      "function_id": 1830,
+      "key_site": 34712456,
+      "key_word": "0x726"
+    },
+    {
+      "owner": "func_021138f0",
+      "table": "gEventScriptValueQueries",
+      "table_module": "main",
+      "table_base": 34715872,
+      "pointer_site": 34715912,
+      "pointer_word": "0x21138f0",
+      "target_module": "main",
+      "target_address": 34683120,
+      "addend": 0,
+      "pointer_index": 10,
+      "entry_stride": 4
+    },
+    {
+      "owner": "func_02113908",
+      "table": "gEventScriptValueQueries",
+      "table_module": "main",
+      "table_base": 34715872,
+      "pointer_site": 34715916,
+      "pointer_word": "0x2113908",
+      "target_module": "main",
+      "target_address": 34683144,
+      "addend": 0,
+      "pointer_index": 11,
+      "entry_stride": 4
+    }
+  ],
+  "complete_dispatcher_models": [
+    {
+      "owner": "func_0206c69c",
+      "source": {
+        "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/author_review8/frozen/src/main/func_0206c69c.c",
+        "sha256": "82736c5cc924d4043fff9fc240333d820f514e291714237a4a12b56338956e2d",
+        "bytes": 338
+      },
+      "address": 33998492,
+      "original_code_sha256": "81247c6480d884127c1ba4ff099e8bfe2234b8705bbb579329c9b3f89828051b",
+      "outgoing": [
+        {
+          "source": "func_0206c69c",
+          "module": "main",
+          "site": 33998512,
+          "word": "0xebff3e77",
+          "kind": "arm_call",
+          "target": "ScriptVm_DispatchNativeFunction",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_0206c69c",
+          "module": "main",
+          "site": 33998532,
+          "word": "0xeb01b7bb",
+          "kind": "arm_call",
+          "target": "BattleScript_DispatchNative",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_0206c69c",
+          "module": "main",
+          "site": 33998540,
+          "word": "0x2119d20",
+          "kind": "load",
+          "target": "data_02119d20",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020c27ec",
+      "source": {
+        "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/author_review8/frozen/src/main/func_020c27ec.c",
+        "sha256": "d285a7458bfc21f0813b7c6b56d9d888ca9c84a6ec8800c158faf941803a9c8b",
+        "bytes": 986
+      },
+      "address": 34351084,
+      "original_code_sha256": "b3c0d2103e41aafa29cc086a47942e831e847695e71abc786ee7ba76a4cc8982",
+      "outgoing": [
+        {
+          "source": "func_020c27ec",
+          "module": "main",
+          "site": 34351104,
+          "word": "0xebfde623",
+          "kind": "arm_call",
+          "target": "ScriptVm_DispatchNativeFunction",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_020c27ec",
+          "module": "main",
+          "site": 34351228,
+          "word": "0xeb000e1a",
+          "kind": "arm_call",
+          "target": "func_020c60ec",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_020c27ec",
+          "module": "main",
+          "site": 34351248,
+          "word": "0xeb000e19",
+          "kind": "arm_call",
+          "target": "func_020c60fc",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_020c27ec",
+          "module": "main",
+          "site": 34351268,
+          "word": "0xeb0014ea",
+          "kind": "arm_call",
+          "target": "func_020c7c54",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_020c27ec",
+          "module": "main",
+          "site": 34351292,
+          "word": "0xeb0014e2",
+          "kind": "arm_call",
+          "target": "func_020c7c4c",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_020c27ec",
+          "module": "main",
+          "site": 34351316,
+          "word": "0xeb002975",
+          "kind": "arm_call",
+          "target": "func_020cceb0",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_020c27ec",
+          "module": "main",
+          "site": 34351324,
+          "word": "0x211aa80",
+          "kind": "load",
+          "target": "data_0211aa80",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_020c27ec",
+          "module": "main",
+          "site": 34351332,
+          "word": "0x2131168",
+          "kind": "load",
+          "target": "data_02131168",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "ScriptVm_DispatchNativeFunction",
+      "source": {
+        "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/author_review8/frozen/src/main/ScriptVm_DispatchNativeFunction.c",
+        "sha256": "3eccd816070a2b00c81a60476f7abd1b0efa5ef294b580a66e8bdf52f9e7cdb5",
+        "bytes": 461
+      },
+      "address": 33800340,
+      "original_code_sha256": "633d47820ef837aecbbd8d0df3474dfa495dbcc4d9c2baca3840e84571cabaed",
+      "outgoing": []
+    },
+    {
+      "owner": "EventScript_DispatchValueQuery",
+      "source": {
+        "path": "build/research/names/naming-pass1/main_script_twins_frontier_01/author_review8/frozen/src/main/EventScript_DispatchValueQuery.c",
+        "sha256": "de52dab156b7b508aa09b4c6ee458303ffa0463763954a99f1a495c8f39bb0bb",
+        "bytes": 284
+      },
+      "address": 34681876,
+      "original_code_sha256": "fe1700e302fdd278d82b41cdecbdda023fc2c7e8bfbbaa424abf3b8df8fe919d",
+      "outgoing": [
+        {
+          "source": "EventScript_DispatchValueQuery",
+          "module": "main",
+          "site": 34681928,
+          "word": "0x211b8e0",
+          "kind": "load",
+          "target": "gEventScriptValueQueries",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    }
+  ],
+  "technical_argument_formats": {
+    "data_0211c568": {
+      "module": "main",
+      "address": 34719080,
+      "format": "%d",
+      "format_bytes": 3,
+      "format_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "actual_literal_word_site": 33986420,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211c634": {
+      "module": "main",
+      "address": 34719284,
+      "format": "%d",
+      "format_bytes": 3,
+      "format_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "actual_literal_word_site": 33993104,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211c68c": {
+      "module": "main",
+      "address": 34719372,
+      "format": "%d",
+      "format_bytes": 3,
+      "format_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "actual_literal_word_site": 33996592,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211c528": {
+      "module": "main",
+      "address": 34719016,
+      "format": "%d",
+      "format_bytes": 3,
+      "format_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "actual_literal_word_site": 33984996,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211c554": {
+      "module": "main",
+      "address": 34719060,
+      "format": "%d",
+      "format_bytes": 3,
+      "format_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "actual_literal_word_site": 33985832,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211c5f8": {
+      "module": "main",
+      "address": 34719224,
+      "format": "%d",
+      "format_bytes": 3,
+      "format_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "actual_literal_word_site": 33990444,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211c638": {
+      "module": "main",
+      "address": 34719288,
+      "format": "%d",
+      "format_bytes": 3,
+      "format_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "actual_literal_word_site": 33993140,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211c640": {
+      "module": "main",
+      "address": 34719296,
+      "format": "%d",
+      "format_bytes": 3,
+      "format_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "actual_literal_word_site": 33993240,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211c650": {
+      "module": "main",
+      "address": 34719312,
+      "format": "%d",
+      "format_bytes": 3,
+      "format_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "actual_literal_word_site": 33993452,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211de24": {
+      "module": "main",
+      "address": 34725412,
+      "format": "%d",
+      "format_bytes": 3,
+      "format_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "actual_literal_word_site": 34446944,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211de40": {
+      "module": "main",
+      "address": 34725440,
+      "format": "%d",
+      "format_bytes": 3,
+      "format_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "actual_literal_word_site": 34447224,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211de5c": {
+      "module": "main",
+      "address": 34725468,
+      "format": "%d",
+      "format_bytes": 3,
+      "format_sha256": "0b782fc3030dbdf3756f17e7adf2ce5808dfc513ca7589adeb679c7d25eaef6f",
+      "actual_literal_word_site": 34447564,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211c4e0": {
+      "module": "main",
+      "address": 34718944,
+      "format": "%d%d",
+      "format_bytes": 5,
+      "format_sha256": "2d7800ec3574682c4eb7d4a5258100ab1a74fe17b0ccc5ba75c460505ed1888e",
+      "actual_literal_word_site": 33983272,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211c5cc": {
+      "module": "main",
+      "address": 34719180,
+      "format": "%d%d",
+      "format_bytes": 5,
+      "format_sha256": "2d7800ec3574682c4eb7d4a5258100ab1a74fe17b0ccc5ba75c460505ed1888e",
+      "actual_literal_word_site": 33989544,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211c4ec": {
+      "module": "main",
+      "address": 34718956,
+      "format": "%d%d",
+      "format_bytes": 5,
+      "format_sha256": "2d7800ec3574682c4eb7d4a5258100ab1a74fe17b0ccc5ba75c460505ed1888e",
+      "actual_literal_word_site": 33983404,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211c644": {
+      "module": "main",
+      "address": 34719300,
+      "format": "%d%d",
+      "format_bytes": 5,
+      "format_sha256": "2d7800ec3574682c4eb7d4a5258100ab1a74fe17b0ccc5ba75c460505ed1888e",
+      "actual_literal_word_site": 33993292,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211dd48": {
+      "module": "main",
+      "address": 34725192,
+      "format": "%d%d",
+      "format_bytes": 5,
+      "format_sha256": "2d7800ec3574682c4eb7d4a5258100ab1a74fe17b0ccc5ba75c460505ed1888e",
+      "actual_literal_word_site": 34443424,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    },
+    "data_0211d47c": {
+      "module": "main",
+      "address": 34722940,
+      "format": "%d%d",
+      "format_bytes": 5,
+      "format_sha256": "2d7800ec3574682c4eb7d4a5258100ab1a74fe17b0ccc5ba75c460505ed1888e",
+      "actual_literal_word_site": 34350000,
+      "limit": "Technical variadic ABI format only; decoder copies32-bit VM value-stack carriers for both %d and%f. No game/script text or asset content."
+    }
+  },
+  "limits": [
+    "ScriptVm_ReadArguments copies raw32-bit carriers for both %d and%f, without float conversion; the eighteen selected literal formats are %d or%d%d.",
+    "Default native table wrapper passes0x8a entries, secondary table wrapper0x2c; actual dispatch entries are8-byte {u32 ID,callback}. First matching ID invokes callback(vm,ID); missing=-1.",
+    "EventScript value-query dispatcher clamps signed table selector0..0x23 and passes(b,c,d), so callback r0 is b. Existing zero-formal declarations are preserved.",
+    "Dir_FromDelta wrapper declares s8/s8 whereas complete actual receiver has s32/s32; source narrowing, ties and zero-vector behavior remain exact.",
+    "VM literal return2 and opcode return0x10 remain raw. No completion or scheduling-state enum claimed.",
+    "Separate physically equal setter/twin records remain held; distinct function IDs do not prove useful semantic differences."
+  ],
+  "type_layout_prototype_operand_changes": 0
+}

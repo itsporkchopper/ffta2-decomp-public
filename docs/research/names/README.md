@@ -489,3 +489,13 @@ and [application receipt](main_sprite_lifecycle_scope_01_root_apply_receipt.json
 The [combined Auction Sub and sprite ROM gate](auction_sprite_full_gate.json)
 passed at `020accc7`. It verified 36 source hashes, 25 function extents,
 and 385 linked data exports on the byte-identical rebuilt ROM.
+
+The main script pass names 16 functions across the script built-ins,
+battle natives, event opcodes and value queries. Its review uses the
+actual dispatch tables and register arguments to distinguish wrappers
+with the same instruction shape. Twenty-seven candidates remain held,
+including indistinguishable setters and unresolved game policies. All 18
+affected C files matched after the renames. See the
+[reviewed names](main_script_twins_frontier_01_reviewed.tsv),
+[dispatch and ABI evidence](main_script_twins_frontier_01_abi_and_dispatch.json),
+and [application receipt](main_script_twins_frontier_01_root_apply_receipt.json).
