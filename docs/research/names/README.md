@@ -1149,3 +1149,10 @@ Independent reconstruction reproduced all 338 edits and accounted for
 [Scope map](ov007_callback_detail_01_scope_map.tsv)
 [Scope review](ov007_callback_detail_01_scope_verdict.json)
 [Application receipt](ov007_callback_detail_01_alias_apply.json)
+
+The final ROM at `ceff7b07` matches the original byte for byte.
+The gate verified 42 source hashes, 15 function extents, and 522 tracked
+data exports. The scope inventory counted 11,487 primary bindings across
+78 maps. The source bridge pins the BSS consumer after the alias batch.
+[ROM verification](ov007_callback_detail_01_full_gate.json)
+[BSS consumer source bridge](ov007_callback_detail_01_boundary_source_bridge.json)

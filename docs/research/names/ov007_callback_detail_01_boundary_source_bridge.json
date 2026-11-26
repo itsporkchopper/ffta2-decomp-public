@@ -1,0 +1,14 @@
+{
+  "head": "ceff7b07028de21354377c3b0f3f5ab9ee1f421d",
+  "prior_head": "552acfb85baec18d6a8fe1f5fe339ff49429b815",
+  "contract_sha256": "c7d0974003d123b3399f842ce10b4fe1d11798dad9324950dfd5ebba4309b003",
+  "alias_receipt_sha256": "5b02d91b7e751f4f1825a2dea8822076c81209fd908f376263819d65e438fdf3",
+  "sources": [
+    {
+      "source": "src/ov007/MenuWidget_HandleIndexedMessageHostMessage.c",
+      "prior_sha256": "f92b9024a62462bbf8d5dcddd1ea7c7af1d62a339f9f15e021789a61e0875238",
+      "current_sha256": "27551ddc87fe8aa4421a481c870408c3d7959d7c3e2886660819d3fd17d3b3ec",
+      "alias_projection_exact": true
+    }
+  ]
+}
