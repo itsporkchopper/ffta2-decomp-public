@@ -8,7 +8,7 @@ typedef struct {
     u8 lo : 1;
     u8 vol : 7;
 } S;
-extern const char data_0211bfbc[], data_0211bfd0[], data_0211bfe4[], data_0211bfec[];
+extern const char gEfxAudioBattleCommonArchiveTag[], gEfxAudioMenuCommonArchiveTag[], gEfxAudioEventArchivePlaybackTag[], gEfxAudioSumnArchivePlaybackTag[];
 extern s32 SndPlayer_FinishArchiveLoad(void);
 extern void SndPlayer_FadeVolume(u32, s32, s32);
 extern void SndPlayer_Start(u32, s32);
@@ -27,23 +27,23 @@ void EfxAudio_PlaySoundEvent(void *a, S *descriptor)
         SndPlayer_Start(descriptor->player, descriptor->sequenceNumber - 1);
         return;
     }
-    if (strstr(descriptor->archiveName, data_0211bfbc) != 0) {
+    if (strstr(descriptor->archiveName, gEfxAudioBattleCommonArchiveTag) != 0) {
         Sound_SetBattleEffectVolumePercent(100 - descriptor->vol);
         Sound_PlayBattleEffect(descriptor->sequenceNumber - 1);
         return;
     }
-    if (strstr(descriptor->archiveName, data_0211bfd0) != 0) {
+    if (strstr(descriptor->archiveName, gEfxAudioMenuCommonArchiveTag) != 0) {
         Sound_SetMenuEffectVolumePercent(100 - descriptor->vol);
         Sound_PlayMenuEffect(descriptor->sequenceNumber - 1);
         return;
     }
-    if (strstr(descriptor->archiveName, data_0211bfe4) != 0) {
+    if (strstr(descriptor->archiveName, gEfxAudioEventArchivePlaybackTag) != 0) {
         u32 player = EventAudio_GetPlayer(1);
         if (player == 0) return;
         SndPlayer_Start(player, descriptor->sequenceNumber - 1);
         return;
     }
-    if (strstr(descriptor->archiveName, data_0211bfec) == 0) return;
+    if (strstr(descriptor->archiveName, gEfxAudioSumnArchivePlaybackTag) == 0) return;
     if (func_020f9bdc() == 0) return;
     Sound_SetBattleEffectVolumePercent(100 - descriptor->vol);
     SndPlayer_Start(func_020f9bdc(), descriptor->sequenceNumber - 1);

@@ -3,7 +3,7 @@
 
 typedef struct E { u8 referenceCount; u8 archivePath[0x43]; u32 player; } E;
 extern E gEfxAudioArchiveCache[4];
-extern u8 data_0211bf84[];
+extern u8 gEfxAudioEmptyArchivePathSentinel[];
 extern s32 strcmp(u8 *a, u8 *b);
 extern void strcpy(u8 *a, u8 *b);
 extern u32 SndPlayer_LoadArchiveAuto(u8 *s);
@@ -30,7 +30,7 @@ t1:
     goto t2;
 b2:
     freeRecord = &gEfxAudioArchiveCache[i];
-    if (strcmp(freeRecord->archivePath, data_0211bf84) == 0) {
+    if (strcmp(freeRecord->archivePath, gEfxAudioEmptyArchivePathSentinel) == 0) {
         freeRecord->referenceCount = 1;
         strcpy(freeRecord->archivePath, archivePath);
         if (skipLoad != 0) {

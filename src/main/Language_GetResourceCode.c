@@ -1,24 +1,24 @@
 #include "types.h"
 
 extern s8 data_02125a1c[];
-extern u8 data_0211be04[];
-extern u8 data_0211be08[];
-extern u8 data_0211be0c[];
-extern u8 data_0211be10[];
-extern u8 data_0211be14[];
+extern u8 gLanguageResourceCodeUs[];
+extern u8 gLanguageResourceCodeDe[];
+extern u8 gLanguageResourceCodeEs[];
+extern u8 gLanguageResourceCodeFr[];
+extern u8 gLanguageFallbackResourceCodeUs[];
 
 u8 *Language_GetResourceCode(void)
 {
     switch (data_02125a1c[2]) {
     case 0:
-        return data_0211be04;
+        return gLanguageResourceCodeUs;
     case 1:
-        return data_0211be08;
+        return gLanguageResourceCodeDe;
     case 2:
-        return data_0211be0c;
+        return gLanguageResourceCodeEs;
     case 3:
-        return data_0211be10;
+        return gLanguageResourceCodeFr;
     default:
-        return data_0211be14;
+        return gLanguageFallbackResourceCodeUs;
     }
 }

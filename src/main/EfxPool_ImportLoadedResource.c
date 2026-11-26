@@ -64,9 +64,9 @@ typedef struct N {
 typedef struct { u32 f0; u32 *e[128]; } TT;
 extern TT *gEfxCurrentSequenceResourceTable;
 extern u8 data_02119800[];
-extern u8 data_0211bf60[];
-extern u8 data_0211bf70[];
-extern u8 data_0211bf78[];
+extern u8 gEfxAudioCommonArchiveSkipTag[];
+extern u8 gEfxAudioEventArchiveSkipTag[];
+extern u8 gEfxAudioSumnArchiveSkipTag[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Mem_SetAllocMode(u32);
 extern void Mem_ResetAllocMode(void);
@@ -124,9 +124,9 @@ bk:
             e = r9 + 0x14 + k * 0x34;
             if (e[0] == 5 && *(u32 *)(e + 0x2c) == 0 && e[0x2a] != 0) {
                 buf = *(Buf *)data_02119800;
-                if (strstr(e + 0x12, data_0211bf60) == 0
-                    && strstr(e + 0x12, data_0211bf70) == 0
-                    && strstr(e + 0x12, data_0211bf78) == 0) {
+                if (strstr(e + 0x12, gEfxAudioCommonArchiveSkipTag) == 0
+                    && strstr(e + 0x12, gEfxAudioEventArchiveSkipTag) == 0
+                    && strstr(e + 0x12, gEfxAudioSumnArchiveSkipTag) == 0) {
                     strcat(buf.b, e + 0x12);
                     EfxAudio_RetainArchive((u32 *)(e + 0x2c), buf.b, 0);
                 }

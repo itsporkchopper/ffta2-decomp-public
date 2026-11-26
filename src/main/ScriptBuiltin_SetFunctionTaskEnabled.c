@@ -1,7 +1,7 @@
 #include "types.h"
 typedef struct N { struct N *next; u32 a; s32 cnt; u32 key; void *h; } N;
 typedef struct { u8 pad[0x220]; void *list; } S;
-extern const char data_0211c060[];
+extern const char gScriptBuiltinFunctionTaskEnableArgumentFormat[];
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern void *List_FindByKey(void *, u32);
 extern void *List_Prepend(void *, void *);
@@ -14,7 +14,7 @@ s32 ScriptBuiltin_SetFunctionTaskEnabled(S *s)
     u32 a;
     s32 b;
     N *n;
-    ScriptVm_ReadArguments(s, data_0211c060, &a, &b);
+    ScriptVm_ReadArguments(s, gScriptBuiltinFunctionTaskEnableArgumentFormat, &a, &b);
     n = List_FindByKey(s->list, a);
     if (b != 0) {
         if (n == 0) {
