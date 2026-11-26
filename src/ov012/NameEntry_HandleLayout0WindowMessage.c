@@ -1,30 +1,30 @@
 #include "types.h"
 
-typedef struct { u8 pad[0x80]; s32 b0 : 1; s32 b1 : 1; s32 b2 : 1; s32 b3 : 1; s32 b4 : 1; } O;
-typedef struct { u16 a[8]; } T;
+typedef struct { u8 pad[0x80]; s32 b0 : 1; s32 b1 : 1; s32 b2 : 1; s32 b3 : 1; s32 b4 : 1; } NameEntryLayout0WindowView;
+typedef struct { u16 descriptorStorage[8]; } NameEntryTransitionStorage;
 
-extern T data_ov012_021374c4;
+extern NameEntryTransitionStorage data_ov012_021374c4;
 extern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);
-extern void UiObj_SetRect(O *, s32, s32, s32, s32);
-extern void UiObj_ConfigureTransitions(O *, T *);
-extern void UiObj_ShowTree(O *);
-extern void UiObj_HideTree(O *);
-extern void UiObj_Destroy(O *);
-extern s32 Stub_ReturnZero(O *, s32);
+extern void UiObj_SetRect(NameEntryLayout0WindowView *, s32, s32, s32, s32);
+extern void UiObj_ConfigureTransitions(NameEntryLayout0WindowView *, NameEntryTransitionStorage *);
+extern void UiObj_ShowTree(NameEntryLayout0WindowView *);
+extern void UiObj_HideTree(NameEntryLayout0WindowView *);
+extern void UiObj_Destroy(NameEntryLayout0WindowView *);
+extern s32 Stub_ReturnZero(NameEntryLayout0WindowView *, s32);
 
-s32 NameEntry_HandleLayout0WindowMessage(O *self, u32 *msg) {
+s32 NameEntry_HandleLayout0WindowMessage(NameEntryLayout0WindowView *self, u32 *msg) {
     switch (msg[0]) {
     case 1: {
-        u8 *x;
-        T t;
-        u32 id;
+        u8 *layoutRect;
+        NameEntryTransitionStorage transitions;
+        u32 layoutResourceId;
         *((u8 *)self + 0x84) = msg[1];
-        id = msg[2];
-        x = self ? UiElements_BuildFromLayout((u8 *)self + 0x24, id, 0, (u8 *)self) : 0;
+        layoutResourceId = msg[2];
+        layoutRect = self ? UiElements_BuildFromLayout((u8 *)self + 0x24, layoutResourceId, 0, (u8 *)self) : 0;
         *(u32 *)((u8 *)self + 0x80) = 0;
-        UiObj_SetRect(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));
-        t = data_ov012_021374c4;
-        UiObj_ConfigureTransitions(self, &t);
+        UiObj_SetRect(self, *(s16 *)(layoutRect + 4), *(s16 *)(layoutRect + 6), *(u16 *)(layoutRect + 8), *(u16 *)(layoutRect + 0xa));
+        transitions = data_ov012_021374c4;
+        UiObj_ConfigureTransitions(self, &transitions);
         UiObj_ShowTree(self);
         if (self != 0) *(u32 *)((u8 *)self + 0x70) = 0x55f0;
         break;
