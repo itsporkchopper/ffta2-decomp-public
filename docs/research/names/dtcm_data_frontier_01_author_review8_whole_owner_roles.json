@@ -1,0 +1,1816 @@
+{
+  "status": "PASS20_WHOLE_NUMERIC_OWNER_OR_EXPLICIT_COMPLETE_VIEW_ROLES_11_HOLDS",
+  "owners": [
+    {
+      "owner": "data_027e0000",
+      "address": 41811968,
+      "end": 41812001,
+      "linked_bytes": 33,
+      "config_kind": "data",
+      "proposed": "",
+      "action": "drop",
+      "reason": "Existing linked33-byte owner splits a relocated IRQ handler word at offset0x20; actual initialized handler storage spans beyond it, and this address also serves as broad DTCM base for stack/IRQ offsets and CP15 setup. No truthful independent whole33-byte table/object identity or boundary operation is established.",
+      "qualified_refs": [
+        {
+          "source": "Entry",
+          "source_module": "main",
+          "site": 33556784,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Crt_InitArm9Memory",
+          "source_module": "main",
+          "site": 33557372,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OS_WaitIrq",
+          "source_module": "main",
+          "site": 33580232,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OSi_IrqCallback",
+          "source_module": "main",
+          "site": 33580372,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OS_SetIrqFunction",
+          "source_module": "main",
+          "site": 33580660,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OS_SetIrqStackChecker",
+          "source_module": "main",
+          "site": 33581032,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OS_SetIrqStackWarningOffset",
+          "source_module": "main",
+          "site": 33581096,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OS_InitThread",
+          "source_module": "main",
+          "site": 33583120,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OS_GetInitArenaHi",
+          "source_module": "main",
+          "site": 33586848,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OSi_ArrangeTimer",
+          "source_module": "main",
+          "site": 33589960,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "System_HandleVBlank",
+          "source_module": "main",
+          "site": 33675036,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_0204a418",
+          "source_module": "main",
+          "site": 33859412,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Interrupt_DispatchPendingHandler",
+          "source_module": "itcm",
+          "site": 33521760,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Reset_ClearSharedStateAndJumpToEntry",
+          "source_module": "itcm",
+          "site": 33522372,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e0021",
+      "address": 41812001,
+      "end": 41812056,
+      "linked_bytes": 55,
+      "config_kind": "data",
+      "proposed": "",
+      "action": "drop",
+      "reason": "Only direct base-valued code reference is CP15 MPU region configuration027e0021 in Crt_InitArm9Memory, not a storage dereference. Linked55-byte interval begins inside an IRQ pointer word. Keep raw; no configuration-descriptor storage name or IRQ-tail label.",
+      "qualified_refs": [
+        {
+          "source": "Crt_InitArm9Memory",
+          "source_module": "main",
+          "site": 33557364,
+          "word": "0x27e0021",
+          "kind": "load",
+          "target": "data_027e0021",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e0058",
+      "address": 41812056,
+      "end": 41812060,
+      "linked_bytes": 4,
+      "config_kind": "data",
+      "proposed": "",
+      "action": "drop",
+      "reason": "Linked4-byte initialized owner has only a proved u8 polygon-ID counter at its first byte; increments/wrap and returned byte do not classify remaining3 bytes. No whole4-byte counter or padding inference.",
+      "qualified_refs": [
+        {
+          "source": "Graphics_AdvancePolygonId",
+          "source_module": "ov000",
+          "site": 33542036,
+          "word": "0x27e0058",
+          "kind": "load",
+          "target": "data_027e0058",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e005c",
+      "address": 41812060,
+      "end": 41812064,
+      "linked_bytes": 4,
+      "config_kind": "data",
+      "proposed": "",
+      "action": "drop",
+      "reason": "Complete4-byte value is tested as a nonzero gate by one command builder, but has no observed direct producer establishing a pointer domain or intrinsic policy. Keep raw despite its local pointer declaration.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffb53c",
+          "source_module": "ov000",
+          "site": 33536144,
+          "word": "0x27e005c",
+          "kind": "load",
+          "target": "data_027e005c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e0060",
+      "address": 41812064,
+      "end": 41812072,
+      "linked_bytes": 8,
+      "config_kind": "bss",
+      "proposed": "gOsIrqWaitQueue",
+      "action": "keep",
+      "reason": "Complete8-byte IRQ wait-list head/tail pair: initializer clears both words, OS_WaitIrq passes this queue through OS_SleepThread to priority-list insertion, and IRQ continuation wakes/removes waiters and clears both endpoints. No wake/scheduling success guarantee.",
+      "qualified_refs": [
+        {
+          "source": "OS_WaitIrq",
+          "source_module": "main",
+          "site": 33580236,
+          "word": "0x27e0060",
+          "kind": "load",
+          "target": "data_027e0060",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OS_InitIrqTable",
+          "source_module": "main",
+          "site": 33580528,
+          "word": "0x27e0060",
+          "kind": "load",
+          "target": "data_027e0060",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Interrupt_ResumeWithThreadScheduling",
+          "source_module": "itcm",
+          "site": 33522132,
+          "word": "0x27e0060",
+          "kind": "load",
+          "target": "data_027e0060",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e0068",
+      "address": 41812072,
+      "end": 41814120,
+      "linked_bytes": 2048,
+      "config_kind": "bss",
+      "proposed": "gCallbackQueueThread0Stack",
+      "action": "keep",
+      "reason": "Whole0x800-byte callback-queue worker0 stack: initializer passes top027e0868,size0x800,arg0; OS_CreateThread writes both sentinels and clears the entire middle. Worker executes queued callbacks. Restart index arithmetic remains unchecked; no claim that arbitrary encoded indices are valid.",
+      "qualified_refs": [
+        {
+          "source": "func_0201dfac",
+          "source_module": "main",
+          "site": 33677476,
+          "word": "0x27e0068",
+          "kind": "load",
+          "target": "data_027e0068",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e0868",
+      "address": 41814120,
+      "end": 41816014,
+      "linked_bytes": 1894,
+      "config_kind": "bss",
+      "proposed": "",
+      "action": "drop",
+      "reason": "Linked0x766-byte interval is only the first portion of the second0x800-byte callback-worker stack, split by the odd0fce symbol. Full stack range is proved but no useful independent identity for this arbitrary partial owner is proposed; no extent correction.",
+      "qualified_refs": [
+        {
+          "source": "func_0201e0ac",
+          "source_module": "main",
+          "site": 33677740,
+          "word": "0x27e0868",
+          "kind": "load",
+          "target": "data_027e0868",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e0fce",
+      "address": 41816014,
+      "end": 41816168,
+      "linked_bytes": 154,
+      "config_kind": "bss",
+      "proposed": "",
+      "action": "drop",
+      "reason": "Linked0x9a-byte interval is the remaining part of worker1 stack and its sole direct qualified input is a main data-table numeric value. No semantic pointer-use authority or useful independent suffix identity; preserve the distinct physical owner and whole second-stack hold.",
+      "qualified_refs": [
+        {
+          "source": "data_02114774",
+          "source_module": "main",
+          "site": 34690524,
+          "word": "0x27e0fce",
+          "kind": "load",
+          "target": "data_027e0fce",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e1068",
+      "address": 41816168,
+      "end": 41816172,
+      "linked_bytes": 4,
+      "config_kind": "bss",
+      "proposed": "",
+      "action": "drop",
+      "reason": "Full4-byte raw value is initialized0 and contributes a nonzero test that can force polygon-attribute mask0x8000; same address also acts as stack1 top. Intrinsic policy/producer contract remains unproved; no normalized Boolean or feature label.",
+      "qualified_refs": [
+        {
+          "source": "func_0201e0ac",
+          "source_module": "main",
+          "site": 33677748,
+          "word": "0x27e1068",
+          "kind": "load",
+          "target": "data_027e1068",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534752,
+          "word": "0x27e1068",
+          "kind": "load",
+          "target": "data_027e1068",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb53c",
+          "source_module": "ov000",
+          "site": 33536156,
+          "word": "0x27e1068",
+          "kind": "load",
+          "target": "data_027e1068",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb8bc",
+          "source_module": "ov000",
+          "site": 33536992,
+          "word": "0x27e1068",
+          "kind": "load",
+          "target": "data_027e1068",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffd05c",
+          "source_module": "ov000",
+          "site": 33542248,
+          "word": "0x27e1068",
+          "kind": "load",
+          "target": "data_027e1068",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e106c",
+      "address": 41816172,
+      "end": 41816176,
+      "linked_bytes": 4,
+      "config_kind": "bss",
+      "proposed": "",
+      "action": "drop",
+      "reason": "Whole u32 can be returned and written verbatim; another setter also emits the raw swap-buffer register write1 and stores1. These mechanics do not establish a global completion/pending/enable policy; retain raw arbitrary values.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffb4fc",
+          "source_module": "ov000",
+          "site": 33535240,
+          "word": "0x27e106c",
+          "kind": "load",
+          "target": "data_027e106c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb50c",
+          "source_module": "ov000",
+          "site": 33535256,
+          "word": "0x27e106c",
+          "kind": "load",
+          "target": "data_027e106c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb51c",
+          "source_module": "ov000",
+          "site": 33535288,
+          "word": "0x27e106c",
+          "kind": "load",
+          "target": "data_027e106c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e1070",
+      "address": 41816176,
+      "end": 41816180,
+      "linked_bytes": 4,
+      "config_kind": "bss",
+      "proposed": "gGraphicsCommandContext",
+      "action": "keep",
+      "reason": "Complete4-byte pointer slot for the0x24-byte context holding command arena plus two sorted submission lists. Producer allocates it; complete users build/sort/submit GX commands and reset arena/list counters. Cleanup frees allocations without clearing this pointer; no ownership or live-pointer invariant.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffad40",
+          "source_module": "ov000",
+          "site": 33533336,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffada4",
+          "source_module": "ov000",
+          "site": 33533640,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffaecc",
+          "source_module": "ov000",
+          "site": 33533720,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffaf1c",
+          "source_module": "ov000",
+          "site": 33533812,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534668,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb324",
+          "source_module": "ov000",
+          "site": 33534860,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb390",
+          "source_module": "ov000",
+          "site": 33534952,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb53c",
+          "source_module": "ov000",
+          "site": 33536148,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb8bc",
+          "source_module": "ov000",
+          "site": 33536984,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbbf8",
+          "source_module": "ov000",
+          "site": 33537924,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbfac",
+          "source_module": "ov000",
+          "site": 33539032,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffc3f8",
+          "source_module": "ov000",
+          "site": 33539908,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffc76c",
+          "source_module": "ov000",
+          "site": 33540748,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffcab4",
+          "source_module": "ov000",
+          "site": 33541948,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e1074",
+      "address": 41816180,
+      "end": 41816244,
+      "linked_bytes": 64,
+      "config_kind": "bss",
+      "proposed": "gGraphicsClippedQuadProjectionMatrix",
+      "action": "keep",
+      "reason": "Whole64-byte orthographic matrix used by the rectangle-subtracting textured-quad command builder. Constructor writes all16 words through MTX_OrthoW; exact projection limits and all caller arithmetic remain unchanged. No scene/screen ownership inferred.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534708,
+          "word": "0x27e1074",
+          "kind": "load",
+          "target": "data_027e1074",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbfac",
+          "source_module": "ov000",
+          "site": 33539040,
+          "word": "0x27e1074",
+          "kind": "load",
+          "target": "data_027e1074",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e10b4",
+      "address": 41816244,
+      "end": 41816308,
+      "linked_bytes": 64,
+      "config_kind": "bss",
+      "proposed": "gGraphicsOffsetQuadProjectionMatrix",
+      "action": "keep",
+      "reason": "Whole64-byte orthographic matrix with vertically offset limits0x1200/0x600, selected by the direct-quad builder only when DualScreen3D_IsEnabled and the separate raw gate is false. No meaning assigned to that gate or universal dual-screen-use guarantee.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534704,
+          "word": "0x27e10b4",
+          "kind": "load",
+          "target": "data_027e10b4",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbbf8",
+          "source_module": "ov000",
+          "site": 33537936,
+          "word": "0x27e10b4",
+          "kind": "load",
+          "target": "data_027e10b4",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e10f4",
+      "address": 41816308,
+      "end": 41816372,
+      "linked_bytes": 64,
+      "config_kind": "bss",
+      "proposed": "gGraphicsProjectionScratchMatrix",
+      "action": "keep",
+      "reason": "Whole64-byte returned projection scratch: dual-screen path either rebuilds all16 words with alternate orthographic limits or copies all64 bytes from the default projection. No initialization-before-query or permanent-value invariant.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffcf98",
+          "source_module": "ov000",
+          "site": 33542196,
+          "word": "0x27e10f4",
+          "kind": "load",
+          "target": "data_027e10f4",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e1134",
+      "address": 41816372,
+      "end": 41816436,
+      "linked_bytes": 64,
+      "config_kind": "bss",
+      "proposed": "gGraphicsToonTable",
+      "action": "keep",
+      "reason": "Whole64-byte table is cleared by initialization and copied exactly64 bytes to the hardware toon-table address by G3X_SetToonTable. Its separate setter writes raw u16 at the supplied unchecked index; no32-entry range guard or color-value normalization is inferred.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534748,
+          "word": "0x27e1134",
+          "kind": "load",
+          "target": "data_027e1134",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb390",
+          "source_module": "ov000",
+          "site": 33534944,
+          "word": "0x27e1134",
+          "kind": "load",
+          "target": "data_027e1134",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffd048",
+          "source_module": "ov000",
+          "site": 33542232,
+          "word": "0x27e1134",
+          "kind": "load",
+          "target": "data_027e1134",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e1174",
+      "address": 41816436,
+      "end": 41816444,
+      "linked_bytes": 8,
+      "config_kind": "bss",
+      "proposed": "gGraphicsCommandTrailer",
+      "action": "keep",
+      "reason": "Complete8-byte two-word trailer initialized by command setup and copied to the final8 bytes of all concrete GX command packets. Full two-word storage is proved; no asset or unrelated suffix is included.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534696,
+          "word": "0x27e1174",
+          "kind": "load",
+          "target": "data_027e1174",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb53c",
+          "source_module": "ov000",
+          "site": 33536180,
+          "word": "0x27e1174",
+          "kind": "load",
+          "target": "data_027e1174",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb8bc",
+          "source_module": "ov000",
+          "site": 33537008,
+          "word": "0x27e1174",
+          "kind": "load",
+          "target": "data_027e1174",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbbf8",
+          "source_module": "ov000",
+          "site": 33537956,
+          "word": "0x27e1174",
+          "kind": "load",
+          "target": "data_027e1174",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbfac",
+          "source_module": "ov000",
+          "site": 33539060,
+          "word": "0x27e1174",
+          "kind": "load",
+          "target": "data_027e1174",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffc3f8",
+          "source_module": "ov000",
+          "site": 33539940,
+          "word": "0x27e1174",
+          "kind": "load",
+          "target": "data_027e1174",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffc76c",
+          "source_module": "ov000",
+          "site": 33540780,
+          "word": "0x27e1174",
+          "kind": "load",
+          "target": "data_027e1174",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffcab4",
+          "source_module": "ov000",
+          "site": 33541984,
+          "word": "0x27e1174",
+          "kind": "load",
+          "target": "data_027e1174",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e117c",
+      "address": 41816444,
+      "end": 41816464,
+      "linked_bytes": 20,
+      "config_kind": "bss",
+      "proposed": "gGraphicsCommandTemplateHeader",
+      "action": "keep",
+      "reason": "Complete20-byte first-five-word header view of the existing88-byte command template. All five words are initialized and complete packet builders copy the88-byte template before operand overrides. This name does not claim that the20-byte owner contains the whole88-byte template.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534676,
+          "word": "0x27e117c",
+          "kind": "load",
+          "target": "data_027e117c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb53c",
+          "source_module": "ov000",
+          "site": 33536152,
+          "word": "0x27e117c",
+          "kind": "load",
+          "target": "data_027e117c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb8bc",
+          "source_module": "ov000",
+          "site": 33536988,
+          "word": "0x27e117c",
+          "kind": "load",
+          "target": "data_027e117c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbbf8",
+          "source_module": "ov000",
+          "site": 33537928,
+          "word": "0x27e117c",
+          "kind": "load",
+          "target": "data_027e117c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbfac",
+          "source_module": "ov000",
+          "site": 33539052,
+          "word": "0x27e117c",
+          "kind": "load",
+          "target": "data_027e117c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffc3f8",
+          "source_module": "ov000",
+          "site": 33539912,
+          "word": "0x27e117c",
+          "kind": "load",
+          "target": "data_027e117c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffc76c",
+          "source_module": "ov000",
+          "site": 33540752,
+          "word": "0x27e117c",
+          "kind": "load",
+          "target": "data_027e117c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffcab4",
+          "source_module": "ov000",
+          "site": 33541952,
+          "word": "0x27e117c",
+          "kind": "load",
+          "target": "data_027e117c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e1190",
+      "address": 41816464,
+      "end": 41816532,
+      "linked_bytes": 68,
+      "config_kind": "bss",
+      "proposed": "gGraphicsCommandTemplateBody",
+      "action": "keep",
+      "reason": "Complete68-byte body view following the20-byte header in the existing88-byte template: initializer clears its64-byte matrix-operand area and separately writes its final4-byte primitive operand. Every byte participates in the88-byte template copies; no68-byte matrix type or padding claim.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534688,
+          "word": "0x27e1190",
+          "kind": "load",
+          "target": "data_027e1190",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e11d4",
+      "address": 41816532,
+      "end": 41816580,
+      "linked_bytes": 48,
+      "config_kind": "bss",
+      "proposed": "gGraphicsDepthScaledViewMatrix",
+      "action": "keep",
+      "reason": "Whole48-byte look-at matrix written across all12 words, then scaled in place with the exact z scale0x5000 and x/y scales0x1000. Getter returns this same address. No camera/scene identity or validity guarantee.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534744,
+          "word": "0x27e11d4",
+          "kind": "load",
+          "target": "data_027e11d4",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffd03c",
+          "source_module": "ov000",
+          "site": 33542212,
+          "word": "0x27e11d4",
+          "kind": "load",
+          "target": "data_027e11d4",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e1204",
+      "address": 41816580,
+      "end": 41816644,
+      "linked_bytes": 64,
+      "config_kind": "bss",
+      "proposed": "gGraphicsDefaultProjectionMatrix",
+      "action": "keep",
+      "reason": "Whole64-byte orthographic matrix returned directly when dual-screen mode is disabled and copied into projection scratch on the other raw-gated branch. Constructor and copy cover all16 words; original limits and gates remain unchanged.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534732,
+          "word": "0x27e1204",
+          "kind": "load",
+          "target": "data_027e1204",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffcf98",
+          "source_module": "ov000",
+          "site": 33542200,
+          "word": "0x27e1204",
+          "kind": "load",
+          "target": "data_027e1204",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e1244",
+      "address": 41816644,
+      "end": 41816692,
+      "linked_bytes": 48,
+      "config_kind": "bss",
+      "proposed": "gGraphicsQuadViewMatrix",
+      "action": "keep",
+      "reason": "Whole48-byte look-at matrix initialized across all12 words and used as the view transform by direct and rectangle-subtracting quad command builders. No asset identity, camera ownership or point-validity invariant.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534724,
+          "word": "0x27e1244",
+          "kind": "load",
+          "target": "data_027e1244",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbbf8",
+          "source_module": "ov000",
+          "site": 33537948,
+          "word": "0x27e1244",
+          "kind": "load",
+          "target": "data_027e1244",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbfac",
+          "source_module": "ov000",
+          "site": 33539044,
+          "word": "0x27e1244",
+          "kind": "load",
+          "target": "data_027e1244",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e1274",
+      "address": 41816692,
+      "end": 41816756,
+      "linked_bytes": 64,
+      "config_kind": "bss",
+      "proposed": "gGraphicsCenteredQuadProjectionMatrix",
+      "action": "keep",
+      "reason": "Whole64-byte orthographic matrix with centered x/y limits, used by direct-quad rendering on the complementary branch to the offset matrix. All16 words are written. Exact dual-screen/raw-gate branching is preserved.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534700,
+          "word": "0x27e1274",
+          "kind": "load",
+          "target": "data_027e1274",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbbf8",
+          "source_module": "ov000",
+          "site": 33537940,
+          "word": "0x27e1274",
+          "kind": "load",
+          "target": "data_027e1274",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e12b4",
+      "address": 41816756,
+      "end": 41816768,
+      "linked_bytes": 12,
+      "config_kind": "bss",
+      "proposed": "gGraphicsNormalizedThirdColumn",
+      "action": "keep",
+      "reason": "Whole12-byte vector stores the three32-bit normalization results from source elements2,5,8 after the same routine handles the first two strided triplets. Getter returns its address. No zero-vector, orthogonality, range, immutable-content or gameplay-axis guarantee.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffb3ec",
+          "source_module": "ov000",
+          "site": 33535176,
+          "word": "0x27e12b4",
+          "kind": "load",
+          "target": "data_027e12b4",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb4e4",
+          "source_module": "ov000",
+          "site": 33535212,
+          "word": "0x27e12b4",
+          "kind": "load",
+          "target": "data_027e12b4",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e12c0",
+      "address": 41816768,
+      "end": 41816776,
+      "linked_bytes": 8,
+      "config_kind": "bss",
+      "proposed": "",
+      "action": "drop",
+      "reason": "Linked8-byte owner stores only three u16 narrowed components of the normalized source1,4,7 triplet. Last2 bytes are unclassified; no whole8-byte vector or padding claim.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffb3ec",
+          "source_module": "ov000",
+          "site": 33535172,
+          "word": "0x27e12c0",
+          "kind": "load",
+          "target": "data_027e12c0",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb4d8",
+          "source_module": "ov000",
+          "site": 33535200,
+          "word": "0x27e12c0",
+          "kind": "load",
+          "target": "data_027e12c0",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e12c8",
+      "address": 41816776,
+      "end": 41816784,
+      "linked_bytes": 8,
+      "config_kind": "bss",
+      "proposed": "",
+      "action": "drop",
+      "reason": "Linked8-byte owner stores only three u16 narrowed components of the normalized source0,3,6 triplet. Last2 bytes are unclassified; no whole8-byte vector or padding claim.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffb3ec",
+          "source_module": "ov000",
+          "site": 33535168,
+          "word": "0x27e12c8",
+          "kind": "load",
+          "target": "data_027e12c8",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb4cc",
+          "source_module": "ov000",
+          "site": 33535188,
+          "word": "0x27e12c8",
+          "kind": "load",
+          "target": "data_027e12c8",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e12d0",
+      "address": 41816784,
+      "end": 41816808,
+      "linked_bytes": 24,
+      "config_kind": "bss",
+      "proposed": "gRandLcgState",
+      "action": "keep",
+      "reason": "Whole24-byte64-bit linear-congruential state,multiplier,increment record. Seed routine writes all six words; both complete next-below implementations read all three u64 fields and update state. Preserve signed seed extension,n==0 behavior,overflow/scaling and lack of uniformity/range guarantees for arbitrary inputs.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffe318",
+          "source_module": "ov000",
+          "site": 33547084,
+          "word": "0x27e12d0",
+          "kind": "load",
+          "target": "data_027e12d0",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffe35c",
+          "source_module": "ov000",
+          "site": 33547192,
+          "word": "0x27e12d0",
+          "kind": "load",
+          "target": "data_027e12d0",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Rand_NextBelow",
+          "source_module": "ov000",
+          "site": 33547288,
+          "word": "0x27e12d0",
+          "kind": "load",
+          "target": "data_027e12d0",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e12e8",
+      "address": 41816808,
+      "end": 41816872,
+      "linked_bytes": 64,
+      "config_kind": "bss",
+      "proposed": "gCurrentTransformPostMatrix",
+      "action": "keep",
+      "reason": "Whole64-byte right-hand matrix operand concatenated after loading the incoming current matrix. Complete MTX_Concat44 consumes all16 words. No initializer, identity/default-value or nonsingular/affine invariant is claimed.",
+      "qualified_refs": [
+        {
+          "source": "func_ov000_01ffd23c",
+          "source_module": "ov000",
+          "site": 33542756,
+          "word": "0x27e12e8",
+          "kind": "load",
+          "target": "data_027e12e8",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e1338",
+      "address": 41816888,
+      "end": 41816904,
+      "linked_bytes": 16,
+      "config_kind": "bss",
+      "proposed": "gCurrentTransformYRow",
+      "action": "keep",
+      "reason": "Complete16-byte row1 view of the64-byte current transform. Set-current copies all64 bytes and MTX_Concat44 reads/writes all four row words; point transform uses its first three coefficients multiplied by input y. Fourth homogeneous coefficient and original arithmetic remain exact.",
+      "qualified_refs": [
+        {
+          "source": "Mtx_TransformPoint",
+          "source_module": "ov000",
+          "site": 33542996,
+          "word": "0x27e1338",
+          "kind": "load",
+          "target": "data_027e1338",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e1348",
+      "address": 41816904,
+      "end": 41816920,
+      "linked_bytes": 16,
+      "config_kind": "bss",
+      "proposed": "gCurrentTransformZRow",
+      "action": "keep",
+      "reason": "Complete16-byte row2 view of the64-byte current transform. Whole-matrix copy/concatenation covers all four words; point transform uses its first three coefficients multiplied by input z. No independent row allocation or affine/range invariant.",
+      "qualified_refs": [
+        {
+          "source": "Mtx_TransformPoint",
+          "source_module": "ov000",
+          "site": 33543004,
+          "word": "0x27e1348",
+          "kind": "load",
+          "target": "data_027e1348",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e1358",
+      "address": 41816920,
+      "end": 41816936,
+      "linked_bytes": 16,
+      "config_kind": "bss",
+      "proposed": "gCurrentTransformTranslationRow",
+      "action": "keep",
+      "reason": "Complete16-byte row3 view of the64-byte current transform. Whole-matrix copy/concatenation covers all four words; point transform adds the first three as translation terms. Fourth homogeneous coefficient is retained with no identity/affine-value guarantee.",
+      "qualified_refs": [
+        {
+          "source": "Mtx_TransformPoint",
+          "source_module": "ov000",
+          "site": 33543008,
+          "word": "0x27e1358",
+          "kind": "load",
+          "target": "data_027e1358",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    },
+    {
+      "owner": "data_027e1368",
+      "address": 41816936,
+      "end": 41816960,
+      "linked_bytes": 24,
+      "config_kind": "bss",
+      "proposed": "",
+      "action": "drop",
+      "reason": "All ten complete direct roots use only first4 bytes as signed/unsigned/pointer-carrier relocation-base scratch added to resource addresses. Remaining20 bytes of the linked24-byte owner are unclassified. Hold whole owner; any4+20 boundary is separate future work.",
+      "qualified_refs": [
+        {
+          "source": "EfxTransformResource_Copy",
+          "source_module": "main",
+          "site": 33722340,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxTransformResource_Bind",
+          "source_module": "main",
+          "site": 33722428,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElementResource_Copy",
+          "source_module": "main",
+          "site": 33734096,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElementResource_Bind",
+          "source_module": "main",
+          "site": 33734180,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxNodeResource_Copy",
+          "source_module": "main",
+          "site": 33748472,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxNodeResource_Bind",
+          "source_module": "main",
+          "site": 33748560,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Efx_ParseResource",
+          "source_module": "main",
+          "site": 33753816,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Efx_ParseResourceChunk",
+          "source_module": "main",
+          "site": 33753880,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxSequenceResource_CopyCommandEntry",
+          "source_module": "main",
+          "site": 33787156,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxSequenceResource_BindCommandEntry",
+          "source_module": "main",
+          "site": 33787260,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "type_or_extent_change": false
+    }
+  ],
+  "coverage": {
+    "027e0060": {
+      "span": [
+        0,
+        8
+      ],
+      "models": [
+        "OS_InitIrqTable",
+        "OS_WaitIrq",
+        "OS_SleepThread",
+        "OSi_InsertLinkToQueue",
+        "Interrupt_ResumeWithThreadScheduling"
+      ]
+    },
+    "027e0068": {
+      "span": [
+        0,
+        2048
+      ],
+      "models": [
+        "func_0201dfac",
+        "func_0201e0ac",
+        "func_0201def8",
+        "OS_CreateThread"
+      ],
+      "proof": "Stack0 top0868 minus size800; sentinels write0..3 and7fc..7ff; clear4..7fb. No runtime index-range guarantee."
+    },
+    "027e1070": {
+      "span": [
+        0,
+        4
+      ],
+      "models": [
+        "func_ov000_01ffad40",
+        "func_ov000_01ffada4",
+        "func_ov000_01ffaecc",
+        "func_ov000_01ffaf1c",
+        "func_ov000_01ffaf78",
+        "func_ov000_01ffb324",
+        "func_ov000_01ffb390",
+        "func_ov000_01ffb53c",
+        "func_ov000_01ffb8bc",
+        "func_ov000_01ffbbf8",
+        "func_ov000_01ffbfac",
+        "func_ov000_01ffc3f8",
+        "func_ov000_01ffc76c",
+        "func_ov000_01ffcab4"
+      ],
+      "proof": "All14 direct context users are complete native-backed models. Pointee0x24 and its separately allocated storage are not this four-byte owner."
+    },
+    "027e1074": {
+      "span": [
+        0,
+        64
+      ],
+      "models": [
+        "func_ov000_01ffaf78",
+        "MTX_OrthoW",
+        "func_ov000_01ffbfac"
+      ]
+    },
+    "027e10b4": {
+      "span": [
+        0,
+        64
+      ],
+      "models": [
+        "func_ov000_01ffaf78",
+        "MTX_OrthoW",
+        "func_ov000_01ffbbf8"
+      ]
+    },
+    "027e10f4": {
+      "span": [
+        0,
+        64
+      ],
+      "models": [
+        "func_ov000_01ffcf98",
+        "MTX_OrthoW"
+      ]
+    },
+    "027e1134": {
+      "span": [
+        0,
+        64
+      ],
+      "models": [
+        "func_ov000_01ffaf78",
+        "G3X_SetToonTable",
+        "func_ov000_01ffb390",
+        "func_ov000_01ffd048"
+      ],
+      "proof": "Clear64 and upload64. Setter is an unchecked u16 indexed write, not a getter; no index<32 assertion."
+    },
+    "027e1174": {
+      "span": [
+        0,
+        8
+      ],
+      "models": [
+        "func_ov000_01ffaf78",
+        "func_ov000_01ffb53c",
+        "func_ov000_01ffb8bc",
+        "func_ov000_01ffbbf8",
+        "func_ov000_01ffbfac",
+        "func_ov000_01ffc3f8",
+        "func_ov000_01ffc76c",
+        "func_ov000_01ffcab4"
+      ]
+    },
+    "027e117c": {
+      "span": [
+        0,
+        20
+      ],
+      "models": [
+        "func_ov000_01ffaf78",
+        "func_ov000_01ffb53c",
+        "func_ov000_01ffb8bc",
+        "func_ov000_01ffbbf8",
+        "func_ov000_01ffbfac",
+        "func_ov000_01ffc3f8",
+        "func_ov000_01ffc76c",
+        "func_ov000_01ffcab4"
+      ],
+      "proof": "Five initialized header words, copied as first20 of88; name explicitly Header not whole instance."
+    },
+    "027e1190": {
+      "span": [
+        0,
+        68
+      ],
+      "models": [
+        "func_ov000_01ffaf78"
+      ],
+      "proof": "Clear64 at1190, then K.f54 at117c+54=11d0 writes final4; complete88-byte template copies cover header20 plus body68."
+    },
+    "027e11d4": {
+      "span": [
+        0,
+        48
+      ],
+      "models": [
+        "func_ov000_01ffaf78",
+        "G3i_LookAt_",
+        "MTX_LookAt",
+        "MTX_ScaleApply43",
+        "func_ov000_01ffd03c"
+      ]
+    },
+    "027e1204": {
+      "span": [
+        0,
+        64
+      ],
+      "models": [
+        "func_ov000_01ffaf78",
+        "MTX_OrthoW",
+        "func_ov000_01ffcf98"
+      ]
+    },
+    "027e1244": {
+      "span": [
+        0,
+        48
+      ],
+      "models": [
+        "func_ov000_01ffaf78",
+        "MTX_LookAt",
+        "func_ov000_01ffbbf8",
+        "func_ov000_01ffbfac"
+      ]
+    },
+    "027e1274": {
+      "span": [
+        0,
+        64
+      ],
+      "models": [
+        "func_ov000_01ffaf78",
+        "MTX_OrthoW",
+        "func_ov000_01ffbbf8"
+      ]
+    },
+    "027e12b4": {
+      "span": [
+        0,
+        12
+      ],
+      "models": [
+        "func_ov000_01ffb3ec",
+        "func_ov000_01ffb4e4"
+      ],
+      "proof": "Three complete32-bit writes; source triplet2,5,8 normalized. Unlike adjacent6-of8 halfword vectors, no tail is included."
+    },
+    "027e12d0": {
+      "span": [
+        0,
+        24
+      ],
+      "models": [
+        "func_ov000_01ffe318",
+        "func_ov000_01ffe35c",
+        "Rand_NextBelow"
+      ],
+      "proof": "All six words initialized; three u64 fields consumed; state first8 updated."
+    },
+    "027e12e8": {
+      "span": [
+        0,
+        64
+      ],
+      "models": [
+        "func_ov000_01ffd23c",
+        "MTX_Concat44"
+      ],
+      "proof": "Second matrix operand all16 words read; initialization remains unknown, no identity/default claim."
+    },
+    "027e1338": {
+      "span": [
+        0,
+        16
+      ],
+      "models": [
+        "Mtx_SetCurrent",
+        "Mtx_TransformPoint",
+        "func_ov000_01ffd23c",
+        "MTX_Concat44"
+      ],
+      "parent_base": 41816872,
+      "parent_offset": 16
+    },
+    "027e1348": {
+      "span": [
+        0,
+        16
+      ],
+      "models": [
+        "Mtx_SetCurrent",
+        "Mtx_TransformPoint",
+        "func_ov000_01ffd23c",
+        "MTX_Concat44"
+      ],
+      "parent_base": 41816872,
+      "parent_offset": 32
+    },
+    "027e1358": {
+      "span": [
+        0,
+        16
+      ],
+      "models": [
+        "Mtx_SetCurrent",
+        "Mtx_TransformPoint",
+        "func_ov000_01ffd23c",
+        "MTX_Concat44"
+      ],
+      "parent_base": 41816872,
+      "parent_offset": 48
+    }
+  },
+  "coherent_views": {
+    "command_template": {
+      "parent_address": 41816444,
+      "actual_copy_bytes": 88,
+      "existing_header_bytes": 20,
+      "existing_body_bytes": 68,
+      "change_extent": false
+    },
+    "current_transform": {
+      "base": 41816872,
+      "actual_matrix_bytes": 64,
+      "existing_base_bytes": 16,
+      "row_bytes": 16,
+      "three_proposed_rows": [
+        41816888,
+        41816904,
+        41816920
+      ],
+      "change_extent": false
+    }
+  },
+  "initial_data_split_caution": "0000 ends0021 inside aligned relocation0020;0021 is hardware region descriptor immediate, not storage read.",
+  "second_stack_caution": "Whole stack[0868,1068) proven, but split0x766/0x9a owners stay raw without an artificial prefix/tail alias.",
+  "physical_kinds_unchanged": true
+}

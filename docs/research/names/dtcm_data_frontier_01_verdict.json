@@ -1,0 +1,68 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT20_ORDINARY_DATA_ALIASES_RETAIN11_HOLDS",
+  "exact_table_sha256": "b184ff63b5a44be917ed60243d1e14cef738168ad29661ad609d19f4e0dc08e0",
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/reviewed.tsv",
+    "sha256": "b184ff63b5a44be917ed60243d1e14cef738168ad29661ad609d19f4e0dc08e0",
+    "bytes": 8996
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/accepted.tsv",
+    "sha256": "243bae72c7d5f0b9ad7ab217a2e15d1963ed7ef3d1bfece3b9b9cd9fee0f194a",
+    "bytes": 6129
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/held.tsv",
+    "sha256": "5c67a0479086b03d17928638c9455573e472b55b684fd74194592f27ff88a5bb",
+    "bytes": 2867
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/final_metadata.json",
+    "sha256": "d9340d0b6ee2158a45486c273ae8dbab0bec47e5d60526d10ed0e7cf348e48a5",
+    "bytes": 2372
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/inventory.tsv",
+    "sha256": "7477add8a0ab83742647267e9ab54219260e736f200a7d89f9353de1ad954e87",
+    "bytes": 39488
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/final_proofs.json",
+    "sha256": "a915ad0e64012716d0ba9b2df9e2a14da56fd831c7d5af4b34bfe4ae05b73f89",
+    "bytes": 1674252
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/report.md",
+    "sha256": "a2652e5056604403f5a980096f8d8617fc0803e167f856b0cf56a870ccb3b760",
+    "bytes": 1364
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/durable_requirements.json",
+    "sha256": "8f2ee9108efefb8afad84f1caac64f16e3a46f46c87954b163cedf88b73b0feb",
+    "bytes": 2299
+  },
+  "root_projection_sha256": "165f1e7126b77372fde17702720c1aeaa5d0effa45f9e9ef771f76dd978aa26c",
+  "counts": {
+    "author_artifacts": 192,
+    "models": 59,
+    "images": 21,
+    "outgoing_words": 352,
+    "linked_owners": 32,
+    "anonymous_decisions": 31,
+    "keeps": 20,
+    "holds": 11,
+    "DTCM_initialized_reloc_words": 22,
+    "C_paths": 27,
+    "ASM_paths": 1,
+    "source_tokens": 207,
+    "config_paths": 1,
+    "config_names": 20,
+    "moves": 0,
+    "full_tree_paths": 7711
+  },
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "compiler_native_actions": 0,
+  "application_native_gate_authority": "Root only; no application/future-native or gate result claimed"
+}

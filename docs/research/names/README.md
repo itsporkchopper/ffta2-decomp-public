@@ -443,3 +443,9 @@ and [registered assembly check](ov008_shop_frontier_01_root_assembly_check_recei
 The [OV008 ROM gate](ov008_shop_frontier_01_full_gate.json) passed at
 `26626fd4`, verifying 32 registered source hashes, 24 function extents,
 and 370 linked data exports against the byte-identical rebuilt ROM.
+
+The DTCM review approved 20 names for existing storage and bounded
+views. Eleven symbols remain held, including the split stack spans,
+the CP15 descriptor, and the relocation scratch tail. All 28 affected
+sources matched natively. See the [review](dtcm_data_frontier_01_report.md)
+and [application receipt](dtcm_data_frontier_01_root_apply_receipt.json).

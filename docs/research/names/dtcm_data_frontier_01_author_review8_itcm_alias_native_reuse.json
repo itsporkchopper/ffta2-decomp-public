@@ -1,0 +1,117 @@
+{
+  "status": "PASS_FOUR_ACTUAL_CURRENT_REGISTERED_ASM_NATIVE_SOURCES_REUSED",
+  "actual_application_receipt": "build/research/names/naming-pass1/ov006_overlay_frontier_01/combined_ov006_itcm_root_apply/receipt.json",
+  "receipt_sha256": "b4aa20d4c6ff3a18d80f6dbe402c457d15f2442cb8b746b4ec4e8a43bd251ce7",
+  "records": [
+    {
+      "native": {
+        "owner": "Interrupt_DispatchPendingHandler",
+        "path": "src/itcm/Interrupt_DispatchPendingHandler.s",
+        "sha256": "32aeb5ac52d53f0c525f1135efd52557eb761399f923a3526f8c7e14d2456d15",
+        "log_sha256": "c28c04e77bc4c8171ff52ba0a7d228961f8244db2450587b9f5e33b23003fece",
+        "exit_code": 0
+      },
+      "copies": [
+        {
+          "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/itcm_reuse/src/itcm/Interrupt_DispatchPendingHandler.s",
+          "sha256": "32aeb5ac52d53f0c525f1135efd52557eb761399f923a3526f8c7e14d2456d15",
+          "bytes": 1118
+        },
+        {
+          "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/itcm_reuse/build/research/names/naming-pass1/ov006_overlay_frontier_01/combined_ov006_itcm_root_apply/Interrupt_DispatchPendingHandler.match.txt",
+          "sha256": "c28c04e77bc4c8171ff52ba0a7d228961f8244db2450587b9f5e33b23003fece",
+          "bytes": 52
+        }
+      ],
+      "before_source": {
+        "projected_path": "src/itcm/Interrupt_DispatchPendingHandler.s",
+        "before": "b40af418446eb6b7646c9da5a149c744af9aa3f19f919214c069c978e4cf8fa6",
+        "after": "32aeb5ac52d53f0c525f1135efd52557eb761399f923a3526f8c7e14d2456d15",
+        "tokens": 8
+      }
+    },
+    {
+      "native": {
+        "owner": "Interrupt_ResumeWithThreadScheduling",
+        "path": "src/itcm/Interrupt_ResumeWithThreadScheduling.s",
+        "sha256": "8e2b8430477c8d26383982519522db7e4a9b5f93299243477538fb6e9d8e958b",
+        "log_sha256": "28baddf5052b026eb9fb8f8e5af885a67d019f9639c97919253b791f51408177",
+        "exit_code": 0
+      },
+      "copies": [
+        {
+          "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/itcm_reuse/src/itcm/Interrupt_ResumeWithThreadScheduling.s",
+          "sha256": "8e2b8430477c8d26383982519522db7e4a9b5f93299243477538fb6e9d8e958b",
+          "bytes": 2726
+        },
+        {
+          "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/itcm_reuse/build/research/names/naming-pass1/ov006_overlay_frontier_01/combined_ov006_itcm_root_apply/Interrupt_ResumeWithThreadScheduling.match.txt",
+          "sha256": "28baddf5052b026eb9fb8f8e5af885a67d019f9639c97919253b791f51408177",
+          "bytes": 57
+        }
+      ],
+      "before_source": {
+        "projected_path": "src/itcm/Interrupt_ResumeWithThreadScheduling.s",
+        "before": "6946f64f1d40f6e75b970c40c6b123208168a6ca87466420ee3b907f46c0e3d3",
+        "after": "8e2b8430477c8d26383982519522db7e4a9b5f93299243477538fb6e9d8e958b",
+        "tokens": 6
+      }
+    },
+    {
+      "native": {
+        "owner": "Reset_ClearSharedStateAndJumpToEntry",
+        "path": "src/itcm/Reset_ClearSharedStateAndJumpToEntry.s",
+        "sha256": "3f2e0f8fee2d07e8199c928eed4db3ef4de02a4807fc27bbc2705a740fb06e0e",
+        "log_sha256": "4f4b7aad8a64a362d8b77ecd2389db9c8368b3cdb09dbfde459498a7a15fda92",
+        "exit_code": 0
+      },
+      "copies": [
+        {
+          "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/itcm_reuse/src/itcm/Reset_ClearSharedStateAndJumpToEntry.s",
+          "sha256": "3f2e0f8fee2d07e8199c928eed4db3ef4de02a4807fc27bbc2705a740fb06e0e",
+          "bytes": 1627
+        },
+        {
+          "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/itcm_reuse/build/research/names/naming-pass1/ov006_overlay_frontier_01/combined_ov006_itcm_root_apply/Reset_ClearSharedStateAndJumpToEntry.match.txt",
+          "sha256": "4f4b7aad8a64a362d8b77ecd2389db9c8368b3cdb09dbfde459498a7a15fda92",
+          "bytes": 56
+        }
+      ],
+      "before_source": {
+        "projected_path": "src/itcm/Reset_ClearSharedStateAndJumpToEntry.s",
+        "before": "5a753561787af6ce10c64ae5a78eb69d6f2c64dc5b527a19a991675e1bbca9c9",
+        "after": "3f2e0f8fee2d07e8199c928eed4db3ef4de02a4807fc27bbc2705a740fb06e0e",
+        "tokens": 10
+      }
+    },
+    {
+      "native": {
+        "owner": "Entry",
+        "path": "src/main/Entry.s",
+        "sha256": "3e2278861b330e207e6be3386cabcc1840525af4ac10fde6b52d3c532cbbcda6",
+        "log_sha256": "1764e63d6d361817535aa04bf0eb2ba01d0c5ea7d1bb698d8f24ba00c7ec56f2",
+        "exit_code": 0
+      },
+      "copies": [
+        {
+          "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/itcm_reuse/src/main/Entry.s",
+          "sha256": "3e2278861b330e207e6be3386cabcc1840525af4ac10fde6b52d3c532cbbcda6",
+          "bytes": 2589
+        },
+        {
+          "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/itcm_reuse/build/research/names/naming-pass1/ov006_overlay_frontier_01/combined_ov006_itcm_root_apply/Entry.match.txt",
+          "sha256": "1764e63d6d361817535aa04bf0eb2ba01d0c5ea7d1bb698d8f24ba00c7ec56f2",
+          "bytes": 26
+        }
+      ],
+      "before_source": {
+        "projected_path": "src/main/Entry.s",
+        "before": "6c353fa59bff660ab2350ecfda9a4a188c4aabfb9df15de082e9a2cff31623b6",
+        "after": "3e2278861b330e207e6be3386cabcc1840525af4ac10fde6b52d3c532cbbcda6",
+        "tokens": 2
+      }
+    }
+  ],
+  "prior_peer_proof_sha256": "fe5d3bea4cafc0edcf01cab26400ef77ef029648e8e9f5a392b09bb7bd25b3df",
+  "compiler_native_replay": 0
+}

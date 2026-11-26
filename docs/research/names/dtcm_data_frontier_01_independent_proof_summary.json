@@ -1,0 +1,110 @@
+{
+  "full_proof": {
+    "original": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/final_proofs.json",
+    "bytes": 1674252,
+    "sha256": "a915ad0e64012716d0ba9b2df9e2a14da56fd831c7d5af4b34bfe4ae05b73f89"
+  },
+  "proof": {
+    "status": "INDEPENDENT_FINAL20_KEEP11_HOLD_PASS",
+    "author_metadata": {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/final_metadata.json",
+      "sha256": "d9340d0b6ee2158a45486c273ae8dbab0bec47e5d60526d10ed0e7cf348e48a5",
+      "bytes": 2372
+    },
+    "author_inventory": {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/inventory.tsv",
+      "sha256": "7477add8a0ab83742647267e9ab54219260e736f200a7d89f9353de1ad954e87",
+      "bytes": 39488
+    },
+    "author_requirements": {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/durable_requirements.json",
+      "sha256": "e9aa140d6371d696fd573f8f38de48299279c7fa1a284684861c06cf4c36738a",
+      "bytes": 3894
+    },
+    "reviewed": {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/reviewed.tsv",
+      "sha256": "b184ff63b5a44be917ed60243d1e14cef738168ad29661ad609d19f4e0dc08e0",
+      "bytes": 8996
+    },
+    "accepted": {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/accepted.tsv",
+      "sha256": "243bae72c7d5f0b9ad7ab217a2e15d1963ed7ef3d1bfece3b9b9cd9fee0f194a",
+      "bytes": 6129
+    },
+    "held": {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/held.tsv",
+      "sha256": "5c67a0479086b03d17928638c9455573e472b55b684fd74194592f27ff88a5bb",
+      "bytes": 2867
+    },
+    "source_native_inputs": {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/input_receipt.json",
+      "sha256": "a4b9ddce2cac498cb9034c13108a75ea119bde000bfb9af1b7d8bd86ead713a7",
+      "bytes": 41072
+    },
+    "complete_models_ROM": {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/complete59_models_ROM.json",
+      "sha256": "d60b541bb1b912af2b59d2b3df24eab5bd055b7017aafda47709dc17e1cdb6ec",
+      "bytes": 148417
+    },
+    "whole_roles": {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/whole_owner_roles.json",
+      "sha256": "b1314eb193452a78ea66c3932ea3a2d3e8a6ecc80850ccb756533c0f5d3cb7f8",
+      "bytes": 55136
+    },
+    "metadata": {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/metadata_inventory.json",
+      "sha256": "d502c633be7d2bbe328f6e2fc4a8bef8b433309f2ba262d67f7edafd7efd05f4",
+      "bytes": 89089
+    },
+    "linked370": {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/linked_baseline_26626fd4_all370.json",
+      "sha256": "e9b59eb55d5287b1e0d887d04abc0650e4bb80b3db0dfafd16fe556f88389ef2",
+      "bytes": 36769
+    },
+    "root_projection": {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/root_projection.json",
+      "sha256": "165f1e7126b77372fde17702720c1aeaa5d0effa45f9e9ef771f76dd978aa26c",
+      "bytes": 8991
+    },
+    "author_projection": {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/source_effects_and_namespace.json",
+      "sha256": "c317c70cbde886dd55ba18404256cd1b833a13314cd031b40365af5a94b8b10a",
+      "bytes": 1275713
+    },
+    "history": {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/history_and_stage.json",
+      "sha256": "13f29d5cde30cfb58e8280f1a7918d705bfc0c7fb511d06db2033b752bff209b",
+      "bytes": 2226
+    },
+    "counts": {
+      "author_artifacts": 192,
+      "models": 59,
+      "images": 21,
+      "outgoing_words": 352,
+      "linked_owners": 32,
+      "anonymous_decisions": 31,
+      "keeps": 20,
+      "holds": 11,
+      "DTCM_initialized_reloc_words": 22,
+      "C_paths": 27,
+      "ASM_paths": 1,
+      "source_tokens": 207,
+      "config_paths": 1,
+      "config_names": 20,
+      "moves": 0,
+      "full_tree_paths": 7711
+    },
+    "semantic_findings": [],
+    "name_fixes": 0,
+    "reason_fixes": 0,
+    "limits": [
+      "Ordinary20 aliases only; no sizes,sections,allocations,source types/layout/ABI/control or boundary operations.",
+      "Existing gCurrentTransformMatrix16-byte base-row alias and exact old canonical row remain unchanged; new16-byte rows are explicit views into actual64-byte matrix.",
+      "Commandtemplate20-byte header+68-byte body are complete views into88 bytes, not independent allocations or a68-byte matrix.",
+      "Retain all11 whole-owner holds, including CP15 numeric phantom, split stack1,4Bcounterprefix,rawgate/policywords,6+2vector tails and4+20relocation scratch.",
+      "Graphics context pointer may remain dangling aftercleanup; no live/ownership invariant. ToonTable setter index unchecked and arbitraryu16.",
+      "All original macros,stack arithmetic,signedness,hardwareoperand values and ABI quirks stay exact; no gamebytes copied."
+    ],
+    "compiler_native_cache_Git_production_actions": 0
+  }
+}

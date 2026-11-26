@@ -1,0 +1,84 @@
+{
+  "status": "AUTHOR_REQUIRED_DURABLE_EVIDENCE",
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/out.tsv",
+      "sha256": "b184ff63b5a44be917ed60243d1e14cef738168ad29661ad609d19f4e0dc08e0",
+      "bytes": 8996
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/accepted.tsv",
+      "sha256": "243bae72c7d5f0b9ad7ab217a2e15d1963ed7ef3d1bfece3b9b9cd9fee0f194a",
+      "bytes": 6129
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/held.tsv",
+      "sha256": "5c67a0479086b03d17928638c9455573e472b55b684fd74194592f27ff88a5bb",
+      "bytes": 2867
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/whole_owner_roles.json",
+      "sha256": "b1314eb193452a78ea66c3932ea3a2d3e8a6ecc80850ccb756533c0f5d3cb7f8",
+      "bytes": 55136
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/semantic_plan.json",
+      "sha256": "a5831d6cc88c5b034fdee4ed605adcd76a86bf3b47a3103eab7d1da7fff0152c",
+      "bytes": 1970
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/source_effects_and_namespace.json",
+      "sha256": "c317c70cbde886dd55ba18404256cd1b833a13314cd031b40365af5a94b8b10a",
+      "bytes": 1275713
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/complete59_models_ROM.json",
+      "sha256": "d60b541bb1b912af2b59d2b3df24eab5bd055b7017aafda47709dc17e1cdb6ec",
+      "bytes": 148417
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/history_and_stage.json",
+      "sha256": "13f29d5cde30cfb58e8280f1a7918d705bfc0c7fb511d06db2033b752bff209b",
+      "bytes": 2226
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/metadata_inventory.json",
+      "sha256": "d502c633be7d2bbe328f6e2fc4a8bef8b433309f2ba262d67f7edafd7efd05f4",
+      "bytes": 89089
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/itcm_alias_native_reuse.json",
+      "sha256": "780db825df7984d9b1719e17671af2f0895ced389a4c7a4394eb5f1e5fe482a3",
+      "bytes": 5664
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/bfac_native_reuse.json",
+      "sha256": "c8a2f6ab447e4732583dd57a99e06740acc481488ee8af95959d915e39c57e96",
+      "bytes": 1560
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/validation.json",
+      "sha256": "6a4bec68a36bd73f8c1867ff05fcdc0a532d7076e03ce1af71a8814f84518bcd",
+      "bytes": 1932
+    }
+  ],
+  "full_reports": [
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/evidence.md",
+      "sha256": "936a6475a34a8f8a82439fcb5f2c4de592cab57b5c6f6bf358a80ed7bc5aa150",
+      "bytes": 2586
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/report.md",
+      "sha256": "affe5325e758854b99f1658cf4ad4c294acbe8d8945a6787a1bdc9d5ff69fb61",
+      "bytes": 352
+    }
+  ],
+  "mandatory_limits": [
+    "Retain all11 research holds without canonical acceptance or duplicate drop append; preserve existing matrix base row.",
+    "Carry exact20/68 template and16B matrix-row view qualifications; never label117c as whole88 or1190 as a68B matrix.",
+    "Preserve arbitrary status words,unchecked setter/index/range arithmetic,dangling context-pointer cleanup and all numerical API quirks.",
+    "Use the exact gated26626fd4 extent witness; no type/extent/address/section/kind correction or path move.",
+    "Root ordinary rename application/native/ROM gate remains separate; author has no application or compiler result."
+  ]
+}

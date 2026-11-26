@@ -1,0 +1,12 @@
+{
+  "application_sha256": "d57521d4ca55e1564d8b50040bc0857173d18531e9cf4b215a68eeb72ccde32a",
+  "registered_assembly": {
+    "owner": "Interrupt_ResumeWithThreadScheduling",
+    "path": "src/itcm/Interrupt_ResumeWithThreadScheduling.s",
+    "sha256": "3d5f463481d775845fee424bf6c14a71fa01cc68ed474b6a5e9f72915c9ec5e2",
+    "log_sha256": "28baddf5052b026eb9fb8f8e5af885a67d019f9639c97919253b791f51408177",
+    "exit_code": 0
+  },
+  "exit_code": 0,
+  "log_sha256": "7555a31d175878d4bea1c527069156395bafe4804a60de0d128798e73bd62c05"
+}

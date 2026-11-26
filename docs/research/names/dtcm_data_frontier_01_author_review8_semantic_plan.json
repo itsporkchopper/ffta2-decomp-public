@@ -1,0 +1,38 @@
+{
+  "status": "FROZEN20_SUPPORTED11_HELD_READY_FOR_INDEPENDENT_REVIEW",
+  "table": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/out.tsv",
+    "sha256": "b184ff63b5a44be917ed60243d1e14cef738168ad29661ad609d19f4e0dc08e0",
+    "bytes": 8996
+  },
+  "supported": 20,
+  "held": 11,
+  "whole_roles": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/whole_owner_roles.json",
+    "sha256": "b1314eb193452a78ea66c3932ea3a2d3e8a6ecc80850ccb756533c0f5d3cb7f8",
+    "bytes": 55136
+  },
+  "models": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/complete59_models_ROM.json",
+    "sha256": "d60b541bb1b912af2b59d2b3df24eab5bd055b7017aafda47709dc17e1cdb6ec",
+    "bytes": 148417
+  },
+  "history_and_stage": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/history_and_stage.json",
+    "sha256": "13f29d5cde30cfb58e8280f1a7918d705bfc0c7fb511d06db2033b752bff209b",
+    "bytes": 2226
+  },
+  "source_effects": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/source_effects_and_namespace.json",
+    "sha256": "c317c70cbde886dd55ba18404256cd1b833a13314cd031b40365af5a94b8b10a",
+    "bytes": 1275713
+  },
+  "limits": [
+    "All physical metadata kinds and sizes unchanged; TSV operational kind data includes BSS records without pretending initialized contents.",
+    "No arbitrary flags/policy labels;1068/106c/005c stay raw.",
+    "No polygon u8/3-byte-tail or EFX4-byte/20-byte-tail whole-owner aliases.",
+    "No implicit range fixes for stack restart index,toontable setter,packet capacity tests,normalization,division,LCG inputs or freed context pointer.",
+    "Three16B current-matrix row views are complete via64B copies/concat, not three12B points with inferred padding.",
+    "Command header20/body68 are explicit full views of actual88B copy, not whole88B labels or a68B matrix type."
+  ]
+}

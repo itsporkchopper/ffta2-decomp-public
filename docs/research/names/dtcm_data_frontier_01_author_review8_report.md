@@ -1,0 +1,1 @@
+Ready for independent semantic/mechanical review: exact20 keep/11 research-hold table. All selected spans are whole existing owners or explicitly documented complete views. Source projection is identifier-only with exact inverse and no moves; all affected C/ASM have current complete native authority. Root application and ROM outcome are not claimed.

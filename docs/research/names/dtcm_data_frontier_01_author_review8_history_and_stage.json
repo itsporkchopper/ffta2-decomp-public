@@ -1,0 +1,44 @@
+{
+  "status": "PASS_NO_PRIOR_DIRECT31_ROWS_EXISTING_BASE_ROW_RETAINED",
+  "root_old_history": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/direct_historical_rows.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "independent_current_direct_rows": [],
+  "existing_current_transform_rows": [
+    {
+      "table": {
+        "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/final_inputs/docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "62aff45343a59371f00b9d36c4d0625361219c2450c98422760cd70f20d92b50",
+        "bytes": 821027
+      },
+      "line": 363,
+      "cells": [
+        "data",
+        "data_027e1328",
+        "gCurrentTransformMatrix",
+        "fix",
+        "Receives 0x40-byte matrix from 01ffd224 and supplies coefficient rows to point transformer 01ffd29c together with contiguous row symbols."
+      ]
+    }
+  ],
+  "initial_metadata": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/metadata_inventory.json",
+    "sha256": "d502c633be7d2bbe328f6e2fc4a8bef8b433309f2ba262d67f7edafd7efd05f4",
+    "bytes": 89089
+  },
+  "gated_baseline32": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/final_inputs/build/research/names/naming-pass1/dtcm_data_frontier_01/linked_baseline_363c9a1a.json",
+    "sha256": "43dd8c4efd3ffa7ab66a4ecac7b8e57becbe07f261684e47b7ac010d13a3bef0",
+    "bytes": 2507
+  },
+  "current_gated_all370": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/final_inputs/build/research/names/naming-pass1/dtcm_data_frontier_01/linked_baseline_26626fd4_all370.json",
+    "sha256": "e9b59eb55d5287b1e0d887d04abc0650e4bb80b3db0dfafd16fe556f88389ef2",
+    "bytes": 36769
+  },
+  "all32_exports_byte_exact": true,
+  "all62_initial_direct_source_pins_still_exact": true,
+  "limits": "Current data/symbol ownership and section kinds are unchanged. Existing16-byte gCurrentTransformMatrix base-row alias stays intact while the actual64-byte matrix copy/concatenation and three new16-byte row views are documented separately. No parent whole64 extent is installed."
+}

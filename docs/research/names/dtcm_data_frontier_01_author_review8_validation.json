@@ -1,0 +1,49 @@
+{
+  "status": "PASS_AUTHOR20_KEEP11_HOLD_FROZEN_EVIDENCE",
+  "table": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/out.tsv",
+    "sha256": "b184ff63b5a44be917ed60243d1e14cef738168ad29661ad609d19f4e0dc08e0",
+    "bytes": 8996
+  },
+  "models": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/complete59_models_ROM.json",
+    "sha256": "d60b541bb1b912af2b59d2b3df24eab5bd055b7017aafda47709dc17e1cdb6ec",
+    "bytes": 148417
+  },
+  "roles": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/whole_owner_roles.json",
+    "sha256": "b1314eb193452a78ea66c3932ea3a2d3e8a6ecc80850ccb756533c0f5d3cb7f8",
+    "bytes": 55136
+  },
+  "projection": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/source_effects_and_namespace.json",
+    "sha256": "c317c70cbde886dd55ba18404256cd1b833a13314cd031b40365af5a94b8b10a",
+    "bytes": 1275713
+  },
+  "history": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/history_and_stage.json",
+    "sha256": "13f29d5cde30cfb58e8280f1a7918d705bfc0c7fb511d06db2033b752bff209b",
+    "bytes": 2226
+  },
+  "counts": {
+    "anonymous_targets": 31,
+    "accepted": 20,
+    "held": 11,
+    "existing_named_retained": 1,
+    "models": 59,
+    "original_images": 21
+  },
+  "compiler_native_cache_Git_production_actions": 0,
+  "diagnostics": [
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/diagnostics/01_logical_root_guard.json",
+      "sha256": "ca47fab76ca1ac8ed9a027b51200ae7cd8ca9ede90a7025753d9dfc7a1ab6a7b",
+      "bytes": 432
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/diagnostics/01_logical_root_guard.py",
+      "sha256": "e44ef0bc1f0e4e5a586fd19f2c5e6686f2adc9511b50be8b96de4cd3c1a8c192",
+      "bytes": 3945
+    }
+  ]
+}

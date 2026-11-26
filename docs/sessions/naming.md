@@ -31,8 +31,8 @@ Pack001 retains 31 physical boundary questions and 73 raw trailing bytes.
 Three OV006 data extents remain held. All ITCM functions are named.
 The nine remaining OV003 holds were rechecked (3f81dcf4).
 OV008 has a second batch of 24 native-matched functions in review.
-DTCM has 31 anonymous linked spans in review. Four SDK holds were rechecked.
-World Map overview scope has 258 declarations across five matched owners.
+DTCM applied 20 data names in 28 native-matched sources. ROM gate pending.
+World Map overview scope has 138 reviewed candidates across five owners.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

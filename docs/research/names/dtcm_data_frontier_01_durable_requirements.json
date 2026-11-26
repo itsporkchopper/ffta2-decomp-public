@@ -1,0 +1,45 @@
+{
+  "status": "MANDATORY_DURABLE_REQUIREMENTS",
+  "inherit_author": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/durable_requirements.json",
+    "sha256": "e9aa140d6371d696fd573f8f38de48299279c7fa1a284684861c06cf4c36738a",
+    "bytes": 3894
+  },
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/reviewed.tsv",
+      "sha256": "b184ff63b5a44be917ed60243d1e14cef738168ad29661ad609d19f4e0dc08e0",
+      "bytes": 8996
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/accepted.tsv",
+      "sha256": "243bae72c7d5f0b9ad7ab217a2e15d1963ed7ef3d1bfece3b9b9cd9fee0f194a",
+      "bytes": 6129
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/held.tsv",
+      "sha256": "5c67a0479086b03d17928638c9455573e472b55b684fd74194592f27ff88a5bb",
+      "bytes": 2867
+    }
+  ],
+  "full_reports": [
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/final_proofs.json",
+      "sha256": "a915ad0e64012716d0ba9b2df9e2a14da56fd831c7d5af4b34bfe4ae05b73f89",
+      "bytes": 1674252
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/report.md",
+      "sha256": "a2652e5056604403f5a980096f8d8617fc0803e167f856b0cf56a870ccb3b760",
+      "bytes": 1364
+    }
+  ],
+  "limits": [
+    "Ordinary20 aliases only; no sizes,sections,allocations,source types/layout/ABI/control or boundary operations.",
+    "Existing gCurrentTransformMatrix16-byte base-row alias and exact old canonical row remain unchanged; new16-byte rows are explicit views into actual64-byte matrix.",
+    "Commandtemplate20-byte header+68-byte body are complete views into88 bytes, not independent allocations or a68-byte matrix.",
+    "Retain all11 whole-owner holds, including CP15 numeric phantom, split stack1,4Bcounterprefix,rawgate/policywords,6+2vector tails and4+20relocation scratch.",
+    "Graphics context pointer may remain dangling aftercleanup; no live/ownership invariant. ToonTable setter index unchecked and arbitraryu16.",
+    "All original macros,stack arithmetic,signedness,hardwareoperand values and ABI quirks stay exact; no gamebytes copied."
+  ]
+}

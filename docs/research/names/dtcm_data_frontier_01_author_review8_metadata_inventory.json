@@ -1,0 +1,3186 @@
+{
+  "status": "PASS_EXACT32_LINKED_OWNERS31_ANONYMOUS_METADATA_ONLY",
+  "inputs": [
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/metadata_inputs/build/research/names/naming-pass1/dtcm_data_frontier_01/linked_baseline_363c9a1a.json",
+      "sha256": "43dd8c4efd3ffa7ab66a4ecac7b8e57becbe07f261684e47b7ac010d13a3bef0",
+      "bytes": 2507
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/metadata_inputs/build/research/names/naming-pass1/dtcm_data_frontier_01/ranked.tsv",
+      "sha256": "404f1b513f31a9039bf51afb081aa899c9428b2baa60dfa9d1528bee11cd9bbb",
+      "bytes": 1481
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/metadata_inputs/build/research/names/naming-pass1/dtcm_data_frontier_01/ids.txt",
+      "sha256": "322bab77bae2619fc05600f127354e7c40e4652b832dda37b1641f328f108e3e",
+      "bytes": 434
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/metadata_inputs/build/research/names/naming-pass1/dtcm_data_frontier_01/direct_historical_rows.json",
+      "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+      "bytes": 3
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/metadata_inputs/config/usa/arm9/dtcm/symbols.txt",
+      "sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+      "bytes": 1282
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/metadata_inputs/config/usa/arm9/dtcm/delinks.txt",
+      "sha256": "a62c1503db0b03f50d0316584dd99fdceb36fe0e58c6793dc8703dd39a68b9a5",
+      "bytes": 133
+    },
+    {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/metadata_inputs/config/usa/arm9/dtcm/relocs.txt",
+      "sha256": "08472a677767bca0ea54a29e162166292ff7de72caa381f3c34de6c1171d3bca",
+      "bytes": 1144
+    }
+  ],
+  "owners": [
+    {
+      "symbol": "data_027e1368",
+      "module": "dtcm",
+      "address": 41816936,
+      "end": 41816960,
+      "linked_bytes": 24,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 1048576,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "EfxTransformResource_Copy",
+          "source_module": "main",
+          "site": 33722340,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxTransformResource_Bind",
+          "source_module": "main",
+          "site": 33722428,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElementResource_Copy",
+          "source_module": "main",
+          "site": 33734096,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElementResource_Bind",
+          "source_module": "main",
+          "site": 33734180,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxNodeResource_Copy",
+          "source_module": "main",
+          "site": 33748472,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxNodeResource_Bind",
+          "source_module": "main",
+          "site": 33748560,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Efx_ParseResource",
+          "source_module": "main",
+          "site": 33753816,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Efx_ParseResourceChunk",
+          "source_module": "main",
+          "site": 33753880,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxSequenceResource_CopyCommandEntry",
+          "source_module": "main",
+          "site": 33787156,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxSequenceResource_BindCommandEntry",
+          "source_module": "main",
+          "site": 33787260,
+          "word": "0x27e1368",
+          "kind": "load",
+          "target": "data_027e1368",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e0021",
+      "module": "dtcm",
+      "address": 41812001,
+      "end": 41812056,
+      "linked_bytes": 55,
+      "nm_type": "N",
+      "config_kind": "data",
+      "metadata_interval_bytes": 55,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Crt_InitArm9Memory",
+          "source_module": "main",
+          "site": 33557364,
+          "word": "0x27e0021",
+          "kind": "load",
+          "target": "data_027e0021",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "data_027e0021",
+          "source_module": "dtcm",
+          "site": 41812004,
+          "word": "0x200656c",
+          "kind": "load",
+          "target": "OSi_IrqDma1",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0021",
+          "source_module": "dtcm",
+          "site": 41812008,
+          "word": "0x200657c",
+          "kind": "load",
+          "target": "OSi_IrqDma2",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0021",
+          "source_module": "dtcm",
+          "site": 41812012,
+          "word": "0x200658c",
+          "kind": "load",
+          "target": "OSi_IrqDma3",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0021",
+          "source_module": "dtcm",
+          "site": 41812016,
+          "word": "0x20064d0",
+          "kind": "load",
+          "target": "OS_IrqDummy",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0021",
+          "source_module": "dtcm",
+          "site": 41812020,
+          "word": "0x20064d0",
+          "kind": "load",
+          "target": "OS_IrqDummy",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0021",
+          "source_module": "dtcm",
+          "site": 41812024,
+          "word": "0x20064d0",
+          "kind": "load",
+          "target": "OS_IrqDummy",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0021",
+          "source_module": "dtcm",
+          "site": 41812028,
+          "word": "0x20064d0",
+          "kind": "load",
+          "target": "OS_IrqDummy",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0021",
+          "source_module": "dtcm",
+          "site": 41812032,
+          "word": "0x20064d0",
+          "kind": "load",
+          "target": "OS_IrqDummy",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0021",
+          "source_module": "dtcm",
+          "site": 41812036,
+          "word": "0x20064d0",
+          "kind": "load",
+          "target": "OS_IrqDummy",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0021",
+          "source_module": "dtcm",
+          "site": 41812040,
+          "word": "0x20064d0",
+          "kind": "load",
+          "target": "OS_IrqDummy",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0021",
+          "source_module": "dtcm",
+          "site": 41812044,
+          "word": "0x20064d0",
+          "kind": "load",
+          "target": "OS_IrqDummy",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0021",
+          "source_module": "dtcm",
+          "site": 41812048,
+          "word": "0x20064d0",
+          "kind": "load",
+          "target": "OS_IrqDummy",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0021",
+          "source_module": "dtcm",
+          "site": 41812052,
+          "word": "0x20064d0",
+          "kind": "load",
+          "target": "OS_IrqDummy",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "symbol": "data_027e0060",
+      "module": "dtcm",
+      "address": 41812064,
+      "end": 41812072,
+      "linked_bytes": 8,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 8,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "OS_WaitIrq",
+          "source_module": "main",
+          "site": 33580236,
+          "word": "0x27e0060",
+          "kind": "load",
+          "target": "data_027e0060",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OS_InitIrqTable",
+          "source_module": "main",
+          "site": 33580528,
+          "word": "0x27e0060",
+          "kind": "load",
+          "target": "data_027e0060",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Interrupt_ResumeWithThreadScheduling",
+          "source_module": "itcm",
+          "site": 33522132,
+          "word": "0x27e0060",
+          "kind": "load",
+          "target": "data_027e0060",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e0058",
+      "module": "dtcm",
+      "address": 41812056,
+      "end": 41812060,
+      "linked_bytes": 4,
+      "nm_type": "N",
+      "config_kind": "data",
+      "metadata_interval_bytes": 4,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Graphics_AdvancePolygonId",
+          "source_module": "ov000",
+          "site": 33542036,
+          "word": "0x27e0058",
+          "kind": "load",
+          "target": "data_027e0058",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e1338",
+      "module": "dtcm",
+      "address": 41816888,
+      "end": 41816904,
+      "linked_bytes": 16,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 16,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Mtx_TransformPoint",
+          "source_module": "ov000",
+          "site": 33542996,
+          "word": "0x27e1338",
+          "kind": "load",
+          "target": "data_027e1338",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e1348",
+      "module": "dtcm",
+      "address": 41816904,
+      "end": 41816920,
+      "linked_bytes": 16,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 16,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Mtx_TransformPoint",
+          "source_module": "ov000",
+          "site": 33543004,
+          "word": "0x27e1348",
+          "kind": "load",
+          "target": "data_027e1348",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e1358",
+      "module": "dtcm",
+      "address": 41816920,
+      "end": 41816936,
+      "linked_bytes": 16,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 16,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Mtx_TransformPoint",
+          "source_module": "ov000",
+          "site": 33543008,
+          "word": "0x27e1358",
+          "kind": "load",
+          "target": "data_027e1358",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e0000",
+      "module": "dtcm",
+      "address": 41811968,
+      "end": 41812001,
+      "linked_bytes": 33,
+      "nm_type": "N",
+      "config_kind": "data",
+      "metadata_interval_bytes": 33,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Entry",
+          "source_module": "main",
+          "site": 33556784,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Crt_InitArm9Memory",
+          "source_module": "main",
+          "site": 33557372,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OS_WaitIrq",
+          "source_module": "main",
+          "site": 33580232,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OSi_IrqCallback",
+          "source_module": "main",
+          "site": 33580372,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OS_SetIrqFunction",
+          "source_module": "main",
+          "site": 33580660,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OS_SetIrqStackChecker",
+          "source_module": "main",
+          "site": 33581032,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OS_SetIrqStackWarningOffset",
+          "source_module": "main",
+          "site": 33581096,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OS_InitThread",
+          "source_module": "main",
+          "site": 33583120,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OS_GetInitArenaHi",
+          "source_module": "main",
+          "site": 33586848,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "OSi_ArrangeTimer",
+          "source_module": "main",
+          "site": 33589960,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "System_HandleVBlank",
+          "source_module": "main",
+          "site": 33675036,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_0204a418",
+          "source_module": "main",
+          "site": 33859412,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Interrupt_DispatchPendingHandler",
+          "source_module": "itcm",
+          "site": 33521760,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Reset_ClearSharedStateAndJumpToEntry",
+          "source_module": "itcm",
+          "site": 33522372,
+          "word": "0x27e0000",
+          "kind": "load",
+          "target": "data_027e0000",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "data_027e0000",
+          "source_module": "dtcm",
+          "site": 41811968,
+          "word": "0x20064d0",
+          "kind": "load",
+          "target": "OS_IrqDummy",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0000",
+          "source_module": "dtcm",
+          "site": 41811972,
+          "word": "0x20064d0",
+          "kind": "load",
+          "target": "OS_IrqDummy",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0000",
+          "source_module": "dtcm",
+          "site": 41811976,
+          "word": "0x20064d0",
+          "kind": "load",
+          "target": "OS_IrqDummy",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0000",
+          "source_module": "dtcm",
+          "site": 41811980,
+          "word": "0x200659c",
+          "kind": "load",
+          "target": "OSi_IrqTimer0",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0000",
+          "source_module": "dtcm",
+          "site": 41811984,
+          "word": "0x20065ac",
+          "kind": "load",
+          "target": "OSi_IrqTimer1",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0000",
+          "source_module": "dtcm",
+          "site": 41811988,
+          "word": "0x20065bc",
+          "kind": "load",
+          "target": "OSi_IrqTimer2",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0000",
+          "source_module": "dtcm",
+          "site": 41811992,
+          "word": "0x20065cc",
+          "kind": "load",
+          "target": "OSi_IrqTimer3",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0000",
+          "source_module": "dtcm",
+          "site": 41811996,
+          "word": "0x20064d0",
+          "kind": "load",
+          "target": "OS_IrqDummy",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_027e0000",
+          "source_module": "dtcm",
+          "site": 41812000,
+          "word": "0x200655c",
+          "kind": "load",
+          "target": "OSi_IrqDma0",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "symbol": "data_027e12d0",
+      "module": "dtcm",
+      "address": 41816784,
+      "end": 41816808,
+      "linked_bytes": 24,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 24,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffe318",
+          "source_module": "ov000",
+          "site": 33547084,
+          "word": "0x27e12d0",
+          "kind": "load",
+          "target": "data_027e12d0",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffe35c",
+          "source_module": "ov000",
+          "site": 33547192,
+          "word": "0x27e12d0",
+          "kind": "load",
+          "target": "data_027e12d0",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Rand_NextBelow",
+          "source_module": "ov000",
+          "site": 33547288,
+          "word": "0x27e12d0",
+          "kind": "load",
+          "target": "data_027e12d0",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e005c",
+      "module": "dtcm",
+      "address": 41812060,
+      "end": 41812064,
+      "linked_bytes": 4,
+      "nm_type": "N",
+      "config_kind": "data",
+      "metadata_interval_bytes": 4,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffb53c",
+          "source_module": "ov000",
+          "site": 33536144,
+          "word": "0x27e005c",
+          "kind": "load",
+          "target": "data_027e005c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e0068",
+      "module": "dtcm",
+      "address": 41812072,
+      "end": 41814120,
+      "linked_bytes": 2048,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 2048,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_0201dfac",
+          "source_module": "main",
+          "site": 33677476,
+          "word": "0x27e0068",
+          "kind": "load",
+          "target": "data_027e0068",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e0868",
+      "module": "dtcm",
+      "address": 41814120,
+      "end": 41816014,
+      "linked_bytes": 1894,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 1894,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_0201e0ac",
+          "source_module": "main",
+          "site": 33677740,
+          "word": "0x27e0868",
+          "kind": "load",
+          "target": "data_027e0868",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e0fce",
+      "module": "dtcm",
+      "address": 41816014,
+      "end": 41816168,
+      "linked_bytes": 154,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 154,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "data_02114774",
+          "source_module": "main",
+          "site": 34690524,
+          "word": "0x27e0fce",
+          "kind": "load",
+          "target": "data_027e0fce",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e1068",
+      "module": "dtcm",
+      "address": 41816168,
+      "end": 41816172,
+      "linked_bytes": 4,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 4,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_0201e0ac",
+          "source_module": "main",
+          "site": 33677748,
+          "word": "0x27e1068",
+          "kind": "load",
+          "target": "data_027e1068",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534752,
+          "word": "0x27e1068",
+          "kind": "load",
+          "target": "data_027e1068",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb53c",
+          "source_module": "ov000",
+          "site": 33536156,
+          "word": "0x27e1068",
+          "kind": "load",
+          "target": "data_027e1068",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb8bc",
+          "source_module": "ov000",
+          "site": 33536992,
+          "word": "0x27e1068",
+          "kind": "load",
+          "target": "data_027e1068",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffd05c",
+          "source_module": "ov000",
+          "site": 33542248,
+          "word": "0x27e1068",
+          "kind": "load",
+          "target": "data_027e1068",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e106c",
+      "module": "dtcm",
+      "address": 41816172,
+      "end": 41816176,
+      "linked_bytes": 4,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 4,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffb4fc",
+          "source_module": "ov000",
+          "site": 33535240,
+          "word": "0x27e106c",
+          "kind": "load",
+          "target": "data_027e106c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb50c",
+          "source_module": "ov000",
+          "site": 33535256,
+          "word": "0x27e106c",
+          "kind": "load",
+          "target": "data_027e106c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb51c",
+          "source_module": "ov000",
+          "site": 33535288,
+          "word": "0x27e106c",
+          "kind": "load",
+          "target": "data_027e106c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e1070",
+      "module": "dtcm",
+      "address": 41816176,
+      "end": 41816180,
+      "linked_bytes": 4,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 4,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffad40",
+          "source_module": "ov000",
+          "site": 33533336,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffada4",
+          "source_module": "ov000",
+          "site": 33533640,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffaecc",
+          "source_module": "ov000",
+          "site": 33533720,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffaf1c",
+          "source_module": "ov000",
+          "site": 33533812,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534668,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb324",
+          "source_module": "ov000",
+          "site": 33534860,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb390",
+          "source_module": "ov000",
+          "site": 33534952,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb53c",
+          "source_module": "ov000",
+          "site": 33536148,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb8bc",
+          "source_module": "ov000",
+          "site": 33536984,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbbf8",
+          "source_module": "ov000",
+          "site": 33537924,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbfac",
+          "source_module": "ov000",
+          "site": 33539032,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffc3f8",
+          "source_module": "ov000",
+          "site": 33539908,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffc76c",
+          "source_module": "ov000",
+          "site": 33540748,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffcab4",
+          "source_module": "ov000",
+          "site": 33541948,
+          "word": "0x27e1070",
+          "kind": "load",
+          "target": "data_027e1070",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e1074",
+      "module": "dtcm",
+      "address": 41816180,
+      "end": 41816244,
+      "linked_bytes": 64,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 64,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534708,
+          "word": "0x27e1074",
+          "kind": "load",
+          "target": "data_027e1074",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbfac",
+          "source_module": "ov000",
+          "site": 33539040,
+          "word": "0x27e1074",
+          "kind": "load",
+          "target": "data_027e1074",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e10b4",
+      "module": "dtcm",
+      "address": 41816244,
+      "end": 41816308,
+      "linked_bytes": 64,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 64,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534704,
+          "word": "0x27e10b4",
+          "kind": "load",
+          "target": "data_027e10b4",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbbf8",
+          "source_module": "ov000",
+          "site": 33537936,
+          "word": "0x27e10b4",
+          "kind": "load",
+          "target": "data_027e10b4",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e10f4",
+      "module": "dtcm",
+      "address": 41816308,
+      "end": 41816372,
+      "linked_bytes": 64,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 64,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffcf98",
+          "source_module": "ov000",
+          "site": 33542196,
+          "word": "0x27e10f4",
+          "kind": "load",
+          "target": "data_027e10f4",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e1134",
+      "module": "dtcm",
+      "address": 41816372,
+      "end": 41816436,
+      "linked_bytes": 64,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 64,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534748,
+          "word": "0x27e1134",
+          "kind": "load",
+          "target": "data_027e1134",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb390",
+          "source_module": "ov000",
+          "site": 33534944,
+          "word": "0x27e1134",
+          "kind": "load",
+          "target": "data_027e1134",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffd048",
+          "source_module": "ov000",
+          "site": 33542232,
+          "word": "0x27e1134",
+          "kind": "load",
+          "target": "data_027e1134",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e1174",
+      "module": "dtcm",
+      "address": 41816436,
+      "end": 41816444,
+      "linked_bytes": 8,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 8,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534696,
+          "word": "0x27e1174",
+          "kind": "load",
+          "target": "data_027e1174",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb53c",
+          "source_module": "ov000",
+          "site": 33536180,
+          "word": "0x27e1174",
+          "kind": "load",
+          "target": "data_027e1174",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb8bc",
+          "source_module": "ov000",
+          "site": 33537008,
+          "word": "0x27e1174",
+          "kind": "load",
+          "target": "data_027e1174",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbbf8",
+          "source_module": "ov000",
+          "site": 33537956,
+          "word": "0x27e1174",
+          "kind": "load",
+          "target": "data_027e1174",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbfac",
+          "source_module": "ov000",
+          "site": 33539060,
+          "word": "0x27e1174",
+          "kind": "load",
+          "target": "data_027e1174",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffc3f8",
+          "source_module": "ov000",
+          "site": 33539940,
+          "word": "0x27e1174",
+          "kind": "load",
+          "target": "data_027e1174",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffc76c",
+          "source_module": "ov000",
+          "site": 33540780,
+          "word": "0x27e1174",
+          "kind": "load",
+          "target": "data_027e1174",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffcab4",
+          "source_module": "ov000",
+          "site": 33541984,
+          "word": "0x27e1174",
+          "kind": "load",
+          "target": "data_027e1174",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e117c",
+      "module": "dtcm",
+      "address": 41816444,
+      "end": 41816464,
+      "linked_bytes": 20,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 20,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534676,
+          "word": "0x27e117c",
+          "kind": "load",
+          "target": "data_027e117c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb53c",
+          "source_module": "ov000",
+          "site": 33536152,
+          "word": "0x27e117c",
+          "kind": "load",
+          "target": "data_027e117c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb8bc",
+          "source_module": "ov000",
+          "site": 33536988,
+          "word": "0x27e117c",
+          "kind": "load",
+          "target": "data_027e117c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbbf8",
+          "source_module": "ov000",
+          "site": 33537928,
+          "word": "0x27e117c",
+          "kind": "load",
+          "target": "data_027e117c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbfac",
+          "source_module": "ov000",
+          "site": 33539052,
+          "word": "0x27e117c",
+          "kind": "load",
+          "target": "data_027e117c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffc3f8",
+          "source_module": "ov000",
+          "site": 33539912,
+          "word": "0x27e117c",
+          "kind": "load",
+          "target": "data_027e117c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffc76c",
+          "source_module": "ov000",
+          "site": 33540752,
+          "word": "0x27e117c",
+          "kind": "load",
+          "target": "data_027e117c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffcab4",
+          "source_module": "ov000",
+          "site": 33541952,
+          "word": "0x27e117c",
+          "kind": "load",
+          "target": "data_027e117c",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e1190",
+      "module": "dtcm",
+      "address": 41816464,
+      "end": 41816532,
+      "linked_bytes": 68,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 68,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534688,
+          "word": "0x27e1190",
+          "kind": "load",
+          "target": "data_027e1190",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e11d4",
+      "module": "dtcm",
+      "address": 41816532,
+      "end": 41816580,
+      "linked_bytes": 48,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 48,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534744,
+          "word": "0x27e11d4",
+          "kind": "load",
+          "target": "data_027e11d4",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffd03c",
+          "source_module": "ov000",
+          "site": 33542212,
+          "word": "0x27e11d4",
+          "kind": "load",
+          "target": "data_027e11d4",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e1204",
+      "module": "dtcm",
+      "address": 41816580,
+      "end": 41816644,
+      "linked_bytes": 64,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 64,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534732,
+          "word": "0x27e1204",
+          "kind": "load",
+          "target": "data_027e1204",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffcf98",
+          "source_module": "ov000",
+          "site": 33542200,
+          "word": "0x27e1204",
+          "kind": "load",
+          "target": "data_027e1204",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e1244",
+      "module": "dtcm",
+      "address": 41816644,
+      "end": 41816692,
+      "linked_bytes": 48,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 48,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534724,
+          "word": "0x27e1244",
+          "kind": "load",
+          "target": "data_027e1244",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbbf8",
+          "source_module": "ov000",
+          "site": 33537948,
+          "word": "0x27e1244",
+          "kind": "load",
+          "target": "data_027e1244",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbfac",
+          "source_module": "ov000",
+          "site": 33539044,
+          "word": "0x27e1244",
+          "kind": "load",
+          "target": "data_027e1244",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e1274",
+      "module": "dtcm",
+      "address": 41816692,
+      "end": 41816756,
+      "linked_bytes": 64,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 64,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffaf78",
+          "source_module": "ov000",
+          "site": 33534700,
+          "word": "0x27e1274",
+          "kind": "load",
+          "target": "data_027e1274",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffbbf8",
+          "source_module": "ov000",
+          "site": 33537940,
+          "word": "0x27e1274",
+          "kind": "load",
+          "target": "data_027e1274",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e12b4",
+      "module": "dtcm",
+      "address": 41816756,
+      "end": 41816768,
+      "linked_bytes": 12,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 12,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffb3ec",
+          "source_module": "ov000",
+          "site": 33535176,
+          "word": "0x27e12b4",
+          "kind": "load",
+          "target": "data_027e12b4",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb4e4",
+          "source_module": "ov000",
+          "site": 33535212,
+          "word": "0x27e12b4",
+          "kind": "load",
+          "target": "data_027e12b4",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e12c0",
+      "module": "dtcm",
+      "address": 41816768,
+      "end": 41816776,
+      "linked_bytes": 8,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 8,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffb3ec",
+          "source_module": "ov000",
+          "site": 33535172,
+          "word": "0x27e12c0",
+          "kind": "load",
+          "target": "data_027e12c0",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb4d8",
+          "source_module": "ov000",
+          "site": 33535200,
+          "word": "0x27e12c0",
+          "kind": "load",
+          "target": "data_027e12c0",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e12c8",
+      "module": "dtcm",
+      "address": 41816776,
+      "end": 41816784,
+      "linked_bytes": 8,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 8,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffb3ec",
+          "source_module": "ov000",
+          "site": 33535168,
+          "word": "0x27e12c8",
+          "kind": "load",
+          "target": "data_027e12c8",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffb4cc",
+          "source_module": "ov000",
+          "site": 33535188,
+          "word": "0x27e12c8",
+          "kind": "load",
+          "target": "data_027e12c8",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "data_027e12e8",
+      "module": "dtcm",
+      "address": 41816808,
+      "end": 41816872,
+      "linked_bytes": 64,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 64,
+      "existing_name": false,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "func_ov000_01ffd23c",
+          "source_module": "ov000",
+          "site": 33542756,
+          "word": "0x27e12e8",
+          "kind": "load",
+          "target": "data_027e12e8",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "symbol": "gCurrentTransformMatrix",
+      "module": "dtcm",
+      "address": 41816872,
+      "end": 41816888,
+      "linked_bytes": 16,
+      "nm_type": "N",
+      "config_kind": "bss",
+      "metadata_interval_bytes": 16,
+      "existing_name": true,
+      "aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Mtx_SetCurrent",
+          "source_module": "ov000",
+          "site": 33542712,
+          "word": "0x27e1328",
+          "kind": "load",
+          "target": "gCurrentTransformMatrix",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffd23c",
+          "source_module": "ov000",
+          "site": 33542752,
+          "word": "0x27e1328",
+          "kind": "load",
+          "target": "gCurrentTransformMatrix",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffd268",
+          "source_module": "ov000",
+          "site": 33542784,
+          "word": "0x27e1328",
+          "kind": "load",
+          "target": "gCurrentTransformMatrix",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov000_01ffd284",
+          "source_module": "ov000",
+          "site": 33542808,
+          "word": "0x27e1328",
+          "kind": "load",
+          "target": "gCurrentTransformMatrix",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Mtx_TransformPoint",
+          "source_module": "ov000",
+          "site": 33543000,
+          "word": "0x27e1328",
+          "kind": "load",
+          "target": "gCurrentTransformMatrix",
+          "target_module": "dtcm",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    }
+  ],
+  "source_roster": [
+    {
+      "owner": "Interrupt_DispatchPendingHandler",
+      "module": "itcm",
+      "address": 33521664,
+      "original_code_bytes": 104,
+      "source": {
+        "path": "src/itcm/Interrupt_DispatchPendingHandler.s",
+        "sha256": "32aeb5ac52d53f0c525f1135efd52557eb761399f923a3526f8c7e14d2456d15",
+        "bytes": 1118
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "Interrupt_ResumeWithThreadScheduling",
+      "module": "itcm",
+      "address": 33521768,
+      "original_code_bytes": 380,
+      "source": {
+        "path": "src/itcm/Interrupt_ResumeWithThreadScheduling.s",
+        "sha256": "8e2b8430477c8d26383982519522db7e4a9b5f93299243477538fb6e9d8e958b",
+        "bytes": 2726
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "Reset_ClearSharedStateAndJumpToEntry",
+      "module": "itcm",
+      "address": 33522200,
+      "original_code_bytes": 204,
+      "source": {
+        "path": "src/itcm/Reset_ClearSharedStateAndJumpToEntry.s",
+        "sha256": "3f2e0f8fee2d07e8199c928eed4db3ef4de02a4807fc27bbc2705a740fb06e0e",
+        "bytes": 1627
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "Entry",
+      "module": "main",
+      "address": 33556480,
+      "original_code_bytes": 340,
+      "source": {
+        "path": "src/main/Entry.s",
+        "sha256": "3e2278861b330e207e6be3386cabcc1840525af4ac10fde6b52d3c532cbbcda6",
+        "bytes": 2589
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "Crt_InitArm9Memory",
+      "module": "main",
+      "address": 33557168,
+      "original_code_bytes": 232,
+      "source": {
+        "path": "src/main/Crt_InitArm9Memory.s",
+        "sha256": "2cd4664c4a91a21ffbb227f8f1c37ecf7bb4439155373e4edb776099ac21ec1f",
+        "bytes": 1921
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "OS_WaitIrq",
+      "module": "main",
+      "address": 33580124,
+      "original_code_bytes": 116,
+      "source": {
+        "path": "src/main/OS_WaitIrq.c",
+        "sha256": "226237a539bb2aecbcd38f00dbba418636a32332c12a12d782be8f06ddba1028",
+        "bytes": 578
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "OSi_IrqCallback",
+      "module": "main",
+      "address": 33580244,
+      "original_code_bytes": 136,
+      "source": {
+        "path": "src/main/OSi_IrqCallback.c",
+        "sha256": "27d41da5b835415fc07056991ab64f7a951d978943eefb4e0571f52aa666202c",
+        "bytes": 682
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "OS_InitIrqTable",
+      "module": "main",
+      "address": 33580508,
+      "original_code_bytes": 24,
+      "source": {
+        "path": "src/main/OS_InitIrqTable.c",
+        "sha256": "4e1aa4a7c469dcc335e2b7594d8cf41150515bed87e47c62172991233f11d0ff",
+        "bytes": 132
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "OS_SetIrqFunction",
+      "module": "main",
+      "address": 33580532,
+      "original_code_bytes": 136,
+      "source": {
+        "path": "src/main/OS_SetIrqFunction.c",
+        "sha256": "af41adc453fbd50d7b922b28098c61a51c806f898bc49c682d23e0a80ff27c34",
+        "bytes": 687
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "OS_SetIrqStackChecker",
+      "module": "main",
+      "address": 33580996,
+      "original_code_bytes": 52,
+      "source": {
+        "path": "src/main/OS_SetIrqStackChecker.c",
+        "sha256": "997ec67446e6b65871aa54475a73cce59934e13d84e4f9cadd5381d52613cb1e",
+        "bytes": 238
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "OS_SetIrqStackWarningOffset",
+      "module": "main",
+      "address": 33581048,
+      "original_code_bytes": 60,
+      "source": {
+        "path": "src/main/OS_SetIrqStackWarningOffset.c",
+        "sha256": "5e6da0306647a5bd31e56d206b6ddb74766f55eb78988212b2355be85e461989",
+        "bytes": 317
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "OS_InitThread",
+      "module": "main",
+      "address": 33582828,
+      "original_code_bytes": 328,
+      "source": {
+        "path": "src/main/OS_InitThread.c",
+        "sha256": "96dae50167b8b815c5dc37b3ac725533eb0d7c617ffb3703fa34b3e22638d6c9",
+        "bytes": 1988
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "OS_GetInitArenaHi",
+      "module": "main",
+      "address": 33586644,
+      "original_code_bytes": 228,
+      "source": {
+        "path": "src/main/OS_GetInitArenaHi.c",
+        "sha256": "39d128dfcf06d94e4121297daa131226efcd756667bfb45a933d105247d3506f",
+        "bytes": 1050
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "OSi_ArrangeTimer",
+      "module": "main",
+      "address": 33589728,
+      "original_code_bytes": 240,
+      "source": {
+        "path": "src/main/OSi_ArrangeTimer.c",
+        "sha256": "cd0fde4d415606a60b8671bca4ea7208ece1766bb7f072f39a2b3192702d6196",
+        "bytes": 1205
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "System_HandleVBlank",
+      "module": "main",
+      "address": 33674944,
+      "original_code_bytes": 96,
+      "source": {
+        "path": "src/main/System_HandleVBlank.c",
+        "sha256": "cac2982e60b871565db7be169b45e1d9675eb616aeb51fc5edb1f1bb416892cf",
+        "bytes": 622
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_0201dfac",
+      "module": "main",
+      "address": 33677228,
+      "original_code_bytes": 256,
+      "source": {
+        "path": "src/main/func_0201dfac.c",
+        "sha256": "7c98ce81cc4fae8464ab18753181953d7c30df5fac192b6adc43b611f3bfec0b",
+        "bytes": 1161
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_0201e0ac",
+      "module": "main",
+      "address": 33677484,
+      "original_code_bytes": 268,
+      "source": {
+        "path": "src/main/func_0201e0ac.c",
+        "sha256": "90b4937ddc8cc1a81a3923ba80113dd40526b689f4f357321735eb47a2d49620",
+        "bytes": 1293
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "EfxTransformResource_Copy",
+      "module": "main",
+      "address": 33722208,
+      "original_code_bytes": 136,
+      "source": {
+        "path": "src/main/EfxTransformResource_Copy.c",
+        "sha256": "674d6488023a14930f792dfb68a4f56cdbe701e00fe7adcc6b20329c63f6ab63",
+        "bytes": 1099
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "EfxTransformResource_Bind",
+      "module": "main",
+      "address": 33722344,
+      "original_code_bytes": 88,
+      "source": {
+        "path": "src/main/EfxTransformResource_Bind.c",
+        "sha256": "bda816717a9d748773286beb015f0cc2ec67552d848414664e1cb6b1e08a61e7",
+        "bytes": 608
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "EfxElementResource_Copy",
+      "module": "main",
+      "address": 33734004,
+      "original_code_bytes": 96,
+      "source": {
+        "path": "src/main/EfxElementResource_Copy.c",
+        "sha256": "b98508f5785f403bf997234afcd19c9b6399dae6baa2cdbfc812628ea29d497d",
+        "bytes": 719
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "EfxElementResource_Bind",
+      "module": "main",
+      "address": 33734100,
+      "original_code_bytes": 84,
+      "source": {
+        "path": "src/main/EfxElementResource_Bind.c",
+        "sha256": "b9972c47a372820ae3317f1f5476c11c400c4501877afbd6a665dbbca85fc3cb",
+        "bytes": 682
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "EfxNodeResource_Copy",
+      "module": "main",
+      "address": 33748344,
+      "original_code_bytes": 132,
+      "source": {
+        "path": "src/main/EfxNodeResource_Copy.c",
+        "sha256": "6c7abcd3f9ecad5673de61388eb4470675b033ddc97525e4f3dfe1046dcba260",
+        "bytes": 1042
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "EfxNodeResource_Bind",
+      "module": "main",
+      "address": 33748476,
+      "original_code_bytes": 88,
+      "source": {
+        "path": "src/main/EfxNodeResource_Bind.c",
+        "sha256": "ea46db970d2152022b4de723fd5105f8f59e3e55f60418fd0df48dd2e8a46683",
+        "bytes": 804
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "Efx_ParseResource",
+      "module": "main",
+      "address": 33752284,
+      "original_code_bytes": 1536,
+      "source": {
+        "path": "src/main/Efx_ParseResource.c",
+        "sha256": "2b0aaae89c67d3d3ea4718a1d506731022e15b0177ed4d3100da5f405b92255f",
+        "bytes": 8831
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "Efx_ParseResourceChunk",
+      "module": "main",
+      "address": 33753820,
+      "original_code_bytes": 64,
+      "source": {
+        "path": "src/main/Efx_ParseResourceChunk.c",
+        "sha256": "a8a6a3167a926cb4e8f796802ffd895f382bc51cb1e4259e407d8a66984d5c92",
+        "bytes": 552
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "EfxSequenceResource_CopyCommandEntry",
+      "module": "main",
+      "address": 33787048,
+      "original_code_bytes": 112,
+      "source": {
+        "path": "src/main/EfxSequenceResource_CopyCommandEntry.c",
+        "sha256": "12eed084e1083a86a3401d53537d656a1adef9f317877587f5fc571dd9b04957",
+        "bytes": 597
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "EfxSequenceResource_BindCommandEntry",
+      "module": "main",
+      "address": 33787160,
+      "original_code_bytes": 104,
+      "source": {
+        "path": "src/main/EfxSequenceResource_BindCommandEntry.c",
+        "sha256": "81c791f98f2efe7d95dd269b2fee2e21c0ddb31f162c3ea7b8c3659a3f09ee7e",
+        "bytes": 679
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_0204a418",
+      "module": "main",
+      "address": 33858584,
+      "original_code_bytes": 832,
+      "source": {
+        "path": "src/main/func_0204a418.c",
+        "sha256": "ce37c2dbf177dc583bd6d6dea4af8b3fc795a9d70c838f7458029b29b2bcddb4",
+        "bytes": 2118
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffad40",
+      "module": "ov000",
+      "address": 33533248,
+      "original_code_bytes": 100,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffad40.c",
+        "sha256": "95aa0f5a900debedd30e881e25bb08399e7c5100820a2a1fce72274b9a31489a",
+        "bytes": 561
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffada4",
+      "module": "ov000",
+      "address": 33533348,
+      "original_code_bytes": 296,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffada4.c",
+        "sha256": "55ea025f5e4c817f0b9c9cb1c3a951be02ee7895455543a99dea1738a9a1cf98",
+        "bytes": 1370
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffaecc",
+      "module": "ov000",
+      "address": 33533644,
+      "original_code_bytes": 80,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffaecc.c",
+        "sha256": "bebd3b56060227a2fe7487ff2b08bdc745c677d272a35028deec58cacc10ca1f",
+        "bytes": 507
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffaf1c",
+      "module": "ov000",
+      "address": 33533724,
+      "original_code_bytes": 92,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffaf1c.c",
+        "sha256": "264ff32294b03e8a0f1a638f6e3ef84e10d98e9965feafe7cfed4b9c543e2a76",
+        "bytes": 604
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffaf78",
+      "module": "ov000",
+      "address": 33533816,
+      "original_code_bytes": 940,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffaf78.c",
+        "sha256": "845aec0f8f1467d54830380734bb17d32a913233bf47fb9129820e132739fadb",
+        "bytes": 3266
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffb324",
+      "module": "ov000",
+      "address": 33534756,
+      "original_code_bytes": 108,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffb324.c",
+        "sha256": "8581dff6f823be1a9009c7055faa9a68a61d1dd08ba71608ca237ef7ca4cfca1",
+        "bytes": 765
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffb390",
+      "module": "ov000",
+      "address": 33534864,
+      "original_code_bytes": 92,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffb390.c",
+        "sha256": "2a0945ca7670aaa58c6f906ff8640019e69010d80d5f9791062093f5fdfbe515",
+        "bytes": 683
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffb3ec",
+      "module": "ov000",
+      "address": 33534956,
+      "original_code_bytes": 224,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffb3ec.c",
+        "sha256": "3d73d6c714b0063ec73c390a30c3c34556b9b213b124cb202e514008233fd6e0",
+        "bytes": 754
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffb4cc",
+      "module": "ov000",
+      "address": 33535180,
+      "original_code_bytes": 12,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffb4cc.c",
+        "sha256": "caf9093904e2e8610865a4fdcb74f98ba3eb2d01da80f545fd19713389bca405",
+        "bytes": 110
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffb4d8",
+      "module": "ov000",
+      "address": 33535192,
+      "original_code_bytes": 12,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffb4d8.c",
+        "sha256": "6addc1fd06752fb591edcae2670a5b5176e8672a5ab8e74581a40900a786c207",
+        "bytes": 110
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffb4e4",
+      "module": "ov000",
+      "address": 33535204,
+      "original_code_bytes": 12,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffb4e4.c",
+        "sha256": "fa0a99e8201a534cbed9383e1565003811f3e11020b16ffc0383b2cc51e92428",
+        "bytes": 110
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffb4fc",
+      "module": "ov000",
+      "address": 33535228,
+      "original_code_bytes": 16,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffb4fc.c",
+        "sha256": "bfd9cbcc2b92e33409100b2d5a9abc52eab28c4ebdc8dd347579aa8e588307f8",
+        "bytes": 107
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffb50c",
+      "module": "ov000",
+      "address": 33535244,
+      "original_code_bytes": 16,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffb50c.c",
+        "sha256": "86c0cde63b1e860680483d872ca006d2688a91df7aa613cdda2c540380b93689",
+        "bytes": 106
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffb51c",
+      "module": "ov000",
+      "address": 33535260,
+      "original_code_bytes": 32,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffb51c.c",
+        "sha256": "d8fb05e14a050b9386c2960626f8443254a67113cee10060c65fad7d7e2afb9a",
+        "bytes": 133
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffb53c",
+      "module": "ov000",
+      "address": 33535292,
+      "original_code_bytes": 896,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffb53c.c",
+        "sha256": "60a3a6ccbdb21415787178938b3a288781a7d6cac1a3a5d85435c155fee4bbab",
+        "bytes": 3448
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffb8bc",
+      "module": "ov000",
+      "address": 33536188,
+      "original_code_bytes": 828,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffb8bc.c",
+        "sha256": "6607dcbd3ffedfa6e2e57b47977625afece082a0bd3f34acaa6963156cab112b",
+        "bytes": 3145
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffbbf8",
+      "module": "ov000",
+      "address": 33537016,
+      "original_code_bytes": 948,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffbbf8.c",
+        "sha256": "511b205df34fa160d7c62b5eea0adb8d07da7b2785ec7998968afa6bf23ffb56",
+        "bytes": 3453
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffbfac",
+      "module": "ov000",
+      "address": 33537964,
+      "original_code_bytes": 1100,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffbfac.c",
+        "sha256": "767cfba3dce45dc91e78b33503b958d1be518194761a9dae76c74148d9ad24e7",
+        "bytes": 4594
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffc3f8",
+      "module": "ov000",
+      "address": 33539064,
+      "original_code_bytes": 884,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffc3f8.c",
+        "sha256": "75642fbc3eff87112d760ae978a1b28c1e5084ec8c1a210220abd144ce414271",
+        "bytes": 3391
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffc76c",
+      "module": "ov000",
+      "address": 33539948,
+      "original_code_bytes": 840,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffc76c.c",
+        "sha256": "25942e4c6b6e379827424bbc3fa96efd8335a6fb8bb15ffe9d601e9d3c322262",
+        "bytes": 3965
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffcab4",
+      "module": "ov000",
+      "address": 33540788,
+      "original_code_bytes": 1204,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffcab4.c",
+        "sha256": "bc58a64a211005f0bfe95730626f5943c47524c02357da02bdc0a68304d0bb91",
+        "bytes": 4440
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "Graphics_AdvancePolygonId",
+      "module": "ov000",
+      "address": 33541992,
+      "original_code_bytes": 48,
+      "source": {
+        "path": "src/ov000/Graphics_AdvancePolygonId.c",
+        "sha256": "2aacc03e5599415829a5c3958a52ffe0f5eaef608968eb9cc24e04cece52a1ef",
+        "bytes": 199
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffcf98",
+      "module": "ov000",
+      "address": 33542040,
+      "original_code_bytes": 164,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffcf98.c",
+        "sha256": "2a8c946a054f1854f27161f464fd8a9311cf506d96949398801aea4673a0bfe3",
+        "bytes": 615
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffd03c",
+      "module": "ov000",
+      "address": 33542204,
+      "original_code_bytes": 12,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffd03c.c",
+        "sha256": "899e46f06682fefa2d5e44ec9eb084502e1baca7909793c8079139dd70ef4e51",
+        "bytes": 106
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffd048",
+      "module": "ov000",
+      "address": 33542216,
+      "original_code_bytes": 20,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffd048.c",
+        "sha256": "9a39f0143973942ec51145101e03a47396d55cd9264ed1e9f765ff2f747728b2",
+        "bytes": 116
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffd05c",
+      "module": "ov000",
+      "address": 33542236,
+      "original_code_bytes": 16,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffd05c.c",
+        "sha256": "0a020506b7350d9c919dbcd3b58e9bf6aa345fa9beef8a5e8c028f00b311bf3c",
+        "bytes": 104
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "Mtx_SetCurrent",
+      "module": "ov000",
+      "address": 33542692,
+      "original_code_bytes": 24,
+      "source": {
+        "path": "src/ov000/Mtx_SetCurrent.c",
+        "sha256": "f2c207acf2fed26942285ebca2c33caf2ef4a71235ec3eeb6889229c0d82e986",
+        "bytes": 190
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffd23c",
+      "module": "ov000",
+      "address": 33542716,
+      "original_code_bytes": 44,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffd23c.c",
+        "sha256": "b81eded0221ca372c45dacb477d7ee8f5de9d8ba8167080382be732e4e096643",
+        "bytes": 358
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffd268",
+      "module": "ov000",
+      "address": 33542760,
+      "original_code_bytes": 28,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffd268.c",
+        "sha256": "5a69bd387b8845033615009336e79dd546048a25ffaa08b1d05a4e6d9eaa96db",
+        "bytes": 195
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffd284",
+      "module": "ov000",
+      "address": 33542788,
+      "original_code_bytes": 24,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffd284.c",
+        "sha256": "4b3d23f4f26732c9361bcf610c45029ad8cbdd60588b69e69e0959147b0c78cd",
+        "bytes": 195
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "Mtx_TransformPoint",
+      "module": "ov000",
+      "address": 33542812,
+      "original_code_bytes": 200,
+      "source": {
+        "path": "src/ov000/Mtx_TransformPoint.c",
+        "sha256": "bf78da01a2e5602e0f7d1c57bd80d875ef9a6d38ed3075731a346f1f239d0bb9",
+        "bytes": 678
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffe318",
+      "module": "ov000",
+      "address": 33547032,
+      "original_code_bytes": 68,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffe318.c",
+        "sha256": "8c81d66898066d0dd921e77b1ea1b82bd80b12c8d710a7ac86e20e86ee49775f",
+        "bytes": 237
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "func_ov000_01ffe35c",
+      "module": "ov000",
+      "address": 33547100,
+      "original_code_bytes": 96,
+      "source": {
+        "path": "src/ov000/func_ov000_01ffe35c.c",
+        "sha256": "cba059c5f236f36643f39283ecd713e6d583486e3495bf550dfb1c6e4d16aa3f",
+        "bytes": 261
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    },
+    {
+      "owner": "Rand_NextBelow",
+      "module": "ov000",
+      "address": 33547196,
+      "original_code_bytes": 96,
+      "source": {
+        "path": "src/ov000/Rand_NextBelow.c",
+        "sha256": "0aff0e55fde41bfbc03dcffb74e72e91ce6117e39881a62bad3eb68361c27b0a",
+        "bytes": 256
+      },
+      "body_read": false,
+      "requires_certificate_before_body": true
+    }
+  ],
+  "dtcm_original_relocation_words": [
+    {
+      "owner": "data_027e0021",
+      "source": "data_027e0021",
+      "source_module": "dtcm",
+      "site": 41812004,
+      "word": "0x200656c",
+      "kind": "load",
+      "target": "OSi_IrqDma1",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0021",
+      "source": "data_027e0021",
+      "source_module": "dtcm",
+      "site": 41812008,
+      "word": "0x200657c",
+      "kind": "load",
+      "target": "OSi_IrqDma2",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0021",
+      "source": "data_027e0021",
+      "source_module": "dtcm",
+      "site": 41812012,
+      "word": "0x200658c",
+      "kind": "load",
+      "target": "OSi_IrqDma3",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0021",
+      "source": "data_027e0021",
+      "source_module": "dtcm",
+      "site": 41812016,
+      "word": "0x20064d0",
+      "kind": "load",
+      "target": "OS_IrqDummy",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0021",
+      "source": "data_027e0021",
+      "source_module": "dtcm",
+      "site": 41812020,
+      "word": "0x20064d0",
+      "kind": "load",
+      "target": "OS_IrqDummy",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0021",
+      "source": "data_027e0021",
+      "source_module": "dtcm",
+      "site": 41812024,
+      "word": "0x20064d0",
+      "kind": "load",
+      "target": "OS_IrqDummy",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0021",
+      "source": "data_027e0021",
+      "source_module": "dtcm",
+      "site": 41812028,
+      "word": "0x20064d0",
+      "kind": "load",
+      "target": "OS_IrqDummy",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0021",
+      "source": "data_027e0021",
+      "source_module": "dtcm",
+      "site": 41812032,
+      "word": "0x20064d0",
+      "kind": "load",
+      "target": "OS_IrqDummy",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0021",
+      "source": "data_027e0021",
+      "source_module": "dtcm",
+      "site": 41812036,
+      "word": "0x20064d0",
+      "kind": "load",
+      "target": "OS_IrqDummy",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0021",
+      "source": "data_027e0021",
+      "source_module": "dtcm",
+      "site": 41812040,
+      "word": "0x20064d0",
+      "kind": "load",
+      "target": "OS_IrqDummy",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0021",
+      "source": "data_027e0021",
+      "source_module": "dtcm",
+      "site": 41812044,
+      "word": "0x20064d0",
+      "kind": "load",
+      "target": "OS_IrqDummy",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0021",
+      "source": "data_027e0021",
+      "source_module": "dtcm",
+      "site": 41812048,
+      "word": "0x20064d0",
+      "kind": "load",
+      "target": "OS_IrqDummy",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0021",
+      "source": "data_027e0021",
+      "source_module": "dtcm",
+      "site": 41812052,
+      "word": "0x20064d0",
+      "kind": "load",
+      "target": "OS_IrqDummy",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0000",
+      "source": "data_027e0000",
+      "source_module": "dtcm",
+      "site": 41811968,
+      "word": "0x20064d0",
+      "kind": "load",
+      "target": "OS_IrqDummy",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0000",
+      "source": "data_027e0000",
+      "source_module": "dtcm",
+      "site": 41811972,
+      "word": "0x20064d0",
+      "kind": "load",
+      "target": "OS_IrqDummy",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0000",
+      "source": "data_027e0000",
+      "source_module": "dtcm",
+      "site": 41811976,
+      "word": "0x20064d0",
+      "kind": "load",
+      "target": "OS_IrqDummy",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0000",
+      "source": "data_027e0000",
+      "source_module": "dtcm",
+      "site": 41811980,
+      "word": "0x200659c",
+      "kind": "load",
+      "target": "OSi_IrqTimer0",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0000",
+      "source": "data_027e0000",
+      "source_module": "dtcm",
+      "site": 41811984,
+      "word": "0x20065ac",
+      "kind": "load",
+      "target": "OSi_IrqTimer1",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0000",
+      "source": "data_027e0000",
+      "source_module": "dtcm",
+      "site": 41811988,
+      "word": "0x20065bc",
+      "kind": "load",
+      "target": "OSi_IrqTimer2",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0000",
+      "source": "data_027e0000",
+      "source_module": "dtcm",
+      "site": 41811992,
+      "word": "0x20065cc",
+      "kind": "load",
+      "target": "OSi_IrqTimer3",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0000",
+      "source": "data_027e0000",
+      "source_module": "dtcm",
+      "site": 41811996,
+      "word": "0x20064d0",
+      "kind": "load",
+      "target": "OS_IrqDummy",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": true
+    },
+    {
+      "owner": "data_027e0000",
+      "source": "data_027e0000",
+      "source_module": "dtcm",
+      "site": 41812000,
+      "word": "0x200655c",
+      "kind": "load",
+      "target": "OSi_IrqDma0",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false,
+      "word_within_linked_owner": false
+    }
+  ],
+  "original_images21": {
+    "main": {
+      "base": 33554432,
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": 33521664,
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": 41811968,
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": 33533216,
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": 34811840,
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": 34811840,
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": 34811840,
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": 34811840,
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": 34811840,
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": 34811840,
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": 34811840,
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": 34811840,
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": 34811840,
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": 34811840,
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": 34811840,
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": 34811840,
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": 34811840,
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": 34811840,
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": 34861248,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "range_cautions": [
+    "0000 ends0021: linked boundary splits the aligned relocated word at0020. It is not a natural handler-element boundary.",
+    "0021 direct graph reference may be a DTCM hardware configuration value rather than a dereference; current certified producer receiver is required before any semantic claim.",
+    "DTCM .data[0000,0060) and .bss[0060,1380) are explicit delinks sections. nm N is retained uninterpreted rather than treated as a storage-kind proof.",
+    "Template/matrix base-relative reads may span adjacent named owners; accessed extent never silently replaces linked extent."
+  ],
+  "new_body_reads": 0,
+  "native_compiler_cache_Git_production_mutations": 0
+}

@@ -1,0 +1,31 @@
+{
+  "status": "PASS_EXACT_POST_ALIAS_COMPLETE_NATIVE_PACKET_BUILDER",
+  "application": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/final_inputs/build/research/names/naming-pass1/ov006_overlay_frontier_01/combined_ov006_itcm_root_apply/receipt.json",
+    "sha256": "b4aa20d4c6ff3a18d80f6dbe402c457d15f2442cb8b746b4ec4e8a43bd251ce7",
+    "bytes": 48406
+  },
+  "native": {
+    "owner": "func_ov000_01ffbfac",
+    "path": "src/ov000/func_ov000_01ffbfac.c",
+    "sha256": "767cfba3dce45dc91e78b33503b958d1be518194761a9dae76c74148d9ad24e7",
+    "log_sha256": "ed1be89ed37597e1918ea7864df60e71d5c8e77d0f6809485b9e5bdf9ff04792",
+    "exit_code": 0
+  },
+  "source": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/bfac_reuse/src/ov000/func_ov000_01ffbfac.c",
+    "sha256": "767cfba3dce45dc91e78b33503b958d1be518194761a9dae76c74148d9ad24e7",
+    "bytes": 4594
+  },
+  "log": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/bfac_reuse/build/research/names/naming-pass1/ov006_overlay_frontier_01/combined_ov006_itcm_root_apply/func_ov000_01ffbfac.match.txt",
+    "sha256": "ed1be89ed37597e1918ea7864df60e71d5c8e77d0f6809485b9e5bdf9ff04792",
+    "bytes": 40
+  },
+  "prior_complete_model_authority": {
+    "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/complete_models_ROM.json",
+    "sha256": "97b37944428d4ea93c45769921b53b4124de3834e2eb25036c79eeb75a4417b7",
+    "bytes": 101957
+  },
+  "prototype_and_logic_changes": 0
+}

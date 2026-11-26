@@ -1,0 +1,55 @@
+{
+  "status": "FROZEN_AUTHOR20_DATA_KEEP11_HOLDS_PENDING_INDEPENDENT_REVIEW",
+  "inventory": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/inventory.tsv",
+    "sha256": "7477add8a0ab83742647267e9ab54219260e736f200a7d89f9353de1ad954e87",
+    "bytes": 39488
+  },
+  "artifacts": 192,
+  "table": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/out.tsv",
+    "sha256": "b184ff63b5a44be917ed60243d1e14cef738168ad29661ad609d19f4e0dc08e0",
+    "bytes": 8996
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/accepted.tsv",
+    "sha256": "243bae72c7d5f0b9ad7ab217a2e15d1963ed7ef3d1bfece3b9b9cd9fee0f194a",
+    "bytes": 6129
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/held.tsv",
+    "sha256": "5c67a0479086b03d17928638c9455573e472b55b684fd74194592f27ff88a5bb",
+    "bytes": 2867
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/evidence.md",
+    "sha256": "936a6475a34a8f8a82439fcb5f2c4de592cab57b5c6f6bf358a80ed7bc5aa150",
+    "bytes": 2586
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/report.md",
+    "sha256": "affe5325e758854b99f1658cf4ad4c294acbe8d8945a6787a1bdc9d5ff69fb61",
+    "bytes": 352
+  },
+  "validation": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/validation.json",
+    "sha256": "6a4bec68a36bd73f8c1867ff05fcdc0a532d7076e03ce1af71a8814f84518bcd",
+    "bytes": 1932
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/durable_requirements.json",
+    "sha256": "e9aa140d6371d696fd573f8f38de48299279c7fa1a284684861c06cf4c36738a",
+    "bytes": 3894
+  },
+  "models": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/complete59_models_ROM.json",
+    "sha256": "d60b541bb1b912af2b59d2b3df24eab5bd055b7017aafda47709dc17e1cdb6ec",
+    "bytes": 148417
+  },
+  "projection": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/author_review8/source_effects_and_namespace.json",
+    "sha256": "c317c70cbde886dd55ba18404256cd1b833a13314cd031b40365af5a94b8b10a",
+    "bytes": 1275713
+  },
+  "production_applied": false
+}
