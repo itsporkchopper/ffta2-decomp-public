@@ -148,7 +148,7 @@ src/ov005/AuctionSub_WriteDetailByteTotals.c:
     complete
     .text       start:0x02134f38 end:0x02135004
 
-src/ov005/func_ov005_021374c0.c:
+src/ov005/AuctionSub_HasAnyProgressChoiceFlag.c:
     complete
     .text       start:0x021374c0 end:0x02137504
 

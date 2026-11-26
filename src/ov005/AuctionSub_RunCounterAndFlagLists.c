@@ -8,7 +8,7 @@ extern G *gAuctionSub;
 extern O *UiObj_Create(s32, s32, void *, s32);
 extern void AuctionSub_HandleCounterListMessage(void);
 extern void AuctionSub_HandleFlagChoiceListMessage(void);
-extern void func_ov005_021374c0(void);
+extern void AuctionSub_HasAnyProgressChoiceFlag(void);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
@@ -31,7 +31,7 @@ void AuctionSub_RunCounterAndFlagLists(C *c)
     gAuctionSub->v3f4 = 1;
     a = UiObj_Create(0, 0x1c4, AuctionSub_HandleCounterListMessage, 0);
     b = UiObj_Create(0, 0x1c4, AuctionSub_HandleFlagChoiceListMessage, 0);
-    func_ov005_021374c0();
+    AuctionSub_HasAnyProgressChoiceFlag();
     UiTextPanel_SetGroupOffset(0, 0, -0xac);
     UiTextPanel_Show(0, 0x80, 0x3e98, 0);
     UiTextPanel_SetGroupOffset(2, 0, 0xad);
