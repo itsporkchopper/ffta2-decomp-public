@@ -352,7 +352,7 @@ src/ov013/WH_GetSharedDataAdr.c:
     complete
     .text       start:0x02135c30 end:0x02135c50
 
-src/ov013/func_ov013_021358a0.c:
+src/ov013/WH_RequestChannelMeasurement.c:
     complete
     .text       start:0x021358a0 end:0x021358c0
 
