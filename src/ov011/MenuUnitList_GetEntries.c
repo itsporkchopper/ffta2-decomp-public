@@ -2,14 +2,14 @@
 
 typedef struct {
     u8 pad0[8];
-    u32 w8;
+    u32 entries;
     u32 wc;
     u8 pad10[0x140 - 0x10];
     u32 w140;
-} G;
+} MenuUnitEntriesAccess;
 
-extern G gMenuUnitListRuntimeHeader;
+extern MenuUnitEntriesAccess gMenuUnitListRuntimeHeader;
 
 u32 MenuUnitList_GetEntries(void) {
-    return gMenuUnitListRuntimeHeader.w8;
+    return gMenuUnitListRuntimeHeader.entries;
 }

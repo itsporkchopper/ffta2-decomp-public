@@ -3,9 +3,9 @@
 typedef struct {
     u8 pad0[0x3000 + 0xdd0];
     s32 wdd0;
-} Big;
+} MenuSpriteResourceQueueAccess;
 
-extern Big *gMenuSpritesContext;
+extern MenuSpriteResourceQueueAccess *gMenuSpritesContext;
 
 BOOL MenuSprites_IsResourceLoadQueueEmpty(void) {
     return gMenuSpritesContext->wdd0 == 0;

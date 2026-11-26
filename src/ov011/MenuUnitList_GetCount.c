@@ -3,11 +3,11 @@
 typedef struct {
     u8 pad0[0x144];
     s8 b144;
-    s8 b145;
-} G;
+    s8 entryCount;
+} MenuUnitCountAccess;
 
-extern G gMenuUnitListRuntimeHeader;
+extern MenuUnitCountAccess gMenuUnitListRuntimeHeader;
 
 s32 MenuUnitList_GetCount(void) {
-    return gMenuUnitListRuntimeHeader.b145;
+    return gMenuUnitListRuntimeHeader.entryCount;
 }

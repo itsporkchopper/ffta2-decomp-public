@@ -2,12 +2,12 @@
 
 typedef struct {
     u8 pad0[0x144];
-    s8 b144;
+    s8 selectedEntryIndex;
     s8 b145;
-} G;
+} MenuUnitSelectionAccess;
 
-extern G gMenuUnitListRuntimeHeader;
+extern MenuUnitSelectionAccess gMenuUnitListRuntimeHeader;
 
 s32 MenuUnitList_GetSelectedIndex(void) {
-    return gMenuUnitListRuntimeHeader.b144;
+    return gMenuUnitListRuntimeHeader.selectedEntryIndex;
 }

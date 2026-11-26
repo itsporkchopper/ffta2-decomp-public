@@ -2,16 +2,16 @@
 
 typedef struct {
     u8 pad0[8];
-    s32 w8;
-} Obj;
+    s32 heapId;
+} MenuSpriteCreationTaskAccess;
 
 extern s32 gMenuSpritesContext;
 extern void MenuSprites_CreateContextTask(void);
-extern Obj *Task_Create(s32, void *, s32, s32);
+extern MenuSpriteCreationTaskAccess *Task_Create(s32, void *, s32, s32);
 
-void MenuSprites_StartContextCreationTask(s32 arg) {
-    Obj *o;
+void MenuSprites_StartContextCreationTask(s32 heapId) {
+    MenuSpriteCreationTaskAccess *task;
     gMenuSpritesContext = 0;
-    o = Task_Create(arg, MenuSprites_CreateContextTask, 0x1000, 0xa8);
-    o->w8 = arg;
+    task = Task_Create(heapId, MenuSprites_CreateContextTask, 0x1000, 0xa8);
+    task->heapId = heapId;
 }

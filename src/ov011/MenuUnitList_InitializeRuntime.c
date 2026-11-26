@@ -1,10 +1,10 @@
 #include "types.h"
 
 typedef struct {
-    u16 h0;
-} G;
+    u16 lifecycleState;
+} MenuUnitLifecycleAccess;
 
-extern G gMenuUnitListRuntimeHeader;
+extern MenuUnitLifecycleAccess gMenuUnitListRuntimeHeader;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020210b4(s32);
 extern void GraphicsHeap_Init(s32);
@@ -16,7 +16,7 @@ extern void SystemData_LoadTable(s32, s32);
 
 void MenuUnitList_InitializeRuntime(void) {
     MI_CpuFill8(&gMenuUnitListRuntimeHeader, 0, 0x14c);
-    gMenuUnitListRuntimeHeader.h0 = 1;
+    gMenuUnitListRuntimeHeader.lifecycleState = 1;
     func_020210b4(2);
     GraphicsHeap_Init(3);
     func_020838e4(3);

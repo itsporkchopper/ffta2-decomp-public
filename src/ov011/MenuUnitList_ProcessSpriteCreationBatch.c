@@ -2,36 +2,36 @@
 
 typedef struct {
     u8 pad0[0x70];
-} Ent;
+} MenuUnitEntryStrideAccess;
 
 typedef struct {
     u8 pad0[8];
-    Ent *e8;
+    MenuUnitEntryStrideAccess *entries;
     u8 pad0c[0x145 - 0xc];
-    s8 b145;
-    s8 b146;
-    s8 b147;
-} G;
+    s8 entryCount;
+    s8 creationCursor;
+    s8 batchSpan;
+} MenuUnitCreationBatchAccess;
 
-extern G gMenuUnitListRuntimeHeader;
-extern void MenuUnitSprite_CreateProjectedAnimation(Ent *);
+extern MenuUnitCreationBatchAccess gMenuUnitListRuntimeHeader;
+extern void MenuUnitSprite_CreateProjectedAnimation(MenuUnitEntryStrideAccess *);
 
 #pragma opt_strength_reduction off
 s32 MenuUnitList_ProcessSpriteCreationBatch(void) {
-    G *g = &gMenuUnitListRuntimeHeader;
-    s32 ret = 0;
+    MenuUnitCreationBatchAccess *batchState = &gMenuUnitListRuntimeHeader;
+    s32 attemptedCreation = 0;
     s32 i;
-    if (g->b146 >= g->b145) return 0;
-    i = g->b146;
+    if (batchState->creationCursor >= batchState->entryCount) return 0;
+    i = batchState->creationCursor;
     goto cond;
 body:
-    if (i >= g->b145) goto done;
-    MenuUnitSprite_CreateProjectedAnimation(&g->e8[i]);
-    ret = 1;
+    if (i >= batchState->entryCount) goto done;
+    MenuUnitSprite_CreateProjectedAnimation(&batchState->entries[i]);
+    attemptedCreation = 1;
     i++;
 cond:
-    if (i < g->b146 + g->b147) goto body;
+    if (i < batchState->creationCursor + batchState->batchSpan) goto body;
 done:
-    g->b146 += g->b147;
-    return ret;
+    batchState->creationCursor += batchState->batchSpan;
+    return attemptedCreation;
 }
