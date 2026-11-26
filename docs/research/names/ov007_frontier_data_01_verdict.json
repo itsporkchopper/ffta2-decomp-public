@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "accepted_sha256": "363a34130021af32db69a82d5f38aec6dd27b59767bb55f35857241994375011",
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/clan_pub_frontier_round_01/data_independent_review8/accepted.tsv",
+    "sha256": "363a34130021af32db69a82d5f38aec6dd27b59767bb55f35857241994375011",
+    "bytes": 2452
+  },
+  "map_sha256": "fe9d9dcce00e8916c38c71aa42c998496cf52be3800092a6f08d54c8af842703",
+  "held_sha256": "f22f29f142076eba5cb1c323c7eaaf85534998b86df016d5a4951dd49c5be800",
+  "accepted_count": 9,
+  "held_count": 3,
+  "fixes": [],
+  "names_changed": 0,
+  "reasons_changed": 0,
+  "selected_complete_models": 20,
+  "linked_owners": 12,
+  "original_qualified_incoming": 49,
+  "outgoing_descriptor_literals": 2,
+  "canonical345_exact": true,
+  "prefix_boundaries_preserved": true,
+  "projection": {
+    "paths": 9,
+    "words": 27,
+    "moves": 0,
+    "inverse": true
+  },
+  "proof": {
+    "path": "build/research/names/naming-pass1/clan_pub_frontier_round_01/data_independent_review8/proof.json",
+    "sha256": "dc489ccee84fba85dcece8b3e4de9e93783cf076e04363700ad3a048bbc6bd56",
+    "bytes": 8523
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/clan_pub_frontier_round_01/data_independent_review8/evidence.md",
+    "sha256": "9101567f8ab9790b3c6cba581e6416541e12c964ca3c25de81e4a935539e0f2d",
+    "bytes": 2943
+  },
+  "production_native_compiler_Git_cache_actions": 0,
+  "production_gate_claimed": false
+}

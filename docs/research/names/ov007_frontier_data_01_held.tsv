@@ -1,0 +1,3 @@
+data	data_ov007_021421c8		drop	Retain32-byte owner: helper uses a three-byte stride with unresolved raw column and leaves tail meaning unproved; ClanPub_SetState also coindexes+b4..b9 outside this owner. No whole cost/table or expanded-parent alias.
+data	data_ov007_0214230c		drop	Retain6-byte owner: layout-pointer references and viewport reads at+2ec..2f1 are different physical regions; current viewport evidence cannot name the base as its six control bytes. No label widening or guessed shared tuple.
+data	data_ov007_02142970		drop	Preserve exact canonical row345:20-byte mixed context includes raw resource selector, variant byte and receiver/resource pointers with incomplete whole-owner semantics; no revival of Ov7WinMode or broad context alias.

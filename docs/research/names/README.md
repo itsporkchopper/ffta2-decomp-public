@@ -905,3 +905,20 @@ row drawing, attached row visibility, touch-to-pad input and the message
 request host. Scope verification reproduced all 168 identifier edits.
 [Scope map](clan_pub_widget_scope_02_map.tsv)
 [Application receipt](clan_pub_widget_scope_02_root_apply.json)
+
+Eleven OV007 function names cover widget construction, three list setup
+paths, row drawing and Clan Pub entry operations. Four function labels
+remain open. One of those is a call from main whose target can resolve
+in either OV007 or OV011.
+[Function aliases](ov007_frontier_functions_01_accepted.tsv)
+[Open function labels](ov007_frontier_functions_01_held.tsv)
+
+Nine OV007 data names describe widget transitions, text-choice message
+storage and Clan Pub resource descriptors. The list transition prefix
+occupies 14 bytes, and the final two bytes of the consumer's 16-byte copy
+come from the neighboring symbol. The text-choice message prefix has a
+20-byte extent and one selector path reads beyond it. Three data labels
+remain open, including the existing mixed-context block at `0x02142970`.
+[Data aliases](ov007_frontier_data_01_accepted.tsv)
+[Open data labels](ov007_frontier_data_01_held.tsv)
+[Combined application receipt](ov007_frontier_01_root_apply.json)

@@ -1,0 +1,47 @@
+{
+  "status": "PASS",
+  "accepted": {
+    "path": "build/research/names/naming-pass1/clan_pub_frontier_round_01/functions_independent_sdk/accepted.tsv",
+    "sha256": "70b43c153c59c73035b3087b199aa82d56c3820f78241314eaef78054d42e6eb",
+    "bytes": 3324
+  },
+  "author_ready": {
+    "path": "build/research/names/naming-pass1/clan_pub_frontier_round_01/functions_author/ready.json",
+    "sha256": "3757cf6881eb440057ed11c8671ef7c575800f23b4abb6133c6b06cda7be8f8e",
+    "bytes": 1678
+  },
+  "author_accepted": {
+    "path": "build/research/names/naming-pass1/clan_pub_frontier_round_01/functions_author/accepted.tsv",
+    "sha256": "70b43c153c59c73035b3087b199aa82d56c3820f78241314eaef78054d42e6eb",
+    "bytes": 3324
+  },
+  "author_held": {
+    "path": "build/research/names/naming-pass1/clan_pub_frontier_round_01/functions_author/held.tsv",
+    "sha256": "7fa1a208cbf8c3b3220a9f8907e1c135731b6d94c824a1468e5ee90b512fbef9",
+    "bytes": 1687
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/clan_pub_frontier_round_01/functions_independent_sdk/proofs.json",
+    "sha256": "ef4e437d28630ceabc69a674deda1918089e9cb4702f5608d16b6bdb8d1e492a",
+    "bytes": 14116
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/clan_pub_frontier_round_01/functions_independent_sdk/evidence.md",
+    "sha256": "333fbe926601b4dc8bb410e6280eccd0ec41b9a52c6a00c5c19dfa61d596c934",
+    "bytes": 2430
+  },
+  "counts": {
+    "accepted": 11,
+    "retained_holds": 4,
+    "name_fixes": 0,
+    "reason_fixes": 0,
+    "inspected_complete_current_models": 21,
+    "accepted_original_observations": 69
+  },
+  "requirements": [
+    "Apply only exact final11 accepted rows; immutable early12 does not authorize5680.",
+    "Preserve three historical wrapper holds and additional shared-address5680 hold, including main0206b778 overlays(7,11).",
+    "Retain every original source type/raw operand/guard/partial carrier/physicalr0 behavior; no allocation/success/content or array-bound repair.",
+    "Root owns actual rename/source/native/ROM gates."
+  ]
+}
