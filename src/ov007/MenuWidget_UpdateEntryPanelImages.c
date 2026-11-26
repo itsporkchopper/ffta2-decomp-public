@@ -1,26 +1,26 @@
 #include "types.h"
 
-typedef struct O {
+typedef struct MenuWidgetPanelElementVisibilityAccess {
     u32 pad[2];
     u32 lo : 22;
-    volatile u32 f : 1;
+    volatile u32 visible : 1;
     u32 hi : 9;
-} O;
+} MenuWidgetPanelElementVisibilityAccess;
 
-typedef struct Q {
-    u32 a;
-    u8 *p;
-} Q;
+typedef struct MenuWidgetPanelVisibilityGroup {
+    u32 visibilityBit;
+    u8 *elementListDescriptor;
+} MenuWidgetPanelVisibilityGroup;
 
 extern u8 *func_020cb288(u32 a);
-extern O *UiElement_FindById(void *a, u32 b);
-extern void UiImage_SetTextureRectIndex(O *o, u32 a);
-extern void UiImage_SetPaletteIndex(O *o, u32 a);
+extern MenuWidgetPanelElementVisibilityAccess *UiElement_FindById(void *a, u32 b);
+extern void UiImage_SetTextureRectIndex(MenuWidgetPanelElementVisibilityAccess *o, u32 a);
+extern void UiImage_SetPaletteIndex(MenuWidgetPanelElementVisibilityAccess *o, u32 a);
 extern void MenuWidget_SetElementListVisibility(u8 *a, u8 *b, u32 c, u32 d);
 extern u32 MenuWidget_GetEntryDisplayVariant(u32 a);
 extern u8 (gMenuWidgetPanelImagePresets)[];
 extern u8 (gMenuWidgetPanelImageElementIds)[];
-extern Q (gMenuWidgetPanelVisibilityPresets)[][3];
+extern MenuWidgetPanelVisibilityGroup (gMenuWidgetPanelVisibilityPresets)[][3];
 extern u8 (data_ov007_02142770)[];
 extern u8 (data_ov007_02142778)[];
 extern u8 (data_ov007_02142970)[];
@@ -29,86 +29,86 @@ extern u8 (data_ov007_02142970)[];
 #pragma opt_loop_invariants off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-#define G(id) UiElement_FindById(a + 0x24, id)
+#define G(id) UiElement_FindById(window + 0x24, id)
 
-void MenuWidget_UpdateEntryPanelImages(u8 *a, s32 b)
+void MenuWidget_UpdateEntryPanelImages(u8 *window, s32 displayFlag)
 {
-    u32 z;
-    O *o;
-    O *r4;
-    Q *q;
-    s32 p9;
-    u8 *t;
-    s32 i;
+    u32 zeroFlag;
+    MenuWidgetPanelElementVisibilityAccess *imageElement;
+    MenuWidgetPanelElementVisibilityAccess *variantImage;
+    MenuWidgetPanelVisibilityGroup *visibilityGroups;
+    s32 imagePresetAddress;
+    u8 *imageElementIds;
+    s32 presetIndex;
     s32 r5;
-    u32 r6;
+    u32 displayVariant;
 
-    r5 = a[0x84];
+    r5 = window[0x84];
     if (r5 == 4) {
-        if (func_020cb288(*(u16 *)(a + 0x86))[0] == 4) {
+        if (func_020cb288(*(u16 *)(window + 0x86))[0] == 4) {
             r5 = 6;
         }
     }
-    i = 0;
-    t = gMenuWidgetPanelImageElementIds;
+    presetIndex = 0;
+    imageElementIds = gMenuWidgetPanelImageElementIds;
     goto c1;
 b1:
-    p9 = (s32)(gMenuWidgetPanelImagePresets + r5 * 4);
-    o = G(t[i]);
-    if (b != 0) {
-        u32 x = *(u8 *)(i + p9);
-        switch (x) {
+    imagePresetAddress = (s32)(gMenuWidgetPanelImagePresets + r5 * 4);
+    imageElement = G(imageElementIds[presetIndex]);
+    if (displayFlag != 0) {
+        u32 imagePresetValue = *(u8 *)(presetIndex + imagePresetAddress);
+        switch (imagePresetValue) {
         case 0xfe:
-            o->f = 1;
+            imageElement->visible = 1;
             break;
         case 0xff:
-            o->f = 0;
+            imageElement->visible = 0;
             break;
         default:
-            o->f = 1;
-            UiImage_SetTextureRectIndex(o, x);
+            imageElement->visible = 1;
+            UiImage_SetTextureRectIndex(imageElement, imagePresetValue);
             break;
         }
     } else {
-        o->f = 0;
+        imageElement->visible = 0;
     }
-    i++;
+    presetIndex++;
 c1:
-    if (i < 4) goto b1;
-    q = gMenuWidgetPanelVisibilityPresets[r5];
-    i = 0;
-    z = i;
+    if (presetIndex < 4) goto b1;
+    visibilityGroups = gMenuWidgetPanelVisibilityPresets[r5];
+    presetIndex = 0;
+    zeroFlag = presetIndex;
     goto c2;
 b2:
     {
-        u8 *descriptor = q[i].p;
-        u32 flag = b != 0 ? q[i].a : z;
-        u32 count = descriptor[0];
+        u8 *descriptor = visibilityGroups[presetIndex].elementListDescriptor;
+        u32 visibilityFlag = displayFlag != 0 ? visibilityGroups[presetIndex].visibilityBit : zeroFlag;
+        u32 elementCount = descriptor[0];
         descriptor += 2;
-        MenuWidget_SetElementListVisibility(a, descriptor, count, flag);
+        MenuWidget_SetElementListVisibility(window, descriptor, elementCount, visibilityFlag);
     }
-    i++;
+    presetIndex++;
 c2:
-    if (i < 3) goto b2;
-    G(0x3f)->f = 0;
-    r4 = G(0x3e);
+    if (presetIndex < 3) goto b2;
+    G(0x3f)->visible = 0;
+    variantImage = G(0x3e);
     switch (r5) {
     case 0: case 7:
         r5 = 0;
         break;
     default:
-        r6 = MenuWidget_GetEntryDisplayVariant(*(u16 *)(a + 0x86));
-        if (r6 == 0) r5 = 0; else r5 = 1;
+        displayVariant = MenuWidget_GetEntryDisplayVariant(*(u16 *)(window + 0x86));
+        if (displayVariant == 0) r5 = 0; else r5 = 1;
         break;
     }
-    r4->f = r5;
+    variantImage->visible = r5;
     if (r5 != 0) {
-        UiImage_SetTextureRectIndex(r4, data_ov007_02142770[r6]);
-        UiImage_SetPaletteIndex(r4, data_ov007_02142778[r6]);
+        UiImage_SetTextureRectIndex(variantImage, data_ov007_02142770[displayVariant]);
+        UiImage_SetPaletteIndex(variantImage, data_ov007_02142778[displayVariant]);
     }
-    o = G(gMenuWidgetPanelImageElementIds[0]);
-    { s32 fl; switch (r5) { default: fl = 0; break; case 0: fl = 1; } o->f = fl; }
+    imageElement = G(gMenuWidgetPanelImageElementIds[0]);
+    { s32 firstImageVisible; switch (r5) { default: firstImageVisible = 0; break; case 0: firstImageVisible = 1; } imageElement->visible = firstImageVisible; }
     if (data_ov007_02142970[0] == 2) {
-        G(0x3d)->f = 0;
+        G(0x3d)->visible = 0;
     }
 }

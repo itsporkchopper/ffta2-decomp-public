@@ -3,25 +3,25 @@
 typedef struct {
     u32 f0, f4;
     u32 pad : 22;
-    u32 b22 : 1;
+    u32 visible : 1;
     u32 pad2 : 9;
-} P;
-extern P *UiElement_FindById(u8 *a, u32 id);
+} MenuWidgetElementVisibilityAccess;
+extern MenuWidgetElementVisibilityAccess *UiElement_FindById(u8 *a, u32 id);
 
-void MenuWidget_SetElementListVisibility(u8 *a, u16 *ids, s32 n, u32 flag)
+void MenuWidget_SetElementListVisibility(u8 *window, u16 *elementIds, s32 elementCount, u32 visibilityBit)
 {
-    s32 i = 0;
+    s32 elementIndex = 0;
     goto cond;
 body:
     {
-        P *p = UiElement_FindById(a + 0x24, ids[i]);
-        if (ids[i] == 0x3c) {
-            p->b22 = 0;
+        MenuWidgetElementVisibilityAccess *element = UiElement_FindById(window + 0x24, elementIds[elementIndex]);
+        if (elementIds[elementIndex] == 0x3c) {
+            element->visible = 0;
         } else {
-            p->b22 = flag;
+            element->visible = visibilityBit;
         }
-        i++;
+        elementIndex++;
     }
 cond:
-    if (i < n) goto body;
+    if (elementIndex < elementCount) goto body;
 }

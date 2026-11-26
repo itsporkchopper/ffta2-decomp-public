@@ -1,10 +1,10 @@
 #include "types.h"
 extern u32 func_020f4f08(u32 a);
 extern u32 func_020f5268(u32 a);
-u32 MenuWidget_GetEntryDisplayVariant(u32 a)
+u32 MenuWidget_GetEntryDisplayVariant(u32 entryId)
 {
-    if (a == 0xffff) return 0;
-    switch (func_020f4f08(a)) {
+    if (entryId == 0xffff) return 0;
+    switch (func_020f4f08(entryId)) {
     case 1:
     case 2:
         return 1;
@@ -14,7 +14,7 @@ u32 MenuWidget_GetEntryDisplayVariant(u32 a)
     case 6:
     case 10:
     case 11:
-        if (func_020f5268(a) != 0) return 3;
+        if (func_020f5268(entryId) != 0) return 3;
         return 2;
     case 7:
     case 8:

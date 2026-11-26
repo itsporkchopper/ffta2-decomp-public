@@ -4,14 +4,14 @@ typedef struct {
     u8 pad0[0x85];
     u8 f85;
     u8 pad86[0xd1 - 0x86];
-    u8 fd1;
-    s16 fd2;
-    u16 fd4;
+    u8 choiceKind;
+    s16 choiceResult;
+    u16 choiceDelayCounter;
     u8 padd6[0xec - 0xd6];
-    void *fec;
+    void *contentLists;
     u8 pad0f0[0xf8 - 0xf0];
-    void *ff8;
-} O;
+    void *choiceWindow;
+} MenuWidgetCompositeChoiceAccess;
 
 extern u8 data_ov007_02142788[];
 extern u8 data_ov007_0214278c[];
@@ -24,64 +24,64 @@ extern void func_0210691c(u32);
 extern void MenuWidget_HideContentElements(void *);
 extern void func_ov007_0213bce0(void *, u32);
 
-void MenuWidget_ProcessCompositeChoiceResult(O *o)
+void MenuWidget_ProcessCompositeChoiceResult(MenuWidgetCompositeChoiceAccess *window)
 {
-    u32 flag = 0;
-    u32 v;
-    if (o->ff8 == 0) {
+    u32 checkDelayedFollowup = 0;
+    u32 resultCode;
+    if (window->choiceWindow == 0) {
         return;
     }
     if (func_020e5540() == 0) {
         return;
     }
-    func_020e5560(o->ff8);
-    o->ff8 = 0;
+    func_020e5560(window->choiceWindow);
+    window->choiceWindow = 0;
     func_0210691c(1);
-    if (o->fd2 == -1) {
-        o->f85 = 0;
+    if (window->choiceResult == -1) {
+        window->f85 = 0;
         return;
     }
-    v = 0;
-    switch (o->fd1) {
+    resultCode = 0;
+    switch (window->choiceKind) {
     case 0:
     case 1:
-        v = 2;
+        resultCode = 2;
         break;
     case 2:
-        flag = 1;
-        v = data_ov007_02142788[o->fd2];
+        checkDelayedFollowup = 1;
+        resultCode = data_ov007_02142788[window->choiceResult];
         break;
     case 3:
-        v = data_ov007_0214278c[o->fd2];
+        resultCode = data_ov007_0214278c[window->choiceResult];
         break;
     case 4:
-        flag = 1;
-        v = data_ov007_02142790[o->fd2];
+        checkDelayedFollowup = 1;
+        resultCode = data_ov007_02142790[window->choiceResult];
         break;
     case 5:
-        v = data_ov007_02142794[o->fd2];
+        resultCode = data_ov007_02142794[window->choiceResult];
         break;
     case 7:
-        flag = 1;
-        v = data_ov007_02142798[o->fd2];
+        checkDelayedFollowup = 1;
+        resultCode = data_ov007_02142798[window->choiceResult];
         break;
     case 15:
         break;
     case 13:
-        v = 5;
+        resultCode = 5;
         break;
     }
-    if (flag != 0) {
-        if (v == 5) {
-            o->fd1 = 13;
-            o->fd4 = 10;
-            MenuWidget_HideContentElements(o->fec);
+    if (checkDelayedFollowup != 0) {
+        if (resultCode == 5) {
+            window->choiceKind = 13;
+            window->choiceDelayCounter = 10;
+            MenuWidget_HideContentElements(window->contentLists);
             return;
         }
-        flag = 0;
+        checkDelayedFollowup = 0;
     }
-    if (flag == 0 && v != 0) {
-        func_ov007_0213bce0(o->fec, 0);
+    if (checkDelayedFollowup == 0 && resultCode != 0) {
+        func_ov007_0213bce0(window->contentLists, 0);
     }
-    o->f85 = v;
+    window->f85 = resultCode;
 }

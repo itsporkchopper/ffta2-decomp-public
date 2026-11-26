@@ -10,24 +10,24 @@ typedef struct {
     u32 g2 : 1;
     u32 g3 : 1;
     u32 pad : 28;
-    u16 f24;
+    u16 messageId;
     u16 pad26;
-    u32 f28;
+    u32 host;
     s16 f2c, f2e;
     u32 h0 : 1;
     u32 padh : 31;
-} S;
+} MenuWidgetCompositeChoiceRequestStorage;
 
 typedef struct {
     u8 pad0[0x86];
-    u16 f86;
+    u16 entryId;
     u8 pad88[0xd1 - 0x88];
-    u8 fd1;
-    u16 fd2;
-    u16 fd4;
+    u8 choiceKind;
+    u16 choiceResult;
+    u16 choiceDelayCounter;
     u8 padd6[0xf8 - 0xd6];
-    u32 ff8;
-} O;
+    u32 choiceWindow;
+} MenuWidgetCompositeChoiceAccess;
 
 extern u16 gMenuWidgetChoiceWindowMessageIds[];
 extern u32 gMenuWidgetChoiceWindowCallbackFlags[];
@@ -38,42 +38,42 @@ extern void func_020e5354(void);
 extern void Sound_PlayMenuEffect(u32);
 extern u32 func_020f4f30(u32);
 
-void MenuWidget_CreateCompositeChoiceWindow(O *o, u32 k)
+void MenuWidget_CreateCompositeChoiceWindow(MenuWidgetCompositeChoiceAccess *window, u32 choiceKind)
 {
-    S s;
-    MI_CpuFill8(&s, 0, 0x34);
-    if (k >= 0x10) {
+    MenuWidgetCompositeChoiceRequestStorage requestStorage;
+    MI_CpuFill8(&requestStorage, 0, 0x34);
+    if (choiceKind >= 0x10) {
         return;
     }
-    o->fd1 = k;
-    s.f28 = (u32)o;
-    s.f24 = gMenuWidgetChoiceWindowMessageIds[o->fd1];
-    switch (k) {
+    window->choiceKind = choiceKind;
+    requestStorage.host = (u32)window;
+    requestStorage.messageId = gMenuWidgetChoiceWindowMessageIds[window->choiceKind];
+    switch (choiceKind) {
     case 9:
     case 10:
-        data_02131b88 = func_020f4f30(o->f86);
+        data_02131b88 = func_020f4f30(window->entryId);
         break;
     }
-    if (gMenuWidgetChoiceWindowCallbackFlags[o->fd1] != 0) {
-        s.h0 = 1;
+    if (gMenuWidgetChoiceWindowCallbackFlags[window->choiceKind] != 0) {
+        requestStorage.h0 = 1;
     } else {
-        s.f2c = 3;
-        s.f2e = 0;
+        requestStorage.f2c = 3;
+        requestStorage.f2e = 0;
     }
-    MI_CpuFill8(&s, 0, 0x24);
-    s.f0 = 1;
-    s.fc = 0;
-    s.f18 = 0;
-    s.f1c = 1;
-    s.f10 = 0x7fff;
-    s.f12 = 0x7fff;
-    s.f4 = 0;
-    s.f8 = 1;
-    s.f0 = 1;
-    s.g3 = 1;
-    s.g0 = 1;
-    o->ff8 = func_020e6010(&s);
+    MI_CpuFill8(&requestStorage, 0, 0x24);
+    requestStorage.f0 = 1;
+    requestStorage.fc = 0;
+    requestStorage.f18 = 0;
+    requestStorage.f1c = 1;
+    requestStorage.f10 = 0x7fff;
+    requestStorage.f12 = 0x7fff;
+    requestStorage.f4 = 0;
+    requestStorage.f8 = 1;
+    requestStorage.f0 = 1;
+    requestStorage.g3 = 1;
+    requestStorage.g0 = 1;
+    window->choiceWindow = func_020e6010(&requestStorage);
     func_020e5354();
     Sound_PlayMenuEffect(1);
-    o->fd2 = 0;
+    window->choiceResult = 0;
 }
