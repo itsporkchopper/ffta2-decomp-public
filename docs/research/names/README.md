@@ -126,3 +126,5 @@ The [Title ROM gate](title_recon_01_gate.json) passed at `931d3fdc`. All fourtee
 The [combined Name Entry and CharaMake ROM gate](name_entry_charamake_scope_gate.json) passed at `b8d233ba`, with 42 affected source hashes and 21 exact linked function bounds.
 
 [Title resource names](title_data_recon_01_evidence.md) records four reviewed basenames, the native match for their consumer, and the remaining data owner with an unknown four-byte tail.
+
+The [Title resource ROM gate](title_data_recon_01_gate.json) passed at `a3368f9e`. All four renamed exports and the remaining anonymous export kept their linked addresses, sizes, and types.

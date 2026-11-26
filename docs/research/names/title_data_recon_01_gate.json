@@ -1,0 +1,44 @@
+{
+  "main": "a3368f9e9be2f564813afd35392c8e4110fa23c3",
+  "land_session": 90481,
+  "land_exit": 0,
+  "byte_cmp_exit": 0,
+  "rom_sha1": "7ec7646c527be6af87e3c7ab0ed454f952842001",
+  "link_seconds": 44,
+  "functions_matched": 7626,
+  "matched_code_bytes": 1508502,
+  "sources": {
+    "src/ov010/Title_Initialize.c": "5cb47bf8dbae13795f69aec6f0c34e82b4b65cffb9c637145721db47c7a504f0"
+  },
+  "linked_exports_after": {
+    "gTitleDslResourceName": [
+      "02135760",
+      "00000008",
+      "N"
+    ],
+    "gTitleWinSys1TextureName": [
+      "02135768",
+      "0000000c",
+      "N"
+    ],
+    "gTitleWinTitleTextureName": [
+      "02135774",
+      "0000000c",
+      "N"
+    ],
+    "gTitleWinMiskTextureName": [
+      "02135780",
+      "00000020",
+      "N"
+    ],
+    "data_ov010_02135728": [
+      "02135728",
+      "00000018",
+      "N"
+    ]
+  },
+  "baseline_sha256": "b3ac5e389cbfd9490c34ec2e0a3538e7e02cca96c3a475d9045c98bf047c1c68",
+  "application_sha256": "23ead9102c4c2f28191a87bd46179019a37f6d9d5c60405ad60f61128e229217",
+  "log": "/Users/jocole/misc-repos/ffta2-decomp-land-20261125-190434.log",
+  "log_sha256": "f8862b052f337c81836d7f76fbdcc1ed4a59fdb2c63c06d7c3f5dfe3243255c7"
+}
