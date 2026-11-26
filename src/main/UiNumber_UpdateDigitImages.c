@@ -12,7 +12,7 @@ typedef struct {
 
 typedef struct { u8 format[4]; } UiSpacePaddedNumberFormat;
 typedef struct { u8 format[5]; } UiZeroPaddedNumberFormat;
-extern UiSpacePaddedNumberFormat data_0211a98c;
+extern UiSpacePaddedNumberFormat gUiDigitFormatsAndImagePhaseLimits;
 
 #pragma opt_strength_reduction off
 
@@ -27,8 +27,8 @@ void UiNumber_UpdateDigitImages(UiDigitImageAccess *images, s32 base, s32 fieldW
     s32 powerOfTen;
     s32 i;
 
-    spaceFormat = data_0211a98c;
-    zeroFormat = *(UiZeroPaddedNumberFormat *)((u8 *)&data_0211a98c + 4);
+    spaceFormat = gUiDigitFormatsAndImagePhaseLimits;
+    zeroFormat = *(UiZeroPaddedNumberFormat *)((u8 *)&gUiDigitFormatsAndImagePhaseLimits + 4);
     powerOfTen = 1;
     if (fieldWidth == 0) {
         return;

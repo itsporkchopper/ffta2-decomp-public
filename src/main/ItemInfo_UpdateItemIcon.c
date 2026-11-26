@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 data_021326e8[];
+extern u32 gItemInfoIconCharOffsets[];
 extern void ItemInfo_ClearItemIcon(u32 idx, u32 a);
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *buf);
 extern void *Mem_AllocByCategory(u32 a, u32 b);
@@ -26,7 +26,7 @@ void ItemInfo_UpdateItemIcon(u32 iconSlot, u32 itemId, u32 bgIndex)
     paletteIndex = (u8)ItemIcon_CopyTextureAndGetPaletteIndex(iconTexture);
     tileData = Mem_AllocByCategory(0x80, 0);
     func_02085c0c(tileData, iconTexture, 0, 3, 0x10, 0x10, 0);
-    SubBgChar_QueueTransfer(bgIndex, tileData, data_021326e8[iconSlot], 0x80, 1);
+    SubBgChar_QueueTransfer(bgIndex, tileData, gItemInfoIconCharOffsets[iconSlot], 0x80, 1);
     switch (bgIndex) {
     case 0: tilemapTransferKind = 0x18; break;
     case 1: tilemapTransferKind = 0x19; break;
@@ -45,7 +45,7 @@ void ItemInfo_UpdateItemIcon(u32 iconSlot, u32 itemId, u32 bgIndex)
     }
     topRow = Mem_AllocByCategory(4, 0);
     bottomRow = Mem_AllocByCategory(4, 0);
-    topRow[0] = (data_021326e8[iconSlot] >> 5) | ((paletteIndex + 0xd) << 12);
+    topRow[0] = (gItemInfoIconCharOffsets[iconSlot] >> 5) | ((paletteIndex + 0xd) << 12);
     topRow[1] = topRow[0] + 1;
     bottomRow[0] = topRow[0] + 2;
     bottomRow[1] = topRow[0] + 3;

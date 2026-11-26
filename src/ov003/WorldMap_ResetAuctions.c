@@ -21,7 +21,7 @@ typedef struct {
 } G;
 
 extern u8 data_021318a4;
-extern u8 data_021318a5;
+extern u8 gAuctionSubInitialBranchEntered;
 extern G *func_020e89a0(void);
 extern u8 func_020e88e8(s32);
 extern u32 func_020d3a5c(void);
@@ -45,7 +45,7 @@ void WorldMap_ResetAuctions(void)
     g->f9c &= ~8;
     g->f9c &= ~0x10;
     g->f9c &= ~0x20;
-    data_021318a5 = 0;
+    gAuctionSubInitialBranchEntered = 0;
     data_021318a4 = 0;
     i = 0;
     goto c1;

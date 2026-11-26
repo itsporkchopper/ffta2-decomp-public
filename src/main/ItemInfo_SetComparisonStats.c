@@ -2,7 +2,7 @@
 
 typedef struct { u16 firstValue, secondValue; } Pt;
 extern u32 gItemInfoStatComparison;
-extern Pt data_021326d8[4];
+extern Pt gItemInfoComparisonStats[4];
 extern void ItemInfo_RequestRefresh();
 
 void ItemInfo_SetComparisonStats(Pt *stats)
@@ -11,7 +11,7 @@ void ItemInfo_SetComparisonStats(Pt *stats)
     Pt *comparisonStats;
     ItemInfo_RequestRefresh();
     gItemInfoStatComparison = 3;
-    comparisonStats = data_021326d8;
+    comparisonStats = gItemInfoComparisonStats;
     pairCount = 4;
     do {
         u32 firstValue = stats->firstValue;

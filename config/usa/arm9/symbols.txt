@@ -6249,7 +6249,7 @@ RenderScratch_GetBuffer kind:function(arm,size=0x1c) addr:0x021146c8
 func_021146e4 kind:function(arm,size=0x80) addr:0x021146e4
 func_02114764 kind:function(arm,size=0x10) addr:0x02114764
 data_02114774 kind:data(any) addr:0x02114774
-data_02115774 kind:data(any) addr:0x02115774
+gFxSinCosSecondQuadrantView kind:data(any) addr:0x02115774
 data_02116774 kind:data(any) addr:0x02116774
 data_02117674 kind:data(any) addr:0x02117674
 gFxAtanIndexTable kind:data(any) addr:0x02118774
@@ -6339,7 +6339,7 @@ data_0211a964 kind:data(any) addr:0x0211a964
 data_0211a970 kind:data(any) addr:0x0211a970
 data_0211a97c kind:data(any) addr:0x0211a97c
 data_0211a980 kind:data(any) addr:0x0211a980
-data_0211a98c kind:data(any) addr:0x0211a98c
+gUiDigitFormatsAndImagePhaseLimits kind:data(any) addr:0x0211a98c
 gUiObjectInitMessageTemplate kind:data(any) addr:0x0211a998
 gUiObjectDestroyMessageTemplate kind:data(any) addr:0x0211a9a4
 gUiObjectVisibilityTransitionMessageTemplate kind:data(any) addr:0x0211a9b0
@@ -6598,7 +6598,7 @@ data_0211c2b8 kind:data(any) addr:0x0211c2b8
 data_0211c2d0 kind:data(any) addr:0x0211c2d0
 data_0211c2f4 kind:data(any) addr:0x0211c2f4
 data_0211c318 kind:data(any) addr:0x0211c318
-data_0211c338 kind:data(any) addr:0x0211c338
+gUiInlineGraphicRectIndices kind:data(any) addr:0x0211c338
 data_0211c354 kind:data(any) addr:0x0211c354
 data_0211c370 kind:data(any) addr:0x0211c370
 data_0211c378 kind:data(any) addr:0x0211c378
@@ -7495,9 +7495,9 @@ data_0211e864 kind:data(any) addr:0x0211e864
 data_0211e870 kind:data(any) addr:0x0211e870
 data_0211e874 kind:data(any) addr:0x0211e874
 data_0211e87c kind:data(any) addr:0x0211e87c
-data_0211e880 kind:data(any) addr:0x0211e880
+gItemInfoFirstUnitLabelObjectId kind:data(any) addr:0x0211e880
 data_0211e884 kind:data(any) addr:0x0211e884
-data_0211e88c kind:data(any) addr:0x0211e88c
+gItemInfoItemNameObjectId kind:data(any) addr:0x0211e88c
 data_0211e890 kind:data(any) addr:0x0211e890
 data_0211e894 kind:data(any) addr:0x0211e894
 data_0211e8d0 kind:data(any) addr:0x0211e8d0
@@ -7928,7 +7928,7 @@ data_02130eac kind:bss addr:0x02130eac
 data_02130ed0 kind:bss addr:0x02130ed0
 data_02130ef4 kind:bss addr:0x02130ef4
 data_02130f0c kind:bss addr:0x02130f0c
-data_02130f4c kind:bss addr:0x02130f4c
+gUiObjectPoolAndSavedRenderCounters kind:bss addr:0x02130f4c
 gUiRenderScratchContext kind:bss addr:0x02130f58
 gUiResourceBatchPool kind:bss addr:0x02130f98
 gUiObjectRegistry kind:bss addr:0x02130fc8
@@ -7948,7 +7948,7 @@ data_02131198 kind:bss addr:0x02131198
 gTouch kind:bss addr:0x02131420
 data_0213143c kind:bss addr:0x0213143c
 data_0213143d kind:bss addr:0x0213143d
-data_0213143e kind:bss addr:0x0213143e
+gWorldMapMainMenuResumeState kind:bss addr:0x0213143e
 data_0213143f kind:bss addr:0x0213143f
 gSystemDataArchiveIndex kind:bss addr:0x02131444
 data_02131448 kind:bss addr:0x02131448
@@ -7977,7 +7977,7 @@ data_021316e8 kind:bss addr:0x021316e8
 data_021316ec kind:bss addr:0x021316ec
 data_021316f0 kind:bss addr:0x021316f0
 data_021318a4 kind:bss addr:0x021318a4
-data_021318a5 kind:bss addr:0x021318a5
+gAuctionSubInitialBranchEntered kind:bss addr:0x021318a5
 data_021318a6 kind:bss addr:0x021318a6
 data_021318a8 kind:bss addr:0x021318a8
 data_021318ac kind:bss addr:0x021318ac
@@ -8033,8 +8033,8 @@ data_02131c3c kind:bss addr:0x02131c3c
 data_02131c7c kind:bss addr:0x02131c7c
 data_02131c90 kind:bss addr:0x02131c90
 data_02131cbc kind:bss addr:0x02131cbc
-data_02131cc0 kind:bss addr:0x02131cc0
-data_02131cc4 kind:bss addr:0x02131cc4
+gAuctionProgressEventMessageId kind:bss addr:0x02131cc0
+gAuctionThresholdLabelMessageId kind:bss addr:0x02131cc4
 data_02131cc8 kind:bss addr:0x02131cc8
 data_02131ccc kind:bss addr:0x02131ccc
 data_02131cd0 kind:bss addr:0x02131cd0
@@ -8075,8 +8075,8 @@ data_021325f0 kind:bss addr:0x021325f0
 gItemInfoState kind:bss addr:0x02132634
 gItemInfoStatTilemapPointers kind:bss addr:0x02132674
 gItemInfoStatComparison kind:bss addr:0x021326d4
-data_021326d8 kind:bss addr:0x021326d8
-data_021326e8 kind:bss addr:0x021326e8
+gItemInfoComparisonStats kind:bss addr:0x021326d8
+gItemInfoIconCharOffsets kind:bss addr:0x021326e8
 data_02132704 kind:bss addr:0x02132704
 data_0213272c kind:bss addr:0x0213272c
 data_02132754 kind:bss addr:0x02132754

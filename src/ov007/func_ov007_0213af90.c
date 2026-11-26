@@ -7,10 +7,10 @@ typedef struct {
     u8 pad2[0x3fc - 0x2f0];
     void *p3fc;
 } S;
-extern void func_ov007_0213953c(void *a, s32 b);
+extern void MenuWidget_SetTextRowChildVisibility(void *a, s32 b);
 void func_ov007_0213af90(S *a, u32 b) {
     if (a->p3fc != 0) {
         a->f2 = b;
-        func_ov007_0213953c(a->p3fc, a->f2);
+        MenuWidget_SetTextRowChildVisibility(a->p3fc, a->f2);
     }
 }

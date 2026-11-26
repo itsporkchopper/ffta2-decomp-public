@@ -11,7 +11,7 @@ typedef struct Sx {
 
 extern u32 UnitList_CollectUnits(u32 a, u32 b, u32 *c, u32 d);
 
-u32 func_ov007_02133f74(Sx *a, s32 i)
+u32 ClanPub_GetAdjustedRosterCount(Sx *a, s32 i)
 {
     u32 buf[24];
     u32 r = UnitList_CollectUnits(7, 0, buf, 0x18);

@@ -216,7 +216,7 @@ src/ov007/func_ov007_02136df4.c:
     complete
     .text       start:0x02136df4 end:0x02136e9c
 
-src/ov007/func_ov007_02136e9c.c:
+src/ov007/MenuWidget_HandleIndexedTextPanelMessage.c:
     complete
     .text       start:0x02136e9c end:0x02136f9c
 
@@ -320,7 +320,7 @@ src/ov007/func_ov007_0213bc98.c:
     complete
     .text       start:0x0213bc98 end:0x0213bce0
 
-src/ov007/func_ov007_0213953c.c:
+src/ov007/MenuWidget_SetTextRowChildVisibility.c:
     complete
     .text       start:0x0213953c end:0x02139584
 
@@ -416,7 +416,7 @@ src/ov007/MenuWidget_HandleNumberRowMessage.c:
     complete
     .text       start:0x0213be30 end:0x0213c09c
 
-src/ov007/func_ov007_0213a3bc.c:
+src/ov007/MenuWidget_DrawIconTextListItem.c:
     complete
     .text       start:0x0213a3bc end:0x0213a578
 
@@ -468,7 +468,7 @@ src/ov007/func_ov007_02135928.c:
     complete
     .text       start:0x02135928 end:0x021359e8
 
-src/ov007/func_ov007_0213f478.c:
+src/ov007/MenuWidget_DrawItemIconTextListItem.c:
     complete
     .text       start:0x0213f478 end:0x0213f578
 
@@ -476,7 +476,7 @@ src/ov007/func_ov007_0213f578.c:
     complete
     .text       start:0x0213f578 end:0x0213f7c8
 
-src/ov007/func_ov007_02133f74.c:
+src/ov007/ClanPub_GetAdjustedRosterCount.c:
     complete
     .text       start:0x02133f74 end:0x02133fdc
 
@@ -496,7 +496,7 @@ src/ov007/func_ov007_0213413c.c:
     complete
     .text       start:0x0213413c end:0x0213416c
 
-src/ov007/func_ov007_0213416c.c:
+src/ov007/ClanPub_HandleUnitScrollInput.c:
     complete
     .text       start:0x0213416c end:0x021341d4
 
@@ -656,7 +656,7 @@ src/ov007/func_ov007_0213dd6c.c:
     complete
     .text       start:0x0213dd6c end:0x0213dd8c
 
-src/ov007/func_ov007_0213dd8c.c:
+src/ov007/MenuWidget_SetListHitTestEnabled.c:
     complete
     .text       start:0x0213dd8c end:0x0213dda4
 
@@ -672,7 +672,7 @@ src/ov007/func_ov007_021344ac.c:
     complete
     .text       start:0x021344ac end:0x0213450c
 
-src/ov007/func_ov007_0213450c.c:
+src/ov007/ClanPub_SuspendMapCursor.c:
     complete
     .text       start:0x0213450c end:0x0213451c
 
@@ -688,7 +688,7 @@ src/ov007/func_ov007_021364f8.c:
     complete
     .text       start:0x021364f8 end:0x02136564
 
-src/ov007/func_ov007_0213afc8.c:
+src/ov007/MenuWidget_HandleListFocusInput.c:
     complete
     .text       start:0x0213afc8 end:0x0213b2bc
 
@@ -968,7 +968,7 @@ src/ov007/func_ov007_0213c9ec.c:
     complete
     .text       start:0x0213c9ec end:0x0213ca5c
 
-src/ov007/func_ov007_0213fb80.c:
+src/ov007/MenuWidget_HandleGridListInput.c:
     complete
     .text       start:0x0213fb80 end:0x0213fdc8
 
@@ -1152,7 +1152,7 @@ src/ov007/func_ov007_0213d4f4.c:
     complete
     .text       start:0x0213d4f4 end:0x0213d78c
 
-src/ov007/func_ov007_02139868.c:
+src/ov007/MenuWidget_UpdateEntryGroupDisplay.c:
     complete
     .text       start:0x02139868 end:0x02139b10
 
@@ -1160,7 +1160,7 @@ src/ov007/func_ov007_02138c00.c:
     complete
     .text       start:0x02138c00 end:0x02138dfc
 
-src/ov007/func_ov007_0213ad48.c:
+src/ov007/MenuWidget_HandleListScrollInput.c:
     complete
     .text       start:0x0213ad48 end:0x0213af90
 

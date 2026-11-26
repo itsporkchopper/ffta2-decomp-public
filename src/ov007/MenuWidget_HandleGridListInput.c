@@ -12,7 +12,7 @@ extern BOOL HitRects_HasOtherHitAt(u32 a, u32 b, u32 c);
 extern s32 _s32_div_f(s32 a, s32 b);
 extern void UiList_HandleInput(u8 *a, u32 b, u32 c, u32 d, u32 e);
 
-void func_ov007_0213fb80(u8 *p)
+void MenuWidget_HandleGridListInput(u8 *p)
 {
     u16 k4;
     u16 k5;

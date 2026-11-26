@@ -70,7 +70,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern u32 UiTextPanel_GetTouchStateById(u32 a);
 extern void func_ov007_02140fd0(P *p);
-extern void func_ov007_0213fb80(P *p);
+extern void MenuWidget_HandleGridListInput(P *p);
 extern BOOL func_ov007_02140f18(P *p, u32 a, u32 b);
 extern BOOL func_020f5120(u32 id);
 extern void ResourceLoad_RequestDestroy(u32 a);
@@ -321,7 +321,7 @@ c3:
                 }
             }
             if (p->f728 == 0) {
-                func_ov007_0213fb80(p);
+                MenuWidget_HandleGridListInput(p);
             }
         }
         break;

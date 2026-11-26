@@ -11,7 +11,7 @@ typedef struct {
 } G;
 typedef struct { s16 a, b; } SP;
 extern G *gEfxCurrentInstance;
-extern SP data_02115774;
+extern SP gFxSinCosSecondQuadrantView;
 extern SP data_02116774;
 extern s16 data_02117674[];
 extern s16 data_02114774[];
@@ -197,7 +197,7 @@ s32 Curve_EvaluateAttachedMatrix(A *descriptor, S *transform, Mt *attachmentMatr
                 if (transform->resource->a7 == 1) {
                     MTX_Scale44_(&mc, -0x1000, 0x1000, 0x1000);
                 } else {
-                    { volatile SP *p = &data_02115774; s32 v1 = p->b; s32 v0 = p->a; MTX_RotY44_(&mc, v0, v1); }
+                    { volatile SP *p = &gFxSinCosSecondQuadrantView; s32 v1 = p->b; s32 v0 = p->a; MTX_RotY44_(&mc, v0, v1); }
                     t = (u16)(transform->resource->a9 * 0xffff / 360);
                 }
             } else if (b1 != 0 && gEfxCurrentInstance->b2 != 0) {

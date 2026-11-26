@@ -11,7 +11,7 @@ extern s32 gItemInfoDetailPanel;
 extern SpriteListPointerAccess gItemInfoSpriteLoad;
 extern s16 data_02132c14[];
 extern s32 gItemInfoStatComparison;
-extern s16 data_021326d8[];
+extern s16 gItemInfoComparisonStats[];
 
 extern void SubOam_ClearRange(s32 a, s32 b);
 extern s32 MenuGraphics_DrawSubSprites(s32 a, void *p, s32 x, s32 y, s32 e, s32 f, s32 g, s32 h);
@@ -92,7 +92,7 @@ void ItemInfo_DrawUnitStats(void)
     }
     if (gItemInfoStatComparison != 1 && gItemInfoStatComparison != 3) goto not13;
     {
-    s16 *comparisonStats = data_021326d8;
+    s16 *comparisonStats = gItemInfoComparisonStats;
     if (gItemInfoStatComparison == 3) MI_CpuFill8(statScratch.equipmentStats, 0, 0x10);
     DLT(4, 0x2e)
     DLT(5, 0x30)

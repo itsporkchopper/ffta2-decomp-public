@@ -10,7 +10,7 @@ extern void UiTextPanel_HideById(u32 a);
 
 typedef struct { u32 pad[0x20]; u32 f0 : 1; s32 f1 : 1; u32 f2 : 1; u32 f3 : 1; s32 f4 : 1; } S;
 
-u32 func_ov007_02136e9c(S *p, u32 *m)
+u32 MenuWidget_HandleIndexedTextPanelMessage(S *p, u32 *m)
 {
     switch (m[0]) {
     case 1: {

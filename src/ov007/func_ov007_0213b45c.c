@@ -96,7 +96,7 @@ extern void HitRects_Register(void *);
 extern void func_ov007_02139808(void *, u32);
 extern void UiObj_HideTree(void *);
 extern void UiElement_UpdateImagePolygonIds(void *);
-extern void func_ov007_0213afc8(void *);
+extern void MenuWidget_HandleListFocusInput(void *);
 extern void func_020b3be0(void *, u32, u32, u32);
 extern void HitRects_Unregister(void *);
 extern void MenuWidget_CloseTree(void *);
@@ -271,7 +271,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         break;
     case 12:
         if (!o->f80_5 && o->f80_0 && o->f85 == 0 && o->f87 == 3) {
-            func_ov007_0213afc8(o);
+            MenuWidget_HandleListFocusInput(o);
         }
         break;
     case 13:

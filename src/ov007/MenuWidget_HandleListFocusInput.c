@@ -47,7 +47,7 @@ extern void func_ov007_0213af90(void *a, u32 b);
 extern void Sound_PlayMenuEffect(u32 a);
 extern void UiList_HandleInput(void *a, u32 b, u32 c, u32 d, u32 e);
 
-void func_ov007_0213afc8(S *a) {
+void MenuWidget_HandleListFocusInput(S *a) {
     u32 r4, r5, r6, r7;
     u8 *r8;
     s32 r2;

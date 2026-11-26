@@ -35,7 +35,7 @@ extern u32 func_020e524c(u32 a);
 extern Obj *UiElement_FindById(void *a, u32 b);
 extern void func_020b0c04(void *a, u32 b);
 extern void UiText_Clear(void *a);
-extern void func_ov007_02139868(void *a, u32 b, void *c, void *d, u32 e);
+extern void MenuWidget_UpdateEntryGroupDisplay(void *a, u32 b, void *c, void *d, u32 e);
 
 typedef struct {
     u8 pad[0x3f8];
@@ -69,7 +69,7 @@ G1:
     i++;
 F1:
     if (i < 4) goto G1;
-    func_ov007_02139868(a, 0, data_ov007_02142632, &l, b);
+    MenuWidget_UpdateEntryGroupDisplay(a, 0, data_ov007_02142632, &l, b);
     l.n = a->p3f8->n1;
     i = 0;
     goto C2;
@@ -85,7 +85,7 @@ G2:
     i++;
 F2:
     if (i < 4) goto G2;
-    func_ov007_02139868(a, 1, data_ov007_02142662, &l, b);
+    MenuWidget_UpdateEntryGroupDisplay(a, 1, data_ov007_02142662, &l, b);
     l.n = a->p3f8->n2;
     i = 0;
     goto C3;
@@ -101,7 +101,7 @@ G3:
     i++;
 F3:
     if (i < 4) goto G3;
-    func_ov007_02139868(a, 2, data_ov007_02142692, &l, b);
+    MenuWidget_UpdateEntryGroupDisplay(a, 2, data_ov007_02142692, &l, b);
     o = UiElement_FindById((u8 *)a + 0x24, 0x3f);
     o->f8 &= ~0x400000;
     UiText_Clear(o);

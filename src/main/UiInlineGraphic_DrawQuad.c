@@ -33,7 +33,7 @@ typedef struct {
 extern s32 (data_021299c4[]);
 extern s32 (data_021299bc[]);
 extern const u8 (data_0211c380[]);
-extern const u8 (data_0211c338[]);
+extern const u8 (gUiInlineGraphicRectIndices[]);
 extern const u8 (data_0211c354[]);
 extern struct { u32 pad0; u8 b4; } data_02129998;
 extern UiInlineTextureAccess *UiTexture_FindByName(const void *p);
@@ -98,9 +98,9 @@ void UiInlineGraphic_DrawQuad(UiInlineGraphicDrawParameters *parameters)
             if (data_02129998.b4 == 0xf0) {
                 data_02129998.b4 = 0;
             }
-            textureRect = UiTexture_GetRect(texture, data_0211c338[(u8)((u32)drawParameters->graphicId + ((s32)((u32)data_02129998.b4 >> 3) % 3))]);
+            textureRect = UiTexture_GetRect(texture, gUiInlineGraphicRectIndices[(u8)((u32)drawParameters->graphicId + ((s32)((u32)data_02129998.b4 >> 3) % 3))]);
         } else {
-            textureRect = UiTexture_GetRect(texture, data_0211c338[id]);
+            textureRect = UiTexture_GetRect(texture, gUiInlineGraphicRectIndices[id]);
         }
         szb = texture->h12;
         sza = data_0211c354[drawParameters->graphicId];

@@ -48,7 +48,7 @@ extern void func_020b18dc(void *a, u32 b);
 extern void UiList_SetItemDrawCallback(Q *q, void *cb);
 extern u32 func_020e524c(u32 a);
 extern void func_020b0c04(void *a, u32 b);
-extern u32 func_ov007_0213a3bc(void);
+extern u32 MenuWidget_DrawIconTextListItem(void);
 
 void func_ov007_0213a578(S *a) {
     Ent *e;
@@ -65,7 +65,7 @@ void func_ov007_0213a578(S *a) {
     if (t != 0) {
         func_020b18dc(t + 0x24, 0x3e);
     }
-    UiList_SetItemDrawCallback(a->p3ec, func_ov007_0213a3bc);
+    UiList_SetItemDrawCallback(a->p3ec, MenuWidget_DrawIconTextListItem);
     if (a->f84 != 0) {
         return;
     }

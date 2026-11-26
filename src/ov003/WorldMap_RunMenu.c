@@ -2,7 +2,7 @@
 extern u8 *gWorldMap;
 extern s8 data_0213143c;
 extern s8 data_0213143d;
-extern s8 data_0213143e;
+extern s8 gWorldMapMainMenuResumeState;
 extern s8 data_0213143f;
 extern void WorldMap_DestroyNodeLabel(s32 a);
 extern void WorldMap_DestroyAreaLabel(void);
@@ -50,7 +50,7 @@ void WorldMap_RunMenu(u32 a)
     }
     data_0213143c = 0;
     data_0213143f = 0;
-    data_0213143e = 0;
+    gWorldMapMainMenuResumeState = 0;
     data_0213143d = 0;
     *(s16 *)(gWorldMap + 0x104) = -1;
     *(s16 *)(gWorldMap + 0x10a) = -1;

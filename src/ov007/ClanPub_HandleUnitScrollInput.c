@@ -14,7 +14,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern void func_020ac718(u32 a);
 
-void func_ov007_0213416c(Sx *a)
+void ClanPub_HandleUnitScrollInput(Sx *a)
 {
     u32 t, r, v;
     if (a->b5 != 0) {

@@ -44,7 +44,7 @@ typedef struct {
 
 extern UiObjectMessageAccess gUiObjectBeforeRenderMessageTemplate;
 extern UiObjectMessageAccess gUiObjectAfterRenderMessageTemplate;
-extern UiRenderScratchAccess data_02130f4c;
+extern UiRenderScratchAccess gUiObjectPoolAndSavedRenderCounters;
 extern UiRenderContextAccess gUiRenderScratchContext;
 extern void G3_MultMtx43(void *m);
 extern s32 G3X_GetClipMtx(void *buf);
@@ -80,13 +80,13 @@ UiRenderContextAccess *UiObj_RenderWithContext(UiObjectRenderAccess *object, UiR
     s32 pivotY;
 
     UiObj_GetTransitionRenderParameters(object, &out);
-    data_02130f4c.opacityFactor = (out.opacityFactor * parentContext->opacityFactor) >> 7;
-    data_02130f4c.f3c = 0;
-    data_02130f4c.yOffset = 0;
+    gUiObjectPoolAndSavedRenderCounters.opacityFactor = (out.opacityFactor * parentContext->opacityFactor) >> 7;
+    gUiObjectPoolAndSavedRenderCounters.f3c = 0;
+    gUiObjectPoolAndSavedRenderCounters.yOffset = 0;
     renderCounter = parentContext->renderCounter;
-    data_02130f4c.renderCounter = renderCounter;
-    data_02130f4c.f40 = object->f70 - renderCounter * 100;
-    data_02130f4c.intensityFactor = parentContext->intensityFactor;
+    gUiObjectPoolAndSavedRenderCounters.renderCounter = renderCounter;
+    gUiObjectPoolAndSavedRenderCounters.f40 = object->f70 - renderCounter * 100;
+    gUiObjectPoolAndSavedRenderCounters.intensityFactor = parentContext->intensityFactor;
     pivotX = object->pivotX;
     pivotY = object->pivotY;
     *(vu32 *)0x4000440 = 0;

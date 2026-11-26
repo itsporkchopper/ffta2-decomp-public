@@ -9,7 +9,7 @@ extern void UiImage_QueueTextureUpload(Ent *e, u32 a, u8 *b, u32 c);
 extern void UiImage_SetPaletteIndex(Ent *e, u32 a);
 extern void UiText_SetMessage(Ent *e, u32 a, u32 b);
 
-BOOL func_ov007_0213f478(u8 *p, u8 *base, u32 unused, s32 idx)
+BOOL MenuWidget_DrawItemIconTextListItem(u8 *p, u8 *base, u32 unused, s32 idx)
 {
     Dst *q;
     Ent *e;

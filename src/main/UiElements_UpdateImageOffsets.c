@@ -32,7 +32,7 @@ typedef struct {
 
 typedef struct { s8 limits[3]; } UiImagePhaseLimits;
 
-extern const u8 data_0211a98c[];
+extern const u8 gUiDigitFormatsAndImagePhaseLimits[];
 extern const s16 data_02114774[];
 extern s32 UiElement_GetLayoutRelativeX(UiImageOffsetAccess *e);
 
@@ -48,7 +48,7 @@ void UiElements_UpdateImageOffsets(UiElementStorageAccess *storage)
     s32 phaseLimit;
     s32 xOffset;
 
-    phaseLimits = *(const UiImagePhaseLimits *)(data_0211a98c + 9);
+    phaseLimits = *(const UiImagePhaseLimits *)(gUiDigitFormatsAndImagePhaseLimits + 9);
     i = storage->elementCount - 1;
     goto cond;
 body:

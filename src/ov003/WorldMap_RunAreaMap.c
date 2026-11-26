@@ -62,7 +62,7 @@ typedef struct G {
 } G;
 
 extern G *gWorldMap;
-extern s8 data_0213143e;
+extern s8 gWorldMapMainMenuResumeState;
 extern s8 data_0213143d;
 
 extern void *func_020e89a0(void);
@@ -188,7 +188,7 @@ c1:
         WorldMap_SetMenuButtonVisible(0);
     }
     WorldMap_HideMenuButtonOnAuctionPhaseMismatch();
-    if (a1 == 0 && data_0213143e == 0 && data_0213143d == 0) {
+    if (a1 == 0 && gWorldMapMainMenuResumeState == 0 && data_0213143d == 0) {
         func_020cab04(self, 0);
     }
     sv = gWorldMap->f1c0;
@@ -201,7 +201,7 @@ c1:
     WorldMap_HideMenuButtonOnAuctionPhaseMismatch();
     self->cb(1);
     gWorldMap->f1bc->f50 = 1;
-    p3e = &data_0213143e;
+    p3e = &gWorldMapMainMenuResumeState;
     p3d = &data_0213143d;
     pfl = &fl;
     pout = &out;

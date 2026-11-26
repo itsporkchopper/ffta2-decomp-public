@@ -21,7 +21,7 @@ extern void UiNumber_SetValue(O *o, u32 a, u32 b);
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 #pragma opt_common_subs off
-void func_ov007_02139868(u8 *a, s32 mode, u8 *e, u8 *tbl, s32 flag)
+void MenuWidget_UpdateEntryGroupDisplay(u8 *a, s32 mode, u8 *e, u8 *tbl, s32 flag)
 {
     u8 *list;
     O *o;

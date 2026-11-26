@@ -9,11 +9,11 @@ typedef struct {
     u8 pad2[0x44];
 } UiObjectPoolSlotAccess;
 
-extern struct { u32 pad; UiObjectPoolSlotAccess *objectPool; } data_02130f4c;
+extern struct { u32 pad; UiObjectPoolSlotAccess *objectPool; } gUiObjectPoolAndSavedRenderCounters;
 
 UiObjectPoolSlotAccess *UiObj_ReservePoolSlot(void)
 {
-    UiObjectPoolSlotAccess *slot = data_02130f4c.objectPool;
+    UiObjectPoolSlotAccess *slot = gUiObjectPoolAndSavedRenderCounters.objectPool;
     s32 i = 0;
     goto cond;
 body:

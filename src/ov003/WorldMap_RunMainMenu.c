@@ -34,7 +34,7 @@ typedef struct {
 
 extern u8 *gWorldMap;
 extern s8 data_0213143c;
-extern s8 data_0213143e;
+extern s8 gWorldMapMainMenuResumeState;
 
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Msg_GetString(u32, void *, void *);
@@ -80,7 +80,7 @@ s32 WorldMap_RunMainMenu(Self *self)
     s.fc = 1;
     s.f20 = 7;
     s.b38 = 0x48;
-    if (data_0213143e == 2) {
+    if (gWorldMapMainMenuResumeState == 2) {
         s.f48 = 1;
     }
     MI_CpuFill8(z, 0, 0x510);
@@ -108,13 +108,13 @@ s32 WorldMap_RunMainMenu(Self *self)
         if (Obj_GetStateById(h) == 2) break;
         self->wait(r4);
     }
-    if (data_0213143e != 0) {
+    if (gWorldMapMainMenuResumeState != 0) {
         if (SaveData_GetByteVariable(0x14) == 0) {
             WorldMap_ReleaseListedEffects();
             WorldMap_CreateEffectList();
         }
         func_020cab04(self, 0);
-        data_0213143e = 0;
+        gWorldMapMainMenuResumeState = 0;
     }
     Obj_SetCurrentById(h);
     r7 = 0;
@@ -136,18 +136,18 @@ s32 WorldMap_RunMainMenu(Self *self)
         switch (r4) {
         case 0:
             func_020cab04(self, 1);
-            data_0213143e = 2;
+            gWorldMapMainMenuResumeState = 2;
             func_0201f578(4, 6);
             func_020caa84(self, func_02093c6c(0xa));
             break;
         case 1:
             func_020cab04(self, 0x21);
-            data_0213143e = 2;
+            gWorldMapMainMenuResumeState = 2;
             func_0201f578(4, 5);
             func_020caa84(self, func_02093c6c(6));
             break;
         case 2:
-            data_0213143e = 1;
+            gWorldMapMainMenuResumeState = 1;
             return 1;
         }
     }

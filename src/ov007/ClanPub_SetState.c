@@ -64,7 +64,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 func_ov007_0213e2a4(u32 a);
 extern u32 func_ov007_0213d91c(u32 a, u32 b, void *c, u32 d);
-extern u32 func_ov007_02133f74(S *a, s32 i);
+extern u32 ClanPub_GetAdjustedRosterCount(S *a, s32 i);
 extern void MenuWidget_Destroy(u32 a);
 extern void func_ov007_021342a4(S *a, s32 idx, void *src, s32 cnt, s32 flag);
 extern u32 func_ov007_0213451c(S *a);
@@ -82,7 +82,7 @@ extern void func_ov007_021344ac(S *a);
 extern u32 ClanPub_GetResource(void);
 extern u8 *func_ov007_02133f48(S *a);
 extern u32 func_ov007_02133f08(u32 a, u32 b, u32 c, u32 d);
-extern void func_ov007_0213450c(void);
+extern void ClanPub_SuspendMapCursor(void);
 extern void func_ov007_0213dd40(u32 a, u32 b);
 extern void func_0208a49c(u32 a, u32 b, u32 c, u32 d);
 
@@ -109,7 +109,7 @@ u32 ClanPub_SetState(S *a, u32 state)
         fl.b1 = 1;
         r4 = func_ov007_0213e2a4(a->id);
         a->f2c4 = func_ov007_0213d91c(arr[r4], a->id, &fl, 0);
-        a->f84 = func_ov007_02133f74(a, -1);
+        a->f84 = ClanPub_GetAdjustedRosterCount(a, -1);
         if (a->f84 == 0) {
             a->b5 = 1;
         }
@@ -196,7 +196,7 @@ u32 ClanPub_SetState(S *a, u32 state)
         Sound_PlayMenuEffect(0xc);
         break;
     case 11:
-        func_ov007_0213450c();
+        ClanPub_SuspendMapCursor();
         if (a->f2c0 != 0) {
             MenuWidget_CloseTree(a->f2c0);
             Sound_PlayMenuEffect(5);

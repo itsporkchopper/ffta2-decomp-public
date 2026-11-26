@@ -34,7 +34,7 @@ extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
 extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
 extern void Sound_PlayMenuEffect(u32 a);
 
-void func_ov007_0213ad48(S *a) {
+void MenuWidget_HandleListScrollInput(S *a) {
     s32 mid;
     s32 step;
     s32 spc;

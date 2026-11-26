@@ -39,26 +39,26 @@ extern ClanPubStateAccess *gClanPubWindow;
 extern BOOL MenuWidget_IsReady(u32 a);
 extern void func_020894f8(u32 a);
 extern BOOL func_0208a3c8(void);
-extern void func_ov007_0213450c(ClanPubStateAccess *a);
+extern void ClanPub_SuspendMapCursor(ClanPubStateAccess *a);
 extern void func_ov007_02134468(ClanPubStateAccess *a, u32 b);
 extern BOOL SaveData_GetFlag(u32 a);
 extern void SaveData_SetFlag(u32 a, u32 b);
 extern BOOL func_ov007_02133fdc(ClanPubStateAccess *a);
 extern void func_ov007_0213413c(ClanPubStateAccess *a, u32 b);
 extern BOOL func_ov007_0213dca8(u32 a, ClanPubWidgetEventAccess *b);
-extern void func_ov007_0213416c(ClanPubStateAccess *a);
+extern void ClanPub_HandleUnitScrollInput(ClanPubStateAccess *a);
 extern void func_ov007_0213dd40(u32 a, u32 b);
 extern void func_ov007_02134040(ClanPubStateAccess *a);
 extern void func_ov007_021340a4(ClanPubStateAccess *a);
 extern BOOL func_020f5230(u32 a);
-extern u32 func_ov007_02133f74(ClanPubStateAccess *a, s32 i);
+extern u32 ClanPub_GetAdjustedRosterCount(ClanPubStateAccess *a, s32 i);
 extern BOOL func_020e5540(u32 a);
 extern void func_020e5560(u32 a);
 extern void func_ov007_02134a88(ClanPubStateAccess *a);
 extern u32 MenuWidget_DestroyIfClosed(u32 a);
 extern BOOL func_020cba64(void);
 extern BOOL func_02047768(void);
-extern void func_ov007_0213dd8c(u32 a, u32 b);
+extern void MenuWidget_SetListHitTestEnabled(u32 a, u32 b);
 extern u32 func_ov007_0213dc44(u32 a);
 extern BOOL func_02089508(void);
 extern BOOL func_0208a5bc(void);
@@ -83,7 +83,7 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
         if (func_0208a3c8() == 0) {
             break;
         }
-        func_ov007_0213450c(window);
+        ClanPub_SuspendMapCursor(window);
         gClanPubWindow->alternateCloseResult = 1;
         func_ov007_02134468(window, 0);
         return 0xf;
@@ -108,7 +108,7 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
         }
         func_ov007_0213413c(window, 1);
         if (func_ov007_0213dca8(window->f2c8, &event) == 0) {
-            func_ov007_0213416c(window);
+            ClanPub_HandleUnitScrollInput(window);
             break;
         }
         eventKind = event.kind;
@@ -131,7 +131,7 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
             window->b3 = 0;
             if (func_020f5230(window->ids[window->idx]) != 0) {
                 entryChecksPassed = 0;
-            } else if (func_ov007_02133f74(window, window->idx) == 0) {
+            } else if (ClanPub_GetAdjustedRosterCount(window, window->idx) == 0) {
                 entryChecksPassed = 0;
             }
             return entryChecksPassed != 0 ? 8 : 6;
@@ -248,7 +248,7 @@ set7:
 end12:
         if (next != 0xffff) {
             if (window->f2c8 != 0) {
-                func_ov007_0213dd8c(window->f2c8, 0);
+                MenuWidget_SetListHitTestEnabled(window->f2c8, 0);
             }
             window->f2cc = func_ov007_0213dc44(next);
             return 0xd;
@@ -258,7 +258,7 @@ end12:
         window->f2cc = MenuWidget_DestroyIfClosed(window->f2cc);
         if (window->f2cc == 0) {
             if (window->f2c8 != 0) {
-                func_ov007_0213dd8c(window->f2c8, 1);
+                MenuWidget_SetListHitTestEnabled(window->f2c8, 1);
             }
             switch (window->f7d) {
             case 1:

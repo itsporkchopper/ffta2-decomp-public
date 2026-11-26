@@ -30,7 +30,7 @@ extern u32 func_ov007_021362d0(u32, u32);
 extern void func_ov007_0213a268(void *, u32);
 extern void func_ov007_0213bdf4(void *, u32);
 extern void Sound_PlayMenuEffect(u32);
-extern void func_ov007_0213ad48(void *);
+extern void MenuWidget_HandleListScrollInput(void *);
 
 void func_ov007_0213c774(O *o)
 {
@@ -129,7 +129,7 @@ void func_ov007_0213c774(O *o)
         if (o->fec == 0) {
             return;
         }
-        func_ov007_0213ad48(o->fec);
+        MenuWidget_HandleListScrollInput(o->fec);
         return;
     }
     }

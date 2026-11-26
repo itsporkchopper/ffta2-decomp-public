@@ -13,7 +13,7 @@ extern u8 data_02131ba2[], data_02131ba0[], data_02131b86[], data_02131b84[];
 extern u8 data_02131cd6[], data_02131cd4[];
 extern u8 data_02131bac[], data_02131ba8[], data_02131b9c[], data_02131b98[], data_02131b94[];
 extern u8 data_02131b90[], data_02131b8c[], data_02131b88[], data_02131cd8[], data_02131cd0[], data_02131ccc[];
-extern u8 data_02131cc8[], data_02131c90[], data_02131cc4[], data_02131cc0[], data_02131c7c[];
+extern u8 data_02131cc8[], data_02131c90[], gAuctionThresholdLabelMessageId[], gAuctionProgressEventMessageId[], data_02131c7c[];
 
 u8 *Text_ResolveSubstitution(u32 id, s32 arg)
 {
@@ -109,9 +109,9 @@ u8 *Text_ResolveSubstitution(u32 id, s32 arg)
         Text_FormatValueToBuffer(data_02131cc8, data_02131c90);
         return data_02131c90;
     case 32:
-        return Msg_GetString((u16)*(u32 *)data_02131cc4, 0, 0);
+        return Msg_GetString((u16)*(u32 *)gAuctionThresholdLabelMessageId, 0, 0);
     case 33:
-        Text_ExpandSubstitutions(data_02131c7c, Msg_GetString((u16)*(u32 *)data_02131cc0, 0, 0));
+        Text_ExpandSubstitutions(data_02131c7c, Msg_GetString((u16)*(u32 *)gAuctionProgressEventMessageId, 0, 0));
         return data_02131c7c;
     }
 }
