@@ -33,12 +33,12 @@ typedef struct { u32 handle; u16 a; u8 pad[6]; } E12;
 typedef struct { F f; E12 rows[3]; } L;
 
 extern G gItemInfoState;
-extern u16 data_02132c00[];
+extern u16 gItemInfoDetailCachedMessageIds[];
 extern s16 data_02132c14[];
 extern s16 data_02132c82[];
 extern u32 gItemInfoDetailTextHandles[];
-extern u32 data_02132bdc, data_02132be0, data_02132be4, data_02132be8;
-extern u32 data_02132bec, data_02132bf0, data_02132bf4, data_02132bf8, data_02132bfc;
+extern u32 gItemInfoDetailTextHandleSlot1, gItemInfoDetailTextHandleSlot2, gItemInfoDetailTextHandleSlot3, gItemInfoDetailTextHandleSlot4;
+extern u32 gItemInfoDetailTextHandleSlot5, gItemInfoDetailTextHandleSlot6, gItemInfoDetailTextHandleSlot7, gItemInfoDetailTextHandleSlot8, gItemInfoDetailTextHandleSlot9;
 
 extern u32 Unit_GetProperty(u32 o, u32 i);
 extern void MenuText_UpdateCachedMessage(void *p, u32 v, s32 a, s32 b, s32 c, void *q, s32 d);
@@ -56,7 +56,7 @@ void ItemInfo_RebuildDetailContent(u32 a)
 {
     s32 i;
     E12 *e;
-    u16 *r6 = data_02132c00;
+    u16 *r6 = gItemInfoDetailCachedMessageIds;
     s32 x, y;
     u32 t, v;
     L l;
@@ -74,24 +74,24 @@ void ItemInfo_RebuildDetailContent(u32 a)
         p = (u16 *)Unit_GetProperty(gItemInfoState.f14, 0x25);
         { u32 v_ = (u16)(p[0] + 0x2af8); MenuText_UpdateCachedMessage(gItemInfoDetailTextHandles, v_, data_02132c14[0x3e / 2], data_02132c14[0x40 / 2], 3, r6, 0); }
         ItemInfo_UpdateItemIcon(1, p[0], 3);
-        { u32 v_ = (u16)(p[1] + 0x2af8); MenuText_UpdateCachedMessage(&data_02132bdc, v_, data_02132c14[0x3e / 2], data_02132c14[0x42 / 2], 3, r6 + 1, 0); }
+        { u32 v_ = (u16)(p[1] + 0x2af8); MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot1, v_, data_02132c14[0x3e / 2], data_02132c14[0x42 / 2], 3, r6 + 1, 0); }
         ItemInfo_UpdateItemIcon(2, p[1], 3);
-        { u32 v_ = (u16)(p[2] + 0x2af8); MenuText_UpdateCachedMessage(&data_02132be0, v_, data_02132c14[0x3e / 2], data_02132c14[0x44 / 2], 3, r6 + 2, 0); }
+        { u32 v_ = (u16)(p[2] + 0x2af8); MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot2, v_, data_02132c14[0x3e / 2], data_02132c14[0x44 / 2], 3, r6 + 2, 0); }
         ItemInfo_UpdateItemIcon(3, p[2], 3);
-        { u32 v_ = (u16)(p[3] + 0x2af8); MenuText_UpdateCachedMessage(&data_02132be4, v_, data_02132c14[0x3e / 2], data_02132c14[0x46 / 2], 3, r6 + 3, 0); }
+        { u32 v_ = (u16)(p[3] + 0x2af8); MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot3, v_, data_02132c14[0x3e / 2], data_02132c14[0x46 / 2], 3, r6 + 3, 0); }
         ItemInfo_UpdateItemIcon(4, p[3], 3);
-        { u32 v_ = (u16)(p[4] + 0x2af8); MenuText_UpdateCachedMessage(&data_02132be8, v_, data_02132c14[0x3e / 2], data_02132c14[0x48 / 2], 3, r6 + 4, 0); }
+        { u32 v_ = (u16)(p[4] + 0x2af8); MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot4, v_, data_02132c14[0x3e / 2], data_02132c14[0x48 / 2], 3, r6 + 4, 0); }
         ItemInfo_UpdateItemIcon(5, p[4], 3);
-        { u32 v_ = (u16)((u16)Unit_GetProperty(gItemInfoState.f14, 0xa) + 0x7d0); MenuText_UpdateCachedMessage(&data_02132bec, v_, data_02132c14[0x3e / 2], data_02132c14[0x4a / 2], 3, r6 + 5, 0); }
-        { u32 v_ = (u16)((u16)Unit_GetProperty(gItemInfoState.f14, 0xb) + 0x7d0); MenuText_UpdateCachedMessage(&data_02132bf0, v_, data_02132c14[0x3e / 2], data_02132c14[0x4c / 2], 3, r6 + 6, 0); }
+        { u32 v_ = (u16)((u16)Unit_GetProperty(gItemInfoState.f14, 0xa) + 0x7d0); MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot5, v_, data_02132c14[0x3e / 2], data_02132c14[0x4a / 2], 3, r6 + 5, 0); }
+        { u32 v_ = (u16)((u16)Unit_GetProperty(gItemInfoState.f14, 0xb) + 0x7d0); MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot6, v_, data_02132c14[0x3e / 2], data_02132c14[0x4c / 2], 3, r6 + 6, 0); }
         if (func_020bc1e8(gItemInfoState.f14) != 0) {
-            MenuText_UpdateCachedMessage(&data_02132bf4, 0x826, data_02132c14[0x3e / 2], data_02132c14[0x4e / 2], 3, r6 + 7, 0);
-            MenuText_UpdateCachedMessage(&data_02132bf8, (u16)((u16)Unit_GetProperty(gItemInfoState.f14, 0x28) + 0xbb8), data_02132c14[0x3e / 2], data_02132c14[0x50 / 2], 3, r6 + 8, 0);
-            { u32 v_ = (u16)((u16)Unit_GetProperty(gItemInfoState.f14, 0x29) + 0xbb8); MenuText_UpdateCachedMessage(&data_02132bfc, v_, data_02132c14[0x3e / 2], data_02132c14[0x52 / 2], 3, r6 + 9, 0); }
+            MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot7, 0x826, data_02132c14[0x3e / 2], data_02132c14[0x4e / 2], 3, r6 + 7, 0);
+            MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot8, (u16)((u16)Unit_GetProperty(gItemInfoState.f14, 0x28) + 0xbb8), data_02132c14[0x3e / 2], data_02132c14[0x50 / 2], 3, r6 + 8, 0);
+            { u32 v_ = (u16)((u16)Unit_GetProperty(gItemInfoState.f14, 0x29) + 0xbb8); MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot9, v_, data_02132c14[0x3e / 2], data_02132c14[0x52 / 2], 3, r6 + 9, 0); }
         } else {
-            MenuText_UpdateCachedMessage(&data_02132bf4, (u16)((u16)Unit_GetProperty(gItemInfoState.f14, 0x28) + 0xbb8), data_02132c14[0x3e / 2], data_02132c14[0x4e / 2], 3, r6 + 7, 0);
-            { u32 v_ = (u16)((u16)Unit_GetProperty(gItemInfoState.f14, 0x29) + 0xbb8); MenuText_UpdateCachedMessage(&data_02132bf8, v_, data_02132c14[0x3e / 2], data_02132c14[0x50 / 2], 3, r6 + 8, 0); }
-            MenuText_ClearCachedMessage(&data_02132bfc, r6 + 9);
+            MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot7, (u16)((u16)Unit_GetProperty(gItemInfoState.f14, 0x28) + 0xbb8), data_02132c14[0x3e / 2], data_02132c14[0x4e / 2], 3, r6 + 7, 0);
+            { u32 v_ = (u16)((u16)Unit_GetProperty(gItemInfoState.f14, 0x29) + 0xbb8); MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot8, v_, data_02132c14[0x3e / 2], data_02132c14[0x50 / 2], 3, r6 + 8, 0); }
+            MenuText_ClearCachedMessage(&gItemInfoDetailTextHandleSlot9, r6 + 9);
         }
         return;
     }
@@ -211,7 +211,7 @@ void ItemInfo_RebuildDetailContent(u32 a)
         i++;
     c5:
         if (i < 6) goto b5;
-        MenuText_UpdateCachedMessage(&data_02132bf0, vv, data_02132c14[0x88 / 2], data_02132c14[0x8a / 2], 3, r6 + 6, 0);
+        MenuText_UpdateCachedMessage(&gItemInfoDetailTextHandleSlot6, vv, data_02132c14[0x88 / 2], data_02132c14[0x8a / 2], 3, r6 + 6, 0);
         break;
     }
     }

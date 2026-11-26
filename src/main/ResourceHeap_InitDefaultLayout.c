@@ -7,7 +7,7 @@ extern P gResourceHeapArena;
 extern E gResourceHeaps[];
 extern E gResourceHeapSizes[];
 extern u32 gResourceHeapEntryPools[];
-extern char data_02132f8c[];
+extern char gResourceHeap4BaseAndSize[];
 extern char data_02132f94[];
 extern u32 data_0211e8d0;
 extern s32 Mem_AllocSigned(s32 a, u32 b);
@@ -46,7 +46,7 @@ cond1:
     gResourceHeaps[1].f0 = ResourceHeap_AllocArenaTail(0xe800);
     gResourceHeaps[1].f4 = 0xe800;
     if (data_0211e8d0 != 0) {
-        Heap_ResetDescriptor(data_02132f8c, gResourceHeapEntryPools);
+        Heap_ResetDescriptor(gResourceHeap4BaseAndSize, gResourceHeapEntryPools);
         gResourceHeaps[4].f10 = 4;
         gResourceHeaps[4].f0 = func_020860b8(3, 0xb400);
         gResourceHeaps[4].f4 = 0xb400;

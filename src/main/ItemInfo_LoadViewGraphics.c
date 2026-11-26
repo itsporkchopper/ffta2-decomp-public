@@ -6,19 +6,19 @@ typedef struct { u32 w[10]; } W;
 typedef struct { u8 pad[0xc]; void (*fn)(u32 a); } O;
 typedef struct { u8 pad[0xc]; u32 fc; u8 pad2[0x2c]; u32 f3c; } G6;
 
-extern W data_02132ba0;
-extern W data_02132b7c;
-extern W data_02132b2c;
-extern W data_02132b54;
-extern W data_02132ae0;
-extern W data_02132abc;
+extern W gItemInfoBgPaletteLoad;
+extern W gItemInfoBgCharacterLoad;
+extern W gItemInfoBg0TilemapLoad;
+extern W gItemInfoBg2TilemapLoad;
+extern W gItemInfoSpriteLoad;
+extern W gItemInfoSharedCharacterLoad;
 extern W data_02132b08;
 extern u8 data_0213279c[];
 extern u8 data_021327b8[];
 extern u8 data_021327bc[];
 extern u8 data_021327b4[];
 extern u32 gItemInfoStatTilemapPointers[];
-extern u8 data_02132d50[];
+extern u8 gItemInfoAbilityProgressBarTemplate[];
 extern u8 data_02132c14[];
 extern G6 gItemInfoState;
 
@@ -48,55 +48,55 @@ void ItemInfo_LoadViewGraphics(u32 sel, O *o)
     u32 off;
     u8 *e;
 
-    MI_CpuFill8(&data_02132ba0, 0, 0x24);
-    data_02132ba0.w[6] = -1;
-    data_02132ba0.w[7] = 5;
-    MenuGraphics_BeginResourceLoad(&data_02132ba0, 0x25, 2);
+    MI_CpuFill8(&gItemInfoBgPaletteLoad, 0, 0x24);
+    gItemInfoBgPaletteLoad.w[6] = -1;
+    gItemInfoBgPaletteLoad.w[7] = 5;
+    MenuGraphics_BeginResourceLoad(&gItemInfoBgPaletteLoad, 0x25, 2);
 
-    MI_CpuFill8(&data_02132b7c, 0, 0x24);
-    data_02132b7c.w[7] = -1;
-    data_02132b7c.w[8] |= 2;
-    MenuGraphics_BeginResourceLoad(&data_02132b7c, 0x26, 0);
+    MI_CpuFill8(&gItemInfoBgCharacterLoad, 0, 0x24);
+    gItemInfoBgCharacterLoad.w[7] = -1;
+    gItemInfoBgCharacterLoad.w[8] |= 2;
+    MenuGraphics_BeginResourceLoad(&gItemInfoBgCharacterLoad, 0x26, 0);
 
-    MI_CpuFill8(&data_02132b2c, 0, 0x28);
-    data_02132b2c.w[7] = -1;
-    data_02132b2c.w[8] = 5;
+    MI_CpuFill8(&gItemInfoBg0TilemapLoad, 0, 0x28);
+    gItemInfoBg0TilemapLoad.w[7] = -1;
+    gItemInfoBg0TilemapLoad.w[8] = 5;
 
-    MI_CpuFill8(&data_02132b54, 0, 0x28);
-    *(u32 *)((u8 *)&data_02132b2c + 0x44) = -1;
-    *(u32 *)((u8 *)&data_02132b2c + 0x48) = 5;
+    MI_CpuFill8(&gItemInfoBg2TilemapLoad, 0, 0x28);
+    *(u32 *)((u8 *)&gItemInfoBg0TilemapLoad + 0x44) = -1;
+    *(u32 *)((u8 *)&gItemInfoBg0TilemapLoad + 0x48) = 5;
     switch (sel) {
     case 0:
-        MenuGraphics_BeginResourceLoad(&data_02132b2c, 0x27, 2);
-        MenuGraphics_BeginResourceLoad(&data_02132b54, 0x28, 2);
+        MenuGraphics_BeginResourceLoad(&gItemInfoBg0TilemapLoad, 0x27, 2);
+        MenuGraphics_BeginResourceLoad(&gItemInfoBg2TilemapLoad, 0x28, 2);
         break;
     case 1:
-        MenuGraphics_BeginResourceLoad(&data_02132b2c, 0x27, 2);
-        MenuGraphics_BeginResourceLoad(&data_02132b54, 0x29, 2);
+        MenuGraphics_BeginResourceLoad(&gItemInfoBg0TilemapLoad, 0x27, 2);
+        MenuGraphics_BeginResourceLoad(&gItemInfoBg2TilemapLoad, 0x29, 2);
         break;
     }
     for (;;) {
         o->fn(1);
-        if (MenuGraphics_FinishResourceLoad(&data_02132ba0) == 0) continue;
-        if (MenuGraphics_FinishCharacterLoad(&data_02132b7c) == 0) continue;
-        if (MenuGraphics_FinishTilemapLoad(&data_02132b2c) == 0) continue;
-        if (MenuGraphics_FinishTilemapLoad(&data_02132b54) == 0) continue;
+        if (MenuGraphics_FinishResourceLoad(&gItemInfoBgPaletteLoad) == 0) continue;
+        if (MenuGraphics_FinishCharacterLoad(&gItemInfoBgCharacterLoad) == 0) continue;
+        if (MenuGraphics_FinishTilemapLoad(&gItemInfoBg0TilemapLoad) == 0) continue;
+        if (MenuGraphics_FinishTilemapLoad(&gItemInfoBg2TilemapLoad) == 0) continue;
         break;
     }
-    MenuGraphics_UploadSubBgPalette(&data_02132ba0);
-    MenuGraphics_UploadSubBgCharacters(&data_02132b7c, 0);
-    MenuGraphics_UploadSubBgTilemap(&data_02132b2c, 0);
-    MenuGraphics_UploadSubBgTilemap(&data_02132b54, 2);
+    MenuGraphics_UploadSubBgPalette(&gItemInfoBgPaletteLoad);
+    MenuGraphics_UploadSubBgCharacters(&gItemInfoBgCharacterLoad, 0);
+    MenuGraphics_UploadSubBgTilemap(&gItemInfoBg0TilemapLoad, 0);
+    MenuGraphics_UploadSubBgTilemap(&gItemInfoBg2TilemapLoad, 2);
 
-    MI_CpuFill8(&data_02132ae0, 0, 0x28);
-    data_02132ae0.w[7] = -1;
-    data_02132ae0.w[8] = 5;
-    MenuGraphics_BeginResourceLoad(&data_02132ae0, 0x2b, 2);
+    MI_CpuFill8(&gItemInfoSpriteLoad, 0, 0x28);
+    gItemInfoSpriteLoad.w[7] = -1;
+    gItemInfoSpriteLoad.w[8] = 5;
+    MenuGraphics_BeginResourceLoad(&gItemInfoSpriteLoad, 0x2b, 2);
 
-    MI_CpuFill8(&data_02132abc, 0, 0x24);
-    data_02132abc.w[7] = -1;
-    data_02132abc.w[8] |= 2;
-    MenuGraphics_BeginResourceLoad(&data_02132abc, 0x40, 0);
+    MI_CpuFill8(&gItemInfoSharedCharacterLoad, 0, 0x24);
+    gItemInfoSharedCharacterLoad.w[7] = -1;
+    gItemInfoSharedCharacterLoad.w[8] |= 2;
+    MenuGraphics_BeginResourceLoad(&gItemInfoSharedCharacterLoad, 0x40, 0);
 
     MI_CpuFill8(&data_02132b08, 0, 0x24);
     data_02132b08.w[6] = -1;
@@ -105,16 +105,16 @@ void ItemInfo_LoadViewGraphics(u32 sel, O *o)
 
     for (;;) {
         o->fn(1);
-        if (MenuGraphics_FinishSpriteLoad(&data_02132ae0) == 0) continue;
+        if (MenuGraphics_FinishSpriteLoad(&gItemInfoSpriteLoad) == 0) continue;
         if (MenuGraphics_FinishResourceLoad(&data_02132b08) == 0) continue;
-        if (MenuGraphics_FinishCharacterLoad(&data_02132abc) == 0) continue;
+        if (MenuGraphics_FinishCharacterLoad(&gItemInfoSharedCharacterLoad) == 0) continue;
         break;
     }
-    MI_CpuCopy8((u8 *)data_02132ae0.w[6] + 0x2d00, data_02132d50, 0x100);
+    MI_CpuCopy8((u8 *)gItemInfoSpriteLoad.w[6] + 0x2d00, gItemInfoAbilityProgressBarTemplate, 0x100);
     MenuGraphics_UploadSubObjPalette(&data_02132b08);
-    MenuGraphics_UploadSubObjTextures(&data_02132ae0);
-    gItemInfoState.fc = data_02132abc.w[6];
-    data_02132abc.w[6] = 0;
+    MenuGraphics_UploadSubObjTextures(&gItemInfoSpriteLoad);
+    gItemInfoState.fc = gItemInfoSharedCharacterLoad.w[6];
+    gItemInfoSharedCharacterLoad.w[6] = 0;
 
     if (sel == 0) {
         i = 0;

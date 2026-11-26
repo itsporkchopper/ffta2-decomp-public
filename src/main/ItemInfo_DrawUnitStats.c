@@ -8,7 +8,7 @@ typedef struct { u16 a0; u16 a1; s16 b[8]; } L;
 
 extern G gItemInfoState;
 extern s32 gItemInfoDetailPanel;
-extern T data_02132ae0;
+extern T gItemInfoSpriteLoad;
 extern s16 data_02132c14[];
 extern s32 gItemInfoStatComparison;
 extern s16 data_021326d8[];
@@ -54,13 +54,13 @@ void ItemInfo_DrawUnitStats(void)
     v = (s16)Unit_GetProperty(gItemInfoState.f14, 7);
     ItemInfo_DrawNumber(0, v, 2, C[0xe / 2], C[0x10 / 2], C[8 / 2], 1, 1, 4, 0, 0);
     v = func_0210f8ec(gItemInfoState.f14) + 0x1d;
-    MenuGraphics_DrawSubSprites(-1, data_02132ae0.f0c + v * 8, 0x80, 0x60, 1, 0, -1, 0);
+    MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.f0c + v * 8, 0x80, 0x60, 1, 0, -1, 0);
     { s32 t = Unit_GetProperty(gItemInfoState.f14, 0xe);
     ItemInfo_DrawNumber(0, (s16)t, 2, C[0x12 / 2], C[0x14 / 2], C[8 / 2], 0, 0, -1, 0, 0); }
     v = (s16)Unit_GetProperty(gItemInfoState.f14, 0xf);
     ItemInfo_DrawNumber(0, v, 2, C[0x16 / 2], C[0x18 / 2], C[8 / 2], 0, 0, -1, 0, 0);
     w = (s16)v * 0x45;
-    MenuGraphics_DrawSubSprites(-1, data_02132ae0.f0c + 0x150, (s16)(w / 99 + 0x3b), 0x60, 3, 0, -1, 0);
+    MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.f0c + 0x150, (s16)(w / 99 + 0x3b), 0x60, 3, 0, -1, 0);
     v = (s16)Unit_GetProperty(gItemInfoState.f14, 0x10);
     ItemInfo_UploadStatTilemap(v);
     if (gItemInfoDetailPanel == 4) goto fin;
@@ -126,7 +126,7 @@ not13:
 fin:
     o = gItemInfoState.f14;
     Unit_SummarizeAbilityGroupLearning(o, Unit_GetProperty(o, 0xa) & 0xff, &l.a0);
-    MenuGraphics_DrawSubSprites(-1, data_02132ae0.f0c + 0x148, (s16)(_s32_div_f(l.a0 * 0x5e, l.a1) + 0x22), 0x60, 3, 0, -1, 0);
+    MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.f0c + 0x148, (s16)(_s32_div_f(l.a0 * 0x5e, l.a1) + 0x22), 0x60, 3, 0, -1, 0);
     ItemInfo_DrawSprites(0);
     MenuGraphics_QueueSubOam();
 }

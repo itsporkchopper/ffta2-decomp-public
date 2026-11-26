@@ -5,8 +5,8 @@
 #pragma opt_strength_reduction off
 
 typedef struct { u8 pad[0x1c]; u8 *f1c; } G2;
-extern G2 data_02132ae0;
-extern u8 data_02132d50[];
+extern G2 gItemInfoSpriteLoad;
+extern u8 gItemInfoAbilityProgressBarTemplate[];
 extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
@@ -41,11 +41,11 @@ void ItemInfo_UploadAbilityProgressBar(u32 sel, u32 v1, u32 v2)
     if (v2 == 0) {
         z = Mem_AllocByCategory(0x100, 0);
         MI_CpuFill8(z, 0, 0x100);
-        TransferQueue_PushAndFree(0x23, data_02132ae0.f1c + off, z, 0x100);
+        TransferQueue_PushAndFree(0x23, gItemInfoSpriteLoad.f1c + off, z, 0x100);
         return;
     }
     if (v1 >= v2) {
-        TransferQueue_Push(0x23, data_02132ae0.f1c + off, data_02132d50, 0x100);
+        TransferQueue_Push(0x23, gItemInfoSpriteLoad.f1c + off, gItemInfoAbilityProgressBarTemplate, 0x100);
         return;
     }
     n = (s32)((v2 - v1) * 0x3e) / (s32)v2 + 1;
@@ -54,7 +54,7 @@ void ItemInfo_UploadAbilityProgressBar(u32 sel, u32 v1, u32 v2)
     start = 7 - q;
     rem = n & 7;
     if (rem == 0) start++;
-    MI_CpuCopy8(data_02132d50, buf, 0x100);
+    MI_CpuCopy8(gItemInfoAbilityProgressBarTemplate, buf, 0x100);
     i = start + 1;
     goto c1;
 b1:
@@ -94,5 +94,5 @@ b2:
 c2:
         if (i < 8) goto b2;
     }
-    TransferQueue_PushAndFree(0x23, data_02132ae0.f1c + off, buf, 0x100);
+    TransferQueue_PushAndFree(0x23, gItemInfoSpriteLoad.f1c + off, buf, 0x100);
 }

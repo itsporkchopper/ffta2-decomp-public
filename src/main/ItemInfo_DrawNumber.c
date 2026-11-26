@@ -2,7 +2,7 @@
 #pragma opt_loop_invariants off
 
 typedef struct { u8 pad[0xc]; u32 fc; } G;
-extern G data_02132ae0;
+extern G gItemInfoSpriteLoad;
 
 extern void MenuGraphics_DrawSubSprites(s32 a, u32 b, s32 c, u32 d, u32 e, u32 f, u32 g, u32 h);
 extern u64 _u32_div_f(u32 a, u32 b);
@@ -31,7 +31,7 @@ void ItemInfo_DrawNumber(u32 a, s16 b, u32 c, s32 d, u32 e, s32 f, u32 g, u32 h,
             b = 0;
             goto c1;
 b1:
-            MenuGraphics_DrawSubSprites(-1, data_02132ae0.fc + 0x1e8, (s16)(d - f * (u32)n), e, j, 0, i, 0);
+            MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.fc + 0x1e8, (s16)(d - f * (u32)n), e, j, 0, i, 0);
             n = (u8)(n + 1);
 c1:
             if (n < c) goto b1;
@@ -53,14 +53,14 @@ c3:
     if ((u32)b >= pw / 10 || g != 0 || (n == 0 && b == 0)) {
         quotient_remainder = _u32_div_f((u32)b, pw);
         digit = (u32)_u32_div_f((u32)(quotient_remainder >> 32) * 10, pw);
-        MenuGraphics_DrawSubSprites(-1, data_02132ae0.fc + (base + digit) * 8, (s16)(d - f * (u32)n), e, j, 0, i, 0);
+        MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.fc + (base + digit) * 8, (s16)(d - f * (u32)n), e, j, 0, i, 0);
     } else if (a != 0 && i == 5) {
-        MenuGraphics_DrawSubSprites(-1, data_02132ae0.fc + 0xc0, (s16)(d - f * (u32)n), e, j, 0, i, 0);
+        MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.fc + 0xc0, (s16)(d - f * (u32)n), e, j, 0, i, 0);
         return;
     } else {
         if (a == 0) return;
         if (i != 6) return;
-        MenuGraphics_DrawSubSprites(-1, data_02132ae0.fc + 0xc8, (s16)(d - f * (u32)n), e, j, 0, i, 0);
+        MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.fc + 0xc8, (s16)(d - f * (u32)n), e, j, 0, i, 0);
         return;
     }
     n = (u8)(n + 1);

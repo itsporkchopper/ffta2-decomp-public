@@ -5,9 +5,9 @@
 extern struct { u8 f0, f1; u8 pad_a[2]; u16 h4; } gItemInfoState;
 extern struct { s16 h[0x60]; } data_02132c14;
 typedef struct { u16 a, b; u8 c, d; u8 e[2]; } E8;
-extern struct { u8 pad[0xc]; E8 *fc; } data_02132ae0;
+extern struct { u8 pad[0xc]; E8 *fc; } gItemInfoSpriteLoad;
 extern u32 gItemInfoDetailTextHandles[];
-extern u16 data_02132c00[];
+extern u16 gItemInfoDetailCachedMessageIds[];
 extern s16 data_02132cbe[];
 extern s16 data_02132cc6[];
 extern s16 data_02132cb6[];
@@ -87,7 +87,7 @@ t:
         }
     }
     n = ItemAbility_BuildLearningRows(0, gItemInfoState.h4, 3, e);
-    w = data_02132c00;
+    w = gItemInfoDetailCachedMessageIds;
     i = 0;
     goto cond1;
 body1:
@@ -95,11 +95,11 @@ body1:
         q = &e[i];
         r8 = ItemInfo_GetAbilityIconIndex(q->h4);
         if (q->b7 == 0) {
-            MenuGraphics_DrawSubSpriteRange(data_02132ae0.fc + (i + 0x37), 3, -1, 0x80, 0x60, 2, 0, -1);
+            MenuGraphics_DrawSubSpriteRange(gItemInfoSpriteLoad.fc + (i + 0x37), 3, -1, 0x80, 0x60, 2, 0, -1);
             ItemInfo_UploadJobLabel((u8)i, q->b9);
             ItemInfo_DrawNumber(0, (s16)AbilityProgress_GetDisplayValue(q->ba), 3, C(0xa8), data_02132cbe[i], C(0xc), 0, 0, -1, 2, 0);
         }
-        MenuGraphics_DrawSubSprites(-1, data_02132ae0.fc + (r8 + 0x19), C(0xb0), data_02132cc6[i], 2, 0, -1, 0);
+        MenuGraphics_DrawSubSprites(-1, gItemInfoSpriteLoad.fc + (r8 + 0x19), C(0xb0), data_02132cc6[i], 2, 0, -1, 0);
     }
     i++;
 cond1:

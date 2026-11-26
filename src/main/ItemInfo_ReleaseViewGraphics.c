@@ -4,12 +4,12 @@ typedef struct { u8 pad[0xc]; u32 fc; u8 pad2[0x2c]; u32 f3c; } G6;
 typedef struct { u32 w[10]; } W;
 
 extern G6 gItemInfoState;
-extern W data_02132ba0;
-extern W data_02132b7c;
-extern W data_02132b2c;
-extern W data_02132b54;
-extern W data_02132ae0;
-extern W data_02132abc;
+extern W gItemInfoBgPaletteLoad;
+extern W gItemInfoBgCharacterLoad;
+extern W gItemInfoBg0TilemapLoad;
+extern W gItemInfoBg2TilemapLoad;
+extern W gItemInfoSpriteLoad;
+extern W gItemInfoSharedCharacterLoad;
 extern W data_02132b08;
 extern u32 gItemInfoStatTilemapPointers[];
 
@@ -29,13 +29,13 @@ void ItemInfo_ReleaseViewGraphics(void)
     u32 v;
     G6 *g = &gItemInfoState;
     g->f3c = 0;
-    MenuGraphics_ReleaseSubBgPalette(&data_02132ba0, 0);
-    MenuGraphics_ReleaseSubBgCharacters(&data_02132b7c, 0, 0);
-    MenuGraphics_ReleaseSubBgTilemap(&data_02132b2c, 0, 0);
-    MenuGraphics_ReleaseSubBgTilemap(&data_02132b54, 2, 0);
-    MenuGraphics_ReleaseSprites(&data_02132ae0, 0);
+    MenuGraphics_ReleaseSubBgPalette(&gItemInfoBgPaletteLoad, 0);
+    MenuGraphics_ReleaseSubBgCharacters(&gItemInfoBgCharacterLoad, 0, 0);
+    MenuGraphics_ReleaseSubBgTilemap(&gItemInfoBg0TilemapLoad, 0, 0);
+    MenuGraphics_ReleaseSubBgTilemap(&gItemInfoBg2TilemapLoad, 2, 0);
+    MenuGraphics_ReleaseSprites(&gItemInfoSpriteLoad, 0);
     MenuGraphics_ReleaseSubObjPalette(&data_02132b08, 0);
-    MenuGraphics_ReleaseSubBgCharacters(&data_02132abc, 0, 0);
+    MenuGraphics_ReleaseSubBgCharacters(&gItemInfoSharedCharacterLoad, 0, 0);
     func_02086118(g->fc);
     g->fc = 0;
     i = 0;

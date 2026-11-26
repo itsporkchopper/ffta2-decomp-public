@@ -3,7 +3,7 @@
 typedef struct { u8 pad[0xc]; u8 *sharedGraphicsData; } ItemInfoGraphicsView;
 typedef struct { u8 pad[0x1c]; u8 *textureOffset; } SpriteResourceView;
 extern ItemInfoGraphicsView gItemInfoState;
-extern SpriteResourceView data_02132ae0;
+extern SpriteResourceView gItemInfoSpriteLoad;
 extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
@@ -30,5 +30,5 @@ void ItemInfo_UploadJobLabel(u32 labelSlotIndex, u32 jobLabelId)
     MI_CpuCopy8(atlasLabel + 0x400, labelTexture + 0x80, 0x80);
     MI_CpuCopy8(atlasLabel + 0x80, labelTexture + 0x100, 0x80);
     MI_CpuCopy8(atlasLabel + 0x480, labelTexture + 0x180, 0x80);
-    TransferQueue_PushAndFree(0x23, data_02132ae0.textureOffset + sel, labelTexture, 0x200);
+    TransferQueue_PushAndFree(0x23, gItemInfoSpriteLoad.textureOffset + sel, labelTexture, 0x200);
 }
