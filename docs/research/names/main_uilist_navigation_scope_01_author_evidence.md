@@ -1,0 +1,9 @@
+The additive map proposes46 new primary bindings in four existing UiList owners:4 private types,15 whole fields,22 locals and5 parameters. Three associated physical tags make49 selected declaration observations;146 of the195 observations remain unchanged. All40 earlier accepted primary bindings resolve to44 current physical identities and are preserved exactly.
+
+Signed cursor/scroll fields are supported by complete navigation,input,offset and selection/normalization receivers. Remaining locals describe prior-state snapshots,child offset products and existing scrollbar arithmetic. Geometry names retain exact formulas and narrowing; scrollbarInnerHeight is the local algebraic span,not the full hit-rectangle height. Position-base access does not imply parent ownership. NavigationKeys and touchInputBits describe use without claiming a repeat producer or enum.
+
+All raw bits,pads,width-like f20,faa/fac,mixed flag/r6/s10/n/t/s/y2 and unused variables remain. No signedness,ABI,constant,operator,argument count,type/layout,unknown-span,repeat or policy repair is made. The signed bit8 alias and surplus scroll-updater operands remain explicit. Source macro definitions/captures are zero; four header macros are unchanged.
+
+The Root exact check succeeded across all four files with237 identifier edits,token/Clang AST/native MATCH. The literal receipt is7ec75cc9c72528ab7078eb35ffc6eae53b382758801595684b723ea309129a4b. Author auditing independently verifies selected identifier pairs,all inter-token bytes and exact inversion. Independent peer binding reconstruction remains separate.
+
+Ten complete native-backed models,all21 original module-image hashes,qualified original references,15 whole-field spans/four parents and eight declared source layouts are pinned. No compiler,rebind,native,Git,cache or production action was performed by the author. Application and full-ROM outcome are not claimed.

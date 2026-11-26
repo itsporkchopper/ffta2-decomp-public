@@ -1,0 +1,1539 @@
+{
+  "status": "PASS_ACTUAL_ROOT_FOUR_OUTPUTS237_IDENTIFIER_PAIRS_AND_STRICT_INVERSE",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/map.tsv",
+    "sha256": "7c1df722a91f3589322777a3db390aa14b1f44f6d36aa74a77adb0b953b32cd7",
+    "bytes": 13182
+  },
+  "literal_Root_check_receipt_sha256": "7ec75cc9c72528ab7078eb35ffc6eae53b382758801595684b723ea309129a4b",
+  "actual_Root_receipt": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/receipt.json",
+    "sha256": "7ec75cc9c72528ab7078eb35ffc6eae53b382758801595684b723ea309129a4b",
+    "bytes": 2352
+  },
+  "Root_log": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/check.log",
+    "sha256": "02a5f87dbd4a45f8222266129f15801a9831913a5b2797620cfef11432b50dd1",
+    "bytes": 76
+  },
+  "Root_execution": {
+    "session": 90967,
+    "chunk": "63a8b9",
+    "exit_code": 0,
+    "token_AST_native_MATCH": true
+  },
+  "audits": [
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "base": {
+        "path": "src/main/UiList_AddScrollbarHitRects.c",
+        "sha256": "0355b4af0afa618b824681d01e33e913431913f4dbd8ca7633a970c682cd0029",
+        "bytes": 1172
+      },
+      "Root_proposal": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/scratch/main/UiList_AddScrollbarHitRects.c",
+        "sha256": "75950520be6fcf5d6d4824bedacdddf8f51377eed428f880d660cb5c00a2998f",
+        "bytes": 1651
+      },
+      "Root_proposal_copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/scratch/main/UiList_AddScrollbarHitRects.c",
+        "sha256": "75950520be6fcf5d6d4824bedacdddf8f51377eed428f880d660cb5c00a2998f",
+        "bytes": 1651
+      },
+      "edits": [
+        {
+          "source_byte": 35,
+          "proposed_byte": 35,
+          "old": "P",
+          "new": "UiListScrollbarPositionAccess"
+        },
+        {
+          "source_byte": 65,
+          "proposed_byte": 93,
+          "old": "f1c",
+          "new": "x"
+        },
+        {
+          "source_byte": 78,
+          "proposed_byte": 104,
+          "old": "f1e",
+          "new": "y"
+        },
+        {
+          "source_byte": 85,
+          "proposed_byte": 109,
+          "old": "P",
+          "new": "UiListScrollbarPositionAccess"
+        },
+        {
+          "source_byte": 104,
+          "proposed_byte": 156,
+          "old": "W",
+          "new": "UiListScrollbarGeometryAccess"
+        },
+        {
+          "source_byte": 135,
+          "proposed_byte": 215,
+          "old": "f1c",
+          "new": "x"
+        },
+        {
+          "source_byte": 148,
+          "proposed_byte": 226,
+          "old": "f1e",
+          "new": "y"
+        },
+        {
+          "source_byte": 189,
+          "proposed_byte": 265,
+          "old": "P",
+          "new": "UiListScrollbarPositionAccess"
+        },
+        {
+          "source_byte": 192,
+          "proposed_byte": 296,
+          "old": "f80",
+          "new": "positionBase"
+        },
+        {
+          "source_byte": 224,
+          "proposed_byte": 337,
+          "old": "f96",
+          "new": "cellHeight"
+        },
+        {
+          "source_byte": 282,
+          "proposed_byte": 402,
+          "old": "fae",
+          "new": "scrollbarXOffset"
+        },
+        {
+          "source_byte": 375,
+          "proposed_byte": 508,
+          "old": "W",
+          "new": "UiListScrollbarGeometryAccess"
+        },
+        {
+          "source_byte": 394,
+          "proposed_byte": 555,
+          "old": "Rc",
+          "new": "UiListScrollbarHitRect"
+        },
+        {
+          "source_byte": 425,
+          "proposed_byte": 606,
+          "old": "Rc",
+          "new": "UiListScrollbarHitRect"
+        },
+        {
+          "source_byte": 467,
+          "proposed_byte": 668,
+          "old": "W",
+          "new": "UiListScrollbarGeometryAccess"
+        },
+        {
+          "source_byte": 510,
+          "proposed_byte": 739,
+          "old": "Rc",
+          "new": "UiListScrollbarHitRect"
+        },
+        {
+          "source_byte": 559,
+          "proposed_byte": 808,
+          "old": "W",
+          "new": "UiListScrollbarGeometryAccess"
+        },
+        {
+          "source_byte": 574,
+          "proposed_byte": 851,
+          "old": "dst",
+          "new": "hitRectList"
+        },
+        {
+          "source_byte": 585,
+          "proposed_byte": 870,
+          "old": "Rc",
+          "new": "UiListScrollbarHitRect"
+        },
+        {
+          "source_byte": 602,
+          "proposed_byte": 907,
+          "old": "x",
+          "new": "scrollbarX"
+        },
+        {
+          "source_byte": 605,
+          "proposed_byte": 919,
+          "old": "y",
+          "new": "scrollbarTop"
+        },
+        {
+          "source_byte": 689,
+          "proposed_byte": 1014,
+          "old": "f96",
+          "new": "cellHeight"
+        },
+        {
+          "source_byte": 732,
+          "proposed_byte": 1064,
+          "old": "x",
+          "new": "scrollbarX"
+        },
+        {
+          "source_byte": 742,
+          "proposed_byte": 1083,
+          "old": "f80",
+          "new": "positionBase"
+        },
+        {
+          "source_byte": 747,
+          "proposed_byte": 1097,
+          "old": "f1c",
+          "new": "x"
+        },
+        {
+          "source_byte": 759,
+          "proposed_byte": 1107,
+          "old": "f1c",
+          "new": "x"
+        },
+        {
+          "source_byte": 772,
+          "proposed_byte": 1118,
+          "old": "y",
+          "new": "scrollbarTop"
+        },
+        {
+          "source_byte": 782,
+          "proposed_byte": 1139,
+          "old": "f80",
+          "new": "positionBase"
+        },
+        {
+          "source_byte": 787,
+          "proposed_byte": 1153,
+          "old": "f1e",
+          "new": "y"
+        },
+        {
+          "source_byte": 799,
+          "proposed_byte": 1163,
+          "old": "f1e",
+          "new": "y"
+        },
+        {
+          "source_byte": 841,
+          "proposed_byte": 1203,
+          "old": "x",
+          "new": "scrollbarX"
+        },
+        {
+          "source_byte": 871,
+          "proposed_byte": 1242,
+          "old": "x",
+          "new": "scrollbarX"
+        },
+        {
+          "source_byte": 882,
+          "proposed_byte": 1262,
+          "old": "fae",
+          "new": "scrollbarXOffset"
+        },
+        {
+          "source_byte": 901,
+          "proposed_byte": 1294,
+          "old": "x",
+          "new": "scrollbarX"
+        },
+        {
+          "source_byte": 918,
+          "proposed_byte": 1320,
+          "old": "x",
+          "new": "scrollbarX"
+        },
+        {
+          "source_byte": 941,
+          "proposed_byte": 1352,
+          "old": "y",
+          "new": "scrollbarTop"
+        },
+        {
+          "source_byte": 959,
+          "proposed_byte": 1381,
+          "old": "y",
+          "new": "scrollbarTop"
+        },
+        {
+          "source_byte": 1006,
+          "proposed_byte": 1439,
+          "old": "dst",
+          "new": "hitRectList"
+        },
+        {
+          "source_byte": 1036,
+          "proposed_byte": 1477,
+          "old": "y",
+          "new": "scrollbarTop"
+        },
+        {
+          "source_byte": 1053,
+          "proposed_byte": 1505,
+          "old": "y",
+          "new": "scrollbarTop"
+        },
+        {
+          "source_byte": 1079,
+          "proposed_byte": 1542,
+          "old": "dst",
+          "new": "hitRectList"
+        },
+        {
+          "source_byte": 1154,
+          "proposed_byte": 1625,
+          "old": "dst",
+          "new": "hitRectList"
+        }
+      ],
+      "identifier_tokens": 42,
+      "inverse_exact": true
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "base": {
+        "path": "src/main/UiList_HandleInput.c",
+        "sha256": "2f6f6f1c46df876421f4556962afdb8ac08541da8b44db54a650a5764685f18a",
+        "bytes": 1954
+      },
+      "Root_proposal": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/scratch/main/UiList_HandleInput.c",
+        "sha256": "28e094d51944a1e153a0d50bea5173561d0eebf341efac795bd138d83612c1dd",
+        "bytes": 2108
+      },
+      "Root_proposal_copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/scratch/main/UiList_HandleInput.c",
+        "sha256": "28e094d51944a1e153a0d50bea5173561d0eebf341efac795bd138d83612c1dd",
+        "bytes": 2108
+      },
+      "edits": [
+        {
+          "source_byte": 154,
+          "proposed_byte": 154,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 167,
+          "proposed_byte": 176,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 180,
+          "proposed_byte": 195,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 193,
+          "proposed_byte": 214,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 739,
+          "proposed_byte": 769,
+          "old": "a",
+          "new": "navigationKeys"
+        },
+        {
+          "source_byte": 753,
+          "proposed_byte": 796,
+          "old": "x",
+          "new": "touchInputBits"
+        },
+        {
+          "source_byte": 766,
+          "proposed_byte": 822,
+          "old": "cur",
+          "new": "itemIndex"
+        },
+        {
+          "source_byte": 779,
+          "proposed_byte": 841,
+          "old": "lim",
+          "new": "itemLimit"
+        },
+        {
+          "source_byte": 951,
+          "proposed_byte": 1019,
+          "old": "a",
+          "new": "navigationKeys"
+        },
+        {
+          "source_byte": 957,
+          "proposed_byte": 1038,
+          "old": "x",
+          "new": "touchInputBits"
+        },
+        {
+          "source_byte": 1350,
+          "proposed_byte": 1444,
+          "old": "cur",
+          "new": "itemIndex"
+        },
+        {
+          "source_byte": 1388,
+          "proposed_byte": 1488,
+          "old": "cur",
+          "new": "itemIndex"
+        },
+        {
+          "source_byte": 1421,
+          "proposed_byte": 1527,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 1433,
+          "proposed_byte": 1545,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 1447,
+          "proposed_byte": 1565,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 1459,
+          "proposed_byte": 1586,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 1483,
+          "proposed_byte": 1619,
+          "old": "lim",
+          "new": "itemLimit"
+        },
+        {
+          "source_byte": 1534,
+          "proposed_byte": 1676,
+          "old": "cur",
+          "new": "itemIndex"
+        },
+        {
+          "source_byte": 1540,
+          "proposed_byte": 1688,
+          "old": "lim",
+          "new": "itemLimit"
+        }
+      ],
+      "identifier_tokens": 19,
+      "inverse_exact": true
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "base": {
+        "path": "src/main/UiList_UpdateNavigation.c",
+        "sha256": "f016f29bc4c3ebefd7b67fd7fafe2f56a89e32996c5e01051a248aebddda2bc4",
+        "bytes": 10912
+      },
+      "Root_proposal": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/scratch/main/UiList_UpdateNavigation.c",
+        "sha256": "dacec28c9d8e89caac13aae6f74e3c33352de9b43dfbee0ffc227963d88a83aa",
+        "bytes": 12553
+      },
+      "Root_proposal_copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/scratch/main/UiList_UpdateNavigation.c",
+        "sha256": "dacec28c9d8e89caac13aae6f74e3c33352de9b43dfbee0ffc227963d88a83aa",
+        "bytes": 12553
+      },
+      "edits": [
+        {
+          "source_byte": 215,
+          "proposed_byte": 215,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 228,
+          "proposed_byte": 237,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 241,
+          "proposed_byte": 256,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 254,
+          "proposed_byte": 275,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 584,
+          "proposed_byte": 614,
+          "old": "OS",
+          "new": "UiListSignedNavigationFlagAccess"
+        },
+        {
+          "source_byte": 1373,
+          "proposed_byte": 1433,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 1385,
+          "proposed_byte": 1454,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 1418,
+          "proposed_byte": 1496,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 1430,
+          "proposed_byte": 1514,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 1635,
+          "proposed_byte": 1725,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 1647,
+          "proposed_byte": 1746,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 1680,
+          "proposed_byte": 1788,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 1692,
+          "proposed_byte": 1806,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 1842,
+          "proposed_byte": 1962,
+          "old": "k8",
+          "new": "navigationKeys"
+        },
+        {
+          "source_byte": 1860,
+          "proposed_byte": 1992,
+          "old": "k5",
+          "new": "touchInputBits"
+        },
+        {
+          "source_byte": 1973,
+          "proposed_byte": 2117,
+          "old": "old20",
+          "new": "previousCursorRow"
+        },
+        {
+          "source_byte": 1988,
+          "proposed_byte": 2144,
+          "old": "old1c",
+          "new": "previousCursorColumn"
+        },
+        {
+          "source_byte": 2003,
+          "proposed_byte": 2174,
+          "old": "old18",
+          "new": "previousScrollRow"
+        },
+        {
+          "source_byte": 2018,
+          "proposed_byte": 2201,
+          "old": "old14",
+          "new": "previousScrollColumn"
+        },
+        {
+          "source_byte": 2404,
+          "proposed_byte": 2602,
+          "old": "old20",
+          "new": "previousCursorRow"
+        },
+        {
+          "source_byte": 2418,
+          "proposed_byte": 2628,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 2427,
+          "proposed_byte": 2643,
+          "old": "old1c",
+          "new": "previousCursorColumn"
+        },
+        {
+          "source_byte": 2441,
+          "proposed_byte": 2672,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 2450,
+          "proposed_byte": 2690,
+          "old": "old18",
+          "new": "previousScrollRow"
+        },
+        {
+          "source_byte": 2464,
+          "proposed_byte": 2716,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 2473,
+          "proposed_byte": 2731,
+          "old": "old14",
+          "new": "previousScrollColumn"
+        },
+        {
+          "source_byte": 2487,
+          "proposed_byte": 2760,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 2650,
+          "proposed_byte": 2932,
+          "old": "k5",
+          "new": "touchInputBits"
+        },
+        {
+          "source_byte": 2897,
+          "proposed_byte": 3191,
+          "old": "k5",
+          "new": "touchInputBits"
+        },
+        {
+          "source_byte": 3408,
+          "proposed_byte": 3714,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 3415,
+          "proposed_byte": 3727,
+          "old": "old20",
+          "new": "previousCursorRow"
+        },
+        {
+          "source_byte": 3430,
+          "proposed_byte": 3754,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 3437,
+          "proposed_byte": 3767,
+          "old": "old18",
+          "new": "previousScrollRow"
+        },
+        {
+          "source_byte": 3452,
+          "proposed_byte": 3794,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 3459,
+          "proposed_byte": 3810,
+          "old": "old1c",
+          "new": "previousCursorColumn"
+        },
+        {
+          "source_byte": 3474,
+          "proposed_byte": 3840,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 3481,
+          "proposed_byte": 3856,
+          "old": "old14",
+          "new": "previousScrollColumn"
+        },
+        {
+          "source_byte": 3625,
+          "proposed_byte": 4015,
+          "old": "k5",
+          "new": "touchInputBits"
+        },
+        {
+          "source_byte": 3764,
+          "proposed_byte": 4166,
+          "old": "OS",
+          "new": "UiListSignedNavigationFlagAccess"
+        },
+        {
+          "source_byte": 4369,
+          "proposed_byte": 4801,
+          "old": "k5",
+          "new": "touchInputBits"
+        },
+        {
+          "source_byte": 4748,
+          "proposed_byte": 5192,
+          "old": "sc",
+          "new": "scrollbarInnerHeight"
+        },
+        {
+          "source_byte": 4764,
+          "proposed_byte": 5226,
+          "old": "s8",
+          "new": "thumbHeight"
+        },
+        {
+          "source_byte": 4780,
+          "proposed_byte": 5251,
+          "old": "s4",
+          "new": "totalRows"
+        },
+        {
+          "source_byte": 4796,
+          "proposed_byte": 5274,
+          "old": "q",
+          "new": "scrollRowQuotient"
+        },
+        {
+          "source_byte": 4811,
+          "proposed_byte": 5305,
+          "old": "a1",
+          "new": "thumbCenterOffset"
+        },
+        {
+          "source_byte": 4843,
+          "proposed_byte": 5352,
+          "old": "hq",
+          "new": "thumbOffset"
+        },
+        {
+          "source_byte": 4859,
+          "proposed_byte": 5377,
+          "old": "ip",
+          "new": "hitRectTop"
+        },
+        {
+          "source_byte": 4875,
+          "proposed_byte": 5401,
+          "old": "a0",
+          "new": "thumbBottomOffset"
+        },
+        {
+          "source_byte": 4891,
+          "proposed_byte": 5432,
+          "old": "k",
+          "new": "hitRectByteOffset"
+        },
+        {
+          "source_byte": 4906,
+          "proposed_byte": 5463,
+          "old": "p4",
+          "new": "hitRectY0Base"
+        },
+        {
+          "source_byte": 4918,
+          "proposed_byte": 5486,
+          "old": "sc",
+          "new": "scrollbarInnerHeight"
+        },
+        {
+          "source_byte": 4970,
+          "proposed_byte": 5556,
+          "old": "s4",
+          "new": "totalRows"
+        },
+        {
+          "source_byte": 4999,
+          "proposed_byte": 5592,
+          "old": "s8",
+          "new": "thumbHeight"
+        },
+        {
+          "source_byte": 5018,
+          "proposed_byte": 5620,
+          "old": "sc",
+          "new": "scrollbarInnerHeight"
+        },
+        {
+          "source_byte": 5023,
+          "proposed_byte": 5643,
+          "old": "s4",
+          "new": "totalRows"
+        },
+        {
+          "source_byte": 5110,
+          "proposed_byte": 5737,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 5122,
+          "proposed_byte": 5758,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 5154,
+          "proposed_byte": 5799,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 5177,
+          "proposed_byte": 5828,
+          "old": "q",
+          "new": "scrollRowQuotient"
+        },
+        {
+          "source_byte": 5227,
+          "proposed_byte": 5894,
+          "old": "q",
+          "new": "scrollRowQuotient"
+        },
+        {
+          "source_byte": 5231,
+          "proposed_byte": 5914,
+          "old": "s4",
+          "new": "totalRows"
+        },
+        {
+          "source_byte": 5263,
+          "proposed_byte": 5953,
+          "old": "hq",
+          "new": "thumbOffset"
+        },
+        {
+          "source_byte": 5279,
+          "proposed_byte": 5978,
+          "old": "q",
+          "new": "scrollRowQuotient"
+        },
+        {
+          "source_byte": 5283,
+          "proposed_byte": 5998,
+          "old": "sc",
+          "new": "scrollbarInnerHeight"
+        },
+        {
+          "source_byte": 5287,
+          "proposed_byte": 6020,
+          "old": "s4",
+          "new": "totalRows"
+        },
+        {
+          "source_byte": 5321,
+          "proposed_byte": 6061,
+          "old": "hq",
+          "new": "thumbOffset"
+        },
+        {
+          "source_byte": 5326,
+          "proposed_byte": 6075,
+          "old": "sc",
+          "new": "scrollbarInnerHeight"
+        },
+        {
+          "source_byte": 5331,
+          "proposed_byte": 6098,
+          "old": "s8",
+          "new": "thumbHeight"
+        },
+        {
+          "source_byte": 5353,
+          "proposed_byte": 6129,
+          "old": "a1",
+          "new": "thumbCenterOffset"
+        },
+        {
+          "source_byte": 5358,
+          "proposed_byte": 6149,
+          "old": "hq",
+          "new": "thumbOffset"
+        },
+        {
+          "source_byte": 5363,
+          "proposed_byte": 6163,
+          "old": "s8",
+          "new": "thumbHeight"
+        },
+        {
+          "source_byte": 5379,
+          "proposed_byte": 6188,
+          "old": "k",
+          "new": "hitRectByteOffset"
+        },
+        {
+          "source_byte": 5403,
+          "proposed_byte": 6228,
+          "old": "p4",
+          "new": "hitRectY0Base"
+        },
+        {
+          "source_byte": 5436,
+          "proposed_byte": 6272,
+          "old": "ip",
+          "new": "hitRectTop"
+        },
+        {
+          "source_byte": 5450,
+          "proposed_byte": 6294,
+          "old": "p4",
+          "new": "hitRectY0Base"
+        },
+        {
+          "source_byte": 5455,
+          "proposed_byte": 6310,
+          "old": "k",
+          "new": "hitRectByteOffset"
+        },
+        {
+          "source_byte": 5490,
+          "proposed_byte": 6361,
+          "old": "ip",
+          "new": "hitRectTop"
+        },
+        {
+          "source_byte": 5502,
+          "proposed_byte": 6381,
+          "old": "a0",
+          "new": "thumbBottomOffset"
+        },
+        {
+          "source_byte": 5507,
+          "proposed_byte": 6401,
+          "old": "a1",
+          "new": "thumbCenterOffset"
+        },
+        {
+          "source_byte": 5512,
+          "proposed_byte": 6421,
+          "old": "s8",
+          "new": "thumbHeight"
+        },
+        {
+          "source_byte": 5536,
+          "proposed_byte": 6454,
+          "old": "a0",
+          "new": "thumbBottomOffset"
+        },
+        {
+          "source_byte": 5672,
+          "proposed_byte": 6605,
+          "old": "a1",
+          "new": "thumbCenterOffset"
+        },
+        {
+          "source_byte": 5677,
+          "proposed_byte": 6625,
+          "old": "s8",
+          "new": "thumbHeight"
+        },
+        {
+          "source_byte": 5819,
+          "proposed_byte": 6776,
+          "old": "k5",
+          "new": "touchInputBits"
+        },
+        {
+          "source_byte": 5870,
+          "proposed_byte": 6839,
+          "old": "k8",
+          "new": "navigationKeys"
+        },
+        {
+          "source_byte": 5881,
+          "proposed_byte": 6862,
+          "old": "k8",
+          "new": "navigationKeys"
+        },
+        {
+          "source_byte": 5935,
+          "proposed_byte": 6928,
+          "old": "k8",
+          "new": "navigationKeys"
+        },
+        {
+          "source_byte": 5946,
+          "proposed_byte": 6951,
+          "old": "k8",
+          "new": "navigationKeys"
+        },
+        {
+          "source_byte": 5983,
+          "proposed_byte": 7000,
+          "old": "k5",
+          "new": "touchInputBits"
+        },
+        {
+          "source_byte": 6304,
+          "proposed_byte": 7333,
+          "old": "k8",
+          "new": "navigationKeys"
+        },
+        {
+          "source_byte": 6345,
+          "proposed_byte": 7386,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 6378,
+          "proposed_byte": 7425,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 6390,
+          "proposed_byte": 7443,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 6464,
+          "proposed_byte": 7523,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 6501,
+          "proposed_byte": 7566,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 6557,
+          "proposed_byte": 7628,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 6590,
+          "proposed_byte": 7667,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 6699,
+          "proposed_byte": 7782,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 6757,
+          "proposed_byte": 7846,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 6895,
+          "proposed_byte": 7990,
+          "old": "k8",
+          "new": "navigationKeys"
+        },
+        {
+          "source_byte": 6993,
+          "proposed_byte": 8100,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 7118,
+          "proposed_byte": 8231,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 7130,
+          "proposed_byte": 8249,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 7192,
+          "proposed_byte": 8317,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 7235,
+          "proposed_byte": 8366,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 7310,
+          "proposed_byte": 8447,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 7374,
+          "proposed_byte": 8517,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 7503,
+          "proposed_byte": 8652,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 7536,
+          "proposed_byte": 8691,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 7671,
+          "proposed_byte": 8832,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 7706,
+          "proposed_byte": 8873,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 7860,
+          "proposed_byte": 9033,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 7867,
+          "proposed_byte": 9046,
+          "old": "old20",
+          "new": "previousCursorRow"
+        },
+        {
+          "source_byte": 7882,
+          "proposed_byte": 9073,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 7889,
+          "proposed_byte": 9086,
+          "old": "old18",
+          "new": "previousScrollRow"
+        },
+        {
+          "source_byte": 8051,
+          "proposed_byte": 9260,
+          "old": "k8",
+          "new": "navigationKeys"
+        },
+        {
+          "source_byte": 8092,
+          "proposed_byte": 9313,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 8125,
+          "proposed_byte": 9352,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 8137,
+          "proposed_byte": 9370,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 8204,
+          "proposed_byte": 9443,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 8237,
+          "proposed_byte": 9482,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 8249,
+          "proposed_byte": 9500,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 8358,
+          "proposed_byte": 9615,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 8416,
+          "proposed_byte": 9679,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 8554,
+          "proposed_byte": 9823,
+          "old": "k8",
+          "new": "navigationKeys"
+        },
+        {
+          "source_byte": 8652,
+          "proposed_byte": 9933,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 8777,
+          "proposed_byte": 10064,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 8789,
+          "proposed_byte": 10082,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 8862,
+          "proposed_byte": 10161,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 8891,
+          "proposed_byte": 10196,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 8987,
+          "proposed_byte": 10298,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 9016,
+          "proposed_byte": 10333,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 9123,
+          "proposed_byte": 10446,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 9154,
+          "proposed_byte": 10483,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 9288,
+          "proposed_byte": 10623,
+          "old": "fa4",
+          "new": "cursorRow"
+        },
+        {
+          "source_byte": 9295,
+          "proposed_byte": 10636,
+          "old": "old20",
+          "new": "previousCursorRow"
+        },
+        {
+          "source_byte": 9310,
+          "proposed_byte": 10663,
+          "old": "fa6",
+          "new": "scrollRow"
+        },
+        {
+          "source_byte": 9317,
+          "proposed_byte": 10676,
+          "old": "old18",
+          "new": "previousScrollRow"
+        },
+        {
+          "source_byte": 9507,
+          "proposed_byte": 10878,
+          "old": "k8",
+          "new": "navigationKeys"
+        },
+        {
+          "source_byte": 9544,
+          "proposed_byte": 10927,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 9573,
+          "proposed_byte": 10965,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 9585,
+          "proposed_byte": 10986,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 9644,
+          "proposed_byte": 11054,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 9673,
+          "proposed_byte": 11092,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 9685,
+          "proposed_byte": 11113,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 9782,
+          "proposed_byte": 11219,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 9826,
+          "proposed_byte": 11272,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 9932,
+          "proposed_byte": 11387,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 9961,
+          "proposed_byte": 11425,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 9973,
+          "proposed_byte": 11446,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 10032,
+          "proposed_byte": 11514,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 10061,
+          "proposed_byte": 11552,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 10073,
+          "proposed_byte": 11573,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 10255,
+          "proposed_byte": 11764,
+          "old": "k8",
+          "new": "navigationKeys"
+        },
+        {
+          "source_byte": 10313,
+          "proposed_byte": 11834,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 10338,
+          "proposed_byte": 11868,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 10416,
+          "proposed_byte": 11955,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 10441,
+          "proposed_byte": 11989,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 10536,
+          "proposed_byte": 12093,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 10563,
+          "proposed_byte": 12129,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 10668,
+          "proposed_byte": 12243,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 10695,
+          "proposed_byte": 12279,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 10766,
+          "proposed_byte": 12359,
+          "old": "fa2",
+          "new": "cursorColumn"
+        },
+        {
+          "source_byte": 10773,
+          "proposed_byte": 12375,
+          "old": "old1c",
+          "new": "previousCursorColumn"
+        },
+        {
+          "source_byte": 10788,
+          "proposed_byte": 12405,
+          "old": "fa8",
+          "new": "scrollColumn"
+        },
+        {
+          "source_byte": 10795,
+          "proposed_byte": 12421,
+          "old": "old14",
+          "new": "previousScrollColumn"
+        }
+      ],
+      "identifier_tokens": 166,
+      "inverse_exact": true
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "base": {
+        "path": "src/main/UiList_UpdateScrollOffset.c",
+        "sha256": "f821e155e6dbddca3781c8b3441704316552cc248808385c033741a13116a766",
+        "bytes": 734
+      },
+      "Root_proposal": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/scratch/main/UiList_UpdateScrollOffset.c",
+        "sha256": "0d9cf41f9ead95b59502f8739a920a29f07235dc5912c779235f4e0e6e89e2f9",
+        "bytes": 834
+      },
+      "Root_proposal_copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/scratch/main/UiList_UpdateScrollOffset.c",
+        "sha256": "0d9cf41f9ead95b59502f8739a920a29f07235dc5912c779235f4e0e6e89e2f9",
+        "bytes": 834
+      },
+      "edits": [
+        {
+          "source_byte": 397,
+          "proposed_byte": 397,
+          "old": "a",
+          "new": "negativeScrollColumn"
+        },
+        {
+          "source_byte": 430,
+          "proposed_byte": 449,
+          "old": "b",
+          "new": "negativeScrollRow"
+        },
+        {
+          "source_byte": 460,
+          "proposed_byte": 495,
+          "old": "x",
+          "new": "childX"
+        },
+        {
+          "source_byte": 464,
+          "proposed_byte": 504,
+          "old": "a",
+          "new": "negativeScrollColumn"
+        },
+        {
+          "source_byte": 493,
+          "proposed_byte": 552,
+          "old": "y",
+          "new": "childY"
+        },
+        {
+          "source_byte": 497,
+          "proposed_byte": 561,
+          "old": "b",
+          "new": "negativeScrollRow"
+        },
+        {
+          "source_byte": 566,
+          "proposed_byte": 646,
+          "old": "y",
+          "new": "childY"
+        },
+        {
+          "source_byte": 596,
+          "proposed_byte": 681,
+          "old": "y",
+          "new": "childY"
+        },
+        {
+          "source_byte": 652,
+          "proposed_byte": 742,
+          "old": "x",
+          "new": "childX"
+        },
+        {
+          "source_byte": 703,
+          "proposed_byte": 798,
+          "old": "x",
+          "new": "childX"
+        }
+      ],
+      "identifier_tokens": 10,
+      "inverse_exact": true
+    }
+  ],
+  "author_audit": "Identifier pair/inter-token byte/inverse audit; Root supplies Clang binding/layout/native checks. Independent peer must reconstruct exact selected binding closure.",
+  "author_compiler_or_native_replays": 0
+}

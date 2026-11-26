@@ -1,0 +1,2629 @@
+{
+  "status": "ALL195_OBSERVATIONS_ACCOUNTED",
+  "observations": 195,
+  "selected_primary": 46,
+  "selected_physical": 49,
+  "selected_associated_tags": 3,
+  "retained": 146,
+  "prior_primary": 40,
+  "prior_physical": 44,
+  "prior_bindings": [
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "prior": {
+        "line": 182,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "list",
+        "old": "w",
+        "owner": "func_020b49e8",
+        "scope": "parameter:func_020b49e8"
+      },
+      "current_observations": [
+        190
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "prior": {
+        "line": 183,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "rect",
+        "old": "r",
+        "owner": "func_020b49e8",
+        "scope": "local:func_020b49e8"
+      },
+      "current_observations": [
+        192
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "prior": {
+        "line": 184,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "x0",
+        "old": "a",
+        "owner": "func_020b49e8",
+        "scope": "field:Rc"
+      },
+      "current_observations": [
+        181
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "prior": {
+        "line": 185,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "y0",
+        "old": "b",
+        "owner": "func_020b49e8",
+        "scope": "field:Rc"
+      },
+      "current_observations": [
+        182
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "prior": {
+        "line": 186,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "x1",
+        "old": "c",
+        "owner": "func_020b49e8",
+        "scope": "field:Rc"
+      },
+      "current_observations": [
+        183
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "prior": {
+        "line": 187,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "y1",
+        "old": "d",
+        "owner": "func_020b49e8",
+        "scope": "field:Rc"
+      },
+      "current_observations": [
+        184
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "prior": {
+        "line": 174,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "list",
+        "old": "w",
+        "owner": "func_020b472c",
+        "scope": "parameter:func_020b472c"
+      },
+      "current_observations": [
+        126
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "prior": {
+        "line": 175,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "keyMask",
+        "old": "k",
+        "owner": "func_020b472c",
+        "scope": "parameter:func_020b472c"
+      },
+      "current_observations": [
+        127
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "prior": {
+        "line": 176,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "child",
+        "old": "p",
+        "owner": "func_020b472c",
+        "scope": "local:func_020b472c"
+      },
+      "current_observations": [
+        133
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "prior": {
+        "line": 177,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "offsetChanged",
+        "old": "r",
+        "owner": "func_020b472c",
+        "scope": "local:func_020b472c"
+      },
+      "current_observations": [
+        134
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "prior": {
+        "line": 178,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "UiListInputView",
+        "old": "W",
+        "owner": "func_020b472c",
+        "scope": "typedef:W"
+      },
+      "current_observations": [
+        94,
+        112
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "prior": {
+        "line": 179,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "child",
+        "old": "f7c",
+        "owner": "func_020b472c",
+        "scope": "field:W"
+      },
+      "current_observations": [
+        96
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "prior": {
+        "line": 180,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "columnCount",
+        "old": "f9e",
+        "owner": "func_020b472c",
+        "scope": "field:W"
+      },
+      "current_observations": [
+        98
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "prior": {
+        "line": 181,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "itemCount",
+        "old": "fa0",
+        "owner": "func_020b472c",
+        "scope": "field:W"
+      },
+      "current_observations": [
+        99
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "prior": {
+        "line": 159,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "list",
+        "old": "o",
+        "owner": "func_020b3cf8",
+        "scope": "parameter:func_020b3cf8"
+      },
+      "current_observations": [
+        64
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "prior": {
+        "line": 160,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "keyMask",
+        "old": "p9",
+        "owner": "func_020b3cf8",
+        "scope": "parameter:func_020b3cf8"
+      },
+      "current_observations": [
+        65
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "prior": {
+        "line": 161,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "touchPosition",
+        "old": "pr",
+        "owner": "func_020b3cf8",
+        "scope": "local:func_020b3cf8"
+      },
+      "current_observations": [
+        69
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "prior": {
+        "line": 162,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "visibleColumns",
+        "old": "v4",
+        "owner": "func_020b3cf8",
+        "scope": "local:func_020b3cf8"
+      },
+      "current_observations": [
+        70
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "prior": {
+        "line": 163,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "visibleRows",
+        "old": "v7",
+        "owner": "func_020b3cf8",
+        "scope": "local:func_020b3cf8"
+      },
+      "current_observations": [
+        73
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "prior": {
+        "line": 164,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "changed",
+        "old": "r5",
+        "owner": "func_020b3cf8",
+        "scope": "local:func_020b3cf8"
+      },
+      "current_observations": [
+        71
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "prior": {
+        "line": 165,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "UiListNavigationView",
+        "old": "O",
+        "owner": "func_020b3cf8",
+        "scope": "typedef:O"
+      },
+      "current_observations": [
+        1,
+        30
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "prior": {
+        "line": 166,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "hitRects",
+        "old": "f8c",
+        "owner": "func_020b3cf8",
+        "scope": "field:O"
+      },
+      "current_observations": [
+        3
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "prior": {
+        "line": 167,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "cellHeight",
+        "old": "f96",
+        "owner": "func_020b3cf8",
+        "scope": "field:O"
+      },
+      "current_observations": [
+        5
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "prior": {
+        "line": 168,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "rowCount",
+        "old": "f9c",
+        "owner": "func_020b3cf8",
+        "scope": "field:O"
+      },
+      "current_observations": [
+        7
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "prior": {
+        "line": 169,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "columnCount",
+        "old": "f9e",
+        "owner": "func_020b3cf8",
+        "scope": "field:O"
+      },
+      "current_observations": [
+        8
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "prior": {
+        "line": 170,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "itemCount",
+        "old": "fa0",
+        "owner": "func_020b3cf8",
+        "scope": "field:O"
+      },
+      "current_observations": [
+        9
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "prior": {
+        "line": 171,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "list",
+        "old": "o",
+        "owner": "func_020b3cf8",
+        "scope": "parameter:posf"
+      },
+      "current_observations": [
+        61
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "prior": {
+        "line": 172,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "list",
+        "old": "o",
+        "owner": "func_020b3cf8",
+        "scope": "parameter:limf"
+      },
+      "current_observations": [
+        62
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "prior": {
+        "line": 173,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "list",
+        "old": "o",
+        "owner": "func_020b3cf8",
+        "scope": "parameter:posB"
+      },
+      "current_observations": [
+        63
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "prior": {
+        "line": 148,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "list",
+        "old": "o",
+        "owner": "func_020b39dc",
+        "scope": "parameter:func_020b39dc"
+      },
+      "current_observations": [
+        150
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "prior": {
+        "line": 149,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "changed",
+        "old": "r",
+        "owner": "func_020b39dc",
+        "scope": "local:func_020b39dc"
+      },
+      "current_observations": [
+        155
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "prior": {
+        "line": 150,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "UiListScrollView",
+        "old": "O",
+        "owner": "func_020b39dc",
+        "scope": "typedef:O"
+      },
+      "current_observations": [
+        140,
+        149
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "prior": {
+        "line": 151,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "UiPositionView",
+        "old": "P",
+        "owner": "func_020b39dc",
+        "scope": "typedef:P"
+      },
+      "current_observations": [
+        135,
+        139
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "prior": {
+        "line": 152,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "child",
+        "old": "f7c",
+        "owner": "func_020b39dc",
+        "scope": "field:O"
+      },
+      "current_observations": [
+        142
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "prior": {
+        "line": 153,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "cellWidth",
+        "old": "f94",
+        "owner": "func_020b39dc",
+        "scope": "field:O"
+      },
+      "current_observations": [
+        144
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "prior": {
+        "line": 154,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "cellHeight",
+        "old": "f96",
+        "owner": "func_020b39dc",
+        "scope": "field:O"
+      },
+      "current_observations": [
+        145
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "prior": {
+        "line": 155,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "scrollRow",
+        "old": "fa6",
+        "owner": "func_020b39dc",
+        "scope": "field:O"
+      },
+      "current_observations": [
+        147
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "prior": {
+        "line": 156,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "scrollColumn",
+        "old": "fa8",
+        "owner": "func_020b39dc",
+        "scope": "field:O"
+      },
+      "current_observations": [
+        148
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "prior": {
+        "line": 157,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "x",
+        "old": "f1c",
+        "owner": "func_020b39dc",
+        "scope": "field:P"
+      },
+      "current_observations": [
+        137
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "prior": {
+        "line": 158,
+        "map": "docs/research/names/ui_locals_01_map.tsv",
+        "new": "y",
+        "old": "f1e",
+        "owner": "func_020b39dc",
+        "scope": "field:P"
+      },
+      "current_observations": [
+        138
+      ]
+    }
+  ],
+  "retained_bindings": [
+    {
+      "observation": 1,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "type",
+      "old": "UiListNavigationView",
+      "type": "",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 2,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 2,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.pad0",
+      "old": "pad0",
+      "type": "u8[140]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 3,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 3,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.hitRects",
+      "old": "hitRects",
+      "type": "u8 *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 4,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 4,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.pad90",
+      "old": "pad90",
+      "type": "u8[6]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 5,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 5,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.cellHeight",
+      "old": "cellHeight",
+      "type": "s16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 6,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 6,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.pad98",
+      "old": "pad98",
+      "type": "u8[4]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 7,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 7,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.rowCount",
+      "old": "rowCount",
+      "type": "s16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 8,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 8,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.columnCount",
+      "old": "columnCount",
+      "type": "s16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 9,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 9,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.itemCount",
+      "old": "itemCount",
+      "type": "s16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 10,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 14,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.faa",
+      "old": "faa",
+      "type": "s16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 15,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 15,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.padac",
+      "old": "padac",
+      "type": "u8[8]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 16,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 16,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.hb4",
+      "old": "hb4",
+      "type": "u16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 17,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 17,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.hb6",
+      "old": "hb6",
+      "type": "u16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 18,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 18,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.padb8",
+      "old": "padb8",
+      "type": "u8[6]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 19,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 19,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.fbe",
+      "old": "fbe",
+      "type": "u8",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 20,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 20,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.fbf",
+      "old": "fbf",
+      "type": "u8",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 21,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 21,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.padc0",
+      "old": "padc0",
+      "type": "u8[4]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 22,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 22,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.c0",
+      "old": "c0",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 23,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 23,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.c2",
+      "old": "c2",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 24,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 24,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.c4",
+      "old": "c4",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 25,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 25,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.b7",
+      "old": "b7",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 26,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 26,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.b8",
+      "old": "b8",
+      "type": "u32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 27,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 27,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.b9",
+      "old": "b9",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 28,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 28,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.b10",
+      "old": "b10",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 29,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 29,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.b11",
+      "old": "b11",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 30,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 30,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "type",
+      "old": "UiListNavigationView",
+      "type": "struct UiListNavigationView",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 31,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 31,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:OS.pad",
+      "old": "pad",
+      "type": "u8[196]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 32,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 32,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:OS.lo",
+      "old": "lo",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 33,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 33,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:OS.b8",
+      "old": "b8",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 34,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 35,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:UiList_GetVisibleRowCount",
+      "old": "o",
+      "type": "UiListNavigationView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 36,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 36,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:UiList_GetVisibleColumnCount",
+      "old": "o",
+      "type": "UiListNavigationView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 37,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 37,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:Touch_GetPos",
+      "old": "a",
+      "type": "u8 *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 38,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 38,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:Touch_GetPos",
+      "old": "b",
+      "type": "u8 *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 39,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 39,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:HitRects_FindAt",
+      "old": "p",
+      "type": "u8 *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 40,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 40,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:HitRects_FindAt",
+      "old": "x",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 41,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 41,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:HitRects_FindAt",
+      "old": "y",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 42,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 42,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:HitRects_FindAt",
+      "old": "k",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 43,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 43,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:HitRects_FindFilteredIndexAt",
+      "old": "p",
+      "type": "u8 *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 44,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 44,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:HitRects_FindFilteredIndexAt",
+      "old": "x",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 45,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 45,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:HitRects_FindFilteredIndexAt",
+      "old": "y",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 46,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 46,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:HitRects_FindFilteredIndexAt",
+      "old": "k",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 47,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 47,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:HitRects_HasOtherHitAt",
+      "old": "p",
+      "type": "u8 *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 48,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 48,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:HitRects_HasOtherHitAt",
+      "old": "x",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 49,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 49,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:HitRects_HasOtherHitAt",
+      "old": "y",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 50,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 50,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:func_020b3ce8",
+      "old": "o",
+      "type": "UiListNavigationView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 51,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 51,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:func_020b3a44",
+      "old": "o",
+      "type": "UiListNavigationView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 52,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 52,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:func_020b3a44",
+      "old": "a",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 53,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 53,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:func_020b3a44",
+      "old": "b",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 54,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 54,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:UiList_UpdateScrollOffset",
+      "old": "o",
+      "type": "UiListNavigationView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 55,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 55,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:UiList_UpdateScrollOffset",
+      "old": "a",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 56,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 56,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:UiList_UpdateScrollOffset",
+      "old": "b",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 57,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 57,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:func_020b3c50",
+      "old": "o",
+      "type": "UiListNavigationView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 58,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 58,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:func_020b3c50",
+      "old": "r",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 59,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 59,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:_s32_div_f",
+      "old": "a",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 60,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 60,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:_s32_div_f",
+      "old": "b",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 61,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 61,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:posf",
+      "old": "list",
+      "type": "UiListNavigationView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 62,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 62,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:limf",
+      "old": "list",
+      "type": "UiListNavigationView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 63,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 63,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:posB",
+      "old": "list",
+      "type": "UiListNavigationView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 64,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 64,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:UiList_UpdateNavigation",
+      "old": "list",
+      "type": "UiListNavigationView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 65,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 65,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:UiList_UpdateNavigation",
+      "old": "keyMask",
+      "type": "u16 *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 66,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 67,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:UiList_UpdateNavigation",
+      "old": "flag",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 68,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 69,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line67",
+      "old": "touchPosition",
+      "type": "u8[2]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 70,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 70,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line68",
+      "old": "visibleColumns",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 71,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 71,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line69",
+      "old": "changed",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 72,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 72,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line70",
+      "old": "r6",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 73,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 73,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line71",
+      "old": "visibleRows",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 74,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 78,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line76",
+      "old": "s10",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 79,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 79,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line77",
+      "old": "n",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 80,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 80,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line78",
+      "old": "lim",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 81,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 81,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line79",
+      "old": "t",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 82,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 82,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line80",
+      "old": "s",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 83,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 88,
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line167",
+      "old": "hh",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      },
+      "decl_line": 89,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 94,
+      "owner": "UiList_HandleInput",
+      "scope": "type",
+      "old": "UiListInputView",
+      "type": "",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 2,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 95,
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.pad0",
+      "old": "pad0",
+      "type": "u8[124]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 3,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 96,
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.child",
+      "old": "child",
+      "type": "u8 *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 4,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 97,
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.pad1",
+      "old": "pad1",
+      "type": "u8[30]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 5,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 98,
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.columnCount",
+      "old": "columnCount",
+      "type": "s16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 6,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 99,
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.itemCount",
+      "old": "itemCount",
+      "type": "s16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 7,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 104,
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.pad2",
+      "old": "pad2",
+      "type": "u8[10]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 12,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 105,
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.fb4",
+      "old": "fb4",
+      "type": "u16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 13,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 106,
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.fb6",
+      "old": "fb6",
+      "type": "u16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 14,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 107,
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.pad3",
+      "old": "pad3",
+      "type": "u8[12]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 15,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 108,
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.b0",
+      "old": "b0",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 16,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 109,
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.b4",
+      "old": "b4",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 17,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 110,
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.b5",
+      "old": "b5",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 18,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 111,
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.rest",
+      "old": "rest",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 19,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 112,
+      "owner": "UiList_HandleInput",
+      "scope": "type",
+      "old": "UiListInputView",
+      "type": "struct UiListInputView",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 20,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 113,
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_UpdateNavigation",
+      "old": "w",
+      "type": "UiListInputView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 21,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 114,
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_UpdateNavigation",
+      "old": "k",
+      "type": "u16 *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 22,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 115,
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_UpdateNavigation",
+      "old": "a",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 23,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 116,
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_UpdateNavigation",
+      "old": "b",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 24,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 117,
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_UpdateNavigation",
+      "old": "x",
+      "type": "u16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 25,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 118,
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_UpdateScrollOffset",
+      "old": "w",
+      "type": "UiListInputView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 26,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 119,
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_UpdateScrollOffset",
+      "old": "a",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 27,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 120,
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_UpdateScrollOffset",
+      "old": "b",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 28,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 121,
+      "owner": "UiList_HandleInput",
+      "scope": "param:func_020b1834",
+      "old": "p",
+      "type": "void *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 29,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 122,
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_SendIndexedControlEvent",
+      "old": "w",
+      "type": "UiListInputView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 30,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 123,
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_SendIndexedControlEvent",
+      "old": "a",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 31,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 124,
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_PlayActionSound",
+      "old": "w",
+      "type": "UiListInputView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 32,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 125,
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_PlayActionSound",
+      "old": "a",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 33,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 126,
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_HandleInput",
+      "old": "list",
+      "type": "UiListInputView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 34,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 127,
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_HandleInput",
+      "old": "keyMask",
+      "type": "u16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 35,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 129,
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_HandleInput",
+      "old": "b",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 37,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 133,
+      "owner": "UiList_HandleInput",
+      "scope": "local:UiList_HandleInput:line33",
+      "old": "child",
+      "type": "u8 *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 41,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 134,
+      "owner": "UiList_HandleInput",
+      "scope": "local:UiList_HandleInput:line42",
+      "old": "offsetChanged",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      },
+      "decl_line": 42,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 135,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "type",
+      "old": "UiPositionView",
+      "type": "",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 2,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 136,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "field:UiPositionView.pad0",
+      "old": "pad0",
+      "type": "u8[28]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 3,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 137,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "field:UiPositionView.x",
+      "old": "x",
+      "type": "s16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 4,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 138,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "field:UiPositionView.y",
+      "old": "y",
+      "type": "s16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 5,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 139,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "type",
+      "old": "UiPositionView",
+      "type": "struct UiPositionView",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 6,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 140,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "type",
+      "old": "UiListScrollView",
+      "type": "",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 7,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 141,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "field:UiListScrollView.pad0",
+      "old": "pad0",
+      "type": "u8[124]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 8,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 142,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "field:UiListScrollView.child",
+      "old": "child",
+      "type": "UiPositionView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 9,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 143,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "field:UiListScrollView.pad80",
+      "old": "pad80",
+      "type": "u8[20]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 10,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 144,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "field:UiListScrollView.cellWidth",
+      "old": "cellWidth",
+      "type": "s16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 11,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 145,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "field:UiListScrollView.cellHeight",
+      "old": "cellHeight",
+      "type": "s16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 12,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 146,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "field:UiListScrollView.pad98",
+      "old": "pad98",
+      "type": "u8[14]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 13,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 147,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "field:UiListScrollView.scrollRow",
+      "old": "scrollRow",
+      "type": "s16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 14,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 148,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "field:UiListScrollView.scrollColumn",
+      "old": "scrollColumn",
+      "type": "s16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 15,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 149,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "type",
+      "old": "UiListScrollView",
+      "type": "struct UiListScrollView",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 16,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 150,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "param:UiList_UpdateScrollOffset",
+      "old": "list",
+      "type": "UiListScrollView *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 17,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 155,
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "local:UiList_UpdateScrollOffset:line26",
+      "old": "changed",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      },
+      "decl_line": 22,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 157,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:P.pad",
+      "old": "pad",
+      "type": "u8[28]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 3,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 162,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.pad0",
+      "old": "pad0",
+      "type": "u8[28]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 8,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 165,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.f20",
+      "old": "f20",
+      "type": "u16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 11,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 166,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.pad1",
+      "old": "pad1",
+      "type": "u8[94]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 12,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 168,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.pad2",
+      "old": "pad2",
+      "type": "u8[18]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 14,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 170,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.pad3",
+      "old": "pad3",
+      "type": "u8[18]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 16,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 171,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.faa",
+      "old": "faa",
+      "type": "s16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 17,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 172,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.fac",
+      "old": "fac",
+      "type": "s16",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 18,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 174,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.pad4",
+      "old": "pad4",
+      "type": "u8[20]",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 20,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 175,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.b0",
+      "old": "b0",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 21,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 176,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.b2",
+      "old": "b2",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 22,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 177,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.b7",
+      "old": "b7",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 23,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 178,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.rest",
+      "old": "rest",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 24,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 181,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:Rc.x0",
+      "old": "x0",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 27,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 182,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:Rc.y0",
+      "old": "y0",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 28,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 183,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:Rc.x1",
+      "old": "x1",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 29,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 184,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:Rc.y1",
+      "old": "y1",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 30,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 186,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "param:UiList_GetVisibleRowCount",
+      "old": "w",
+      "type": "W *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 32,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 187,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "param:HitRects_Add",
+      "old": "dst",
+      "type": "void *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 33,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 188,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "param:HitRects_Add",
+      "old": "r",
+      "type": "Rc *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 34,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 189,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "param:HitRects_Add",
+      "old": "n",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 35,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    },
+    {
+      "observation": 190,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "param:UiList_AddScrollbarHitRects",
+      "old": "list",
+      "type": "W *",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 36,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 192,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "local:UiList_AddScrollbarHitRects:line38",
+      "old": "rect",
+      "type": "Rc",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 38,
+      "disposition": "PRESERVE_EXACT_PRIOR_ACCEPTED_IDENTITY"
+    },
+    {
+      "observation": 195,
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "local:UiList_AddScrollbarHitRects:line39",
+      "old": "y2",
+      "type": "s32",
+      "decl_file": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      },
+      "decl_line": 41,
+      "disposition": "RETAIN_EXISTING_OR_RAW_UNSUPPORTED_BINDING"
+    }
+  ],
+  "mandatory_limits": [
+    "All raw bitfields and pads remain unchanged.",
+    "Mixed flag/r6/s10/n/t/s/y2 and unused hh/lim remain unchanged.",
+    "No key-repeat producer or touch enum labels claimed.",
+    "faafac and width-like f20 stay raw,despite bounded geometry uses.",
+    "Surplus caller operands and original signedness,narrowing,unchecked ranges,division by zero risk,rounding and asymmetric formulas remain exact."
+  ]
+}

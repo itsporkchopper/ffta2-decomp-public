@@ -700,3 +700,12 @@ symbol spelling substitutions. See the
 [reviewed functions](main_high_refs_01_peer_reviewed.tsv),
 [independent review](main_high_refs_01_peer_verdict.json), and
 [combined application receipt](auction_sub_and_main_global_01_apply_receipt.json).
+
+The UiList pass names 46 additional bindings used for navigation, cursor
+state, scroll offsets, and scrollbar hit geometry. The earlier 40
+bindings are preserved. The review records where the thumb geometry is
+narrowed before the signed addition. All 237 identifier edits passed
+token, Clang AST, and native checks. See the
+[scope map](main_uilist_navigation_scope_01_map.tsv),
+[independent review](main_uilist_navigation_scope_01_verdict.json), and
+[application receipt](main_uilist_navigation_scope_01_root_apply_receipt.json).

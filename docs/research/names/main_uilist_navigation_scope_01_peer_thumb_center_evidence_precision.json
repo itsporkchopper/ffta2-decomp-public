@@ -1,0 +1,18 @@
+{
+  "status": "REASON_ONLY_GOVERNING_PRECISION_MAP_UNCHANGED",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/map.tsv",
+    "sha256": "7c1df722a91f3589322777a3db390aa14b1f44f6d36aa74a77adb0b953b32cd7",
+    "bytes": 13182
+  },
+  "original_row": {
+    "function_symbol": "UiList_UpdateNavigation",
+    "scope": "local:UiList_UpdateNavigation:line166",
+    "old": "a1",
+    "new": "thumbCenterOffset",
+    "evidence": "narrowed thumbOffset+thumbHeight/2,relative to hit-rectangle top. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks."
+  },
+  "source": "UiList_UpdateNavigation",
+  "governing": "thumbOffset hq is narrowed to u16 at its assignment,then promoted for s32 a1 = thumbOffset + signed thumbHeight/2. The sum is not additionally narrowed. a0 retains the separate second thumbHeight/2 operation.",
+  "name_source_or_executable_change": false
+}

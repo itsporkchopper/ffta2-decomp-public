@@ -1,0 +1,41 @@
+{
+  "head": "d2a207f556cacec0ea564061a50f6b9aeebcf6fc",
+  "exit": 0,
+  "sources_unchanged": true,
+  "map_sha256": "7c1df722a91f3589322777a3db390aa14b1f44f6d36aa74a77adb0b953b32cd7",
+  "records": [
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "source": "src/main/UiList_AddScrollbarHitRects.c",
+      "before": "0355b4af0afa618b824681d01e33e913431913f4dbd8ca7633a970c682cd0029",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/scratch/main/UiList_AddScrollbarHitRects.c",
+      "proposal_sha256": "75950520be6fcf5d6d4824bedacdddf8f51377eed428f880d660cb5c00a2998f"
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "source": "src/main/UiList_HandleInput.c",
+      "before": "2f6f6f1c46df876421f4556962afdb8ac08541da8b44db54a650a5764685f18a",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/scratch/main/UiList_HandleInput.c",
+      "proposal_sha256": "28e094d51944a1e153a0d50bea5173561d0eebf341efac795bd138d83612c1dd"
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "source": "src/main/UiList_UpdateNavigation.c",
+      "before": "f016f29bc4c3ebefd7b67fd7fafe2f56a89e32996c5e01051a248aebddda2bc4",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/scratch/main/UiList_UpdateNavigation.c",
+      "proposal_sha256": "dacec28c9d8e89caac13aae6f74e3c33352de9b43dfbee0ffc227963d88a83aa"
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "source": "src/main/UiList_UpdateScrollOffset.c",
+      "before": "f821e155e6dbddca3781c8b3441704316552cc248808385c033741a13116a766",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/scratch/main/UiList_UpdateScrollOffset.c",
+      "proposal_sha256": "0d9cf41f9ead95b59502f8739a920a29f07235dc5912c779235f4e0e6e89e2f9"
+    }
+  ],
+  "rows": 46,
+  "tokens": 237,
+  "tool_sha256": "8f6c001be54c9b0c9e1d645409127bd6dfce5da2e808fec114524e62c41839c7",
+  "log_sha256": "02a5f87dbd4a45f8222266129f15801a9831913a5b2797620cfef11432b50dd1",
+  "native_receipt_sha256": "1cf211b09891dfe7f8fbe3523f68cd6cdeb6abd2ddaba7183e111ece791a98ba"
+}

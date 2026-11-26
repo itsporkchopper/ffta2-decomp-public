@@ -1,0 +1,1296 @@
+{
+  "status": "PASS10_COMPLETE_CERTIFIED_MODELS21_ORIGINAL_IMAGE_PINS",
+  "models": [
+    {
+      "owner": "UiList_UpdateNavigation",
+      "module": "main",
+      "address": 34290936,
+      "bytes": 2612,
+      "original_code_sha256": "0c4417a97c3a0a6b25bed2ae63ed7877e5e6f4d91412c9c1c719df2f1b91fda2",
+      "source": {
+        "path": "src/main/UiList_UpdateNavigation.c",
+        "sha256": "f016f29bc4c3ebefd7b67fd7fafe2f56a89e32996c5e01051a248aebddda2bc4",
+        "bytes": 10912
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/src/main/UiList_UpdateNavigation.c",
+        "sha256": "f016f29bc4c3ebefd7b67fd7fafe2f56a89e32996c5e01051a248aebddda2bc4",
+        "bytes": 10912
+      },
+      "native_record": {
+        "owner": "UiList_UpdateNavigation",
+        "source_path": "src/main/UiList_UpdateNavigation.c",
+        "source_sha256": "f016f29bc4c3ebefd7b67fd7fafe2f56a89e32996c5e01051a248aebddda2bc4",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.brief.txt",
+        "brief_sha256": "4adcd9abfa26f228ff8fb525dcafe17d09407d1c046ba869fd07046c46498f84",
+        "exit_code": 0,
+        "matched": true,
+        "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "decls_sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "decls_rows": 93
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/receipt.json",
+        "sha256": "1cf211b09891dfe7f8fbe3523f68cd6cdeb6abd2ddaba7183e111ece791a98ba",
+        "bytes": 3348
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.brief.txt",
+        "sha256": "4adcd9abfa26f228ff8fb525dcafe17d09407d1c046ba869fd07046c46498f84",
+        "bytes": 526
+      },
+      "registration": {
+        "module": "main",
+        "path": "src/main/UiList_UpdateNavigation.c",
+        "start": 34290936,
+        "end": 34293548
+      },
+      "original_outgoing": [
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34290960,
+          "word": "0xebffff14",
+          "kind": "arm_call",
+          "target": "UiList_GetVisibleRowCount",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34290976,
+          "word": "0xebffff15",
+          "kind": "arm_call",
+          "target": "UiList_GetVisibleColumnCount",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34291080,
+          "word": "0xeb00599a",
+          "kind": "arm_call",
+          "target": "Touch_GetPos",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34291120,
+          "word": "0xeb005a7f",
+          "kind": "arm_call",
+          "target": "HitRects_FindAt",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34291144,
+          "word": "0xeb005a79",
+          "kind": "arm_call",
+          "target": "HitRects_FindAt",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34291228,
+          "word": "0xeb005aba",
+          "kind": "arm_call",
+          "target": "HitRects_HasOtherHitAt",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34291284,
+          "word": "0xebffffa3",
+          "kind": "arm_call",
+          "target": "func_020b3ce8",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34291356,
+          "word": "0xebfffee8",
+          "kind": "arm_call",
+          "target": "func_020b3a44",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34291380,
+          "word": "0xebfffec8",
+          "kind": "arm_call",
+          "target": "UiList_UpdateScrollOffset",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34291492,
+          "word": "0xeb005a22",
+          "kind": "arm_call",
+          "target": "HitRects_FindAt",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34291576,
+          "word": "0xeb00b350",
+          "kind": "arm_call",
+          "target": "UiTextPanel_GetTouchStateById",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34291608,
+          "word": "0xeb00b348",
+          "kind": "arm_call",
+          "target": "UiTextPanel_GetTouchStateById",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34291692,
+          "word": "0xeb005901",
+          "kind": "arm_call",
+          "target": "Touch_GetPos",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34291720,
+          "word": "0xeb005a13",
+          "kind": "arm_call",
+          "target": "HitRects_FindFilteredIndexAt",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34291744,
+          "word": "0xeb0059e3",
+          "kind": "arm_call",
+          "target": "HitRects_FindAt",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34291824,
+          "word": "0xebfd9731",
+          "kind": "arm_call",
+          "target": "_s32_div_f",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34291872,
+          "word": "0xebfd9725",
+          "kind": "arm_call",
+          "target": "_s32_div_f",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34291920,
+          "word": "0xebfd9719",
+          "kind": "arm_call",
+          "target": "_s32_div_f",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34292332,
+          "word": "0xebfffe77",
+          "kind": "arm_call",
+          "target": "func_020b3c50",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34292580,
+          "word": "0xebfffe39",
+          "kind": "arm_call",
+          "target": "func_020b3c50",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34292752,
+          "word": "0xebfffe0e",
+          "kind": "arm_call",
+          "target": "func_020b3c50",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_UpdateNavigation",
+          "module": "main",
+          "site": 34292988,
+          "word": "0xebfffdd3",
+          "kind": "arm_call",
+          "target": "func_020b3c50",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "module": "main",
+      "address": 34293548,
+      "bytes": 424,
+      "original_code_sha256": "568003883b0c3192cb7cb9f88d7540a45fab9972e0bb1f8b73c4981a11fa8b1a",
+      "source": {
+        "path": "src/main/UiList_HandleInput.c",
+        "sha256": "2f6f6f1c46df876421f4556962afdb8ac08541da8b44db54a650a5764685f18a",
+        "bytes": 1954
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/src/main/UiList_HandleInput.c",
+        "sha256": "2f6f6f1c46df876421f4556962afdb8ac08541da8b44db54a650a5764685f18a",
+        "bytes": 1954
+      },
+      "native_record": {
+        "owner": "UiList_HandleInput",
+        "source_path": "src/main/UiList_HandleInput.c",
+        "source_sha256": "2f6f6f1c46df876421f4556962afdb8ac08541da8b44db54a650a5764685f18a",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.brief.txt",
+        "brief_sha256": "175ff436bd08e9915f2766954c3d4444a65108967faf05f31205ee19d1026758",
+        "exit_code": 0,
+        "matched": true,
+        "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "decls_sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "decls_rows": 41
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/receipt.json",
+        "sha256": "1cf211b09891dfe7f8fbe3523f68cd6cdeb6abd2ddaba7183e111ece791a98ba",
+        "bytes": 3348
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.brief.txt",
+        "sha256": "175ff436bd08e9915f2766954c3d4444a65108967faf05f31205ee19d1026758",
+        "bytes": 531
+      },
+      "registration": {
+        "module": "main",
+        "path": "src/main/UiList_HandleInput.c",
+        "start": 34293548,
+        "end": 34293972
+      },
+      "original_outgoing": [
+        {
+          "owner": "UiList_HandleInput",
+          "module": "main",
+          "site": 34293644,
+          "word": "0xebfffd59",
+          "kind": "arm_call",
+          "target": "UiList_UpdateNavigation",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_HandleInput",
+          "module": "main",
+          "site": 34293668,
+          "word": "0xebfffc8c",
+          "kind": "arm_call",
+          "target": "UiList_UpdateScrollOffset",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_HandleInput",
+          "module": "main",
+          "site": 34293696,
+          "word": "0xebfff41b",
+          "kind": "arm_call",
+          "target": "func_020b1834",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_HandleInput",
+          "module": "main",
+          "site": 34293708,
+          "word": "0xebfffb97",
+          "kind": "arm_call",
+          "target": "UiList_SendIndexedControlEvent",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_HandleInput",
+          "module": "main",
+          "site": 34293720,
+          "word": "0xebfffb77",
+          "kind": "arm_call",
+          "target": "UiList_PlayActionSound",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_HandleInput",
+          "module": "main",
+          "site": 34293832,
+          "word": "0xebfffb78",
+          "kind": "arm_call",
+          "target": "UiList_SendIndexedControlEvent",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_HandleInput",
+          "module": "main",
+          "site": 34293852,
+          "word": "0xebfffb56",
+          "kind": "arm_call",
+          "target": "UiList_PlayActionSound",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_HandleInput",
+          "module": "main",
+          "site": 34293864,
+          "word": "0xebfffb53",
+          "kind": "arm_call",
+          "target": "UiList_PlayActionSound",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_HandleInput",
+          "module": "main",
+          "site": 34293908,
+          "word": "0xebfffb65",
+          "kind": "arm_call",
+          "target": "UiList_SendIndexedControlEvent",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_HandleInput",
+          "module": "main",
+          "site": 34293920,
+          "word": "0xebfffb45",
+          "kind": "arm_call",
+          "target": "UiList_PlayActionSound",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "module": "main",
+      "address": 34290140,
+      "bytes": 104,
+      "original_code_sha256": "dd99afc193e6b9819c686b8493df89a46e055527ce6697e8366b13414c06dce7",
+      "source": {
+        "path": "src/main/UiList_UpdateScrollOffset.c",
+        "sha256": "f821e155e6dbddca3781c8b3441704316552cc248808385c033741a13116a766",
+        "bytes": 734
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/src/main/UiList_UpdateScrollOffset.c",
+        "sha256": "f821e155e6dbddca3781c8b3441704316552cc248808385c033741a13116a766",
+        "bytes": 734
+      },
+      "native_record": {
+        "owner": "UiList_UpdateScrollOffset",
+        "source_path": "src/main/UiList_UpdateScrollOffset.c",
+        "source_sha256": "f821e155e6dbddca3781c8b3441704316552cc248808385c033741a13116a766",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.brief.txt",
+        "brief_sha256": "858be20fdb7df1495802b4e8e1e9808a8c551d96e1285665e5ad53466ef83fba",
+        "exit_code": 0,
+        "matched": true,
+        "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "decls_sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "decls_rows": 21
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/receipt.json",
+        "sha256": "1cf211b09891dfe7f8fbe3523f68cd6cdeb6abd2ddaba7183e111ece791a98ba",
+        "bytes": 3348
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.brief.txt",
+        "sha256": "858be20fdb7df1495802b4e8e1e9808a8c551d96e1285665e5ad53466ef83fba",
+        "bytes": 528
+      },
+      "registration": {
+        "module": "main",
+        "path": "src/main/UiList_UpdateScrollOffset.c",
+        "start": 34290140,
+        "end": 34290244
+      },
+      "original_outgoing": []
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "module": "main",
+      "address": 34294248,
+      "bytes": 236,
+      "original_code_sha256": "38835853434c280b2f9f9c968fa5f50b82fe903b482b32f6a403bcea3bd51100",
+      "source": {
+        "path": "src/main/UiList_AddScrollbarHitRects.c",
+        "sha256": "0355b4af0afa618b824681d01e33e913431913f4dbd8ca7633a970c682cd0029",
+        "bytes": 1172
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/src/main/UiList_AddScrollbarHitRects.c",
+        "sha256": "0355b4af0afa618b824681d01e33e913431913f4dbd8ca7633a970c682cd0029",
+        "bytes": 1172
+      },
+      "native_record": {
+        "owner": "UiList_AddScrollbarHitRects",
+        "source_path": "src/main/UiList_AddScrollbarHitRects.c",
+        "source_sha256": "0355b4af0afa618b824681d01e33e913431913f4dbd8ca7633a970c682cd0029",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.brief.txt",
+        "brief_sha256": "2f6bf7716f67dad5736e9ad507b7985b283aa898a148f335749b22c0f88ed24a",
+        "exit_code": 0,
+        "matched": true,
+        "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "decls_sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "decls_rows": 40
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/receipt.json",
+        "sha256": "1cf211b09891dfe7f8fbe3523f68cd6cdeb6abd2ddaba7183e111ece791a98ba",
+        "bytes": 3348
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.brief.txt",
+        "sha256": "2f6bf7716f67dad5736e9ad507b7985b283aa898a148f335749b22c0f88ed24a",
+        "bytes": 585
+      },
+      "registration": {
+        "module": "main",
+        "path": "src/main/UiList_AddScrollbarHitRects.c",
+        "start": 34294248,
+        "end": 34294484
+      },
+      "original_outgoing": [
+        {
+          "owner": "UiList_AddScrollbarHitRects",
+          "module": "main",
+          "site": 34294292,
+          "word": "0xebfffbd3",
+          "kind": "arm_call",
+          "target": "UiList_GetVisibleRowCount",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_AddScrollbarHitRects",
+          "module": "main",
+          "site": 34294416,
+          "word": "0xeb005726",
+          "kind": "arm_call",
+          "target": "HitRects_Add",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_AddScrollbarHitRects",
+          "module": "main",
+          "site": 34294444,
+          "word": "0xeb00571f",
+          "kind": "arm_call",
+          "target": "HitRects_Add",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "UiList_AddScrollbarHitRects",
+          "module": "main",
+          "site": 34294472,
+          "word": "0xeb005718",
+          "kind": "arm_call",
+          "target": "HitRects_Add",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020b3a44",
+      "module": "main",
+      "address": 34290244,
+      "bytes": 412,
+      "original_code_sha256": "904e06aeca62a58799e5c1be502aa0ce86dd47e04daf8f4c204039eecfa5ccfd",
+      "source": {
+        "path": "src/main/func_020b3a44.c",
+        "sha256": "badd5d18eed887eb6c162ae3914670a13913e0642ede1003e6dd03de31d32664",
+        "bytes": 1621
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/src/main/func_020b3a44.c",
+        "sha256": "badd5d18eed887eb6c162ae3914670a13913e0642ede1003e6dd03de31d32664",
+        "bytes": 1621
+      },
+      "native_record": {
+        "owner": "func_020b3a44",
+        "source_path": "src/main/func_020b3a44.c",
+        "source_sha256": "badd5d18eed887eb6c162ae3914670a13913e0642ede1003e6dd03de31d32664",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/func_020b3a44.brief.txt",
+        "brief_sha256": "14795346fe088c4f5c72f211eb4d88dc5eee2906d6bbd3ad047536196c3aaf89",
+        "exit_code": 0,
+        "matched": true
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/receipt.json",
+        "sha256": "9706a65d391f76a4b830b0faaa9300a9b1759a7cf171a52b3c8ac09049d24287",
+        "bytes": 3131
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/func_020b3a44.brief.txt",
+        "sha256": "14795346fe088c4f5c72f211eb4d88dc5eee2906d6bbd3ad047536196c3aaf89",
+        "bytes": 498
+      },
+      "registration": {
+        "module": "main",
+        "path": "src/main/func_020b3a44.c",
+        "start": 34290244,
+        "end": 34290656
+      },
+      "original_outgoing": [
+        {
+          "owner": "func_020b3a44",
+          "module": "main",
+          "site": 34290260,
+          "word": "0xebffffc3",
+          "kind": "arm_call",
+          "target": "UiList_GetVisibleRowCount",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "func_020b3a44",
+          "module": "main",
+          "site": 34290276,
+          "word": "0xebffffc4",
+          "kind": "arm_call",
+          "target": "UiList_GetVisibleColumnCount",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "func_020b3a44",
+          "module": "main",
+          "site": 34290412,
+          "word": "0xebfd9892",
+          "kind": "arm_call",
+          "target": "_s32_div_f",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "func_020b3a44",
+          "module": "main",
+          "site": 34290428,
+          "word": "0xebfd988e",
+          "kind": "arm_call",
+          "target": "_s32_div_f",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "func_020b3a44",
+          "module": "main",
+          "site": 34290448,
+          "word": "0xebfd9889",
+          "kind": "arm_call",
+          "target": "_s32_div_f",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "owner": "func_020b3a44",
+          "module": "main",
+          "site": 34290468,
+          "word": "0xebfd9884",
+          "kind": "arm_call",
+          "target": "_s32_div_f",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020b3c50",
+      "module": "main",
+      "address": 34290768,
+      "bytes": 152,
+      "original_code_sha256": "3bb2c602d2535da3762c356fd385adb005a7c6d8dad57e3faa74750639261b06",
+      "source": {
+        "path": "src/main/func_020b3c50.c",
+        "sha256": "4f857d521fdadd73b8df0364af3a28c6131e556e9243de74f97c0c069c25000a",
+        "bytes": 631
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/src/main/func_020b3c50.c",
+        "sha256": "4f857d521fdadd73b8df0364af3a28c6131e556e9243de74f97c0c069c25000a",
+        "bytes": 631
+      },
+      "native_record": {
+        "owner": "func_020b3c50",
+        "source_path": "src/main/func_020b3c50.c",
+        "source_sha256": "4f857d521fdadd73b8df0364af3a28c6131e556e9243de74f97c0c069c25000a",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/func_020b3c50.brief.txt",
+        "brief_sha256": "06b8c56925bddecb15a6ab8b6c184dc2a175d5f2798e579a10127a38b9dcc7d5",
+        "exit_code": 0,
+        "matched": true
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/receipt.json",
+        "sha256": "9706a65d391f76a4b830b0faaa9300a9b1759a7cf171a52b3c8ac09049d24287",
+        "bytes": 3131
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/func_020b3c50.brief.txt",
+        "sha256": "06b8c56925bddecb15a6ab8b6c184dc2a175d5f2798e579a10127a38b9dcc7d5",
+        "bytes": 502
+      },
+      "registration": {
+        "module": "main",
+        "path": "src/main/func_020b3c50.c",
+        "start": 34290768,
+        "end": 34290920
+      },
+      "original_outgoing": []
+    },
+    {
+      "owner": "func_020b3ce8",
+      "module": "main",
+      "address": 34290920,
+      "bytes": 16,
+      "original_code_sha256": "76f113abe792e0f064500c90c4097227890449492d05341045980a3aaaf55e17",
+      "source": {
+        "path": "src/main/func_020b3ce8.c",
+        "sha256": "808bc4c7678a0b2f2a3551af65ed3dbd5b7bf60c29e8a3834ead7ea865450d1b",
+        "bytes": 101
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/src/main/func_020b3ce8.c",
+        "sha256": "808bc4c7678a0b2f2a3551af65ed3dbd5b7bf60c29e8a3834ead7ea865450d1b",
+        "bytes": 101
+      },
+      "native_record": {
+        "owner": "func_020b3ce8",
+        "source_path": "src/main/func_020b3ce8.c",
+        "source_sha256": "808bc4c7678a0b2f2a3551af65ed3dbd5b7bf60c29e8a3834ead7ea865450d1b",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/func_020b3ce8.brief.txt",
+        "brief_sha256": "051da0adceb1852eef590b3ce1fb7eb663e7c785367215c2be17756701875bf7",
+        "exit_code": 0,
+        "matched": true
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/receipt.json",
+        "sha256": "9706a65d391f76a4b830b0faaa9300a9b1759a7cf171a52b3c8ac09049d24287",
+        "bytes": 3131
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/func_020b3ce8.brief.txt",
+        "sha256": "051da0adceb1852eef590b3ce1fb7eb663e7c785367215c2be17756701875bf7",
+        "bytes": 495
+      },
+      "registration": {
+        "module": "main",
+        "path": "src/main/func_020b3ce8.c",
+        "start": 34290920,
+        "end": 34290936
+      },
+      "original_outgoing": []
+    },
+    {
+      "owner": "UiList_GetVisibleRowCount",
+      "module": "main",
+      "address": 34290024,
+      "bytes": 20,
+      "original_code_sha256": "98ab22d5f1b4be1fdbec090953da91527a6da6c76c33ce9990ba4ee4454e8373",
+      "source": {
+        "path": "src/main/UiList_GetVisibleRowCount.c",
+        "sha256": "c3a78539645f75f9c35cd576fb263950901fe48e4065777f1110feb8fa1b93a0",
+        "bytes": 150
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/src/main/UiList_GetVisibleRowCount.c",
+        "sha256": "c3a78539645f75f9c35cd576fb263950901fe48e4065777f1110feb8fa1b93a0",
+        "bytes": 150
+      },
+      "native_record": {
+        "owner": "UiList_GetVisibleRowCount",
+        "source_path": "src/main/UiList_GetVisibleRowCount.c",
+        "source_sha256": "c3a78539645f75f9c35cd576fb263950901fe48e4065777f1110feb8fa1b93a0",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/UiList_GetVisibleRowCount.brief.txt",
+        "brief_sha256": "8d4d53fa54427b944d663e1359fbc89fd436a56704fc5f2e90699fb477fefa06",
+        "exit_code": 0,
+        "matched": true
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/receipt.json",
+        "sha256": "9706a65d391f76a4b830b0faaa9300a9b1759a7cf171a52b3c8ac09049d24287",
+        "bytes": 3131
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/UiList_GetVisibleRowCount.brief.txt",
+        "sha256": "8d4d53fa54427b944d663e1359fbc89fd436a56704fc5f2e90699fb477fefa06",
+        "bytes": 519
+      },
+      "registration": {
+        "module": "main",
+        "path": "src/main/UiList_GetVisibleRowCount.c",
+        "start": 34290024,
+        "end": 34290044
+      },
+      "original_outgoing": []
+    },
+    {
+      "owner": "UiList_GetVisibleColumnCount",
+      "module": "main",
+      "address": 34290044,
+      "bytes": 20,
+      "original_code_sha256": "d0393d8784c2f383e7448eca4ba0b5f826d6746ce1d0aa8eb83aebfdd156a341",
+      "source": {
+        "path": "src/main/UiList_GetVisibleColumnCount.c",
+        "sha256": "be8508877bd648993c5e5371e6124e1fb5834c7a98167dad7631d2bd80cc211c",
+        "bytes": 162
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/src/main/UiList_GetVisibleColumnCount.c",
+        "sha256": "be8508877bd648993c5e5371e6124e1fb5834c7a98167dad7631d2bd80cc211c",
+        "bytes": 162
+      },
+      "native_record": {
+        "owner": "UiList_GetVisibleColumnCount",
+        "source_path": "src/main/UiList_GetVisibleColumnCount.c",
+        "source_sha256": "be8508877bd648993c5e5371e6124e1fb5834c7a98167dad7631d2bd80cc211c",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/UiList_GetVisibleColumnCount.brief.txt",
+        "brief_sha256": "1b7a26d531de989a342fe25ceba0de498128ea976773c75ea95b75ef7eddd618",
+        "exit_code": 0,
+        "matched": true
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/receipt.json",
+        "sha256": "9706a65d391f76a4b830b0faaa9300a9b1759a7cf171a52b3c8ac09049d24287",
+        "bytes": 3131
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/UiList_GetVisibleColumnCount.brief.txt",
+        "sha256": "1b7a26d531de989a342fe25ceba0de498128ea976773c75ea95b75ef7eddd618",
+        "bytes": 519
+      },
+      "registration": {
+        "module": "main",
+        "path": "src/main/UiList_GetVisibleColumnCount.c",
+        "start": 34290044,
+        "end": 34290064
+      },
+      "original_outgoing": []
+    },
+    {
+      "owner": "HitRects_FindAt",
+      "module": "main",
+      "address": 34383796,
+      "bytes": 168,
+      "original_code_sha256": "4901751428d3bc6bee513c66293e3be0f692656b55fda6815ba985aa824fd360",
+      "source": {
+        "path": "src/main/HitRects_FindAt.c",
+        "sha256": "5403797ec53534c2f10165d1c27e44a95d7083f2f200d559df6c8526815576e4",
+        "bytes": 586
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/src/main/HitRects_FindAt.c",
+        "sha256": "5403797ec53534c2f10165d1c27e44a95d7083f2f200d559df6c8526815576e4",
+        "bytes": 586
+      },
+      "native_record": {
+        "owner": "HitRects_FindAt",
+        "source_path": "src/main/HitRects_FindAt.c",
+        "source_sha256": "5403797ec53534c2f10165d1c27e44a95d7083f2f200d559df6c8526815576e4",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/HitRects_FindAt.brief.txt",
+        "brief_sha256": "8e776c34a81e52e7a70f23c8c22042f0b8f93b8523cbe98c83012907196e8418",
+        "exit_code": 0,
+        "matched": true
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/receipt.json",
+        "sha256": "9706a65d391f76a4b830b0faaa9300a9b1759a7cf171a52b3c8ac09049d24287",
+        "bytes": 3131
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/HitRects_FindAt.brief.txt",
+        "sha256": "8e776c34a81e52e7a70f23c8c22042f0b8f93b8523cbe98c83012907196e8418",
+        "bytes": 499
+      },
+      "registration": {
+        "module": "main",
+        "path": "src/main/HitRects_FindAt.c",
+        "start": 34383796,
+        "end": 34383964
+      },
+      "original_outgoing": []
+    }
+  ],
+  "images21": {
+    "main": {
+      "base": 33554432,
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": 33521664,
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": 41811968,
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": 33533216,
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": 34811840,
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": 34811840,
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": 34811840,
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": 34811840,
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": 34811840,
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": 34811840,
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": 34811840,
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": 34811840,
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": 34811840,
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": 34811840,
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": 34811840,
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": 34811840,
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": 34811840,
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": 34811840,
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": 34861248,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "qualified_outgoing": 42,
+  "physical_outgoing": 42,
+  "selected_four_incoming": [
+    {
+      "source": "UiList_InitHitRects",
+      "module": "main",
+      "site": 34294908,
+      "word": "0xebffff59",
+      "target": "UiList_AddScrollbarHitRects",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov007_0213a0e4",
+      "module": "ov007",
+      "site": 34841100,
+      "word": "0xebfde9f5",
+      "target": "UiList_AddScrollbarHitRects",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ItemMenu_HandleItemListEvent",
+      "module": "main",
+      "site": 34636176,
+      "word": "0xebfeb165",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ItemSelect_ProcessListInput",
+      "module": "main",
+      "site": 34650652,
+      "word": "0xebfea342",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Auction_HandleProgressDetailListMessage",
+      "module": "ov004",
+      "site": 34845936,
+      "word": "0xebfde48d",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Auction_HandleProgressCounterListMessage",
+      "module": "ov004",
+      "site": 34846856,
+      "word": "0xebfde3a7",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "AuctionSub_HandleActionChoiceListMessage",
+      "module": "ov005",
+      "site": 34814664,
+      "word": "0xebfe0317",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "AuctionSub_HandleCounterListMessage",
+      "module": "ov005",
+      "site": 34829052,
+      "word": "0xebfdf50a",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "AuctionSub_HandleFlagChoiceListMessage",
+      "module": "ov005",
+      "site": 34830376,
+      "word": "0xebfdf3bf",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MenuWidget_HandleListMessage",
+      "module": "ov007",
+      "site": 34831076,
+      "word": "0xebfdf310",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MenuWidget_HandleListFocusInput",
+      "module": "ov007",
+      "site": 34845356,
+      "word": "0xebfde51e",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MenuWidget_HandleGridListInput",
+      "module": "ov007",
+      "site": 34864568,
+      "word": "0xebfdd25b",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Shop_HandleRecipeGroupListMessage",
+      "module": "ov008",
+      "site": 34815960,
+      "word": "0xebfe01d3",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Shop_HandleSellItemListMessage",
+      "module": "ov008",
+      "site": 34826800,
+      "word": "0xebfdf73d",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ItemMenu_HandleAbilityPreviewMessage",
+      "module": "ov008",
+      "site": 34838512,
+      "word": "0xebfdebcd",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "PartyMenu_HandleListMessage",
+      "module": "ov011",
+      "site": 34826512,
+      "word": "0xebfdf785",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "PartyMenu_ProcessPreviewListInput",
+      "module": "ov011",
+      "site": 34833472,
+      "word": "0xebfdf0b9",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "PartyMenu_HandleBankedListMessage",
+      "module": "ov011",
+      "site": 34840720,
+      "word": "0xebfde9a5",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "PartyMenu_HandleAbilityGroupListMessage",
+      "module": "ov011",
+      "site": 34847112,
+      "word": "0xebfde367",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34850960,
+      "word": "0xebfddfa5",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "CharaMake_HandleChoiceListWindowMessage",
+      "module": "ov012",
+      "site": 34816072,
+      "word": "0xebfe01b7",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_ProcessKeyboardInput",
+      "module": "ov012",
+      "site": 34818328,
+      "word": "0xebfdff83",
+      "target": "UiList_HandleInput",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiList_HandleInput",
+      "module": "main",
+      "site": 34293644,
+      "word": "0xebfffd59",
+      "target": "UiList_UpdateNavigation",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_020b3be0",
+      "module": "main",
+      "site": 34290740,
+      "word": "0xebffff68",
+      "target": "UiList_UpdateScrollOffset",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiList_UpdateNavigation",
+      "module": "main",
+      "site": 34291380,
+      "word": "0xebfffec8",
+      "target": "UiList_UpdateScrollOffset",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UiList_HandleInput",
+      "module": "main",
+      "site": 34293668,
+      "word": "0xebfffc8c",
+      "target": "UiList_UpdateScrollOffset",
+      "kind": "arm_call",
+      "addend": 0,
+      "ambiguous": false
+    }
+  ],
+  "source_macros": 0,
+  "header_macros": 4,
+  "private_macro_captures": 0,
+  "ABI_limits": [
+    "UpdateScrollOffset retains one actual formal despite three-operand caller prototypes.",
+    "HandleInput third scalar remains s32 while its callee declaration differs from the actual navigationu16 formal; no prototype repair.",
+    "Raw flag is mixed touch suppression/page-mode state,not a boolean.",
+    "Signed bit8 access via OS alias is preserved while the main view bit8 is unsigned; no normalization.",
+    "Thumb geometry retains signed division,overflow,u16 narrowing,two separate half-height divisions and unchecked state.",
+    "Selection receiver contains asymmetric quotient-versus-remainder assignments; names describe access role without fixing arithmetic.",
+    "All raw cursor bounds,repeat policy,touch masks,hit flags,pads and unused locals retained."
+  ]
+}

@@ -1,0 +1,70 @@
+{
+  "status": "PASS55_AUTHOR_ENCLOSURE_AND_ACTUAL_ROOT_CHECK",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/final_metadata.json",
+    "sha256": "b022196e5b7136b4d91390c92f7472428b2edbc0415823ca8d23a76184188cb9",
+    "bytes": 3072
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/inventory.tsv",
+    "sha256": "dea1a90ce33c78e20cee38eb9c4b8ece686b22a3d683610ecf187adae798a3d0",
+    "bytes": 11947
+  },
+  "author_artifacts": 55,
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/requirements.json",
+    "sha256": "ffdd36932d8fb5c07c48499d1e73b609b54c11eb2309dc585c6cf706a9ca13e9",
+    "bytes": 2977
+  },
+  "map": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/map.tsv",
+    "sha256": "7c1df722a91f3589322777a3db390aa14b1f44f6d36aa74a77adb0b953b32cd7",
+    "bytes": 13182
+  },
+  "actual_Root_scratch": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/receipt.json",
+    "sha256": "7ec75cc9c72528ab7078eb35ffc6eae53b382758801595684b723ea309129a4b",
+    "bytes": 2352
+  },
+  "actual_Root_check_log": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/check.log",
+    "sha256": "02a5f87dbd4a45f8222266129f15801a9831913a5b2797620cfef11432b50dd1",
+    "bytes": 76
+  },
+  "independent_projection": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/projection_and_binding_proofs.json",
+    "sha256": "5050fc775bcbd0f803fc2126ed06a1953d0116270c273563566845e2f8243a55",
+    "bytes": 82168
+  },
+  "raw_physical_check": {
+    "complete_models": 10,
+    "images": 21,
+    "outgoing_observations": 42,
+    "selected_incoming_observations": 26,
+    "all_envelopes_words_targets_exact": true
+  },
+  "own_semantic_fix_drop_count": 0,
+  "mandatory_reason_precision": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/thumb_center_evidence_precision.json",
+    "sha256": "7ee5b8f22a577936eb621e04adb4d08106307a62d6a9c588fbb2af9225f10414",
+    "bytes": 993
+  },
+  "history": {
+    "source": "CurrentRoot primary-scope history80bd4822,65maps10534rows retained as pinned census. Own checks independently verify all40 actual prior row bytes/current44physical declaration identities and selected49 disjointness.",
+    "shared_artifact": {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/current_primary_history.json",
+      "sha256": "80bd48221f397079da653ec1028c7ee41d290604820ca2742421373de74ccb7d",
+      "bytes": 8714
+    },
+    "prior_primary": 40,
+    "prior_physical": 44,
+    "selected_primary": 46,
+    "associated_tags": 3
+  },
+  "checker_chronology": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/checker_chronology.json",
+    "sha256": "85bbfd06bb6bfe2ec037fd2a3f8c52ada72590a8db6888d640b7cca356ead7d1",
+    "bytes": 2134
+  },
+  "no_author_validator_imports_or_own_compiler_native_rebind": true
+}

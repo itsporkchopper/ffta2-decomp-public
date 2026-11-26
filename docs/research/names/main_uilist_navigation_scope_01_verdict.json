@@ -1,0 +1,51 @@
+{
+  "decision": "PASS",
+  "scope": "EXACT_ADDITIVE46_UIList_SCOPED_BINDINGS_THREE_TAGS_FOUR_FILES",
+  "author_final_metadata_sha256": "b022196e5b7136b4d91390c92f7472428b2edbc0415823ca8d23a76184188cb9",
+  "map_sha256": "7c1df722a91f3589322777a3db390aa14b1f44f6d36aa74a77adb0b953b32cd7",
+  "Root_check_receipt_sha256": "7ec75cc9c72528ab7078eb35ffc6eae53b382758801595684b723ea309129a4b",
+  "reviewed_map": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/reviewed_map.tsv",
+    "sha256": "7c1df722a91f3589322777a3db390aa14b1f44f6d36aa74a77adb0b953b32cd7",
+    "bytes": 13182
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/projection_and_binding_proofs.json",
+    "sha256": "5050fc775bcbd0f803fc2126ed06a1953d0116270c273563566845e2f8243a55",
+    "bytes": 82168
+  },
+  "enclosing": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/enclosing_proofs.json",
+    "sha256": "fa4c91d18b4fd4ba2e09babfdbddb1f8541d942fd8c636fd954860d9736e79bd",
+    "bytes": 3214
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/report.md",
+    "sha256": "6125870ea0e4c8283a205dd24f19d167a355b06cf2881dd1701c549f4be22a9c",
+    "bytes": 2451
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/requirements.json",
+    "sha256": "b0f45931bbe4cbf13c5dc91a8632864ce8e972cac003d5d260aa64bc86d149ac",
+    "bytes": 3146
+  },
+  "mandatory_reason_precision": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/thumb_center_evidence_precision.json",
+    "sha256": "7ee5b8f22a577936eb621e04adb4d08106307a62d6a9c588fbb2af9225f10414",
+    "bytes": 993
+  },
+  "counts": {
+    "primary": 46,
+    "associated_tags": 3,
+    "fields": 15,
+    "parent_records": 4,
+    "all_declared_layouts": 8,
+    "files": 4,
+    "identifier_edits": 237,
+    "prior_primary_preserved": 40,
+    "prior_physical_preserved": 44
+  },
+  "name_fixes": 0,
+  "drops": 0,
+  "peer_compiler_native_rebind_source_Git_cache_actions": 0
+}

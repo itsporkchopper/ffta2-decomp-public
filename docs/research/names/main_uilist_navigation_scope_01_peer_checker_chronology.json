@@ -1,0 +1,48 @@
+{
+  "status": "PEER_ONLY_METADATA_CHECKER_HISTORY_NO_COMPILER_OR_INPUT_CHANGE",
+  "failures": [
+    {
+      "chunk": "017e69",
+      "exit_code": 1,
+      "stage": "SyntaxError before any checker execution: else1 typo.",
+      "failed_helper": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/review_failed_syntax.py",
+        "sha256": "051b4d85b3f1f5138eed63641cff0dac404adc4f340c094b73ed0339af4ecfdf",
+        "bytes": 13560
+      }
+    },
+    {
+      "chunk": "c7857c",
+      "exit_code": 1,
+      "stage": "After55 author pin/declaration eligibility checks,before first layout finished; pointer spelling P *f80 was not accepted by the initial spacing regex.",
+      "failed_helper": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/review_failed_pointer_spacing.py",
+        "sha256": "39c9e3f8055d1b391f38fbf53fc12cf2609b6e226c633414f1514fe5e1aec430",
+        "bytes": 13562
+      }
+    },
+    {
+      "chunk": "3c2d04",
+      "exit_code": 1,
+      "stage": "After all4 Root scratch reconstructions,237 edits/inverses,8 layouts and15 spans passed in memory; prior-observation guard used0-based indices against author1-based IDs.",
+      "failed_helper": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/review_failed_observation_base.py",
+        "sha256": "23286ed4a77172120e65bb9b419dca75e428aa6e697893d4203fff1979d6d7cf",
+        "bytes": 13562
+      }
+    }
+  ],
+  "corrected_completion": {
+    "chunk": "8d0f5f",
+    "exit_code": 0,
+    "helper": {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/review.py",
+      "sha256": "0120d1d28c8bc46977e04fae601c7a4ba04ab22ecd754d20c2e19f909ad2ea19",
+      "bytes": 13591
+    },
+    "meaning": "Exact pointer spelling handled and observation IDs normalized explicitly from1-based author metadata to0-based own declaration array. All4 outputs/55pins pass."
+  },
+  "separate_raw_stderr_files": false,
+  "source_inputs_and_native_outputs_unchanged": true,
+  "compiled_variants": 0
+}

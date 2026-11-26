@@ -1,0 +1,515 @@
+{
+  "status": "PASS_ADDITIVE46_PREVIOUS40_IDENTITIES_RETAINED",
+  "current_receipt": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/receipt.json",
+    "sha256": "1cf211b09891dfe7f8fbe3523f68cd6cdeb6abd2ddaba7183e111ece791a98ba",
+    "bytes": 3348
+  },
+  "support_receipt": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/receipt.json",
+    "sha256": "9706a65d391f76a4b830b0faaa9300a9b1759a7cf171a52b3c8ac09049d24287",
+    "bytes": 3131
+  },
+  "current_primary_history": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/current_primary_history.json",
+    "sha256": "80bd48221f397079da653ec1028c7ee41d290604820ca2742421373de74ccb7d",
+    "bytes": 8714
+  },
+  "current_primary_maps": 65,
+  "current_primary_rows": 10534,
+  "previous40_rows": [
+    {
+      "current_owner": "UiList_AddScrollbarHitRects",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 182,
+      "row": "func_020b49e8\tparameter:func_020b49e8\tw\tlist\tsrc/main/func_020b49e8.c:36; Scrollbar rectangles: List/controller argument and local rect feed actual HitRects_Add. Rc a/b/c/d are x0/y0/x1/y1,proved by HitRects_Add clamping and these coordinate assignments. Short x/y/y2 and unknown scrollbar flags/offsets remain. Exact declaration parameter:func_020b49e8 at byte544; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "fdad682a7830b02fff08e1339db51c151acdb82ec7a9a9ab157d1cafb7ab4078"
+    },
+    {
+      "current_owner": "UiList_AddScrollbarHitRects",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 183,
+      "row": "func_020b49e8\tlocal:func_020b49e8\tr\trect\tsrc/main/func_020b49e8.c:38; Scrollbar rectangles: List/controller argument and local rect feed actual HitRects_Add. Rc a/b/c/d are x0/y0/x1/y1,proved by HitRects_Add clamping and these coordinate assignments. Short x/y/y2 and unknown scrollbar flags/offsets remain. Exact declaration local:func_020b49e8 at byte567; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "216d99cd0a62b67d224a6e71a6d8ebd24df0ab4a39a424585b6a1a86679097a9"
+    },
+    {
+      "current_owner": "UiList_AddScrollbarHitRects",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 184,
+      "row": "func_020b49e8\tfield:Rc\ta\tx0\tsrc/main/func_020b49e8.c:30; Scrollbar rectangles: List/controller argument and local rect feed actual HitRects_Add. Rc a/b/c/d are x0/y0/x1/y1,proved by HitRects_Add clamping and these coordinate assignments. Short x/y/y2 and unknown scrollbar flags/offsets remain. Exact declaration field:Rc at byte407; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "5cc5e41aab5800e05fd8f0e9008e96a465a2b13301f0927aca643d3ec665c4d2"
+    },
+    {
+      "current_owner": "UiList_AddScrollbarHitRects",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 185,
+      "row": "func_020b49e8\tfield:Rc\tb\ty0\tsrc/main/func_020b49e8.c:30; Scrollbar rectangles: List/controller argument and local rect feed actual HitRects_Add. Rc a/b/c/d are x0/y0/x1/y1,proved by HitRects_Add clamping and these coordinate assignments. Short x/y/y2 and unknown scrollbar flags/offsets remain. Exact declaration field:Rc at byte410; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "d3fa98a1d6adcb4383d9f53232e85f692e572f840f1fa7ff67ed8ca66207941f"
+    },
+    {
+      "current_owner": "UiList_AddScrollbarHitRects",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 186,
+      "row": "func_020b49e8\tfield:Rc\tc\tx1\tsrc/main/func_020b49e8.c:30; Scrollbar rectangles: List/controller argument and local rect feed actual HitRects_Add. Rc a/b/c/d are x0/y0/x1/y1,proved by HitRects_Add clamping and these coordinate assignments. Short x/y/y2 and unknown scrollbar flags/offsets remain. Exact declaration field:Rc at byte413; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "b72e6af0269236e6a01e974baf033c652a8274221c28240a301fdce0ebea5ce2"
+    },
+    {
+      "current_owner": "UiList_AddScrollbarHitRects",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 187,
+      "row": "func_020b49e8\tfield:Rc\td\ty1\tsrc/main/func_020b49e8.c:30; Scrollbar rectangles: List/controller argument and local rect feed actual HitRects_Add. Rc a/b/c/d are x0/y0/x1/y1,proved by HitRects_Add clamping and these coordinate assignments. Short x/y/y2 and unknown scrollbar flags/offsets remain. Exact declaration field:Rc at byte416; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "731272d889189c84b837af7b355bfd2cd269a3b0d8320ce0115d3f3fa3eb304a"
+    },
+    {
+      "current_owner": "UiList_HandleInput",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 174,
+      "row": "func_020b472c\tparameter:func_020b472c\tw\tlist\tsrc/main/func_020b472c.c:29; List input handling: List/keyMask flow through navigation;offsetChanged is actual one-formal scroll updater result,child comes from+0x7c. Only known column/item fields renamed;unknown key policies and a/b/x remain. Exact declaration parameter:func_020b472c at byte549; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "2f8caac2a1774ce379fcde1a383fd329f3fa73ede59282bbd093565ad38856df"
+    },
+    {
+      "current_owner": "UiList_HandleInput",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 175,
+      "row": "func_020b472c\tparameter:func_020b472c\tk\tkeyMask\tsrc/main/func_020b472c.c:29; List input handling: List/keyMask flow through navigation;offsetChanged is actual one-formal scroll updater result,child comes from+0x7c. Only known column/item fields renamed;unknown key policies and a/b/x remain. Exact declaration parameter:func_020b472c at byte556; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "5d0ea517d2a1e2ca0550bf21f1879fa773bc810f8261bf65c2d7f559ea39ed54"
+    },
+    {
+      "current_owner": "UiList_HandleInput",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 176,
+      "row": "func_020b472c\tlocal:func_020b472c\tp\tchild\tsrc/main/func_020b472c.c:33; List input handling: List/keyMask flow through navigation;offsetChanged is actual one-formal scroll updater result,child comes from+0x7c. Only known column/item fields renamed;unknown key policies and a/b/x remain. Exact declaration local:func_020b472c at byte616; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "7a3d24c40cc41f74d4ebf9bfe6c9a41364a4033a3371bd3197732e70eedf52f7"
+    },
+    {
+      "current_owner": "UiList_HandleInput",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 177,
+      "row": "func_020b472c\tlocal:func_020b472c\tr\toffsetChanged\tsrc/main/func_020b472c.c:42; List input handling: List/keyMask flow through navigation;offsetChanged is actual one-formal scroll updater result,child comes from+0x7c. Only known column/item fields renamed;unknown key policies and a/b/x remain. Exact declaration local:func_020b472c at byte772; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "ab9c2767df48ba117bc746c0f446eda52e3e44e46d91c135091b29036a695b22"
+    },
+    {
+      "current_owner": "UiList_HandleInput",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 178,
+      "row": "func_020b472c\ttypedef:W\tW\tUiListInputView\tsrc/main/func_020b472c.c:21; List input handling: List/keyMask flow through navigation;offsetChanged is actual one-formal scroll updater result,child comes from+0x7c. Only known column/item fields renamed;unknown key policies and a/b/x remain. Exact declaration typedef:W at byte301; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "e569cd9e8e43856aeb6de45b23eb8d5eecd025693bb99cc45a4b3b1a51a6fc28"
+    },
+    {
+      "current_owner": "UiList_HandleInput",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 179,
+      "row": "func_020b472c\tfield:W\tf7c\tchild\tsrc/main/func_020b472c.c:5; List input handling: List/keyMask flow through navigation;offsetChanged is actual one-formal scroll updater result,child comes from+0x7c. Only known column/item fields renamed;unknown key policies and a/b/x remain. Exact declaration field:W at byte66; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "47d7cdf99c397295a64c3878048a79b5f0ddafbd2be79698880837f587039690"
+    },
+    {
+      "current_owner": "UiList_HandleInput",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 180,
+      "row": "func_020b472c\tfield:W\tf9e\tcolumnCount\tsrc/main/func_020b472c.c:7; List input handling: List/keyMask flow through navigation;offsetChanged is actual one-formal scroll updater result,child comes from+0x7c. Only known column/item fields renamed;unknown key policies and a/b/x remain. Exact declaration field:W at byte98; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "ffc7d8edd8c57637a08c9bdc85b31bbcc9d5b1ed7b8b4281ec17db2d89034804"
+    },
+    {
+      "current_owner": "UiList_HandleInput",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 181,
+      "row": "func_020b472c\tfield:W\tfa0\titemCount\tsrc/main/func_020b472c.c:8; List input handling: List/keyMask flow through navigation;offsetChanged is actual one-formal scroll updater result,child comes from+0x7c. Only known column/item fields renamed;unknown key policies and a/b/x remain. Exact declaration field:W at byte111; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "8db7fd4e91d5eb38722c1dd0fc51e2ca32f1143b08f201e75280184ab802ca82"
+    },
+    {
+      "current_owner": "UiList_UpdateNavigation",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 159,
+      "row": "func_020b3cf8\tparameter:func_020b3cf8\to\tlist\tsrc/main/func_020b3cf8.c:65; Navigation and visibility: List/keyMask plus Touch_GetPos output buffer and clamped visible row/column counts;changed is returned after observed old/current state comparisons. Three inline helpers have their own list parameter identities. Actual row/column/item/cell-height/hitrect fields only;all state bits,selector flags,masks,short arithmetic locals and unknown selection fields remain. Exact declaration parameter:func_020b3cf8 at byte1425; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "89fe181be27cc8a83c8fccd80c7ed57dacca2e57fd706c7231b980314a7ced30"
+    },
+    {
+      "current_owner": "UiList_UpdateNavigation",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 160,
+      "row": "func_020b3cf8\tparameter:func_020b3cf8\tp9\tkeyMask\tsrc/main/func_020b3cf8.c:65; Navigation and visibility: List/keyMask plus Touch_GetPos output buffer and clamped visible row/column counts;changed is returned after observed old/current state comparisons. Three inline helpers have their own list parameter identities. Actual row/column/item/cell-height/hitrect fields only;all state bits,selector flags,masks,short arithmetic locals and unknown selection fields remain. Exact declaration parameter:func_020b3cf8 at byte1433; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "94f0d4393c908adc97ad94f2bf29f7b769384cca72b67f0b8efba53362768c07"
+    },
+    {
+      "current_owner": "UiList_UpdateNavigation",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 161,
+      "row": "func_020b3cf8\tlocal:func_020b3cf8\tpr\ttouchPosition\tsrc/main/func_020b3cf8.c:67; Navigation and visibility: List/keyMask plus Touch_GetPos output buffer and clamped visible row/column counts;changed is returned after observed old/current state comparisons. Three inline helpers have their own list parameter identities. Actual row/column/item/cell-height/hitrect fields only;all state bits,selector flags,masks,short arithmetic locals and unknown selection fields remain. Exact declaration local:func_020b3cf8 at byte1472; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "7f537ed53745c5e194fee858d74cddc533c961ae2d56f147854f34a71784fe95"
+    },
+    {
+      "current_owner": "UiList_UpdateNavigation",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 162,
+      "row": "func_020b3cf8\tlocal:func_020b3cf8\tv4\tvisibleColumns\tsrc/main/func_020b3cf8.c:68; Navigation and visibility: List/keyMask plus Touch_GetPos output buffer and clamped visible row/column counts;changed is returned after observed old/current state comparisons. Three inline helpers have their own list parameter identities. Actual row/column/item/cell-height/hitrect fields only;all state bits,selector flags,masks,short arithmetic locals and unknown selection fields remain. Exact declaration local:func_020b3cf8 at byte1487; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "04bc59325efba35031cf1044d32686a56b0b3661615dd782862c16874e4c2e02"
+    },
+    {
+      "current_owner": "UiList_UpdateNavigation",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 163,
+      "row": "func_020b3cf8\tlocal:func_020b3cf8\tv7\tvisibleRows\tsrc/main/func_020b3cf8.c:71; Navigation and visibility: List/keyMask plus Touch_GetPos output buffer and clamped visible row/column counts;changed is returned after observed old/current state comparisons. Three inline helpers have their own list parameter identities. Actual row/column/item/cell-height/hitrect fields only;all state bits,selector flags,masks,short arithmetic locals and unknown selection fields remain. Exact declaration local:func_020b3cf8 at byte1523; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "4622b73296fd59daeef99e9d51d376aa596082106104330c1f22823f4d3ff8f6"
+    },
+    {
+      "current_owner": "UiList_UpdateNavigation",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 164,
+      "row": "func_020b3cf8\tlocal:func_020b3cf8\tr5\tchanged\tsrc/main/func_020b3cf8.c:69; Navigation and visibility: List/keyMask plus Touch_GetPos output buffer and clamped visible row/column counts;changed is returned after observed old/current state comparisons. Three inline helpers have their own list parameter identities. Actual row/column/item/cell-height/hitrect fields only;all state bits,selector flags,masks,short arithmetic locals and unknown selection fields remain. Exact declaration local:func_020b3cf8 at byte1499; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "e16b58f815b8d0720bab61cbcc9851d6de5b392355caf3cc6b2123ecf3e7e557"
+    },
+    {
+      "current_owner": "UiList_UpdateNavigation",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 165,
+      "row": "func_020b3cf8\ttypedef:O\tO\tUiListNavigationView\tsrc/main/func_020b3cf8.c:32; Navigation and visibility: List/keyMask plus Touch_GetPos output buffer and clamped visible row/column counts;changed is returned after observed old/current state comparisons. Three inline helpers have their own list parameter identities. Actual row/column/item/cell-height/hitrect fields only;all state bits,selector flags,masks,short arithmetic locals and unknown selection fields remain. Exact declaration typedef:O at byte455; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "963acdf51de8a9ac5fd4770c398dbc2adcfce3be29f13e33f801f9ddd2e10604"
+    },
+    {
+      "current_owner": "UiList_UpdateNavigation",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 166,
+      "row": "func_020b3cf8\tfield:O\tf8c\thitRects\tsrc/main/func_020b3cf8.c:5; Navigation and visibility: List/keyMask plus Touch_GetPos output buffer and clamped visible row/column counts;changed is returned after observed old/current state comparisons. Three inline helpers have their own list parameter identities. Actual row/column/item/cell-height/hitrect fields only;all state bits,selector flags,masks,short arithmetic locals and unknown selection fields remain. Exact declaration field:O at byte66; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "88a908ef75321a03ddbe0904d63171bc634a104f0126825c684ae59acb6b2caf"
+    },
+    {
+      "current_owner": "UiList_UpdateNavigation",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 167,
+      "row": "func_020b3cf8\tfield:O\tf96\tcellHeight\tsrc/main/func_020b3cf8.c:7; Navigation and visibility: List/keyMask plus Touch_GetPos output buffer and clamped visible row/column counts;changed is returned after observed old/current state comparisons. Three inline helpers have their own list parameter identities. Actual row/column/item/cell-height/hitrect fields only;all state bits,selector flags,masks,short arithmetic locals and unknown selection fields remain. Exact declaration field:O at byte96; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "c0a3b4c86964d219f548e9ec886bff8e4488f2b567854c9f0076cafbc4a7dfc7"
+    },
+    {
+      "current_owner": "UiList_UpdateNavigation",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 168,
+      "row": "func_020b3cf8\tfield:O\tf9c\trowCount\tsrc/main/func_020b3cf8.c:9; Navigation and visibility: List/keyMask plus Touch_GetPos output buffer and clamped visible row/column counts;changed is returned after observed old/current state comparisons. Three inline helpers have their own list parameter identities. Actual row/column/item/cell-height/hitrect fields only;all state bits,selector flags,masks,short arithmetic locals and unknown selection fields remain. Exact declaration field:O at byte126; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "b1c403286b49b5baf0b8e723bb6dbaaccfc4a6fd98120a1a5b19d61852611809"
+    },
+    {
+      "current_owner": "UiList_UpdateNavigation",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 169,
+      "row": "func_020b3cf8\tfield:O\tf9e\tcolumnCount\tsrc/main/func_020b3cf8.c:10; Navigation and visibility: List/keyMask plus Touch_GetPos output buffer and clamped visible row/column counts;changed is returned after observed old/current state comparisons. Three inline helpers have their own list parameter identities. Actual row/column/item/cell-height/hitrect fields only;all state bits,selector flags,masks,short arithmetic locals and unknown selection fields remain. Exact declaration field:O at byte139; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "92c07684bde6f05a9d225d9ff80f700cffc33b2e10e88499a6b19c5c79bd3cd3"
+    },
+    {
+      "current_owner": "UiList_UpdateNavigation",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 170,
+      "row": "func_020b3cf8\tfield:O\tfa0\titemCount\tsrc/main/func_020b3cf8.c:11; Navigation and visibility: List/keyMask plus Touch_GetPos output buffer and clamped visible row/column counts;changed is returned after observed old/current state comparisons. Three inline helpers have their own list parameter identities. Actual row/column/item/cell-height/hitrect fields only;all state bits,selector flags,masks,short arithmetic locals and unknown selection fields remain. Exact declaration field:O at byte152; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "660a863ec175fcec79d59797a8857315234e808501191b838eb800877b5d1851"
+    },
+    {
+      "current_owner": "UiList_UpdateNavigation",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 171,
+      "row": "func_020b3cf8\tparameter:posf\to\tlist\tsrc/main/func_020b3cf8.c:48; Navigation and visibility: List/keyMask plus Touch_GetPos output buffer and clamped visible row/column counts;changed is returned after observed old/current state comparisons. Three inline helpers have their own list parameter identities. Actual row/column/item/cell-height/hitrect fields only;all state bits,selector flags,masks,short arithmetic locals and unknown selection fields remain. Exact declaration parameter:posf at byte1066; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "63a3a148091f298b1299d8fad18b4326afc2df06ca1a83b5fa6892f0ffd25634"
+    },
+    {
+      "current_owner": "UiList_UpdateNavigation",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 172,
+      "row": "func_020b3cf8\tparameter:limf\to\tlist\tsrc/main/func_020b3cf8.c:53; Navigation and visibility: List/keyMask plus Touch_GetPos output buffer and clamped visible row/column counts;changed is returned after observed old/current state comparisons. Three inline helpers have their own list parameter identities. Actual row/column/item/cell-height/hitrect fields only;all state bits,selector flags,masks,short arithmetic locals and unknown selection fields remain. Exact declaration parameter:limf at byte1182; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "0e206c93f496c8bdce9f01ff90d17b0dff01d96ed3ea086aa14bc61f7e1c4e3d"
+    },
+    {
+      "current_owner": "UiList_UpdateNavigation",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 173,
+      "row": "func_020b3cf8\tparameter:posB\to\tlist\tsrc/main/func_020b3cf8.c:58; Navigation and visibility: List/keyMask plus Touch_GetPos output buffer and clamped visible row/column counts;changed is returned after observed old/current state comparisons. Three inline helpers have their own list parameter identities. Actual row/column/item/cell-height/hitrect fields only;all state bits,selector flags,masks,short arithmetic locals and unknown selection fields remain. Exact declaration parameter:posB at byte1260; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "2736a594bda83cafd72f37841f3a72d1b9bf496f502ca214e4b9a06c97c966a1"
+    },
+    {
+      "current_owner": "UiList_UpdateScrollOffset",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 148,
+      "row": "func_020b39dc\tparameter:func_020b39dc\to\tlist\tsrc/main/func_020b39dc.c:20; Scroll offset synchronization: List scrollRow+0xa6/scrollColumn+0xa8 multiplied by cell dimensions+0x94/+0x96 to child x/y+0x1c/+0x1e. changed is boolean result. Short signed a/b/x/y retained;actual single formal and surplus callers unchanged. Exact declaration parameter:func_020b39dc at byte259; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "b8165d4efad00546f1df884a629156a3b3e6bd0770cd77436e0087bfc9f08cc5"
+    },
+    {
+      "current_owner": "UiList_UpdateScrollOffset",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 149,
+      "row": "func_020b39dc\tlocal:func_020b39dc\tr\tchanged\tsrc/main/func_020b39dc.c:26; Scroll offset synchronization: List scrollRow+0xa6/scrollColumn+0xa8 multiplied by cell dimensions+0x94/+0x96 to child x/y+0x1c/+0x1e. changed is boolean result. Short signed a/b/x/y retained;actual single formal and surplus callers unchanged. Exact declaration local:func_020b39dc at byte362; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "732b1a4ca0df608b871c8fa3a085cbc4edcc5e01172229533ffa92996f353049"
+    },
+    {
+      "current_owner": "UiList_UpdateScrollOffset",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 150,
+      "row": "func_020b39dc\ttypedef:O\tO\tUiListScrollView\tsrc/main/func_020b39dc.c:18; Scroll offset synchronization: List scrollRow+0xa6/scrollColumn+0xa8 multiplied by cell dimensions+0x94/+0x96 to child x/y+0x1c/+0x1e. changed is boolean result. Short signed a/b/x/y retained;actual single formal and surplus callers unchanged. Exact declaration typedef:O at byte234; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "4e0243bf6876cf19659c7ff2fec1bd8ed7d7d1dff84aaa83b5a96d840bab2b71"
+    },
+    {
+      "current_owner": "UiList_UpdateScrollOffset",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 151,
+      "row": "func_020b39dc\ttypedef:P\tP\tUiPositionView\tsrc/main/func_020b39dc.c:7; Scroll offset synchronization: List scrollRow+0xa6/scrollColumn+0xa8 multiplied by cell dimensions+0x94/+0x96 to child x/y+0x1c/+0x1e. changed is boolean result. Short signed a/b/x/y retained;actual single formal and surplus callers unchanged. Exact declaration typedef:P at byte86; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "9dc4f47a249944234ff3e026755ea0b76f6dc3e1ce26abbc284ca4a36f8ddc80"
+    },
+    {
+      "current_owner": "UiList_UpdateScrollOffset",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 152,
+      "row": "func_020b39dc\tfield:O\tf7c\tchild\tsrc/main/func_020b39dc.c:11; Scroll offset synchronization: List scrollRow+0xa6/scrollColumn+0xa8 multiplied by cell dimensions+0x94/+0x96 to child x/y+0x1c/+0x1e. changed is boolean result. Short signed a/b/x/y retained;actual single formal and surplus callers unchanged. Exact declaration field:O at byte135; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "c27cf5072d0243bc83e27048eb9d4d96808fdf3f64215b8ef8b4ba15430fd3bc"
+    },
+    {
+      "current_owner": "UiList_UpdateScrollOffset",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 153,
+      "row": "func_020b39dc\tfield:O\tf94\tcellWidth\tsrc/main/func_020b39dc.c:13; Scroll offset synchronization: List scrollRow+0xa6/scrollColumn+0xa8 multiplied by cell dimensions+0x94/+0x96 to child x/y+0x1c/+0x1e. changed is boolean result. Short signed a/b/x/y retained;actual single formal and surplus callers unchanged. Exact declaration field:O at byte168; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "e95984a9d3f60facf788b883573ad3d0bd534acdc09fac8edb97daeb20efd9b3"
+    },
+    {
+      "current_owner": "UiList_UpdateScrollOffset",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 154,
+      "row": "func_020b39dc\tfield:O\tf96\tcellHeight\tsrc/main/func_020b39dc.c:14; Scroll offset synchronization: List scrollRow+0xa6/scrollColumn+0xa8 multiplied by cell dimensions+0x94/+0x96 to child x/y+0x1c/+0x1e. changed is boolean result. Short signed a/b/x/y retained;actual single formal and surplus callers unchanged. Exact declaration field:O at byte181; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "89da63a7fc9fcfec624231762eb335de258dcd6f82dd7116e1112f393b62bd37"
+    },
+    {
+      "current_owner": "UiList_UpdateScrollOffset",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 155,
+      "row": "func_020b39dc\tfield:O\tfa6\tscrollRow\tsrc/main/func_020b39dc.c:16; Scroll offset synchronization: List scrollRow+0xa6/scrollColumn+0xa8 multiplied by cell dimensions+0x94/+0x96 to child x/y+0x1c/+0x1e. changed is boolean result. Short signed a/b/x/y retained;actual single formal and surplus callers unchanged. Exact declaration field:O at byte214; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "f0d28731c80ca7366489081fe10eea7dac1d8035938543c0c22e7a7f8b76b5bb"
+    },
+    {
+      "current_owner": "UiList_UpdateScrollOffset",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 156,
+      "row": "func_020b39dc\tfield:O\tfa8\tscrollColumn\tsrc/main/func_020b39dc.c:17; Scroll offset synchronization: List scrollRow+0xa6/scrollColumn+0xa8 multiplied by cell dimensions+0x94/+0x96 to child x/y+0x1c/+0x1e. changed is boolean result. Short signed a/b/x/y retained;actual single formal and surplus callers unchanged. Exact declaration field:O at byte227; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "064647131418d5b5857a6b6dfed1d7f9e0e9bac8973d120c62f9cdedadcde247"
+    },
+    {
+      "current_owner": "UiList_UpdateScrollOffset",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 157,
+      "row": "func_020b39dc\tfield:P\tf1c\tx\tsrc/main/func_020b39dc.c:5; Scroll offset synchronization: List scrollRow+0xa6/scrollColumn+0xa8 multiplied by cell dimensions+0x94/+0x96 to child x/y+0x1c/+0x1e. changed is boolean result. Short signed a/b/x/y retained;actual single formal and surplus callers unchanged. Exact declaration field:P at byte66; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "1d12b1fa2679a17175bb443b924690d19099583443e11d261ee6c60931a80e8f"
+    },
+    {
+      "current_owner": "UiList_UpdateScrollOffset",
+      "path": {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "bytes": 166140
+      },
+      "line": 158,
+      "row": "func_020b39dc\tfield:P\tf1e\ty\tsrc/main/func_020b39dc.c:6; Scroll offset synchronization: List scrollRow+0xa6/scrollColumn+0xa8 multiplied by cell dimensions+0x94/+0x96 to child x/y+0x1c/+0x1e. changed is boolean result. Short signed a/b/x/y retained;actual single formal and surplus callers unchanged. Exact declaration field:P at byte79; complete primary/ROM/type/binding receipts in ui_locals_01_semantics.json.",
+      "row_sha256": "3d332707026017d4ef2ec09e257d068a85d5bbad8e5ae7ea77f5be490accdc28"
+    }
+  ],
+  "observations": 195,
+  "selected_primary": 46,
+  "associated_tags": 3,
+  "selected_physical": 49,
+  "retained": 146,
+  "prior_primary_preserved": 40,
+  "prior_physical_preserved": 44,
+  "zero_selected_binding_overlap": true,
+  "actual_original_and_proposed_source_bytes_immutable": true,
+  "tool_and_header_config_inputs": [
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/include/types.h",
+      "sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+      "bytes": 479
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/tools/renames.txt",
+      "sha256": "db10227f7489abc046c3448dceaa1cd00c80b4c9d9841619b48d49a09d6159fd",
+      "bytes": 175954
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/tools/rebind.py",
+      "sha256": "8f6c001be54c9b0c9e1d645409127bd6dfce5da2e808fec114524e62c41839c7",
+      "bytes": 25813
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/tools/configure.py",
+      "sha256": "97748b97149d7d53a51e9d91790b88043f715485cd59e9ad743d2d370acdbb60",
+      "bytes": 10198
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/tools/compiler_overrides.txt",
+      "sha256": "9529e95cd857924e900d21d508a88710559c6b0b9031403e4d929e861e96ad35",
+      "bytes": 1375
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/config/usa/arm9/symbols.txt",
+      "sha256": "3d673b4884951e8e6a764146a9eb91cf603c5a619aca10e14783ab87865679e9",
+      "bytes": 483259
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/config/usa/arm9/relocs.txt",
+      "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+      "bytes": 1805378
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/frozen/config/usa/arm9/delinks.txt",
+      "sha256": "481163575137f14f531b4b6a484f7f0158d2bd365a141c91f68bb50a64219360",
+      "bytes": 576558
+    }
+  ],
+  "old_reference_history_unchanged": true,
+  "new_compiler_native_rebind_Git_cache_production_actions": 0
+}

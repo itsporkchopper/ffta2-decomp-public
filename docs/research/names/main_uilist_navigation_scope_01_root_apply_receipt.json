@@ -1,0 +1,16 @@
+{
+  "head": "12bed12bf7e0e7aaf8562a837bb6f2924e1630d8",
+  "exit_code": 0,
+  "map_sha256": "7c1df722a91f3589322777a3db390aa14b1f44f6d36aa74a77adb0b953b32cd7",
+  "sources": {
+    "src/main/UiList_AddScrollbarHitRects.c": "75950520be6fcf5d6d4824bedacdddf8f51377eed428f880d660cb5c00a2998f",
+    "src/main/UiList_HandleInput.c": "28e094d51944a1e153a0d50bea5173561d0eebf341efac795bd138d83612c1dd",
+    "src/main/UiList_UpdateNavigation.c": "dacec28c9d8e89caac13aae6f74e3c33352de9b43dfbee0ffc227963d88a83aa",
+    "src/main/UiList_UpdateScrollOffset.c": "0d9cf41f9ead95b59502f8739a920a29f07235dc5912c779235f4e0e6e89e2f9"
+  },
+  "tokens": 237,
+  "tool_sha256": "8f6c001be54c9b0c9e1d645409127bd6dfce5da2e808fec114524e62c41839c7",
+  "log_sha256": "8227bdeedaecd2122e29cbd8ea0b10be915d0e24e475f4caf6b1c1803474bd49",
+  "prior_check_sha256": "7ec75cc9c72528ab7078eb35ffc6eae53b382758801595684b723ea309129a4b",
+  "independent_verdict_sha256": "115d69e4796664b16dacc000c2c2f120e277e28faad0b9940b92662531283def"
+}

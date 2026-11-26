@@ -1,0 +1,513 @@
+{
+  "status": "FROZEN_EARLY_ADDITIVE46_NO_PROPOSALS_OR_COMPILER",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/map.tsv",
+    "sha256": "7c1df722a91f3589322777a3db390aa14b1f44f6d36aa74a77adb0b953b32cd7",
+    "bytes": 13182
+  },
+  "rows": [
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "type",
+      "old": "OS",
+      "new": "UiListSignedNavigationFlagAccess",
+      "evidence": "Private signed access view of the existing bit8 read; preserves the complete0xc8 declared span,lo:8 and signedb8:1. No policy/flag enum or ownership claim; no type repair.",
+      "observations": [
+        34
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.fa2",
+      "old": "fa2",
+      "new": "cursorColumn",
+      "evidence": "Complete signed16-bit field at original offset0xa2. Existing index is scrollColumn+cursorColumn+columnCount*(scrollRow+cursorRow); certified selection/normalization receivers and current navigation agree. Preserve unchecked/negative states,asymmetric arithmetic and exact whole field.",
+      "observations": [
+        10
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.fa4",
+      "old": "fa4",
+      "new": "cursorRow",
+      "evidence": "Complete signed16-bit field at original offset0xa4. Existing index is scrollColumn+cursorColumn+columnCount*(scrollRow+cursorRow); certified selection/normalization receivers and current navigation agree. Preserve unchecked/negative states,asymmetric arithmetic and exact whole field.",
+      "observations": [
+        11
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.fa6",
+      "old": "fa6",
+      "new": "scrollRow",
+      "evidence": "Complete signed16-bit field at original offset0xa6. Existing index is scrollColumn+cursorColumn+columnCount*(scrollRow+cursorRow); certified selection/normalization receivers and current navigation agree. Preserve unchecked/negative states,asymmetric arithmetic and exact whole field.",
+      "observations": [
+        12
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "field:UiListNavigationView.fa8",
+      "old": "fa8",
+      "new": "scrollColumn",
+      "evidence": "Complete signed16-bit field at original offset0xa8. Existing index is scrollColumn+cursorColumn+columnCount*(scrollRow+cursorRow); certified selection/normalization receivers and current navigation agree. Preserve unchecked/negative states,asymmetric arithmetic and exact whole field.",
+      "observations": [
+        13
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.fa2",
+      "old": "fa2",
+      "new": "cursorColumn",
+      "evidence": "Complete signed16-bit field at original offset0xa2. Existing index is scrollColumn+cursorColumn+columnCount*(scrollRow+cursorRow); certified selection/normalization receivers and current navigation agree. Preserve unchecked/negative states,asymmetric arithmetic and exact whole field.",
+      "observations": [
+        100
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.fa4",
+      "old": "fa4",
+      "new": "cursorRow",
+      "evidence": "Complete signed16-bit field at original offset0xa4. Existing index is scrollColumn+cursorColumn+columnCount*(scrollRow+cursorRow); certified selection/normalization receivers and current navigation agree. Preserve unchecked/negative states,asymmetric arithmetic and exact whole field.",
+      "observations": [
+        101
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.fa6",
+      "old": "fa6",
+      "new": "scrollRow",
+      "evidence": "Complete signed16-bit field at original offset0xa6. Existing index is scrollColumn+cursorColumn+columnCount*(scrollRow+cursorRow); certified selection/normalization receivers and current navigation agree. Preserve unchecked/negative states,asymmetric arithmetic and exact whole field.",
+      "observations": [
+        102
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "scope": "field:UiListInputView.fa8",
+      "old": "fa8",
+      "new": "scrollColumn",
+      "evidence": "Complete signed16-bit field at original offset0xa8. Existing index is scrollColumn+cursorColumn+columnCount*(scrollRow+cursorRow); certified selection/normalization receivers and current navigation agree. Preserve unchecked/negative states,asymmetric arithmetic and exact whole field.",
+      "observations": [
+        103
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:UiList_UpdateNavigation",
+      "old": "k8",
+      "new": "navigationKeys",
+      "evidence": "Describes actual use only: directional navigation mask or raw bits consumed by touch paths. No key-repeat producer,hardware enum or completeness assertion; preserves original type,caller/callee width mismatch,all masks and guards.",
+      "observations": [
+        66
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "param:UiList_UpdateNavigation",
+      "old": "k5",
+      "new": "touchInputBits",
+      "evidence": "Describes actual use only: directional navigation mask or raw bits consumed by touch paths. No key-repeat producer,hardware enum or completeness assertion; preserves original type,caller/callee width mismatch,all masks and guards.",
+      "observations": [
+        68
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_HandleInput",
+      "old": "a",
+      "new": "navigationKeys",
+      "evidence": "Describes actual use only: directional navigation mask or raw bits consumed by touch paths. No key-repeat producer,hardware enum or completeness assertion; preserves original type,caller/callee width mismatch,all masks and guards.",
+      "observations": [
+        128
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "scope": "param:UiList_HandleInput",
+      "old": "x",
+      "new": "touchInputBits",
+      "evidence": "Describes actual use only: directional navigation mask or raw bits consumed by touch paths. No key-repeat producer,hardware enum or completeness assertion; preserves original type,caller/callee width mismatch,all masks and guards.",
+      "observations": [
+        130
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line72",
+      "old": "old20",
+      "new": "previousCursorRow",
+      "evidence": "Snapshot of the matching signed16 cursor/scroll field before navigation; compared after mutations to suppress changed when original coordinates match. Existing s32 carrier remains.",
+      "observations": [
+        74
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line73",
+      "old": "old1c",
+      "new": "previousCursorColumn",
+      "evidence": "Snapshot of the matching signed16 cursor/scroll field before navigation; compared after mutations to suppress changed when original coordinates match. Existing s32 carrier remains.",
+      "observations": [
+        75
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line74",
+      "old": "old18",
+      "new": "previousScrollRow",
+      "evidence": "Snapshot of the matching signed16 cursor/scroll field before navigation; compared after mutations to suppress changed when original coordinates match. Existing s32 carrier remains.",
+      "observations": [
+        76
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line75",
+      "old": "old14",
+      "new": "previousScrollColumn",
+      "evidence": "Snapshot of the matching signed16 cursor/scroll field before navigation; compared after mutations to suppress changed when original coordinates match. Existing s32 carrier remains.",
+      "observations": [
+        77
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line162",
+      "old": "sc",
+      "new": "scrollbarInnerHeight",
+      "evidence": "cellHeight*visibleRows-0x18 algebraic inner span; not the entire hit-rectangle height. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks.",
+      "observations": [
+        83
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line163",
+      "old": "s8",
+      "new": "thumbHeight",
+      "evidence": "visibleRows*innerHeight/totalRows, retaining signed division and no zero/range repair. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks.",
+      "observations": [
+        84
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line164",
+      "old": "s4",
+      "new": "totalRows",
+      "evidence": "original rowCount copied to signed32 carrier. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks.",
+      "observations": [
+        85
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line165",
+      "old": "q",
+      "new": "scrollRowQuotient",
+      "evidence": "signed quotient of scrollColumn+cursorColumn+columnCount*scrollRow by columnCount,without validity assumption. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks.",
+      "observations": [
+        86
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line166",
+      "old": "a1",
+      "new": "thumbCenterOffset",
+      "evidence": "narrowed thumbOffset+thumbHeight/2,relative to hit-rectangle top. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks.",
+      "observations": [
+        87
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line168",
+      "old": "hq",
+      "new": "thumbOffset",
+      "evidence": "original u16-narrowed scaled quotient or innerHeight-thumbHeight fallback. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks.",
+      "observations": [
+        89
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line169",
+      "old": "ip",
+      "new": "hitRectTop",
+      "evidence": "y0 word from selected existing20-byte hit record. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks.",
+      "observations": [
+        90
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line170",
+      "old": "a0",
+      "new": "thumbBottomOffset",
+      "evidence": "thumbCenterOffset+thumbHeight/2; both original rounding operations remain separate. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks.",
+      "observations": [
+        91
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line171",
+      "old": "k",
+      "new": "hitRectByteOffset",
+      "evidence": "original hit index multiplied by0x14; no bounds added. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks.",
+      "observations": [
+        92
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "scope": "local:UiList_UpdateNavigation:line172",
+      "old": "p4",
+      "new": "hitRectY0Base",
+      "evidence": "hit-rectangle storage+4,base of first y0 word with0x14-byte stride. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks.",
+      "observations": [
+        93
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "scope": "local:UiList_HandleInput:line31",
+      "old": "cur",
+      "new": "itemIndex",
+      "evidence": "Original linear item index or signed itemCount comparison limit. Preserves cur<lim only,including lack of nonnegative validation and existing null branches.",
+      "observations": [
+        131
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "scope": "local:UiList_HandleInput:line32",
+      "old": "lim",
+      "new": "itemLimit",
+      "evidence": "Original linear item index or signed itemCount comparison limit. Preserves cur<lim only,including lack of nonnegative validation and existing null branches.",
+      "observations": [
+        132
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "local:UiList_UpdateScrollOffset:line22",
+      "old": "a",
+      "new": "negativeScrollColumn",
+      "evidence": "Existing negated scroll coordinate or its cell-dimension product assigned to child x/y. Preserve signed32 negation,signed16 product narrowing,y-before-x store order and actual one-formal ABI despite surplus caller operands.",
+      "observations": [
+        151
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "local:UiList_UpdateScrollOffset:line23",
+      "old": "b",
+      "new": "negativeScrollRow",
+      "evidence": "Existing negated scroll coordinate or its cell-dimension product assigned to child x/y. Preserve signed32 negation,signed16 product narrowing,y-before-x store order and actual one-formal ABI despite surplus caller operands.",
+      "observations": [
+        152
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "local:UiList_UpdateScrollOffset:line24",
+      "old": "x",
+      "new": "childX",
+      "evidence": "Existing negated scroll coordinate or its cell-dimension product assigned to child x/y. Preserve signed32 negation,signed16 product narrowing,y-before-x store order and actual one-formal ABI despite surplus caller operands.",
+      "observations": [
+        153
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "scope": "local:UiList_UpdateScrollOffset:line25",
+      "old": "y",
+      "new": "childY",
+      "evidence": "Existing negated scroll coordinate or its cell-dimension product assigned to child x/y. Preserve signed32 negation,signed16 product narrowing,y-before-x store order and actual one-formal ABI despite surplus caller operands.",
+      "observations": [
+        154
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "type",
+      "old": "P",
+      "new": "UiListScrollbarPositionAccess",
+      "evidence": "Private complete declared per-file access/rectangle view only. Preserve all fields,pads,raw bits,order,widths and ARM32 sizeof. Both existing physical tag and typedef spelling are one primary operation; no global complete-owner or layout repair claim.",
+      "observations": [
+        156,
+        160
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "type",
+      "old": "W",
+      "new": "UiListScrollbarGeometryAccess",
+      "evidence": "Private complete declared per-file access/rectangle view only. Preserve all fields,pads,raw bits,order,widths and ARM32 sizeof. Both existing physical tag and typedef spelling are one primary operation; no global complete-owner or layout repair claim.",
+      "observations": [
+        161,
+        179
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "type",
+      "old": "Rc",
+      "new": "UiListScrollbarHitRect",
+      "evidence": "Private complete declared per-file access/rectangle view only. Preserve all fields,pads,raw bits,order,widths and ARM32 sizeof. Both existing physical tag and typedef spelling are one primary operation; no global complete-owner or layout repair claim.",
+      "observations": [
+        180,
+        185
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:P.f1c",
+      "old": "f1c",
+      "new": "x",
+      "evidence": "Whole existing field: first signed16 additive coordinate. Exact original span/type/order retained; no classification of neighboring pads or flags.",
+      "observations": [
+        158
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:P.f1e",
+      "old": "f1e",
+      "new": "y",
+      "evidence": "Whole existing field: second signed16 additive coordinate. Exact original span/type/order retained; no classification of neighboring pads or flags.",
+      "observations": [
+        159
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.f1c",
+      "old": "f1c",
+      "new": "x",
+      "evidence": "Whole existing field: own signed16 X contribution. Exact original span/type/order retained; no classification of neighboring pads or flags.",
+      "observations": [
+        163
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.f1e",
+      "old": "f1e",
+      "new": "y",
+      "evidence": "Whole existing field: own signed16 Y contribution. Exact original span/type/order retained; no classification of neighboring pads or flags.",
+      "observations": [
+        164
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.f80",
+      "old": "f80",
+      "new": "positionBase",
+      "evidence": "Whole existing field: existing pointer providing the other additive x/y position,without parent/ownership assertion. Exact original span/type/order retained; no classification of neighboring pads or flags.",
+      "observations": [
+        167
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.f96",
+      "old": "f96",
+      "new": "cellHeight",
+      "evidence": "Whole existing field: same signed16 cell-height slot consumed by navigation/offset math. Exact original span/type/order retained; no classification of neighboring pads or flags.",
+      "observations": [
+        169
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "field:W.fae",
+      "old": "fae",
+      "new": "scrollbarXOffset",
+      "evidence": "Whole existing field: signed16 value added to constructed scrollbar X after the existing side branch. Exact original span/type/order retained; no classification of neighboring pads or flags.",
+      "observations": [
+        173
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "param:UiList_AddScrollbarHitRects",
+      "old": "dst",
+      "new": "hitRectList",
+      "evidence": "Existing destination passed unchanged to HitRects_Add for track and two cap rectangles with separate flag2. No new destination capacity/ownership/extent guarantee.",
+      "observations": [
+        191
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "local:UiList_AddScrollbarHitRects:line39",
+      "old": "x",
+      "new": "scrollbarX",
+      "evidence": "Constructed hit-rectangle X or top Y from the two existing additive position views and original offsets. Preserve side branch,raw horizontal adjustment and signed arithmetic; no screen-space or renderer-motion guarantee.",
+      "observations": [
+        193
+      ]
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "scope": "local:UiList_AddScrollbarHitRects:line39",
+      "old": "y",
+      "new": "scrollbarTop",
+      "evidence": "Constructed hit-rectangle X or top Y from the two existing additive position views and original offsets. Preserve side branch,raw horizontal adjustment and signed arithmetic; no screen-space or renderer-motion guarantee.",
+      "observations": [
+        194
+      ]
+    }
+  ],
+  "counts": {
+    "primary": 46,
+    "types": 4,
+    "fields": 15,
+    "locals": 22,
+    "parameters": 5,
+    "associated_tags": 3,
+    "owners": 4,
+    "observations": 195,
+    "retained": 146
+  },
+  "current_receipt": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/receipt.json",
+    "sha256": "1cf211b09891dfe7f8fbe3523f68cd6cdeb6abd2ddaba7183e111ece791a98ba",
+    "bytes": 3348
+  },
+  "support_receipt": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/receipt.json",
+    "sha256": "9706a65d391f76a4b830b0faaa9300a9b1759a7cf171a52b3c8ac09049d24287",
+    "bytes": 3131
+  },
+  "previous_primary_history": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/current_primary_history.json",
+    "sha256": "80bd48221f397079da653ec1028c7ee41d290604820ca2742421373de74ccb7d",
+    "bytes": 8714
+  },
+  "whole_fields": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/whole_field_spans.json",
+    "sha256": "f309422fec06b8b1d98d96571b54db1fdb421fa9801cc02181173af0a1040784",
+    "bytes": 16434
+  },
+  "retained": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/retained_bindings.json",
+    "sha256": "59d89287bf9f9d2fca22ac3490464ee84ef8bda265920cd32b3b9aba913fb88d",
+    "bytes": 90974
+  },
+  "source_macro_definitions": 0,
+  "private_macro_captures": 0,
+  "no_new_types_layouts_flags_or_policy": true,
+  "source_variants_compiler_native_rebind_Git_cache_production_writes": 0
+}

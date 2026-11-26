@@ -1,0 +1,270 @@
+{
+  "status": "PASS10_CURRENT_NATIVE_SOURCES_BEFORE_FULL_BODY_SCREEN",
+  "models": [
+    {
+      "owner": "UiList_UpdateNavigation",
+      "source": {
+        "path": "src/main/UiList_UpdateNavigation.c",
+        "sha256": "f016f29bc4c3ebefd7b67fd7fafe2f56a89e32996c5e01051a248aebddda2bc4",
+        "bytes": 10912
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/sources/src/main/UiList_UpdateNavigation.c",
+        "sha256": "f016f29bc4c3ebefd7b67fd7fafe2f56a89e32996c5e01051a248aebddda2bc4",
+        "bytes": 10912
+      },
+      "native": {
+        "owner": "UiList_UpdateNavigation",
+        "source_path": "src/main/UiList_UpdateNavigation.c",
+        "source_sha256": "f016f29bc4c3ebefd7b67fd7fafe2f56a89e32996c5e01051a248aebddda2bc4",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.brief.txt",
+        "brief_sha256": "4adcd9abfa26f228ff8fb525dcafe17d09407d1c046ba869fd07046c46498f84",
+        "exit_code": 0,
+        "matched": true,
+        "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "decls_sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "decls_rows": 93
+      },
+      "declarations": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateNavigation.decls.tsv",
+        "sha256": "308805a06adf440182b431674043d71c833370715c31306a3341c1f8c86c2146",
+        "bytes": 6080
+      }
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "source": {
+        "path": "src/main/UiList_HandleInput.c",
+        "sha256": "2f6f6f1c46df876421f4556962afdb8ac08541da8b44db54a650a5764685f18a",
+        "bytes": 1954
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/sources/src/main/UiList_HandleInput.c",
+        "sha256": "2f6f6f1c46df876421f4556962afdb8ac08541da8b44db54a650a5764685f18a",
+        "bytes": 1954
+      },
+      "native": {
+        "owner": "UiList_HandleInput",
+        "source_path": "src/main/UiList_HandleInput.c",
+        "source_sha256": "2f6f6f1c46df876421f4556962afdb8ac08541da8b44db54a650a5764685f18a",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.brief.txt",
+        "brief_sha256": "175ff436bd08e9915f2766954c3d4444a65108967faf05f31205ee19d1026758",
+        "exit_code": 0,
+        "matched": true,
+        "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "decls_sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "decls_rows": 41
+      },
+      "declarations": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_HandleInput.decls.tsv",
+        "sha256": "0c0a8a656f16da095a4e3393f12bd01136d8a0c68fb8ad7dc07e0c27fba414c5",
+        "bytes": 2428
+      }
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "source": {
+        "path": "src/main/UiList_UpdateScrollOffset.c",
+        "sha256": "f821e155e6dbddca3781c8b3441704316552cc248808385c033741a13116a766",
+        "bytes": 734
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/sources/src/main/UiList_UpdateScrollOffset.c",
+        "sha256": "f821e155e6dbddca3781c8b3441704316552cc248808385c033741a13116a766",
+        "bytes": 734
+      },
+      "native": {
+        "owner": "UiList_UpdateScrollOffset",
+        "source_path": "src/main/UiList_UpdateScrollOffset.c",
+        "source_sha256": "f821e155e6dbddca3781c8b3441704316552cc248808385c033741a13116a766",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.brief.txt",
+        "brief_sha256": "858be20fdb7df1495802b4e8e1e9808a8c551d96e1285665e5ad53466ef83fba",
+        "exit_code": 0,
+        "matched": true,
+        "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "decls_sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "decls_rows": 21
+      },
+      "declarations": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_UpdateScrollOffset.decls.tsv",
+        "sha256": "771aa9eb240087f6bdcf369a0e73813ba15374c0c7f7d3398301a2e63328311f",
+        "bytes": 1508
+      }
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "source": {
+        "path": "src/main/UiList_AddScrollbarHitRects.c",
+        "sha256": "0355b4af0afa618b824681d01e33e913431913f4dbd8ca7633a970c682cd0029",
+        "bytes": 1172
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/sources/src/main/UiList_AddScrollbarHitRects.c",
+        "sha256": "0355b4af0afa618b824681d01e33e913431913f4dbd8ca7633a970c682cd0029",
+        "bytes": 1172
+      },
+      "native": {
+        "owner": "UiList_AddScrollbarHitRects",
+        "source_path": "src/main/UiList_AddScrollbarHitRects.c",
+        "source_sha256": "0355b4af0afa618b824681d01e33e913431913f4dbd8ca7633a970c682cd0029",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.brief.txt",
+        "brief_sha256": "2f6bf7716f67dad5736e9ad507b7985b283aa898a148f335749b22c0f88ed24a",
+        "exit_code": 0,
+        "matched": true,
+        "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "decls_sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "decls_rows": 40
+      },
+      "declarations": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/UiList_AddScrollbarHitRects.decls.tsv",
+        "sha256": "f89a41d80304ef0926e288d29151cf75d8b48c24f1805a17b2917ecc0c172a1f",
+        "bytes": 2169
+      }
+    },
+    {
+      "owner": "func_020b3a44",
+      "source": {
+        "path": "src/main/func_020b3a44.c",
+        "sha256": "badd5d18eed887eb6c162ae3914670a13913e0642ede1003e6dd03de31d32664",
+        "bytes": 1621
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/sources/src/main/func_020b3a44.c",
+        "sha256": "badd5d18eed887eb6c162ae3914670a13913e0642ede1003e6dd03de31d32664",
+        "bytes": 1621
+      },
+      "native": {
+        "owner": "func_020b3a44",
+        "source_path": "src/main/func_020b3a44.c",
+        "source_sha256": "badd5d18eed887eb6c162ae3914670a13913e0642ede1003e6dd03de31d32664",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/func_020b3a44.brief.txt",
+        "brief_sha256": "14795346fe088c4f5c72f211eb4d88dc5eee2906d6bbd3ad047536196c3aaf89",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "func_020b3c50",
+      "source": {
+        "path": "src/main/func_020b3c50.c",
+        "sha256": "4f857d521fdadd73b8df0364af3a28c6131e556e9243de74f97c0c069c25000a",
+        "bytes": 631
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/sources/src/main/func_020b3c50.c",
+        "sha256": "4f857d521fdadd73b8df0364af3a28c6131e556e9243de74f97c0c069c25000a",
+        "bytes": 631
+      },
+      "native": {
+        "owner": "func_020b3c50",
+        "source_path": "src/main/func_020b3c50.c",
+        "source_sha256": "4f857d521fdadd73b8df0364af3a28c6131e556e9243de74f97c0c069c25000a",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/func_020b3c50.brief.txt",
+        "brief_sha256": "06b8c56925bddecb15a6ab8b6c184dc2a175d5f2798e579a10127a38b9dcc7d5",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "func_020b3ce8",
+      "source": {
+        "path": "src/main/func_020b3ce8.c",
+        "sha256": "808bc4c7678a0b2f2a3551af65ed3dbd5b7bf60c29e8a3834ead7ea865450d1b",
+        "bytes": 101
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/sources/src/main/func_020b3ce8.c",
+        "sha256": "808bc4c7678a0b2f2a3551af65ed3dbd5b7bf60c29e8a3834ead7ea865450d1b",
+        "bytes": 101
+      },
+      "native": {
+        "owner": "func_020b3ce8",
+        "source_path": "src/main/func_020b3ce8.c",
+        "source_sha256": "808bc4c7678a0b2f2a3551af65ed3dbd5b7bf60c29e8a3834ead7ea865450d1b",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/func_020b3ce8.brief.txt",
+        "brief_sha256": "051da0adceb1852eef590b3ce1fb7eb663e7c785367215c2be17756701875bf7",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "UiList_GetVisibleRowCount",
+      "source": {
+        "path": "src/main/UiList_GetVisibleRowCount.c",
+        "sha256": "c3a78539645f75f9c35cd576fb263950901fe48e4065777f1110feb8fa1b93a0",
+        "bytes": 150
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/sources/src/main/UiList_GetVisibleRowCount.c",
+        "sha256": "c3a78539645f75f9c35cd576fb263950901fe48e4065777f1110feb8fa1b93a0",
+        "bytes": 150
+      },
+      "native": {
+        "owner": "UiList_GetVisibleRowCount",
+        "source_path": "src/main/UiList_GetVisibleRowCount.c",
+        "source_sha256": "c3a78539645f75f9c35cd576fb263950901fe48e4065777f1110feb8fa1b93a0",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/UiList_GetVisibleRowCount.brief.txt",
+        "brief_sha256": "8d4d53fa54427b944d663e1359fbc89fd436a56704fc5f2e90699fb477fefa06",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "UiList_GetVisibleColumnCount",
+      "source": {
+        "path": "src/main/UiList_GetVisibleColumnCount.c",
+        "sha256": "be8508877bd648993c5e5371e6124e1fb5834c7a98167dad7631d2bd80cc211c",
+        "bytes": 162
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/sources/src/main/UiList_GetVisibleColumnCount.c",
+        "sha256": "be8508877bd648993c5e5371e6124e1fb5834c7a98167dad7631d2bd80cc211c",
+        "bytes": 162
+      },
+      "native": {
+        "owner": "UiList_GetVisibleColumnCount",
+        "source_path": "src/main/UiList_GetVisibleColumnCount.c",
+        "source_sha256": "be8508877bd648993c5e5371e6124e1fb5834c7a98167dad7631d2bd80cc211c",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/UiList_GetVisibleColumnCount.brief.txt",
+        "brief_sha256": "1b7a26d531de989a342fe25ceba0de498128ea976773c75ea95b75ef7eddd618",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "HitRects_FindAt",
+      "source": {
+        "path": "src/main/HitRects_FindAt.c",
+        "sha256": "5403797ec53534c2f10165d1c27e44a95d7083f2f200d559df6c8526815576e4",
+        "bytes": 586
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/sources/src/main/HitRects_FindAt.c",
+        "sha256": "5403797ec53534c2f10165d1c27e44a95d7083f2f200d559df6c8526815576e4",
+        "bytes": 586
+      },
+      "native": {
+        "owner": "HitRects_FindAt",
+        "source_path": "src/main/HitRects_FindAt.c",
+        "source_sha256": "5403797ec53534c2f10165d1c27e44a95d7083f2f200d559df6c8526815576e4",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/HitRects_FindAt.brief.txt",
+        "brief_sha256": "8e776c34a81e52e7a70f23c8c22042f0b8f93b8523cbe98c83012907196e8418",
+        "exit_code": 0,
+        "matched": true
+      }
+    }
+  ],
+  "receipts": [
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/receipt.json",
+      "sha256": "1cf211b09891dfe7f8fbe3523f68cd6cdeb6abd2ddaba7183e111ece791a98ba",
+      "bytes": 3348
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/receipt.json",
+      "sha256": "9706a65d391f76a4b830b0faaa9300a9b1759a7cf171a52b3c8ac09049d24287",
+      "bytes": 3131
+    }
+  ],
+  "own_compiler_native_Git_writes": 0
+}

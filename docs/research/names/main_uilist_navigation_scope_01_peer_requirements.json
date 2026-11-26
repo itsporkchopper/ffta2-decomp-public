@@ -1,0 +1,59 @@
+{
+  "status": "MANDATORY_WITH_FINAL_SCOPED_APPROVAL",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/map.tsv",
+    "sha256": "7c1df722a91f3589322777a3db390aa14b1f44f6d36aa74a77adb0b953b32cd7",
+    "bytes": 13182
+  },
+  "literal_map_sha256": "7c1df722a91f3589322777a3db390aa14b1f44f6d36aa74a77adb0b953b32cd7",
+  "literal_Root_scratch_sha256": "7ec75cc9c72528ab7078eb35ffc6eae53b382758801595684b723ea309129a4b",
+  "required_author_metadata": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/final_metadata.json",
+    "sha256": "b022196e5b7136b4d91390c92f7472428b2edbc0415823ca8d23a76184188cb9",
+    "bytes": 3072
+  },
+  "required_author_requirements": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/requirements.json",
+    "sha256": "ffdd36932d8fb5c07c48499d1e73b609b54c11eb2309dc585c6cf706a9ca13e9",
+    "bytes": 2977
+  },
+  "required_independent": [
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/reviewed_map.tsv",
+      "sha256": "7c1df722a91f3589322777a3db390aa14b1f44f6d36aa74a77adb0b953b32cd7",
+      "bytes": 13182
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/initial_capture.json",
+      "sha256": "f7b1724e00ec5814b8a540defb0a5c8b8cbbcdb49b50490cbb9ce04095509407",
+      "bytes": 13251
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/projection_and_binding_proofs.json",
+      "sha256": "5050fc775bcbd0f803fc2126ed06a1953d0116270c273563566845e2f8243a55",
+      "bytes": 82168
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/enclosing_proofs.json",
+      "sha256": "fa4c91d18b4fd4ba2e09babfdbddb1f8541d942fd8c636fd954860d9736e79bd",
+      "bytes": 3214
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/thumb_center_evidence_precision.json",
+      "sha256": "7ee5b8f22a577936eb621e04adb4d08106307a62d6a9c588fbb2af9225f10414",
+      "bytes": 993
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/checker_chronology.json",
+      "sha256": "85bbfd06bb6bfe2ec037fd2a3f8c52ada72590a8db6888d640b7cca356ead7d1",
+      "bytes": 2134
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/report.md",
+      "sha256": "6125870ea0e4c8283a205dd24f19d167a355b06cf2881dd1701c549f4be22a9c",
+      "bytes": 2451
+    }
+  ],
+  "limits": "Exact46 aliases only,3 associated tags; preserve all40 prior/44physical declarations,raw/mixed fields and signedness/type/ABI/control/pads. Governing thumb-center evidence clarification is mandatory without changing executable map.",
+  "next": "Root applies exact4 scratch outputs after source/hash guards and retains actual native/full original-ROM proof. No global alias,config or registry/canonical changes are authorized by this scope approval."
+}

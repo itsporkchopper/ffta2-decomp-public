@@ -1,0 +1,64 @@
+{
+  "status": "FROZEN_AUTHOR_REQUIREMENTS_PENDING_INDEPENDENT_PEER",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/map.tsv",
+    "sha256": "7c1df722a91f3589322777a3db390aa14b1f44f6d36aa74a77adb0b953b32cd7",
+    "bytes": 13182
+  },
+  "Root_check_receipt": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/receipt.json",
+    "sha256": "7ec75cc9c72528ab7078eb35ffc6eae53b382758801595684b723ea309129a4b",
+    "bytes": 2352
+  },
+  "literal_Root_check_sha256": "7ec75cc9c72528ab7078eb35ffc6eae53b382758801595684b723ea309129a4b",
+  "required_artifacts": [
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/map.tsv",
+      "sha256": "7c1df722a91f3589322777a3db390aa14b1f44f6d36aa74a77adb0b953b32cd7",
+      "bytes": 13182
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/semantic_plan.json",
+      "sha256": "9c0e45a91c1eeff914a3f2cffeda3fe4fb612280859d6f9cdd38409ed29964fd",
+      "bytes": 21774
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/whole_field_spans.json",
+      "sha256": "f309422fec06b8b1d98d96571b54db1fdb421fa9801cc02181173af0a1040784",
+      "bytes": 16434
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/retained_bindings.json",
+      "sha256": "59d89287bf9f9d2fca22ac3490464ee84ef8bda265920cd32b3b9aba913fb88d",
+      "bytes": 90974
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/Root_scratch_binding.json",
+      "sha256": "ab745d850104c58118259556f8dba583260d2094c98f387a678c5d28e6436d35",
+      "bytes": 38572
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/complete_models_ROM_and_ABI.json",
+      "sha256": "84977f22f1f54d51cad3e3d4305c30a2ac5af42264205984f22bcdfb21a8a289",
+      "bytes": 45189
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/provenance_and_history.json",
+      "sha256": "f016e929677bd1745cca3311c94af8b73df7c707cdf63c1728ada771768815e1",
+      "bytes": 37808
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/evidence.md",
+      "sha256": "8d4f6364e6a6bef375f67f346d0a53a22765c36f4ab522fd61450d4bd64be7e8",
+      "bytes": 1907
+    }
+  ],
+  "all40_previous_primary_identities_must_remain_exact": true,
+  "no_new_type_layout_or_macro_permissions": true,
+  "all_scope_raw_signed_ABI_limits_mandatory": true,
+  "next_required": [
+    "Independent semantic/numeric/exact scratch binding review.",
+    "Root exact current source check and normal scoped apply matching all four scratch postimages.",
+    "Root actual native and full byte-identical ROM gate."
+  ]
+}

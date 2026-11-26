@@ -1,0 +1,2945 @@
+{
+  "status": "PASS_INDEPENDENT_SCOPE_CLOSED_LEXICAL_TYPED_RECONSTRUCTION_AND_ARM32_LAYOUT_ARITHMETIC",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/author_review8/map.tsv",
+    "sha256": "7c1df722a91f3589322777a3db390aa14b1f44f6d36aa74a77adb0b953b32cd7",
+    "bytes": 13182
+  },
+  "Root_scratch_receipt": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/receipt.json",
+    "sha256": "7ec75cc9c72528ab7078eb35ffc6eae53b382758801595684b723ea309129a4b",
+    "bytes": 2352
+  },
+  "initial_current_native": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/initial_native/receipt.json",
+    "sha256": "1cf211b09891dfe7f8fbe3523f68cd6cdeb6abd2ddaba7183e111ece791a98ba",
+    "bytes": 3348
+  },
+  "support_native": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/scope_support6/receipt.json",
+    "sha256": "9706a65d391f76a4b830b0faaa9300a9b1759a7cf171a52b3c8ac09049d24287",
+    "bytes": 3131
+  },
+  "initial_capture": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/initial_capture.json",
+    "sha256": "f7b1724e00ec5814b8a540defb0a5c8b8cbbcdb49b50490cbb9ce04095509407",
+    "bytes": 13251
+  },
+  "declaration_observations": 195,
+  "selected_primary": 46,
+  "separate_type_tags": 3,
+  "selected_physical": 49,
+  "retained_physical": 146,
+  "counts_by_kind": {
+    "type": 4,
+    "field": 15,
+    "param": 5,
+    "local": 22
+  },
+  "selected_eligibility": [
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "type",
+        "old": "OS",
+        "new": "UiListSignedNavigationFlagAccess",
+        "evidence": "Private signed access view of the existing bit8 read; preserves the complete0xc8 declared span,lo:8 and signedb8:1. No policy/flag enum or ownership claim; no type repair."
+      },
+      "physical_declaration_indices": [
+        33
+      ],
+      "types": [
+        "struct OS"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "field:UiListNavigationView.fa2",
+        "old": "fa2",
+        "new": "cursorColumn",
+        "evidence": "Complete signed16-bit field at original offset0xa2. Existing index is scrollColumn+cursorColumn+columnCount*(scrollRow+cursorRow); certified selection/normalization receivers and current navigation agree. Preserve unchecked/negative states,asymmetric arithmetic and exact whole field."
+      },
+      "physical_declaration_indices": [
+        9
+      ],
+      "types": [
+        "s16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "field:UiListNavigationView.fa4",
+        "old": "fa4",
+        "new": "cursorRow",
+        "evidence": "Complete signed16-bit field at original offset0xa4. Existing index is scrollColumn+cursorColumn+columnCount*(scrollRow+cursorRow); certified selection/normalization receivers and current navigation agree. Preserve unchecked/negative states,asymmetric arithmetic and exact whole field."
+      },
+      "physical_declaration_indices": [
+        10
+      ],
+      "types": [
+        "s16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "field:UiListNavigationView.fa6",
+        "old": "fa6",
+        "new": "scrollRow",
+        "evidence": "Complete signed16-bit field at original offset0xa6. Existing index is scrollColumn+cursorColumn+columnCount*(scrollRow+cursorRow); certified selection/normalization receivers and current navigation agree. Preserve unchecked/negative states,asymmetric arithmetic and exact whole field."
+      },
+      "physical_declaration_indices": [
+        11
+      ],
+      "types": [
+        "s16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "field:UiListNavigationView.fa8",
+        "old": "fa8",
+        "new": "scrollColumn",
+        "evidence": "Complete signed16-bit field at original offset0xa8. Existing index is scrollColumn+cursorColumn+columnCount*(scrollRow+cursorRow); certified selection/normalization receivers and current navigation agree. Preserve unchecked/negative states,asymmetric arithmetic and exact whole field."
+      },
+      "physical_declaration_indices": [
+        12
+      ],
+      "types": [
+        "s16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_HandleInput",
+        "scope": "field:UiListInputView.fa2",
+        "old": "fa2",
+        "new": "cursorColumn",
+        "evidence": "Complete signed16-bit field at original offset0xa2. Existing index is scrollColumn+cursorColumn+columnCount*(scrollRow+cursorRow); certified selection/normalization receivers and current navigation agree. Preserve unchecked/negative states,asymmetric arithmetic and exact whole field."
+      },
+      "physical_declaration_indices": [
+        99
+      ],
+      "types": [
+        "s16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_HandleInput",
+        "scope": "field:UiListInputView.fa4",
+        "old": "fa4",
+        "new": "cursorRow",
+        "evidence": "Complete signed16-bit field at original offset0xa4. Existing index is scrollColumn+cursorColumn+columnCount*(scrollRow+cursorRow); certified selection/normalization receivers and current navigation agree. Preserve unchecked/negative states,asymmetric arithmetic and exact whole field."
+      },
+      "physical_declaration_indices": [
+        100
+      ],
+      "types": [
+        "s16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_HandleInput",
+        "scope": "field:UiListInputView.fa6",
+        "old": "fa6",
+        "new": "scrollRow",
+        "evidence": "Complete signed16-bit field at original offset0xa6. Existing index is scrollColumn+cursorColumn+columnCount*(scrollRow+cursorRow); certified selection/normalization receivers and current navigation agree. Preserve unchecked/negative states,asymmetric arithmetic and exact whole field."
+      },
+      "physical_declaration_indices": [
+        101
+      ],
+      "types": [
+        "s16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_HandleInput",
+        "scope": "field:UiListInputView.fa8",
+        "old": "fa8",
+        "new": "scrollColumn",
+        "evidence": "Complete signed16-bit field at original offset0xa8. Existing index is scrollColumn+cursorColumn+columnCount*(scrollRow+cursorRow); certified selection/normalization receivers and current navigation agree. Preserve unchecked/negative states,asymmetric arithmetic and exact whole field."
+      },
+      "physical_declaration_indices": [
+        102
+      ],
+      "types": [
+        "s16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "param:UiList_UpdateNavigation",
+        "old": "k8",
+        "new": "navigationKeys",
+        "evidence": "Describes actual use only: directional navigation mask or raw bits consumed by touch paths. No key-repeat producer,hardware enum or completeness assertion; preserves original type,caller/callee width mismatch,all masks and guards."
+      },
+      "physical_declaration_indices": [
+        65
+      ],
+      "types": [
+        "u16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "param:UiList_UpdateNavigation",
+        "old": "k5",
+        "new": "touchInputBits",
+        "evidence": "Describes actual use only: directional navigation mask or raw bits consumed by touch paths. No key-repeat producer,hardware enum or completeness assertion; preserves original type,caller/callee width mismatch,all masks and guards."
+      },
+      "physical_declaration_indices": [
+        67
+      ],
+      "types": [
+        "u16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_HandleInput",
+        "scope": "param:UiList_HandleInput",
+        "old": "a",
+        "new": "navigationKeys",
+        "evidence": "Describes actual use only: directional navigation mask or raw bits consumed by touch paths. No key-repeat producer,hardware enum or completeness assertion; preserves original type,caller/callee width mismatch,all masks and guards."
+      },
+      "physical_declaration_indices": [
+        127
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_HandleInput",
+        "scope": "param:UiList_HandleInput",
+        "old": "x",
+        "new": "touchInputBits",
+        "evidence": "Describes actual use only: directional navigation mask or raw bits consumed by touch paths. No key-repeat producer,hardware enum or completeness assertion; preserves original type,caller/callee width mismatch,all masks and guards."
+      },
+      "physical_declaration_indices": [
+        129
+      ],
+      "types": [
+        "u16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "local:UiList_UpdateNavigation:line72",
+        "old": "old20",
+        "new": "previousCursorRow",
+        "evidence": "Snapshot of the matching signed16 cursor/scroll field before navigation; compared after mutations to suppress changed when original coordinates match. Existing s32 carrier remains."
+      },
+      "physical_declaration_indices": [
+        73
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "local:UiList_UpdateNavigation:line73",
+        "old": "old1c",
+        "new": "previousCursorColumn",
+        "evidence": "Snapshot of the matching signed16 cursor/scroll field before navigation; compared after mutations to suppress changed when original coordinates match. Existing s32 carrier remains."
+      },
+      "physical_declaration_indices": [
+        74
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "local:UiList_UpdateNavigation:line74",
+        "old": "old18",
+        "new": "previousScrollRow",
+        "evidence": "Snapshot of the matching signed16 cursor/scroll field before navigation; compared after mutations to suppress changed when original coordinates match. Existing s32 carrier remains."
+      },
+      "physical_declaration_indices": [
+        75
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "local:UiList_UpdateNavigation:line75",
+        "old": "old14",
+        "new": "previousScrollColumn",
+        "evidence": "Snapshot of the matching signed16 cursor/scroll field before navigation; compared after mutations to suppress changed when original coordinates match. Existing s32 carrier remains."
+      },
+      "physical_declaration_indices": [
+        76
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "local:UiList_UpdateNavigation:line162",
+        "old": "sc",
+        "new": "scrollbarInnerHeight",
+        "evidence": "cellHeight*visibleRows-0x18 algebraic inner span; not the entire hit-rectangle height. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks."
+      },
+      "physical_declaration_indices": [
+        82
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "local:UiList_UpdateNavigation:line163",
+        "old": "s8",
+        "new": "thumbHeight",
+        "evidence": "visibleRows*innerHeight/totalRows, retaining signed division and no zero/range repair. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks."
+      },
+      "physical_declaration_indices": [
+        83
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "local:UiList_UpdateNavigation:line164",
+        "old": "s4",
+        "new": "totalRows",
+        "evidence": "original rowCount copied to signed32 carrier. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks."
+      },
+      "physical_declaration_indices": [
+        84
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "local:UiList_UpdateNavigation:line165",
+        "old": "q",
+        "new": "scrollRowQuotient",
+        "evidence": "signed quotient of scrollColumn+cursorColumn+columnCount*scrollRow by columnCount,without validity assumption. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks."
+      },
+      "physical_declaration_indices": [
+        85
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "local:UiList_UpdateNavigation:line166",
+        "old": "a1",
+        "new": "thumbCenterOffset",
+        "evidence": "narrowed thumbOffset+thumbHeight/2,relative to hit-rectangle top. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks."
+      },
+      "physical_declaration_indices": [
+        86
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "local:UiList_UpdateNavigation:line168",
+        "old": "hq",
+        "new": "thumbOffset",
+        "evidence": "original u16-narrowed scaled quotient or innerHeight-thumbHeight fallback. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks."
+      },
+      "physical_declaration_indices": [
+        88
+      ],
+      "types": [
+        "u16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "local:UiList_UpdateNavigation:line169",
+        "old": "ip",
+        "new": "hitRectTop",
+        "evidence": "y0 word from selected existing20-byte hit record. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks."
+      },
+      "physical_declaration_indices": [
+        89
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "local:UiList_UpdateNavigation:line170",
+        "old": "a0",
+        "new": "thumbBottomOffset",
+        "evidence": "thumbCenterOffset+thumbHeight/2; both original rounding operations remain separate. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks."
+      },
+      "physical_declaration_indices": [
+        90
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "local:UiList_UpdateNavigation:line171",
+        "old": "k",
+        "new": "hitRectByteOffset",
+        "evidence": "original hit index multiplied by0x14; no bounds added. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks."
+      },
+      "physical_declaration_indices": [
+        91
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateNavigation",
+        "scope": "local:UiList_UpdateNavigation:line172",
+        "old": "p4",
+        "new": "hitRectY0Base",
+        "evidence": "hit-rectangle storage+4,base of first y0 word with0x14-byte stride. Full current body and certified record/selection receivers establish the exact role; preserve widths,overflow,narrowing and raw masks."
+      },
+      "physical_declaration_indices": [
+        92
+      ],
+      "types": [
+        "u8 *"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_HandleInput",
+        "scope": "local:UiList_HandleInput:line31",
+        "old": "cur",
+        "new": "itemIndex",
+        "evidence": "Original linear item index or signed itemCount comparison limit. Preserves cur<lim only,including lack of nonnegative validation and existing null branches."
+      },
+      "physical_declaration_indices": [
+        130
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_HandleInput",
+        "scope": "local:UiList_HandleInput:line32",
+        "old": "lim",
+        "new": "itemLimit",
+        "evidence": "Original linear item index or signed itemCount comparison limit. Preserves cur<lim only,including lack of nonnegative validation and existing null branches."
+      },
+      "physical_declaration_indices": [
+        131
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateScrollOffset",
+        "scope": "local:UiList_UpdateScrollOffset:line22",
+        "old": "a",
+        "new": "negativeScrollColumn",
+        "evidence": "Existing negated scroll coordinate or its cell-dimension product assigned to child x/y. Preserve signed32 negation,signed16 product narrowing,y-before-x store order and actual one-formal ABI despite surplus caller operands."
+      },
+      "physical_declaration_indices": [
+        150
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateScrollOffset",
+        "scope": "local:UiList_UpdateScrollOffset:line23",
+        "old": "b",
+        "new": "negativeScrollRow",
+        "evidence": "Existing negated scroll coordinate or its cell-dimension product assigned to child x/y. Preserve signed32 negation,signed16 product narrowing,y-before-x store order and actual one-formal ABI despite surplus caller operands."
+      },
+      "physical_declaration_indices": [
+        151
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateScrollOffset",
+        "scope": "local:UiList_UpdateScrollOffset:line24",
+        "old": "x",
+        "new": "childX",
+        "evidence": "Existing negated scroll coordinate or its cell-dimension product assigned to child x/y. Preserve signed32 negation,signed16 product narrowing,y-before-x store order and actual one-formal ABI despite surplus caller operands."
+      },
+      "physical_declaration_indices": [
+        152
+      ],
+      "types": [
+        "s16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_UpdateScrollOffset",
+        "scope": "local:UiList_UpdateScrollOffset:line25",
+        "old": "y",
+        "new": "childY",
+        "evidence": "Existing negated scroll coordinate or its cell-dimension product assigned to child x/y. Preserve signed32 negation,signed16 product narrowing,y-before-x store order and actual one-formal ABI despite surplus caller operands."
+      },
+      "physical_declaration_indices": [
+        153
+      ],
+      "types": [
+        "s16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_AddScrollbarHitRects",
+        "scope": "type",
+        "old": "P",
+        "new": "UiListScrollbarPositionAccess",
+        "evidence": "Private complete declared per-file access/rectangle view only. Preserve all fields,pads,raw bits,order,widths and ARM32 sizeof. Both existing physical tag and typedef spelling are one primary operation; no global complete-owner or layout repair claim."
+      },
+      "physical_declaration_indices": [
+        155,
+        159
+      ],
+      "types": [
+        "",
+        "struct P"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_AddScrollbarHitRects",
+        "scope": "type",
+        "old": "W",
+        "new": "UiListScrollbarGeometryAccess",
+        "evidence": "Private complete declared per-file access/rectangle view only. Preserve all fields,pads,raw bits,order,widths and ARM32 sizeof. Both existing physical tag and typedef spelling are one primary operation; no global complete-owner or layout repair claim."
+      },
+      "physical_declaration_indices": [
+        160,
+        178
+      ],
+      "types": [
+        "",
+        "struct W"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_AddScrollbarHitRects",
+        "scope": "type",
+        "old": "Rc",
+        "new": "UiListScrollbarHitRect",
+        "evidence": "Private complete declared per-file access/rectangle view only. Preserve all fields,pads,raw bits,order,widths and ARM32 sizeof. Both existing physical tag and typedef spelling are one primary operation; no global complete-owner or layout repair claim."
+      },
+      "physical_declaration_indices": [
+        179,
+        184
+      ],
+      "types": [
+        "",
+        "struct Rc"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_AddScrollbarHitRects",
+        "scope": "field:P.f1c",
+        "old": "f1c",
+        "new": "x",
+        "evidence": "Whole existing field: first signed16 additive coordinate. Exact original span/type/order retained; no classification of neighboring pads or flags."
+      },
+      "physical_declaration_indices": [
+        157
+      ],
+      "types": [
+        "s16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_AddScrollbarHitRects",
+        "scope": "field:P.f1e",
+        "old": "f1e",
+        "new": "y",
+        "evidence": "Whole existing field: second signed16 additive coordinate. Exact original span/type/order retained; no classification of neighboring pads or flags."
+      },
+      "physical_declaration_indices": [
+        158
+      ],
+      "types": [
+        "s16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_AddScrollbarHitRects",
+        "scope": "field:W.f1c",
+        "old": "f1c",
+        "new": "x",
+        "evidence": "Whole existing field: own signed16 X contribution. Exact original span/type/order retained; no classification of neighboring pads or flags."
+      },
+      "physical_declaration_indices": [
+        162
+      ],
+      "types": [
+        "s16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_AddScrollbarHitRects",
+        "scope": "field:W.f1e",
+        "old": "f1e",
+        "new": "y",
+        "evidence": "Whole existing field: own signed16 Y contribution. Exact original span/type/order retained; no classification of neighboring pads or flags."
+      },
+      "physical_declaration_indices": [
+        163
+      ],
+      "types": [
+        "s16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_AddScrollbarHitRects",
+        "scope": "field:W.f80",
+        "old": "f80",
+        "new": "positionBase",
+        "evidence": "Whole existing field: existing pointer providing the other additive x/y position,without parent/ownership assertion. Exact original span/type/order retained; no classification of neighboring pads or flags."
+      },
+      "physical_declaration_indices": [
+        166
+      ],
+      "types": [
+        "P *"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_AddScrollbarHitRects",
+        "scope": "field:W.f96",
+        "old": "f96",
+        "new": "cellHeight",
+        "evidence": "Whole existing field: same signed16 cell-height slot consumed by navigation/offset math. Exact original span/type/order retained; no classification of neighboring pads or flags."
+      },
+      "physical_declaration_indices": [
+        168
+      ],
+      "types": [
+        "s16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_AddScrollbarHitRects",
+        "scope": "field:W.fae",
+        "old": "fae",
+        "new": "scrollbarXOffset",
+        "evidence": "Whole existing field: signed16 value added to constructed scrollbar X after the existing side branch. Exact original span/type/order retained; no classification of neighboring pads or flags."
+      },
+      "physical_declaration_indices": [
+        172
+      ],
+      "types": [
+        "s16"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_AddScrollbarHitRects",
+        "scope": "param:UiList_AddScrollbarHitRects",
+        "old": "dst",
+        "new": "hitRectList",
+        "evidence": "Existing destination passed unchanged to HitRects_Add for track and two cap rectangles with separate flag2. No new destination capacity/ownership/extent guarantee."
+      },
+      "physical_declaration_indices": [
+        190
+      ],
+      "types": [
+        "void *"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_AddScrollbarHitRects",
+        "scope": "local:UiList_AddScrollbarHitRects:line39",
+        "old": "x",
+        "new": "scrollbarX",
+        "evidence": "Constructed hit-rectangle X or top Y from the two existing additive position views and original offsets. Preserve side branch,raw horizontal adjustment and signed arithmetic; no screen-space or renderer-motion guarantee."
+      },
+      "physical_declaration_indices": [
+        192
+      ],
+      "types": [
+        "s32"
+      ]
+    },
+    {
+      "row": {
+        "function_symbol": "UiList_AddScrollbarHitRects",
+        "scope": "local:UiList_AddScrollbarHitRects:line39",
+        "old": "y",
+        "new": "scrollbarTop",
+        "evidence": "Constructed hit-rectangle X or top Y from the two existing additive position views and original offsets. Preserve side branch,raw horizontal adjustment and signed arithmetic; no screen-space or renderer-motion guarantee."
+      },
+      "physical_declaration_indices": [
+        193
+      ],
+      "types": [
+        "s32"
+      ]
+    }
+  ],
+  "outputs": [
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "before": {
+        "path": "src/main/UiList_AddScrollbarHitRects.c",
+        "sha256": "0355b4af0afa618b824681d01e33e913431913f4dbd8ca7633a970c682cd0029",
+        "bytes": 1172
+      },
+      "Root_proposal": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/scratch/main/UiList_AddScrollbarHitRects.c",
+        "sha256": "75950520be6fcf5d6d4824bedacdddf8f51377eed428f880d660cb5c00a2998f",
+        "bytes": 1651
+      },
+      "identifier_edits": 42,
+      "edits": [
+        {
+          "start": 35,
+          "end": 36,
+          "old": "P",
+          "new": "UiListScrollbarPositionAccess",
+          "scope": "type",
+          "line": 3
+        },
+        {
+          "start": 65,
+          "end": 68,
+          "old": "f1c",
+          "new": "x",
+          "scope": "field:P.f1c",
+          "line": 5
+        },
+        {
+          "start": 78,
+          "end": 81,
+          "old": "f1e",
+          "new": "y",
+          "scope": "field:P.f1e",
+          "line": 6
+        },
+        {
+          "start": 85,
+          "end": 86,
+          "old": "P",
+          "new": "UiListScrollbarPositionAccess",
+          "scope": "type",
+          "line": 7
+        },
+        {
+          "start": 104,
+          "end": 105,
+          "old": "W",
+          "new": "UiListScrollbarGeometryAccess",
+          "scope": "type",
+          "line": 9
+        },
+        {
+          "start": 135,
+          "end": 138,
+          "old": "f1c",
+          "new": "x",
+          "scope": "field:W.f1c",
+          "line": 11
+        },
+        {
+          "start": 148,
+          "end": 151,
+          "old": "f1e",
+          "new": "y",
+          "scope": "field:W.f1e",
+          "line": 12
+        },
+        {
+          "start": 189,
+          "end": 190,
+          "old": "P",
+          "new": "UiListScrollbarPositionAccess",
+          "scope": "type",
+          "line": 15
+        },
+        {
+          "start": 192,
+          "end": 195,
+          "old": "f80",
+          "new": "positionBase",
+          "scope": "field:W.f80",
+          "line": 15
+        },
+        {
+          "start": 224,
+          "end": 227,
+          "old": "f96",
+          "new": "cellHeight",
+          "scope": "field:W.f96",
+          "line": 17
+        },
+        {
+          "start": 282,
+          "end": 285,
+          "old": "fae",
+          "new": "scrollbarXOffset",
+          "scope": "field:W.fae",
+          "line": 21
+        },
+        {
+          "start": 375,
+          "end": 376,
+          "old": "W",
+          "new": "UiListScrollbarGeometryAccess",
+          "scope": "type",
+          "line": 27
+        },
+        {
+          "start": 394,
+          "end": 396,
+          "old": "Rc",
+          "new": "UiListScrollbarHitRect",
+          "scope": "type",
+          "line": 29
+        },
+        {
+          "start": 425,
+          "end": 427,
+          "old": "Rc",
+          "new": "UiListScrollbarHitRect",
+          "scope": "type",
+          "line": 31
+        },
+        {
+          "start": 467,
+          "end": 468,
+          "old": "W",
+          "new": "UiListScrollbarGeometryAccess",
+          "scope": "type",
+          "line": 33
+        },
+        {
+          "start": 510,
+          "end": 512,
+          "old": "Rc",
+          "new": "UiListScrollbarHitRect",
+          "scope": "type",
+          "line": 34
+        },
+        {
+          "start": 559,
+          "end": 560,
+          "old": "W",
+          "new": "UiListScrollbarGeometryAccess",
+          "scope": "type",
+          "line": 36
+        },
+        {
+          "start": 574,
+          "end": 577,
+          "old": "dst",
+          "new": "hitRectList",
+          "scope": "param:UiList_AddScrollbarHitRects",
+          "line": 36
+        },
+        {
+          "start": 585,
+          "end": 587,
+          "old": "Rc",
+          "new": "UiListScrollbarHitRect",
+          "scope": "type",
+          "line": 38
+        },
+        {
+          "start": 602,
+          "end": 603,
+          "old": "x",
+          "new": "scrollbarX",
+          "scope": "local:UiList_AddScrollbarHitRects:line39",
+          "line": 39
+        },
+        {
+          "start": 605,
+          "end": 606,
+          "old": "y",
+          "new": "scrollbarTop",
+          "scope": "local:UiList_AddScrollbarHitRects:line39",
+          "line": 39
+        },
+        {
+          "start": 689,
+          "end": 692,
+          "old": "f96",
+          "new": "cellHeight",
+          "scope": "field:W.f96",
+          "line": 44
+        },
+        {
+          "start": 732,
+          "end": 733,
+          "old": "x",
+          "new": "scrollbarX",
+          "scope": "local:UiList_AddScrollbarHitRects:line39",
+          "line": 45
+        },
+        {
+          "start": 742,
+          "end": 745,
+          "old": "f80",
+          "new": "positionBase",
+          "scope": "field:W.f80",
+          "line": 45
+        },
+        {
+          "start": 747,
+          "end": 750,
+          "old": "f1c",
+          "new": "x",
+          "scope": "field:P.f1c",
+          "line": 45
+        },
+        {
+          "start": 759,
+          "end": 762,
+          "old": "f1c",
+          "new": "x",
+          "scope": "field:W.f1c",
+          "line": 45
+        },
+        {
+          "start": 772,
+          "end": 773,
+          "old": "y",
+          "new": "scrollbarTop",
+          "scope": "local:UiList_AddScrollbarHitRects:line39",
+          "line": 46
+        },
+        {
+          "start": 782,
+          "end": 785,
+          "old": "f80",
+          "new": "positionBase",
+          "scope": "field:W.f80",
+          "line": 46
+        },
+        {
+          "start": 787,
+          "end": 790,
+          "old": "f1e",
+          "new": "y",
+          "scope": "field:P.f1e",
+          "line": 46
+        },
+        {
+          "start": 799,
+          "end": 802,
+          "old": "f1e",
+          "new": "y",
+          "scope": "field:W.f1e",
+          "line": 46
+        },
+        {
+          "start": 841,
+          "end": 842,
+          "old": "x",
+          "new": "scrollbarX",
+          "scope": "local:UiList_AddScrollbarHitRects:line39",
+          "line": 48
+        },
+        {
+          "start": 871,
+          "end": 872,
+          "old": "x",
+          "new": "scrollbarX",
+          "scope": "local:UiList_AddScrollbarHitRects:line39",
+          "line": 50
+        },
+        {
+          "start": 882,
+          "end": 885,
+          "old": "fae",
+          "new": "scrollbarXOffset",
+          "scope": "field:W.fae",
+          "line": 50
+        },
+        {
+          "start": 901,
+          "end": 902,
+          "old": "x",
+          "new": "scrollbarX",
+          "scope": "local:UiList_AddScrollbarHitRects:line39",
+          "line": 51
+        },
+        {
+          "start": 918,
+          "end": 919,
+          "old": "x",
+          "new": "scrollbarX",
+          "scope": "local:UiList_AddScrollbarHitRects:line39",
+          "line": 52
+        },
+        {
+          "start": 941,
+          "end": 942,
+          "old": "y",
+          "new": "scrollbarTop",
+          "scope": "local:UiList_AddScrollbarHitRects:line39",
+          "line": 53
+        },
+        {
+          "start": 959,
+          "end": 960,
+          "old": "y",
+          "new": "scrollbarTop",
+          "scope": "local:UiList_AddScrollbarHitRects:line39",
+          "line": 54
+        },
+        {
+          "start": 1006,
+          "end": 1009,
+          "old": "dst",
+          "new": "hitRectList",
+          "scope": "param:UiList_AddScrollbarHitRects",
+          "line": 56
+        },
+        {
+          "start": 1036,
+          "end": 1037,
+          "old": "y",
+          "new": "scrollbarTop",
+          "scope": "local:UiList_AddScrollbarHitRects:line39",
+          "line": 57
+        },
+        {
+          "start": 1053,
+          "end": 1054,
+          "old": "y",
+          "new": "scrollbarTop",
+          "scope": "local:UiList_AddScrollbarHitRects:line39",
+          "line": 58
+        },
+        {
+          "start": 1079,
+          "end": 1082,
+          "old": "dst",
+          "new": "hitRectList",
+          "scope": "param:UiList_AddScrollbarHitRects",
+          "line": 59
+        },
+        {
+          "start": 1154,
+          "end": 1157,
+          "old": "dst",
+          "new": "hitRectList",
+          "scope": "param:UiList_AddScrollbarHitRects",
+          "line": 62
+        }
+      ],
+      "strict_inverse": true,
+      "all_declared_layouts": [
+        {
+          "record": "P",
+          "size": 32,
+          "alignment": 2,
+          "fields_exact": true
+        },
+        {
+          "record": "W",
+          "size": 200,
+          "alignment": 4,
+          "fields_exact": true
+        },
+        {
+          "record": "Rc",
+          "size": 16,
+          "alignment": 4,
+          "fields_exact": true
+        }
+      ]
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "before": {
+        "path": "src/main/UiList_HandleInput.c",
+        "sha256": "2f6f6f1c46df876421f4556962afdb8ac08541da8b44db54a650a5764685f18a",
+        "bytes": 1954
+      },
+      "Root_proposal": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/scratch/main/UiList_HandleInput.c",
+        "sha256": "28e094d51944a1e153a0d50bea5173561d0eebf341efac795bd138d83612c1dd",
+        "bytes": 2108
+      },
+      "identifier_edits": 19,
+      "edits": [
+        {
+          "start": 154,
+          "end": 157,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListInputView.fa2",
+          "line": 9
+        },
+        {
+          "start": 167,
+          "end": 170,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListInputView.fa4",
+          "line": 10
+        },
+        {
+          "start": 180,
+          "end": 183,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListInputView.fa6",
+          "line": 11
+        },
+        {
+          "start": 193,
+          "end": 196,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListInputView.fa8",
+          "line": 12
+        },
+        {
+          "start": 739,
+          "end": 740,
+          "old": "a",
+          "new": "navigationKeys",
+          "scope": "param:UiList_HandleInput",
+          "line": 29
+        },
+        {
+          "start": 753,
+          "end": 754,
+          "old": "x",
+          "new": "touchInputBits",
+          "scope": "param:UiList_HandleInput",
+          "line": 29
+        },
+        {
+          "start": 766,
+          "end": 769,
+          "old": "cur",
+          "new": "itemIndex",
+          "scope": "local:UiList_HandleInput:line31",
+          "line": 31
+        },
+        {
+          "start": 779,
+          "end": 782,
+          "old": "lim",
+          "new": "itemLimit",
+          "scope": "local:UiList_HandleInput:line32",
+          "line": 32
+        },
+        {
+          "start": 951,
+          "end": 952,
+          "old": "a",
+          "new": "navigationKeys",
+          "scope": "param:UiList_HandleInput",
+          "line": 41
+        },
+        {
+          "start": 957,
+          "end": 958,
+          "old": "x",
+          "new": "touchInputBits",
+          "scope": "param:UiList_HandleInput",
+          "line": 41
+        },
+        {
+          "start": 1350,
+          "end": 1353,
+          "old": "cur",
+          "new": "itemIndex",
+          "scope": "local:UiList_HandleInput:line31",
+          "line": 52
+        },
+        {
+          "start": 1388,
+          "end": 1391,
+          "old": "cur",
+          "new": "itemIndex",
+          "scope": "local:UiList_HandleInput:line31",
+          "line": 54
+        },
+        {
+          "start": 1421,
+          "end": 1424,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListInputView.fa6",
+          "line": 54
+        },
+        {
+          "start": 1433,
+          "end": 1436,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListInputView.fa4",
+          "line": 54
+        },
+        {
+          "start": 1447,
+          "end": 1450,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListInputView.fa8",
+          "line": 54
+        },
+        {
+          "start": 1459,
+          "end": 1462,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListInputView.fa2",
+          "line": 54
+        },
+        {
+          "start": 1483,
+          "end": 1486,
+          "old": "lim",
+          "new": "itemLimit",
+          "scope": "local:UiList_HandleInput:line32",
+          "line": 56
+        },
+        {
+          "start": 1534,
+          "end": 1537,
+          "old": "cur",
+          "new": "itemIndex",
+          "scope": "local:UiList_HandleInput:line31",
+          "line": 57
+        },
+        {
+          "start": 1540,
+          "end": 1543,
+          "old": "lim",
+          "new": "itemLimit",
+          "scope": "local:UiList_HandleInput:line32",
+          "line": 57
+        }
+      ],
+      "strict_inverse": true,
+      "all_declared_layouts": [
+        {
+          "record": "UiListInputView",
+          "size": 200,
+          "alignment": 4,
+          "fields_exact": true
+        }
+      ]
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "before": {
+        "path": "src/main/UiList_UpdateNavigation.c",
+        "sha256": "f016f29bc4c3ebefd7b67fd7fafe2f56a89e32996c5e01051a248aebddda2bc4",
+        "bytes": 10912
+      },
+      "Root_proposal": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/scratch/main/UiList_UpdateNavigation.c",
+        "sha256": "dacec28c9d8e89caac13aae6f74e3c33352de9b43dfbee0ffc227963d88a83aa",
+        "bytes": 12553
+      },
+      "identifier_edits": 166,
+      "edits": [
+        {
+          "start": 215,
+          "end": 218,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 12
+        },
+        {
+          "start": 228,
+          "end": 231,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 13
+        },
+        {
+          "start": 241,
+          "end": 244,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 14
+        },
+        {
+          "start": 254,
+          "end": 257,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 15
+        },
+        {
+          "start": 584,
+          "end": 586,
+          "old": "OS",
+          "new": "UiListSignedNavigationFlagAccess",
+          "scope": "type",
+          "line": 33
+        },
+        {
+          "start": 1373,
+          "end": 1376,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 51
+        },
+        {
+          "start": 1385,
+          "end": 1388,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 51
+        },
+        {
+          "start": 1418,
+          "end": 1421,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 51
+        },
+        {
+          "start": 1430,
+          "end": 1433,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 51
+        },
+        {
+          "start": 1635,
+          "end": 1638,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 60
+        },
+        {
+          "start": 1647,
+          "end": 1650,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 60
+        },
+        {
+          "start": 1680,
+          "end": 1683,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 60
+        },
+        {
+          "start": 1692,
+          "end": 1695,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 60
+        },
+        {
+          "start": 1842,
+          "end": 1844,
+          "old": "k8",
+          "new": "navigationKeys",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 65
+        },
+        {
+          "start": 1860,
+          "end": 1862,
+          "old": "k5",
+          "new": "touchInputBits",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 65
+        },
+        {
+          "start": 1973,
+          "end": 1978,
+          "old": "old20",
+          "new": "previousCursorRow",
+          "scope": "local:UiList_UpdateNavigation:line72",
+          "line": 72
+        },
+        {
+          "start": 1988,
+          "end": 1993,
+          "old": "old1c",
+          "new": "previousCursorColumn",
+          "scope": "local:UiList_UpdateNavigation:line73",
+          "line": 73
+        },
+        {
+          "start": 2003,
+          "end": 2008,
+          "old": "old18",
+          "new": "previousScrollRow",
+          "scope": "local:UiList_UpdateNavigation:line74",
+          "line": 74
+        },
+        {
+          "start": 2018,
+          "end": 2023,
+          "old": "old14",
+          "new": "previousScrollColumn",
+          "scope": "local:UiList_UpdateNavigation:line75",
+          "line": 75
+        },
+        {
+          "start": 2404,
+          "end": 2409,
+          "old": "old20",
+          "new": "previousCursorRow",
+          "scope": "local:UiList_UpdateNavigation:line72",
+          "line": 91
+        },
+        {
+          "start": 2418,
+          "end": 2421,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 91
+        },
+        {
+          "start": 2427,
+          "end": 2432,
+          "old": "old1c",
+          "new": "previousCursorColumn",
+          "scope": "local:UiList_UpdateNavigation:line73",
+          "line": 92
+        },
+        {
+          "start": 2441,
+          "end": 2444,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 92
+        },
+        {
+          "start": 2450,
+          "end": 2455,
+          "old": "old18",
+          "new": "previousScrollRow",
+          "scope": "local:UiList_UpdateNavigation:line74",
+          "line": 93
+        },
+        {
+          "start": 2464,
+          "end": 2467,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 93
+        },
+        {
+          "start": 2473,
+          "end": 2478,
+          "old": "old14",
+          "new": "previousScrollColumn",
+          "scope": "local:UiList_UpdateNavigation:line75",
+          "line": 94
+        },
+        {
+          "start": 2487,
+          "end": 2490,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 94
+        },
+        {
+          "start": 2650,
+          "end": 2652,
+          "old": "k5",
+          "new": "touchInputBits",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 98
+        },
+        {
+          "start": 2897,
+          "end": 2899,
+          "old": "k5",
+          "new": "touchInputBits",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 104
+        },
+        {
+          "start": 3408,
+          "end": 3411,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 121
+        },
+        {
+          "start": 3415,
+          "end": 3420,
+          "old": "old20",
+          "new": "previousCursorRow",
+          "scope": "local:UiList_UpdateNavigation:line72",
+          "line": 121
+        },
+        {
+          "start": 3430,
+          "end": 3433,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 121
+        },
+        {
+          "start": 3437,
+          "end": 3442,
+          "old": "old18",
+          "new": "previousScrollRow",
+          "scope": "local:UiList_UpdateNavigation:line74",
+          "line": 121
+        },
+        {
+          "start": 3452,
+          "end": 3455,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 121
+        },
+        {
+          "start": 3459,
+          "end": 3464,
+          "old": "old1c",
+          "new": "previousCursorColumn",
+          "scope": "local:UiList_UpdateNavigation:line73",
+          "line": 121
+        },
+        {
+          "start": 3474,
+          "end": 3477,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 121
+        },
+        {
+          "start": 3481,
+          "end": 3486,
+          "old": "old14",
+          "new": "previousScrollColumn",
+          "scope": "local:UiList_UpdateNavigation:line75",
+          "line": 121
+        },
+        {
+          "start": 3625,
+          "end": 3627,
+          "old": "k5",
+          "new": "touchInputBits",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 130
+        },
+        {
+          "start": 3764,
+          "end": 3766,
+          "old": "OS",
+          "new": "UiListSignedNavigationFlagAccess",
+          "scope": "type",
+          "line": 133
+        },
+        {
+          "start": 4369,
+          "end": 4371,
+          "old": "k5",
+          "new": "touchInputBits",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 154
+        },
+        {
+          "start": 4748,
+          "end": 4750,
+          "old": "sc",
+          "new": "scrollbarInnerHeight",
+          "scope": "local:UiList_UpdateNavigation:line162",
+          "line": 162
+        },
+        {
+          "start": 4764,
+          "end": 4766,
+          "old": "s8",
+          "new": "thumbHeight",
+          "scope": "local:UiList_UpdateNavigation:line163",
+          "line": 163
+        },
+        {
+          "start": 4780,
+          "end": 4782,
+          "old": "s4",
+          "new": "totalRows",
+          "scope": "local:UiList_UpdateNavigation:line164",
+          "line": 164
+        },
+        {
+          "start": 4796,
+          "end": 4797,
+          "old": "q",
+          "new": "scrollRowQuotient",
+          "scope": "local:UiList_UpdateNavigation:line165",
+          "line": 165
+        },
+        {
+          "start": 4811,
+          "end": 4813,
+          "old": "a1",
+          "new": "thumbCenterOffset",
+          "scope": "local:UiList_UpdateNavigation:line166",
+          "line": 166
+        },
+        {
+          "start": 4843,
+          "end": 4845,
+          "old": "hq",
+          "new": "thumbOffset",
+          "scope": "local:UiList_UpdateNavigation:line168",
+          "line": 168
+        },
+        {
+          "start": 4859,
+          "end": 4861,
+          "old": "ip",
+          "new": "hitRectTop",
+          "scope": "local:UiList_UpdateNavigation:line169",
+          "line": 169
+        },
+        {
+          "start": 4875,
+          "end": 4877,
+          "old": "a0",
+          "new": "thumbBottomOffset",
+          "scope": "local:UiList_UpdateNavigation:line170",
+          "line": 170
+        },
+        {
+          "start": 4891,
+          "end": 4892,
+          "old": "k",
+          "new": "hitRectByteOffset",
+          "scope": "local:UiList_UpdateNavigation:line171",
+          "line": 171
+        },
+        {
+          "start": 4906,
+          "end": 4908,
+          "old": "p4",
+          "new": "hitRectY0Base",
+          "scope": "local:UiList_UpdateNavigation:line172",
+          "line": 172
+        },
+        {
+          "start": 4918,
+          "end": 4920,
+          "old": "sc",
+          "new": "scrollbarInnerHeight",
+          "scope": "local:UiList_UpdateNavigation:line162",
+          "line": 173
+        },
+        {
+          "start": 4970,
+          "end": 4972,
+          "old": "s4",
+          "new": "totalRows",
+          "scope": "local:UiList_UpdateNavigation:line164",
+          "line": 174
+        },
+        {
+          "start": 4999,
+          "end": 5001,
+          "old": "s8",
+          "new": "thumbHeight",
+          "scope": "local:UiList_UpdateNavigation:line163",
+          "line": 175
+        },
+        {
+          "start": 5018,
+          "end": 5020,
+          "old": "sc",
+          "new": "scrollbarInnerHeight",
+          "scope": "local:UiList_UpdateNavigation:line162",
+          "line": 175
+        },
+        {
+          "start": 5023,
+          "end": 5025,
+          "old": "s4",
+          "new": "totalRows",
+          "scope": "local:UiList_UpdateNavigation:line164",
+          "line": 175
+        },
+        {
+          "start": 5110,
+          "end": 5113,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 179
+        },
+        {
+          "start": 5122,
+          "end": 5125,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 179
+        },
+        {
+          "start": 5154,
+          "end": 5157,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 179
+        },
+        {
+          "start": 5177,
+          "end": 5178,
+          "old": "q",
+          "new": "scrollRowQuotient",
+          "scope": "local:UiList_UpdateNavigation:line165",
+          "line": 181
+        },
+        {
+          "start": 5227,
+          "end": 5228,
+          "old": "q",
+          "new": "scrollRowQuotient",
+          "scope": "local:UiList_UpdateNavigation:line165",
+          "line": 182
+        },
+        {
+          "start": 5231,
+          "end": 5233,
+          "old": "s4",
+          "new": "totalRows",
+          "scope": "local:UiList_UpdateNavigation:line164",
+          "line": 182
+        },
+        {
+          "start": 5263,
+          "end": 5265,
+          "old": "hq",
+          "new": "thumbOffset",
+          "scope": "local:UiList_UpdateNavigation:line168",
+          "line": 183
+        },
+        {
+          "start": 5279,
+          "end": 5280,
+          "old": "q",
+          "new": "scrollRowQuotient",
+          "scope": "local:UiList_UpdateNavigation:line165",
+          "line": 183
+        },
+        {
+          "start": 5283,
+          "end": 5285,
+          "old": "sc",
+          "new": "scrollbarInnerHeight",
+          "scope": "local:UiList_UpdateNavigation:line162",
+          "line": 183
+        },
+        {
+          "start": 5287,
+          "end": 5289,
+          "old": "s4",
+          "new": "totalRows",
+          "scope": "local:UiList_UpdateNavigation:line164",
+          "line": 183
+        },
+        {
+          "start": 5321,
+          "end": 5323,
+          "old": "hq",
+          "new": "thumbOffset",
+          "scope": "local:UiList_UpdateNavigation:line168",
+          "line": 185
+        },
+        {
+          "start": 5326,
+          "end": 5328,
+          "old": "sc",
+          "new": "scrollbarInnerHeight",
+          "scope": "local:UiList_UpdateNavigation:line162",
+          "line": 185
+        },
+        {
+          "start": 5331,
+          "end": 5333,
+          "old": "s8",
+          "new": "thumbHeight",
+          "scope": "local:UiList_UpdateNavigation:line163",
+          "line": 185
+        },
+        {
+          "start": 5353,
+          "end": 5355,
+          "old": "a1",
+          "new": "thumbCenterOffset",
+          "scope": "local:UiList_UpdateNavigation:line166",
+          "line": 187
+        },
+        {
+          "start": 5358,
+          "end": 5360,
+          "old": "hq",
+          "new": "thumbOffset",
+          "scope": "local:UiList_UpdateNavigation:line168",
+          "line": 187
+        },
+        {
+          "start": 5363,
+          "end": 5365,
+          "old": "s8",
+          "new": "thumbHeight",
+          "scope": "local:UiList_UpdateNavigation:line163",
+          "line": 187
+        },
+        {
+          "start": 5379,
+          "end": 5380,
+          "old": "k",
+          "new": "hitRectByteOffset",
+          "scope": "local:UiList_UpdateNavigation:line171",
+          "line": 188
+        },
+        {
+          "start": 5403,
+          "end": 5405,
+          "old": "p4",
+          "new": "hitRectY0Base",
+          "scope": "local:UiList_UpdateNavigation:line172",
+          "line": 189
+        },
+        {
+          "start": 5436,
+          "end": 5438,
+          "old": "ip",
+          "new": "hitRectTop",
+          "scope": "local:UiList_UpdateNavigation:line169",
+          "line": 190
+        },
+        {
+          "start": 5450,
+          "end": 5452,
+          "old": "p4",
+          "new": "hitRectY0Base",
+          "scope": "local:UiList_UpdateNavigation:line172",
+          "line": 190
+        },
+        {
+          "start": 5455,
+          "end": 5456,
+          "old": "k",
+          "new": "hitRectByteOffset",
+          "scope": "local:UiList_UpdateNavigation:line171",
+          "line": 190
+        },
+        {
+          "start": 5490,
+          "end": 5492,
+          "old": "ip",
+          "new": "hitRectTop",
+          "scope": "local:UiList_UpdateNavigation:line169",
+          "line": 191
+        },
+        {
+          "start": 5502,
+          "end": 5504,
+          "old": "a0",
+          "new": "thumbBottomOffset",
+          "scope": "local:UiList_UpdateNavigation:line170",
+          "line": 192
+        },
+        {
+          "start": 5507,
+          "end": 5509,
+          "old": "a1",
+          "new": "thumbCenterOffset",
+          "scope": "local:UiList_UpdateNavigation:line166",
+          "line": 192
+        },
+        {
+          "start": 5512,
+          "end": 5514,
+          "old": "s8",
+          "new": "thumbHeight",
+          "scope": "local:UiList_UpdateNavigation:line163",
+          "line": 192
+        },
+        {
+          "start": 5536,
+          "end": 5538,
+          "old": "a0",
+          "new": "thumbBottomOffset",
+          "scope": "local:UiList_UpdateNavigation:line170",
+          "line": 193
+        },
+        {
+          "start": 5672,
+          "end": 5674,
+          "old": "a1",
+          "new": "thumbCenterOffset",
+          "scope": "local:UiList_UpdateNavigation:line166",
+          "line": 198
+        },
+        {
+          "start": 5677,
+          "end": 5679,
+          "old": "s8",
+          "new": "thumbHeight",
+          "scope": "local:UiList_UpdateNavigation:line163",
+          "line": 198
+        },
+        {
+          "start": 5819,
+          "end": 5821,
+          "old": "k5",
+          "new": "touchInputBits",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 205
+        },
+        {
+          "start": 5870,
+          "end": 5872,
+          "old": "k8",
+          "new": "navigationKeys",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 207
+        },
+        {
+          "start": 5881,
+          "end": 5883,
+          "old": "k8",
+          "new": "navigationKeys",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 207
+        },
+        {
+          "start": 5935,
+          "end": 5937,
+          "old": "k8",
+          "new": "navigationKeys",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 209
+        },
+        {
+          "start": 5946,
+          "end": 5948,
+          "old": "k8",
+          "new": "navigationKeys",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 209
+        },
+        {
+          "start": 5983,
+          "end": 5985,
+          "old": "k5",
+          "new": "touchInputBits",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 212
+        },
+        {
+          "start": 6304,
+          "end": 6306,
+          "old": "k8",
+          "new": "navigationKeys",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 223
+        },
+        {
+          "start": 6345,
+          "end": 6348,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 224
+        },
+        {
+          "start": 6378,
+          "end": 6381,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 225
+        },
+        {
+          "start": 6390,
+          "end": 6393,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 225
+        },
+        {
+          "start": 6464,
+          "end": 6467,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 227
+        },
+        {
+          "start": 6501,
+          "end": 6504,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 228
+        },
+        {
+          "start": 6557,
+          "end": 6560,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 230
+        },
+        {
+          "start": 6590,
+          "end": 6593,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 231
+        },
+        {
+          "start": 6699,
+          "end": 6702,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 234
+        },
+        {
+          "start": 6757,
+          "end": 6760,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 235
+        },
+        {
+          "start": 6895,
+          "end": 6897,
+          "old": "k8",
+          "new": "navigationKeys",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 239
+        },
+        {
+          "start": 6993,
+          "end": 6996,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 242
+        },
+        {
+          "start": 7118,
+          "end": 7121,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 246
+        },
+        {
+          "start": 7130,
+          "end": 7133,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 246
+        },
+        {
+          "start": 7192,
+          "end": 7195,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 248
+        },
+        {
+          "start": 7235,
+          "end": 7238,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 249
+        },
+        {
+          "start": 7310,
+          "end": 7313,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 251
+        },
+        {
+          "start": 7374,
+          "end": 7377,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 252
+        },
+        {
+          "start": 7503,
+          "end": 7506,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 255
+        },
+        {
+          "start": 7536,
+          "end": 7539,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 256
+        },
+        {
+          "start": 7671,
+          "end": 7674,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 259
+        },
+        {
+          "start": 7706,
+          "end": 7709,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 260
+        },
+        {
+          "start": 7860,
+          "end": 7863,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 266
+        },
+        {
+          "start": 7867,
+          "end": 7872,
+          "old": "old20",
+          "new": "previousCursorRow",
+          "scope": "local:UiList_UpdateNavigation:line72",
+          "line": 266
+        },
+        {
+          "start": 7882,
+          "end": 7885,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 266
+        },
+        {
+          "start": 7889,
+          "end": 7894,
+          "old": "old18",
+          "new": "previousScrollRow",
+          "scope": "local:UiList_UpdateNavigation:line74",
+          "line": 266
+        },
+        {
+          "start": 8051,
+          "end": 8053,
+          "old": "k8",
+          "new": "navigationKeys",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 274
+        },
+        {
+          "start": 8092,
+          "end": 8095,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 275
+        },
+        {
+          "start": 8125,
+          "end": 8128,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 276
+        },
+        {
+          "start": 8137,
+          "end": 8140,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 276
+        },
+        {
+          "start": 8204,
+          "end": 8207,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 278
+        },
+        {
+          "start": 8237,
+          "end": 8240,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 279
+        },
+        {
+          "start": 8249,
+          "end": 8252,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 279
+        },
+        {
+          "start": 8358,
+          "end": 8361,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 282
+        },
+        {
+          "start": 8416,
+          "end": 8419,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 283
+        },
+        {
+          "start": 8554,
+          "end": 8556,
+          "old": "k8",
+          "new": "navigationKeys",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 287
+        },
+        {
+          "start": 8652,
+          "end": 8655,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 290
+        },
+        {
+          "start": 8777,
+          "end": 8780,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 294
+        },
+        {
+          "start": 8789,
+          "end": 8792,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 294
+        },
+        {
+          "start": 8862,
+          "end": 8865,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 296
+        },
+        {
+          "start": 8891,
+          "end": 8894,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 297
+        },
+        {
+          "start": 8987,
+          "end": 8990,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 299
+        },
+        {
+          "start": 9016,
+          "end": 9019,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 300
+        },
+        {
+          "start": 9123,
+          "end": 9126,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 303
+        },
+        {
+          "start": 9154,
+          "end": 9157,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 304
+        },
+        {
+          "start": 9288,
+          "end": 9291,
+          "old": "fa4",
+          "new": "cursorRow",
+          "scope": "field:UiListNavigationView.fa4",
+          "line": 310
+        },
+        {
+          "start": 9295,
+          "end": 9300,
+          "old": "old20",
+          "new": "previousCursorRow",
+          "scope": "local:UiList_UpdateNavigation:line72",
+          "line": 310
+        },
+        {
+          "start": 9310,
+          "end": 9313,
+          "old": "fa6",
+          "new": "scrollRow",
+          "scope": "field:UiListNavigationView.fa6",
+          "line": 310
+        },
+        {
+          "start": 9317,
+          "end": 9322,
+          "old": "old18",
+          "new": "previousScrollRow",
+          "scope": "local:UiList_UpdateNavigation:line74",
+          "line": 310
+        },
+        {
+          "start": 9507,
+          "end": 9509,
+          "old": "k8",
+          "new": "navigationKeys",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 321
+        },
+        {
+          "start": 9544,
+          "end": 9547,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 322
+        },
+        {
+          "start": 9573,
+          "end": 9576,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 323
+        },
+        {
+          "start": 9585,
+          "end": 9588,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 323
+        },
+        {
+          "start": 9644,
+          "end": 9647,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 325
+        },
+        {
+          "start": 9673,
+          "end": 9676,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 326
+        },
+        {
+          "start": 9685,
+          "end": 9688,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 326
+        },
+        {
+          "start": 9782,
+          "end": 9785,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 329
+        },
+        {
+          "start": 9826,
+          "end": 9829,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 330
+        },
+        {
+          "start": 9932,
+          "end": 9935,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 335
+        },
+        {
+          "start": 9961,
+          "end": 9964,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 336
+        },
+        {
+          "start": 9973,
+          "end": 9976,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 336
+        },
+        {
+          "start": 10032,
+          "end": 10035,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 338
+        },
+        {
+          "start": 10061,
+          "end": 10064,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 339
+        },
+        {
+          "start": 10073,
+          "end": 10076,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 339
+        },
+        {
+          "start": 10255,
+          "end": 10257,
+          "old": "k8",
+          "new": "navigationKeys",
+          "scope": "param:UiList_UpdateNavigation",
+          "line": 347
+        },
+        {
+          "start": 10313,
+          "end": 10316,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 348
+        },
+        {
+          "start": 10338,
+          "end": 10341,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 349
+        },
+        {
+          "start": 10416,
+          "end": 10419,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 351
+        },
+        {
+          "start": 10441,
+          "end": 10444,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 352
+        },
+        {
+          "start": 10536,
+          "end": 10539,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 355
+        },
+        {
+          "start": 10563,
+          "end": 10566,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 356
+        },
+        {
+          "start": 10668,
+          "end": 10671,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 360
+        },
+        {
+          "start": 10695,
+          "end": 10698,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 361
+        },
+        {
+          "start": 10766,
+          "end": 10769,
+          "old": "fa2",
+          "new": "cursorColumn",
+          "scope": "field:UiListNavigationView.fa2",
+          "line": 366
+        },
+        {
+          "start": 10773,
+          "end": 10778,
+          "old": "old1c",
+          "new": "previousCursorColumn",
+          "scope": "local:UiList_UpdateNavigation:line73",
+          "line": 366
+        },
+        {
+          "start": 10788,
+          "end": 10791,
+          "old": "fa8",
+          "new": "scrollColumn",
+          "scope": "field:UiListNavigationView.fa8",
+          "line": 366
+        },
+        {
+          "start": 10795,
+          "end": 10800,
+          "old": "old14",
+          "new": "previousScrollColumn",
+          "scope": "local:UiList_UpdateNavigation:line75",
+          "line": 366
+        }
+      ],
+      "strict_inverse": true,
+      "all_declared_layouts": [
+        {
+          "record": "UiListNavigationView",
+          "size": 200,
+          "alignment": 4,
+          "fields_exact": true
+        },
+        {
+          "record": "OS",
+          "size": 200,
+          "alignment": 4,
+          "fields_exact": true
+        }
+      ]
+    },
+    {
+      "owner": "UiList_UpdateScrollOffset",
+      "before": {
+        "path": "src/main/UiList_UpdateScrollOffset.c",
+        "sha256": "f821e155e6dbddca3781c8b3441704316552cc248808385c033741a13116a766",
+        "bytes": 734
+      },
+      "Root_proposal": {
+        "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/root_check_01/scratch/main/UiList_UpdateScrollOffset.c",
+        "sha256": "0d9cf41f9ead95b59502f8739a920a29f07235dc5912c779235f4e0e6e89e2f9",
+        "bytes": 834
+      },
+      "identifier_edits": 10,
+      "edits": [
+        {
+          "start": 397,
+          "end": 398,
+          "old": "a",
+          "new": "negativeScrollColumn",
+          "scope": "local:UiList_UpdateScrollOffset:line22",
+          "line": 22
+        },
+        {
+          "start": 430,
+          "end": 431,
+          "old": "b",
+          "new": "negativeScrollRow",
+          "scope": "local:UiList_UpdateScrollOffset:line23",
+          "line": 23
+        },
+        {
+          "start": 460,
+          "end": 461,
+          "old": "x",
+          "new": "childX",
+          "scope": "local:UiList_UpdateScrollOffset:line24",
+          "line": 24
+        },
+        {
+          "start": 464,
+          "end": 465,
+          "old": "a",
+          "new": "negativeScrollColumn",
+          "scope": "local:UiList_UpdateScrollOffset:line22",
+          "line": 24
+        },
+        {
+          "start": 493,
+          "end": 494,
+          "old": "y",
+          "new": "childY",
+          "scope": "local:UiList_UpdateScrollOffset:line25",
+          "line": 25
+        },
+        {
+          "start": 497,
+          "end": 498,
+          "old": "b",
+          "new": "negativeScrollRow",
+          "scope": "local:UiList_UpdateScrollOffset:line23",
+          "line": 25
+        },
+        {
+          "start": 566,
+          "end": 567,
+          "old": "y",
+          "new": "childY",
+          "scope": "local:UiList_UpdateScrollOffset:line25",
+          "line": 27
+        },
+        {
+          "start": 596,
+          "end": 597,
+          "old": "y",
+          "new": "childY",
+          "scope": "local:UiList_UpdateScrollOffset:line25",
+          "line": 28
+        },
+        {
+          "start": 652,
+          "end": 653,
+          "old": "x",
+          "new": "childX",
+          "scope": "local:UiList_UpdateScrollOffset:line24",
+          "line": 31
+        },
+        {
+          "start": 703,
+          "end": 704,
+          "old": "x",
+          "new": "childX",
+          "scope": "local:UiList_UpdateScrollOffset:line24",
+          "line": 33
+        }
+      ],
+      "strict_inverse": true,
+      "all_declared_layouts": [
+        {
+          "record": "UiPositionView",
+          "size": 32,
+          "alignment": 2,
+          "fields_exact": true
+        },
+        {
+          "record": "UiListScrollView",
+          "size": 172,
+          "alignment": 4,
+          "fields_exact": true
+        }
+      ]
+    }
+  ],
+  "whole_selected_fields": [
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "record": "P",
+      "old": "f1c",
+      "new": "x",
+      "offset": 28,
+      "bytes": 2,
+      "type": "s16",
+      "parent_size": 32,
+      "selected_occurrences": 2
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "record": "P",
+      "old": "f1e",
+      "new": "y",
+      "offset": 30,
+      "bytes": 2,
+      "type": "s16",
+      "parent_size": 32,
+      "selected_occurrences": 2
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "record": "W",
+      "old": "f1c",
+      "new": "x",
+      "offset": 28,
+      "bytes": 2,
+      "type": "s16",
+      "parent_size": 200,
+      "selected_occurrences": 2
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "record": "W",
+      "old": "f1e",
+      "new": "y",
+      "offset": 30,
+      "bytes": 2,
+      "type": "s16",
+      "parent_size": 200,
+      "selected_occurrences": 2
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "record": "W",
+      "old": "f80",
+      "new": "positionBase",
+      "offset": 128,
+      "bytes": 4,
+      "type": "P *",
+      "parent_size": 200,
+      "selected_occurrences": 3
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "record": "W",
+      "old": "f96",
+      "new": "cellHeight",
+      "offset": 150,
+      "bytes": 2,
+      "type": "s16",
+      "parent_size": 200,
+      "selected_occurrences": 2
+    },
+    {
+      "owner": "UiList_AddScrollbarHitRects",
+      "record": "W",
+      "old": "fae",
+      "new": "scrollbarXOffset",
+      "offset": 174,
+      "bytes": 2,
+      "type": "s16",
+      "parent_size": 200,
+      "selected_occurrences": 2
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "record": "UiListInputView",
+      "old": "fa2",
+      "new": "cursorColumn",
+      "offset": 162,
+      "bytes": 2,
+      "type": "s16",
+      "parent_size": 200,
+      "selected_occurrences": 2
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "record": "UiListInputView",
+      "old": "fa4",
+      "new": "cursorRow",
+      "offset": 164,
+      "bytes": 2,
+      "type": "s16",
+      "parent_size": 200,
+      "selected_occurrences": 2
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "record": "UiListInputView",
+      "old": "fa6",
+      "new": "scrollRow",
+      "offset": 166,
+      "bytes": 2,
+      "type": "s16",
+      "parent_size": 200,
+      "selected_occurrences": 2
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "record": "UiListInputView",
+      "old": "fa8",
+      "new": "scrollColumn",
+      "offset": 168,
+      "bytes": 2,
+      "type": "s16",
+      "parent_size": 200,
+      "selected_occurrences": 2
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "record": "UiListNavigationView",
+      "old": "fa2",
+      "new": "cursorColumn",
+      "offset": 162,
+      "bytes": 2,
+      "type": "s16",
+      "parent_size": 200,
+      "selected_occurrences": 18
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "record": "UiListNavigationView",
+      "old": "fa4",
+      "new": "cursorRow",
+      "offset": 164,
+      "bytes": 2,
+      "type": "s16",
+      "parent_size": 200,
+      "selected_occurrences": 26
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "record": "UiListNavigationView",
+      "old": "fa6",
+      "new": "scrollRow",
+      "offset": 166,
+      "bytes": 2,
+      "type": "s16",
+      "parent_size": 200,
+      "selected_occurrences": 26
+    },
+    {
+      "owner": "UiList_UpdateNavigation",
+      "record": "UiListNavigationView",
+      "old": "fa8",
+      "new": "scrollColumn",
+      "offset": 168,
+      "bytes": 2,
+      "type": "s16",
+      "parent_size": 200,
+      "selected_occurrences": 18
+    }
+  ],
+  "declared_record_layouts": 8,
+  "all_237_edits_match_actual_Root_bytes": true,
+  "all_fullfile_inverses_exact": true,
+  "no_macrodefinitions_or_private_captures": true,
+  "prior40_primary44physical_preserved": true,
+  "old65maps10534history_pins_verified": true,
+  "mandatory_reason_precision": {
+    "path": "build/research/names/naming-pass1/main_uilist_navigation_scope_01/independent_b1/thumb_center_evidence_precision.json",
+    "sha256": "7ee5b8f22a577936eb621e04adb4d08106307a62d6a9c588fbb2af9225f10414",
+    "bytes": 993
+  },
+  "preserved_semantic_limits": [
+    "Raw signed and unsigned bit8 views,unknown flags,short mixed temporaries and rectangle tail arithmetic remain unchanged.",
+    "Normalization helper retains asymmetric quotient/remainder behavior; zero dimensions,negative indices,capacity and arithmetic preconditions are not repaired.",
+    "Touch position is consumed only on successful Touch_GetPos paths; touch event bits remain raw and unnamed by gesture.",
+    "Updater definition has one formal while callers pass surplus operands; all original prototypes/callback/return carriers remain unchanged.",
+    "Position base is additive receiver-local geometry,not a proved owning parent or lifetime relationship."
+  ],
+  "own_compiler_native_rebind_Git_source_actions": 0
+}
