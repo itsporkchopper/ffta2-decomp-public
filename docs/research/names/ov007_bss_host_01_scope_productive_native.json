@@ -1,0 +1,117 @@
+{
+  "head": "fd424596ecd02f54557e2cd6eae55966eacab2d4",
+  "records": [
+    {
+      "owner": "MenuWidget_ConfigureActiveContentView",
+      "source_path": "src/ov007/MenuWidget_ConfigureActiveContentView.c",
+      "source_sha256": "79f242493a6ac0404afc93bf2e334ea432107e57f95b88805fab864c4c94acc5",
+      "brief": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/MenuWidget_ConfigureActiveContentView.brief.txt",
+      "brief_sha256": "983a887061f59951fe9a240d4ebf3ddb027d491de9e13973ce771d4c950efbcd",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/MenuWidget_ConfigureActiveContentView.decls.tsv",
+      "decls_sha256": "6af56aeb143ffaefa08583997d6b1558c680cdd0012cbdb4e27927600375a834",
+      "decls_rows": 49
+    },
+    {
+      "owner": "MenuWidget_CreateOscillatingCellOverlay",
+      "source_path": "src/ov007/MenuWidget_CreateOscillatingCellOverlay.c",
+      "source_sha256": "292afa6899bb1669a20721eaa34f9b7253c9f7dabe85aeffb5932c075090f733",
+      "brief": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/MenuWidget_CreateOscillatingCellOverlay.brief.txt",
+      "brief_sha256": "ab97989ebbbedd71fba3a90739bfac732259724c3ed124d3a326e0dab4e77de2",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/MenuWidget_CreateOscillatingCellOverlay.decls.tsv",
+      "decls_sha256": "a388a9f7905f3dc14f503beb59546aaf2c2b4f4504cb8caf3f14237e83fcf375",
+      "decls_rows": 12
+    },
+    {
+      "owner": "MenuWidget_CreateCellOverlay",
+      "source_path": "src/ov007/MenuWidget_CreateCellOverlay.c",
+      "source_sha256": "0d2e36408ec16df87728a1becc7900a9477daa59e4ecc9e5afc191317af1f67f",
+      "brief": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/MenuWidget_CreateCellOverlay.brief.txt",
+      "brief_sha256": "4143ce2ff50185133e3f7115ba5f8adbadd4efe1b3b77128d8d79d658b880d68",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/MenuWidget_CreateCellOverlay.decls.tsv",
+      "decls_sha256": "cf9e1edfa5e4739438b49de7bece2a6e6567fb928bebceab0ae91d77f04c5c31",
+      "decls_rows": 12
+    },
+    {
+      "owner": "ClanPub_CanReadEntrySelectionResult",
+      "source_path": "src/ov007/ClanPub_CanReadEntrySelectionResult.c",
+      "source_sha256": "72fa37b8eb821c96e74a71e628076eaa792aa6f865e10e3a1e45facd3c17a9ff",
+      "brief": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/ClanPub_CanReadEntrySelectionResult.brief.txt",
+      "brief_sha256": "d249906936b1afc069c3426d2f3d28b3d0f5562110be4fa98a696397f072b0ea",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/ClanPub_CanReadEntrySelectionResult.decls.tsv",
+      "decls_sha256": "d2dbac8de2e673d3144211dc8dfaa6413130eaa0bc9fcad9d026ebd878a7f23a",
+      "decls_rows": 1
+    },
+    {
+      "owner": "ClanPub_GetSelectedEntryIndicatorCount",
+      "source_path": "src/ov007/ClanPub_GetSelectedEntryIndicatorCount.c",
+      "source_sha256": "8567d971886cd5674ef5fb60f65fec4044c616a298d67f6e6c9d1f6e7b353bd6",
+      "brief": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/ClanPub_GetSelectedEntryIndicatorCount.brief.txt",
+      "brief_sha256": "8c7485427e5eb0b181a006cff811aed7f933e5420b51fbd86434965ebf7843ca",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/ClanPub_GetSelectedEntryIndicatorCount.decls.tsv",
+      "decls_sha256": "63c040ba020607b0a32aaed4ffeab3350175560c2eabf9c04cbc3d4d57b11ffa",
+      "decls_rows": 12
+    },
+    {
+      "owner": "MenuWidget_GetUnitPreviewAnimationId",
+      "source_path": "src/ov007/MenuWidget_GetUnitPreviewAnimationId.c",
+      "source_sha256": "1ca9e52927af5985baba41dcdb5332ca8aff4081b1fbeb839fb027e03330a5a3",
+      "brief": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/MenuWidget_GetUnitPreviewAnimationId.brief.txt",
+      "brief_sha256": "1acb9b897a2ffe13e1be788a92b99766866b17744dde6dbd6ec0182a476f90cc",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/MenuWidget_GetUnitPreviewAnimationId.decls.tsv",
+      "decls_sha256": "ad34621e12784e8816565c789708840a03c5c3cab843941bc5ff801ca4e1f879",
+      "decls_rows": 1
+    },
+    {
+      "owner": "MenuWidget_BuildEntryGroupDisplayData",
+      "source_path": "src/ov007/MenuWidget_BuildEntryGroupDisplayData.c",
+      "source_sha256": "e0d2296d160e96a97b81929b3ecf3c40e502ff50e5a71bb0e20a118f6dbc90c8",
+      "brief": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/MenuWidget_BuildEntryGroupDisplayData.brief.txt",
+      "brief_sha256": "bc530b7879536604724b4110d13786d3f64e9e10e3ecb815022262adc2fe3c92",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/MenuWidget_BuildEntryGroupDisplayData.decls.tsv",
+      "decls_sha256": "fe69cfb3ebb16d40b38869f11ccb63b666ee5ef74d0b12a82dc00772f55c00f0",
+      "decls_rows": 40
+    },
+    {
+      "owner": "MenuWidget_SubmitMessageIndexRequest",
+      "source_path": "src/ov007/MenuWidget_SubmitMessageIndexRequest.c",
+      "source_sha256": "37707991275c8eee619c54d0f3be0cd8ad666d7c06b1829380209a5cdd253765",
+      "brief": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/MenuWidget_SubmitMessageIndexRequest.brief.txt",
+      "brief_sha256": "40da9c4177c9e06145eb2606ed71a3fa82606e5723bb04037e62411a1de6866b",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/MenuWidget_SubmitMessageIndexRequest.decls.tsv",
+      "decls_sha256": "697d2c766986410ddcba6626fb83488e25fc0990a0a3bee261e3e1735c59fd18",
+      "decls_rows": 34
+    }
+  ],
+  "full_receipt_sha256": "6a01bd23e675e9da4d0c10c3b1d0dc7fa05a5311af0f070b34544891de234036",
+  "retained_records": [
+    {
+      "owner": "ClanPub_HasEntrySelectionResult",
+      "source_path": "src/ov007/ClanPub_HasEntrySelectionResult.c",
+      "source_sha256": "92fc199ed7c2336bd77695bba400937a7b9e275508e821f1d73a66cc06a3136c",
+      "brief": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/ClanPub_HasEntrySelectionResult.brief.txt",
+      "brief_sha256": "d4131862b0f1738c75648dfbc14d84e4be69ef3f5c3e909e6ef6d955ed6d4b99",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "build/research/names/naming-pass1/ov007_bss_host_round_01/scope_native/ClanPub_HasEntrySelectionResult.decls.tsv",
+      "decls_sha256": "e53631e3d28d138a5f15b6864c34ec292845c786cfaa33fa7c50d2e86890d9d1",
+      "decls_rows": 0
+    }
+  ],
+  "map_sha256": "dfa9d4631dcad189eb084b012b695701dc8ee50a62c34418b0c895bf792da87f"
+}

@@ -1,0 +1,1 @@
+data	data_ov007_02142968	gMenuWidgetIndexedMessageHost	keep	Conditional only after exact4+4 BSS split: four-byte head is the indexed-message host pointer published on init and cleared on destroy; preserve lifetime/overwrite behavior and anonymous unknown four-byte tail.

@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "semantic_decision": "APPROVE_EXACT_UNCHANGED_16_ALIASES_AND_RETAIN_2_HOLDS",
+  "accepted_sha256": "e1748a7695508fb1d9c982076bf8b73dd367adbba4eeb5dbb623a6f03bfd3b1c",
+  "held_sha256": "5e39fd30c3a9d3af6fb8711777fa6a0c74f2c9e947f921d5edfb2bff5b6ade8b",
+  "author_final_metadata_sha256": "5504431dff150a2760f9a9f2885e7696f83affc642e60a69f4844143a70ef82a",
+  "author_inventory_sha256": "01d9fc22f4206e84983111c832d28c71de90192cbb12f91c0d3f0aa76916534c",
+  "author_proofs_sha256": "f9e5ceceecc3ed1865833722b5c71be1498ffb62c3b9ebd5e4ffa0853aeea742",
+  "proofs_sha256": "bcc00a663d365dc8695b264781aa2e9887073bac51845f2957124d7257d04396",
+  "evidence_sha256": "93ffdf955c2fa2d9092ebe51e7a750453dc5f1ed1b5e7b18dac67b7264cd3256",
+  "counts": {
+    "author_artifacts": 12,
+    "candidate_dispositions": 18,
+    "accepted": 16,
+    "held": 2,
+    "complete_models": 31,
+    "fresh_models": 25,
+    "exact_prior_reuses": 6,
+    "selected_original_outgoing": 130,
+    "fresh25_original_outgoing": 137,
+    "all31_original_outgoing": 279,
+    "selected_incoming": 30,
+    "ambiguous_selected_incoming": 0
+  },
+  "name_corrections": 0,
+  "reason_corrections": 0,
+  "requirements": {
+    "exact_accepted_table": {
+      "path": "build/research/names/naming-pass1/ov007_bss_host_round_01/functions_independent_sdk/accepted.tsv",
+      "sha256": "e1748a7695508fb1d9c982076bf8b73dd367adbba4eeb5dbb623a6f03bfd3b1c",
+      "bytes": 4400
+    },
+    "retain_holds": {
+      "path": "build/research/names/naming-pass1/ov007_bss_host_round_01/functions_independent_sdk/held.tsv",
+      "sha256": "5e39fd30c3a9d3af6fb8711777fa6a0c74f2c9e947f921d5edfb2bff5b6ade8b",
+      "bytes": 617
+    },
+    "independent_proofs": {
+      "path": "build/research/names/naming-pass1/ov007_bss_host_round_01/functions_independent_sdk/proofs.json",
+      "sha256": "bcc00a663d365dc8695b264781aa2e9887073bac51845f2957124d7257d04396",
+      "bytes": 2683
+    },
+    "root_scope_first_composition": {
+      "map_sha256": "dfa9d4631dcad189eb084b012b695701dc8ee50a62c34418b0c895bf792da87f",
+      "root_check_receipt_sha256": "61f633b415d3149533da0034bcefacbaf7dfb9fdd7ca069511b43a9bf3efd4cb",
+      "projection": {
+        "path": "build/research/names/naming-pass1/ov007_bss_host_round_01/functions_independent_sdk/projection.json",
+        "sha256": "25ff3b99e6b048877d74acfbd061da4b622c9f0c1c9ea4dfec3b9911e9aac344",
+        "bytes": 15232
+      },
+      "actual_current_stage_native_full_ROM_by": "Root"
+    },
+    "preserve": [
+      "void-C/hidden-register ABI",
+      "signed inventory subtraction and signed8 getters",
+      "raw mode/bit truncation/unchecked and partial-initialized behavior",
+      "linked data bounds and all historical rows"
+    ]
+  },
+  "no_native_compiler_rebind_git_cache_or_production_actions": true
+}

@@ -1156,3 +1156,32 @@ data exports. The scope inventory counted 11,487 primary bindings across
 78 maps. The source bridge pins the BSS consumer after the alias batch.
 [ROM verification](ov007_callback_detail_01_full_gate.json)
 [BSS consumer source bridge](ov007_callback_detail_01_boundary_source_bridge.json)
+
+## OV007 indexed-message host and widget helpers
+
+Sixteen function names cover list record updates, content panel
+construction and refresh, entry group deficits, choice-window
+callbacks, and inventory subtraction. The empty content-view callback
+has the original void calling convention. Two record roles remain open.
+[Function names](ov007_bss_host_01_functions_accepted.tsv)
+[Open functions](ov007_bss_host_01_functions_held.tsv)
+[Function review](ov007_bss_host_01_functions_verdict.json)
+
+The eight-byte BSS symbol now has a four-byte indexed-message host
+pointer and a four-byte anonymous tail. The installed split preserved
+allocated storage and 1,731 relocations across 296 DSD objects. The
+anonymous split linked and reproduced the original ROM before the
+pointer alias was applied. The adjacent 20-byte owner and its earlier
+hold are preserved.
+[Pointer name](ov007_bss_host_01_boundary_accepted.tsv)
+[Boundary installation](ov007_bss_host_01_boundary_install.json)
+[Installed DSD verification](ov007_bss_host_01_boundary_installed_dsd.json)
+[Intermediate ROM verification](ov007_bss_host_01_boundary_intermediate_rom.json)
+
+Eight sources gained 64 scoped names, including 25 full fields.
+Independent reconstruction reproduced all 390 edits and accounted for
+97 retained declarations across nine reviewed sources. Two files matched
+after both edit groups.
+[Scope map](ov007_bss_host_01_scope_map.tsv)
+[Scope review](ov007_bss_host_01_scope_verdict.json)
+[Alias application receipt](ov007_bss_host_01_alias_apply.json)

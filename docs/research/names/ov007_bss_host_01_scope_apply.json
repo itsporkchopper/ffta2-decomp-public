@@ -1,0 +1,38 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "dfa9d4631dcad189eb084b012b695701dc8ee50a62c34418b0c895bf792da87f",
+  "verdict_sha256": "2121957b147ee90ec990c83055cb861a7efcc7eecbbc296350f4973fcd3e4250",
+  "preceding_receipt_sha256": "61f633b415d3149533da0034bcefacbaf7dfb9fdd7ca069511b43a9bf3efd4cb",
+  "originals": {
+    "src/ov007/MenuWidget_ConfigureActiveContentView.c": "79f242493a6ac0404afc93bf2e334ea432107e57f95b88805fab864c4c94acc5",
+    "src/ov007/MenuWidget_CreateOscillatingCellOverlay.c": "292afa6899bb1669a20721eaa34f9b7253c9f7dabe85aeffb5932c075090f733",
+    "src/ov007/MenuWidget_CreateCellOverlay.c": "0d2e36408ec16df87728a1becc7900a9477daa59e4ecc9e5afc191317af1f67f",
+    "src/ov007/ClanPub_CanReadEntrySelectionResult.c": "72fa37b8eb821c96e74a71e628076eaa792aa6f865e10e3a1e45facd3c17a9ff",
+    "src/ov007/ClanPub_GetSelectedEntryIndicatorCount.c": "8567d971886cd5674ef5fb60f65fec4044c616a298d67f6e6c9d1f6e7b353bd6",
+    "src/ov007/MenuWidget_GetUnitPreviewAnimationId.c": "1ca9e52927af5985baba41dcdb5332ca8aff4081b1fbeb839fb027e03330a5a3",
+    "src/ov007/MenuWidget_BuildEntryGroupDisplayData.c": "e0d2296d160e96a97b81929b3ecf3c40e502ff50e5a71bb0e20a118f6dbc90c8",
+    "src/ov007/MenuWidget_SubmitMessageIndexRequest.c": "37707991275c8eee619c54d0f3be0cd8ad666d7c06b1829380209a5cdd253765"
+  },
+  "scratch": {
+    "ov007/ClanPub_CanReadEntrySelectionResult.c": "ebc1b9c72e4dd302d9e0aaf4f67f7ee55be28f8de1eb06fefde179c2f34371cd",
+    "ov007/ClanPub_GetSelectedEntryIndicatorCount.c": "606f38ba98d0522fb96673a8bdedb2fab9bb4d6a9adc454bd54500f8877bd03a",
+    "ov007/MenuWidget_BuildEntryGroupDisplayData.c": "0665f93152f1332f8a3c01dae3cfaab43dcd70cf1818182421e0b0fb881662aa",
+    "ov007/MenuWidget_ConfigureActiveContentView.c": "a214799e8ab58375c2b7aaba38abe2b7328e15e275f87970053e4f2c1bb946df",
+    "ov007/MenuWidget_CreateCellOverlay.c": "d228d006fe536531d35d03f62bf9b468c111ed1d58672eb37866909702b80b0c",
+    "ov007/MenuWidget_CreateOscillatingCellOverlay.c": "3084e566232738ca36cd056ab72f40b0c571b0188e2f56140fd2edbe266843f1",
+    "ov007/MenuWidget_GetUnitPreviewAnimationId.c": "1ea1cf85fc886a2e61deef150f26ab06d15487357c3e927a546f33456982488b",
+    "ov007/MenuWidget_SubmitMessageIndexRequest.c": "04b27bc68fd52ece3180c5bb6cc9b0674ba477dae4c01b692a19fde55e200bea"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov007_bss_host_round_01/scope_root_apply/scratch",
+  "sources": {
+    "src/ov007/ClanPub_CanReadEntrySelectionResult.c": "ebc1b9c72e4dd302d9e0aaf4f67f7ee55be28f8de1eb06fefde179c2f34371cd",
+    "src/ov007/ClanPub_GetSelectedEntryIndicatorCount.c": "606f38ba98d0522fb96673a8bdedb2fab9bb4d6a9adc454bd54500f8877bd03a",
+    "src/ov007/MenuWidget_BuildEntryGroupDisplayData.c": "0665f93152f1332f8a3c01dae3cfaab43dcd70cf1818182421e0b0fb881662aa",
+    "src/ov007/MenuWidget_ConfigureActiveContentView.c": "a214799e8ab58375c2b7aaba38abe2b7328e15e275f87970053e4f2c1bb946df",
+    "src/ov007/MenuWidget_CreateCellOverlay.c": "d228d006fe536531d35d03f62bf9b468c111ed1d58672eb37866909702b80b0c",
+    "src/ov007/MenuWidget_CreateOscillatingCellOverlay.c": "3084e566232738ca36cd056ab72f40b0c571b0188e2f56140fd2edbe266843f1",
+    "src/ov007/MenuWidget_GetUnitPreviewAnimationId.c": "1ea1cf85fc886a2e61deef150f26ab06d15487357c3e927a546f33456982488b",
+    "src/ov007/MenuWidget_SubmitMessageIndexRequest.c": "04b27bc68fd52ece3180c5bb6cc9b0674ba477dae4c01b692a19fde55e200bea"
+  },
+  "log_sha256": "940266a0c08b1d51b94d4c03bdc9cdc8c5925e216cba0c543ca35c73fa6fd05c"
+}

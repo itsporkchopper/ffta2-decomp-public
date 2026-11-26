@@ -1,0 +1,37 @@
+{
+  "status": "PASS",
+  "map_sha256": "dfa9d4631dcad189eb084b012b695701dc8ee50a62c34418b0c895bf792da87f",
+  "reviewed_map_sha256": "dfa9d4631dcad189eb084b012b695701dc8ee50a62c34418b0c895bf792da87f",
+  "author_finish_sha256": "d8d5daaa267d81828219526f48a03e1a73d7e5a4a4a041bd9fd854b159420630",
+  "root_check_receipt_sha256": "61f633b415d3149533da0034bcefacbaf7dfb9fdd7ca069511b43a9bf3efd4cb",
+  "productive_authority_sha256": "f8f84a26160b72bbc5029bb94d93c96837535a99e143e8720436f77ed2f974b5",
+  "full_native_authority_sha256": "6a01bd23e675e9da4d0c10c3b1d0dc7fa05a5311af0f070b34544891de234036",
+  "reviewed_production_stage": "ceff7b07028de21354377c3b0f3f5ab9ee1f421d",
+  "reviewed_naming_stage": "fd424596ecd02f54557e2cd6eae55966eacab2d4",
+  "counts": {
+    "primary": 64,
+    "selected_observations": 64,
+    "retained_observations": 97,
+    "observations": 161,
+    "associated_tags": 0,
+    "whole_fields": 25,
+    "field_parents": 9,
+    "owners": 9,
+    "productive_owners": 8,
+    "identifier_edits": 390,
+    "current_owner_support_proofs": 23
+  },
+  "noop_unchanged": [
+    "ClanPub_HasEntrySelectionResult"
+  ],
+  "fixes": [],
+  "drops": [],
+  "evidence_sha256": "840073c1e4b248f7de391172306fa905797f4696227f7dfce6f70703b181ae44",
+  "proofs_sha256": "62a82e5170bb4c0933a907b2bfa7d43737c683d6f8c9033a47ffdee250675fc6",
+  "requirements_sha256": "c5816b54b98119a19b9dfcc8e724dcd0f8ee54d02f0550e3362f018a48bf2106",
+  "precision_policy": {
+    "history": "Required additive interpretation: author96/13412 category basis preserved; independent same96/13927 all-payload screen zerohits. No author correction.",
+    "own_checker": "Initial pre-output literal tokenization/count and history-schema guards preserved; successful pure metadata derivation exact."
+  },
+  "reviewer_actions": "Ignored evidence only; no compiler/native/Clang/rebind/DSD/Git/source/config/cache action. Root provided existing token/AST/native MATCH witness."
+}

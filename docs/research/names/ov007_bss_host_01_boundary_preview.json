@@ -1,0 +1,42 @@
+{
+  "head": "fd424596ecd02f54557e2cd6eae55966eacab2d4",
+  "production_writes": 0,
+  "before_symbols_sha256": "22aab01116830bae662f645fe2236f809f36fbd58dc03e259c07ec29ff876c5f",
+  "after_symbols_sha256": "539fcd7978b73012002852f67dc37ab542783f984e7362a8614a7c0fe5d81c43",
+  "objects": 296,
+  "relocations": 1731,
+  "exact_storage": true,
+  "unexpected_symbol_objects": [],
+  "relocation_differences": [],
+  "resolved_splits": {
+    "data_ov007_02142968": {
+      "object": "_dsd_gap@ov007_2.o",
+      "section": ".bss",
+      "before": {
+        "name": "data_ov007_02142968",
+        "value": 8,
+        "size": 8,
+        "bind": 1,
+        "type": 1,
+        "shndx": 1
+      },
+      "bounded": {
+        "name": "data_ov007_02142968",
+        "value": 8,
+        "size": 4,
+        "bind": 1,
+        "type": 1,
+        "shndx": 1
+      },
+      "tail": {
+        "name": "data_ov007_0214296c",
+        "value": 12,
+        "size": 4,
+        "bind": 1,
+        "type": 1,
+        "shndx": 1
+      }
+    }
+  },
+  "status": "PASS_ISOLATED_DSD_PREVIEW"
+}

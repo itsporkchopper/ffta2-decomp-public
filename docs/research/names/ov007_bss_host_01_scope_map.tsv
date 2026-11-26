@@ -1,0 +1,65 @@
+function_symbol	scope	old	new	evidence
+MenuWidget_ConfigureActiveContentView	type	S	MenuWidgetActiveContentViewAccess	Original owner access view; raw one-bit flags and large byte spans retained, not an allocation type
+MenuWidget_ConfigureActiveContentView	type	W	MenuWidgetContentViewListAccess	Original list access prefix; preserves raw u16+0x98 and signed column count
+MenuWidget_ConfigureActiveContentView	field:S.f87	f87	viewIndex	Raw view index selects existing four-way operations/list/id tables; no new bound
+MenuWidget_ConfigureActiveContentView	field:S.f1d6	f1d6	view0ItemCount	Byte used as UiList_ConfigureGrid itemCount only in raw view0
+MenuWidget_ConfigureActiveContentView	field:S.f308	f308	view2ItemCount	Byte used as UiList_ConfigureGrid itemCount only in raw view2
+MenuWidget_ConfigureActiveContentView	field:S.f309	f309	view3ItemCount	Byte used as UiList_ConfigureGrid itemCount only in raw view3
+MenuWidget_ConfigureActiveContentView	field:S.p3e4	p3e4	viewLists	Entire original four-pointer array; raw index and null behavior unchanged
+MenuWidget_ConfigureActiveContentView	field:S.f3f4	f3f4	viewVisibleRowCounts	Entire original four-byte array supplies visible-row count inputs; no bounds repair
+MenuWidget_ConfigureActiveContentView	field:W.f9e	f9e	columnCount	Original signed16 value forwarded to exact UiList_ConfigureGrid columnCount operand
+MenuWidget_ConfigureActiveContentView	param:MenuWidget_ConfigureActiveContentView	a	window	Existing content-view owner pointer
+MenuWidget_ConfigureActiveContentView	local:MenuWidget_ConfigureActiveContentView:line36	i	viewIndex	Original unsigned four-view loop index
+MenuWidget_ConfigureActiveContentView	local:MenuWidget_ConfigureActiveContentView:line37	c	itemCount	Original byte item-count input, remains zero in view1 and raw other cases
+MenuWidget_ConfigureActiveContentView	local:MenuWidget_ConfigureActiveContentView:line38	w	viewList	Original selected list access pointer
+MenuWidget_ConfigureActiveContentView	local:MenuWidget_ConfigureActiveContentView:line70	o	viewElement	Original selected view element pointer
+MenuWidget_ConfigureActiveContentView	local:MenuWidget_ConfigureActiveContentView:line71	q	visible	Original signed-bit nonzero test converted to u8 boolean
+MenuWidget_ConfigureActiveContentView	local:MenuWidget_ConfigureActiveContentView:line76	v	visibleRowCount	Original count value written to raw u16 field and passed to visible-row API
+MenuWidget_CreateOscillatingCellOverlay	param:MenuWidget_CreateOscillatingCellOverlay	a	layoutResource	Existing layout-resource word consumed by the exact registered callback
+MenuWidget_CreateOscillatingCellOverlay	field	a	layoutResource	Whole first u32 in original self-referential create carrier
+MenuWidget_CreateOscillatingCellOverlay	field	c	initArgs	Whole pointer member at byte8 points to carrier byte0; outer words remain unwritten
+MenuWidget_CreateOscillatingCellOverlay	local:MenuWidget_CreateOscillatingCellOverlay:line8	s	createStorage	Whole16-byte local carrier; requested object extent is distinct and void-C physical result unchanged
+MenuWidget_CreateCellOverlay	param:MenuWidget_CreateCellOverlay	a	layoutResource	Existing layout-resource word consumed by the exact registered callback
+MenuWidget_CreateCellOverlay	field	a	layoutResource	Whole first u32 in original self-referential create carrier
+MenuWidget_CreateCellOverlay	field	c	initArgs	Whole pointer member at byte8 points to carrier byte0; outer words remain unwritten
+MenuWidget_CreateCellOverlay	local:MenuWidget_CreateCellOverlay:line8	s	createStorage	Whole16-byte local carrier; requested object extent is distinct and void-C physical result unchanged
+ClanPub_CanReadEntrySelectionResult	local:ClanPub_CanReadEntrySelectionResult:line7	s	state	Raw window byte0x7c tested for literal3/0xe; null still returns1
+ClanPub_GetSelectedEntryIndicatorCount	type	E	ClanPubEntryIndicatorAccess	Existing124-byte entry access view; wide pad array and final unknown byte retained
+ClanPub_GetSelectedEntryIndicatorCount	type	S	ClanPubSelectedEntryAccess	Existing window prefix containing selected index and declared one-entry view; no capacity claim
+ClanPub_GetSelectedEntryIndicatorCount	field:S.b83	b83	selectedEntryIndex	Raw u8 selects original entry stride without bounds check
+ClanPub_GetSelectedEntryIndicatorCount	field:S.e	e	entries	Entire original one-entry declared array; only pad[3] is read and pad remains raw
+ClanPub_GetSelectedEntryIndicatorCount	local:ClanPub_GetSelectedEntryIndicatorCount:line17	p	window	Original gClanPubWindow snapshot; null still returns6
+MenuWidget_GetUnitPreviewAnimationId	param:MenuWidget_GetUnitPreviewAnimationId	a	variant	Raw selector0/1/default maps to literal animation IDs0x19/1/4; no enum/domain claim
+MenuWidget_BuildEntryGroupDisplayData	type	E	MenuWidgetItemRequirement	Original item-ID/u8-count record, natural alignment preserved
+MenuWidget_BuildEntryGroupDisplayData	type	P	MenuWidgetValueRequirement	Original saved-value index/u8 threshold record; raw saved-value identity unchanged
+MenuWidget_BuildEntryGroupDisplayData	type	R	MenuWidgetEntryGroupDataStorage	Whole original32-byte local/output carrier; raw selector/limit and zeroed tail retained
+MenuWidget_BuildEntryGroupDisplayData	field:E.w	w	itemId	Whole u16 passed to exact owned-minus-equipped inventory helper
+MenuWidget_BuildEntryGroupDisplayData	field:E.v	v	requiredCount	Whole u8 count compared to unequipped inventory count and copied into display data
+MenuWidget_BuildEntryGroupDisplayData	field:P.id	id	savedValueIndex	Whole u8 index0..3 generated by loop and used against four saved bytes
+MenuWidget_BuildEntryGroupDisplayData	field:P.val	val	requiredValue	Whole u8 threshold compared to corresponding raw saved value
+MenuWidget_BuildEntryGroupDisplayData	field:R.f8	f8	itemRequirementCount	Original count for declared two-item requirement array
+MenuWidget_BuildEntryGroupDisplayData	field:R.e	e	itemRequirements	Entire original two-record item requirement array
+MenuWidget_BuildEntryGroupDisplayData	field:R.cnt2	cnt2	valueRequirementCount	Original count for declared four-value requirement array
+MenuWidget_BuildEntryGroupDisplayData	field:R.p	p	valueRequirements	Entire original four-record raw saved-value requirement array
+MenuWidget_BuildEntryGroupDisplayData	field:R.cnt3	cnt3	group2Count	Original count for at most two nonzero metadata bytes; filtering clears count
+MenuWidget_BuildEntryGroupDisplayData	field:R.arr	arr	group2Values	Entire original two-byte array; downstream wider access view does not classify adjacent tail
+MenuWidget_BuildEntryGroupDisplayData	param:MenuWidget_BuildEntryGroupDisplayData	a	entryId	Original entry operand supplied to metadata and current composite-menu builder
+MenuWidget_BuildEntryGroupDisplayData	param:MenuWidget_BuildEntryGroupDisplayData	flag	filterForCurrentState	Nonzero performs existing saved/inventory filtering and clears group2 count; no enum or policy repair
+MenuWidget_BuildEntryGroupDisplayData	local:MenuWidget_BuildEntryGroupDisplayData:line30	r	displayData	Whole original32-byte carrier, cleared/copied as before
+MenuWidget_BuildEntryGroupDisplayData	local:MenuWidget_BuildEntryGroupDisplayData:line31	q	valueBuffer	Original four-byte buffer reused for metadata requirements and saved values
+MenuWidget_BuildEntryGroupDisplayData	local:MenuWidget_BuildEntryGroupDisplayData:line32	w	itemIds	Entire original two-u16 scratch array from metadata
+MenuWidget_BuildEntryGroupDisplayData	local:MenuWidget_BuildEntryGroupDisplayData:line33	b2	requiredItemCounts	Entire original two-byte requirement-count scratch array
+MenuWidget_BuildEntryGroupDisplayData	local:MenuWidget_BuildEntryGroupDisplayData:line34	s	group2Values	Entire original two-byte raw group2 scratch array
+MenuWidget_BuildEntryGroupDisplayData	local:MenuWidget_BuildEntryGroupDisplayData:line35	d	entryMetadata	Original metadata pointer from current entry operand
+MenuWidget_BuildEntryGroupDisplayData	local:MenuWidget_BuildEntryGroupDisplayData:line36	ret	resultCode	Exact prefilter helper result returned unchanged
+MenuWidget_BuildEntryGroupDisplayData	local:MenuWidget_BuildEntryGroupDisplayData:line37	i	entryIndex	Original signed long copy/filter index, all underflow and narrowing unchanged
+MenuWidget_BuildEntryGroupDisplayData	local:MenuWidget_BuildEntryGroupDisplayData:line38	k	shiftIndex	Original signed compaction index
+MenuWidget_BuildEntryGroupDisplayData	local:MenuWidget_BuildEntryGroupDisplayData:line39	c1	unmetCount	Original u32 carrier counts unsatisfied item then saved-value comparisons with u8 wraps
+MenuWidget_BuildEntryGroupDisplayData	local:MenuWidget_BuildEntryGroupDisplayData:line39	c2	nonzeroValueCount	Original u32 carrier counts nonzero requirement bytes, including existing compaction ordering
+MenuWidget_SubmitMessageIndexRequest	type	S	MenuWidgetMessageIndexRequestStorage	Whole original84-byte carrier with raw policy fields and0x54/0x4c clear ranges retained
+MenuWidget_SubmitMessageIndexRequest	field:S.b4e	b4e	textPanelId	Whole u8 copied to callback ffc and supplied to UiTextPanel_GetTouchStateById; raw0x20 unchanged
+MenuWidget_SubmitMessageIndexRequest	field:S.f50	f50	host	Whole raw u32 callback target copied to owner+0x7c; pointer representation and lifetime unaltered
+MenuWidget_SubmitMessageIndexRequest	param:MenuWidget_SubmitMessageIndexRequest	a	host	Existing indexed-message host callback target
+MenuWidget_SubmitMessageIndexRequest	param:MenuWidget_SubmitMessageIndexRequest	sel	mode	Raw mode0/1 only controls original literal-value branches; other cases unchanged
+MenuWidget_SubmitMessageIndexRequest	local:MenuWidget_SubmitMessageIndexRequest:line25	s	requestStorage	Whole original84-byte local request carrier, smaller re-clear preserves suffix
+MenuWidget_SubmitMessageIndexRequest	local:MenuWidget_SubmitMessageIndexRequest:line26	r	indexRequest	Original raw factory result returned after no-formal follow-up, no success/type/ownership guarantee
