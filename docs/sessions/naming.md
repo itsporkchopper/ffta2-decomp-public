@@ -3,27 +3,33 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Main 331700f5 names the first OV007 preset record type byte. The two-byte
-tail stays anonymous, and the adjacent text-variant count byte stays
-bounded at one byte. All 296 installed DSD objects and 1731 relocations
-passed, followed by an anonymous original-ROM gate (d2ce5231) and the
-final named ROM (f00eb3d2), 538 exports with bounds 682a78fc, and the
-fresh linked baseline 331700f5 (c5daa808). SHA-1
-7ec7646c527be6af87e3c7ab0ed454f952842001. The refreshed asm shows
-the new label at the original 021361d4 literal.
+Main bd74064b landed two ClanPub functions, nine menu widget functions
+and 64 scoped bindings. The ROM gate verified 31 source hashes, 11
+function extents and 538 data exports (b78eb588). All 7626 functions and
+1508502 code bytes match. ROM SHA-1
+7ec7646c527be6af87e3c7ab0ed454f952842001. The refreshed asm resolves
+MenuWidget_GetListPresetCode and its gMenuWidgetListPresetFirstRecordType
+literal.
 
-Coverage is 4656/9966 global symbols, 4631 registry entries, 4246 canonical
-rows (4151 accepts, 95 drops), and 11651 scoped bindings across 80 maps
-(57d0d691, unchanged from dc2904a5). OV007 has 182/295 functions and
-65/93 data names. At dc2904a5 the prior widget flow gate (ce663f57)
-verified 51 sources, 17 function extents and 537 data exports.
+Coverage is 4667/9966 global symbols, 4642 registry entries, 4257 canonical
+rows (4162 accepts, 95 drops), and 11715 scoped bindings across 81 maps
+(beb6fe94). OV007 has 193/295 functions and 65/93 data names. Scope64
+reproduced 355 edits, including 22 whole fields and eight associated
+tags. Two scope owners needed no edits, and 145 declarations were retained.
 
-The current working round is ov007_clan_preset_round_01/. Two ClanPub
-function names and 64 scoped bindings await independent review. Scratch
-scope checks passed across nine files (b4a027b2). A separate Data14
-review is documenting whole-owner holds and a possible 226c split lead.
-No other data boundaries are authorized. Canonical BSS row345 stays held.
+At 331700f5 the first preset record type byte landed after the anonymous
+split ROM proof (d2ce5231). The two-byte tail remains anonymous (682a78fc).
+The latest linked baseline is linked_baseline_bd74064b.json (048ffde0)
+under ov007_clan_preset_round_01/. Widget functions are under
+ov007_widget_grid_round_02/.
 
-Scope, function and data investigators write ignored evidence. Root owns
-native checks, Git, config, caches and docs. Use names.py next and the
-round's next_function_packs for subsequent OV007 sources.
+The 226c mixed data owner remains 24 bytes. Future 16+6+2 semantics
+(c66810ec, c2c6d097) and copied DSD (0fce0385) passed. Two true consumer
+sources plus the display-variant source are bridged to bd74064b (27a22c8e);
+current linked bounds are fa0a3e36. Refresh the copied DSD, exact staged
+guard and independent review before installation. Retain the two-byte
+anonymous tail, source base and bias. Canonical BSS row345 stays held.
+
+Continue fresh OV007 names using names.py next; the round has a tracked
+hold screen and current ranked outputs. Root owns native checks, Git,
+config, caches and docs. Investigators write ignored evidence.

@@ -1,0 +1,26 @@
+{
+  "head": "bd74064b34dcc69e3020e88ccd2f56b752fc8db6",
+  "prior_native_basis": "dc2904a561320bb2a7b481bd2c3a370c21866ab0",
+  "basis_pins": {
+    "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_native/receipt.json": "ef199b2fe1c104d6c2698d2da34878ee35321651fdeae313a8d950dd81263fd0",
+    "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_author/support_reuses.json": "8143a9b349f8962ac8c20c212a0366d17b2abcfe9b45869aba309108520a1501",
+    "build/research/names/naming-pass1/ov007_clan_preset_round_01/scope_root_apply/receipt.json": "88cca276e52ef692aa3a440eb53f622efde10918e6c8b2965198d32a21a4e9e2"
+  },
+  "files": {
+    "ClanPub_SetState": {
+      "path": "src/ov007/ClanPub_SetState.c",
+      "prior_sha256": "74f470ec7b89449eb5ede4a2ebc85ce07e8f09033ac0581b6c6a5719931bec3c",
+      "current_sha256": "d57c943d978137f534ff89b446f79dc981cb1b57adc87a69a829447f475b488e"
+    },
+    "ClanPub_HandleEntryHeaderMessage": {
+      "path": "src/ov007/ClanPub_HandleEntryHeaderMessage.c",
+      "prior_sha256": "c56388132ad695b769f5926998a411b7630b7027744caba204ba1d551b8a2ba0",
+      "current_sha256": "c56388132ad695b769f5926998a411b7630b7027744caba204ba1d551b8a2ba0"
+    },
+    "MenuWidget_GetEntryDisplayVariant": {
+      "path": "src/ov007/MenuWidget_GetEntryDisplayVariant.c",
+      "prior_sha256": "3b9eed67f9ad6e10366beed4a3ba26c5df42806781f67a1410c8249e5a2d326d",
+      "current_sha256": "3b9eed67f9ad6e10366beed4a3ba26c5df42806781f67a1410c8249e5a2d326d"
+    }
+  }
+}

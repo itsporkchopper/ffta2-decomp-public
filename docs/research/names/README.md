@@ -1303,3 +1303,12 @@ prefix selection use the returned code.
 [Function names](ov007_widget_grid_02_functions_accepted.tsv)
 [Independent review](ov007_widget_grid_02_functions_verdict.json)
 [Application receipt](ov007_widget_grid_02_functions_apply.json)
+
+The combined ClanPub and widget build at `bd74064b` matches the original
+ROM byte for byte. The final gate verified 31 source hashes, 11 function
+extents and 538 tracked data exports. The scope inventory counted 11,715
+primary bindings across 81 maps. The conditional ClanPub data split now
+has current source and linked-bound witnesses.
+[ROM verification](ov007_clan_grid_01_full_gate.json)
+[ClanPub split source bridge](ov007_clan_data_01_boundary_source_bridge.json)
+[ClanPub live linked bounds](ov007_clan_data_01_boundary_linked_bounds.json)

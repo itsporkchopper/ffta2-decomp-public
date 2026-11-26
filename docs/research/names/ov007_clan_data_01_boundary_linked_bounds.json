@@ -1,0 +1,23 @@
+{
+  "head": "bd74064b34dcc69e3020e88ccd2f56b752fc8db6",
+  "full_gate_sha256": "b78eb588fc5acf5404dceb64f4600655ab2b202921e767ac7d7ad14241a6ae40",
+  "exports": {
+    "data_ov007_021421c8": [
+      "021421c8 00000020 N data_ov007_021421c8"
+    ],
+    "data_ov007_0214226c": [
+      "0214226c 00000018 N data_ov007_0214226c"
+    ],
+    "gClanPubResourceLoadDescriptors": [
+      "02142284 00000060 N gClanPubResourceLoadDescriptors"
+    ]
+  },
+  "confirmed_absent": [
+    "data_ov007_0214227c",
+    "data_ov007_02142282",
+    "gClanPubCompositeModesByDisplayVariant",
+    "gClanPubEntryHeaderTransitions"
+  ],
+  "install_authority": 0,
+  "alias_authority": 0
+}
