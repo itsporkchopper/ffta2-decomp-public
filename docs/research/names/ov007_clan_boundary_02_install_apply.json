@@ -1,0 +1,100 @@
+{
+  "status": "APPLIED",
+  "main": "bd74064b34dcc69e3020e88ccd2f56b752fc8db6",
+  "stage": "9b3e822eebc7a51c3a195680b19bcddc752c3072",
+  "symbols_path": "config/usa/arm9/overlays/ov007/symbols.txt",
+  "before_sha256": "53d21a797a7041507aa87f1059234761aebaa2a2d9155a4ce1fe9802689263ba",
+  "after_sha256": "8cc1749b7c7342b4943e714672a88c0606b041f1bc4b3b8153066b6ccc3d4859",
+  "installer_sha256": "755d7cd049b28bdc661815ca344f8a1c709c0ddc4871812221b37777c265d111",
+  "input_sha256": {
+    "build/research/names/naming-pass1/ov007_clan_boundary_round_02/conditional_226c_copied_dsd/receipt.json": "18fd195fcafd3bbecc543b9c9c796b819515a295ea731123bf2a02226e536c79",
+    "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_author/boundary_226c_lead.json": "c66810ecc01eb01d5ee348b78c992374db8a46a610bc8251fa412c23af5f3614",
+    "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_independent_b1/verdict.json": "c2c6d09717470f456a8ea3d56e33d50b1c192dd708c36a132d113bbfa1c79aff",
+    "build/research/names/naming-pass1/ov007_clan_preset_round_01/conditional_226c_current_source_bridge_bd74064b.json": "27a22c8e304bfdc34b44fcd56e3214e3621bc9a5edb7cc3dbc9188fd034cb767",
+    "build/research/names/naming-pass1/ov007_clan_preset_round_01/conditional_226c_current_linked_bounds_bd74064b.json": "fa0a3e3638fcde722e03f2a4fc6fc892decdb6e71364eb76de29e0aebcdf8531",
+    "build/research/names/naming-pass1/ov007_clan_preset_round_01/linked_baseline_bd74064b.json": "048ffde0bb6efc97e44931c69690b9fea5b04cbc67a6207c07d9a8028478a165",
+    "docs/research/names/ov007_clan_data_01_boundary_candidate_names.tsv": "21334c1554e8dd3441f747e218af46e1098e2668eca73a8f63bec0b7249753f1"
+  },
+  "native_receipt_sha256": "221937e3674536e7c26c636dad7301fdcf8d254b106dba7a58cc975d42217732",
+  "approved_insertions": [
+    "data_ov007_0214227c kind:data(any) addr:0x0214227c",
+    "data_ov007_02142282 kind:data(any) addr:0x02142282"
+  ],
+  "objects": 296,
+  "relocations": 1731,
+  "linked_bounds": {
+    "data_ov007_021421c8": [
+      "021421c8 00000020 N data_ov007_021421c8"
+    ],
+    "data_ov007_0214226c": [
+      "0214226c 00000018 N data_ov007_0214226c"
+    ],
+    "gClanPubResourceLoadDescriptors": [
+      "02142284 00000060 N gClanPubResourceLoadDescriptors"
+    ]
+  },
+  "lookups": {
+    "before": [
+      "data_ov007_0214226c",
+      "data_ov007_0214226c + 0x1",
+      "data_ov007_0214226c + 0x2",
+      "data_ov007_0214226c + 0x3",
+      "data_ov007_0214226c + 0x4",
+      "data_ov007_0214226c + 0x5",
+      "data_ov007_0214226c + 0x6",
+      "data_ov007_0214226c + 0x7",
+      "data_ov007_0214226c + 0x8",
+      "data_ov007_0214226c + 0x9",
+      "data_ov007_0214226c + 0xa",
+      "data_ov007_0214226c + 0xb",
+      "data_ov007_0214226c + 0xc",
+      "data_ov007_0214226c + 0xd",
+      "data_ov007_0214226c + 0xe",
+      "data_ov007_0214226c + 0xf",
+      "data_ov007_0214226c + 0x10",
+      "data_ov007_0214226c + 0x11",
+      "data_ov007_0214226c + 0x12",
+      "data_ov007_0214226c + 0x13",
+      "data_ov007_0214226c + 0x14",
+      "data_ov007_0214226c + 0x15",
+      "data_ov007_0214226c + 0x16",
+      "data_ov007_0214226c + 0x17",
+      "gClanPubResourceLoadDescriptors"
+    ],
+    "after": [
+      "data_ov007_0214226c",
+      "data_ov007_0214226c + 0x1",
+      "data_ov007_0214226c + 0x2",
+      "data_ov007_0214226c + 0x3",
+      "data_ov007_0214226c + 0x4",
+      "data_ov007_0214226c + 0x5",
+      "data_ov007_0214226c + 0x6",
+      "data_ov007_0214226c + 0x7",
+      "data_ov007_0214226c + 0x8",
+      "data_ov007_0214226c + 0x9",
+      "data_ov007_0214226c + 0xa",
+      "data_ov007_0214226c + 0xb",
+      "data_ov007_0214226c + 0xc",
+      "data_ov007_0214226c + 0xd",
+      "data_ov007_0214226c + 0xe",
+      "data_ov007_0214226c + 0xf",
+      "data_ov007_0214227c",
+      "data_ov007_0214227c + 0x1",
+      "data_ov007_0214227c + 0x2",
+      "data_ov007_0214227c + 0x3",
+      "data_ov007_0214227c + 0x4",
+      "data_ov007_0214227c + 0x5",
+      "data_ov007_02142282",
+      "data_ov007_02142282 + 0x1",
+      "gClanPubResourceLoadDescriptors"
+    ]
+  },
+  "qualified_relocations": [
+    "from:0x02133f00 kind:load to:0x0214226c module:overlay(7)",
+    "from:0x021349c0 kind:load to:0x021421c8 module:overlay(7)"
+  ],
+  "relocations_sha256": "f61688254042afaaa127cd20200634757765e150328e21ae6ee145ccf1bded37",
+  "overlay_sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94",
+  "review_sha256": "21c291e633c24539c7ed6b71636c66a7f7aac5b75d1966ddf2b611e33d053cc6",
+  "preview_sha256": "714240d100690820fa3a5e554b753b71ae5719ce2710d78eea2eb70ac3ee48bd"
+}

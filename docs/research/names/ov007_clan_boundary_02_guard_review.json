@@ -1,0 +1,71 @@
+{
+  "status": "PASS_GUARDED_ANONYMOUS_INSTALL",
+  "reviewed_main": "bd74064b34dcc69e3020e88ccd2f56b752fc8db6",
+  "reviewed_stage": "9b3e822eebc7a51c3a195680b19bcddc752c3072",
+  "preview_sha256": "714240d100690820fa3a5e554b753b71ae5719ce2710d78eea2eb70ac3ee48bd",
+  "installer_sha256": "755d7cd049b28bdc661815ca344f8a1c709c0ddc4871812221b37777c265d111",
+  "approved_insertions": [
+    "data_ov007_0214227c kind:data(any) addr:0x0214227c",
+    "data_ov007_02142282 kind:data(any) addr:0x02142282"
+  ],
+  "accepted_sha256": "21334c1554e8dd3441f747e218af46e1098e2668eca73a8f63bec0b7249753f1",
+  "anonymous_install_only": true,
+  "alias_authority": 0,
+  "current_source_native_receipt": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/boundary_native/receipt.json",
+    "sha256": "221937e3674536e7c26c636dad7301fdcf8d254b106dba7a58cc975d42217732",
+    "bytes": 1420
+  },
+  "current_source_bridge": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/conditional_226c_current_source_bridge_bd74064b.json",
+    "sha256": "27a22c8e304bfdc34b44fcd56e3214e3621bc9a5edb7cc3dbc9188fd034cb767",
+    "bytes": 1505
+  },
+  "independent_source_bridge": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/boundary_independent_b1/source_bridge_precheck.json",
+    "sha256": "4a4edf89b127f9a31ffca223a3d6e3527e3c39b7f960f5692ec87b84f41f5ad4",
+    "bytes": 2350
+  },
+  "current_linked_bounds": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/conditional_226c_current_linked_bounds_bd74064b.json",
+    "sha256": "fa0a3e3638fcde722e03f2a4fc6fc892decdb6e71364eb76de29e0aebcdf8531",
+    "bytes": 658
+  },
+  "prior_semantic_verdict": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_independent_b1/verdict.json",
+    "sha256": "c2c6d09717470f456a8ea3d56e33d50b1c192dd708c36a132d113bbfa1c79aff",
+    "bytes": 3699
+  },
+  "prior_conditional_lead": {
+    "path": "build/research/names/naming-pass1/ov007_clan_preset_round_01/data_author/boundary_226c_lead.json",
+    "sha256": "c66810ecc01eb01d5ee348b78c992374db8a46a610bc8251fa412c23af5f3614",
+    "bytes": 3110
+  },
+  "copied_dsd_receipt": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/conditional_226c_copied_dsd/receipt.json",
+    "sha256": "18fd195fcafd3bbecc543b9c9c796b819515a295ea731123bf2a02226e536c79",
+    "bytes": 3436
+  },
+  "independent_copied_fixture_proofs": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/boundary_independent_b1/copied_fixture_proofs.json",
+    "sha256": "161ba0e90e65df3963dafe0794a0afc7b133426999da7aee619207aa66b92e77",
+    "bytes": 2172
+  },
+  "guard_review": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/boundary_independent_b1/authorization_checks.json",
+    "sha256": "c30a329ab14b442cd022bba6b9b71a65cbec9199fcb5afde81b757039f7436ba",
+    "bytes": 1936
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/ov007_clan_boundary_round_02/boundary_independent_b1/evidence.md",
+    "sha256": "bad53cff234f950591440f5be1a5c4bcbda54548c4223e623a59112e95ea79cc",
+    "bytes": 2753
+  },
+  "requirements": [
+    "Execute exact installer755d7cd0 with exact preview714240d1/native221937e3 and this pinned review; two anonymous rows only.",
+    "Preserve21c8 biased reads,226c/227c/2282 total24-byte storage and2284 successor; two-byte tail stays anonymous/unclassified.",
+    "Root must verify actual installed/linked/native and original-ROM anonymous build before adopting the conditional two aliases.",
+    "Preserve original whole-owner holds and prior author/peer packets; no source rebasing, type/width, allocation or padding inference."
+  ],
+  "investigator_production_or_native_actions": 0
+}

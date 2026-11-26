@@ -1,0 +1,37 @@
+{
+  "base_head": "47143b608adf6508165fa1ca0f13051740c69d9c",
+  "input_pins": {
+    "docs/research/names/ov007_clan_data_01_boundary_candidate_names.tsv": {
+      "table": "21334c1554e8dd3441f747e218af46e1098e2668eca73a8f63bec0b7249753f1",
+      "verdict": "720b8ed695a629e778435db0e4d789b2868b5573be4833c3c0f413a0aab5753d"
+    }
+  },
+  "accepted_sha256": "21334c1554e8dd3441f747e218af46e1098e2668eca73a8f63bec0b7249753f1",
+  "aliases": 2,
+  "moved": {},
+  "rewritten": {
+    "config/usa/arm9/overlays/ov007/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "before": "8cc1749b7c7342b4943e714672a88c0606b041f1bc4b3b8153066b6ccc3d4859",
+      "after": "bf6de330862dbffdb834203f4b44d084229b8e2587c755538b99612568f7dc5b",
+      "tokens": 2
+    },
+    "src/ov007/ClanPub_HandleEntryHeaderMessage.c": {
+      "projected_path": "src/ov007/ClanPub_HandleEntryHeaderMessage.c",
+      "before": "c56388132ad695b769f5926998a411b7630b7027744caba204ba1d551b8a2ba0",
+      "after": "24aa5a1ec447d6856778eeed3c6149fbe1ff32ccbdbe39df2197e4bd6227f0d7",
+      "tokens": 2
+    }
+  },
+  "native": [
+    {
+      "owner": "ClanPub_HandleEntryHeaderMessage",
+      "path": "src/ov007/ClanPub_HandleEntryHeaderMessage.c",
+      "sha256": "24aa5a1ec447d6856778eeed3c6149fbe1ff32ccbdbe39df2197e4bd6227f0d7",
+      "log_sha256": "0b78b3013078d7d8a0b7083fc05c63f8a83e20a957f190cf9190495eb67cc4c4",
+      "exit_code": 0
+    }
+  ],
+  "projected_only": [],
+  "registry_sha256": "360bb6dbc2a2f667b50c7d6d341282b89fe474e8224e3efdf3b22ac564961394"
+}

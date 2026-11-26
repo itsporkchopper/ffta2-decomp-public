@@ -1312,3 +1312,19 @@ has current source and linked-bound witnesses.
 [ROM verification](ov007_clan_grid_01_full_gate.json)
 [ClanPub split source bridge](ov007_clan_data_01_boundary_source_bridge.json)
 [ClanPub live linked bounds](ov007_clan_data_01_boundary_linked_bounds.json)
+
+## OV007 ClanPub transition and mode data
+
+The 24-byte owner at `0214226c` now has three bounds. The first 16
+bytes name the two entry-header transition records. The six bytes at
+`0214227c` name the display-variant to composite-mode lookup. The last
+two bytes stay anonymous. The original biased reads through
+`021421c8` and the resource-load descriptor bounds remain intact.
+
+The installed anonymous config reproduced the original ROM byte for
+byte and matched all 540 tracked exports. The alias review then
+approved the two names at the exact installed bounds.
+[Guard review](ov007_clan_boundary_02_guard_review.json)
+[Installed DSD verification](ov007_clan_boundary_02_installed_dsd.json)
+[Anonymous ROM verification](ov007_clan_boundary_02_anonymous_rom.json)
+[Alias review](ov007_clan_boundary_02_alias_review.json)

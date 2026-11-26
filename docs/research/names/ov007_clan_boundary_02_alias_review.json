@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "accepted_sha256": "21334c1554e8dd3441f747e218af46e1098e2668eca73a8f63bec0b7249753f1",
+  "approved_alias_pairs": {
+    "data_ov007_0214226c": "gClanPubEntryHeaderTransitions",
+    "data_ov007_0214227c": "gClanPubCompositeModesByDisplayVariant"
+  },
+  "anonymous_intermediate_proofs": {
+    "installed_dsd_proof.json": "dfcd11936686d2444ea22b95df440916d77fca7e167599cc6dd9bff6342fdcc3",
+    "intermediate_rom_proof.json": "f18e6428aadf95b948b548ece0a3351f57aa0a95d9662ec835604f2c55d7361a",
+    "anonymous_split_linked_exports.json": "13a1c837e1aba04b8e31d3f917a3365c09ffc937acd31b987ae58d4cdb72d810",
+    "boundary_alias_projection.json": "86f5db94f9540defbe71e3250913dfd8548a108309ab90e95b8507c8bd7c3b51"
+  },
+  "prior_guarded_install_verdict_sha256": "21c291e633c24539c7ed6b71636c66a7f7aac5b75d1966ddf2b611e33d053cc6",
+  "scope": "Only exact16-byte head and exact6-byte middle names; anonymous2-byte tail and21c8 biased addressing retained. No SetState rebasing. Original historical holds remain append-only history. Root alias application/native/full-ROM gate still required.",
+  "checks": {
+    "actual_anonymous_build_exit": 0,
+    "actual_original_rom_cmp_exit": 0,
+    "exports": 540,
+    "exact_installed_fixture_objects": 296,
+    "normalized_relocations": 1731,
+    "source_projection": 2,
+    "symbol_projection": 2,
+    "moves": 0
+  },
+  "no_production_or_native_actions_by_peer": true
+}
