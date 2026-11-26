@@ -1,0 +1,30 @@
+{
+  "status": "PASS_21_NATIVE_MATCH_202_DECLARATIONS_BYTE_EXACT",
+  "before_receipt_sha256": "aa2d1f14b16d24cac72902b5f53958716b1ed37f3726970aa4cd1b8288f2ff1b",
+  "after_receipt_sha256": "b27a2cb9ce0658d78974cb0611167817bb0472b0cf7483597ac6ada6c9aa0617",
+  "source_bridge_sha256": "b8347a66479b8999e68afc4d0181ffabaac79403fd0c1ea95c77b67143532114",
+  "changed_reference_owners": 6,
+  "decls_pins": {
+    "NameEntry_PollChildDestruction": "42e4749d3a68bd747cfc80e138c8b3c12387966d9ed6908c8066a034777b94e2",
+    "NameEntry_RequestWindowDestruction": "54143ecd3eb77f8f64d5048de23fca5483dc52a5cb148fd9089264c6d0393eb9",
+    "NameEntry_SetKeyboardFocus": "c95f81ef3770f3b35a6c8c8e06d1c798788b790a1baf1863b4e3a55906948ed5",
+    "NameEntry_GetKeyboardGridDimensions": "7963f0c23dc0c1eca3b4e89a84a94ed887915ccec60193fc9d07b7b381d9334b",
+    "NameEntry_GetKeyboardMessageId": "d24c7e7dd1082efa0f6a080096cc54e245047a8512a1d65474010f05f4444f7a",
+    "NameEntry_SetLayoutSelectorFocus": "e57c524b81ba75b2ec827e33f4f14d2eccd96936fdb36ed1be24d7ec7f072e77",
+    "NameEntry_SetActionFocus": "a977e1c5cd0f4659bf092e6cb73e652c2d46031f1db33b9a48a2540ef865bc8a",
+    "NameEntry_SetActionInputBlocked": "74fadea12afed267ab5bcfb8c05e6091c77d8ff9a258aaec6d22270e2eab7f04",
+    "NameEntry_SetActionAlternateVisual": "506caa210439e4cf9a4f543215bfe1247b36d03225d2baa6ae91c01fe04c3982",
+    "NameEntry_SetTextSlotFocus": "53ddbc087788d578c95803ce0330611a36c5ea6eb916a3bef566a0e0bbd47791",
+    "NameEntry_GetTextSlotCount": "483341a5fef2fcd462b26265e7bf4f62ea8b2fc93b81d7527bb77dc76f2a57a6",
+    "NameEntry_GetTextCursorIndex": "8886b0122fa8fdc149a2cf34797a54316a9f16c632aa153a9954eb01302b2773",
+    "NameEntry_HasNonBlankSlot": "676ff435a5d94e4fc9bb4907edfa13d1d42b5fff94ed2d99ebce015047169cc7",
+    "NameEntry_SetInputBlocked": "9aee0c5da52064e34926a5e160168228e1bf6281fd4113012b842b5d94cb2d28",
+    "NameEntry_SetKeyboardVariant": "cb42ed7eb92b3c0aef28ceb6e0e43b8af86de35e32d075427a04449ce5456a41",
+    "NameEntry_SetKeyboardLayout": "9b39aeeeb4fc73e56e5f146b481027b80d1a98c4ad8dca24fb435863bd9bf2eb",
+    "NameEntry_BeginCommitMessage": "a66732af263b2db8e8f946e6c1571c074df6418c2703eb7fedf3043904b4764a",
+    "NameEntry_RefreshActionAvailability": "2ccba3bfdbf2aff1288ec58c9481b9e1afffbc1cd512b34eca35780bbff56537",
+    "NameEntry_HandleLayoutSelectionRequest": "67c29628021aefdd63283663875b2b63e66c0f67b73a97ed2efeb6a00b69f912",
+    "NameEntry_SetInputFocus": "51912ba6870bb762b40de674fff35c77cd52b648076f3dbb66e327bf0459a6c1",
+    "NameEntry_NavigateInputFocus": "b8100d1908639ba22a02bf7df56ab02bd7899a00041294c12b7f72008320b4b5"
+  }
+}

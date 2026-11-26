@@ -1,0 +1,2367 @@
+{
+  "status": "PASS_FIELD_TYPE_SEMANTIC_PEER_AID",
+  "map": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/semantic_plan.tsv",
+    "sha256": "4837ef8129275a1acf018cc1474917297c8c2efa0ee762a32443f6b24d35abc3",
+    "bytes": 18766
+  },
+  "root_current_receipt": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/receipt.json",
+    "sha256": "b27a2cb9ce0658d78974cb0611167817bb0472b0cf7483597ac6ada6c9aa0617",
+    "bytes": 15791
+  },
+  "root_scratch_receipt": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_root_check/receipt.json",
+    "sha256": "6f0799339bfe1a9e515098c3b5ac0ec8bcb2ec5e022471eb88173e77ccb0af63",
+    "bytes": 7874
+  },
+  "owner_inputs": [
+    {
+      "owner": "NameEntry_BeginCommitMessage",
+      "source": {
+        "path": "src/ov012/NameEntry_BeginCommitMessage.c",
+        "sha256": "35ba97d8640f55a9860700c5c89a2f14b82d80822397b36f083c03c4b3a44941",
+        "bytes": 1036
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_BeginCommitMessage.decls.tsv",
+        "sha256": "a66732af263b2db8e8f946e6c1571c074df6418c2703eb7fedf3043904b4764a",
+        "bytes": 1101
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_BeginCommitMessage.brief.txt",
+        "sha256": "6afad38ff1fba21c5b816728e40fa73405bcbe2b5924e5188140369198b6b5f9",
+        "bytes": 662
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/name_entry_locals_01_root_check/scratch/ov012/NameEntry_BeginCommitMessage.c",
+        "sha256": "bde8c6714d10aabc267ba56fbb1d8d3a54698160e0b4250d968a33ebe3e37052",
+        "bytes": 1374
+      }
+    },
+    {
+      "owner": "NameEntry_HandleLayoutSelectionRequest",
+      "source": {
+        "path": "src/ov012/NameEntry_HandleLayoutSelectionRequest.c",
+        "sha256": "c39762fb0b13ae77c25725f1c7d4093f44e9ca431e254f3d0eb4c0e8ab628773",
+        "bytes": 302
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_HandleLayoutSelectionRequest.decls.tsv",
+        "sha256": "67c29628021aefdd63283663875b2b63e66c0f67b73a97ed2efeb6a00b69f912",
+        "bytes": 536
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_HandleLayoutSelectionRequest.brief.txt",
+        "sha256": "6d42fa6c332224470890b92d43147678c66c34d4f7fdc21f7c0576e454d90c39",
+        "bytes": 556
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/name_entry_locals_01_root_check/scratch/ov012/NameEntry_HandleLayoutSelectionRequest.c",
+        "sha256": "a6facdc66cb51ebc4902c136108b9ece8156d970573b19b9ba2c4213582a8a41",
+        "bytes": 468
+      }
+    },
+    {
+      "owner": "NameEntry_PollChildDestruction",
+      "source": {
+        "path": "src/ov012/NameEntry_PollChildDestruction.c",
+        "sha256": "cdc2204467f9bc3a49fd39028e758dd8a6dd35298e6fe6f9d92712f1ae56370a",
+        "bytes": 334
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_PollChildDestruction.decls.tsv",
+        "sha256": "42e4749d3a68bd747cfc80e138c8b3c12387966d9ed6908c8066a034777b94e2",
+        "bytes": 548
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_PollChildDestruction.brief.txt",
+        "sha256": "80581307e96e442f1bb1bf175c42917133ca8d18efc93f2826b413d442bef15c",
+        "bytes": 524
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/name_entry_locals_01_root_check/scratch/ov012/NameEntry_PollChildDestruction.c",
+        "sha256": "b1748dbcef36ae8c9ee551900bcd57682088c6fc931d05de5ee9a44f2e3e55b1",
+        "bytes": 485
+      }
+    },
+    {
+      "owner": "NameEntry_RefreshActionAvailability",
+      "source": {
+        "path": "src/ov012/NameEntry_RefreshActionAvailability.c",
+        "sha256": "7ca1d269e12196d2676453d41c7f56f3c1a193af61db7de18bc5043b256dc53d",
+        "bytes": 672
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_RefreshActionAvailability.decls.tsv",
+        "sha256": "2ccba3bfdbf2aff1288ec58c9481b9e1afffbc1cd512b34eca35780bbff56537",
+        "bytes": 689
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_RefreshActionAvailability.brief.txt",
+        "sha256": "fb3211408f50bab989aa8b9fa7fce9f3f9a0921b02278506d51b9517d339bfc2",
+        "bytes": 534
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/name_entry_locals_01_root_check/scratch/ov012/NameEntry_RefreshActionAvailability.c",
+        "sha256": "13d33bfa1e483332eb0914b13f22f4677c331cbefa69490e19266c569000bf20",
+        "bytes": 901
+      }
+    },
+    {
+      "owner": "NameEntry_RequestWindowDestruction",
+      "source": {
+        "path": "src/ov012/NameEntry_RequestWindowDestruction.c",
+        "sha256": "05a26a44db9c5417bc3536c6c65ff35c2e9bfaac9be819d0715ccdef2574cf34",
+        "bytes": 574
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_RequestWindowDestruction.decls.tsv",
+        "sha256": "54143ecd3eb77f8f64d5048de23fca5483dc52a5cb148fd9089264c6d0393eb9",
+        "bytes": 592
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_RequestWindowDestruction.brief.txt",
+        "sha256": "a3b4912d923cca78c7c51c4de494c796b0ac8f6f5cc1d62e72a92efa974f5ec0",
+        "bytes": 572
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/name_entry_locals_01_root_check/scratch/ov012/NameEntry_RequestWindowDestruction.c",
+        "sha256": "3aac861484164546789244a605b5deba7cb45b9e629da42934222dc12767f3d1",
+        "bytes": 738
+      }
+    },
+    {
+      "owner": "NameEntry_SetActionInputBlocked",
+      "source": {
+        "path": "src/ov012/NameEntry_SetActionInputBlocked.c",
+        "sha256": "6361fabb59826fb6c4d8f4cb145b54b7cbc330864db8eef85bd86a4f9bb6fc58",
+        "bytes": 266
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_SetActionInputBlocked.decls.tsv",
+        "sha256": "74fadea12afed267ab5bcfb8c05e6091c77d8ff9a258aaec6d22270e2eab7f04",
+        "bytes": 481
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_SetActionInputBlocked.brief.txt",
+        "sha256": "5baed12acf0f6624686fc720a9e1ed15e784afbd9d4f16e2e31b83551ee51c9c",
+        "bytes": 536
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/name_entry_locals_01_root_check/scratch/ov012/NameEntry_SetActionInputBlocked.c",
+        "sha256": "31b41fc7c41fb0af3246b2b99651eaf3d806f93f673bbf7f4617ddce7a422757",
+        "bytes": 422
+      }
+    },
+    {
+      "owner": "NameEntry_SetInputBlocked",
+      "source": {
+        "path": "src/ov012/NameEntry_SetInputBlocked.c",
+        "sha256": "ed7cc7c8da2e3561c4ed44f456145eca255746a4a6054d0442a5b1bd87c3a1ab",
+        "bytes": 527
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_SetInputBlocked.decls.tsv",
+        "sha256": "9aee0c5da52064e34926a5e160168228e1bf6281fd4113012b842b5d94cb2d28",
+        "bytes": 790
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_SetInputBlocked.brief.txt",
+        "sha256": "b2a36b6a5dba7363fccf8677772c87c634934b239a3a93d2602c94aa65df918e",
+        "bytes": 491
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/name_entry_locals_01_root_check/scratch/ov012/NameEntry_SetInputBlocked.c",
+        "sha256": "17d00651639a25be19c8a2b4f54433251f075fe18ebd557820f51f00f76b0324",
+        "bytes": 929
+      }
+    },
+    {
+      "owner": "NameEntry_SetInputFocus",
+      "source": {
+        "path": "src/ov012/NameEntry_SetInputFocus.c",
+        "sha256": "83058c608126b0182f090272e51e8a86d719459acbd0b7a22eaad21a645eb2b5",
+        "bytes": 950
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_SetInputFocus.decls.tsv",
+        "sha256": "51912ba6870bb762b40de674fff35c77cd52b648076f3dbb66e327bf0459a6c1",
+        "bytes": 991
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_SetInputFocus.brief.txt",
+        "sha256": "d64d67bb8132dda4ea541e4bafed2b5bb0d1d936b2e62cc689d3e9b283b71a2c",
+        "bytes": 487
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/name_entry_locals_01_root_check/scratch/ov012/NameEntry_SetInputFocus.c",
+        "sha256": "7ed93fc1ed95aa5a1d27eeb067d86a60d9a896de9d89108a810bec8762dceb72",
+        "bytes": 1348
+      }
+    },
+    {
+      "owner": "NameEntry_SetKeyboardFocus",
+      "source": {
+        "path": "src/ov012/NameEntry_SetKeyboardFocus.c",
+        "sha256": "b8ae2764a32c344ed4836433995dc34e6bbd9a0edad62ec62025adefcd427362",
+        "bytes": 557
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_SetKeyboardFocus.decls.tsv",
+        "sha256": "c95f81ef3770f3b35a6c8c8e06d1c798788b790a1baf1863b4e3a55906948ed5",
+        "bytes": 746
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_SetKeyboardFocus.brief.txt",
+        "sha256": "2acbaf562790109f5905c28cefb106c0e078dd480a3ccb4df82de875f80d547f",
+        "bytes": 555
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/name_entry_locals_01_root_check/scratch/ov012/NameEntry_SetKeyboardFocus.c",
+        "sha256": "38e0d83fef0fe927a5c8a9f9b06f7a599b15724952528fcd7dd36ef1a58b25de",
+        "bytes": 888
+      }
+    },
+    {
+      "owner": "NameEntry_SetKeyboardLayout",
+      "source": {
+        "path": "src/ov012/NameEntry_SetKeyboardLayout.c",
+        "sha256": "31538ca1baef4f7371eb7e6bb809fdd1ef307b3d56da59bdd5423e1e010cac10",
+        "bytes": 1167
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_SetKeyboardLayout.decls.tsv",
+        "sha256": "9b39aeeeb4fc73e56e5f146b481027b80d1a98c4ad8dca24fb435863bd9bf2eb",
+        "bytes": 1196
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_SetKeyboardLayout.brief.txt",
+        "sha256": "73b8ec1cd6ecfca0dea811b80b6f62dda0ca9c5dc6604ac176b0930ab66518b6",
+        "bytes": 561
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/name_entry_locals_01_root_check/scratch/ov012/NameEntry_SetKeyboardLayout.c",
+        "sha256": "bda28453a9c0b4d57f45ec4a53e152abfcd2dacd8f32b3fcc2eb7fe11a8fcbe2",
+        "bytes": 1659
+      }
+    },
+    {
+      "owner": "NameEntry_SetKeyboardVariant",
+      "source": {
+        "path": "src/ov012/NameEntry_SetKeyboardVariant.c",
+        "sha256": "96de96da1871fd736a481c469bfa99bd8b97e19aaef9334512b7f6c07284209a",
+        "bytes": 795
+      },
+      "decls": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_SetKeyboardVariant.decls.tsv",
+        "sha256": "cb42ed7eb92b3c0aef28ceb6e0e43b8af86de35e32d075427a04449ce5456a41",
+        "bytes": 928
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/NameEntry_SetKeyboardVariant.brief.txt",
+        "sha256": "80b56ec9e6a9aa71e6193ae220eba98e564b6874a711f4288277ecd170ffa78b",
+        "bytes": 686
+      },
+      "scratch": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/name_entry_locals_01_root_check/scratch/ov012/NameEntry_SetKeyboardVariant.c",
+        "sha256": "4227fb0de81089f2d61df61099b409cca03299ce19c36df59e92c12080106e11",
+        "bytes": 1074
+      }
+    }
+  ],
+  "counts": {
+    "primary_fields": 30,
+    "primary_types": 15,
+    "associated_tag_declarations": 1,
+    "field_parents": 13,
+    "compared_record_views": 16,
+    "selected_owner_files": 11,
+    "new_compiler_native_runs": 0
+  },
+  "fields": [
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetKeyboardFocus",
+        "scope": "field:O.f87",
+        "old": "f87",
+        "new": "rowCount",
+        "evidence": "Written from UiList_GetVisibleRowCount by keyboard callback34924, read as row bound."
+      },
+      "declared_field": {
+        "name": "f87",
+        "base": "u8",
+        "pointer": false,
+        "count": 1,
+        "offset": 135,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 54
+      },
+      "record_size": 160,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetKeyboardFocus",
+        "scope": "field:O.f88",
+        "old": "f88",
+        "new": "columnCount",
+        "evidence": "Written from UiList_GetVisibleColumnCount; row-major multiply and column bound use the whole byte."
+      },
+      "declared_field": {
+        "name": "f88",
+        "base": "u8",
+        "pointer": false,
+        "count": 1,
+        "offset": 136,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 62
+      },
+      "record_size": 160,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetKeyboardFocus",
+        "scope": "field:O.f8c",
+        "old": "f8c",
+        "new": "focusedRow",
+        "evidence": "Full signed row store or -1; keyboard input34760 packs this as low coordinate."
+      },
+      "declared_field": {
+        "name": "f8c",
+        "base": "s32",
+        "pointer": false,
+        "count": 1,
+        "offset": 140,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": true,
+        "declaration_byte_offset": 83
+      },
+      "record_size": 160,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetKeyboardFocus",
+        "scope": "field:O.f90",
+        "old": "f90",
+        "new": "focusedColumn",
+        "evidence": "Full signed column store or -1; input34760 packs this as high coordinate."
+      },
+      "declared_field": {
+        "name": "f90",
+        "base": "s32",
+        "pointer": false,
+        "count": 1,
+        "offset": 144,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": true,
+        "declaration_byte_offset": 92
+      },
+      "record_size": 160,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetKeyboardFocus",
+        "scope": "field:O.f94",
+        "old": "f94",
+        "new": "focusedCellIndex",
+        "evidence": "Full signed row-major row*columnCount+column or -1; passed to child list selection."
+      },
+      "declared_field": {
+        "name": "f94",
+        "base": "s32",
+        "pointer": false,
+        "count": 1,
+        "offset": 148,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": true,
+        "declaration_byte_offset": 101
+      },
+      "record_size": 160,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetKeyboardFocus",
+        "scope": "field:O.f9c",
+        "old": "f9c",
+        "new": "listWindow",
+        "evidence": "Whole four-byte child pointer/handle supplied by UiElement_FindById(...)[5] in34924 and passed unchanged to list helpers; u32 declared type retained."
+      },
+      "declared_field": {
+        "name": "f9c",
+        "base": "u32",
+        "pointer": false,
+        "count": 1,
+        "offset": 156,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 119
+      },
+      "record_size": 160,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetActionInputBlocked",
+        "scope": "field:O.f0",
+        "old": "f0",
+        "new": "inputBlocked",
+        "evidence": "Action input35588 returns immediately on the same bit90.0; redraw35420 suppresses focused variant while it is set. fpad remains raw."
+      },
+      "declared_field": {
+        "name": "f0",
+        "base": "u32",
+        "pointer": false,
+        "count": 1,
+        "offset": 144,
+        "bit_offset": 0,
+        "width_bits": 1,
+        "bitfield": true,
+        "signed": false,
+        "declaration_byte_offset": 65
+      },
+      "record_size": 148,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetInputBlocked",
+        "scope": "field:A.f98",
+        "old": "f98",
+        "new": "inputBlocked",
+        "evidence": "Keyboard input34760 reads bit98.0 before any key/list processing."
+      },
+      "declared_field": {
+        "name": "f98",
+        "base": "u32",
+        "pointer": false,
+        "count": 1,
+        "offset": 152,
+        "bit_offset": 0,
+        "width_bits": 1,
+        "bitfield": true,
+        "signed": false,
+        "declaration_byte_offset": 55
+      },
+      "record_size": 156,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetInputBlocked",
+        "scope": "field:B.f8c",
+        "old": "f8c",
+        "new": "inputBlocked",
+        "evidence": "Layout input35050 and text-slot UpdateTextSlotSelection independently read bit8c.0 as their early-return gate; action has a distinct bit90.0."
+      },
+      "declared_field": {
+        "name": "f8c",
+        "base": "u32",
+        "pointer": false,
+        "count": 1,
+        "offset": 140,
+        "bit_offset": 0,
+        "width_bits": 1,
+        "bitfield": true,
+        "signed": false,
+        "declaration_byte_offset": 104
+      },
+      "record_size": 144,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetInputBlocked",
+        "scope": "field:O.a",
+        "old": "a",
+        "new": "keyboard",
+        "evidence": "Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw."
+      },
+      "declared_field": {
+        "name": "a",
+        "base": "A",
+        "pointer": true,
+        "count": 1,
+        "offset": 484,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 153
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetInputBlocked",
+        "scope": "field:O.b",
+        "old": "b",
+        "new": "layoutSelector",
+        "evidence": "Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw."
+      },
+      "declared_field": {
+        "name": "b",
+        "base": "B",
+        "pointer": true,
+        "count": 1,
+        "offset": 492,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 169
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetInputBlocked",
+        "scope": "field:O.c",
+        "old": "c",
+        "new": "actions",
+        "evidence": "Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw."
+      },
+      "declared_field": {
+        "name": "c",
+        "base": "void",
+        "pointer": true,
+        "count": 1,
+        "offset": 496,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 178
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetInputBlocked",
+        "scope": "field:O.d",
+        "old": "d",
+        "new": "textSlots",
+        "evidence": "Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw."
+      },
+      "declared_field": {
+        "name": "d",
+        "base": "B",
+        "pointer": true,
+        "count": 1,
+        "offset": 500,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 184
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetKeyboardVariant",
+        "scope": "field:O.a",
+        "old": "a",
+        "new": "keyboard",
+        "evidence": "Whole keyboard pointer: constructor arr2 and SetInputFocus both target this same slot."
+      },
+      "declared_field": {
+        "name": "a",
+        "base": "A",
+        "pointer": true,
+        "count": 1,
+        "offset": 484,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 144
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetKeyboardVariant",
+        "scope": "field:A.f9c",
+        "old": "f9c",
+        "new": "listWindow",
+        "evidence": "Whole child list pointer established by keyboard callback34924; its nested7c drawing state remains raw."
+      },
+      "declared_field": {
+        "name": "f9c",
+        "base": "W",
+        "pointer": true,
+        "count": 1,
+        "offset": 156,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 99
+      },
+      "record_size": 160,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetKeyboardLayout",
+        "scope": "field:O.a",
+        "old": "a",
+        "new": "keyboard",
+        "evidence": "Whole keyboard pointer: constructor arr2 and SetInputFocus both target this same slot."
+      },
+      "declared_field": {
+        "name": "a",
+        "base": "A",
+        "pointer": true,
+        "count": 1,
+        "offset": 484,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 172
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetKeyboardLayout",
+        "scope": "field:A.f9c",
+        "old": "f9c",
+        "new": "listWindow",
+        "evidence": "Whole child list pointer established by keyboard callback34924; its nested7c drawing state remains raw."
+      },
+      "declared_field": {
+        "name": "f9c",
+        "base": "W",
+        "pointer": true,
+        "count": 1,
+        "offset": 156,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 127
+      },
+      "record_size": 160,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetKeyboardVariant",
+        "scope": "field:O.c",
+        "old": "c",
+        "new": "actions",
+        "evidence": "Whole action child constructor arr5; same target is passed to354f0."
+      },
+      "declared_field": {
+        "name": "c",
+        "base": "void",
+        "pointer": true,
+        "count": 1,
+        "offset": 496,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 172
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetKeyboardLayout",
+        "scope": "field:O.b",
+        "old": "b",
+        "new": "layoutSelector",
+        "evidence": "Constructor arr4 and SetInputFocus identify the same selector child passed to34fd0."
+      },
+      "declared_field": {
+        "name": "b",
+        "base": "void",
+        "pointer": true,
+        "count": 1,
+        "offset": 492,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 191
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetKeyboardLayout",
+        "scope": "field:E.b",
+        "old": "b",
+        "new": "variantLimit",
+        "evidence": "Whole first byte read as the exclusive variant bound by this owner and keyboard346a4; remaining15-byte field stays raw and no whole table ownership is claimed."
+      },
+      "declared_field": {
+        "name": "b",
+        "base": "u8",
+        "pointer": false,
+        "count": 1,
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 237
+      },
+      "record_size": 16,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_RefreshActionAvailability",
+        "scope": "field:O.f8c_0",
+        "old": "f8c_0",
+        "new": "hasTextSlots",
+        "evidence": "Exactly result GetTextSlotCount(textSlots)!=0, assigned into signed one-bit field; representation may read as -1, so no BOOL/type repair."
+      },
+      "declared_field": {
+        "name": "f8c_0",
+        "base": "s32",
+        "pointer": false,
+        "count": 1,
+        "offset": 140,
+        "bit_offset": 0,
+        "width_bits": 1,
+        "bitfield": true,
+        "signed": true,
+        "declaration_byte_offset": 63
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_RefreshActionAvailability",
+        "scope": "field:O.f8c_1",
+        "old": "f8c_1",
+        "new": "hasNonBlankSlot",
+        "evidence": "Exactly nonzero HasNonBlankSlot result, assigned into signed one-bit field; inverted value drives action1 alternate visual."
+      },
+      "declared_field": {
+        "name": "f8c_1",
+        "base": "s32",
+        "pointer": false,
+        "count": 1,
+        "offset": 140,
+        "bit_offset": 1,
+        "width_bits": 1,
+        "bitfield": true,
+        "signed": true,
+        "declaration_byte_offset": 82
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_RefreshActionAvailability",
+        "scope": "field:O.b",
+        "old": "b",
+        "new": "actions",
+        "evidence": "Whole constructor arr5 pointer passed to alternate-visual receiver."
+      },
+      "declared_field": {
+        "name": "b",
+        "base": "void",
+        "pointer": true,
+        "count": 1,
+        "offset": 496,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 160
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_RefreshActionAvailability",
+        "scope": "field:O.c",
+        "old": "c",
+        "new": "textSlots",
+        "evidence": "Whole constructor arr6 pointer passed to the two slot-content queries."
+      },
+      "declared_field": {
+        "name": "c",
+        "base": "void",
+        "pointer": true,
+        "count": 1,
+        "offset": 500,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 173
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_HandleLayoutSelectionRequest",
+        "scope": "field:O.f86",
+        "old": "f86",
+        "new": "keyboardLayout",
+        "evidence": "Whole current-layout byte set by SetKeyboardLayout and initialized by parent HandleWindowMessage; request handler only reads it."
+      },
+      "declared_field": {
+        "name": "f86",
+        "base": "u8",
+        "pointer": false,
+        "count": 1,
+        "offset": 134,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 62
+      },
+      "record_size": 135,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetInputFocus",
+        "scope": "field:O.f88",
+        "old": "f88",
+        "new": "inputFocusGroup",
+        "evidence": "Whole byte stores raw focus-group discriminator after all four child calls; no enum or validation introduced."
+      },
+      "declared_field": {
+        "name": "f88",
+        "base": "u8",
+        "pointer": false,
+        "count": 1,
+        "offset": 136,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 62
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetInputFocus",
+        "scope": "field:O.a",
+        "old": "a",
+        "new": "keyboard",
+        "evidence": "Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening."
+      },
+      "declared_field": {
+        "name": "a",
+        "base": "void",
+        "pointer": true,
+        "count": 1,
+        "offset": 484,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 104
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetInputFocus",
+        "scope": "field:O.b",
+        "old": "b",
+        "new": "layoutSelector",
+        "evidence": "Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening."
+      },
+      "declared_field": {
+        "name": "b",
+        "base": "void",
+        "pointer": true,
+        "count": 1,
+        "offset": 492,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 131
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetInputFocus",
+        "scope": "field:O.c",
+        "old": "c",
+        "new": "actions",
+        "evidence": "Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening."
+      },
+      "declared_field": {
+        "name": "c",
+        "base": "void",
+        "pointer": true,
+        "count": 1,
+        "offset": 496,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 144
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    },
+    {
+      "row": {
+        "function_symbol": "NameEntry_SetInputFocus",
+        "scope": "field:O.d",
+        "old": "d",
+        "new": "textSlots",
+        "evidence": "Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening."
+      },
+      "declared_field": {
+        "name": "d",
+        "base": "void",
+        "pointer": true,
+        "count": 1,
+        "offset": 500,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "bitfield": false,
+        "signed": false,
+        "declaration_byte_offset": 154
+      },
+      "record_size": 504,
+      "coverage": "Whole declared scalar/pointer/one-bit field; no padding,other-bit or global ownership added"
+    }
+  ],
+  "private_types": [
+    {
+      "function_symbol": "NameEntry_PollChildDestruction",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryLifecycleAccess",
+      "evidence": "Private access record for the same child/window message lifecycle; all five signed one-bit protocol fields retain raw names and representation."
+    },
+    {
+      "function_symbol": "NameEntry_RequestWindowDestruction",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryLifecycleAccess",
+      "evidence": "Private access record for the same child/window message lifecycle; all five signed one-bit protocol fields retain raw names and representation."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryKeyboardFocusAccess",
+      "evidence": "Private keyboard row/column/focus/list access record; raw f98 and all padding remain untouched."
+    },
+    {
+      "function_symbol": "NameEntry_SetActionInputBlocked",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryActionInputAccess",
+      "evidence": "Private action-input record; explicit struct tag and same-spelled typedef are one rebind type operation with two physical declarations."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "type",
+      "old": "A",
+      "new": "NameEntryKeyboardInputAccess",
+      "evidence": "Private per-file access view of the explicitly used child pointers/one-bit input gates; no widening of padding or global ownership."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "type",
+      "old": "B",
+      "new": "NameEntryChildInputAccess",
+      "evidence": "Private per-file access view of the explicitly used child pointers/one-bit input gates; no widening of padding or global ownership."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryInputChildrenAccess",
+      "evidence": "Private per-file access view of the explicitly used child pointers/one-bit input gates; no widening of padding or global ownership."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryVariantChildrenAccess",
+      "evidence": "Private parent child-pointer access view; unused child members and raw intervening storage remain unchanged."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "type",
+      "old": "A",
+      "new": "NameEntryKeyboardListAccess",
+      "evidence": "Private keyboard access view containing only its list child field; no promise about nested drawing-state layout."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryLayoutChildrenAccess",
+      "evidence": "Private parent child-pointer access view; unused child members and raw intervening storage remain unchanged."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "type",
+      "old": "A",
+      "new": "NameEntryKeyboardListAccess",
+      "evidence": "Private keyboard access view containing only its list child field; no promise about nested drawing-state layout."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "type",
+      "old": "P",
+      "new": "NameEntryCommitMessageRequest",
+      "evidence": "Private0x34-byte request passed to020e6010; all individual raw descriptor fields/bits remain unchanged and semantically unclassified."
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryActionAvailabilityAccess",
+      "evidence": "Private view of two availability-result bits and action/text pointers; unused fields and padding remain raw."
+    },
+    {
+      "function_symbol": "NameEntry_HandleLayoutSelectionRequest",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryLayoutSelectionAccess",
+      "evidence": "Private one-byte current-layout access record; leading padding remains raw."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryInputFocusAccess",
+      "evidence": "Private focus-group/child-pointer access view; intervening passive child and padding stay raw."
+    }
+  ],
+  "record_comparisons": [
+    {
+      "owner": "NameEntry_BeginCommitMessage",
+      "old_record": "P",
+      "new_record": "NameEntryCommitMessageRequest",
+      "bytes": 52,
+      "alignment": 4,
+      "fields": 17,
+      "record_bodies_and_field_types_order_layout_exact": true
+    },
+    {
+      "owner": "NameEntry_HandleLayoutSelectionRequest",
+      "old_record": "O",
+      "new_record": "NameEntryLayoutSelectionAccess",
+      "bytes": 135,
+      "alignment": 1,
+      "fields": 2,
+      "record_bodies_and_field_types_order_layout_exact": true
+    },
+    {
+      "owner": "NameEntry_PollChildDestruction",
+      "old_record": "O",
+      "new_record": "NameEntryLifecycleAccess",
+      "bytes": 132,
+      "alignment": 4,
+      "fields": 6,
+      "record_bodies_and_field_types_order_layout_exact": true
+    },
+    {
+      "owner": "NameEntry_RefreshActionAvailability",
+      "old_record": "O",
+      "new_record": "NameEntryActionAvailabilityAccess",
+      "bytes": 504,
+      "alignment": 4,
+      "fields": 8,
+      "record_bodies_and_field_types_order_layout_exact": true
+    },
+    {
+      "owner": "NameEntry_RequestWindowDestruction",
+      "old_record": "O",
+      "new_record": "NameEntryLifecycleAccess",
+      "bytes": 132,
+      "alignment": 4,
+      "fields": 6,
+      "record_bodies_and_field_types_order_layout_exact": true
+    },
+    {
+      "owner": "NameEntry_SetActionInputBlocked",
+      "old_record": "O",
+      "new_record": "NameEntryActionInputAccess",
+      "bytes": 148,
+      "alignment": 4,
+      "fields": 3,
+      "record_bodies_and_field_types_order_layout_exact": true
+    },
+    {
+      "owner": "NameEntry_SetInputBlocked",
+      "old_record": "A",
+      "new_record": "NameEntryKeyboardInputAccess",
+      "bytes": 156,
+      "alignment": 4,
+      "fields": 2,
+      "record_bodies_and_field_types_order_layout_exact": true
+    },
+    {
+      "owner": "NameEntry_SetInputBlocked",
+      "old_record": "B",
+      "new_record": "NameEntryChildInputAccess",
+      "bytes": 144,
+      "alignment": 4,
+      "fields": 2,
+      "record_bodies_and_field_types_order_layout_exact": true
+    },
+    {
+      "owner": "NameEntry_SetInputBlocked",
+      "old_record": "O",
+      "new_record": "NameEntryInputChildrenAccess",
+      "bytes": 504,
+      "alignment": 4,
+      "fields": 6,
+      "record_bodies_and_field_types_order_layout_exact": true
+    },
+    {
+      "owner": "NameEntry_SetInputFocus",
+      "old_record": "O",
+      "new_record": "NameEntryInputFocusAccess",
+      "bytes": 504,
+      "alignment": 4,
+      "fields": 8,
+      "record_bodies_and_field_types_order_layout_exact": true
+    },
+    {
+      "owner": "NameEntry_SetKeyboardFocus",
+      "old_record": "O",
+      "new_record": "NameEntryKeyboardFocusAccess",
+      "bytes": 160,
+      "alignment": 4,
+      "fields": 9,
+      "record_bodies_and_field_types_order_layout_exact": true
+    },
+    {
+      "owner": "NameEntry_SetKeyboardLayout",
+      "old_record": "A",
+      "new_record": "NameEntryKeyboardListAccess",
+      "bytes": 160,
+      "alignment": 4,
+      "fields": 2,
+      "record_bodies_and_field_types_order_layout_exact": true
+    },
+    {
+      "owner": "NameEntry_SetKeyboardLayout",
+      "old_record": "E",
+      "new_record": "E",
+      "bytes": 16,
+      "alignment": 1,
+      "fields": 2,
+      "record_bodies_and_field_types_order_layout_exact": true
+    },
+    {
+      "owner": "NameEntry_SetKeyboardLayout",
+      "old_record": "O",
+      "new_record": "NameEntryLayoutChildrenAccess",
+      "bytes": 504,
+      "alignment": 4,
+      "fields": 6,
+      "record_bodies_and_field_types_order_layout_exact": true
+    },
+    {
+      "owner": "NameEntry_SetKeyboardVariant",
+      "old_record": "A",
+      "new_record": "NameEntryKeyboardListAccess",
+      "bytes": 160,
+      "alignment": 4,
+      "fields": 2,
+      "record_bodies_and_field_types_order_layout_exact": true
+    },
+    {
+      "owner": "NameEntry_SetKeyboardVariant",
+      "old_record": "O",
+      "new_record": "NameEntryVariantChildrenAccess",
+      "bytes": 504,
+      "alignment": 4,
+      "fields": 6,
+      "record_bodies_and_field_types_order_layout_exact": true
+    }
+  ],
+  "associated_type_tag_operation": [
+    {
+      "owner": "NameEntry_SetActionInputBlocked",
+      "old_typedef": "O",
+      "new_typedef": "NameEntryActionInputAccess",
+      "old_tag": "O",
+      "new_tag": "NameEntryActionInputAccess",
+      "basis": "One syntactic typedef struct O{...}O co-declaration; CLI has two matching type observations; Root retained Clang/native check supplies binding/type-edge proof.",
+      "primary_type_rows": 1,
+      "associated_physical_tag": 1
+    }
+  ],
+  "original_operand_support": [
+    {
+      "owner": "NameEntry_BeginCommitMessage",
+      "envelope": {
+        "owner": "NameEntry_BeginCommitMessage",
+        "prior_owner": "func_ov012_021363e0",
+        "module": "ov012",
+        "address": "0x21363e0",
+        "size": 224,
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_021363e0.bin",
+          "sha256": "128bb5c64e0e736c9faf2c8d10f6aa5c8ae0b8cf467fd064282818b4cb50d882",
+          "bytes": 224
+        }
+      },
+      "immediate_memory_operands": [
+        {
+          "address": "0x21363fc",
+          "word": "0xe58d4028",
+          "base_register": 13,
+          "register": 4,
+          "offset": 40,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x2136400",
+          "word": "0xe5d40085",
+          "base_register": 4,
+          "register": 0,
+          "offset": 133,
+          "access_bits": 8,
+          "load": true
+        },
+        {
+          "address": "0x2136410",
+          "word": "0x59f00a0",
+          "base_register": 15,
+          "register": 0,
+          "offset": 160,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x213641c",
+          "word": "0xe59f0098",
+          "base_register": 15,
+          "register": 0,
+          "offset": 152,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136424",
+          "word": "0xe59d1030",
+          "base_register": 13,
+          "register": 1,
+          "offset": 48,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x213643c",
+          "word": "0xe58d3030",
+          "base_register": 13,
+          "register": 3,
+          "offset": 48,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x2136450",
+          "word": "0xe59d1020",
+          "base_register": 13,
+          "register": 1,
+          "offset": 32,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136464",
+          "word": "0xe58d300c",
+          "base_register": 13,
+          "register": 3,
+          "offset": 12,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x2136468",
+          "word": "0xe58d3018",
+          "base_register": 13,
+          "register": 3,
+          "offset": 24,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x213646c",
+          "word": "0xe58dc01c",
+          "base_register": 13,
+          "register": 12,
+          "offset": 28,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x2136478",
+          "word": "0xe58d3004",
+          "base_register": 13,
+          "register": 3,
+          "offset": 4,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x213647c",
+          "word": "0xe58dc008",
+          "base_register": 13,
+          "register": 12,
+          "offset": 8,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x2136480",
+          "word": "0xe58dc000",
+          "base_register": 13,
+          "register": 12,
+          "offset": 0,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x2136484",
+          "word": "0xe58d1020",
+          "base_register": 13,
+          "register": 1,
+          "offset": 32,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x213648c",
+          "word": "0xe58401f8",
+          "base_register": 4,
+          "register": 0,
+          "offset": 504,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x21364ac",
+          "word": "0xe5c40084",
+          "base_register": 4,
+          "register": 0,
+          "offset": 132,
+          "access_bits": 8,
+          "load": false
+        }
+      ],
+      "limit": "Operand offsets alone are not semantic base proof. Complete actual producer/receiver object identity closes roles; Root native MATCH closes original declaration layout/code equivalence."
+    },
+    {
+      "owner": "NameEntry_HandleLayoutSelectionRequest",
+      "envelope": {
+        "owner": "NameEntry_HandleLayoutSelectionRequest",
+        "prior_owner": "func_ov012_0213669c",
+        "module": "ov012",
+        "address": "0x213669c",
+        "size": 36,
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_0213669c.bin",
+          "sha256": "5cf064a94d218f05412957e28d056d2018fcfa78230b0c2785bfedb658da4fba",
+          "bytes": 36
+        }
+      },
+      "immediate_memory_operands": [
+        {
+          "address": "0x21366a8",
+          "word": "0xe5d01086",
+          "base_register": 0,
+          "register": 1,
+          "offset": 134,
+          "access_bits": 8,
+          "load": true
+        }
+      ],
+      "limit": "Operand offsets alone are not semantic base proof. Complete actual producer/receiver object identity closes roles; Root native MATCH closes original declaration layout/code equivalence."
+    },
+    {
+      "owner": "NameEntry_PollChildDestruction",
+      "envelope": {
+        "owner": "NameEntry_PollChildDestruction",
+        "prior_owner": "func_ov012_02134124",
+        "module": "ov012",
+        "address": "0x2134124",
+        "size": 64,
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_02134124.bin",
+          "sha256": "9ce3d72ed282afa6fd07cb1c36ce41530254940f7d590a229d06811524cc0d98",
+          "bytes": 64
+        }
+      },
+      "immediate_memory_operands": [
+        {
+          "address": "0x213413c",
+          "word": "0xe5901080",
+          "base_register": 0,
+          "register": 1,
+          "offset": 128,
+          "access_bits": 32,
+          "load": true
+        }
+      ],
+      "limit": "Operand offsets alone are not semantic base proof. Complete actual producer/receiver object identity closes roles; Root native MATCH closes original declaration layout/code equivalence."
+    },
+    {
+      "owner": "NameEntry_RefreshActionAvailability",
+      "envelope": {
+        "owner": "NameEntry_RefreshActionAvailability",
+        "prior_owner": "func_ov012_021364c0",
+        "module": "ov012",
+        "address": "0x21364c0",
+        "size": 136,
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_021364c0.bin",
+          "sha256": "7ac46bf7137d682232f7e50c8aa8b9dbc81e5d690f97a1a583ebdc8b9fc50ca5",
+          "bytes": 136
+        }
+      },
+      "immediate_memory_operands": [
+        {
+          "address": "0x21364c8",
+          "word": "0xe59401f4",
+          "base_register": 4,
+          "register": 0,
+          "offset": 500,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x21364d4",
+          "word": "0xe594008c",
+          "base_register": 4,
+          "register": 0,
+          "offset": 140,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x21364e8",
+          "word": "0xe584008c",
+          "base_register": 4,
+          "register": 0,
+          "offset": 140,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x21364ec",
+          "word": "0xe594008c",
+          "base_register": 4,
+          "register": 0,
+          "offset": 140,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x21364fc",
+          "word": "0xe59401f0",
+          "base_register": 4,
+          "register": 0,
+          "offset": 496,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136508",
+          "word": "0xe59401f4",
+          "base_register": 4,
+          "register": 0,
+          "offset": 500,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136514",
+          "word": "0xe594008c",
+          "base_register": 4,
+          "register": 0,
+          "offset": 140,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136524",
+          "word": "0xe584008c",
+          "base_register": 4,
+          "register": 0,
+          "offset": 140,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x2136528",
+          "word": "0xe594008c",
+          "base_register": 4,
+          "register": 0,
+          "offset": 140,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136538",
+          "word": "0xe59401f0",
+          "base_register": 4,
+          "register": 0,
+          "offset": 496,
+          "access_bits": 32,
+          "load": true
+        }
+      ],
+      "limit": "Operand offsets alone are not semantic base proof. Complete actual producer/receiver object identity closes roles; Root native MATCH closes original declaration layout/code equivalence."
+    },
+    {
+      "owner": "NameEntry_RequestWindowDestruction",
+      "envelope": {
+        "owner": "NameEntry_RequestWindowDestruction",
+        "prior_owner": "func_ov012_02134164",
+        "module": "ov012",
+        "address": "0x2134164",
+        "size": 116,
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_02134164.bin",
+          "sha256": "d0dd760484ec896ab5ac7eb30568c3ebec2953921b7ab2b7afa4a9087225eb8f",
+          "bytes": 116
+        }
+      },
+      "immediate_memory_operands": [
+        {
+          "address": "0x2134178",
+          "word": "0xe5901080",
+          "base_register": 0,
+          "register": 1,
+          "offset": 128,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x21341a4",
+          "word": "0xe5902080",
+          "base_register": 0,
+          "register": 2,
+          "offset": 128,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x21341c4",
+          "word": "0x5801080",
+          "base_register": 0,
+          "register": 1,
+          "offset": 128,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x21341c8",
+          "word": "0xe5901080",
+          "base_register": 0,
+          "register": 1,
+          "offset": 128,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x21341d0",
+          "word": "0xe5801080",
+          "base_register": 0,
+          "register": 1,
+          "offset": 128,
+          "access_bits": 32,
+          "load": false
+        }
+      ],
+      "limit": "Operand offsets alone are not semantic base proof. Complete actual producer/receiver object identity closes roles; Root native MATCH closes original declaration layout/code equivalence."
+    },
+    {
+      "owner": "NameEntry_SetActionInputBlocked",
+      "envelope": {
+        "owner": "NameEntry_SetActionInputBlocked",
+        "prior_owner": "func_ov012_0213552c",
+        "module": "ov012",
+        "address": "0x213552c",
+        "size": 40,
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_0213552c.bin",
+          "sha256": "0b6115fea1f0fd63aaf80a9aea1300c5e3968fd47748050abb8917ddc516b71f",
+          "bytes": 40
+        }
+      },
+      "immediate_memory_operands": [
+        {
+          "address": "0x2135534",
+          "word": "0xe5902090",
+          "base_register": 0,
+          "register": 2,
+          "offset": 144,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2135544",
+          "word": "0xe5801090",
+          "base_register": 0,
+          "register": 1,
+          "offset": 144,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x2135548",
+          "word": "0xe59fc000",
+          "base_register": 15,
+          "register": 12,
+          "offset": 0,
+          "access_bits": 32,
+          "load": true
+        }
+      ],
+      "limit": "Operand offsets alone are not semantic base proof. Complete actual producer/receiver object identity closes roles; Root native MATCH closes original declaration layout/code equivalence."
+    },
+    {
+      "owner": "NameEntry_SetInputBlocked",
+      "envelope": {
+        "owner": "NameEntry_SetInputBlocked",
+        "prior_owner": "func_ov012_0213624c",
+        "module": "ov012",
+        "address": "0x213624c",
+        "size": 132,
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_0213624c.bin",
+          "sha256": "b7ec61404e4675702e9fda4ed3e4c62a864973cece706afa93c77c67c695e569",
+          "bytes": 132
+        }
+      },
+      "immediate_memory_operands": [
+        {
+          "address": "0x2136254",
+          "word": "0xe59521e4",
+          "base_register": 5,
+          "register": 2,
+          "offset": 484,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136264",
+          "word": "0xe5921098",
+          "base_register": 2,
+          "register": 1,
+          "offset": 152,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136274",
+          "word": "0xe5820098",
+          "base_register": 2,
+          "register": 0,
+          "offset": 152,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x2136278",
+          "word": "0xe59521ec",
+          "base_register": 5,
+          "register": 2,
+          "offset": 492,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136284",
+          "word": "0xe592108c",
+          "base_register": 2,
+          "register": 1,
+          "offset": 140,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136294",
+          "word": "0xe582008c",
+          "base_register": 2,
+          "register": 0,
+          "offset": 140,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x2136298",
+          "word": "0xe59501f0",
+          "base_register": 5,
+          "register": 0,
+          "offset": 496,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x21362ac",
+          "word": "0xe59521f4",
+          "base_register": 5,
+          "register": 2,
+          "offset": 500,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x21362b8",
+          "word": "0xe592108c",
+          "base_register": 2,
+          "register": 1,
+          "offset": 140,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x21362c8",
+          "word": "0xe582008c",
+          "base_register": 2,
+          "register": 0,
+          "offset": 140,
+          "access_bits": 32,
+          "load": false
+        }
+      ],
+      "limit": "Operand offsets alone are not semantic base proof. Complete actual producer/receiver object identity closes roles; Root native MATCH closes original declaration layout/code equivalence."
+    },
+    {
+      "owner": "NameEntry_SetInputFocus",
+      "envelope": {
+        "owner": "NameEntry_SetInputFocus",
+        "prior_owner": "func_ov012_021366c0",
+        "module": "ov012",
+        "address": "0x21366c0",
+        "size": 160,
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_021366c0.bin",
+          "sha256": "e52cfe317f1b42f2d940f3e15596ff9ba64085936a7c2f4c2de19244f090c072",
+          "bytes": 160
+        }
+      },
+      "immediate_memory_operands": [
+        {
+          "address": "0x2136728",
+          "word": "0xe59801e4",
+          "base_register": 8,
+          "register": 0,
+          "offset": 484,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136734",
+          "word": "0xe59801ec",
+          "base_register": 8,
+          "register": 0,
+          "offset": 492,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136740",
+          "word": "0xe59801f0",
+          "base_register": 8,
+          "register": 0,
+          "offset": 496,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x213674c",
+          "word": "0xe59801f4",
+          "base_register": 8,
+          "register": 0,
+          "offset": 500,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136758",
+          "word": "0xe5c87088",
+          "base_register": 8,
+          "register": 7,
+          "offset": 136,
+          "access_bits": 8,
+          "load": false
+        }
+      ],
+      "limit": "Operand offsets alone are not semantic base proof. Complete actual producer/receiver object identity closes roles; Root native MATCH closes original declaration layout/code equivalence."
+    },
+    {
+      "owner": "NameEntry_SetKeyboardFocus",
+      "envelope": {
+        "owner": "NameEntry_SetKeyboardFocus",
+        "prior_owner": "func_ov012_021346e8",
+        "module": "ov012",
+        "address": "0x21346e8",
+        "size": 120,
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_021346e8.bin",
+          "sha256": "1bf2277e92b1600ba351cf85c7c3176c34e6fcb17f6f27e06bb3e68b2fc21987",
+          "bytes": 120
+        }
+      },
+      "immediate_memory_operands": [
+        {
+          "address": "0x2134700",
+          "word": "0xe580108c",
+          "base_register": 0,
+          "register": 1,
+          "offset": 140,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x2134704",
+          "word": "0xe5801090",
+          "base_register": 0,
+          "register": 1,
+          "offset": 144,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x2134708",
+          "word": "0xe5801094",
+          "base_register": 0,
+          "register": 1,
+          "offset": 148,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x2134718",
+          "word": "0xe5d0c087",
+          "base_register": 0,
+          "register": 12,
+          "offset": 135,
+          "access_bits": 8,
+          "load": true
+        },
+        {
+          "address": "0x213472c",
+          "word": "0xe5d03088",
+          "base_register": 0,
+          "register": 3,
+          "offset": 136,
+          "access_bits": 8,
+          "load": true
+        },
+        {
+          "address": "0x2134738",
+          "word": "0xe580108c",
+          "base_register": 0,
+          "register": 1,
+          "offset": 140,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x213473c",
+          "word": "0xe5802090",
+          "base_register": 0,
+          "register": 2,
+          "offset": 144,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x2134740",
+          "word": "0xe5d03088",
+          "base_register": 0,
+          "register": 3,
+          "offset": 136,
+          "access_bits": 8,
+          "load": true
+        },
+        {
+          "address": "0x2134748",
+          "word": "0xe5802094",
+          "base_register": 0,
+          "register": 2,
+          "offset": 148,
+          "access_bits": 32,
+          "load": false
+        },
+        {
+          "address": "0x2134750",
+          "word": "0xe590009c",
+          "base_register": 0,
+          "register": 0,
+          "offset": 156,
+          "access_bits": 32,
+          "load": true
+        }
+      ],
+      "limit": "Operand offsets alone are not semantic base proof. Complete actual producer/receiver object identity closes roles; Root native MATCH closes original declaration layout/code equivalence."
+    },
+    {
+      "owner": "NameEntry_SetKeyboardLayout",
+      "envelope": {
+        "owner": "NameEntry_SetKeyboardLayout",
+        "prior_owner": "func_ov012_0213633c",
+        "module": "ov012",
+        "address": "0x213633c",
+        "size": 164,
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_0213633c.bin",
+          "sha256": "a57a3c2ea07c2416aa1397ad3a794582447061a086d557ffbf4c06324e5a30ce",
+          "bytes": 164
+        }
+      },
+      "immediate_memory_operands": [
+        {
+          "address": "0x2136344",
+          "word": "0xe5d40086",
+          "base_register": 4,
+          "register": 0,
+          "offset": 134,
+          "access_bits": 8,
+          "load": true
+        },
+        {
+          "address": "0x213635c",
+          "word": "0xe59401e4",
+          "base_register": 4,
+          "register": 0,
+          "offset": 484,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136370",
+          "word": "0xe59401e4",
+          "base_register": 4,
+          "register": 0,
+          "offset": 484,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136374",
+          "word": "0xe590009c",
+          "base_register": 0,
+          "register": 0,
+          "offset": 156,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x213637c",
+          "word": "0x1590007c",
+          "base_register": 0,
+          "register": 0,
+          "offset": 124,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136390",
+          "word": "0xe59401ec",
+          "base_register": 4,
+          "register": 0,
+          "offset": 492,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x21363ac",
+          "word": "0x359f0028",
+          "base_register": 15,
+          "register": 0,
+          "offset": 40,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x21363b8",
+          "word": "0xe5c45086",
+          "base_register": 4,
+          "register": 5,
+          "offset": 134,
+          "access_bits": 8,
+          "load": false
+        },
+        {
+          "address": "0x21363bc",
+          "word": "0xe5d40087",
+          "base_register": 4,
+          "register": 0,
+          "offset": 135,
+          "access_bits": 8,
+          "load": true
+        }
+      ],
+      "limit": "Operand offsets alone are not semantic base proof. Complete actual producer/receiver object identity closes roles; Root native MATCH closes original declaration layout/code equivalence."
+    },
+    {
+      "owner": "NameEntry_SetKeyboardVariant",
+      "envelope": {
+        "owner": "NameEntry_SetKeyboardVariant",
+        "prior_owner": "func_ov012_021362d0",
+        "module": "ov012",
+        "address": "0x21362d0",
+        "size": 108,
+        "original_envelope": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_021362d0.bin",
+          "sha256": "fb021fea7c63e939f2c0fe651e81739255bfdab26afbce6313713b13280e7f1c",
+          "bytes": 108
+        }
+      },
+      "immediate_memory_operands": [
+        {
+          "address": "0x21362d8",
+          "word": "0xe5d50087",
+          "base_register": 5,
+          "register": 0,
+          "offset": 135,
+          "access_bits": 8,
+          "load": true
+        },
+        {
+          "address": "0x21362e8",
+          "word": "0xe59501e4",
+          "base_register": 5,
+          "register": 0,
+          "offset": 484,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x21362f8",
+          "word": "0xe59501e4",
+          "base_register": 5,
+          "register": 0,
+          "offset": 484,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x21362fc",
+          "word": "0xe590009c",
+          "base_register": 0,
+          "register": 0,
+          "offset": 156,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136304",
+          "word": "0x1590007c",
+          "base_register": 0,
+          "register": 0,
+          "offset": 124,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136318",
+          "word": "0xe59501f0",
+          "base_register": 5,
+          "register": 0,
+          "offset": 496,
+          "access_bits": 32,
+          "load": true
+        },
+        {
+          "address": "0x2136334",
+          "word": "0xe5c54087",
+          "base_register": 5,
+          "register": 4,
+          "offset": 135,
+          "access_bits": 8,
+          "load": false
+        }
+      ],
+      "limit": "Operand offsets alone are not semantic base proof. Complete actual producer/receiver object identity closes roles; Root native MATCH closes original declaration layout/code equivalence."
+    }
+  ],
+  "complete_support_pins": [
+    {
+      "owner": "NameEntry_HandleWindowMessage",
+      "source": {
+        "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+        "sha256": "4029683988dfc44d255c642df11a3e289ab707854aa1a2d05b42d0617b0047f0",
+        "bytes": 7104
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_HandleWindowMessage.c",
+        "sha256": "4029683988dfc44d255c642df11a3e289ab707854aa1a2d05b42d0617b0047f0",
+        "bytes": 7104
+      }
+    },
+    {
+      "owner": "NameEntry_UpdateTextSlotSelection",
+      "source": {
+        "path": "src/ov012/NameEntry_UpdateTextSlotSelection.c",
+        "sha256": "e4e74eec9093f534c93faa8db26c56afa412d018b56d5bbbbb45fba5fe1257c5",
+        "bytes": 1769
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_UpdateTextSlotSelection.c",
+        "sha256": "e4e74eec9093f534c93faa8db26c56afa412d018b56d5bbbbb45fba5fe1257c5",
+        "bytes": 1769
+      }
+    },
+    {
+      "owner": "NameEntry_HandleTextSlotsMessage",
+      "source": {
+        "path": "src/ov012/NameEntry_HandleTextSlotsMessage.c",
+        "sha256": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+        "bytes": 3535
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_HandleTextSlotsMessage.c",
+        "sha256": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+        "bytes": 3535
+      }
+    },
+    {
+      "owner": "NameEntry_SetKeyboardGridLayout",
+      "source": {
+        "path": "src/ov012/NameEntry_SetKeyboardGridLayout.c",
+        "sha256": "2ec7c61c2b1da59229c0f43da496e2cff4e1b160957149651619af4e4f87f6a8",
+        "bytes": 242
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_SetKeyboardGridLayout.c",
+        "sha256": "2ec7c61c2b1da59229c0f43da496e2cff4e1b160957149651619af4e4f87f6a8",
+        "bytes": 242
+      }
+    },
+    {
+      "owner": "NameEntry_SetKeyboardGridVariant",
+      "source": {
+        "path": "src/ov012/NameEntry_SetKeyboardGridVariant.c",
+        "sha256": "99fd395c7b13674a7f5d32d936b183e92d1d517009e594834903f92e8197f072",
+        "bytes": 393
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_SetKeyboardGridVariant.c",
+        "sha256": "99fd395c7b13674a7f5d32d936b183e92d1d517009e594834903f92e8197f072",
+        "bytes": 393
+      }
+    },
+    {
+      "owner": "NameEntry_ProcessKeyboardInput",
+      "source": {
+        "path": "src/ov012/NameEntry_ProcessKeyboardInput.c",
+        "sha256": "59ca191fec844d9d9ca9740bc848a627c59e6a3c177c9a917a970d7a036c1d6d",
+        "bytes": 1646
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_ProcessKeyboardInput.c",
+        "sha256": "59ca191fec844d9d9ca9740bc848a627c59e6a3c177c9a917a970d7a036c1d6d",
+        "bytes": 1646
+      }
+    },
+    {
+      "owner": "NameEntry_HandleKeyboardWindowMessage",
+      "source": {
+        "path": "src/ov012/NameEntry_HandleKeyboardWindowMessage.c",
+        "sha256": "04e66746ef55ad53dbae37871a090dbd7af723b0ae5c4729233cac0da3efd558",
+        "bytes": 4557
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_HandleKeyboardWindowMessage.c",
+        "sha256": "04e66746ef55ad53dbae37871a090dbd7af723b0ae5c4729233cac0da3efd558",
+        "bytes": 4557
+      }
+    },
+    {
+      "owner": "NameEntry_UpdateLayoutSelectorVisuals",
+      "source": {
+        "path": "src/ov012/NameEntry_UpdateLayoutSelectorVisuals.c",
+        "sha256": "f2f1021be758356cd69a15a8c5354a06ae3aef2c1548343281a8c13e388a0762",
+        "bytes": 840
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_UpdateLayoutSelectorVisuals.c",
+        "sha256": "f2f1021be758356cd69a15a8c5354a06ae3aef2c1548343281a8c13e388a0762",
+        "bytes": 840
+      }
+    },
+    {
+      "owner": "NameEntry_ProcessLayoutSelectorPadInput",
+      "source": {
+        "path": "src/ov012/NameEntry_ProcessLayoutSelectorPadInput.c",
+        "sha256": "66b4ef208eb72856e3d924464672f6d861cdca8907caa831d354fbed6c3ceb9c",
+        "bytes": 1163
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_ProcessLayoutSelectorPadInput.c",
+        "sha256": "66b4ef208eb72856e3d924464672f6d861cdca8907caa831d354fbed6c3ceb9c",
+        "bytes": 1163
+      }
+    },
+    {
+      "owner": "NameEntry_UpdateActionVisuals",
+      "source": {
+        "path": "src/ov012/NameEntry_UpdateActionVisuals.c",
+        "sha256": "d989b08f037fe0a721a0ac93b14a9b723dffc737f77c1b8ade0f37bd23690c4b",
+        "bytes": 1309
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_UpdateActionVisuals.c",
+        "sha256": "d989b08f037fe0a721a0ac93b14a9b723dffc737f77c1b8ade0f37bd23690c4b",
+        "bytes": 1309
+      }
+    },
+    {
+      "owner": "NameEntry_SetActionVisualVariant",
+      "source": {
+        "path": "src/ov012/NameEntry_SetActionVisualVariant.c",
+        "sha256": "6caa015000c9273c52f6af4005caff5ce6aa25bfcfb3099c8298b4f7d49105c0",
+        "bytes": 235
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_SetActionVisualVariant.c",
+        "sha256": "6caa015000c9273c52f6af4005caff5ce6aa25bfcfb3099c8298b4f7d49105c0",
+        "bytes": 235
+      }
+    },
+    {
+      "owner": "NameEntry_ProcessActionPadInput",
+      "source": {
+        "path": "src/ov012/NameEntry_ProcessActionPadInput.c",
+        "sha256": "f2dae1d6cc50891615b92a3ead97c705a4fb45ab8f1eb00b228a1f4b03105bf8",
+        "bytes": 1885
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_ProcessActionPadInput.c",
+        "sha256": "f2dae1d6cc50891615b92a3ead97c705a4fb45ab8f1eb00b228a1f4b03105bf8",
+        "bytes": 1885
+      }
+    }
+  ],
+  "additional_message_receiver_reuse": [
+    {
+      "owner": "func_020e6010",
+      "source": {
+        "path": "src/main/func_020e6010.c",
+        "sha256": "8a66c25a09969375002f0d863f75d8bd09e215a10c7329ad729766e464ac9894",
+        "bytes": 380
+      },
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/main/func_020e6010.c",
+        "sha256": "8a66c25a09969375002f0d863f75d8bd09e215a10c7329ad729766e464ac9894",
+        "bytes": 380
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_support/func_020e6010.brief.txt",
+        "sha256": "8603fd7710ae05438d7b3218e9d2727b07c4343e12486d5b3d9326f3c6f613c7",
+        "bytes": 465
+      },
+      "proof": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+        "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+        "bytes": 229687
+      },
+      "basis": "Exact accepted global-identifier composition, no new native/body authority inferred"
+    },
+    {
+      "owner": "func_020e5354",
+      "source": {
+        "path": "src/main/func_020e5354.c",
+        "sha256": "1e0b2e504d81ceae71154839c5f29e91e3f9d7d6ba99016cf2b5d59f6cf5fb82",
+        "bytes": 1920
+      },
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/main/func_020e5354.c",
+        "sha256": "1e0b2e504d81ceae71154839c5f29e91e3f9d7d6ba99016cf2b5d59f6cf5fb82",
+        "bytes": 1920
+      },
+      "prior_brief": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_support/func_020e5354.brief.txt",
+        "sha256": "84d31866ed3578ad446c4672715339ac99b69e4f1bf65eaa4b647ff3d205417f",
+        "bytes": 506
+      },
+      "proof": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+        "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+        "bytes": 229687
+      },
+      "basis": "Exact accepted global-identifier composition, no new native/body authority inferred"
+    }
+  ],
+  "semantic_chains": {
+    "keyboard": "HandleKeyboardWindowMessage writes visible row/column bytes87/88,child list9c; SetKeyboardFocus stores signed8c/90/94 and samebase ProcessKeyboardInput packs row/column.",
+    "children": "Parent HandleWindowMessage array begins1dc; constructor slots2/4/5/6 give1e4/1ec/1f0/1f4. Distinct focus/input receivers prove keyboard/layout-selector/actions/text-slots identity; passive1e8 and allpadding remain raw.",
+    "gates": "Actual consumers test keyboard98.bit0,layout selector and text8c.bit0,actions90.bit0; action visual alternate8c is a distinct mask and not input enable policy.",
+    "availability": "Both8c bits derive exactly from GetTextSlotCount!=0 and HasNonBlankSlot!=0,not general validity; signed one-bit layout preserved.",
+    "variant": "Keyboard layout byte86 and raw table byte0 exclusive variant bound are exact reads/writes; no alphabet/language/case enum.",
+    "request": "Full52-byte stack struct zero/populated and passed as constructor request pointer through020e6010; no descriptor-field meaning inferred.",
+    "private_types": "All selected type names describe per-file access/request roles at existing declared extents; omitted padding/fields do not gain whole-parent ownership."
+  },
+  "limits": [
+    "This is45-binding field/type semantic aid only,not full104 binding/reference/control/inverse verdict; final Review8 remains authoritative.",
+    "inputBlocked on keyboard98.bit0 retains two pre-gate Pad reads; blocks following command/list processing only.",
+    "Signed availability fields retain possible-1 reads; source s32 one-bit representation is unchanged.",
+    "u32 listWindow carrier staysu32; no pointer/prototype repair.",
+    "Field:E.b variantLimit names only the complete first byte; remaining15bytes and whole strided data owner remain raw.",
+    "Lifecycle flags b0..b4 are protocol state,not destroyed/alive labels.",
+    "Commit request has52declared bytes; every descriptor flag/word stays raw,hiddenr0 into020e5354 unchanged.",
+    "Unknown pad/tail/unusedchild fields,raw f98 and remembered navigation encodings stay unchanged.",
+    "15primary typedef operations plus1associated tag are separate metrics; no same-spelling-wide macro permission."
+  ],
+  "fixes": 0,
+  "holds": 0,
+  "Root104check_not_replayed": true,
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

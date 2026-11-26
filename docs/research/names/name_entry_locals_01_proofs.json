@@ -1,0 +1,4358 @@
+{
+  "status": "PASS",
+  "map": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/semantic_plan.tsv",
+    "sha256": "4837ef8129275a1acf018cc1474917297c8c2efa0ee762a32443f6b24d35abc3",
+    "bytes": 18766
+  },
+  "root_operational_receipt": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_root_check/receipt.json",
+    "sha256": "6f0799339bfe1a9e515098c3b5ac0ec8bcb2ec5e022471eb88173e77ccb0af63",
+    "bytes": 7874
+  },
+  "native_and_AST_outcome": "Root actual145d18 exit0 all21 tokens/AST/native MATCH; no peer compiler run",
+  "current_authority": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/receipt.json",
+    "sha256": "b27a2cb9ce0658d78974cb0611167817bb0472b0cf7483597ac6ada6c9aa0617",
+    "bytes": 15791
+  },
+  "declaration_equivalence": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/decls_equivalence.json",
+    "sha256": "0b2bf21c3611e8979e9d7473ec6d4edf2b6c2ee5ff567593a25910617236cf9d",
+    "bytes": 2614
+  },
+  "identities": [
+    {
+      "function_symbol": "NameEntry_PollChildDestruction",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryLifecycleAccess",
+      "evidence": "Private access record for the same child/window message lifecycle; all five signed one-bit protocol fields retain raw names and representation.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "struct O"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_PollChildDestruction",
+      "scope": "param:NameEntry_PollChildDestruction",
+      "old": "o",
+      "new": "child",
+      "evidence": "Own object checked for null and passed unchanged to UiObj_Destroy or the transition protocol; no allocation/lifetime guarantee added.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_PollChildDestruction",
+      "scope": "param:chk",
+      "old": "o",
+      "new": "child",
+      "evidence": "Separate inline-helper parameter; only tests null/raw b3. This is a distinct declaration from the exported owner parameter.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_RequestWindowDestruction",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryLifecycleAccess",
+      "evidence": "Private access record for the same child/window message lifecycle; all five signed one-bit protocol fields retain raw names and representation.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "struct O"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_RequestWindowDestruction",
+      "scope": "param:NameEntry_RequestWindowDestruction",
+      "old": "o",
+      "new": "window",
+      "evidence": "Own object checked for null and passed unchanged to UiObj_Destroy or the transition protocol; no allocation/lifetime guarantee added.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_RequestWindowDestruction",
+      "scope": "param:chk",
+      "old": "o",
+      "new": "child",
+      "evidence": "Separate inline-helper parameter; only tests null/raw b3. This is a distinct declaration from the exported owner parameter.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryKeyboardFocusAccess",
+      "evidence": "Private keyboard row/column/focus/list access record; raw f98 and all padding remain untouched.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "struct O"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "param:NameEntry_SetKeyboardFocus",
+      "old": "o",
+      "new": "keyboard",
+      "evidence": "Keyboard callback34924 supplies this record and its visible row/column counts.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "param:NameEntry_SetKeyboardFocus",
+      "old": "a",
+      "new": "row",
+      "evidence": "Checked against row count and stored as focused row; -1 in either coordinate clears all three focus fields.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "param:NameEntry_SetKeyboardFocus",
+      "old": "b",
+      "new": "column",
+      "evidence": "Checked against column count; row*columnCount+column is passed to the child list selection helper.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f87",
+      "old": "f87",
+      "new": "rowCount",
+      "evidence": "Written from UiList_GetVisibleRowCount by keyboard callback34924, read as row bound.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f88",
+      "old": "f88",
+      "new": "columnCount",
+      "evidence": "Written from UiList_GetVisibleColumnCount; row-major multiply and column bound use the whole byte.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f8c",
+      "old": "f8c",
+      "new": "focusedRow",
+      "evidence": "Full signed row store or -1; keyboard input34760 packs this as low coordinate.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f90",
+      "old": "f90",
+      "new": "focusedColumn",
+      "evidence": "Full signed column store or -1; input34760 packs this as high coordinate.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f94",
+      "old": "f94",
+      "new": "focusedCellIndex",
+      "evidence": "Full signed row-major row*columnCount+column or -1; passed to child list selection.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f9c",
+      "old": "f9c",
+      "new": "listWindow",
+      "evidence": "Whole four-byte child pointer/handle supplied by UiElement_FindById(...)[5] in34924 and passed unchanged to list helpers; u32 declared type retained.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardGridDimensions",
+      "scope": "param:NameEntry_GetKeyboardGridDimensions",
+      "old": "o",
+      "new": "keyboard",
+      "evidence": "Same keyboard bytes87/88 set by visible-row/column receiver.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardGridDimensions",
+      "scope": "param:NameEntry_GetKeyboardGridDimensions",
+      "old": "a",
+      "new": "outRows",
+      "evidence": "Optional u32 output receives only row-count byte87; no null-object validation added.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u32 *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardGridDimensions",
+      "scope": "param:NameEntry_GetKeyboardGridDimensions",
+      "old": "b",
+      "new": "outColumns",
+      "evidence": "Optional u32 output receives only column-count byte88.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u32 *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardMessageId",
+      "scope": "param:NameEntry_GetKeyboardMessageId",
+      "old": "o",
+      "new": "keyboard",
+      "evidence": "Uses keyboard row/column count and layout/variant bytes without changing table storage.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardMessageId",
+      "scope": "param:NameEntry_GetKeyboardMessageId",
+      "old": "x",
+      "new": "row",
+      "evidence": "Signed coordinate checked against byte87, then multiplied by column count.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardMessageId",
+      "scope": "param:NameEntry_GetKeyboardMessageId",
+      "old": "y",
+      "new": "column",
+      "evidence": "Signed coordinate checked against byte88, added to row-major index.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardMessageId",
+      "scope": "local:NameEntry_GetKeyboardMessageId:line8",
+      "old": "idx",
+      "new": "cellIndex",
+      "evidence": "Computed row-major index added to selected u16 message base; whole E.h[8] table field remains raw because the full table/interior aliases are outside this scope.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetLayoutSelectorFocus",
+      "scope": "param:NameEntry_SetLayoutSelectorFocus",
+      "old": "o",
+      "new": "layoutSelector",
+      "evidence": "Object is the matching child pointer passed by SetInputFocus; exact declared raw pointer type retained.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetLayoutSelectorFocus",
+      "scope": "param:NameEntry_SetLayoutSelectorFocus",
+      "old": "i",
+      "new": "layoutIndex",
+      "evidence": "Signed focus index stored at88 subject to the existing upper-bound-only check; negative/sentinel behavior is unchanged.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetActionFocus",
+      "scope": "param:NameEntry_SetActionFocus",
+      "old": "o",
+      "new": "actions",
+      "evidence": "Object is the matching child pointer passed by SetInputFocus; exact declared raw pointer type retained.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetActionFocus",
+      "scope": "param:NameEntry_SetActionFocus",
+      "old": "i",
+      "new": "actionIndex",
+      "evidence": "Signed focus index stored at88 subject to the existing upper-bound-only check; negative/sentinel behavior is unchanged.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetActionInputBlocked",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryActionInputAccess",
+      "evidence": "Private action-input record; explicit struct tag and same-spelled typedef are one rebind type operation with two physical declarations.",
+      "physical_CLI_declarations": 2,
+      "declared_types": [
+        "",
+        "struct O"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetActionInputBlocked",
+      "scope": "param:NameEntry_SetActionInputBlocked",
+      "old": "o",
+      "new": "actions",
+      "evidence": "Action child stored at parent1f0; null guard only protects bit store, refresh is still called even for null.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetActionInputBlocked",
+      "scope": "param:NameEntry_SetActionInputBlocked",
+      "old": "x",
+      "new": "blocked",
+      "evidence": "Assigned into exactly one input-gating bit; values truncate to the existing unsigned one-bit representation.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetActionInputBlocked",
+      "scope": "field:O.f0",
+      "old": "f0",
+      "new": "inputBlocked",
+      "evidence": "Action input35588 returns immediately on the same bit90.0; redraw35420 suppresses focused variant while it is set. fpad remains raw.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetActionAlternateVisual",
+      "scope": "param:NameEntry_SetActionAlternateVisual",
+      "old": "o",
+      "new": "actions",
+      "evidence": "Parent action child; null guard and exact refresh call preserved.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetActionAlternateVisual",
+      "scope": "param:NameEntry_SetActionAlternateVisual",
+      "old": "i",
+      "new": "actionIndex",
+      "evidence": "Shift index chooses one action visual bit in8c; existing unchecked shift domain is unchanged.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetActionAlternateVisual",
+      "scope": "param:NameEntry_SetActionAlternateVisual",
+      "old": "c",
+      "new": "useAlternateVisual",
+      "evidence": "Nonzero sets the indexed bit, zero clears it;35420 selects the second pair of visual element IDs when that bit is set, with no enabled/disabled policy inferred.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetTextSlotFocus",
+      "scope": "param:NameEntry_SetTextSlotFocus",
+      "old": "o",
+      "new": "textSlots",
+      "evidence": "Object is the matching child pointer passed by SetInputFocus; exact declared raw pointer type retained.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetTextSlotFocus",
+      "scope": "param:NameEntry_SetTextSlotFocus",
+      "old": "i",
+      "new": "slotIndex",
+      "evidence": "Signed focus index stored at88 subject to the existing upper-bound-only check; negative/sentinel behavior is unchanged.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_GetTextSlotCount",
+      "scope": "param:NameEntry_GetTextSlotCount",
+      "old": "o",
+      "new": "textSlots",
+      "evidence": "Parent text-slot child; existing byte reads/strided low-byte classification and declared return conventions remain unchanged.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_GetTextCursorIndex",
+      "scope": "param:NameEntry_GetTextCursorIndex",
+      "old": "o",
+      "new": "textSlots",
+      "evidence": "Parent text-slot child; existing byte reads/strided low-byte classification and declared return conventions remain unchanged.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_HasNonBlankSlot",
+      "scope": "param:NameEntry_HasNonBlankSlot",
+      "old": "o",
+      "new": "textSlots",
+      "evidence": "Parent text-slot child; existing byte reads/strided low-byte classification and declared return conventions remain unchanged.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "type",
+      "old": "A",
+      "new": "NameEntryKeyboardInputAccess",
+      "evidence": "Private per-file access view of the explicitly used child pointers/one-bit input gates; no widening of padding or global ownership.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "struct A"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "type",
+      "old": "B",
+      "new": "NameEntryChildInputAccess",
+      "evidence": "Private per-file access view of the explicitly used child pointers/one-bit input gates; no widening of padding or global ownership.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "struct B"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryInputChildrenAccess",
+      "evidence": "Private per-file access view of the explicitly used child pointers/one-bit input gates; no widening of padding or global ownership.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "struct O"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "param:NameEntry_SetInputBlocked",
+      "old": "o",
+      "new": "window",
+      "evidence": "Parent HandleWindowMessage stores keyboard/layout/action/text child pointers in arr2/4/5/6, respectively.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "param:NameEntry_SetInputBlocked",
+      "old": "v",
+      "new": "blocked",
+      "evidence": "Same unsigned value assigned/passed to the four child input gates; signedness and truncation unchanged.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:A.f98",
+      "old": "f98",
+      "new": "inputBlocked",
+      "evidence": "Keyboard input34760 reads bit98.0 before any key/list processing.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:B.f8c",
+      "old": "f8c",
+      "new": "inputBlocked",
+      "evidence": "Layout input35050 and text-slot UpdateTextSlotSelection independently read bit8c.0 as their early-return gate; action has a distinct bit90.0.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:O.a",
+      "old": "a",
+      "new": "keyboard",
+      "evidence": "Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "A *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:O.b",
+      "old": "b",
+      "new": "layoutSelector",
+      "evidence": "Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "B *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:O.c",
+      "old": "c",
+      "new": "actions",
+      "evidence": "Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:O.d",
+      "old": "d",
+      "new": "textSlots",
+      "evidence": "Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "B *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryVariantChildrenAccess",
+      "evidence": "Private parent child-pointer access view; unused child members and raw intervening storage remain unchanged.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "struct O"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "type",
+      "old": "A",
+      "new": "NameEntryKeyboardListAccess",
+      "evidence": "Private keyboard access view containing only its list child field; no promise about nested drawing-state layout.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "struct A"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "param:NameEntry_SetKeyboardVariant",
+      "old": "o",
+      "new": "window",
+      "evidence": "Parent NameEntry object whose bytes86/87 and child slots are initialized by HandleWindowMessage.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "field:O.a",
+      "old": "a",
+      "new": "keyboard",
+      "evidence": "Whole keyboard pointer: constructor arr2 and SetInputFocus both target this same slot.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "A *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "field:A.f9c",
+      "old": "f9c",
+      "new": "listWindow",
+      "evidence": "Whole child list pointer established by keyboard callback34924; its nested7c drawing state remains raw.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "W *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "param:NameEntry_SetKeyboardVariant",
+      "old": "v",
+      "new": "variant",
+      "evidence": "Byte value compared/stored at parent87 and forwarded to action appearance updater354f0; underdeclared keyboard346a4 C call still omits its second operand.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "field:O.c",
+      "old": "c",
+      "new": "actions",
+      "evidence": "Whole action child constructor arr5; same target is passed to354f0.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryLayoutChildrenAccess",
+      "evidence": "Private parent child-pointer access view; unused child members and raw intervening storage remain unchanged.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "struct O"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "type",
+      "old": "A",
+      "new": "NameEntryKeyboardListAccess",
+      "evidence": "Private keyboard access view containing only its list child field; no promise about nested drawing-state layout.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "struct A"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "param:NameEntry_SetKeyboardLayout",
+      "old": "o",
+      "new": "window",
+      "evidence": "Parent NameEntry object whose bytes86/87 and child slots are initialized by HandleWindowMessage.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:O.a",
+      "old": "a",
+      "new": "keyboard",
+      "evidence": "Whole keyboard pointer: constructor arr2 and SetInputFocus both target this same slot.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "A *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:A.f9c",
+      "old": "f9c",
+      "new": "listWindow",
+      "evidence": "Whole child list pointer established by keyboard callback34924; its nested7c drawing state remains raw.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "W *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "param:NameEntry_SetKeyboardLayout",
+      "old": "v",
+      "new": "layout",
+      "evidence": "Byte value applied to keyboard3467c, selector34fd0, and parent86; all existing truncation/order preserved.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "local:NameEntry_SetKeyboardLayout:line18",
+      "old": "oo",
+      "new": "windowState",
+      "evidence": "Local alias of the same parent parameter; no distinct allocation or ownership.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "local:NameEntry_SetKeyboardLayout:line20",
+      "old": "m",
+      "new": "variantLimit",
+      "evidence": "Full u8 limit from the first byte of the selected16-byte table record (or zero for layout>=3), then used as the exclusive bound for current parent87 variant.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:O.b",
+      "old": "b",
+      "new": "layoutSelector",
+      "evidence": "Constructor arr4 and SetInputFocus identify the same selector child passed to34fd0.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:E.b",
+      "old": "b",
+      "new": "variantLimit",
+      "evidence": "Whole first byte read as the exclusive variant bound by this owner and keyboard346a4; remaining15-byte field stays raw and no whole table ownership is claimed.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "type",
+      "old": "P",
+      "new": "NameEntryCommitMessageRequest",
+      "evidence": "Private0x34-byte request passed to020e6010; all individual raw descriptor fields/bits remain unchanged and semantically unclassified.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "struct P"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "param:NameEntry_BeginCommitMessage",
+      "old": "o",
+      "new": "window",
+      "evidence": "Parent stored into descriptor field28 and subsequently receives pending handle/state/input-block updates.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "local:NameEntry_BeginCommitMessage:line30",
+      "old": "p",
+      "new": "messageRequest",
+      "evidence": "Stack request is zero-filled/populated and passed by address; raw mode IDs, constant fields and hidden/void returns remain untouched.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "P"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryActionAvailabilityAccess",
+      "evidence": "Private view of two availability-result bits and action/text pointers; unused fields and padding remain raw.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "struct O"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "param:NameEntry_RefreshActionAvailability",
+      "old": "o",
+      "new": "window",
+      "evidence": "Same parent passed from HandleWindowMessage initialization and character edits.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.f8c_0",
+      "old": "f8c_0",
+      "new": "hasTextSlots",
+      "evidence": "Exactly result GetTextSlotCount(textSlots)!=0, assigned into signed one-bit field; representation may read as -1, so no BOOL/type repair.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.f8c_1",
+      "old": "f8c_1",
+      "new": "hasNonBlankSlot",
+      "evidence": "Exactly nonzero HasNonBlankSlot result, assigned into signed one-bit field; inverted value drives action1 alternate visual.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.b",
+      "old": "b",
+      "new": "actions",
+      "evidence": "Whole constructor arr5 pointer passed to alternate-visual receiver.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.c",
+      "old": "c",
+      "new": "textSlots",
+      "evidence": "Whole constructor arr6 pointer passed to the two slot-content queries.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_HandleLayoutSelectionRequest",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryLayoutSelectionAccess",
+      "evidence": "Private one-byte current-layout access record; leading padding remains raw.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "struct O"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_HandleLayoutSelectionRequest",
+      "scope": "param:NameEntry_HandleLayoutSelectionRequest",
+      "old": "o",
+      "new": "window",
+      "evidence": "Same parent passed to SetKeyboardLayout.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_HandleLayoutSelectionRequest",
+      "scope": "param:NameEntry_HandleLayoutSelectionRequest",
+      "old": "v",
+      "new": "requestedLayout",
+      "evidence": "Raw u32 request compared before narrowing to u8; do not alter the original compare-before-truncation behavior.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_HandleLayoutSelectionRequest",
+      "scope": "field:O.f86",
+      "old": "f86",
+      "new": "keyboardLayout",
+      "evidence": "Whole current-layout byte set by SetKeyboardLayout and initialized by parent HandleWindowMessage; request handler only reads it.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryInputFocusAccess",
+      "evidence": "Private focus-group/child-pointer access view; intervening passive child and padding stay raw.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "struct O"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "param:NameEntry_SetInputFocus",
+      "old": "o",
+      "new": "window",
+      "evidence": "Parent dispatches focus to exactly its keyboard/selector/action/text child fields.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "param:NameEntry_SetInputFocus",
+      "old": "idx",
+      "new": "focusGroup",
+      "evidence": "Raw switch discriminator0 keyboard,1 selector,2 action,3 text; all unknown group behavior and u8 final store remain unchanged.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "param:NameEntry_SetInputFocus",
+      "old": "val",
+      "new": "focusValue",
+      "evidence": "Packed u16 row/column only in group0, otherwise signed child index; deliberately retains its mixed encoding.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.f88",
+      "old": "f88",
+      "new": "inputFocusGroup",
+      "evidence": "Whole byte stores raw focus-group discriminator after all four child calls; no enum or validation introduced.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.a",
+      "old": "a",
+      "new": "keyboard",
+      "evidence": "Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.b",
+      "old": "b",
+      "new": "layoutSelector",
+      "evidence": "Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.c",
+      "old": "c",
+      "new": "actions",
+      "evidence": "Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.d",
+      "old": "d",
+      "new": "textSlots",
+      "evidence": "Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "local:NameEntry_SetInputFocus:line21",
+      "old": "x",
+      "new": "keyboardRow",
+      "evidence": "Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "local:NameEntry_SetInputFocus:line22",
+      "old": "y",
+      "new": "keyboardColumn",
+      "evidence": "Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "local:NameEntry_SetInputFocus:line23",
+      "old": "z",
+      "new": "layoutFocus",
+      "evidence": "Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "local:NameEntry_SetInputFocus:line24",
+      "old": "w",
+      "new": "actionFocus",
+      "evidence": "Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "local:NameEntry_SetInputFocus:line25",
+      "old": "v",
+      "new": "textSlotFocus",
+      "evidence": "Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "param:NameEntry_NavigateInputFocus",
+      "old": "o",
+      "new": "window",
+      "evidence": "Parent navigation object passed to SetInputFocus; all raw memory/table accesses remain unchanged.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "param:NameEntry_NavigateInputFocus",
+      "old": "idx",
+      "new": "destinationGroup",
+      "evidence": "Switch selects destination focus encoding; matches first argument to SetInputFocus.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "param:NameEntry_NavigateInputFocus",
+      "old": "kind",
+      "new": "sourceGroup",
+      "evidence": "Source group chooses how current val is interpreted; raw group5 remembered sentinel and unknown cases are preserved.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "param:NameEntry_NavigateInputFocus",
+      "old": "dir",
+      "new": "direction",
+      "evidence": "Raw directional selector used in existing0..3 switches; no new direction enum/policy introduced.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "param:NameEntry_NavigateInputFocus",
+      "old": "val",
+      "new": "sourceFocus",
+      "evidence": "Mixed packed keyboard coordinates or signed source-child focus; reused as loop cursor in one branch, and all unchecked table indexes remain unchanged.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line33",
+      "old": "A",
+      "new": "rowCount",
+      "evidence": "Optional dimension output is always passed nonnull here; holds keyboard byte87 row count.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line33",
+      "old": "B",
+      "new": "columnCount",
+      "evidence": "Same getter writes keyboard byte88 column count.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line36",
+      "old": "r10",
+      "new": "destinationFocus",
+      "evidence": "Branch-specific packed keyboard coordinates or signed child index passed to SetInputFocus; existing unspecified/default-path behavior unchanged.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line36",
+      "old": "r4",
+      "new": "keyboardRow",
+      "evidence": "Low packed coordinate or row-bound map value in all read paths; raw row-map contents/policy and arithmetic preserved.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line36",
+      "old": "r5",
+      "new": "keyboardColumn",
+      "evidence": "High packed coordinate or column-map value in all read paths; raw column-map contents/policy and arithmetic preserved.",
+      "physical_CLI_declarations": 1,
+      "declared_types": [
+        "s32"
+      ]
+    }
+  ],
+  "primary_count": 104,
+  "separate_linked_RecordDecl_tags": 1,
+  "CLI_selected_declarations": 105,
+  "CLI_total": 202,
+  "retained_CLI_observations": 97,
+  "source_pairs": [
+    {
+      "owner": "NameEntry_PollChildDestruction",
+      "original": {
+        "path": "src/ov012/NameEntry_PollChildDestruction.c",
+        "sha256": "cdc2204467f9bc3a49fd39028e758dd8a6dd35298e6fe6f9d92712f1ae56370a",
+        "bytes": 334
+      },
+      "proposed_sha256": "b1748dbcef36ae8c9ee551900bcd57682088c6fc931d05de5ee9a44f2e3e55b1",
+      "reconstructed_edits": [
+        {
+          "offset": 112,
+          "old": "O",
+          "new": "NameEntryLifecycleAccess"
+        },
+        {
+          "offset": 141,
+          "old": "O",
+          "new": "NameEntryLifecycleAccess"
+        },
+        {
+          "offset": 169,
+          "old": "O",
+          "new": "NameEntryLifecycleAccess"
+        },
+        {
+          "offset": 172,
+          "old": "o",
+          "new": "child"
+        },
+        {
+          "offset": 184,
+          "old": "o",
+          "new": "child"
+        },
+        {
+          "offset": 188,
+          "old": "o",
+          "new": "child"
+        },
+        {
+          "offset": 201,
+          "old": "O",
+          "new": "NameEntryLifecycleAccess"
+        },
+        {
+          "offset": 235,
+          "old": "O",
+          "new": "NameEntryLifecycleAccess"
+        },
+        {
+          "offset": 238,
+          "old": "o",
+          "new": "child"
+        },
+        {
+          "offset": 247,
+          "old": "o",
+          "new": "child"
+        },
+        {
+          "offset": 273,
+          "old": "o",
+          "new": "child"
+        },
+        {
+          "offset": 289,
+          "old": "o",
+          "new": "child"
+        },
+        {
+          "offset": 296,
+          "old": "o",
+          "new": "child"
+        },
+        {
+          "offset": 318,
+          "old": "o",
+          "new": "child"
+        }
+      ],
+      "identifier_edits": 14,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_RequestWindowDestruction",
+      "original": {
+        "path": "src/ov012/NameEntry_RequestWindowDestruction.c",
+        "sha256": "05a26a44db9c5417bc3536c6c65ff35c2e9bfaac9be819d0715ccdef2574cf34",
+        "bytes": 574
+      },
+      "proposed_sha256": "3aac861484164546789244a605b5deba7cb45b9e629da42934222dc12767f3d1",
+      "reconstructed_edits": [
+        {
+          "offset": 113,
+          "old": "O",
+          "new": "NameEntryLifecycleAccess"
+        },
+        {
+          "offset": 143,
+          "old": "O",
+          "new": "NameEntryLifecycleAccess"
+        },
+        {
+          "offset": 172,
+          "old": "O",
+          "new": "NameEntryLifecycleAccess"
+        },
+        {
+          "offset": 175,
+          "old": "o",
+          "new": "child"
+        },
+        {
+          "offset": 191,
+          "old": "o",
+          "new": "child"
+        },
+        {
+          "offset": 195,
+          "old": "o",
+          "new": "child"
+        },
+        {
+          "offset": 249,
+          "old": "O",
+          "new": "NameEntryLifecycleAccess"
+        },
+        {
+          "offset": 252,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 265,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 293,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 316,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 354,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 388,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 411,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 437,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 462,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 489,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 516,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 561,
+          "old": "o",
+          "new": "window"
+        }
+      ],
+      "identifier_edits": 19,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_SetKeyboardFocus",
+      "original": {
+        "path": "src/ov012/NameEntry_SetKeyboardFocus.c",
+        "sha256": "b8ae2764a32c344ed4836433995dc34e6bbd9a0edad62ec62025adefcd427362",
+        "bytes": 557
+      },
+      "proposed_sha256": "38e0d83fef0fe927a5c8a9f9b06f7a599b15724952528fcd7dd36ef1a58b25de",
+      "reconstructed_edits": [
+        {
+          "offset": 54,
+          "old": "f87",
+          "new": "rowCount"
+        },
+        {
+          "offset": 62,
+          "old": "f88",
+          "new": "columnCount"
+        },
+        {
+          "offset": 83,
+          "old": "f8c",
+          "new": "focusedRow"
+        },
+        {
+          "offset": 92,
+          "old": "f90",
+          "new": "focusedColumn"
+        },
+        {
+          "offset": 101,
+          "old": "f94",
+          "new": "focusedCellIndex"
+        },
+        {
+          "offset": 119,
+          "old": "f9c",
+          "new": "listWindow"
+        },
+        {
+          "offset": 126,
+          "old": "O",
+          "new": "NameEntryKeyboardFocusAccess"
+        },
+        {
+          "offset": 210,
+          "old": "O",
+          "new": "NameEntryKeyboardFocusAccess"
+        },
+        {
+          "offset": 213,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 220,
+          "old": "a",
+          "new": "row"
+        },
+        {
+          "offset": 227,
+          "old": "b",
+          "new": "column"
+        },
+        {
+          "offset": 240,
+          "old": "a",
+          "new": "row"
+        },
+        {
+          "offset": 251,
+          "old": "b",
+          "new": "column"
+        },
+        {
+          "offset": 270,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 273,
+          "old": "f8c",
+          "new": "focusedRow"
+        },
+        {
+          "offset": 291,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 294,
+          "old": "f90",
+          "new": "focusedColumn"
+        },
+        {
+          "offset": 312,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 315,
+          "old": "f94",
+          "new": "focusedCellIndex"
+        },
+        {
+          "offset": 355,
+          "old": "a",
+          "new": "row"
+        },
+        {
+          "offset": 379,
+          "old": "a",
+          "new": "row"
+        },
+        {
+          "offset": 384,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 387,
+          "old": "f87",
+          "new": "rowCount"
+        },
+        {
+          "offset": 408,
+          "old": "b",
+          "new": "column"
+        },
+        {
+          "offset": 432,
+          "old": "b",
+          "new": "column"
+        },
+        {
+          "offset": 437,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 440,
+          "old": "f88",
+          "new": "columnCount"
+        },
+        {
+          "offset": 457,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 460,
+          "old": "f8c",
+          "new": "focusedRow"
+        },
+        {
+          "offset": 466,
+          "old": "a",
+          "new": "row"
+        },
+        {
+          "offset": 473,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 476,
+          "old": "f90",
+          "new": "focusedColumn"
+        },
+        {
+          "offset": 482,
+          "old": "b",
+          "new": "column"
+        },
+        {
+          "offset": 489,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 492,
+          "old": "f94",
+          "new": "focusedCellIndex"
+        },
+        {
+          "offset": 498,
+          "old": "a",
+          "new": "row"
+        },
+        {
+          "offset": 502,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 505,
+          "old": "f88",
+          "new": "columnCount"
+        },
+        {
+          "offset": 511,
+          "old": "b",
+          "new": "column"
+        },
+        {
+          "offset": 532,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 535,
+          "old": "f9c",
+          "new": "listWindow"
+        },
+        {
+          "offset": 543,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 546,
+          "old": "f94",
+          "new": "focusedCellIndex"
+        }
+      ],
+      "identifier_edits": 43,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_GetKeyboardGridDimensions",
+      "original": {
+        "path": "src/ov012/NameEntry_GetKeyboardGridDimensions.c",
+        "sha256": "eb7a36e9bd5b60bce6194de9b1d54e035703621bf459d85972477caa14c7d6bc",
+        "bytes": 148
+      },
+      "proposed_sha256": "1dd402dd36d41090d71f918d530b0e227c92e901e3f350df936f2f98af560ce1",
+      "reconstructed_edits": [
+        {
+          "offset": 65,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 73,
+          "old": "a",
+          "new": "outRows"
+        },
+        {
+          "offset": 81,
+          "old": "b",
+          "new": "outColumns"
+        },
+        {
+          "offset": 94,
+          "old": "a",
+          "new": "outRows"
+        },
+        {
+          "offset": 103,
+          "old": "a",
+          "new": "outRows"
+        },
+        {
+          "offset": 107,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 124,
+          "old": "b",
+          "new": "outColumns"
+        },
+        {
+          "offset": 133,
+          "old": "b",
+          "new": "outColumns"
+        },
+        {
+          "offset": 137,
+          "old": "o",
+          "new": "keyboard"
+        }
+      ],
+      "identifier_edits": 9,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_GetKeyboardMessageId",
+      "original": {
+        "path": "src/ov012/NameEntry_GetKeyboardMessageId.c",
+        "sha256": "5cd2d7482687118a34dad34e876590a312ba0258a4db51243a00e0f62b4e325d",
+        "bytes": 335
+      },
+      "proposed_sha256": "cf37d255f930f8552a51509b4ed9f28fbf18c57f70500936a51a9e305438c79d",
+      "reconstructed_edits": [
+        {
+          "offset": 124,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 131,
+          "old": "x",
+          "new": "row"
+        },
+        {
+          "offset": 138,
+          "old": "y",
+          "new": "column"
+        },
+        {
+          "offset": 151,
+          "old": "idx",
+          "new": "cellIndex"
+        },
+        {
+          "offset": 164,
+          "old": "x",
+          "new": "row"
+        },
+        {
+          "offset": 173,
+          "old": "x",
+          "new": "row"
+        },
+        {
+          "offset": 178,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 210,
+          "old": "y",
+          "new": "column"
+        },
+        {
+          "offset": 219,
+          "old": "y",
+          "new": "column"
+        },
+        {
+          "offset": 224,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 252,
+          "old": "idx",
+          "new": "cellIndex"
+        },
+        {
+          "offset": 258,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 268,
+          "old": "x",
+          "new": "row"
+        },
+        {
+          "offset": 272,
+          "old": "y",
+          "new": "column"
+        },
+        {
+          "offset": 286,
+          "old": "idx",
+          "new": "cellIndex"
+        },
+        {
+          "offset": 312,
+          "old": "o",
+          "new": "keyboard"
+        },
+        {
+          "offset": 323,
+          "old": "o",
+          "new": "keyboard"
+        }
+      ],
+      "identifier_edits": 17,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_SetLayoutSelectorFocus",
+      "original": {
+        "path": "src/ov012/NameEntry_SetLayoutSelectorFocus.c",
+        "sha256": "1d37265ac3219a499cab7dcaf5711e0e7520d7dc0c9b24386005f482b1a57397",
+        "bytes": 232
+      },
+      "proposed_sha256": "d112fcca2527d3bf0bb565eab2b3334b1705a6fc6b3a2b32963f7f70d6d7c5e4",
+      "reconstructed_edits": [
+        {
+          "offset": 120,
+          "old": "o",
+          "new": "layoutSelector"
+        },
+        {
+          "offset": 127,
+          "old": "i",
+          "new": "layoutIndex"
+        },
+        {
+          "offset": 140,
+          "old": "i",
+          "new": "layoutIndex"
+        },
+        {
+          "offset": 169,
+          "old": "o",
+          "new": "layoutSelector"
+        },
+        {
+          "offset": 181,
+          "old": "i",
+          "new": "layoutIndex"
+        },
+        {
+          "offset": 226,
+          "old": "o",
+          "new": "layoutSelector"
+        }
+      ],
+      "identifier_edits": 6,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_SetActionFocus",
+      "original": {
+        "path": "src/ov012/NameEntry_SetActionFocus.c",
+        "sha256": "e127db50a5090299f402cc7469839417084bec0495d1db9304da74a6b543c2e3",
+        "bytes": 208
+      },
+      "proposed_sha256": "f490f0004b6d1abb2bd4fef153aecb155d1dd1499b5e4d343d4b18791765244e",
+      "reconstructed_edits": [
+        {
+          "offset": 104,
+          "old": "o",
+          "new": "actions"
+        },
+        {
+          "offset": 111,
+          "old": "i",
+          "new": "actionIndex"
+        },
+        {
+          "offset": 124,
+          "old": "i",
+          "new": "actionIndex"
+        },
+        {
+          "offset": 153,
+          "old": "o",
+          "new": "actions"
+        },
+        {
+          "offset": 165,
+          "old": "i",
+          "new": "actionIndex"
+        },
+        {
+          "offset": 202,
+          "old": "o",
+          "new": "actions"
+        }
+      ],
+      "identifier_edits": 6,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_SetActionInputBlocked",
+      "original": {
+        "path": "src/ov012/NameEntry_SetActionInputBlocked.c",
+        "sha256": "6361fabb59826fb6c4d8f4cb145b54b7cbc330864db8eef85bd86a4f9bb6fc58",
+        "bytes": 266
+      },
+      "proposed_sha256": "31b41fc7c41fb0af3246b2b99651eaf3d806f93f673bbf7f4617ddce7a422757",
+      "reconstructed_edits": [
+        {
+          "offset": 35,
+          "old": "O",
+          "new": "NameEntryActionInputAccess"
+        },
+        {
+          "offset": 65,
+          "old": "f0",
+          "new": "inputBlocked"
+        },
+        {
+          "offset": 94,
+          "old": "O",
+          "new": "NameEntryActionInputAccess"
+        },
+        {
+          "offset": 140,
+          "old": "O",
+          "new": "NameEntryActionInputAccess"
+        },
+        {
+          "offset": 184,
+          "old": "O",
+          "new": "NameEntryActionInputAccess"
+        },
+        {
+          "offset": 187,
+          "old": "o",
+          "new": "actions"
+        },
+        {
+          "offset": 194,
+          "old": "x",
+          "new": "blocked"
+        },
+        {
+          "offset": 207,
+          "old": "o",
+          "new": "actions"
+        },
+        {
+          "offset": 215,
+          "old": "o",
+          "new": "actions"
+        },
+        {
+          "offset": 218,
+          "old": "f0",
+          "new": "inputBlocked"
+        },
+        {
+          "offset": 223,
+          "old": "x",
+          "new": "blocked"
+        },
+        {
+          "offset": 260,
+          "old": "o",
+          "new": "actions"
+        }
+      ],
+      "identifier_edits": 12,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_SetActionAlternateVisual",
+      "original": {
+        "path": "src/ov012/NameEntry_SetActionAlternateVisual.c",
+        "sha256": "7c0303ac0e45429ee64681f67c28b655c8a2a6deed977d045b804e1976264732",
+        "bytes": 313
+      },
+      "proposed_sha256": "303cf475e3b94e804e1536e2ecac7b4e24edb6cc9272b1e5b88717a59aecbc57",
+      "reconstructed_edits": [
+        {
+          "offset": 114,
+          "old": "o",
+          "new": "actions"
+        },
+        {
+          "offset": 121,
+          "old": "i",
+          "new": "actionIndex"
+        },
+        {
+          "offset": 128,
+          "old": "c",
+          "new": "useAlternateVisual"
+        },
+        {
+          "offset": 141,
+          "old": "o",
+          "new": "actions"
+        },
+        {
+          "offset": 165,
+          "old": "c",
+          "new": "useAlternateVisual"
+        },
+        {
+          "offset": 192,
+          "old": "o",
+          "new": "actions"
+        },
+        {
+          "offset": 210,
+          "old": "i",
+          "new": "actionIndex"
+        },
+        {
+          "offset": 243,
+          "old": "o",
+          "new": "actions"
+        },
+        {
+          "offset": 263,
+          "old": "i",
+          "new": "actionIndex"
+        },
+        {
+          "offset": 307,
+          "old": "o",
+          "new": "actions"
+        }
+      ],
+      "identifier_edits": 10,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_SetTextSlotFocus",
+      "original": {
+        "path": "src/ov012/NameEntry_SetTextSlotFocus.c",
+        "sha256": "1cb832ec113ee02f2e33935b096962f10f0fdff74548021ae08622d909fc019f",
+        "bytes": 157
+      },
+      "proposed_sha256": "3462dd4049ccb1d4efa67bdebb766c279ec175a5bf59c736fe4d3dd53490b14d",
+      "reconstructed_edits": [
+        {
+          "offset": 56,
+          "old": "o",
+          "new": "textSlots"
+        },
+        {
+          "offset": 63,
+          "old": "i",
+          "new": "slotIndex"
+        },
+        {
+          "offset": 76,
+          "old": "i",
+          "new": "slotIndex"
+        },
+        {
+          "offset": 81,
+          "old": "o",
+          "new": "textSlots"
+        },
+        {
+          "offset": 111,
+          "old": "o",
+          "new": "textSlots"
+        },
+        {
+          "offset": 123,
+          "old": "i",
+          "new": "slotIndex"
+        },
+        {
+          "offset": 134,
+          "old": "i",
+          "new": "slotIndex"
+        },
+        {
+          "offset": 142,
+          "old": "o",
+          "new": "textSlots"
+        },
+        {
+          "offset": 152,
+          "old": "i",
+          "new": "slotIndex"
+        }
+      ],
+      "identifier_edits": 9,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_GetTextSlotCount",
+      "original": {
+        "path": "src/ov012/NameEntry_GetTextSlotCount.c",
+        "sha256": "eda266da115409cccf17ba061c422f04969646cfa871a2de776f15baef52bbb3",
+        "bytes": 82
+      },
+      "proposed_sha256": "aeabd46a9b571026698827f428ec547bd3a9d40573cf0f38165f30d8027fa1b8",
+      "reconstructed_edits": [
+        {
+          "offset": 55,
+          "old": "o",
+          "new": "textSlots"
+        },
+        {
+          "offset": 71,
+          "old": "o",
+          "new": "textSlots"
+        }
+      ],
+      "identifier_edits": 2,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_GetTextCursorIndex",
+      "original": {
+        "path": "src/ov012/NameEntry_GetTextCursorIndex.c",
+        "sha256": "5c1197fb054573ab438cdfc27401e8d2e95ed80e47bca1af2ef61fc3c22b31a1",
+        "bytes": 84
+      },
+      "proposed_sha256": "1e28e8e57e9e9485811ef5414f26e34c3e1148d771b1218c13f26d186ebcbe36",
+      "reconstructed_edits": [
+        {
+          "offset": 57,
+          "old": "o",
+          "new": "textSlots"
+        },
+        {
+          "offset": 73,
+          "old": "o",
+          "new": "textSlots"
+        }
+      ],
+      "identifier_edits": 2,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_HasNonBlankSlot",
+      "original": {
+        "path": "src/ov012/NameEntry_HasNonBlankSlot.c",
+        "sha256": "097ae5f97ace72f7a4a9a33ded57bde0b27a7ef209d792bcbdbc57ac65e25268",
+        "bytes": 290
+      },
+      "proposed_sha256": "ee7051da95f03a52fc46d98604edef2607f6d3d1b48baea156006cabdb22aa58",
+      "reconstructed_edits": [
+        {
+          "offset": 121,
+          "old": "o",
+          "new": "textSlots"
+        },
+        {
+          "offset": 192,
+          "old": "o",
+          "new": "textSlots"
+        },
+        {
+          "offset": 254,
+          "old": "o",
+          "new": "textSlots"
+        }
+      ],
+      "identifier_edits": 3,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_SetInputBlocked",
+      "original": {
+        "path": "src/ov012/NameEntry_SetInputBlocked.c",
+        "sha256": "ed7cc7c8da2e3561c4ed44f456145eca255746a4a6054d0442a5b1bd87c3a1ab",
+        "bytes": 527
+      },
+      "proposed_sha256": "17d00651639a25be19c8a2b4f54433251f075fe18ebd557820f51f00f76b0324",
+      "reconstructed_edits": [
+        {
+          "offset": 55,
+          "old": "f98",
+          "new": "inputBlocked"
+        },
+        {
+          "offset": 66,
+          "old": "A",
+          "new": "NameEntryKeyboardInputAccess"
+        },
+        {
+          "offset": 104,
+          "old": "f8c",
+          "new": "inputBlocked"
+        },
+        {
+          "offset": 115,
+          "old": "B",
+          "new": "NameEntryChildInputAccess"
+        },
+        {
+          "offset": 150,
+          "old": "A",
+          "new": "NameEntryKeyboardInputAccess"
+        },
+        {
+          "offset": 153,
+          "old": "a",
+          "new": "keyboard"
+        },
+        {
+          "offset": 166,
+          "old": "B",
+          "new": "NameEntryChildInputAccess"
+        },
+        {
+          "offset": 169,
+          "old": "b",
+          "new": "layoutSelector"
+        },
+        {
+          "offset": 178,
+          "old": "c",
+          "new": "actions"
+        },
+        {
+          "offset": 181,
+          "old": "B",
+          "new": "NameEntryChildInputAccess"
+        },
+        {
+          "offset": 184,
+          "old": "d",
+          "new": "textSlots"
+        },
+        {
+          "offset": 189,
+          "old": "O",
+          "new": "NameEntryInputChildrenAccess"
+        },
+        {
+          "offset": 283,
+          "old": "O",
+          "new": "NameEntryInputChildrenAccess"
+        },
+        {
+          "offset": 286,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 293,
+          "old": "v",
+          "new": "blocked"
+        },
+        {
+          "offset": 306,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 309,
+          "old": "a",
+          "new": "keyboard"
+        },
+        {
+          "offset": 327,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 330,
+          "old": "a",
+          "new": "keyboard"
+        },
+        {
+          "offset": 333,
+          "old": "f98",
+          "new": "inputBlocked"
+        },
+        {
+          "offset": 339,
+          "old": "v",
+          "new": "blocked"
+        },
+        {
+          "offset": 356,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 359,
+          "old": "b",
+          "new": "layoutSelector"
+        },
+        {
+          "offset": 377,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 380,
+          "old": "b",
+          "new": "layoutSelector"
+        },
+        {
+          "offset": 383,
+          "old": "f8c",
+          "new": "inputBlocked"
+        },
+        {
+          "offset": 389,
+          "old": "v",
+          "new": "blocked"
+        },
+        {
+          "offset": 406,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 409,
+          "old": "c",
+          "new": "actions"
+        },
+        {
+          "offset": 459,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 462,
+          "old": "c",
+          "new": "actions"
+        },
+        {
+          "offset": 465,
+          "old": "v",
+          "new": "blocked"
+        },
+        {
+          "offset": 483,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 486,
+          "old": "d",
+          "new": "textSlots"
+        },
+        {
+          "offset": 504,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 507,
+          "old": "d",
+          "new": "textSlots"
+        },
+        {
+          "offset": 510,
+          "old": "f8c",
+          "new": "inputBlocked"
+        },
+        {
+          "offset": 516,
+          "old": "v",
+          "new": "blocked"
+        }
+      ],
+      "identifier_edits": 38,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_SetKeyboardVariant",
+      "original": {
+        "path": "src/ov012/NameEntry_SetKeyboardVariant.c",
+        "sha256": "96de96da1871fd736a481c469bfa99bd8b97e19aaef9334512b7f6c07284209a",
+        "bytes": 795
+      },
+      "proposed_sha256": "4227fb0de81089f2d61df61099b409cca03299ce19c36df59e92c12080106e11",
+      "reconstructed_edits": [
+        {
+          "offset": 99,
+          "old": "f9c",
+          "new": "listWindow"
+        },
+        {
+          "offset": 106,
+          "old": "A",
+          "new": "NameEntryKeyboardListAccess"
+        },
+        {
+          "offset": 141,
+          "old": "A",
+          "new": "NameEntryKeyboardListAccess"
+        },
+        {
+          "offset": 144,
+          "old": "a",
+          "new": "keyboard"
+        },
+        {
+          "offset": 172,
+          "old": "c",
+          "new": "actions"
+        },
+        {
+          "offset": 186,
+          "old": "O",
+          "new": "NameEntryVariantChildrenAccess"
+        },
+        {
+          "offset": 235,
+          "old": "A",
+          "new": "NameEntryKeyboardListAccess"
+        },
+        {
+          "offset": 409,
+          "old": "O",
+          "new": "NameEntryVariantChildrenAccess"
+        },
+        {
+          "offset": 412,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 418,
+          "old": "v",
+          "new": "variant"
+        },
+        {
+          "offset": 450,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 467,
+          "old": "v",
+          "new": "variant"
+        },
+        {
+          "offset": 486,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 489,
+          "old": "a",
+          "new": "keyboard"
+        },
+        {
+          "offset": 540,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 543,
+          "old": "a",
+          "new": "keyboard"
+        },
+        {
+          "offset": 559,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 562,
+          "old": "a",
+          "new": "keyboard"
+        },
+        {
+          "offset": 565,
+          "old": "f9c",
+          "new": "listWindow"
+        },
+        {
+          "offset": 582,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 585,
+          "old": "a",
+          "new": "keyboard"
+        },
+        {
+          "offset": 588,
+          "old": "f9c",
+          "new": "listWindow"
+        },
+        {
+          "offset": 667,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 670,
+          "old": "c",
+          "new": "actions"
+        },
+        {
+          "offset": 721,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 724,
+          "old": "c",
+          "new": "actions"
+        },
+        {
+          "offset": 727,
+          "old": "v",
+          "new": "variant"
+        },
+        {
+          "offset": 778,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 790,
+          "old": "v",
+          "new": "variant"
+        }
+      ],
+      "identifier_edits": 29,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_SetKeyboardLayout",
+      "original": {
+        "path": "src/ov012/NameEntry_SetKeyboardLayout.c",
+        "sha256": "31538ca1baef4f7371eb7e6bb809fdd1ef307b3d56da59bdd5423e1e010cac10",
+        "bytes": 1167
+      },
+      "proposed_sha256": "bda28453a9c0b4d57f45ec4a53e152abfcd2dacd8f32b3fcc2eb7fe11a8fcbe2",
+      "reconstructed_edits": [
+        {
+          "offset": 127,
+          "old": "f9c",
+          "new": "listWindow"
+        },
+        {
+          "offset": 134,
+          "old": "A",
+          "new": "NameEntryKeyboardListAccess"
+        },
+        {
+          "offset": 169,
+          "old": "A",
+          "new": "NameEntryKeyboardListAccess"
+        },
+        {
+          "offset": 172,
+          "old": "a",
+          "new": "keyboard"
+        },
+        {
+          "offset": 191,
+          "old": "b",
+          "new": "layoutSelector"
+        },
+        {
+          "offset": 214,
+          "old": "O",
+          "new": "NameEntryLayoutChildrenAccess"
+        },
+        {
+          "offset": 237,
+          "old": "b",
+          "new": "variantLimit"
+        },
+        {
+          "offset": 340,
+          "old": "A",
+          "new": "NameEntryKeyboardListAccess"
+        },
+        {
+          "offset": 490,
+          "old": "O",
+          "new": "NameEntryLayoutChildrenAccess"
+        },
+        {
+          "offset": 573,
+          "old": "O",
+          "new": "NameEntryLayoutChildrenAccess"
+        },
+        {
+          "offset": 576,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 582,
+          "old": "v",
+          "new": "layout"
+        },
+        {
+          "offset": 591,
+          "old": "O",
+          "new": "NameEntryLayoutChildrenAccess"
+        },
+        {
+          "offset": 594,
+          "old": "oo",
+          "new": "windowState"
+        },
+        {
+          "offset": 599,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 620,
+          "old": "m",
+          "new": "variantLimit"
+        },
+        {
+          "offset": 639,
+          "old": "oo",
+          "new": "windowState"
+        },
+        {
+          "offset": 653,
+          "old": "v",
+          "new": "layout"
+        },
+        {
+          "offset": 701,
+          "old": "oo",
+          "new": "windowState"
+        },
+        {
+          "offset": 705,
+          "old": "a",
+          "new": "keyboard"
+        },
+        {
+          "offset": 755,
+          "old": "oo",
+          "new": "windowState"
+        },
+        {
+          "offset": 759,
+          "old": "a",
+          "new": "keyboard"
+        },
+        {
+          "offset": 762,
+          "old": "v",
+          "new": "layout"
+        },
+        {
+          "offset": 778,
+          "old": "oo",
+          "new": "windowState"
+        },
+        {
+          "offset": 782,
+          "old": "a",
+          "new": "keyboard"
+        },
+        {
+          "offset": 785,
+          "old": "f9c",
+          "new": "listWindow"
+        },
+        {
+          "offset": 802,
+          "old": "oo",
+          "new": "windowState"
+        },
+        {
+          "offset": 806,
+          "old": "a",
+          "new": "keyboard"
+        },
+        {
+          "offset": 809,
+          "old": "f9c",
+          "new": "listWindow"
+        },
+        {
+          "offset": 888,
+          "old": "oo",
+          "new": "windowState"
+        },
+        {
+          "offset": 892,
+          "old": "b",
+          "new": "layoutSelector"
+        },
+        {
+          "offset": 947,
+          "old": "oo",
+          "new": "windowState"
+        },
+        {
+          "offset": 951,
+          "old": "b",
+          "new": "layoutSelector"
+        },
+        {
+          "offset": 954,
+          "old": "v",
+          "new": "layout"
+        },
+        {
+          "offset": 976,
+          "old": "oo",
+          "new": "windowState"
+        },
+        {
+          "offset": 989,
+          "old": "v",
+          "new": "layout"
+        },
+        {
+          "offset": 996,
+          "old": "m",
+          "new": "variantLimit"
+        },
+        {
+          "offset": 1009,
+          "old": "oo",
+          "new": "windowState"
+        },
+        {
+          "offset": 1060,
+          "old": "oo",
+          "new": "windowState"
+        },
+        {
+          "offset": 1072,
+          "old": "b",
+          "new": "variantLimit"
+        },
+        {
+          "offset": 1091,
+          "old": "oo",
+          "new": "windowState"
+        },
+        {
+          "offset": 1109,
+          "old": "m",
+          "new": "variantLimit"
+        },
+        {
+          "offset": 1151,
+          "old": "oo",
+          "new": "windowState"
+        }
+      ],
+      "identifier_edits": 43,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_BeginCommitMessage",
+      "original": {
+        "path": "src/ov012/NameEntry_BeginCommitMessage.c",
+        "sha256": "35ba97d8640f55a9860700c5c89a2f14b82d80822397b36f083c03c4b3a44941",
+        "bytes": 1036
+      },
+      "proposed_sha256": "bde8c6714d10aabc267ba56fbb1d8d3a54698160e0b4250d968a33ebe3e37052",
+      "reconstructed_edits": [
+        {
+          "offset": 276,
+          "old": "P",
+          "new": "NameEntryCommitMessageRequest"
+        },
+        {
+          "offset": 481,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 490,
+          "old": "P",
+          "new": "NameEntryCommitMessageRequest"
+        },
+        {
+          "offset": 492,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 512,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 529,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 537,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 552,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 583,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 634,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 675,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 703,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 720,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 734,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 748,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 763,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 778,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 798,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 818,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 832,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 846,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 860,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 875,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 899,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 927,
+          "old": "p",
+          "new": "messageRequest"
+        },
+        {
+          "offset": 965,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 1010,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 1021,
+          "old": "o",
+          "new": "window"
+        }
+      ],
+      "identifier_edits": 28,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_RefreshActionAvailability",
+      "original": {
+        "path": "src/ov012/NameEntry_RefreshActionAvailability.c",
+        "sha256": "7ca1d269e12196d2676453d41c7f56f3c1a193af61db7de18bc5043b256dc53d",
+        "bytes": 672
+      },
+      "proposed_sha256": "13d33bfa1e483332eb0914b13f22f4677c331cbefa69490e19266c569000bf20",
+      "reconstructed_edits": [
+        {
+          "offset": 63,
+          "old": "f8c_0",
+          "new": "hasTextSlots"
+        },
+        {
+          "offset": 82,
+          "old": "f8c_1",
+          "new": "hasNonBlankSlot"
+        },
+        {
+          "offset": 160,
+          "old": "b",
+          "new": "actions"
+        },
+        {
+          "offset": 173,
+          "old": "c",
+          "new": "textSlots"
+        },
+        {
+          "offset": 178,
+          "old": "O",
+          "new": "NameEntryActionAvailabilityAccess"
+        },
+        {
+          "offset": 383,
+          "old": "O",
+          "new": "NameEntryActionAvailabilityAccess"
+        },
+        {
+          "offset": 386,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 426,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 429,
+          "old": "c",
+          "new": "textSlots"
+        },
+        {
+          "offset": 438,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 441,
+          "old": "f8c_0",
+          "new": "hasTextSlots"
+        },
+        {
+          "offset": 457,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 460,
+          "old": "f8c_0",
+          "new": "hasTextSlots"
+        },
+        {
+          "offset": 510,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 513,
+          "old": "b",
+          "new": "actions"
+        },
+        {
+          "offset": 520,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 523,
+          "old": "f8c_0",
+          "new": "hasTextSlots"
+        },
+        {
+          "offset": 565,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 568,
+          "old": "c",
+          "new": "textSlots"
+        },
+        {
+          "offset": 577,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 580,
+          "old": "f8c_1",
+          "new": "hasNonBlankSlot"
+        },
+        {
+          "offset": 596,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 599,
+          "old": "f8c_1",
+          "new": "hasNonBlankSlot"
+        },
+        {
+          "offset": 649,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 652,
+          "old": "b",
+          "new": "actions"
+        },
+        {
+          "offset": 659,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 662,
+          "old": "f8c_1",
+          "new": "hasNonBlankSlot"
+        }
+      ],
+      "identifier_edits": 27,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_HandleLayoutSelectionRequest",
+      "original": {
+        "path": "src/ov012/NameEntry_HandleLayoutSelectionRequest.c",
+        "sha256": "c39762fb0b13ae77c25725f1c7d4093f44e9ca431e254f3d0eb4c0e8ab628773",
+        "bytes": 302
+      },
+      "proposed_sha256": "a6facdc66cb51ebc4902c136108b9ece8156d970573b19b9ba2c4213582a8a41",
+      "reconstructed_edits": [
+        {
+          "offset": 62,
+          "old": "f86",
+          "new": "keyboardLayout"
+        },
+        {
+          "offset": 69,
+          "old": "O",
+          "new": "NameEntryLayoutSelectionAccess"
+        },
+        {
+          "offset": 113,
+          "old": "O",
+          "new": "NameEntryLayoutSelectionAccess"
+        },
+        {
+          "offset": 169,
+          "old": "O",
+          "new": "NameEntryLayoutSelectionAccess"
+        },
+        {
+          "offset": 172,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 188,
+          "old": "v",
+          "new": "requestedLayout"
+        },
+        {
+          "offset": 236,
+          "old": "v",
+          "new": "requestedLayout"
+        },
+        {
+          "offset": 241,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 244,
+          "old": "f86",
+          "new": "keyboardLayout"
+        },
+        {
+          "offset": 289,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 296,
+          "old": "v",
+          "new": "requestedLayout"
+        }
+      ],
+      "identifier_edits": 11,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_SetInputFocus",
+      "original": {
+        "path": "src/ov012/NameEntry_SetInputFocus.c",
+        "sha256": "83058c608126b0182f090272e51e8a86d719459acbd0b7a22eaad21a645eb2b5",
+        "bytes": 950
+      },
+      "proposed_sha256": "7ed93fc1ed95aa5a1d27eeb067d86a60d9a896de9d89108a810bec8762dceb72",
+      "reconstructed_edits": [
+        {
+          "offset": 62,
+          "old": "f88",
+          "new": "inputFocusGroup"
+        },
+        {
+          "offset": 104,
+          "old": "a",
+          "new": "keyboard"
+        },
+        {
+          "offset": 131,
+          "old": "b",
+          "new": "layoutSelector"
+        },
+        {
+          "offset": 144,
+          "old": "c",
+          "new": "actions"
+        },
+        {
+          "offset": 157,
+          "old": "d",
+          "new": "textSlots"
+        },
+        {
+          "offset": 162,
+          "old": "O",
+          "new": "NameEntryInputFocusAccess"
+        },
+        {
+          "offset": 417,
+          "old": "O",
+          "new": "NameEntryInputFocusAccess"
+        },
+        {
+          "offset": 420,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 427,
+          "old": "idx",
+          "new": "focusGroup"
+        },
+        {
+          "offset": 436,
+          "old": "val",
+          "new": "focusValue"
+        },
+        {
+          "offset": 451,
+          "old": "x",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 467,
+          "old": "y",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 483,
+          "old": "z",
+          "new": "layoutFocus"
+        },
+        {
+          "offset": 499,
+          "old": "w",
+          "new": "actionFocus"
+        },
+        {
+          "offset": 515,
+          "old": "v",
+          "new": "textSlotFocus"
+        },
+        {
+          "offset": 535,
+          "old": "idx",
+          "new": "focusGroup"
+        },
+        {
+          "offset": 562,
+          "old": "x",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 571,
+          "old": "val",
+          "new": "focusValue"
+        },
+        {
+          "offset": 584,
+          "old": "y",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 594,
+          "old": "val",
+          "new": "focusValue"
+        },
+        {
+          "offset": 641,
+          "old": "z",
+          "new": "layoutFocus"
+        },
+        {
+          "offset": 645,
+          "old": "val",
+          "new": "focusValue"
+        },
+        {
+          "offset": 685,
+          "old": "w",
+          "new": "actionFocus"
+        },
+        {
+          "offset": 689,
+          "old": "val",
+          "new": "focusValue"
+        },
+        {
+          "offset": 729,
+          "old": "v",
+          "new": "textSlotFocus"
+        },
+        {
+          "offset": 733,
+          "old": "val",
+          "new": "focusValue"
+        },
+        {
+          "offset": 790,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 793,
+          "old": "a",
+          "new": "keyboard"
+        },
+        {
+          "offset": 796,
+          "old": "x",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 799,
+          "old": "y",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 840,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 843,
+          "old": "b",
+          "new": "layoutSelector"
+        },
+        {
+          "offset": 846,
+          "old": "z",
+          "new": "layoutFocus"
+        },
+        {
+          "offset": 879,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 882,
+          "old": "c",
+          "new": "actions"
+        },
+        {
+          "offset": 885,
+          "old": "w",
+          "new": "actionFocus"
+        },
+        {
+          "offset": 920,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 923,
+          "old": "d",
+          "new": "textSlots"
+        },
+        {
+          "offset": 926,
+          "old": "v",
+          "new": "textSlotFocus"
+        },
+        {
+          "offset": 934,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 937,
+          "old": "f88",
+          "new": "inputFocusGroup"
+        },
+        {
+          "offset": 943,
+          "old": "idx",
+          "new": "focusGroup"
+        }
+      ],
+      "identifier_edits": 42,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    },
+    {
+      "owner": "NameEntry_NavigateInputFocus",
+      "original": {
+        "path": "src/ov012/NameEntry_NavigateInputFocus.c",
+        "sha256": "9af9779d8d8bbe899005846877ab9e73e106b4f34eada8ef94e6ff6825bae3b8",
+        "bytes": 4274
+      },
+      "proposed_sha256": "c3926d9def4717385a65fcb7ff5380164f7eb8a63ff2a82db8bc8607df3adf0d",
+      "reconstructed_edits": [
+        {
+          "offset": 711,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 718,
+          "old": "idx",
+          "new": "destinationGroup"
+        },
+        {
+          "offset": 727,
+          "old": "kind",
+          "new": "sourceGroup"
+        },
+        {
+          "offset": 737,
+          "old": "dir",
+          "new": "direction"
+        },
+        {
+          "offset": 746,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 774,
+          "old": "A",
+          "new": "rowCount"
+        },
+        {
+          "offset": 777,
+          "old": "B",
+          "new": "columnCount"
+        },
+        {
+          "offset": 808,
+          "old": "r10",
+          "new": "destinationFocus"
+        },
+        {
+          "offset": 813,
+          "old": "r4",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 817,
+          "old": "r5",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 968,
+          "old": "idx",
+          "new": "destinationGroup"
+        },
+        {
+          "offset": 975,
+          "old": "kind",
+          "new": "sourceGroup"
+        },
+        {
+          "offset": 1031,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 1038,
+          "old": "A",
+          "new": "rowCount"
+        },
+        {
+          "offset": 1042,
+          "old": "B",
+          "new": "columnCount"
+        },
+        {
+          "offset": 1058,
+          "old": "idx",
+          "new": "destinationGroup"
+        },
+        {
+          "offset": 1089,
+          "old": "kind",
+          "new": "sourceGroup"
+        },
+        {
+          "offset": 1118,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 1129,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 1165,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 1196,
+          "old": "r4",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 1201,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 1225,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 1274,
+          "old": "r4",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 1283,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 1311,
+          "old": "r4",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 1317,
+          "old": "A",
+          "new": "rowCount"
+        },
+        {
+          "offset": 1320,
+          "old": "r4",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 1325,
+          "old": "A",
+          "new": "rowCount"
+        },
+        {
+          "offset": 1366,
+          "old": "dir",
+          "new": "direction"
+        },
+        {
+          "offset": 1409,
+          "old": "r5",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 1414,
+          "old": "B",
+          "new": "columnCount"
+        },
+        {
+          "offset": 1480,
+          "old": "r5",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 1591,
+          "old": "kind",
+          "new": "sourceGroup"
+        },
+        {
+          "offset": 1620,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 1631,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 1667,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 1698,
+          "old": "r5",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 1703,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 1727,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 1776,
+          "old": "r5",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 1785,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 1811,
+          "old": "r5",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 1817,
+          "old": "B",
+          "new": "columnCount"
+        },
+        {
+          "offset": 1820,
+          "old": "r5",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 1825,
+          "old": "B",
+          "new": "columnCount"
+        },
+        {
+          "offset": 1866,
+          "old": "dir",
+          "new": "direction"
+        },
+        {
+          "offset": 1909,
+          "old": "r4",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 1914,
+          "old": "A",
+          "new": "rowCount"
+        },
+        {
+          "offset": 1980,
+          "old": "r4",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 2091,
+          "old": "kind",
+          "new": "sourceGroup"
+        },
+        {
+          "offset": 2120,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 2151,
+          "old": "r5",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 2156,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 2180,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 2229,
+          "old": "r5",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 2240,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 2266,
+          "old": "r5",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 2272,
+          "old": "B",
+          "new": "columnCount"
+        },
+        {
+          "offset": 2275,
+          "old": "r5",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 2280,
+          "old": "B",
+          "new": "columnCount"
+        },
+        {
+          "offset": 2321,
+          "old": "dir",
+          "new": "direction"
+        },
+        {
+          "offset": 2364,
+          "old": "r4",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 2369,
+          "old": "A",
+          "new": "rowCount"
+        },
+        {
+          "offset": 2435,
+          "old": "r4",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 2545,
+          "old": "r10",
+          "new": "destinationFocus"
+        },
+        {
+          "offset": 2551,
+          "old": "r4",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 2557,
+          "old": "r5",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 2603,
+          "old": "r10",
+          "new": "destinationFocus"
+        },
+        {
+          "offset": 2609,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 2633,
+          "old": "kind",
+          "new": "sourceGroup"
+        },
+        {
+          "offset": 2669,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 2678,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 2695,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 2704,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 2727,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 2736,
+          "old": "kind",
+          "new": "sourceGroup"
+        },
+        {
+          "offset": 2798,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 2807,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 2824,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 2833,
+          "old": "kind",
+          "new": "sourceGroup"
+        },
+        {
+          "offset": 2911,
+          "old": "kind",
+          "new": "sourceGroup"
+        },
+        {
+          "offset": 2947,
+          "old": "r4",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 2957,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 2974,
+          "old": "r5",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 2985,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 3009,
+          "old": "r10",
+          "new": "destinationFocus"
+        },
+        {
+          "offset": 3031,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 3093,
+          "old": "r4",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 3103,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 3113,
+          "old": "r4",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 3137,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 3163,
+          "old": "r10",
+          "new": "destinationFocus"
+        },
+        {
+          "offset": 3169,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 3227,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 3264,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 3314,
+          "old": "r10",
+          "new": "destinationFocus"
+        },
+        {
+          "offset": 3347,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 3371,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 3380,
+          "old": "r4",
+          "new": "keyboardRow"
+        },
+        {
+          "offset": 3403,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 3412,
+          "old": "r5",
+          "new": "keyboardColumn"
+        },
+        {
+          "offset": 3494,
+          "old": "dir",
+          "new": "direction"
+        },
+        {
+          "offset": 3537,
+          "old": "r10",
+          "new": "destinationFocus"
+        },
+        {
+          "offset": 3605,
+          "old": "r10",
+          "new": "destinationFocus"
+        },
+        {
+          "offset": 3729,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 3805,
+          "old": "r10",
+          "new": "destinationFocus"
+        },
+        {
+          "offset": 3840,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 3863,
+          "old": "kind",
+          "new": "sourceGroup"
+        },
+        {
+          "offset": 3899,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 3908,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 3925,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 3934,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 3957,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 3966,
+          "old": "kind",
+          "new": "sourceGroup"
+        },
+        {
+          "offset": 4028,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 4037,
+          "old": "val",
+          "new": "sourceFocus"
+        },
+        {
+          "offset": 4054,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 4063,
+          "old": "kind",
+          "new": "sourceGroup"
+        },
+        {
+          "offset": 4178,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "offset": 4181,
+          "old": "idx",
+          "new": "destinationGroup"
+        },
+        {
+          "offset": 4186,
+          "old": "r10",
+          "new": "destinationFocus"
+        }
+      ],
+      "identifier_edits": 122,
+      "inverse_exact": true,
+      "source_macro_definitions": 0
+    }
+  ],
+  "source_identifier_edits": 492,
+  "independent_ARM_field_facts": [
+    {
+      "owner": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f87",
+      "offset": 135,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declared_type": "u8"
+    },
+    {
+      "owner": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f88",
+      "offset": 136,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declared_type": "u8"
+    },
+    {
+      "owner": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f8c",
+      "offset": 140,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "s32"
+    },
+    {
+      "owner": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f90",
+      "offset": 144,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "s32"
+    },
+    {
+      "owner": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f94",
+      "offset": 148,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "s32"
+    },
+    {
+      "owner": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f9c",
+      "offset": 156,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "u32"
+    },
+    {
+      "owner": "NameEntry_SetActionInputBlocked",
+      "scope": "field:O.f0",
+      "offset": 144,
+      "bit_offset": 0,
+      "width_bits": 1,
+      "declared_type": "u32"
+    },
+    {
+      "owner": "NameEntry_SetInputBlocked",
+      "scope": "field:A.f98",
+      "offset": 152,
+      "bit_offset": 0,
+      "width_bits": 1,
+      "declared_type": "u32"
+    },
+    {
+      "owner": "NameEntry_SetInputBlocked",
+      "scope": "field:B.f8c",
+      "offset": 140,
+      "bit_offset": 0,
+      "width_bits": 1,
+      "declared_type": "u32"
+    },
+    {
+      "owner": "NameEntry_SetInputBlocked",
+      "scope": "field:O.a",
+      "offset": 484,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "A*"
+    },
+    {
+      "owner": "NameEntry_SetInputBlocked",
+      "scope": "field:O.b",
+      "offset": 492,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "B*"
+    },
+    {
+      "owner": "NameEntry_SetInputBlocked",
+      "scope": "field:O.c",
+      "offset": 496,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "void*"
+    },
+    {
+      "owner": "NameEntry_SetInputBlocked",
+      "scope": "field:O.d",
+      "offset": 500,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "B*"
+    },
+    {
+      "owner": "NameEntry_SetKeyboardVariant",
+      "scope": "field:O.a",
+      "offset": 484,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "A*"
+    },
+    {
+      "owner": "NameEntry_SetKeyboardVariant",
+      "scope": "field:A.f9c",
+      "offset": 156,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "W*"
+    },
+    {
+      "owner": "NameEntry_SetKeyboardVariant",
+      "scope": "field:O.c",
+      "offset": 496,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "void*"
+    },
+    {
+      "owner": "NameEntry_SetKeyboardLayout",
+      "scope": "field:O.a",
+      "offset": 484,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "A*"
+    },
+    {
+      "owner": "NameEntry_SetKeyboardLayout",
+      "scope": "field:A.f9c",
+      "offset": 156,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "W*"
+    },
+    {
+      "owner": "NameEntry_SetKeyboardLayout",
+      "scope": "field:O.b",
+      "offset": 492,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "void*"
+    },
+    {
+      "owner": "NameEntry_SetKeyboardLayout",
+      "scope": "field:E.b",
+      "offset": 0,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declared_type": "u8"
+    },
+    {
+      "owner": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.f8c_0",
+      "offset": 140,
+      "bit_offset": 0,
+      "width_bits": 1,
+      "declared_type": "s32"
+    },
+    {
+      "owner": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.f8c_1",
+      "offset": 140,
+      "bit_offset": 1,
+      "width_bits": 1,
+      "declared_type": "s32"
+    },
+    {
+      "owner": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.b",
+      "offset": 496,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "void*"
+    },
+    {
+      "owner": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.c",
+      "offset": 500,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "void*"
+    },
+    {
+      "owner": "NameEntry_HandleLayoutSelectionRequest",
+      "scope": "field:O.f86",
+      "offset": 134,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declared_type": "u8"
+    },
+    {
+      "owner": "NameEntry_SetInputFocus",
+      "scope": "field:O.f88",
+      "offset": 136,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declared_type": "u8"
+    },
+    {
+      "owner": "NameEntry_SetInputFocus",
+      "scope": "field:O.a",
+      "offset": 484,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "void*"
+    },
+    {
+      "owner": "NameEntry_SetInputFocus",
+      "scope": "field:O.b",
+      "offset": 492,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "void*"
+    },
+    {
+      "owner": "NameEntry_SetInputFocus",
+      "scope": "field:O.c",
+      "offset": 496,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "void*"
+    },
+    {
+      "owner": "NameEntry_SetInputFocus",
+      "scope": "field:O.d",
+      "offset": 500,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declared_type": "void*"
+    }
+  ],
+  "exact_prior_support_bridges": [
+    {
+      "owner": "NameEntry_HandleWindowMessage",
+      "prior": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/NameEntry_HandleWindowMessage.c",
+        "sha256": "4197d11815d090ee276c49249948e0452759a2b7bfb10dd4d30e79311d4826f3",
+        "bytes": 6874
+      },
+      "current": {
+        "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+        "sha256": "4029683988dfc44d255c642df11a3e289ab707854aa1a2d05b42d0617b0047f0",
+        "bytes": 7104
+      },
+      "accepted_global_identifier_projection_exact": true
+    },
+    {
+      "owner": "NameEntry_UpdateTextSlotSelection",
+      "prior": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/NameEntry_UpdateTextSlotSelection.c",
+        "sha256": "e4e74eec9093f534c93faa8db26c56afa412d018b56d5bbbbb45fba5fe1257c5",
+        "bytes": 1769
+      },
+      "current": {
+        "path": "src/ov012/NameEntry_UpdateTextSlotSelection.c",
+        "sha256": "e4e74eec9093f534c93faa8db26c56afa412d018b56d5bbbbb45fba5fe1257c5",
+        "bytes": 1769
+      },
+      "accepted_global_identifier_projection_exact": true
+    },
+    {
+      "owner": "NameEntry_HandleTextSlotsMessage",
+      "prior": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/NameEntry_HandleTextSlotsMessage.c",
+        "sha256": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+        "bytes": 3535
+      },
+      "current": {
+        "path": "src/ov012/NameEntry_HandleTextSlotsMessage.c",
+        "sha256": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+        "bytes": 3535
+      },
+      "accepted_global_identifier_projection_exact": true
+    },
+    {
+      "owner": "NameEntry_SetKeyboardGridLayout",
+      "prior": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_0213467c.c",
+        "sha256": "910d6dee8db3e2a65218422e0c4b9ec381e22410a6d6d3d0a0cb2c7ebadd46ea",
+        "bytes": 230
+      },
+      "current": {
+        "path": "src/ov012/NameEntry_SetKeyboardGridLayout.c",
+        "sha256": "2ec7c61c2b1da59229c0f43da496e2cff4e1b160957149651619af4e4f87f6a8",
+        "bytes": 242
+      },
+      "accepted_global_identifier_projection_exact": true
+    },
+    {
+      "owner": "NameEntry_SetKeyboardGridVariant",
+      "prior": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_021346a4.c",
+        "sha256": "d3007d65f178f62fd2c6f8efdd8032ab53ef70e3f847dfb2744e6e6ea513118b",
+        "bytes": 380
+      },
+      "current": {
+        "path": "src/ov012/NameEntry_SetKeyboardGridVariant.c",
+        "sha256": "99fd395c7b13674a7f5d32d936b183e92d1d517009e594834903f92e8197f072",
+        "bytes": 393
+      },
+      "accepted_global_identifier_projection_exact": true
+    },
+    {
+      "owner": "NameEntry_ProcessKeyboardInput",
+      "prior": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02134760.c",
+        "sha256": "63c35373548008483db38e5a3660d928c543987992f42480d8714136654f7f5c",
+        "bytes": 1635
+      },
+      "current": {
+        "path": "src/ov012/NameEntry_ProcessKeyboardInput.c",
+        "sha256": "59ca191fec844d9d9ca9740bc848a627c59e6a3c177c9a917a970d7a036c1d6d",
+        "bytes": 1646
+      },
+      "accepted_global_identifier_projection_exact": true
+    },
+    {
+      "owner": "NameEntry_HandleKeyboardWindowMessage",
+      "prior": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02134924.c",
+        "sha256": "688ec8052de587453644cd80524099ef693e738a77d5aeaadd0d5547d2f67f96",
+        "bytes": 4428
+      },
+      "current": {
+        "path": "src/ov012/NameEntry_HandleKeyboardWindowMessage.c",
+        "sha256": "04e66746ef55ad53dbae37871a090dbd7af723b0ae5c4729233cac0da3efd558",
+        "bytes": 4557
+      },
+      "accepted_global_identifier_projection_exact": true
+    },
+    {
+      "owner": "NameEntry_UpdateLayoutSelectorVisuals",
+      "prior": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02134f34.c",
+        "sha256": "0b69be98e0079536883afb37dcd2105821c39854db697ab1a8e0dbd033ec8750",
+        "bytes": 822
+      },
+      "current": {
+        "path": "src/ov012/NameEntry_UpdateLayoutSelectorVisuals.c",
+        "sha256": "f2f1021be758356cd69a15a8c5354a06ae3aef2c1548343281a8c13e388a0762",
+        "bytes": 840
+      },
+      "accepted_global_identifier_projection_exact": true
+    },
+    {
+      "owner": "NameEntry_ProcessLayoutSelectorPadInput",
+      "prior": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02135050.c",
+        "sha256": "220df8167dbd45a3c12ecb504b34d7e12fda762905fc3ab7e4785710c5f2b438",
+        "bytes": 1143
+      },
+      "current": {
+        "path": "src/ov012/NameEntry_ProcessLayoutSelectorPadInput.c",
+        "sha256": "66b4ef208eb72856e3d924464672f6d861cdca8907caa831d354fbed6c3ceb9c",
+        "bytes": 1163
+      },
+      "accepted_global_identifier_projection_exact": true
+    },
+    {
+      "owner": "NameEntry_UpdateActionVisuals",
+      "prior": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02135420.c",
+        "sha256": "ee35cd83adef0291a6a3b216b598063df4fa51c59b7710c6c711f45ba131eb8d",
+        "bytes": 1299
+      },
+      "current": {
+        "path": "src/ov012/NameEntry_UpdateActionVisuals.c",
+        "sha256": "d989b08f037fe0a721a0ac93b14a9b723dffc737f77c1b8ade0f37bd23690c4b",
+        "bytes": 1309
+      },
+      "accepted_global_identifier_projection_exact": true
+    },
+    {
+      "owner": "NameEntry_SetActionVisualVariant",
+      "prior": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_021354f0.c",
+        "sha256": "8f4d6200c60cc015a9a7decc02b2267fabecc7bf74d1eb59f133cc329b6854e2",
+        "bytes": 202
+      },
+      "current": {
+        "path": "src/ov012/NameEntry_SetActionVisualVariant.c",
+        "sha256": "6caa015000c9273c52f6af4005caff5ce6aa25bfcfb3099c8298b4f7d49105c0",
+        "bytes": 235
+      },
+      "accepted_global_identifier_projection_exact": true
+    },
+    {
+      "owner": "NameEntry_ProcessActionPadInput",
+      "prior": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02135588.c",
+        "sha256": "76448421c9f39a7a5f2306e30d151d5daa27ca7109ac00823dab03be5ff35aa5",
+        "bytes": 1863
+      },
+      "current": {
+        "path": "src/ov012/NameEntry_ProcessActionPadInput.c",
+        "sha256": "f2dae1d6cc50891615b92a3ead97c705a4fb45ab8f1eb00b228a1f4b03105bf8",
+        "bytes": 1885
+      },
+      "accepted_global_identifier_projection_exact": true
+    }
+  ],
+  "macro_definitions_changed": 0,
+  "header": {
+    "path": "include/types.h",
+    "sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+    "bytes": 479
+  },
+  "prior_scope_screen": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/prior_scope_screen.json",
+    "sha256": "a20bd32c9e670c6d899788dad5f2407f22e529bb80340b95e56e9f0d41aeb051",
+    "bytes": 11788
+  },
+  "no_compiler_native_cache_Git_production_writes": true,
+  "runtime": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+}

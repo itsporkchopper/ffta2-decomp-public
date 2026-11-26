@@ -1,0 +1,6 @@
+{
+  "initial_metadata_script": "post28 source bridge wrote successfully; subsequent prior-envelope lookup stopped on old-versus-current owner dictionary key",
+  "initial_exception": "KeyError: 'NameEntry_PollChildDestruction'",
+  "correction": "Resolve prior whole-function owners through pinned registry before dictionary lookup. No source or plan bytes changed; no compiler/rebind/native invoked.",
+  "completed_envelopes": 21
+}

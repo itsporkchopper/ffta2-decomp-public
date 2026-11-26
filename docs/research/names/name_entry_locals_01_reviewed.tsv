@@ -1,0 +1,105 @@
+function_symbol	scope	old	new	evidence
+NameEntry_PollChildDestruction	type	O	NameEntryLifecycleAccess	Private access record for the same child/window message lifecycle; all five signed one-bit protocol fields retain raw names and representation.
+NameEntry_PollChildDestruction	param:NameEntry_PollChildDestruction	o	child	Own object checked for null and passed unchanged to UiObj_Destroy or the transition protocol; no allocation/lifetime guarantee added.
+NameEntry_PollChildDestruction	param:chk	o	child	Separate inline-helper parameter; only tests null/raw b3. This is a distinct declaration from the exported owner parameter.
+NameEntry_RequestWindowDestruction	type	O	NameEntryLifecycleAccess	Private access record for the same child/window message lifecycle; all five signed one-bit protocol fields retain raw names and representation.
+NameEntry_RequestWindowDestruction	param:NameEntry_RequestWindowDestruction	o	window	Own object checked for null and passed unchanged to UiObj_Destroy or the transition protocol; no allocation/lifetime guarantee added.
+NameEntry_RequestWindowDestruction	param:chk	o	child	Separate inline-helper parameter; only tests null/raw b3. This is a distinct declaration from the exported owner parameter.
+NameEntry_SetKeyboardFocus	type	O	NameEntryKeyboardFocusAccess	Private keyboard row/column/focus/list access record; raw f98 and all padding remain untouched.
+NameEntry_SetKeyboardFocus	param:NameEntry_SetKeyboardFocus	o	keyboard	Keyboard callback34924 supplies this record and its visible row/column counts.
+NameEntry_SetKeyboardFocus	param:NameEntry_SetKeyboardFocus	a	row	Checked against row count and stored as focused row; -1 in either coordinate clears all three focus fields.
+NameEntry_SetKeyboardFocus	param:NameEntry_SetKeyboardFocus	b	column	Checked against column count; row*columnCount+column is passed to the child list selection helper.
+NameEntry_SetKeyboardFocus	field:O.f87	f87	rowCount	Written from UiList_GetVisibleRowCount by keyboard callback34924, read as row bound.
+NameEntry_SetKeyboardFocus	field:O.f88	f88	columnCount	Written from UiList_GetVisibleColumnCount; row-major multiply and column bound use the whole byte.
+NameEntry_SetKeyboardFocus	field:O.f8c	f8c	focusedRow	Full signed row store or -1; keyboard input34760 packs this as low coordinate.
+NameEntry_SetKeyboardFocus	field:O.f90	f90	focusedColumn	Full signed column store or -1; input34760 packs this as high coordinate.
+NameEntry_SetKeyboardFocus	field:O.f94	f94	focusedCellIndex	Full signed row-major row*columnCount+column or -1; passed to child list selection.
+NameEntry_SetKeyboardFocus	field:O.f9c	f9c	listWindow	Whole four-byte child pointer/handle supplied by UiElement_FindById(...)[5] in34924 and passed unchanged to list helpers; u32 declared type retained.
+NameEntry_GetKeyboardGridDimensions	param:NameEntry_GetKeyboardGridDimensions	o	keyboard	Same keyboard bytes87/88 set by visible-row/column receiver.
+NameEntry_GetKeyboardGridDimensions	param:NameEntry_GetKeyboardGridDimensions	a	outRows	Optional u32 output receives only row-count byte87; no null-object validation added.
+NameEntry_GetKeyboardGridDimensions	param:NameEntry_GetKeyboardGridDimensions	b	outColumns	Optional u32 output receives only column-count byte88.
+NameEntry_GetKeyboardMessageId	param:NameEntry_GetKeyboardMessageId	o	keyboard	Uses keyboard row/column count and layout/variant bytes without changing table storage.
+NameEntry_GetKeyboardMessageId	param:NameEntry_GetKeyboardMessageId	x	row	Signed coordinate checked against byte87, then multiplied by column count.
+NameEntry_GetKeyboardMessageId	param:NameEntry_GetKeyboardMessageId	y	column	Signed coordinate checked against byte88, added to row-major index.
+NameEntry_GetKeyboardMessageId	local:NameEntry_GetKeyboardMessageId:line8	idx	cellIndex	Computed row-major index added to selected u16 message base; whole E.h[8] table field remains raw because the full table/interior aliases are outside this scope.
+NameEntry_SetLayoutSelectorFocus	param:NameEntry_SetLayoutSelectorFocus	o	layoutSelector	Object is the matching child pointer passed by SetInputFocus; exact declared raw pointer type retained.
+NameEntry_SetLayoutSelectorFocus	param:NameEntry_SetLayoutSelectorFocus	i	layoutIndex	Signed focus index stored at88 subject to the existing upper-bound-only check; negative/sentinel behavior is unchanged.
+NameEntry_SetActionFocus	param:NameEntry_SetActionFocus	o	actions	Object is the matching child pointer passed by SetInputFocus; exact declared raw pointer type retained.
+NameEntry_SetActionFocus	param:NameEntry_SetActionFocus	i	actionIndex	Signed focus index stored at88 subject to the existing upper-bound-only check; negative/sentinel behavior is unchanged.
+NameEntry_SetTextSlotFocus	param:NameEntry_SetTextSlotFocus	o	textSlots	Object is the matching child pointer passed by SetInputFocus; exact declared raw pointer type retained.
+NameEntry_SetTextSlotFocus	param:NameEntry_SetTextSlotFocus	i	slotIndex	Signed focus index stored at88 subject to the existing upper-bound-only check; negative/sentinel behavior is unchanged.
+NameEntry_SetActionInputBlocked	type	O	NameEntryActionInputAccess	Private action-input record; explicit struct tag and same-spelled typedef are one rebind type operation with two physical declarations.
+NameEntry_SetActionInputBlocked	param:NameEntry_SetActionInputBlocked	o	actions	Action child stored at parent1f0; null guard only protects bit store, refresh is still called even for null.
+NameEntry_SetActionInputBlocked	param:NameEntry_SetActionInputBlocked	x	blocked	Assigned into exactly one input-gating bit; values truncate to the existing unsigned one-bit representation.
+NameEntry_SetActionInputBlocked	field:O.f0	f0	inputBlocked	Action input35588 returns immediately on the same bit90.0; redraw35420 suppresses focused variant while it is set. fpad remains raw.
+NameEntry_SetActionAlternateVisual	param:NameEntry_SetActionAlternateVisual	o	actions	Parent action child; null guard and exact refresh call preserved.
+NameEntry_SetActionAlternateVisual	param:NameEntry_SetActionAlternateVisual	i	actionIndex	Shift index chooses one action visual bit in8c; existing unchecked shift domain is unchanged.
+NameEntry_SetActionAlternateVisual	param:NameEntry_SetActionAlternateVisual	c	useAlternateVisual	Nonzero sets the indexed bit, zero clears it;35420 selects the second pair of visual element IDs when that bit is set, with no enabled/disabled policy inferred.
+NameEntry_GetTextSlotCount	param:NameEntry_GetTextSlotCount	o	textSlots	Parent text-slot child; existing byte reads/strided low-byte classification and declared return conventions remain unchanged.
+NameEntry_GetTextCursorIndex	param:NameEntry_GetTextCursorIndex	o	textSlots	Parent text-slot child; existing byte reads/strided low-byte classification and declared return conventions remain unchanged.
+NameEntry_HasNonBlankSlot	param:NameEntry_HasNonBlankSlot	o	textSlots	Parent text-slot child; existing byte reads/strided low-byte classification and declared return conventions remain unchanged.
+NameEntry_SetInputBlocked	type	A	NameEntryKeyboardInputAccess	Private per-file access view of the explicitly used child pointers/one-bit input gates; no widening of padding or global ownership.
+NameEntry_SetInputBlocked	type	B	NameEntryChildInputAccess	Private per-file access view of the explicitly used child pointers/one-bit input gates; no widening of padding or global ownership.
+NameEntry_SetInputBlocked	type	O	NameEntryInputChildrenAccess	Private per-file access view of the explicitly used child pointers/one-bit input gates; no widening of padding or global ownership.
+NameEntry_SetInputBlocked	param:NameEntry_SetInputBlocked	o	window	Parent HandleWindowMessage stores keyboard/layout/action/text child pointers in arr2/4/5/6, respectively.
+NameEntry_SetInputBlocked	param:NameEntry_SetInputBlocked	v	blocked	Same unsigned value assigned/passed to the four child input gates; signedness and truncation unchanged.
+NameEntry_SetInputBlocked	field:A.f98	f98	inputBlocked	Keyboard input34760 reads bit98.0 before any key/list processing.
+NameEntry_SetInputBlocked	field:B.f8c	f8c	inputBlocked	Layout input35050 and text-slot UpdateTextSlotSelection independently read bit8c.0 as their early-return gate; action has a distinct bit90.0.
+NameEntry_SetInputBlocked	field:O.a	a	keyboard	Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw.
+NameEntry_SetInputBlocked	field:O.b	b	layoutSelector	Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw.
+NameEntry_SetInputBlocked	field:O.c	c	actions	Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw.
+NameEntry_SetInputBlocked	field:O.d	d	textSlots	Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw.
+NameEntry_SetKeyboardVariant	type	O	NameEntryVariantChildrenAccess	Private parent child-pointer access view; unused child members and raw intervening storage remain unchanged.
+NameEntry_SetKeyboardVariant	type	A	NameEntryKeyboardListAccess	Private keyboard access view containing only its list child field; no promise about nested drawing-state layout.
+NameEntry_SetKeyboardVariant	param:NameEntry_SetKeyboardVariant	o	window	Parent NameEntry object whose bytes86/87 and child slots are initialized by HandleWindowMessage.
+NameEntry_SetKeyboardVariant	field:O.a	a	keyboard	Whole keyboard pointer: constructor arr2 and SetInputFocus both target this same slot.
+NameEntry_SetKeyboardVariant	field:A.f9c	f9c	listWindow	Whole child list pointer established by keyboard callback34924; its nested7c drawing state remains raw.
+NameEntry_SetKeyboardLayout	type	O	NameEntryLayoutChildrenAccess	Private parent child-pointer access view; unused child members and raw intervening storage remain unchanged.
+NameEntry_SetKeyboardLayout	type	A	NameEntryKeyboardListAccess	Private keyboard access view containing only its list child field; no promise about nested drawing-state layout.
+NameEntry_SetKeyboardLayout	param:NameEntry_SetKeyboardLayout	o	window	Parent NameEntry object whose bytes86/87 and child slots are initialized by HandleWindowMessage.
+NameEntry_SetKeyboardLayout	field:O.a	a	keyboard	Whole keyboard pointer: constructor arr2 and SetInputFocus both target this same slot.
+NameEntry_SetKeyboardLayout	field:A.f9c	f9c	listWindow	Whole child list pointer established by keyboard callback34924; its nested7c drawing state remains raw.
+NameEntry_SetKeyboardVariant	param:NameEntry_SetKeyboardVariant	v	variant	Byte value compared/stored at parent87 and forwarded to action appearance updater354f0; underdeclared keyboard346a4 C call still omits its second operand.
+NameEntry_SetKeyboardVariant	field:O.c	c	actions	Whole action child constructor arr5; same target is passed to354f0.
+NameEntry_SetKeyboardLayout	param:NameEntry_SetKeyboardLayout	v	layout	Byte value applied to keyboard3467c, selector34fd0, and parent86; all existing truncation/order preserved.
+NameEntry_SetKeyboardLayout	local:NameEntry_SetKeyboardLayout:line18	oo	windowState	Local alias of the same parent parameter; no distinct allocation or ownership.
+NameEntry_SetKeyboardLayout	local:NameEntry_SetKeyboardLayout:line20	m	variantLimit	Full u8 limit from the first byte of the selected16-byte table record (or zero for layout>=3), then used as the exclusive bound for current parent87 variant.
+NameEntry_SetKeyboardLayout	field:O.b	b	layoutSelector	Constructor arr4 and SetInputFocus identify the same selector child passed to34fd0.
+NameEntry_SetKeyboardLayout	field:E.b	b	variantLimit	Whole first byte read as the exclusive variant bound by this owner and keyboard346a4; remaining15-byte field stays raw and no whole table ownership is claimed.
+NameEntry_BeginCommitMessage	type	P	NameEntryCommitMessageRequest	Private0x34-byte request passed to020e6010; all individual raw descriptor fields/bits remain unchanged and semantically unclassified.
+NameEntry_BeginCommitMessage	param:NameEntry_BeginCommitMessage	o	window	Parent stored into descriptor field28 and subsequently receives pending handle/state/input-block updates.
+NameEntry_BeginCommitMessage	local:NameEntry_BeginCommitMessage:line30	p	messageRequest	Stack request is zero-filled/populated and passed by address; raw mode IDs, constant fields and hidden/void returns remain untouched.
+NameEntry_RefreshActionAvailability	type	O	NameEntryActionAvailabilityAccess	Private view of two availability-result bits and action/text pointers; unused fields and padding remain raw.
+NameEntry_RefreshActionAvailability	param:NameEntry_RefreshActionAvailability	o	window	Same parent passed from HandleWindowMessage initialization and character edits.
+NameEntry_RefreshActionAvailability	field:O.f8c_0	f8c_0	hasTextSlots	Exactly result GetTextSlotCount(textSlots)!=0, assigned into signed one-bit field; representation may read as -1, so no BOOL/type repair.
+NameEntry_RefreshActionAvailability	field:O.f8c_1	f8c_1	hasNonBlankSlot	Exactly nonzero HasNonBlankSlot result, assigned into signed one-bit field; inverted value drives action1 alternate visual.
+NameEntry_RefreshActionAvailability	field:O.b	b	actions	Whole constructor arr5 pointer passed to alternate-visual receiver.
+NameEntry_RefreshActionAvailability	field:O.c	c	textSlots	Whole constructor arr6 pointer passed to the two slot-content queries.
+NameEntry_HandleLayoutSelectionRequest	type	O	NameEntryLayoutSelectionAccess	Private one-byte current-layout access record; leading padding remains raw.
+NameEntry_HandleLayoutSelectionRequest	param:NameEntry_HandleLayoutSelectionRequest	o	window	Same parent passed to SetKeyboardLayout.
+NameEntry_HandleLayoutSelectionRequest	param:NameEntry_HandleLayoutSelectionRequest	v	requestedLayout	Raw u32 request compared before narrowing to u8; do not alter the original compare-before-truncation behavior.
+NameEntry_HandleLayoutSelectionRequest	field:O.f86	f86	keyboardLayout	Whole current-layout byte set by SetKeyboardLayout and initialized by parent HandleWindowMessage; request handler only reads it.
+NameEntry_SetInputFocus	type	O	NameEntryInputFocusAccess	Private focus-group/child-pointer access view; intervening passive child and padding stay raw.
+NameEntry_SetInputFocus	param:NameEntry_SetInputFocus	o	window	Parent dispatches focus to exactly its keyboard/selector/action/text child fields.
+NameEntry_SetInputFocus	param:NameEntry_SetInputFocus	idx	focusGroup	Raw switch discriminator0 keyboard,1 selector,2 action,3 text; all unknown group behavior and u8 final store remain unchanged.
+NameEntry_SetInputFocus	param:NameEntry_SetInputFocus	val	focusValue	Packed u16 row/column only in group0, otherwise signed child index; deliberately retains its mixed encoding.
+NameEntry_SetInputFocus	field:O.f88	f88	inputFocusGroup	Whole byte stores raw focus-group discriminator after all four child calls; no enum or validation introduced.
+NameEntry_SetInputFocus	field:O.a	a	keyboard	Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening.
+NameEntry_SetInputFocus	field:O.b	b	layoutSelector	Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening.
+NameEntry_SetInputFocus	field:O.c	c	actions	Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening.
+NameEntry_SetInputFocus	field:O.d	d	textSlots	Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening.
+NameEntry_SetInputFocus	local:NameEntry_SetInputFocus:line21	x	keyboardRow	Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver.
+NameEntry_SetInputFocus	local:NameEntry_SetInputFocus:line22	y	keyboardColumn	Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver.
+NameEntry_SetInputFocus	local:NameEntry_SetInputFocus:line23	z	layoutFocus	Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver.
+NameEntry_SetInputFocus	local:NameEntry_SetInputFocus:line24	w	actionFocus	Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver.
+NameEntry_SetInputFocus	local:NameEntry_SetInputFocus:line25	v	textSlotFocus	Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver.
+NameEntry_NavigateInputFocus	param:NameEntry_NavigateInputFocus	o	window	Parent navigation object passed to SetInputFocus; all raw memory/table accesses remain unchanged.
+NameEntry_NavigateInputFocus	param:NameEntry_NavigateInputFocus	idx	destinationGroup	Switch selects destination focus encoding; matches first argument to SetInputFocus.
+NameEntry_NavigateInputFocus	param:NameEntry_NavigateInputFocus	kind	sourceGroup	Source group chooses how current val is interpreted; raw group5 remembered sentinel and unknown cases are preserved.
+NameEntry_NavigateInputFocus	param:NameEntry_NavigateInputFocus	dir	direction	Raw directional selector used in existing0..3 switches; no new direction enum/policy introduced.
+NameEntry_NavigateInputFocus	param:NameEntry_NavigateInputFocus	val	sourceFocus	Mixed packed keyboard coordinates or signed source-child focus; reused as loop cursor in one branch, and all unchecked table indexes remain unchanged.
+NameEntry_NavigateInputFocus	local:NameEntry_NavigateInputFocus:line33	A	rowCount	Optional dimension output is always passed nonnull here; holds keyboard byte87 row count.
+NameEntry_NavigateInputFocus	local:NameEntry_NavigateInputFocus:line33	B	columnCount	Same getter writes keyboard byte88 column count.
+NameEntry_NavigateInputFocus	local:NameEntry_NavigateInputFocus:line36	r10	destinationFocus	Branch-specific packed keyboard coordinates or signed child index passed to SetInputFocus; existing unspecified/default-path behavior unchanged.
+NameEntry_NavigateInputFocus	local:NameEntry_NavigateInputFocus:line36	r4	keyboardRow	Low packed coordinate or row-bound map value in all read paths; raw row-map contents/policy and arithmetic preserved.
+NameEntry_NavigateInputFocus	local:NameEntry_NavigateInputFocus:line36	r5	keyboardColumn	High packed coordinate or column-map value in all read paths; raw column-map contents/policy and arithmetic preserved.

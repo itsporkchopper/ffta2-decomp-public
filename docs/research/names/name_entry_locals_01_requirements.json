@@ -1,0 +1,52 @@
+{
+  "status": "FROZEN_REVIEW_REQUIREMENTS",
+  "map": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_independent_review8/reviewed.tsv",
+    "sha256": "4837ef8129275a1acf018cc1474917297c8c2efa0ee762a32443f6b24d35abc3",
+    "bytes": 18766
+  },
+  "exact_companions": [
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_independent_review8/proofs.json",
+      "sha256": "434771a0aa7139664a144b8eabe032767b26610b4870b4efa7df43f41baa603e",
+      "bytes": 113157
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/current_after_alias/decls_equivalence.json",
+      "sha256": "0b2bf21c3611e8979e9d7473ec6d4edf2b6c2ee5ff567593a25910617236cf9d",
+      "bytes": 2614
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/post28_stage_addendum.json",
+      "sha256": "99f6e5a1b673736f1c4f1f50faa794b12fb0df18f93d9598d59d10a9d0e335f5",
+      "bytes": 11500
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/field_spans.json",
+      "sha256": "e3893db203e9856ab31950ddc8989f3ca42ead1283648fa1b69fc3b0c05a7cc5",
+      "bytes": 12918
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/support_source_bridge.json",
+      "sha256": "56d627bba0bae069a1ad50fe963d45a42f4f4d2910e59db0fef5c1d2da56fe2f",
+      "bytes": 19249
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/prior_scope_screen.json",
+      "sha256": "a20bd32c9e670c6d899788dad5f2407f22e529bb80340b95e56e9f0d41aeb051",
+      "bytes": 11788
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_independent_review8/report.md",
+      "sha256": "aa61c2562b5828b25d7506dbe02fc740ca1fbccd4b7471d316407eb1f95bb82b",
+      "bytes": 1965
+    }
+  ],
+  "preserve": [
+    "104 primary plus one associated physical tag;97 retained CLI observations",
+    "Originals and scratch outputs/root operational receipt",
+    "Raw protocol fields, bitfield signedness, tables, ABI and stage chronology"
+  ]
+}

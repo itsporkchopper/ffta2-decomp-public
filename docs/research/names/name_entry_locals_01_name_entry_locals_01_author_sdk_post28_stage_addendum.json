@@ -1,0 +1,258 @@
+{
+  "status": "PASS_MEASURED_POST28_SOURCE_COMPOSITION",
+  "root_bridge": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_recon/applied_ov012_alias_bridge.json",
+    "sha256": "b8347a66479b8999e68afc4d0181ffabaac79403fd0c1ea95c77b67143532114",
+    "bytes": 7399
+  },
+  "root_apply_receipt": {
+    "path": "build/research/names/naming-pass1/ov012_combined_recon_root_apply/receipt.json",
+    "sha256": "b3696b9e9fcdc15045b859d4bd4533ead69d184e8d512f61dfb19c537a99b28a",
+    "bytes": 23898
+  },
+  "current_registry": {
+    "path": "tools/renames.txt",
+    "sha256": "2267a47d269f86cde9197888084fb8fe1c40eceff3254142fbd54b0b05a4abaa",
+    "bytes": 139398
+  },
+  "changed": 6,
+  "unchanged": 15,
+  "rows": [
+    {
+      "owner": "NameEntry_PollChildDestruction",
+      "initial_sha256": "cdc2204467f9bc3a49fd39028e758dd8a6dd35298e6fe6f9d92712f1ae56370a",
+      "current": {
+        "path": "src/ov012/NameEntry_PollChildDestruction.c",
+        "sha256": "cdc2204467f9bc3a49fd39028e758dd8a6dd35298e6fe6f9d92712f1ae56370a",
+        "bytes": 334
+      },
+      "changed": false,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_RequestWindowDestruction",
+      "initial_sha256": "05a26a44db9c5417bc3536c6c65ff35c2e9bfaac9be819d0715ccdef2574cf34",
+      "current": {
+        "path": "src/ov012/NameEntry_RequestWindowDestruction.c",
+        "sha256": "05a26a44db9c5417bc3536c6c65ff35c2e9bfaac9be819d0715ccdef2574cf34",
+        "bytes": 574
+      },
+      "changed": false,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_SetKeyboardFocus",
+      "initial_sha256": "b8ae2764a32c344ed4836433995dc34e6bbd9a0edad62ec62025adefcd427362",
+      "current": {
+        "path": "src/ov012/NameEntry_SetKeyboardFocus.c",
+        "sha256": "b8ae2764a32c344ed4836433995dc34e6bbd9a0edad62ec62025adefcd427362",
+        "bytes": 557
+      },
+      "changed": false,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_GetKeyboardGridDimensions",
+      "initial_sha256": "eb7a36e9bd5b60bce6194de9b1d54e035703621bf459d85972477caa14c7d6bc",
+      "current": {
+        "path": "src/ov012/NameEntry_GetKeyboardGridDimensions.c",
+        "sha256": "eb7a36e9bd5b60bce6194de9b1d54e035703621bf459d85972477caa14c7d6bc",
+        "bytes": 148
+      },
+      "changed": false,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_GetKeyboardMessageId",
+      "initial_sha256": "5cd2d7482687118a34dad34e876590a312ba0258a4db51243a00e0f62b4e325d",
+      "current": {
+        "path": "src/ov012/NameEntry_GetKeyboardMessageId.c",
+        "sha256": "5cd2d7482687118a34dad34e876590a312ba0258a4db51243a00e0f62b4e325d",
+        "bytes": 335
+      },
+      "changed": false,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_SetLayoutSelectorFocus",
+      "initial_sha256": "ec948dc765d76555b237ce1bec68b503324af1d829f39d6de8e4a2cab5874508",
+      "current": {
+        "path": "src/ov012/NameEntry_SetLayoutSelectorFocus.c",
+        "sha256": "1d37265ac3219a499cab7dcaf5711e0e7520d7dc0c9b24386005f482b1a57397",
+        "bytes": 232
+      },
+      "changed": true,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_SetActionFocus",
+      "initial_sha256": "9078e7b4496cad7a694e955c8769bce7a697f7d6057ec6386792d47df2649cdc",
+      "current": {
+        "path": "src/ov012/NameEntry_SetActionFocus.c",
+        "sha256": "e127db50a5090299f402cc7469839417084bec0495d1db9304da74a6b543c2e3",
+        "bytes": 208
+      },
+      "changed": true,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_SetActionInputBlocked",
+      "initial_sha256": "44ab641c341fc3a07654e8e3372f7272c0dad3bc98fa5a52e32149ff9b66d46d",
+      "current": {
+        "path": "src/ov012/NameEntry_SetActionInputBlocked.c",
+        "sha256": "6361fabb59826fb6c4d8f4cb145b54b7cbc330864db8eef85bd86a4f9bb6fc58",
+        "bytes": 266
+      },
+      "changed": true,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_SetActionAlternateVisual",
+      "initial_sha256": "1559b90f9bda7fe33ae37ee793111f338698310e2cb5a16f74319be3640d384f",
+      "current": {
+        "path": "src/ov012/NameEntry_SetActionAlternateVisual.c",
+        "sha256": "7c0303ac0e45429ee64681f67c28b655c8a2a6deed977d045b804e1976264732",
+        "bytes": 313
+      },
+      "changed": true,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_SetTextSlotFocus",
+      "initial_sha256": "1cb832ec113ee02f2e33935b096962f10f0fdff74548021ae08622d909fc019f",
+      "current": {
+        "path": "src/ov012/NameEntry_SetTextSlotFocus.c",
+        "sha256": "1cb832ec113ee02f2e33935b096962f10f0fdff74548021ae08622d909fc019f",
+        "bytes": 157
+      },
+      "changed": false,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_GetTextSlotCount",
+      "initial_sha256": "eda266da115409cccf17ba061c422f04969646cfa871a2de776f15baef52bbb3",
+      "current": {
+        "path": "src/ov012/NameEntry_GetTextSlotCount.c",
+        "sha256": "eda266da115409cccf17ba061c422f04969646cfa871a2de776f15baef52bbb3",
+        "bytes": 82
+      },
+      "changed": false,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_GetTextCursorIndex",
+      "initial_sha256": "5c1197fb054573ab438cdfc27401e8d2e95ed80e47bca1af2ef61fc3c22b31a1",
+      "current": {
+        "path": "src/ov012/NameEntry_GetTextCursorIndex.c",
+        "sha256": "5c1197fb054573ab438cdfc27401e8d2e95ed80e47bca1af2ef61fc3c22b31a1",
+        "bytes": 84
+      },
+      "changed": false,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_HasNonBlankSlot",
+      "initial_sha256": "097ae5f97ace72f7a4a9a33ded57bde0b27a7ef209d792bcbdbc57ac65e25268",
+      "current": {
+        "path": "src/ov012/NameEntry_HasNonBlankSlot.c",
+        "sha256": "097ae5f97ace72f7a4a9a33ded57bde0b27a7ef209d792bcbdbc57ac65e25268",
+        "bytes": 290
+      },
+      "changed": false,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_SetInputBlocked",
+      "initial_sha256": "ed7cc7c8da2e3561c4ed44f456145eca255746a4a6054d0442a5b1bd87c3a1ab",
+      "current": {
+        "path": "src/ov012/NameEntry_SetInputBlocked.c",
+        "sha256": "ed7cc7c8da2e3561c4ed44f456145eca255746a4a6054d0442a5b1bd87c3a1ab",
+        "bytes": 527
+      },
+      "changed": false,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_SetKeyboardVariant",
+      "initial_sha256": "366af914623fe18a4a0329fefc9738dfe4e401c8b81b8dec6f198b63d68076f5",
+      "current": {
+        "path": "src/ov012/NameEntry_SetKeyboardVariant.c",
+        "sha256": "96de96da1871fd736a481c469bfa99bd8b97e19aaef9334512b7f6c07284209a",
+        "bytes": 795
+      },
+      "changed": true,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_SetKeyboardLayout",
+      "initial_sha256": "45b2f37973922b56dd80ee137f35bb608a0953cd05f4a18dc84e970faff72606",
+      "current": {
+        "path": "src/ov012/NameEntry_SetKeyboardLayout.c",
+        "sha256": "31538ca1baef4f7371eb7e6bb809fdd1ef307b3d56da59bdd5423e1e010cac10",
+        "bytes": 1167
+      },
+      "changed": true,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_BeginCommitMessage",
+      "initial_sha256": "35ba97d8640f55a9860700c5c89a2f14b82d80822397b36f083c03c4b3a44941",
+      "current": {
+        "path": "src/ov012/NameEntry_BeginCommitMessage.c",
+        "sha256": "35ba97d8640f55a9860700c5c89a2f14b82d80822397b36f083c03c4b3a44941",
+        "bytes": 1036
+      },
+      "changed": false,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_RefreshActionAvailability",
+      "initial_sha256": "7ca1d269e12196d2676453d41c7f56f3c1a193af61db7de18bc5043b256dc53d",
+      "current": {
+        "path": "src/ov012/NameEntry_RefreshActionAvailability.c",
+        "sha256": "7ca1d269e12196d2676453d41c7f56f3c1a193af61db7de18bc5043b256dc53d",
+        "bytes": 672
+      },
+      "changed": false,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_HandleLayoutSelectionRequest",
+      "initial_sha256": "c39762fb0b13ae77c25725f1c7d4093f44e9ca431e254f3d0eb4c0e8ab628773",
+      "current": {
+        "path": "src/ov012/NameEntry_HandleLayoutSelectionRequest.c",
+        "sha256": "c39762fb0b13ae77c25725f1c7d4093f44e9ca431e254f3d0eb4c0e8ab628773",
+        "bytes": 302
+      },
+      "changed": false,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_SetInputFocus",
+      "initial_sha256": "83058c608126b0182f090272e51e8a86d719459acbd0b7a22eaad21a645eb2b5",
+      "current": {
+        "path": "src/ov012/NameEntry_SetInputFocus.c",
+        "sha256": "83058c608126b0182f090272e51e8a86d719459acbd0b7a22eaad21a645eb2b5",
+        "bytes": 950
+      },
+      "changed": false,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    },
+    {
+      "owner": "NameEntry_NavigateInputFocus",
+      "initial_sha256": "9af9779d8d8bbe899005846877ab9e73e106b4f34eada8ef94e6ff6825bae3b8",
+      "current": {
+        "path": "src/ov012/NameEntry_NavigateInputFocus.c",
+        "sha256": "9af9779d8d8bbe899005846877ab9e73e106b4f34eada8ef94e6ff6825bae3b8",
+        "bytes": 4274
+      },
+      "changed": false,
+      "bridge": "ordinary global identifier projection; original line structure and own declaration spellings unchanged"
+    }
+  ],
+  "notes": [
+    "Initial21 files/202 CLI observations remain immutable.",
+    "Support capture prior stage prose was deliberately nonassertive while root apply ran; its exact registry/source pins are authoritative. This addendum identifies the completed28 alias stage.",
+    "This is a source identifier bridge, not fresh CLI/AST/native recertification; Root promised that separately."
+  ]
+}

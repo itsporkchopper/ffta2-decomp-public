@@ -134,3 +134,5 @@ The [Title resource ROM gate](title_data_recon_01_gate.json) passed at `a3368f9e
 [Staff Roll texture names](staffroll_data_recon_01_evidence.md) records three reviewed basenames and two timing owners with open bounds or roles. Both affected functions matched natively.
 
 The [Name Entry window and transition ROM gate](name_entry_remaining_01_gate.json) passed at `05d10950`, with 32 exact source hashes, 24 exact function bounds, and all 24 affected or retained data exports verified.
+
+[Name Entry scoped naming](name_entry_locals_01_evidence.md) records 104 bindings across 21 files and one associated tag. The 492 edits passed token, AST, and native checks and were reconstructed independently.

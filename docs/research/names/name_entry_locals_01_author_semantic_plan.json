@@ -1,0 +1,1170 @@
+{
+  "status": "FROZEN_SEMANTIC_PROPOSAL_ONLY_NOT_REBOUND",
+  "source_capture": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/initial_capture.json",
+    "sha256": "b9372e7701d504c3bbfd65cfc8352fb8c1464942f2036ff60cddd8dcfa4b3914",
+    "bytes": 13050
+  },
+  "rows": [
+    {
+      "function_symbol": "NameEntry_PollChildDestruction",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryLifecycleAccess",
+      "evidence": "Private access record for the same child/window message lifecycle; all five signed one-bit protocol fields retain raw names and representation.",
+      "declared_types": [
+        "struct O"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_PollChildDestruction",
+      "scope": "param:NameEntry_PollChildDestruction",
+      "old": "o",
+      "new": "child",
+      "evidence": "Own object checked for null and passed unchanged to UiObj_Destroy or the transition protocol; no allocation/lifetime guarantee added.",
+      "declared_types": [
+        "O *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_PollChildDestruction",
+      "scope": "param:chk",
+      "old": "o",
+      "new": "child",
+      "evidence": "Separate inline-helper parameter; only tests null/raw b3. This is a distinct declaration from the exported owner parameter.",
+      "declared_types": [
+        "O *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_RequestWindowDestruction",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryLifecycleAccess",
+      "evidence": "Private access record for the same child/window message lifecycle; all five signed one-bit protocol fields retain raw names and representation.",
+      "declared_types": [
+        "struct O"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_RequestWindowDestruction",
+      "scope": "param:NameEntry_RequestWindowDestruction",
+      "old": "o",
+      "new": "window",
+      "evidence": "Own object checked for null and passed unchanged to UiObj_Destroy or the transition protocol; no allocation/lifetime guarantee added.",
+      "declared_types": [
+        "O *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_RequestWindowDestruction",
+      "scope": "param:chk",
+      "old": "o",
+      "new": "child",
+      "evidence": "Separate inline-helper parameter; only tests null/raw b3. This is a distinct declaration from the exported owner parameter.",
+      "declared_types": [
+        "O *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryKeyboardFocusAccess",
+      "evidence": "Private keyboard row/column/focus/list access record; raw f98 and all padding remain untouched.",
+      "declared_types": [
+        "struct O"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "param:NameEntry_SetKeyboardFocus",
+      "old": "o",
+      "new": "keyboard",
+      "evidence": "Keyboard callback34924 supplies this record and its visible row/column counts.",
+      "declared_types": [
+        "O *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "param:NameEntry_SetKeyboardFocus",
+      "old": "a",
+      "new": "row",
+      "evidence": "Checked against row count and stored as focused row; -1 in either coordinate clears all three focus fields.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "param:NameEntry_SetKeyboardFocus",
+      "old": "b",
+      "new": "column",
+      "evidence": "Checked against column count; row*columnCount+column is passed to the child list selection helper.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f87",
+      "old": "f87",
+      "new": "rowCount",
+      "evidence": "Written from UiList_GetVisibleRowCount by keyboard callback34924, read as row bound.",
+      "declared_types": [
+        "u8"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f88",
+      "old": "f88",
+      "new": "columnCount",
+      "evidence": "Written from UiList_GetVisibleColumnCount; row-major multiply and column bound use the whole byte.",
+      "declared_types": [
+        "u8"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f8c",
+      "old": "f8c",
+      "new": "focusedRow",
+      "evidence": "Full signed row store or -1; keyboard input34760 packs this as low coordinate.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f90",
+      "old": "f90",
+      "new": "focusedColumn",
+      "evidence": "Full signed column store or -1; input34760 packs this as high coordinate.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f94",
+      "old": "f94",
+      "new": "focusedCellIndex",
+      "evidence": "Full signed row-major row*columnCount+column or -1; passed to child list selection.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f9c",
+      "old": "f9c",
+      "new": "listWindow",
+      "evidence": "Whole four-byte child pointer/handle supplied by UiElement_FindById(...)[5] in34924 and passed unchanged to list helpers; u32 declared type retained.",
+      "declared_types": [
+        "u32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardGridDimensions",
+      "scope": "param:NameEntry_GetKeyboardGridDimensions",
+      "old": "o",
+      "new": "keyboard",
+      "evidence": "Same keyboard bytes87/88 set by visible-row/column receiver.",
+      "declared_types": [
+        "u8 *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardGridDimensions",
+      "scope": "param:NameEntry_GetKeyboardGridDimensions",
+      "old": "a",
+      "new": "outRows",
+      "evidence": "Optional u32 output receives only row-count byte87; no null-object validation added.",
+      "declared_types": [
+        "u32 *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardGridDimensions",
+      "scope": "param:NameEntry_GetKeyboardGridDimensions",
+      "old": "b",
+      "new": "outColumns",
+      "evidence": "Optional u32 output receives only column-count byte88.",
+      "declared_types": [
+        "u32 *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardMessageId",
+      "scope": "param:NameEntry_GetKeyboardMessageId",
+      "old": "o",
+      "new": "keyboard",
+      "evidence": "Uses keyboard row/column count and layout/variant bytes without changing table storage.",
+      "declared_types": [
+        "u8 *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardMessageId",
+      "scope": "param:NameEntry_GetKeyboardMessageId",
+      "old": "x",
+      "new": "row",
+      "evidence": "Signed coordinate checked against byte87, then multiplied by column count.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardMessageId",
+      "scope": "param:NameEntry_GetKeyboardMessageId",
+      "old": "y",
+      "new": "column",
+      "evidence": "Signed coordinate checked against byte88, added to row-major index.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardMessageId",
+      "scope": "local:NameEntry_GetKeyboardMessageId:line8",
+      "old": "idx",
+      "new": "cellIndex",
+      "evidence": "Computed row-major index added to selected u16 message base; whole E.h[8] table field remains raw because the full table/interior aliases are outside this scope.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetLayoutSelectorFocus",
+      "scope": "param:NameEntry_SetLayoutSelectorFocus",
+      "old": "o",
+      "new": "layoutSelector",
+      "evidence": "Object is the matching child pointer passed by SetInputFocus; exact declared raw pointer type retained.",
+      "declared_types": [
+        "u8 *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetLayoutSelectorFocus",
+      "scope": "param:NameEntry_SetLayoutSelectorFocus",
+      "old": "i",
+      "new": "layoutIndex",
+      "evidence": "Signed focus index stored at88 subject to the existing upper-bound-only check; negative/sentinel behavior is unchanged.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetActionFocus",
+      "scope": "param:NameEntry_SetActionFocus",
+      "old": "o",
+      "new": "actions",
+      "evidence": "Object is the matching child pointer passed by SetInputFocus; exact declared raw pointer type retained.",
+      "declared_types": [
+        "u8 *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetActionFocus",
+      "scope": "param:NameEntry_SetActionFocus",
+      "old": "i",
+      "new": "actionIndex",
+      "evidence": "Signed focus index stored at88 subject to the existing upper-bound-only check; negative/sentinel behavior is unchanged.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetTextSlotFocus",
+      "scope": "param:NameEntry_SetTextSlotFocus",
+      "old": "o",
+      "new": "textSlots",
+      "evidence": "Object is the matching child pointer passed by SetInputFocus; exact declared raw pointer type retained.",
+      "declared_types": [
+        "u8 *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetTextSlotFocus",
+      "scope": "param:NameEntry_SetTextSlotFocus",
+      "old": "i",
+      "new": "slotIndex",
+      "evidence": "Signed focus index stored at88 subject to the existing upper-bound-only check; negative/sentinel behavior is unchanged.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetActionInputBlocked",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryActionInputAccess",
+      "evidence": "Private action-input record; explicit struct tag and same-spelled typedef are one rebind type operation with two physical declarations.",
+      "declared_types": [
+        "",
+        "struct O"
+      ],
+      "cli_row_count": 2
+    },
+    {
+      "function_symbol": "NameEntry_SetActionInputBlocked",
+      "scope": "param:NameEntry_SetActionInputBlocked",
+      "old": "o",
+      "new": "actions",
+      "evidence": "Action child stored at parent1f0; null guard only protects bit store, refresh is still called even for null.",
+      "declared_types": [
+        "O *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetActionInputBlocked",
+      "scope": "param:NameEntry_SetActionInputBlocked",
+      "old": "x",
+      "new": "blocked",
+      "evidence": "Assigned into exactly one input-gating bit; values truncate to the existing unsigned one-bit representation.",
+      "declared_types": [
+        "u32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetActionInputBlocked",
+      "scope": "field:O.f0",
+      "old": "f0",
+      "new": "inputBlocked",
+      "evidence": "Action input35588 returns immediately on the same bit90.0; redraw35420 suppresses focused variant while it is set. fpad remains raw.",
+      "declared_types": [
+        "u32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetActionAlternateVisual",
+      "scope": "param:NameEntry_SetActionAlternateVisual",
+      "old": "o",
+      "new": "actions",
+      "evidence": "Parent action child; null guard and exact refresh call preserved.",
+      "declared_types": [
+        "u8 *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetActionAlternateVisual",
+      "scope": "param:NameEntry_SetActionAlternateVisual",
+      "old": "i",
+      "new": "actionIndex",
+      "evidence": "Shift index chooses one action visual bit in8c; existing unchecked shift domain is unchanged.",
+      "declared_types": [
+        "u32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetActionAlternateVisual",
+      "scope": "param:NameEntry_SetActionAlternateVisual",
+      "old": "c",
+      "new": "useAlternateVisual",
+      "evidence": "Nonzero sets the indexed bit, zero clears it;35420 selects the second pair of visual element IDs when that bit is set, with no enabled/disabled policy inferred.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_GetTextSlotCount",
+      "scope": "param:NameEntry_GetTextSlotCount",
+      "old": "o",
+      "new": "textSlots",
+      "evidence": "Parent text-slot child; existing byte reads/strided low-byte classification and declared return conventions remain unchanged.",
+      "declared_types": [
+        "u8 *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_GetTextCursorIndex",
+      "scope": "param:NameEntry_GetTextCursorIndex",
+      "old": "o",
+      "new": "textSlots",
+      "evidence": "Parent text-slot child; existing byte reads/strided low-byte classification and declared return conventions remain unchanged.",
+      "declared_types": [
+        "u8 *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_HasNonBlankSlot",
+      "scope": "param:NameEntry_HasNonBlankSlot",
+      "old": "o",
+      "new": "textSlots",
+      "evidence": "Parent text-slot child; existing byte reads/strided low-byte classification and declared return conventions remain unchanged.",
+      "declared_types": [
+        "u8 *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "type",
+      "old": "A",
+      "new": "NameEntryKeyboardInputAccess",
+      "evidence": "Private per-file access view of the explicitly used child pointers/one-bit input gates; no widening of padding or global ownership.",
+      "declared_types": [
+        "struct A"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "type",
+      "old": "B",
+      "new": "NameEntryChildInputAccess",
+      "evidence": "Private per-file access view of the explicitly used child pointers/one-bit input gates; no widening of padding or global ownership.",
+      "declared_types": [
+        "struct B"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryInputChildrenAccess",
+      "evidence": "Private per-file access view of the explicitly used child pointers/one-bit input gates; no widening of padding or global ownership.",
+      "declared_types": [
+        "struct O"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "param:NameEntry_SetInputBlocked",
+      "old": "o",
+      "new": "window",
+      "evidence": "Parent HandleWindowMessage stores keyboard/layout/action/text child pointers in arr2/4/5/6, respectively.",
+      "declared_types": [
+        "O *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "param:NameEntry_SetInputBlocked",
+      "old": "v",
+      "new": "blocked",
+      "evidence": "Same unsigned value assigned/passed to the four child input gates; signedness and truncation unchanged.",
+      "declared_types": [
+        "u32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:A.f98",
+      "old": "f98",
+      "new": "inputBlocked",
+      "evidence": "Keyboard input34760 reads bit98.0 before any key/list processing.",
+      "declared_types": [
+        "u32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:B.f8c",
+      "old": "f8c",
+      "new": "inputBlocked",
+      "evidence": "Layout input35050 and text-slot UpdateTextSlotSelection independently read bit8c.0 as their early-return gate; action has a distinct bit90.0.",
+      "declared_types": [
+        "u32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:O.a",
+      "old": "a",
+      "new": "keyboard",
+      "evidence": "Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw.",
+      "declared_types": [
+        "A *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:O.b",
+      "old": "b",
+      "new": "layoutSelector",
+      "evidence": "Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw.",
+      "declared_types": [
+        "B *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:O.c",
+      "old": "c",
+      "new": "actions",
+      "evidence": "Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw.",
+      "declared_types": [
+        "void *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:O.d",
+      "old": "d",
+      "new": "textSlots",
+      "evidence": "Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw.",
+      "declared_types": [
+        "B *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryVariantChildrenAccess",
+      "evidence": "Private parent child-pointer access view; unused child members and raw intervening storage remain unchanged.",
+      "declared_types": [
+        "struct O"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "type",
+      "old": "A",
+      "new": "NameEntryKeyboardListAccess",
+      "evidence": "Private keyboard access view containing only its list child field; no promise about nested drawing-state layout.",
+      "declared_types": [
+        "struct A"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "param:NameEntry_SetKeyboardVariant",
+      "old": "o",
+      "new": "window",
+      "evidence": "Parent NameEntry object whose bytes86/87 and child slots are initialized by HandleWindowMessage.",
+      "declared_types": [
+        "O *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "field:O.a",
+      "old": "a",
+      "new": "keyboard",
+      "evidence": "Whole keyboard pointer: constructor arr2 and SetInputFocus both target this same slot.",
+      "declared_types": [
+        "A *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "field:A.f9c",
+      "old": "f9c",
+      "new": "listWindow",
+      "evidence": "Whole child list pointer established by keyboard callback34924; its nested7c drawing state remains raw.",
+      "declared_types": [
+        "W *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryLayoutChildrenAccess",
+      "evidence": "Private parent child-pointer access view; unused child members and raw intervening storage remain unchanged.",
+      "declared_types": [
+        "struct O"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "type",
+      "old": "A",
+      "new": "NameEntryKeyboardListAccess",
+      "evidence": "Private keyboard access view containing only its list child field; no promise about nested drawing-state layout.",
+      "declared_types": [
+        "struct A"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "param:NameEntry_SetKeyboardLayout",
+      "old": "o",
+      "new": "window",
+      "evidence": "Parent NameEntry object whose bytes86/87 and child slots are initialized by HandleWindowMessage.",
+      "declared_types": [
+        "O *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:O.a",
+      "old": "a",
+      "new": "keyboard",
+      "evidence": "Whole keyboard pointer: constructor arr2 and SetInputFocus both target this same slot.",
+      "declared_types": [
+        "A *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:A.f9c",
+      "old": "f9c",
+      "new": "listWindow",
+      "evidence": "Whole child list pointer established by keyboard callback34924; its nested7c drawing state remains raw.",
+      "declared_types": [
+        "W *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "param:NameEntry_SetKeyboardVariant",
+      "old": "v",
+      "new": "variant",
+      "evidence": "Byte value compared/stored at parent87 and forwarded to action appearance updater354f0; underdeclared keyboard346a4 C call still omits its second operand.",
+      "declared_types": [
+        "u8"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "field:O.c",
+      "old": "c",
+      "new": "actions",
+      "evidence": "Whole action child constructor arr5; same target is passed to354f0.",
+      "declared_types": [
+        "void *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "param:NameEntry_SetKeyboardLayout",
+      "old": "v",
+      "new": "layout",
+      "evidence": "Byte value applied to keyboard3467c, selector34fd0, and parent86; all existing truncation/order preserved.",
+      "declared_types": [
+        "u8"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "local:NameEntry_SetKeyboardLayout:line18",
+      "old": "oo",
+      "new": "windowState",
+      "evidence": "Local alias of the same parent parameter; no distinct allocation or ownership.",
+      "declared_types": [
+        "O *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "local:NameEntry_SetKeyboardLayout:line20",
+      "old": "m",
+      "new": "variantLimit",
+      "evidence": "Full u8 limit from the first byte of the selected16-byte table record (or zero for layout>=3), then used as the exclusive bound for current parent87 variant.",
+      "declared_types": [
+        "u8"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:O.b",
+      "old": "b",
+      "new": "layoutSelector",
+      "evidence": "Constructor arr4 and SetInputFocus identify the same selector child passed to34fd0.",
+      "declared_types": [
+        "void *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:E.b",
+      "old": "b",
+      "new": "variantLimit",
+      "evidence": "Whole first byte read as the exclusive variant bound by this owner and keyboard346a4; remaining15-byte field stays raw and no whole table ownership is claimed.",
+      "declared_types": [
+        "u8"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "type",
+      "old": "P",
+      "new": "NameEntryCommitMessageRequest",
+      "evidence": "Private0x34-byte request passed to020e6010; all individual raw descriptor fields/bits remain unchanged and semantically unclassified.",
+      "declared_types": [
+        "struct P"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "param:NameEntry_BeginCommitMessage",
+      "old": "o",
+      "new": "window",
+      "evidence": "Parent stored into descriptor field28 and subsequently receives pending handle/state/input-block updates.",
+      "declared_types": [
+        "u8 *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "local:NameEntry_BeginCommitMessage:line30",
+      "old": "p",
+      "new": "messageRequest",
+      "evidence": "Stack request is zero-filled/populated and passed by address; raw mode IDs, constant fields and hidden/void returns remain untouched.",
+      "declared_types": [
+        "P"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryActionAvailabilityAccess",
+      "evidence": "Private view of two availability-result bits and action/text pointers; unused fields and padding remain raw.",
+      "declared_types": [
+        "struct O"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "param:NameEntry_RefreshActionAvailability",
+      "old": "o",
+      "new": "window",
+      "evidence": "Same parent passed from HandleWindowMessage initialization and character edits.",
+      "declared_types": [
+        "O *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.f8c_0",
+      "old": "f8c_0",
+      "new": "hasTextSlots",
+      "evidence": "Exactly result GetTextSlotCount(textSlots)!=0, assigned into signed one-bit field; representation may read as -1, so no BOOL/type repair.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.f8c_1",
+      "old": "f8c_1",
+      "new": "hasNonBlankSlot",
+      "evidence": "Exactly nonzero HasNonBlankSlot result, assigned into signed one-bit field; inverted value drives action1 alternate visual.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.b",
+      "old": "b",
+      "new": "actions",
+      "evidence": "Whole constructor arr5 pointer passed to alternate-visual receiver.",
+      "declared_types": [
+        "void *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.c",
+      "old": "c",
+      "new": "textSlots",
+      "evidence": "Whole constructor arr6 pointer passed to the two slot-content queries.",
+      "declared_types": [
+        "void *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_HandleLayoutSelectionRequest",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryLayoutSelectionAccess",
+      "evidence": "Private one-byte current-layout access record; leading padding remains raw.",
+      "declared_types": [
+        "struct O"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_HandleLayoutSelectionRequest",
+      "scope": "param:NameEntry_HandleLayoutSelectionRequest",
+      "old": "o",
+      "new": "window",
+      "evidence": "Same parent passed to SetKeyboardLayout.",
+      "declared_types": [
+        "O *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_HandleLayoutSelectionRequest",
+      "scope": "param:NameEntry_HandleLayoutSelectionRequest",
+      "old": "v",
+      "new": "requestedLayout",
+      "evidence": "Raw u32 request compared before narrowing to u8; do not alter the original compare-before-truncation behavior.",
+      "declared_types": [
+        "u32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_HandleLayoutSelectionRequest",
+      "scope": "field:O.f86",
+      "old": "f86",
+      "new": "keyboardLayout",
+      "evidence": "Whole current-layout byte set by SetKeyboardLayout and initialized by parent HandleWindowMessage; request handler only reads it.",
+      "declared_types": [
+        "u8"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "type",
+      "old": "O",
+      "new": "NameEntryInputFocusAccess",
+      "evidence": "Private focus-group/child-pointer access view; intervening passive child and padding stay raw.",
+      "declared_types": [
+        "struct O"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "param:NameEntry_SetInputFocus",
+      "old": "o",
+      "new": "window",
+      "evidence": "Parent dispatches focus to exactly its keyboard/selector/action/text child fields.",
+      "declared_types": [
+        "O *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "param:NameEntry_SetInputFocus",
+      "old": "idx",
+      "new": "focusGroup",
+      "evidence": "Raw switch discriminator0 keyboard,1 selector,2 action,3 text; all unknown group behavior and u8 final store remain unchanged.",
+      "declared_types": [
+        "u32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "param:NameEntry_SetInputFocus",
+      "old": "val",
+      "new": "focusValue",
+      "evidence": "Packed u16 row/column only in group0, otherwise signed child index; deliberately retains its mixed encoding.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.f88",
+      "old": "f88",
+      "new": "inputFocusGroup",
+      "evidence": "Whole byte stores raw focus-group discriminator after all four child calls; no enum or validation introduced.",
+      "declared_types": [
+        "u8"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.a",
+      "old": "a",
+      "new": "keyboard",
+      "evidence": "Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening.",
+      "declared_types": [
+        "void *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.b",
+      "old": "b",
+      "new": "layoutSelector",
+      "evidence": "Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening.",
+      "declared_types": [
+        "void *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.c",
+      "old": "c",
+      "new": "actions",
+      "evidence": "Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening.",
+      "declared_types": [
+        "void *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.d",
+      "old": "d",
+      "new": "textSlots",
+      "evidence": "Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening.",
+      "declared_types": [
+        "void *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "local:NameEntry_SetInputFocus:line21",
+      "old": "x",
+      "new": "keyboardRow",
+      "evidence": "Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "local:NameEntry_SetInputFocus:line22",
+      "old": "y",
+      "new": "keyboardColumn",
+      "evidence": "Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "local:NameEntry_SetInputFocus:line23",
+      "old": "z",
+      "new": "layoutFocus",
+      "evidence": "Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "local:NameEntry_SetInputFocus:line24",
+      "old": "w",
+      "new": "actionFocus",
+      "evidence": "Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "local:NameEntry_SetInputFocus:line25",
+      "old": "v",
+      "new": "textSlotFocus",
+      "evidence": "Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "param:NameEntry_NavigateInputFocus",
+      "old": "o",
+      "new": "window",
+      "evidence": "Parent navigation object passed to SetInputFocus; all raw memory/table accesses remain unchanged.",
+      "declared_types": [
+        "O *"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "param:NameEntry_NavigateInputFocus",
+      "old": "idx",
+      "new": "destinationGroup",
+      "evidence": "Switch selects destination focus encoding; matches first argument to SetInputFocus.",
+      "declared_types": [
+        "u32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "param:NameEntry_NavigateInputFocus",
+      "old": "kind",
+      "new": "sourceGroup",
+      "evidence": "Source group chooses how current val is interpreted; raw group5 remembered sentinel and unknown cases are preserved.",
+      "declared_types": [
+        "u32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "param:NameEntry_NavigateInputFocus",
+      "old": "dir",
+      "new": "direction",
+      "evidence": "Raw directional selector used in existing0..3 switches; no new direction enum/policy introduced.",
+      "declared_types": [
+        "u32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "param:NameEntry_NavigateInputFocus",
+      "old": "val",
+      "new": "sourceFocus",
+      "evidence": "Mixed packed keyboard coordinates or signed source-child focus; reused as loop cursor in one branch, and all unchecked table indexes remain unchanged.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line33",
+      "old": "A",
+      "new": "rowCount",
+      "evidence": "Optional dimension output is always passed nonnull here; holds keyboard byte87 row count.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line33",
+      "old": "B",
+      "new": "columnCount",
+      "evidence": "Same getter writes keyboard byte88 column count.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line36",
+      "old": "r10",
+      "new": "destinationFocus",
+      "evidence": "Branch-specific packed keyboard coordinates or signed child index passed to SetInputFocus; existing unspecified/default-path behavior unchanged.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line36",
+      "old": "r4",
+      "new": "keyboardRow",
+      "evidence": "Low packed coordinate or row-bound map value in all read paths; raw row-map contents/policy and arithmetic preserved.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line36",
+      "old": "r5",
+      "new": "keyboardColumn",
+      "evidence": "High packed coordinate or column-map value in all read paths; raw column-map contents/policy and arithmetic preserved.",
+      "declared_types": [
+        "s32"
+      ],
+      "cli_row_count": 1
+    }
+  ],
+  "counts": {
+    "map_rows": 104,
+    "cli_observations": 202,
+    "selected_cli_observations": 105,
+    "retained_cli_observations": 97,
+    "productive_owners": 21,
+    "categories": {
+      "type": 15,
+      "param": 45,
+      "field": 30,
+      "local": 14
+    },
+    "selected_field_spans": 30
+  },
+  "no_proposed_source_or_compiler": true
+}

@@ -1,0 +1,405 @@
+{
+  "status": "PASS",
+  "observed_stage": "post docs-only ed4 notice; registry exactly pinned, upcoming OV012 alias application may be separate later stage",
+  "registry": {
+    "path": "tools/renames.txt",
+    "sha256": "2267a47d269f86cde9197888084fb8fe1c40eceff3254142fbd54b0b05a4abaa",
+    "bytes": 139398
+  },
+  "source_count": 12,
+  "sources": [
+    {
+      "prior_owner": "NameEntry_HandleWindowMessage",
+      "current_owner": "NameEntry_HandleWindowMessage",
+      "source": {
+        "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+        "sha256": "4029683988dfc44d255c642df11a3e289ab707854aa1a2d05b42d0617b0047f0",
+        "bytes": 7104
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_HandleWindowMessage.c",
+        "sha256": "4029683988dfc44d255c642df11a3e289ab707854aa1a2d05b42d0617b0047f0",
+        "bytes": 7104
+      },
+      "prior_full_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/NameEntry_HandleWindowMessage.c",
+        "sha256": "4197d11815d090ee276c49249948e0452759a2b7bfb10dd4d30e79311d4826f3",
+        "bytes": 6874
+      },
+      "prior_original_envelope": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/NameEntry_HandleWindowMessage.bin",
+        "sha256": "1b970b4e2fdae10e5812efa88408b5a2228a00522dfec93d3df8cef8ba198b47",
+        "bytes": 1460
+      },
+      "prior_native_authority": {
+        "symbol": "func_ov012_02136e48",
+        "source": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/src/ov012/func_ov012_02136e48.c",
+          "sha256": "c37c805264caedc006de40cfa36487caa9a1bc107a6e91c395cea7170b49c881",
+          "bytes": 6796
+        },
+        "brief": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs/func_ov012_02136e48.txt",
+          "sha256": "ee2701d9a7d97219056051735c7c5dc6ef1e1aa0b1736aa376a616529279d09d",
+          "bytes": 634
+        },
+        "current_source": {
+          "path": "src/ov012/func_ov012_02136e48.c",
+          "sha256": "c37c805264caedc006de40cfa36487caa9a1bc107a6e91c395cea7170b49c881",
+          "bytes": 6796
+        },
+        "module": "ov012",
+        "address": "0x2136e48",
+        "size": 1460,
+        "rom_envelope": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/rom/ov012/func_ov012_02136e48.hex",
+          "sha256": "5cf4d76c6012a3fd8e4ad41a151ac2d5058629a40397777b2a8a565e5c7eedc6",
+          "bytes": 2921
+        }
+      },
+      "comparison": "exact complete bytes after ordinary global identifier projection only"
+    },
+    {
+      "prior_owner": "NameEntry_UpdateTextSlotSelection",
+      "current_owner": "NameEntry_UpdateTextSlotSelection",
+      "source": {
+        "path": "src/ov012/NameEntry_UpdateTextSlotSelection.c",
+        "sha256": "e4e74eec9093f534c93faa8db26c56afa412d018b56d5bbbbb45fba5fe1257c5",
+        "bytes": 1769
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_UpdateTextSlotSelection.c",
+        "sha256": "e4e74eec9093f534c93faa8db26c56afa412d018b56d5bbbbb45fba5fe1257c5",
+        "bytes": 1769
+      },
+      "prior_full_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/NameEntry_UpdateTextSlotSelection.c",
+        "sha256": "e4e74eec9093f534c93faa8db26c56afa412d018b56d5bbbbb45fba5fe1257c5",
+        "bytes": 1769
+      },
+      "prior_original_envelope": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/NameEntry_UpdateTextSlotSelection.bin",
+        "sha256": "1eb173372a0ec0f7ea18845b5f478a9ddb681b928464a9f5a065077d905b687c",
+        "bytes": 436
+      },
+      "prior_native_authority": {
+        "symbol": "func_ov012_02135db8",
+        "source": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/src/ov012/func_ov012_02135db8.c",
+          "sha256": "ec10658b3ef7841f0271d26fb54ad3edb3b7135f41deae8889d46dbd42a7959e",
+          "bytes": 1755
+        },
+        "brief": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs/func_ov012_02135db8.txt",
+          "sha256": "96f2a6009f81e51760298dc70a16a01ab77a87a46f753ded4b5bae501b799b9d",
+          "bytes": 519
+        },
+        "current_source": {
+          "path": "src/ov012/func_ov012_02135db8.c",
+          "sha256": "ec10658b3ef7841f0271d26fb54ad3edb3b7135f41deae8889d46dbd42a7959e",
+          "bytes": 1755
+        },
+        "module": "ov012",
+        "address": "0x2135db8",
+        "size": 436,
+        "rom_envelope": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/rom/ov012/func_ov012_02135db8.hex",
+          "sha256": "58697d9edcc406c88950b145ba9daa10ee43bd353c73c2ddd989774213335b9a",
+          "bytes": 873
+        }
+      },
+      "comparison": "exact complete bytes after ordinary global identifier projection only"
+    },
+    {
+      "prior_owner": "NameEntry_HandleTextSlotsMessage",
+      "current_owner": "NameEntry_HandleTextSlotsMessage",
+      "source": {
+        "path": "src/ov012/NameEntry_HandleTextSlotsMessage.c",
+        "sha256": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+        "bytes": 3535
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_HandleTextSlotsMessage.c",
+        "sha256": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+        "bytes": 3535
+      },
+      "prior_full_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/NameEntry_HandleTextSlotsMessage.c",
+        "sha256": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+        "bytes": 3535
+      },
+      "prior_original_envelope": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/NameEntry_HandleTextSlotsMessage.bin",
+        "sha256": "b4ff95d9a48ab4c7444c44ace58f8de231072de9fab9f910ce4d83aeea6112dc",
+        "bytes": 676
+      },
+      "prior_native_authority": {
+        "symbol": "func_ov012_02135f6c",
+        "source": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/src/ov012/func_ov012_02135f6c.c",
+          "sha256": "c8301a7913183dd3e0761de5538a109d117412b6b8ce12c0cb61a64d3e080af7",
+          "bytes": 3504
+        },
+        "brief": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs/func_ov012_02135f6c.txt",
+          "sha256": "03b3582fa27029c7bda67408dce9b55f95cc74072f86e209e6bf6cdf67e15d18",
+          "bytes": 520
+        },
+        "current_source": {
+          "path": "src/ov012/func_ov012_02135f6c.c",
+          "sha256": "c8301a7913183dd3e0761de5538a109d117412b6b8ce12c0cb61a64d3e080af7",
+          "bytes": 3504
+        },
+        "module": "ov012",
+        "address": "0x2135f6c",
+        "size": 676,
+        "rom_envelope": {
+          "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/rom/ov012/func_ov012_02135f6c.hex",
+          "sha256": "a66282422b7584d0ecf353e2836d34b21360f18dcd576dd3bc71aa021cd00252",
+          "bytes": 1353
+        }
+      },
+      "comparison": "exact complete bytes after ordinary global identifier projection only"
+    },
+    {
+      "prior_owner": "func_ov012_0213467c",
+      "current_owner": "NameEntry_SetKeyboardGridLayout",
+      "source": {
+        "path": "src/ov012/NameEntry_SetKeyboardGridLayout.c",
+        "sha256": "2ec7c61c2b1da59229c0f43da496e2cff4e1b160957149651619af4e4f87f6a8",
+        "bytes": 242
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_SetKeyboardGridLayout.c",
+        "sha256": "2ec7c61c2b1da59229c0f43da496e2cff4e1b160957149651619af4e4f87f6a8",
+        "bytes": 242
+      },
+      "prior_full_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_0213467c.c",
+        "sha256": "910d6dee8db3e2a65218422e0c4b9ec381e22410a6d6d3d0a0cb2c7ebadd46ea",
+        "bytes": 230
+      },
+      "prior_original_envelope": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_0213467c.bin",
+        "sha256": "3ba01fa9f9412b0166e36b80b86d88d9713fe845dc4adb68cc51636826c9b345",
+        "bytes": 40
+      },
+      "prior_native_authority": {},
+      "comparison": "exact complete bytes after ordinary global identifier projection only"
+    },
+    {
+      "prior_owner": "func_ov012_021346a4",
+      "current_owner": "NameEntry_SetKeyboardGridVariant",
+      "source": {
+        "path": "src/ov012/NameEntry_SetKeyboardGridVariant.c",
+        "sha256": "99fd395c7b13674a7f5d32d936b183e92d1d517009e594834903f92e8197f072",
+        "bytes": 393
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_SetKeyboardGridVariant.c",
+        "sha256": "99fd395c7b13674a7f5d32d936b183e92d1d517009e594834903f92e8197f072",
+        "bytes": 393
+      },
+      "prior_full_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_021346a4.c",
+        "sha256": "d3007d65f178f62fd2c6f8efdd8032ab53ef70e3f847dfb2744e6e6ea513118b",
+        "bytes": 380
+      },
+      "prior_original_envelope": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_021346a4.bin",
+        "sha256": "ab283322d6b67a3439509b842a8718f50034d349f2750d3b0b676f78f07a781d",
+        "bytes": 68
+      },
+      "prior_native_authority": {},
+      "comparison": "exact complete bytes after ordinary global identifier projection only"
+    },
+    {
+      "prior_owner": "func_ov012_02134760",
+      "current_owner": "NameEntry_ProcessKeyboardInput",
+      "source": {
+        "path": "src/ov012/NameEntry_ProcessKeyboardInput.c",
+        "sha256": "59ca191fec844d9d9ca9740bc848a627c59e6a3c177c9a917a970d7a036c1d6d",
+        "bytes": 1646
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_ProcessKeyboardInput.c",
+        "sha256": "59ca191fec844d9d9ca9740bc848a627c59e6a3c177c9a917a970d7a036c1d6d",
+        "bytes": 1646
+      },
+      "prior_full_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02134760.c",
+        "sha256": "63c35373548008483db38e5a3660d928c543987992f42480d8714136654f7f5c",
+        "bytes": 1635
+      },
+      "prior_original_envelope": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_02134760.bin",
+        "sha256": "99813c1719647c8ff633d9157d45d4cc734e09f633e55aadbcba13495f108eaa",
+        "bytes": 452
+      },
+      "prior_native_authority": {},
+      "comparison": "exact complete bytes after ordinary global identifier projection only"
+    },
+    {
+      "prior_owner": "func_ov012_02134924",
+      "current_owner": "NameEntry_HandleKeyboardWindowMessage",
+      "source": {
+        "path": "src/ov012/NameEntry_HandleKeyboardWindowMessage.c",
+        "sha256": "04e66746ef55ad53dbae37871a090dbd7af723b0ae5c4729233cac0da3efd558",
+        "bytes": 4557
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_HandleKeyboardWindowMessage.c",
+        "sha256": "04e66746ef55ad53dbae37871a090dbd7af723b0ae5c4729233cac0da3efd558",
+        "bytes": 4557
+      },
+      "prior_full_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02134924.c",
+        "sha256": "688ec8052de587453644cd80524099ef693e738a77d5aeaadd0d5547d2f67f96",
+        "bytes": 4428
+      },
+      "prior_original_envelope": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_02134924.bin",
+        "sha256": "9da4e98120bba5a5a5489f8a1764f207085eb8c2a1daac5aeca2bdcc1af951df",
+        "bytes": 924
+      },
+      "prior_native_authority": {},
+      "comparison": "exact complete bytes after ordinary global identifier projection only"
+    },
+    {
+      "prior_owner": "func_ov012_02134f34",
+      "current_owner": "NameEntry_UpdateLayoutSelectorVisuals",
+      "source": {
+        "path": "src/ov012/NameEntry_UpdateLayoutSelectorVisuals.c",
+        "sha256": "f2f1021be758356cd69a15a8c5354a06ae3aef2c1548343281a8c13e388a0762",
+        "bytes": 840
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_UpdateLayoutSelectorVisuals.c",
+        "sha256": "f2f1021be758356cd69a15a8c5354a06ae3aef2c1548343281a8c13e388a0762",
+        "bytes": 840
+      },
+      "prior_full_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02134f34.c",
+        "sha256": "0b69be98e0079536883afb37dcd2105821c39854db697ab1a8e0dbd033ec8750",
+        "bytes": 822
+      },
+      "prior_original_envelope": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_02134f34.bin",
+        "sha256": "b30c0ea601eb5654090903d2f759291e98bed44e09ec402985c957783098ad49",
+        "bytes": 132
+      },
+      "prior_native_authority": {},
+      "comparison": "exact complete bytes after ordinary global identifier projection only"
+    },
+    {
+      "prior_owner": "func_ov012_02135050",
+      "current_owner": "NameEntry_ProcessLayoutSelectorPadInput",
+      "source": {
+        "path": "src/ov012/NameEntry_ProcessLayoutSelectorPadInput.c",
+        "sha256": "66b4ef208eb72856e3d924464672f6d861cdca8907caa831d354fbed6c3ceb9c",
+        "bytes": 1163
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_ProcessLayoutSelectorPadInput.c",
+        "sha256": "66b4ef208eb72856e3d924464672f6d861cdca8907caa831d354fbed6c3ceb9c",
+        "bytes": 1163
+      },
+      "prior_full_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02135050.c",
+        "sha256": "220df8167dbd45a3c12ecb504b34d7e12fda762905fc3ab7e4785710c5f2b438",
+        "bytes": 1143
+      },
+      "prior_original_envelope": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_02135050.bin",
+        "sha256": "64892fa84591a43dcf86ec54ce103e70b8cc3c576ce4cf7fb25cc1981a8941ca",
+        "bytes": 308
+      },
+      "prior_native_authority": {},
+      "comparison": "exact complete bytes after ordinary global identifier projection only"
+    },
+    {
+      "prior_owner": "func_ov012_02135420",
+      "current_owner": "NameEntry_UpdateActionVisuals",
+      "source": {
+        "path": "src/ov012/NameEntry_UpdateActionVisuals.c",
+        "sha256": "d989b08f037fe0a721a0ac93b14a9b723dffc737f77c1b8ade0f37bd23690c4b",
+        "bytes": 1309
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_UpdateActionVisuals.c",
+        "sha256": "d989b08f037fe0a721a0ac93b14a9b723dffc737f77c1b8ade0f37bd23690c4b",
+        "bytes": 1309
+      },
+      "prior_full_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02135420.c",
+        "sha256": "ee35cd83adef0291a6a3b216b598063df4fa51c59b7710c6c711f45ba131eb8d",
+        "bytes": 1299
+      },
+      "prior_original_envelope": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_02135420.bin",
+        "sha256": "1ed456bf813e7fcf96c431eabe7e801fbc49e0fd2c62fa09ba3dbf84fd85e1a5",
+        "bytes": 208
+      },
+      "prior_native_authority": {},
+      "comparison": "exact complete bytes after ordinary global identifier projection only"
+    },
+    {
+      "prior_owner": "func_ov012_021354f0",
+      "current_owner": "NameEntry_SetActionVisualVariant",
+      "source": {
+        "path": "src/ov012/NameEntry_SetActionVisualVariant.c",
+        "sha256": "6caa015000c9273c52f6af4005caff5ce6aa25bfcfb3099c8298b4f7d49105c0",
+        "bytes": 235
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_SetActionVisualVariant.c",
+        "sha256": "6caa015000c9273c52f6af4005caff5ce6aa25bfcfb3099c8298b4f7d49105c0",
+        "bytes": 235
+      },
+      "prior_full_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_021354f0.c",
+        "sha256": "8f4d6200c60cc015a9a7decc02b2267fabecc7bf74d1eb59f133cc329b6854e2",
+        "bytes": 202
+      },
+      "prior_original_envelope": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_021354f0.bin",
+        "sha256": "5a131a44e741fc5f0417b26d23a9dff9f174bce935ea8946c0148c57fb2c0143",
+        "bytes": 36
+      },
+      "prior_native_authority": {},
+      "comparison": "exact complete bytes after ordinary global identifier projection only"
+    },
+    {
+      "prior_owner": "func_ov012_02135588",
+      "current_owner": "NameEntry_ProcessActionPadInput",
+      "source": {
+        "path": "src/ov012/NameEntry_ProcessActionPadInput.c",
+        "sha256": "f2dae1d6cc50891615b92a3ead97c705a4fb45ab8f1eb00b228a1f4b03105bf8",
+        "bytes": 1885
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/supports/src/ov012/NameEntry_ProcessActionPadInput.c",
+        "sha256": "f2dae1d6cc50891615b92a3ead97c705a4fb45ab8f1eb00b228a1f4b03105bf8",
+        "bytes": 1885
+      },
+      "prior_full_source": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02135588.c",
+        "sha256": "76448421c9f39a7a5f2306e30d151d5daa27ca7109ac00823dab03be5ff35aa5",
+        "bytes": 1863
+      },
+      "prior_original_envelope": {
+        "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_02135588.bin",
+        "sha256": "28a4405eda49f5820d092bf15ff160e74096fc9aab592b3fbb3edf0548c0c218",
+        "bytes": 520
+      },
+      "prior_native_authority": {},
+      "comparison": "exact complete bytes after ordinary global identifier projection only"
+    }
+  ],
+  "prior_complete58": {
+    "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+    "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+    "bytes": 229687
+  },
+  "no_new_body_or_compiler_authority_inferred": true
+}

@@ -49,7 +49,7 @@ Remote: `origin` = https://github.com/joe-b-coleman/ffta2-decomp (private).
 ## Current round
 
 Naming campaign active (2026-11-23), using read-only investigation agents.
-Sixty-one groups cover 3096 verified symbol renames plus 7966 primary parameter,
+Sixty-two groups cover 3096 verified symbol renames plus 8070 primary parameter,
 local, field and helper bindings in heap/list, SDK, script, sprite and sound code. Unsupported proposals
 retain concrete investigation leads. Changes are identifier-only; each
 group requires selftests, semantic/mechanical review and the full ROM gate.

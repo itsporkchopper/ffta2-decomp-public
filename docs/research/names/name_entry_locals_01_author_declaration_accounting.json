@@ -1,0 +1,2026 @@
+{
+  "count": 202,
+  "observations": [
+    {
+      "function_symbol": "NameEntry_PollChildDestruction",
+      "scope": "field:O.pad",
+      "old": "pad",
+      "type": "u8[128]",
+      "decls_line": 2,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_PollChildDestruction",
+      "scope": "field:O.b0",
+      "old": "b0",
+      "type": "s32",
+      "decls_line": 3,
+      "decision": "retain",
+      "new": "b0",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_PollChildDestruction",
+      "scope": "field:O.b1",
+      "old": "b1",
+      "type": "s32",
+      "decls_line": 4,
+      "decision": "retain",
+      "new": "b1",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_PollChildDestruction",
+      "scope": "field:O.b2",
+      "old": "b2",
+      "type": "s32",
+      "decls_line": 5,
+      "decision": "retain",
+      "new": "b2",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_PollChildDestruction",
+      "scope": "field:O.b3",
+      "old": "b3",
+      "type": "s32",
+      "decls_line": 6,
+      "decision": "retain",
+      "new": "b3",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_PollChildDestruction",
+      "scope": "field:O.b4",
+      "old": "b4",
+      "type": "s32",
+      "decls_line": 7,
+      "decision": "retain",
+      "new": "b4",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_PollChildDestruction",
+      "scope": "type",
+      "old": "O",
+      "type": "struct O",
+      "decls_line": 8,
+      "decision": "propose",
+      "new": "NameEntryLifecycleAccess",
+      "reason": "Private access record for the same child/window message lifecycle; all five signed one-bit protocol fields retain raw names and representation."
+    },
+    {
+      "function_symbol": "NameEntry_PollChildDestruction",
+      "scope": "param:chk",
+      "old": "o",
+      "type": "O *",
+      "decls_line": 9,
+      "decision": "propose",
+      "new": "child",
+      "reason": "Separate inline-helper parameter; only tests null/raw b3. This is a distinct declaration from the exported owner parameter."
+    },
+    {
+      "function_symbol": "NameEntry_PollChildDestruction",
+      "scope": "param:NameEntry_PollChildDestruction",
+      "old": "o",
+      "type": "O *",
+      "decls_line": 10,
+      "decision": "propose",
+      "new": "child",
+      "reason": "Own object checked for null and passed unchanged to UiObj_Destroy or the transition protocol; no allocation/lifetime guarantee added."
+    },
+    {
+      "function_symbol": "NameEntry_RequestWindowDestruction",
+      "scope": "field:O.pad",
+      "old": "pad",
+      "type": "u8[128]",
+      "decls_line": 2,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_RequestWindowDestruction",
+      "scope": "field:O.b0",
+      "old": "b0",
+      "type": "s32",
+      "decls_line": 3,
+      "decision": "retain",
+      "new": "b0",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_RequestWindowDestruction",
+      "scope": "field:O.b1",
+      "old": "b1",
+      "type": "s32",
+      "decls_line": 4,
+      "decision": "retain",
+      "new": "b1",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_RequestWindowDestruction",
+      "scope": "field:O.b2",
+      "old": "b2",
+      "type": "s32",
+      "decls_line": 5,
+      "decision": "retain",
+      "new": "b2",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_RequestWindowDestruction",
+      "scope": "field:O.b3",
+      "old": "b3",
+      "type": "s32",
+      "decls_line": 6,
+      "decision": "retain",
+      "new": "b3",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_RequestWindowDestruction",
+      "scope": "field:O.b4",
+      "old": "b4",
+      "type": "s32",
+      "decls_line": 7,
+      "decision": "retain",
+      "new": "b4",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_RequestWindowDestruction",
+      "scope": "type",
+      "old": "O",
+      "type": "struct O",
+      "decls_line": 8,
+      "decision": "propose",
+      "new": "NameEntryLifecycleAccess",
+      "reason": "Private access record for the same child/window message lifecycle; all five signed one-bit protocol fields retain raw names and representation."
+    },
+    {
+      "function_symbol": "NameEntry_RequestWindowDestruction",
+      "scope": "param:chk",
+      "old": "o",
+      "type": "O *",
+      "decls_line": 9,
+      "decision": "propose",
+      "new": "child",
+      "reason": "Separate inline-helper parameter; only tests null/raw b3. This is a distinct declaration from the exported owner parameter."
+    },
+    {
+      "function_symbol": "NameEntry_RequestWindowDestruction",
+      "scope": "param:NameEntry_RequestWindowDestruction",
+      "old": "o",
+      "type": "O *",
+      "decls_line": 10,
+      "decision": "propose",
+      "new": "window",
+      "reason": "Own object checked for null and passed unchanged to UiObj_Destroy or the transition protocol; no allocation/lifetime guarantee added."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.pad",
+      "old": "pad",
+      "type": "u8[135]",
+      "decls_line": 2,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f87",
+      "old": "f87",
+      "type": "u8",
+      "decls_line": 3,
+      "decision": "propose",
+      "new": "rowCount",
+      "reason": "Written from UiList_GetVisibleRowCount by keyboard callback34924, read as row bound."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f88",
+      "old": "f88",
+      "type": "u8",
+      "decls_line": 4,
+      "decision": "propose",
+      "new": "columnCount",
+      "reason": "Written from UiList_GetVisibleColumnCount; row-major multiply and column bound use the whole byte."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.pad2",
+      "old": "pad2",
+      "type": "u8[3]",
+      "decls_line": 5,
+      "decision": "retain",
+      "new": "pad2",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f8c",
+      "old": "f8c",
+      "type": "s32",
+      "decls_line": 6,
+      "decision": "propose",
+      "new": "focusedRow",
+      "reason": "Full signed row store or -1; keyboard input34760 packs this as low coordinate."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f90",
+      "old": "f90",
+      "type": "s32",
+      "decls_line": 7,
+      "decision": "propose",
+      "new": "focusedColumn",
+      "reason": "Full signed column store or -1; input34760 packs this as high coordinate."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f94",
+      "old": "f94",
+      "type": "s32",
+      "decls_line": 8,
+      "decision": "propose",
+      "new": "focusedCellIndex",
+      "reason": "Full signed row-major row*columnCount+column or -1; passed to child list selection."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f98",
+      "old": "f98",
+      "type": "s32",
+      "decls_line": 9,
+      "decision": "retain",
+      "new": "f98",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "field:O.f9c",
+      "old": "f9c",
+      "type": "u32",
+      "decls_line": 10,
+      "decision": "propose",
+      "new": "listWindow",
+      "reason": "Whole four-byte child pointer/handle supplied by UiElement_FindById(...)[5] in34924 and passed unchanged to list helpers; u32 declared type retained."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "type",
+      "old": "O",
+      "type": "struct O",
+      "decls_line": 11,
+      "decision": "propose",
+      "new": "NameEntryKeyboardFocusAccess",
+      "reason": "Private keyboard row/column/focus/list access record; raw f98 and all padding remain untouched."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "param:NameEntry_SetKeyboardFocus",
+      "old": "o",
+      "type": "O *",
+      "decls_line": 12,
+      "decision": "propose",
+      "new": "keyboard",
+      "reason": "Keyboard callback34924 supplies this record and its visible row/column counts."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "param:NameEntry_SetKeyboardFocus",
+      "old": "a",
+      "type": "s32",
+      "decls_line": 13,
+      "decision": "propose",
+      "new": "row",
+      "reason": "Checked against row count and stored as focused row; -1 in either coordinate clears all three focus fields."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardFocus",
+      "scope": "param:NameEntry_SetKeyboardFocus",
+      "old": "b",
+      "type": "s32",
+      "decls_line": 14,
+      "decision": "propose",
+      "new": "column",
+      "reason": "Checked against column count; row*columnCount+column is passed to the child list selection helper."
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardGridDimensions",
+      "scope": "param:NameEntry_GetKeyboardGridDimensions",
+      "old": "o",
+      "type": "u8 *",
+      "decls_line": 2,
+      "decision": "propose",
+      "new": "keyboard",
+      "reason": "Same keyboard bytes87/88 set by visible-row/column receiver."
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardGridDimensions",
+      "scope": "param:NameEntry_GetKeyboardGridDimensions",
+      "old": "a",
+      "type": "u32 *",
+      "decls_line": 3,
+      "decision": "propose",
+      "new": "outRows",
+      "reason": "Optional u32 output receives only row-count byte87; no null-object validation added."
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardGridDimensions",
+      "scope": "param:NameEntry_GetKeyboardGridDimensions",
+      "old": "b",
+      "type": "u32 *",
+      "decls_line": 4,
+      "decision": "propose",
+      "new": "outColumns",
+      "reason": "Optional u32 output receives only column-count byte88."
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardMessageId",
+      "scope": "field:E.h",
+      "old": "h",
+      "type": "u16[8]",
+      "decls_line": 2,
+      "decision": "retain",
+      "new": "h",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardMessageId",
+      "scope": "type",
+      "old": "E",
+      "type": "struct E",
+      "decls_line": 3,
+      "decision": "retain",
+      "new": "E",
+      "reason": "Not selected: raw table/nested representation or useful existing type; no cosmetic expansion."
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardMessageId",
+      "scope": "param:NameEntry_GetKeyboardMessageId",
+      "old": "o",
+      "type": "u8 *",
+      "decls_line": 4,
+      "decision": "propose",
+      "new": "keyboard",
+      "reason": "Uses keyboard row/column count and layout/variant bytes without changing table storage."
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardMessageId",
+      "scope": "param:NameEntry_GetKeyboardMessageId",
+      "old": "x",
+      "type": "s32",
+      "decls_line": 5,
+      "decision": "propose",
+      "new": "row",
+      "reason": "Signed coordinate checked against byte87, then multiplied by column count."
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardMessageId",
+      "scope": "param:NameEntry_GetKeyboardMessageId",
+      "old": "y",
+      "type": "s32",
+      "decls_line": 6,
+      "decision": "propose",
+      "new": "column",
+      "reason": "Signed coordinate checked against byte88, added to row-major index."
+    },
+    {
+      "function_symbol": "NameEntry_GetKeyboardMessageId",
+      "scope": "local:NameEntry_GetKeyboardMessageId:line8",
+      "old": "idx",
+      "type": "s32",
+      "decls_line": 7,
+      "decision": "propose",
+      "new": "cellIndex",
+      "reason": "Computed row-major index added to selected u16 message base; whole E.h[8] table field remains raw because the full table/interior aliases are outside this scope."
+    },
+    {
+      "function_symbol": "NameEntry_SetLayoutSelectorFocus",
+      "scope": "param:NameEntry_SetLayoutSelectorFocus",
+      "old": "o",
+      "type": "u8 *",
+      "decls_line": 2,
+      "decision": "propose",
+      "new": "layoutSelector",
+      "reason": "Object is the matching child pointer passed by SetInputFocus; exact declared raw pointer type retained."
+    },
+    {
+      "function_symbol": "NameEntry_SetLayoutSelectorFocus",
+      "scope": "param:NameEntry_SetLayoutSelectorFocus",
+      "old": "i",
+      "type": "s32",
+      "decls_line": 3,
+      "decision": "propose",
+      "new": "layoutIndex",
+      "reason": "Signed focus index stored at88 subject to the existing upper-bound-only check; negative/sentinel behavior is unchanged."
+    },
+    {
+      "function_symbol": "NameEntry_SetActionFocus",
+      "scope": "param:NameEntry_SetActionFocus",
+      "old": "o",
+      "type": "u8 *",
+      "decls_line": 2,
+      "decision": "propose",
+      "new": "actions",
+      "reason": "Object is the matching child pointer passed by SetInputFocus; exact declared raw pointer type retained."
+    },
+    {
+      "function_symbol": "NameEntry_SetActionFocus",
+      "scope": "param:NameEntry_SetActionFocus",
+      "old": "i",
+      "type": "s32",
+      "decls_line": 3,
+      "decision": "propose",
+      "new": "actionIndex",
+      "reason": "Signed focus index stored at88 subject to the existing upper-bound-only check; negative/sentinel behavior is unchanged."
+    },
+    {
+      "function_symbol": "NameEntry_SetActionInputBlocked",
+      "scope": "type",
+      "old": "O",
+      "type": "",
+      "decls_line": 2,
+      "decision": "propose",
+      "new": "NameEntryActionInputAccess",
+      "reason": "Private action-input record; explicit struct tag and same-spelled typedef are one rebind type operation with two physical declarations."
+    },
+    {
+      "function_symbol": "NameEntry_SetActionInputBlocked",
+      "scope": "field:O.pad",
+      "old": "pad",
+      "type": "u8[144]",
+      "decls_line": 3,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetActionInputBlocked",
+      "scope": "field:O.f0",
+      "old": "f0",
+      "type": "u32",
+      "decls_line": 4,
+      "decision": "propose",
+      "new": "inputBlocked",
+      "reason": "Action input35588 returns immediately on the same bit90.0; redraw35420 suppresses focused variant while it is set. fpad remains raw."
+    },
+    {
+      "function_symbol": "NameEntry_SetActionInputBlocked",
+      "scope": "field:O.fpad",
+      "old": "fpad",
+      "type": "u32",
+      "decls_line": 5,
+      "decision": "retain",
+      "new": "fpad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetActionInputBlocked",
+      "scope": "type",
+      "old": "O",
+      "type": "struct O",
+      "decls_line": 6,
+      "decision": "propose",
+      "new": "NameEntryActionInputAccess",
+      "reason": "Private action-input record; explicit struct tag and same-spelled typedef are one rebind type operation with two physical declarations."
+    },
+    {
+      "function_symbol": "NameEntry_SetActionInputBlocked",
+      "scope": "param:NameEntry_SetActionInputBlocked",
+      "old": "o",
+      "type": "O *",
+      "decls_line": 7,
+      "decision": "propose",
+      "new": "actions",
+      "reason": "Action child stored at parent1f0; null guard only protects bit store, refresh is still called even for null."
+    },
+    {
+      "function_symbol": "NameEntry_SetActionInputBlocked",
+      "scope": "param:NameEntry_SetActionInputBlocked",
+      "old": "x",
+      "type": "u32",
+      "decls_line": 8,
+      "decision": "propose",
+      "new": "blocked",
+      "reason": "Assigned into exactly one input-gating bit; values truncate to the existing unsigned one-bit representation."
+    },
+    {
+      "function_symbol": "NameEntry_SetActionAlternateVisual",
+      "scope": "param:NameEntry_SetActionAlternateVisual",
+      "old": "o",
+      "type": "u8 *",
+      "decls_line": 2,
+      "decision": "propose",
+      "new": "actions",
+      "reason": "Parent action child; null guard and exact refresh call preserved."
+    },
+    {
+      "function_symbol": "NameEntry_SetActionAlternateVisual",
+      "scope": "param:NameEntry_SetActionAlternateVisual",
+      "old": "i",
+      "type": "u32",
+      "decls_line": 3,
+      "decision": "propose",
+      "new": "actionIndex",
+      "reason": "Shift index chooses one action visual bit in8c; existing unchecked shift domain is unchanged."
+    },
+    {
+      "function_symbol": "NameEntry_SetActionAlternateVisual",
+      "scope": "param:NameEntry_SetActionAlternateVisual",
+      "old": "c",
+      "type": "s32",
+      "decls_line": 4,
+      "decision": "propose",
+      "new": "useAlternateVisual",
+      "reason": "Nonzero sets the indexed bit, zero clears it;35420 selects the second pair of visual element IDs when that bit is set, with no enabled/disabled policy inferred."
+    },
+    {
+      "function_symbol": "NameEntry_SetTextSlotFocus",
+      "scope": "param:NameEntry_SetTextSlotFocus",
+      "old": "o",
+      "type": "u8 *",
+      "decls_line": 2,
+      "decision": "propose",
+      "new": "textSlots",
+      "reason": "Object is the matching child pointer passed by SetInputFocus; exact declared raw pointer type retained."
+    },
+    {
+      "function_symbol": "NameEntry_SetTextSlotFocus",
+      "scope": "param:NameEntry_SetTextSlotFocus",
+      "old": "i",
+      "type": "s32",
+      "decls_line": 3,
+      "decision": "propose",
+      "new": "slotIndex",
+      "reason": "Signed focus index stored at88 subject to the existing upper-bound-only check; negative/sentinel behavior is unchanged."
+    },
+    {
+      "function_symbol": "NameEntry_GetTextSlotCount",
+      "scope": "param:NameEntry_GetTextSlotCount",
+      "old": "o",
+      "type": "u8 *",
+      "decls_line": 2,
+      "decision": "propose",
+      "new": "textSlots",
+      "reason": "Parent text-slot child; existing byte reads/strided low-byte classification and declared return conventions remain unchanged."
+    },
+    {
+      "function_symbol": "NameEntry_GetTextCursorIndex",
+      "scope": "param:NameEntry_GetTextCursorIndex",
+      "old": "o",
+      "type": "u8 *",
+      "decls_line": 2,
+      "decision": "propose",
+      "new": "textSlots",
+      "reason": "Parent text-slot child; existing byte reads/strided low-byte classification and declared return conventions remain unchanged."
+    },
+    {
+      "function_symbol": "NameEntry_HasNonBlankSlot",
+      "scope": "param:NameEntry_HasNonBlankSlot",
+      "old": "o",
+      "type": "u8 *",
+      "decls_line": 2,
+      "decision": "propose",
+      "new": "textSlots",
+      "reason": "Parent text-slot child; existing byte reads/strided low-byte classification and declared return conventions remain unchanged."
+    },
+    {
+      "function_symbol": "NameEntry_HasNonBlankSlot",
+      "scope": "local:NameEntry_HasNonBlankSlot:line8",
+      "old": "i",
+      "type": "s32",
+      "decls_line": 3,
+      "decision": "retain",
+      "new": "i",
+      "reason": "Retain useful index/name or raw mixed traversal/table pointer; no cosmetic expansion or unsupported role."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:A.pad",
+      "old": "pad",
+      "type": "u8[152]",
+      "decls_line": 2,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:A.f98",
+      "old": "f98",
+      "type": "u32",
+      "decls_line": 3,
+      "decision": "propose",
+      "new": "inputBlocked",
+      "reason": "Keyboard input34760 reads bit98.0 before any key/list processing."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "type",
+      "old": "A",
+      "type": "struct A",
+      "decls_line": 4,
+      "decision": "propose",
+      "new": "NameEntryKeyboardInputAccess",
+      "reason": "Private per-file access view of the explicitly used child pointers/one-bit input gates; no widening of padding or global ownership."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:B.pad",
+      "old": "pad",
+      "type": "u8[140]",
+      "decls_line": 5,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:B.f8c",
+      "old": "f8c",
+      "type": "u32",
+      "decls_line": 6,
+      "decision": "propose",
+      "new": "inputBlocked",
+      "reason": "Layout input35050 and text-slot UpdateTextSlotSelection independently read bit8c.0 as their early-return gate; action has a distinct bit90.0."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "type",
+      "old": "B",
+      "type": "struct B",
+      "decls_line": 7,
+      "decision": "propose",
+      "new": "NameEntryChildInputAccess",
+      "reason": "Private per-file access view of the explicitly used child pointers/one-bit input gates; no widening of padding or global ownership."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:O.pad",
+      "old": "pad",
+      "type": "u8[484]",
+      "decls_line": 8,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:O.a",
+      "old": "a",
+      "type": "A *",
+      "decls_line": 9,
+      "decision": "propose",
+      "new": "keyboard",
+      "reason": "Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:O.pad2",
+      "old": "pad2",
+      "type": "u32",
+      "decls_line": 10,
+      "decision": "retain",
+      "new": "pad2",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:O.b",
+      "old": "b",
+      "type": "B *",
+      "decls_line": 11,
+      "decision": "propose",
+      "new": "layoutSelector",
+      "reason": "Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:O.c",
+      "old": "c",
+      "type": "void *",
+      "decls_line": 12,
+      "decision": "propose",
+      "new": "actions",
+      "reason": "Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "field:O.d",
+      "old": "d",
+      "type": "B *",
+      "decls_line": 13,
+      "decision": "propose",
+      "new": "textSlots",
+      "reason": "Whole child pointer at the parent constructor arr slot; concrete receiver is independently read. The intervening passive child and padding remain raw."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "type",
+      "old": "O",
+      "type": "struct O",
+      "decls_line": 14,
+      "decision": "propose",
+      "new": "NameEntryInputChildrenAccess",
+      "reason": "Private per-file access view of the explicitly used child pointers/one-bit input gates; no widening of padding or global ownership."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "param:NameEntry_SetInputBlocked",
+      "old": "o",
+      "type": "O *",
+      "decls_line": 15,
+      "decision": "propose",
+      "new": "window",
+      "reason": "Parent HandleWindowMessage stores keyboard/layout/action/text child pointers in arr2/4/5/6, respectively."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputBlocked",
+      "scope": "param:NameEntry_SetInputBlocked",
+      "old": "v",
+      "type": "u32",
+      "decls_line": 16,
+      "decision": "propose",
+      "new": "blocked",
+      "reason": "Same unsigned value assigned/passed to the four child input gates; signedness and truncation unchanged."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "field:W.pad",
+      "old": "pad",
+      "type": "u8[124]",
+      "decls_line": 2,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "field:W.f7c",
+      "old": "f7c",
+      "type": "u8 *",
+      "decls_line": 3,
+      "decision": "retain",
+      "new": "f7c",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "type",
+      "old": "W",
+      "type": "struct W",
+      "decls_line": 4,
+      "decision": "retain",
+      "new": "W",
+      "reason": "Not selected: raw table/nested representation or useful existing type; no cosmetic expansion."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "field:A.pad",
+      "old": "pad",
+      "type": "u8[156]",
+      "decls_line": 5,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "field:A.f9c",
+      "old": "f9c",
+      "type": "W *",
+      "decls_line": 6,
+      "decision": "propose",
+      "new": "listWindow",
+      "reason": "Whole child list pointer established by keyboard callback34924; its nested7c drawing state remains raw."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "type",
+      "old": "A",
+      "type": "struct A",
+      "decls_line": 7,
+      "decision": "propose",
+      "new": "NameEntryKeyboardListAccess",
+      "reason": "Private keyboard access view containing only its list child field; no promise about nested drawing-state layout."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "field:O.pad",
+      "old": "pad",
+      "type": "u8[484]",
+      "decls_line": 8,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "field:O.a",
+      "old": "a",
+      "type": "A *",
+      "decls_line": 9,
+      "decision": "propose",
+      "new": "keyboard",
+      "reason": "Whole keyboard pointer: constructor arr2 and SetInputFocus both target this same slot."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "field:O.pad2",
+      "old": "pad2",
+      "type": "u32",
+      "decls_line": 10,
+      "decision": "retain",
+      "new": "pad2",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "field:O.b",
+      "old": "b",
+      "type": "void *",
+      "decls_line": 11,
+      "decision": "retain",
+      "new": "b",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "field:O.c",
+      "old": "c",
+      "type": "void *",
+      "decls_line": 12,
+      "decision": "propose",
+      "new": "actions",
+      "reason": "Whole action child constructor arr5; same target is passed to354f0."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "field:O.d",
+      "old": "d",
+      "type": "void *",
+      "decls_line": 13,
+      "decision": "retain",
+      "new": "d",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "type",
+      "old": "O",
+      "type": "struct O",
+      "decls_line": 14,
+      "decision": "propose",
+      "new": "NameEntryVariantChildrenAccess",
+      "reason": "Private parent child-pointer access view; unused child members and raw intervening storage remain unchanged."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "param:NameEntry_SetKeyboardVariant",
+      "old": "o",
+      "type": "O *",
+      "decls_line": 15,
+      "decision": "propose",
+      "new": "window",
+      "reason": "Parent NameEntry object whose bytes86/87 and child slots are initialized by HandleWindowMessage."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "param:NameEntry_SetKeyboardVariant",
+      "old": "v",
+      "type": "u8",
+      "decls_line": 16,
+      "decision": "propose",
+      "new": "variant",
+      "reason": "Byte value compared/stored at parent87 and forwarded to action appearance updater354f0; underdeclared keyboard346a4 C call still omits its second operand."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardVariant",
+      "scope": "local:NameEntry_SetKeyboardVariant:line14",
+      "old": "p",
+      "type": "u8 *",
+      "decls_line": 17,
+      "decision": "retain",
+      "new": "p",
+      "reason": "Retain useful index/name or raw mixed traversal/table pointer; no cosmetic expansion or unsupported role."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:W.pad",
+      "old": "pad",
+      "type": "u8[124]",
+      "decls_line": 2,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:W.f7c",
+      "old": "f7c",
+      "type": "u8 *",
+      "decls_line": 3,
+      "decision": "retain",
+      "new": "f7c",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "type",
+      "old": "W",
+      "type": "struct W",
+      "decls_line": 4,
+      "decision": "retain",
+      "new": "W",
+      "reason": "Not selected: raw table/nested representation or useful existing type; no cosmetic expansion."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:A.pad",
+      "old": "pad",
+      "type": "u8[156]",
+      "decls_line": 5,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:A.f9c",
+      "old": "f9c",
+      "type": "W *",
+      "decls_line": 6,
+      "decision": "propose",
+      "new": "listWindow",
+      "reason": "Whole child list pointer established by keyboard callback34924; its nested7c drawing state remains raw."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "type",
+      "old": "A",
+      "type": "struct A",
+      "decls_line": 7,
+      "decision": "propose",
+      "new": "NameEntryKeyboardListAccess",
+      "reason": "Private keyboard access view containing only its list child field; no promise about nested drawing-state layout."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:O.pad",
+      "old": "pad",
+      "type": "u8[484]",
+      "decls_line": 8,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:O.a",
+      "old": "a",
+      "type": "A *",
+      "decls_line": 9,
+      "decision": "propose",
+      "new": "keyboard",
+      "reason": "Whole keyboard pointer: constructor arr2 and SetInputFocus both target this same slot."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:O.pad2",
+      "old": "pad2",
+      "type": "u32",
+      "decls_line": 10,
+      "decision": "retain",
+      "new": "pad2",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:O.b",
+      "old": "b",
+      "type": "void *",
+      "decls_line": 11,
+      "decision": "propose",
+      "new": "layoutSelector",
+      "reason": "Constructor arr4 and SetInputFocus identify the same selector child passed to34fd0."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:O.c",
+      "old": "c",
+      "type": "void *",
+      "decls_line": 12,
+      "decision": "retain",
+      "new": "c",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:O.d",
+      "old": "d",
+      "type": "void *",
+      "decls_line": 13,
+      "decision": "retain",
+      "new": "d",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "type",
+      "old": "O",
+      "type": "struct O",
+      "decls_line": 14,
+      "decision": "propose",
+      "new": "NameEntryLayoutChildrenAccess",
+      "reason": "Private parent child-pointer access view; unused child members and raw intervening storage remain unchanged."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:E.b",
+      "old": "b",
+      "type": "u8",
+      "decls_line": 15,
+      "decision": "propose",
+      "new": "variantLimit",
+      "reason": "Whole first byte read as the exclusive variant bound by this owner and keyboard346a4; remaining15-byte field stays raw and no whole table ownership is claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "field:E.pad",
+      "old": "pad",
+      "type": "u8[15]",
+      "decls_line": 16,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "type",
+      "old": "E",
+      "type": "struct E",
+      "decls_line": 17,
+      "decision": "retain",
+      "new": "E",
+      "reason": "Not selected: raw table/nested representation or useful existing type; no cosmetic expansion."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "param:NameEntry_SetKeyboardLayout",
+      "old": "o",
+      "type": "O *",
+      "decls_line": 18,
+      "decision": "propose",
+      "new": "window",
+      "reason": "Parent NameEntry object whose bytes86/87 and child slots are initialized by HandleWindowMessage."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "param:NameEntry_SetKeyboardLayout",
+      "old": "v",
+      "type": "u8",
+      "decls_line": 19,
+      "decision": "propose",
+      "new": "layout",
+      "reason": "Byte value applied to keyboard3467c, selector34fd0, and parent86; all existing truncation/order preserved."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "local:NameEntry_SetKeyboardLayout:line18",
+      "old": "oo",
+      "type": "O *",
+      "decls_line": 20,
+      "decision": "propose",
+      "new": "windowState",
+      "reason": "Local alias of the same parent parameter; no distinct allocation or ownership."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "local:NameEntry_SetKeyboardLayout:line19",
+      "old": "p",
+      "type": "u8 *",
+      "decls_line": 21,
+      "decision": "retain",
+      "new": "p",
+      "reason": "Retain useful index/name or raw mixed traversal/table pointer; no cosmetic expansion or unsupported role."
+    },
+    {
+      "function_symbol": "NameEntry_SetKeyboardLayout",
+      "scope": "local:NameEntry_SetKeyboardLayout:line20",
+      "old": "m",
+      "type": "u8",
+      "decls_line": 22,
+      "decision": "propose",
+      "new": "variantLimit",
+      "reason": "Full u8 limit from the first byte of the selected16-byte table record (or zero for layout>=3), then used as the exclusive bound for current parent87 variant."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.f0",
+      "old": "f0",
+      "type": "u32",
+      "decls_line": 2,
+      "decision": "retain",
+      "new": "f0",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.f4",
+      "old": "f4",
+      "type": "u32",
+      "decls_line": 3,
+      "decision": "retain",
+      "new": "f4",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.f8",
+      "old": "f8",
+      "type": "u32",
+      "decls_line": 4,
+      "decision": "retain",
+      "new": "f8",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.fc",
+      "old": "fc",
+      "type": "u32",
+      "decls_line": 5,
+      "decision": "retain",
+      "new": "fc",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.f10",
+      "old": "f10",
+      "type": "u16",
+      "decls_line": 6,
+      "decision": "retain",
+      "new": "f10",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.f12",
+      "old": "f12",
+      "type": "u16",
+      "decls_line": 7,
+      "decision": "retain",
+      "new": "f12",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.f14",
+      "old": "f14",
+      "type": "u32",
+      "decls_line": 8,
+      "decision": "retain",
+      "new": "f14",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.f18",
+      "old": "f18",
+      "type": "u32",
+      "decls_line": 9,
+      "decision": "retain",
+      "new": "f18",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.f1c",
+      "old": "f1c",
+      "type": "u32",
+      "decls_line": 10,
+      "decision": "retain",
+      "new": "f1c",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.a20",
+      "old": "a20",
+      "type": "u32",
+      "decls_line": 11,
+      "decision": "retain",
+      "new": "a20",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.b20",
+      "old": "b20",
+      "type": "u32",
+      "decls_line": 12,
+      "decision": "retain",
+      "new": "b20",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.c20",
+      "old": "c20",
+      "type": "u32",
+      "decls_line": 13,
+      "decision": "retain",
+      "new": "c20",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.f24",
+      "old": "f24",
+      "type": "u16",
+      "decls_line": 14,
+      "decision": "retain",
+      "new": "f24",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.pad26",
+      "old": "pad26",
+      "type": "u16",
+      "decls_line": 15,
+      "decision": "retain",
+      "new": "pad26",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.f28",
+      "old": "f28",
+      "type": "void *",
+      "decls_line": 16,
+      "decision": "retain",
+      "new": "f28",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.f2c",
+      "old": "f2c",
+      "type": "u32",
+      "decls_line": 17,
+      "decision": "retain",
+      "new": "f2c",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "field:P.a30",
+      "old": "a30",
+      "type": "u32",
+      "decls_line": 18,
+      "decision": "retain",
+      "new": "a30",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "type",
+      "old": "P",
+      "type": "struct P",
+      "decls_line": 19,
+      "decision": "propose",
+      "new": "NameEntryCommitMessageRequest",
+      "reason": "Private0x34-byte request passed to020e6010; all individual raw descriptor fields/bits remain unchanged and semantically unclassified."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "param:NameEntry_BeginCommitMessage",
+      "old": "o",
+      "type": "u8 *",
+      "decls_line": 20,
+      "decision": "propose",
+      "new": "window",
+      "reason": "Parent stored into descriptor field28 and subsequently receives pending handle/state/input-block updates."
+    },
+    {
+      "function_symbol": "NameEntry_BeginCommitMessage",
+      "scope": "local:NameEntry_BeginCommitMessage:line30",
+      "old": "p",
+      "type": "P",
+      "decls_line": 21,
+      "decision": "propose",
+      "new": "messageRequest",
+      "reason": "Stack request is zero-filled/populated and passed by address; raw mode IDs, constant fields and hidden/void returns remain untouched."
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.pad",
+      "old": "pad",
+      "type": "u8[140]",
+      "decls_line": 2,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.f8c_0",
+      "old": "f8c_0",
+      "type": "s32",
+      "decls_line": 3,
+      "decision": "propose",
+      "new": "hasTextSlots",
+      "reason": "Exactly result GetTextSlotCount(textSlots)!=0, assigned into signed one-bit field; representation may read as -1, so no BOOL/type repair."
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.f8c_1",
+      "old": "f8c_1",
+      "type": "s32",
+      "decls_line": 4,
+      "decision": "propose",
+      "new": "hasNonBlankSlot",
+      "reason": "Exactly nonzero HasNonBlankSlot result, assigned into signed one-bit field; inverted value drives action1 alternate visual."
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.pad2",
+      "old": "pad2",
+      "type": "u8[340]",
+      "decls_line": 5,
+      "decision": "retain",
+      "new": "pad2",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.a",
+      "old": "a",
+      "type": "void *",
+      "decls_line": 6,
+      "decision": "retain",
+      "new": "a",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.pad3",
+      "old": "pad3",
+      "type": "u32[2]",
+      "decls_line": 7,
+      "decision": "retain",
+      "new": "pad3",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.b",
+      "old": "b",
+      "type": "void *",
+      "decls_line": 8,
+      "decision": "propose",
+      "new": "actions",
+      "reason": "Whole constructor arr5 pointer passed to alternate-visual receiver."
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "field:O.c",
+      "old": "c",
+      "type": "void *",
+      "decls_line": 9,
+      "decision": "propose",
+      "new": "textSlots",
+      "reason": "Whole constructor arr6 pointer passed to the two slot-content queries."
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "type",
+      "old": "O",
+      "type": "struct O",
+      "decls_line": 10,
+      "decision": "propose",
+      "new": "NameEntryActionAvailabilityAccess",
+      "reason": "Private view of two availability-result bits and action/text pointers; unused fields and padding remain raw."
+    },
+    {
+      "function_symbol": "NameEntry_RefreshActionAvailability",
+      "scope": "param:NameEntry_RefreshActionAvailability",
+      "old": "o",
+      "type": "O *",
+      "decls_line": 11,
+      "decision": "propose",
+      "new": "window",
+      "reason": "Same parent passed from HandleWindowMessage initialization and character edits."
+    },
+    {
+      "function_symbol": "NameEntry_HandleLayoutSelectionRequest",
+      "scope": "field:O.pad",
+      "old": "pad",
+      "type": "u8[134]",
+      "decls_line": 2,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_HandleLayoutSelectionRequest",
+      "scope": "field:O.f86",
+      "old": "f86",
+      "type": "u8",
+      "decls_line": 3,
+      "decision": "propose",
+      "new": "keyboardLayout",
+      "reason": "Whole current-layout byte set by SetKeyboardLayout and initialized by parent HandleWindowMessage; request handler only reads it."
+    },
+    {
+      "function_symbol": "NameEntry_HandleLayoutSelectionRequest",
+      "scope": "type",
+      "old": "O",
+      "type": "struct O",
+      "decls_line": 4,
+      "decision": "propose",
+      "new": "NameEntryLayoutSelectionAccess",
+      "reason": "Private one-byte current-layout access record; leading padding remains raw."
+    },
+    {
+      "function_symbol": "NameEntry_HandleLayoutSelectionRequest",
+      "scope": "param:NameEntry_HandleLayoutSelectionRequest",
+      "old": "o",
+      "type": "O *",
+      "decls_line": 5,
+      "decision": "propose",
+      "new": "window",
+      "reason": "Same parent passed to SetKeyboardLayout."
+    },
+    {
+      "function_symbol": "NameEntry_HandleLayoutSelectionRequest",
+      "scope": "param:NameEntry_HandleLayoutSelectionRequest",
+      "old": "msg",
+      "type": "s32",
+      "decls_line": 6,
+      "decision": "retain",
+      "new": "msg",
+      "reason": "Retain useful index/name or raw mixed traversal/table pointer; no cosmetic expansion or unsupported role."
+    },
+    {
+      "function_symbol": "NameEntry_HandleLayoutSelectionRequest",
+      "scope": "param:NameEntry_HandleLayoutSelectionRequest",
+      "old": "v",
+      "type": "u32",
+      "decls_line": 7,
+      "decision": "propose",
+      "new": "requestedLayout",
+      "reason": "Raw u32 request compared before narrowing to u8; do not alter the original compare-before-truncation behavior."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.pad",
+      "old": "pad",
+      "type": "u8[136]",
+      "decls_line": 2,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.f88",
+      "old": "f88",
+      "type": "u8",
+      "decls_line": 3,
+      "decision": "propose",
+      "new": "inputFocusGroup",
+      "reason": "Whole byte stores raw focus-group discriminator after all four child calls; no enum or validation introduced."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.pad2",
+      "old": "pad2",
+      "type": "u8[347]",
+      "decls_line": 4,
+      "decision": "retain",
+      "new": "pad2",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.a",
+      "old": "a",
+      "type": "void *",
+      "decls_line": 5,
+      "decision": "propose",
+      "new": "keyboard",
+      "reason": "Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.pad3",
+      "old": "pad3",
+      "type": "u32",
+      "decls_line": 6,
+      "decision": "retain",
+      "new": "pad3",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.b",
+      "old": "b",
+      "type": "void *",
+      "decls_line": 7,
+      "decision": "propose",
+      "new": "layoutSelector",
+      "reason": "Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.c",
+      "old": "c",
+      "type": "void *",
+      "decls_line": 8,
+      "decision": "propose",
+      "new": "actions",
+      "reason": "Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "field:O.d",
+      "old": "d",
+      "type": "void *",
+      "decls_line": 9,
+      "decision": "propose",
+      "new": "textSlots",
+      "reason": "Whole constructor child pointer and exact corresponding focus receiver; no array/padding widening."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "type",
+      "old": "O",
+      "type": "struct O",
+      "decls_line": 10,
+      "decision": "propose",
+      "new": "NameEntryInputFocusAccess",
+      "reason": "Private focus-group/child-pointer access view; intervening passive child and padding stay raw."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "param:NameEntry_SetInputFocus",
+      "old": "o",
+      "type": "O *",
+      "decls_line": 11,
+      "decision": "propose",
+      "new": "window",
+      "reason": "Parent dispatches focus to exactly its keyboard/selector/action/text child fields."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "param:NameEntry_SetInputFocus",
+      "old": "idx",
+      "type": "u32",
+      "decls_line": 12,
+      "decision": "propose",
+      "new": "focusGroup",
+      "reason": "Raw switch discriminator0 keyboard,1 selector,2 action,3 text; all unknown group behavior and u8 final store remain unchanged."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "param:NameEntry_SetInputFocus",
+      "old": "val",
+      "type": "s32",
+      "decls_line": 13,
+      "decision": "propose",
+      "new": "focusValue",
+      "reason": "Packed u16 row/column only in group0, otherwise signed child index; deliberately retains its mixed encoding."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "local:NameEntry_SetInputFocus:line21",
+      "old": "x",
+      "type": "s32",
+      "decls_line": 14,
+      "decision": "propose",
+      "new": "keyboardRow",
+      "reason": "Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "local:NameEntry_SetInputFocus:line22",
+      "old": "y",
+      "type": "s32",
+      "decls_line": 15,
+      "decision": "propose",
+      "new": "keyboardColumn",
+      "reason": "Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "local:NameEntry_SetInputFocus:line23",
+      "old": "z",
+      "type": "s32",
+      "decls_line": 16,
+      "decision": "propose",
+      "new": "layoutFocus",
+      "reason": "Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "local:NameEntry_SetInputFocus:line24",
+      "old": "w",
+      "type": "s32",
+      "decls_line": 17,
+      "decision": "propose",
+      "new": "actionFocus",
+      "reason": "Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver."
+    },
+    {
+      "function_symbol": "NameEntry_SetInputFocus",
+      "scope": "local:NameEntry_SetInputFocus:line25",
+      "old": "v",
+      "type": "s32",
+      "decls_line": 18,
+      "decision": "propose",
+      "new": "textSlotFocus",
+      "reason": "Initial -1 is the unselected sentinel; the matching switch branch replaces only this child focus coordinate, then forwards it to its exact receiver."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:E3.a",
+      "old": "a",
+      "type": "u8",
+      "decls_line": 2,
+      "decision": "retain",
+      "new": "a",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:E3.b",
+      "old": "b",
+      "type": "u8",
+      "decls_line": 3,
+      "decision": "retain",
+      "new": "b",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:E3.c",
+      "old": "c",
+      "type": "u8",
+      "decls_line": 4,
+      "decision": "retain",
+      "new": "c",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "type",
+      "old": "E3",
+      "type": "struct E3",
+      "decls_line": 5,
+      "decision": "retain",
+      "new": "E3",
+      "reason": "Not selected: raw table/nested representation or useful existing type; no cosmetic expansion."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:L6.e",
+      "old": "e",
+      "type": "E3[2]",
+      "decls_line": 6,
+      "decision": "retain",
+      "new": "e",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "type",
+      "old": "L6",
+      "type": "struct L6",
+      "decls_line": 7,
+      "decision": "retain",
+      "new": "L6",
+      "reason": "Not selected: raw table/nested representation or useful existing type; no cosmetic expansion."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:L3.t",
+      "old": "t",
+      "type": "u8[3]",
+      "decls_line": 8,
+      "decision": "retain",
+      "new": "t",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "type",
+      "old": "L3",
+      "type": "struct L3",
+      "decls_line": 9,
+      "decision": "retain",
+      "new": "L3",
+      "reason": "Not selected: raw table/nested representation or useful existing type; no cosmetic expansion."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:B16.b",
+      "old": "b",
+      "type": "u8[16]",
+      "decls_line": 10,
+      "decision": "retain",
+      "new": "b",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "type",
+      "old": "B16",
+      "type": "struct B16",
+      "decls_line": 11,
+      "decision": "retain",
+      "new": "B16",
+      "reason": "Not selected: raw table/nested representation or useful existing type; no cosmetic expansion."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:O.pad",
+      "old": "pad",
+      "type": "u8[134]",
+      "decls_line": 12,
+      "decision": "retain",
+      "new": "pad",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:O.f86",
+      "old": "f86",
+      "type": "u8",
+      "decls_line": 13,
+      "decision": "retain",
+      "new": "f86",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:O.pad2",
+      "old": "pad2",
+      "type": "u8[9]",
+      "decls_line": 14,
+      "decision": "retain",
+      "new": "pad2",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:O.f90",
+      "old": "f90",
+      "type": "u8",
+      "decls_line": 15,
+      "decision": "retain",
+      "new": "f90",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:O.pad3",
+      "old": "pad3",
+      "type": "u8[3]",
+      "decls_line": 16,
+      "decision": "retain",
+      "new": "pad3",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:O.f94",
+      "old": "f94",
+      "type": "u16",
+      "decls_line": 17,
+      "decision": "retain",
+      "new": "f94",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:O.f96",
+      "old": "f96",
+      "type": "u16",
+      "decls_line": 18,
+      "decision": "retain",
+      "new": "f96",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:O.pad4",
+      "old": "pad4",
+      "type": "u8[332]",
+      "decls_line": 19,
+      "decision": "retain",
+      "new": "pad4",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:O.a",
+      "old": "a",
+      "type": "void *",
+      "decls_line": 20,
+      "decision": "retain",
+      "new": "a",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:O.pad5",
+      "old": "pad5",
+      "type": "u32[3]",
+      "decls_line": 21,
+      "decision": "retain",
+      "new": "pad5",
+      "reason": "Raw padding/residual span; no ownership, contents or all-bit role claimed."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "field:O.d",
+      "old": "d",
+      "type": "void *",
+      "decls_line": 22,
+      "decision": "retain",
+      "new": "d",
+      "reason": "Not selected: unused, mixed-use, protocol flag, partially classified table/array, or raw descriptor field; exact representation retained."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "type",
+      "old": "O",
+      "type": "struct O",
+      "decls_line": 23,
+      "decision": "retain",
+      "new": "O",
+      "reason": "Not selected: raw table/nested representation or useful existing type; no cosmetic expansion."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "param:NameEntry_NavigateInputFocus",
+      "old": "o",
+      "type": "O *",
+      "decls_line": 24,
+      "decision": "propose",
+      "new": "window",
+      "reason": "Parent navigation object passed to SetInputFocus; all raw memory/table accesses remain unchanged."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "param:NameEntry_NavigateInputFocus",
+      "old": "idx",
+      "type": "u32",
+      "decls_line": 25,
+      "decision": "propose",
+      "new": "destinationGroup",
+      "reason": "Switch selects destination focus encoding; matches first argument to SetInputFocus."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "param:NameEntry_NavigateInputFocus",
+      "old": "kind",
+      "type": "u32",
+      "decls_line": 26,
+      "decision": "propose",
+      "new": "sourceGroup",
+      "reason": "Source group chooses how current val is interpreted; raw group5 remembered sentinel and unknown cases are preserved."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "param:NameEntry_NavigateInputFocus",
+      "old": "dir",
+      "type": "u32",
+      "decls_line": 27,
+      "decision": "propose",
+      "new": "direction",
+      "reason": "Raw directional selector used in existing0..3 switches; no new direction enum/policy introduced."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "param:NameEntry_NavigateInputFocus",
+      "old": "val",
+      "type": "s32",
+      "decls_line": 28,
+      "decision": "propose",
+      "new": "sourceFocus",
+      "reason": "Mixed packed keyboard coordinates or signed source-child focus; reused as loop cursor in one branch, and all unchecked table indexes remain unchanged."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line32",
+      "old": "tab",
+      "type": "B16",
+      "decls_line": 29,
+      "decision": "retain",
+      "new": "tab",
+      "reason": "Retain useful index/name or raw mixed traversal/table pointer; no cosmetic expansion or unsupported role."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line33",
+      "old": "A",
+      "type": "s32",
+      "decls_line": 30,
+      "decision": "propose",
+      "new": "rowCount",
+      "reason": "Optional dimension output is always passed nonnull here; holds keyboard byte87 row count."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line33",
+      "old": "B",
+      "type": "s32",
+      "decls_line": 31,
+      "decision": "propose",
+      "new": "columnCount",
+      "reason": "Same getter writes keyboard byte88 column count."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line34",
+      "old": "l",
+      "type": "L6",
+      "decls_line": 32,
+      "decision": "retain",
+      "new": "l",
+      "reason": "Retain useful index/name or raw mixed traversal/table pointer; no cosmetic expansion or unsupported role."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line35",
+      "old": "m",
+      "type": "L3",
+      "decls_line": 33,
+      "decision": "retain",
+      "new": "m",
+      "reason": "Retain useful index/name or raw mixed traversal/table pointer; no cosmetic expansion or unsupported role."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line36",
+      "old": "r10",
+      "type": "s32",
+      "decls_line": 34,
+      "decision": "propose",
+      "new": "destinationFocus",
+      "reason": "Branch-specific packed keyboard coordinates or signed child index passed to SetInputFocus; existing unspecified/default-path behavior unchanged."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line36",
+      "old": "r4",
+      "type": "s32",
+      "decls_line": 35,
+      "decision": "propose",
+      "new": "keyboardRow",
+      "reason": "Low packed coordinate or row-bound map value in all read paths; raw row-map contents/policy and arithmetic preserved."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line36",
+      "old": "r5",
+      "type": "s32",
+      "decls_line": 36,
+      "decision": "propose",
+      "new": "keyboardColumn",
+      "reason": "High packed coordinate or column-map value in all read paths; raw column-map contents/policy and arithmetic preserved."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line37",
+      "old": "pa",
+      "type": "u8 *",
+      "decls_line": 37,
+      "decision": "retain",
+      "new": "pa",
+      "reason": "Unused pointer declaration; no semantic role invented."
+    },
+    {
+      "function_symbol": "NameEntry_NavigateInputFocus",
+      "scope": "local:NameEntry_NavigateInputFocus:line37",
+      "old": "pb",
+      "type": "u8 *",
+      "decls_line": 38,
+      "decision": "retain",
+      "new": "pb",
+      "reason": "Unused pointer declaration; no semantic role invented."
+    }
+  ],
+  "duplicate_type_scope_note": "SetActionInputBlocked has two CLI type O observations: explicit struct tag and typedef. One type-map operation selects both legitimate declarations; tags must be counted separately by downstream rebind proof."
+}

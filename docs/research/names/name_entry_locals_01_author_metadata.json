@@ -1,0 +1,59 @@
+{
+  "status": "FROZEN_AUTHOR_SEMANTIC104_PENDING_INDEPENDENT_REVIEW_AND_ROOT_REBIND",
+  "table": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/semantic_plan.tsv",
+    "sha256": "4837ef8129275a1acf018cc1474917297c8c2efa0ee762a32443f6b24d35abc3",
+    "bytes": 18766
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/semantic_plan.json",
+    "sha256": "146c06e294fcdaa9801dfb3a25df669e365002c5dd672009a2344caf10df8a86",
+    "bytes": 38842
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/evidence.md",
+    "sha256": "edddef9c96a0f40a0d91c1393172f2129949f82829a9b2053567ce4145f19364",
+    "bytes": 5585
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/report.md",
+    "sha256": "ded43c46307acb2b705b7e4f76d491a7d2f380302b2da38015e8bdee29bc93db",
+    "bytes": 435
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/inventory.tsv",
+    "sha256": "c895cd1f3acd6acf26ad2867b95f9bf8da0daaafa0a34ccc952478fe1222d87d",
+    "bytes": 22603
+  },
+  "inventory_count": 123,
+  "counts": {
+    "map_rows": 104,
+    "cli_observations": 202,
+    "selected_cli_observations": 105,
+    "retained_cli_observations": 97,
+    "productive_owners": 21,
+    "categories": {
+      "type": 15,
+      "param": 45,
+      "field": 30,
+      "local": 14
+    },
+    "selected_field_spans": 30
+  },
+  "current_stage_verification": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/current_stage_verification.json",
+    "sha256": "d4543662356cc1875fe3da5728a019527494d9f196c2633c40d0d8e823c02536",
+    "bytes": 19674
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/durable_requirements.json",
+    "sha256": "3e0e0f49aa4ff40373c338c90cc64a3d8b624383342067787dfb382be2bad321",
+    "bytes": 2834
+  },
+  "no_new_source_compiler_rebind_or_cache_writes": true,
+  "python": {
+    "executable": "/Users/jocole/.pyenv/versions/3.14.4/bin/python3",
+    "resolved": "/Users/jocole/.pyenv/versions/3.14.4/bin/python3.14",
+    "version": "3.14.4 (main, Apr 15 2026, 13:40:00) [Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

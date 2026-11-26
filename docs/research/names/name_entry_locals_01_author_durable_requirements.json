@@ -1,0 +1,66 @@
+{
+  "status": "AUTHOR_REQUIREMENTS_PENDING_PEER",
+  "exact_companions": [
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/semantic_plan.tsv",
+      "sha256": "4837ef8129275a1acf018cc1474917297c8c2efa0ee762a32443f6b24d35abc3",
+      "bytes": 18766
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/semantic_plan.json",
+      "sha256": "146c06e294fcdaa9801dfb3a25df669e365002c5dd672009a2344caf10df8a86",
+      "bytes": 38842
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/declaration_accounting.json",
+      "sha256": "e8c2139e3b12af9a4115d779f01dc7d7cdbdd5170658f2173a69b3d2c10fe067",
+      "bytes": 71727
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/field_spans.json",
+      "sha256": "e3893db203e9856ab31950ddc8989f3ca42ead1283648fa1b69fc3b0c05a7cc5",
+      "bytes": 12918
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/evidence.md",
+      "sha256": "edddef9c96a0f40a0d91c1393172f2129949f82829a9b2053567ce4145f19364",
+      "bytes": 5585
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/initial_capture.json",
+      "sha256": "b9372e7701d504c3bbfd65cfc8352fb8c1464942f2036ff60cddd8dcfa4b3914",
+      "bytes": 13050
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/support_source_bridge.json",
+      "sha256": "56d627bba0bae069a1ad50fe963d45a42f4f4d2910e59db0fef5c1d2da56fe2f",
+      "bytes": 19249
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/prior_scope_screen.json",
+      "sha256": "a20bd32c9e670c6d899788dad5f2407f22e529bb80340b95e56e9f0d41aeb051",
+      "bytes": 11788
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/post28_stage_addendum.json",
+      "sha256": "99f6e5a1b673736f1c4f1f50faa794b12fb0df18f93d9598d59d10a9d0e335f5",
+      "bytes": 11500
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/current_stage_verification.json",
+      "sha256": "d4543662356cc1875fe3da5728a019527494d9f196c2633c40d0d8e823c02536",
+      "bytes": 19674
+    },
+    {
+      "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/observation_precision.json",
+      "sha256": "5a1ebe37800b7e7f26b11f652a814156d04d1360d821fc44085c5d8bec5e7f6f",
+      "bytes": 431
+    }
+  ],
+  "full_report": "report.md",
+  "notes": [
+    "Preserve initial and post28 native/source/declaration authority separately.",
+    "Keep all97 raw declaration holds and explicit tag-vs-typedef accounting.",
+    "No mandatory production implementation is authorized by this semantic packet."
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "status": "PASS_FIELD_TYPE_AID_ONLY",
+  "map": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/semantic_plan.tsv",
+    "sha256": "4837ef8129275a1acf018cc1474917297c8c2efa0ee762a32443f6b24d35abc3",
+    "bytes": 18766
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_field_peer_b1/proofs.json",
+    "sha256": "6280b7a7e49027c9190c49e511a8a3b9f8f65a492d9760f613d84badf43a4ac2",
+    "bytes": 80994
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_field_peer_b1/report.md",
+    "sha256": "e138a91260d86cafc3a9d0342ce1262b1df817d91310d9e8478ecdd3cb1577d9",
+    "bytes": 1684
+  },
+  "accepted_fields": 30,
+  "accepted_private_types": 15,
+  "associated_tags": 1,
+  "fixes": 0,
+  "holds": 0,
+  "final_full_scope_review": "Review8 owns final104 approval",
+  "essential_limits": [
+    "This is45-binding field/type semantic aid only,not full104 binding/reference/control/inverse verdict; final Review8 remains authoritative.",
+    "inputBlocked on keyboard98.bit0 retains two pre-gate Pad reads; blocks following command/list processing only.",
+    "Signed availability fields retain possible-1 reads; source s32 one-bit representation is unchanged.",
+    "u32 listWindow carrier staysu32; no pointer/prototype repair.",
+    "Field:E.b variantLimit names only the complete first byte; remaining15bytes and whole strided data owner remain raw.",
+    "Lifecycle flags b0..b4 are protocol state,not destroyed/alive labels.",
+    "Commit request has52declared bytes; every descriptor flag/word stays raw,hiddenr0 into020e5354 unchanged.",
+    "Unknown pad/tail/unusedchild fields,raw f98 and remembered navigation encodings stay unchanged.",
+    "15primary typedef operations plus1associated tag are separate metrics; no same-spelling-wide macro permission."
+  ]
+}

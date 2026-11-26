@@ -1,0 +1,28 @@
+{
+  "status": "PASS_LINKED_INDEPENDENT_APPLICATION_PINS",
+  "original_verdict": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_independent_review8/verdict.json",
+    "sha256": "98b8ea80c30f745055f5a767f4bd2aaafe89bb30dca4f9704c5619cd5839a366"
+  },
+  "linked_proofs": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_independent_review8/proofs.json",
+    "sha256": "434771a0aa7139664a144b8eabe032767b26610b4870b4efa7df43f41baa603e",
+    "bytes": 113157
+  },
+  "exact_map": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/semantic_plan.tsv",
+    "sha256": "4837ef8129275a1acf018cc1474917297c8c2efa0ee762a32443f6b24d35abc3",
+    "bytes": 18766
+  },
+  "root_operational_receipt": {
+    "path": "build/research/names/naming-pass1/name_entry_locals_01_root_check/receipt.json",
+    "sha256": "6f0799339bfe1a9e515098c3b5ac0ec8bcb2ec5e022471eb88173e77ccb0af63",
+    "bytes": 7874
+  },
+  "initial_direct_verdict_guard": {
+    "exit_code": 1,
+    "chunk": "36db82",
+    "source_mutation": false,
+    "reason": "The direct verdict pins its proofs, which contain the receipt hash."
+  }
+}
