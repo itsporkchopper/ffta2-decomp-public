@@ -1,0 +1,38 @@
+{
+  "status": "FROZEN_TWO_EXACT_CURRENT_NATIVE_BACKED_SOURCES_BEFORE_BODY_REVIEW",
+  "receipt_sha256": "073f6a75ed4d4046828da8eea88de68f96c66db5c7de06981dc6f4e20873bdcc",
+  "sources": [
+    {
+      "owner": "WM_SetGameInfo",
+      "source": "src/ov013/WM_SetGameInfo.c",
+      "sha256": "1ee497b5971d53dc92f1bb923c8ab529c97ce91276e2077e0af7c76c75d262b3",
+      "copy": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/frozen/src/ov013/WM_SetGameInfo.c",
+      "bytes": 816,
+      "native_record": {
+        "owner": "WM_SetGameInfo",
+        "source_path": "src/ov013/WM_SetGameInfo.c",
+        "source_sha256": "1ee497b5971d53dc92f1bb923c8ab529c97ce91276e2077e0af7c76c75d262b3",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack001_receivers/WM_SetGameInfo.brief.txt",
+        "brief_sha256": "819aa5e852e5ac65fc36913217b5c7a744a87f7427690bd9f8a38740783881c2",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "source": "src/ov013/WmReceiveFifo.c",
+      "sha256": "cf29b32c384b0d406717f2e24ba9846ac198131f40b42b4818c34b737562698f",
+      "copy": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/frozen/src/ov013/WmReceiveFifo.c",
+      "bytes": 5236,
+      "native_record": {
+        "owner": "WmReceiveFifo",
+        "source_path": "src/ov013/WmReceiveFifo.c",
+        "source_sha256": "cf29b32c384b0d406717f2e24ba9846ac198131f40b42b4818c34b737562698f",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack001_receivers/WmReceiveFifo.brief.txt",
+        "brief_sha256": "6200513fab3227c309a1a140844470920b620f317a75c1b766f5e35cacb54e27",
+        "exit_code": 0,
+        "matched": true
+      }
+    }
+  ]
+}

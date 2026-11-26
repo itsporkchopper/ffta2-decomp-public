@@ -1,0 +1,80 @@
+{
+  "status": "PASS7711_ORDINARY4_GLOBAL_STORAGE_ALIASES_EXACT_INVERSE",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/out.tsv",
+    "sha256": "1103ae6936a0219c791090dcf8a975a13721d9f8e95d319b30738bc9385e9182",
+    "bytes": 2133
+  },
+  "full_input_manifest": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/production_inputs.tsv",
+    "sha256": "c18a46142bb827e64550642db584c0bab7a859a2b361eca0c9126b4788ac4c13",
+    "bytes": 771700
+  },
+  "paths": 7711,
+  "effects": [
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/frozen/config/usa/arm9/overlays/ov013/symbols.txt",
+        "sha256": "736dcc48fb8e3f64523f30139784e4ab2e7f4251a4852ad1c03e036390f6641b",
+        "bytes": 11894
+      },
+      "before_sha256": "736dcc48fb8e3f64523f30139784e4ab2e7f4251a4852ad1c03e036390f6641b",
+      "after_sha256": "a1f328ac975225c79c3b91134f1d69cf8ae5ad26fc66a1b8d3470c22983b4e6f",
+      "identifier_tokens": 4,
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov013/WM_SetGameInfo.c",
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/frozen/src/ov013/WM_SetGameInfo.c",
+        "sha256": "1ee497b5971d53dc92f1bb923c8ab529c97ce91276e2077e0af7c76c75d262b3",
+        "bytes": 816
+      },
+      "before_sha256": "1ee497b5971d53dc92f1bb923c8ab529c97ce91276e2077e0af7c76c75d262b3",
+      "after_sha256": "42628a0f0e50cacdce4e8dc0cc8bdfa38babe3651679ce57f54ec36bbe16abc5",
+      "identifier_tokens": 4,
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov013/WmReceiveFifo.c",
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/frozen/src/ov013/WmReceiveFifo.c",
+        "sha256": "cf29b32c384b0d406717f2e24ba9846ac198131f40b42b4818c34b737562698f",
+        "bytes": 5236
+      },
+      "before_sha256": "cf29b32c384b0d406717f2e24ba9846ac198131f40b42b4818c34b737562698f",
+      "after_sha256": "dd0dc5475fae1cb9cdbe64e6522b5deec5e02330c70cef4156a2de3dad9df31d",
+      "identifier_tokens": 8,
+      "exact_inverse": true
+    }
+  ],
+  "C_files": 2,
+  "C_identifier_tokens": 12,
+  "config_files": 1,
+  "config_labels": 4,
+  "moves": 0,
+  "macro_captures": 0,
+  "macro_definition_changes": 0,
+  "sidecars": 0,
+  "all_comment_string_operator_constant_and_type_bytes_preserved": true,
+  "all_current_four_complete_sources_native_exact": true,
+  "all_four_names_casefold_distinct_and_absent_before_application": true,
+  "initial_direct_data_history": [],
+  "canonical_before_application": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "b2c2611fbaef440742cb4d4920a834035b2eb4dc8d41a942fa900c97c86f18bc",
+    "bytes": 874521
+  },
+  "registry_before_application": {
+    "path": "tools/renames.txt",
+    "sha256": "1e20664de5ef2c4cc24ade5dc670d3f5dc81641de3a9f68682bbb35a24701391",
+    "bytes": 173203
+  },
+  "rename_tool": {
+    "path": "tools/rename.py",
+    "sha256": "d0a58b903c17876cf633434698ff7e85fd83f8003fba93a77fd66bfa7c53c71c",
+    "bytes": 9643
+  },
+  "no_new_native_compiler_source_Git_cache_actions": true
+}

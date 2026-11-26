@@ -1,0 +1,42 @@
+{
+  "status": "ADDITIVE_NARROW_STORAGE_LABEL_CRITERION_WITH_ALL_TAIL_GAPS_RETAINED",
+  "initial_metadata": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/initial_metadata.json",
+    "sha256": "73d8b6f41f3ace7bbde37b815305e2739943d254fd95079c7b1f76970832bdad",
+    "bytes": 11866
+  },
+  "initial_provisional_triage": {
+    "supported": [
+      "data_ov013_0213f610",
+      "data_ov013_0213f624"
+    ],
+    "held": [
+      "data_ov013_0213f634",
+      "data_ov013_02140060"
+    ]
+  },
+  "effective_supported": 4,
+  "effective_held": 0,
+  "Root_explicit_scope": "Evaluate the two partial-use owners against the same narrow storage criterion used by the Auction aliases: exact linked label plus all observed references may establish operational storage identity while trailing bytes remain unclassified. No forced name if separate-tail evidence exists.",
+  "new_semantic_authority": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack001_additional_receivers/receipt.json",
+    "sha256": "71f49db8d9b649504df1301ea2e6ef69d522480fcca891446a7b3e2725dd9803",
+    "bytes": 1167
+  },
+  "whole_first20_and_next16_fields_numeric_only": true,
+  "limits_retained": {
+    "callback_record_total_bytes": 68,
+    "first_label_bytes": 20,
+    "second_label_bytes": 16,
+    "third_linked_bytes": 44,
+    "third_observed_callback_prefix_bytes": 32,
+    "third_unclassified_tail_bytes": 12,
+    "GameInfo_linked_bytes": 128,
+    "GameInfo_caller_size_max": 112,
+    "GameInfo_unclassified_tail_bytes": 16
+  },
+  "old_uncertainties_resolved": false,
+  "no_evidence_of_distinct_tail_label_or_qualified_interior_reference": true,
+  "absence_not_allocation_or_padding_authority": true,
+  "all_type_extent_boundary_and_source_logic_changes": 0
+}

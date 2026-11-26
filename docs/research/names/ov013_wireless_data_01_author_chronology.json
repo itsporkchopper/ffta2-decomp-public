@@ -1,0 +1,38 @@
+{
+  "status": "PRESERVED_FROZEN_SOURCE_AUTHORITY_AND_ADDITIVE_STORAGE_CRITERION",
+  "initial_capture": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/initial_source_capture.json",
+    "sha256": "8e9e86cd3ca05fe0ff0e3833d75c697955584c029daedbf59db8cb6821ec0bfd",
+    "bytes": 1888
+  },
+  "initial_metadata": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/initial_metadata.json",
+    "sha256": "73d8b6f41f3ace7bbde37b815305e2739943d254fd95079c7b1f76970832bdad",
+    "bytes": 11866
+  },
+  "additional_receivers": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/additional_receivers_capture.json",
+    "sha256": "52184b1ed3d53a31db3562d8c6b4ca0e47a96c1bc5756e38690b83645e35e99f",
+    "bytes": 1892
+  },
+  "all_four_complete_bodies_read_only_after_exact_certification": true,
+  "initial2_supported2_uncertain_not_a_published_canonical_decision": true,
+  "mandatory_storage_precision": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/storage_criterion_precision.json",
+    "sha256": "91a5e1eb032be301b674fdc9944f49bbce4561845159ae59bc052ce5d5bda631",
+    "bytes": 1806
+  },
+  "original_questions_retained": true,
+  "effective_early_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/out.tsv",
+    "sha256": "1103ae6936a0219c791090dcf8a975a13721d9f8e95d319b30738bc9385e9182",
+    "bytes": 2133
+  },
+  "actual_readonly_metadata_chunk": "aaefa1",
+  "actual_physical_projection_process": {
+    "session_id": 27490,
+    "chunk": "407856",
+    "exit_code": 0
+  },
+  "new_compiler_native_cache_Git_source_variants": 0
+}

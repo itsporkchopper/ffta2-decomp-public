@@ -1,0 +1,36 @@
+{
+  "status": "FROZEN_TWO_FRESH_NATIVE_RECEIVERS_BEFORE_BODY_READ",
+  "authority_sha256": "71f49db8d9b649504df1301ea2e6ef69d522480fcca891446a7b3e2725dd9803",
+  "records": [
+    {
+      "owner": "WM_SetPortCallback",
+      "source": "src/ov013/WM_SetPortCallback.c",
+      "source_sha256": "40e67d41f69d3e5dc23ea812c1dcf6dcabb357d6cef1819beeb146c86a01d7f6",
+      "copy": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/frozen/src/ov013/WM_SetPortCallback.c",
+      "native": {
+        "owner": "WM_SetPortCallback",
+        "source_path": "src/ov013/WM_SetPortCallback.c",
+        "source_sha256": "40e67d41f69d3e5dc23ea812c1dcf6dcabb357d6cef1819beeb146c86a01d7f6",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack001_additional_receivers/WM_SetPortCallback.brief.txt",
+        "brief_sha256": "9dc9eb9773141a4be6b6ebc1190c06b3c3fdbe6abb87daf5d31cbd20534a0836",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "source": "src/ov013/WMi_SendCommand.c",
+      "source_sha256": "c5718c63fdc50af532afdad33d67f2349e87e89b6fc11a719c833600e9c7700d",
+      "copy": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/frozen/src/ov013/WMi_SendCommand.c",
+      "native": {
+        "owner": "WMi_SendCommand",
+        "source_path": "src/ov013/WMi_SendCommand.c",
+        "source_sha256": "c5718c63fdc50af532afdad33d67f2349e87e89b6fc11a719c833600e9c7700d",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack001_additional_receivers/WMi_SendCommand.brief.txt",
+        "brief_sha256": "ad3a703faa3b2edeeacb0fa957de869fff290227c1df1a5ed3097657a44a52e2",
+        "exit_code": 0,
+        "matched": true
+      }
+    }
+  ]
+}

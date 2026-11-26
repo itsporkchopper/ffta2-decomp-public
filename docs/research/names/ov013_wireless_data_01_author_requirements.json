@@ -1,0 +1,91 @@
+{
+  "status": "AUTHOR_EXACT_RECORD_REQUIREMENTS_PENDING_INDEPENDENT_PEER",
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/out.tsv",
+      "sha256": "1103ae6936a0219c791090dcf8a975a13721d9f8e95d319b30738bc9385e9182",
+      "bytes": 2133
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/accepted.tsv",
+      "sha256": "1103ae6936a0219c791090dcf8a975a13721d9f8e95d319b30738bc9385e9182",
+      "bytes": 2133
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/held.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/early_component.json",
+      "sha256": "73bc7fb9a324c643130a996deb2e808cbb204d5d17a2d0e28f3c3717d51e39c5",
+      "bytes": 1521
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/initial_source_capture.json",
+      "sha256": "8e9e86cd3ca05fe0ff0e3833d75c697955584c029daedbf59db8cb6821ec0bfd",
+      "bytes": 1888
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/initial_metadata.json",
+      "sha256": "73d8b6f41f3ace7bbde37b815305e2739943d254fd95079c7b1f76970832bdad",
+      "bytes": 11866
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/additional_receivers_capture.json",
+      "sha256": "52184b1ed3d53a31db3562d8c6b4ca0e47a96c1bc5756e38690b83645e35e99f",
+      "bytes": 1892
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/storage_criterion_precision.json",
+      "sha256": "91a5e1eb032be301b674fdc9944f49bbce4561845159ae59bc052ce5d5bda631",
+      "bytes": 1806
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/complete_models_ROM_and_storage_roles.json",
+      "sha256": "63f27d7d3da3aaf88b419f72bb20dbbce311beb304b9200c22e65c42c414384e",
+      "bytes": 38909
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/source_projection_and_namespace.json",
+      "sha256": "2afcd8987b243ed1aafac58e0d2f5ed9f362a2079bba87a3aa8caafde72514a0",
+      "bytes": 3362
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/production_inputs.tsv",
+      "sha256": "c18a46142bb827e64550642db584c0bab7a859a2b361eca0c9126b4788ac4c13",
+      "bytes": 771700
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/chronology.json",
+      "sha256": "c8f483877d0b3dbadac4812a03d245a8e8818a28e2004ebb1aa899bed76e8814",
+      "bytes": 1784
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/validation.json",
+      "sha256": "3f42a0814eab5006a27cb61e74b53563aaa5a03b33c8141d0794bb9759df4437",
+      "bytes": 1054
+    }
+  ],
+  "full_reports": [
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/evidence.md",
+      "sha256": "b0f116983181bd4541d0ed232fa7390818c13e7436fb44e47d293ab54e875b6a",
+      "bytes": 3963
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/report.md",
+      "sha256": "028c37605e8d0c4fe75fb7256586d5bcb54c4a487840868ffeda4a8863e2d6fd",
+      "bytes": 534
+    }
+  ],
+  "limits": [
+    "Only four exact ordinary data aliases may be considered; no types/bounds/registrations/field maps/function aliases or merged views.",
+    "The linked20/16/44 labels remain separate physical intervals forming fragments of the observed68-byte callback; no independent complete object claim.",
+    "Keep all28 tail bytes explicitly unclassified. Existing Storage names do not resolve logical array,padding,allocation,exclusive ownership/lifetime or all derived-access questions.",
+    "Use actual0x80 final linked extent and exact BSS/section markers,not graph0x100000 estimate. No initialized-ROM hash claim for BSS.",
+    "Preserve callback/raw state/index/sentinel/cache/variadic ABI and order,partial driver view and unchecked registration/index behavior.",
+    "Preserve initial2/2 triage and explicit narrow-storage interpretation,all older holds and existing symbols including separate gWirelessUserGameInfo.",
+    "Independent peer must approve exact table. Root alone rechecks current preimages,uses normal rename.py,native-checks affected registered C and gates original ROM."
+  ]
+}

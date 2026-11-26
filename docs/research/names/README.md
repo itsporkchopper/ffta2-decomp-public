@@ -585,3 +585,11 @@ matched. See the [reviewed names](ov004_auction_functions_04_reviewed.tsv),
 The [fourth Auction function ROM gate](ov004_auction_functions_04_full_gate.json)
 passed at `b0d80840`. The rebuilt ROM was byte-identical, with 19 source
 hashes, 13 function extents, and 389 data exports verified.
+
+The first OV013 wireless data pass names four storage bases. The port
+callback spans three adjacent linked labels. The tail storage has 12 bytes
+with unresolved use, and the game-info staging storage has 16. All four
+linked extents were preserved. Both affected C files matched. See the
+[reviewed aliases](ov013_wireless_data_01_peer_reviewed.tsv),
+[independent review](ov013_wireless_data_01_peer_verdict.json), and
+[application receipt](ov013_wireless_data_01_root_apply_receipt.json).

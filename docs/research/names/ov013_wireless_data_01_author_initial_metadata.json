@@ -1,0 +1,372 @@
+{
+  "status": "FROZEN_METADATA_AND_NATIVE_SOURCE_PINS_NO_ALIASES_YET",
+  "inputs": [
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_in.tsv",
+      "sha256": "79713b1386a60897cac1ac8cd993bce213f3925f20a67b804ff005663f741cb0",
+      "bytes": 267
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack001_linked_and_support.json",
+      "sha256": "80e51c4f4b0ad4a87966f45c9641f435d339989f1bb066ac21bd2f6311bd515f",
+      "bytes": 1631
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack001_receivers/receipt.json",
+      "sha256": "073f6a75ed4d4046828da8eea88de68f96c66db5c7de06981dc6f4e20873bdcc",
+      "bytes": 1127
+    }
+  ],
+  "targets": [
+    {
+      "owner": "data_ov013_0213f610",
+      "module": "ov013",
+      "address": 34862608,
+      "graph_estimated_size": 20,
+      "linked_bytes": 20,
+      "linked_record": "0213f610 00000014 N data_ov013_0213f610",
+      "kind": "bss",
+      "initialized_ROM_payload_hash_claimed": false,
+      "incoming": [
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825824,
+          "word": "0x213f610",
+          "target_module": "ov013",
+          "target": "data_ov013_0213f610",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": 0,
+      "aliases": [],
+      "interior_symbols": []
+    },
+    {
+      "owner": "data_ov013_0213f624",
+      "module": "ov013",
+      "address": 34862628,
+      "graph_estimated_size": 16,
+      "linked_bytes": 16,
+      "linked_record": "0213f624 00000010 N data_ov013_0213f624",
+      "kind": "bss",
+      "initialized_ROM_payload_hash_claimed": false,
+      "incoming": [
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825832,
+          "word": "0x213f624",
+          "target_module": "ov013",
+          "target": "data_ov013_0213f624",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": 0,
+      "aliases": [],
+      "interior_symbols": []
+    },
+    {
+      "owner": "data_ov013_0213f634",
+      "module": "ov013",
+      "address": 34862644,
+      "graph_estimated_size": 44,
+      "linked_bytes": 44,
+      "linked_record": "0213f634 0000002c N data_ov013_0213f634",
+      "kind": "bss",
+      "initialized_ROM_payload_hash_claimed": false,
+      "incoming": [
+        {
+          "source": "WmReceiveFifo",
+          "module": "ov013",
+          "site": 34825836,
+          "word": "0x213f634",
+          "target_module": "ov013",
+          "target": "data_ov013_0213f634",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": 0,
+      "aliases": [],
+      "interior_symbols": []
+    },
+    {
+      "owner": "data_ov013_02140060",
+      "module": "ov013",
+      "address": 34865248,
+      "graph_estimated_size": 1048576,
+      "linked_bytes": 128,
+      "linked_record": "02140060 00000080 N data_ov013_02140060",
+      "kind": "bss",
+      "initialized_ROM_payload_hash_claimed": false,
+      "incoming": [
+        {
+          "source": "WM_SetGameInfo",
+          "module": "ov013",
+          "site": 34832692,
+          "word": "0x2140060",
+          "target_module": "ov013",
+          "target": "data_ov013_02140060",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": 0,
+      "aliases": [],
+      "interior_symbols": []
+    }
+  ],
+  "source_envelopes": [
+    {
+      "owner": "WM_SetGameInfo",
+      "module": "ov013",
+      "address": 34832512,
+      "code_bytes": 184,
+      "code_sha256": "84556d67602a3b4db3a0c5189c9c0e8bdaa509871cb8908396a40e2522e43f96",
+      "source_sha256": "1ee497b5971d53dc92f1bb923c8ab529c97ce91276e2077e0af7c76c75d262b3"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "module": "ov013",
+      "address": 34824900,
+      "code_bytes": 940,
+      "code_sha256": "71eddf4cc211d9dad5f00d2eea8d26bea6deee5a230cb1dc962e2d115c970916",
+      "source_sha256": "cf29b32c384b0d406717f2e24ba9846ac198131f40b42b4818c34b737562698f"
+    }
+  ],
+  "images21": {
+    "main": {
+      "base": 33554432,
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": 33521664,
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": 41811968,
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": 33533216,
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": 34811840,
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": 34811840,
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": 34811840,
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": 34811840,
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": 34811840,
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": 34811840,
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": 34811840,
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": 34811840,
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": 34811840,
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": 34811840,
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": 34811840,
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": 34811840,
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": 34811840,
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": 34811840,
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": 34861248,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "symbols21": [
+    {
+      "path": "config/usa/arm9/dtcm/symbols.txt",
+      "sha256": "2160f52dd780fbca8a2183374f9ffd29fd110a02ae4b6453de7a94505225da99",
+      "bytes": 1553
+    },
+    {
+      "path": "config/usa/arm9/itcm/symbols.txt",
+      "sha256": "b5e02ec54f624a5f237ea9f10e0d256c438ed1ac39ecd14e5b43ca4222c00023",
+      "bytes": 4266
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov000/symbols.txt",
+      "sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+      "bytes": 5779
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov001/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov002/symbols.txt",
+      "sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+      "bytes": 65
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "sha256": "ccd9f1d0ed7ab71ac1597efd3d9a589f793200164999fb7c2524f84951a8f272",
+      "bytes": 11898
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "sha256": "b9667d76be29ea55148c25dba28ee95c83bc3f991b081ef3bd0c5e9778de8b58",
+      "bytes": 14953
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "sha256": "a129500a624a337540c02f2c5925d2588a61b1058829b8cd4e9654cac1a3342b",
+      "bytes": 5950
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov006/symbols.txt",
+      "sha256": "0dabf45c8c9b4915b6b7e947f55f54c92fe1021dd8e2001d84ff438dd596d7f3",
+      "bytes": 4001
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "sha256": "e1f5eb8d063a6a6a0d42be03a8178f87bff9553479205fc5781c0cc0416b73b7",
+      "bytes": 24011
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov008/symbols.txt",
+      "sha256": "e4d2a4c719096b2905682ba3a1d9801951f3aa4f5c4acda1a3d0fa5454b0dbbd",
+      "bytes": 7122
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/symbols.txt",
+      "sha256": "bc4fafe5c053083e75e4edb1a9dbacfb7d009a2be3b0d388e9c30097e5a854f1",
+      "bytes": 1929
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov010/symbols.txt",
+      "sha256": "82a3f428f0abff91dd4569cedf829af399d7fab2e2917184ecccdae7c99a8478",
+      "bytes": 1422
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+      "sha256": "aa6155d577810b6e79031f7392f6a4b7ee727688cd8704c2a082ea6dea51bc40",
+      "bytes": 18166
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "sha256": "b3ea09d721082e20cb2032c03ebb6431afa40bdf51a2617dbd698301a046adc3",
+      "bytes": 7170
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "sha256": "736dcc48fb8e3f64523f30139784e4ab2e7f4251a4852ad1c03e036390f6641b",
+      "bytes": 11894
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov014/symbols.txt",
+      "sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+      "bytes": 275
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/symbols.txt",
+      "sha256": "ce96cd56a7c4d9747e055c365641ae36c26f603ab86cc5f9505e2c1c8d30fc7a",
+      "bytes": 652
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov016/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov017/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "sha256": "3d673b4884951e8e6a764146a9eb91cf603c5a619aca10e14783ab87865679e9",
+      "bytes": 483259
+    }
+  ],
+  "registry": {
+    "path": "tools/renames.txt",
+    "sha256": "1e20664de5ef2c4cc24ade5dc670d3f5dc81641de3a9f68682bbb35a24701391",
+    "bytes": 173203
+  },
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "b2c2611fbaef440742cb4d4920a834035b2eb4dc8d41a942fa900c97c86f18bc",
+    "bytes": 874521
+  },
+  "direct_historical_data_rows": [],
+  "history_files": [],
+  "semantic_questions": [
+    "Callbacks route a44-byte clear across linked20/16/44 allocations; no three independent complete object assumption.",
+    "Final128-byte linked BSS interval includes caller-unwritten16 bytes beyond maximum112-byte copy; unknown tail is not padding/allocation authority.",
+    "WM_SetPortCallback and WMi_SendCommand are requested before any complete body inspection."
+  ],
+  "new_native_compiler_cache_Git_source_production_actions": 0
+}

@@ -1,0 +1,50 @@
+{
+  "base_head": "ce7d4a50edfe0c3e4493c7edcb44e7f8a410787d",
+  "input_pins": {
+    "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_independent_sdk/reviewed.tsv": {
+      "table": "1103ae6936a0219c791090dcf8a975a13721d9f8e95d319b30738bc9385e9182",
+      "verdict": "4771742cde16188b8587882e77ee2c8b0ea4ee49e5eb705e4fcbf4f873877f4e"
+    }
+  },
+  "accepted_sha256": "1103ae6936a0219c791090dcf8a975a13721d9f8e95d319b30738bc9385e9182",
+  "aliases": 4,
+  "moved": {},
+  "rewritten": {
+    "config/usa/arm9/overlays/ov013/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "before": "736dcc48fb8e3f64523f30139784e4ab2e7f4251a4852ad1c03e036390f6641b",
+      "after": "a1f328ac975225c79c3b91134f1d69cf8ae5ad26fc66a1b8d3470c22983b4e6f",
+      "tokens": 4
+    },
+    "src/ov013/WM_SetGameInfo.c": {
+      "projected_path": "src/ov013/WM_SetGameInfo.c",
+      "before": "1ee497b5971d53dc92f1bb923c8ab529c97ce91276e2077e0af7c76c75d262b3",
+      "after": "42628a0f0e50cacdce4e8dc0cc8bdfa38babe3651679ce57f54ec36bbe16abc5",
+      "tokens": 4
+    },
+    "src/ov013/WmReceiveFifo.c": {
+      "projected_path": "src/ov013/WmReceiveFifo.c",
+      "before": "cf29b32c384b0d406717f2e24ba9846ac198131f40b42b4818c34b737562698f",
+      "after": "dd0dc5475fae1cb9cdbe64e6522b5deec5e02330c70cef4156a2de3dad9df31d",
+      "tokens": 8
+    }
+  },
+  "native": [
+    {
+      "owner": "WM_SetGameInfo",
+      "path": "src/ov013/WM_SetGameInfo.c",
+      "sha256": "42628a0f0e50cacdce4e8dc0cc8bdfa38babe3651679ce57f54ec36bbe16abc5",
+      "log_sha256": "a1457cf3cd5855c5e8a296b07689319d9ebe4fff9c2f391b5f53a00b786737d5",
+      "exit_code": 0
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "path": "src/ov013/WmReceiveFifo.c",
+      "sha256": "dd0dc5475fae1cb9cdbe64e6522b5deec5e02330c70cef4156a2de3dad9df31d",
+      "log_sha256": "5939890746588009441bc8cf6a00190777e56ca2e90a1af0524fce03cdfbd737",
+      "exit_code": 0
+    }
+  ],
+  "projected_only": [],
+  "registry_sha256": "088d0cffedfa6bc08792d8e60e62075e650faaf67531e6e974759e80b932e27e"
+}

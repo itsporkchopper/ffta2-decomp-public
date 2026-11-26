@@ -1,0 +1,34 @@
+{
+  "status": "AUTHOR_STATIC_AND_ORIGINAL_EVIDENCE_PASS_PENDING_INDEPENDENT_PEER",
+  "supported": 4,
+  "held": 0,
+  "complete_native_backed_models": 4,
+  "images": 21,
+  "outgoing_physical_words": 38,
+  "target_base_literals": 4,
+  "linked_extents": [
+    20,
+    16,
+    44,
+    128
+  ],
+  "unknown_tail_bytes": 28,
+  "source_C": 2,
+  "source_tokens": 12,
+  "config_labels": 4,
+  "moves": 0,
+  "macro_changes": 0,
+  "exact_inverse": true,
+  "physical_proof": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/complete_models_ROM_and_storage_roles.json",
+    "sha256": "63f27d7d3da3aaf88b419f72bb20dbbce311beb304b9200c22e65c42c414384e",
+    "bytes": 38909
+  },
+  "projection_proof": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/001_author_review8/source_projection_and_namespace.json",
+    "sha256": "2afcd8987b243ed1aafac58e0d2f5ed9f362a2079bba87a3aa8caafde72514a0",
+    "bytes": 3362
+  },
+  "source_current_all7711_rehash": true,
+  "production_applied": false
+}
