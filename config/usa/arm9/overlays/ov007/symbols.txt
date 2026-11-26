@@ -299,8 +299,8 @@ gClanPubSlotEvaluationThresholds kind:data(any) addr:0x02142238
 gClanPubSlotEvaluationWeights kind:data(any) addr:0x02142244
 gClanPubSlotContributionWeights kind:data(any) addr:0x02142254
 gClanPubEntryHeaderResourceLoadDescriptor kind:data(any) addr:0x02142264
-data_ov007_0214226c kind:data(any) addr:0x0214226c
-data_ov007_0214227c kind:data(any) addr:0x0214227c
+gClanPubEntryHeaderTransitions kind:data(any) addr:0x0214226c
+gClanPubCompositeModesByDisplayVariant kind:data(any) addr:0x0214227c
 data_ov007_02142282 kind:data(any) addr:0x02142282
 gClanPubResourceLoadDescriptors kind:data(any) addr:0x02142284
 gMenuWidgetMessageGroupLoadDescriptors kind:data(any) addr:0x021422e4
