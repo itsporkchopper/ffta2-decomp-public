@@ -2,9 +2,9 @@
 
 extern void NameEntry_UpdateLayoutSelectorVisuals(u8 *);
 
-void NameEntry_SetLayoutSelectorFocus(u8 *o, s32 i)
+void NameEntry_SetLayoutSelectorFocus(u8 *layoutSelector, s32 layoutIndex)
 {
-    if (i >= 3) return;
-    *(s32 *)(o + 0x88) = i;
-    NameEntry_UpdateLayoutSelectorVisuals(o);
+    if (layoutIndex >= 3) return;
+    *(s32 *)(layoutSelector + 0x88) = layoutIndex;
+    NameEntry_UpdateLayoutSelectorVisuals(layoutSelector);
 }

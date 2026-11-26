@@ -3,11 +3,11 @@
 typedef struct { u16 h[8]; } E;
 extern E data_ov012_02137496[];
 
-u16 NameEntry_GetKeyboardMessageId(u8 *o, s32 x, s32 y)
+u16 NameEntry_GetKeyboardMessageId(u8 *keyboard, s32 row, s32 column)
 {
-    s32 idx;
-    if (x < 0 || x >= o[0x87]) return 0xffff;
-    if (y < 0 || y >= o[0x88]) return 0xffff;
-    idx = o[0x88] * x + y;
-    return idx + data_ov012_02137496[o[0x85]].h[o[0x86]];
+    s32 cellIndex;
+    if (row < 0 || row >= keyboard[0x87]) return 0xffff;
+    if (column < 0 || column >= keyboard[0x88]) return 0xffff;
+    cellIndex = keyboard[0x88] * row + column;
+    return cellIndex + data_ov012_02137496[keyboard[0x85]].h[keyboard[0x86]];
 }

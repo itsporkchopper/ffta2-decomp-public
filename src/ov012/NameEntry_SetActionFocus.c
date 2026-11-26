@@ -2,9 +2,9 @@
 
 extern void NameEntry_UpdateActionVisuals(u8 *);
 
-void NameEntry_SetActionFocus(u8 *o, s32 i)
+void NameEntry_SetActionFocus(u8 *actions, s32 actionIndex)
 {
-    if (i >= 2) return;
-    *(s32 *)(o + 0x88) = i;
-    NameEntry_UpdateActionVisuals(o);
+    if (actionIndex >= 2) return;
+    *(s32 *)(actions + 0x88) = actionIndex;
+    NameEntry_UpdateActionVisuals(actions);
 }

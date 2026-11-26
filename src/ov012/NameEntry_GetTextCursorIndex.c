@@ -1,6 +1,6 @@
 #include "types.h"
 
-u32 NameEntry_GetTextCursorIndex(u8 *o)
+u32 NameEntry_GetTextCursorIndex(u8 *textSlots)
 {
-    return o[0x87];
+    return textSlots[0x87];
 }

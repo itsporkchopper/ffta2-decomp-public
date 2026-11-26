@@ -1,7 +1,7 @@
 #include "types.h"
 
-void NameEntry_GetKeyboardGridDimensions(u8 *o, u32 *a, u32 *b)
+void NameEntry_GetKeyboardGridDimensions(u8 *keyboard, u32 *outRows, u32 *outColumns)
 {
-    if (a != 0) *a = o[0x87];
-    if (b != 0) *b = o[0x88];
+    if (outRows != 0) *outRows = keyboard[0x87];
+    if (outColumns != 0) *outColumns = keyboard[0x88];
 }

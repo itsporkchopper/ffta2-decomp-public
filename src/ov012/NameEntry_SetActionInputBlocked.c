@@ -1,15 +1,15 @@
 #include "types.h"
 
-typedef struct O {
+typedef struct NameEntryActionInputAccess {
     u8 pad[0x90];
-    u32 f0 : 1;
+    u32 inputBlocked : 1;
     u32 fpad : 31;
-} O;
+} NameEntryActionInputAccess;
 
-extern void NameEntry_UpdateActionVisuals(O *);
+extern void NameEntry_UpdateActionVisuals(NameEntryActionInputAccess *);
 
-void NameEntry_SetActionInputBlocked(O *o, u32 x)
+void NameEntry_SetActionInputBlocked(NameEntryActionInputAccess *actions, u32 blocked)
 {
-    if (o != 0) o->f0 = x;
-    NameEntry_UpdateActionVisuals(o);
+    if (actions != 0) actions->inputBlocked = blocked;
+    NameEntry_UpdateActionVisuals(actions);
 }

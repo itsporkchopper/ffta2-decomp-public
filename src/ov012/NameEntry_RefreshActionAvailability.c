@@ -2,23 +2,23 @@
 
 typedef struct {
     u8 pad[0x8c];
-    s32 f8c_0 : 1;
-    s32 f8c_1 : 1;
+    s32 hasTextSlots : 1;
+    s32 hasNonBlankSlot : 1;
     u8 pad2[0x1e4 - 0x90];
     void *a;
     u32 pad3[2];
-    void *b;
-    void *c;
-} O;
+    void *actions;
+    void *textSlots;
+} NameEntryActionAvailabilityAccess;
 
 extern s32 NameEntry_GetTextSlotCount(void *);
 extern s32 NameEntry_HasNonBlankSlot(void *);
 extern void NameEntry_SetActionAlternateVisual(void *, u32, u32);
 
-void NameEntry_RefreshActionAvailability(O *o)
+void NameEntry_RefreshActionAvailability(NameEntryActionAvailabilityAccess *window)
 {
-    if (NameEntry_GetTextSlotCount(o->c) == 0) o->f8c_0 = 0; else o->f8c_0 = 1;
-    NameEntry_SetActionAlternateVisual(o->b, 0, !o->f8c_0);
-    if (NameEntry_HasNonBlankSlot(o->c) != 0) o->f8c_1 = 1; else o->f8c_1 = 0;
-    NameEntry_SetActionAlternateVisual(o->b, 1, !o->f8c_1);
+    if (NameEntry_GetTextSlotCount(window->textSlots) == 0) window->hasTextSlots = 0; else window->hasTextSlots = 1;
+    NameEntry_SetActionAlternateVisual(window->actions, 0, !window->hasTextSlots);
+    if (NameEntry_HasNonBlankSlot(window->textSlots) != 0) window->hasNonBlankSlot = 1; else window->hasNonBlankSlot = 0;
+    NameEntry_SetActionAlternateVisual(window->actions, 1, !window->hasNonBlankSlot);
 }

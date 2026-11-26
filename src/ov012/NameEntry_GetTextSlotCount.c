@@ -1,6 +1,6 @@
 #include "types.h"
 
-u32 NameEntry_GetTextSlotCount(u8 *o)
+u32 NameEntry_GetTextSlotCount(u8 *textSlots)
 {
-    return o[0x85];
+    return textSlots[0x85];
 }

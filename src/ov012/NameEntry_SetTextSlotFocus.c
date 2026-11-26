@@ -1,8 +1,8 @@
 #include "types.h"
 
-void NameEntry_SetTextSlotFocus(u8 *o, s32 i)
+void NameEntry_SetTextSlotFocus(u8 *textSlots, s32 slotIndex)
 {
-    if (i >= o[0x86]) return;
-    *(s32 *)(o + 0x88) = i;
-    if (i >= 0) o[0x87] = i;
+    if (slotIndex >= textSlots[0x86]) return;
+    *(s32 *)(textSlots + 0x88) = slotIndex;
+    if (slotIndex >= 0) textSlots[0x87] = slotIndex;
 }
