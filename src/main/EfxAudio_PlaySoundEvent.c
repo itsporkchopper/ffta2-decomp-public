@@ -18,7 +18,7 @@ extern void Sound_PlayBattleEffect(s32);
 extern void Sound_SetMenuEffectVolumePercent(s32);
 extern void Sound_PlayMenuEffect(s32);
 extern u32 EventAudio_GetPlayer(s32);
-extern u32 func_020f9bdc(void);
+extern u32 DualScreen3D_GetAudioPlayer(void);
 
 void EfxAudio_PlaySoundEvent(void *a, S *descriptor)
 {
@@ -44,7 +44,7 @@ void EfxAudio_PlaySoundEvent(void *a, S *descriptor)
         return;
     }
     if (strstr(descriptor->archiveName, gEfxAudioSumnArchivePlaybackTag) == 0) return;
-    if (func_020f9bdc() == 0) return;
+    if (DualScreen3D_GetAudioPlayer() == 0) return;
     Sound_SetBattleEffectVolumePercent(100 - descriptor->vol);
-    SndPlayer_Start(func_020f9bdc(), descriptor->sequenceNumber - 1);
+    SndPlayer_Start(DualScreen3D_GetAudioPlayer(), descriptor->sequenceNumber - 1);
 }

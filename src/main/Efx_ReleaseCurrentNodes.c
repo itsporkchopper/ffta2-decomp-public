@@ -2,7 +2,7 @@
 
 extern void EfxNode_ReleaseAll(void);
 
-void func_0202f69c(void)
+void Efx_ReleaseCurrentNodes(void)
 {
     EfxNode_ReleaseAll();
 }

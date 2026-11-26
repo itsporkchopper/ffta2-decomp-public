@@ -24,7 +24,7 @@ extern void func_0203f2f8(SpriteAnimationAccess *, u32);
 extern void SpriteAnim_SetPaused(SpriteAnimationAccess *, u32);
 extern void SpriteAnim_TransferRenderState(u32, SpriteAnimationAccess *, SpriteAnimationAccess *);
 extern void func_0203e0e0(u32, SpriteAnimationAccess *);
-extern BOOL func_0203eeb8(SpriteAnimationAccess *, u32);
+extern BOOL SpriteAnim_HasDirectionBankLayers(SpriteAnimationAccess *, u32);
 extern void UnitActorManager_SetAnimationFrame(ActorManagerAccess *, ActorAnimationAccess *, u32);
 extern void UnitActor_SetPaletteUpdatesEnabled(ActorAnimationAccess *, u32);
 extern void UnitActor_PollPaletteReady(ActorManagerAccess *, ActorAnimationAccess *);
@@ -115,7 +115,7 @@ l790:
     if (preloadMode == 0) {
         entry->animation->animationFlags |= 1;
         entry->animation->animationFlags &= ~0x80;
-        if (func_0203eeb8(entry->animation, direction) == 0) direction = 0;
+        if (SpriteAnim_HasDirectionBankLayers(entry->animation, direction) == 0) direction = 0;
         UnitActor_ApplyAnimationDirection(actor, entry, direction, 0);
         actor->animationEntry = entry;
         UnitActor_PollPaletteReady(manager, actor);
@@ -180,7 +180,7 @@ lcond:
     } else {
         actor->f78 = List_Prepend(actor->f78, entry);
     }
-    if (func_0203eeb8(entry->animation, direction) == 0) direction = 0;
+    if (SpriteAnim_HasDirectionBankLayers(entry->animation, direction) == 0) direction = 0;
     UnitActor_ApplyAnimationDirection(actor, entry, direction, 0);
     func_02058248(actor, entry, (u16)animationId);
     return 0;

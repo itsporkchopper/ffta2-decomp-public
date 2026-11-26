@@ -3816,7 +3816,7 @@ src/main/EfxTransform_EvaluateLinearPathSecondMatrix.c:
     complete
     .text       start:0x02028d94 end:0x02028db8
 
-src/main/func_02029060.c:
+src/main/Efx_ReleaseCurrentTransforms.c:
     complete
     .text       start:0x02029060 end:0x0202906c
 
@@ -4040,7 +4040,7 @@ src/main/EfxNode_InitContext.c:
     complete
     .text       start:0x0202f654 end:0x0202f69c
 
-src/main/func_0202f69c.c:
+src/main/Efx_ReleaseCurrentNodes.c:
     complete
     .text       start:0x0202f69c end:0x0202f6a8
 
@@ -4356,7 +4356,7 @@ src/main/EfxNode_ReplaceResourcePointers.c:
     complete
     .text       start:0x0202ffb0 end:0x02030020
 
-src/main/func_020300a8.c:
+src/main/EfxNodeResource_RelocateKind1Tables.c:
     complete
     .text       start:0x020300a8 end:0x020300bc
 
@@ -4624,7 +4624,7 @@ src/main/EfxSequenceResource_CopyHeader.c:
     complete
     .text       start:0x02038b30 end:0x02038b68
 
-src/main/func_02038bd0.c:
+src/main/EfxSequenceResource_ProcessReleaseCommand.c:
     complete
     .text       start:0x02038bd0 end:0x02038be8
 
@@ -4636,7 +4636,7 @@ src/main/EfxSequenceResource_BindCommandDescriptor.c:
     complete
     .text       start:0x02038c34 end:0x02038c8c
 
-src/main/func_02038c8c.c:
+src/main/EfxSequenceResource_ProcessCommandRelease.c:
     complete
     .text       start:0x02038c8c end:0x02038ca8
 
@@ -4660,7 +4660,7 @@ src/main/Efx_InitSequenceContexts.c:
     complete
     .text       start:0x02038d80 end:0x02038dc4
 
-src/main/func_02038dc4.c:
+src/main/Efx_ClearCurrentSequenceContexts.c:
     complete
     .text       start:0x02038dc4 end:0x02038dd0
 
@@ -4996,7 +4996,7 @@ src/main/func_0203cafc.c:
     complete
     .text       start:0x0203cafc end:0x0203cb3c
 
-src/main/func_0203cba8.c:
+src/main/SpriteResource_GetAnimationTableStride.c:
     complete
     .text       start:0x0203cba8 end:0x0203cbb4
 
@@ -5372,7 +5372,7 @@ src/main/func_02040e5c.c:
     complete
     .text       start:0x02040e5c end:0x02040ee4
 
-src/main/func_0203ee80.c:
+src/main/SpriteAnim_ResolveDirectionBank.c:
     complete
     .text       start:0x0203ee80 end:0x0203eeb8
 
@@ -6608,7 +6608,7 @@ src/main/Obj_GetStateById.c:
     complete
     .text       start:0x0205355c end:0x02053574
 
-src/main/func_02053574.c:
+src/main/Obj_GetMessageTextStateById.c:
     complete
     .text       start:0x02053574 end:0x020535b4
 
@@ -6660,7 +6660,7 @@ src/main/func_0205448c.c:
     complete
     .text       start:0x0205448c end:0x020544b4
 
-src/main/func_02053fdc.c:
+src/main/Obj_ExchangeMessageTextModeById.c:
     complete
     .text       start:0x02053fdc end:0x02054034
 
@@ -6800,7 +6800,7 @@ src/main/func_02056700.c:
     complete
     .text       start:0x02056700 end:0x02056830
 
-src/main/func_02053cdc.c:
+src/main/Obj_SetScreenOverlayAlphaById.c:
     complete
     .text       start:0x02053cdc end:0x02053d0c
 
@@ -6824,7 +6824,7 @@ src/main/func_02053d5c.c:
     complete
     .text       start:0x02053d5c end:0x02053dd4
 
-src/main/func_02053dd4.c:
+src/main/Obj_GetRectById.c:
     complete
     .text       start:0x02053dd4 end:0x02053e10
 
@@ -7208,7 +7208,7 @@ src/main/UnitActor_QueueAnimationPreload.c:
     complete
     .text       start:0x02059b98 end:0x02059be4
 
-src/main/func_0203eeb8.c:
+src/main/SpriteAnim_HasDirectionBankLayers.c:
     complete
     .text       start:0x0203eeb8 end:0x0203eef4
 
@@ -10136,7 +10136,7 @@ src/main/func_0208364c.c:
     complete
     .text       start:0x0208364c end:0x020836a4
 
-src/main/func_020836a4.c:
+src/main/GraphicsTransferQueue_HasNoPendingTransfersOrFrees.c:
     complete
     .text       start:0x020836a4 end:0x020836e8
 
@@ -14258,7 +14258,7 @@ src/main/func_020b0bb8.c:
     complete
     .text       start:0x020b0bb8 end:0x020b0bd0
 
-src/main/func_020b0bec.c:
+src/main/UiElement_SetColor.c:
     complete
     .text       start:0x020b0bec end:0x020b0c04
 
@@ -16038,11 +16038,11 @@ src/main/func_020cb7a8.c:
     complete
     .text       start:0x020cb7a8 end:0x020cb7e0
 
-src/main/func_020cb7e0.c:
+src/main/Auction_GetAreaRewardData.c:
     complete
     .text       start:0x020cb7e0 end:0x020cb818
 
-src/main/func_020cb818.c:
+src/main/Auction_GetRewardData.c:
     complete
     .text       start:0x020cb818 end:0x020cb850
 
@@ -16058,7 +16058,7 @@ src/main/func_020cb8c0.c:
     complete
     .text       start:0x020cb8c0 end:0x020cb8f8
 
-src/main/func_020cb8f8.c:
+src/main/CharaMake_GetChoiceResultData.c:
     complete
     .text       start:0x020cb8f8 end:0x020cb930
 
@@ -16606,7 +16606,7 @@ src/main/Fog_InitializeEffectState.c:
     complete
     .text       start:0x020d6cec end:0x020d6d28
 
-src/main/func_020d6d28.c:
+src/main/EfxElement_UpdateFog.c:
     complete
     .text       start:0x020d6d28 end:0x020d6d4c
 
@@ -18158,7 +18158,7 @@ src/main/func_020dc0d4.c:
     complete
     .text       start:0x020dc0d4 end:0x020dc4f0
 
-src/main/func_020e8494.c:
+src/main/EfxElement_QueueMainBg3TilemapClear.c:
     complete
     .text       start:0x020e8494 end:0x020e84c4
 
@@ -19610,7 +19610,7 @@ src/main/DualScreen3D_SetEffectStatus.c:
     complete
     .text       start:0x020f9bcc end:0x020f9bdc
 
-src/main/func_020f9bdc.c:
+src/main/DualScreen3D_GetAudioPlayer.c:
     complete
     .text       start:0x020f9bdc end:0x020f9bec
 
@@ -19634,7 +19634,7 @@ src/main/func_020f795c.c:
     complete
     .text       start:0x020f795c end:0x020f8434
 
-src/main/func_020fa1f8.c:
+src/main/EfxElement_Reset3DRenderState.c:
     complete
     .text       start:0x020fa1f8 end:0x020fa234
 
@@ -19798,7 +19798,7 @@ src/main/MenuTransition_IsIdle.c:
     complete
     .text       start:0x02101b84 end:0x02101ba0
 
-src/main/func_02101ba0.c:
+src/main/MenuTransition_SetCompletionHold.c:
     complete
     .text       start:0x02101ba0 end:0x02101bb0
 
@@ -19866,7 +19866,7 @@ src/main/MenuGraphics_QueueSubBgPalette.c:
     complete
     .text       start:0x02101da8 end:0x02101dd8
 
-src/main/func_02101dd8.c:
+src/main/MenuGraphics_QueueSubBgPaletteUpdate.c:
     complete
     .text       start:0x02101dd8 end:0x02101df8
 

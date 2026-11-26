@@ -5,7 +5,7 @@ typedef struct C { u8 pad[0xc]; void (*cb)(s32); } C;
 extern S *gAuctionSub;
 extern void Pad_ClearPressed(void);
 extern u32 Pad_GetPressed(void);
-extern s32 func_02053574(void *);
+extern s32 Obj_GetMessageTextStateById(void *);
 extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_HasOtherHitAt(s32, u8, u8);
@@ -19,7 +19,7 @@ void AuctionSub_WaitWindowText(C *c)
     u32 r;
     Pad_ClearPressed();
     for (;;) {
-        if (func_02053574(gAuctionSub->p) == 8) {
+        if (Obj_GetMessageTextStateById(gAuctionSub->p) == 8) {
             Pad_ClearPressed();
             return;
         }

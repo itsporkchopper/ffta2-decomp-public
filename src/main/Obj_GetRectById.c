@@ -8,7 +8,7 @@ extern Obj *Obj_FindById(s32 id);
 struct Obj { u8 pad0[0x10]; u16 a, b, c, d; };
 typedef struct { u16 a, b, c, d; } R;
 typedef struct { u16 a, b; } Pt;
-void func_02053dd4(s32 id, R *out)
+void Obj_GetRectById(s32 id, R *out)
 {
     Obj *o = Obj_FindById(id);
     if (o == 0 || out == 0) return;

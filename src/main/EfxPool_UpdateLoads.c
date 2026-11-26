@@ -36,7 +36,7 @@ extern G data_02128068;
 extern D data_02127f28;
 extern s32 Efx_PollLoadRequest(u32);
 extern u32 Efx_GetLoadSize(u32);
-extern s32 func_020836a4(void);
+extern s32 GraphicsTransferQueue_HasNoPendingTransfersOrFrees(void);
 extern s32 func_02023fac(N *);
 extern void EfxPool_BeginResourceLoad(N *);
 extern void EfxPool_ImportLoadedResource(N *);
@@ -74,7 +74,7 @@ body:
             EfxPool_TryCompleteLoadCancellation(n);
             break;
         case 8:
-            if (func_020836a4() != 0) {
+            if (GraphicsTransferQueue_HasNoPendingTransfersOrFrees() != 0) {
                 if (func_02023fac(n) != 0) {
                     n->lo16 = 5;
                     data_02128068.b290 = 0;

@@ -2,7 +2,7 @@
 typedef struct { u8 pad0[0xc]; s32 kind; u8 pad1[0x290 - 0x10]; s32 f290; } Obj;
 extern Obj *Obj_FindById(s32 id);
 
-s32 func_02053fdc(s32 id, s32 v)
+s32 Obj_ExchangeMessageTextModeById(s32 id, s32 v)
 {
     Obj *o = Obj_FindById(id);
     s32 r;

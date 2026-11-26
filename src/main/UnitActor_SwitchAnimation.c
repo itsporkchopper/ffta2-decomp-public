@@ -18,7 +18,7 @@ typedef struct ActorAnimationAccess {
 extern s32 UnitActor_GetDirection(ActorAnimationAccess *b);
 extern s32 UnitActor_LoadAnimation(void *a, ActorAnimationAccess *b, s32 c, s32 e, s32 f, s32 g);
 extern void UnitActorManager_SetAnimationPaused(void *a, ActorAnimationAccess *b, s32 x);
-extern s32 func_0203eeb8(void *p, s32 d);
+extern s32 SpriteAnim_HasDirectionBankLayers(void *p, s32 d);
 extern void UnitActor_ApplyAnimationDirection(ActorAnimationAccess *b, AnimationCacheEntryAccess *s, s32 d, s32 x);
 extern s32 UnitActor_IsAnimationDirectionCompatible(ActorAnimationAccess *b, AnimationCacheEntryAccess *s, s32 d);
 extern void SpriteAnim_SetFrame(void *p, s32 x);
@@ -35,7 +35,7 @@ s32 UnitActor_SwitchAnimation(void *manager, ActorAnimationAccess *actor, s32 an
         if (UnitActor_LoadAnimation(manager, actor, animationId, e, f, g) != 0) {
             if (actor->animationEntry == 0) return 1;
             UnitActorManager_SetAnimationPaused(manager, actor, 0);
-            if (func_0203eeb8(actor->animationEntry->f10, direction) == 0) direction = 0;
+            if (SpriteAnim_HasDirectionBankLayers(actor->animationEntry->f10, direction) == 0) direction = 0;
             UnitActor_ApplyAnimationDirection(actor, actor->animationEntry, direction, 1);
             return 1;
         }
@@ -53,7 +53,7 @@ s32 UnitActor_SwitchAnimation(void *manager, ActorAnimationAccess *actor, s32 an
         }
         animationChanged = 1;
     }
-    if (func_0203eeb8(actor->animationEntry->f10, direction) == 0) direction = 0;
+    if (SpriteAnim_HasDirectionBankLayers(actor->animationEntry->f10, direction) == 0) direction = 0;
     if (actor->animationEntry != 0 && UnitActor_IsAnimationDirectionCompatible(actor, actor->animationEntry, direction) == 0) {
         UnitActor_ApplyAnimationDirection(actor, actor->animationEntry, direction, 0);
         SpriteAnim_SetFrame(actor->animationEntry->f10, 0);

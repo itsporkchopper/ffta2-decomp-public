@@ -2,7 +2,7 @@
 
 extern void Efx_ClearSequenceContexts(void);
 
-void func_02038dc4(void)
+void Efx_ClearCurrentSequenceContexts(void)
 {
     Efx_ClearSequenceContexts();
 }

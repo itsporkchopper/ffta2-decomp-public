@@ -1,5 +1,5 @@
 #include "types.h"
-u32 func_0203eeb8(u8 *o, u32 k)
+u32 SpriteAnim_HasDirectionBankLayers(u8 *o, u32 k)
 {
     u8 w = k & 1;
     u32 *p = (u32 *)(o + w * 16);

@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *gGraphicsTransferState;
-BOOL func_020836a4(void)
+BOOL GraphicsTransferQueue_HasNoPendingTransfersOrFrees(void)
 {
     u8 *p = gGraphicsTransferState;
     if (p == 0) return 1;

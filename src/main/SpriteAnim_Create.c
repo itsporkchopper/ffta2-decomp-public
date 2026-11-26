@@ -2,7 +2,7 @@
 
 extern u8 *SpriteAnim_FindFree(void *g);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern s32 func_0203cba8(void *p);
+extern s32 SpriteResource_GetAnimationTableStride(void *p);
 extern BOOL SpriteResource_HasAnimationLayer(void *c, u32 a, u32 b, s32 i, s32 j);
 extern void SpriteAnim_SetDirection(void *e, s32 v);
 extern void SpriteResource_RequestAnimation(void *c, u32 a, u32 b, u32 c3, u32 d);
@@ -37,7 +37,7 @@ u8 *SpriteAnim_Create(G *g, u32 a, u32 b, u32 c, u32 d)
     *(u16 *)(e + 0x14a) = b;
     *(u32 *)(e + 0xc) = b | (a << 16);
     *(u32 *)(e + 8) = *(u32 *)(e + 8) + 1;
-    func_0203cba8(g->fa0->f3dd4);
+    SpriteResource_GetAnimationTableStride(g->fa0->f3dd4);
     i = 0;
     goto co;
 bo:

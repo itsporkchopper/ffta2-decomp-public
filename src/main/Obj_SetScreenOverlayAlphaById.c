@@ -6,7 +6,7 @@ extern G gObjManager;
 extern Obj *Obj_FindById(s32 id);
 
 struct Obj { u8 pad[0x197]; u8 f197; };
-void func_02053cdc(s32 id, u32 v)
+void Obj_SetScreenOverlayAlphaById(s32 id, u32 v)
 {
     Obj *o = Obj_FindById(id);
     if (o == 0) return;

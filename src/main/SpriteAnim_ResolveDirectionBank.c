@@ -1,6 +1,6 @@
 #include "types.h"
 
-u32 func_0203ee80(u8 *o, u32 k)
+u32 SpriteAnim_ResolveDirectionBank(u8 *o, u32 k)
 {
     u32 *p;
     u32 w;

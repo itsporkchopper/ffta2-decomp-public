@@ -18,7 +18,7 @@ typedef struct {
 
 extern u32 UiColor_Get(u32 a);
 
-void func_020b0bec(O *o, u32 v)
+void UiElement_SetColor(O *o, u32 v)
 {
     o->h1e = UiColor_Get(v);
 }

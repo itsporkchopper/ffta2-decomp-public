@@ -25,8 +25,8 @@ extern void func_020d29d4(Q *);
 extern void func_020d6b50(Q *);
 extern void Fog_CleanupEffectState(Q *);
 extern void func_02041560(Q *);
-extern void func_020e8494(Q *);
-extern void func_020fa1f8(Q *);
+extern void EfxElement_QueueMainBg3TilemapClear(Q *);
+extern void EfxElement_Reset3DRenderState(Q *);
 
 void EfxElement_Release(Q *element, R *node)
 {
@@ -50,10 +50,10 @@ void EfxElement_Release(Q *element, R *node)
         func_02041560(element);
         break;
     case 0xe:
-        func_020e8494(element);
+        EfxElement_QueueMainBg3TilemapClear(element);
         break;
     case 0x10:
-        func_020fa1f8(element);
+        EfxElement_Reset3DRenderState(element);
         break;
     }
     if (node->freeHead != 0) {

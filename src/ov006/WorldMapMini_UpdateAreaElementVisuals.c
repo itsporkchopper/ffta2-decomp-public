@@ -31,7 +31,7 @@ extern F *func_020afe8c(void *, s32);
 extern s32 func_020e89b4(s32);
 extern s32 func_020e8a70(s32);
 extern s32 func_020e88e8(s32);
-extern void func_020b0bec(void *, u32);
+extern void UiElement_SetColor(void *, u32);
 extern void func_020b0b68(void *, u32);
 extern u32 func_020b0b98(void *);
 extern void UiImage_SetTextureRectIndex(void *, u32);
@@ -71,7 +71,7 @@ void WorldMapMini_UpdateAreaElementVisuals(s32 id, u8 *obj, u32 k)
             c = data_ov006_02136200->b50;
         }
     }
-    func_020b0bec(t, buf.b[k]);
+    UiElement_SetColor(t, buf.b[k]);
     func_020b0b68(t, c);
     t = func_020afe8c(UiElement_FindById(obj + 0x24, 0x14), im);
     if (y == 0x20 || x != 0) {

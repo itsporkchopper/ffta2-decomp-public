@@ -3,7 +3,7 @@
 extern const u16 data_ov012_0213745c[];
 extern const u16 data_ov012_0213745e[];
 extern void UiObj_ShowTree(u32);
-extern u8 *func_020cb8f8(s32);
+extern u8 *CharaMake_GetChoiceResultData(s32);
 extern void func_020bd3a0(u32);
 extern void func_020bd3c0(u32);
 extern void func_020bd3e0(u32);
@@ -32,7 +32,7 @@ void CharaMake_ApplyChoiceResult(u8 *self) {
     i = 0;
     goto cond;
 body:
-    resultRecord = func_020cb8f8(i);
+    resultRecord = CharaMake_GetChoiceResultData(i);
     if (resultRecord[0] == key) {
         func_020bd3a0(resultRecord[3]);
         func_020bd3c0(resultRecord[4]);

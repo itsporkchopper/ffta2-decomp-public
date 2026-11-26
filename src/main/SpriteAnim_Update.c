@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_0203ee80(void *e, u32 b);
+extern u32 SpriteAnim_ResolveDirectionBank(void *e, u32 b);
 extern u32 SpriteAnim_GetLayerResourceIds(void *e, s32 i, u16 *a, u16 *b);
 extern u32 List_FindByKey(void *l, u32 k);
 extern s32 func_0209171c(void);
@@ -50,7 +50,7 @@ void SpriteAnim_Update(G *g, E *e)
     u32 key;
     u32 res;
 
-    w = func_0203ee80(e, e->f143);
+    w = SpriteAnim_ResolveDirectionBank(e, e->f143);
     if ((e->f144 & 0x1000) == 0) {
         B = A = 0;
         ok1 = 1;
