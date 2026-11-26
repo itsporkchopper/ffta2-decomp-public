@@ -4,7 +4,7 @@ typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
 
 #pragma opt_strength_reduction off
-void func_ov004_0213acc4(void)
+void Auction_ResetBidderSchedulingState(void)
 {
     int i = 0;
     int z = i;

@@ -18,7 +18,7 @@ typedef struct {
 extern u8 gAuction[];
 extern s32 func_020e8b6c(void);
 
-s32 func_ov004_0213cf50(void)
+s32 Auction_IsBidderOrderValueLimitReached(void)
 {
     s32 i = 0;
     goto c;

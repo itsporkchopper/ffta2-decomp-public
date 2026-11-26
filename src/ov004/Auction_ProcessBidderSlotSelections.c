@@ -11,7 +11,7 @@ typedef struct { u8 pad[10]; u16 f[5]; } S;
 #define INC(n) S_->f[n] += 1; if (S_->f[n] > 0x3e7) S_->f[n] = 0x3e7
 
 #pragma opt_strength_reduction off
-void func_ov004_02137a78(S *S_)
+void Auction_ProcessBidderSlotSelections(S *S_)
 {
     int i;
     i = 0;

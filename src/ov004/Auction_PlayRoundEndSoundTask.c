@@ -7,7 +7,7 @@ typedef struct {
 
 extern void Auction_PlaySound(s32);
 
-void func_ov004_0213d064(Arg *arg)
+void Auction_PlayRoundEndSoundTask(Arg *arg)
 {
     arg->cb(0x10);
     Auction_PlaySound(0x801a);

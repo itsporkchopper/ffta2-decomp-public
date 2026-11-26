@@ -15,9 +15,9 @@ extern void Auction_SetSpriteUpdatesPaused(s32);
 extern void Task_Pause(s32);
 extern void Task_Resume(s32);
 extern void func_020e7e38(s32);
-extern s32 func_ov004_0213c99c(C *, s32, s32);
+extern s32 Auction_ShowRoundExitChoiceMessage(C *, s32, s32);
 extern void Efx_RequestHandleRelease(s32);
-extern void func_ov004_0213a468(C *);
+extern void Auction_WaitForBidderTaskListEmpty(C *);
 extern void Auction_RegisterInputHitRects(void);
 
 s32 Auction_HandleRoundExitChoiceInput(C *a, u32 keys)
@@ -43,7 +43,7 @@ b1:
 c1:
     if (i < 32) goto b1;
     func_020e7e38(1);
-    r = func_ov004_0213c99c(a, 0xabe5, 0x40);
+    r = Auction_ShowRoundExitChoiceMessage(a, 0xabe5, 0x40);
     Auction_SetSpriteUpdatesPaused(0);
     gAuction.d->f9a0 = 0;
     Task_Resume(gAuction.d->d58);
@@ -69,7 +69,7 @@ b2:
         i++;
 c2:
         if (i < 32) goto b2;
-        func_ov004_0213a468(a);
+        Auction_WaitForBidderTaskListEmpty(a);
     } else {
         i = 0;
         goto c3;

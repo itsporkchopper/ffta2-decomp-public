@@ -22,7 +22,7 @@ extern u8 gAuction[];
 extern s8 data_021318a6;
 extern s32 func_020e8900(s32);
 extern s32 func_020e8b6c(void);
-extern s32 func_ov004_02137c34(void);
+extern s32 Auction_HasPendingBidderNodeMotion(void);
 
 void func_ov004_0213ce44(C *a)
 {
@@ -75,7 +75,7 @@ c:
     if (i < func_020e8b6c()) goto b;
 out:
     for (;;) {
-        if (func_ov004_02137c34() == 0) return;
+        if (Auction_HasPendingBidderNodeMotion() == 0) return;
         a->cb(1);
     }
 }

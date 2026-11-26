@@ -16,7 +16,7 @@ extern int Auction_LoadItemIconAndGetBankIndex(void *, int);
 extern void Auction_ShowMessageAndWaitForInput(void *, int);
 extern void Auction_ReleaseItemIcon(int);
 
-void func_ov004_02139de4(void *a)
+void Auction_ShowRoundOpeningMessage(void *a)
 {
     int r;
     int h;

@@ -13,7 +13,7 @@ typedef struct {
     u8 l, m, n, o;
 } S;
 
-void func_ov004_02135920(u8 *self, s32 x, s32 y, u32 p, s32 n)
+void Auction_DrawSlotAtlasCell(u8 *self, s32 x, s32 y, u32 p, s32 n)
 {
     S s;
     u32 r4;

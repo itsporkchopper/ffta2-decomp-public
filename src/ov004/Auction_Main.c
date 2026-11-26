@@ -48,7 +48,7 @@ extern G gAuction;
 extern s8 data_021318a6;
 
 extern u8 *func_020e89a0(void);
-extern void func_ov004_02136d70(C *);
+extern void Auction_InitializeRuntimeResources(C *);
 extern void Auction_CreateSpriteSystem(void);
 extern s32 Auction_IsSpriteSystemReady(void);
 extern u8 *SaveData_GetMainBlock(void);
@@ -61,28 +61,28 @@ extern void Auction_QueueMainTilemaps(void);
 extern void Task_Pause(void *);
 extern s32 func_ov004_0213932c(C *);
 extern s32 UiObj_Create(s32, s32, void *, s32);
-extern void func_ov004_02135ca4(void);
+extern void Auction_HandleBidderDisplayMessage(void);
 extern void Auction_HandleBlinkIndicatorMessage(void);
 extern void Auction_InitializeBidderDisplaySprites(C *);
 extern void Task_Resume(void *);
 extern s32 Auction_CreateTextObject(s32, s32, s32);
 extern void func_ov004_02133fb8(s32);
 extern void func_020e8964(C *, s32);
-extern void func_ov004_02139de4(C *);
+extern void Auction_ShowRoundOpeningMessage(C *);
 extern void Auction_RunBlinkSpriteMessageSequence(C *);
 extern void Auction_RegisterInputHitRects(void);
 extern s32 EventAudio_GetPlayer(s32);
 extern void func_ov004_0213ce44(C *);
 extern void SndPlayer_FadeVolume(s32, s32, s32);
-extern void func_ov004_0213d01c(void);
-extern void func_ov004_0213d064(void);
+extern void Auction_PlayRoundStartSoundTask(void);
+extern void Auction_PlayRoundEndSoundTask(void);
 extern void Auction_ProcessBidderStateAndCountdownTask(void);
 extern s32 func_020d0f6c(s32, s32, s32);
 extern void func_020d0f7c(s32, s32);
 extern s32 Efx_GetHandleStatus(s32);
 extern void Task_Kill(void *);
 extern void Auction_PlaySound(s32);
-extern void func_ov004_0213acc4(void);
+extern void Auction_ResetBidderSchedulingState(void);
 extern void Auction_InitializeBidderCountdowns(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetHeld(void);
@@ -91,18 +91,18 @@ extern s32 Touch_GetPos(u8 *, u8 *);
 extern s32 HitRects_FindAt(void *, s32, s32, s32);
 extern void func_020ca4ac(void);
 extern void Auction_HandleBidderSlotInput(u32, u32);
-extern void func_ov004_02137a78(void *);
+extern void Auction_ProcessBidderSlotSelections(void *);
 extern void Auction_UpdateRankMatchedBidderRequests(s32, void *);
 extern void Auction_WriteBidderSlotTilemap(void);
-extern s32 func_ov004_02137c34(void);
+extern s32 Auction_HasPendingBidderNodeMotion(void);
 extern void Auction_UpdateBidderAnimationRequests(void);
 extern void Auction_RunBidderRankEffects(C *);
 extern void Auction_RunPendingBidderSlotEffects(C *);
-extern s32 func_ov004_0213cf50(void);
+extern s32 Auction_IsBidderOrderValueLimitReached(void);
 extern s32 Auction_HandleRoundExitChoiceInput(C *, u32);
 extern void Auction_UnregisterInputHitRects(void);
 extern s32 func_020e8b6c(void);
-extern void func_ov004_0213a468(C *);
+extern void Auction_WaitForBidderTaskListEmpty(C *);
 extern void Auction_BuildBidderOrderWithRandomTies(void);
 extern void func_ov004_02139840(C *, s32, s32);
 extern void Auction_IncrementSpecialBidderOrderCounter(void *);
@@ -138,7 +138,7 @@ void Auction_Main(C *a)
     u8 *r4;
 
     g = func_020e89a0();
-    func_ov004_02136d70(a);
+    Auction_InitializeRuntimeResources(a);
     data_021318a6 = DD->sa[DD->k];
     Auction_CreateSpriteSystem();
     i = 1;
@@ -180,7 +180,7 @@ top:
     Task_Pause(h14);
     if (func_ov004_0213932c(a) != 0) goto end;
     DD->cnt = 0;
-    DD->h34 = UiObj_Create(0, 0x7c, func_ov004_02135ca4, 0);
+    DD->h34 = UiObj_Create(0, 0x7c, Auction_HandleBidderDisplayMessage, 0);
     if (((FlagA1 *)(g + 0xa1))->bit4 == 0) {
         DD->h38 = UiObj_Create(0, 0x80, Auction_HandleBlinkIndicatorMessage, 0);
     }
@@ -195,7 +195,7 @@ top:
     Auction_QueueMainTilemaps();
     a->cb(4);
     func_020e8964(a, 0);
-    func_ov004_02139de4(a);
+    Auction_ShowRoundOpeningMessage(a);
     Auction_RunBlinkSpriteMessageSequence(a);
     Auction_RegisterInputHitRects();
     s8v = EventAudio_GetPlayer(0);
@@ -204,7 +204,7 @@ top:
         SndPlayer_FadeVolume(s8v, 0x3c, 0x32);
         a->cb(0x3c);
     }
-    r4 = Task_Create(6, func_ov004_0213d01c, 0x400, a->x);
+    r4 = Task_Create(6, Auction_PlayRoundStartSoundTask, 0x400, a->x);
     r10 = func_020d0f6c(6, 0, 0);
     func_020d0f7c(r10, 1);
 w3:
@@ -222,7 +222,7 @@ w3:
         SndPlayer_FadeVolume(s8v, 0x3c, 0x64);
         a->cb(0x3c);
     }
-    func_ov004_0213acc4();
+    Auction_ResetBidderSchedulingState();
     DD->flag = 1;
     (*p10)++;
     if (*p10 > 999) *p10 = 999;
@@ -261,7 +261,7 @@ loop:
     if (DD->cur < DD->lim) {
         s32 t = DD->tab[DD->cur];
         if (t >= 0 && DD->cnt == t) {
-            func_ov004_02137a78(p10);
+            Auction_ProcessBidderSlotSelections(p10);
             Auction_UpdateRankMatchedBidderRequests(DD->cur, p10);
             Auction_WriteBidderSlotTilemap();
             Auction_QueueMainTilemaps();
@@ -271,7 +271,7 @@ loop:
             Auction_PlaySound(0x8018);
             Auction_UpdateBidderAnimationRequests();
 w4:
-            if (func_ov004_02137c34() != 0) {
+            if (Auction_HasPendingBidderNodeMotion() != 0) {
                 a->cb(1);
                 goto w4;
             }
@@ -283,7 +283,7 @@ w5:
                 goto w5;
             }
             DD->d84 = 0;
-            if (func_ov004_0213cf50() != 0) {
+            if (Auction_IsBidderOrderValueLimitReached() != 0) {
                 s18 = 1;
                 goto after;
             }
@@ -334,7 +334,7 @@ b7:
         i++;
 c7:
         if (i < 0x20) goto b7;
-        func_ov004_0213a468(a);
+        Auction_WaitForBidderTaskListEmpty(a);
         if (s8v != 0) {
             SndPlayer_FadeVolume(s8v, 0x3c, 0x32);
             a->cb(0x3c);
@@ -342,7 +342,7 @@ c7:
         Auction_UnregisterInputHitRects();
         Auction_PlaySound(0x801d);
         a->cb(0x18);
-        r4 = Task_Create(6, func_ov004_0213d064, 0x400, a->x);
+        r4 = Task_Create(6, Auction_PlayRoundEndSoundTask, 0x400, a->x);
         r10 = func_020d0f6c(7, 0, 0);
         func_020d0f7c(r10, 1);
 w8:
@@ -390,7 +390,7 @@ b10:
     i++;
 c10:
     if (i < 0x20) goto b10;
-    func_ov004_0213a468(a);
+    Auction_WaitForBidderTaskListEmpty(a);
     Task_Kill(h0c);
     DD->flag = 0;
     DD->k = DD->k + 1;

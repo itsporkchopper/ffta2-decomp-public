@@ -15,7 +15,7 @@ extern void UiObj_RestoreRenderCounters(void *self);
 extern s32 Stub_ReturnZero(void *self, s32 a);
 extern void Auction_PlaySound(s32 a);
 extern void Auction_DrawDecimalDigits(u8 *self, s16 x, s32 pal, u32 tile, s32 value, s32 flag);
-extern void func_ov004_02135920(u8 *self, s32 x, s32 y, u32 p, s32 n);
+extern void Auction_DrawSlotAtlasCell(u8 *self, s32 x, s32 y, u32 p, s32 n);
 extern void func_ov004_021359d8(u8 *self, s32 a, s32 b, s32 c);
 extern void func_ov004_02135a2c(u8 *self, s32 a, s32 b, s32 c);
 extern void Auction_DrawProgressGauge(u8 *self);
@@ -29,7 +29,7 @@ extern void func_020a4600(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
-s32 func_ov004_02135ca4(u8 *self, s32 *msg)
+s32 Auction_HandleBidderDisplayMessage(u8 *self, s32 *msg)
 {
     s32 k;
     s32 base;
@@ -162,7 +162,7 @@ s32 func_ov004_02135ca4(u8 *self, s32 *msg)
                     } else {
                         func_ov004_021359d8(self, (s16)r4, (s16)v10, 0xfa0);
                     }
-                    func_ov004_02135920(self, (s16)(r4 + 0x10), (s16)(v10 + 0x1d), 0xfa0, W32(0x68));
+                    Auction_DrawSlotAtlasCell(self, (s16)(r4 + 0x10), (s16)(v10 + 0x1d), 0xfa0, W32(0x68));
                     Auction_DrawDecimalDigits(self, (s16)(r4 + 0x2c), (s16)(v10 + 0x2c), 0x1388,
                                         **(u8 **)((u8 *)ent + W32(0x68) * 4), 0);
                 }

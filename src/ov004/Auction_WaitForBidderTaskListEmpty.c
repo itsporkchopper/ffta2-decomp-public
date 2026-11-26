@@ -5,7 +5,7 @@ extern G gAuction;
 typedef struct { u32 pad[3]; void (*cb)(int); } A;
 
 #pragma opt_strength_reduction off
-void func_ov004_0213a468(A *arg)
+void Auction_WaitForBidderTaskListEmpty(A *arg)
 {
     u8 *b;
     int i;

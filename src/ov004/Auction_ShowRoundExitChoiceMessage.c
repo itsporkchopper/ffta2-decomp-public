@@ -46,7 +46,7 @@ static inline void set_en(void)
     *(volatile u16 *)0x4000304 |= 0x8000;
 }
 
-s32 func_ov004_0213c99c(C *self, s32 id, s32 unused)
+s32 Auction_ShowRoundExitChoiceMessage(C *self, s32 id, s32 unused)
 {
     s32 r = 0;
     s32 k;

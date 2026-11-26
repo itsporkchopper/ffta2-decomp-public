@@ -3,7 +3,7 @@
 extern void Auction_InitializeBidderSlots(void);
 extern void func_ov004_0213cdc4(void);
 extern void func_ov004_02136634(int);
-extern void func_ov004_0213acc4(void);
+extern void Auction_ResetBidderSchedulingState(void);
 extern void Auction_CreateBidderSpriteContexts(int);
 extern void func_ov004_02138cfc(int, int, int);
 extern void Auction_WaitAndReleaseBidderSpriteContexts(int);
@@ -17,7 +17,7 @@ void func_ov004_021390e0(int a, int b, int c)
         func_ov004_0213cdc4();
         func_ov004_02136634(data_021318a6);
     }
-    func_ov004_0213acc4();
+    Auction_ResetBidderSchedulingState();
     Auction_CreateBidderSpriteContexts(a);
     func_ov004_02138cfc(a, b, c);
     Auction_WaitAndReleaseBidderSpriteContexts(a);

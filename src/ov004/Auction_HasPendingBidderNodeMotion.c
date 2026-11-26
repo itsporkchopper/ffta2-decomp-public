@@ -12,7 +12,7 @@ extern G gAuction;
 
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
-int func_ov004_02137c34(void)
+int Auction_HasPendingBidderNodeMotion(void)
 {
     int i, j;
     D *d;

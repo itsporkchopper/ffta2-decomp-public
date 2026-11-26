@@ -75,7 +75,7 @@ extern void Auction_UpdateScriptAndBlinkSprites(void);
 #define W32(o) (*(s32 *)(Q + (o)))
 #define WAIT(c) for (;;) { if (c) break; ((Self *)self)->cb(1); }
 
-void func_ov004_02136d70(u8 *self)
+void Auction_InitializeRuntimeResources(u8 *self)
 {
     struct { u32 a; u32 b; u8 c, d, e, f; } sp;
     s32 o0, o1, o2, o3, o4_, o5, o6, o7;

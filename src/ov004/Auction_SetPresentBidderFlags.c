@@ -12,7 +12,7 @@ extern int SaveData_GetFlag(int);
 #define K(i) (*(s8 *)(gAuction.p + (i) * 0x118 + 0x127))
 
 #pragma opt_strength_reduction off
-void func_ov004_02139198(void)
+void Auction_SetPresentBidderFlags(void)
 {
     int i;
     SaveData_GetByteVariable(0x16);
