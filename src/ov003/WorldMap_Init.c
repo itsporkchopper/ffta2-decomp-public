@@ -144,7 +144,7 @@ extern void SndPlayer_Start(s32, s32);
 extern void WorldMap_HandleAirLineMessage(void);
 extern void WorldMap_HandleMapViewMessage(void);
 extern void WorldMap_HandleAreaTextureMessage(void);
-extern void func_ov003_0213673c(void);
+extern void WorldMap_HandleAreaViewOverlayMessage(void);
 extern void func_ov003_02135b84(void);
 extern void func_ov003_02135c48(void);
 extern void func_ov003_02135d80(void);
@@ -317,7 +317,7 @@ void WorldMap_Init(Self *self)
     gWorldMap->f140 = func_020cb20c(0);
     gWorldMap->f144 = UiObj_Create(0, 0x7c, WorldMap_HandleMapViewMessage, 0);
     gWorldMap->f148 = UiObj_Create(0, 0x7c, WorldMap_HandleAreaTextureMessage, 0);
-    gWorldMap->f16c = UiObj_Create(0, 0x7c, func_ov003_0213673c, 0);
+    gWorldMap->f16c = UiObj_Create(0, 0x7c, WorldMap_HandleAreaViewOverlayMessage, 0);
     gWorldMap->f14c = UiObj_Create(0, 0x7c, func_ov003_02135b84, 0);
     gWorldMap->f150 = UiObj_Create(0, 0x7c, func_ov003_02135c48, 0);
     gWorldMap->f154 = UiObj_Create(0, 0x7c, func_ov003_02135d80, 0);

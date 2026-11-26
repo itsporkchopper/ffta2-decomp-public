@@ -21,7 +21,7 @@ extern void UiElement_SetVisibleWithChildren(void *, u32);
 extern void UiElement_UpdateImagePolygonIds(void *);
 extern u32 Stub_ReturnZero(Obj *, u32);
 
-u32 func_ov003_0213673c(Obj *o, u32 *ev)
+u32 WorldMap_HandleAreaViewOverlayMessage(Obj *o, u32 *ev)
 {
     R *r;
     void *h;

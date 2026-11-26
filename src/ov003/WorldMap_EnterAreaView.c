@@ -80,7 +80,7 @@ extern const s8 (gWorldMapAreaPointIndices[]);
 
 extern s32 UiObj_Create(s32, s32, void *, s32);
 extern void UiObj_ShowTree(s32);
-extern void func_ov003_02136128(void);
+extern void WorldMap_HandleAreaLabelMessage(void);
 extern void WorldMap_BlendPalette(u16 *, u16 *, u16 *, u32, int);
 extern void func_020a3884(void *, u32, void *, u32);
 extern void WorldMap_ReleaseListedEffects(void);
@@ -106,7 +106,7 @@ void WorldMap_EnterAreaView(Self *self, s32 flag, P *tbl, s32 idx)
     s32 w;
     s32 j;
 
-    gWorldMap->f160 = UiObj_Create(0, 0x7c, func_ov003_02136128, 0);
+    gWorldMap->f160 = UiObj_Create(0, 0x7c, WorldMap_HandleAreaLabelMessage, 0);
     UiObj_ShowTree(gWorldMap->f160);
     mi = gWorldMap->mi;
     b = (T8 *)((u8 *)gWorldMap + 0x3a0);

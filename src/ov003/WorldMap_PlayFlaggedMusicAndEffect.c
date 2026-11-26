@@ -19,7 +19,7 @@ extern void func_020d0f0c(u32 a, u32 b);
 extern s32 Efx_GetHandleStatus(u32 a);
 extern void WorldMap_ReleaseEffectSlot(N *a);
 
-u32 func_ov003_02139d40(u32 *a)
+u32 WorldMap_PlayFlaggedMusicAndEffect(u32 *a)
 {
     N *n;
     if (SaveData_GetFlag(0x2c) != 0) {

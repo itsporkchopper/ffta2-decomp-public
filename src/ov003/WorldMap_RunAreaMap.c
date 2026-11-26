@@ -83,12 +83,12 @@ extern u32 func_ov003_0213d2dc(void);
 extern void func_020cab04(Self *, s32);
 extern void func_ov003_02139e78(Self *, s32, s32);
 extern void WorldMap_UpdateAuctionState(Self *);
-extern s32 func_ov003_021388c0(void);
+extern s32 WorldMap_HasPendingNodeStateEffects(void);
 extern u16 Pad_GetPressed(void);
 extern u16 Pad_GetHeld(void);
 extern u16 Pad_GetRepeat(void);
 extern u16 Touch_GetFlags(void);
-extern s32 func_ov003_0213d348(void);
+extern s32 WorldMap_HitTestSelectedNode(void);
 extern s32 WorldMap_IsMenuButtonTouched(void);
 extern void func_020ca4ac(void);
 extern u16 WorldMap_AddAreaMapTouchDirectionKeys(u32);
@@ -223,7 +223,7 @@ c2:
     gWorldMap->b8391 = prev;
     for (;;) {
         WorldMap_UpdateAuctionState(self);
-        if (func_ov003_021388c0() != 0) {
+        if (WorldMap_HasPendingNodeStateEffects() != 0) {
             fl = 0;
             keys = 0;
             keys2 = 0;
@@ -236,7 +236,7 @@ c2:
         }
         if (keys == 0 && k != 0) {
             if (k & 4) {
-                cur = func_ov003_0213d348();
+                cur = WorldMap_HitTestSelectedNode();
             } else if (k & 2) {
                 if (WorldMap_IsMenuButtonTouched() != 0) {
                     fl = 0x400;

@@ -23,7 +23,7 @@ extern void EventScript_RequestQueueStart(void);
 extern s32 EventScript_IsQueueActive(void);
 extern void func_020cab04(u32 *a, u32 b);
 extern void func_020caa84(u32 *a, u32 b);
-extern void func_ov003_02139d40(u32 *a);
+extern void WorldMap_PlayFlaggedMusicAndEffect(u32 *a);
 extern s32 func_02100c54(void);
 
 u32 func_ov003_02139e78(u32 *a, s32 b, s32 c)
@@ -90,7 +90,7 @@ four:
             goto after;
         }
 other:
-        func_ov003_02139d40(a);
+        WorldMap_PlayFlaggedMusicAndEffect(a);
         func_020cab04(a, 1);
         if (t != 3) SaveData_SetFlag(0x7c2, 1);
         func_020caa84(a, t);

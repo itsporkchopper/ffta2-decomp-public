@@ -13,7 +13,7 @@ extern void func_020b0468(void *a, u32 b);
 extern void UiObj_SetDrawPriority(void *a, u32 b);
 extern u32 Stub_ReturnZero(void *a, u32 b);
 
-u32 func_ov003_02136128(O *a, u32 *b)
+u32 WorldMap_HandleAreaLabelMessage(O *a, u32 *b)
 {
     T *t;
     u32 f;

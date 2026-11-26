@@ -5,7 +5,7 @@ extern G *gWorldMap;
 extern s32 SaveData_GetByteVariable(u32 a);
 extern s32 SaveData_GetFlag(u16 a);
 
-BOOL func_ov003_021388c0(void)
+BOOL WorldMap_HasPendingNodeStateEffects(void)
 {
     s32 i;
     u8 *p = gWorldMap->t + SaveData_GetByteVariable(0x16) * 8;

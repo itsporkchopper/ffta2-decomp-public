@@ -7,7 +7,7 @@ typedef struct {
 } S;
 extern S *gWorldMap;
 extern s32 Touch_GetPos(u8 *x, u8 *y);
-s32 func_ov003_0213d348(void)
+s32 WorldMap_HitTestSelectedNode(void)
 {
     u8 x;
     u8 y;
