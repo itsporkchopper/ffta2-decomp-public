@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern s32 Unit_CalculateDerivedProperty(s32, s32, s32);
-extern s32 func_ov011_0213d448(s32 *, s32 *);
+extern s32 UnitSort_CompareAssignedNumbers(s32 *, s32 *);
 
 s32 func_ov011_0213d5d0(s32 *a, s32 *b) {
     s32 x = *b;
@@ -10,5 +10,5 @@ s32 func_ov011_0213d5d0(s32 *a, s32 *b) {
     if (d != 0) {
         return d;
     }
-    return func_ov011_0213d448(a, b);
+    return UnitSort_CompareAssignedNumbers(a, b);
 }

@@ -36,7 +36,7 @@ extern void MI_CpuFill8(void *, s32, s32);
 extern u32 Unit_GetProperty(u32, s32);
 extern u8 Unit_GetBattleSlotProperty(u32, s32);
 extern void Array_SortRecordsWithWorkspace(void *, void *, s32, s32, s32 (*)(void *, void *));
-extern s32 func_ov011_0213d448(void *, void *);
+extern s32 UnitSort_CompareAssignedNumbers(void *, void *);
 
 static inline void *alloc(s32 sz) {
     s32 ge;
@@ -113,9 +113,9 @@ body:
     i++;
 cond:
     if (i < self->n7) goto body;
-    if (a > 1) Array_SortRecordsWithWorkspace(work.stk, work.groups.A, 4, a, func_ov011_0213d448);
-    if (b > 1) Array_SortRecordsWithWorkspace(work.stk, work.groups.B, 4, b, func_ov011_0213d448);
-    if (c > 1) Array_SortRecordsWithWorkspace(work.stk, work.groups.C, 4, c, func_ov011_0213d448);
+    if (a > 1) Array_SortRecordsWithWorkspace(work.stk, work.groups.A, 4, a, UnitSort_CompareAssignedNumbers);
+    if (b > 1) Array_SortRecordsWithWorkspace(work.stk, work.groups.B, 4, b, UnitSort_CompareAssignedNumbers);
+    if (c > 1) Array_SortRecordsWithWorkspace(work.stk, work.groups.C, 4, c, UnitSort_CompareAssignedNumbers);
     MI_CpuFill8(work.list, 0, 0x60);
     k = 0;
     flag = chk(cur, 8, 1);

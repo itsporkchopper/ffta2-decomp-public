@@ -1,14 +1,14 @@
 #include "types.h"
 
 extern s32 Unit_GetProperty(s32, s32);
-extern s32 func_ov011_0213d448(s32 *, s32 *);
+extern s32 UnitSort_CompareAssignedNumbers(s32 *, s32 *);
 
-s32 func_ov011_0213d474(s32 *a, s32 *b) {
+s32 UnitSort_CompareGrowthStageDescending(s32 *a, s32 *b) {
     s32 x = *b;
     s32 y = *a;
     s32 d = Unit_GetProperty(x, 14) - Unit_GetProperty(y, 14);
     if (d != 0) {
         return d;
     }
-    return func_ov011_0213d448(a, b);
+    return UnitSort_CompareAssignedNumbers(a, b);
 }
