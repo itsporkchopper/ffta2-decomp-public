@@ -24,7 +24,7 @@ src/ov007/func_ov007_02133098.c:
     complete
     .text       start:0x02133098 end:0x02133120
 
-src/ov007/func_ov007_02133120.c:
+src/ov007/ClanPub_AreCappedThresholdsMet.c:
     complete
     .text       start:0x02133120 end:0x021331d4
 
@@ -84,7 +84,7 @@ src/ov007/func_ov007_02135680.c:
     complete
     .text       start:0x02135680 end:0x021356b0
 
-src/ov007/func_ov007_021356e8.c:
+src/ov007/ClanPub_HasEntrySelectionResult.c:
     complete
     .text       start:0x021356e8 end:0x02135714
 
@@ -160,7 +160,7 @@ src/ov007/MenuWidget_CreateNumberRow.c:
     complete
     .text       start:0x0213c09c end:0x0213c0d4
 
-src/ov007/func_ov007_021356b0.c:
+src/ov007/ClanPub_CanReadEntrySelectionResult.c:
     complete
     .text       start:0x021356b0 end:0x021356e8
 
@@ -180,7 +180,7 @@ src/ov007/func_ov007_0213e5c0.c:
     complete
     .text       start:0x0213e5c0 end:0x0213e604
 
-src/ov007/func_ov007_02135730.c:
+src/ov007/ClanPub_GetSelectedEntryIndicatorCount.c:
     complete
     .text       start:0x02135730 end:0x0213575c
 
@@ -240,7 +240,7 @@ src/ov007/ClanPub_SetWorkingEntrySlots.c:
     complete
     .text       start:0x021357cc end:0x02135800
 
-src/ov007/func_ov007_02135874.c:
+src/ov007/MenuWidget_GetUnitPreviewAnimationId.c:
     complete
     .text       start:0x02135874 end:0x021358a0
 
@@ -284,7 +284,7 @@ src/ov007/func_ov007_0213e888.c:
     complete
     .text       start:0x0213e888 end:0x0213e8a4
 
-src/ov007/func_ov007_0213e8a4.c:
+src/ov007/MenuWidget_UpdateCellOverlayOscillation.c:
     complete
     .text       start:0x0213e8a4 end:0x0213e984
 
@@ -296,7 +296,7 @@ src/ov007/MenuWidget_HandleMessageRequestHostMessage.c:
     complete
     .text       start:0x0213d3dc end:0x0213d4f4
 
-src/ov007/func_ov007_0213eb1c.c:
+src/ov007/MenuWidget_CreateOscillatingCellOverlay.c:
     complete
     .text       start:0x0213eb1c end:0x0213eb50
 
@@ -360,7 +360,7 @@ src/ov007/MenuWidget_SetUnitPreviewVisibility.c:
     complete
     .text       start:0x02139808 end:0x02139864
 
-src/ov007/func_ov007_0213ee20.c:
+src/ov007/MenuWidget_CreateCellOverlay.c:
     complete
     .text       start:0x0213ee20 end:0x0213ee54
 
@@ -388,7 +388,7 @@ src/ov007/MenuWidget_SetTextPanelHostVisibility.c:
     complete
     .text       start:0x0213f050 end:0x0213f09c
 
-src/ov007/func_ov007_02139e98.c:
+src/ov007/MenuWidget_ConfigureActiveContentView.c:
     complete
     .text       start:0x02139e98 end:0x0213a0e4
 
@@ -464,7 +464,7 @@ src/ov007/MenuWidget_HandleTextRowMessage.c:
     complete
     .text       start:0x02139584 end:0x021397cc
 
-src/ov007/func_ov007_02135928.c:
+src/ov007/MenuWidget_SubmitMessageIndexRequest.c:
     complete
     .text       start:0x02135928 end:0x021359e8
 
@@ -596,7 +596,7 @@ src/ov007/MenuWidget_PollClosedObject.c:
     complete
     .text       start:0x02136288 end:0x021362b4
 
-src/ov007/func_ov007_021362b4.c:
+src/ov007/MenuWidget_GetCompositePageCount.c:
     complete
     .text       start:0x021362b4 end:0x021362d0
 
@@ -700,7 +700,7 @@ src/ov007/MenuWidget_CreateMessageRequestHost.c:
     complete
     .text       start:0x0213dc44 end:0x0213dc8c
 
-src/ov007/func_ov007_0213681c.c:
+src/ov007/MenuWidget_FindEntryMessageOffset.c:
     complete
     .text       start:0x0213681c end:0x02136894
 
@@ -956,7 +956,7 @@ src/ov007/MenuWidget_ApplyListRowVisibilityPreset.c:
     complete
     .text       start:0x0213713c end:0x021371d0
 
-src/ov007/func_ov007_021359e8.c:
+src/ov007/MenuWidget_CalculateMessageRequestWidth.c:
     complete
     .text       start:0x021359e8 end:0x02135a68
 
@@ -964,7 +964,7 @@ src/ov007/func_ov007_0213d28c.c:
     complete
     .text       start:0x0213d28c end:0x0213d2c4
 
-src/ov007/func_ov007_0213c9ec.c:
+src/ov007/MenuWidget_ApplyCompositeEntrySaveUpdates.c:
     complete
     .text       start:0x0213c9ec end:0x0213ca5c
 
@@ -1164,7 +1164,7 @@ src/ov007/MenuWidget_HandleListScrollInput.c:
     complete
     .text       start:0x0213ad48 end:0x0213af90
 
-src/ov007/func_ov007_0213df34.c:
+src/ov007/MenuWidget_BuildEntryGroupDisplayData.c:
     complete
     .text       start:0x0213df34 end:0x0213e298
 
