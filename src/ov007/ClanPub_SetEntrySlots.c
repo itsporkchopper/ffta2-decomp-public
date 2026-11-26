@@ -1,58 +1,58 @@
 #include "types.h"
 
-typedef struct E {
+typedef struct ClanPubEntrySlotView {
     u16 id;
     u8 pad2[2];
-    u8 n;
+    u8 nonzeroSlotCount;
     u8 f5;
     u8 pad6[2];
-    u32 ptr[6];
-} E;
+    u32 slotValues[6];
+} ClanPubEntrySlotView;
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_020f560c(u32 id, u32 *p, u32 n);
 extern void func_ov007_021341d4(u8 *a, s32 idx);
 
-void ClanPub_SetEntrySlots(u8 *a, s32 idx, u32 *src, s32 cnt, s32 flag)
+void ClanPub_SetEntrySlots(u8 *window, s32 entryIndex, u32 *src, s32 requestedSlotCount, s32 flag)
 {
-    E *e;
+    ClanPubEntrySlotView *entry;
     u32 v;
-    s32 i;
-    if (a == 0) {
+    s32 slotIndex;
+    if (window == 0) {
         return;
     }
-    if (idx == -1) {
-        e = (E *)(a + 0xac);
+    if (entryIndex == -1) {
+        entry = (ClanPubEntrySlotView *)(window + 0xac);
     } else {
-        e = (E *)(a + 0xcc + idx * 0x7c);
+        entry = (ClanPubEntrySlotView *)(window + 0xcc + entryIndex * 0x7c);
     }
-    if (e->id == 0) {
+    if (entry->id == 0) {
         return;
     }
-    e->n = 0;
-    MI_CpuFill8(e->ptr, 0, 0x18);
-    i = 0;
+    entry->nonzeroSlotCount = 0;
+    MI_CpuFill8(entry->slotValues, 0, 0x18);
+    slotIndex = 0;
     goto cond;
 body:
-    if (i >= 6) {
+    if (slotIndex >= 6) {
         goto end;
     }
-    e->ptr[i] = src[i];
-    if (src[i] != 0) {
-        e->n++;
+    entry->slotValues[slotIndex] = src[slotIndex];
+    if (src[slotIndex] != 0) {
+        entry->nonzeroSlotCount++;
     }
-    i++;
+    slotIndex++;
 cond:
-    if (i < cnt) goto body;
+    if (slotIndex < requestedSlotCount) goto body;
 end:
-    if (idx >= 0 && e->n != 0) {
-        func_020f560c(e->id, e->ptr, 6);
+    if (entryIndex >= 0 && entry->nonzeroSlotCount != 0) {
+        func_020f560c(entry->id, entry->slotValues, 6);
     }
     if (flag == 0) {
         return;
     }
-    if (idx < 0) {
+    if (entryIndex < 0) {
         return;
     }
-    func_ov007_021341d4(a, idx);
+    func_ov007_021341d4(window, entryIndex);
 }

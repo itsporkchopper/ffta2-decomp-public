@@ -1,21 +1,21 @@
 #include "types.h"
 
-typedef struct Ent7c { u8 pad[0x7c]; } Ent7c;
-typedef struct Sx {
+typedef struct ClanPubEntryStorage { u8 pad[0x7c]; } ClanPubEntryStorage;
+typedef struct ClanPubEntrySelectionView {
     u8 pad0[0x82];
-    u8 count;
-    u8 idx;
+    u8 entryCount;
+    u8 selectedEntryIndex;
     u8 pad1[0xcc - 0x84];
-    Ent7c ents[1];
-} Sx;
+    ClanPubEntryStorage entries[1];
+} ClanPubEntrySelectionView;
 
-Ent7c *ClanPub_GetSelectedEntry(Sx *a)
+ClanPubEntryStorage *ClanPub_GetSelectedEntry(ClanPubEntrySelectionView *window)
 {
-    if (a == 0) {
+    if (window == 0) {
         return 0;
     }
-    if (a->idx >= a->count) {
+    if (window->selectedEntryIndex >= window->entryCount) {
         return 0;
     }
-    return &a->ents[a->idx];
+    return &window->entries[window->selectedEntryIndex];
 }
