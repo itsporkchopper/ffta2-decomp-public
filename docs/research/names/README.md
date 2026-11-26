@@ -778,3 +778,9 @@ query remains held. See the
 [reviewed alias](ov005_progress_choice_flags_01_peer_accepted.tsv),
 [hold resolution](ov005_progress_choice_flags_01_peer_append_only_resolution.json),
 and [application receipt](ov005_progress_choice_flags_01_root_apply_receipt.json).
+
+The [numeric-window, flag-query, and wireless ROM gate](auction_numeric_flag_wireless_01_full_gate.json)
+records the byte-identical build at `230bf757`. It verifies nine source
+hashes, three function extents, and 425 data exports. Scope map inventory
+verified 10,619 bindings across 67 maps, including the 39 checked
+[wireless bindings](ov013_wireless_fifo_scope_01_map.tsv).
