@@ -318,9 +318,11 @@ data_ov007_021423ab kind:data(any) addr:0x021423ab
 data_ov007_021423ac kind:data(any) addr:0x021423ac
 gMenuWidgetListRowVisibilityPresets kind:data(any) addr:0x021423e0
 data_ov007_021424d0 kind:data(any) addr:0x021424d0
+data_ov007_021425c0 kind:data(any) addr:0x021425c0
 gMenuWidgetTextChoiceMessageIdPrefixStorage kind:data(any) addr:0x021425c6
 gMenuWidgetTextChoiceTransitionStorage kind:data(any) addr:0x021425da
 data_ov007_021425ea kind:data(any) addr:0x021425ea
+data_ov007_021425f8 kind:data(any) addr:0x021425f8
 gMenuWidgetListTransitionPrefixStorage kind:data(any) addr:0x021425fe
 data_ov007_0214260c kind:data(any) addr:0x0214260c
 data_ov007_0214260e kind:data(any) addr:0x0214260e
