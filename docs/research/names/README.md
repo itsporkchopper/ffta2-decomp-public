@@ -330,3 +330,7 @@ verifies 54 identifier edits across 18 native-matched C files.
 records 32 reviewed names for the format storage passed to the script
 decoder. The [application receipt](main_ranked_pack003_root_apply_receipt.json)
 verifies 64 identifier edits across 32 native-matched C files.
+
+The [main data ROM gate](main_ranked_pack002_003_full_gate.json)
+passed at `519d289f`, verifying 50 C source hashes and 289 linked data
+exports, including the original addresses and sizes of all 59 aliases.

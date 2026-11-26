@@ -3,30 +3,29 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main da623f71. Fourteen Auction names landed in 19 native-matched
-C files. The ROM is byte-identical and fourteen function extents and
-289 linked data exports are verified (844cceaa).
+Latest main 519d289f. Main data packs 002 and 003 landed 59 names.
+The ROM is byte-identical with 50 C source hashes and 289 data exports
+verified (c8537bb9). Five earlier MSL holds remain from pack002.
+
+The gate at da623f71 landed fourteen Auction names in 19 C files
+and verified fourteen function extents and 289 data exports (844cceaa).
 
 The gate at ef02c7df landed thirteen Auction names and 76 scoped
 World Map bindings across 32 native-matched C files (7e9985ed).
 
-The preceding gate at 141d5291 landed sixteen names (f4d73299),
-including the OV012 descriptors. The route-tree sidecar has six
-verified identifier substitutions (a91e354b).
+Earlier Save Menu, resource-key, and sidecar reports are in the
+research index. The Save Menu return code and OV003 depth-table
+owner remain anonymous.
 
-Save Menu and resource-key reports remain in the research index.
-The two-byte Save Menu return code and the OV003 depth-table owner
-remain anonymous.
-
-Landed coverage is 3838/9961 named symbols, 3813 registry entries,
-3428 canonical rows (3333 accepts and 95 drops), and 9072 scoped
+Landed coverage is 3897/9961 named symbols, 3872 registry entries,
+3487 canonical rows (3392 accepts and 95 drops), and 9072 scoped
 bindings across 56 maps.
 
-Main data pack002 has 27 applied aliases and 18 native matches
-(9b87208d), with five earlier MSL holds preserved. Pack003 adds 32
-applied script format aliases and 32 native matches (07637e43).
-Their combined ROM gate is pending. Pack001 is checking prefix extents.
-Pack004 is reviewing 27 BSS exports.
+Pack001 has one four-byte DGT proposal and 31 exact prefix questions.
+Pack004 has 19 early BSS aliases and eight holds. Operational TSV uses
+`data` while config retains `kind:bss`. The 20-function main worklist
+has native receipts (b1ce02c1). The 32 battle script scope owners have
+295 declaration observations (0bd8652c).
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
