@@ -1,0 +1,44 @@
+{
+  "head": "53dc7dcbf173f9449bbf08575949b8eb5ec5a125",
+  "map_sha256": "aa5491b09cab975ca48046bdcd730f6f065947e01107032b3705f57271b58006",
+  "tool_sha256": "8f6c001be54c9b0c9e1d645409127bd6dfce5da2e808fec114524e62c41839c7",
+  "check_log_sha256": "c44f6612fbf3e85869c8667fd76831d34cf45a1dbdb2beae38004c01e52608a8",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "tools/rebind.py",
+    "check",
+    "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov004_auction_ui_scope_01/author_sdk/map02.tsv"
+  ],
+  "exit": 0,
+  "sources_unchanged": true,
+  "tokens": 837,
+  "records": [
+    {
+      "source": "src/ov004/Auction_HandleBidderDisplayMessage.c",
+      "before": "f01868b5c37fdaba5da602119e501aeeb6d372d756f768d76b46f50ba6962383",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov004_auction_ui_scope_01/root_native_map02_check/proposed/ov004/Auction_HandleBidderDisplayMessage.c",
+      "proposal_sha256": "3f43f97161c7d445cc041e85cfa9ac3e9a748af30a52d6bf6096d533fde1329c"
+    },
+    {
+      "source": "src/ov004/Auction_HandleProgressCounterListMessage.c",
+      "before": "6bed3b8fe3b0e0ee73f533919f067820dae76e49cb079e27668dc90978ea45b3",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov004_auction_ui_scope_01/root_native_map02_check/proposed/ov004/Auction_HandleProgressCounterListMessage.c",
+      "proposal_sha256": "8977ca38b15548b8099adf25417829dc5ba26aee0b55838098fa702dc002115e"
+    },
+    {
+      "source": "src/ov004/Auction_Main.c",
+      "before": "7ae16f00dea876d58bc94e286108075c23f026556caa5d7f97c62829d31f4fac",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov004_auction_ui_scope_01/root_native_map02_check/proposed/ov004/Auction_Main.c",
+      "proposal_sha256": "3ca4c5026124dec5ee934d480495a38b3fa54eb727152b957ba3c590d1a65f5b"
+    },
+    {
+      "source": "src/ov004/Auction_ShowRoundExitChoiceMessage.c",
+      "before": "7594dedfbcf9bd876ea250b081461986ba55351a3156be783e0e5075a7cc26b7",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov004_auction_ui_scope_01/root_native_map02_check/proposed/ov004/Auction_ShowRoundExitChoiceMessage.c",
+      "proposal_sha256": "b037a7d316c34d70dbc19ee7083cce8e67f61c018f7ca0b5997ae53fc8ffc529"
+    }
+  ],
+  "prior_map_check_sha256": "54e4fa8aafc5636e4efdae7060e03db6a88c7bf7638f340c6a9d147da4c2fcd0",
+  "only_counter_local_spellings_changed": 14
+}

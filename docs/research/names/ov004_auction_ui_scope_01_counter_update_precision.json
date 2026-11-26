@@ -1,0 +1,60 @@
+{
+  "status": "ONE_SUPPORTED_LABEL_NARROWING_BEFORE_ANY_PROPOSED_OR_COMPILER_PASS",
+  "original_map": {
+    "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/author_sdk/map.tsv",
+    "sha256": "82ee74eccb269b2895eec22f5bd2f94c8411ebf91082d3125afa433f626fbe03",
+    "bytes": 31366
+  },
+  "effective_map": {
+    "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/author_sdk/map02.tsv",
+    "sha256": "aa5491b09cab975ca48046bdcd730f6f065947e01107032b3705f57271b58006",
+    "bytes": 31531
+  },
+  "original_plan": {
+    "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/author_sdk/semantic_plan.json",
+    "sha256": "ff6d88cb444e29eef165692890b900f40124c976fb8d1b63d8244e8ad5ace6db",
+    "bytes": 50416
+  },
+  "effective_plan": {
+    "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/author_sdk/semantic_plan02.json",
+    "sha256": "13e7bf81b22d09741ce4baa59384f21792d775524f3bb9599e00d087d75160ee",
+    "bytes": 50863
+  },
+  "exact_one_row_change": [
+    {
+      "before": [
+        "Auction_HandleProgressCounterListMessage",
+        "local:Auction_HandleProgressCounterListMessage:line121",
+        "changed",
+        "anyCounterAdvanced",
+        "Records whether at least one counter was incremented during the original gated update. Preserves exact type,lifetime,control flow and original initialization coverage."
+      ],
+      "after": [
+        "Auction_HandleProgressCounterListMessage",
+        "local:Auction_HandleProgressCounterListMessage:line121",
+        "changed",
+        "counterUpdatePerformed",
+        "Set when the existing increment-and-999-clamp branch executes for at least one counter. This records an update operation,not a strict stored-value increase or difference: an out-of-domain target can make999 remain999 or a larger value clamp down to999. No domain validation,assignment,type,initialization or control-flow change."
+      ]
+    }
+  ],
+  "all_other_rows_and_order_exact": true,
+  "primary115_and_fields17_types14_params7_locals77_retained191_unchanged": true,
+  "source_expression": "if(counter<target){ counter=counter+1; if(counter>999)counter=999; changed=1; }",
+  "raw_domain_examples": [
+    {
+      "old": 999,
+      "target": 1000,
+      "stored": 999,
+      "flag": 1
+    },
+    {
+      "old": 1000,
+      "target": 1001,
+      "stored": 999,
+      "flag": 1
+    }
+  ],
+  "scope_source_type_width_control_flow_and_layout_unchanged": true,
+  "compiler_native_rebind_or_proposed_source_variants": 0
+}

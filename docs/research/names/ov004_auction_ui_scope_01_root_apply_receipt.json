@@ -1,0 +1,16 @@
+{
+  "head": "079f0c63a4b0709250c097d5e9715b6a8e2a9de0",
+  "exit_code": 0,
+  "reviewed_map_sha256": "aa5491b09cab975ca48046bdcd730f6f065947e01107032b3705f57271b58006",
+  "verdict_sha256": "19297a929b804c46019aa6ef0bb36146567a5628863523f72518ef13734be185",
+  "preceding_receipt_sha256": "9e788cc4e4188021144c3e8bc290a02479b3534de4fb187b45a9168b2d5510b4",
+  "log_sha256": "8db15e56575c6e7edde66deee1b3c381a8aabb93eb408d995dd37b213ff6e0c9",
+  "tool_sha256": "8f6c001be54c9b0c9e1d645409127bd6dfce5da2e808fec114524e62c41839c7",
+  "tokens": 837,
+  "sources": {
+    "src/ov004/Auction_HandleBidderDisplayMessage.c": "3f43f97161c7d445cc041e85cfa9ac3e9a748af30a52d6bf6096d533fde1329c",
+    "src/ov004/Auction_HandleProgressCounterListMessage.c": "8977ca38b15548b8099adf25417829dc5ba26aee0b55838098fa702dc002115e",
+    "src/ov004/Auction_Main.c": "3ca4c5026124dec5ee934d480495a38b3fa54eb727152b957ba3c590d1a65f5b",
+    "src/ov004/Auction_ShowRoundExitChoiceMessage.c": "b037a7d316c34d70dbc19ee7083cce8e67f61c018f7ca0b5997ae53fc8ffc529"
+  }
+}

@@ -1,0 +1,1814 @@
+{
+  "status": "PASS_WHOLE_DECLARED_FIELDS_BY_INDEPENDENT_ARM32_SOURCE_MATH",
+  "fields": [
+    {
+      "owner": "Auction_Main",
+      "scope": "field:D.h34",
+      "old": "h34",
+      "new": "bidderDisplayWindowId",
+      "evidence": "Stores UiObj_Create result for the actual bidder display callback and later supplies UiObj_RequestDestroy. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "h34",
+        "offset": 52,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 290,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "D"
+      },
+      "parent_size": 3480
+    },
+    {
+      "owner": "Auction_Main",
+      "scope": "field:D.h38",
+      "old": "h38",
+      "new": "blinkIndicatorWindowId",
+      "evidence": "Conditionally stores UiObj_Create result for the blink-indicator callback; teardown checks nonzero,requests destruction and clears the slot. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "h38",
+        "offset": 56,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 303,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "D"
+      },
+      "parent_size": 3480
+    },
+    {
+      "owner": "Auction_Main",
+      "scope": "field:D.cnt",
+      "old": "cnt",
+      "new": "progressCounter",
+      "evidence": "Incremented through the input/tail loops and capped by the exact u16 record value; no uniform wall-clock/frame cadence is implied. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "cnt",
+        "offset": 96,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 342,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "D"
+      },
+      "parent_size": 3480
+    },
+    {
+      "owner": "Auction_Main",
+      "scope": "field:D.tbl",
+      "old": "tbl",
+      "new": "progressRecordTable",
+      "evidence": "Pointer used with original selected-record stride0x1c and u16+8 cap; other record fields and raw selector domain remain unknown. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "tbl",
+        "offset": 2388,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 476,
+        "declared_type": "u8*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "D"
+      },
+      "parent_size": 3480
+    },
+    {
+      "owner": "Auction_Main",
+      "scope": "field:D.pair",
+      "old": "pair",
+      "new": "progressCounterPairs",
+      "evidence": "Whole Pr[5]/20-byte copy from the saved ten-u16 block; first word and certified selection/rank helpers update distinct counter words with999 caps. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "pair",
+        "offset": 2548,
+        "bit_offset": 0,
+        "width_bits": 160,
+        "declaration_offset": 673,
+        "declared_type": "Pr",
+        "array_count": 5,
+        "signed": null,
+        "nested": null,
+        "actual_record": "D"
+      },
+      "parent_size": 3480
+    },
+    {
+      "owner": "Auction_Main",
+      "scope": "field:D.d84",
+      "old": "d84",
+      "new": "rankEffectHandle",
+      "evidence": "Receives original effect creation result1,passes to status/wait/set operations and is cleared afterward; no success/validity invariant. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "d84",
+        "offset": 3460,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 791,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "D"
+      },
+      "parent_size": 3480
+    },
+    {
+      "owner": "Auction_Main",
+      "scope": "field:G.d",
+      "old": "d",
+      "new": "runtime",
+      "evidence": "Exact gAuction+8 D pointer selected by DD; all macro expansions resolve this same private member binding. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "d",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 892,
+        "declared_type": "D*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "Auction_Main",
+      "scope": "field:C.x",
+      "old": "x",
+      "new": "taskOrderId",
+      "evidence": "Exact signed16 value passed as Task_Create final argument; certified creator stores it as header id and sorts by that signed field,without a new scheduling-priority model. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "x",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 921,
+        "declared_type": "s16",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "C"
+      },
+      "parent_size": 16
+    },
+    {
+      "owner": "Auction_Main",
+      "scope": "field:C.cb",
+      "old": "cb",
+      "new": "yieldCallback",
+      "evidence": "Existing callback at+c invoked with original wait counts and no callback ABI change. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "cb",
+        "offset": 12,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 954,
+        "declared_type": "function pointer",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "C"
+      },
+      "parent_size": 16
+    },
+    {
+      "owner": "Auction_HandleBidderDisplayMessage",
+      "scope": "field:G.q",
+      "old": "q",
+      "new": "runtime",
+      "evidence": "Exact gAuction+8 byte pointer captured by Q; W32 nested expansion keeps the same member binding. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "q",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 55,
+        "declared_type": "u8*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "Auction_HandleBidderDisplayMessage",
+      "scope": "field:N.x",
+      "old": "x",
+      "new": "xFixed",
+      "evidence": "Original signed32 x coordinate is divided by4096 for drawing and updated by exact unsigned-wrap arithmetic. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "x",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 106,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "N"
+      },
+      "parent_size": 16
+    },
+    {
+      "owner": "Auction_HandleBidderDisplayMessage",
+      "scope": "field:N.velocity",
+      "old": "velocity",
+      "new": "velocityFixed",
+      "evidence": "Original signed32 fixed coordinate delta increments by0x200 and is subtracted from x with the same u32 casts. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "velocity",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 109,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "N"
+      },
+      "parent_size": 16
+    },
+    {
+      "owner": "Auction_HandleBidderDisplayMessage",
+      "scope": "field:E.count",
+      "old": "count",
+      "new": "settledCount",
+      "evidence": "Existing signed8 count supplies already-settled draw positions and increments when an active node reaches its target; no nonnegative/range invariant. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "count",
+        "offset": 18,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 186,
+        "declared_type": "s8",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "E"
+      },
+      "parent_size": 280
+    },
+    {
+      "owner": "Auction_HandleBidderDisplayMessage",
+      "scope": "field:E.nodes",
+      "old": "nodes",
+      "new": "motionNodes",
+      "evidence": "Whole16-element/256-byte declared node array is scanned at original bounds and unchanged16-byte stride; each existing raw internal pad remains uninterpreted. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "nodes",
+        "offset": 24,
+        "bit_offset": 0,
+        "width_bits": 2048,
+        "declaration_offset": 208,
+        "declared_type": "N",
+        "array_count": 16,
+        "signed": null,
+        "nested": null,
+        "actual_record": "E"
+      },
+      "parent_size": 280
+    },
+    {
+      "owner": "Auction_HandleProgressCounterListMessage",
+      "scope": "field:Obj.f7c",
+      "old": "f7c",
+      "new": "list",
+      "evidence": "Exact pointer extracted from layout element+0x14 and passed to the existing list callback/input APIs. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "f7c",
+        "offset": 124,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 171,
+        "declared_type": "Sub*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "Obj"
+      },
+      "parent_size": 128
+    },
+    {
+      "owner": "Auction_HandleProgressCounterListMessage",
+      "scope": "field:Tbl.v",
+      "old": "v",
+      "new": "progressCounters",
+      "evidence": "Whole10-u16/20-byte member is covered by all ten explicit counter branches and the certified row renderer;999 cap and signed/policy behavior remain exact. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "v",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 160,
+        "declaration_offset": 209,
+        "declared_type": "u16",
+        "array_count": 10,
+        "signed": false,
+        "nested": null,
+        "actual_record": "Tbl"
+      },
+      "parent_size": 162
+    },
+    {
+      "owner": "Auction_ShowRoundExitChoiceMessage",
+      "scope": "field:C.cb",
+      "old": "cb",
+      "new": "yieldCallback",
+      "evidence": "Original+c callback slot,invoked with the existing mixed poll values. Whole declared member only; exact ARM32 width/offset/type and all sibling raw members stay unchanged.",
+      "derived": {
+        "name": "cb",
+        "offset": 12,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 426,
+        "declared_type": "function pointer",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "C"
+      },
+      "parent_size": 16
+    }
+  ],
+  "count": 17,
+  "parents": 9,
+  "all_record_layouts": {
+    "Auction_Main": {
+      "Pr": {
+        "kind": "struct",
+        "size": 4,
+        "alignment": 2,
+        "fields": [
+          {
+            "name": "a",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 134,
+            "declared_type": "u16",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "b",
+            "offset": 2,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 137,
+            "declared_type": "u16",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "FlagA1": {
+        "kind": "struct",
+        "size": 1,
+        "alignment": 1,
+        "fields": [
+          {
+            "name": "low",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 4,
+            "declaration_offset": 166,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "bit4",
+            "offset": 0,
+            "bit_offset": 4,
+            "width_bits": 1,
+            "declaration_offset": 178,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "E": {
+        "kind": "struct",
+        "size": 24,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "a",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 219,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 128,
+            "declaration_offset": 226,
+            "declared_type": "s32",
+            "array_count": 4,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "b",
+            "offset": 20,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 238,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      },
+      "D": {
+        "kind": "struct",
+        "size": 3480,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 416,
+            "declaration_offset": 270,
+            "declared_type": "u8",
+            "array_count": 52,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h34",
+            "offset": 52,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 290,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "h38",
+            "offset": 56,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 303,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad1",
+            "offset": 60,
+            "bit_offset": 0,
+            "width_bits": 288,
+            "declaration_offset": 315,
+            "declared_type": "u8",
+            "array_count": 36,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "cnt",
+            "offset": 96,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 342,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad2",
+            "offset": 100,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 354,
+            "declared_type": "u8",
+            "array_count": 4,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "sel",
+            "offset": 104,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 381,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad3",
+            "offset": 108,
+            "bit_offset": 0,
+            "width_bits": 768,
+            "declaration_offset": 393,
+            "declared_type": "u8",
+            "array_count": 96,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "lim",
+            "offset": 204,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 420,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "tab",
+            "offset": 208,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 433,
+            "declared_type": "s32",
+            "array_count": 1,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad4",
+            "offset": 212,
+            "bit_offset": 0,
+            "width_bits": 17408,
+            "declaration_offset": 448,
+            "declared_type": "u8",
+            "array_count": 2176,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "tbl",
+            "offset": 2388,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 476,
+            "declared_type": "u8*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "pad5",
+            "offset": 2392,
+            "bit_offset": 0,
+            "width_bits": 168,
+            "declaration_offset": 488,
+            "declared_type": "u8",
+            "array_count": 21,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "cur",
+            "offset": 2413,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 516,
+            "declared_type": "s8",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "n",
+            "offset": 2414,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 528,
+            "declared_type": "s8",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "flag",
+            "offset": 2415,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 538,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "pad6",
+            "offset": 2416,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 551,
+            "declared_type": "u8",
+            "array_count": 2,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "k",
+            "offset": 2418,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 579,
+            "declared_type": "s8",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "k2",
+            "offset": 2419,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 589,
+            "declared_type": "s8",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad7",
+            "offset": 2420,
+            "bit_offset": 0,
+            "width_bits": 448,
+            "declaration_offset": 600,
+            "declared_type": "u8",
+            "array_count": 56,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "stack",
+            "offset": 2476,
+            "bit_offset": 0,
+            "width_bits": 512,
+            "declaration_offset": 629,
+            "declared_type": "s32",
+            "array_count": 16,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "sp",
+            "offset": 2540,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 648,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "f9f0",
+            "offset": 2544,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 660,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pair",
+            "offset": 2548,
+            "bit_offset": 0,
+            "width_bits": 160,
+            "declaration_offset": 673,
+            "declared_type": "Pr",
+            "array_count": 5,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "pad8",
+            "offset": 2568,
+            "bit_offset": 0,
+            "width_bits": 640,
+            "declaration_offset": 689,
+            "declared_type": "u8",
+            "array_count": 80,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "ents",
+            "offset": 2648,
+            "bit_offset": 0,
+            "width_bits": 6144,
+            "declaration_offset": 716,
+            "declared_type": "E",
+            "array_count": 32,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "pad9",
+            "offset": 3416,
+            "bit_offset": 0,
+            "width_bits": 0,
+            "declaration_offset": 733,
+            "declared_type": "u8",
+            "array_count": 0,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "pad10",
+            "offset": 3416,
+            "bit_offset": 0,
+            "width_bits": 352,
+            "declaration_offset": 761,
+            "declared_type": "u8",
+            "array_count": 44,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "d84",
+            "offset": 3460,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 791,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad11",
+            "offset": 3464,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 803,
+            "declared_type": "u8",
+            "array_count": 4,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "sa",
+            "offset": 3468,
+            "bit_offset": 0,
+            "width_bits": 40,
+            "declaration_offset": 832,
+            "declared_type": "s8",
+            "array_count": 5,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "sb",
+            "offset": 3473,
+            "bit_offset": 0,
+            "width_bits": 40,
+            "declaration_offset": 846,
+            "declared_type": "s8",
+            "array_count": 5,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      },
+      "G": {
+        "kind": "struct",
+        "size": 12,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "p",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 879,
+            "declared_type": "u8*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "b",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 886,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "d",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 892,
+            "declared_type": "D*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      },
+      "C": {
+        "kind": "struct",
+        "size": 16,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "x",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 921,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "y",
+            "offset": 2,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 928,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "p4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 935,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "p8",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 943,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "cb",
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 954,
+            "declared_type": "function pointer",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      },
+      "T1": {
+        "kind": "struct",
+        "size": 28,
+        "alignment": 1,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 224,
+            "declaration_offset": 989,
+            "declared_type": "u8",
+            "array_count": 28,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "Auction_HandleBidderDisplayMessage": {
+      "G": {
+        "kind": "struct",
+        "size": 12,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "a",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 41,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "p",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 48,
+            "declared_type": "u8*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "q",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 55,
+            "declared_type": "u8*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      },
+      "N": {
+        "kind": "struct",
+        "size": 16,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "active",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 83,
+            "declared_type": "s8",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad",
+            "offset": 1,
+            "bit_offset": 0,
+            "width_bits": 24,
+            "declaration_offset": 94,
+            "declared_type": "u8",
+            "array_count": 3,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "x",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 106,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "velocity",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 109,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "delay",
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 119,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      },
+      "E": {
+        "kind": "struct",
+        "size": 280,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "heads",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 128,
+            "declaration_offset": 152,
+            "declared_type": "u32",
+            "array_count": 4,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "active",
+            "offset": 16,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 165,
+            "declared_type": "s8",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad11",
+            "offset": 17,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 176,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "count",
+            "offset": 18,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 186,
+            "declared_type": "s8",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad13",
+            "offset": 19,
+            "bit_offset": 0,
+            "width_bits": 40,
+            "declaration_offset": 196,
+            "declared_type": "u8",
+            "array_count": 5,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "nodes",
+            "offset": 24,
+            "bit_offset": 0,
+            "width_bits": 2048,
+            "declaration_offset": 208,
+            "declared_type": "N",
+            "array_count": 16,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "Auction_HandleProgressCounterListMessage": {
+      "Sub": {
+        "kind": "struct",
+        "size": 200,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1568,
+            "declaration_offset": 44,
+            "declared_type": "u8",
+            "array_count": 196,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "p0",
+            "offset": 196,
+            "bit_offset": 0,
+            "width_bits": 4,
+            "declaration_offset": 63,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "b4",
+            "offset": 196,
+            "bit_offset": 4,
+            "width_bits": 1,
+            "declaration_offset": 79,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "b5",
+            "offset": 196,
+            "bit_offset": 5,
+            "width_bits": 1,
+            "declaration_offset": 95,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "b6",
+            "offset": 196,
+            "bit_offset": 6,
+            "width_bits": 1,
+            "declaration_offset": 111,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "Obj": {
+        "kind": "struct",
+        "size": 128,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 992,
+            "declaration_offset": 151,
+            "declared_type": "u8",
+            "array_count": 124,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f7c",
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 171,
+            "declared_type": "Sub*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      },
+      "Tbl": {
+        "kind": "struct",
+        "size": 162,
+        "alignment": 2,
+        "fields": [
+          {
+            "name": "v",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 160,
+            "declaration_offset": 209,
+            "declared_type": "u16",
+            "array_count": 10,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "pad",
+            "offset": 20,
+            "bit_offset": 0,
+            "width_bits": 1120,
+            "declaration_offset": 223,
+            "declared_type": "u8",
+            "array_count": 140,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "x0",
+            "offset": 160,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 241,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "x1",
+            "offset": 160,
+            "bit_offset": 1,
+            "width_bits": 1,
+            "declaration_offset": 256,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "x2",
+            "offset": 160,
+            "bit_offset": 2,
+            "width_bits": 1,
+            "declaration_offset": 271,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "x3",
+            "offset": 160,
+            "bit_offset": 3,
+            "width_bits": 1,
+            "declaration_offset": 286,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "x4",
+            "offset": 160,
+            "bit_offset": 4,
+            "width_bits": 1,
+            "declaration_offset": 301,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "x5",
+            "offset": 160,
+            "bit_offset": 5,
+            "width_bits": 1,
+            "declaration_offset": 316,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "x6",
+            "offset": 160,
+            "bit_offset": 6,
+            "width_bits": 1,
+            "declaration_offset": 331,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "x7",
+            "offset": 160,
+            "bit_offset": 7,
+            "width_bits": 1,
+            "declaration_offset": 346,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "y0",
+            "offset": 161,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 361,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "y1",
+            "offset": 161,
+            "bit_offset": 1,
+            "width_bits": 1,
+            "declaration_offset": 376,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "y2",
+            "offset": 161,
+            "bit_offset": 2,
+            "width_bits": 1,
+            "declaration_offset": 391,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "Gs": {
+        "kind": "struct",
+        "size": 3458,
+        "alignment": 1,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 27392,
+            "declaration_offset": 435,
+            "declared_type": "u8",
+            "array_count": 3424,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "d60",
+            "offset": 3424,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 454,
+            "declared_type": "s8",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad2",
+            "offset": 3425,
+            "bit_offset": 0,
+            "width_bits": 104,
+            "declaration_offset": 466,
+            "declared_type": "u8",
+            "array_count": 13,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "a6e",
+            "offset": 3438,
+            "bit_offset": 0,
+            "width_bits": 80,
+            "declaration_offset": 484,
+            "declared_type": "s8",
+            "array_count": 10,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "a78",
+            "offset": 3448,
+            "bit_offset": 0,
+            "width_bits": 80,
+            "declaration_offset": 500,
+            "declared_type": "s8",
+            "array_count": 10,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      },
+      "Glob": {
+        "kind": "struct",
+        "size": 12,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 540,
+            "declared_type": "u8",
+            "array_count": 8,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "g",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 556,
+            "declared_type": "u8*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      },
+      "X": {
+        "kind": "struct",
+        "size": 12,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 1347,
+            "declared_type": "u8",
+            "array_count": 8,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "ctx2",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 1363,
+            "declared_type": "u8*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "Auction_ShowRoundExitChoiceMessage": {
+      "U": {
+        "kind": "struct",
+        "size": 16,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "a",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 45,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "b",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 48,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "c",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 51,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "d",
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 54,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "T": {
+        "kind": "struct",
+        "size": 36,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "a",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 88,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "b",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 99,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "c",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 110,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "d",
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 121,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "e",
+            "offset": 16,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 132,
+            "declared_type": "u16",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f",
+            "offset": 18,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 143,
+            "declared_type": "u16",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "g",
+            "offset": 20,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 154,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h",
+            "offset": 24,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 165,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "i",
+            "offset": 28,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 176,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f0",
+            "offset": 32,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 187,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f1",
+            "offset": 32,
+            "bit_offset": 1,
+            "width_bits": 1,
+            "declaration_offset": 203,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f2",
+            "offset": 32,
+            "bit_offset": 2,
+            "width_bits": 1,
+            "declaration_offset": 219,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f3",
+            "offset": 32,
+            "bit_offset": 3,
+            "width_bits": 1,
+            "declaration_offset": 235,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f4",
+            "offset": 32,
+            "bit_offset": 4,
+            "width_bits": 1,
+            "declaration_offset": 251,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f5",
+            "offset": 32,
+            "bit_offset": 5,
+            "width_bits": 1,
+            "declaration_offset": 267,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f6",
+            "offset": 32,
+            "bit_offset": 6,
+            "width_bits": 1,
+            "declaration_offset": 283,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "G": {
+        "kind": "struct",
+        "size": 162,
+        "alignment": 1,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1288,
+            "declaration_offset": 317,
+            "declared_type": "u8",
+            "array_count": 161,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "b0",
+            "offset": 161,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 332,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "b1",
+            "offset": 161,
+            "bit_offset": 1,
+            "width_bits": 1,
+            "declaration_offset": 343,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "b2",
+            "offset": 161,
+            "bit_offset": 2,
+            "width_bits": 1,
+            "declaration_offset": 354,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "b3",
+            "offset": 161,
+            "bit_offset": 3,
+            "width_bits": 1,
+            "declaration_offset": 365,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "b4",
+            "offset": 161,
+            "bit_offset": 4,
+            "width_bits": 1,
+            "declaration_offset": 376,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "C": {
+        "kind": "struct",
+        "size": 16,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 96,
+            "declaration_offset": 409,
+            "declared_type": "u8",
+            "array_count": 12,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "cb",
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 426,
+            "declared_type": "function pointer",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      }
+    }
+  },
+  "math_library": {
+    "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/author_sdk/arm32_layout_math.py",
+    "sha256": "79ce34ba549cb8d333ff6bceba9a1b5f618e42a8e6525970bf040d5ebbf22d74",
+    "bytes": 9593
+  },
+  "anonymous_external_progress_record": "Retained and removed only from layout parser text via equal-length whitespace; no selected field/tag there. Original source is unchanged.",
+  "original_signed_bitfields_and_raw_pads_held": true,
+  "no_Clang_AST_or_native_invocations": true
+}

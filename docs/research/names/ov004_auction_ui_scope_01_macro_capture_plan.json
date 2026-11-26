@@ -1,0 +1,52 @@
+{
+  "status": "TWO_BOUNDED_PRIVATE_MEMBER_CAPTURES_SAME_DECLARATION_TARGET",
+  "captures": [
+    {
+      "owner": "Auction_Main",
+      "macro": "DD",
+      "definition_start": 4359,
+      "definition_line": 122,
+      "physical_captured_member_offset": 4380,
+      "old": "d",
+      "new": "runtime",
+      "declaration_target": {
+        "scope": "field:G.d",
+        "offset": 892,
+        "type": "D*",
+        "record": "G",
+        "record_member_byte_offset": 8
+      },
+      "same_binding_reason": "TU extern gAuction has the sole private G view; captured member always binds its exact+8 member,including nested W32 use of Q. No local/formal shares this physical member token.",
+      "lexical_macro_mentions_outside_own_definition": 56,
+      "expanded_AST_reference_count_not_claimed": true
+    },
+    {
+      "owner": "Auction_HandleBidderDisplayMessage",
+      "macro": "Q",
+      "definition_start": 1238,
+      "definition_line": 25,
+      "physical_captured_member_offset": 1258,
+      "old": "q",
+      "new": "runtime",
+      "declaration_target": {
+        "scope": "field:G.q",
+        "offset": 55,
+        "type": "u8*",
+        "record": "G",
+        "record_member_byte_offset": 8
+      },
+      "same_binding_reason": "TU extern gAuction has the sole private G view; captured member always binds its exact+8 member,including nested W32 use of Q. No local/formal shares this physical member token.",
+      "lexical_macro_mentions_outside_own_definition": 18,
+      "expanded_AST_reference_count_not_claimed": true
+    }
+  ],
+  "physical_definition_tokens": 2,
+  "private_type_or_free_local_captures": 0,
+  "protected_definitions": [
+    "REG",
+    "W32",
+    "GS8"
+  ],
+  "all_macro_formals_operators_constants_and_other_bytes_fixed": true,
+  "final_exact_binding_expansion_and_inverse_proof_required_from_Root_scratch": true
+}

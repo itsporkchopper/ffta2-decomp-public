@@ -1,0 +1,67 @@
+{
+  "status": "INDEPENDENT_REQUIRED_DURABLE_RECORDS",
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/independent_review8/reviewed_map.tsv",
+      "sha256": "aa5491b09cab975ca48046bdcd730f6f065947e01107032b3705f57271b58006",
+      "bytes": 31531
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/independent_review8/scratch_reconstruction_proofs.json",
+      "sha256": "52eb0f822f7cb9a2c90f8657cc43e4b43b4d0d6486a36ec18653773d7636a745",
+      "bytes": 196945
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/independent_review8/physical_semantic_history_proofs.json",
+      "sha256": "8c4b905c8214ef92d1c47a4290f92b862a318813690ac0d3a2fda82d0e6954d8",
+      "bytes": 74516
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/independent_review8/current_stage_and_enclosing_proofs.json",
+      "sha256": "c2e086379d04fdaad0595618c57d5ea50c847b7c8d6cc0d2bcb05583ee1e8fb3",
+      "bytes": 9563
+    }
+  ],
+  "full_report": {
+    "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/independent_review8/report.md",
+    "sha256": "ce31197d8851a0c5fb7d9c748ace66bfadc0799a081bea4da8edaf236b7f1c69",
+    "bytes": 2614
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/author_sdk/durable_requirements.json",
+    "sha256": "4d7b1171c064fa11c36bcd8f54c12c70b885c4e91feba1ba3689f7ef698c72fc",
+    "bytes": 7252
+  },
+  "mandatory_counter_precision": {
+    "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/author_sdk/counter_update_precision02.json",
+    "sha256": "5d766a67ecbc0ddee7229fd8eb1aedab93bfc8c65e01696cab38479e021f7de5",
+    "bytes": 2517
+  },
+  "mandatory_both_Root_cohorts_delta": {
+    "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/author_sdk/map02_vs_map01_identifier_delta.json",
+    "sha256": "683336509d15867bee7878a6e9c5e659d50e5a5438f39fb933ba3e7d1aaaee52",
+    "bytes": 3496
+  },
+  "mandatory_private_macro_plan": {
+    "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/author_sdk/macro_capture_plan.json",
+    "sha256": "756c50ef31196c4e822104868354420e5d714cfee7a34aa8a987850387f40b07",
+    "bytes": 1852
+  },
+  "mandatory_retained191": {
+    "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/author_sdk/retained_observations.json",
+    "sha256": "8567e6dd094d9b66ee2f192b0ff78b5e8b7a7064e5a283fc1532e95a29674c43",
+    "bytes": 55505
+  },
+  "actual_effective_Root_check": {
+    "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/root_native_map02_check/receipt.json",
+    "sha256": "9e788cc4e4188021144c3e8bc290a02479b3534de4fb187b45a9168b2d5510b4",
+    "bytes": 2519
+  },
+  "limits": [
+    "Use exact effective115 map02 and four exact Root scratch postimages. Preserve original map01/actual original check and14-token revision chronology.",
+    "Only17 whole declared fields and14 private types;zero tags. Keep191 raw declarations,signed one-bit gates,uninitialized z,partial layouts and all widths/callback ABI.",
+    "Two captured source macro members are same G+8 bindings only. Preserve every other macro byte/formal/operator/constant; no free-local/type capture or global-view repair.",
+    "Normalize prior scope owners through current aliases; no old map row changes or global/data/extent claims.",
+    "Root alone applies exact scoped map,rechecks current preimages/scratch/native hashes and runs original-ROM gate. Peer claims no pending-scope production outcome."
+  ]
+}

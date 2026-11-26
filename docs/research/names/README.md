@@ -558,3 +558,13 @@ and [application receipt](ov004_auction_functions_03_root_apply_receipt.json).
 The [third Auction function ROM gate](ov004_auction_functions_03_full_gate.json)
 passed at `91f1b47f`. It verified 21 source hashes, eleven function extents,
 and 385 linked data exports on the byte-identical rebuilt ROM.
+
+The Auction UI pass names 115 bindings in four functions that handle the
+main auction state, bidder display, progress counters, and round exit
+choices. The revised map calls the progress flag `counterUpdatePerformed`
+because a capped update can leave the value unchanged. The two member
+macros retain their exact structure field references. All 837 identifier
+edits passed token, Clang AST, and native match checks. See the
+[effective map](ov004_auction_ui_scope_01_map.tsv),
+[independent review](ov004_auction_ui_scope_01_verdict.json), and
+[application receipt](ov004_auction_ui_scope_01_root_apply_receipt.json).
