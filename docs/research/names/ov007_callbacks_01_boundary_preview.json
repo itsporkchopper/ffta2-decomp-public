@@ -1,0 +1,70 @@
+{
+  "head": "75a52b0a1e92e70ea54f0baf1940f2af2524eb2f",
+  "production_writes": 0,
+  "before_symbols_sha256": "ae94990f020a917665939bfe83b1a2f6548a0adcd3a4a31ccbb99db560d7fe1c",
+  "after_symbols_sha256": "e61d2db9a0d13c4003ca7f4a1098b6bf2d34826add41790b4163c45f3626402d",
+  "objects": 296,
+  "relocations": 1731,
+  "exact_storage": true,
+  "unexpected_symbol_objects": [],
+  "relocation_differences": [],
+  "resolved_splits": {
+    "data_ov007_021424d0": {
+      "object": "_dsd_gap@ov007_2.o",
+      "section": ".rodata",
+      "before": {
+        "name": "data_ov007_021424d0",
+        "value": 776,
+        "size": 246,
+        "bind": 1,
+        "type": 1,
+        "shndx": 3
+      },
+      "bounded": {
+        "name": "data_ov007_021424d0",
+        "value": 776,
+        "size": 240,
+        "bind": 1,
+        "type": 1,
+        "shndx": 3
+      },
+      "tail": {
+        "name": "data_ov007_021425c0",
+        "value": 1016,
+        "size": 6,
+        "bind": 1,
+        "type": 1,
+        "shndx": 3
+      }
+    },
+    "data_ov007_021425ea": {
+      "object": "_dsd_gap@ov007_2.o",
+      "section": ".rodata",
+      "before": {
+        "name": "data_ov007_021425ea",
+        "value": 1058,
+        "size": 20,
+        "bind": 1,
+        "type": 1,
+        "shndx": 3
+      },
+      "bounded": {
+        "name": "data_ov007_021425ea",
+        "value": 1058,
+        "size": 14,
+        "bind": 1,
+        "type": 1,
+        "shndx": 3
+      },
+      "tail": {
+        "name": "data_ov007_021425f8",
+        "value": 1072,
+        "size": 6,
+        "bind": 1,
+        "type": 1,
+        "shndx": 3
+      }
+    }
+  },
+  "status": "PASS_ISOLATED_DSD_PREVIEW"
+}

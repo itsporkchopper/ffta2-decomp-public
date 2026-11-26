@@ -1,0 +1,235 @@
+{
+  "status": "CONDITIONAL_SEMANTIC_PROPOSAL_ONLY_PENDING_BOUNDARY_INSTALLATION_AND_INDEPENDENT_REVIEW",
+  "candidate_names_sha256": "d1b00d268d926e790dd76a0c0e152e8e3f3d95a186ee2d2324b1b1b694355e8d",
+  "candidate_boundary_sha256": "0bb5eb0ba52d7d0b436d7e780ae4185985d342bde749108b58ca978b51afe884",
+  "root_isolated_DSD_receipt_sha256": "e1e400b0bd23483c32d0448161e8f83013d872fecb178f1164a7d3032533695a",
+  "root_fixture_result": {
+    "objects": 296,
+    "relocations": 1731,
+    "unchanged_storage": true,
+    "relocation_differences": 0
+  },
+  "production_actions": 0,
+  "original_image": {
+    "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov007.bin",
+    "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+  },
+  "segments": [
+    {
+      "old": "data_ov007_021424d0",
+      "old_bytes": 246,
+      "head": {
+        "address": "0x21424d0",
+        "offset": 0,
+        "bytes": 240,
+        "original_sha256": "1a8cbe3dfb39ba70cc6e9343ab80f6504c978093e5303d88177f1eb94e83daa6",
+        "proved_role": "ten24-byte panel visibility presets, each with three u32-flag/u32-pointer groups",
+        "source_consumer": {
+          "path": "src/ov007/func_ov007_02138c00.c",
+          "line": 78,
+          "expression": "data_ov007_021424d0[r5]",
+          "existing_record_stride": 24,
+          "groups_per_record": 3,
+          "physical_record_count": 10,
+          "raw_selector_validation_added": false
+        }
+      },
+      "tail": {
+        "address": "0x21425c0",
+        "offset": 240,
+        "bytes": 6,
+        "original_sha256": "9263dda44761ead43a50b4f62bdc2237e561b1e4c3f4bba002ce53cc1c4ffc64",
+        "observed_role_only": "six raw result-code bytes chosen by failed-threshold counts; no intrinsic code taxonomy",
+        "semantic_alias_approved": false,
+        "indirect_consumer": {
+          "path": "src/ov007/func_ov007_02136304.c",
+          "lines": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "base_symbol": "data_ov007_0214230c",
+          "base_literal_site": "0x02136478",
+          "byte_offsets": [
+            692,
+            693,
+            694,
+            695,
+            696,
+            697
+          ],
+          "absolute_addresses": [
+            "0x21425c0",
+            "0x21425c1",
+            "0x21425c2",
+            "0x21425c3",
+            "0x21425c4",
+            "0x21425c5"
+          ],
+          "offsets_in_old_owner": [
+            240,
+            241,
+            242,
+            243,
+            244,
+            245
+          ],
+          "use": "Copies six bytes to t1, then returns indexed codes for the two failure-count groups; zero/one fixed result cases remain."
+        }
+      }
+    },
+    {
+      "old": "data_ov007_021425ea",
+      "old_bytes": 20,
+      "head": {
+        "address": "0x21425ea",
+        "offset": 0,
+        "bytes": 14,
+        "original_sha256": "249fdaa38f144d8f7d89c8560ba7321b1d1fb76f39b26bda8bbb8597892b3b51",
+        "proved_role": "seven guarded u16 message IDs used for optional text suffix append",
+        "source_consumer": {
+          "path": "src/ov007/func_ov007_02136df4.c",
+          "line": 22,
+          "expression": "data_ov007_021425ea[idx]",
+          "u16_indices_guarded": "idx<7",
+          "count": 7,
+          "skip_sentinel": "0xffff",
+          "fixed_prefix_message_retained": true
+        }
+      },
+      "tail": {
+        "address": "0x21425f8",
+        "offset": 14,
+        "bytes": 6,
+        "original_sha256": "2643f8ba97e4d4ee9d5ff952d8d27a2861e6431dfd3f81a026c25a58b99565f1",
+        "observed_role_only": "three height-control element IDs followed by three y-control IDs for list viewport adjustment",
+        "semantic_alias_approved": false,
+        "indirect_consumer": {
+          "path": "src/ov007/MenuWidget_AdjustListViewport.c",
+          "lines": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "base_symbol": "data_ov007_0214230c",
+          "base_literal_site": "0x021378a4",
+          "byte_offsets": [
+            748,
+            749,
+            750,
+            751,
+            752,
+            753
+          ],
+          "absolute_addresses": [
+            "0x21425f8",
+            "0x21425f9",
+            "0x21425fa",
+            "0x21425fb",
+            "0x21425fc",
+            "0x21425fd"
+          ],
+          "offsets_in_old_owner": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "use": "Reads both three-byte ID groups before the mode switch; first group selects u16+0x12 values incremented by d, second selects s16+0xe values incremented by d. No added pointer/ID validation."
+        }
+      }
+    }
+  ],
+  "source_pins": [
+    {
+      "owner": "func_ov007_02136304",
+      "source_path": "src/ov007/func_ov007_02136304.c",
+      "source_sha256": "de5f23d5a12c494b3feac55d29fb0ba7b7f7b28ebe57ab6d778c7e1c7c5f6fed",
+      "brief": "build/research/names/naming-pass1/ov007_callbacks_round_01/data_support_native/func_ov007_02136304.brief.txt",
+      "brief_sha256": "efe31f991068214d64447492044af2cb9991d92afdeb6bd72af327c14fc8ebfb",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_ov007_02136df4",
+      "source_path": "src/ov007/func_ov007_02136df4.c",
+      "source_sha256": "413ebe5d6cac4d070be1b9f25a31b10417b87dbf7c02677075b05f586ca77b95",
+      "brief": "build/research/names/naming-pass1/ov007_callbacks_round_01/data_support_native/func_ov007_02136df4.brief.txt",
+      "brief_sha256": "217556cc1010826ad22bb7aaa46301514d2e2c1d9739a7fbc6b73e12eb692206",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_ov007_02138c00",
+      "source_path": "src/ov007/func_ov007_02138c00.c",
+      "source_sha256": "ede6dcab7e42539969b122069d2d8a7542b9028fb60db21bc9fc2c130ff925ca",
+      "brief": "build/research/names/naming-pass1/ov007_callbacks_round_01/functions_peer_support_native/func_ov007_02138c00.brief.txt",
+      "brief_sha256": "c537b4a6a5f6d5d0661d6440f2bf6e322c4d61dc000c2531b32e6d0904f9af3e",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "MenuWidget_AdjustListViewport",
+      "source_path": "src/ov007/MenuWidget_AdjustListViewport.c",
+      "current_sha256": "2dd5b6abce1f24b6832d0922b064586ec50c28db3ebb2db2d619a0d058b11096",
+      "prior_complete_source_sha256": "2dd5b6abce1f24b6832d0922b064586ec50c28db3ebb2db2d619a0d058b11096",
+      "current_relation": "exact",
+      "prior_full_native": {
+        "source": {
+          "path": "src/ov007/MenuWidget_AdjustListViewport.c",
+          "sha256": "2dd5b6abce1f24b6832d0922b064586ec50c28db3ebb2db2d619a0d058b11096",
+          "bytes": 1687
+        },
+        "native": {
+          "owner": "MenuWidget_AdjustListViewport",
+          "source_path": "src/ov007/MenuWidget_AdjustListViewport.c",
+          "source_sha256": "2dd5b6abce1f24b6832d0922b064586ec50c28db3ebb2db2d619a0d058b11096",
+          "brief": "build/research/names/naming-pass1/clan_pub_frontier_round_01/data_support_native/MenuWidget_AdjustListViewport.brief.txt",
+          "brief_sha256": "893064357fb68e9a7543eb48b6952ab565c6e0f89c9d26b79430991fc9266d3b",
+          "exit_code": 0,
+          "matched": true
+        },
+        "registration": [
+          "ov007",
+          "src/ov007/MenuWidget_AdjustListViewport.c",
+          "0x2137724",
+          "0x21378ac"
+        ]
+      }
+    }
+  ],
+  "namespace_collisions": [],
+  "source_reference_plan": "24d0 and25ea retain existing direct C identifiers until ordinary alias; tails25c0/25f8 are reached through original230c biased base and must not be represented as already-direct source references. No source rebase or new type is proposed.",
+  "bias_address_checks": {
+    "0x214230c+0x2b4": "0x21425c0",
+    "0x214230c+0x2b9": "0x21425c5",
+    "0x214230c+0x2ec": "0x21425f8",
+    "0x214230c+0x2f1": "0x21425fd"
+  },
+  "preserve_holds": [
+    "Current mixed246-byte24d0 owner ordinary hold",
+    "Current mixed20-byte25ea owner ordinary hold",
+    "All earlier research/canonical rows and other data holds"
+  ],
+  "required_gates": [
+    "Independent semantic review of exact four conditional names",
+    "Guarded approved installer and postboundary exact symbol/lookup/relocation proof",
+    "Root ordinary alias lint/projection/native/full-ROM receipts"
+  ],
+  "uncertainty": [
+    "Raw result-code enum and threshold gameplay policy remain unknown",
+    "Raw preset selectors stay unchecked",
+    "No destination/allocation/type repair; all original widths and positions retained"
+  ],
+  "authority_chronology": "Existing current native source/brief digests were enumerated alongside the complete consumer reads, then all decisive source/brief and receipt hashes replayed before proposal output. No source/name decision was emitted before successful replay.",
+  "registry_namespace_sha256": "29c9479622b8898611e6c10dd44443a5ac1fd842bde911f2cd41447a64c5f1a3",
+  "evidence_sha256": "9d66fc4eb4fa4e101a17ec53b6862d22426fe35fc054ca10926171a176dca319"
+}

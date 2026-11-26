@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "accepted_sha256": "406534862f6a15ecde17071e7d7fb487849f36fd016e6cbeefbc35c0f10f5f5f",
+  "held_sha256": "cbaae1dd3219f04141e6de8cf007e86d3e43942df08fe4314ebe312909a518b7",
+  "proposed_sha256": "4c37a1e55d4a4d2ccfde11ea1ffabc8ff45ee7f558109aec05ae820b5e6feed0",
+  "early_accepted_sha256": "10e6109ff5d5ed9f086a056f34be0c5eb72ce4f482188a87ce4cbce85326bfa4",
+  "author_final_metadata_sha256": "b3f363aaefc7062126c36f8fb14d273817919db6502c808c7b0f5f6f6b6e0c51",
+  "author_original_evidence_sha256": "79b1bff102638142834a5656824b595869abba9e2662b522a8e148e05455ec90",
+  "accepted": 12,
+  "held": 6,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "append_only_research_resolutions": 2,
+  "complete_author_models_verified": 36,
+  "additional_fresh_peer_models": 2,
+  "complete_peer_models": 38,
+  "root_application_and_full_ROM_gate": "Required; not claimed by read-only peer",
+  "pins": [
+    {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/functions_independent_review8/accepted.tsv",
+      "sha256": "406534862f6a15ecde17071e7d7fb487849f36fd016e6cbeefbc35c0f10f5f5f"
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/functions_independent_review8/held.tsv",
+      "sha256": "cbaae1dd3219f04141e6de8cf007e86d3e43942df08fe4314ebe312909a518b7"
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/functions_independent_review8/evidence.md",
+      "sha256": "17acd360b7d9ed0d71771c3cbb6e57211099b5be1c354a6f1a0f8e86daf44dbe"
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/functions_independent_review8/exact_proofs.json",
+      "sha256": "5b3b5349d0c17721cbc6348369ae33802966262b8826db13956690e759e69be5"
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/functions_independent_review8/append_only_resolutions.json",
+      "sha256": "16307b6577147c9e56ae83c0f8dd7d562f035b34e2cdfc5f3e8f1b6c65c68b81"
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/functions_independent_review8/current_authority.json",
+      "sha256": "d4893b95a1ff3ce2fa66c398e3b6be939131800b6577c3ad6cbe148f5e51e7f9"
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/functions_independent_review8/reuse_authority.json",
+      "sha256": "806f3f95585c51200eae91b0a5f465d47e44a59cb4bafd99c967d223cfa70b3f"
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/functions_independent_review8/panel_decisive_authority.json",
+      "sha256": "f20d38bb69604c543a7f7813e98303f46716fba5e2d6dc4e9a580fe38ea7068e"
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/functions_independent_review8/check_exact.py",
+      "sha256": "d38e2cb88b3d35372ac8be39d12881c51a9f71f6594b3bd6476488be124d9618"
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/functions_independent_review8/check_exact_failed_history_LF.py",
+      "sha256": "f9804f6947ab5b2bf3ac4554d87c081b25c111af09bd7770bed89fc5df3db201"
+    }
+  ]
+}

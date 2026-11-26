@@ -1,0 +1,639 @@
+{
+  "status": "SEPARATE_CANDIDATE_BOUNDARIES_NOT_ORDINARY_ALIAS_OR_APPLY_AUTHORITY",
+  "records": [
+    {
+      "old": "data_ov007_021424d0",
+      "module": "ov007",
+      "address": "0x21424d0",
+      "old_bytes": 246,
+      "old_original_sha256": "ac9b23b107b6fd070108985b2e4fb9c18e320c01ad0be00d257232119f4f61bc",
+      "head": {
+        "address": "0x21424d0",
+        "offset": 0,
+        "bytes": 240,
+        "original_sha256": "1a8cbe3dfb39ba70cc6e9343ab80f6504c978093e5303d88177f1eb94e83daa6",
+        "proved_role": "ten24-byte panel visibility presets, each with three u32-flag/u32-pointer groups",
+        "source_consumer": {
+          "path": "src/ov007/func_ov007_02138c00.c",
+          "line": 78,
+          "expression": "data_ov007_021424d0[r5]",
+          "existing_record_stride": 24,
+          "groups_per_record": 3,
+          "physical_record_count": 10,
+          "raw_selector_validation_added": false
+        }
+      },
+      "required_anonymous_tail": {
+        "address": "0x21425c0",
+        "offset": 240,
+        "bytes": 6,
+        "original_sha256": "9263dda44761ead43a50b4f62bdc2237e561b1e4c3f4bba002ce53cc1c4ffc64",
+        "observed_role_only": "six raw result-code bytes chosen by failed-threshold counts; no intrinsic code taxonomy",
+        "semantic_alias_approved": false,
+        "indirect_consumer": {
+          "path": "src/ov007/func_ov007_02136304.c",
+          "lines": [
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "base_symbol": "data_ov007_0214230c",
+          "base_literal_site": "0x02136478",
+          "byte_offsets": [
+            692,
+            693,
+            694,
+            695,
+            696,
+            697
+          ],
+          "absolute_addresses": [
+            "0x21425c0",
+            "0x21425c1",
+            "0x21425c2",
+            "0x21425c3",
+            "0x21425c4",
+            "0x21425c5"
+          ],
+          "offsets_in_old_owner": [
+            240,
+            241,
+            242,
+            243,
+            244,
+            245
+          ],
+          "use": "Copies six bytes to t1, then returns indexed codes for the two failure-count groups; zero/one fixed result cases remain."
+        }
+      },
+      "configured_incoming": [
+        {
+          "source": "func_ov007_02138c00",
+          "source_module": "ov007",
+          "site": "0x2138dec",
+          "source_relative_offset": "0x1ec",
+          "kind": "load",
+          "target": "data_ov007_021424d0",
+          "target_module": "ov007",
+          "target_base": "0x21424d0",
+          "target_addend": 0,
+          "original_word": "0x21424d0",
+          "ambiguous": false
+        }
+      ],
+      "configured_outgoing": [
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x21424d4",
+          "source_relative_offset": "0x4",
+          "kind": "load",
+          "target": "gMenuWidgetPanelVisibilityGroupStorage",
+          "target_module": "ov007",
+          "target_base": "0x2142312",
+          "target_addend": 0,
+          "original_word": "0x2142312",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x21424dc",
+          "source_relative_offset": "0xc",
+          "kind": "load",
+          "target": "data_ov007_02142336",
+          "target_module": "ov007",
+          "target_base": "0x2142336",
+          "target_addend": 0,
+          "original_word": "0x2142336",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x21424e4",
+          "source_relative_offset": "0x14",
+          "kind": "load",
+          "target": "data_ov007_02142318",
+          "target_module": "ov007",
+          "target_base": "0x2142318",
+          "target_addend": 0,
+          "original_word": "0x2142318",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x21424ec",
+          "source_relative_offset": "0x1c",
+          "kind": "load",
+          "target": "gMenuWidgetPanelVisibilityGroupStorage",
+          "target_module": "ov007",
+          "target_base": "0x2142312",
+          "target_addend": 0,
+          "original_word": "0x2142312",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x21424f4",
+          "source_relative_offset": "0x24",
+          "kind": "load",
+          "target": "data_ov007_02142336",
+          "target_module": "ov007",
+          "target_base": "0x2142336",
+          "target_addend": 0,
+          "original_word": "0x2142336",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x21424fc",
+          "source_relative_offset": "0x2c",
+          "kind": "load",
+          "target": "data_ov007_02142318",
+          "target_module": "ov007",
+          "target_base": "0x2142318",
+          "target_addend": 0,
+          "original_word": "0x2142318",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x2142504",
+          "source_relative_offset": "0x34",
+          "kind": "load",
+          "target": "gMenuWidgetPanelVisibilityGroupStorage",
+          "target_module": "ov007",
+          "target_base": "0x2142312",
+          "target_addend": 0,
+          "original_word": "0x2142312",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x214250c",
+          "source_relative_offset": "0x3c",
+          "kind": "load",
+          "target": "data_ov007_02142336",
+          "target_module": "ov007",
+          "target_base": "0x2142336",
+          "target_addend": 0,
+          "original_word": "0x2142336",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x2142514",
+          "source_relative_offset": "0x44",
+          "kind": "load",
+          "target": "data_ov007_02142318",
+          "target_module": "ov007",
+          "target_base": "0x2142318",
+          "target_addend": 0,
+          "original_word": "0x2142318",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x214251c",
+          "source_relative_offset": "0x4c",
+          "kind": "load",
+          "target": "gMenuWidgetPanelVisibilityGroupStorage",
+          "target_module": "ov007",
+          "target_base": "0x2142312",
+          "target_addend": 0,
+          "original_word": "0x2142312",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x2142524",
+          "source_relative_offset": "0x54",
+          "kind": "load",
+          "target": "data_ov007_02142336",
+          "target_module": "ov007",
+          "target_base": "0x2142336",
+          "target_addend": 0,
+          "original_word": "0x2142336",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x214252c",
+          "source_relative_offset": "0x5c",
+          "kind": "load",
+          "target": "data_ov007_02142318",
+          "target_module": "ov007",
+          "target_base": "0x2142318",
+          "target_addend": 0,
+          "original_word": "0x2142318",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x2142534",
+          "source_relative_offset": "0x64",
+          "kind": "load",
+          "target": "gMenuWidgetPanelVisibilityGroupStorage",
+          "target_module": "ov007",
+          "target_base": "0x2142312",
+          "target_addend": 0,
+          "original_word": "0x2142312",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x214253c",
+          "source_relative_offset": "0x6c",
+          "kind": "load",
+          "target": "data_ov007_02142336",
+          "target_module": "ov007",
+          "target_base": "0x2142336",
+          "target_addend": 0,
+          "original_word": "0x2142336",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x2142544",
+          "source_relative_offset": "0x74",
+          "kind": "load",
+          "target": "data_ov007_02142318",
+          "target_module": "ov007",
+          "target_base": "0x2142318",
+          "target_addend": 0,
+          "original_word": "0x2142318",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x214254c",
+          "source_relative_offset": "0x7c",
+          "kind": "load",
+          "target": "gMenuWidgetPanelVisibilityGroupStorage",
+          "target_module": "ov007",
+          "target_base": "0x2142312",
+          "target_addend": 0,
+          "original_word": "0x2142312",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x2142554",
+          "source_relative_offset": "0x84",
+          "kind": "load",
+          "target": "data_ov007_02142336",
+          "target_module": "ov007",
+          "target_base": "0x2142336",
+          "target_addend": 0,
+          "original_word": "0x2142336",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x214255c",
+          "source_relative_offset": "0x8c",
+          "kind": "load",
+          "target": "data_ov007_02142318",
+          "target_module": "ov007",
+          "target_base": "0x2142318",
+          "target_addend": 0,
+          "original_word": "0x2142318",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x2142564",
+          "source_relative_offset": "0x94",
+          "kind": "load",
+          "target": "gMenuWidgetPanelVisibilityGroupStorage",
+          "target_module": "ov007",
+          "target_base": "0x2142312",
+          "target_addend": 0,
+          "original_word": "0x2142312",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x214256c",
+          "source_relative_offset": "0x9c",
+          "kind": "load",
+          "target": "data_ov007_02142336",
+          "target_module": "ov007",
+          "target_base": "0x2142336",
+          "target_addend": 0,
+          "original_word": "0x2142336",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x2142574",
+          "source_relative_offset": "0xa4",
+          "kind": "load",
+          "target": "data_ov007_02142318",
+          "target_module": "ov007",
+          "target_base": "0x2142318",
+          "target_addend": 0,
+          "original_word": "0x2142318",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x214257c",
+          "source_relative_offset": "0xac",
+          "kind": "load",
+          "target": "gMenuWidgetPanelVisibilityGroupStorage",
+          "target_module": "ov007",
+          "target_base": "0x2142312",
+          "target_addend": 0,
+          "original_word": "0x2142312",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x2142584",
+          "source_relative_offset": "0xb4",
+          "kind": "load",
+          "target": "data_ov007_02142336",
+          "target_module": "ov007",
+          "target_base": "0x2142336",
+          "target_addend": 0,
+          "original_word": "0x2142336",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x214258c",
+          "source_relative_offset": "0xbc",
+          "kind": "load",
+          "target": "data_ov007_02142318",
+          "target_module": "ov007",
+          "target_base": "0x2142318",
+          "target_addend": 0,
+          "original_word": "0x2142318",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x2142594",
+          "source_relative_offset": "0xc4",
+          "kind": "load",
+          "target": "gMenuWidgetPanelVisibilityGroupStorage",
+          "target_module": "ov007",
+          "target_base": "0x2142312",
+          "target_addend": 0,
+          "original_word": "0x2142312",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x214259c",
+          "source_relative_offset": "0xcc",
+          "kind": "load",
+          "target": "data_ov007_02142336",
+          "target_module": "ov007",
+          "target_base": "0x2142336",
+          "target_addend": 0,
+          "original_word": "0x2142336",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x21425a4",
+          "source_relative_offset": "0xd4",
+          "kind": "load",
+          "target": "data_ov007_02142318",
+          "target_module": "ov007",
+          "target_base": "0x2142318",
+          "target_addend": 0,
+          "original_word": "0x2142318",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x21425ac",
+          "source_relative_offset": "0xdc",
+          "kind": "load",
+          "target": "gMenuWidgetPanelVisibilityGroupStorage",
+          "target_module": "ov007",
+          "target_base": "0x2142312",
+          "target_addend": 0,
+          "original_word": "0x2142312",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x21425b4",
+          "source_relative_offset": "0xe4",
+          "kind": "load",
+          "target": "data_ov007_02142336",
+          "target_module": "ov007",
+          "target_base": "0x2142336",
+          "target_addend": 0,
+          "original_word": "0x2142336",
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov007_021424d0",
+          "source_module": "ov007",
+          "site": "0x21425bc",
+          "source_relative_offset": "0xec",
+          "kind": "load",
+          "target": "data_ov007_02142318",
+          "target_module": "ov007",
+          "target_base": "0x2142318",
+          "target_addend": 0,
+          "original_word": "0x2142318",
+          "ambiguous": false
+        }
+      ],
+      "no_size_or_byte_change": true
+    },
+    {
+      "old": "data_ov007_021425ea",
+      "module": "ov007",
+      "address": "0x21425ea",
+      "old_bytes": 20,
+      "old_original_sha256": "ecc6cb7ea301884da0911c805b49c2c9edc7b94e2cc8e1774e180b0879bd30d2",
+      "head": {
+        "address": "0x21425ea",
+        "offset": 0,
+        "bytes": 14,
+        "original_sha256": "249fdaa38f144d8f7d89c8560ba7321b1d1fb76f39b26bda8bbb8597892b3b51",
+        "proved_role": "seven guarded u16 message IDs used for optional text suffix append",
+        "source_consumer": {
+          "path": "src/ov007/func_ov007_02136df4.c",
+          "line": 22,
+          "expression": "data_ov007_021425ea[idx]",
+          "u16_indices_guarded": "idx<7",
+          "count": 7,
+          "skip_sentinel": "0xffff",
+          "fixed_prefix_message_retained": true
+        }
+      },
+      "required_anonymous_tail": {
+        "address": "0x21425f8",
+        "offset": 14,
+        "bytes": 6,
+        "original_sha256": "2643f8ba97e4d4ee9d5ff952d8d27a2861e6431dfd3f81a026c25a58b99565f1",
+        "observed_role_only": "three height-control element IDs followed by three y-control IDs for list viewport adjustment",
+        "semantic_alias_approved": false,
+        "indirect_consumer": {
+          "path": "src/ov007/MenuWidget_AdjustListViewport.c",
+          "lines": [
+            26,
+            27,
+            28,
+            29,
+            30,
+            31
+          ],
+          "base_symbol": "data_ov007_0214230c",
+          "base_literal_site": "0x021378a4",
+          "byte_offsets": [
+            748,
+            749,
+            750,
+            751,
+            752,
+            753
+          ],
+          "absolute_addresses": [
+            "0x21425f8",
+            "0x21425f9",
+            "0x21425fa",
+            "0x21425fb",
+            "0x21425fc",
+            "0x21425fd"
+          ],
+          "offsets_in_old_owner": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19
+          ],
+          "use": "Reads both three-byte ID groups before the mode switch; first group selects u16+0x12 values incremented by d, second selects s16+0xe values incremented by d. No added pointer/ID validation."
+        }
+      },
+      "configured_incoming": [
+        {
+          "source": "func_ov007_02136df4",
+          "source_module": "ov007",
+          "site": "0x2136e94",
+          "source_relative_offset": "0xa0",
+          "kind": "load",
+          "target": "data_ov007_021425ea",
+          "target_module": "ov007",
+          "target_base": "0x21425ea",
+          "target_addend": 0,
+          "original_word": "0x21425ea",
+          "ambiguous": false
+        }
+      ],
+      "configured_outgoing": [],
+      "no_size_or_byte_change": true
+    }
+  ],
+  "all_known_biased_base_C_relocations": [
+    {
+      "source": "func_ov007_02136304",
+      "source_module": "ov007",
+      "site": "0x2136478",
+      "source_relative_offset": "0x174",
+      "kind": "load",
+      "target": "data_ov007_0214230c",
+      "target_module": "ov007",
+      "target_base": "0x214230c",
+      "target_addend": 0,
+      "original_word": "0x214230c",
+      "ambiguous": false
+    },
+    {
+      "source": "MenuWidget_AdjustListViewport",
+      "source_module": "ov007",
+      "site": "0x21378a4",
+      "source_relative_offset": "0x180",
+      "kind": "load",
+      "target": "data_ov007_0214230c",
+      "target_module": "ov007",
+      "target_base": "0x214230c",
+      "target_addend": 0,
+      "original_word": "0x214230c",
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov007_0213b45c",
+      "source_module": "ov007",
+      "site": "0x213bb3c",
+      "source_relative_offset": "0x6e0",
+      "kind": "load",
+      "target": "data_ov007_0214230c",
+      "target_module": "ov007",
+      "target_base": "0x214230c",
+      "target_addend": 0,
+      "original_word": "0x214230c",
+      "ambiguous": false
+    }
+  ],
+  "other_shared_base_far_use": {
+    "path": "src/ov007/func_ov007_0213b45c.c",
+    "lines": [
+      129,
+      130
+    ],
+    "base_symbol": "data_ov007_0214230c",
+    "base_literal_site": "0x0213bb3c",
+    "byte_offsets": [
+      974,
+      975
+    ],
+    "absolute_addresses": [
+      "0x021426da",
+      "0x021426db"
+    ],
+    "intersects_either_proposed_split_owner": false
+  },
+  "root_mechanical_viability_only": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/boundary_dsd_fixture/receipt.json",
+    "sha256": "e1e400b0bd23483c32d0448161e8f83013d872fecb178f1164a7d3032533695a",
+    "bytes": 1667
+  },
+  "limits": [
+    "Preserve complete old246/20 owners as ordinary holds in this packet.",
+    "Any future boundary needs explicit independent semantic boundary approval and exact installer/DSD/application/native/ROM receipts.",
+    "Both proposed tails remain anonymous here, despite observed byte-role consumers.",
+    "All configured source/target relocation offsets are enumerated; no absence of computed references or arbitrary raw-index reachability is claimed.",
+    "The ordinary230c alias names only its six-byte group, never these far regions."
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "status": "ADDITIVE_NARROWER_WHOLE_6B_VISIBILITY_GROUP_ROLE",
+  "original_hold_table": "build/research/names/naming-pass1/clan_pub_frontier_round_01/data_author/held.tsv",
+  "original_hold_table_sha256": "f22f29f142076eba5cb1c323c7eaaf85534998b86df016d5a4951dd49c5be800",
+  "original_hold_row": "data\tdata_ov007_0214230c\t\tdrop\tRetain6-byte owner: layout-pointer references and viewport reads at+2ec..2f1 are different physical regions; current viewport evidence cannot name the base as its six control bytes. No label widening or guessed shared tuple.\n",
+  "original_hold_LF_sha256": "8e59d9db3fc9600917d023734930694b2e81c99078ab7655fd68f312685cdb7f",
+  "preserve_original_verbatim": true,
+  "new_exact_owner": "data_ov007_0214230c",
+  "new_role": "count2 + uninterpreted byte1 + two u16 visibility element IDs used by list-row preset group0",
+  "separate_unresolved_far_views": "Far-offset code/viewport/layout IDs belong to other owners; this alias does not name them or resolve broad tuple/parent claims.",
+  "no_boundary_or_type_change": true
+}

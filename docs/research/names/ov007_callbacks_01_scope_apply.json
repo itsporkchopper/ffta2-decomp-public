@@ -1,0 +1,41 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "e154f288e17d71c6ffbb8a4c7cb8b66429dbde3bb0e3908c05ca2c1fe67f61e7",
+  "verdict_sha256": "ba631f2e61d37c814c47be7c43294a9384126fc5fab1bd71eb01db34be124693",
+  "preceding_receipt_sha256": "6d5091648fe6db1c98073ad240613c7f63b1a405a9b552ac0edc0653987d15b5",
+  "originals": {
+    "src/ov007/MenuWidget_CollectStringSegments.c": "63995f3ffa68e19625948b21084a10a4a1d2130708e46b59288d5219d02f4aff",
+    "src/ov007/MenuWidget_ApplyListRowVisibilityPreset.c": "1141746ad1835c66f4d7c3bb1beebc08f8bc834400a9b2101095259793cdaa82",
+    "src/ov007/MenuWidget_DrawIndexedMessageImageRow.c": "9121cd404afe7598780bdd618d99f19d626a01cb076da01dcdbb437c26ce8718",
+    "src/ov007/MenuWidget_RefreshContentLists.c": "e6328534120c731ecec55a1cdba371102a345e40f0be80b26aff5c96d110f6d2",
+    "src/ov007/MenuWidget_CollectEntryPreviews.c": "26a6bf42984a372b3145dfb2583dc3459cb99d10de25192e36e0d0faef4573f7",
+    "src/ov007/ClanPub_InitializeEntryPrefix.c": "c343f24047424d72fc1af225954d099679b3396b4a18f3f435bc1d0af66e3156",
+    "src/ov007/MenuWidget_PollClosedObject.c": "c8e7b1b734ce34aa2058afb0833bd0e346664b29c5bb94a0fbd40bc8488625a7",
+    "src/ov007/MenuWidget_CollectTextChoiceElements.c": "5b160fc0acc36e83c168748404aaaca2178e997261b8df5373e9f60308c04aaf",
+    "src/ov007/MenuWidget_CreateTextPanelHost.c": "8d32c5941a1e0268132a68d5cd5c6535c04e0579e54a9d5df408828f723e7aa2"
+  },
+  "scratch": {
+    "ov007/ClanPub_InitializeEntryPrefix.c": "f00e8ee01116524ccb46925d2bc3b5ccbb420ef49ff2ebade771ab8df84c64bb",
+    "ov007/MenuWidget_ApplyListRowVisibilityPreset.c": "25d61a6f74d43acb552b53336336edcf70d618514c30ad2ef96919ce2a2a8daa",
+    "ov007/MenuWidget_CollectEntryPreviews.c": "abd644b4a2a054f1fbfd58cb785f6443c07afe8c22b654c9d45e04e32a3a02a6",
+    "ov007/MenuWidget_CollectStringSegments.c": "47f9714db033cbedd09c78aa6a8cb40e35e4da0d165692e701c99a43b8623cd0",
+    "ov007/MenuWidget_CollectTextChoiceElements.c": "11db8db0f0edd8f03aaf50d2c2b6730e0747d92c83a670de39797d2ea5dcff5b",
+    "ov007/MenuWidget_CreateTextPanelHost.c": "326529e08f56186073bb6eef6cbc23a518bca4edcb598e61a2191fa991b03e7f",
+    "ov007/MenuWidget_DrawIndexedMessageImageRow.c": "8ed7a2347dda9be2e272ed60e9a60df5ee663f1afb485a4f63750cc846c7dfd6",
+    "ov007/MenuWidget_PollClosedObject.c": "e7afb5ff434eb77be399541b50831e60a190230e4f39db957e917d4c8aa28424",
+    "ov007/MenuWidget_RefreshContentLists.c": "63d40ba52c9a68589fa82000135849e4b9dd5c7520a5df4699e32a87196e7038"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov007_callbacks_round_01/scope_root_apply/scratch",
+  "sources": {
+    "src/ov007/ClanPub_InitializeEntryPrefix.c": "f00e8ee01116524ccb46925d2bc3b5ccbb420ef49ff2ebade771ab8df84c64bb",
+    "src/ov007/MenuWidget_ApplyListRowVisibilityPreset.c": "25d61a6f74d43acb552b53336336edcf70d618514c30ad2ef96919ce2a2a8daa",
+    "src/ov007/MenuWidget_CollectEntryPreviews.c": "abd644b4a2a054f1fbfd58cb785f6443c07afe8c22b654c9d45e04e32a3a02a6",
+    "src/ov007/MenuWidget_CollectStringSegments.c": "47f9714db033cbedd09c78aa6a8cb40e35e4da0d165692e701c99a43b8623cd0",
+    "src/ov007/MenuWidget_CollectTextChoiceElements.c": "11db8db0f0edd8f03aaf50d2c2b6730e0747d92c83a670de39797d2ea5dcff5b",
+    "src/ov007/MenuWidget_CreateTextPanelHost.c": "326529e08f56186073bb6eef6cbc23a518bca4edcb598e61a2191fa991b03e7f",
+    "src/ov007/MenuWidget_DrawIndexedMessageImageRow.c": "8ed7a2347dda9be2e272ed60e9a60df5ee663f1afb485a4f63750cc846c7dfd6",
+    "src/ov007/MenuWidget_PollClosedObject.c": "e7afb5ff434eb77be399541b50831e60a190230e4f39db957e917d4c8aa28424",
+    "src/ov007/MenuWidget_RefreshContentLists.c": "63d40ba52c9a68589fa82000135849e4b9dd5c7520a5df4699e32a87196e7038"
+  },
+  "log_sha256": "16217bf2a62e71d4c9c4c86dec14d0187267b13fb091adc294bacb950b0cda02"
+}

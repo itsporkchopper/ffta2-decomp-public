@@ -1,0 +1,64 @@
+function_symbol	scope	old	new	evidence
+MenuWidget_CollectStringSegments	param:MenuWidget_CollectStringSegments	a	stringTable	func02085224 treats incoming word as table base, reads offset at base+6 and returns base+offset; local prototype remains u32
+MenuWidget_CollectStringSegments	local:MenuWidget_CollectStringSegments:line8	n	segmentCount	u8 count increments after store; wrap and post-store max test including max0 unchanged
+MenuWidget_CollectStringSegments	local:MenuWidget_CollectStringSegments:line9	r	segment	Resolved first pointer and physical-r0 Text_GetNextSegment result; no formal/ABI repair
+MenuWidget_ApplyListRowVisibilityPreset	type	B	MenuWidgetVisibilityElementView	12-byte public prefix; only original visibility bit is named
+MenuWidget_ApplyListRowVisibilityPreset	type	L	MenuWidgetElementIdListView	4-byte declared one-ID prefix; n is not bounded to1
+MenuWidget_ApplyListRowVisibilityPreset	type	E	MenuWidgetVisibilityGroup	8-byte value/list pair
+MenuWidget_ApplyListRowVisibilityPreset	type	R	MenuWidgetVisibilityPreset	24-byte complete three-group preset
+MenuWidget_ApplyListRowVisibilityPreset	field:B.f	f	visible	UiElement visibility bit22 is cleared for element6, otherwise receives preset value low bit; whole declared bitfield byte0x8 bit22
+MenuWidget_ApplyListRowVisibilityPreset	field:L.n	n	elementCount	Unsigned list iteration bound; unchecked variable-length access remains; whole declared field 0x0+0x1
+MenuWidget_ApplyListRowVisibilityPreset	field:E.v	v	visibilityValue	Full32 preset operand is assigned into the existing one-bit element field; no BOOL normalization; whole declared field 0x0+0x4
+MenuWidget_ApplyListRowVisibilityPreset	field:E.l	l	elementList	Pointer to counted element-ID list; whole declared field 0x4+0x4
+MenuWidget_ApplyListRowVisibilityPreset	field:R.e	e	groups	Entire three-pair declared preset array; whole declared field 0x0+0x18
+MenuWidget_ApplyListRowVisibilityPreset	param:MenuWidget_ApplyListRowVisibilityPreset	p	elements	Element-group lookup base
+MenuWidget_ApplyListRowVisibilityPreset	param:MenuWidget_ApplyListRowVisibilityPreset	idx	presetIndex	Unchecked index into existing preset table
+MenuWidget_ApplyListRowVisibilityPreset	local:MenuWidget_ApplyListRowVisibilityPreset:line11	i	groupIndex	Loop across all3 configured groups
+MenuWidget_ApplyListRowVisibilityPreset	local:MenuWidget_ApplyListRowVisibilityPreset:line12	j	elementIndex	Index within counted ID list
+MenuWidget_ApplyListRowVisibilityPreset	local:MenuWidget_ApplyListRowVisibilityPreset:line13	r	preset	Selected existing visibility preset
+MenuWidget_ApplyListRowVisibilityPreset	local:MenuWidget_ApplyListRowVisibilityPreset:line22	b	element	Element receiving original visibility bit
+MenuWidget_DrawIndexedMessageImageRow	type	B	MenuWidgetRowElementAccess	16-byte element prefix; signed x/y remain exact
+MenuWidget_DrawIndexedMessageImageRow	field:B.f	f	visible	Original bit22 toggles metadata image and raw saved-flag indicator; whole declared bitfield byte0x8 bit22
+MenuWidget_DrawIndexedMessageImageRow	param:MenuWidget_DrawIndexedMessageImageRow	p	window	Row data source pointer is read at window+0x90
+MenuWidget_DrawIndexedMessageImageRow	param:MenuWidget_DrawIndexedMessageImageRow	l	rowElements	Element-group lookup base for current row
+MenuWidget_DrawIndexedMessageImageRow	param:MenuWidget_DrawIndexedMessageImageRow	idx	rowIndex	Unsigned index into original byte source
+MenuWidget_DrawIndexedMessageImageRow	local:MenuWidget_DrawIndexedMessageImageRow:line12	v	rowValue	Raw byte used as message offset+0x2710 and forwarded to predicate/metadata-image helper; no intrinsic category claim
+MenuWidget_DrawIndexedMessageImageRow	local:MenuWidget_DrawIndexedMessageImageRow:line13	a	messageElement	Element5 receives generated message and anchor coordinates
+MenuWidget_DrawIndexedMessageImageRow	local:MenuWidget_DrawIndexedMessageImageRow:line15	c	indicatorElement	Element0x17 receives raw predicate-zero visibility
+MenuWidget_DrawIndexedMessageImageRow	local:MenuWidget_DrawIndexedMessageImageRow:line21	q	indicatorVisible	Exact local0/1 computed from predicate result without redefining predicate semantics
+MenuWidget_RefreshContentLists	type	S	MenuWidgetContentListsAccess	Declared0x3fc-byte access view; unused T/E4 and raw policy words unchanged
+MenuWidget_RefreshContentLists	field:S.f1d8	f1d8	stringTable	Passed to certified SetupStringList which forwards to string-segment collector; whole declared field 0x1d8+0x4
+MenuWidget_RefreshContentLists	field:S.f2e0	f2e0	iconPaletteIndices	Entire4-byte declared array receives first icon-copy palette results; loop count remains unchecked; whole declared field 0x2e0+0x4
+MenuWidget_RefreshContentLists	field:S.f2e4	f2e4	secondaryIconPaletteIndices	Entire4-byte declared array receives second icon-copy palette results; no new capacity proof; whole declared field 0x2e4+0x4
+MenuWidget_RefreshContentLists	field:S.f2e8	f2e8	iconTextureBuffer	Byte destination for icon texture copies with0x80-byte advance and second region+0x200; whole declared field 0x2e8+0x4
+MenuWidget_RefreshContentLists	field:S.f2f0	f2f0	iconSourceData	Source pointer supplies u8 count+5 and u16 icon keys+6+4*i; whole declared field 0x2f0+0x4
+MenuWidget_RefreshContentLists	field:S.f3e4	f3e4	stringListState	Certified SetupStringList writes element0x16 list payload at this exact offset; whole declared field 0x3e4+0x4
+MenuWidget_RefreshContentLists	field:S.f3f0	f3f0	previewListState	Prior accepted scope94/actual landed source bridge proves unit-preview list payload at exact same offset; whole declared field 0x3f0+0x4
+MenuWidget_RefreshContentLists	field:S.f3f8	f3f8	secondaryIconSourceData	Source pointer supplies u8 count+8 and u16 icon keys+0xa+4*i; whole declared field 0x3f8+0x4
+MenuWidget_RefreshContentLists	param:MenuWidget_RefreshContentLists	s	window	Window passed to string/icon-text/unit-preview setup
+MenuWidget_RefreshContentLists	local:MenuWidget_RefreshContentLists:line53	i	iconIndex	Reused index in two original icon-copy loops
+MenuWidget_RefreshContentLists	local:MenuWidget_RefreshContentLists:line54	p	textureDestination	Byte destination advances by0x80 per copied icon
+MenuWidget_RefreshContentLists	local:MenuWidget_RefreshContentLists:line83	v	previewIndex	Original u8 selection value promoted then0xff mapped to0 before list operation; no policy name
+MenuWidget_CollectEntryPreviews	type	Ent	MenuWidgetEntryPreviewStorage	Complete32-byte record storage; id/raw metadata/rest24 retain original names and meaning limits
+MenuWidget_CollectEntryPreviews	type	Sm	MenuWidgetEntryIdListView	Declared28-byte ID-list access view; ids[8] and opaque words unchanged
+MenuWidget_CollectEntryPreviews	type	Fl	MenuWidgetEntryListFlagView	Four-byte signed one-bit access view over sm+0x14; no individual flag policy name
+MenuWidget_CollectEntryPreviews	param:MenuWidget_CollectEntryPreviews	a	entrySourceKey	Raw source lookup key passed to both existing collection branches; no domain/range identity claim
+MenuWidget_CollectEntryPreviews	local:MenuWidget_CollectEntryPreviews:line33	sm	entryList	ID-list output storage in non-ClanPub branch
+MenuWidget_CollectEntryPreviews	local:MenuWidget_CollectEntryPreviews:line34	buf	entryPrefixes	Declared four32-byte local prefixes; returned count is not newly bounded
+MenuWidget_CollectEntryPreviews	local:MenuWidget_CollectEntryPreviews:line35	sb	prefixBase	Pointer to local prefix array in copy branch
+MenuWidget_CollectEntryPreviews	local:MenuWidget_CollectEntryPreviews:line36	o	recordByteOffset	Unsigned index<<5 for raw halfword copy
+MenuWidget_CollectEntryPreviews	local:MenuWidget_CollectEntryPreviews:line37	n	entryCount	Original signed helper return or forced1 from raw signed bit; no clamp
+MenuWidget_CollectEntryPreviews	local:MenuWidget_CollectEntryPreviews:line38	i	entryIndex	Index shared by both loops
+MenuWidget_CollectEntryPreviews	local:MenuWidget_CollectEntryPreviews:line39	d	destinationEntry	Current output record pointer
+MenuWidget_CollectEntryPreviews	local:MenuWidget_CollectEntryPreviews:line40	s	sourceEntry	Current local prefix record pointer
+MenuWidget_CollectEntryPreviews	local:MenuWidget_CollectEntryPreviews:line41	z	zeroValue	Initialized from zero index for original fill call
+ClanPub_InitializeEntryPrefix	local:ClanPub_InitializeEntryPrefix:line9	p	entryMetadata	Pointer from original metadata lookup; only byte+0x29 read after id!=0; lookup remains before zero check
+MenuWidget_PollClosedObject	param:MenuWidget_PollClosedObject	a	object	Null returnsNULL; otherwise unchanged pointer until IsClosed, then Destroy andNULL; no active close or immediate-free claim
+MenuWidget_CollectTextChoiceElements	param:MenuWidget_CollectTextChoiceElements	p	window	Selector at+0x1c8 and element group+0x24; selector policy unchanged
+MenuWidget_CollectTextChoiceElements	local:MenuWidget_CollectTextChoiceElements:line8	r	choiceCount	Logical count2/3 selects output order; count2 still writes3 outputs and other values return0 without clearing
+MenuWidget_CreateTextPanelHost	param:MenuWidget_CreateTextPanelHost	a	requestOperand	Rawu16 forwarded to0213f03c; its program/policy purpose stays unresolved
+MenuWidget_CreateTextPanelHost	param:MenuWidget_CreateTextPanelHost	b	visibilityValue	Full32 operand forwarded by handler to existing SetTextPanelHostVisibility, not normalized here
+MenuWidget_CreateTextPanelHost	field	a	requestOperand	Inner prefix rawu16 consumed by host callback; whole declared field 0x0+0x2
+MenuWidget_CreateTextPanelHost	field	b	visibilityValue	Inner prefix full32 operand consumed by visibility setter; whole declared field 0x4+0x4
+MenuWidget_CreateTextPanelHost	field	e	initArgs	Self-pointer in outer message word1 when UiObj_Create receives address of local d at+0xc; whole declared field 0x10+0x4
+MenuWidget_CreateTextPanelHost	local:MenuWidget_CreateTextPanelHost:line8	s	storage	Complete24-byte local shared inner/outer carrier: c+8 copied but unread by matched handler, outer d/f remain unwritten

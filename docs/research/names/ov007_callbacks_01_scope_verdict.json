@@ -1,0 +1,86 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT_SCOPE63_UNCHANGED",
+  "map_sha256": "e154f288e17d71c6ffbb8a4c7cb8b66429dbde3bb0e3908c05ca2c1fe67f61e7",
+  "root_check_sha256": "6d5091648fe6db1c98073ad240613c7f63b1a405a9b552ac0edc0653987d15b5",
+  "reviewed_map": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/scope_independent_sdk/reviewed_map.tsv",
+    "sha256": "e154f288e17d71c6ffbb8a4c7cb8b66429dbde3bb0e3908c05ca2c1fe67f61e7",
+    "bytes": 9967
+  },
+  "author_map": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/scope_author/proposed_map.tsv",
+    "sha256": "e154f288e17d71c6ffbb8a4c7cb8b66429dbde3bb0e3908c05ca2c1fe67f61e7",
+    "bytes": 9967
+  },
+  "author_finish": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/scope_author/finish.json",
+    "sha256": "f128f91651a7f1c9182181f054f892d7957e7b92c4a73088ce3b2b2cf94fd8ce",
+    "bytes": 2383
+  },
+  "author_actual_root_companion": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/scope_author/root_witness_companion.json",
+    "sha256": "0276482b73eef9032ca77aa99946d1b0e7bc1db97c5a5543ea49154a8021de57",
+    "bytes": 779
+  },
+  "root_check": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/scope_root_check/receipt.json",
+    "sha256": "6d5091648fe6db1c98073ad240613c7f63b1a405a9b552ac0edc0653987d15b5",
+    "bytes": 3798
+  },
+  "root_log": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/scope_root_check/rebind.log",
+    "sha256": "06db0b319bbc1a1da5a4029e6517b06ba91610863bf104729e58f2890183fe4d",
+    "bytes": 76
+  },
+  "reconstruction": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/scope_independent_sdk/reconstruction.json",
+    "sha256": "b4220fde1476d8d5e9bf7624f387e0b5b1109fa432e4240a14320673c0030e10",
+    "bytes": 101736
+  },
+  "independent_numeric_fields": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/scope_independent_sdk/independent_field_spans.json",
+    "sha256": "638249bae1c3f7b87b9e7a0235f6dae28b48a340a6bed73e71e80cb01ed888dc",
+    "bytes": 13935
+  },
+  "retained_declarations": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/scope_independent_sdk/retained_declarations.json",
+    "sha256": "2f1a3771feb31fd40332286027b273e9f96809b1e07111c3dd1b9930462ffb65",
+    "bytes": 23918
+  },
+  "preview_list_prior_bridge": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/scope_author/preview_list_prior_bridge.json",
+    "sha256": "7332af28bd3c8216649bb1ed3f5f33e4fd10e572c70f2cf3cd484ab5b3dac222",
+    "bytes": 824
+  },
+  "guard_precision": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/scope_independent_sdk/guard_precision.json",
+    "sha256": "1695cd1f9ec1e4c7e8e295653607edb3622578281e66959046b8c13e3046f506",
+    "bytes": 904
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/scope_independent_sdk/evidence.md",
+    "sha256": "8582d9f2b1bacaaf79042d708e0ac1196e4e01a8f9706c4f0dd83807cc665e3a",
+    "bytes": 3196
+  },
+  "counts": {
+    "primary": 63,
+    "associated_tags": 3,
+    "observed": 166,
+    "selected_observations": 66,
+    "retained": 100,
+    "productive_files": 9,
+    "identifier_edits": 278,
+    "numeric_fields": 17,
+    "physical_field_parents": 7
+  },
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "requirements": [
+    "Apply only exact63 primary map, with3 associated tags and100 retained observations.",
+    "Preserve every type/layout/offset/width/bit signedness, raw input/count/mode/guard, anonymous/shared carrier and physicalr0 ABI quirk.",
+    "Fixed arrays and declaration prefixes are not runtime/allocation capacity guarantees; no hidden argument or source prototype repair.",
+    "Apply scope before ordinary data_ov007_021423e0 rename in ApplyListRowVisibilityPreset, or require an exact independently checked source/declaration bridge.",
+    "Root owns actual scoped application and complete original-ROM gate."
+  ]
+}

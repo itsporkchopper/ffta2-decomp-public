@@ -1,0 +1,114 @@
+{
+  "status": "PASS",
+  "accepted_sha256": "d02bac569004835558c74802d395abb8c9240910749c0cbc0e458cd120585c5c",
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/data_independent_b1/accepted.tsv",
+    "sha256": "d02bac569004835558c74802d395abb8c9240910749c0cbc0e458cd120585c5c",
+    "bytes": 2340
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/data_independent_b1/held.tsv",
+    "sha256": "f63441f8a160d5cca4cb637fb3ad58051118fe7f6b4dec5afe603f97863613df",
+    "bytes": 2049
+  },
+  "author_final": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/data_author/final_metadata.json",
+    "sha256": "976f3f1fc75c564b584abe42b61fe3df7f4fb4a4fba45e0372920c4bbbc440da",
+    "bytes": 1961
+  },
+  "author_proofs": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/data_author/proofs.json",
+    "sha256": "4965328dcac30ae07f4057b4f2e3761999592636e06931f881b5a989e2456551",
+    "bytes": 103347
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/data_author/requirements.json",
+    "sha256": "71b48f139549bc521f99ff90f8ab8e87cc8b6ba26c98a7cfbca33730858bfec3",
+    "bytes": 1901
+  },
+  "ordinary_proofs": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/data_independent_b1/ordinary_proofs.json",
+    "sha256": "994424ec2c412d9012cc1da423f4f8675692ff5340ebe3bbce81b999f4bd16ef",
+    "bytes": 42851
+  },
+  "fixture_proofs": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/data_independent_b1/fixture_proofs.json",
+    "sha256": "7a9fc4eb747f60ba40343c50abb464f7c82541c4bd05c11f019aacaff58f12ed",
+    "bytes": 1200
+  },
+  "boundary_contract": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/data_author/candidate_boundaries.json",
+    "sha256": "0bb5eb0ba52d7d0b436d7e780ae4185985d342bde749108b58ca978b51afe884",
+    "bytes": 20612
+  },
+  "root_isolated_fixture_receipt": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/boundary_dsd_fixture/receipt.json",
+    "sha256": "e1e400b0bd23483c32d0448161e8f83013d872fecb178f1164a7d3032533695a",
+    "bytes": 1667
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/data_independent_b1/evidence.md",
+    "sha256": "bfa45c929d64c947352b8bc1c22dc0d72173b1227b36a7520851637103c59752",
+    "bytes": 7887
+  },
+  "verifiers": [
+    {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/data_independent_b1/verify_ordinary.py",
+      "sha256": "27d49f2f6f567562dab7d511547ff821613a63937d9d1985be267d25fbd783de",
+      "bytes": 9930
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/data_independent_b1/verify_fixture.py",
+      "sha256": "356f02df4a4406db7057bf7d2fa78c69bfca8bbcd63a10ee03f7b1dafd95f4b5",
+      "bytes": 4295
+    }
+  ],
+  "counts": {
+    "ordinary_accepted": 10,
+    "held": 8,
+    "author_complete_models": 23,
+    "peer_current_model_union": 37,
+    "qualified_incoming": 67,
+    "qualified_outgoing": 60,
+    "paths": 8,
+    "tokens": 35,
+    "moves": 0
+  },
+  "name_changes": 0,
+  "reason_changes": 0,
+  "held_changes": 0,
+  "append_only_research_hold_resolution": {
+    "owner": "data_ov007_0214230c",
+    "approved": true,
+    "requirement": "One narrower base6 visibility-group acceptance; preserve old hold and far-region limits byte-exact.",
+    "author_precision": {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01/data_author/additive_hold_resolution.json",
+      "sha256": "a97603c5cc686d21d21dd915b60ca7d43843fefe3530643a522406524d7ac19f",
+      "bytes": 1058
+    }
+  },
+  "separate_boundaries": {
+    "status": "SUPPORTED_CANDIDATE_GEOMETRY_AND_ISOLATED_REPRESENTATION_ONLY",
+    "live_split_authorized": false,
+    "records": [
+      {
+        "owner": "data_ov007_021424d0",
+        "old_bytes": 246,
+        "candidate_head_bytes": 240,
+        "required_anonymous_tail_bytes": 6
+      },
+      {
+        "owner": "data_ov007_021425ea",
+        "old_bytes": 20,
+        "candidate_head_bytes": 14,
+        "required_anonymous_tail_bytes": 6
+      }
+    ],
+    "conditions": [
+      "Both old whole owners remain held in this ordinary packet.",
+      "Do not name either suffix or infer a larger parent from230c.",
+      "Any future installer/application/native/link/ROM review is separate."
+    ]
+  },
+  "production_actions": 0
+}

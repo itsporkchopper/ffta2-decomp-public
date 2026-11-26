@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "accepted_sha256": "406534862f6a15ecde17071e7d7fb487849f36fd016e6cbeefbc35c0f10f5f5f",
+  "resolutions": [
+    {
+      "owner": "func_ov007_0213b45c",
+      "new": "MenuWidget_HandleContentListsMessage",
+      "status": "APPROVE_APPEND_ONLY_NEUTRAL_OPERATION_ALIAS",
+      "old_rows": [
+        {
+          "path": "docs/research/names/evidence-2026-11-25-clan-pub-menu-widgets.md",
+          "line": 58,
+          "row_sha256": "b800674b366b23d45446087b89571e6b44c12bceb272b54ee2c8d89958ba967d",
+          "row": "func\tfunc_ov007_0213b45c\t-\tdrop\tShared0x408-byte resource-loading callback mixes list/widget,overlay text-panel,allocation and interaction branches. Complete content producers/receivers are not established;neither Clan Pub ownership nor a generic item/detail subtype is proved.",
+          "lf_sha256": "b800674b366b23d45446087b89571e6b44c12bceb272b54ee2c8d89958ba967d"
+        },
+        {
+          "path": "docs/research/names/clan_pub_extra_02_early_held.tsv",
+          "line": 4,
+          "row_sha256": "b800674b366b23d45446087b89571e6b44c12bceb272b54ee2c8d89958ba967d",
+          "row": "func\tfunc_ov007_0213b45c\t-\tdrop\tShared0x408-byte resource-loading callback mixes list/widget,overlay text-panel,allocation and interaction branches. Complete content producers/receivers are not established;neither Clan Pub ownership nor a generic item/detail subtype is proved.",
+          "lf_sha256": "b800674b366b23d45446087b89571e6b44c12bceb272b54ee2c8d89958ba967d"
+        }
+      ],
+      "limits": "Preserve every prior historical row byte-exact; no canonical drop revival, scene/category identity or exclusive ClanPub ownership claim."
+    },
+    {
+      "owner": "func_ov007_0213921c",
+      "new": "MenuWidget_HandleContentPanelMessage",
+      "status": "APPROVE_APPEND_ONLY_NEUTRAL_OPERATION_ALIAS",
+      "old_rows": [
+        {
+          "path": "docs/research/names/evidence-2026-11-25-clan-pub-menu-widgets.md",
+          "line": 57,
+          "row_sha256": "440deef9ce474e8200666c3dba4f4dbb5f5eb7d1961a932ca875f5d7e806f63c",
+          "row": "func\tfunc_ov007_0213921c\t-\tdrop\tShared resource callback and render-counter lifecycle are proved,but its two content updater chains038c00/038dfc and exceptional content setter036964 are not fully modeled here. Keep the presentation subtype unresolved rather than inventing an info/stat/item category.",
+          "lf_sha256": "440deef9ce474e8200666c3dba4f4dbb5f5eb7d1961a932ca875f5d7e806f63c"
+        },
+        {
+          "path": "docs/research/names/clan_pub_extra_02_early_held.tsv",
+          "line": 3,
+          "row_sha256": "440deef9ce474e8200666c3dba4f4dbb5f5eb7d1961a932ca875f5d7e806f63c",
+          "row": "func\tfunc_ov007_0213921c\t-\tdrop\tShared resource callback and render-counter lifecycle are proved,but its two content updater chains038c00/038dfc and exceptional content setter036964 are not fully modeled here. Keep the presentation subtype unresolved rather than inventing an info/stat/item category.",
+          "lf_sha256": "440deef9ce474e8200666c3dba4f4dbb5f5eb7d1961a932ca875f5d7e806f63c"
+        }
+      ],
+      "limits": "Preserve every prior historical row byte-exact; no canonical drop revival, scene/category identity or exclusive ClanPub ownership claim."
+    }
+  ],
+  "held_owners_unchanged": [
+    "func_ov007_0213ee54",
+    "func_ov007_0213e9b8",
+    "func_ov007_021331d4",
+    "func_ov007_0213ecf0",
+    "func_ov007_02135680",
+    "func_ov007_02140258"
+  ]
+}

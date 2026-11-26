@@ -960,3 +960,37 @@ The ROM build at `eb589e6f` matches the original byte for byte. The gate
 verified 37 source hashes, 10 function extents and 472 data exports. The
 scope inventory counted 11,011 primary bindings across 73 maps.
 [Combined ROM verification](clan_pub_lists_01_full_gate.json)
+
+## OV007 callbacks and visibility tables
+
+Twelve function names cover shared content callbacks, entry-header and
+preview drawing, list image presets, and slot evaluation. Six functions
+still have open roles. Earlier holds for the shared content callbacks
+are preserved alongside the reviewed resolutions.
+[Function names](ov007_callbacks_01_functions_accepted.tsv)
+[Open functions](ov007_callbacks_01_functions_held.tsv)
+[Function history](ov007_callbacks_01_functions_history.json)
+
+Ten data names describe complete visibility groups, image-style and
+image-control tables, and the entry-header resource key. The reviewed
+six-byte visibility group has additional biased references into
+other linked symbols.
+[Data names](ov007_callbacks_01_data_accepted.tsv)
+[Open data labels](ov007_callbacks_01_data_held.tsv)
+[Data history](ov007_callbacks_01_data_history.json)
+
+The two boundary proposals cover 240+6 and 14+6 byte splits. An isolated
+DSD preview preserved storage and 1,731 relocations across 296 objects.
+Four names are candidates pending review of the split. The current
+linked objects retain their original 246-byte and 20-byte extents.
+[Boundary preview](ov007_callbacks_01_boundary_preview.json)
+[Candidate names](ov007_callbacks_01_boundary_candidate_names.tsv)
+[Boundary contract](ov007_callbacks_01_boundary_candidate_contract.json)
+
+Nine OV007 sources gained 63 scoped names, including 17 fields.
+Independent reconstruction reproduced all 278 edits and identified 100
+retained declarations. The row-visibility callback passed native
+matching after both the scoped edits and its data-symbol rename.
+[Scope map](ov007_callbacks_01_scope_map.tsv)
+[Scope review](ov007_callbacks_01_scope_verdict.json)
+[Symbol application receipt](ov007_callbacks_01_alias_apply.json)
