@@ -36,7 +36,7 @@ src/ov007/func_ov007_021332e4.c:
     complete
     .text       start:0x021332e4 end:0x02133368
 
-src/ov007/func_ov007_021349d8.c:
+src/ov007/ClanPub_InitializeEntryPrefix.c:
     complete
     .text       start:0x021349d8 end:0x02134a24
 
@@ -120,7 +120,7 @@ src/ov007/func_ov007_0213b2e4.c:
     complete
     .text       start:0x0213b2e4 end:0x0213b340
 
-src/ov007/func_ov007_021369cc.c:
+src/ov007/MenuWidget_CollectTextChoiceElements.c:
     complete
     .text       start:0x021369cc end:0x02136a64
 
@@ -384,7 +384,7 @@ src/ov007/func_ov007_0213f03c.c:
     complete
     .text       start:0x0213f03c end:0x0213f050
 
-src/ov007/func_ov007_0213f050.c:
+src/ov007/MenuWidget_SetTextPanelHostVisibility.c:
     complete
     .text       start:0x0213f050 end:0x0213f09c
 
@@ -404,7 +404,7 @@ src/ov007/MenuWidget_HandleTextPanelHostMessage.c:
     complete
     .text       start:0x0213f09c end:0x0213f214
 
-src/ov007/func_ov007_0213f214.c:
+src/ov007/MenuWidget_CreateTextPanelHost.c:
     complete
     .text       start:0x0213f214 end:0x0213f250
 
@@ -592,7 +592,7 @@ src/ov007/func_ov007_0213622c.c:
     complete
     .text       start:0x0213622c end:0x02136288
 
-src/ov007/func_ov007_02136288.c:
+src/ov007/MenuWidget_PollClosedObject.c:
     complete
     .text       start:0x02136288 end:0x021362b4
 
@@ -692,7 +692,7 @@ src/ov007/MenuWidget_HandleListFocusInput.c:
     complete
     .text       start:0x0213afc8 end:0x0213b2bc
 
-src/ov007/func_ov007_021367d8.c:
+src/ov007/MenuWidget_CollectStringSegments.c:
     complete
     .text       start:0x021367d8 end:0x0213681c
 
@@ -952,7 +952,7 @@ src/ov007/MenuWidget_HandleListMessage.c:
     complete
     .text       start:0x021378ac end:0x02137b5c
 
-src/ov007/func_ov007_0213713c.c:
+src/ov007/MenuWidget_ApplyListRowVisibilityPreset.c:
     complete
     .text       start:0x0213713c end:0x021371d0
 
@@ -1056,7 +1056,7 @@ src/ov007/func_ov007_02139d30.c:
     complete
     .text       start:0x02139d30 end:0x02139e80
 
-src/ov007/func_ov007_02137468.c:
+src/ov007/MenuWidget_DrawIndexedMessageImageRow.c:
     complete
     .text       start:0x02137468 end:0x0213751c
 
@@ -1108,7 +1108,7 @@ src/ov007/func_ov007_02136304.c:
     complete
     .text       start:0x02136304 end:0x0213647c
 
-src/ov007/func_ov007_0213b340.c:
+src/ov007/MenuWidget_RefreshContentLists.c:
     complete
     .text       start:0x0213b340 end:0x0213b45c
 
@@ -1132,7 +1132,7 @@ src/ov007/func_ov007_0213dca8.c:
     complete
     .text       start:0x0213dca8 end:0x0213dd40
 
-src/ov007/func_ov007_0213e440.c:
+src/ov007/MenuWidget_CollectEntryPreviews.c:
     complete
     .text       start:0x0213e440 end:0x0213e530
 
