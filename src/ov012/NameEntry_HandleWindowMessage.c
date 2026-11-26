@@ -40,7 +40,7 @@ typedef struct {
 
 extern O *gNameEntryWindow;
 extern u8 data_ov012_02137558[];
-extern u8 data_ov012_021375b4[];
+extern u8 gNameEntryResourceLookupName[];
 
 extern void *ResourceLoad_Start(void *, u32, void *);
 extern void func_020847bc(void);
@@ -109,7 +109,7 @@ s32 NameEntry_HandleWindowMessage(O *o, u32 *m)
         break;
     case 3:
         o->f84 = 1;
-        r4 = func_020e51f0(o->f200, data_ov012_021375b4);
+        r4 = func_020e51f0(o->f200, gNameEntryResourceLookupName);
         HitRects_Init(o->f98);
         o->arr[0] = NameEntry_CreateLayout0Window(o->f85, r4);
         o->arr[1] = NameEntry_CreateModeTextWindow(o->f85, r4);

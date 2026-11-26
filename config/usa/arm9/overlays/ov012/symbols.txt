@@ -84,8 +84,8 @@ data_ov012_02137496 kind:data(any) addr:0x02137496
 data_ov012_0213749a kind:data(any) addr:0x0213749a
 data_ov012_0213749c kind:data(any) addr:0x0213749c
 data_ov012_021374c4 kind:data(any) addr:0x021374c4
-data_ov012_021374d4 kind:data(any) addr:0x021374d4
-data_ov012_021374d8 kind:data(any) addr:0x021374d8
+gNameEntryModeTextMessageIds kind:data(any) addr:0x021374d4
+gNameEntryModeTextElementIds kind:data(any) addr:0x021374d8
 gNameEntryModeMessageTransitions kind:data(any) addr:0x021374dc
 gNameEntryKeyboardTransitions kind:data(any) addr:0x021374ec
 data_ov012_021374fc kind:data(any) addr:0x021374fc
@@ -94,8 +94,8 @@ gNameEntryActionTransitions kind:data(any) addr:0x0213751c
 data_ov012_0213752c kind:data(any) addr:0x0213752c
 data_ov012_02137545 kind:data(any) addr:0x02137545
 data_ov012_02137558 kind:data(any) addr:0x02137558
-data_ov012_021375a0 kind:data(any) addr:0x021375a0
-data_ov012_021375ac kind:data(any) addr:0x021375ac
-data_ov012_021375b4 kind:data(any) addr:0x021375b4
+gCharaMakeDslResourceName kind:data(any) addr:0x021375a0
+gNameEntryResourceLoadName kind:data(any) addr:0x021375ac
+gNameEntryResourceLookupName kind:data(any) addr:0x021375b4
 data_ov012_021375c0 kind:bss addr:0x021375c0
 gNameEntryWindow kind:bss addr:0x021375c8

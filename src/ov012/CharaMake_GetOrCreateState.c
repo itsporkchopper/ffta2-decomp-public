@@ -3,7 +3,7 @@
 typedef struct { u32 x; void *p; u8 a; u8 b; u8 c; u8 d; } CharaMakeLoadDescriptorAccess;
 
 extern u8 *data_ov012_021375c0;
-extern u8 data_ov012_021375a0[];
+extern u8 gCharaMakeDslResourceName[];
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void UiDsl_InitLoadDescriptor(void *);
@@ -16,7 +16,7 @@ u8 *CharaMake_GetOrCreateState(void) {
         state = Mem_AllocFromHeap(5, 0x38, 2, 1);
         MI_CpuFill8(state, 0, 0x38);
         UiDsl_InitLoadDescriptor(&loadDescriptor);
-        loadDescriptor.p = data_ov012_021375a0;
+        loadDescriptor.p = gCharaMakeDslResourceName;
         loadDescriptor.a = 2;
         loadDescriptor.b = 1;
         loadDescriptor.c = 3;
