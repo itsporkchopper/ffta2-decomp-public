@@ -11,7 +11,7 @@ extern s32 func_020b5110(void *);
 extern void func_02098bf8(void *);
 extern void Unit_ChangeType(void *, s32);
 extern void func_ov011_021429fc(void *);
-extern void func_ov011_02142c10(void *);
+extern void MenuUnitSprite_TransferStagedAnimation(void *);
 
 s32 func_ov011_02140fc4(Self *self) {
     if (func_020b5110(*self->p) != 0) {
@@ -20,6 +20,6 @@ s32 func_ov011_02140fc4(Self *self) {
         Unit_ChangeType(*self->p, self->b60d);
     }
     func_ov011_021429fc(self->p);
-    func_ov011_02142c10(self->p);
+    MenuUnitSprite_TransferStagedAnimation(self->p);
     return -1;
 }

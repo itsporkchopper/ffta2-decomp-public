@@ -43,7 +43,7 @@ extern void UiList_RebuildHitRects(void *, void *, s32, s32);
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
-void func_ov011_02134c58(Self *self, s32 n, s32 idx, s32 flag) {
+void PartyMenu_SizeListWindowToRows(Self *self, s32 n, s32 idx, s32 flag) {
     s32 i;
     s32 m = 0x58;
     s32 k;

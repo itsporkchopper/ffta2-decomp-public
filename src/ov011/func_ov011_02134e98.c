@@ -48,7 +48,7 @@ extern u16 *Unit_GetProperty(void *, s32);
 extern void *Msg_GetString(s32, s32, s32);
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *, u16);
 extern void func_020b1834(void *);
-extern void func_ov011_02134c58(Self *, s32, s32, s32);
+extern void PartyMenu_SizeListWindowToRows(Self *, s32, s32, s32);
 
 #pragma opt_lifetimes off
 s32 func_ov011_02134e98(Self *self) {
@@ -105,7 +105,7 @@ cond2:
         func_020b1834(self->o->p7c->x24);
     }
     if (!self->f11) {
-        func_ov011_02134c58(self, cnt, 5, 0);
+        PartyMenu_SizeListWindowToRows(self, cnt, 5, 0);
     }
     return 0;
 }

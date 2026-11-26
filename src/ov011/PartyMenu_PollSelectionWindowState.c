@@ -13,7 +13,7 @@ typedef struct {
 
 extern s32 Obj_GetStateById(void *);
 extern u32 Pad_GetRepeat(void);
-extern s32 func_ov011_0213ea98(void *, u16);
+extern s32 PartyMenu_PollUnitCycleInput(void *, u16);
 extern s32 Obj_IsCurrentById(void *);
 extern void Obj_ClearCurrentById(void *);
 extern u16 Obj_GetSelectedItemById(void *);
@@ -22,10 +22,10 @@ extern void Obj_RequestCloseById(void *);
 extern void func_ov011_0213fd48(void *, s32);
 extern void Obj_DestroyById(void *);
 
-s32 func_ov011_0213384c(Self *self) {
+s32 PartyMenu_PollSelectionWindowState(Self *self) {
     switch (Obj_GetStateById(self->h)) {
     case 3:
-        if (func_ov011_0213ea98(self->obj, Pad_GetRepeat() & 0x300) == 0x11) {
+        if (PartyMenu_PollUnitCycleInput(self->obj, Pad_GetRepeat() & 0x300) == 0x11) {
             self->obj[0][2] = 0x15;
             if (Obj_IsCurrentById(self->h) != 0) {
                 Obj_ClearCurrentById(self->h);

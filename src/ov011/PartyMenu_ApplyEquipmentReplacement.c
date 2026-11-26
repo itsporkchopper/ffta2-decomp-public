@@ -41,7 +41,7 @@ extern void func_ov011_02140f20(void *, u16);
 extern void func_0210a748(s32);
 extern void func_021116a0(Obj *, s32);
 
-void func_ov011_02133d98(Self *self) {
+void PartyMenu_ApplyEquipmentReplacement(Self *self) {
     Obj *o;
     s32 i;
     u32 m;

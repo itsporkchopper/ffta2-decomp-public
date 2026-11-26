@@ -14,8 +14,8 @@ typedef struct {
     s32 f1 : 1;
 } Self;
 
-extern s32 func_ov011_021336fc(Self *);
-extern s32 func_ov011_0213384c(Self *);
+extern s32 PartyMenu_CreateSelectionWindow(Self *);
+extern s32 PartyMenu_PollSelectionWindowState(Self *);
 extern s32 func_ov011_021339a0(Self *);
 extern s32 func_ov011_021339c4(Self *);
 extern s32 func_ov011_02133a04(Self *);
@@ -52,10 +52,10 @@ s32 func_ov011_02133aa8(Self *self, u32 *msg) {
     case 8:
         switch (self->st) {
         case 0:
-            self->st = func_ov011_021336fc(self);
+            self->st = PartyMenu_CreateSelectionWindow(self);
             break;
         case 1:
-            self->st = func_ov011_0213384c(self);
+            self->st = PartyMenu_PollSelectionWindowState(self);
             break;
         case 7:
             if (self->obj[0][2] == 0x10) {

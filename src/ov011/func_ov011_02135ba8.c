@@ -44,7 +44,7 @@ extern s32 func_0208ac10(void);
 extern s32 BattleSlot_GetProperty(void *, s32);
 extern void UiList_ConfigureGrid(void *, s32, s16, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
-extern void func_ov011_02134c58(Self *, s32, s32, s32);
+extern void PartyMenu_SizeListWindowToRows(Self *, s32, s32, s32);
 
 u32 func_ov011_02135ba8(Self *self) {
     E *e;
@@ -100,7 +100,7 @@ u32 func_ov011_02135ba8(Self *self) {
         func_020b3be0(self->o, 0, (self->o != 0 ? self->o->ha0 : 0) - 1, 0);
     }
     if (!self->f11) {
-        func_ov011_02134c58(self, n, 8, 0);
+        PartyMenu_SizeListWindowToRows(self, n, 8, 0);
     }
     return n;
 }

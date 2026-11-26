@@ -12,7 +12,7 @@ src/ov011/func_ov011_021367a4.c:
     complete
     .text       start:0x021367a4 end:0x021367e4
 
-src/ov011/func_ov011_02132fc0.c:
+src/ov011/PartyMenu_HandleUnitEntryOverlayMessage.c:
     complete
     .text       start:0x02132fc0 end:0x02133138
 
@@ -20,15 +20,15 @@ src/ov011/PartyMenu_SetActionRequestCode.c:
     complete
     .text       start:0x02133138 end:0x02133140
 
-src/ov011/func_ov011_02133140.c:
+src/ov011/PartyMenu_HandleUnitRecordActionMessage.c:
     complete
     .text       start:0x02133140 end:0x021336fc
 
-src/ov011/func_ov011_021336fc.c:
+src/ov011/PartyMenu_CreateSelectionWindow.c:
     complete
     .text       start:0x021336fc end:0x0213384c
 
-src/ov011/func_ov011_0213384c.c:
+src/ov011/PartyMenu_PollSelectionWindowState.c:
     complete
     .text       start:0x0213384c end:0x021339a0
 
@@ -52,7 +52,7 @@ src/ov011/PartyMenu_SetEquipmentWindowParameters.c:
     complete
     .text       start:0x02133d0c end:0x02133d18
 
-src/ov011/func_ov011_02133d98.c:
+src/ov011/PartyMenu_ApplyEquipmentReplacement.c:
     complete
     .text       start:0x02133d98 end:0x02133f08
 
@@ -212,7 +212,7 @@ src/ov011/func_ov011_0213af3c.c:
     complete
     .text       start:0x0213af3c end:0x0213af98
 
-src/ov011/func_ov011_02134c58.c:
+src/ov011/PartyMenu_SizeListWindowToRows.c:
     complete
     .text       start:0x02134c58 end:0x02134d94
 
@@ -540,7 +540,7 @@ src/ov011/func_ov011_0213fc90.c:
     complete
     .text       start:0x0213fc90 end:0x0213fd48
 
-src/ov011/func_ov011_0213e178.c:
+src/ov011/PartyMenu_CreateViewChoiceWindow.c:
     complete
     .text       start:0x0213e178 end:0x0213e4cc
 
@@ -632,7 +632,7 @@ src/ov011/MenuUnitSprite_CreateAnimationFromEntry.c:
     complete
     .text       start:0x02142b58 end:0x02142c10
 
-src/ov011/func_ov011_0213ea98.c:
+src/ov011/PartyMenu_PollUnitCycleInput.c:
     complete
     .text       start:0x0213ea98 end:0x0213eaa8
 
@@ -644,7 +644,7 @@ src/ov011/func_ov011_0213ead8.c:
     complete
     .text       start:0x0213ead8 end:0x0213eb10
 
-src/ov011/func_ov011_02142c10.c:
+src/ov011/MenuUnitSprite_TransferStagedAnimation.c:
     complete
     .text       start:0x02142c10 end:0x02142c84
 
@@ -672,7 +672,7 @@ src/ov011/PartyMenu_CycleDisplayedAbilityGroup.c:
     complete
     .text       start:0x021378d8 end:0x02137a00
 
-src/ov011/func_ov011_02142d54.c:
+src/ov011/MenuSpritePalette_PollTint.c:
     complete
     .text       start:0x02142d54 end:0x02142df8
 
@@ -916,7 +916,7 @@ src/ov011/func_ov011_02143350.c:
     complete
     .text       start:0x02143350 end:0x02143858
 
-src/ov011/func_ov011_0213bd20.c:
+src/ov011/PartyMenu_BuildUnitTypeRows.c:
     complete
     .text       start:0x0213bd20 end:0x0213c404
 
@@ -940,7 +940,7 @@ src/ov011/PartyMenu_LayoutBankTabs.c:
     complete
     .text       start:0x0213a9d4 end:0x0213ac3c
 
-src/ov011/func_ov011_02137a00.c:
+src/ov011/PartyMenu_PrepareAbilityListWindow.c:
     complete
     .text       start:0x02137a00 end:0x02137ccc
 

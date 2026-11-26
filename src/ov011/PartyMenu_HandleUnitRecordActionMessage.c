@@ -63,7 +63,7 @@ static inline s32 chk(void *o) {
     return (Unit_GetProperty(o, 8) & 0x200) != 0;
 }
 
-s32 func_ov011_02133140(Self *self, u32 *msg) {
+s32 PartyMenu_HandleUnitRecordActionMessage(Self *self, u32 *msg) {
     switch (msg[0]) {
     case 1:
         self->ctx = *(u8 **)msg[1];

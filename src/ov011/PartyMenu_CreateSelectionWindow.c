@@ -37,7 +37,7 @@ extern void *func_02055ab0(void *, void *);
 extern void Obj_RequestOpenById(void);
 extern void Obj_SetCurrentById(void *);
 
-s32 func_ov011_021336fc(u8 *self) {
+s32 PartyMenu_CreateSelectionWindow(u8 *self) {
     ListA a;
     ListB *b = (ListB *)(self + 0x88);
     s32 n = 0;

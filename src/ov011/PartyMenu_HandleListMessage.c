@@ -63,7 +63,7 @@ extern s32 PartyMenu_DispatchWindowCallback(PartyMenuListWindowAccess *, void *)
 extern void PartyMenu_BeginLinkedWindowHide(PartyMenuListWindowAccess *);
 extern void PartyMenu_BeginListMessage(PartyMenuListWindowAccess *);
 extern void PartyMenu_FreeWindowStorage(PartyMenuListWindowAccess *);
-extern s32 func_ov011_0213ea98(PartyMenuListContextAccess *, u16);
+extern s32 PartyMenu_PollUnitCycleInput(PartyMenuListContextAccess *, u16);
 extern s32 func_ov011_0213ff04(u8 *);
 extern s32 PartyMenu_PollWindowInput(s32 *, u8 *, u8, u32);
 extern u8 *PartyMenu_GetSelectedEntry(PartyMenuListWindowAccess *);
@@ -215,7 +215,7 @@ s32 PartyMenu_HandleListMessage(PartyMenuListWindowAccess *self, u32 *msg) {
             PartyMenu_BeginLinkedWindowHide(self);
             break;
         case 4:
-            if (func_ov011_0213ea98(self->context, self->repeatInputBits) == 0x11) {
+            if (PartyMenu_PollUnitCycleInput(self->context, self->repeatInputBits) == 0x11) {
                 self->context->task[2] = 0x15;
                 self->context->c8 = self;
                 if (self->cb1e8 != 0) {

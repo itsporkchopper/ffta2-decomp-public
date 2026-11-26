@@ -31,7 +31,7 @@ typedef struct {
 extern s32 Obj_GetStateById(s32);
 extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetPressed(void);
-extern s32 func_ov011_0213ea98(Self *, u32);
+extern s32 PartyMenu_PollUnitCycleInput(Self *, u32);
 extern s32 func_0208ac10(void);
 extern s32 HelpWindow_IsClosed(void);
 extern s32 HelpWindow_IsReady(void);
@@ -67,7 +67,7 @@ s32 PartyMenu_PollCommandSelectionWindow(Self *self) {
     u32 v;
     switch (Obj_GetStateById(self->hcc)) {
     case 3:
-        r4 = func_ov011_0213ea98(self, (u16)(Pad_GetRepeat() & 0x300));
+        r4 = PartyMenu_PollUnitCycleInput(self, (u16)(Pad_GetRepeat() & 0x300));
         if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 6) {
             if (r4 == 0xb) {
                 if (HelpWindow_IsClosed() != 0 || HelpWindow_IsReady() != 0) {

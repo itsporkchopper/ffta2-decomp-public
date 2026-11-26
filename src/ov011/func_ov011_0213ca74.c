@@ -1,7 +1,7 @@
 #include "types.h"
 
-extern void func_ov011_02132fc0(void);
-extern void func_ov011_02133140(void);
+extern void PartyMenu_HandleUnitEntryOverlayMessage(void);
+extern void PartyMenu_HandleUnitRecordActionMessage(void);
 extern void func_ov011_02133aa8(void);
 extern void PartyMenu_HandleEquipmentMessage(void);
 extern void func_ov011_02134e98(void);
@@ -25,7 +25,7 @@ extern void PartyMenu_HandleListMessage(void);
 extern void PartyMenu_RefreshItemLearningPreview(void);
 extern void func_ov011_02137098(void);
 extern void PartyMenu_UpdateItemLearningRow(void);
-extern void func_ov011_02137a00(void);
+extern void PartyMenu_PrepareAbilityListWindow(void);
 extern void PartyMenu_ClearAbilityListLabel(void);
 extern void func_ov011_02137d10(void);
 extern void func_ov011_02137f44(void);
@@ -49,7 +49,7 @@ extern void PartyMenu_UpdateAbilityGroupAndHelp(void);
 extern void PartyMenu_ApplyAbilityGroupSelection(void);
 extern void func_ov011_0213b710(void);
 extern void PartyMenu_HandleAbilityGroupListMessage(void);
-extern void func_ov011_0213bd20(void);
+extern void PartyMenu_BuildUnitTypeRows(void);
 extern void PartyMenu_UpdateComparisonStatsAndHelp(void);
 extern void func_ov011_0213c4d8(void);
 extern void func_ov011_0213c674(void);
@@ -220,7 +220,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.h4 = 9;
         cfg.h6 = 0xb;
         cfg.h8 = 0;
-        cfg.w10 = func_ov011_02137a00;
+        cfg.w10 = PartyMenu_PrepareAbilityListWindow;
         cfg.w14 = PartyMenu_ClearAbilityListLabel;
         cfg.w18 = func_ov011_02137d10;
         cfg.w2c = func_ov011_021380fc;
@@ -235,7 +235,7 @@ void func_ov011_0213ca74(Self *self) {
         cfg.h4 = 0x12;
         cfg.h6 = 0xc;
         cfg.h8 = 0;
-        cfg.w10 = func_ov011_02137a00;
+        cfg.w10 = PartyMenu_PrepareAbilityListWindow;
         cfg.w14 = PartyMenu_ClearAbilityListLabel;
         cfg.w18 = func_ov011_02137d10;
         cfg.w2c = func_ov011_02138254;
@@ -283,11 +283,11 @@ void func_ov011_0213ca74(Self *self) {
         cfg.w18 = PartyMenu_UpdateComparisonStatsAndHelp;
         cfg.w2c = func_ov011_0213c674;
         cfg.w1c = func_ov011_0213c4d8;
-        cfg.w20 = func_ov011_0213bd20;
+        cfg.w20 = PartyMenu_BuildUnitTypeRows;
         self->w9c = UiObj_Create(0, 0x220, PartyMenu_HandleUnitTypeListMessage, &hdr);
     }
     if (func_0208ac10() != 3 && func_0208ac10() != 6 && func_0208ac10() != 5 && func_0208ac10() != 7) {
-        self->w94 = UiObj_Create(0, 0x98, func_ov011_02133140, &hdr);
+        self->w94 = UiObj_Create(0, 0x98, PartyMenu_HandleUnitRecordActionMessage, &hdr);
     }
     if (func_0208ac10() == 0 || func_0208ac10() == 4) {
         self->w98 = UiObj_Create(0, 0x5a4, func_ov011_02133aa8, &hdr);
@@ -298,5 +298,5 @@ void func_ov011_0213ca74(Self *self) {
     if (func_0208ac10() == 3 || func_0208ac10() == 6 || func_0208ac10() == 7) {
         return;
     }
-    self->wc4 = UiObj_Create(0, 0x8c, func_ov011_02132fc0, &hdr);
+    self->wc4 = UiObj_Create(0, 0x8c, PartyMenu_HandleUnitEntryOverlayMessage, &hdr);
 }

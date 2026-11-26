@@ -45,7 +45,7 @@ extern void PartyMenu_CleanupConfiguredWindow(PartyMenuUnitTypeWindowAccess *, u
 extern s32 PartyMenu_DispatchWindowCallback(PartyMenuUnitTypeWindowAccess *, u32 *);
 extern void PartyMenu_BeginLinkedWindowHide(PartyMenuUnitTypeWindowAccess *);
 extern void PartyMenu_FreeWindowStorage(PartyMenuUnitTypeWindowAccess *);
-extern s32 func_ov011_0213ea98(PartyMenuUnitTypeContextAccess *, u16);
+extern s32 PartyMenu_PollUnitCycleInput(PartyMenuUnitTypeContextAccess *, u16);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
 extern s32 Pad_GetPressed(void);
@@ -139,7 +139,7 @@ s32 PartyMenu_HandleUnitTypeListMessage(PartyMenuUnitTypeWindowAccess *self, u32
             PartyMenu_BeginLinkedWindowHide(self);
             break;
         case 4:
-            if (func_ov011_0213ea98(self->context, self->repeatInputBits) == 0x11) {
+            if (PartyMenu_PollUnitCycleInput(self->context, self->repeatInputBits) == 0x11) {
                 self->context->task->w8 = 0x15;
                 self->context->sourceWindow = self;
                 if (self->beforeActionCallback != 0) {

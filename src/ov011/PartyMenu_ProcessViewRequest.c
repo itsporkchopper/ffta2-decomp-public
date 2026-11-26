@@ -33,7 +33,7 @@ extern void Obj_RequestOpenById(s32);
 extern void Obj_SetCurrentById(s32);
 extern void PartyMenu_UpdateTextPanel(PartyMenuViewContextAccess *);
 extern s32 func_020e02d4(s32);
-extern s32 func_ov011_0213e178(PartyMenuViewContextAccess *);
+extern s32 PartyMenu_CreateViewChoiceWindow(PartyMenuViewContextAccess *);
 extern void PartyMenu_UpdateChoiceAvailability(PartyMenuViewContextAccess *);
 extern void *PartyMenu_GetSlotObject(PartyMenuViewContextAccess *, s32);
 extern void PartyMenu_SetActionRequestCode(void *, u16);
@@ -72,7 +72,7 @@ s32 PartyMenu_ProcessViewRequest(PartyMenuViewContextAccess *self) {
             }
             return 0xb;
         }
-        self->menuObjectId = func_ov011_0213e178(self);
+        self->menuObjectId = PartyMenu_CreateViewChoiceWindow(self);
         PartyMenu_UpdateChoiceAvailability(self);
         Obj_RequestOpenById(self->menuObjectId);
         Obj_SetCurrentById(self->menuObjectId);

@@ -77,7 +77,7 @@ extern void func_020b3be0(Cur *, s32, s32, s32);
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
-s32 func_ov011_0213bd20(Self *self) {
+s32 PartyMenu_BuildUnitTypeRows(Self *self) {
     Item *it;
     Obj *obj;
     Ent *e;

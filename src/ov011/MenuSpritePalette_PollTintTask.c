@@ -8,12 +8,12 @@ typedef struct {
 } G;
 
 extern G *gPartyMenu;
-extern s32 func_ov011_02142d54(void *);
+extern s32 MenuSpritePalette_PollTint(void *);
 extern void Task_Kill(void *);
 
 void MenuSpritePalette_PollTintTask(void *a) {
     G *g = gPartyMenu;
-    if (func_ov011_02142d54(g->p) == 0) return;
+    if (MenuSpritePalette_PollTint(g->p) == 0) return;
     Task_Kill(a);
     g->w61c = 0;
 }

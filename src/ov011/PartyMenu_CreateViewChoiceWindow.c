@@ -37,7 +37,7 @@ extern s32 func_0208ac10(void);
 extern void *func_02055ab0(void *, void *);
 extern void PartyMenu_UpdateTextPanel(void *);
 
-void func_ov011_0213e178(u8 *self) {
+void PartyMenu_CreateViewChoiceWindow(u8 *self) {
     ListA a;
     ListB *b = (ListB *)(self + 0xd4);
     s32 n = 0;

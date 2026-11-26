@@ -60,7 +60,7 @@ extern void UiList_RebuildHitRects(void *, void *, s32, s32);
 extern void PartyMenu_ShowAbilityListMessagePanel(Self *);
 
 #pragma opt_lifetimes off
-s32 func_ov011_02137a00(Self *self) {
+s32 PartyMenu_PrepareAbilityListWindow(Self *self) {
     In *in;
     u16 out;
     Rec *r;

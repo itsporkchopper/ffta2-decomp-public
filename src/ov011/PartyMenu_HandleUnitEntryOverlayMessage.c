@@ -15,7 +15,7 @@ static inline s32 chk(void *o) {
 }
 
 #pragma opt_strength_reduction off
-s32 func_ov011_02132fc0(u8 *self, u32 *msg) {
+s32 PartyMenu_HandleUnitEntryOverlayMessage(u8 *self, u32 *msg) {
     switch (msg[0]) {
     case 1: {
         u8 *p;
