@@ -1,0 +1,43 @@
+{
+  "status": "PASS_EXACT_SIX_ORDINARY_DATA_ALIASES_ONLY",
+  "initialized5": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/initialized5/final_verdict.json",
+    "sha256": "f59a301cd4bb8761fd2aab1a6fd0eec94a47bfcbbe48d6e7ec7475a49830cc9d",
+    "bytes": 3010
+  },
+  "comparators1": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/c00/verdict.json",
+    "sha256": "120d2c146789ad51896c5c6c5828918a12e78c0bbbde64fbfb6b254bc67b14b9",
+    "bytes": 2019
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/reviewed_six_keep.tsv",
+    "sha256": "03c3115746a8648aa3bdc2161f48b38df25fa2ff13965031058d03c659fee003",
+    "bytes": 1850
+  },
+  "canonical_append": "Exactly6keep rows with original row bytes; five new preset research holds remain outside canonical. Existing historical drops untouched.",
+  "requirements": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/initialized5/final_requirements.json",
+      "sha256": "738e16b35b9ac4a9223113472d5fa8eedf42e00fc8ebe1877262aac913aa300d",
+      "bytes": 4220
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/c00/requirements.json",
+      "sha256": "0b120afdf90d097df8425b6f448ceba789daddd4c104bdd095214cd82ad39736",
+      "bytes": 2737
+    }
+  ],
+  "all_static_effects": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/mechanical_core_proof.json",
+    "sha256": "39ca2486163905c11606f58c1ba93dc375151467058a9b87cefa68173e07f239",
+    "bytes": 58460
+  },
+  "source_files": 4,
+  "source_identifier_edits": 12,
+  "source_moves": 0,
+  "config_symbol_name_tokens": 6,
+  "boundary_or_ABI_changes": 0,
+  "all_peer_sealed_outputs_rehashed": true,
+  "production_application_and_native_and_ROM_gate": "Root-owned future work; not claimed here"
+}

@@ -1,0 +1,87 @@
+{
+  "status": "FINAL_ESSENTIAL_DURABLE_REQUIREMENTS",
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/proofs.json",
+      "sha256": "75c640dfb861295ba1d8b427279d6c17f93eaee359a6a2ff19e43544ed298e7b",
+      "bytes": 5225
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/namespace_history.json",
+      "sha256": "14eea58ece2dd1eb9c7fd457b9ff1c851a65a5c064cdfe82c54246090fc9aa7f",
+      "bytes": 5847
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/early_component.json",
+      "sha256": "7eda97fd88d43b2cfd74637d72f84d6bb87c51847194c7f8029880d5caa5d5e3",
+      "bytes": 1528
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/early_out.tsv",
+      "sha256": "5f0881be1ad4a0cc5816a5bb813a7935ab11080df645868c08617edc42ba3b91",
+      "bytes": 3300
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/capture_path_precision.json",
+      "sha256": "b72637a8020b05f504eac491448a6831fdfa46140956358ac8ec1aea74609e7d",
+      "bytes": 597
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/capture_edge_kind_precision.json",
+      "sha256": "047c93e6aab420eccb6899bd149dcf876bed50b697c5e5b215563a6adfa4066a",
+      "bytes": 614
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk_seal_precision/stdout_precision.json",
+      "sha256": "8d57786d9dfccb516b0a0d7e88382b27812ed8e47561d307878ec47cd56e4eaf",
+      "bytes": 953
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/initialized5/proofs.json",
+      "sha256": "32df23ecc25a7840a24e94e3444b315529d6a70eb11ba3a34c422e3ab6e9dde3",
+      "bytes": 5359
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/initialized5/record_layout_precision.json",
+      "sha256": "b66371ac3437ba85b05d364e71b5d5b9fd9477b01975f380c1369f57875920ae",
+      "bytes": 1084
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/report.md",
+      "sha256": "a8af961691f9f7ffa069ced5f5e7e33b786ebc589d77e669182741ff3a2314b9",
+      "bytes": 633
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/evidence.md",
+      "sha256": "019b08f3aada0b51f5435b2e4d7eed952cfd4c93aa75b35ad2b94919a3d8d5fe",
+      "bytes": 3309
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/unresolved.tsv",
+      "sha256": "5445b28bbd864d011ff1492ba85c038de7b78a6e7e5c519028d23373f175b596",
+      "bytes": 1895
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/initialized5/report.md",
+      "sha256": "fd8599fd0b26d5ecba8404b91f9f8bc97f65aaf149dc774f2898fdc7c1d3cdab",
+      "bytes": 3015
+    }
+  ],
+  "preserve": [
+    "Exact5keep/5research-hold full table, names, whole physical storage and explicit trailing-byte/stride-byte limits.",
+    "Original author final metadata/inventory/projection/capture pins and actual128-vs7644 diagnostic precision.",
+    "Existing bt_status and comparator historical canonical drops unchanged; five research holds are not new canonical drop rows.",
+    "Independent ROM/source/static projection pins and peer metadata-only schema correction; no compiler/native replay claimed.",
+    "Peer record_layout_precision governs only the ambiguous10-byte-field-coverage phrase: natural ARM32 caller struct size is12; no overwrite or ABI repair is asserted."
+  ],
+  "canonical_append": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/initialized5/accepted_only.tsv",
+    "sha256": "301faaf5a2fc488ee5efaf4b0efabdcbad8687e762b3b99dad1e5aac52309aa9",
+    "bytes": 1405
+  },
+  "canonical_append_rows": 5,
+  "no_canonical_drop_append": true,
+  "application": "Normal tools/rename.py five keep aliases only; no boundary writer, size/type/prototype or raw-data edits."
+}

@@ -1,0 +1,10 @@
+{
+  "status": "PRE_OUTPUT_PATH_NORMALIZATION_GUARD_CORRECTION",
+  "actual_run": {
+    "chunk": "21098f",
+    "exit_code": 1
+  },
+  "cause": "match.module_dirs returns resolved worktree paths; initial helper tried relative_to logical symlink root. Source/log captures were written before metadata-table copy stopped. No compiler or production operation.",
+  "initial_script_sha256": "568b0734ab1db5cc6549bfd98192a280a8fbb284f4983dc42835e853b9f27cd5",
+  "correction": "Normalize only root-relative path representation against either logical or resolved root; retain all source bytes/hash checks."
+}

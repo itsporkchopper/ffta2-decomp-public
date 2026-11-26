@@ -1,0 +1,15 @@
+{
+  "status": "ADDITIVE_DIAGNOSTIC_LABEL_PRECISION_NO_CORE_CHANGE",
+  "finalizer_actual_run": {
+    "chunk": "d9a168",
+    "exit_code": 0
+  },
+  "author_metadata_sha256": "012de597ac1b43b4959e31da466bee8478e920864b6ae8305c93064d92262986",
+  "author_inventory_sha256": "85385589d181f3fcf0d18a4db24cccea5d988ece09c7eec27d71cfb38f03002f",
+  "original_stdout": "artifacts 128 source/include 128 literal_union 164",
+  "precision": "Final diagnostic reused the inventory-files variable when printing its source/include label; both128 values in that line count author artifacts. The frozen source_effects.json independently records the actual complete source/include count. No proof/count/table/source byte in frozen JSON was changed.",
+  "actual_source_include_file_count": 7644,
+  "actual_author_artifact_count": 128,
+  "actual_physical_site_count": 164,
+  "frozen_source_effects_sha256": "74ac7eba2ba41e43c751055b507a71642987da5b91d007c0ec5b8513264840a0"
+}

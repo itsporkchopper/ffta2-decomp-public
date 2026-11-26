@@ -1,0 +1,68 @@
+{
+  "status": "FULLY_FROZEN_AUTHOR_PACKET_AWAITING_INDEPENDENT_FINAL_REVIEW",
+  "artifact_count": 128,
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/inventory.tsv",
+    "sha256": "85385589d181f3fcf0d18a4db24cccea5d988ece09c7eec27d71cfb38f03002f",
+    "bytes": 24610
+  },
+  "core": {
+    "out.tsv": {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/out.tsv",
+      "sha256": "5f0881be1ad4a0cc5816a5bb813a7935ab11080df645868c08617edc42ba3b91",
+      "bytes": 3300
+    },
+    "evidence.md": {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/evidence.md",
+      "sha256": "019b08f3aada0b51f5435b2e4d7eed952cfd4c93aa75b35ad2b94919a3d8d5fe",
+      "bytes": 3309
+    },
+    "proofs.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/proofs.json",
+      "sha256": "75c640dfb861295ba1d8b427279d6c17f93eaee359a6a2ff19e43544ed298e7b",
+      "bytes": 5225
+    },
+    "capture.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/capture.json",
+      "sha256": "f0cdd51676e4c64741c8b756c55266fe7346f44601b25cd9e3561298ac74e9f1",
+      "bytes": 123495
+    },
+    "source_effects.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/source_effects.json",
+      "sha256": "74ac7eba2ba41e43c751055b507a71642987da5b91d007c0ec5b8513264840a0",
+      "bytes": 1744466
+    },
+    "namespace_history.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/namespace_history.json",
+      "sha256": "14eea58ece2dd1eb9c7fd457b9ff1c851a65a5c064cdfe82c54246090fc9aa7f",
+      "bytes": 5847
+    },
+    "validation.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/validation.json",
+      "sha256": "7c3de4d3b5529f1c447e39ba4dccc70428e7ae00ba4293d024ae2e7fc741154b",
+      "bytes": 1131
+    },
+    "requirements.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/requirements.json",
+      "sha256": "f87da5c0c75a7061ba7abc29b1d532ab7f33dfdc32fd091b2b728821fc20faea",
+      "bytes": 1867
+    },
+    "report.md": {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/report.md",
+      "sha256": "a8af961691f9f7ffa069ced5f5e7e33b786ebc589d77e669182741ff3a2314b9",
+      "bytes": 633
+    },
+    "unresolved.tsv": {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/unresolved.tsv",
+      "sha256": "5445b28bbd864d011ff1492ba85c038de7b78a6e7e5c519028d23373f175b596",
+      "bytes": 1895
+    }
+  },
+  "baseline_relation": "Root assignment named HEAD965ca6bf with Party scope gate running. This packet certifies actual source/config/registry/history hashes; it makes no new full-ROM gate claim.",
+  "author_boundary_excludes": [
+    "inventory.tsv",
+    "final_metadata.json",
+    "all external independent-review outputs"
+  ],
+  "new_compiler_native_cache_Git_source_config_docs_writes": 0
+}

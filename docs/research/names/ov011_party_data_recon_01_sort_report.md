@@ -1,0 +1,11 @@
+# Independent c00 comparator-table review
+
+PASS for the exact ordinary alias data_ov011_02143c00 → gUnitSortComparators. Reviewed TSV is byte-exact to author450265ddc398af4a70268e2e8ea62140c94356b527bd067b013b79ef1ca74569. No extent, declaration, type, callback, function, boundary or relocation change is approved.
+
+The linked and section-bounded initialized owner is60bytes:15 four-byte slots, null at0/14,13 qualified comparison function addresses at1..13. The4-byte gap through02143c40 is excluded. The signed unchecked getter returns an existing raw word. Two complete caller paths feed it to the sorter as a comparison callback over four-byte unit-pointer records, including the independently preserved separate bt_status context. All13 comparison bodies read dereferenced unit records through Unit property APIs, with their exact subtraction directions and raw tie-breaker unchanged. Generic comparator-table naming does not identify the unproved property7 key or assign names to the pointed functions.
+
+Independent replay checked all58 author artifacts and core pins,18 original envelopes,73 qualified original code words,13 table pointer relocations, all21 original image hashes, and exact current source/copy metadata. UnitList_CollectUnits is explicitly a measured prior primary contract, not a fresh brief. Current canonical function d448 and data ca8 drops and all related scene/owner limits remain unchanged.
+
+Static reconstruction changes exactly two identifier tokens in one C file and one symbol-name token in OV011 symbols. Exact inverse restores original bytes; all numeric metadata, section geometry, declarations/prototypes, unchecked indices, null slots and existing sorting implementation remain unchanged. Combined compatibility with SDK's five separate aliases was also checked without applying them. Native/build/production application and final ROM proof remain Root work.
+
+One reviewer-only schema guard expected a fresh-brief key on the explicitly reused UnitList contract and stopped before proof output. The preserved bounded schema correction subsequently passed with no compiler/native/graph/source change. The final observed independent mechanical process81694 exited0. Author inputs remain immutable.

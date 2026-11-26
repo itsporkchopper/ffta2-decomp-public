@@ -148,3 +148,5 @@ The [combined Name Entry, Staff Roll, and OV012 data ROM gate](ov012_ov015_name_
 [Party Menu windows, equipment, roster, and sprites](ov011_party_recon_01_evidence.md) records 30 reviewed function names and two evidence gaps. All 48 affected C files matched natively.
 
 [Party Menu scoped naming](ov011_party_scope_01_evidence.md) records 229 primary bindings across 16 files and six associated tags. Independent reconstruction matched all 1,450 identifier edits.
+
+[OV011 transition, resource, and comparator data](ov011_party_data_recon_01_evidence.md) records six reviewed data names and the five unresolved transition-preset identities.

@@ -1,0 +1,111 @@
+{
+  "status": "PASS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/final_metadata.json",
+    "sha256": "f3a63452d3c1f094e4a8304f9ba288dfebd430b4a7f0546697f4bbaa9a739eda",
+    "bytes": 2612
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/inventory.tsv",
+    "sha256": "b432bf0a1b132694a81340294df060f088ce33a08762b4c766424e92dbfd2851",
+    "bytes": 12224
+  },
+  "all58_author_artifact_hash_sizes_verified": true,
+  "independent_source_contract_review": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/preliminary_source_review.json",
+    "sha256": "9d4a0117f734ca57d9e8296843fe1e39183daaa44290d9dcf4b70df32577bd58",
+    "bytes": 13984
+  },
+  "independent_ROM_namespace_projection": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/mechanical_core_proof.json",
+    "sha256": "39ca2486163905c11606f58c1ba93dc375151467058a9b87cefa68173e07f239",
+    "bytes": 58460
+  },
+  "reviewer_schema_precision": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/mechanical_schema_precision.json",
+    "sha256": "12d0372f5ad786f62c88f11e8b3d9e93a5f8684fa2c63b019ddea1e1b467fee1",
+    "bytes": 422
+  },
+  "actual_independent_process": {
+    "session": 81694,
+    "exit_code": 0,
+    "prior_schema_failure_exit_code": 1,
+    "compiler_native_calls": 0
+  },
+  "model_count": 18,
+  "qualified_original_code_words": 73,
+  "qualified_table_pointers": 13,
+  "extent_bytes": 60,
+  "slots": 15,
+  "null_indices": [
+    0,
+    14
+  ],
+  "outgoing_incoming_table_pointer_words": 14,
+  "only_source_projection": {
+    "path": "src/ov011/func_ov011_02140778.c",
+    "before_sha256": "e6e7c91ab78e217a4a1498e3e92cc400b98d37fafd102560fa5b36f9cf53268e",
+    "after_sha256": "d66d91ec4ec315366dc7c0e03d4c0d746fcee5ce17995cdb10e217e87533fc2f",
+    "identifier_edits": [
+      {
+        "offset": 31,
+        "line": 3,
+        "old": "data_ov011_02143c00",
+        "new": "gUnitSortComparators"
+      },
+      {
+        "offset": 99,
+        "line": 6,
+        "old": "data_ov011_02143c00",
+        "new": "gUnitSortComparators"
+      }
+    ]
+  },
+  "source_moves": 0,
+  "metadata_projection": {
+    "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+    "old": "data_ov011_02143c00",
+    "new": "gUnitSortComparators",
+    "changed_tokens": 1,
+    "all_other_bytes_and_numeric_fields_unchanged": true
+  },
+  "prior_primary_reuse": {
+    "owner": "UnitList_CollectUnits",
+    "module": "main",
+    "source": {
+      "path": "src/main/UnitList_CollectUnits.c",
+      "sha256": "4683c995f05112ad7d04fa67eb835f1d6cdb59cd4d576240c74f47e929d20b5c",
+      "bytes": 1158
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/models/src/main/UnitList_CollectUnits.c",
+      "sha256": "4683c995f05112ad7d04fa67eb835f1d6cdb59cd4d576240c74f47e929d20b5c",
+      "bytes": 1158
+    },
+    "basis": "Exact previous complete source/Root brief/ROM proof reused; no new brief or compiler",
+    "previous_primary": {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/complete_models_ROM_ABI.json",
+      "sha256": "3d2cdbb04fd19be8347a04f7dfc08356e148b89db3814f342dbf8554a2c6f46f",
+      "bytes": 381853
+    },
+    "authority": {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/support_receipt.json",
+      "sha256": "2da6a8106cde7404d57acdc3927f32b650ab9a1c4f09941dac4cf31262ed97fc",
+      "bytes": 14368
+    }
+  },
+  "current_canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "e98e391bbe760bbf6a1518f6666a919ade71bb086362fe292d675524356862a3",
+    "bytes": 619646
+  },
+  "current_registry": {
+    "path": "tools/renames.txt",
+    "sha256": "089c7056fb3b4a2f4c8b06401cfbb751de61338af6f5d4424d621754c1ca6868",
+    "bytes": 141413
+  },
+  "direct_canonical_overlap": false,
+  "canonical_resolutions_approved": 0,
+  "existing_drop_and_ca8_context_unmodified": true,
+  "no_production_writes": true
+}

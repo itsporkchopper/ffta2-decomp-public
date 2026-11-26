@@ -1,0 +1,28 @@
+{
+  "status": "MANDATORY_NARROW_PEER_REPORT_WORDING_PRECISION",
+  "original_report": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/initialized5/report.md",
+    "sha256": "fd8599fd0b26d5ecba8404b91f9f8bc97f65aaf149dc774f2898fdc7c1d3cdab",
+    "bytes": 3015
+  },
+  "exact_phrase": "Existing10-byte caller view versus12-byte descriptor clear",
+  "authoritative_interpretation": "Caller S has two32-bit fields at0/4 and bytes at8/9; its field coverage reaches byte9, but ARM32 natural alignment makes sizeof(S)=12. The12-byte initializer clear fits the declared struct; no10-byte extent or overrun is claimed.",
+  "complete_layout": {
+    "a_offset": 0,
+    "a_width": 4,
+    "b_offset": 4,
+    "b_width": 4,
+    "c_offset": 8,
+    "c_width": 1,
+    "d_offset": 9,
+    "d_width": 1,
+    "alignment": 4,
+    "sizeof": 12
+  },
+  "unchanged": [
+    "Names and all5keep/5research-hold decisions",
+    "Source/declarations/types and author originals",
+    "All128/7644/ROM/static inverse checks",
+    "Root application/native/gate scope"
+  ]
+}

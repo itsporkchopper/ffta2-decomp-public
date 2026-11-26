@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "decision": "GO_EXACT_ONE_ORDINARY_DATA_ALIAS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/final_metadata.json",
+    "sha256": "f3a63452d3c1f094e4a8304f9ba288dfebd430b4a7f0546697f4bbaa9a739eda",
+    "bytes": 2612
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/inventory.tsv",
+    "sha256": "b432bf0a1b132694a81340294df060f088ce33a08762b4c766424e92dbfd2851",
+    "bytes": 12224
+  },
+  "author_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/out.tsv",
+    "sha256": "450265ddc398af4a70268e2e8ea62140c94356b527bd067b013b79ef1ca74569",
+    "bytes": 445
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/c00/reviewed.tsv",
+    "sha256": "450265ddc398af4a70268e2e8ea62140c94356b527bd067b013b79ef1ca74569",
+    "bytes": 445
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/c00/proofs.json",
+    "sha256": "75745b0b17db22d96449a082d5bd1fb4fa10192ee7d710fa3f38ccbfbcfcd457",
+    "bytes": 4175
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/c00/report.md",
+    "sha256": "c76ea7f3c7782f55e19c38b87efa67ae66a8b4c34737d7427a7301f1bc4e85fc",
+    "bytes": 2238
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/c00/requirements.json",
+    "sha256": "0b120afdf90d097df8425b6f448ceba789daddd4c104bdd095214cd82ad39736",
+    "bytes": 2737
+  },
+  "supported": 1,
+  "held_new": 0,
+  "names_changed": 0,
+  "reasons_changed": 0,
+  "scope": {
+    "module": "ov011",
+    "address": "0x02143c00",
+    "existing_bytes": 60,
+    "old": "data_ov011_02143c00",
+    "new": "gUnitSortComparators"
+  },
+  "canonical_exceptions": 0,
+  "production_applied_by_reviewer": false
+}

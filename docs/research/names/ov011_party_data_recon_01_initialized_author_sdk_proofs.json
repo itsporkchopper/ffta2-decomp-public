@@ -1,0 +1,99 @@
+{
+  "status": "PASS_AUTHOR_CORE_PENDING_INDEPENDENT_FINAL_REVIEW",
+  "capture": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/capture.json",
+    "sha256": "f0cdd51676e4c64741c8b756c55266fe7346f44601b25cd9e3561298ac74e9f1",
+    "bytes": 123495
+  },
+  "table": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/out.tsv",
+    "sha256": "5f0881be1ad4a0cc5816a5bb813a7935ab11080df645868c08617edc42ba3b91",
+    "bytes": 3300
+  },
+  "holds": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/unresolved.tsv",
+    "sha256": "5445b28bbd864d011ff1492ba85c038de7b78a6e7e5c519028d23373f175b596",
+    "bytes": 1895
+  },
+  "contracts": {
+    "transition_table": {
+      "owner": "data_ov011_02143c4c",
+      "complete_pointer_slots": 5,
+      "table_words_exact": [
+        "0x2143bb0",
+        "0x2143bc0",
+        "0x2143bd0",
+        "0x2143be0",
+        "0x2143bf0"
+      ],
+      "selector": "s16 Cfg.h8; initializer uses table[cfg->h8] without a new guard",
+      "slot_receiver": "Two calls at descriptor offsets0/8; each reads u16 duration, s16 fields2/4 and low flagbit from byte6 on nonzero-duration path. Stride byte7/15 not consumed or claimed padding.",
+      "individual_profile_holds": "Five records retain separate physical identity and remain anonymous; raw numeric fields are not visual/timing unit labels."
+    },
+    "entry_texture_key": {
+      "owner": "data_ov011_02143c40",
+      "actual_call": "UiTexture_FindByName(name), then UiTexture_GetRect(texture,0x24)",
+      "renderer": "Draws rectangle0x24 for entries with Unit_GetProperty(unit,8)&0x200. Cached map view coordinates and entry screen/depth values remain exact; no flag/policy/lookup-success inference.",
+      "factory": "Qualified ov0113ca74 passes context and callback32fc0 to UiObj_Create on the existing raw-mode gates; ambiguous main numeric edges are not used as domain proof."
+    },
+    "dsl_keys": {
+      "owners": [
+        "data_ov011_02143c60",
+        "data_ov011_02143c78"
+      ],
+      "actual_descriptor": "UiDsl_InitLoadDescriptor zeroes12bytes; caller writes resourceName at4 and raw bytes2/3 at8/9. Submit uses localized DSL path formatter and request receiver. All failure/order/duplicate f10 assignment quirks remain.",
+      "supplemental_condition": "Raw mode query returns0,4 or7 in original short-circuit expression. Second request is additional, not fallback/replacement.",
+      "domain": "Shared MenuSprites resource loader also has canonical-held non-Party callers; no exclusive scene or global context ownership."
+    },
+    "item_icon_texture_key": {
+      "owner": "data_ov011_02143c68",
+      "receiver": "func020a5278 first UiTexture_FindByName then returns existing entry on hit; otherwise reserves entry, creates original request, uses ItemIcon_GetPaletteData and original raw size/allocation calls.",
+      "actual_operands": [
+        8,
+        3
+      ],
+      "limits": "No file-success, allocation-success, pointer-lifetime or value-policy guarantee; per-TU declarations unchanged."
+    },
+    "whole_resource_storage": "All four initialized linked owners are NUL-terminated name storage. Exact whole-owner hashes/terminator positions/zero suffix retained. Unconsumed terminal zeros are part of existing physical storage, not asserted padding or unrelated owner; no text or asset content disclosed.",
+    "ABI": "Initializer second transition operand is declared u32 while receiver uses pointer. FindByName consumer pointer argument and receiver s32 argument remain. Factory callback prototypes and every hidden/omitted operand remain unchanged; static data identifier rename does not repair types."
+  },
+  "source_effects": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/source_effects.json",
+    "sha256": "74ac7eba2ba41e43c751055b507a71642987da5b91d007c0ec5b8513264840a0",
+    "bytes": 1744466
+  },
+  "namespace_history": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/namespace_history.json",
+    "sha256": "14eea58ece2dd1eb9c7fd457b9ff1c851a65a5c064cdfe82c54246090fc9aa7f",
+    "bytes": 5847
+  },
+  "counts": {
+    "selected_whole_owners": 10,
+    "supported_aliases": 5,
+    "research_holds": 5,
+    "total_initialized_bytes": 148,
+    "supported_owner_bytes": 68,
+    "held_owner_bytes": 80,
+    "full_C_models": 10,
+    "original_images": 21,
+    "model_outgoing_qualified_records": 159,
+    "union_original_physical_sites": 164,
+    "affected_C": 3,
+    "source_identifier_edits": 10,
+    "source_moves": 0
+  },
+  "boundary_extent_type_or_raw_data_changes": 0,
+  "compiler_native_cache_Git_production_actions": 0,
+  "helper_history": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/capture_path_precision.json",
+      "sha256": "b72637a8020b05f504eac491448a6831fdfa46140956358ac8ec1aea74609e7d",
+      "bytes": 597
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/capture_edge_kind_precision.json",
+      "sha256": "047c93e6aab420eccb6899bd149dcf876bed50b697c5e5b215563a6adfa4066a",
+      "bytes": 614
+    }
+  ]
+}

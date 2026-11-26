@@ -1,0 +1,28 @@
+{
+  "status": "FROZEN_EARLY_AUTHOR_5_SUPPORTED_5_HELD_AWAITING_INDEPENDENT_SEMANTICS",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/early_out.tsv",
+    "sha256": "5f0881be1ad4a0cc5816a5bb813a7935ab11080df645868c08617edc42ba3b91",
+    "bytes": 3300
+  },
+  "holds": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/early_unresolved.tsv",
+    "sha256": "5445b28bbd864d011ff1492ba85c038de7b78a6e7e5c519028d23373f175b596",
+    "bytes": 1895
+  },
+  "capture": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/capture.json",
+    "sha256": "f0cdd51676e4c64741c8b756c55266fe7346f44601b25cd9e3561298ac74e9f1",
+    "bytes": 123495
+  },
+  "whole_owner_count": 10,
+  "aliases": 5,
+  "held": 5,
+  "source_role_limits": [
+    "No raw resource-name, game text or asset content is copied into evidence. Only whole-storage hashes and termination/zero-tail counts are exposed.",
+    "No global data boundary/type or function/prototype/ABI changes. Equal bytes do not merge physical owners.",
+    "Five held rows are research holds, not new canonical historical drop resolutions. Existing bt_status data/context canonical drop remains excluded.",
+    "UiObj_ConfigureTransitions consumer declaration has u32 second operand, receiver uses pointer; UiTexture_FindByName consumer declaration pointer versus receiver s32 preserved.",
+    "Shared loader resource keys do not imply exclusive PartyMenu context ownership."
+  ]
+}

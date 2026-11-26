@@ -1,0 +1,72 @@
+{
+  "ov011_party_data_recon_01_sort_c00_author_b1_evidence.md": {
+    "original": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/evidence.md",
+    "bytes": 4250,
+    "sha256": "3a09525904d909e4cb7881ef29399ed53730e95b7ca57dd7778dde09c672fda6"
+  },
+  "ov011_party_data_recon_01_sort_c00_author_b1_final_metadata.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/final_metadata.json",
+    "bytes": 2612,
+    "sha256": "f3a63452d3c1f094e4a8304f9ba288dfebd430b4a7f0546697f4bbaa9a739eda"
+  },
+  "ov011_party_data_recon_01_sort_c00_author_b1_initial_capture.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/initial_capture.json",
+    "bytes": 36400,
+    "sha256": "c697f44c4bce1d7fa1c815442fde325006d98b859faa0271d4b9fec28b8acc95"
+  },
+  "ov011_party_data_recon_01_sort_c00_author_b1_inventory.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/inventory.tsv",
+    "bytes": 12224,
+    "sha256": "b432bf0a1b132694a81340294df060f088ce33a08762b4c766424e92dbfd2851"
+  },
+  "ov011_party_data_recon_01_sort_c00_author_b1_out.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/out.tsv",
+    "bytes": 445,
+    "sha256": "450265ddc398af4a70268e2e8ea62140c94356b527bd067b013b79ef1ca74569"
+  },
+  "ov011_party_data_recon_01_sort_c00_author_b1_owner_contract.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/owner_contract.json",
+    "bytes": 12231,
+    "sha256": "a04aeec1fdc540e0ccc96b6d71c123ef4c6681d46ad13b9ee87cb139b40207e6"
+  },
+  "ov011_party_data_recon_01_sort_c00_author_b1_proofs.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/proofs.json",
+    "bytes": 63879,
+    "sha256": "1ef6930b2b933d25e12dda6e5cd50895d0c7c8c56eb74154089fb5d8fc901970"
+  },
+  "ov011_party_data_recon_01_sort_c00_author_b1_report.md": {
+    "original": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/report.md",
+    "bytes": 478,
+    "sha256": "1ed47b5924cac4071cfc97d35c9be60d2f86a2c5fb8534077196b6131e66dbec"
+  },
+  "ov011_party_data_recon_01_sort_c00_author_b1_unresolved.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/unresolved.json",
+    "bytes": 1185,
+    "sha256": "59025a2df0ab4e60b39973a8b3ea735e513ace4375f586e03cdc54d26ab9dbfa"
+  },
+  "ov011_party_data_recon_01_sort_proofs.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/c00/proofs.json",
+    "bytes": 4175,
+    "sha256": "75745b0b17db22d96449a082d5bd1fb4fa10192ee7d710fa3f38ccbfbcfcd457"
+  },
+  "ov011_party_data_recon_01_sort_report.md": {
+    "original": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/c00/report.md",
+    "bytes": 2238,
+    "sha256": "c76ea7f3c7782f55e19c38b87efa67ae66a8b4c34737d7427a7301f1bc4e85fc"
+  },
+  "ov011_party_data_recon_01_sort_requirements.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/c00/requirements.json",
+    "bytes": 2737,
+    "sha256": "0b120afdf90d097df8425b6f448ceba789daddd4c104bdd095214cd82ad39736"
+  },
+  "ov011_party_data_recon_01_sort_reviewed.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/c00/reviewed.tsv",
+    "bytes": 445,
+    "sha256": "450265ddc398af4a70268e2e8ea62140c94356b527bd067b013b79ef1ca74569"
+  },
+  "ov011_party_data_recon_01_sort_verdict.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/c00/verdict.json",
+    "bytes": 2019,
+    "sha256": "120d2c146789ad51896c5c6c5828918a12e78c0bbbde64fbfb6b254bc67b14b9"
+  }
+}

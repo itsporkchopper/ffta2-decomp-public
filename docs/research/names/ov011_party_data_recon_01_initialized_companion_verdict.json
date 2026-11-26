@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "decision": "GO_EXACT_FIVE_ORDINARY_DATA_ALIASES_RETAIN_FIVE_RESEARCH_HOLDS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/final_metadata.json",
+    "sha256": "012de597ac1b43b4959e31da466bee8478e920864b6ae8305c93064d92262986",
+    "bytes": 3113
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/inventory.tsv",
+    "sha256": "85385589d181f3fcf0d18a4db24cccea5d988ece09c7eec27d71cfb38f03002f",
+    "bytes": 24610
+  },
+  "author_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/out.tsv",
+    "sha256": "5f0881be1ad4a0cc5816a5bb813a7935ab11080df645868c08617edc42ba3b91",
+    "bytes": 3300
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/initialized5/reviewed.tsv",
+    "sha256": "5f0881be1ad4a0cc5816a5bb813a7935ab11080df645868c08617edc42ba3b91",
+    "bytes": 3300
+  },
+  "accepted_only": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/initialized5/accepted_only.tsv",
+    "sha256": "301faaf5a2fc488ee5efaf4b0efabdcbad8687e762b3b99dad1e5aac52309aa9",
+    "bytes": 1405
+  },
+  "research_holds": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/initialized5/research_holds.tsv",
+    "sha256": "5445b28bbd864d011ff1492ba85c038de7b78a6e7e5c519028d23373f175b596",
+    "bytes": 1895
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/initialized5/proofs.json",
+    "sha256": "32df23ecc25a7840a24e94e3444b315529d6a70eb11ba3a34c422e3ab6e9dde3",
+    "bytes": 5359
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/initialized5/report.md",
+    "sha256": "fd8599fd0b26d5ecba8404b91f9f8bc97f65aaf149dc774f2898fdc7c1d3cdab",
+    "bytes": 3015
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/initialized5/requirements.json",
+    "sha256": "daf2d6476ba57055f18ce2c3d2ee88e054d62ebf184e9226af07c64e2e9aa01d",
+    "bytes": 3792
+  },
+  "supported": 5,
+  "research_held": 5,
+  "names_changed": 0,
+  "reasons_changed": 0,
+  "canonical_append_keep_only": true,
+  "new_canonical_drops": 0,
+  "canonical_exceptions": 0,
+  "production_applied_by_reviewer": false
+}

@@ -1,0 +1,3 @@
+Five bounded data aliases are supported; five individual transition-profile owners remain held. See out.tsv and unresolved.tsv. The fixed pointer table and four actual resource-name contracts close; individual transition component purposes do not. No canonical drop is reopened. Exact static inverse:3C files/10identifier edits,5symbol-name edits,0moves,0data/type/boundary/ABI changes.
+
+Evidence and proofs pin current certified consumers/receivers, whole linked extents, numeric original transition metadata, resource-storage hashes, historical exclusions and actual pre-output helper guards. Final acceptance remains independent.

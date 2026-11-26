@@ -1,0 +1,11 @@
+{
+  "status": "PRE_OUTPUT_EDGE_KIND_GUARD_CORRECTION",
+  "actual_run": {
+    "chunk": "1a4ea4",
+    "exit_code": 1
+  },
+  "cause": "Pure original-word checker recognized call/branch labels but current graph labels ARM calls arm_call. It stopped before capture.json/table output on the first ARM call.",
+  "initial_script_sha256": "2b3d1bc916a53420093bef515c7f5a619f7f940d1d0cbe5cd62c829579fc1862",
+  "correction": "Accept the actual graph arm_call/arm_branch labels only when original word is an ARM branch encoding; the unchanged original target arithmetic remains mandatory.",
+  "compiler_or_native_replay": 0
+}

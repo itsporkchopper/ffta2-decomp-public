@@ -1,0 +1,24 @@
+[
+  {
+    "symbol": "func_ov011_0213d448",
+    "decision": "Existing canonical drop preserved;not reopened",
+    "exact_canonical_row": "func\tfunc_ov011_0213d448\t\tdrop\tComparator sorts on record byte +9 via field 7 but meaning is unproved; trace record writers before replacing numeric Field7.",
+    "row_sha256": "157aa43f8bf5ae1bac3a5a0238aa5db7162819f941d1e14723c2164a872ffc48",
+    "gap": "Property7 comparison key meaning and numbering policy remain unproved; no callback alias proposed."
+  },
+  {
+    "symbol": "other12pointedcallbacks",
+    "decision": "No function proposals",
+    "gap": "Numeric property/derived-property selectors and tie-break behavior are proved; semantic sort-key names, faction/category/policy and full valid index domain are not assigned."
+  },
+  {
+    "symbol": "data_ov011_02143ca8",
+    "decision": "Existing separate-context owner hold remains untouched",
+    "gap": "Its unit sorting establishes table reuse,not complete scene/lifecycle/BSS owner role."
+  },
+  {
+    "symbol": "followinggap",
+    "decision": "Excluded",
+    "gap": "0x02143c3c..0x02143c40 lies outside initialized.rodata owner;no named content or tail reinterpretation."
+  }
+]

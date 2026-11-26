@@ -1,0 +1,59 @@
+{
+  "status": "FINAL_ESSENTIAL_DURABLE_REQUIREMENTS",
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/out.tsv",
+      "sha256": "450265ddc398af4a70268e2e8ea62140c94356b527bd067b013b79ef1ca74569",
+      "bytes": 445
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/owner_contract.json",
+      "sha256": "a04aeec1fdc540e0ccc96b6d71c123ef4c6681d46ad13b9ee87cb139b40207e6",
+      "bytes": 12231
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/unresolved.json",
+      "sha256": "59025a2df0ab4e60b39973a8b3ea735e513ace4375f586e03cdc54d26ab9dbfa",
+      "bytes": 1185
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/initial_capture.json",
+      "sha256": "c697f44c4bce1d7fa1c815442fde325006d98b859faa0271d4b9fec28b8acc95",
+      "bytes": 36400
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/proofs.json",
+      "sha256": "1ef6930b2b933d25e12dda6e5cd50895d0c7c8c56eb74154089fb5d8fc901970",
+      "bytes": 63879
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/c00/proofs.json",
+      "sha256": "75745b0b17db22d96449a082d5bd1fb4fa10192ee7d710fa3f38ccbfbcfcd457",
+      "bytes": 4175
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/evidence.md",
+      "sha256": "3a09525904d909e4cb7881ef29399ed53730e95b7ca57dd7778dde09c672fda6",
+      "bytes": 4250
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/report.md",
+      "sha256": "1ed47b5924cac4071cfc97d35c9be60d2f86a2c5fb8534077196b6131e66dbec",
+      "bytes": 478
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/independent_review8/c00/report.md",
+      "sha256": "c76ea7f3c7782f55e19c38b87efa67ae66a8b4c34737d7427a7301f1bc4e85fc",
+      "bytes": 2238
+    }
+  ],
+  "preserve": [
+    "Exact reviewed TSV as append-only new acceptance; preserve old canonical prefix and all existing drop rows.",
+    "Exact original owner contract and unresolved JSON, including60-vs64 bounds,2nulls,unchecked input and unproved property7.",
+    "Author and peer full reports, author final metadata/inventory validation/reuse pins, plus independent proof/core/precision pins.",
+    "No need to copy all58 generated artifacts; preserve immutable research archive references."
+  ],
+  "application": "Normal tools/rename.py one-row keep alias only; no config sizing/writer/boundary or type/prototype edits."
+}

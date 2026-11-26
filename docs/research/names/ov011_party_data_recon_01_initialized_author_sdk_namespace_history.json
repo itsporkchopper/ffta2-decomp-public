@@ -1,0 +1,96 @@
+{
+  "status": "PASS_BOUNDED_TARGET_AND_PROPOSED_NAME_SCREEN",
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "e98e391bbe760bbf6a1518f6666a919ade71bb086362fe292d675524356862a3",
+    "bytes": 619646
+  },
+  "registry": {
+    "path": "tools/renames.txt",
+    "sha256": "089c7056fb3b4a2f4c8b06401cfbb751de61338af6f5d4424d621754c1ca6868",
+    "bytes": 141413
+  },
+  "shared_metadata_history": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/metadata_review8/history.json",
+    "sha256": "f9460eae1982195e291706f6b5ec09785d8b936b96e11f1d1ba95eda115f76c7",
+    "bytes": 114084
+  },
+  "shared_metadata_complete": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/metadata_review8/complete.json",
+    "sha256": "5b1548681f7df2b29df916e700875cf66b3d8a76c3e05656b383b4d2ae23424e",
+    "bytes": 16548
+  },
+  "shared_distinct_payloads": 53,
+  "shared_path_observations": 558,
+  "direct_prior_target_rows": [],
+  "new_names_casefold_unique_against_all_module_symbols": true,
+  "new_names_absent_current_registry_canonical": true,
+  "queued_new_name_observations": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/combined_early.tsv",
+      "sha256": "03c3115746a8648aa3bdc2161f48b38df25fa2ff13965031058d03c659fee003",
+      "same_pair_rows": [
+        {
+          "line": 1,
+          "raw": "data\tdata_ov011_02143c4c\tgPartyMenuWindowTransitionPresets\tkeep\tComplete20-byte five-pointer table consumed by PartyMenu_InitConfiguredWindow through signed cfg.h8, without validation. All five physical pointers select distinct16-byte two-slot presets; no enum or input-domain guarantee."
+        },
+        {
+          "line": 2,
+          "raw": "data\tdata_ov011_02143c40\tgPartyMenuEntryTextureName\tkeep\tComplete12-byte NUL-terminated texture-cache lookup-name storage used by the Party Menu entry renderer for rectangle0x24 on entries passing the raw property8&0x200 test. No property-policy or lookup-success guarantee."
+        },
+        {
+          "line": 3,
+          "raw": "data\tdata_ov011_02143c60\tgMenuSpritesDslName\tkeep\tComplete8-byte resource-name storage supplied through a zeroed12-byte DSL load descriptor with raw bytes2 and3. Shared loader also has non-Party callers; no exclusive scene, file-success, timing or ownership guarantee."
+        },
+        {
+          "line": 4,
+          "raw": "data\tdata_ov011_02143c68\tgMenuItemIconTextureCacheName\tkeep\tComplete16-byte texture-cache name passed to the existing cache lookup/reservation receiver with raw operands8 and3. Receiver uses ItemIcon palette data; no file-load success or general allocation/lifetime guarantee."
+        },
+        {
+          "line": 5,
+          "raw": "data\tdata_ov011_02143c78\tgMenuSpritesSupplementalDslName\tkeep\tComplete12-byte resource-name storage for an additional DSL request only when the unchanged raw mode query returns0,4 or7. It supplements the first request rather than replacing it; no mode enum, exclusive scene or success guarantee."
+        }
+      ]
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/early_out.tsv",
+      "sha256": "5f0881be1ad4a0cc5816a5bb813a7935ab11080df645868c08617edc42ba3b91",
+      "same_pair_rows": [
+        {
+          "line": 6,
+          "raw": "data\tdata_ov011_02143c4c\tgPartyMenuWindowTransitionPresets\tkeep\tComplete20-byte five-pointer table consumed by PartyMenu_InitConfiguredWindow through signed cfg.h8, without validation. All five physical pointers select distinct16-byte two-slot presets; no enum or input-domain guarantee."
+        },
+        {
+          "line": 7,
+          "raw": "data\tdata_ov011_02143c40\tgPartyMenuEntryTextureName\tkeep\tComplete12-byte NUL-terminated texture-cache lookup-name storage used by the Party Menu entry renderer for rectangle0x24 on entries passing the raw property8&0x200 test. No property-policy or lookup-success guarantee."
+        },
+        {
+          "line": 8,
+          "raw": "data\tdata_ov011_02143c60\tgMenuSpritesDslName\tkeep\tComplete8-byte resource-name storage supplied through a zeroed12-byte DSL load descriptor with raw bytes2 and3. Shared loader also has non-Party callers; no exclusive scene, file-success, timing or ownership guarantee."
+        },
+        {
+          "line": 9,
+          "raw": "data\tdata_ov011_02143c68\tgMenuItemIconTextureCacheName\tkeep\tComplete16-byte texture-cache name passed to the existing cache lookup/reservation receiver with raw operands8 and3. Receiver uses ItemIcon palette data; no file-load success or general allocation/lifetime guarantee."
+        },
+        {
+          "line": 10,
+          "raw": "data\tdata_ov011_02143c78\tgMenuSpritesSupplementalDslName\tkeep\tComplete12-byte resource-name storage for an additional DSL request only when the unchanged raw mode query returns0,4 or7. It supplements the first request rather than replacing it; no mode enum, exclusive scene or success guarantee."
+        }
+      ]
+    }
+  ],
+  "canonical_excluded_rows": [
+    {
+      "line": 207,
+      "raw": "func\tfunc_ov011_02143858\t\tdrop\tCallback drives separate bt_status transition context 02143ca8; trace dispatcher 0208aab4 and 02143350 before assigning PartyMenu domain.",
+      "row_sha256": "6b9abca8054ee732dab64bce26a89823e1e878cb321237e766fa4f754d4d1cf6"
+    },
+    {
+      "line": 346,
+      "raw": "data\tdata_ov011_02143ca8\t\tdrop\tThis is distinct bt_status lifecycle/list context rather than established hensei-menu singleton; trace 02143350/02142ffc to identify scene purpose.",
+      "row_sha256": "0a602445e64d0ee053732950ee69e9bd2606e2138c2ac5bd7f5016435c489a19"
+    }
+  ],
+  "no_canonical_drop_resolution": true,
+  "prior_all17_metadata_and_seven_outside_tranche_records_unchanged": true
+}

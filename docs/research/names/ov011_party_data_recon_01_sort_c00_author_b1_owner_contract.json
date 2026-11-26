@@ -1,0 +1,459 @@
+{
+  "status": "WHOLE60_BYTE_INITIALIZED_OWNER_SUPPORTED_ORDINARY_ALIAS_ONLY",
+  "old": "data_ov011_02143c00",
+  "new": "gUnitSortComparators",
+  "module": "ov011",
+  "address": 34880512,
+  "bytes": 60,
+  "end": 34880572,
+  "linked_export": "02143c00 0000003c N data_ov011_02143c00",
+  "section": {
+    "name": ".rodata",
+    "start": 34880432,
+    "end": 34880572,
+    "kind": "rodata",
+    "raw": "    .rodata     start:0x02143bb0 end:0x02143c3c kind:rodata align:4"
+  },
+  "graph_heuristic_bytes": 64,
+  "heuristic_caveat": "Metadata tools that approximate with next symbol may display64;that interval includes the separate4-byte section alignment gap and doesnot define named payload.",
+  "entries15": [
+    {
+      "index": 0,
+      "offset": 0,
+      "width": 4,
+      "class_": "null word",
+      "relocations": []
+    },
+    {
+      "index": 1,
+      "offset": 4,
+      "width": 4,
+      "class_": "qualified registered function address",
+      "target": {
+        "name": "func_ov011_0213d448",
+        "kind": "function(arm,size=0x2c)",
+        "address": 34853960
+      },
+      "relocations": [
+        {
+          "site": 34880516,
+          "target": 34853960,
+          "kind": "load",
+          "qualified_module": "overlay(11)",
+          "row": "from:0x02143c04 kind:load to:0x0213d448 module:overlay(11)"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "offset": 8,
+      "width": 4,
+      "class_": "qualified registered function address",
+      "target": {
+        "name": "func_ov011_0213d474",
+        "kind": "function(arm,size=0x44)",
+        "address": 34854004
+      },
+      "relocations": [
+        {
+          "site": 34880520,
+          "target": 34854004,
+          "kind": "load",
+          "qualified_module": "overlay(11)",
+          "row": "from:0x02143c08 kind:load to:0x0213d474 module:overlay(11)"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "offset": 12,
+      "width": 4,
+      "class_": "qualified registered function address",
+      "target": {
+        "name": "func_ov011_0213d4b8",
+        "kind": "function(arm,size=0x44)",
+        "address": 34854072
+      },
+      "relocations": [
+        {
+          "site": 34880524,
+          "target": 34854072,
+          "kind": "load",
+          "qualified_module": "overlay(11)",
+          "row": "from:0x02143c0c kind:load to:0x0213d4b8 module:overlay(11)"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "offset": 16,
+      "width": 4,
+      "class_": "qualified registered function address",
+      "target": {
+        "name": "func_ov011_0213d4fc",
+        "kind": "function(arm,size=0x44)",
+        "address": 34854140
+      },
+      "relocations": [
+        {
+          "site": 34880528,
+          "target": 34854140,
+          "kind": "load",
+          "qualified_module": "overlay(11)",
+          "row": "from:0x02143c10 kind:load to:0x0213d4fc module:overlay(11)"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "offset": 20,
+      "width": 4,
+      "class_": "qualified registered function address",
+      "target": {
+        "name": "func_ov011_0213d584",
+        "kind": "function(arm,size=0x4c)",
+        "address": 34854276
+      },
+      "relocations": [
+        {
+          "site": 34880532,
+          "target": 34854276,
+          "kind": "load",
+          "qualified_module": "overlay(11)",
+          "row": "from:0x02143c14 kind:load to:0x0213d584 module:overlay(11)"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "offset": 24,
+      "width": 4,
+      "class_": "qualified registered function address",
+      "target": {
+        "name": "func_ov011_0213d5d0",
+        "kind": "function(arm,size=0x4c)",
+        "address": 34854352
+      },
+      "relocations": [
+        {
+          "site": 34880536,
+          "target": 34854352,
+          "kind": "load",
+          "qualified_module": "overlay(11)",
+          "row": "from:0x02143c18 kind:load to:0x0213d5d0 module:overlay(11)"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "offset": 28,
+      "width": 4,
+      "class_": "qualified registered function address",
+      "target": {
+        "name": "func_ov011_0213d61c",
+        "kind": "function(arm,size=0x4c)",
+        "address": 34854428
+      },
+      "relocations": [
+        {
+          "site": 34880540,
+          "target": 34854428,
+          "kind": "load",
+          "qualified_module": "overlay(11)",
+          "row": "from:0x02143c1c kind:load to:0x0213d61c module:overlay(11)"
+        }
+      ]
+    },
+    {
+      "index": 8,
+      "offset": 32,
+      "width": 4,
+      "class_": "qualified registered function address",
+      "target": {
+        "name": "func_ov011_0213d668",
+        "kind": "function(arm,size=0x4c)",
+        "address": 34854504
+      },
+      "relocations": [
+        {
+          "site": 34880544,
+          "target": 34854504,
+          "kind": "load",
+          "qualified_module": "overlay(11)",
+          "row": "from:0x02143c20 kind:load to:0x0213d668 module:overlay(11)"
+        }
+      ]
+    },
+    {
+      "index": 9,
+      "offset": 36,
+      "width": 4,
+      "class_": "qualified registered function address",
+      "target": {
+        "name": "func_ov011_0213d6b4",
+        "kind": "function(arm,size=0x4c)",
+        "address": 34854580
+      },
+      "relocations": [
+        {
+          "site": 34880548,
+          "target": 34854580,
+          "kind": "load",
+          "qualified_module": "overlay(11)",
+          "row": "from:0x02143c24 kind:load to:0x0213d6b4 module:overlay(11)"
+        }
+      ]
+    },
+    {
+      "index": 10,
+      "offset": 40,
+      "width": 4,
+      "class_": "qualified registered function address",
+      "target": {
+        "name": "func_ov011_0213d700",
+        "kind": "function(arm,size=0x4c)",
+        "address": 34854656
+      },
+      "relocations": [
+        {
+          "site": 34880552,
+          "target": 34854656,
+          "kind": "load",
+          "qualified_module": "overlay(11)",
+          "row": "from:0x02143c28 kind:load to:0x0213d700 module:overlay(11)"
+        }
+      ]
+    },
+    {
+      "index": 11,
+      "offset": 44,
+      "width": 4,
+      "class_": "qualified registered function address",
+      "target": {
+        "name": "func_ov011_0213d74c",
+        "kind": "function(arm,size=0x4c)",
+        "address": 34854732
+      },
+      "relocations": [
+        {
+          "site": 34880556,
+          "target": 34854732,
+          "kind": "load",
+          "qualified_module": "overlay(11)",
+          "row": "from:0x02143c2c kind:load to:0x0213d74c module:overlay(11)"
+        }
+      ]
+    },
+    {
+      "index": 12,
+      "offset": 48,
+      "width": 4,
+      "class_": "qualified registered function address",
+      "target": {
+        "name": "func_ov011_0213d798",
+        "kind": "function(arm,size=0x4c)",
+        "address": 34854808
+      },
+      "relocations": [
+        {
+          "site": 34880560,
+          "target": 34854808,
+          "kind": "load",
+          "qualified_module": "overlay(11)",
+          "row": "from:0x02143c30 kind:load to:0x0213d798 module:overlay(11)"
+        }
+      ]
+    },
+    {
+      "index": 13,
+      "offset": 52,
+      "width": 4,
+      "class_": "qualified registered function address",
+      "target": {
+        "name": "func_ov011_0213d540",
+        "kind": "function(arm,size=0x44)",
+        "address": 34854208
+      },
+      "relocations": [
+        {
+          "site": 34880564,
+          "target": 34854208,
+          "kind": "load",
+          "qualified_module": "overlay(11)",
+          "row": "from:0x02143c34 kind:load to:0x0213d540 module:overlay(11)"
+        }
+      ]
+    },
+    {
+      "index": 14,
+      "offset": 56,
+      "width": 4,
+      "class_": "null word",
+      "relocations": []
+    }
+  ],
+  "all60bytes_accounted": true,
+  "following_gap": [
+    34880572,
+    34880576
+  ],
+  "parent_or_interior_aliases": [
+    {
+      "name": "data_ov011_02143c00",
+      "kind": "data(any)",
+      "address": 34880512,
+      "size": null,
+      "row": "data_ov011_02143c00 kind:data(any) addr:0x02143c00"
+    }
+  ],
+  "interior_symbols": [],
+  "incoming_all21": [
+    {
+      "source_module": "ov011",
+      "site": 34867076,
+      "kind": "load",
+      "target": 34880512,
+      "target_modules": [
+        "ov011"
+      ],
+      "row": "from:0x02140784 kind:load to:0x02143c00 module:overlay(11)"
+    }
+  ],
+  "outgoing13": [
+    {
+      "source_module": "ov011",
+      "site": 34880516,
+      "kind": "load",
+      "target": 34853960,
+      "target_modules": [
+        "ov011"
+      ],
+      "row": "from:0x02143c04 kind:load to:0x0213d448 module:overlay(11)"
+    },
+    {
+      "source_module": "ov011",
+      "site": 34880520,
+      "kind": "load",
+      "target": 34854004,
+      "target_modules": [
+        "ov011"
+      ],
+      "row": "from:0x02143c08 kind:load to:0x0213d474 module:overlay(11)"
+    },
+    {
+      "source_module": "ov011",
+      "site": 34880524,
+      "kind": "load",
+      "target": 34854072,
+      "target_modules": [
+        "ov011"
+      ],
+      "row": "from:0x02143c0c kind:load to:0x0213d4b8 module:overlay(11)"
+    },
+    {
+      "source_module": "ov011",
+      "site": 34880528,
+      "kind": "load",
+      "target": 34854140,
+      "target_modules": [
+        "ov011"
+      ],
+      "row": "from:0x02143c10 kind:load to:0x0213d4fc module:overlay(11)"
+    },
+    {
+      "source_module": "ov011",
+      "site": 34880532,
+      "kind": "load",
+      "target": 34854276,
+      "target_modules": [
+        "ov011"
+      ],
+      "row": "from:0x02143c14 kind:load to:0x0213d584 module:overlay(11)"
+    },
+    {
+      "source_module": "ov011",
+      "site": 34880536,
+      "kind": "load",
+      "target": 34854352,
+      "target_modules": [
+        "ov011"
+      ],
+      "row": "from:0x02143c18 kind:load to:0x0213d5d0 module:overlay(11)"
+    },
+    {
+      "source_module": "ov011",
+      "site": 34880540,
+      "kind": "load",
+      "target": 34854428,
+      "target_modules": [
+        "ov011"
+      ],
+      "row": "from:0x02143c1c kind:load to:0x0213d61c module:overlay(11)"
+    },
+    {
+      "source_module": "ov011",
+      "site": 34880544,
+      "kind": "load",
+      "target": 34854504,
+      "target_modules": [
+        "ov011"
+      ],
+      "row": "from:0x02143c20 kind:load to:0x0213d668 module:overlay(11)"
+    },
+    {
+      "source_module": "ov011",
+      "site": 34880548,
+      "kind": "load",
+      "target": 34854580,
+      "target_modules": [
+        "ov011"
+      ],
+      "row": "from:0x02143c24 kind:load to:0x0213d6b4 module:overlay(11)"
+    },
+    {
+      "source_module": "ov011",
+      "site": 34880552,
+      "kind": "load",
+      "target": 34854656,
+      "target_modules": [
+        "ov011"
+      ],
+      "row": "from:0x02143c28 kind:load to:0x0213d700 module:overlay(11)"
+    },
+    {
+      "source_module": "ov011",
+      "site": 34880556,
+      "kind": "load",
+      "target": 34854732,
+      "target_modules": [
+        "ov011"
+      ],
+      "row": "from:0x02143c2c kind:load to:0x0213d74c module:overlay(11)"
+    },
+    {
+      "source_module": "ov011",
+      "site": 34880560,
+      "kind": "load",
+      "target": 34854808,
+      "target_modules": [
+        "ov011"
+      ],
+      "row": "from:0x02143c30 kind:load to:0x0213d798 module:overlay(11)"
+    },
+    {
+      "source_module": "ov011",
+      "site": 34880564,
+      "kind": "load",
+      "target": 34854208,
+      "target_modules": [
+        "ov011"
+      ],
+      "row": "from:0x02143c34 kind:load to:0x0213d540 module:overlay(11)"
+    }
+  ],
+  "source_types_unchanged": "externs32[] and s32 rawgetter retained;no functionpointer array/prototype repair.",
+  "lookup_bounds": "Getter uses unchecked signed index;null0/14 and out-of-domain inputs are not repaired or guaranteed safe.",
+  "representation": "Ordinary alias only; no symbol size/kind/address/section/relocation/boundary change.",
+  "complete_role": "Unit-pointer sort comparator table used by two distinct menu/scene contexts;not exclusively gPartyMenu owner.",
+  "callbacks": "All13 bodies dereference each input record as a unit pointer;12 non-base callbacks fall back to heldproperty7 comparator on equality. Base comparison is a-b;other keys useb-a. No property names or comparator aliases inferred."
+}
