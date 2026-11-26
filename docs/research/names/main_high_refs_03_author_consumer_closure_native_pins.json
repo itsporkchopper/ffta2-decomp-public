@@ -1,0 +1,24 @@
+{
+  "status": "PASS2_CURRENT_NATIVE_COMPLETE_CONSUMER_SOURCE_LOG_PINS_BEFORE_BODY_READ",
+  "receipt_sha256": "bc2d5c9b69dc7a1a999192001565f8b1d4777b888c0c10b99665e8a6472f1b18",
+  "records": [
+    {
+      "owner": "GraphicsTransferQueue_Submit",
+      "source_path": "src/main/GraphicsTransferQueue_Submit.c",
+      "source_sha256": "f3da9918980f380bd07ede8bb1cd5c9145f3522228b99d37b82b60b26b7f5e92",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/consumer_closure/GraphicsTransferQueue_Submit.brief.txt",
+      "brief_sha256": "9e0bd0406d447b31c8885d3e15a382734f2a50868738fd3740eaa2b4c5416ccc",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "EventScript_UpdateTask",
+      "source_path": "src/main/EventScript_UpdateTask.c",
+      "source_sha256": "2a246b1a48ca790ca48623003a11cb11f640f044174619064a4b1778eba9ff34",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/consumer_closure/EventScript_UpdateTask.brief.txt",
+      "brief_sha256": "2751870260b04a127c7d4dce249609b025f1bcde81d91024cdf628e6e4264ee6",
+      "exit_code": 0,
+      "matched": true
+    }
+  ]
+}

@@ -1,0 +1,83 @@
+{
+  "status": "MANDATORY_INDEPENDENT_REQUIREMENTS",
+  "required_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_independent_b1/reviewed.tsv",
+      "sha256": "f19360265c4fff057b4296dc9f3b54f314bf06f01af82d5637c1c5f98c6895bd",
+      "bytes": 3302
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_independent_b1/accepted.tsv",
+      "sha256": "f19360265c4fff057b4296dc9f3b54f314bf06f01af82d5637c1c5f98c6895bd",
+      "bytes": 3302
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_independent_b1/held.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_independent_b1/reason_precision.json",
+      "sha256": "cfdefc4a308b2ac2bb6eca198635eee66d0220d7b9ac625fb076a2ad258e772e",
+      "bytes": 1751
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_independent_b1/blind_contracts.json",
+      "sha256": "b1c327002a8a45a692f572771d0fae480f72fc2cbedcdfd038a8e0de6b47687d",
+      "bytes": 2779
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_independent_b1/current_authority.json",
+      "sha256": "bc669902de01f5cc50d96600229b5ebd9fe364c2ed457bbd9ba30cd630110c41",
+      "bytes": 33297
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_independent_b1/proofs.json",
+      "sha256": "932a0cf46064d23e7b4a652501e1d8813490d5cccd05be7eccf66fe5dfaa150c",
+      "bytes": 15705
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_independent_b1/enclosing.json",
+      "sha256": "ce89dc764f675f9b5e50441ff9a2f3c787ef84ed85e073e82312adfaa5ec10f6",
+      "bytes": 24601
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_independent_b1/peer_chronology.json",
+      "sha256": "cca6cba07d254f1bb1dce549f001a32056055f6087a7725f6a5d723367d6688d",
+      "bytes": 1376
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_independent_b1/report.md",
+      "sha256": "321a7a2db681ca88454860ca3e2f4bbc8a81dc2c91428d1ccda17c85b741e2b8",
+      "bytes": 959
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_independent_b1/check.py",
+      "sha256": "38a83b338de14c8fc8a25ca699fc246db90a859f99476c1598c54232c3fe4efa",
+      "bytes": 10899
+    }
+  ],
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/final_metadata.json",
+    "sha256": "e850965cc85b12d5ff4c05ba843b8efbe67cf3e1b4877df0a96127ed97d051ff",
+    "bytes": 2679
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/inventory.tsv",
+    "sha256": "3b96d3d822e9fd02a5ec9ee6457f094151a52868427452db80a0e186b2f2ee45",
+    "bytes": 15742
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/requirements.json",
+    "sha256": "1e3cfbdaedbb67bbc88c4dca57f46bb279deaece53bbf6ae6cef6f9d8c0cfbe9",
+    "bytes": 3709
+  },
+  "macro_precision": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/postseal_macro_formal_precision.json",
+    "sha256": "400a353dcccb321276fc657a5e27773dd09bc85f04fd6c89910e67725281649c",
+    "bytes": 1016
+  },
+  "preserve_all_old_holds": true,
+  "no_history_revival_authorized": true,
+  "next": "Root checks exact current preimages,composes separately approved Pack004 aliases from actual receipts where source paths overlap,then applies12 ordinary aliases and verifies native/full original-ROM gate."
+}

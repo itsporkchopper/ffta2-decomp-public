@@ -1,0 +1,63 @@
+{
+  "status": "FULL_AUTHOR_FREEZE_MAIN03_EXACT6_KEEP2_HOLD_PENDING_PEER",
+  "table": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/early_out.tsv",
+    "sha256": "87c53fe6426d4e702b6351092b8df6ef4352b6d6fd17c11d32917cd60127f81d",
+    "bytes": 3772
+  },
+  "accepted": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/early_accepted.tsv",
+    "sha256": "bb394ebcbd4608fb536a9966544752f374515677edfa488e6ba686bce74d0af0",
+    "bytes": 2895
+  },
+  "held": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/early_held.tsv",
+    "sha256": "3694d5d4d379eac37befef6a1fab1e2d450e181a8eedb3b3d22d268607a5736b",
+    "bytes": 877
+  },
+  "requirements": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/requirements.json",
+    "sha256": "2b6f9418b0b02f7e866925abbd2498daa86313354393469a8140470963f2f9e3",
+    "bytes": 4776
+  },
+  "inventory": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/inventory.tsv",
+    "sha256": "0873a750ac928e18f0d5cce91117f3e1399a335cf1f5dae6d58c59e71656f0ef",
+    "bytes": 4664
+  },
+  "artifact_count": 45,
+  "source_and_ROM": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/complete_models_ROM.json",
+    "sha256": "0cde1760c904467830040dbda692342021d3e1526b6ffb02f0f4c8efbdfb0cb8",
+    "bytes": 167182
+  },
+  "source_projection": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/source_projection.json",
+    "sha256": "3cf702db3b3be78ee505529efcc0d3fa82a906df2e85a24838bbaa11ff57fb70",
+    "bytes": 7039
+  },
+  "mandatory_limits": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/ABI_and_hold_limits.json",
+    "sha256": "3b74cb54e64901957434ea1a1f639264daba4ca36efe48e108c758ff0eb56de7",
+    "bytes": 2474
+  },
+  "counts": {
+    "supported": 6,
+    "held": 2,
+    "models": 29,
+    "fresh_models": 26,
+    "reused_models": 3,
+    "outgoing": 391,
+    "incoming8": 15,
+    "images": 3,
+    "effect_paths": 18,
+    "affected_C": 16,
+    "C_tokens": 27,
+    "all_tokens": 39,
+    "moves": 6,
+    "sidecars": []
+  },
+  "author_compiler_native_source_Git_cache_actions": 0,
+  "independent_verdict": "pending",
+  "Root_actual_apply_and_full_gate": "future actual witnesses required"
+}

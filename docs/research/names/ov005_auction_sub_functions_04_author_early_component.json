@@ -1,0 +1,57 @@
+{
+  "status": "FROZEN13_OPERATION_ALIASES_PENDING_INDEPENDENT_REVIEW",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/early_out.tsv",
+    "sha256": "78d2e067b080b561b5ee27e06729a50b88eb1207aebe305e9c0fa6f3e84080a0",
+    "bytes": 5922
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/early_accepted.tsv",
+    "sha256": "78d2e067b080b561b5ee27e06729a50b88eb1207aebe305e9c0fa6f3e84080a0",
+    "bytes": 5922
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/early_held.tsv",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "counts": {
+    "functions": 12,
+    "data": 1,
+    "keeps": 13,
+    "holds": 0
+  },
+  "authorities": [
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_metadata.json",
+      "sha256": "fced7f88576bfab895f53a16ea9d08e61a1abea58fac3f86bbfc86e06754c9b8",
+      "bytes": 58146
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/native12_authority.json",
+      "sha256": "9e08bc14b9a3a045f6b05be5c671bfd3745e95d31ace31e2f58657f53de5139c",
+      "bytes": 8596
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/fresh7_authority.json",
+      "sha256": "66d797802c9f9b552cbe5e71709f34a872608bb440fea0c660627b873312c2f9",
+      "bytes": 3746
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/reuse13_authority.json",
+      "sha256": "9e69f99cc7794d224932ea6ecb1179061e2ec555edf1d6f8959fbb6f330e2584",
+      "bytes": 16474
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/result_flag_producer_reuse.json",
+      "sha256": "bf8a8f319ecec9dfddf233dfaa7b9e12884d42fd435fbe41fcbd60d0611da23c",
+      "bytes": 941
+    }
+  ],
+  "limits": [
+    "No prior hold is revived;335f8 and both unclassified numeric-window roles remain exact. Displayed-value deduction only names the observed operation,not the gameplay quantity.",
+    "Result flags describe raw bidder-result predicate0x20,not winner policy. No underlying main data-owner name is proposed.",
+    "Original callback/physical-return/void/variadic ABI,raw probabilities,unchecked indices and object-state waits remain unchanged."
+  ],
+  "new_native_compiler_Git_cache_source_actions": 0
+}

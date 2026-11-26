@@ -1,0 +1,107 @@
+{
+  "status": "TWELVE_BOUNDED_OPERATIONS_NO_STAT_OR_POLICY_IDENTITY_CLAIMS",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/out.tsv",
+    "sha256": "fc65576483f818825a94fc2336f627f425b09e29bb3bc5d19d1b74629709fd33",
+    "bytes": 3294
+  },
+  "tile_regions": {
+    "width_words": 32,
+    "row_pitch_words": 128,
+    "start_word": 193,
+    "height": 4,
+    "width": 31,
+    "palette": "(old&0xfff)|(pal<<12) storedu16; palette unvalidated",
+    "copy": "source first row+0xc1; result=(destination&0x8000)|(source&0xfff); copy skips destination0",
+    "fill": "single unchanged sourceword+0xa1; not per-row sourceadvance; skiprow0"
+  },
+  "digit_tiles": {
+    "signed_divisor": 10,
+    "positions": [
+      0,
+      1,
+      32,
+      33
+    ],
+    "topbase": 704,
+    "bottombase": 736,
+    "palette": 20480,
+    "no_range_or_negative_correction": true
+  },
+  "patterns": {
+    "two_by_two": "n*4+0x300 sequential four tiles, rowstride32",
+    "two_by_three": "kind0/1\u2192base0x229/0x22c; secondrow+0x20; otherkind clearsall6",
+    "no_icon_asset_or_purpose_names": true
+  },
+  "saved_entries": {
+    "base": "SaveData_GetMainBlock()+0x29ec",
+    "group_word": "gAuctionSub+0x3e8",
+    "signed_entry_bytes": "saved+0x74+group*5+i",
+    "scanning": "349b4/34a60/34e30 scanall5 skipzero/compress;34f38/35004 stopatfirstzero",
+    "raw_status": "SaveData_GetByteVariable((u16)(entry+0xa9)) compared0x20; noenum",
+    "predicate": "020e8ab8 noformal C physically forwards incomingr0 to020e89b4 then reads selected bit1..5 of saved+0x9c; no availability/winner/progression label"
+  },
+  "value_sprites": {
+    "x": "signed value*216/100+20; original arithmetic no clamp",
+    "y": "row*32+54",
+    "base_selector": 7,
+    "optional_bytes": [
+      18,
+      19,
+      20,
+      21,
+      22,
+      23,
+      24,
+      25
+    ],
+    "optional_vertical_addend": -10,
+    "source_values": "table27 bytes0xa..0x11; eight domains unknown"
+  },
+  "totals": {
+    "bytes": [
+      5,
+      4,
+      3
+    ],
+    "accumulator": "threeu16",
+    "output_columns": [
+      16,
+      22,
+      28
+    ],
+    "output_row": 3,
+    "unknown_parameter_domains": true
+  },
+  "publication": {
+    "descriptor": "tilemapByteCount+14,data+18,screenOffset+1c",
+    "named_path": "QueueSubBgTilemap only submits when oldoffset==-1; stores0 then Push(bg+0x18,0,data,count)",
+    "alternate_path": "02102670 ifoffset==-1 stores0, always Push(bg+0x18,currentoffset,data,count)",
+    "caller_branches": "g+c8 or descriptor+14 rawword chooses path; no new flagmeaning",
+    "no_hardware_completion_or_bounds_guarantee": true
+  },
+  "rebuild": {
+    "outer_raw_mode": "a and g+15c never categorized",
+    "recorded_text": "g+390 stores returnedword; volatile countg+3d0 increment unchanged; no capacity guard added",
+    "raw_resource_message_ids_preserved": true,
+    "conditional_a0_text_branches_and_raw_bit0_saved9c_unchanged": true
+  },
+  "macros": {
+    "name": "PUSH",
+    "private_captures": [
+      "r"
+    ],
+    "locals": [
+      "gg",
+      "nn"
+    ],
+    "selected_function_identifiers_in_definition": 0,
+    "all_definition_bytes_and_free_captures_unchanged": true
+  },
+  "no_data_bound_type_layout_private_scope_or_ABI_changes": true,
+  "initial_display_chronology": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/initial_metadata_and_display_precision.json",
+    "sha256": "ddeb78c892706657dbe668fdfb3b8567a9964fed19511c2d38847888fecaab3b",
+    "bytes": 652
+  }
+}

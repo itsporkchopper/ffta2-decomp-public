@@ -1,0 +1,78 @@
+{
+  "status": "PASS8_CURRENT_NATIVE_SOURCE_LOG_PINS_BEFORE_COMPLETE_READ",
+  "receipt_sha256": "dfbf6b1ec49d1dc205a2e94949d7f0b409247229c99ec783f924eb2031d20f9e",
+  "records": [
+    {
+      "owner": "func_020cb770",
+      "source_path": "src/main/func_020cb770.c",
+      "source_sha256": "ebf5dc61769a22666548ef55fca77a0ad16d3460f25fad987059c0816ec0a854",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/initial_native/func_020cb770.brief.txt",
+      "brief_sha256": "e72fce554813246bd8a25e72d35bb6efa4a58111007570cecd27c1cb70193941",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_0207d16c",
+      "source_path": "src/main/func_0207d16c.c",
+      "source_sha256": "65e2b7f7cd1b6db2aeb20206f6eff44e9d9e3c0fafbf8a089832776988723427",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/initial_native/func_0207d16c.brief.txt",
+      "brief_sha256": "79a824a72a2396d8784d662f043261310710079268f12f67499ac36c814fa790",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_020837b8",
+      "source_path": "src/main/func_020837b8.c",
+      "source_sha256": "5f8093eb8a495f66f550f4d97ad86da7c4db5d0a047605e7b5594c051db42d25",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/initial_native/func_020837b8.brief.txt",
+      "brief_sha256": "b0289fd3a0b2c2292ba906e61fd0ef676956754fd8a17a25ab1fe3403de56b57",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_02084888",
+      "source_path": "src/main/func_02084888.c",
+      "source_sha256": "0236ff7dff7346d2b44102dedccbbb25e1074602d5b95d9189a23eb92949f1fd",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/initial_native/func_02084888.brief.txt",
+      "brief_sha256": "7d4dfd8952fe2ae76c8b86b6b3ce20ea903acb25f3f67e15b9edcd201ca7ca91",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_0208afdc",
+      "source_path": "src/main/func_0208afdc.c",
+      "source_sha256": "70873e2fe6191bbf392eb46dae889c5d384a823ec94ff84fd4acda47c7411b27",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/initial_native/func_0208afdc.brief.txt",
+      "brief_sha256": "e60db84c54df7ec50c6caef178e54f0e9fe86ff126c2b76f94137d5241be7dc5",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_020915b8",
+      "source_path": "src/main/func_020915b8.c",
+      "source_sha256": "9d176256335004d43e0a1151aa397171bb18976681c0099dbd36c90e073f3453",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/initial_native/func_020915b8.brief.txt",
+      "brief_sha256": "b74edda5f44ab211b0d59055f3fa48032993ee608e6f7a3c58fb68291545e6da",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_02091704",
+      "source_path": "src/main/func_02091704.c",
+      "source_sha256": "28d406ea74324594e4e0af294fbd667858f387e401dfb9fbc40350266404c11d",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/initial_native/func_02091704.brief.txt",
+      "brief_sha256": "ce5633bc320b2863ff51070919c62ba4e944c0a4392271f6017ad93cdcb635e2",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_02091b60",
+      "source_path": "src/main/func_02091b60.c",
+      "source_sha256": "b90098723b1fef8fa1d380c035be08b348e8160fd2bf6a91a7ef42af26f92e06",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/initial_native/func_02091b60.brief.txt",
+      "brief_sha256": "d92e88d60b21cde5f3dea26cfa36a8917cd33d9c47d0bd845f3c67ee799a1833",
+      "exit_code": 0,
+      "matched": true
+    }
+  ]
+}

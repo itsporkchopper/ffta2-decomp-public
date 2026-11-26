@@ -1,0 +1,19 @@
+{
+  "status": "BLIND23_COMPLETE_CERTIFIED_BODIES_BEFORE_TABLE_COMPARISON",
+  "authority_sha256": "bc669902de01f5cc50d96600229b5ebd9fe364c2ed457bbd9ba30cd630110c41",
+  "contracts": {
+    "func_ov005_021347f8": "Writes4 u16 map entries at x+y*32 and +1/+32/+33 using signed decimal quotient/remainder n/10,n%10,rawbases2c0/2e0 and OR5000. No range clamp or text/content copy.",
+    "func_ov005_02134864": "Sets high palette bits via (old&fff)|(pal<<12),narrowed into u16,over4 rows of31 map cells beginninga*80+c1 halfwords. Raw signed a and unclamped pal retained.",
+    "func_ov005_021348cc": "Noop a0;copies4x31 cells from firstblockc1 to indexed blocka*80+c1,retains destinationbit8000 and onlysource low12 bits; no highpalettecopy.",
+    "func_ov005_02134954": "Noop a0;fills4x31 indexed cells with the one existing halfword at buf+a1. Does not read a31-cell template or establish blankness.",
+    "func_ov005_021349b4": "Up to5 saved record slots,skipszero andpacks dense rows;sets palette8 or9 under raw heldpredicate/flag/assignment predicates. Does not queue transfer.",
+    "func_ov005_02134a60": "Up to5 raw saved slots packed into rows;computes basepalette8/9 then optional matching original-slot highlightb. Queues main/sub tilemap through exact descriptor-status branch. Flags/rawpolicy unassigned.",
+    "func_ov005_02134b74": "Writes2x2 cell tile indices n*4+300..303 and rawpal<<12,atx+y*32; preserve signedshift/narrowing,no icon-kind inference.",
+    "func_ov005_02134bc0": "Writes3x2 cells from rawbases229/22c plusrows20/palette3000 forkind0/1;zerosall6 otherwise. Art/marker/statusmeaning unknown.",
+    "func_ov005_02134c70": "For nonzero signedcnt,queue sprite7 atx=cnt*216/100+20,y=row*32+54,key1,and optional second sprite from arr[12+kind] forkind0..7 at y-10. No percent clamp,metric or sprite-art role.",
+    "func_ov005_02134e30": "For each nonzero of5 raw signed savedentries,gettable27 andqueue8 rawvaluesbytesa..11 with8matchingmarkersbytes12..19,denselypackedrows. No stat domain.",
+    "func_ov005_02134f38": "Scan atmost5 savedentries untilfirstzero,accumulate3 u16 totals fromtable27 bytes5/4/3,write decimal tiles at3 fixed positions; rawstatdomains and digit-overflow behavior retained.",
+    "func_ov005_02135004": "Clears spritekey1 andrecordedtextsubset,selectsdifferenttilemapdescriptor,optionalstats/headers/templatecopy/rowclear,updatesconditionalrawlabelsandicons,recordscreatedtextIDswithPUSH,updates palettesandremaining markerblocks,queuesbothmaps accordingdescriptor offsets. Unknownrawflagscene/statsmeaning held; retainsuncheckedcounts and original pointer return views."
+  },
+  "macro": "PUSH(r):r formal,gg/nn declared inside,existing gAuctionSub global,zero free private capture; no selected global functions in definition"
+}

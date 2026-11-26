@@ -1,0 +1,76 @@
+{
+  "status": "AUTHOR_REQUIREMENTS_EXACT6_ORDINARY_NAMES_2_RAW_HOLDS",
+  "required_exact": [
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/early_out.tsv",
+      "sha256": "87c53fe6426d4e702b6351092b8df6ef4352b6d6fd17c11d32917cd60127f81d",
+      "bytes": 3772
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/early_accepted.tsv",
+      "sha256": "bb394ebcbd4608fb536a9966544752f374515677edfa488e6ba686bce74d0af0",
+      "bytes": 2895
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/early_held.tsv",
+      "sha256": "3694d5d4d379eac37befef6a1fab1e2d450e181a8eedb3b3d22d268607a5736b",
+      "bytes": 877
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/early_component.json",
+      "sha256": "8c86048a73cbc9a1a1facc23faa9400d789862894dfabd391fcc943550781d08",
+      "bytes": 960
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/initial_metadata.json",
+      "sha256": "6b8a962c0d97d240f09f9e66f64ffa3ebbae2eb1b4d253c3424478533e6e29d9",
+      "bytes": 9608
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/initial_native_pins.json",
+      "sha256": "c6e3d129e5007254154772956a231e766c7b0fc7418be42cf9a849589e5ab186",
+      "bytes": 3911
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/support_native_pins.json",
+      "sha256": "808ee494e540a10803a5722d624bb5e7fdee8751f908dc25fb86ad5978c8604f",
+      "bytes": 8260
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/consumer_closure_native_pins.json",
+      "sha256": "533f5c07c79349736239569d78eccf499271ba56922365ba5bfff554605dac85",
+      "bytes": 1205
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/three_exact_support_reuses.json",
+      "sha256": "f6fca11e6fbaad6d9404fb2a512f454189b3b278ff5c8995abde2f6233ed61fd",
+      "bytes": 2718
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/ABI_and_hold_limits.json",
+      "sha256": "3b74cb54e64901957434ea1a1f639264daba4ca36efe48e108c758ff0eb56de7",
+      "bytes": 2474
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/complete_models_ROM.json",
+      "sha256": "0cde1760c904467830040dbda692342021d3e1526b6ffb02f0f4c8efbdfb0cb8",
+      "bytes": 167182
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_03/author_sdk/source_projection.json",
+      "sha256": "3cf702db3b3be78ee505529efcc0d3fa82a906df2e85a24838bbaa11ff57fb70",
+      "bytes": 7039
+    }
+  ],
+  "requirements": [
+    "Independent semantic approval of exact6 pairs before Root ordinary alias apply",
+    "All per-TU signatures,private types,raw bytes,offsets and physical hidden arguments/returns stay exact; no scoped/type/ABI repair",
+    "Keep both raw manager-field holds and lack of actualconsumer proof explicit; no extra domain/enum meanings",
+    "Queue alias is only actualsecond-ring wrappingbyte-budget query,notcapacityreservation/entryfullness/success; NULLstate returns1",
+    "Auction accessor name covers only actualaction-choice data use,notallrecord fields orheader/end taxonomy; no data/type/extent change",
+    "MIDI setter is currentID bytebookkeeping after acceptedload request,notloaded boolean orplayback success; unloadff sentinel andbank behavior exact",
+    "Exact source_projection postimages/moves must compose with any later Root-supported disjoint alias stages; then Root runs all affected registered natives andfull original-ROM gate",
+    "Zero prior direct/canonical target rows; append onlysix accepted decisions and preservetwo researchholds separately",
+    "Archive full/accepted/held tables separately,all current/actualprior native/source authority pins,originalROM proof,mandatorylimitfile andinitial supportcount chronology"
+  ]
+}

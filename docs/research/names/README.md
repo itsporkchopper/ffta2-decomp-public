@@ -733,3 +733,16 @@ and [combined application receipt](auction_sub_and_main_global_02_apply_receipt.
 The [second Auction Sub and main ROM gate](auction_sub_and_main_global_02_full_gate.json)
 passed at `a219b343`. It verified 37 source hashes, 21 function extents,
 and 424 linked data exports. The rebuilt ROM was byte-identical.
+
+The next two Auction Sub packets name 24 functions and one 10-byte table
+used for sprite lists, bidder handling, choice windows, tiles, and
+display state. The tile reviews record the exact 32-entry `u16` stride.
+See the [first review](ov005_auction_sub_functions_04_peer_reviewed.tsv)
+and [second review](ov005_auction_sub_functions_05_peer_reviewed.tsv).
+
+Six main helpers now identify the auction choice table, an effect
+completion check, the graphics-transfer byte-budget query, message group
+number lookup, the map initialization query, and the current MIDI ID
+setter. Two raw script-state operations remain held. See the
+[reviewed functions](main_high_refs_03_peer_reviewed.tsv) and
+[combined application receipt](auction_sub_and_main_global_03_apply_receipt.json).

@@ -1,0 +1,14 @@
+{
+  "status": "PASS_EXACT_CURRENT_RESULT_FLAG_PRODUCER_PRIOR_NATIVE",
+  "receipt_path": "build/research/names/naming-pass1/ov004_auction_remaining_01/root_pack004_apply/receipt.json",
+  "receipt_sha256": "0d1060b9aa808e01c95a77b384320fc3037d6d83838713f6e436390901c6f20d",
+  "native": {
+    "owner": "Auction_PresentAndStoreBidderResult",
+    "path": "src/ov004/Auction_PresentAndStoreBidderResult.c",
+    "sha256": "e5d6466b3609c0134327dabd19294df4fcb879b2c6f4dbef70a19ca14cbf0c2f",
+    "log_sha256": "c5a827ed1c5cd7f70ec63c82b44b0ac5603c4e00ae9f63996a6dd2fc9bd70367",
+    "exit_code": 0
+  },
+  "log_path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/ov004_auction_remaining_01/root_pack004_apply/Auction_PresentAndStoreBidderResult.match.txt",
+  "source_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/sources/src/ov004/Auction_PresentAndStoreBidderResult.c"
+}

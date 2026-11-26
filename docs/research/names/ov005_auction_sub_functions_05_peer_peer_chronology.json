@@ -1,0 +1,25 @@
+{
+  "status": "METADATA_SCHEMA_ADAPTATION_PRESERVED",
+  "failed": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_independent_b1/capture_failed_schema.py",
+    "sha256": "eef4aede2db9472d8f183ed20816e2ad53782a12bb41a6f95ba029acf2f60c37",
+    "bytes": 1409
+  },
+  "corrected": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_independent_b1/capture.py",
+    "sha256": "7a085cb333bac992998433ef2c66324138d2748a5c2dbf387ccdcc8ffbadd3f6",
+    "bytes": 1891
+  },
+  "failure": "9f731d exit1 KeyError native_record before any source/log/body check; actual schema stores per-model nested authority",
+  "actual_corrected": "928860 exit0 verified23 before complete body display",
+  "no_compiler_native_or_source_input_change": true,
+  "final_history_schema_failure": {
+    "failed": {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_independent_b1/check_failed_history_key.py",
+      "sha256": "d288f289a7ee28c9c09efe0027200445548da5bbe2332b0b428836ecb5da1d7a",
+      "bytes": 10579
+    },
+    "actual": "79e03d exit1 KeyError direct_historical_primary_rows after80pins,23models,all ROM refs,17effects82words12moves and macro checks; no verdict emitted",
+    "correction": "Use actual direct_old_rows field,which is empty. No author/raw/source inputs changed."
+  }
+}

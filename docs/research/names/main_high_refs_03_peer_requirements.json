@@ -1,0 +1,64 @@
+{
+  "status": "MANDATORY_EXACT6_ACCEPTED2_HELD_PEER_EVIDENCE",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/author_sdk/final_metadata.json",
+    "sha256": "0a87df7fd0c5f6d0db66f8a86d246f7ed5a502519e9646a6d6e32d9418583471",
+    "bytes": 2837
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/author_sdk/inventory.tsv",
+    "sha256": "0873a750ac928e18f0d5cce91117f3e1399a335cf1f5dae6d58c59e71656f0ef",
+    "bytes": 4664
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/author_sdk/requirements.json",
+    "sha256": "2b6f9418b0b02f7e866925abbd2498daa86313354393469a8140470963f2f9e3",
+    "bytes": 4776
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/independent_review8/reviewed.tsv",
+    "sha256": "87c53fe6426d4e702b6351092b8df6ef4352b6d6fd17c11d32917cd60127f81d",
+    "bytes": 3772
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/independent_review8/accepted.tsv",
+    "sha256": "bb394ebcbd4608fb536a9966544752f374515677edfa488e6ba686bce74d0af0",
+    "bytes": 2895
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/independent_review8/held.tsv",
+    "sha256": "3694d5d4d379eac37befef6a1fab1e2d450e181a8eedb3b3d22d268607a5736b",
+    "bytes": 877
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/independent_review8/proofs.json",
+    "sha256": "823469230baa557f0c7a3fedd6ee970da56237f4b43faa52150daec0507a48f6",
+    "bytes": 9016
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/independent_review8/report.md",
+    "sha256": "557a3210fdaec1539530c92819d65d7e579e4266a58b0bd6cc38df567c10b6ba",
+    "bytes": 1279
+  },
+  "mandatory_ABI_and_limits": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/author_sdk/ABI_and_hold_limits.json",
+    "sha256": "3b74cb54e64901957434ea1a1f639264daba4ca36efe48e108c758ff0eb56de7",
+    "bytes": 2474
+  },
+  "exact_Root_projection": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/root_initial_projection.json",
+    "sha256": "a2af5dc64e0cc151251af90a88b01a45a090f788a170750f3bae01ee04cb04a2",
+    "bytes": 6092
+  },
+  "actual_Root_lint": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/root_initial_lint.log",
+    "sha256": "97318c2a44272db4fc41ee9102c136de7f53f5d450300b52dc1ad0d74e578c8e",
+    "bytes": 29
+  },
+  "preserve_author_originals_and_both_holds": true,
+  "Root_obligations": [
+    "Recheck all current preimages and apply onlysix accepted pairs with all originalABI/types/rawpolicy unchanged.",
+    "Compose separately approved stages from exact witnessed projections.",
+    "Run affected registered nativechecks and completebyte-identicalROMgate."
+  ]
+}

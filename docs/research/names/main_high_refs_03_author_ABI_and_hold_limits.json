@@ -1,0 +1,13 @@
+{
+  "status": "MANDATORY_ABI_WHOLE_ROLE_AND_NEGATIVE_LIMITS",
+  "raw_table": "Auction data accessor table31 includes six clamped4B offsets. Only actual current action-choice uses are named; prefix/header/last-record fields and raw quantities not classified. No storage alias, array type or table extent change.",
+  "effect_query": "Single-handle wrapper matches existing finished-or-absent query unchanged; zero/status0/5 accepted, no successful-completion guarantee. Receiver itself passes handle physically through zero-formal status declaration.",
+  "queue_budget": "Second ring only: index100d,count100f,modulus100c; entry byte-count field+8 at base808,thresholdbc98. Caller supplies actual texture/palette byte counts; generic Submit stores count in entry.c. NULLstate\u21921,u32 sum/add wrap,unchecked indices/modulus and currentsource division untouched. No reservation/fullness/submission/hardware timing guarantee.",
+  "message_group": "No formal arguments in source helper; physicalr0 message ID enters zero-formal FindIndex,returned index enters GetNumber. Keep all declarations; FindIndex fallback0 and GetNumber unchecked access remain; no loading or validity guarantee.",
+  "map": "Only first-word context pointer and pointedu16 threshold2. Different TU global views remain exact; no whole gMapControl record/type changes or progress guarantee.",
+  "MIDI": "Byte current-ID bookkeeping only. Store after nonzero LoadMidi creates asynchronous wait37,not after archive completion; unload storesff. No boolean,frequency,bank semantics or successful playback claim.",
+  "held_path_mask": "Builder sets raw474bit before clearing and can later exit excessive-distance path; concatenator sets after mutation. Neither inspected script task nor queue task reads field474. No modified/pending/active/allocation label.",
+  "held_queue_byte": "RequestQueueStart writes1 after countguard and separatelysetsqueuePhase; reset writes0. Both inspected task bodies lack byte499 consumers,so no synonym with phase/ready/start requested/boolean invariant.",
+  "no_body_expansion": "26 fresh target/support native authorities +3exact prior =29 full models; no wider unverified writer investigation.",
+  "metadata_chronology": "Initial missing new phase directory was before Root publication; no body was opened. First support prose said18 but actual named list was16,Root independently counted16; fresh16+final2+reuse3 is21support,plus8target29. All initial files remain exact."
+}

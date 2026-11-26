@@ -1,0 +1,37 @@
+{
+  "status": "BOUNDED_OPERATION_ROLES_NO_RAW_POLICY_REINTERPRETATION",
+  "texture": "Original descriptor and payload/key enter cache/load-request and palette-slot API; null/load failure and -1 narrowed to u8 remain.",
+  "bidder_tables": {
+    "table32_stride": 16,
+    "table28_stride": 48,
+    "table30_stride": 4,
+    "table27_stride": 28,
+    "raw_selectors": [
+      2,
+      5,
+      9,
+      10,
+      17
+    ],
+    "chance_test": "Rand_NextU32()%100 <= threshold,not strict less-than",
+    "chance_cap": 99,
+    "last_pass_threshold": 100,
+    "all_raw_policy_unknown": true
+  },
+  "list": "Counts saved variables0xaa..0xbd,clears only published list count before conditional additions; old list-array bytes remain and cap/duplicate failures are not repaired.",
+  "displayed_deduction": "Context+0x158 is displayed by the exact layout2 consumer; its gameplay quantity and whole numeric-window role remain held. Original signed/zero/negative step and overflow/nontermination behavior retained.",
+  "result_flags": "Raw four-byte clear corresponds to producer result-bidder==0x20 flags and conditional outcome item increment requests. No winner,player,ownership or successful grant policy inferred.",
+  "table": {
+    "symbol": "data_ov005_02138ccc",
+    "linked_line": "02138ccc 0000000a N data_ov005_02138ccc",
+    "address": 34835660,
+    "bytes": 10,
+    "u16_storage_slots": 5,
+    "original_owner_sha256": "c1664455d096ad0104eb2eb110ef5ca8a21dfb2e8a3508f31f70e579b226f270",
+    "actual_consumer": "func_ov005_021364c8 after selection/exit",
+    "unchecked_index": true,
+    "all_boundaries_unchanged": true
+  },
+  "old_holds": "335f8 saved-bit predicate and both numeric-window whole-role holds remain verbatim. This packet names only the directly established deduction operation and no unknown scalar owner.",
+  "chronology": "Initial004_brief display exposed source previews before fresh authority; no alias/semantic disposition was derived until native12 receipt/source/log verification. No new compiler/native/source variant was produced."
+}

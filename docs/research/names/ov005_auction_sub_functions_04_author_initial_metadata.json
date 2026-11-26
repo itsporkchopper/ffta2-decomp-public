@@ -1,0 +1,1969 @@
+{
+  "status": "METADATA_ONLY_A219_SOURCES_CAPTURED_PENDING_ROOT_FRESH_NATIVE_AUTHORITY",
+  "worklist": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/packs/004_in.tsv",
+    "sha256": "a171a86c3533046d9d965b73905d9d879c07e8dea745f9d3f70b079d5b20a60d",
+    "bytes": 912
+  },
+  "linked": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/linked_baseline_a219b343.json",
+    "sha256": "301b8860f4c27416d3f2013e795453f1caef815c99f841df511131b91d688fa4",
+    "bytes": 43300
+  },
+  "targets": [
+    {
+      "target": {
+        "kind": "func",
+        "symbol": "func_ov005_021355c8",
+        "module": "ov005",
+        "address": "0x021355c8",
+        "size": "0x74",
+        "named_refs": "1/3",
+        "prefix_hint": "AuctionSub (8/8)"
+      },
+      "module": "ov005",
+      "address": 34821576,
+      "kind": "function",
+      "config_function_size": 116,
+      "in": [
+        {
+          "source": "AuctionSub_Initialize",
+          "source_module": "ov005",
+          "site": 34822168,
+          "kind": "arm_call",
+          "target": "func_ov005_021355c8",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "out": [
+        {
+          "source": "func_ov005_021355c8",
+          "source_module": "ov005",
+          "site": 34821656,
+          "kind": "arm_call",
+          "target": "func_020a4120",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021355c8",
+          "source_module": "ov005",
+          "site": 34821672,
+          "kind": "arm_call",
+          "target": "func_020a3828",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "source": {
+        "path": "src/ov005/func_ov005_021355c8.c",
+        "sha256": "5b87b3f2b3f4948922b730fcaf96398091e59f967f2fc422655f2de42eda12eb",
+        "bytes": 574
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_sources/src/ov005/func_ov005_021355c8.c",
+        "sha256": "5b87b3f2b3f4948922b730fcaf96398091e59f967f2fc422655f2de42eda12eb",
+        "bytes": 574
+      }
+    },
+    {
+      "target": {
+        "kind": "func",
+        "symbol": "func_ov005_02135ca4",
+        "module": "ov005",
+        "address": "0x02135ca4",
+        "size": "0x30",
+        "named_refs": "1/4",
+        "prefix_hint": "AuctionSub (7/7)"
+      },
+      "module": "ov005",
+      "address": 34823332,
+      "kind": "function",
+      "config_function_size": 48,
+      "in": [
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823664,
+          "kind": "arm_call",
+          "target": "func_ov005_02135ca4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823672,
+          "kind": "arm_call",
+          "target": "func_ov005_02135ca4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823680,
+          "kind": "arm_call",
+          "target": "func_ov005_02135ca4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823688,
+          "kind": "arm_call",
+          "target": "func_ov005_02135ca4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "out": [
+        {
+          "source": "func_ov005_02135ca4",
+          "source_module": "ov005",
+          "site": 34823344,
+          "kind": "arm_call",
+          "target": "func_020cad30",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135ca4",
+          "source_module": "ov005",
+          "site": 34823360,
+          "kind": "arm_call",
+          "target": "func_020e88e8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135ca4",
+          "source_module": "ov005",
+          "site": 34823372,
+          "kind": "arm_call",
+          "target": "AuctionSub_TryAddBidder",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "source": {
+        "path": "src/ov005/func_ov005_02135ca4.c",
+        "sha256": "a587bb66b7501c0b2e2407d10019ed94c99e794cdc1da6d3528e6ac73e862b2f",
+        "bytes": 320
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_sources/src/ov005/func_ov005_02135ca4.c",
+        "sha256": "a587bb66b7501c0b2e2407d10019ed94c99e794cdc1da6d3528e6ac73e862b2f",
+        "bytes": 320
+      }
+    },
+    {
+      "target": {
+        "kind": "func",
+        "symbol": "func_ov005_02135cd4",
+        "module": "ov005",
+        "address": "0x02135cd4",
+        "size": "0xd8",
+        "named_refs": "3/8",
+        "prefix_hint": "AuctionSub (7/8)"
+      },
+      "module": "ov005",
+      "address": 34823380,
+      "kind": "function",
+      "config_function_size": 216,
+      "in": [
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823736,
+          "kind": "arm_call",
+          "target": "func_ov005_02135cd4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823748,
+          "kind": "arm_call",
+          "target": "func_ov005_02135cd4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823760,
+          "kind": "arm_call",
+          "target": "func_ov005_02135cd4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823772,
+          "kind": "arm_call",
+          "target": "func_ov005_02135cd4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823836,
+          "kind": "arm_call",
+          "target": "func_ov005_02135cd4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823848,
+          "kind": "arm_call",
+          "target": "func_ov005_02135cd4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823860,
+          "kind": "arm_call",
+          "target": "func_ov005_02135cd4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823872,
+          "kind": "arm_call",
+          "target": "func_ov005_02135cd4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "out": [
+        {
+          "source": "func_ov005_02135cd4",
+          "source_module": "ov005",
+          "site": 34823396,
+          "kind": "arm_call",
+          "target": "func_020cad30",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135cd4",
+          "source_module": "ov005",
+          "site": 34823412,
+          "kind": "arm_call",
+          "target": "func_020e88e8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135cd4",
+          "source_module": "ov005",
+          "site": 34823444,
+          "kind": "arm_call",
+          "target": "func_020cb738",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135cd4",
+          "source_module": "ov005",
+          "site": 34823456,
+          "kind": "arm_call",
+          "target": "func_020cb6c4",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135cd4",
+          "source_module": "ov005",
+          "site": 34823540,
+          "kind": "arm_call",
+          "target": "Rand_NextU32",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135cd4",
+          "source_module": "ov005",
+          "site": 34823580,
+          "kind": "arm_call",
+          "target": "AuctionSub_TryAddBidder",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135cd4",
+          "source_module": "ov005",
+          "site": 34823588,
+          "kind": "load",
+          "target": "gAuctionSub",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "source": {
+        "path": "src/ov005/func_ov005_02135cd4.c",
+        "sha256": "068e53ab1db9a1250bb70ff1cc08bc59157c0cfdd1630fe39f33e68677b4bcaf",
+        "bytes": 850
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_sources/src/ov005/func_ov005_02135cd4.c",
+        "sha256": "068e53ab1db9a1250bb70ff1cc08bc59157c0cfdd1630fe39f33e68677b4bcaf",
+        "bytes": 850
+      }
+    },
+    {
+      "target": {
+        "kind": "func",
+        "symbol": "func_ov005_02135dac",
+        "module": "ov005",
+        "address": "0x02135dac",
+        "size": "0x130",
+        "named_refs": "2/6",
+        "prefix_hint": "AuctionSub (4/4)"
+      },
+      "module": "ov005",
+      "address": 34823596,
+      "kind": "function",
+      "config_function_size": 304,
+      "in": [
+        {
+          "source": "func_ov005_021361b4",
+          "source_module": "ov005",
+          "site": 34824696,
+          "kind": "arm_call",
+          "target": "func_ov005_02135dac",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "out": [
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823616,
+          "kind": "arm_call",
+          "target": "func_020cb7a8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823656,
+          "kind": "arm_call",
+          "target": "AuctionSub_TryAddBidder",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823664,
+          "kind": "arm_call",
+          "target": "func_ov005_02135ca4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823672,
+          "kind": "arm_call",
+          "target": "func_ov005_02135ca4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823680,
+          "kind": "arm_call",
+          "target": "func_ov005_02135ca4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823688,
+          "kind": "arm_call",
+          "target": "func_ov005_02135ca4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823704,
+          "kind": "arm_call",
+          "target": "func_020cb7a8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823736,
+          "kind": "arm_call",
+          "target": "func_ov005_02135cd4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823748,
+          "kind": "arm_call",
+          "target": "func_ov005_02135cd4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823760,
+          "kind": "arm_call",
+          "target": "func_ov005_02135cd4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823772,
+          "kind": "arm_call",
+          "target": "func_ov005_02135cd4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823804,
+          "kind": "arm_call",
+          "target": "func_020cb7a8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823836,
+          "kind": "arm_call",
+          "target": "func_ov005_02135cd4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823848,
+          "kind": "arm_call",
+          "target": "func_ov005_02135cd4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823860,
+          "kind": "arm_call",
+          "target": "func_ov005_02135cd4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823872,
+          "kind": "arm_call",
+          "target": "func_ov005_02135cd4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135dac",
+          "source_module": "ov005",
+          "site": 34823896,
+          "kind": "load",
+          "target": "gAuctionSub",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "source": {
+        "path": "src/ov005/func_ov005_02135dac.c",
+        "sha256": "07a54dc9b65619f2e53c2ad64278338b827f4f7b3a1a595a2033e5fbcc46d54d",
+        "bytes": 1207
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_sources/src/ov005/func_ov005_02135dac.c",
+        "sha256": "07a54dc9b65619f2e53c2ad64278338b827f4f7b3a1a595a2033e5fbcc46d54d",
+        "bytes": 1207
+      }
+    },
+    {
+      "target": {
+        "kind": "func",
+        "symbol": "func_ov005_02135f68",
+        "module": "ov005",
+        "address": "0x02135f68",
+        "size": "0x178",
+        "named_refs": "4/9",
+        "prefix_hint": "AuctionSub (4/6)"
+      },
+      "module": "ov005",
+      "address": 34824040,
+      "kind": "function",
+      "config_function_size": 376,
+      "in": [
+        {
+          "source": "func_ov005_021361b4",
+          "source_module": "ov005",
+          "site": 34824704,
+          "kind": "arm_call",
+          "target": "func_ov005_02135f68",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "out": [
+        {
+          "source": "func_ov005_02135f68",
+          "source_module": "ov005",
+          "site": 34824048,
+          "kind": "arm_call",
+          "target": "func_020e8b6c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135f68",
+          "source_module": "ov005",
+          "site": 34824060,
+          "kind": "arm_call",
+          "target": "func_020d3a5c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135f68",
+          "source_module": "ov005",
+          "site": 34824096,
+          "kind": "arm_call",
+          "target": "func_020cb6c4",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135f68",
+          "source_module": "ov005",
+          "site": 34824152,
+          "kind": "arm_call",
+          "target": "SaveData_GetFlag",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135f68",
+          "source_module": "ov005",
+          "site": 34824176,
+          "kind": "arm_call",
+          "target": "func_020cad30",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135f68",
+          "source_module": "ov005",
+          "site": 34824288,
+          "kind": "arm_call",
+          "target": "Rand_NextU32",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135f68",
+          "source_module": "ov005",
+          "site": 34824324,
+          "kind": "arm_call",
+          "target": "AuctionSub_TryAddBidder",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135f68",
+          "source_module": "ov005",
+          "site": 34824328,
+          "kind": "arm_call",
+          "target": "func_020e8b6c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135f68",
+          "source_module": "ov005",
+          "site": 34824340,
+          "kind": "arm_call",
+          "target": "func_020e8b6c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135f68",
+          "source_module": "ov005",
+          "site": 34824360,
+          "kind": "arm_call",
+          "target": "func_020e8b6c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02135f68",
+          "source_module": "ov005",
+          "site": 34824408,
+          "kind": "load",
+          "target": "gAuctionSub",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "source": {
+        "path": "src/ov005/func_ov005_02135f68.c",
+        "sha256": "6bca28eb64d40a30213f1ecbd8b0646d69ac225d76aecfc33c7869a49603761a",
+        "bytes": 1581
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_sources/src/ov005/func_ov005_02135f68.c",
+        "sha256": "6bca28eb64d40a30213f1ecbd8b0646d69ac225d76aecfc33c7869a49603761a",
+        "bytes": 1581
+      }
+    },
+    {
+      "target": {
+        "kind": "func",
+        "symbol": "func_ov005_021360e0",
+        "module": "ov005",
+        "address": "0x021360e0",
+        "size": "0xd4",
+        "named_refs": "2/5",
+        "prefix_hint": "AuctionSub (7/7)"
+      },
+      "module": "ov005",
+      "address": 34824416,
+      "kind": "function",
+      "config_function_size": 212,
+      "in": [
+        {
+          "source": "func_ov005_021361b4",
+          "source_module": "ov005",
+          "site": 34824684,
+          "kind": "arm_call",
+          "target": "func_ov005_021360e0",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "out": [
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824436,
+          "kind": "arm_call",
+          "target": "func_020cb7a8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824472,
+          "kind": "arm_call",
+          "target": "AuctionSub_TryAddBidder",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824500,
+          "kind": "arm_call",
+          "target": "func_020cb688",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824508,
+          "kind": "arm_call",
+          "target": "AuctionSub_TryAddBidder",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824516,
+          "kind": "arm_call",
+          "target": "func_020cb688",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824524,
+          "kind": "arm_call",
+          "target": "AuctionSub_TryAddBidder",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824532,
+          "kind": "arm_call",
+          "target": "func_020cb688",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824540,
+          "kind": "arm_call",
+          "target": "AuctionSub_TryAddBidder",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824548,
+          "kind": "arm_call",
+          "target": "AuctionSub_TryAddBidder",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824560,
+          "kind": "arm_call",
+          "target": "func_020cb688",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824568,
+          "kind": "arm_call",
+          "target": "AuctionSub_TryAddBidder",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824576,
+          "kind": "arm_call",
+          "target": "func_020cb688",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824584,
+          "kind": "arm_call",
+          "target": "AuctionSub_TryAddBidder",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824592,
+          "kind": "arm_call",
+          "target": "func_020cb688",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824600,
+          "kind": "arm_call",
+          "target": "AuctionSub_TryAddBidder",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824608,
+          "kind": "arm_call",
+          "target": "func_020cb688",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824616,
+          "kind": "arm_call",
+          "target": "AuctionSub_TryAddBidder",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021360e0",
+          "source_module": "ov005",
+          "site": 34824624,
+          "kind": "load",
+          "target": "gAuctionSub",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "source": {
+        "path": "src/ov005/func_ov005_021360e0.c",
+        "sha256": "e4157e7a60607aa697f139db62c6fa4a812bec96aa3991ecf6c3ac01500a16c9",
+        "bytes": 879
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_sources/src/ov005/func_ov005_021360e0.c",
+        "sha256": "e4157e7a60607aa697f139db62c6fa4a812bec96aa3991ecf6c3ac01500a16c9",
+        "bytes": 879
+      }
+    },
+    {
+      "target": {
+        "kind": "func",
+        "symbol": "func_ov005_021361b4",
+        "module": "ov005",
+        "address": "0x021361b4",
+        "size": "0x5c",
+        "named_refs": "2/7",
+        "prefix_hint": "AuctionSub (9/9)"
+      },
+      "module": "ov005",
+      "address": 34824628,
+      "kind": "function",
+      "config_function_size": 92,
+      "in": [
+        {
+          "source": "AuctionSub_Main",
+          "source_module": "ov005",
+          "site": 34835036,
+          "kind": "arm_call",
+          "target": "func_ov005_021361b4",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "out": [
+        {
+          "source": "func_ov005_021361b4",
+          "source_module": "ov005",
+          "site": 34824636,
+          "kind": "arm_call",
+          "target": "AuctionSub_CountSavedVariableValues",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021361b4",
+          "source_module": "ov005",
+          "site": 34824652,
+          "kind": "arm_call",
+          "target": "func_020d3a5c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021361b4",
+          "source_module": "ov005",
+          "site": 34824684,
+          "kind": "arm_call",
+          "target": "func_ov005_021360e0",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021361b4",
+          "source_module": "ov005",
+          "site": 34824696,
+          "kind": "arm_call",
+          "target": "func_ov005_02135dac",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021361b4",
+          "source_module": "ov005",
+          "site": 34824704,
+          "kind": "arm_call",
+          "target": "func_ov005_02135f68",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021361b4",
+          "source_module": "ov005",
+          "site": 34824712,
+          "kind": "load",
+          "target": "data_021318a8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "source": {
+        "path": "src/ov005/func_ov005_021361b4.c",
+        "sha256": "55c00ae48aded722e4ba829ea790fb1bcb43b2b75a6a92d76f429e78f385fe36",
+        "bytes": 518
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_sources/src/ov005/func_ov005_021361b4.c",
+        "sha256": "55c00ae48aded722e4ba829ea790fb1bcb43b2b75a6a92d76f429e78f385fe36",
+        "bytes": 518
+      }
+    },
+    {
+      "target": {
+        "kind": "func",
+        "symbol": "func_ov005_021363c8",
+        "module": "ov005",
+        "address": "0x021363c8",
+        "size": "0x90",
+        "named_refs": "2/4",
+        "prefix_hint": "AuctionSub (6/7)"
+      },
+      "module": "ov005",
+      "address": 34825160,
+      "kind": "function",
+      "config_function_size": 144,
+      "in": [
+        {
+          "source": "AuctionSub_RunActionChoiceList",
+          "source_module": "ov005",
+          "site": 34815296,
+          "kind": "arm_call",
+          "target": "func_ov005_021363c8",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826032,
+          "kind": "arm_call",
+          "target": "func_ov005_021363c8",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "out": [
+        {
+          "source": "func_ov005_021363c8",
+          "source_module": "ov005",
+          "site": 34825280,
+          "kind": "arm_call",
+          "target": "Sound_PlayMenuEffect",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021363c8",
+          "source_module": "ov005",
+          "site": 34825300,
+          "kind": "load",
+          "target": "gAuctionSub",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "source": {
+        "path": "src/ov005/func_ov005_021363c8.c",
+        "sha256": "798746767069cc5e58a7ec0f1673bba304c9cfeee65f7ab4e661a5260f6f17c8",
+        "bytes": 565
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_sources/src/ov005/func_ov005_021363c8.c",
+        "sha256": "798746767069cc5e58a7ec0f1673bba304c9cfeee65f7ab4e661a5260f6f17c8",
+        "bytes": 565
+      }
+    },
+    {
+      "target": {
+        "kind": "func",
+        "symbol": "func_ov005_02136458",
+        "module": "ov005",
+        "address": "0x02136458",
+        "size": "0x48",
+        "named_refs": "2/4",
+        "prefix_hint": "AuctionSub (3/4)"
+      },
+      "module": "ov005",
+      "address": 34825304,
+      "kind": "function",
+      "config_function_size": 72,
+      "in": [
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825768,
+          "kind": "arm_call",
+          "target": "func_ov005_02136458",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826092,
+          "kind": "arm_call",
+          "target": "func_ov005_02136458",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826108,
+          "kind": "arm_call",
+          "target": "func_ov005_02136458",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "out": [
+        {
+          "source": "func_ov005_02136458",
+          "source_module": "ov005",
+          "site": 34825320,
+          "kind": "arm_call",
+          "target": "func_0204a944",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02136458",
+          "source_module": "ov005",
+          "site": 34825340,
+          "kind": "arm_call",
+          "target": "Obj_GetStateById",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02136458",
+          "source_module": "ov005",
+          "site": 34825372,
+          "kind": "load",
+          "target": "gAuctionSub",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "source": {
+        "path": "src/ov005/func_ov005_02136458.c",
+        "sha256": "969c5fae89b027b12df708c546c617156af6f8d398238e95dc63075a4f9e2762",
+        "bytes": 376
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_sources/src/ov005/func_ov005_02136458.c",
+        "sha256": "969c5fae89b027b12df708c546c617156af6f8d398238e95dc63075a4f9e2762",
+        "bytes": 376
+      }
+    },
+    {
+      "target": {
+        "kind": "func",
+        "symbol": "func_ov005_021364a0",
+        "module": "ov005",
+        "address": "0x021364a0",
+        "size": "0x28",
+        "named_refs": "0/2",
+        "prefix_hint": ""
+      },
+      "module": "ov005",
+      "address": 34825376,
+      "kind": "function",
+      "config_function_size": 40,
+      "in": [
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825736,
+          "kind": "arm_call",
+          "target": "func_ov005_021364a0",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826000,
+          "kind": "arm_call",
+          "target": "func_ov005_021364a0",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "out": [
+        {
+          "source": "func_ov005_021364a0",
+          "source_module": "ov005",
+          "site": 34825412,
+          "kind": "load",
+          "target": "data_021318e0",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "source": {
+        "path": "src/ov005/func_ov005_021364a0.c",
+        "sha256": "b10dddd754a67ac858c09f0950d0cb799f60e8365225c5ffa8ba1560c5bbe7b4",
+        "bytes": 260
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_sources/src/ov005/func_ov005_021364a0.c",
+        "sha256": "b10dddd754a67ac858c09f0950d0cb799f60e8365225c5ffa8ba1560c5bbe7b4",
+        "bytes": 260
+      }
+    },
+    {
+      "target": {
+        "kind": "func",
+        "symbol": "func_ov005_021364c8",
+        "module": "ov005",
+        "address": "0x021364c8",
+        "size": "0x46c",
+        "named_refs": "12/25",
+        "prefix_hint": "AuctionSub (7/15)"
+      },
+      "module": "ov005",
+      "address": 34825416,
+      "kind": "function",
+      "config_function_size": 1132,
+      "in": [
+        {
+          "source": "AuctionSub_RunInitialChoiceSequence",
+          "source_module": "ov005",
+          "site": 34826988,
+          "kind": "arm_call",
+          "target": "func_ov005_021364c8",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunFollowupChoiceSequence",
+          "source_module": "ov005",
+          "site": 34827148,
+          "kind": "arm_call",
+          "target": "func_ov005_021364c8",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "out": [
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825432,
+          "kind": "arm_call",
+          "target": "func_020e89a0",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825444,
+          "kind": "arm_call",
+          "target": "Obj_SetCurrentById",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825476,
+          "kind": "arm_call",
+          "target": "Obj_GetStateById",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825500,
+          "kind": "arm_call",
+          "target": "SaveData_GetFlag",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825516,
+          "kind": "arm_call",
+          "target": "Sound_PlayMenuEffect",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825540,
+          "kind": "arm_call",
+          "target": "Sound_PlayMenuEffect",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825556,
+          "kind": "arm_call",
+          "target": "Obj_GetChoiceIndexById",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825588,
+          "kind": "arm_call",
+          "target": "AuctionSub_SetWindowText",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825612,
+          "kind": "arm_call",
+          "target": "Obj_ClearCurrentById",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825620,
+          "kind": "arm_call",
+          "target": "func_02053754",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825628,
+          "kind": "arm_call",
+          "target": "SaveData_GetFlag",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825648,
+          "kind": "arm_call",
+          "target": "AuctionSub_SetWindowText",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825672,
+          "kind": "arm_call",
+          "target": "AuctionSub_SetWindowText",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825684,
+          "kind": "arm_call",
+          "target": "Obj_GetStateById",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825716,
+          "kind": "arm_call",
+          "target": "AuctionSub_WaitKeyOrTouch",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825724,
+          "kind": "arm_call",
+          "target": "SaveData_GetFlag",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825736,
+          "kind": "arm_call",
+          "target": "func_ov005_021364a0",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825748,
+          "kind": "arm_call",
+          "target": "AuctionSub_SetWindowText",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825756,
+          "kind": "arm_call",
+          "target": "AuctionSub_WaitKeyOrTouch",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825768,
+          "kind": "arm_call",
+          "target": "func_ov005_02136458",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825800,
+          "kind": "arm_call",
+          "target": "func_0205448c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825812,
+          "kind": "arm_call",
+          "target": "AuctionSub_SetWindowText",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825832,
+          "kind": "arm_call",
+          "target": "Obj_GetStateById",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825856,
+          "kind": "arm_call",
+          "target": "Obj_GetChoiceIndexById",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825876,
+          "kind": "arm_call",
+          "target": "func_02053d0c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825940,
+          "kind": "arm_call",
+          "target": "func_0205448c",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34825988,
+          "kind": "arm_call",
+          "target": "AuctionSub_SetWindowText",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826000,
+          "kind": "arm_call",
+          "target": "func_ov005_021364a0",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826012,
+          "kind": "arm_call",
+          "target": "AuctionSub_SetWindowText",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826032,
+          "kind": "arm_call",
+          "target": "func_ov005_021363c8",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826048,
+          "kind": "arm_call",
+          "target": "AuctionSub_SetWindowText",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826056,
+          "kind": "arm_call",
+          "target": "AuctionSub_WaitKeyOrTouch",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826072,
+          "kind": "arm_call",
+          "target": "AuctionSub_CreateThreeChoiceWindow",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826092,
+          "kind": "arm_call",
+          "target": "func_ov005_02136458",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826108,
+          "kind": "arm_call",
+          "target": "func_ov005_02136458",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826176,
+          "kind": "arm_call",
+          "target": "UiObj_RequestDestroy",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826200,
+          "kind": "arm_call",
+          "target": "UiObj_RequestDestroy",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826204,
+          "kind": "arm_call",
+          "target": "func_ov005_021335f8",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826236,
+          "kind": "arm_call",
+          "target": "UiObj_RequestDestroy",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826296,
+          "kind": "arm_call",
+          "target": "UiObj_TestRegistryAbsence",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826368,
+          "kind": "arm_call",
+          "target": "UiObj_TestRegistryAbsence",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826412,
+          "kind": "arm_call",
+          "target": "func_ov005_021335f8",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826452,
+          "kind": "arm_call",
+          "target": "UiObj_TestRegistryAbsence",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826512,
+          "kind": "load",
+          "target": "gAuctionSubChoiceHelpMessageIds",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826520,
+          "kind": "load",
+          "target": "data_ov005_02138ccc",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826528,
+          "kind": "load",
+          "target": "gAuctionSub",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826536,
+          "kind": "load",
+          "target": "data_02131cd8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "source": {
+        "path": "src/ov005/func_ov005_021364c8.c",
+        "sha256": "5904f96beec424a811081847b1fb98074b8ad50a66484b25d414095c917c3ddb",
+        "bytes": 4745
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_sources/src/ov005/func_ov005_021364c8.c",
+        "sha256": "5904f96beec424a811081847b1fb98074b8ad50a66484b25d414095c917c3ddb",
+        "bytes": 4745
+      }
+    },
+    {
+      "target": {
+        "kind": "func",
+        "symbol": "func_ov005_02136934",
+        "module": "ov005",
+        "address": "0x02136934",
+        "size": "0x98",
+        "named_refs": "2/8",
+        "prefix_hint": "AuctionSub (5/5)"
+      },
+      "module": "ov005",
+      "address": 34826548,
+      "kind": "function",
+      "config_function_size": 152,
+      "in": [
+        {
+          "source": "AuctionSub_RunInitialChoiceSequence",
+          "source_module": "ov005",
+          "site": 34826720,
+          "kind": "arm_call",
+          "target": "func_ov005_02136934",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunFollowupChoiceSequence",
+          "source_module": "ov005",
+          "site": 34827040,
+          "kind": "arm_call",
+          "target": "func_ov005_02136934",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "out": [
+        {
+          "source": "func_ov005_02136934",
+          "source_module": "ov005",
+          "site": 34826556,
+          "kind": "arm_call",
+          "target": "func_020e89a0",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02136934",
+          "source_module": "ov005",
+          "site": 34826620,
+          "kind": "arm_call",
+          "target": "func_020e88e8",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02136934",
+          "source_module": "ov005",
+          "site": 34826640,
+          "kind": "arm_call",
+          "target": "func_020e89b4",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02136934",
+          "source_module": "ov005",
+          "site": 34826644,
+          "kind": "arm_call",
+          "target": "func_020e8a94",
+          "target_module": "main",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02136934",
+          "source_module": "ov005",
+          "site": 34826668,
+          "kind": "arm_call",
+          "target": "func_ov005_021335f8",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov005_02136934",
+          "source_module": "ov005",
+          "site": 34826692,
+          "kind": "load",
+          "target": "gAuctionSub",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "source": {
+        "path": "src/ov005/func_ov005_02136934.c",
+        "sha256": "866bebd4bc19063b0c6e978aff00a6d6e62e7a6630fa0bb24b2cf436276a4017",
+        "bytes": 810
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_sources/src/ov005/func_ov005_02136934.c",
+        "sha256": "866bebd4bc19063b0c6e978aff00a6d6e62e7a6630fa0bb24b2cf436276a4017",
+        "bytes": 810
+      }
+    },
+    {
+      "target": {
+        "kind": "data",
+        "symbol": "data_ov005_02138ccc",
+        "module": "ov005",
+        "address": "0x02138ccc",
+        "size": "0xa",
+        "named_refs": "0/1",
+        "prefix_hint": ""
+      },
+      "module": "ov005",
+      "address": 34835660,
+      "kind": "data",
+      "config_function_size": null,
+      "in": [
+        {
+          "source": "func_ov005_021364c8",
+          "source_module": "ov005",
+          "site": 34826520,
+          "kind": "load",
+          "target": "data_ov005_02138ccc",
+          "target_module": "ov005",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "out": [],
+      "linked_export": [
+        "02138ccc 0000000a N data_ov005_02138ccc"
+      ]
+    }
+  ],
+  "history": [],
+  "namespace": [
+    {
+      "current": {
+        "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+        "sha256": "ac8da11c3c3b12139a84450ef1abf65b46ae72279d5064f148ffaa9ece0d0fc3",
+        "bytes": 6335
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_namespace/config/usa/arm9/overlays/ov005/symbols.txt",
+        "sha256": "ac8da11c3c3b12139a84450ef1abf65b46ae72279d5064f148ffaa9ece0d0fc3",
+        "bytes": 6335
+      }
+    },
+    {
+      "current": {
+        "path": "config/usa/arm9/overlays/ov005/relocs.txt",
+        "sha256": "7bbbf6cf0791281406bfe492b1f07623bcb253f0a35ae155a14d01151fcfd118",
+        "bytes": 47916
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_namespace/config/usa/arm9/overlays/ov005/relocs.txt",
+        "sha256": "7bbbf6cf0791281406bfe492b1f07623bcb253f0a35ae155a14d01151fcfd118",
+        "bytes": 47916
+      }
+    },
+    {
+      "current": {
+        "path": "config/usa/arm9/overlays/ov005/delinks.txt",
+        "sha256": "f36ac7804c61af8113257d3e4b81f12c2174f4c9a93cc6555fa37ca043aa57ab",
+        "bytes": 7934
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_namespace/config/usa/arm9/overlays/ov005/delinks.txt",
+        "sha256": "f36ac7804c61af8113257d3e4b81f12c2174f4c9a93cc6555fa37ca043aa57ab",
+        "bytes": 7934
+      }
+    },
+    {
+      "current": {
+        "path": "tools/renames.txt",
+        "sha256": "bc0e2d67563f5452fc26c888c79621a2818b46ad82a7775181fe7fbb2680dc3f",
+        "bytes": 177745
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_namespace/tools/renames.txt",
+        "sha256": "bc0e2d67563f5452fc26c888c79621a2818b46ad82a7775181fe7fbb2680dc3f",
+        "bytes": 177745
+      }
+    },
+    {
+      "current": {
+        "path": "docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "bf6208e3ff2091b5f2e60f2c1e7051a796eaa60aec0a620781b05738dfa6a07c",
+        "bytes": 914747
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "bf6208e3ff2091b5f2e60f2c1e7051a796eaa60aec0a620781b05738dfa6a07c",
+        "bytes": 914747
+      }
+    }
+  ],
+  "preview_chronology": "ca2b42 displayed embedded C previews in004_brief before new native certification; no names or semantic decisions derived. Complete decisive reads wait Root authority.",
+  "author_compiler_native_Git_source_cache_production_actions": 0
+}

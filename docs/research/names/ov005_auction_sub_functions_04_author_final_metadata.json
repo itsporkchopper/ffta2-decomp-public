@@ -1,0 +1,57 @@
+{
+  "status": "FULL_AUTHOR_FREEZE13_ORDINARY_ALIASES_PENDING_PEER",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/early_out.tsv",
+    "sha256": "78d2e067b080b561b5ee27e06729a50b88eb1207aebe305e9c0fa6f3e84080a0",
+    "bytes": 5922
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/early_accepted.tsv",
+    "sha256": "78d2e067b080b561b5ee27e06729a50b88eb1207aebe305e9c0fa6f3e84080a0",
+    "bytes": 5922
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/early_held.tsv",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/inventory.tsv",
+    "sha256": "7ec7b28590bb7870cae43d2e5f4879bbd0adc02f6a256db4ac0058ad04cb1813",
+    "bytes": 18534
+  },
+  "inventory_entries": 102,
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/requirements.json",
+    "sha256": "a6eb5ac722e26ea4b5e44ee104940da0069a1275703f1c9a5079e93f06f8f9f6",
+    "bytes": 3526
+  },
+  "models": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/complete_models_ROM.json",
+    "sha256": "5bfd26e373e671b938245444b4bec373c873502a6af63f6c9df9a6357fa00529",
+    "bytes": 188967
+  },
+  "effects": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/source_effects.json",
+    "sha256": "3bf82b09951a70be7e7c6be27562aff209f0ce3ad9124956fa258e7a88a08f59",
+    "bytes": 21714
+  },
+  "limits": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/semantic_limits.json",
+    "sha256": "152dc16db61aa0ed049cf3bafd090becf301fa4200eed08886c6be4ea7e7b169",
+    "bytes": 2058
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/report.md",
+    "sha256": "79dfbbe88fe6a0224a195d1c6910e7fbf4cc49a12f40b344d053108636153700",
+    "bytes": 1533
+  },
+  "counts": {
+    "functions": 12,
+    "data": 1,
+    "keeps": 13,
+    "holds": 0,
+    "models": 33
+  },
+  "author_compiler_native_source_Git_cache_production_actions": 0
+}

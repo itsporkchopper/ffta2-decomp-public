@@ -1,0 +1,49 @@
+{
+  "status": "TWO_AGREED_REASON_UNIT_PRECISIONS_ONLY",
+  "original": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/out.tsv",
+    "sha256": "fc65576483f818825a94fc2336f627f425b09e29bb3bc5d19d1b74629709fd33",
+    "bytes": 3294
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_independent_b1/reviewed.tsv",
+    "sha256": "f19360265c4fff057b4296dc9f3b54f314bf06f01af82d5637c1c5f98c6895bd",
+    "bytes": 3302
+  },
+  "changes": [
+    {
+      "old": [
+        "func",
+        "func_ov005_02134864",
+        "AuctionSub_SetDetailRowPalette",
+        "keep",
+        "At row*0x80+0xc1 u16 offset updates a4-by31 region: preserves low12bits and ORs palette<<12, with32-word row stride; no palette validation."
+      ],
+      "new": [
+        "func",
+        "func_ov005_02134864",
+        "AuctionSub_SetDetailRowPalette",
+        "keep",
+        "At row*0x80+0xc1 u16 offset updates a4-by31 region: preserves low12bits and ORs palette<<12, withstride32 u16 entries; no palette validation."
+      ]
+    },
+    {
+      "old": [
+        "func",
+        "func_ov005_02134954",
+        "AuctionSub_FillDetailRowTiles",
+        "keep",
+        "For nonzero row fills its4-by31 region from the unchanged single u16 at buffer+0xa1, using32-word stride; row0 is a no-op."
+      ],
+      "new": [
+        "func",
+        "func_ov005_02134954",
+        "AuctionSub_FillDetailRowTiles",
+        "keep",
+        "For nonzero row fills its4-by31 region from the unchanged single u16 at buffer+0xa1, usingstride32 u16 entries; row0 is a no-op."
+      ]
+    }
+  ],
+  "governs_repeated_semantic_evidence": true,
+  "names_actions_source_types_unchanged": true
+}

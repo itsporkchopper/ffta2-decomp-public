@@ -1,0 +1,150 @@
+{
+  "status": "PASS16_CURRENT_NATIVE_SOURCE_LOG_PINS_BEFORE_COMPLETE_READ",
+  "receipt_sha256": "e8391f46f1355061eacc89116cbafd06e3be9b674ee869a5f631313f9f41a7ad",
+  "records": [
+    {
+      "owner": "Auction_InitializeRuntimeResources",
+      "source_path": "src/ov004/Auction_InitializeRuntimeResources.c",
+      "source_sha256": "abea04ccba779a318d30649f850db70e27b6eff8dea0728a06f004cde033e4b8",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/decisive_receivers/Auction_InitializeRuntimeResources.brief.txt",
+      "brief_sha256": "88e0745dbc2505377c5dcb2046a3180a74f19423de3d9e0eda98ee509fafaed7",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "Efx_IsHandleFinishedOrAbsent",
+      "source_path": "src/main/Efx_IsHandleFinishedOrAbsent.c",
+      "source_sha256": "77bd0729cfd1b64512248f653d5cc2778f1ba576a75134018204a7d6491b168a",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/decisive_receivers/Efx_IsHandleFinishedOrAbsent.brief.txt",
+      "brief_sha256": "197b8ef12ba7039c199842ce5650d4cca3cd0853999422c070154fa702d429c2",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "BattleVisual_AreTrackedUnitEffectsFinishedOrAbsent",
+      "source_path": "src/main/BattleVisual_AreTrackedUnitEffectsFinishedOrAbsent.c",
+      "source_sha256": "c7d5c0beca79a2946d861189c7c38f12e85fcb164dfb52fbbda75d5a7d5f22c7",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/decisive_receivers/BattleVisual_AreTrackedUnitEffectsFinishedOrAbsent.brief.txt",
+      "brief_sha256": "d3d8ec1772d805417738fefd4984de2ca70b5ff159d51a58e28c81d11cde75ac",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "SpriteAnimLayer_Update",
+      "source_path": "src/main/SpriteAnimLayer_Update.c",
+      "source_sha256": "9f0c04356777bb004fe2c890ec2d1bd9066b1bc5f8ef29d1cf4d178522fdd44e",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/decisive_receivers/SpriteAnimLayer_Update.brief.txt",
+      "brief_sha256": "74dc3098c6d5fb01e2d45895cf21a57f0e384259539bac579028a57c870f66fa",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "TransferQueue_Push",
+      "source_path": "src/main/TransferQueue_Push.c",
+      "source_sha256": "1768faea7556fde7027e7211c91827f4c3d416223ac79aea7dae207f7fe53755",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/decisive_receivers/TransferQueue_Push.brief.txt",
+      "brief_sha256": "c792cae6fb1ea4d40a51c7c7086495421592902ca9ff97e7d1964655a77e9461",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "MsgGroup_FindIndex",
+      "source_path": "src/main/MsgGroup_FindIndex.c",
+      "source_sha256": "e58ffc02ff5aba56f37736fae9f753cabb9eae8e89dfceedbe790686306845d4",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/decisive_receivers/MsgGroup_FindIndex.brief.txt",
+      "brief_sha256": "e4068de35c0ddf1c64dcc4e615571540db286df4b9279af6b1c7e7a27c7d355d",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "MsgGroup_GetNumber",
+      "source_path": "src/main/MsgGroup_GetNumber.c",
+      "source_sha256": "8f58187e284e1eb48676b6c26c1a6c6e1e9b2332fd6ec76188e7b5c7676b42e9",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/decisive_receivers/MsgGroup_GetNumber.brief.txt",
+      "brief_sha256": "94a43124c291894924aebb06b472639c62366a7d463370716fbc17c64fa8b9c5",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "Map_InitContext",
+      "source_path": "src/main/Map_InitContext.c",
+      "source_sha256": "53e6ef587d85258818c5deb6dd0539a86a7c83914cd5addcdcfcaf1b5431a789",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/decisive_receivers/Map_InitContext.brief.txt",
+      "brief_sha256": "1deda5d4894a9a895011bd723d3bc6238727df6fd206d71af5c13517f4105400",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "Map_IsInitialized",
+      "source_path": "src/main/Map_IsInitialized.c",
+      "source_sha256": "60f72b894f8c15df1de9b9a2527909e5b9eabefe2235344051d47eeae52d876c",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/decisive_receivers/Map_IsInitialized.brief.txt",
+      "brief_sha256": "3d3751435696fd22158c91d20c982175e949046e2266ffadb5f6e28849f26eb3",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "EventPath_BuildStraight",
+      "source_path": "src/main/EventPath_BuildStraight.c",
+      "source_sha256": "5f913fdbc7732828c2f5d373361a1cfcb93bab54d460e9c9191a8259eddc2f61",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/decisive_receivers/EventPath_BuildStraight.brief.txt",
+      "brief_sha256": "8b59303c076301b32683713c3d9de1bf52924b917ba431921b23aa5426cf82a9",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "EventPath_Concatenate",
+      "source_path": "src/main/EventPath_Concatenate.c",
+      "source_sha256": "f4d391c7bc566a7c3023fbfb35c2bf1e1239c4fe3c894bdf41eadc4c2b004207",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/decisive_receivers/EventPath_Concatenate.brief.txt",
+      "brief_sha256": "2fd2563a04142fe55f129880c89e030e910da5f960998fa2c4d0654944c2b21f",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "EventScript_UpdateQueueTask",
+      "source_path": "src/main/EventScript_UpdateQueueTask.c",
+      "source_sha256": "e8ee697acdeaaf88c412d032b3b583d84420d05a87cc114504b66cd1bf1ec9bb",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/decisive_receivers/EventScript_UpdateQueueTask.brief.txt",
+      "brief_sha256": "6212076f35330bf17f1def5e96cc7de4c1e0ecd4fb24dbc1a33618022918543e",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "EventScript_RequestQueueStart",
+      "source_path": "src/main/EventScript_RequestQueueStart.c",
+      "source_sha256": "97eda16bb15b58d57a4d61201a57314df22a9ed1a6d4127bfa517bd292fa016a",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/decisive_receivers/EventScript_RequestQueueStart.brief.txt",
+      "brief_sha256": "7ba65e253d1bae0fba8330b3f7f0cedd74edcd744c06b1e0caab62a0128afac5",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "EventScript_ResetQueueState",
+      "source_path": "src/main/EventScript_ResetQueueState.c",
+      "source_sha256": "6658c1c1570f143ddc55874535e1088988b7e050d2b46b7d8115b1e56d6f692e",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/decisive_receivers/EventScript_ResetQueueState.brief.txt",
+      "brief_sha256": "8c9b0552648abd9a27c8e39469e4c907808f2056642f85468b70c67ed1999aab",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "EventScript_OpLoadMidi",
+      "source_path": "src/main/EventScript_OpLoadMidi.c",
+      "source_sha256": "688c602ffbc6b5602f87a7e9cb96c61e8cbd84749ff072a733f35fdbfeaf3e21",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/decisive_receivers/EventScript_OpLoadMidi.brief.txt",
+      "brief_sha256": "1c43aa6876b9647f050e939121b2cf7717fc87d56d563b40fcd10e2943f4b22f",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "EventScript_OpUnloadMidi",
+      "source_path": "src/main/EventScript_OpUnloadMidi.c",
+      "source_sha256": "510f5b14174c513cdb3c6237d57daa6f5fc209cfbb2929a73fd2aab472be57ab",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_03/decisive_receivers/EventScript_OpUnloadMidi.brief.txt",
+      "brief_sha256": "92970bab041a295f1dd323827ee6cf77252efbe38ec27de14bf556270fedf0a7",
+      "exit_code": 0,
+      "matched": true
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "status": "REQUIRED_FOR_EXACT13_ORDINARY_ALIASES_NO_CORRECTIONS",
+  "author_final_metadata": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/final_metadata.json",
+    "sha256": "7f1c23279f664d25e9281fed7a068a300b44f6cf0f50158bdd07b24c4cce9a5f",
+    "bytes": 2388
+  },
+  "author_inventory102": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/inventory.tsv",
+    "sha256": "7ec7b28590bb7870cae43d2e5f4879bbd0adc02f6a256db4ac0058ad04cb1813",
+    "bytes": 18534
+  },
+  "author_requirements": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/requirements.json",
+    "sha256": "a6eb5ac722e26ea4b5e44ee104940da0069a1275703f1c9a5079e93f06f8f9f6",
+    "bytes": 3526
+  },
+  "author_semantic_limits": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_author_b1/semantic_limits.json",
+    "sha256": "152dc16db61aa0ed049cf3bafd090becf301fa4200eed08886c6be4ea7e7b169",
+    "bytes": 2058
+  },
+  "reviewed13": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_independent_sdk/reviewed.tsv",
+    "sha256": "78d2e067b080b561b5ee27e06729a50b88eb1207aebe305e9c0fa6f3e84080a0",
+    "bytes": 5922
+  },
+  "accepted13": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_independent_sdk/accepted.tsv",
+    "sha256": "78d2e067b080b561b5ee27e06729a50b88eb1207aebe305e9c0fa6f3e84080a0",
+    "bytes": 5922
+  },
+  "empty_new_held": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_independent_sdk/held.tsv",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "independent_proofs": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_independent_sdk/proofs.json",
+    "sha256": "966b64e9c39b27f32248b65f91a559e57b23c2d120400eede28145060edf3bf4",
+    "bytes": 174821
+  },
+  "native_source_pins": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_independent_sdk/input_native_pins.json",
+    "sha256": "540e3356caa74dd69516e85a53df8558738a97f469303ab4a6d536c725b1de80",
+    "bytes": 40902
+  },
+  "root_projection": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack004_root_projection.json",
+    "sha256": "d5cc2125d0ff572093b586892faeafc2ca01fcbe87ae712941048554fd55ca5f",
+    "bytes": 7105
+  },
+  "requirements": [
+    "Only12 function identifiers and one exact10-byte message-ID storage identifier; no types/signatures/fields/bytesizes/sections/boundaries changed",
+    "Exact13 rows remain78d2e067 byte-identical,with no names or reason overrides",
+    "Retain canonical335f8 rejection row340 and both old numeric-window hold rows untouched; displayed-value deduction is not a whole-window/gameplayquantity resolution",
+    "Chance helpers preserve inclusive remainder<=threshold,zero skip and lastpass100 after eligibility,post-attempt count checks and arbitraryRNGdistribution; no exactpercentage/fill guarantee",
+    "Memorytexture wrapper preserves signedheader,unusedsize,unchecked offsets and cache/null/-1-slot narrowing; no successfulrequest/format or newdataowner claim",
+    "Preserve physicalr0 forwarding fromMain bytevariable getter to nominal zeroformal BuildBidderList call,all variadic/pointer/ID carrier ABI and oldrawstatemodes",
+    "Four resultflags are exactly the producer rawbidder0x20 comparison and conditionaloutcomeitemrequests,not winner/player/guaranteedgrant policy",
+    "Apply only exact19path82identifier inverse projection with12moves,composed with any later disjoint/overlappingRoot alias stages; native17 sourcechecks and full original-ROM gate remainRoot responsibility",
+    "Archive originalauthor102/accepted/reviewed/emptyheld,exactcurrentnative/source/log authorities,10Blinkedwitness,originalROM/inclusive-comparisonproofs andoldholdcompanions"
+  ]
+}

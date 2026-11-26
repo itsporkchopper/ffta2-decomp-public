@@ -1,0 +1,38 @@
+{
+  "status": "PASS3_COMPLETE_CURRENT_SOURCE_AND_ACTUAL_NATIVE_PRIOR_RECEIPTS_BEFORE_REUSE",
+  "records": [
+    {
+      "owner": "SystemData_GetTable",
+      "source_path": "src/main/SystemData_GetTable.c",
+      "sha256": "0b6c9a9ddb55fc030193dc2ecdad8017a2397a552b71497c21ca29d437f276dc",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_01/decisive_receivers_01/SystemData_GetTable.brief.txt",
+      "log_sha256": "6d8f2c7f00ad16e406d61ca998c193f10fbad828bc2ee23169fa38cc4227f032",
+      "exit_code": 0,
+      "receipt": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_01/decisive_receivers_01/receipt.json",
+      "receipt_sha256": "af26187163904beb0b6b22409f1ab86d161c7e1b36644f79ab9483616c7faf90"
+    },
+    {
+      "owner": "AuctionSub_DrawActionChoiceRow",
+      "source_path": "src/ov005/AuctionSub_DrawActionChoiceRow.c",
+      "sha256": "9aebefd7f5a41b954532cdf0028f9e572d76ce961024e68381b47c60236fb1b2",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/root_combined_aliases_02/AuctionSub_DrawActionChoiceRow.match.txt",
+      "log_sha256": "afee51d60e9d9d21affb75ceff6f84d7bee75336cbb5102d46cae5fb9186d675",
+      "exit_code": 0,
+      "receipt": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/root_combined_aliases_02/receipt.json",
+      "receipt_sha256": "b5a8b5696e1dc5981a997983276bad746db4714ab5475e67f3b238ef4dc02942"
+    },
+    {
+      "owner": "AuctionSub_RunActionChoiceList",
+      "source_path": "src/ov005/AuctionSub_RunActionChoiceList.c",
+      "sha256": "34d3b1902a2a71a5dde7ce1b3ca48f606d616d17a89cd57c6421632c3e2c1260",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/root_combined_aliases_02/AuctionSub_RunActionChoiceList.match.txt",
+      "log_sha256": "3b8355b1bdfc4954315548af98d7d3218f4ee4d2f4a86baa9a078009f7852479",
+      "exit_code": 0,
+      "receipt": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/root_combined_aliases_02/receipt.json",
+      "receipt_sha256": "b5a8b5696e1dc5981a997983276bad746db4714ab5475e67f3b238ef4dc02942"
+    }
+  ],
+  "count": 3,
+  "fresh_requested_C_unique": 16,
+  "initial_requested18_typo": "Initial parent prose first said18 but actual listed16 unique,which Root independently counted16. This artifact records only actual16; plus3 exactreuses gives19 decisive supports,not18."
+}

@@ -1,0 +1,235 @@
+{
+  "status": "PASS12_CURRENT_NATIVE_SOURCE_LOG_REGISTRATION_PINS_BEFORE_DECISIVE_COMPLETE_SOURCE_READ",
+  "receipt_sha256": "302851bf529c026d88692611e82db9023643e740897e5e42d911573a08ee999d",
+  "head": "bb705dbe0aba746dbb6d2e0b5914af9c4cd06240",
+  "records": [
+    {
+      "record": {
+        "owner": "func_ov005_021347f8",
+        "source_path": "src/ov005/func_ov005_021347f8.c",
+        "source_sha256": "da7e5a94e394f5bfca96b3476d0944c91004598101bbe5f09c344ca57f19eb08",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_native/func_ov005_021347f8.brief.txt",
+        "brief_sha256": "c9af2241e66ce870f5d4148f6b20c8f1079b67d24644e81a3c9842cf492ce35d",
+        "exit_code": 0,
+        "matched": true
+      },
+      "registration": [
+        "ov005",
+        "src/ov005/func_ov005_021347f8.c",
+        34818040,
+        34818148
+      ],
+      "source_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/src/ov005/func_ov005_021347f8.c",
+      "native_log_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/native_logs/func_ov005_021347f8.brief.txt"
+    },
+    {
+      "record": {
+        "owner": "func_ov005_02134864",
+        "source_path": "src/ov005/func_ov005_02134864.c",
+        "source_sha256": "77ea6516fbb8a80837e5ea7597d65845133516c4fd27f45d3ada1079c0a3c8fa",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_native/func_ov005_02134864.brief.txt",
+        "brief_sha256": "d2381c430aa60a665301973a7def2bce388b5d77f28993f6ac21acdc6b556039",
+        "exit_code": 0,
+        "matched": true
+      },
+      "registration": [
+        "ov005",
+        "src/ov005/func_ov005_02134864.c",
+        34818148,
+        34818252
+      ],
+      "source_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/src/ov005/func_ov005_02134864.c",
+      "native_log_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/native_logs/func_ov005_02134864.brief.txt"
+    },
+    {
+      "record": {
+        "owner": "func_ov005_021348cc",
+        "source_path": "src/ov005/func_ov005_021348cc.c",
+        "source_sha256": "e2927740271b943773c8044f4696b9e9a2a54b17119f97c35d025d1e27ce9fb1",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_native/func_ov005_021348cc.brief.txt",
+        "brief_sha256": "379d1c9066daf3d896744f67fa3d73d76cf3ad6ca0b29e9a22ceb63045d71d03",
+        "exit_code": 0,
+        "matched": true
+      },
+      "registration": [
+        "ov005",
+        "src/ov005/func_ov005_021348cc.c",
+        34818252,
+        34818388
+      ],
+      "source_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/src/ov005/func_ov005_021348cc.c",
+      "native_log_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/native_logs/func_ov005_021348cc.brief.txt"
+    },
+    {
+      "record": {
+        "owner": "func_ov005_02134954",
+        "source_path": "src/ov005/func_ov005_02134954.c",
+        "source_sha256": "deae2f5f6f5e0c1bcb0666c2cb0d69f02afdfad2d071c988b920e207a2381b09",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_native/func_ov005_02134954.brief.txt",
+        "brief_sha256": "5590ed549917d811033239cf027cd54548473124a43209e695e7ccb0221001a2",
+        "exit_code": 0,
+        "matched": true
+      },
+      "registration": [
+        "ov005",
+        "src/ov005/func_ov005_02134954.c",
+        34818388,
+        34818484
+      ],
+      "source_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/src/ov005/func_ov005_02134954.c",
+      "native_log_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/native_logs/func_ov005_02134954.brief.txt"
+    },
+    {
+      "record": {
+        "owner": "func_ov005_021349b4",
+        "source_path": "src/ov005/func_ov005_021349b4.c",
+        "source_sha256": "7cfd4cbaa9a7d95a881b9bb2bd15b1ced5241b7168d3ec7955aed2dd8394aa79",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_native/func_ov005_021349b4.brief.txt",
+        "brief_sha256": "64c4ffc3fba0b956b20ec73d4634be88c0f8fa5bc8cbadb3153cdac411b202f4",
+        "exit_code": 0,
+        "matched": true
+      },
+      "registration": [
+        "ov005",
+        "src/ov005/func_ov005_021349b4.c",
+        34818484,
+        34818656
+      ],
+      "source_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/src/ov005/func_ov005_021349b4.c",
+      "native_log_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/native_logs/func_ov005_021349b4.brief.txt"
+    },
+    {
+      "record": {
+        "owner": "func_ov005_02134a60",
+        "source_path": "src/ov005/func_ov005_02134a60.c",
+        "source_sha256": "815c9ac963e5a51331d8b25c419122d65ce9c4fd7349a957989f3b2f8cd49599",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_native/func_ov005_02134a60.brief.txt",
+        "brief_sha256": "0ef0eeb2f94ff974b584ee549e417dc5e0f584a501a753409ef7d331c94aed2a",
+        "exit_code": 0,
+        "matched": true
+      },
+      "registration": [
+        "ov005",
+        "src/ov005/func_ov005_02134a60.c",
+        34818656,
+        34818932
+      ],
+      "source_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/src/ov005/func_ov005_02134a60.c",
+      "native_log_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/native_logs/func_ov005_02134a60.brief.txt"
+    },
+    {
+      "record": {
+        "owner": "func_ov005_02134b74",
+        "source_path": "src/ov005/func_ov005_02134b74.c",
+        "source_sha256": "0611ffc01bc5a77283570c6e7659c01cf10260b97664215879104b9a6ac2fcd0",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_native/func_ov005_02134b74.brief.txt",
+        "brief_sha256": "6507e700aff36d4078e870e9bbbe034ac393f4455d528d09b15306bc879d1156",
+        "exit_code": 0,
+        "matched": true
+      },
+      "registration": [
+        "ov005",
+        "src/ov005/func_ov005_02134b74.c",
+        34818932,
+        34819008
+      ],
+      "source_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/src/ov005/func_ov005_02134b74.c",
+      "native_log_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/native_logs/func_ov005_02134b74.brief.txt"
+    },
+    {
+      "record": {
+        "owner": "func_ov005_02134bc0",
+        "source_path": "src/ov005/func_ov005_02134bc0.c",
+        "source_sha256": "4768d7f7832522e9eedc68761605479bed4e1622be9a84e2774de66427dbcb7e",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_native/func_ov005_02134bc0.brief.txt",
+        "brief_sha256": "f6558795b1c56edf4363167bbfe3919a9041e9425d7c3fac277908be59d963bb",
+        "exit_code": 0,
+        "matched": true
+      },
+      "registration": [
+        "ov005",
+        "src/ov005/func_ov005_02134bc0.c",
+        34819008,
+        34819184
+      ],
+      "source_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/src/ov005/func_ov005_02134bc0.c",
+      "native_log_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/native_logs/func_ov005_02134bc0.brief.txt"
+    },
+    {
+      "record": {
+        "owner": "func_ov005_02134c70",
+        "source_path": "src/ov005/func_ov005_02134c70.c",
+        "source_sha256": "ee848460ef6fcb5cf2b59de1aba934218622757aa2459d1a4f74cae2c03961b0",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_native/func_ov005_02134c70.brief.txt",
+        "brief_sha256": "a120c2ef5a0d488e37fe009b7c840621a357e30075de7bef31d389ac2bbf4de7",
+        "exit_code": 0,
+        "matched": true
+      },
+      "registration": [
+        "ov005",
+        "src/ov005/func_ov005_02134c70.c",
+        34819184,
+        34819632
+      ],
+      "source_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/src/ov005/func_ov005_02134c70.c",
+      "native_log_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/native_logs/func_ov005_02134c70.brief.txt"
+    },
+    {
+      "record": {
+        "owner": "func_ov005_02134e30",
+        "source_path": "src/ov005/func_ov005_02134e30.c",
+        "source_sha256": "eb70cdba27450c7799421b7adccd09c41f793c694fed5c8205030cabe28a3900",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_native/func_ov005_02134e30.brief.txt",
+        "brief_sha256": "f9ec41d459daad4374190a1f2abba8e768aa2e3c06bfb51a4afa89c92561675a",
+        "exit_code": 0,
+        "matched": true
+      },
+      "registration": [
+        "ov005",
+        "src/ov005/func_ov005_02134e30.c",
+        34819632,
+        34819896
+      ],
+      "source_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/src/ov005/func_ov005_02134e30.c",
+      "native_log_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/native_logs/func_ov005_02134e30.brief.txt"
+    },
+    {
+      "record": {
+        "owner": "func_ov005_02134f38",
+        "source_path": "src/ov005/func_ov005_02134f38.c",
+        "source_sha256": "3ac449ecb4e11a5a9f66e95d399fbca1a9f7175af4334f0b7cfa920235ae8a6f",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_native/func_ov005_02134f38.brief.txt",
+        "brief_sha256": "5943760611695e7afc70beeb8a3ee138464876e4b91798da6789e5dfb84c2b50",
+        "exit_code": 0,
+        "matched": true
+      },
+      "registration": [
+        "ov005",
+        "src/ov005/func_ov005_02134f38.c",
+        34819896,
+        34820100
+      ],
+      "source_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/src/ov005/func_ov005_02134f38.c",
+      "native_log_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/native_logs/func_ov005_02134f38.brief.txt"
+    },
+    {
+      "record": {
+        "owner": "func_ov005_02135004",
+        "source_path": "src/ov005/func_ov005_02135004.c",
+        "source_sha256": "499cd7ce8e625a6ee556f45d7de61f9eeb9515ab3412564a6349652433ac7364",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_native/func_ov005_02135004.brief.txt",
+        "brief_sha256": "a4e6cd7e00f574cb9026eabd7d1e5744ca2df7dd9b84d1a35e9bcb17e2e0b866",
+        "exit_code": 0,
+        "matched": true
+      },
+      "registration": [
+        "ov005",
+        "src/ov005/func_ov005_02135004.c",
+        34820100,
+        34821576
+      ],
+      "source_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/src/ov005/func_ov005_02135004.c",
+      "native_log_copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/frozen/native_logs/func_ov005_02135004.brief.txt"
+    }
+  ]
+}

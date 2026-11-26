@@ -1,0 +1,178 @@
+{
+  "status": "PASS_EXACT6_ALIASES_TWO_RAW_HOLDS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/author_sdk/final_metadata.json",
+    "sha256": "0a87df7fd0c5f6d0db66f8a86d246f7ed5a502519e9646a6d6e32d9418583471",
+    "bytes": 2837
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/author_sdk/inventory.tsv",
+    "sha256": "0873a750ac928e18f0d5cce91117f3e1399a335cf1f5dae6d58c59e71656f0ef",
+    "bytes": 4664
+  },
+  "author_artifacts": 45,
+  "original_authority": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/independent_review8/initial_authority.json",
+    "sha256": "a7f5877f3aec228d4813dfa9659f0d5f69c59aa5822d6141aa0bcaa1a74b52a4",
+    "bytes": 39982
+  },
+  "original_proofs": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/independent_review8/original_proofs.json",
+    "sha256": "21dd247c425279855adfad19d84cf2a77c39a4d2c003591db3c922051d7776f3",
+    "bytes": 161023
+  },
+  "models": 29,
+  "original_outgoing": 391,
+  "original_incoming": 15,
+  "author3_images_exact_own21_images_pinned": true,
+  "source_projection": {
+    "paths_examined": 7711,
+    "effects": {
+      "config/usa/arm9/delinks.txt": {
+        "before": "8f5e259be1dd6b6c2d99fcb30d5495cf2dcb37b7a1b3cfc0d29151fcea731933",
+        "after": "e3439856c758ad3669f78c97dda675f3b3e37616a8e1d67b0aa0b3b8b0e9b9b7",
+        "tokens": 6,
+        "projected_path": "config/usa/arm9/delinks.txt"
+      },
+      "config/usa/arm9/symbols.txt": {
+        "before": "ff290a36fb02f9bf7b270feb73d5088e9a5d0b80f6b57af29216a282212a4a81",
+        "after": "082498071b83ac7f3a386bd12ea17ecb0c3ecfb8255ab26169a77c8c1695f69b",
+        "tokens": 6,
+        "projected_path": "config/usa/arm9/symbols.txt"
+      },
+      "src/main/BattleVisual_AreTrackedUnitEffectsFinishedOrAbsent.c": {
+        "before": "c7d5c0beca79a2946d861189c7c38f12e85fcb164dfb52fbbda75d5a7d5f22c7",
+        "after": "500e1b71113c5e873fd4dc0aa7b5b584b4402f9e89e12a4c622e8f2a63ae817b",
+        "tokens": 2,
+        "projected_path": "src/main/BattleVisual_AreTrackedUnitEffectsFinishedOrAbsent.c"
+      },
+      "src/main/BattleVisual_CreateTrackedUnitEffect.c": {
+        "before": "38668659af4571230eac96fc85c3f99042a7fbd225c1c441b1a50a877b71722b",
+        "after": "fd738fa36e861a357752582819ca1ddbfed39c6abbef429cdc04d7966cec7fd8",
+        "tokens": 2,
+        "projected_path": "src/main/BattleVisual_CreateTrackedUnitEffect.c"
+      },
+      "src/main/EventScript_OpLoadMidi.c": {
+        "before": "688c602ffbc6b5602f87a7e9cb96c61e8cbd84749ff072a733f35fdbfeaf3e21",
+        "after": "9b5f8aa5b45f30dd8d75ec88d43547c8f8355ff84d3d4717fd4ba43f481decb9",
+        "tokens": 2,
+        "projected_path": "src/main/EventScript_OpLoadMidi.c"
+      },
+      "src/main/EventScript_OpUnloadMidi.c": {
+        "before": "510f5b14174c513cdb3c6237d57daa6f5fc209cfbb2929a73fd2aab472be57ab",
+        "after": "b393e24ba0fd1445f3619ff3dcb5458bdc28102a5b0c2598afc0d26877539a06",
+        "tokens": 2,
+        "projected_path": "src/main/EventScript_OpUnloadMidi.c"
+      },
+      "src/main/Map_InitContext.c": {
+        "before": "53e6ef587d85258818c5deb6dd0539a86a7c83914cd5addcdcfcaf1b5431a789",
+        "after": "cb72b0de68af760550428910f0a17fb4e1277dee51287a6f27989f52457799c7",
+        "tokens": 2,
+        "projected_path": "src/main/Map_InitContext.c"
+      },
+      "src/main/Msg_GetString.c": {
+        "before": "d34826a0b0e384b8932e88492688e5a217b03d88da906820b4659e2bc9f2bf5f",
+        "after": "4307b3f25fb4c405fb9486c95c359e8ce766b388a45c86707bf94c14ab17f8f8",
+        "tokens": 2,
+        "projected_path": "src/main/Msg_GetString.c"
+      },
+      "src/main/SpriteAnimLayer_Update.c": {
+        "before": "9f0c04356777bb004fe2c890ec2d1bd9066b1bc5f8ef29d1cf4d178522fdd44e",
+        "after": "c969b6d2ae789478fdc8c4c9ea8f53caaca74fdc726d6d368bad6473bab4d41b",
+        "tokens": 3,
+        "projected_path": "src/main/SpriteAnimLayer_Update.c"
+      },
+      "src/main/func_0207d16c.c": {
+        "before": "65e2b7f7cd1b6db2aeb20206f6eff44e9d9e3c0fafbf8a089832776988723427",
+        "after": "cd7a140577c5d81a7b7c310210f0f64628f9df36a700f31b4c72055a4f47a0ea",
+        "tokens": 1,
+        "projected_path": "src/main/BattleVisual_IsTrackedUnitEffectFinishedOrAbsent.c"
+      },
+      "src/main/func_020837b8.c": {
+        "before": "5f8093eb8a495f66f550f4d97ad86da7c4db5d0a047605e7b5594c051db42d25",
+        "after": "880d008d559dc8b44f5d0ac3fc8dc24696af5b6097254d58b3670253b67b85b6",
+        "tokens": 1,
+        "projected_path": "src/main/GraphicsTransferQueue_IsWithinByteBudget.c"
+      },
+      "src/main/func_02084888.c": {
+        "before": "0236ff7dff7346d2b44102dedccbbb25e1074602d5b95d9189a23eb92949f1fd",
+        "after": "3377c5d662d939ee1dd08ab2119311e6f61e3cae4f3b60c3caefde88ed24a629",
+        "tokens": 1,
+        "projected_path": "src/main/Msg_GetGroupNumber.c"
+      },
+      "src/main/func_0208afdc.c": {
+        "before": "70873e2fe6191bbf392eb46dae889c5d384a823ec94ff84fd4acda47c7411b27",
+        "after": "e95d25b34b844be84e9daa6b23f3d5e97316a9ecb3807ac1a69206a4429d595c",
+        "tokens": 1,
+        "projected_path": "src/main/Map_IsInitializationPending.c"
+      },
+      "src/main/func_02091b60.c": {
+        "before": "b90098723b1fef8fa1d380c035be08b348e8160fd2bf6a91a7ef42af26f92e06",
+        "after": "3ee01ba993ee0c7cd1fe657d37ab620dc583254701c04df12fe1e9d53fec37d6",
+        "tokens": 1,
+        "projected_path": "src/main/EventAudio_SetCurrentMidiId.c"
+      },
+      "src/main/func_020cb770.c": {
+        "before": "ebf5dc61769a22666548ef55fca77a0ad16d3460f25fad987059c0816ec0a854",
+        "after": "047cacf2f95e101fab994e0adfec9c2671a0942ea92f9f583c56e65726f35f01",
+        "tokens": 1,
+        "projected_path": "src/main/Auction_GetActionChoiceData.c"
+      },
+      "src/ov004/Auction_InitializeRuntimeResources.c": {
+        "before": "abea04ccba779a318d30649f850db70e27b6eff8dea0728a06f004cde033e4b8",
+        "after": "9a560423be86e022bbf45b74f39b333406cf0c41d1d42172e9b778b22b3b229a",
+        "tokens": 2,
+        "projected_path": "src/ov004/Auction_InitializeRuntimeResources.c"
+      },
+      "src/ov005/AuctionSub_DrawActionChoiceRow.c": {
+        "before": "9aebefd7f5a41b954532cdf0028f9e572d76ce961024e68381b47c60236fb1b2",
+        "after": "8c4333bd1ce7aef629d08ca43e125aa76cb1b331c2841311a67b4bb9ed2f0809",
+        "tokens": 2,
+        "projected_path": "src/ov005/AuctionSub_DrawActionChoiceRow.c"
+      },
+      "src/ov005/AuctionSub_RunActionChoiceList.c": {
+        "before": "34d3b1902a2a71a5dde7ce1b3ca48f606d616d17a89cd57c6421632c3e2c1260",
+        "after": "9af3db6d5d2124d5f7f0eec38455143deeca112ec839a1fbecd09b9df52a63b1",
+        "tokens": 2,
+        "projected_path": "src/ov005/AuctionSub_RunActionChoiceList.c"
+      }
+    },
+    "C_sources": 16,
+    "config_files": 2,
+    "words": 39,
+    "moves": 6,
+    "strict_inverse": true,
+    "author_projection": {
+      "path": "build/research/names/naming-pass1/main_high_refs_03/author_sdk/source_projection.json",
+      "sha256": "3cf702db3b3be78ee505529efcc0d3fa82a906df2e85a24838bbaa11ff57fb70",
+      "bytes": 7039
+    },
+    "Root_projection": {
+      "path": "build/research/names/naming-pass1/main_high_refs_03/root_initial_projection.json",
+      "sha256": "a2af5dc64e0cc151251af90a88b01a45a090f788a170750f3bae01ee04cb04a2",
+      "bytes": 6092
+    }
+  },
+  "actual_Root_lint": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/root_initial_lint.log",
+    "sha256": "97318c2a44272db4fc41ee9102c136de7f53f5d450300b52dc1ad0d74e578c8e",
+    "bytes": 29
+  },
+  "direct_prior_rows": [],
+  "mandatory_limits": {
+    "path": "build/research/names/naming-pass1/main_high_refs_03/author_sdk/ABI_and_hold_limits.json",
+    "sha256": "3b74cb54e64901957434ea1a1f639264daba4ca36efe48e108c758ff0eb56de7",
+    "bytes": 2474
+  },
+  "semantics": {
+    "Auction": "Shared existingaction-choice table31 use closed inOV004+OV005; sixclamped4Boffsets,onlymiddle4parameter views consumed byactionchoices; noheader/endtaxonomy.",
+    "tracked_effect": "Exact singlehandle wrapper toexistingstatus0/5-orzeroquery; trackedlist consumer closes neutralBattleVisual role. No successful-completion guarantee.",
+    "byte_budget": "Secondpendingring bytecount+8 atbase808,byteindex100d/count100f/modulus100c; u32wrap,sum+add<=bc98,NULL=>1; notentryfullness/reservation/uploadguarantee.",
+    "message": "Original PUSH/BL/BL/POP passes incomingr0\u2192FindIndex\u2192GetNumber; rangefallback0,baseu16/1000 andmixedsignedcomparisons remain.",
+    "map": "Nonnull firstwordcontext pointer andpointedu16<2 only; allcontrastingTUviews retained.",
+    "MIDI": "Raw lowbytecurrentID bookkeepingsetafterloadrequestaccepted/unloadff; wait37 occurslater,no archivecompletion/playback guarantee."
+  },
+  "held_rows_unchanged": true,
+  "all_per_TU_signatures_bitfields_raw_selectors_and_opaque_data_unchanged": true,
+  "new_native_compiler_Git_cache_source_actions": 0
+}

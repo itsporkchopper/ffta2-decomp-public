@@ -1,0 +1,21 @@
+{
+  "status": "MANDATORY_ADDITIVE_METADATA_PRECISION_NO_SOURCE_OR_PAIR_CHANGE",
+  "original_frozen_metadata_sha256": "e850965cc85b12d5ff4c05ba843b8efbe67cf3e1b4877df0a96127ed97d051ff",
+  "original_limits_sha256": "bfa6b8d320754991f0ae8b2f33bd8ef78d5a6e1edcb2650435cee37d14540785",
+  "correction": "semantic_limits.macros.private_captures=[r] labels a formal macro parameter imprecisely: PUSH(r) declares r as its formal; r is not a free private capture. gg/nn are macro-declared locals; gAuctionSub is an existing global reference. The exact macro definition has zero selected function identifiers,zero free private captures and is unchanged by all12 aliases.",
+  "macro_formal_parameters": [
+    "r"
+  ],
+  "macro_declared_locals": [
+    "gg",
+    "nn"
+  ],
+  "free_private_captures": [],
+  "existing_global_references": [
+    "gAuctionSub"
+  ],
+  "definition_changed": false,
+  "all80_original_artifacts_immutable": true,
+  "mandatory_with_original_requirements": true,
+  "new_native_compiler_source_actions": 0
+}

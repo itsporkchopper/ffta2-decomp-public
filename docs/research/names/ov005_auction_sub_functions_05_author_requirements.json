@@ -1,0 +1,78 @@
+{
+  "status": "TWELVE_EXACT_OPERATION_ALIASES_PENDING_PEER_AND_ROOT",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/out.tsv",
+    "sha256": "fc65576483f818825a94fc2336f627f425b09e29bb3bc5d19d1b74629709fd33",
+    "bytes": 3294
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/accepted.tsv",
+    "sha256": "fc65576483f818825a94fc2336f627f425b09e29bb3bc5d19d1b74629709fd33",
+    "bytes": 3294
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/held.tsv",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "mandatory": [
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/early_out.tsv",
+      "sha256": "fc65576483f818825a94fc2336f627f425b09e29bb3bc5d19d1b74629709fd33",
+      "bytes": 3294
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/early_component.json",
+      "sha256": "138aa3430a733acc409321be7f8c847951b19b720b071197fa58ba636132cffd",
+      "bytes": 2558
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/initial_metadata_and_display_precision.json",
+      "sha256": "ddeb78c892706657dbe668fdfb3b8567a9964fed19511c2d38847888fecaab3b",
+      "bytes": 652
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/initial_capture.json",
+      "sha256": "f1741ec0661bc2f3441e87e95918cbb181d731d2c0acee97fbf0f94fb6d97472",
+      "bytes": 12051
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/first_support_authority.json",
+      "sha256": "1d0c760e2c16dc80d7c144ab0e5490a633f1c5709c13642c5238ecf1b9926a8a",
+      "bytes": 39600
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/predicate_authority.json",
+      "sha256": "fa138e1c661955164108efd10a43dad2a31cef2536e48529c08270a8f3aa9fee",
+      "bytes": 627
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/complete_models_ROM_and_ABI.json",
+      "sha256": "578268b2ceaf413f787abd6db78e90363bd94f0d726a980bd58df4ce349ab434",
+      "bytes": 130144
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/semantic_limits.json",
+      "sha256": "bfa6b8d320754991f0ae8b2f33bd8ef78d5a6e1edcb2650435cee37d14540785",
+      "bytes": 3570
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/source_projection_and_history.json",
+      "sha256": "ac50d3c071b698eaf06d256ffc979003f92d719430b29ae6b73dd6803b5b337a",
+      "bytes": 10659
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack005_author_review8/evidence.md",
+      "sha256": "e1b6bd7fb219a528bafef46ec571f8b0a60b94793005dde4ade3c624a95b4651",
+      "bytes": 1662
+    }
+  ],
+  "unknown_domains_and_existing_ABI_mandatory": true,
+  "all_older_holds_and_raw_policy_unchanged": true,
+  "no_append_only_old_drop_resolution_needed": true,
+  "Root_obligations": [
+    "Independent exact table/body/ROM/ABI/projection review.",
+    "Recheck exact current preimages and compose separately approved aliases only from measured actual receipts.",
+    "Apply normal rename tooling,native proof and full byte-identical ROM gate."
+  ]
+}

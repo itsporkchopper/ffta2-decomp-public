@@ -1,0 +1,378 @@
+{
+  "status": "INITIAL8_METADATA_ONLY_NO_TARGET_COMPLETE_BODY_READS",
+  "targets_sha256": "780d796fd740450d8f8ca5fb57c8f26493395b9db04323e5ad9f129cc48fa9d6",
+  "candidates": [
+    {
+      "owner": "func_020cb770",
+      "module": "main",
+      "address": "0x20cb770",
+      "code_bytes": 56,
+      "source": "src/main/func_020cb770.c",
+      "source_sha256": "ebf5dc61769a22666548ef55fca77a0ad16d3460f25fad987059c0816ec0a854",
+      "source_bytes": 282,
+      "registration": [
+        {
+          "line": 16033,
+          "row": "src/main/func_020cb770.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "Auction_InitializeRuntimeResources",
+          "module": "ov004",
+          "site": "0x21370d8",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_DrawActionChoiceRow",
+          "module": "ov005",
+          "site": "0x21336e8",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "AuctionSub_RunActionChoiceList",
+          "module": "ov005",
+          "site": "0x2133c70",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "SystemData_GetTable",
+          "module": "main",
+          "site": "0x20cb77c",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0207d16c",
+      "module": "main",
+      "address": "0x207d16c",
+      "code_bytes": 12,
+      "source": "src/main/func_0207d16c.c",
+      "source_sha256": "65e2b7f7cd1b6db2aeb20206f6eff44e9d9e3c0fafbf8a089832776988723427",
+      "source_bytes": 142,
+      "registration": [
+        {
+          "line": 9951,
+          "row": "src/main/func_0207d16c.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "BattleVisual_AreTrackedUnitEffectsFinishedOrAbsent",
+          "module": "main",
+          "site": "0x207d188",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_CreateTrackedUnitEffect",
+          "module": "main",
+          "site": "0x207d1c8",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "Efx_IsHandleFinishedOrAbsent",
+          "module": "main",
+          "site": "0x207d174",
+          "kind": "load",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020837b8",
+      "module": "main",
+      "address": "0x20837b8",
+      "code_bytes": 124,
+      "source": "src/main/func_020837b8.c",
+      "source_sha256": "5f8093eb8a495f66f550f4d97ad86da7c4db5d0a047605e7b5594c051db42d25",
+      "source_bytes": 448,
+      "registration": [
+        {
+          "line": 10559,
+          "row": "src/main/func_020837b8.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "SpriteAnimLayer_Update",
+          "module": "main",
+          "site": "0x203e7b0",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "SpriteAnimLayer_Update",
+          "module": "main",
+          "site": "0x203e980",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "_s32_div_f",
+          "module": "main",
+          "site": "0x20837fc",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "target": "gGraphicsTransferState",
+          "module": "main",
+          "site": "0x208382c",
+          "kind": "load",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_02084888",
+      "module": "main",
+      "address": "0x2084888",
+      "code_bytes": 16,
+      "source": "src/main/func_02084888.c",
+      "source_sha256": "0236ff7dff7346d2b44102dedccbbb25e1074602d5b95d9189a23eb92949f1fd",
+      "source_bytes": 162,
+      "registration": [
+        {
+          "line": 10255,
+          "row": "src/main/func_02084888.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "Msg_GetString",
+          "module": "main",
+          "site": "0x2085190",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "MsgGroup_FindIndex",
+          "module": "main",
+          "site": "0x208488c",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "target": "MsgGroup_GetNumber",
+          "module": "main",
+          "site": "0x2084890",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0208afdc",
+      "module": "main",
+      "address": "0x208afdc",
+      "code_bytes": 48,
+      "source": "src/main/func_0208afdc.c",
+      "source_sha256": "70873e2fe6191bbf392eb46dae889c5d384a823ec94ff84fd4acda47c7411b27",
+      "source_bytes": 203,
+      "registration": [
+        {
+          "line": 10931,
+          "row": "src/main/func_0208afdc.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "Map_InitContext",
+          "module": "main",
+          "site": "0x208efec",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "Map_IsInitialized",
+          "module": "main",
+          "site": "0x208aff4",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "target": "gMapControl",
+          "module": "main",
+          "site": "0x208b008",
+          "kind": "load",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_020915b8",
+      "module": "main",
+      "address": "0x20915b8",
+      "code_bytes": 56,
+      "source": "src/main/func_020915b8.c",
+      "source_sha256": "9d176256335004d43e0a1151aa397171bb18976681c0099dbd36c90e073f3453",
+      "source_bytes": 331,
+      "registration": [
+        {
+          "line": 11335,
+          "row": "src/main/func_020915b8.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "EventPath_BuildStraight",
+          "module": "main",
+          "site": "0x2094ee8",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EventPath_Concatenate",
+          "module": "main",
+          "site": "0x2095368",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "gEventScriptManagerControl",
+          "module": "main",
+          "site": "0x20915ec",
+          "kind": "load",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_02091704",
+      "module": "main",
+      "address": "0x2091704",
+      "code_bytes": 24,
+      "source": "src/main/func_02091704.c",
+      "source_sha256": "28d406ea74324594e4e0af294fbd667858f387e401dfb9fbc40350266404c11d",
+      "source_bytes": 236,
+      "registration": [
+        {
+          "line": 11347,
+          "row": "src/main/func_02091704.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "EventScript_RequestQueueStart",
+          "module": "main",
+          "site": "0x2091bc4",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EventScript_ResetQueueState",
+          "module": "main",
+          "site": "0x2091be8",
+          "kind": "load",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "gEventScriptManagerControl",
+          "module": "main",
+          "site": "0x2091718",
+          "kind": "load",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_02091b60",
+      "module": "main",
+      "address": "0x2091b60",
+      "code_bytes": 16,
+      "source": "src/main/func_02091b60.c",
+      "source_sha256": "b90098723b1fef8fa1d380c035be08b348e8160fd2bf6a91a7ef42af26f92e06",
+      "source_bytes": 254,
+      "registration": [
+        {
+          "line": 11583,
+          "row": "src/main/func_02091b60.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "EventScript_OpLoadMidi",
+          "module": "main",
+          "site": "0x209d094",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EventScript_OpUnloadMidi",
+          "module": "main",
+          "site": "0x209d0bc",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "gEventScriptState",
+          "module": "main",
+          "site": "0x2091b6c",
+          "kind": "load",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    }
+  ],
+  "direct_history": {
+    "func_020cb770": [],
+    "func_0207d16c": [],
+    "func_020837b8": [],
+    "func_02084888": [],
+    "func_0208afdc": [],
+    "func_020915b8": [],
+    "func_02091704": [],
+    "func_02091b60": []
+  },
+  "history_unique_payloads": 414,
+  "current_native_receipt_pending": true
+}

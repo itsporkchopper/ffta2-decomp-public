@@ -1,0 +1,19 @@
+{
+  "status": "FROZEN_MAIN03_SUPPORTED6_HOLD2_PENDING_INDEPENDENT_REVIEW",
+  "full8_sha256": "87c53fe6426d4e702b6351092b8df6ef4352b6d6fd17c11d32917cd60127f81d",
+  "accepted6_sha256": "bb394ebcbd4608fb536a9966544752f374515677edfa488e6ba686bce74d0af0",
+  "held2_sha256": "3694d5d4d379eac37befef6a1fab1e2d450e181a8eedb3b3d22d268607a5736b",
+  "complete_model_union": 29,
+  "initial_current_native": 8,
+  "fresh_decisive_native": 18,
+  "exact_prior_native_reused": 3,
+  "native_receipts": [
+    "dfbf6b1ec49d1dc205a2e94949d7f0b409247229c99ec783f924eb2031d20f9e",
+    "e8391f46f1355061eacc89116cbafd06e3be9b674ee869a5f631313f9f41a7ad",
+    "bc2d5c9b69dc7a1a999192001565f8b1d4777b888c0c10b99665e8a6472f1b18"
+  ],
+  "reuse_pins": "f6fca11e6fbaad6d9404fb2a512f454189b3b278ff5c8995abde2f6233ed61fd",
+  "old_direct_target_rows": 0,
+  "source_native_compiler_cache_Git_actions": 0,
+  "policy": "Do not expand raw script-field investigation; two precise holds retained."
+}
