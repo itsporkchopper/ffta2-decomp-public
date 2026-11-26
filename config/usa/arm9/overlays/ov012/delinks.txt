@@ -108,7 +108,7 @@ src/ov012/NameEntry_GetKeyboardMessageId.c:
     complete
     .text       start:0x02134d34 end:0x02134da4
 
-src/ov012/func_ov012_02134f04.c:
+src/ov012/NameEntry_CreateLayout10Window.c:
     complete
     .text       start:0x02134f04 end:0x02134f34
 
@@ -116,11 +116,11 @@ src/ov012/NameEntry_PollChildDestruction.c:
     complete
     .text       start:0x02134124 end:0x02134164
 
-src/ov012/func_ov012_02134338.c:
+src/ov012/NameEntry_CreateLayout0Window.c:
     complete
     .text       start:0x02134338 end:0x02134368
 
-src/ov012/func_ov012_02134cc0.c:
+src/ov012/NameEntry_CreateKeyboardWindow.c:
     complete
     .text       start:0x02134cc0 end:0x02134d18
 
@@ -128,39 +128,39 @@ src/ov012/NameEntry_RequestWindowDestruction.c:
     complete
     .text       start:0x02134164 end:0x021341d8
 
-src/ov012/func_ov012_021341d8.c:
+src/ov012/NameEntry_HandleLayout0WindowMessage.c:
     complete
     .text       start:0x021341d8 end:0x02134338
 
-src/ov012/func_ov012_02134f34.c:
+src/ov012/NameEntry_UpdateLayoutSelectorVisuals.c:
     complete
     .text       start:0x02134f34 end:0x02134fb8
 
-src/ov012/func_ov012_02134da4.c:
+src/ov012/NameEntry_HandleLayout10WindowMessage.c:
     complete
     .text       start:0x02134da4 end:0x02134f04
 
-src/ov012/func_ov012_02134368.c:
+src/ov012/NameEntry_HandleModeTextWindowMessage.c:
     complete
     .text       start:0x02134368 end:0x0213453c
 
-src/ov012/func_ov012_0213453c.c:
+src/ov012/NameEntry_CreateModeTextWindow.c:
     complete
     .text       start:0x0213453c end:0x0213456c
 
-src/ov012/func_ov012_02134fd0.c:
+src/ov012/NameEntry_SetLayoutSelectorSelection.c:
     complete
     .text       start:0x02134fd0 end:0x02135050
 
-src/ov012/func_ov012_02135050.c:
+src/ov012/NameEntry_ProcessLayoutSelectorPadInput.c:
     complete
     .text       start:0x02135050 end:0x02135184
 
-src/ov012/func_ov012_02135184.c:
+src/ov012/NameEntry_AddLayoutSelectorHitRects.c:
     complete
     .text       start:0x02135184 end:0x02135218
 
-src/ov012/func_ov012_0213467c.c:
+src/ov012/NameEntry_SetKeyboardGridLayout.c:
     complete
     .text       start:0x0213467c end:0x021346a4
 
@@ -168,15 +168,15 @@ src/ov012/NameEntry_SetKeyboardFocus.c:
     complete
     .text       start:0x021346e8 end:0x02134760
 
-src/ov012/func_ov012_021346a4.c:
+src/ov012/NameEntry_SetKeyboardGridVariant.c:
     complete
     .text       start:0x021346a4 end:0x021346e8
 
-src/ov012/func_ov012_021353d8.c:
+src/ov012/NameEntry_CreateLayoutSelectorWindow.c:
     complete
     .text       start:0x021353d8 end:0x02135420
 
-src/ov012/func_ov012_021354f0.c:
+src/ov012/NameEntry_SetActionVisualVariant.c:
     complete
     .text       start:0x021354f0 end:0x02135514
 
@@ -192,23 +192,23 @@ src/ov012/NameEntry_SetActionAlternateVisual.c:
     complete
     .text       start:0x02135554 end:0x02135588
 
-src/ov012/func_ov012_02135420.c:
+src/ov012/NameEntry_UpdateActionVisuals.c:
     complete
     .text       start:0x02135420 end:0x021354f0
 
-src/ov012/func_ov012_02135790.c:
+src/ov012/NameEntry_AddActionHitRects.c:
     complete
     .text       start:0x02135790 end:0x02135828
 
-src/ov012/func_ov012_02135588.c:
+src/ov012/NameEntry_ProcessActionPadInput.c:
     complete
     .text       start:0x02135588 end:0x02135790
 
-src/ov012/func_ov012_02135828.c:
+src/ov012/NameEntry_HandleActionWindowMessage.c:
     complete
     .text       start:0x02135828 end:0x021359c8
 
-src/ov012/func_ov012_021359c8.c:
+src/ov012/NameEntry_CreateActionWindow.c:
     complete
     .text       start:0x021359c8 end:0x02135a10
 
@@ -256,7 +256,7 @@ src/ov012/NameEntry_WriteCharacter.c:
     complete
     .text       start:0x02135b14 end:0x02135b84
 
-src/ov012/func_ov012_02134760.c:
+src/ov012/NameEntry_ProcessKeyboardInput.c:
     complete
     .text       start:0x02134760 end:0x02134924
 
@@ -284,7 +284,7 @@ src/ov012/NameEntry_HandleWindowMessage.c:
     complete
     .text       start:0x02136e48 end:0x021373fc
 
-src/ov012/func_ov012_02134924.c:
+src/ov012/NameEntry_HandleKeyboardWindowMessage.c:
     complete
     .text       start:0x02134924 end:0x02134cc0
 
@@ -292,7 +292,7 @@ src/ov012/CharaMake_ApplyChoiceResult.c:
     complete
     .text       start:0x02133638 end:0x02133764
 
-src/ov012/func_ov012_02135218.c:
+src/ov012/NameEntry_HandleLayoutSelectorMessage.c:
     complete
     .text       start:0x02135218 end:0x021353d8
 
@@ -304,6 +304,6 @@ src/ov012/NameEntry_ProcessInput.c:
     complete
     .text       start:0x02136b54 end:0x02136ddc
 
-src/ov012/func_ov012_0213456c.c:
+src/ov012/NameEntry_PrepareKeyboardCell.c:
     complete
     .text       start:0x0213456c end:0x0213467c

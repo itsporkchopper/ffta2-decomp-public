@@ -4,7 +4,7 @@ typedef struct { u8 pad[0x85]; u8 f85; u8 f86; u8 pad2[0x11]; s32 b0 : 1; s32 b1
 
 extern u8 data_ov012_02137494[];
 
-void func_ov012_021346a4(O *o, u32 v) {
+void NameEntry_SetKeyboardGridVariant(O *o, u32 v) {
     u32 lim;
     u32 t = o->f85;
     if (t >= 3) lim = 0;

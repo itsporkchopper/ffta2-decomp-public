@@ -14,7 +14,7 @@ extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern s32 UiObj_CallHandler(u32, s32 *);
 
-void func_ov012_02135050(O *o)
+void NameEntry_ProcessLayoutSelectorPadInput(O *o)
 {
     s32 m[3];
     u32 a = Pad_GetPressed();

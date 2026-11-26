@@ -8,7 +8,7 @@ extern u8 *UiElement_FindById(void *, u32);
 extern void UiElement_SetVisibleWithChildren(u8 *, u32);
 
 #pragma opt_strength_reduction off
-void func_ov012_02134f34(u8 *o)
+void NameEntry_UpdateLayoutSelectorVisuals(u8 *o)
 {
     s32 i = 0;
     goto cond;

@@ -10,26 +10,12 @@ typedef struct O {
     s32 f4 : 1;
     s32 fpad : 27;
     u8 b84;
-    u8 b85;
-    u8 pad1[2];
-    s32 w88;
-    s32 g0 : 1;
-    s32 gpad : 31;
-    u32 w90;
 } O;
-
-typedef struct A {
-    u8 b0;
-    u8 b1;
-    u8 pad[2];
-    s32 w4;
-    u32 w8;
-    u32 wc;
-} A;
 
 typedef struct M {
     s32 id;
-    A *arg;
+    s32 w4;
+    s32 w8;
 } M;
 
 typedef struct P {
@@ -44,7 +30,7 @@ typedef struct T {
     u16 h[8];
 } T;
 
-extern T data_ov012_0213750c;
+extern T data_ov012_021374fc;
 
 extern P *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void UiObj_SetRect(O *, s32, s32, u32, u32);
@@ -53,39 +39,27 @@ extern void UiObj_ShowTree(O *);
 extern void UiObj_HideTree(O *);
 extern void UiObj_Destroy(O *);
 extern s32 Stub_ReturnZero(O *, u32);
-extern void func_ov012_02135184(O *);
-extern void func_ov012_02134fd0(O *, u32);
-extern void NameEntry_SetLayoutSelectorFocus(O *, s32);
 
 static inline P *func_sel(O *o, u32 x) {
     if (o == 0) return 0;
-    return UiElements_BuildFromLayout(o->sub, x, 0xd, o);
+    return UiElements_BuildFromLayout(o->sub, x, 0xa, o);
 }
 
-s32 func_ov012_02135218(O *o, M *m)
+s32 NameEntry_HandleLayout10WindowMessage(O *o, M *m)
 {
-    A *a;
     P *p;
     T t;
 
     switch (m->id) {
     case 1:
-        a = m->arg;
-        *(u32 *)((u8 *)o + 0x8c) = 0;
-        o->b84 = a->b0;
-        o->b85 = 4;
-        o->w88 = -1;
-        o->w90 = a->wc;
-        p = func_sel(o, a->w8);
+        o->b84 = m->w4;
+        p = func_sel(o, m->w8);
+        *(u32 *)((u8 *)o + 0x80) = 0;
         UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
-        func_ov012_02135184(o);
-        func_ov012_02134fd0(o, a->b1);
-        NameEntry_SetLayoutSelectorFocus(o, a->w4);
-        if (o != 0) o->g0 = 1;
-        t = data_ov012_0213750c;
+        t = data_ov012_021374fc;
         UiObj_ConfigureTransitions(o, &t);
         UiObj_ShowTree(o);
-        if (o != 0) *(u32 *)((u8 *)o + 0x70) = 0x4e20;
+        if (o != 0) *(u32 *)((u8 *)o + 0x70) = 0x5208;
         break;
     case 5:
         o->f0 = 1;
@@ -95,8 +69,6 @@ s32 func_ov012_02135218(O *o, M *m)
             UiObj_HideTree(o);
             o->f1 = 0;
         }
-    case 12:
-        if (o == 0) break;
         break;
     case 6:
         o->f3 = 1;

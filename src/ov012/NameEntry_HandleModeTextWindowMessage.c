@@ -3,7 +3,7 @@
 typedef struct { u8 pad[0x80]; s32 b0 : 1; s32 b1 : 1; s32 b2 : 1; s32 b3 : 1; s32 b4 : 1; } O;
 typedef struct { u16 a[8]; } T;
 
-extern T data_ov012_021374dc;
+extern T gNameEntryModeMessageTransitions;
 extern u16 data_ov012_021374d4[];
 extern u16 data_ov012_021374d8[];
 extern u8 *UiElements_BuildFromLayout(u8 *, u32, u32, u8 *);
@@ -17,7 +17,7 @@ extern void UiObj_HideTree(O *);
 extern void UiObj_Destroy(O *);
 extern s32 Stub_ReturnZero(O *, s32);
 
-s32 func_ov012_02134368(O *self, u32 *msg) {
+s32 NameEntry_HandleModeTextWindowMessage(O *self, u32 *msg) {
     switch (msg[0]) {
     case 1: {
         u8 *x;
@@ -37,7 +37,7 @@ s32 func_ov012_02134368(O *self, u32 *msg) {
         if (i < 2) goto body;
         *(u32 *)((u8 *)self + 0x80) = 0;
         UiObj_SetRect(self, *(s16 *)(x + 4), *(s16 *)(x + 6), *(u16 *)(x + 8), *(u16 *)(x + 0xa));
-        t = data_ov012_021374dc;
+        t = gNameEntryModeMessageTransitions;
         UiObj_ConfigureTransitions(self, &t);
         UiObj_ShowTree(self);
         if (self != 0) *(u32 *)((u8 *)self + 0x70) = 0x4a38;

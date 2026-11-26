@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_ov012_02135420(u8 *);
+extern void NameEntry_UpdateActionVisuals(u8 *);
 
 void NameEntry_SetActionAlternateVisual(u8 *o, u32 i, s32 c)
 {
@@ -10,5 +10,5 @@ void NameEntry_SetActionAlternateVisual(u8 *o, u32 i, s32 c)
     } else {
         *(u32 *)(o + 0x8c) &= ~(1 << i);
     }
-    func_ov012_02135420(o);
+    NameEntry_UpdateActionVisuals(o);
 }

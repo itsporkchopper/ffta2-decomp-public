@@ -15,7 +15,7 @@ extern s32 UiObj_CallHandler(u32, s32 *);
 extern void NameEntry_SetActionFocus(O *, s32);
 extern void Sound_PlayMenuEffect(u32);
 
-void func_ov012_02135588(O *o)
+void NameEntry_ProcessActionPadInput(O *o)
 {
     s32 m[3];
     u32 a = Pad_GetPressed();

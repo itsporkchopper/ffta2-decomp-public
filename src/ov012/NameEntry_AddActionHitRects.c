@@ -22,7 +22,7 @@ extern B *UiElement_FindById(void *, u32);
 extern void HitRects_Add(void *, Rc *, u32);
 
 #pragma opt_strength_reduction off
-void func_ov012_02135790(O *o)
+void NameEntry_AddActionHitRects(O *o)
 {
     Rc rc;
     u8 *q = o->p90;

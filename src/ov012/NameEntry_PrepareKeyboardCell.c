@@ -9,7 +9,7 @@ extern Q *UiElement_FindById(u8 *, s32);
 extern void UiText_SetMessage(Q *, u32, s32);
 extern void Msg_GetString(u32, u8 *, u8 *);
 
-s32 func_ov012_0213456c(O *self, u8 *obj, s32 unused, s32 val) {
+s32 NameEntry_PrepareKeyboardCell(O *self, u8 *obj, s32 unused, s32 val) {
     s32 f;
     Q *q;
     u32 sum;

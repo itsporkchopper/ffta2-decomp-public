@@ -78,7 +78,7 @@ typedef struct T {
     u16 h[8];
 } T;
 
-extern T data_ov012_021374ec;
+extern T gNameEntryKeyboardTransitions;
 
 extern void func_020b18dc(void *, u32);
 extern P *UiElements_BuildFromLayout(void *, u32, u32, void *);
@@ -88,8 +88,8 @@ extern void UiList_SetItemDrawCallback(C *, void *);
 extern void func_020b3be0(C *, u32, u32, u32);
 extern u8 UiList_GetVisibleRowCount(C *);
 extern u8 UiList_GetVisibleColumnCount(C *);
-extern void func_ov012_0213467c(O *, u32);
-extern void func_ov012_021346a4(O *, u32);
+extern void NameEntry_SetKeyboardGridLayout(O *, u32);
+extern void NameEntry_SetKeyboardGridVariant(O *, u32);
 extern void NameEntry_SetKeyboardFocus(O *, s32, s32);
 extern void UiObj_ConfigureTransitions(O *, T *);
 extern void UiObj_ShowTree(O *);
@@ -98,14 +98,14 @@ extern void UiObj_Destroy(O *);
 extern void Sound_PlayMenuEffect(u32);
 extern void UiObj_CallHandler(u32, s32 *);
 extern s32 Stub_ReturnZero(O *, u32);
-extern void func_ov012_0213456c(void);
+extern void NameEntry_PrepareKeyboardCell(void);
 
 static inline P *func_sel(O *o, u32 x) {
     if (o == 0) return 0;
     return UiElements_BuildFromLayout(o->sub, x, 0xb, o);
 }
 
-s32 func_ov012_02134924(O *o, M *m)
+s32 NameEntry_HandleKeyboardWindowMessage(O *o, M *m)
 {
     A *a;
     P *p;
@@ -128,7 +128,7 @@ s32 func_ov012_02134924(O *o, M *m)
         p = func_sel(o, a->wc);
         UiObj_SetRect(o, p->h4, p->h6, p->h8, p->ha);
         o->child = (C *)((u32 *)UiElement_FindById(o->sub, 0))[5];
-        UiList_SetItemDrawCallback(o->child, func_ov012_0213456c);
+        UiList_SetItemDrawCallback(o->child, NameEntry_PrepareKeyboardCell);
         func_020b3be0(o->child, 0, 0, 0);
         if (o->child != 0) o->child->c4 |= 0x40;
         o->wa4 = o->x + o->child->x;
@@ -138,11 +138,11 @@ s32 func_ov012_02134924(O *o, M *m)
         o->b87 = UiList_GetVisibleRowCount(o->child);
         o->b88 = UiList_GetVisibleColumnCount(o->child);
         o->h8a = o->child ? o->child->ha0 : 0;
-        func_ov012_0213467c(o, a->b1);
-        func_ov012_021346a4(o, a->b2);
+        NameEntry_SetKeyboardGridLayout(o, a->b1);
+        NameEntry_SetKeyboardGridVariant(o, a->b2);
         NameEntry_SetKeyboardFocus(o, a->w4, a->w8);
         if (o != 0) o->g0 = 1;
-        t = data_ov012_021374ec;
+        t = gNameEntryKeyboardTransitions;
         UiObj_ConfigureTransitions(o, &t);
         UiObj_ShowTree(o);
         if (o->child->p7c != 0) *(u32 *)(o->child->p7c + 0x70) = 0x4a38;

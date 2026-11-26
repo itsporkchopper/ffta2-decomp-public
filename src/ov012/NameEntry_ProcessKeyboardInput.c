@@ -10,7 +10,7 @@ extern u32 Touch_GetFlags(void);
 extern s32 UiObj_CallHandler(u32, M *);
 extern void UiList_HandleInput(u32, u32, u32, u32, u32);
 
-void func_ov012_02134760(O *o) {
+void NameEntry_ProcessKeyboardInput(O *o) {
     u32 a = Pad_GetPressed();
     u32 b = Pad_GetRepeat();
     M m;

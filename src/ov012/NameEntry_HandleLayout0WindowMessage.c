@@ -12,7 +12,7 @@ extern void UiObj_HideTree(O *);
 extern void UiObj_Destroy(O *);
 extern s32 Stub_ReturnZero(O *, s32);
 
-s32 func_ov012_021341d8(O *self, u32 *msg) {
+s32 NameEntry_HandleLayout0WindowMessage(O *self, u32 *msg) {
     switch (msg[0]) {
     case 1: {
         u8 *x;

@@ -39,9 +39,9 @@ extern void NameEntry_HandleLayoutSelectionRequest(O *, u32, u32);
 extern void NameEntry_DispatchInputCommand(O *, u32);
 extern void NameEntry_UpdateTextSlotSelection(void *, s32);
 extern void NameEntry_SetInputFocus(O *, u32, s32);
-extern void func_ov012_02134760(void *);
-extern void func_ov012_02135050(void *);
-extern void func_ov012_02135588(void *);
+extern void NameEntry_ProcessKeyboardInput(void *);
+extern void NameEntry_ProcessLayoutSelectorPadInput(void *);
+extern void NameEntry_ProcessActionPadInput(void *);
 
 void NameEntry_ProcessInput(O *o)
 {
@@ -115,13 +115,13 @@ void NameEntry_ProcessInput(O *o)
     } else {
         switch (o->f88) {
         case 0:
-            func_ov012_02134760(o->a);
+            NameEntry_ProcessKeyboardInput(o->a);
             break;
         case 1:
-            func_ov012_02135050(o->p1ec);
+            NameEntry_ProcessLayoutSelectorPadInput(o->p1ec);
             break;
         case 2:
-            func_ov012_02135588(o->p1f0);
+            NameEntry_ProcessActionPadInput(o->p1f0);
             break;
         case 3:
             NameEntry_UpdateTextSlotSelection(o->p1f4, -1);

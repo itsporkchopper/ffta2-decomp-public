@@ -25,7 +25,7 @@ extern u8 *UiElement_FindById(void *, u32);
 extern void UiElement_SetVisibleWithChildren(u8 *, u32);
 
 #pragma opt_strength_reduction off
-void func_ov012_02135420(O *o)
+void NameEntry_UpdateActionVisuals(O *o)
 {
     s32 i;
     UiElement_SetVisibleWithChildren(UiElement_FindById(o->sub, 0), 0);

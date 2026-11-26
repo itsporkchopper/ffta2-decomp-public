@@ -6,10 +6,10 @@ typedef struct O {
     u32 fpad : 31;
 } O;
 
-extern void func_ov012_02135420(O *);
+extern void NameEntry_UpdateActionVisuals(O *);
 
 void NameEntry_SetActionInputBlocked(O *o, u32 x)
 {
     if (o != 0) o->f0 = x;
-    func_ov012_02135420(o);
+    NameEntry_UpdateActionVisuals(o);
 }
