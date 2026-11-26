@@ -45,7 +45,7 @@ extern void *func_020f7054(u32, void *, void *);
 extern s32 func_ov007_0213e5c0(void *, u32);
 extern void func_020f677c(void *);
 extern void MenuWidget_Dismiss(void *);
-extern void *func_ov007_0213d7bc(u32, void *, u32);
+extern void *MenuWidget_CreateListSelectionHost(u32, void *, u32);
 extern void MenuWidget_CloseTree(void *);
 extern s32 func_020f71e4(O *);
 extern void *MenuWidget_CreateCompositeMenu(u32, u32, void *, u32);
@@ -111,7 +111,7 @@ s32 func_020f7274(O *o, u32 st)
         break;
     case 8:
         if (o->fd0 != 0) MenuWidget_Dismiss(o->fd0);
-        o->fd0 = func_ov007_0213d7bc(data_02131b7c[0].p->b1, (u8 *)data_02131b7c[0].p + 0xc, *(u32 *)((u8 *)data_02131b7c[0].p + 0x454));
+        o->fd0 = MenuWidget_CreateListSelectionHost(data_02131b7c[0].p->b1, (u8 *)data_02131b7c[0].p + 0xc, *(u32 *)((u8 *)data_02131b7c[0].p + 0x454));
         break;
     case 10:
         MenuWidget_CloseTree(o->fd0);

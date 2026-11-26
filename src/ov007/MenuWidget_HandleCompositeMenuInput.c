@@ -26,7 +26,7 @@ extern void Touch_SuppressRelease(void);
 extern void func_0210691c(u32);
 extern u32 func_ov007_0213c310(void *, u32);
 extern void func_ov007_0213c4f0(void *, u32);
-extern u32 func_ov007_021362d0(u32, u32);
+extern u32 MenuWidget_GetCompositePageView(u32, u32);
 extern void MenuWidget_SetContentListView(void *, u32);
 extern void MenuWidget_UpdateNumberRowImage(void *, u32);
 extern void Sound_PlayMenuEffect(u32);
@@ -115,7 +115,7 @@ void MenuWidget_HandleCompositeMenuInput(O *o)
             }
             if (changed) {
                 if (o->fec != 0) {
-                    MenuWidget_SetContentListView(o->fec, func_ov007_021362d0(o->f84, o->f88));
+                    MenuWidget_SetContentListView(o->fec, MenuWidget_GetCompositePageView(o->f84, o->f88));
                 }
                 if (o->ff0 != 0) {
                     MenuWidget_UpdateNumberRowImage(o->ff0, o->f88);

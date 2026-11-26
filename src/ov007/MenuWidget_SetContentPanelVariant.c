@@ -17,7 +17,7 @@ typedef struct P {
 extern O *UiElement_FindById(void *a, u32 b);
 extern void MenuWidget_ApplyImageStyle(O *o, u32 v);
 
-void func_ov007_0213916c(u8 *a, u32 b, u32 c)
+void MenuWidget_SetContentPanelVariant(u8 *a, u32 b, u32 c)
 {
     s32 f = 0;
     O *o;

@@ -40,7 +40,7 @@ extern void UiList_AddScrollbarHitRects(void *a, void *b);
 extern void HitRects_Register(void *a);
 extern void UiList_InitHitRects(void *a, void *b, u32 c, u32 d);
 
-void func_ov007_0213a0e4(S *a) {
+void MenuWidget_RefreshContentListView(S *a) {
     s32 r[4];
     Q *q;
     func_ov007_02139e98(a);

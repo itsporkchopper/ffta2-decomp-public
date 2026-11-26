@@ -61,7 +61,7 @@ extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern u32 func_ov007_0213ca5c(void *o, u32 a, u32 b, u32 c);
 extern void UiObj_ShowTree(void *o);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u8 func_ov007_021362d0(u32 a, u32 b);
+extern u8 MenuWidget_GetCompositePageView(u32 a, u32 b);
 extern void func_ov007_0213cbf0(void *o, void *a, void *b);
 extern void MenuWidget_CopyContentListsParameters(void *a, void *b);
 extern void MenuWidget_RefreshContentLists(void *a);
@@ -121,7 +121,7 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
         }
         contentUpdate.f0 = 0;
         contentUpdate.f1 = window->f84;
-        contentUpdate.f2 = func_ov007_021362d0(window->f84, window->pageIndex);
+        contentUpdate.f2 = MenuWidget_GetCompositePageView(window->f84, window->pageIndex);
         contentUpdate.f4 = window->f86;
         func_ov007_0213cbf0(window, &contentUpdate.stringTable, &contentUpdate.fc);
         contentUpdate.secondaryIconSourceData = 0;
@@ -146,7 +146,7 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
         u8 r4;
         u32 secondarySourceData;
         u32 d, e;
-        r4 = func_ov007_021362d0(window->f84, window->pageIndex);
+        r4 = MenuWidget_GetCompositePageView(window->f84, window->pageIndex);
         secondarySourceData = 0;
         window->f85 = secondarySourceData;
         if (window->contentPanel != 0) {

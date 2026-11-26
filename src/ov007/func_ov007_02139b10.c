@@ -28,8 +28,8 @@ typedef struct {
     u8 e2[4];
 } T;
 extern u8 data_ov007_0214263a[];
-extern u8 data_ov007_02142632[];
-extern u8 data_ov007_02142662[];
+extern u8 gMenuWidgetEntryGroup0DisplayHeader[];
+extern u8 gMenuWidgetEntryGroup1DisplayPreset[];
 extern u8 data_ov007_02142692[];
 extern u32 func_020e524c(u32 a);
 extern Obj *UiElement_FindById(void *a, u32 b);
@@ -69,7 +69,7 @@ G1:
     i++;
 F1:
     if (i < 4) goto G1;
-    MenuWidget_UpdateEntryGroupDisplay(a, 0, data_ov007_02142632, &l, b);
+    MenuWidget_UpdateEntryGroupDisplay(a, 0, gMenuWidgetEntryGroup0DisplayHeader, &l, b);
     l.n = a->p3f8->n1;
     i = 0;
     goto C2;
@@ -85,7 +85,7 @@ G2:
     i++;
 F2:
     if (i < 4) goto G2;
-    MenuWidget_UpdateEntryGroupDisplay(a, 1, data_ov007_02142662, &l, b);
+    MenuWidget_UpdateEntryGroupDisplay(a, 1, gMenuWidgetEntryGroup1DisplayPreset, &l, b);
     l.n = a->p3f8->n2;
     i = 0;
     goto C3;

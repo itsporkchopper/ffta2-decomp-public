@@ -6,7 +6,7 @@ typedef struct {
 extern E data_ov007_021423ac[];
 extern u32 func_ov007_021362b4(u32 i);
 
-u32 func_ov007_021362d0(u32 i, u32 j)
+u32 MenuWidget_GetCompositePageView(u32 i, u32 j)
 {
     if (j >= func_ov007_021362b4(i)) {
         return 5;

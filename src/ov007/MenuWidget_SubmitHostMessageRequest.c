@@ -18,7 +18,7 @@ typedef struct {
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020e6010(void *p);
 extern void func_020e5354(void);
-void func_ov007_0213d30c(u8 *a, u16 b)
+void MenuWidget_SubmitHostMessageRequest(u8 *a, u16 b)
 {
     S s;
     MI_CpuFill8(&s, 0, 0x34);

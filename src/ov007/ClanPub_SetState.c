@@ -69,7 +69,7 @@ extern void MenuWidget_Destroy(u32 a);
 extern void ClanPub_SetEntrySlots(S *a, s32 idx, void *src, s32 cnt, s32 flag);
 extern u32 func_ov007_0213451c(S *a);
 extern void func_ov007_021340a4(S *a);
-extern u32 func_ov007_0213dc38(u32 a, u32 b);
+extern u32 ClanPub_CreatePresetContentLists(u32 a, u32 b);
 extern void Sound_PlayMenuEffect(u32 a);
 extern u32 func_020f5054(u32 a);
 extern BOOL func_ov007_02133fdc(S *a);
@@ -126,7 +126,7 @@ u32 ClanPub_SetState(S *a, u32 state)
             a->idx = r4;
         }
         func_ov007_021340a4(a);
-        a->f2c8 = func_ov007_0213dc38(a->id, r4);
+        a->f2c8 = ClanPub_CreatePresetContentLists(a->id, r4);
         a->b4 = 0;
         Sound_PlayMenuEffect(0xc);
         break;

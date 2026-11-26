@@ -2,7 +2,7 @@
 extern void func_0206d518(u32 a);
 extern void UnitActor_SetVisibleByUnit(u32 a, u32 b);
 #pragma opt_strength_reduction off
-void func_ov007_02139808(u8 *a, s32 b)
+void MenuWidget_SetUnitPreviewVisibility(u8 *a, s32 b)
 {
     s32 i;
     u32 m = 0; if (b) { m = 0xfc0; } func_0206d518(m);

@@ -13,7 +13,7 @@ extern void func_020f50bc(u32 a, u8 *b);
 extern u8 UnitList_CollectUnits(u32 a, u32 b, u32 *c, u32 d);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 
-void func_ov007_0213e348(R *r, u16 id)
+void MenuWidget_InitializeEntryPreview(R *r, u16 id)
 {
     struct { u8 lo : 3; u8 m : 2; u8 hi : 3; } st;
     u32 fl;

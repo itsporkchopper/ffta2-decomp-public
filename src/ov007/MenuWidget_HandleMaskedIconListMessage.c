@@ -8,7 +8,7 @@ typedef struct Rc { u8 pad[4]; s16 x; s16 y; u16 w; u16 h; } Rc;
 typedef struct Ob { u8 pad[0xc]; s16 a; s16 b; u16 c; u16 d; u32 e; } Ob;
 typedef struct Tg { u8 pad[0x7c]; u32 f7c; } Tg;
 
-extern Tbl data_ov007_02142800;
+extern Tbl gMenuWidgetMaskedIconListTransitions;
 extern void MenuWidget_DrawMaskedIconListItem();
 extern Rc *UiElements_BuildFromLayout(u8 *p, u32 a, u32 b, u8 *c);
 extern Ob *UiElement_FindById(u8 *p, u32 i);
@@ -57,7 +57,7 @@ s32 MenuWidget_HandleMaskedIconListMessage(u8 *p, s32 *m)
         ((Fl *)(p + 0x9c))->f2 = 1;
         *(u32 *)(p + 0x84) = a->a;
         UiObj_SetRect(p, rc->x, rc->y, rc->w, rc->h);
-        t = data_ov007_02142800;
+        t = gMenuWidgetMaskedIconListTransitions;
         if (a->e.f0) {
             t.v[0] = 0;
         }

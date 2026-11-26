@@ -49,7 +49,7 @@ extern void func_020e605c(u32 a, u32 b);
 extern void UiObj_Destroy(S *a);
 extern void ResourceLoad_RequestDestroy(u32 a);
 
-u32 func_ov007_02135bf0(S *a, M *m)
+u32 MenuWidget_HandleIndexedMessageHostMessage(S *a, M *m)
 {
     switch (m->kind) {
     case 1: {

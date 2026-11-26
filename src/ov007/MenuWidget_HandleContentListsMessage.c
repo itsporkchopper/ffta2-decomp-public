@@ -68,7 +68,7 @@ typedef struct L {
 extern u8 data_ov007_0214260c[];
 extern u8 gMenuWidgetListRowVisibilityGroup0Storage[];
 extern u8 data_ov007_02142970[];
-extern u16 data_ov007_021426dc[];
+extern u16 gMenuWidgetContentListsTransitions[];
 
 extern void MI_CpuFill8(void *, u32, u32);
 extern void func_020b18dc(void *, u32);
@@ -80,7 +80,7 @@ extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern u32 *UiElement_FindById(void *, u32);
 extern void UiElement_SetVisibleWithChildren(void *, u32);
 extern void MenuWidget_CopyContentListsParameters(void *, void *);
-extern u8 func_ov007_02136894(u32, void *, void *, u32);
+extern u8 MenuWidget_BuildPreviewUnitLoadDescriptors(u32, void *, void *, u32);
 extern u32 Mem_AllocFromHeap(u32, u32, u32, u32);
 extern void Mem_Free(void *);
 extern void *ResourceLoad_Start(void *, u32, void *);
@@ -93,7 +93,7 @@ extern u32 func_ov007_021355f0(void);
 extern u32 MenuWidget_CreateTextRow(u32, u32, u32);
 extern void MenuWidget_SetAttachedTextRowVisibility(void *, u32);
 extern void HitRects_Register(void *);
-extern void func_ov007_02139808(void *, u32);
+extern void MenuWidget_SetUnitPreviewVisibility(void *, u32);
 extern void UiObj_HideTree(void *);
 extern void UiElement_UpdateImagePolygonIds(void *);
 extern void MenuWidget_HandleListFocusInput(void *);
@@ -196,7 +196,7 @@ u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentListsAccess *window, M
         window->f2ec_2 = 0;
         if (window->f84 == 1) {
             window->iconTextureBuffer = 0;
-            descriptorCount = func_ov007_02136894(initArgs->f4, loadDescriptors, buf, 4);
+            descriptorCount = MenuWidget_BuildPreviewUnitLoadDescriptors(initArgs->f4, loadDescriptors, buf, 4);
         } else {
             switch (window->f86) {
             case 0:
@@ -225,7 +225,7 @@ u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentListsAccess *window, M
             UiTextPanel_Show(0, window->textPanelId, window->panelMessageId, 0);
         }
         MenuWidget_RefreshContentLists(window);
-        *(MenuWidgetTransitionWords *)transitionWords = *(MenuWidgetTransitionWords *)data_ov007_021426dc;
+        *(MenuWidgetTransitionWords *)transitionWords = *(MenuWidgetTransitionWords *)gMenuWidgetContentListsTransitions;
         UiObj_ConfigureTransitions(window, transitionWords);
         UiObj_ShowTree(window);
         break;
@@ -256,7 +256,7 @@ u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentListsAccess *window, M
         } else if (window->f87 != 3) {
             v = 0;
         }
-        func_ov007_02139808(window, v);
+        MenuWidget_SetUnitPreviewVisibility(window, v);
         if (window->f80_1) {
             UiObj_HideTree(window);
             window->f80_1 = 0;

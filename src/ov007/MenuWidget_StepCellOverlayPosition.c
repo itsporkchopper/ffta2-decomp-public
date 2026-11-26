@@ -4,7 +4,7 @@ extern s32 LineStepper_IsDone(u8 *p);
 extern void LineStepper_Step(u8 *p);
 extern void func_ov007_0213eb50(u8 *p);
 
-void func_ov007_0213eb7c(u8 *p)
+void MenuWidget_StepCellOverlayPosition(u8 *p)
 {
     BOOL c = 0;
     if (LineStepper_IsDone(p + 0x8c) == 0) {

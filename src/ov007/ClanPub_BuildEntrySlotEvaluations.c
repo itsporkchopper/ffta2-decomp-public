@@ -22,7 +22,7 @@ extern u32 gClanPubSlotEvaluationWeights[];
 extern u8 gClanPubSlotEvaluationThresholds[];
 
 #pragma opt_strength_reduction off
-void func_ov007_02133708(u8 *r, u32 id, u32 *ptrs, u32 cnt)
+void ClanPub_BuildEntrySlotEvaluations(u8 *r, u32 id, u32 *ptrs, u32 cnt)
 {
     u8 *p = func_020cb288(id);
     u32 sum = 0;

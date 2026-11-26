@@ -4,8 +4,8 @@ typedef struct MenuWidgetItemListFlagAccess { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1
 typedef struct MenuWidgetLayoutRectAccess { u8 pad[4]; s16 x; s16 y; u16 width; u16 height; } MenuWidgetLayoutRectAccess;
 typedef struct MenuWidgetTransitionWords { u16 v[8]; } MenuWidgetTransitionWords;
 
-extern MenuWidgetTransitionWords data_ov007_021427d0;
-extern u8 data_ov007_021427c8[];
+extern MenuWidgetTransitionWords gMenuWidgetItemIconTextListTransitions;
+extern u8 gMenuWidgetItemIconTextListResourceLoadDescriptor[];
 extern MenuWidgetLayoutRectAccess *UiElements_BuildFromLayout(u8 *p, u32 a, u32 b, u8 *c);
 extern u8 *UiElement_FindById(u8 *p, u32 n);
 extern void UiList_SetItemDrawCallback(u32 a, void *b);
@@ -48,7 +48,7 @@ s32 MenuWidget_HandleItemIconTextListMessage(u8 *window, u32 *message)
         UiText_SetMessage(UiElement_FindById(window + 0x24, 9), 0x42a5, 0);
         *(u32 *)(window + 0xa8) = Mem_AllocFromHeap(5, 0x300, 5, *(u32 *)(window + 0x80) = 0);
         MenuWidget_PopulateItemIconTextList(window, initArgs[0]);
-        *(u32 *)(window + 0xb0) = ResourceLoad_Start(data_ov007_021427c8, 1, window);
+        *(u32 *)(window + 0xb0) = ResourceLoad_Start(gMenuWidgetItemIconTextListResourceLoadDescriptor, 1, window);
         UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
         break;
     }
@@ -63,7 +63,7 @@ s32 MenuWidget_HandleItemIconTextListMessage(u8 *window, u32 *message)
             childWindow = 0;
         }
         func_020b0c04(UiElement_FindById((u8 *)(childWindow + 0x24), 3), loadedResource);
-        transitionWords = data_ov007_021427d0;
+        transitionWords = gMenuWidgetItemIconTextListTransitions;
         UiObj_ConfigureTransitions(window, &transitionWords);
         UiObj_ShowTree(window);
         UiObj_SetDrawPriority(window, 0x63);

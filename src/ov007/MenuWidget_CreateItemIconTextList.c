@@ -3,7 +3,7 @@
 extern void UiObj_Create(u32 a, u32 b, void *c, void *d);
 extern s32 MenuWidget_HandleItemIconTextListMessage(u8 *a, u32 *b);
 
-void func_ov007_0213f7c8(u16 a, u32 b)
+void MenuWidget_CreateItemIconTextList(u16 a, u32 b)
 {
     struct { u16 a; u32 b; u32 d; void *e; u32 f; } s;
     s.a = a;

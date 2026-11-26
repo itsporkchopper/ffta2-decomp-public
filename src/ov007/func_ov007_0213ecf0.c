@@ -9,7 +9,7 @@ extern void UiObj_ShowTree(u8 *p);
 extern void UiObj_Destroy(u8 *p);
 extern void UiObj_HideTree(u8 *p);
 extern s32 Stub_ReturnZero(u8 *p, u32 v);
-extern void func_ov007_0213eb7c(u8 *p);
+extern void MenuWidget_StepCellOverlayPosition(u8 *p);
 
 s32 func_ov007_0213ecf0(u8 *p, u32 *m)
 {
@@ -38,7 +38,7 @@ s32 func_ov007_0213ecf0(u8 *p, u32 *m)
         fl->f0 = 1;
         break;
     case 8:
-        func_ov007_0213eb7c(p);
+        MenuWidget_StepCellOverlayPosition(p);
         if (fl->f1) {
             UiObj_HideTree(p);
             fl->f1 = 0;

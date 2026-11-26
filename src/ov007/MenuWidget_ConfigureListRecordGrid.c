@@ -24,7 +24,7 @@ extern void UiList_ConfigureGrid(W *w, s32 a, s32 b, s32 c);
 extern void UiList_SetVisibleRowCount(W *w, s32 v);
 extern void func_020b3be0(W *w, u32 a, u32 b, u32 c);
 
-void func_ov007_02136fd0(O *o, T *t, u32 flag)
+void MenuWidget_ConfigureListRecordGrid(O *o, T *t, u32 flag)
 {
     s32 v;
     u32 p;

@@ -4,7 +4,7 @@ typedef struct Ent { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } Ent;
 typedef struct Fl { s32 pad : 2; s32 f2 : 1; } Fl;
 typedef struct Q { u8 pad[2]; u8 m; u8 kind : 4; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; u8 b7 : 1; } Q;
 
-extern u32 data_ov007_021427e0[];
+extern u32 gMenuWidgetMaskedIconListElementIds[];
 extern Ent *UiElement_FindById(u8 *p, u32 n);
 extern void func_ov007_0213f820(u8 *p, u32 v, s16 *o);
 extern void UiImage_SetTextureRectIndex(Ent *e, u32 a);
@@ -39,7 +39,7 @@ BOOL MenuWidget_DrawMaskedIconListItem(u8 *p, u8 *base, u32 unused, u32 idx)
     i = 0;
     goto cond;
 body:
-    e = UiElement_FindById(base, data_ov007_021427e0[i]);
+    e = UiElement_FindById(base, gMenuWidgetMaskedIconListElementIds[i]);
     on = (q->m & (1 << i)) ? 1 : 0;
     if (((Fl *)(p + 0x9c))->f2 == 0) {
         on = 0;

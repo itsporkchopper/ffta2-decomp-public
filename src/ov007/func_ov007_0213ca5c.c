@@ -33,7 +33,7 @@ extern void func_020f5ad4(u32, void *, u32);
 extern u8 func_ov007_0213df34(u32, void *, u32);
 extern void func_ov007_0213c9ec(void *);
 extern void ResourceLoad_RequestDestroy(void *);
-extern u32 func_ov007_02136894(u32, void *, void *, u32);
+extern u32 MenuWidget_BuildPreviewUnitLoadDescriptors(u32, void *, void *, u32);
 extern void *ResourceLoad_Start(void *, u32, void *);
 
 u32 func_ov007_0213ca5c(O *o, u32 a1, u32 a2, void *src)
@@ -86,7 +86,7 @@ u32 func_ov007_0213ca5c(O *o, u32 a1, u32 a2, void *src)
     L.m.w = w;
     cnt++;
     if (o->f84 == 5 && data_ov007_02142970 != 2) {
-        cnt = cnt + func_ov007_02136894(o->f86, L.b, L.a, 4);
+        cnt = cnt + MenuWidget_BuildPreviewUnitLoadDescriptors(o->f86, L.b, L.a, 4);
     }
     o->f100 = ResourceLoad_Start(&L.m, cnt, o);
     o->f8c = L.m.w;

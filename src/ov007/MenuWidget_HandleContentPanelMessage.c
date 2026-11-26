@@ -36,7 +36,7 @@ extern MenuWidgetVisibilityElementAccess *UiElement_FindById(void *a, u32 b);
 extern void UiElement_SetVisibleWithChildren(MenuWidgetVisibilityElementAccess *o, u8 a);
 extern u32 Graphics_AdvancePolygonId(void);
 extern void func_020e6550(MenuWidgetVisibilityElementAccess *o, u32 a, u32 b);
-extern void func_ov007_0213916c(MenuWidgetContentPanelAccess *a, u32 b, u32 c);
+extern void MenuWidget_SetContentPanelVariant(MenuWidgetContentPanelAccess *a, u32 b, u32 c);
 extern void func_ov007_021391fc(MenuWidgetContentPanelAccess *a);
 extern void UiObj_SetRect(MenuWidgetContentPanelAccess *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ConfigureTransitions(MenuWidgetContentPanelAccess *a, MenuWidgetTransitionWords *b);
@@ -49,9 +49,9 @@ extern void UiObj_RestoreRenderCounters(MenuWidgetContentPanelAccess *a);
 extern void UiObj_Destroy(MenuWidgetContentPanelAccess *a);
 extern u32 Stub_ReturnZero(MenuWidgetContentPanelAccess *a, u32 b);
 extern u8 data_ov007_02142970[];
-extern u16 data_ov007_0214260e[];
+extern u16 gMenuWidgetContentPanelVisibilityElementIds[];
 extern u8 data_ov007_02142784[];
-extern MenuWidgetTransitionWords data_ov007_02142612;
+extern MenuWidgetTransitionWords gMenuWidgetContentPanelTransitions;
 
 #define PANEL_ELEMENT(id) UiElement_FindById((u8 *)window + 0x24, id)
 
@@ -90,7 +90,7 @@ u32 MenuWidget_HandleContentPanelMessage(MenuWidgetContentPanelAccess *window, u
 bdy:
         {
             u32 visible;
-            MenuWidgetVisibilityElementAccess *element = PANEL_ELEMENT(data_ov007_0214260e[elementIndex]);
+            MenuWidgetVisibilityElementAccess *element = PANEL_ELEMENT(gMenuWidgetContentPanelVisibilityElementIds[elementIndex]);
             visible = 0;
             if (data_ov007_02142784[elementIndex] == data_ov007_02142970[1]) {
                 visible = 1;
@@ -105,10 +105,10 @@ cnd:
         if (elementIndex < 2) goto bdy;
         PANEL_ELEMENT(0x52)->visible = 0;
         *(u32 *)((u8 *)window + 0x80) = 0;
-        func_ov007_0213916c(window, initArgs[0], *(u16 *)(initArgs + 2));
+        MenuWidget_SetContentPanelVariant(window, initArgs[0], *(u16 *)(initArgs + 2));
         func_ov007_021391fc(window);
         UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
-        transitionWords = data_ov007_02142612;
+        transitionWords = gMenuWidgetContentPanelTransitions;
         UiObj_ConfigureTransitions(window, &transitionWords);
         if (data_ov007_02142970[0] != 2) {
             UiObj_SetDrawPriority(window, 0x63);

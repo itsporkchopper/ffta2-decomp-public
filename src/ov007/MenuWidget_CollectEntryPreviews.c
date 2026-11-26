@@ -20,7 +20,7 @@ typedef struct MenuWidgetEntryIdListView {
 extern u8 data_ov007_02142970[];
 extern s32 ClanPub_CopyEntryPrefixes(u32 a, MenuWidgetEntryPreviewStorage *buf, u32 n);
 extern s32 func_020f5b00(u32 a, MenuWidgetEntryIdListView *s);
-extern void func_ov007_0213e348(MenuWidgetEntryPreviewStorage *e, u32 id);
+extern void MenuWidget_InitializeEntryPreview(MenuWidgetEntryPreviewStorage *e, u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 
@@ -67,7 +67,7 @@ s32 MenuWidget_CollectEntryPreviews(u32 entrySourceKey, MenuWidgetEntryPreviewSt
         ids = entryList.ids;
         goto c2;
     b2:
-        func_ov007_0213e348(out + entryIndex, ids[entryIndex]);
+        MenuWidget_InitializeEntryPreview(out + entryIndex, ids[entryIndex]);
         entryIndex++;
     c2:
         if (entryIndex < entryCount) goto b2;

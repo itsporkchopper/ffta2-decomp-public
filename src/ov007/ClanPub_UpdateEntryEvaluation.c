@@ -10,7 +10,7 @@ typedef struct E {
 } E;
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_ov007_02133708(u8 *r, u32 id, u32 *ptrs, u32 cnt);
+extern void ClanPub_BuildEntrySlotEvaluations(u8 *r, u32 id, u32 *ptrs, u32 cnt);
 extern u8 *func_020cbac8(void);
 extern u8 *func_020cbab8(void);
 extern void ClanPub_BuildEntryEvaluationSummary(u8 *out, u32 id, u8 *ent, u8 *arr, u32 cnt);
@@ -33,7 +33,7 @@ void ClanPub_UpdateEntryEvaluation(u8 *a, s32 idx)
     r = a + 0xec + off;
     MI_CpuFill8(r, 0, 0x54);
     if (e->n != 0) {
-        func_ov007_02133708(r, e->id, e->ptr, 6);
+        ClanPub_BuildEntrySlotEvaluations(r, e->id, e->ptr, 6);
         e->f5 = r[0xb];
     }
     a += 0x140;

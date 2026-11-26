@@ -19,7 +19,7 @@ typedef struct {
     s32 messageId;
     u16 *initArgs;
 } MenuWidgetMessageRequestHostMessageView;
-extern void func_ov007_0213d30c(MenuWidgetMessageRequestHostView *a, u16 b);
+extern void MenuWidget_SubmitHostMessageRequest(MenuWidgetMessageRequestHostView *a, u16 b);
 extern void func_ov007_0213d3a8(MenuWidgetMessageRequestHostView *a);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ShowTree(void *);
@@ -39,7 +39,7 @@ u32 MenuWidget_HandleMessageRequestHostMessage(MenuWidgetMessageRequestHostView 
         UiObj_ShowTree(window);
         break;
     case 5:
-        func_ov007_0213d30c(window, window->requestOperand);
+        MenuWidget_SubmitHostMessageRequest(window, window->requestOperand);
         if (window != 0) window->g7 = 0;
         window->h0 = 1;
         break;

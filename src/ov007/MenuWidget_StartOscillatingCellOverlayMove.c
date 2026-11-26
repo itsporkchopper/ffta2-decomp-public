@@ -4,7 +4,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void LineStepper_Init(u8 *p, s32 a, s32 b, s32 c, s32 d);
 extern void func_ov007_0213e738(u8 *p);
 
-void func_ov007_0213e7cc(u8 *p, s16 a, s16 b, u16 n)
+void MenuWidget_StartOscillatingCellOverlayMove(u8 *p, s16 a, s16 b, u16 n)
 {
     if (p == 0) {
         return;

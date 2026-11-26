@@ -25,7 +25,7 @@ extern u32 MenuWidget_CollectEntryPreviews(u32 a, E *buf, u32 n);
 extern u32 func_ov007_02135874(u32 v);
 
 #pragma opt_strength_reduction off
-u8 func_ov007_02136894(u32 a, Q *q, O *o, u32 max)
+u8 MenuWidget_BuildPreviewUnitLoadDescriptors(u32 a, Q *q, O *o, u32 max)
 {
     E buf[4];
     u8 *wp;
