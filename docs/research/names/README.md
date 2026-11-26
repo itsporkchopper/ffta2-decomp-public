@@ -195,3 +195,7 @@ and all 20 OV011 data exports.
 and the [menu unit list runtime header](ov011_party_ca8_header_01_evidence.md)
 cover ten reviewed names. All 26 affected sources matched, with nine
 function moves and the existing 36-byte header extent.
+
+The [OV011 sprite lifecycle and runtime header ROM gate](ov011_lifecycle_and_header_full_gate.json)
+passed at `e7aa17a3`. It verified 26 source hashes, nine function
+bounds, the 36-byte header, and all 20 OV011 data exports.
