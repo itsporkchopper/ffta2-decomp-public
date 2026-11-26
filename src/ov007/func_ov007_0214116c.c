@@ -36,7 +36,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 ResourceLoad_Start(void *a, u32 b, void *c);
 extern void UiObj_SetRect(P *p, s32 a, s32 b, u32 c, u32 d);
-extern void func_ov007_021407ac(P *p);
+extern void MenuWidget_BuildEntryGrid(P *p);
 extern void UiObj_ShowTree(P *p);
 extern void UiObj_HideTree(P *p);
 extern void UiObj_Destroy(void *p);
@@ -60,7 +60,7 @@ extern void func_ov007_021409f0(P *p, s32 a, s32 b);
 extern void func_ov007_02141138(P *p);
 extern u32 MenuWidget_DestroyGridChildWhenClosed(u32 o);
 extern void func_ov007_02141a3c(P *p, u32 a);
-extern void func_ov007_02140e14(P *p);
+extern void MenuWidget_StepGridScroll(P *p);
 extern BOOL func_ov007_02141cdc(u32 o);
 extern void func_ov007_021401b4(u32 o, u32 v);
 extern void UiTextPanel_HideById(u32 a);
@@ -119,7 +119,7 @@ u32 func_ov007_0214116c(P *p, M *m)
         break;
     }
     case 7:
-        func_ov007_021407ac(p);
+        MenuWidget_BuildEntryGrid(p);
         p->f86 = *(u16 *)&p->cells[p->f704];
         UiObj_ShowTree(p);
         break;
@@ -207,7 +207,7 @@ u32 func_ov007_0214116c(P *p, M *m)
                 p->f72c.b1 = 0;
                 break;
             } else if (p->f72c.b2) {
-                func_ov007_02140e14(p);
+                MenuWidget_StepGridScroll(p);
                 break;
             } else if (p->f72c.b3) {
                 r4 = 1;
@@ -274,7 +274,7 @@ c1:
                 p->f72c.b4 = 0;
             }
         } else {
-            func_ov007_02140e14(p);
+            MenuWidget_StepGridScroll(p);
         }
         if (p->f80.b1) {
             UiTextPanel_HideById(0x71);

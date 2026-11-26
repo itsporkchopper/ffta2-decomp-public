@@ -2,7 +2,7 @@
 
 extern void MI_CpuCopy8(void *dst, void *src, u32 n);
 
-u32 func_ov007_02141d40(u8 *s, void *src)
+u32 MenuWidget_CopyGridSelectionAndScroll(u8 *s, void *src)
 {
     if (s == 0 || src == 0) return 0;
     if (s[0x7c] != 10) return 0;

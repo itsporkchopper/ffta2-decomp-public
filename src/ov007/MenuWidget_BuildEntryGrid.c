@@ -11,7 +11,7 @@ extern u8 gMenuWidgetGridNeighborOffsetSuffix[];
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 #pragma opt_lifetimes off
-void func_ov007_021407ac(u8 *p)
+void MenuWidget_BuildEntryGrid(u8 *p)
 {
     s32 k;
     s32 i;

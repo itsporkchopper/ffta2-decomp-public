@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct Fl { s32 f0 : 1; s32 f1 : 1; s32 f2 : 1; s32 f3 : 1; } Fl;
-extern BOOL func_ov007_02140ae0(u8 *p);
+extern BOOL MenuWidget_IsGridScrollInProgress(u8 *p);
 
 BOOL func_ov007_02140b24(u8 *p)
 {
@@ -30,7 +30,7 @@ BOOL func_ov007_02140b24(u8 *p)
     if (b->f0) {
         return 0;
     }
-    if (func_ov007_02140ae0(p)) {
+    if (MenuWidget_IsGridScrollInProgress(p)) {
         return 0;
     }
     if (p[0x85]) {

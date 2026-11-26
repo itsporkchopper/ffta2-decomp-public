@@ -58,7 +58,7 @@ extern R *UiElements_BuildFromLayout(void *p, u32 a, u32 b, void *o);
 extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
 extern u32 MenuWidget_CollectTextChoiceElements(O *o, B **out);
 extern void HitRects_Init(void *p);
-extern u8 func_ov007_021361a4(u32 m, u32 i);
+extern u8 MenuWidget_GetListPresetCode(u32 m, u32 i);
 extern void UiText_SetMessage(B *b, u32 id, u32 z);
 extern s32 func_02085498(u32 id, u32 v);
 extern void HitRects_Add(void *p, Rc *r, u32 n);
@@ -114,7 +114,7 @@ u32 MenuWidget_HandleTextChoiceMessage(O *o, M *m)
             goto c1;
 b1:
             {
-                u32 t = gMenuWidgetTextChoiceMessageIdPrefixStorage[func_ov007_021361a4(o->b1c8, (u8)i)];
+                u32 t = gMenuWidgetTextChoiceMessageIdPrefixStorage[MenuWidget_GetListPresetCode(o->b1c8, (u8)i)];
                 UiText_SetMessage(arr[i], t, 0);
                 rc.x0 = o->x + arr[i]->xc;
                 rc.y0 = o->y + arr[i]->ye;

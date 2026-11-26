@@ -101,7 +101,7 @@ extern s32 func_02105844(S *);
 extern s32 func_ov007_02141cdc(s32);
 extern void func_ov007_02141a3c(s32, s32);
 extern s32 func_ov007_02141cf8(s32, void *);
-extern void func_ov007_02141d40(s32, void *);
+extern void MenuWidget_CopyGridSelectionAndScroll(s32, void *);
 extern s32 func_ov007_02142158(s32);
 extern u32 func_0210533c(S *);
 extern void func_ov007_02142130(s32, u32);
@@ -313,7 +313,7 @@ s32 func_02105a00(S *s)
             data_02132400.f8->f4 = t14.a;
             data_02132400.f8->f3 = t14.b;
             data_02132400.f8->f6 = t14.c;
-            func_ov007_02141d40(s->fa0, (u8 *)data_02132400.f8 + 0x460);
+            MenuWidget_CopyGridSelectionAndScroll(s->fa0, (u8 *)data_02132400.f8 + 0x460);
             if (t14.a == 1) {
                 data_02132400.f8->f468 = (s32)((u8 *)data_02132400.f8 + 0x460);
                 return 0x10;

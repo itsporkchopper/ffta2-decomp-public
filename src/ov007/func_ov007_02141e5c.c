@@ -1,12 +1,12 @@
 #include "types.h"
 
-extern s32 func_ov007_02141e2c(void *p);
-extern void func_ov007_02141e48(void *p);
+extern s32 MenuWidget_GetGridObjectCloseFlag(void *p);
+extern void MenuWidget_DestroyGridObjectIfPresent(void *p);
 
 u32 func_ov007_02141e5c(void *p)
 {
     if (p == 0) return 0;
-    if (func_ov007_02141e2c(p) == 0) return (u32)p;
-    func_ov007_02141e48(p);
+    if (MenuWidget_GetGridObjectCloseFlag(p) == 0) return (u32)p;
+    MenuWidget_DestroyGridObjectIfPresent(p);
     return 0;
 }

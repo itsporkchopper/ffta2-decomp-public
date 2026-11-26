@@ -7,7 +7,7 @@ typedef struct { u8 type; u8 b1; u16 cnt; u16 f4; u16 f6; u16 *ptr; } E;
 typedef struct { u8 n; u8 pad; u16 buf[0x201]; E e[3]; } G;
 
 extern u32 MenuWidget_GetTextChoiceCount(u32 m);
-extern u8 func_ov007_021361a4(u32 m, u32 i);
+extern u8 MenuWidget_GetListPresetCode(u32 m, u32 i);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020f5eb8(u32 a, void *p, u32 r);
 extern void func_020f5ec4(u32 c);
@@ -44,7 +44,7 @@ body:
     ofs = i * 12;
     eb = (u8 *)g->e;
     e = (E *)(eb + ofs);
-    e->type = func_ov007_021361a4(mode, (u8)i);
+    e->type = MenuWidget_GetListPresetCode(mode, (u8)i);
     t = e->type;
     rem = 0x200 - off;
     switch (t) {

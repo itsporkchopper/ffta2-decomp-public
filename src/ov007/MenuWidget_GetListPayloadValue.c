@@ -12,7 +12,7 @@ static inline u32 calc(T *t)
     return t->a9e * (t->aa6 + t->aa4) + (t->aa8 + t->aa2);
 }
 
-u32 func_ov007_02137b98(u8 *p)
+u32 MenuWidget_GetListPayloadValue(u8 *p)
 {
     T *t;
     u32 cur;

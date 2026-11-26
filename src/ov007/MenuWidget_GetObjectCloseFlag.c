@@ -8,7 +8,7 @@ typedef struct {
     s32 b3 : 1;
 } S;
 
-s32 func_ov007_02136124(S *s)
+s32 MenuWidget_GetObjectCloseFlag(S *s)
 {
     if (s != 0) {
         return s->b3;

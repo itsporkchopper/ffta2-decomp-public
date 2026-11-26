@@ -6,7 +6,7 @@ extern void func_ov007_021409f0(u8 *p, s32 a, s32 b);
 extern BOOL func_ov007_02140b24(u8 *p);
 extern void func_ov007_0214018c(u32 o, s32 v);
 
-void func_ov007_02140e14(u8 *p)
+void MenuWidget_StepGridScroll(u8 *p)
 {
     s32 r = 0;
     if (LineStepper_IsDone(p + 0x6d8) == 0) {

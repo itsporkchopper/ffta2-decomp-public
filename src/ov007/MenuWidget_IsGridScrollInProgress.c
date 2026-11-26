@@ -2,7 +2,7 @@
 
 extern s32 LineStepper_IsDone(u8 *p);
 
-BOOL func_ov007_02140ae0(u8 *p)
+BOOL MenuWidget_IsGridScrollInProgress(u8 *p)
 {
     if (p == 0) {
         return 0;
