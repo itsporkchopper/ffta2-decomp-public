@@ -1,0 +1,1 @@
+140 primary/2 connected tags/310 observations168 retained;11 productive1 noop. Root scratch11files783 edits token/AST/native MATCH.63 whole spans25parents/28 complete models and original ROM/qualified references pinned. No map change; metadata-only index/tag precision preserved. Independent final review required.

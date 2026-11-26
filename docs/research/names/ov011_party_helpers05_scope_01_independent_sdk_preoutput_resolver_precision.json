@@ -1,0 +1,77 @@
+{
+  "status": "PASS_ADDITIVE_PEER_RESOLVER_PRECISION",
+  "initial_helper": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/independent_sdk/selected_review_initial_lexical_guard.py",
+    "sha256": "5ad2ab9430e57791a00aee5b94c11af009617bd2e32b7e3486db82d4943f6adc",
+    "bytes": 9130
+  },
+  "diagnostic_helper": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/independent_sdk/selected_review_diagnostic_member_precision.py",
+    "sha256": "7c905dc88dc3078b276d826ea0654f16ec9b0f166662086971ae42cab50b5470",
+    "bytes": 9273
+  },
+  "same_line_guard_helper": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/independent_sdk/selected_review_initial_same_line_guard.py",
+    "sha256": "c601f9e7aa2103eedd7205f0b22c4c6bc6ea604ccd68769797c5f74e37f25332",
+    "bytes": 9399
+  },
+  "corrected_helper": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/independent_sdk/selected_review.py",
+    "sha256": "9643a675c726cbe2740c28c29d1ae70ae56fe596a5871174b12c3c6d859940de",
+    "bytes": 9441
+  },
+  "actual_attempts": [
+    {
+      "chunk": "2d5869",
+      "exit_code": 1,
+      "point": "Pre-output projection guard: spelling-only field inference confused held Item.b8/b9 with selected Ent.b8/b9."
+    },
+    {
+      "chunk": "04be11",
+      "exit_code": 2,
+      "point": "Diagnostic four mismatches; no proof/source variant emitted."
+    },
+    {
+      "chunk": "ef3878",
+      "exit_code": 1,
+      "point": "Pre-output declaration guard sees both local h22 and self->h22 initializer on one line."
+    },
+    {
+      "chunk": "9aeba5",
+      "exit_code": 0,
+      "point": "Actual declared base types distinguish member identities, and local selectors exclude member tokens. All11 independent projections exact."
+    }
+  ],
+  "changes_only_peer_readonly_resolver": true,
+  "map_source_scratch_compiler_unchanged": true,
+  "enclosing_initial_schema_guard": {
+    "script": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/independent_sdk/final_review_initial_config_pin_schema.py",
+      "sha256": "d4707c0aecdfb37fd19872c35ae25822c08cd92530221a49b16d4d86e6d5d634",
+      "bytes": 13494
+    },
+    "tool_chunk": "e5f2ff",
+    "exit_code": 1,
+    "failure": "KeyError path: configs63 entries contain original/copy pins, not flat pins. Stopped before outputs. Corrected final checker verifies both exact typed original/copy pins; no selected proof/native/AST/source replay."
+  },
+  "actual_stage_guard": {
+    "script": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/independent_sdk/final_review_pre_helpers03_stage_guard.py",
+      "sha256": "e86561a980f662366caa23f58bd60b2271d2cef741834a17d1488ac2c98615e5",
+      "bytes": 13882
+    },
+    "tool_chunk": "2651b7",
+    "exit_code": 1,
+    "failure": "Actual disjoint Helpers03 apply changed OV003 symbol/delink registry/canonical bytes after author freeze. Guard stopped before final outputs; exact11 alias composition and append are now separately proved."
+  },
+  "model_role_schema_guard": {
+    "script": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/independent_sdk/final_review_initial_model_role_schema.py",
+      "sha256": "52a1ca4ef3182796b5c6b74df7f10e87ed35da458f2bbc4178f76468592449cb",
+      "bytes": 16445
+    },
+    "tool_chunk": "f14514",
+    "exit_code": 1,
+    "failure": "Reused model rows have no role convenience field. Stop before outputs; selected12 owners now derive from exact Root current receipt rather than a heterogeneous-model role field. No selected/native/compiler replay."
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "status": "PASS_EXPLICIT_EXISTING_COMPLETE_CREATOR_AUTHORITY",
+  "basis": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/source_and_receiver_basis.json",
+    "sha256": "8b45ce5e3714f76f47d990330bfcc31293e0ebb444dbdd9c2a0a7f871bd91ad2",
+    "bytes": 43092
+  },
+  "prior_receipt": {
+    "original": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/support_current/receipt.json",
+      "sha256": "907cb7f4d4dbb4c06ad7312e3157211dd9f9ce7e1beab8617770973e8293c1d5",
+      "bytes": 6531
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/inputs/build/research/names/naming-pass1/ov011_party_helpers_05/support_current/receipt.json",
+      "sha256": "907cb7f4d4dbb4c06ad7312e3157211dd9f9ce7e1beab8617770973e8293c1d5",
+      "bytes": 6531
+    }
+  },
+  "record": {
+    "owner": "func_02055ab0",
+    "source_path": "src/main/func_02055ab0.c",
+    "sha256": "5a78ac626efe33a80b48b8df6acc0e3eef9d14c5ceb0c9b21368bd523a437d37",
+    "log": "build/research/names/naming-pass1/ov011_party_helpers_05/support_current/func_02055ab0.txt",
+    "log_sha256": "ff9d0bfb969f90c816f91343c91db9022385a47c5841afa6271b7f46defd0463",
+    "exit_code": 0,
+    "matched": true
+  },
+  "log": {
+    "original": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/support_current/func_02055ab0.txt",
+      "sha256": "ff9d0bfb969f90c816f91343c91db9022385a47c5841afa6271b7f46defd0463",
+      "bytes": 774
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/inputs/build/research/names/naming-pass1/ov011_party_helpers_05/support_current/func_02055ab0.txt",
+      "sha256": "ff9d0bfb969f90c816f91343c91db9022385a47c5841afa6271b7f46defd0463",
+      "bytes": 774
+    }
+  },
+  "current": {
+    "path": "src/main/func_02055ab0.c",
+    "sha256": "5a78ac626efe33a80b48b8df6acc0e3eef9d14c5ceb0c9b21368bd523a437d37",
+    "bytes": 10249
+  },
+  "qualification": "The frozen source basis descriptive authority string is expanded here into exact Root native receipt/log/source pins. No new body, brief, compiler or source variant. Input byte1b is initial selection; existing zero-count wrap and partial clears remain."
+}

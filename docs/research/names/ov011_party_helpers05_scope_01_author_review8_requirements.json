@@ -1,0 +1,89 @@
+{
+  "status": "AUTHOR_ESSENTIAL_PENDING_FINAL_PEER",
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/map.tsv",
+      "sha256": "6d083aaabec70046cf1541a816f41b5359678d4df5a46c1e15dbf2e2b21d05c2",
+      "bytes": 29798
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/semantic_plan.json",
+      "sha256": "9ee3d0b19d91b42a23ef015cd78ef5a4ff37aa950e34aa7259d9f8cb11441b67",
+      "bytes": 61893
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/coverage.json",
+      "sha256": "41ea9f82380ada7b3953254dd17d4984cde1ea9abc8466a374a1e06a03c7fb22",
+      "bytes": 330420
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/field_spans.json",
+      "sha256": "d08f84be482046e22f5e83031ef94ded25064ce13d7bbf7f437df687dc44d9c9",
+      "bytes": 98592
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/source_and_receiver_basis.json",
+      "sha256": "8b45ce5e3714f76f47d990330bfcc31293e0ebb444dbdd9c2a0a7f871bd91ad2",
+      "bytes": 43092
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/metadata_precision.json",
+      "sha256": "d16cd8d572854343b647790d106c4c4ef3b3733cfe55c22ffd1b844b6f0d59c4",
+      "bytes": 5216
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/creator_receiver_authority.json",
+      "sha256": "b7650adca45fc7e2201058e75d21684f45d66afc4833f64af7da1c88bec9b0e6",
+      "bytes": 2300
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/complete_models_ROM_ABI.json",
+      "sha256": "ac99377fcb2f0e164fc245f47727b2ff22812f3633a141c96b7b1aeafed6b92c",
+      "bytes": 265459
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/Root_scratch_projection.json",
+      "sha256": "7b4d67cceba1f1138042c681980d1d63e41a71fe880bde32a7a0d08aa88a5079",
+      "bytes": 118318
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/prior_binding_screen.json",
+      "sha256": "3f47f8e68eaeb2f57da3fb287f4089ae2c1841e3055d5d7e31af5c5c027a0a70",
+      "bytes": 18780
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/evidence.md",
+      "sha256": "8767679928caa85af1b14c26f2df0f05070ec86b63d89c6c6ade80b28573ed97",
+      "bytes": 3722
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/report.md",
+      "sha256": "d02833be0f4d040b9a2ac27da2a42bfef255e2241f5cfdfcd7a81a27799ff106",
+      "bytes": 315
+    }
+  ],
+  "external_native_receipts": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/root_check/receipt.json",
+      "sha256": "c8720b2e6ea39d91e2165aa65ffbe44788b7a4bc6c5d77eefea23ff42035dcdb",
+      "bytes": 4540
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/current/receipt.json",
+      "sha256": "4c2cc048ed3ce1e534540f8642d85dde7e43b16611be8bf98fe778fd34c6c98d",
+      "bytes": 9078
+    }
+  ],
+  "preserve": [
+    "140 primary plus2physical tags, forward1/definition1;310 observations142selected168retained;11productive1noop;783edits.",
+    "Metadata index/tag correction is additive; original map and field spans remain byte-exact; no compiled variants.",
+    "RuntimeHeader36/Unit284/anonymous16 and staging count+1 distinct from stored extra-entry; +148 access is not enlarged owner.",
+    "Stat array9 retained because8 written; partial choice arrays/raw +ae and all mixed policy/state flags held.",
+    "Opaque ById carriers, signed1-bit fields, low16 item, signed delay view, void-return/omitted operand and narrowing ABI unchanged.",
+    "Bottom boundary is low8 min192/text-panel Y, not screen height; row clear count is not capacity.",
+    "Prior research/canonical holds retained; scope-only map adds no global decisions; external Root scratch is not author selfapproval."
+  ],
+  "application": "Only exact Root rebind workflow after independent final verdict; rehash original and scratch files and exact map. No declarations,types,ABI,extents or config changes."
+}

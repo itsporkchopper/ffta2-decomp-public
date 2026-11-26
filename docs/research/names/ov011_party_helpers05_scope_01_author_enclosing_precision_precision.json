@@ -1,0 +1,40 @@
+{
+  "status": "PASS_AUTHOR_ENCLOSING_SCHEMA_GUARD_TRUTH",
+  "frozen_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/final_metadata.json",
+    "sha256": "199c8edcd3d771d81d701f7fd2a65a38775d439f15d75c962048908f28ed42c0",
+    "bytes": 5012
+  },
+  "frozen_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/inventory.tsv",
+    "sha256": "e59fa39a0da6146ecbd6cd495896e46ef457e66f88354ecac0c85511feb525ef",
+    "bytes": 43971
+  },
+  "initial_failed_script": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/drafts/02_enclosing_authority_schema_guard/seal.py",
+    "sha256": "959cdba3563a841b2094b1a6004cd0c545e2ba09e20319501eaedd4c4ee6391b",
+    "bytes": 19066
+  },
+  "initial_failed_log": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/drafts/02_enclosing_authority_schema_guard/seal_run.log",
+    "sha256": "a2cf9f77b6ab23d9a2ab73047a5479bd12af30156695727743f2778e7a3bf218",
+    "bytes": 330
+  },
+  "successful_script": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/seal.py",
+    "sha256": "27e4f83a271cc16a83a88bb02410b4147fc9fd66eb41d0640c1d839ed2ece518",
+    "bytes": 19102
+  },
+  "successful_log": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/seal_run.log",
+    "sha256": "ce6f0ed1f685f19aeb2faeaad537dd886096e862ea243eabcb1de3517c9714cf",
+    "bytes": 1827
+  },
+  "actual_initial_chunk": "1c4e9d",
+  "actual_initial_exit_code": 1,
+  "actual_corrected_chunk": "9f1061",
+  "actual_corrected_exit_code": 0,
+  "boundary": "Initial encloser assumed authority dict was flat; existing palette receiver authority is a nested receipt/log/record. It stopped during metadata pin checking before any scratch/ROM/final inventory emission. Corrected schema verifies nested receipt/log/copy pins and completed all author checks. No compiler/native/Clang/source or graph replay; first attempt stopped before graph loading. Early index/tag precision is separately mandatory d16cd8d5.",
+  "original_209_artifacts_unchanged": true,
+  "independent_peer_approval_pending": true
+}

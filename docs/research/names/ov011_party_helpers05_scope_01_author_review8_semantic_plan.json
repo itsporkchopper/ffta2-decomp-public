@@ -1,0 +1,1879 @@
+{
+  "status": "FROZEN_EARLY_DECLARATION_MAP_NO_PROPOSED_SOURCES_OR_COMPILER",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/map.tsv",
+    "sha256": "6d083aaabec70046cf1541a816f41b5359678d4df5a46c1e15dbf2e2b21d05c2",
+    "bytes": 29798
+  },
+  "Root_current_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/current/receipt.json",
+    "sha256": "4c2cc048ed3ce1e534540f8642d85dde7e43b16611be8bf98fe778fd34c6c98d",
+    "bytes": 9078
+  },
+  "source_receiver_basis": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/source_and_receiver_basis.json",
+    "sha256": "8b45ce5e3714f76f47d990330bfcc31293e0ebb444dbdd9c2a0a7f871bd91ad2",
+    "bytes": 43092
+  },
+  "rows": [
+    {
+      "function_symbol": "PartyMenu_PollSelectionWindowState",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuSelectionWindowAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        8
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PollSelectionWindowState",
+      "scope": "field:Self.obj",
+      "old": "obj",
+      "new": "context",
+      "evidence": "Whole existing u32** at+0x7c copied from the certified parent initializer; accesses the existing task/control context, with no repaired pointer type or complete context extent.",
+      "observation_indices": [
+        1
+      ],
+      "declared_types": [
+        "u32 **"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PollSelectionWindowState",
+      "scope": "field:Self.h",
+      "old": "h",
+      "new": "selectionObjectId",
+      "evidence": "Whole void* carrier at+0x80 is the opaque value passed to Obj_*ById lookup/open/close/current/destruction APIs; type, invalid-ID and object lifecycle behavior unchanged.",
+      "observation_indices": [
+        2
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PollSelectionWindowState",
+      "scope": "field:Self.h59a",
+      "old": "h59a",
+      "new": "selectedChoiceId",
+      "evidence": "Whole u16 at+0x59a receives the selected raw choice ID, is reset0 on cancellation, and compares with0x0e. No choice/action category or range guarantee.",
+      "observation_indices": [
+        5
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitEntryOverlayMessage",
+      "scope": "param:chk",
+      "old": "o",
+      "new": "unit",
+      "evidence": "Inline helper operand is the unchanged Unit_GetProperty(...,8) unit carrier; mask0x200 gameplay policy remains unknown.",
+      "observation_indices": [
+        10
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitEntryOverlayMessage",
+      "scope": "local:PartyMenu_HandleUnitEntryOverlayMessage:line21",
+      "old": "p",
+      "new": "textureRect",
+      "evidence": "Exact UiTexture_GetRect result; width is read only when nonnull.",
+      "observation_indices": [
+        13
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitEntryOverlayMessage",
+      "scope": "local:PartyMenu_HandleUnitEntryOverlayMessage:line22",
+      "old": "v",
+      "new": "rectWidth",
+      "evidence": "Existing width-or-zero signed32 intermediate before right-shift and signed16 half-width store.",
+      "observation_indices": [
+        14
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitEntryOverlayMessage",
+      "scope": "local:PartyMenu_HandleUnitEntryOverlayMessage:line41",
+      "old": "obj",
+      "new": "context",
+      "evidence": "Existing menu-context byte pointer at self+0x7c supplies runtime entry pointers/count; no whole owner type.",
+      "observation_indices": [
+        15
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitEntryOverlayMessage",
+      "scope": "local:PartyMenu_HandleUnitEntryOverlayMessage:line42",
+      "old": "e",
+      "new": "entry",
+      "evidence": "Existing entry byte pointer provides unit and position words; no new entry layout/extent.",
+      "observation_indices": [
+        16
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_TransferStagedAnimation",
+      "scope": "type",
+      "old": "Ent",
+      "new": "MenuUnitStagingEntryAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        24
+      ],
+      "declared_types": [
+        "struct Ent"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_TransferStagedAnimation",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuUnitTransferContextAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        30
+      ],
+      "declared_types": [
+        "struct G"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_TransferStagedAnimation",
+      "scope": "field:Ent.b4",
+      "old": "b4",
+      "new": "projectionInstance",
+      "evidence": "Complete declared84-byte span+4..+58 is exactly initialized by SpriteInstance_InitForProjection(0x54 bytes) and passed to the unchanged attachment ABI; no new struct layout or ownership.",
+      "observation_indices": [
+        21
+      ],
+      "declared_types": [
+        "u8[84]"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_TransferStagedAnimation",
+      "scope": "field:Ent.p58",
+      "old": "p58",
+      "new": "animation",
+      "evidence": "Whole pointer+0x58 holds donor/target animation; guarded transfer and subsequent donor clear remain unchanged.",
+      "observation_indices": [
+        22
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_TransferStagedAnimation",
+      "scope": "field:G.e8",
+      "old": "e8",
+      "new": "entries",
+      "evidence": "Whole pointer at+8 supplies exact0x70-stride entry access; signed count+1 selects staging donor, distinct from stored GetExtraEntry pointer at+c.",
+      "observation_indices": [
+        26
+      ],
+      "declared_types": [
+        "Ent *"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_TransferStagedAnimation",
+      "scope": "field:G.b148",
+      "old": "b148",
+      "new": "tintCounter",
+      "evidence": "Whole signedbyte+0x148 is set0x1f here and polled/decremented/reset by complete palette consumer. It is separate anonymous state storage beyond the named36-byte header; no time units or extent change.",
+      "observation_indices": [
+        29
+      ],
+      "declared_types": [
+        "s8"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_TransferStagedAnimation",
+      "scope": "local:MenuUnitSprite_TransferStagedAnimation:line24",
+      "old": "g",
+      "new": "runtimeAccess",
+      "evidence": "Existing local address of the runtime access view; per-file view crosses separately bounded objects without enlarging any global.",
+      "observation_indices": [
+        32
+      ],
+      "declared_types": [
+        "G *"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_TransferStagedAnimation",
+      "scope": "local:MenuUnitSprite_TransferStagedAnimation:line25",
+      "old": "e",
+      "new": "stagingEntry",
+      "evidence": "Exact entries[signed count+1] donor filled by certified CreateAnimationFromEntry; not stored extraEntry, no capacity guarantee.",
+      "observation_indices": [
+        33
+      ],
+      "declared_types": [
+        "Ent *"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_TransferStagedAnimation",
+      "scope": "local:MenuUnitSprite_TransferStagedAnimation:line26",
+      "old": "p",
+      "new": "animation",
+      "evidence": "Existing donor animation pointer loaded before null/target guards; no ownership transfer of record storage.",
+      "observation_indices": [
+        34
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "MenuSpritePalette_PollTint",
+      "scope": "type",
+      "old": "Ent",
+      "new": "MenuUnitTintEntryAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        37
+      ],
+      "declared_types": [
+        "struct Ent"
+      ]
+    },
+    {
+      "function_symbol": "MenuSpritePalette_PollTint",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuUnitTintContextAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        44
+      ],
+      "declared_types": [
+        "struct G"
+      ]
+    },
+    {
+      "function_symbol": "MenuSpritePalette_PollTint",
+      "scope": "field:Ent.p58",
+      "old": "p58",
+      "new": "animation",
+      "evidence": "Whole existing entry+0x58 animation pointer; absent-animation return leaves shared counter unchanged.",
+      "observation_indices": [
+        36
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "MenuSpritePalette_PollTint",
+      "scope": "field:G.p10",
+      "old": "p10",
+      "new": "animationManager",
+      "evidence": "Whole runtime+0x10 pointer supplied to both exact palette APIs; complete retained producer provides manager. No manager/object extent inferred.",
+      "observation_indices": [
+        39
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "MenuSpritePalette_PollTint",
+      "scope": "field:G.p18",
+      "old": "p18",
+      "new": "paletteBuffer",
+      "evidence": "Whole runtime+0x18 pointer is allocated/copied by certified CopyBuffer and conditionally freed/cleared here. No successful allocation, source-buffer validity or ownership beyond actual lifecycle.",
+      "observation_indices": [
+        41
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "MenuSpritePalette_PollTint",
+      "scope": "field:G.b148",
+      "old": "b148",
+      "new": "tintCounter",
+      "evidence": "Whole signedbyte shared with donor transfer: <-1 returns0, missing animation returns1, nonnegative passes low8 to tint then decrements, negative resets conditionally and stores-1. No frame/duration guarantee.",
+      "observation_indices": [
+        43
+      ],
+      "declared_types": [
+        "s8"
+      ]
+    },
+    {
+      "function_symbol": "MenuSpritePalette_PollTint",
+      "scope": "local:MenuSpritePalette_PollTint:line23",
+      "old": "g",
+      "new": "runtimeAccess",
+      "evidence": "Local address of unchanged per-file runtime access view; named header extent remains36 bytes.",
+      "observation_indices": [
+        46
+      ],
+      "declared_types": [
+        "G *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "type",
+      "old": "Item",
+      "new": "PartyMenuUnitTypeRowAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        66
+      ],
+      "declared_types": [
+        "struct Item"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "type",
+      "old": "Obj",
+      "new": "PartyMenuUnitTypeAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        69
+      ],
+      "declared_types": [
+        "struct Obj"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "type",
+      "old": "Cur",
+      "new": "PartyMenuUnitTypeListAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        72
+      ],
+      "declared_types": [
+        "struct Cur"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuUnitTypeWindowAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        80
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "type",
+      "old": "Ent",
+      "new": "PartyMenuUnitTypeChoiceMetadataAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        90
+      ],
+      "declared_types": [
+        "struct Ent"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "field:Item.w0",
+      "old": "w0",
+      "new": "textPointer",
+      "evidence": "Whole u32 encoded-text pointer carrier from Msg_GetString, retaining original pointer/scalar prototype and signed flags.",
+      "observation_indices": [
+        47
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "field:Item.h4",
+      "old": "h4",
+      "new": "unitTypeId",
+      "evidence": "Whole u16 row type selector compared with Unit_GetProperty(...,6); no inferred job/race label.",
+      "observation_indices": [
+        48
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "field:Obj.b6",
+      "old": "b6",
+      "new": "unitTypeId",
+      "evidence": "Whole unit byte+6 is exactly Unit_GetProperty selector6; temporarily mutated for derived-property differences and restored.",
+      "observation_indices": [
+        68
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "field:Cur.h9e",
+      "old": "h9e",
+      "new": "columnCount",
+      "evidence": "Whole signed16+0x9e is exactly columnCount in complete ConfigureGrid consumer; divide-by-zero and signed behavior unchanged.",
+      "observation_indices": [
+        71
+      ],
+      "declared_types": [
+        "s16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "field:Self.o",
+      "old": "o",
+      "new": "listChild",
+      "evidence": "Whole existing pointer+0x7c passed to UiList grid/selection operations; no allocation/class extent guarantee.",
+      "observation_indices": [
+        74
+      ],
+      "declared_types": [
+        "Cur *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "field:Self.h1fe",
+      "old": "h1fe",
+      "new": "rowClearCount",
+      "evidence": "Whole signed16+0x1fe controls only this routine clear length count*16; append loop does not use it as a bounds check, so no capacity guarantee.",
+      "observation_indices": [
+        76
+      ],
+      "declared_types": [
+        "s16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "field:Self.w214",
+      "old": "w214",
+      "new": "selectionIndex",
+      "evidence": "Whole signed32 is initialized0, receives matching row index, then passed to existing list selection helper.",
+      "observation_indices": [
+        78
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "field:Self.p218",
+      "old": "p218",
+      "new": "rows",
+      "evidence": "Whole typed pointer supplies exact existing16-byte row storage; allocation/capacity and unchecked append quirks stay.",
+      "observation_indices": [
+        79
+      ],
+      "declared_types": [
+        "Item *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "field:Ent.b3",
+      "old": "b3",
+      "new": "unitTypeId",
+      "evidence": "Whole metadata byte feeds row type and temporary unit byte6; h0/category/filter fields remain raw.",
+      "observation_indices": [
+        83
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "field:Ent.b6",
+      "old": "b6",
+      "new": "firstAbilityGroupId",
+      "evidence": "Whole byte is the first optional Unit_SummarizeAbilityGroupLearning group operand; active only with its nonzero threshold.",
+      "observation_indices": [
+        86
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "field:Ent.b7",
+      "old": "b7",
+      "new": "firstGroupCountThreshold",
+      "evidence": "Whole byte compares against actual returned high-bit-marked ability count, not progressSum/limitSum or an inferred gameplay category.",
+      "observation_indices": [
+        87
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "field:Ent.b8",
+      "old": "b8",
+      "new": "secondAbilityGroupId",
+      "evidence": "Whole byte is the second optional group operand, independently gated with nonzero threshold.",
+      "observation_indices": [
+        88
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "field:Ent.b9",
+      "old": "b9",
+      "new": "secondGroupCountThreshold",
+      "evidence": "Whole byte is the second marked-count threshold; no availability policy beyond exact comparison.",
+      "observation_indices": [
+        89
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "local:PartyMenu_BuildUnitTypeRows:line81",
+      "old": "it",
+      "new": "row",
+      "evidence": "Existing current16-byte output row pointer; unchecked count/flags remain.",
+      "observation_indices": [
+        92
+      ],
+      "declared_types": [
+        "Item *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "local:PartyMenu_BuildUnitTypeRows:line82",
+      "old": "obj",
+      "new": "unit",
+      "evidence": "Existing selected unit carrier used by certified unit getters/derived calculations; null/compact-record behavior unchanged.",
+      "observation_indices": [
+        93
+      ],
+      "declared_types": [
+        "Obj *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "local:PartyMenu_BuildUnitTypeRows:line83",
+      "old": "e",
+      "new": "choiceMetadata",
+      "evidence": "Exact metadata row pointer returned by unchanged lookup; no full table ownership/count inferred.",
+      "observation_indices": [
+        94
+      ],
+      "declared_types": [
+        "Ent *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "local:PartyMenu_BuildUnitTypeRows:line87",
+      "old": "c",
+      "new": "originalUnitTypeId",
+      "evidence": "Narrow original selector6 byte saved for temporary byte6 mutation/restoration; no new enum.",
+      "observation_indices": [
+        98
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "local:PartyMenu_BuildUnitTypeRows:line91",
+      "old": "name",
+      "new": "equipmentBytes",
+      "evidence": "Complete existing10-byte array copies Unit_GetProperty0x25/37 exact unit+44 ten-byte equipment storage, then forwards unchanged; name does not imply text.",
+      "observation_indices": [
+        102
+      ],
+      "declared_types": [
+        "u8[10]"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "local:PartyMenu_BuildUnitTypeRows:line92",
+      "old": "sz",
+      "new": "learningTotals",
+      "evidence": "Complete two-u16 array is fully cleared/written as progressSum and limitSum by certified summary receiver; zero divisor/equality and narrowing remain.",
+      "observation_indices": [
+        103
+      ],
+      "declared_types": [
+        "u16[2]"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildUnitTypeRows",
+      "scope": "local:PartyMenu_BuildUnitTypeRows:line200",
+      "old": "k",
+      "new": "fallbackUnitTypeId",
+      "evidence": "Existing local0x34 value assigned to row unitTypeId and corresponding message calculation; no inferred gameplay type meaning.",
+      "observation_indices": [
+        105
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "type",
+      "old": "Rec",
+      "new": "PartyMenuAbilityListAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        108
+      ],
+      "declared_types": [
+        "struct Rec"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "type",
+      "old": "In",
+      "new": "PartyMenuAbilityContextAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        116
+      ],
+      "declared_types": [
+        "struct In"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "type",
+      "old": "Obj",
+      "new": "PartyMenuAbilityElementAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        119
+      ],
+      "declared_types": [
+        "struct Obj"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuAbilityWindowAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        137
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "field:In.h5ec",
+      "old": "h5ec",
+      "new": "viewCode",
+      "evidence": "Whole u16+5ec matches certified ProcessTask current view code; exact0x10 comparison retained.",
+      "observation_indices": [
+        110
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "field:In.w5f4",
+      "old": "w5f4",
+      "new": "viewArgument0",
+      "evidence": "Whole u32+5f4 is first raw view argument in complete ProcessTask/ProcessViewRequest producer; no specific mode policy.",
+      "observation_indices": [
+        112
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "field:In.w5f8",
+      "old": "w5f8",
+      "new": "viewArgument1",
+      "evidence": "Whole u32+5f8 is second raw view argument; stored request word remains uninterpreted.",
+      "observation_indices": [
+        113
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "field:In.h600",
+      "old": "h600",
+      "new": "returnViewCode",
+      "evidence": "Whole u16+600 is copied into requestedViewCode by complete ProcessTask after current view closes; default1 and raw4/5/0x11 values retained. It is not the distinct requestedViewCode at+5ee.",
+      "observation_indices": [
+        115
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "field:Self.h1c",
+      "old": "h1c",
+      "new": "x",
+      "evidence": "Whole signed16 rectangle X at+1c matched by complete SetRect receiver; no coordinate-unit or bounds repair.",
+      "observation_indices": [
+        121
+      ],
+      "declared_types": [
+        "s16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "field:Self.h20",
+      "old": "h20",
+      "new": "width",
+      "evidence": "Whole u16+20 passed as existing rectangle width; no successful display promise.",
+      "observation_indices": [
+        123
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "field:Self.h22",
+      "old": "h22",
+      "new": "height",
+      "evidence": "Whole u16+22 used as rectangle height and vertical-placement subtraction; per-TU signedness retained.",
+      "observation_indices": [
+        124
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "field:Self.rec",
+      "old": "rec",
+      "new": "listChild",
+      "evidence": "Whole pointer+7c passed to actual UiList grid/selection/hit APIs; list byte+b9 policy remains raw.",
+      "observation_indices": [
+        126
+      ],
+      "declared_types": [
+        "Rec *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "field:Self.in",
+      "old": "in",
+      "new": "context",
+      "evidence": "Whole pointer+84 points at shared current-view arguments/request fields; no whole global extent.",
+      "observation_indices": [
+        128
+      ],
+      "declared_types": [
+        "In *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "field:Self.w204",
+      "old": "w204",
+      "new": "requestArgument0",
+      "evidence": "Whole u32+204 receives argument0 from complete ProcessViewRequest and is copied into context argument1 on raw ability mode0x65.",
+      "observation_indices": [
+        130
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "field:Self.w208",
+      "old": "w208",
+      "new": "abilityListMode",
+      "evidence": "Whole u32+208 is the same mode consumed by complete BuildAbilityRows; raw63/64/65 distinctions unchanged.",
+      "observation_indices": [
+        131
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "field:Self.w214",
+      "old": "w214",
+      "new": "selectionIndex",
+      "evidence": "Whole u32+214 is initialized0 and supplied as the existing out-selection-index carrier to BuildAbilityRows; pointer/scalar signedness unchanged.",
+      "observation_indices": [
+        133
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "local:PartyMenu_PrepareAbilityListWindow:line64",
+      "old": "in",
+      "new": "context",
+      "evidence": "Local alias of exact+84 context pointer.",
+      "observation_indices": [
+        139
+      ],
+      "declared_types": [
+        "In *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "local:PartyMenu_PrepareAbilityListWindow:line65",
+      "old": "out",
+      "new": "headingMessageId",
+      "evidence": "Whole u16 output message selector from BuildAbilityRows is forwarded to Msg_GetString, with existing narrowing/zero behavior.",
+      "observation_indices": [
+        140
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "local:PartyMenu_PrepareAbilityListWindow:line66",
+      "old": "r",
+      "new": "listChild",
+      "evidence": "Existing list pointer local is retained even though unused; no new use or initialization.",
+      "observation_indices": [
+        141
+      ],
+      "declared_types": [
+        "Rec *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "local:PartyMenu_PrepareAbilityListWindow:line67",
+      "old": "r4",
+      "new": "useAlternateElements",
+      "evidence": "Local0/1 branch value chooses exact element15/14 vs10/f and is mirrored into raw signed1-bit f20. No whole storage policy/enum inferred.",
+      "observation_indices": [
+        142
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "local:PartyMenu_PrepareAbilityListWindow:line68",
+      "old": "r5",
+      "new": "paletteIndex",
+      "evidence": "Existing u8 operand of SetPaletteIndex, initially0 and1 only in rawmode0x64; no palette identity guarantee.",
+      "observation_indices": [
+        143
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "local:PartyMenu_PrepareAbilityListWindow:line69",
+      "old": "v",
+      "new": "textureRectIndex",
+      "evidence": "Existing u8 image-rectangle index carrier, optionally incremented for raw63/64 then forwarded to setter.",
+      "observation_indices": [
+        144
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "local:PartyMenu_PrepareAbilityListWindow:line70",
+      "old": "o",
+      "new": "element",
+      "evidence": "Existing FindById result used as text/image element, no ownership or nonnull promise.",
+      "observation_indices": [
+        145
+      ],
+      "declared_types": [
+        "Obj *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_PrepareAbilityListWindow",
+      "scope": "local:PartyMenu_PrepareAbilityListWindow:line132",
+      "old": "h22",
+      "new": "height",
+      "evidence": "Local u16 rectangle-height copy used by existing bottom-boundary arithmetic.",
+      "observation_indices": [
+        148
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitRecordActionMessage",
+      "scope": "type",
+      "old": "Flags",
+      "new": "PartyMenuRecordActionFlags",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        152
+      ],
+      "declared_types": [
+        "struct Flags"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitRecordActionMessage",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuRecordActionWindowAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        164
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitRecordActionMessage",
+      "scope": "type",
+      "old": "Ctx",
+      "new": "PartyMenuRecordActionContextAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        167
+      ],
+      "declared_types": [
+        "struct Ctx"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitRecordActionMessage",
+      "scope": "field:Flags.f0",
+      "old": "f0",
+      "new": "messageLoadRequested",
+      "evidence": "Whole signed1-bit set only when this state machine calls Msg_LoadGroup, later gates unload then clears; no completed-load/ownership guarantee.",
+      "observation_indices": [
+        150
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitRecordActionMessage",
+      "scope": "field:Flags.f1",
+      "old": "f1",
+      "new": "repeatRosterCopy",
+      "evidence": "Whole signed1-bit gates return from state17 to actual roster-copy state12 and associated cursor suspension; state6 sets it only for raw action0xc. No gameplay action/service identity.",
+      "observation_indices": [
+        151
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitRecordActionMessage",
+      "scope": "field:Self.ctx",
+      "old": "ctx",
+      "new": "context",
+      "evidence": "Whole byte-pointer+7c is the original message-supplied record-action context; raw byte offsets and casts retained.",
+      "observation_indices": [
+        154
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitRecordActionMessage",
+      "scope": "field:Self.h",
+      "old": "h",
+      "new": "messageObjectId",
+      "evidence": "Whole void* carrier stores existing selection/message object IDs and is passed to unchanged ById polling APIs; no pointer/prototype repair.",
+      "observation_indices": [
+        155
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitRecordActionMessage",
+      "scope": "field:Self.a84",
+      "old": "a84",
+      "new": "messageGroupId",
+      "evidence": "Whole u32 group0x30 selector passed to load-state/load/unload operations; bank/source operand a88 remains raw.",
+      "observation_indices": [
+        156
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitRecordActionMessage",
+      "scope": "field:Self.h8c",
+      "old": "h8c",
+      "new": "actionRequestCode",
+      "evidence": "Whole u16 raw request copied from caller to context+5ee; exact8/c/a tests unchanged, no action enum labels.",
+      "observation_indices": [
+        158
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitRecordActionMessage",
+      "scope": "field:Self.h8e",
+      "old": "h8e",
+      "new": "resultMessageId",
+      "evidence": "Whole u16 chosen by exact copy-result branches and passed to CreateMessageWindow; no dialogue contents.",
+      "observation_indices": [
+        159
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitRecordActionMessage",
+      "scope": "field:Self.st",
+      "old": "st",
+      "new": "phase",
+      "evidence": "Whole u8 explicit internal phase selector; all raw0..0x14 states/order unchanged.",
+      "observation_indices": [
+        161
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitRecordActionMessage",
+      "scope": "field:Ctx.p6c",
+      "old": "p6c",
+      "new": "selectedEntry",
+      "evidence": "Whole void**+6c is the same selected-entry pointer as certified ProcessTask, whose first word is the unit; no larger entry extent.",
+      "observation_indices": [
+        166
+      ],
+      "declared_types": [
+        "void **"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitRecordActionMessage",
+      "scope": "param:chk",
+      "old": "o",
+      "new": "unit",
+      "evidence": "Existing inline Unit_GetProperty operand; mask0x200 identity remains unknown.",
+      "observation_indices": [
+        168
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitRecordActionMessage",
+      "scope": "local:PartyMenu_HandleUnitRecordActionMessage:line139",
+      "old": "r",
+      "new": "randomValue",
+      "evidence": "Existing Rand_NextU32 result used only for original%3 message variation; no content/PRNG promise.",
+      "observation_indices": [
+        174
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitRecordActionMessage",
+      "scope": "local:PartyMenu_HandleUnitRecordActionMessage:line203",
+      "old": "r",
+      "new": "copyResult",
+      "evidence": "Existing raw result from certified CopySelectedUnitToRoster; zero/nonzero and1-vs-other branches stay exact.",
+      "observation_indices": [
+        175
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CreateSelectionWindow",
+      "scope": "type",
+      "old": "ListA",
+      "new": "PartyMenuSelectionInputAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        200
+      ],
+      "declared_types": [
+        "struct ListA"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CreateSelectionWindow",
+      "scope": "type",
+      "old": "ListB",
+      "new": "PartyMenuChoiceRowsAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        181
+      ],
+      "declared_types": [
+        "struct ListB"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CreateSelectionWindow",
+      "scope": "field:ListA.u1b",
+      "old": "u1b",
+      "new": "initialSelectionIndex",
+      "evidence": "Whole u8 input+1b is restored from matching raw choice ID; complete creator clamps it against count and stores initial selection. Zero-count wrap/partial clears remain.",
+      "observation_indices": [
+        192
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CreateSelectionWindow",
+      "scope": "local:PartyMenu_CreateSelectionWindow:line41",
+      "old": "a",
+      "new": "selectionInput",
+      "evidence": "Full existing0x4c stack configuration input is cleared then passed to certified creator; individual opaque policy/geometry fields remain raw.",
+      "observation_indices": [
+        202
+      ],
+      "declared_types": [
+        "ListA"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CreateSelectionWindow",
+      "scope": "local:PartyMenu_CreateSelectionWindow:line42",
+      "old": "b",
+      "new": "choiceRows",
+      "evidence": "Existing count/partial-array access view at self+88 or+d4; only populated prefixes are proved. The256-entry fields/tail stay raw.",
+      "observation_indices": [
+        203
+      ],
+      "declared_types": [
+        "ListB *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CreateViewChoiceWindow",
+      "scope": "type",
+      "old": "ListA",
+      "new": "PartyMenuSelectionInputAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        230
+      ],
+      "declared_types": [
+        "struct ListA"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CreateViewChoiceWindow",
+      "scope": "type",
+      "old": "ListB",
+      "new": "PartyMenuChoiceRowsAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        211
+      ],
+      "declared_types": [
+        "struct ListB"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CreateViewChoiceWindow",
+      "scope": "field:ListA.u1b",
+      "old": "u1b",
+      "new": "initialSelectionIndex",
+      "evidence": "Whole u8 input+1b is restored from matching raw choice ID; complete creator clamps it against count and stores initial selection. Zero-count wrap/partial clears remain.",
+      "observation_indices": [
+        222
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CreateViewChoiceWindow",
+      "scope": "local:PartyMenu_CreateViewChoiceWindow:line41",
+      "old": "a",
+      "new": "selectionInput",
+      "evidence": "Full existing0x4c stack configuration input is cleared then passed to certified creator; individual opaque policy/geometry fields remain raw.",
+      "observation_indices": [
+        232
+      ],
+      "declared_types": [
+        "ListA"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CreateViewChoiceWindow",
+      "scope": "local:PartyMenu_CreateViewChoiceWindow:line42",
+      "old": "b",
+      "new": "choiceRows",
+      "evidence": "Existing count/partial-array access view at self+88 or+d4; only populated prefixes are proved. The256-entry fields/tail stay raw.",
+      "observation_indices": [
+        233
+      ],
+      "declared_types": [
+        "ListB *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "type",
+      "old": "Obj",
+      "new": "PartyMenuEquipmentUnitAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        238
+      ],
+      "declared_types": [
+        "struct Obj"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "type",
+      "old": "P6",
+      "new": "PartyMenuEquipmentEntryAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        242
+      ],
+      "declared_types": [
+        "struct P6"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "type",
+      "old": "Ctx",
+      "new": "PartyMenuEquipmentContextAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        245
+      ],
+      "declared_types": [
+        "struct Ctx"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuEquipmentReplacementAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        258
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "field:Obj.h44",
+      "old": "h44",
+      "new": "equipmentSlots",
+      "evidence": "Complete five-u16 ten-byte storage matches Unit_GetProperty0x25 at unit+44; all five loop indices use this existing span. No item validity guarantee.",
+      "observation_indices": [
+        237
+      ],
+      "declared_types": [
+        "u16[5]"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "field:P6.o",
+      "old": "o",
+      "new": "unit",
+      "evidence": "Whole first pointer in existing selected-entry view; passed to actual equipment APIs.",
+      "observation_indices": [
+        239
+      ],
+      "declared_types": [
+        "Obj *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "field:P6.h66",
+      "old": "h66",
+      "new": "changedSlotMask",
+      "evidence": "Whole u16 mask gates per-slot refresh and accumulates low16 returned change bits; raw/out-of-range bits and price side effects unchanged.",
+      "observation_indices": [
+        241
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "field:Ctx.p6c",
+      "old": "p6c",
+      "new": "selectedEntry",
+      "evidence": "Whole+6c pointer matches exact current task selected-entry field; no ownership/pointee extent claim.",
+      "observation_indices": [
+        244
+      ],
+      "declared_types": [
+        "P6 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "field:Self.ctx",
+      "old": "ctx",
+      "new": "context",
+      "evidence": "Whole+7c pointer supplies existing equipment context.",
+      "observation_indices": [
+        247
+      ],
+      "declared_types": [
+        "Ctx *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "field:Self.lo",
+      "old": "lo",
+      "new": "replacementItemId",
+      "evidence": "Whole low16 bitfield is actual SetEquipmentSlot item operand; high16 remains raw and original packed layout unchanged.",
+      "observation_indices": [
+        249
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "field:Self.w90",
+      "old": "w90",
+      "new": "equipmentSlotIndex",
+      "evidence": "Whole u32 cast to u8 for helpers but compared as original wider value in loop; no range/enum validation.",
+      "observation_indices": [
+        251
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "field:Self.b99",
+      "old": "b99",
+      "new": "phase",
+      "evidence": "Whole u8+99 gets5, consumed by complete HandleEquipmentMessage phase switch; no new state numbering.",
+      "observation_indices": [
+        253
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "field:Self.b9a",
+      "old": "b9a",
+      "new": "delayCounter",
+      "evidence": "Whole u8+9a gets0x20 and is read through original signed8 view by handler; no time units or signedness repair.",
+      "observation_indices": [
+        254
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "local:PartyMenu_ApplyEquipmentReplacement:line45",
+      "old": "o",
+      "new": "unit",
+      "evidence": "Existing selected unit alias used for equipment operations.",
+      "observation_indices": [
+        260
+      ],
+      "declared_types": [
+        "Obj *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "local:PartyMenu_ApplyEquipmentReplacement:line47",
+      "old": "m",
+      "new": "changedSlotMask",
+      "evidence": "Whole returned u32 slot mask controls refresh and accumulates into original u16 field; no successful transaction guarantee.",
+      "observation_indices": [
+        262
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "local:PartyMenu_ApplyEquipmentReplacement:line48",
+      "old": "save",
+      "new": "equipmentItemId",
+      "evidence": "One existing u16 carrier first holds/restores an old slot ID, then holds replacement ID; does not claim uniformly saved/old value.",
+      "observation_indices": [
+        263
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ApplyEquipmentReplacement",
+      "scope": "local:PartyMenu_ApplyEquipmentReplacement:line49",
+      "old": "buf",
+      "new": "previousEquipmentSlots",
+      "evidence": "Complete five-u16 array copies exact ten equipment bytes then serves every original slot-refresh iteration; type/layout/unchecked source preserved.",
+      "observation_indices": [
+        264
+      ],
+      "declared_types": [
+        "u16[5]"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "type",
+      "old": "O",
+      "new": "PartyMenuSizingListAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        265,
+        266,
+        267
+      ],
+      "declared_types": [
+        "",
+        "struct O",
+        ""
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "type",
+      "old": "E",
+      "new": "PartyMenuTextRowAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        278
+      ],
+      "declared_types": [
+        "struct E"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "type",
+      "old": "E8",
+      "new": "PartyMenuCompactTextRowAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        281
+      ],
+      "declared_types": [
+        "struct E8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuListSizingWindowAccess",
+      "evidence": "Per-file existing access view only. Preserve all record widths/order, gaps, partial arrays, pointer/scalar carriers and foreign prototype uses; no complete global/class/pointee extent or ownership is introduced.",
+      "observation_indices": [
+        291
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "field:O.p7c",
+      "old": "p7c",
+      "new": "layoutChild",
+      "evidence": "Whole list+7c pointer is the actual child in ConfigureGrid/AddGridHitRects; its+24 supplies layout-element lookup. It is not labelled a parent or owned object.",
+      "observation_indices": [
+        270
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "field:E.p88",
+      "old": "p88",
+      "new": "text",
+      "evidence": "Whole pointer at+88 in exact0x94 row format is supplied by certified detailed-row producers and passed to Text_GetLineWidth.",
+      "observation_indices": [
+        276
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "field:E8.p",
+      "old": "p",
+      "new": "text",
+      "evidence": "Whole first pointer of exact8-byte compact row is supplied by compact-row producer and read as encoded text; second word remains raw.",
+      "observation_indices": [
+        279
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "field:Self.h20",
+      "old": "h20",
+      "new": "width",
+      "evidence": "Whole u16+20 passed as current window rectangle width; no bounds repair.",
+      "observation_indices": [
+        283
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "field:Self.h22",
+      "old": "h22",
+      "new": "height",
+      "evidence": "Whole u16+22 used as rectangle height and vertical placement; exact SetRect relation.",
+      "observation_indices": [
+        284
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "field:Self.o",
+      "old": "o",
+      "new": "listChild",
+      "evidence": "Whole pointer+7c supplies existing UiList width/layout/hit operations; null behavior unchanged.",
+      "observation_indices": [
+        287
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "field:Self.p218",
+      "old": "p218",
+      "new": "rowStorage",
+      "evidence": "Whole pointer selects one of two certified row formats by original nonzero flag; no new type, length or capacity.",
+      "observation_indices": [
+        290
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "param:PartyMenu_SizeListWindowToRows",
+      "old": "idx",
+      "new": "elementId",
+      "evidence": "Existing signed32 operand of UiElement_FindById; no valid ID/range guarantee or index reinterpretation.",
+      "observation_indices": [
+        294
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "param:PartyMenu_SizeListWindowToRows",
+      "old": "flag",
+      "new": "compactRows",
+      "evidence": "Original nonzero flag chooses8-byte text row versus0x94 detailed row and minimum/sixth-row rule; no normalized input/type change.",
+      "observation_indices": [
+        295
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "local:PartyMenu_SizeListWindowToRows:line48",
+      "old": "m",
+      "new": "rowWidth",
+      "evidence": "Existing maximum text/minimum width then+8/signed16 truncation; destination+ae remains raw because bounded receivers do not establish its intrinsic role.",
+      "observation_indices": [
+        297
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "local:PartyMenu_SizeListWindowToRows:line51",
+      "old": "q",
+      "new": "layoutOwnerWords",
+      "evidence": "Existing s32* word view from element+4 matches actual relative-X receiver owner pointer; word0 points to layout header. No pointer-type/extent repair.",
+      "observation_indices": [
+        300
+      ],
+      "declared_types": [
+        "s32 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "local:PartyMenu_SizeListWindowToRows:line52",
+      "old": "h22",
+      "new": "height",
+      "evidence": "Existing u16 local copy of window height.",
+      "observation_indices": [
+        301
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "local:PartyMenu_SizeListWindowToRows:line60",
+      "old": "r",
+      "new": "textWidth",
+      "evidence": "Existing LineWidth result with conditional sixth-row subtraction and maximum test.",
+      "observation_indices": [
+        302
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "local:PartyMenu_SizeListWindowToRows:line61",
+      "old": "v",
+      "new": "rowText",
+      "evidence": "Exact text pointer selected from one of two certified formats before width call.",
+      "observation_indices": [
+        303
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "local:PartyMenu_SizeListWindowToRows:line81",
+      "old": "o",
+      "new": "list",
+      "evidence": "Existing UiList pointer local, separate from self listChild field.",
+      "observation_indices": [
+        304
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "local:PartyMenu_SizeListWindowToRows:line88",
+      "old": "p",
+      "new": "layoutChild",
+      "evidence": "Existing list+7c child local supplies element collection; not a parent ownership claim.",
+      "observation_indices": [
+        305
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "local:PartyMenu_SizeListWindowToRows:line92",
+      "old": "t",
+      "new": "elementRelativeX",
+      "evidence": "Actual underdeclared GetLayoutRelativeX return uses descriptor+8 minus owner-layout+4; physical omitted argument remains.",
+      "observation_indices": [
+        306
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "local:PartyMenu_SizeListWindowToRows:line93",
+      "old": "a",
+      "new": "layoutBaseX",
+      "evidence": "Existing signed16 owner-layout+4 base-X from complete relative-X receiver; type/units remain.",
+      "observation_indices": [
+        307
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "local:PartyMenu_SizeListWindowToRows:line94",
+      "old": "b",
+      "new": "referenceX",
+      "evidence": "Existing self p24[2] signed16 value subtracted in placement formula; p24 full format remains raw.",
+      "observation_indices": [
+        308
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SizeListWindowToRows",
+      "scope": "local:PartyMenu_SizeListWindowToRows:line99",
+      "old": "t",
+      "new": "bottomBoundary",
+      "evidence": "Exact helper returns low8 of min(192, matching active text-panel Y); used to place window above it, not a generic screen-height API.",
+      "observation_indices": [
+        309
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    }
+  ],
+  "primary": 140,
+  "categories": {
+    "type": 29,
+    "field": 63,
+    "param": 4,
+    "local": 44
+  },
+  "observations": 310,
+  "selected_observations": 142,
+  "retained": 168,
+  "associated_physical_tags": 2,
+  "productive": [
+    "MenuSpritePalette_PollTint",
+    "MenuUnitSprite_TransferStagedAnimation",
+    "PartyMenu_ApplyEquipmentReplacement",
+    "PartyMenu_BuildUnitTypeRows",
+    "PartyMenu_CreateSelectionWindow",
+    "PartyMenu_CreateViewChoiceWindow",
+    "PartyMenu_HandleUnitEntryOverlayMessage",
+    "PartyMenu_HandleUnitRecordActionMessage",
+    "PartyMenu_PollSelectionWindowState",
+    "PartyMenu_PrepareAbilityListWindow",
+    "PartyMenu_SizeListWindowToRows"
+  ],
+  "noops": [
+    "PartyMenu_PollUnitCycleInput"
+  ],
+  "raw_limits": [
+    "Full9-halfword stat array remains raw: receiver writes8.",
+    "Choice arrays256/partial clears and padding remain raw; only initial selection byte named.",
+    "No opaque Item or element flag policies, property category codes, state enums or class/scene identities.",
+    "RuntimeHeader36/Unit284/anonymous state16 boundaries unchanged; staging donor count+1 is not stored extraEntry.",
+    "u32/void*/signed1-bit/low16 and hidden operands remain original.",
+    "Exact+ae field stays raw after bounded receiver chain; width-valued write alone is not semantic authority."
+  ]
+}

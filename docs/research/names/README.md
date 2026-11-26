@@ -260,3 +260,8 @@ records eleven function names and the existing hold on the three-choice menu.
 The [independent review](ov003_worldmap_helpers_03_independent_sdk_verdict.json)
 and [application receipt](ov003_worldmap_helpers_03_root_apply_receipt.json)
 cover sixteen affected C files and 52 identifier substitutions.
+
+[OV011 party menu helper bindings](ov011_party_helpers05_scope_01_author_review8_evidence.md)
+records 140 names across 11 files. The
+[review](ov011_party_helpers05_scope_01_independent_sdk_verdict.json)
+reproduced 783 identifier edits and verified 63 field spans.

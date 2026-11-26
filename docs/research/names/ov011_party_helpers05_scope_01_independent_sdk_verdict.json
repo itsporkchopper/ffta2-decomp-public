@@ -1,0 +1,52 @@
+{
+  "status": "PASS",
+  "decision": "APPROVED_EXACT_SCOPE140_MAP_AND11_ROOT_SCRATCH_FILES",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/final_metadata.json",
+    "sha256": "199c8edcd3d771d81d701f7fd2a65a38775d439f15d75c962048908f28ed42c0",
+    "bytes": 5012
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/inventory.tsv",
+    "sha256": "e59fa39a0da6146ecbd6cd495896e46ef457e66f88354ecac0c85511feb525ef",
+    "bytes": 43971
+  },
+  "map": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/map.tsv",
+    "sha256": "6d083aaabec70046cf1541a816f41b5359678d4df5a46c1e15dbf2e2b21d05c2",
+    "bytes": 29798
+  },
+  "root_scratch": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/root_check/receipt.json",
+    "sha256": "c8720b2e6ea39d91e2165aa65ffbe44788b7a4bc6c5d77eefea23ff42035dcdb",
+    "bytes": 4540
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/independent_sdk/proofs.json",
+    "sha256": "0e11fe6260122b5a76fe5fec094f6df46e341b1abab13a9962726dcf8106a78d",
+    "bytes": 28491
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/independent_sdk/report.md",
+    "sha256": "05a9469aa0cd0b2792ba2e957f0ceafae840d64feea03ca9770de2a50d2f4d2e",
+    "bytes": 1323
+  },
+  "primary": 140,
+  "associated_tags": 2,
+  "fields": 63,
+  "productive": 11,
+  "noops": 1,
+  "identifier_edits": 783,
+  "name_evidence_fixes": 0,
+  "mandatory_author_metadata_precision": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/metadata_precision.json",
+    "sha256": "d16cd8d572854343b647790d106c4c4ef3b3733cfe55c22ffd1b844b6f0d59c4",
+    "bytes": 5216
+  },
+  "mandatory_author_enclosing_precision": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_enclosing_precision/precision.json",
+    "sha256": "d6a457d39ffe06e84bef733ce42ed9403f68e020fa3d7be5c1311f027115bcb3",
+    "bytes": 2268
+  },
+  "integration": "Only exact Root rebind projection; original source/map guard, external native/fullROM gate. No global/canonical decisions, type/layout/ABI/behavior or boundary change."
+}

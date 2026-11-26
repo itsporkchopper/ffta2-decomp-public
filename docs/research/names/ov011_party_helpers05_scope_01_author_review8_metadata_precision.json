@@ -1,0 +1,95 @@
+{
+  "status": "ADDITIVE_AUTHOR_METADATA_ONLY_NO_MAP_OR_SOURCE_CHANGE",
+  "original_draft": {
+    "plan.py": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/drafts/01_before_observation_index_precision/plan.py",
+      "sha256": "2717cd4033d7d98a583280e052ea6fd7e0a7f76841dd25546b3f0e25211d3702",
+      "bytes": 29669
+    },
+    "semantic_plan.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/drafts/01_before_observation_index_precision/semantic_plan.json",
+      "sha256": "db818d377b9b33e4ea8f2372d33071e60b714876e6a1150a55fdea93d76e5edd",
+      "bytes": 61910
+    },
+    "coverage.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/drafts/01_before_observation_index_precision/coverage.json",
+      "sha256": "e0404d6d79a2bd745e3bd86f96e28f3476c7fef8a59113b9378798593c6f4b33",
+      "bytes": 330482
+    },
+    "field_spans.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/drafts/01_before_observation_index_precision/field_spans.json",
+      "sha256": "d08f84be482046e22f5e83031ef94ded25064ce13d7bbf7f437df687dc44d9c9",
+      "bytes": 98592
+    },
+    "map.tsv": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/drafts/01_before_observation_index_precision/map.tsv",
+      "sha256": "6d083aaabec70046cf1541a816f41b5359678d4df5a46c1e15dbf2e2b21d05c2",
+      "bytes": 29798
+    },
+    "early_component.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/drafts/01_before_observation_index_precision/early_component.json",
+      "sha256": "f74f027cfda7a61d79244d944e3121961f84b64699af22d348acbcdd16a5ad36",
+      "bytes": 1282
+    },
+    "plan_run.log": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/drafts/01_before_observation_index_precision/plan_run.log",
+      "sha256": "01d230032cc89e4ea40b20b49d33705818f9220ab8a876cfb80828df7082c2fa",
+      "bytes": 1057
+    }
+  },
+  "current": {
+    "plan.py": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/plan.py",
+      "sha256": "47ededb96e2d18c4b98886faaa3f6ef30af55defcc3a2569a92df72ec52e4099",
+      "bytes": 29767
+    },
+    "semantic_plan.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/semantic_plan.json",
+      "sha256": "9ee3d0b19d91b42a23ef015cd78ef5a4ff37aa950e34aa7259d9f8cb11441b67",
+      "bytes": 61893
+    },
+    "coverage.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/coverage.json",
+      "sha256": "41ea9f82380ada7b3953254dd17d4984cde1ea9abc8466a374a1e06a03c7fb22",
+      "bytes": 330420
+    },
+    "field_spans.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/field_spans.json",
+      "sha256": "d08f84be482046e22f5e83031ef94ded25064ce13d7bbf7f437df687dc44d9c9",
+      "bytes": 98592
+    },
+    "map.tsv": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/map.tsv",
+      "sha256": "6d083aaabec70046cf1541a816f41b5359678d4df5a46c1e15dbf2e2b21d05c2",
+      "bytes": 29798
+    },
+    "early_component.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/early_component.json",
+      "sha256": "09e5699db2173a1572bfe53aac4a1d26bc34c5648ba7595bdad577612c4834e6",
+      "bytes": 1282
+    },
+    "plan_run.log": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/plan_run.log",
+      "sha256": "a95f4dfc0c1168987023558eda1bafc28952bc08de4636661d117115e30b2575",
+      "bytes": 1057
+    }
+  },
+  "observation_index": "Initial metadata helper e31378 exited0, but extend-generator indexing used changing list length. Corrected metadata-only run 3ef249 exited0. All310 indices now unique contiguous;140 primary+2tags selected and168 retained. Map/fields and all role tuples byte-exact; no proposed source/compiler variant.",
+  "physical_tags": [
+    {
+      "owner": "PartyMenu_SizeListWindowToRows",
+      "offset": 35,
+      "kind": "forward declaration in typedef struct O O;",
+      "new": "PartyMenuSizingListAccess"
+    },
+    {
+      "owner": "PartyMenu_SizeListWindowToRows",
+      "offset": 47,
+      "kind": "complete definition struct O",
+      "new": "PartyMenuSizingListAccess"
+    }
+  ],
+  "overrides": "Only kind labels in frozen field_spans/coverage: first O is forward, second is definition. Count2, exact offsets/connection/map unchanged. Initial immediate-suffix test missed trailing typedef O before semicolon.",
+  "ad_hoc_readonly_diagnostics": "A read-only post-summary check had an accidental leading plus before oldrows; no output artifacts or source writes. Another read-only inspection stopped on nonexistent history_precision.json after printing existing fields; actual file is full_history_precision.json. Neither is a compiler/source observation.",
+  "compiler_native_Git_cache_production_actions": 0
+}

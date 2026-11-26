@@ -23,9 +23,10 @@ bindings across 54 maps.
 
 Eleven World Map helper names cleared independent review (398a3188)
 and were applied with sixteen native source matches (baf3d393).
-The next OV011 scope map has an independently reproduced 783 edits
-across eleven files (3f712750). OV009 save-menu data investigation
-has nine additional matched receiver bodies (0821ae66, b8395ac6).
+The OV011 scope map cleared independent review (d5731ff9) and was
+applied with 140 bindings and 783 edits in eleven native matches
+(dc62cb7c). OV009 save-menu data has ten author proposals and one
+hold pending independent review (b0f0952c).
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
