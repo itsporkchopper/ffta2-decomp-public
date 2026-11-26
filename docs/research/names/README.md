@@ -161,3 +161,8 @@ with 42 native matches and 24 source moves.
 The [combined OV011, Title, and Staff Roll ROM gate](ov011_title_staff_combined_gate.json)
 passed at `8976e493`. All 60 affected source hashes and 42 linked export
 bounds agree with their recorded inputs.
+
+[OV011 DSL resources and sprite context](ov011_party_data_recon_02_evidence.md)
+records three data aliases. The independently reviewed [menu sprite heap ID](ov011_party_dfc_boundary_01_evidence.md)
+occupies four bytes and precedes the 32-byte anonymous BSS range.
+All ten changed files passed their [native checks](ov011_party_data_recon_02_native_receipt.json).

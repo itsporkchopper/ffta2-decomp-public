@@ -1,0 +1,18 @@
+symbol	priority	linked_bytes	metadata_justification
+data_ov011_02143c4c	first_tranche_metadata_candidate	20	Five exact pointer relocations cover all20 bytes, to five separate16-byte records; one registered consumer. Indexed use and descriptor contract await fresh body.
+data_ov011_02143ca8	separate_analysis_lead_or_existing_hold	36	Canonical drop stays unresolved. Exact linked36-byte interval is not proof the old broader lifecycle context ends here; old+0x14c spans adjacent ccc export.
+data_ov011_02143bb0	first_tranche_metadata_candidate	16	Distinct16-byte initialized record; its sole qualified incoming reference is one table slot in c4c. No record contents, purpose, equal-byte merging or lifecycle inferred.
+data_ov011_02143bc0	first_tranche_metadata_candidate	16	Distinct16-byte initialized record; its sole qualified incoming reference is one table slot in c4c. No record contents, purpose, equal-byte merging or lifecycle inferred.
+data_ov011_02143bd0	first_tranche_metadata_candidate	16	Distinct16-byte initialized record; its sole qualified incoming reference is one table slot in c4c. No record contents, purpose, equal-byte merging or lifecycle inferred.
+data_ov011_02143be0	first_tranche_metadata_candidate	16	Distinct16-byte initialized record; its sole qualified incoming reference is one table slot in c4c. No record contents, purpose, equal-byte merging or lifecycle inferred.
+data_ov011_02143bf0	first_tranche_metadata_candidate	16	Distinct16-byte initialized record; its sole qualified incoming reference is one table slot in c4c. No record contents, purpose, equal-byte merging or lifecycle inferred.
+data_ov011_02143c00	separate_analysis_lead_or_existing_hold	60	Exact60-byte rodata export, not64;13 qualified outgoing function-pointer relocations plus one consumer. Do not assume complete uniform table from relocations alone.
+data_ov011_02143c40	first_tranche_metadata_candidate	12	Tight12-byte initialized interval; one registered consumer. Encoding/resource role remains unclassified.
+data_ov011_02143c60	first_tranche_metadata_candidate	8	Tight8-byte initialized interval; common registered loader consumer; resource noun/termination/tail not yet inspected.
+data_ov011_02143c68	first_tranche_metadata_candidate	16	Tight16-byte initialized interval; common registered loader consumer; resource noun/termination/tail not yet inspected.
+data_ov011_02143c78	first_tranche_metadata_candidate	12	Tight12-byte initialized interval; common registered loader consumer; resource noun/termination/tail not yet inspected.
+data_ov011_02143c84	separate_analysis_lead_or_existing_hold	12	Exact12-byte initialized interval; consumer also references canonical-held ca8; resource domain needs full primary evidence.
+data_ov011_02143c90	separate_analysis_lead_or_existing_hold	16	Exact16-byte initialized interval; consumer also references canonical-held ca8; resource domain needs full primary evidence.
+data_ov011_02143ccc	separate_analysis_lead_or_existing_hold	300	Exact300-byte BSS interval; one direct reference and old overlapping ca8 research claim. Logical owner/parent boundary unproved.
+data_ov011_02143df8	separate_analysis_lead_or_existing_hold	4	Exact4-byte BSS export with7 qualified references; pointer/flag/lifecycle role unknown until fresh consumers.
+data_ov011_02143dfc	separate_analysis_lead_or_existing_hold	36	Exact36-byte terminal BSS export; graph1MiB is fallback only. Three references do not prove all36-byte logical owner.

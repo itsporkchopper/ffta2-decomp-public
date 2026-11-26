@@ -1,0 +1,44 @@
+{
+  "status": "AUTHOR_ESSENTIAL_DURABLE_REQUIREMENTS_PEER_GOVERNS",
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_02/metadata_review8/semantic_author/bounds_role_ABI_proofs.json",
+      "sha256": "6cac873558edc686374362323e16951dbe317a03a1ce5f71c27721eed4504635",
+      "bytes": 9866
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_02/metadata_review8/semantic_author/unresolved.tsv",
+      "sha256": "4662e89751213a3541a50a864a6eb05210fb07069708a8c43befcaa6527db8a1",
+      "bytes": 700
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_02/metadata_review8/semantic_author/out.tsv",
+      "sha256": "7ca2df24517a17a4ce2ebf8e2289600064739d71b79abd644cec4575b8deca0e",
+      "bytes": 1718
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_02/metadata_review8/semantic_author/source_effects_and_history.json",
+      "sha256": "8ee8f0684c48c42da22477fd7aed4de73eb0fb776de8facf94cd71b49b2c41b7",
+      "bytes": 1266210
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_02/metadata_review8/semantic_author/evidence.md",
+      "sha256": "ea8d19c85db758bb864205b871d51274785cdccde91061ea809a1b531c57614a",
+      "bytes": 3020
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_02/metadata_review8/semantic_author/report.md",
+      "sha256": "4cfb7f3fc5ffdedad5fcc9bf013bf39163eb207e76e5c44dae045ed5f958f681",
+      "bytes": 255
+    }
+  ],
+  "preserve": [
+    "Whole12/16/4-byte accepted owners and unchanged metadata/ABI/voidwrapperr0 proof.",
+    "CCC300 with284prefix/no classified16tail; DFC36 with4word/no classified32tail; no boundary authority.",
+    "Exactca8/43858canonicaldrops and missingca8coverage; no scene/context naming based on wrapper.",
+    "Finalmetadata/inventory/model/currentbrief/originalimage/qualifiedword pins; no raw resource/asset/text dumps."
+  ],
+  "canonical_append": "Only3keep rows after independent review; holdrows remainresearch history,not canonical drops/resolutions."
+}

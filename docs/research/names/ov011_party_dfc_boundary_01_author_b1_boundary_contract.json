@@ -1,0 +1,74 @@
+{
+  "status": "FUTURE_CONDITIONAL_SPLIT_NOT_APPLICATION_APPROVAL",
+  "module": "ov011",
+  "old_symbol": "data_ov011_02143dfc",
+  "proposed_name": "gMenuSpritesHeapId",
+  "old_kind": "bss",
+  "old_row": "data_ov011_02143dfc kind:bss addr:0x02143dfc",
+  "old_linked_bytes": 36,
+  "proved_span": [
+    34881020,
+    34881024
+  ],
+  "proved_bytes": 4,
+  "anonymous_tail": [
+    34881024,
+    34881056
+  ],
+  "tail_bytes": 32,
+  "anonymous_insert_row": "data_ov011_02143e00 kind:bss addr:0x02143e00",
+  "end_kind": "actual_module_bss_end_no_successor_symbol",
+  "module_bss": [
+    34880672,
+    34881056
+  ],
+  "alignment": 32,
+  "source_BSS_cuts": [],
+  "allkind_inside": [
+    {
+      "row": "data_ov011_02143dfc kind:bss addr:0x02143dfc",
+      "line": 255,
+      "name": "data_ov011_02143dfc",
+      "kind": "bss",
+      "address": 34881020
+    }
+  ],
+  "qualified_refs": [
+    {
+      "source_module": "ov011",
+      "site": 34879784,
+      "kind": "load",
+      "target": 34881020,
+      "row": "from:0x02143928 kind:load to:0x02143dfc module:overlay(11)",
+      "line": 2172
+    },
+    {
+      "source_module": "ov011",
+      "site": 34880048,
+      "kind": "load",
+      "target": 34881020,
+      "row": "from:0x02143a30 kind:load to:0x02143dfc module:overlay(11)",
+      "line": 2185
+    },
+    {
+      "source_module": "ov011",
+      "site": 34880360,
+      "kind": "load",
+      "target": 34881020,
+      "row": "from:0x02143b68 kind:load to:0x02143dfc module:overlay(11)",
+      "line": 2204
+    }
+  ],
+  "meaning": "Raw heap-ID value copied from initializer task+8. Used without validation by the menu-sprite allocation callback and Task_Create. Heap ID is distinct from heap entry heapHandle; no pointer,ownership,validity,constancy,reset orlifetime guarantee.",
+  "original_types": "s32 in allocator/task wrapper;void* in initializer;task+8 void* vs Task_Create u32f8. Preserve all C types/prototypes/ABI mismatches.",
+  "tail_meaning": "All32 bytes unclassified,notpadding,notheapstate,notassumedzero orunusedcapacity.",
+  "required_before_application": [
+    "Recheck exact current namespace/source hashes and no new aliases/interior refs in[02143dfc,02143e20).",
+    "Root isolated installedDSD preview exact insert row: old36\u2192named4 plusanonymous32, allotherobjects/symbols/relocations/PROGBITS/NOBITSgeometry/sectionalign exact.",
+    "Verify nearest-base assembly/disassembly lookup for every byte[02143e00,02143e20) resolves anonymous tail.",
+    "Independent semantic/boundary approval,then Root explicit-root/hash-guarded insertion plusordinary rename. rename.py alone cannot split; no label/overlap orsource definition.",
+    "Native check three affected C files; final link/full original-ROM gate."
+  ],
+  "application_performed": false,
+  "fixture_performed": false
+}

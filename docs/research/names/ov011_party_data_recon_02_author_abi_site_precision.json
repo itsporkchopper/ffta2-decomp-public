@@ -1,0 +1,50 @@
+{
+  "status": "MANDATORY_ADDITIVE_AUTHOR_ABI_SITE_PRECISION_NO_SOURCE_OR_NAME_CHANGE",
+  "original_author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_02/metadata_review8/semantic_author/final_metadata.json",
+    "sha256": "8d9e579ff0c658df0f493c49f588deec548252ccaffea13673196956940f9d8a",
+    "bytes": 2827
+  },
+  "original_author_ABI": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_02/metadata_review8/semantic_author/bounds_role_ABI_proofs.json",
+    "sha256": "6cac873558edc686374362323e16951dbe317a03a1ce5f71c27721eed4504635",
+    "bytes": 9866
+  },
+  "peer_proof": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_02/independent_sdk/proofs.json",
+    "sha256": "ece0a1ddb98570334ef099dcdb746e67c141b75394a3a4f4fae279a9dae180f1",
+    "bytes": 1367013
+  },
+  "precision": "UiLayout_Load graph edge site0x020a4864 is a function-address literal, not the transfer instruction. Original wrapper instructions loadip from that literal, copy argumentr1\u2192r2 andr0\u2192r1, setr0=0, then BXip at4860. The old empty post-literal suffix check alone was not a standalone transfer proof. Exact six original words below and independent SDKproof close actual tail forwarding.",
+  "actual_instructions": [
+    {
+      "address": "0x20a4850",
+      "word": "0xe59fc00c"
+    },
+    {
+      "address": "0x20a4854",
+      "word": "0xe1a02001"
+    },
+    {
+      "address": "0x20a4858",
+      "word": "0xe1a01000"
+    },
+    {
+      "address": "0x20a485c",
+      "word": "0xe3a00000"
+    },
+    {
+      "address": "0x20a4860",
+      "word": "0xe12fff1c"
+    }
+  ],
+  "literal": {
+    "address": "0x020a4864",
+    "value": "0x020a4818",
+    "qualified_target": "main:UiDsl_RequestLoad"
+  },
+  "declared_return_behavior": "VoidC UiLayout_Load/RequestLoad wrappers preserved; final RequestLoad BLSubmit epilogue retainsr0 as independently verified. No return/prototype repair.",
+  "original145_author_artifacts_unchanged": true,
+  "no_new_native_compiler_or_production_actions": true,
+  "requires_exact_durable_copy_if_original_wrapper_ABI_is_recorded": true
+}

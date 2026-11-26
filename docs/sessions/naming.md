@@ -12,13 +12,17 @@ Current coverage is 3672/9959 named symbols, 3647 registry entries,
 3262 canonical rows (3167 accepts and 95 drops), and 8475 scoped
 bindings across 50 maps.
 
-Three further OV011 data aliases are with the independent reviewer.
-The 36-byte OV011 BSS owner at 02143dfc contains a proved four-byte
-heap ID. An isolated DSD preview checked 238 emitted objects and
-2226 normalized relocations for the proposed 4+32 split (146ef006).
-The trailing 32 bytes remain anonymous. The 300-byte construction
-storage at 02143ccc has 16 bytes still under investigation. The
-historical bt_status hold still requires a qualified identity.
+Four further OV011 data names are waiting on the full ROM gate.
+They cover two DSL keys, the sprite context, and its four-byte heap
+ID. All ten affected sources match (546da92c). The reviewed DSD
+boundary retains the anonymous 32-byte tail. After this gate, expect
+3676/9960 named symbols, 3651 registry entries and 3266 canonical rows.
+
+Investigation of the 300-byte export at 02143ccc proved a 284-byte
+unit record followed by mixed menu state. The isolated layout
+fixture for the prospective split passed (15de7e57). No alias or
+production boundary is applied there. The historical bt_status hold
+still requires a qualified identity.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

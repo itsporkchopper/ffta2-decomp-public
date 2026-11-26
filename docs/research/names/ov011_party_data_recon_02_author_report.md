@@ -1,0 +1,1 @@
+Three supported ordinary data names (BtStatus/Help DSL keys, complete4-byte MenuSprites context pointer); CCC300/DFC36 whole-owner holds; ca8 canonical hold untouched. Exact18-model/current/ROM/static proof only. No production/compiler/cache/Git actions.

@@ -1,0 +1,11 @@
+{
+  "status": "PRE_OUTPUT_WRAPPER_EDGE_KIND_PRECISION",
+  "initial_review_run": {
+    "chunk": "fd0503",
+    "exit_code": 1
+  },
+  "initial_script_sha256": "1e8f4bb4ae215a562d30d97deb61f5357a25e0143100f8b6facd91489a284d4c",
+  "cause": "The initial independent helper required an is_call graph edge for both wrappers. UiLayout_Load has a qualified literal-load relocation to UiDsl_RequestLoad and an actual LDRip/MOVs/BXip tail, not a branch relocation.",
+  "correction": "Verify all six original words explicitly, including literal target and BXip, then verify actual BL plus ADDsp/POP-excludingr0 in UiDsl_RequestLoad. No source/author evidence or compiler variant changed.",
+  "author_field_precision": "The author wrapper call_site0x20a4864 is the literal target reference site; actual tail-dispatch instruction is BXip at0x20a4860. This is metadata wording only; physicalr0 return forwarding is supported."
+}

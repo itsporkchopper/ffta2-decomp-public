@@ -1,0 +1,293 @@
+{
+  "status": "PASS_THREE_ORDINARY_ALIASES_TWO_WHOLE_OWNER_HOLDS",
+  "targets": [
+    {
+      "symbol": "data_ov011_02143c84",
+      "module": "ov011",
+      "address": 34880644,
+      "linked_bytes": 12,
+      "end": 34880656,
+      "section": {
+        "name": ".data",
+        "start": 34880576,
+        "end": 34880672,
+        "kind": "data",
+        "raw": "    .data       start:0x02143c40 end:0x02143ca0 kind:data align:32"
+      },
+      "linked_export": "02143c84 0000000c N data_ov011_02143c84",
+      "same_address_rows": [
+        {
+          "name": "data_ov011_02143c84",
+          "kind": "data"
+        }
+      ],
+      "interior_rows": [],
+      "qualified_incoming": [
+        {
+          "source": "func_ov011_02143350",
+          "module": "ov011",
+          "site": 34879560,
+          "kind": "load",
+          "target_module": "ov011",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "whole_initialized_sha256": "726c0967f901556099ed05e8d888f08828e236bdcb51f9b1f893faea04acab7e",
+      "key_length": 9,
+      "nul_and_zero_suffix_size": 3,
+      "literal_derived_symbol": "gBtStatusDslResourceName",
+      "asset_or_resource_contents_disclosed": false,
+      "zero_suffix_not_claimed_padding": true
+    },
+    {
+      "symbol": "data_ov011_02143c90",
+      "module": "ov011",
+      "address": 34880656,
+      "linked_bytes": 16,
+      "end": 34880672,
+      "section": {
+        "name": ".data",
+        "start": 34880576,
+        "end": 34880672,
+        "kind": "data",
+        "raw": "    .data       start:0x02143c40 end:0x02143ca0 kind:data align:32"
+      },
+      "linked_export": "02143c90 00000010 N data_ov011_02143c90",
+      "same_address_rows": [
+        {
+          "name": "data_ov011_02143c90",
+          "kind": "data"
+        }
+      ],
+      "interior_rows": [],
+      "qualified_incoming": [
+        {
+          "source": "func_ov011_02143350",
+          "module": "ov011",
+          "site": 34879568,
+          "kind": "load",
+          "target_module": "ov011",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "whole_initialized_sha256": "0989ca6659102ebea4152fb04665b142700458d3c1f623b413be8d82e0a73937",
+      "key_length": 4,
+      "nul_and_zero_suffix_size": 12,
+      "literal_derived_symbol": "gHelpDslResourceName",
+      "asset_or_resource_contents_disclosed": false,
+      "zero_suffix_not_claimed_padding": true
+    },
+    {
+      "symbol": "data_ov011_02143ccc",
+      "module": "ov011",
+      "address": 34880716,
+      "linked_bytes": 300,
+      "end": 34881016,
+      "section": {
+        "name": ".bss",
+        "start": 34880672,
+        "end": 34881056,
+        "kind": "bss",
+        "raw": "    .bss        start:0x02143ca0 end:0x02143e20 kind:bss align:32"
+      },
+      "linked_export": "02143ccc 0000012c N data_ov011_02143ccc",
+      "same_address_rows": [
+        {
+          "name": "data_ov011_02143ccc",
+          "kind": "bss"
+        }
+      ],
+      "interior_rows": [],
+      "qualified_incoming": [
+        {
+          "source": "func_ov011_02142f60",
+          "module": "ov011",
+          "site": 34877432,
+          "kind": "load",
+          "target_module": "ov011",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "symbol": "data_ov011_02143df8",
+      "module": "ov011",
+      "address": 34881016,
+      "linked_bytes": 4,
+      "end": 34881020,
+      "section": {
+        "name": ".bss",
+        "start": 34880672,
+        "end": 34881056,
+        "kind": "bss",
+        "raw": "    .bss        start:0x02143ca0 end:0x02143e20 kind:bss align:32"
+      },
+      "linked_export": "02143df8 00000004 N data_ov011_02143df8",
+      "same_address_rows": [
+        {
+          "name": "data_ov011_02143df8",
+          "kind": "bss"
+        }
+      ],
+      "interior_rows": [],
+      "qualified_incoming": [
+        {
+          "source": "func_ov011_02143984",
+          "module": "ov011",
+          "site": 34880076,
+          "kind": "load",
+          "target_module": "ov011",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov011_02143a50",
+          "module": "ov011",
+          "site": 34880220,
+          "kind": "load",
+          "target_module": "ov011",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov011_02143ae0",
+          "module": "ov011",
+          "site": 34880268,
+          "kind": "load",
+          "target_module": "ov011",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov011_02143b14",
+          "module": "ov011",
+          "site": 34880300,
+          "kind": "load",
+          "target_module": "ov011",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov011_02143b30",
+          "module": "ov011",
+          "site": 34880328,
+          "kind": "load",
+          "target_module": "ov011",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov011_02143b74",
+          "module": "ov011",
+          "site": 34880404,
+          "kind": "load",
+          "target_module": "ov011",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov011_02143b98",
+          "module": "ov011",
+          "site": 34880428,
+          "kind": "load",
+          "target_module": "ov011",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "symbol": "data_ov011_02143dfc",
+      "module": "ov011",
+      "address": 34881020,
+      "linked_bytes": 36,
+      "end": 34881056,
+      "section": {
+        "name": ".bss",
+        "start": 34880672,
+        "end": 34881056,
+        "kind": "bss",
+        "raw": "    .bss        start:0x02143ca0 end:0x02143e20 kind:bss align:32"
+      },
+      "linked_export": "02143dfc 00000024 N data_ov011_02143dfc",
+      "same_address_rows": [
+        {
+          "name": "data_ov011_02143dfc",
+          "kind": "bss"
+        }
+      ],
+      "interior_rows": [],
+      "qualified_incoming": [
+        {
+          "source": "func_ov011_02143900",
+          "module": "ov011",
+          "site": 34879784,
+          "kind": "load",
+          "target_module": "ov011",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov011_02143984",
+          "module": "ov011",
+          "site": 34880048,
+          "kind": "load",
+          "target_module": "ov011",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov011_02143b4c",
+          "module": "ov011",
+          "site": 34880360,
+          "kind": "load",
+          "target_module": "ov011",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    }
+  ],
+  "wrapper_physical_r0_chain": [
+    {
+      "owner": "UiLayout_Load",
+      "callee": "UiDsl_RequestLoad",
+      "call_site": 34228324,
+      "suffix_instruction_words_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "r0_not_overwritten_or_restored_after_final_call": true,
+      "caller_source_return_declarations": "void wrappers; unchanged caller consumes physicalr0 as pointer."
+    },
+    {
+      "owner": "UiDsl_RequestLoad",
+      "callee": "UiDsl_SubmitLoadDescriptor",
+      "call_site": 34228292,
+      "suffix_instruction_words_sha256": "79a00ef0083b75ac2e2c0f048cd965970db29f5e2e9bd67be54b219cde72fa6e",
+      "r0_not_overwritten_or_restored_after_final_call": true,
+      "caller_source_return_declarations": "void wrappers; unchanged caller consumes physicalr0 as pointer."
+    }
+  ],
+  "roles": {
+    "c84": "Literal-derived BtStatus resource key forwarded by43350 to UiLayout_Load and descriptor.resourceName+4 into the localized DSL load path. It does not name/resolve the scene/contextca8.",
+    "c90": "Literal-derived Help resource key, a physically distinct16-byte string-storage owner. Same certified loader chain; no exclusive scene/global cache ownership or success guarantee.",
+    "df8": "Complete4-byte pointer stores allocation0x9dc0; init clears that allocation, initializes sprite-resource cache and animation manager,creates two tasks carrying it. Readiness/absence/poll/getter and teardown/finalzero all use same pointer. Pointee fields remain partial access views.",
+    "ccc_hold": "Linked300-byte BSS owner passed to Unit_InitRecord; broad clear0x11c=284, or conditional20byte/preserve paths. Configuration copy writes10bytes at+0x44 and halfwords+0x4e/+0x50. Final96098 forwards to property/ability APIs, no independently established contract for last16 bytes. Do not claim tail unused or name whole300 as complete Unit.",
+    "dfc_hold": "Linked36-byte BSS owner: direct store from task+w8 and direct reads as allocation/task argument use first32-bit word only. Remaining32 bytes unclassified; separate Root/B1 conditional-boundary investigation is not approved/applied by this packet."
+  },
+  "canonical_ca8_and43858_holds": [
+    {
+      "raw": "func\tfunc_ov011_02143858\t\tdrop\tCallback drives separate bt_status transition context 02143ca8; trace dispatcher 0208aab4 and 02143350 before assigning PartyMenu domain.",
+      "row_sha256": "6b9abca8054ee732dab64bce26a89823e1e878cb321237e766fa4f754d4d1cf6"
+    },
+    {
+      "raw": "data\tdata_ov011_02143ca8\t\tdrop\tThis is distinct bt_status lifecycle/list context rather than established hensei-menu singleton; trace 02143350/02142ffc to identify scene purpose.",
+      "row_sha256": "0a602445e64d0ee053732950ee69e9bd2606e2138c2ac5bd7f5016435c489a19"
+    }
+  ],
+  "ca8_naming_authority": false,
+  "source_types_prototypes_hidden_operands_unchanged": true,
+  "absence_of_tail_relocations_not_absence_of_indirect_uses": true,
+  "no_boundary_or_extent_changes": true
+}

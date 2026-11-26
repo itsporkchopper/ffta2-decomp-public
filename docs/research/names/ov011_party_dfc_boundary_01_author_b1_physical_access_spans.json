@@ -1,0 +1,100 @@
+{
+  "status": "PASS_EXACT_ORIGINAL_ARM_WORD_ACCESS",
+  "owner_envelopes": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/rom/func_ov011_02143900.bin",
+      "sha256": "d016d6ac750c33e779dd2bb59a947fed3ae03f85bd2f2b08cce9569fbcbeef91",
+      "bytes": 48
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/rom/func_ov011_02143984.bin",
+      "sha256": "0f50fae8df453f804cb2594357e61800b025664011f42f87f91168cee67e3b6c",
+      "bytes": 204
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/rom/func_ov011_02143b4c.bin",
+      "sha256": "6ab01362a19fcb66afe8ba827a82da4a0da3c9b071e9245ec1be91ca46486d23",
+      "bytes": 40
+    }
+  ],
+  "critical_words": [
+    {
+      "owner": "func_ov011_02143900",
+      "site": "0x2143900",
+      "word": "0xe59f2020"
+    },
+    {
+      "owner": "func_ov011_02143900",
+      "site": "0x214390c",
+      "word": "0xe5920000"
+    },
+    {
+      "owner": "func_ov011_02143900",
+      "site": "0x2143924",
+      "word": "0xe12fff1c"
+    },
+    {
+      "owner": "func_ov011_02143984",
+      "site": "0x214398c",
+      "word": "0xe5952008"
+    },
+    {
+      "owner": "func_ov011_02143984",
+      "site": "0x2143990",
+      "word": "0xe59f1098"
+    },
+    {
+      "owner": "func_ov011_02143984",
+      "site": "0x2143998",
+      "word": "0xe5812000"
+    },
+    {
+      "owner": "func_ov011_02143984",
+      "site": "0x21439dc",
+      "word": "0xe59f004c"
+    },
+    {
+      "owner": "func_ov011_02143984",
+      "site": "0x21439e4",
+      "word": "0xe5900000"
+    },
+    {
+      "owner": "func_ov011_02143984",
+      "site": "0x2143a00",
+      "word": "0xe59f0028"
+    },
+    {
+      "owner": "func_ov011_02143984",
+      "site": "0x2143a08",
+      "word": "0xe5900000"
+    },
+    {
+      "owner": "func_ov011_02143b4c",
+      "site": "0x2143b4c",
+      "word": "0xe59f0014"
+    },
+    {
+      "owner": "func_ov011_02143b4c",
+      "site": "0x2143b58",
+      "word": "0xe5900000"
+    },
+    {
+      "owner": "func_ov011_02143b4c",
+      "site": "0x2143b64",
+      "word": "0xe12fff1c"
+    }
+  ],
+  "literal_records": 3,
+  "physical_literal_PC_loads": 5,
+  "published_word_stores": 1,
+  "published_word_loads": 4,
+  "width_each": 4,
+  "access_span": [
+    34881020,
+    34881024
+  ],
+  "writer": "43984 loads self+8 as32bits then stores word through DFC base;later two32-bit loads forward sameword to Task_Create.",
+  "readers": "43900 word\u2192r0 tailMem_AllocFromHeap;43b4c word\u2192r0 tailTask_Create.",
+  "tail": "No qualified symbol/interior reloc target or exact-current source reference reaches[2143e00,2143e20). This does not prove tail unused or padding.",
+  "sourceABI": "s32/void* extern discrepancies and one-formal allocation wrapper retained;third allocator operand4 unused,fourth selects signed\u00b10x20 alignment from actualdefinition."
+}

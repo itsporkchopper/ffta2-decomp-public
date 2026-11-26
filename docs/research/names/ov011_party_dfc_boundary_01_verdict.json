@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "decision": "approve_exact_conditional_boundary",
+  "approved_aliases": 1,
+  "conditional_boundary": true,
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/final_metadata.json",
+    "sha256": "9191584770b1d4e769aed9ffee7dd671bdd974e9dee035c5c34382794d50537f",
+    "bytes": 2887
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/inventory.tsv",
+    "sha256": "490cdaddefdf426ab77b9dce63d4d51475fae87b208809493bbebd9978004a1d",
+    "bytes": 28629
+  },
+  "boundary_contract": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/boundary_contract.json",
+    "sha256": "b24150c192f3fd70111af4233e2d6def89934b9036c0ac893f0432bc69ec846a",
+    "bytes": 2796
+  },
+  "semantic_alias": {
+    "old": "data_ov011_02143dfc",
+    "new": "gMenuSpritesHeapId",
+    "module": "ov011",
+    "kind": "bss",
+    "start": 34881020,
+    "end": 34881024,
+    "proved_bytes": 4
+  },
+  "required_anonymous_boundary": {
+    "name": "data_ov011_02143e00",
+    "start": 34881024,
+    "end": 34881056,
+    "bytes": 32,
+    "exact_row": "data_ov011_02143e00 kind:bss addr:0x02143e00"
+  },
+  "named_bytes": 4,
+  "anonymous_tail_bytes": 32,
+  "ordinary_whole36_alias_approved": false,
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/independent_sdk/reviewed.tsv",
+    "sha256": "ec711611a93fa4babeec1d0349cbdaab41df9077d01c6793d9931b96ea181869",
+    "bytes": 377
+  },
+  "reviewed_boundaries": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/independent_sdk/reviewed_boundaries.tsv",
+    "sha256": "d317589fc932379e237cfcbbc45b1d4edaaa7d43f981d240e328c0051e37ebc1",
+    "bytes": 253
+  },
+  "Root_preview": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/root_preview/receipt.json",
+    "sha256": "146ef006accc943f2c8bb26c884fb74a244dece10a10a8bfa9b864247203a145",
+    "bytes": 4614
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/independent_sdk/proofs.json",
+    "sha256": "baab99222e6ea0d9a756316bb220c16994946f64acf5d86b041ba3f8bb73fa8b",
+    "bytes": 100420
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/independent_sdk/report.md",
+    "sha256": "4e31c0570317c535b084c192d470c0136f62effae4250e909ee6b1c7acc7cffe",
+    "bytes": 1034
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/independent_sdk/durable_requirements.json",
+    "sha256": "89fec6aef1380034e4cff0df8bde0298de6a1668afca1a0272f49e49949734bf",
+    "bytes": 1903
+  },
+  "fix": [],
+  "drop": [],
+  "blockers": [],
+  "application_conditions": [
+    "Exact0x2143e00 anonymous boundary first; never apply scalar alias to unsplit36-byte owner.",
+    "Root current-hash guard and native3/fullROM gate."
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "status": "REQUIRED_CONDITIONAL_LANDING",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/independent_sdk/reviewed.tsv",
+    "sha256": "ec711611a93fa4babeec1d0349cbdaab41df9077d01c6793d9931b96ea181869",
+    "bytes": 377
+  },
+  "boundaries": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/independent_sdk/reviewed_boundaries.tsv",
+    "sha256": "d317589fc932379e237cfcbbc45b1d4edaaa7d43f981d240e328c0051e37ebc1",
+    "bytes": 253
+  },
+  "copy": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/independent_sdk/proofs.json",
+      "sha256": "baab99222e6ea0d9a756316bb220c16994946f64acf5d86b041ba3f8bb73fa8b",
+      "bytes": 100420
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/boundary_contract.json",
+      "sha256": "b24150c192f3fd70111af4233e2d6def89934b9036c0ac893f0432bc69ec846a",
+      "bytes": 2796
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/physical_access_spans.json",
+      "sha256": "92bee7e4e8016e0cf9a59d52b33a1469c0cfd04eddd598149a5f0a7bfc7c010e",
+      "bytes": 2929
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/root_preview/receipt.json",
+      "sha256": "146ef006accc943f2c8bb26c884fb74a244dece10a10a8bfa9b864247203a145",
+      "bytes": 4614
+    }
+  ],
+  "embed_full": [
+    "report.md"
+  ],
+  "preserve_original_hold": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/metadata_review8/bounded_candidates.tsv",
+    "sha256": "d66150fb70e014f3ab43138ee65662d6d86beb9ba5b918a91190f6c26d29cc3b",
+    "bytes": 3462
+  },
+  "limits": "Keep full32tail unknown and CCC300/ca8holds intact. No ordinary36-byte alias. Root applies checked anonymous boundary before rename, then validates native/fullROM."
+}

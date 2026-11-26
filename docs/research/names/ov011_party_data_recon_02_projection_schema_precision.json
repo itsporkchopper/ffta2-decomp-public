@@ -1,0 +1,11 @@
+{
+  "status": "PRE_OUTPUT_INDEPENDENT_EFFECT_SET_GUARD_PRECISION",
+  "actual_run": {
+    "chunk": "989f61",
+    "exit_code": 1
+  },
+  "initial_script_sha256": "f7e40dec1faa0b7528ea5d095b89cf9f14fcbc2ddca05e6a89e11d64915579fe",
+  "cause": "Independent C-only8-effect set was compared against author source_effects containing8C plus1config effect. All8C original/projected hashes and counts independently match.",
+  "correction": "Compare the8C subset, then check the single3-label config effect separately with all non-name fields/order unchanged. No author artifact, source or compiler change.",
+  "diagnostic_decoder_note": "A standalone pure decoder display call also stopped on callback arity (edff32); corrected display45b9e5 reads original words only and wrote nothing."
+}

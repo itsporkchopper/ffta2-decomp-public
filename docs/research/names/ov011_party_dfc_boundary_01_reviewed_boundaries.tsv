@@ -1,0 +1,2 @@
+module	old_symbol	proposed_name	start	end	proved_bytes	anonymous_boundary	exact_insert_row	unknown_tail_end
+ov011	data_ov011_02143dfc	gMenuSpritesHeapId	0x02143dfc	0x02143e00	4	data_ov011_02143e00	data_ov011_02143e00 kind:bss addr:0x02143e00	0x02143e20

@@ -1,0 +1,2129 @@
+{
+  "status": "PASS_EXACT_CONDITIONAL_4_PLUS_32_BOUNDARY",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/final_metadata.json",
+    "sha256": "9191584770b1d4e769aed9ffee7dd671bdd974e9dee035c5c34382794d50537f",
+    "bytes": 2887
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/inventory.tsv",
+    "sha256": "490cdaddefdf426ab77b9dce63d4d51475fae87b208809493bbebd9978004a1d",
+    "bytes": 28629
+  },
+  "artifacts_rehashed": 148,
+  "core_pins_rehashed": 10,
+  "table": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/independent_sdk/reviewed.tsv",
+    "sha256": "ec711611a93fa4babeec1d0349cbdaab41df9077d01c6793d9931b96ea181869",
+    "bytes": 377
+  },
+  "boundaries": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/independent_sdk/reviewed_boundaries.tsv",
+    "sha256": "d317589fc932379e237cfcbbc45b1d4edaaa7d43f981d240e328c0051e37ebc1",
+    "bytes": 253
+  },
+  "contract": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/boundary_contract.json",
+    "sha256": "b24150c192f3fd70111af4233e2d6def89934b9036c0ac893f0432bc69ec846a",
+    "bytes": 2796
+  },
+  "complete_original_envelopes": [
+    {
+      "owner": "func_ov011_02143900",
+      "start": "0x2143900",
+      "bytes": 48,
+      "sha256": "d016d6ac750c33e779dd2bb59a947fed3ae03f85bd2f2b08cce9569fbcbeef91"
+    },
+    {
+      "owner": "func_ov011_02143984",
+      "start": "0x2143984",
+      "bytes": 204,
+      "sha256": "0f50fae8df453f804cb2594357e61800b025664011f42f87f91168cee67e3b6c"
+    },
+    {
+      "owner": "func_ov011_02143b4c",
+      "start": "0x2143b4c",
+      "bytes": 40,
+      "sha256": "6ab01362a19fcb66afe8ba827a82da4a0da3c9b071e9245ec1be91ca46486d23"
+    }
+  ],
+  "independent_PC_loads": [
+    {
+      "owner": "func_ov011_02143900",
+      "site": "0x2143900",
+      "word": "0xe59f2020",
+      "literal": "0x2143928",
+      "destination_register": 2
+    },
+    {
+      "owner": "func_ov011_02143984",
+      "site": "0x2143990",
+      "word": "0xe59f1098",
+      "literal": "0x2143a30",
+      "destination_register": 1
+    },
+    {
+      "owner": "func_ov011_02143984",
+      "site": "0x21439dc",
+      "word": "0xe59f004c",
+      "literal": "0x2143a30",
+      "destination_register": 0
+    },
+    {
+      "owner": "func_ov011_02143984",
+      "site": "0x2143a00",
+      "word": "0xe59f0028",
+      "literal": "0x2143a30",
+      "destination_register": 0
+    },
+    {
+      "owner": "func_ov011_02143b4c",
+      "site": "0x2143b4c",
+      "word": "0xe59f0014",
+      "literal": "0x2143b68",
+      "destination_register": 0
+    }
+  ],
+  "independent_word_accesses": [
+    {
+      "owner": "func_ov011_02143900",
+      "site": "0x214390c",
+      "word": "0xe5920000",
+      "address": "0x2143dfc",
+      "width": 4,
+      "operation": "read"
+    },
+    {
+      "owner": "func_ov011_02143984",
+      "site": "0x2143998",
+      "word": "0xe5812000",
+      "address": "0x2143dfc",
+      "width": 4,
+      "operation": "write"
+    },
+    {
+      "owner": "func_ov011_02143984",
+      "site": "0x21439e4",
+      "word": "0xe5900000",
+      "address": "0x2143dfc",
+      "width": 4,
+      "operation": "read"
+    },
+    {
+      "owner": "func_ov011_02143984",
+      "site": "0x2143a08",
+      "word": "0xe5900000",
+      "address": "0x2143dfc",
+      "width": 4,
+      "operation": "read"
+    },
+    {
+      "owner": "func_ov011_02143b4c",
+      "site": "0x2143b58",
+      "word": "0xe5900000",
+      "address": "0x2143dfc",
+      "width": 4,
+      "operation": "read"
+    }
+  ],
+  "heap_API_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/receivers/receipt.json",
+    "sha256": "ed370896b1006160ed54d021aa43714b688a8a4a35e8991f948c231c4af2971b",
+    "bytes": 860
+  },
+  "creator_bridge": {
+    "old_model": {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/complete_models_ROM_ABI.json",
+      "sha256": "3d2cdbb04fd19be8347a04f7dfc08356e148b89db3814f342dbf8554a2c6f46f",
+      "bytes": 381853
+    },
+    "old_source": {
+      "path": "src/ov011/func_ov011_02143984.c",
+      "sha256": "c1edd82f0c2046f80dc9fbc4db2eae5817345de099059d3dce045dd37b08ae22",
+      "bytes": 1189
+    },
+    "old_native_authority": {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/support_receipt.json",
+      "sha256": "2da6a8106cde7404d57acdc3927f32b650ab9a1c4f09941dac4cf31262ed97fc",
+      "bytes": 14368
+    },
+    "current_source": {
+      "path": "src/ov011/func_ov011_02143984.c",
+      "sha256": "7ee60a67b050003274d42fb566f93ace47acaa45cad936bfbbbb4ff8ee8f7e9e",
+      "bytes": 1195
+    },
+    "registry": {
+      "path": "tools/renames.txt",
+      "sha256": "c3d900b05bf36c10071d470f41bb69b35f41a14f64552c0418f97a3628ddc43c",
+      "bytes": 143279
+    },
+    "exact_global_identifier_projection": true,
+    "new_native_invocation": 0
+  },
+  "Root_preview": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/root_preview/receipt.json",
+    "sha256": "146ef006accc943f2c8bb26c884fb74a244dece10a10a8bfa9b864247203a145",
+    "bytes": 4614
+  },
+  "Root_preview_independent_ELF_replay": {
+    "objects": 238,
+    "normalized_relocations": 2226,
+    "changed_objects": [
+      "_dsd_gap@ov011_2.o"
+    ],
+    "object_checks": [
+      {
+        "path": "_dsd_gap@ov011_2.o",
+        "before_sha256": "3789b8019eff5bffff2a6f1c611572767f5664079855bfea92ae0de65544d5bc",
+        "after_sha256": "ad2c05a0f1a39d279155bc475d53761d529fcea76f328797ae14e406ca3d03d3",
+        "normalized_relocations": 18,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": true
+      },
+      {
+        "path": "src/ov011/MenuSpritePalette_CopyBuffer.o",
+        "before_sha256": "4aefb7c22c53d115dd1d049a6b9bbb86cf7a181231b84883ea3176b8211bee57",
+        "after_sha256": "4aefb7c22c53d115dd1d049a6b9bbb86cf7a181231b84883ea3176b8211bee57",
+        "normalized_relocations": 6,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/MenuSpritePalette_PollTintTask.o",
+        "before_sha256": "fe00c4ab227e4eef0918cc50d4e46901203c5ddb8a16dbb9aaae98998dec26ff",
+        "after_sha256": "fe00c4ab227e4eef0918cc50d4e46901203c5ddb8a16dbb9aaae98998dec26ff",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/MenuSprites_UpdateTask.o",
+        "before_sha256": "14898e2cfa00dfa12c168abfed16bacd42045ab1a26e79f9da41450753311b89",
+        "after_sha256": "14898e2cfa00dfa12c168abfed16bacd42045ab1a26e79f9da41450753311b89",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/MenuUnitSprite_CreateAnimationFromEntry.o",
+        "before_sha256": "f83c5d5836074f1e00a9014b8a1ac61a13f6b22b43945695d16f1a087caeda0b",
+        "after_sha256": "f83c5d5836074f1e00a9014b8a1ac61a13f6b22b43945695d16f1a087caeda0b",
+        "normalized_relocations": 5,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_AdvanceBankSelection.o",
+        "before_sha256": "5def09088d2ddd7b766245078a28c6b424fdeb1b3af380ebbb2ea3c596b74f1b",
+        "after_sha256": "5def09088d2ddd7b766245078a28c6b424fdeb1b3af380ebbb2ea3c596b74f1b",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_AdvanceUnitEntryIndex.o",
+        "before_sha256": "ce833950b7ceb0bef1cb98f84e9cfcc311caeb72892f82df05082520241d2b5b",
+        "after_sha256": "ce833950b7ceb0bef1cb98f84e9cfcc311caeb72892f82df05082520241d2b5b",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ApplyAbilityGroupSelection.o",
+        "before_sha256": "aa4e3960cd1316408d80487890276e6eeedc85aceabd4ccfc346163f2e150f66",
+        "after_sha256": "aa4e3960cd1316408d80487890276e6eeedc85aceabd4ccfc346163f2e150f66",
+        "normalized_relocations": 7,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ApplyAbilitySlotSelection.o",
+        "before_sha256": "7d57e654f3e030e80e3ee2abe26dbd8cf264334e60b91190687ece28895e5aa8",
+        "after_sha256": "7d57e654f3e030e80e3ee2abe26dbd8cf264334e60b91190687ece28895e5aa8",
+        "normalized_relocations": 15,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_AreItemInfoTextTransfersComplete.o",
+        "before_sha256": "25b18b79dd784b242333707b1ff703fd337baf5293935748b105ecab65a03dcc",
+        "after_sha256": "25b18b79dd784b242333707b1ff703fd337baf5293935748b105ecab65a03dcc",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_BeginListMessage.o",
+        "before_sha256": "2594b20316ed343230ef8996185bde4a0330cec890308ff3f66c409d56dc1e9c",
+        "after_sha256": "2594b20316ed343230ef8996185bde4a0330cec890308ff3f66c409d56dc1e9c",
+        "normalized_relocations": 7,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_BuildAbilityGroupRows.o",
+        "before_sha256": "f3bd8f6b897fbe75e8cd71b525efa9990f09d87ec9c8e5b8899c936aca061321",
+        "after_sha256": "f3bd8f6b897fbe75e8cd71b525efa9990f09d87ec9c8e5b8899c936aca061321",
+        "normalized_relocations": 35,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_BuildAbilityRows.o",
+        "before_sha256": "7d367a32027c650fbae5d7d32f12d4efb2fe9966ed13b7520cf9381c7a49ba8f",
+        "after_sha256": "7d367a32027c650fbae5d7d32f12d4efb2fe9966ed13b7520cf9381c7a49ba8f",
+        "normalized_relocations": 13,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_BuildEquipmentSet.o",
+        "before_sha256": "aef89e4dd08417973b62d5601397964aa551f58c7c0f27de63d3234386574be8",
+        "after_sha256": "aef89e4dd08417973b62d5601397964aa551f58c7c0f27de63d3234386574be8",
+        "normalized_relocations": 11,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_BuildGroupedUnitEntries.o",
+        "before_sha256": "bebaa5352f03bad7f4c9cf1b2cdb90a558a336dde80bbc5c0de1ad04d991f61e",
+        "after_sha256": "bebaa5352f03bad7f4c9cf1b2cdb90a558a336dde80bbc5c0de1ad04d991f61e",
+        "normalized_relocations": 19,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_CleanupConfiguredWindow.o",
+        "before_sha256": "e300c1b3808f3cd691eb68869d56b74b37e98ecc1258da28ca2b3d01591fa8e6",
+        "after_sha256": "e300c1b3808f3cd691eb68869d56b74b37e98ecc1258da28ca2b3d01591fa8e6",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ClearAbilityGroupLabel.o",
+        "before_sha256": "f275c020002942b5fdaf7ef859a98dbf656890e1dda5dec59cab7fd363c9a79e",
+        "after_sha256": "f275c020002942b5fdaf7ef859a98dbf656890e1dda5dec59cab7fd363c9a79e",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ClearAbilityListLabel.o",
+        "before_sha256": "2743a3138661fcea1dfca93aa42f979332a1bb4ba646b7668a92ad659c28235a",
+        "after_sha256": "2743a3138661fcea1dfca93aa42f979332a1bb4ba646b7668a92ad659c28235a",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ClearBankTabLabel.o",
+        "before_sha256": "ad9ba978558907077897382f843dcdf7ca95fdda960d333fc8f5a5a0e1719448",
+        "after_sha256": "ad9ba978558907077897382f843dcdf7ca95fdda960d333fc8f5a5a0e1719448",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ClearItemNameLabel.o",
+        "before_sha256": "f8bec35d1427984febe70c9534fd4c47a855487be53a1f9c05e4fdb8f12a3d40",
+        "after_sha256": "f8bec35d1427984febe70c9534fd4c47a855487be53a1f9c05e4fdb8f12a3d40",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_CopySelectedUnitToRoster.o",
+        "before_sha256": "e052c6540c7b8823b9fdea59e126e5220677319e280d6272356d846c08bd1be3",
+        "after_sha256": "e052c6540c7b8823b9fdea59e126e5220677319e280d6272356d846c08bd1be3",
+        "normalized_relocations": 7,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_CreateContext.o",
+        "before_sha256": "50eddf620d550a3bdd135200c4eea6c7dc6af741e2e81f8f68e83c0ec1448d98",
+        "after_sha256": "50eddf620d550a3bdd135200c4eea6c7dc6af741e2e81f8f68e83c0ec1448d98",
+        "normalized_relocations": 5,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_CreateMessageWindow.o",
+        "before_sha256": "48e7d635a0d4ec9fbd891bc5be0efce01a53acf00415d3a0d14626b79d437042",
+        "after_sha256": "48e7d635a0d4ec9fbd891bc5be0efce01a53acf00415d3a0d14626b79d437042",
+        "normalized_relocations": 6,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_CycleDisplayedAbilityGroup.o",
+        "before_sha256": "6c0be33369411fc8b74b18f55235bad94c2c390e3ecab93e463467e1f20f1d3d",
+        "after_sha256": "6c0be33369411fc8b74b18f55235bad94c2c390e3ecab93e463467e1f20f1d3d",
+        "normalized_relocations": 8,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_FindBankedListTouchHit.o",
+        "before_sha256": "c4e5c23a6d96f4b70077c37afc12b470b1963cf6ae4cd91d657a57981370b615",
+        "after_sha256": "c4e5c23a6d96f4b70077c37afc12b470b1963cf6ae4cd91d657a57981370b615",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_FindEntryAtTile.o",
+        "before_sha256": "52bdf391e022bd302201801da4477dc4794e78b563ac67618e1d10b20e28d089",
+        "after_sha256": "52bdf391e022bd302201801da4477dc4794e78b563ac67618e1d10b20e28d089",
+        "normalized_relocations": 0,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_FreeContext.o",
+        "before_sha256": "efdbd0903041f1e2c3dde38abe0b3559cb177c585e2293d10d557a8f27a94f8c",
+        "after_sha256": "efdbd0903041f1e2c3dde38abe0b3559cb177c585e2293d10d557a8f27a94f8c",
+        "normalized_relocations": 5,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_FreeWindowStorage.o",
+        "before_sha256": "dc49c0567976f40d3d0eab7948056318bba52b04a24d3972be6f3b5c9de10e89",
+        "after_sha256": "dc49c0567976f40d3d0eab7948056318bba52b04a24d3972be6f3b5c9de10e89",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_GetAbilityGroupSelector.o",
+        "before_sha256": "68a853895a0f93234040df5170d99441d5543955f50972146deb2d298898155e",
+        "after_sha256": "68a853895a0f93234040df5170d99441d5543955f50972146deb2d298898155e",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_GetSelectedEntry.o",
+        "before_sha256": "519c6d719a61da7d2e8224a077cddaacfef7281a24366d3af9cc01c92b202370",
+        "after_sha256": "519c6d719a61da7d2e8224a077cddaacfef7281a24366d3af9cc01c92b202370",
+        "normalized_relocations": 0,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_GetSlotObject.o",
+        "before_sha256": "5ae9fbaf04b7dc1088bcc52f576da258d842c341e571d95aac0d13fbd54b1676",
+        "after_sha256": "5ae9fbaf04b7dc1088bcc52f576da258d842c341e571d95aac0d13fbd54b1676",
+        "normalized_relocations": 0,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_HandleAbilityGroupListMessage.o",
+        "before_sha256": "4afc128b69d28bf0dd364a5a9c3400910d96ab4dc4b7ff3ce2263f6213017f5f",
+        "after_sha256": "4afc128b69d28bf0dd364a5a9c3400910d96ab4dc4b7ff3ce2263f6213017f5f",
+        "normalized_relocations": 34,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_HandleBankedListMessage.o",
+        "before_sha256": "b90ee6163a1fba9f6bd9c3c92d8e1c6f29cb22baa1f73014a82c248bda97a344",
+        "after_sha256": "b90ee6163a1fba9f6bd9c3c92d8e1c6f29cb22baa1f73014a82c248bda97a344",
+        "normalized_relocations": 77,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_HandleBankedPanelMessage.o",
+        "before_sha256": "c333073323a6358f29f60dafdbb42edef4c4cce9331f8873758fe36db4065ce5",
+        "after_sha256": "c333073323a6358f29f60dafdbb42edef4c4cce9331f8873758fe36db4065ce5",
+        "normalized_relocations": 8,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_HandleEquipmentMessage.o",
+        "before_sha256": "8134eae899967e558942a608347b2a14fb97f685bad9a1aaf905f34ee0591909",
+        "after_sha256": "8134eae899967e558942a608347b2a14fb97f685bad9a1aaf905f34ee0591909",
+        "normalized_relocations": 58,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_HandleListMessage.o",
+        "before_sha256": "7d4cd1de6ed0edb97d797ee5a970426a5ebdd59167f6eaf892c839d54ceb3158",
+        "after_sha256": "7d4cd1de6ed0edb97d797ee5a970426a5ebdd59167f6eaf892c839d54ceb3158",
+        "normalized_relocations": 46,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_HandlePreviewListMessage.o",
+        "before_sha256": "56a1787ada2ea8a64a9a7c8f975ba5cf7241ded6d153de90fa0d5f12686a7bec",
+        "after_sha256": "56a1787ada2ea8a64a9a7c8f975ba5cf7241ded6d153de90fa0d5f12686a7bec",
+        "normalized_relocations": 41,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_HandleUnitTypeListMessage.o",
+        "before_sha256": "769b3c4d76fb9dcd692a6f2a6ab77a9d4020a215f7b4710f3b0ed1c5b43f406d",
+        "after_sha256": "769b3c4d76fb9dcd692a6f2a6ab77a9d4020a215f7b4710f3b0ed1c5b43f406d",
+        "normalized_relocations": 27,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_InitConfiguredWindow.o",
+        "before_sha256": "ed252abdb77c177d25b567a2a7e353bfd47cce98764aa8f54713721b97a9a6a1",
+        "after_sha256": "ed252abdb77c177d25b567a2a7e353bfd47cce98764aa8f54713721b97a9a6a1",
+        "normalized_relocations": 9,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_LayoutBankTabs.o",
+        "before_sha256": "c43f95a6c3b239d3f1d6102c55e6035cbeb76398e9510e8ec920ced0bd14a48c",
+        "after_sha256": "c43f95a6c3b239d3f1d6102c55e6035cbeb76398e9510e8ec920ced0bd14a48c",
+        "normalized_relocations": 9,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_OpenActionMessageWindow.o",
+        "before_sha256": "0788563867d042de068c91bb2984de1779bc4a76025c733a273402340552bad0",
+        "after_sha256": "0788563867d042de068c91bb2984de1779bc4a76025c733a273402340552bad0",
+        "normalized_relocations": 15,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_PollChoiceTaskState.o",
+        "before_sha256": "04556856cd40d23170ff972166cb194affdf355bd7db38625ad683062020579a",
+        "after_sha256": "04556856cd40d23170ff972166cb194affdf355bd7db38625ad683062020579a",
+        "normalized_relocations": 8,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_PollCommandSelectionWindow.o",
+        "before_sha256": "5429f50a6654de733047a22f0eb6c65385ed46ef088f0f6953c4c0705efa079f",
+        "after_sha256": "5429f50a6654de733047a22f0eb6c65385ed46ef088f0f6953c4c0705efa079f",
+        "normalized_relocations": 61,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_PollWindowInput.o",
+        "before_sha256": "d4b9745983ef242d10a3776b33fce9978c7263fe494119143fc8bfafea737882",
+        "after_sha256": "d4b9745983ef242d10a3776b33fce9978c7263fe494119143fc8bfafea737882",
+        "normalized_relocations": 6,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_PreviewEquipmentItem.o",
+        "before_sha256": "62bd9e422b62482888337b503a1517db8503aa6d981f9c12f74983d7fff7b030",
+        "after_sha256": "62bd9e422b62482888337b503a1517db8503aa6d981f9c12f74983d7fff7b030",
+        "normalized_relocations": 5,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_PreviewEquipmentSelection.o",
+        "before_sha256": "9931f2a2fabea4174787931516b4883172cfbcf835a98db63c9edc00758488c2",
+        "after_sha256": "9931f2a2fabea4174787931516b4883172cfbcf835a98db63c9edc00758488c2",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_PreviewStoredEquipmentItem.o",
+        "before_sha256": "3a949217755dd73c6d3ab461cc83b3617e722257764087f658efd88ea26b6e99",
+        "after_sha256": "3a949217755dd73c6d3ab461cc83b3617e722257764087f658efd88ea26b6e99",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.o",
+        "before_sha256": "af7f16a049365e2dafbe55b0c53870537435eed40462f5247d7c879399b79290",
+        "after_sha256": "af7f16a049365e2dafbe55b0c53870537435eed40462f5247d7c879399b79290",
+        "normalized_relocations": 4,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ProcessAbilitySlotSelection.o",
+        "before_sha256": "840d9bddfa3440deaea9b47047a6ae753f12b24932790aa701656ebf7357579d",
+        "after_sha256": "840d9bddfa3440deaea9b47047a6ae753f12b24932790aa701656ebf7357579d",
+        "normalized_relocations": 6,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ProcessPreviewListInput.o",
+        "before_sha256": "711f2f83fb3b6c8964c4352de3241ae70931f917d91ca80cd56cc42b7f2b679e",
+        "after_sha256": "711f2f83fb3b6c8964c4352de3241ae70931f917d91ca80cd56cc42b7f2b679e",
+        "normalized_relocations": 16,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ProcessTask.o",
+        "before_sha256": "0e7309af1ac8569e46423222bbc585d7bf23c924b4ba0a0256ed7bf07d106acb",
+        "after_sha256": "0e7309af1ac8569e46423222bbc585d7bf23c924b4ba0a0256ed7bf07d106acb",
+        "normalized_relocations": 189,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ProcessUnitGridReorderInput.o",
+        "before_sha256": "ddefec0b75b5e6074a7495f0d4f868afd481cdd77d1663fd3a10c2bdf52e1f01",
+        "after_sha256": "ddefec0b75b5e6074a7495f0d4f868afd481cdd77d1663fd3a10c2bdf52e1f01",
+        "normalized_relocations": 18,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ProcessViewRequest.o",
+        "before_sha256": "030e510405489debad9c715f857cbda074a26dcd0c16d95dd5251649be2b8ceb",
+        "after_sha256": "030e510405489debad9c715f857cbda074a26dcd0c16d95dd5251649be2b8ceb",
+        "normalized_relocations": 35,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ReconcileEquipmentCounts.o",
+        "before_sha256": "e0b50da3084ae3cfb27a64ecbabd3925a1a362323f61939ddc022e44af321304",
+        "after_sha256": "e0b50da3084ae3cfb27a64ecbabd3925a1a362323f61939ddc022e44af321304",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_RefreshItemLearningPreview.o",
+        "before_sha256": "079941112be0e59f4c477b73c35f1c5cda3fcadf68e85e2fbea7e05371dadde3",
+        "after_sha256": "079941112be0e59f4c477b73c35f1c5cda3fcadf68e85e2fbea7e05371dadde3",
+        "normalized_relocations": 26,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ReleaseBankedPanelResources.o",
+        "before_sha256": "57361f67af254ac9f496e14ba6a2fc2ecf216b5e1c85e8ca4639877a06d16b36",
+        "after_sha256": "57361f67af254ac9f496e14ba6a2fc2ecf216b5e1c85e8ca4639877a06d16b36",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ResolveHelpContentKey.o",
+        "before_sha256": "523f2bde2dd5a0efc090db5d9a3a4994486306b7f30890df970c7913f58688ed",
+        "after_sha256": "523f2bde2dd5a0efc090db5d9a3a4994486306b7f30890df970c7913f58688ed",
+        "normalized_relocations": 8,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_SetActionRequestCode.o",
+        "before_sha256": "ad4d2bd1ae950747c825e55bd73a0ec0b9b4b570f886d47927041669fc624a2f",
+        "after_sha256": "ad4d2bd1ae950747c825e55bd73a0ec0b9b4b570f886d47927041669fc624a2f",
+        "normalized_relocations": 0,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_SetEntrySpriteAlpha.o",
+        "before_sha256": "8f0b37f1cb8e51ed73ef79b25d7297204369463844c3a8388e86db1c1d5a6d7f",
+        "after_sha256": "8f0b37f1cb8e51ed73ef79b25d7297204369463844c3a8388e86db1c1d5a6d7f",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_SetEntrySpriteWhiteColor.o",
+        "before_sha256": "3b2ff1ab1b1be7fdf51916217ddcc7fce9644782c315e82709f07613698503e4",
+        "after_sha256": "3b2ff1ab1b1be7fdf51916217ddcc7fce9644782c315e82709f07613698503e4",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_SetEquipmentWindowParameters.o",
+        "before_sha256": "3f7ac402272a07aabed012742b4f6e630e2964d6b3aa393cfaf576c389cbb0ed",
+        "after_sha256": "3f7ac402272a07aabed012742b4f6e630e2964d6b3aa393cfaf576c389cbb0ed",
+        "normalized_relocations": 0,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ShowAbilityGroupMessagePanel.o",
+        "before_sha256": "c775e96a90938e262ed9aef9a2ac2c74a84cfc9f9fa1c2f0c3aa5fc3dfe11afb",
+        "after_sha256": "c775e96a90938e262ed9aef9a2ac2c74a84cfc9f9fa1c2f0c3aa5fc3dfe11afb",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ShowMessagePanel.o",
+        "before_sha256": "8caf3f205755427521bb2118ea5e330f248e80421e58651baa8c5f58e92e3d94",
+        "after_sha256": "8caf3f205755427521bb2118ea5e330f248e80421e58651baa8c5f58e92e3d94",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_ShowWindowAndChildren.o",
+        "before_sha256": "a0262d41624b1394c57bc2802085c10ea3bd25ead13fda559c937e0b1348860e",
+        "after_sha256": "a0262d41624b1394c57bc2802085c10ea3bd25ead13fda559c937e0b1348860e",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_TryResumeListHitTesting.o",
+        "before_sha256": "aa1b64b304d03b8c1ea03bb9447fd0cc40c13797ca2d32176505da3bbe0d679f",
+        "after_sha256": "aa1b64b304d03b8c1ea03bb9447fd0cc40c13797ca2d32176505da3bbe0d679f",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_UpdateAbilityCategoryAndHelp.o",
+        "before_sha256": "6241130bd5ddde447710e23c5d49538572e477c72f1df4e8c2c94e77a56967e0",
+        "after_sha256": "6241130bd5ddde447710e23c5d49538572e477c72f1df4e8c2c94e77a56967e0",
+        "normalized_relocations": 4,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_UpdateAuxiliaryItemPanels.o",
+        "before_sha256": "8bf9150ea23c36f81687db2d0e0b5914cdaa09ff023b07437ff28617ecd723d3",
+        "after_sha256": "8bf9150ea23c36f81687db2d0e0b5914cdaa09ff023b07437ff28617ecd723d3",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_UpdateChoiceAvailability.o",
+        "before_sha256": "e7c6fb50af0b50cfe45fda59a689c4846d648f8aa8a7bab6121eba89e8f5c1e9",
+        "after_sha256": "e7c6fb50af0b50cfe45fda59a689c4846d648f8aa8a7bab6121eba89e8f5c1e9",
+        "normalized_relocations": 39,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_UpdateComparisonItemAndHelp.o",
+        "before_sha256": "8c4dd655ba87961b21bcc6c477c61bc2f052aa92c736c077a8df57d70144a4e5",
+        "after_sha256": "8c4dd655ba87961b21bcc6c477c61bc2f052aa92c736c077a8df57d70144a4e5",
+        "normalized_relocations": 5,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_UpdateItemLearningRow.o",
+        "before_sha256": "29fd373117ca57d78511d002a3844611f5633e97435871ebf7c87344882529eb",
+        "after_sha256": "29fd373117ca57d78511d002a3844611f5633e97435871ebf7c87344882529eb",
+        "normalized_relocations": 15,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/PartyMenu_UpdateTextPanel.o",
+        "before_sha256": "2910c31d53504977ed3a79be93388b3bd0c1ae36977a886ae5b952e3260e7484",
+        "after_sha256": "2910c31d53504977ed3a79be93388b3bd0c1ae36977a886ae5b952e3260e7484",
+        "normalized_relocations": 4,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02132fc0.o",
+        "before_sha256": "42dc6e2c80595d0c641418203ba809e41a58308ac0a0dd9b0305c5e14aceadda",
+        "after_sha256": "42dc6e2c80595d0c641418203ba809e41a58308ac0a0dd9b0305c5e14aceadda",
+        "normalized_relocations": 10,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02133140.o",
+        "before_sha256": "7914a09d4c5c0a3063fd35582f77f2dc1e0700551ac18b705115cf6c475acdd1",
+        "after_sha256": "7914a09d4c5c0a3063fd35582f77f2dc1e0700551ac18b705115cf6c475acdd1",
+        "normalized_relocations": 44,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021336fc.o",
+        "before_sha256": "efa56200bf923b740304a48cf30dfb1f4111daf582ba647c8883ad1c5b5f93f9",
+        "after_sha256": "efa56200bf923b740304a48cf30dfb1f4111daf582ba647c8883ad1c5b5f93f9",
+        "normalized_relocations": 7,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213384c.o",
+        "before_sha256": "578374743311ead28fdcc51b19d9826cb2a8427fa262247e06aa67aec6232ba0",
+        "after_sha256": "578374743311ead28fdcc51b19d9826cb2a8427fa262247e06aa67aec6232ba0",
+        "normalized_relocations": 15,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021339a0.o",
+        "before_sha256": "f60ac9dd6571b0c82bcedc02d423e6081d9306cd5ab7fdf7fed777d96840b7d7",
+        "after_sha256": "f60ac9dd6571b0c82bcedc02d423e6081d9306cd5ab7fdf7fed777d96840b7d7",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021339c4.o",
+        "before_sha256": "8526a0abcd57e67285beb16009573afac15a58d91680c59e255a2094a11074db",
+        "after_sha256": "8526a0abcd57e67285beb16009573afac15a58d91680c59e255a2094a11074db",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02133a04.o",
+        "before_sha256": "514e9abfad2cfe858bfaf2e29a7de3ede8f2465d2fe8e5324906a6a701bd92ae",
+        "after_sha256": "514e9abfad2cfe858bfaf2e29a7de3ede8f2465d2fe8e5324906a6a701bd92ae",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02133a44.o",
+        "before_sha256": "9c427f131ad3c1a45b28129062a8fe1a9cd4bd40410a7983813ac7c53e71a749",
+        "after_sha256": "9c427f131ad3c1a45b28129062a8fe1a9cd4bd40410a7983813ac7c53e71a749",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02133aa8.o",
+        "before_sha256": "74d2c247e3754e2af6abdd6f3ea045ff67e3697e8f6ea5c484bbd09c56876c3e",
+        "after_sha256": "74d2c247e3754e2af6abdd6f3ea045ff67e3697e8f6ea5c484bbd09c56876c3e",
+        "normalized_relocations": 17,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02133d18.o",
+        "before_sha256": "3b34fd1d3fa51b343ae9d775fd4d6042b28a8369b433391513d31ebced2de418",
+        "after_sha256": "3b34fd1d3fa51b343ae9d775fd4d6042b28a8369b433391513d31ebced2de418",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02133d98.o",
+        "before_sha256": "45f06a8106ff69b5b696a20064f2078ea792633c4c56d2bbfa58e83d817d1fc3",
+        "after_sha256": "45f06a8106ff69b5b696a20064f2078ea792633c4c56d2bbfa58e83d817d1fc3",
+        "normalized_relocations": 9,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02134638.o",
+        "before_sha256": "74529413bc2f636fb0938b984890fed488b87f0a7dd46d80beef0c658ed4dd44",
+        "after_sha256": "74529413bc2f636fb0938b984890fed488b87f0a7dd46d80beef0c658ed4dd44",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021346bc.o",
+        "before_sha256": "1d8538b1f96ad5d901717530528dc1cb30ca9563dc5eac9bd39dc364660bc00f",
+        "after_sha256": "1d8538b1f96ad5d901717530528dc1cb30ca9563dc5eac9bd39dc364660bc00f",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021348c8.o",
+        "before_sha256": "f22162ba510aa93ab5bb02c9ab2f3b2bfd847a63d9af8fc860d979a181220355",
+        "after_sha256": "f22162ba510aa93ab5bb02c9ab2f3b2bfd847a63d9af8fc860d979a181220355",
+        "normalized_relocations": 7,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02134a6c.o",
+        "before_sha256": "0a97d3382ec9812b5d6bc4971b4729fa88f30d5b2f31ab949f7d368a6e82558c",
+        "after_sha256": "0a97d3382ec9812b5d6bc4971b4729fa88f30d5b2f31ab949f7d368a6e82558c",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02134aec.o",
+        "before_sha256": "3598af31bc6de740eb4d53dd2438d18d82d20be8adadd32806e4511eba3cee30",
+        "after_sha256": "3598af31bc6de740eb4d53dd2438d18d82d20be8adadd32806e4511eba3cee30",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02134b1c.o",
+        "before_sha256": "0c48bfae3491f913a0ca806309ae09277260cdbeec0eb0a33c71d707303acb33",
+        "after_sha256": "0c48bfae3491f913a0ca806309ae09277260cdbeec0eb0a33c71d707303acb33",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02134b48.o",
+        "before_sha256": "906ac1a44639f6abcdeb8ed792ef69839a613356a53d9c4fb52d3bae470a8c38",
+        "after_sha256": "906ac1a44639f6abcdeb8ed792ef69839a613356a53d9c4fb52d3bae470a8c38",
+        "normalized_relocations": 5,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02134bec.o",
+        "before_sha256": "0fdf1af65a33f463ffdd1ec0ad1f6c7b566319719b44545a10ec7f8be92d0533",
+        "after_sha256": "0fdf1af65a33f463ffdd1ec0ad1f6c7b566319719b44545a10ec7f8be92d0533",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02134c28.o",
+        "before_sha256": "c8f839c0b696d67c9ecfebb784476775657bf3114c3a4701e09e888e7792c1d2",
+        "after_sha256": "c8f839c0b696d67c9ecfebb784476775657bf3114c3a4701e09e888e7792c1d2",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02134c58.o",
+        "before_sha256": "993ddab9e4b5ac053c84242e294c0bfa7f6e24331dae77ce096c8f6f408049b1",
+        "after_sha256": "993ddab9e4b5ac053c84242e294c0bfa7f6e24331dae77ce096c8f6f408049b1",
+        "normalized_relocations": 6,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02134e10.o",
+        "before_sha256": "370c808e46be6983a63172c572f6147017f648c6807733dbd14f462e34a5332c",
+        "after_sha256": "370c808e46be6983a63172c572f6147017f648c6807733dbd14f462e34a5332c",
+        "normalized_relocations": 6,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02134e98.o",
+        "before_sha256": "5c8bf00a5791be77831bb6a373c752774a7552601215a6811aef0848e6f6920c",
+        "after_sha256": "5c8bf00a5791be77831bb6a373c752774a7552601215a6811aef0848e6f6920c",
+        "normalized_relocations": 8,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02135068.o",
+        "before_sha256": "2d904bd4966b9c5dc9c4bc6c60c2728bf5f78f0fda3e313cc049fe877f3448fd",
+        "after_sha256": "2d904bd4966b9c5dc9c4bc6c60c2728bf5f78f0fda3e313cc049fe877f3448fd",
+        "normalized_relocations": 8,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213518c.o",
+        "before_sha256": "f8fb5f648713437d36e9ac22fe691d39eefe4876285a320746d5ed9dd3d43e89",
+        "after_sha256": "f8fb5f648713437d36e9ac22fe691d39eefe4876285a320746d5ed9dd3d43e89",
+        "normalized_relocations": 7,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021352b4.o",
+        "before_sha256": "2f880765429f7b58a3cfa5651254157061c9c0b37527ace755d2e6f9a9866bf5",
+        "after_sha256": "2f880765429f7b58a3cfa5651254157061c9c0b37527ace755d2e6f9a9866bf5",
+        "normalized_relocations": 4,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02135348.o",
+        "before_sha256": "a9eebd52ead0eb1bb8049275598c343cf611e8294be58628a10a94eba8e04eee",
+        "after_sha256": "a9eebd52ead0eb1bb8049275598c343cf611e8294be58628a10a94eba8e04eee",
+        "normalized_relocations": 24,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02135680.o",
+        "before_sha256": "ceebb4f2c76b7c83d025ac7340abaffd1cb9f9285b7fa9a88e9cce49d2bb159a",
+        "after_sha256": "ceebb4f2c76b7c83d025ac7340abaffd1cb9f9285b7fa9a88e9cce49d2bb159a",
+        "normalized_relocations": 7,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02135740.o",
+        "before_sha256": "a4bd0de47edd5e681153311cb19fcdf2e6d649d097d46401e5e9edf4968ae1c5",
+        "after_sha256": "a4bd0de47edd5e681153311cb19fcdf2e6d649d097d46401e5e9edf4968ae1c5",
+        "normalized_relocations": 15,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02135960.o",
+        "before_sha256": "a698d7dce4ddbfbf89e45fa92cc819c0d4d325ef039050a8d79c17ca339b549d",
+        "after_sha256": "a698d7dce4ddbfbf89e45fa92cc819c0d4d325ef039050a8d79c17ca339b549d",
+        "normalized_relocations": 26,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02135ba8.o",
+        "before_sha256": "f6294b5dd5ca51aaedfedd016d88974d7dedfb219ee8fcf3e759d490f1b2cdfc",
+        "after_sha256": "f6294b5dd5ca51aaedfedd016d88974d7dedfb219ee8fcf3e759d490f1b2cdfc",
+        "normalized_relocations": 19,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02135e6c.o",
+        "before_sha256": "1f949e7f7cd8335410188ef9ad7c93d28c05b2a0f32d46a4bbcd3cb111decea1",
+        "after_sha256": "1f949e7f7cd8335410188ef9ad7c93d28c05b2a0f32d46a4bbcd3cb111decea1",
+        "normalized_relocations": 12,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02136088.o",
+        "before_sha256": "7853304d5a0eaf7c5cd1993a286242f99f5bacac3288e37c2d0c5f345b0edc78",
+        "after_sha256": "7853304d5a0eaf7c5cd1993a286242f99f5bacac3288e37c2d0c5f345b0edc78",
+        "normalized_relocations": 19,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02136310.o",
+        "before_sha256": "49f88c9b1051f3413be9ce8d37d00198a5e5454981a5e204f19a5bb23cd20a06",
+        "after_sha256": "49f88c9b1051f3413be9ce8d37d00198a5e5454981a5e204f19a5bb23cd20a06",
+        "normalized_relocations": 5,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021363e8.o",
+        "before_sha256": "471703ecd1088d30fb3045dc1ae83b261cca2295c213efcf0ab679f0fdbed0a5",
+        "after_sha256": "471703ecd1088d30fb3045dc1ae83b261cca2295c213efcf0ab679f0fdbed0a5",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02136528.o",
+        "before_sha256": "6fd6cfc8619db94b5883705054d66e936f8f71fcc3cdf06ce87ec7868d9fc40d",
+        "after_sha256": "6fd6cfc8619db94b5883705054d66e936f8f71fcc3cdf06ce87ec7868d9fc40d",
+        "normalized_relocations": 11,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02136648.o",
+        "before_sha256": "857509967177c53800897c4bd1a48a2eb7cc71c2bd92b7182a091e68bf2fe54c",
+        "after_sha256": "857509967177c53800897c4bd1a48a2eb7cc71c2bd92b7182a091e68bf2fe54c",
+        "normalized_relocations": 7,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02136738.o",
+        "before_sha256": "74f3c3496b0eacd9cf9067fa044b2d6c668d12429a6c6bbae5d958305cd071e2",
+        "after_sha256": "74f3c3496b0eacd9cf9067fa044b2d6c668d12429a6c6bbae5d958305cd071e2",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021367a4.o",
+        "before_sha256": "0f2ce01ce79cc1bd8a754555657afc576af64ece2f99a6b3ee3682144f7a9888",
+        "after_sha256": "0f2ce01ce79cc1bd8a754555657afc576af64ece2f99a6b3ee3682144f7a9888",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02137098.o",
+        "before_sha256": "09bde90e0f5f76fcc3cab174867775b870a109b974de65ef2aeb74e935282487",
+        "after_sha256": "09bde90e0f5f76fcc3cab174867775b870a109b974de65ef2aeb74e935282487",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02137674.o",
+        "before_sha256": "56ddfa9e648bdc6fdb3006ff71ef5f77d334bea91edf9dbdfcb473c40ed5d514",
+        "after_sha256": "56ddfa9e648bdc6fdb3006ff71ef5f77d334bea91edf9dbdfcb473c40ed5d514",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021376b0.o",
+        "before_sha256": "1479255545bc6f7674a5c646e553b907457649fd5ae24f4cf06f48d918f7d848",
+        "after_sha256": "1479255545bc6f7674a5c646e553b907457649fd5ae24f4cf06f48d918f7d848",
+        "normalized_relocations": 16,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02137a00.o",
+        "before_sha256": "63e9036b575b776a09416df08df3b43f52b438503266f98868546becdbc746dd",
+        "after_sha256": "63e9036b575b776a09416df08df3b43f52b438503266f98868546becdbc746dd",
+        "normalized_relocations": 27,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02137d10.o",
+        "before_sha256": "f0cee59eb1ee34b27359af50c8c2659318c2396fb1145d10fbdb7da9bb902595",
+        "after_sha256": "f0cee59eb1ee34b27359af50c8c2659318c2396fb1145d10fbdb7da9bb902595",
+        "normalized_relocations": 6,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02137f44.o",
+        "before_sha256": "9759607fa3a0f7f79f01eb3deb695f55d4f3b166e25edee680460f80913b4273",
+        "after_sha256": "9759607fa3a0f7f79f01eb3deb695f55d4f3b166e25edee680460f80913b4273",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021380fc.o",
+        "before_sha256": "5e31d1a6558e539a43bf5182a7d4abc4f819b1a1e1b18b982888b7c996909988",
+        "after_sha256": "5e31d1a6558e539a43bf5182a7d4abc4f819b1a1e1b18b982888b7c996909988",
+        "normalized_relocations": 13,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02138254.o",
+        "before_sha256": "94d03bb5cf158a1d4fd41c5fd97cd85ff0e90c673918adee8425962e5105ec76",
+        "after_sha256": "94d03bb5cf158a1d4fd41c5fd97cd85ff0e90c673918adee8425962e5105ec76",
+        "normalized_relocations": 13,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02138abc.o",
+        "before_sha256": "6ffb876a157ba62f914cd149fef31485c692cb7661a2db1d38a06615535bdabe",
+        "after_sha256": "6ffb876a157ba62f914cd149fef31485c692cb7661a2db1d38a06615535bdabe",
+        "normalized_relocations": 10,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02138e4c.o",
+        "before_sha256": "f9be8ea43a926c3f7b2043e43d9d846f83cdfaf0957c8ceac5d6445f3d715370",
+        "after_sha256": "f9be8ea43a926c3f7b2043e43d9d846f83cdfaf0957c8ceac5d6445f3d715370",
+        "normalized_relocations": 0,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02138e8c.o",
+        "before_sha256": "107a806c437b5dddf819ca1e699d1324e7711e83314cdd96dcfe0af7919d29cc",
+        "after_sha256": "107a806c437b5dddf819ca1e699d1324e7711e83314cdd96dcfe0af7919d29cc",
+        "normalized_relocations": 0,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02138ecc.o",
+        "before_sha256": "a1abadf3b6a039e1141c959be76b22ee926907014834222cd33b9be4ef336787",
+        "after_sha256": "a1abadf3b6a039e1141c959be76b22ee926907014834222cd33b9be4ef336787",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02138fa0.o",
+        "before_sha256": "8b51e565c15fdfd0b23a543cfd93e19b8fabfc8ebe73027b7149e30241651914",
+        "after_sha256": "8b51e565c15fdfd0b23a543cfd93e19b8fabfc8ebe73027b7149e30241651914",
+        "normalized_relocations": 5,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02139078.o",
+        "before_sha256": "5a790a84697317036f4ef71283e4252cd15ea52a1991f51ff648ab8c809e051e",
+        "after_sha256": "5a790a84697317036f4ef71283e4252cd15ea52a1991f51ff648ab8c809e051e",
+        "normalized_relocations": 11,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021392a8.o",
+        "before_sha256": "01a31f4c8385042536cce62de58aa54814db635033b927578d6c80dd1255294d",
+        "after_sha256": "01a31f4c8385042536cce62de58aa54814db635033b927578d6c80dd1255294d",
+        "normalized_relocations": 4,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021393a4.o",
+        "before_sha256": "05ca302372c42dcca2717e4dac2d8b16f7be3e5dd281dbfa9310b9929ee53e28",
+        "after_sha256": "05ca302372c42dcca2717e4dac2d8b16f7be3e5dd281dbfa9310b9929ee53e28",
+        "normalized_relocations": 6,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021394a0.o",
+        "before_sha256": "fff97a4a1c11faf0391f89294f728b55115216b1114187c3aad2a611050d4c91",
+        "after_sha256": "fff97a4a1c11faf0391f89294f728b55115216b1114187c3aad2a611050d4c91",
+        "normalized_relocations": 8,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021395ac.o",
+        "before_sha256": "f5525f74c0774fd5b3e75c073f415475fb8a3f3f8b3eafbe6f9256f6e89b97ed",
+        "after_sha256": "f5525f74c0774fd5b3e75c073f415475fb8a3f3f8b3eafbe6f9256f6e89b97ed",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02139660.o",
+        "before_sha256": "d26593234850fa3e9438454be2a15920f321beecce701c37020c85abce3f61e4",
+        "after_sha256": "d26593234850fa3e9438454be2a15920f321beecce701c37020c85abce3f61e4",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02139740.o",
+        "before_sha256": "86f7c6eb024f98ceb29160f147f69d66ff84552b973fad1b2393544dee84fd71",
+        "after_sha256": "86f7c6eb024f98ceb29160f147f69d66ff84552b973fad1b2393544dee84fd71",
+        "normalized_relocations": 13,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021399fc.o",
+        "before_sha256": "848b35a951e2d13dd7c94c1790f785c4fda5b8a3b7a89fa996c69ab78e767dfa",
+        "after_sha256": "848b35a951e2d13dd7c94c1790f785c4fda5b8a3b7a89fa996c69ab78e767dfa",
+        "normalized_relocations": 17,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02139be0.o",
+        "before_sha256": "002e3c5aff6ad6834201eb9603b4d8d9b837e942ea355a2f73ea90827eae6020",
+        "after_sha256": "002e3c5aff6ad6834201eb9603b4d8d9b837e942ea355a2f73ea90827eae6020",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02139c00.o",
+        "before_sha256": "96876f242a1e40228d382f0f6a42ba6b585be9686b9e0ebd2a6882e27b8a8302",
+        "after_sha256": "96876f242a1e40228d382f0f6a42ba6b585be9686b9e0ebd2a6882e27b8a8302",
+        "normalized_relocations": 0,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02139c18.o",
+        "before_sha256": "21e6bd60b8e672c35154de6c5327c0144e66cc15f476c225eae81b412645a6f0",
+        "after_sha256": "21e6bd60b8e672c35154de6c5327c0144e66cc15f476c225eae81b412645a6f0",
+        "normalized_relocations": 0,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02139d20.o",
+        "before_sha256": "f7094a1c3383c92d38f079b25fc665c09818025dcd52987fb546028ad411a7de",
+        "after_sha256": "f7094a1c3383c92d38f079b25fc665c09818025dcd52987fb546028ad411a7de",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213a7f4.o",
+        "before_sha256": "92a23b0e1bc3c1c73fb381c8b86ab89efac05d6624f0a6072152584ac34f444b",
+        "after_sha256": "92a23b0e1bc3c1c73fb381c8b86ab89efac05d6624f0a6072152584ac34f444b",
+        "normalized_relocations": 24,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213ad00.o",
+        "before_sha256": "f4182b70d77b4b0a90b05d5963a64b80aa94a4bc587dc9f3b0c0b98393cc6465",
+        "after_sha256": "f4182b70d77b4b0a90b05d5963a64b80aa94a4bc587dc9f3b0c0b98393cc6465",
+        "normalized_relocations": 9,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213adf8.o",
+        "before_sha256": "66e740ae5e1151dfce9d5e3edf7e9f479783382d98ad29533eb0d332c8aebc63",
+        "after_sha256": "66e740ae5e1151dfce9d5e3edf7e9f479783382d98ad29533eb0d332c8aebc63",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213af3c.o",
+        "before_sha256": "4a667cf9bc3ae08dcfdb220c20105b6e48a35569cfda840d3618229226b40137",
+        "after_sha256": "4a667cf9bc3ae08dcfdb220c20105b6e48a35569cfda840d3618229226b40137",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213af98.o",
+        "before_sha256": "a4a29928310331a123012378ebc617208c3a6e1c100887b304d5b2a149e93f49",
+        "after_sha256": "a4a29928310331a123012378ebc617208c3a6e1c100887b304d5b2a149e93f49",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213b5b8.o",
+        "before_sha256": "2c0f1b2e1dbc67d3fc7bb25167123829afff68aabff50857f14b1a5dd6077834",
+        "after_sha256": "2c0f1b2e1dbc67d3fc7bb25167123829afff68aabff50857f14b1a5dd6077834",
+        "normalized_relocations": 4,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213b710.o",
+        "before_sha256": "8fbbc845128f66ac9cc24f86bd6d2f65661b3c82f239ddf20a61fee4312d4fc6",
+        "after_sha256": "8fbbc845128f66ac9cc24f86bd6d2f65661b3c82f239ddf20a61fee4312d4fc6",
+        "normalized_relocations": 13,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213bbf8.o",
+        "before_sha256": "bad3077a2fa746b3d55153ce0b8c0b64f9b7b2a83f4a08a83a0b8692b98470f8",
+        "after_sha256": "bad3077a2fa746b3d55153ce0b8c0b64f9b7b2a83f4a08a83a0b8692b98470f8",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213bc34.o",
+        "before_sha256": "e93a75e3dab0cba4d23ea407905dee1032f549c50c24424f8d4ab21c85a17842",
+        "after_sha256": "e93a75e3dab0cba4d23ea407905dee1032f549c50c24424f8d4ab21c85a17842",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213bc64.o",
+        "before_sha256": "713f220df6827ddf59430f3f9607601e5d1b1c4dd681fd028fa71099888fde3a",
+        "after_sha256": "713f220df6827ddf59430f3f9607601e5d1b1c4dd681fd028fa71099888fde3a",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213bc9c.o",
+        "before_sha256": "c32f20375e769156974f0800f5618ad084df4fd435152a91f5795c317db06640",
+        "after_sha256": "c32f20375e769156974f0800f5618ad084df4fd435152a91f5795c317db06640",
+        "normalized_relocations": 4,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213bd20.o",
+        "before_sha256": "0990e3bbd935a63f5d27422e1bc4b2aad770c9e00ab39cea8478083d7cf1bca7",
+        "after_sha256": "0990e3bbd935a63f5d27422e1bc4b2aad770c9e00ab39cea8478083d7cf1bca7",
+        "normalized_relocations": 47,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213c404.o",
+        "before_sha256": "fbbaff07a6aa18939a93bfbbbbf6ec494921baf043d05caec5b67f71657c34a6",
+        "after_sha256": "fbbaff07a6aa18939a93bfbbbbf6ec494921baf043d05caec5b67f71657c34a6",
+        "normalized_relocations": 4,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213c4d8.o",
+        "before_sha256": "db44731ae3e37fc90c972bdf84cbc879bf6797a3fbe87edc0f71d25ca9c6bd02",
+        "after_sha256": "db44731ae3e37fc90c972bdf84cbc879bf6797a3fbe87edc0f71d25ca9c6bd02",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213c674.o",
+        "before_sha256": "10c823c36c53dcde4cc3ba06092aa9f25b59c4250d0df9f2d336bf88ac4669bd",
+        "after_sha256": "10c823c36c53dcde4cc3ba06092aa9f25b59c4250d0df9f2d336bf88ac4669bd",
+        "normalized_relocations": 11,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213ca74.o",
+        "before_sha256": "6753bb3d244d34b3b67feb23586f2b3bf9a3f85dd9f7445552eb03e982647b70",
+        "after_sha256": "6753bb3d244d34b3b67feb23586f2b3bf9a3f85dd9f7445552eb03e982647b70",
+        "normalized_relocations": 110,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d238.o",
+        "before_sha256": "fd30e722028bac994ba42997ec79638b396d33586309667e034340e9d8e4efe8",
+        "after_sha256": "fd30e722028bac994ba42997ec79638b396d33586309667e034340e9d8e4efe8",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d278.o",
+        "before_sha256": "2d184e87eee9070fe71b13374e8368c5f65b52f62e4484c1e9911a8649fb49ce",
+        "after_sha256": "2d184e87eee9070fe71b13374e8368c5f65b52f62e4484c1e9911a8649fb49ce",
+        "normalized_relocations": 4,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d2fc.o",
+        "before_sha256": "2f172ff35c9334ff3538a98247f4042c1e8dae0d87be0f59621bceceaba88b62",
+        "after_sha256": "2f172ff35c9334ff3538a98247f4042c1e8dae0d87be0f59621bceceaba88b62",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d340.o",
+        "before_sha256": "6f9d641eca0817cd2f97bd9a63b6cf1d0387ec658d393f84d141f61e6b7930ff",
+        "after_sha256": "6f9d641eca0817cd2f97bd9a63b6cf1d0387ec658d393f84d141f61e6b7930ff",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d448.o",
+        "before_sha256": "9b5c0937cf2c2303585b30db979c31e2853bc69161df5b5266b266b97c961235",
+        "after_sha256": "9b5c0937cf2c2303585b30db979c31e2853bc69161df5b5266b266b97c961235",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d474.o",
+        "before_sha256": "faedc3d234fd8406f01ddf8450ffa8dcb2101b0a4dca609092a473c944e5700e",
+        "after_sha256": "faedc3d234fd8406f01ddf8450ffa8dcb2101b0a4dca609092a473c944e5700e",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d4b8.o",
+        "before_sha256": "e87053eadcedddefac70cccf7708b3ca215e116051b3df84aa1b702c6768a1cc",
+        "after_sha256": "e87053eadcedddefac70cccf7708b3ca215e116051b3df84aa1b702c6768a1cc",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d4fc.o",
+        "before_sha256": "cfb62082f869c9cfdc6744b308fed3afe28d75115adc1b888ab394dc1903a114",
+        "after_sha256": "cfb62082f869c9cfdc6744b308fed3afe28d75115adc1b888ab394dc1903a114",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d540.o",
+        "before_sha256": "0b5e6212235970ba9d470cf41ebc59cd08a0c6f365f68949a4cc16b188b0d6e8",
+        "after_sha256": "0b5e6212235970ba9d470cf41ebc59cd08a0c6f365f68949a4cc16b188b0d6e8",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d584.o",
+        "before_sha256": "4679848fc064c0721fef486ef5cb633c28d3fc524852dc3b48cfeddaf83c6165",
+        "after_sha256": "4679848fc064c0721fef486ef5cb633c28d3fc524852dc3b48cfeddaf83c6165",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d5d0.o",
+        "before_sha256": "7c61b2bc81c6e363d3eec7c62e97921d7f6026798f00a0277cf5f72a0ad46001",
+        "after_sha256": "7c61b2bc81c6e363d3eec7c62e97921d7f6026798f00a0277cf5f72a0ad46001",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d61c.o",
+        "before_sha256": "1567d0374ef6fd7a29885a109c10501d97ff45d2156f33645fb8444460d6ce1b",
+        "after_sha256": "1567d0374ef6fd7a29885a109c10501d97ff45d2156f33645fb8444460d6ce1b",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d668.o",
+        "before_sha256": "fbd4715cdcd4559ee95c745ea4e1c09246d8e3bb6c9788f4ce3e56fea6de1f96",
+        "after_sha256": "fbd4715cdcd4559ee95c745ea4e1c09246d8e3bb6c9788f4ce3e56fea6de1f96",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d6b4.o",
+        "before_sha256": "0d60e1052913b417709671f63741e0f9829bc454b67366a0736fbbebc3f84b21",
+        "after_sha256": "0d60e1052913b417709671f63741e0f9829bc454b67366a0736fbbebc3f84b21",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d700.o",
+        "before_sha256": "de165841720ff54debfbb9259212c4d8cf2ec6c9642eb48879ec8f761a320134",
+        "after_sha256": "de165841720ff54debfbb9259212c4d8cf2ec6c9642eb48879ec8f761a320134",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d74c.o",
+        "before_sha256": "43b4092c6c02f4c06dc6f24c00426b7a25456d76d275cdf5311c9920c7cdbf4c",
+        "after_sha256": "43b4092c6c02f4c06dc6f24c00426b7a25456d76d275cdf5311c9920c7cdbf4c",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213d798.o",
+        "before_sha256": "f3630e322896fd711e82041c85e8a29e88430657055a66087b690b90b978d47f",
+        "after_sha256": "f3630e322896fd711e82041c85e8a29e88430657055a66087b690b90b978d47f",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213dad0.o",
+        "before_sha256": "fdef7ea2fee9240def1999149a8fd4c7cac7b0e113bb74ea93e33a972eb93e5d",
+        "after_sha256": "fdef7ea2fee9240def1999149a8fd4c7cac7b0e113bb74ea93e33a972eb93e5d",
+        "normalized_relocations": 12,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213dc54.o",
+        "before_sha256": "01f81bcf0f9f26ee89f27a3dc889d99c393d74225aa3fed112d70c8c0c084fd0",
+        "after_sha256": "01f81bcf0f9f26ee89f27a3dc889d99c393d74225aa3fed112d70c8c0c084fd0",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213dc90.o",
+        "before_sha256": "0a08a2d096d1d73f02f6f1b90276d4869db722ea7dbbec8c9de88c860b1aba4a",
+        "after_sha256": "0a08a2d096d1d73f02f6f1b90276d4869db722ea7dbbec8c9de88c860b1aba4a",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213dcd8.o",
+        "before_sha256": "c243a925e14357f34418db504e62b7925b6e3e018c53cfcdb31ab8e6093a6a96",
+        "after_sha256": "c243a925e14357f34418db504e62b7925b6e3e018c53cfcdb31ab8e6093a6a96",
+        "normalized_relocations": 13,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213e178.o",
+        "before_sha256": "0309e369027c791c56fd8b2578d1a714824c5c3ec57004d412d4be3c9730373e",
+        "after_sha256": "0309e369027c791c56fd8b2578d1a714824c5c3ec57004d412d4be3c9730373e",
+        "normalized_relocations": 23,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213e7fc.o",
+        "before_sha256": "e849f953a7c9757a1d55c2e555cb88275e8d26f08305233f021bc7e6a2a17048",
+        "after_sha256": "e849f953a7c9757a1d55c2e555cb88275e8d26f08305233f021bc7e6a2a17048",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213e8f8.o",
+        "before_sha256": "95a8cf7578753dc2e8cb4a4eb508022d3c567c2122573f8a668f2583011b4f5a",
+        "after_sha256": "95a8cf7578753dc2e8cb4a4eb508022d3c567c2122573f8a668f2583011b4f5a",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213e984.o",
+        "before_sha256": "c836b9ad78a12cbf105134152c18932598b864ca59115a274bfbbbecffef62a1",
+        "after_sha256": "c836b9ad78a12cbf105134152c18932598b864ca59115a274bfbbbecffef62a1",
+        "normalized_relocations": 10,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213ea98.o",
+        "before_sha256": "c2bf67de96d53dff49046b9fb43658ba1620cabc889198725e7bb0f6f4dfb507",
+        "after_sha256": "c2bf67de96d53dff49046b9fb43658ba1620cabc889198725e7bb0f6f4dfb507",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213eaa8.o",
+        "before_sha256": "131e967ce4550c29d85d938f167f2560b0455dca046d03f767d12c2878230c3b",
+        "after_sha256": "131e967ce4550c29d85d938f167f2560b0455dca046d03f767d12c2878230c3b",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213ead8.o",
+        "before_sha256": "975d2e077fd46befb336fb2de3c503842dbea92b6ff7b4ee014c934082f9e9d2",
+        "after_sha256": "975d2e077fd46befb336fb2de3c503842dbea92b6ff7b4ee014c934082f9e9d2",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213eb10.o",
+        "before_sha256": "c83713e0b8d82f7949fe7f22a035cb9dfc24e61614200277ff4f3f18d4998286",
+        "after_sha256": "c83713e0b8d82f7949fe7f22a035cb9dfc24e61614200277ff4f3f18d4998286",
+        "normalized_relocations": 5,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213eb70.o",
+        "before_sha256": "41666a076624a33e1147b8e9e5ba4f5f433344fc55896c6c3c83e7adf41f342f",
+        "after_sha256": "41666a076624a33e1147b8e9e5ba4f5f433344fc55896c6c3c83e7adf41f342f",
+        "normalized_relocations": 8,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213f154.o",
+        "before_sha256": "ed6736603c215c4ff2c1f89e29c0ea0ae9f6ca45fb1862a259493b83ff63833f",
+        "after_sha256": "ed6736603c215c4ff2c1f89e29c0ea0ae9f6ca45fb1862a259493b83ff63833f",
+        "normalized_relocations": 4,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213fc90.o",
+        "before_sha256": "df7327f45ffc19294cdd8986b687c5c981086f00ab7b127b8691801de2d69b6d",
+        "after_sha256": "df7327f45ffc19294cdd8986b687c5c981086f00ab7b127b8691801de2d69b6d",
+        "normalized_relocations": 11,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213fd48.o",
+        "before_sha256": "a2e99514d722916412768fb840ffd770e37e6c937d9e767107caf5c82fe7b45e",
+        "after_sha256": "a2e99514d722916412768fb840ffd770e37e6c937d9e767107caf5c82fe7b45e",
+        "normalized_relocations": 6,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213fe90.o",
+        "before_sha256": "c473e1593d624c86cf8a0c7cbaeb54f606ffb8a74014b25e991f17b2630275dd",
+        "after_sha256": "c473e1593d624c86cf8a0c7cbaeb54f606ffb8a74014b25e991f17b2630275dd",
+        "normalized_relocations": 4,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213ff04.o",
+        "before_sha256": "550f739c7ed24fa31338ea2b6e24209ff8ff7b322723b83469b7a6c53cab4556",
+        "after_sha256": "550f739c7ed24fa31338ea2b6e24209ff8ff7b322723b83469b7a6c53cab4556",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0213ff40.o",
+        "before_sha256": "3e46787d953d51b9a669d541ebcce0152c3fb33757ca133cb1998df1fc84beb7",
+        "after_sha256": "3e46787d953d51b9a669d541ebcce0152c3fb33757ca133cb1998df1fc84beb7",
+        "normalized_relocations": 28,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02140174.o",
+        "before_sha256": "68b42139debd936f7b1fe175160710a797699aea05e0af9bb1a669cae0a00360",
+        "after_sha256": "68b42139debd936f7b1fe175160710a797699aea05e0af9bb1a669cae0a00360",
+        "normalized_relocations": 43,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02140548.o",
+        "before_sha256": "b350adf1915c8bcf1756fef6ce184a6edf52f18b333e7b2ea7e4d74f636868d9",
+        "after_sha256": "b350adf1915c8bcf1756fef6ce184a6edf52f18b333e7b2ea7e4d74f636868d9",
+        "normalized_relocations": 4,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02140660.o",
+        "before_sha256": "62ec9f7164b139340ae6586b9855d10de82813bce428043e6d28e0d3933bdc1b",
+        "after_sha256": "62ec9f7164b139340ae6586b9855d10de82813bce428043e6d28e0d3933bdc1b",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02140778.o",
+        "before_sha256": "123f1498d2c1822a6a5234224212275d689cb67ca6368ab950669916075c60bc",
+        "after_sha256": "123f1498d2c1822a6a5234224212275d689cb67ca6368ab950669916075c60bc",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02140788.o",
+        "before_sha256": "c11640bcf889cd74720ed8bf4140063de4cd1cf6923d25e6bfefdfdc396a44a3",
+        "after_sha256": "c11640bcf889cd74720ed8bf4140063de4cd1cf6923d25e6bfefdfdc396a44a3",
+        "normalized_relocations": 7,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021408f8.o",
+        "before_sha256": "d3037118a3c1968f62151d323df3735d220b25736787cd399b29b884ea8ae997",
+        "after_sha256": "d3037118a3c1968f62151d323df3735d220b25736787cd399b29b884ea8ae997",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02140904.o",
+        "before_sha256": "82b6c0f663a18322fa660b1b624014357a9c9315505099b2e12083001f05c1ec",
+        "after_sha256": "82b6c0f663a18322fa660b1b624014357a9c9315505099b2e12083001f05c1ec",
+        "normalized_relocations": 5,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02140d24.o",
+        "before_sha256": "95c9796f276e4dd02130d76efc82f0a3cd33453dd8c97db6d3f62ceeee94b538",
+        "after_sha256": "95c9796f276e4dd02130d76efc82f0a3cd33453dd8c97db6d3f62ceeee94b538",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02140d58.o",
+        "before_sha256": "d4027eed58e5d74d05526e23193bb03bbfc90fb9b3587ed5105c6f0b637245dd",
+        "after_sha256": "d4027eed58e5d74d05526e23193bb03bbfc90fb9b3587ed5105c6f0b637245dd",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02140e7c.o",
+        "before_sha256": "aa584f6377f0550b11070fa04227d44cd6d5adecdc496b6c72fac32364c37dd4",
+        "after_sha256": "aa584f6377f0550b11070fa04227d44cd6d5adecdc496b6c72fac32364c37dd4",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02140ee4.o",
+        "before_sha256": "166c2be43b15db0e763f96e66147d980864e5e764d1b25f8ec9fe67fb2f7f206",
+        "after_sha256": "166c2be43b15db0e763f96e66147d980864e5e764d1b25f8ec9fe67fb2f7f206",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02140f20.o",
+        "before_sha256": "a78403633cc6c2c1eacb0e6a84b6d628af3cbc389e9554482413aa2fbf1e45d5",
+        "after_sha256": "a78403633cc6c2c1eacb0e6a84b6d628af3cbc389e9554482413aa2fbf1e45d5",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02140f58.o",
+        "before_sha256": "f2d674a3de92ccfb277ad0daf9ba184dad65bcb80ac0a92075634442003fb972",
+        "after_sha256": "f2d674a3de92ccfb277ad0daf9ba184dad65bcb80ac0a92075634442003fb972",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02140fc4.o",
+        "before_sha256": "c3e0463d56a72cca709b1bdb7460820e95de5b53bc01119774885947c34fe89c",
+        "after_sha256": "c3e0463d56a72cca709b1bdb7460820e95de5b53bc01119774885947c34fe89c",
+        "normalized_relocations": 5,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0214104c.o",
+        "before_sha256": "366a1ab04c744f1d40e1e9729b4fb02a43b972012d139f1276e15cf5b6a87163",
+        "after_sha256": "366a1ab04c744f1d40e1e9729b4fb02a43b972012d139f1276e15cf5b6a87163",
+        "normalized_relocations": 0,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0214107c.o",
+        "before_sha256": "be5daee70c568226bb63bda81554a4987d727e4eec5be08307bc729227961354",
+        "after_sha256": "be5daee70c568226bb63bda81554a4987d727e4eec5be08307bc729227961354",
+        "normalized_relocations": 13,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021414e8.o",
+        "before_sha256": "e2c2759f752aac62058e2f00ef78c09bb834786baaec6752663a2ccbfc01bbe2",
+        "after_sha256": "e2c2759f752aac62058e2f00ef78c09bb834786baaec6752663a2ccbfc01bbe2",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0214278c.o",
+        "before_sha256": "44e65bfcac8882d1166320dd59cef167c6f7b94ba0b473817c980056746f2ba8",
+        "after_sha256": "44e65bfcac8882d1166320dd59cef167c6f7b94ba0b473817c980056746f2ba8",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021427d4.o",
+        "before_sha256": "05e63fb2b5cfd38298c938db3fc1e8c7a4a32efc0ef81de175a29301811e12c0",
+        "after_sha256": "05e63fb2b5cfd38298c938db3fc1e8c7a4a32efc0ef81de175a29301811e12c0",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021427e8.o",
+        "before_sha256": "5f8cdf7612ac08c16349cd088f68ea2b67b252c0e976abbaec50dec35431109b",
+        "after_sha256": "5f8cdf7612ac08c16349cd088f68ea2b67b252c0e976abbaec50dec35431109b",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021427fc.o",
+        "before_sha256": "462975b8a4115987f276456e7930ec2bfda4c5d6c30519d5bbde77a8914bbe8c",
+        "after_sha256": "462975b8a4115987f276456e7930ec2bfda4c5d6c30519d5bbde77a8914bbe8c",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0214280c.o",
+        "before_sha256": "b9e708392097700aa567b6c38ea6e5f4882ee3b0445782ebac4a6f502773b5e7",
+        "after_sha256": "b9e708392097700aa567b6c38ea6e5f4882ee3b0445782ebac4a6f502773b5e7",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0214281c.o",
+        "before_sha256": "24783397d0010d037025fd90de2cca6a8e4a21f481ced47665708f66b55ef4d1",
+        "after_sha256": "24783397d0010d037025fd90de2cca6a8e4a21f481ced47665708f66b55ef4d1",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_0214282c.o",
+        "before_sha256": "78478785647d4a9746998516db65753b5272dfb0e21b27bd60167260f585a80b",
+        "after_sha256": "78478785647d4a9746998516db65753b5272dfb0e21b27bd60167260f585a80b",
+        "normalized_relocations": 16,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021429cc.o",
+        "before_sha256": "6a28f2397e5731c06080a016d0fa01326eddc07ad51916e76b9a9de9cc9a09ee",
+        "after_sha256": "6a28f2397e5731c06080a016d0fa01326eddc07ad51916e76b9a9de9cc9a09ee",
+        "normalized_relocations": 0,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021429fc.o",
+        "before_sha256": "709c36fabf4141c59dafd5c9cab3e482dd438b4a00ee2514619b832db9ec2e8b",
+        "after_sha256": "709c36fabf4141c59dafd5c9cab3e482dd438b4a00ee2514619b832db9ec2e8b",
+        "normalized_relocations": 6,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02142aec.o",
+        "before_sha256": "560a9c6609cf205ee3a4a10d3cb0812847c9f63aad38d81979683627631de7a0",
+        "after_sha256": "560a9c6609cf205ee3a4a10d3cb0812847c9f63aad38d81979683627631de7a0",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02142af8.o",
+        "before_sha256": "e05eb368f6e4959b0b8023aec70d4e4ce72b51fad49e9899923ec5f661e06a70",
+        "after_sha256": "e05eb368f6e4959b0b8023aec70d4e4ce72b51fad49e9899923ec5f661e06a70",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02142c10.o",
+        "before_sha256": "4d0346b67161cf48ca6ea56cfa2f75d77003140bccb7cd47173d23e315199e79",
+        "after_sha256": "4d0346b67161cf48ca6ea56cfa2f75d77003140bccb7cd47173d23e315199e79",
+        "normalized_relocations": 4,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02142d54.o",
+        "before_sha256": "6f95a059f51c529225eb363c6242ea2e2399e495f3ada128ce4249743949d01c",
+        "after_sha256": "6f95a059f51c529225eb363c6242ea2e2399e495f3ada128ce4249743949d01c",
+        "normalized_relocations": 4,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02142df8.o",
+        "before_sha256": "e06f7b5d80538460aa2d1e96f1992783ec3f6667e531b2b04e3d4c8230d9e91e",
+        "after_sha256": "e06f7b5d80538460aa2d1e96f1992783ec3f6667e531b2b04e3d4c8230d9e91e",
+        "normalized_relocations": 11,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02142e84.o",
+        "before_sha256": "780dd5497a96c5161fe57f821ffa147446b7fa99a1947ed35de726bc14ddbd12",
+        "after_sha256": "780dd5497a96c5161fe57f821ffa147446b7fa99a1947ed35de726bc14ddbd12",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02142e90.o",
+        "before_sha256": "5d680fb28756eec6aef8e8f6ef87f27eb0607bfe8bf7a691d26caa6023b8c2f6",
+        "after_sha256": "5d680fb28756eec6aef8e8f6ef87f27eb0607bfe8bf7a691d26caa6023b8c2f6",
+        "normalized_relocations": 6,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02142edc.o",
+        "before_sha256": "e3dbf5195cda2e11302a5c72e6b36fb4e314d3bce51f75f8c1cd0c24d01fa993",
+        "after_sha256": "e3dbf5195cda2e11302a5c72e6b36fb4e314d3bce51f75f8c1cd0c24d01fa993",
+        "normalized_relocations": 16,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02142f60.o",
+        "before_sha256": "06eca1a2fd2ec018aee7175168ef39c66db24c8d0becd03dcf3563c07174d033",
+        "after_sha256": "06eca1a2fd2ec018aee7175168ef39c66db24c8d0becd03dcf3563c07174d033",
+        "normalized_relocations": 9,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02142ffc.o",
+        "before_sha256": "b94f531ffe594066244c202941e02a76655a7de7a0e9a94c344ada158a84f780",
+        "after_sha256": "b94f531ffe594066244c202941e02a76655a7de7a0e9a94c344ada158a84f780",
+        "normalized_relocations": 13,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02143230.o",
+        "before_sha256": "328e3169da2c17c092456b334caafd60bde7c70f9855175d6e466eb489c6db09",
+        "after_sha256": "328e3169da2c17c092456b334caafd60bde7c70f9855175d6e466eb489c6db09",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_021432ac.o",
+        "before_sha256": "d5d403947f4f1da5245a81f6eac926f10fdb983a5709f0f0a5a2b7bee9df9d96",
+        "after_sha256": "d5d403947f4f1da5245a81f6eac926f10fdb983a5709f0f0a5a2b7bee9df9d96",
+        "normalized_relocations": 4,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02143318.o",
+        "before_sha256": "62acba37f38d4c71d3ae9e1115ac1523d86251b73f4cec6bbf37db2f69ca8752",
+        "after_sha256": "62acba37f38d4c71d3ae9e1115ac1523d86251b73f4cec6bbf37db2f69ca8752",
+        "normalized_relocations": 4,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02143350.o",
+        "before_sha256": "0d7d13bbce72ad9280f4489746e236ced0b1f0c38585119e167d7ef03efda052",
+        "after_sha256": "0d7d13bbce72ad9280f4489746e236ced0b1f0c38585119e167d7ef03efda052",
+        "normalized_relocations": 76,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02143858.o",
+        "before_sha256": "7339abd0eb2c6c2e9f766b01939bdd33656394be4742a0f14850f7d9ae79514f",
+        "after_sha256": "7339abd0eb2c6c2e9f766b01939bdd33656394be4742a0f14850f7d9ae79514f",
+        "normalized_relocations": 9,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02143900.o",
+        "before_sha256": "108b43df0cab7f69acec8c4083fb15345486b09c505cba022317e891d83b833f",
+        "after_sha256": "108b43df0cab7f69acec8c4083fb15345486b09c505cba022317e891d83b833f",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02143958.o",
+        "before_sha256": "20409651105e8c77acd1ab7c02abeb82832a2bbe685f38e0ea3bd63c0ce1e805",
+        "after_sha256": "20409651105e8c77acd1ab7c02abeb82832a2bbe685f38e0ea3bd63c0ce1e805",
+        "normalized_relocations": 2,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02143984.o",
+        "before_sha256": "7b80b8e744f80f582535c7a62a3f97ceff9c95762e24fdfe3e2afaef819d2172",
+        "after_sha256": "7b80b8e744f80f582535c7a62a3f97ceff9c95762e24fdfe3e2afaef819d2172",
+        "normalized_relocations": 13,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02143a50.o",
+        "before_sha256": "919ed9c42be36bf7cc7d8fab8b1e4b7bd21603ca17e26136d8d3c162bbe1889d",
+        "after_sha256": "919ed9c42be36bf7cc7d8fab8b1e4b7bd21603ca17e26136d8d3c162bbe1889d",
+        "normalized_relocations": 7,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02143ae0.o",
+        "before_sha256": "547ca3eaa8d0f9166c1725e56f61a2561c4ba1d82bd6859bfa46430f1506a363",
+        "after_sha256": "547ca3eaa8d0f9166c1725e56f61a2561c4ba1d82bd6859bfa46430f1506a363",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02143b14.o",
+        "before_sha256": "a42ecce605bc5f0cbc97bcb2f4a1c4e327c5033efdddfac8c2539c8f0b8f87ee",
+        "after_sha256": "a42ecce605bc5f0cbc97bcb2f4a1c4e327c5033efdddfac8c2539c8f0b8f87ee",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02143b30.o",
+        "before_sha256": "2972b8ccc43cc80ffdc230de606cdb3b8ed2042e88051c24446b158d145dc282",
+        "after_sha256": "2972b8ccc43cc80ffdc230de606cdb3b8ed2042e88051c24446b158d145dc282",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02143b4c.o",
+        "before_sha256": "ebbebe34f632583b8aa4e2464471e2723d401cdc69443c193c38c6ff1f763846",
+        "after_sha256": "ebbebe34f632583b8aa4e2464471e2723d401cdc69443c193c38c6ff1f763846",
+        "normalized_relocations": 3,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02143b74.o",
+        "before_sha256": "1065f718e0f160d869270edd81733fceea4c68cf12d14016e0a27d632ae9f347",
+        "after_sha256": "1065f718e0f160d869270edd81733fceea4c68cf12d14016e0a27d632ae9f347",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      },
+      {
+        "path": "src/ov011/func_ov011_02143b98.o",
+        "before_sha256": "bb06911bafc5027e93790f76ebfd4951d9b5001a93db829cee6d0c7cac3873de",
+        "after_sha256": "bb06911bafc5027e93790f76ebfd4951d9b5001a93db829cee6d0c7cac3873de",
+        "normalized_relocations": 1,
+        "section_geometry_bytes_equal": true,
+        "symbol_delta_only_exact_boundary": false
+      }
+    ],
+    "all_PROGBITS_NOBITS_geometry_and_relocations_exact": true,
+    "all_other_symbols_unchanged": true
+  },
+  "all36_byte_lookup_results_checked": true,
+  "source3_inverse": [
+    {
+      "source": {
+        "path": "src/ov011/func_ov011_02143900.c",
+        "sha256": "81eb85abcf456536aeefb4174d7b9731ae0a8cdce667daba8e705d3d4e0ca124",
+        "bytes": 304
+      },
+      "proposed_sha256": "b420174aff79850e29220e8f0568f54779aa5b39518dc8666a0742c20437013a",
+      "identifier_edits": 2
+    },
+    {
+      "source": {
+        "path": "src/ov011/func_ov011_02143984.c",
+        "sha256": "7ee60a67b050003274d42fb566f93ace47acaa45cad936bfbbbb4ff8ee8f7e9e",
+        "bytes": 1195
+      },
+      "proposed_sha256": "2df88bc542b139daab6780a19d9b1300063ca6b75f680b56c8f42317e05da5db",
+      "identifier_edits": 4
+    },
+    {
+      "source": {
+        "path": "src/ov011/func_ov011_02143b4c.c",
+        "sha256": "558ce67890e84d970e5ea88b2783c56c3e20b76dd2454ef6acd80ed6b16dec73",
+        "bytes": 257
+      },
+      "proposed_sha256": "f239f27e6acf1549fd32863bb22f269015922fef046b34c0dfb6993560dad26d",
+      "identifier_edits": 2
+    }
+  ],
+  "source_identifier_edits": 8,
+  "source_moves": 0,
+  "prior_hold_file": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/metadata_review8/bounded_candidates.tsv",
+    "sha256": "d66150fb70e014f3ab43138ee65662d6d86beb9ba5b918a91190f6c26d29cc3b",
+    "bytes": 3462
+  },
+  "prior_exact_hold_row": "data_ov011_02143dfc\tseparate_analysis_lead_or_existing_hold\t36\tExact36-byte terminal BSS export; graph1MiB is fallback only. Three references do not prove all36-byte logical owner.",
+  "tail32": "Unclassified anonymous storage,notpadding/notassumedunused/noindirect-useabsenceclaim.",
+  "ordinary36_byte_alias_rejected": true,
+  "conditions": [
+    "Apply only exact checked boundary row at0x2143e00 then rename existing DFC symbol to gMenuSpritesHeapId.",
+    "Recheck exact preapply hashes/namespace; preserve all mixed s32/void* declarations and raw unchecked values.",
+    "Root native3 and full original-ROM gate after application remain required."
+  ],
+  "reviewer_DSD_native_compiler_cache_Git_production_actions": 0
+}
