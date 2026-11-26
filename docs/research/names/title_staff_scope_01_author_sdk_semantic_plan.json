@@ -1,0 +1,1485 @@
+{
+  "status": "FROZEN_EARLY_SEMANTIC_PLAN_NO_PROPOSALS",
+  "initial_capture": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/initial_capture.json",
+    "sha256": "fe8ad1dc003b57c4e4a7cad40252ad8a4b6062e4b4c531dd6d2a504b0a1a397c",
+    "bytes": 59793
+  },
+  "history_precision": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/history_scope_precision.json",
+    "sha256": "9ec7f686ae3219f57bb6078f8c6beb5944080b6791136aa01ed16dcb227fdc31",
+    "bytes": 12074
+  },
+  "map": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/semantic_plan.tsv",
+    "sha256": "97c1efc28475e62a21aa59b42c81dc0ddd201d3436759f90eee0f29dfb03fcc4",
+    "bytes": 35912
+  },
+  "field_spans": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/field_spans.json",
+    "sha256": "452e906b2944fd5dc8e9e94eabf046c2cb04af71bdbbaa08c25aa4b801cc32e2",
+    "bytes": 92350
+  },
+  "partition": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/declaration_partition.json",
+    "sha256": "0a39f66c60852511e066a067f126e6fd7bae0eccd73ed3c1a244877dfe844f5f",
+    "bytes": 170515
+  },
+  "counts": {
+    "primary": 176,
+    "categories": {
+      "type": 35,
+      "field": 76,
+      "param": 21,
+      "local": 44
+    },
+    "productive": 18,
+    "noops": 2,
+    "field_spans": 76,
+    "field_parents": 28,
+    "linked_tags": 0
+  },
+  "productive_owners": [
+    "StaffRoll_CreateWindow",
+    "StaffRoll_IsWindowDone",
+    "StaffRoll_LoadResources",
+    "StaffRoll_StateStep",
+    "StaffRoll_WindowProc",
+    "Title_AdvanceTimeoutCounter",
+    "Title_ApplyLanguageChoice",
+    "Title_CheckLinkedSavePayloads",
+    "Title_CheckSaveDirectoryAvailability",
+    "Title_HandleBinaryChoiceWindowMessage",
+    "Title_HandleImageControlWindowMessage",
+    "Title_HandleImageGroupWindowMessage",
+    "Title_HandleLanguageChoiceWindowMessage",
+    "Title_HandleMenuWindowMessage",
+    "Title_Initialize",
+    "Title_Main",
+    "Title_ProbeSaveAvailability",
+    "Title_StartEffectSequenceAndWait"
+  ],
+  "noop_owners": [
+    "Title_GetLanguageChoiceIndex",
+    "Title_Shutdown"
+  ],
+  "identities": [
+    {
+      "owner": "Title_AdvanceTimeoutCounter",
+      "scope": "type",
+      "old": "G",
+      "declared_type": "struct G",
+      "new": "TitleTimeoutContextAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_AdvanceTimeoutCounter",
+      "scope": "field:G.w140",
+      "old": "w140",
+      "declared_type": "s32",
+      "new": "timeoutCounter",
+      "evidence": "Whole signed32 context counter is incremented then capped at0x1824 by the existing comparison; no frame/time unit or overflow repair."
+    },
+    {
+      "owner": "Title_ApplyLanguageChoice",
+      "scope": "param:Title_ApplyLanguageChoice",
+      "old": "a",
+      "declared_type": "u32",
+      "new": "choiceIndex",
+      "evidence": "Whole u32 selects existing cases0/1/2 and forwards the unchanged resource-index literals; no language enum assigned."
+    },
+    {
+      "owner": "Title_CheckLinkedSavePayloads",
+      "scope": "type",
+      "old": "E",
+      "declared_type": "struct E",
+      "new": "TitleSaveDirectoryAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_CheckLinkedSavePayloads",
+      "scope": "param:Title_CheckLinkedSavePayloads",
+      "old": "a",
+      "declared_type": "void *",
+      "new": "scene",
+      "evidence": "Same caller scene pointer forwarded to the existing save helper; original void declaration and callback ABI retained."
+    },
+    {
+      "owner": "Title_CheckLinkedSavePayloads",
+      "scope": "param:Title_CheckLinkedSavePayloads",
+      "old": "b",
+      "declared_type": "void *",
+      "new": "ioState",
+      "evidence": "Caller-owned opaque I/O carrier pointer forwarded unchanged; no new structure, width or error-code interpretation."
+    },
+    {
+      "owner": "Title_CheckLinkedSavePayloads",
+      "scope": "local:Title_CheckLinkedSavePayloads:line29",
+      "old": "e",
+      "declared_type": "E *",
+      "new": "directory",
+      "evidence": "Selected0xdc-byte directory copy from the unchanged duplicate-directory selector."
+    },
+    {
+      "owner": "Title_CheckSaveDirectoryAvailability",
+      "scope": "type",
+      "old": "E",
+      "declared_type": "struct E",
+      "new": "TitleSaveDirectoryAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_CheckSaveDirectoryAvailability",
+      "scope": "param:Title_CheckSaveDirectoryAvailability",
+      "old": "a",
+      "declared_type": "void *",
+      "new": "scene",
+      "evidence": "Same caller scene pointer forwarded to the existing save helper; original void declaration and callback ABI retained."
+    },
+    {
+      "owner": "Title_CheckSaveDirectoryAvailability",
+      "scope": "param:Title_CheckSaveDirectoryAvailability",
+      "old": "b",
+      "declared_type": "void *",
+      "new": "ioState",
+      "evidence": "Caller-owned opaque I/O carrier pointer forwarded unchanged; no new structure, width or error-code interpretation."
+    },
+    {
+      "owner": "Title_CheckSaveDirectoryAvailability",
+      "scope": "local:Title_CheckSaveDirectoryAvailability:line15",
+      "old": "e",
+      "declared_type": "E *",
+      "new": "directory",
+      "evidence": "Selected0xdc-byte directory copy from the unchanged duplicate-directory selector."
+    },
+    {
+      "owner": "Title_CheckLinkedSavePayloads",
+      "scope": "type",
+      "old": "S",
+      "declared_type": "struct S",
+      "new": "TitleSaveSlotAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_CheckLinkedSavePayloads",
+      "scope": "field:E.s",
+      "old": "s",
+      "declared_type": "S[4]",
+      "new": "slots",
+      "evidence": "Entire four-record field at0x2c has0x2c-byte stride; exact lookup helper scans four slots and returns its index or-1. All raw record members and backing bytes remain unchanged."
+    },
+    {
+      "owner": "Title_CheckLinkedSavePayloads",
+      "scope": "field:S.b7",
+      "old": "b7",
+      "declared_type": "s8",
+      "new": "linkedPayloadIndex",
+      "evidence": "Whole signed byte is rejected when negative, then forwarded as the unchanged secondary-payload index; reader uses index*0x1608+0xd1d8. No nonnegative upper-bound or state guarantee."
+    },
+    {
+      "owner": "Title_CheckLinkedSavePayloads",
+      "scope": "local:Title_CheckLinkedSavePayloads:line28",
+      "old": "p",
+      "declared_type": "u8 *",
+      "new": "saveWorkBuffer",
+      "evidence": "Exact existing shared save work-buffer result; no new allocation/ownership/lifetime guarantee."
+    },
+    {
+      "owner": "Title_CheckLinkedSavePayloads",
+      "scope": "local:Title_CheckLinkedSavePayloads:line30",
+      "old": "s",
+      "declared_type": "S *",
+      "new": "slotRecord",
+      "evidence": "Address of the selected existing0x2c-byte directory slot; no new index validation."
+    },
+    {
+      "owner": "Title_CheckSaveDirectoryAvailability",
+      "scope": "local:Title_CheckSaveDirectoryAvailability:line14",
+      "old": "buf",
+      "declared_type": "E[2]",
+      "new": "directoryCopies",
+      "evidence": "Whole two-entry local directory buffer,0x1b8 bytes total, supplied to the existing read helper; raw metadata remains opaque."
+    },
+    {
+      "owner": "Title_CheckSaveDirectoryAvailability",
+      "scope": "local:Title_CheckSaveDirectoryAvailability:line17",
+      "old": "r",
+      "declared_type": "u32",
+      "new": "unavailable",
+      "evidence": "Existing0/1 return carrier is cleared when either unchanged raw-kind lookup returns a nonnegative index; no save-content promise."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "type",
+      "old": "G",
+      "declared_type": "struct G",
+      "new": "TitleWindowContextAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "type",
+      "old": "W",
+      "declared_type": "struct W",
+      "new": "TitleElementRectAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "type",
+      "old": "R",
+      "declared_type": "struct R",
+      "new": "TitleLayoutRectAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "field:G.w18",
+      "old": "w18",
+      "declared_type": "u32",
+      "new": "layoutResource",
+      "evidence": "Whole u32 loaded from the DSL descriptor result by Initialize and supplied unchanged to UiElements_BuildFromLayout; pointer/integer ABI remains exact."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "field:R.h4",
+      "old": "h4",
+      "declared_type": "s16",
+      "new": "x",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "field:R.h6",
+      "old": "h6",
+      "declared_type": "s16",
+      "new": "y",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "field:R.h8",
+      "old": "h8",
+      "declared_type": "u16",
+      "new": "width",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "field:R.ha",
+      "old": "ha",
+      "declared_type": "u16",
+      "new": "height",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "field:W.hc",
+      "old": "hc",
+      "declared_type": "s16",
+      "new": "x",
+      "evidence": "Whole element coordinate/dimension at the actual numeric offset combines with window x/y into the unchanged hit-rectangle endpoints; signedness and clipping behavior remain exact."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "field:W.he",
+      "old": "he",
+      "declared_type": "s16",
+      "new": "y",
+      "evidence": "Whole element coordinate/dimension at the actual numeric offset combines with window x/y into the unchanged hit-rectangle endpoints; signedness and clipping behavior remain exact."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "field:W.h10",
+      "old": "h10",
+      "declared_type": "u16",
+      "new": "width",
+      "evidence": "Whole element coordinate/dimension at the actual numeric offset combines with window x/y into the unchanged hit-rectangle endpoints; signedness and clipping behavior remain exact."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "field:W.h12",
+      "old": "h12",
+      "declared_type": "u16",
+      "new": "height",
+      "evidence": "Whole element coordinate/dimension at the actual numeric offset combines with window x/y into the unchanged hit-rectangle endpoints; signedness and clipping behavior remain exact."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "type",
+      "old": "O",
+      "declared_type": "struct O",
+      "new": "TitleChoiceWindowAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "param:Title_HandleBinaryChoiceWindowMessage",
+      "old": "o",
+      "declared_type": "O *",
+      "new": "window",
+      "evidence": "Current choice-window callback argument; no owner/lifetime guarantee."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "param:Title_HandleBinaryChoiceWindowMessage",
+      "old": "b",
+      "declared_type": "u32 *",
+      "new": "message",
+      "evidence": "Existing raw message-word pointer; switch IDs and all callback/return quirks unchanged."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "local:Title_HandleBinaryChoiceWindowMessage:line56",
+      "old": "r",
+      "declared_type": "R *",
+      "new": "layoutRect",
+      "evidence": "Existing nullable layout pointer passed immediately to the same rect reads; original null dereference possibility is preserved."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "local:Title_HandleBinaryChoiceWindowMessage:line60",
+      "old": "v",
+      "declared_type": "u32",
+      "new": "layoutResource",
+      "evidence": "Local u32 copy of the context resource operand, not a new loaded allocation."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "local:Title_HandleBinaryChoiceWindowMessage:line73",
+      "old": "w",
+      "declared_type": "W *",
+      "new": "element",
+      "evidence": "Existing UiElement_FindById result in this exact lexical block; null behavior and underlying element kind remain unchanged."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "local:Title_HandleBinaryChoiceWindowMessage:line88",
+      "old": "w",
+      "declared_type": "W *",
+      "new": "element",
+      "evidence": "Existing UiElement_FindById result in this exact lexical block; null behavior and underlying element kind remain unchanged."
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "scope": "field:G.wf0",
+      "old": "wf0",
+      "declared_type": "u32",
+      "new": "binaryChoiceIndex",
+      "evidence": "Whole u32 is compared with0/1 by this view and stored by Main binary-choice input; no default/accepted-policy guarantee."
+    },
+    {
+      "owner": "Title_HandleImageControlWindowMessage",
+      "scope": "type",
+      "old": "G",
+      "declared_type": "struct G",
+      "new": "TitleWindowContextAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleImageControlWindowMessage",
+      "scope": "type",
+      "old": "W",
+      "declared_type": "struct W",
+      "new": "TitleElementRectAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleImageControlWindowMessage",
+      "scope": "type",
+      "old": "R",
+      "declared_type": "struct R",
+      "new": "TitleLayoutRectAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleImageControlWindowMessage",
+      "scope": "field:G.w18",
+      "old": "w18",
+      "declared_type": "u32",
+      "new": "layoutResource",
+      "evidence": "Whole u32 loaded from the DSL descriptor result by Initialize and supplied unchanged to UiElements_BuildFromLayout; pointer/integer ABI remains exact."
+    },
+    {
+      "owner": "Title_HandleImageControlWindowMessage",
+      "scope": "field:R.h4",
+      "old": "h4",
+      "declared_type": "s16",
+      "new": "x",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleImageControlWindowMessage",
+      "scope": "field:R.h6",
+      "old": "h6",
+      "declared_type": "s16",
+      "new": "y",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleImageControlWindowMessage",
+      "scope": "field:R.h8",
+      "old": "h8",
+      "declared_type": "u16",
+      "new": "width",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleImageControlWindowMessage",
+      "scope": "field:R.ha",
+      "old": "ha",
+      "declared_type": "u16",
+      "new": "height",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleImageControlWindowMessage",
+      "scope": "param:Title_HandleImageControlWindowMessage",
+      "old": "a",
+      "declared_type": "u8 *",
+      "new": "window",
+      "evidence": "Current window callback argument; original u8 pointer and message convention unchanged."
+    },
+    {
+      "owner": "Title_HandleImageControlWindowMessage",
+      "scope": "param:Title_HandleImageControlWindowMessage",
+      "old": "b",
+      "declared_type": "u32 *",
+      "new": "message",
+      "evidence": "Existing raw message-word pointer; switch IDs and all callback/return quirks unchanged."
+    },
+    {
+      "owner": "Title_HandleImageControlWindowMessage",
+      "scope": "local:Title_HandleImageControlWindowMessage:line36",
+      "old": "r",
+      "declared_type": "R *",
+      "new": "layoutRect",
+      "evidence": "Existing nullable layout pointer passed immediately to the same rect reads; original null dereference possibility is preserved."
+    },
+    {
+      "owner": "Title_HandleImageControlWindowMessage",
+      "scope": "local:Title_HandleImageControlWindowMessage:line37",
+      "old": "v",
+      "declared_type": "u32",
+      "new": "layoutResource",
+      "evidence": "Local u32 copy of the context resource operand, not a new loaded allocation."
+    },
+    {
+      "owner": "Title_HandleImageControlWindowMessage",
+      "scope": "local:Title_HandleImageControlWindowMessage:line48",
+      "old": "w",
+      "declared_type": "W *",
+      "new": "element",
+      "evidence": "Existing UiElement_FindById result in this exact lexical block; null behavior and underlying element kind remain unchanged."
+    },
+    {
+      "owner": "Title_HandleImageGroupWindowMessage",
+      "scope": "type",
+      "old": "G",
+      "declared_type": "struct G",
+      "new": "TitleWindowContextAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleImageGroupWindowMessage",
+      "scope": "type",
+      "old": "W",
+      "declared_type": "struct W",
+      "new": "TitleElementRectAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleImageGroupWindowMessage",
+      "scope": "type",
+      "old": "R",
+      "declared_type": "struct R",
+      "new": "TitleLayoutRectAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleImageGroupWindowMessage",
+      "scope": "field:G.w18",
+      "old": "w18",
+      "declared_type": "u32",
+      "new": "layoutResource",
+      "evidence": "Whole u32 loaded from the DSL descriptor result by Initialize and supplied unchanged to UiElements_BuildFromLayout; pointer/integer ABI remains exact."
+    },
+    {
+      "owner": "Title_HandleImageGroupWindowMessage",
+      "scope": "field:R.h4",
+      "old": "h4",
+      "declared_type": "s16",
+      "new": "x",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleImageGroupWindowMessage",
+      "scope": "field:R.h6",
+      "old": "h6",
+      "declared_type": "s16",
+      "new": "y",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleImageGroupWindowMessage",
+      "scope": "field:R.h8",
+      "old": "h8",
+      "declared_type": "u16",
+      "new": "width",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleImageGroupWindowMessage",
+      "scope": "field:R.ha",
+      "old": "ha",
+      "declared_type": "u16",
+      "new": "height",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleImageGroupWindowMessage",
+      "scope": "param:Title_HandleImageGroupWindowMessage",
+      "old": "a",
+      "declared_type": "u8 *",
+      "new": "window",
+      "evidence": "Current window callback argument; original u8 pointer and message convention unchanged."
+    },
+    {
+      "owner": "Title_HandleImageGroupWindowMessage",
+      "scope": "param:Title_HandleImageGroupWindowMessage",
+      "old": "b",
+      "declared_type": "u32 *",
+      "new": "message",
+      "evidence": "Existing raw message-word pointer; switch IDs and all callback/return quirks unchanged."
+    },
+    {
+      "owner": "Title_HandleImageGroupWindowMessage",
+      "scope": "local:Title_HandleImageGroupWindowMessage:line37",
+      "old": "r",
+      "declared_type": "R *",
+      "new": "layoutRect",
+      "evidence": "Existing nullable layout pointer passed immediately to the same rect reads; original null dereference possibility is preserved."
+    },
+    {
+      "owner": "Title_HandleImageGroupWindowMessage",
+      "scope": "local:Title_HandleImageGroupWindowMessage:line38",
+      "old": "v",
+      "declared_type": "u32",
+      "new": "layoutResource",
+      "evidence": "Local u32 copy of the context resource operand, not a new loaded allocation."
+    },
+    {
+      "owner": "Title_HandleImageGroupWindowMessage",
+      "scope": "local:Title_HandleImageGroupWindowMessage:line49",
+      "old": "w",
+      "declared_type": "W *",
+      "new": "element",
+      "evidence": "Existing UiElement_FindById result in this exact lexical block; null behavior and underlying element kind remain unchanged."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "type",
+      "old": "G",
+      "declared_type": "struct G",
+      "new": "TitleWindowContextAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "type",
+      "old": "W",
+      "declared_type": "struct W",
+      "new": "TitleElementRectAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "type",
+      "old": "R",
+      "declared_type": "struct R",
+      "new": "TitleLayoutRectAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "field:G.w18",
+      "old": "w18",
+      "declared_type": "u32",
+      "new": "layoutResource",
+      "evidence": "Whole u32 loaded from the DSL descriptor result by Initialize and supplied unchanged to UiElements_BuildFromLayout; pointer/integer ABI remains exact."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "field:R.h4",
+      "old": "h4",
+      "declared_type": "s16",
+      "new": "x",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "field:R.h6",
+      "old": "h6",
+      "declared_type": "s16",
+      "new": "y",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "field:R.h8",
+      "old": "h8",
+      "declared_type": "u16",
+      "new": "width",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "field:R.ha",
+      "old": "ha",
+      "declared_type": "u16",
+      "new": "height",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "field:W.hc",
+      "old": "hc",
+      "declared_type": "s16",
+      "new": "x",
+      "evidence": "Whole element coordinate/dimension at the actual numeric offset combines with window x/y into the unchanged hit-rectangle endpoints; signedness and clipping behavior remain exact."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "field:W.he",
+      "old": "he",
+      "declared_type": "s16",
+      "new": "y",
+      "evidence": "Whole element coordinate/dimension at the actual numeric offset combines with window x/y into the unchanged hit-rectangle endpoints; signedness and clipping behavior remain exact."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "field:W.h10",
+      "old": "h10",
+      "declared_type": "u16",
+      "new": "width",
+      "evidence": "Whole element coordinate/dimension at the actual numeric offset combines with window x/y into the unchanged hit-rectangle endpoints; signedness and clipping behavior remain exact."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "field:W.h12",
+      "old": "h12",
+      "declared_type": "u16",
+      "new": "height",
+      "evidence": "Whole element coordinate/dimension at the actual numeric offset combines with window x/y into the unchanged hit-rectangle endpoints; signedness and clipping behavior remain exact."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "type",
+      "old": "O",
+      "declared_type": "struct O",
+      "new": "TitleChoiceWindowAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "param:Title_HandleLanguageChoiceWindowMessage",
+      "old": "b",
+      "declared_type": "u32 *",
+      "new": "message",
+      "evidence": "Existing raw message-word pointer; switch IDs and all callback/return quirks unchanged."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "local:Title_HandleLanguageChoiceWindowMessage:line58",
+      "old": "r",
+      "declared_type": "R *",
+      "new": "layoutRect",
+      "evidence": "Existing nullable layout pointer passed immediately to the same rect reads; original null dereference possibility is preserved."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "local:Title_HandleLanguageChoiceWindowMessage:line62",
+      "old": "v",
+      "declared_type": "u32",
+      "new": "layoutResource",
+      "evidence": "Local u32 copy of the context resource operand, not a new loaded allocation."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "local:Title_HandleLanguageChoiceWindowMessage:line78",
+      "old": "w",
+      "declared_type": "W *",
+      "new": "element",
+      "evidence": "Existing UiElement_FindById result in this exact lexical block; null behavior and underlying element kind remain unchanged."
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "scope": "field:G.wf4",
+      "old": "wf4",
+      "declared_type": "u32",
+      "new": "languageChoiceIndex",
+      "evidence": "Whole u32 is compared with0/1/2 and stored by Main; GetLanguageChoiceIndex/ApplyLanguageChoice preserve their exact mappings."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "type",
+      "old": "G",
+      "declared_type": "struct G",
+      "new": "TitleWindowContextAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "type",
+      "old": "W",
+      "declared_type": "struct W",
+      "new": "TitleElementRectAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "type",
+      "old": "R",
+      "declared_type": "struct R",
+      "new": "TitleLayoutRectAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "field:G.w18",
+      "old": "w18",
+      "declared_type": "u32",
+      "new": "layoutResource",
+      "evidence": "Whole u32 loaded from the DSL descriptor result by Initialize and supplied unchanged to UiElements_BuildFromLayout; pointer/integer ABI remains exact."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "field:R.h4",
+      "old": "h4",
+      "declared_type": "s16",
+      "new": "x",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "field:R.h6",
+      "old": "h6",
+      "declared_type": "s16",
+      "new": "y",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "field:R.h8",
+      "old": "h8",
+      "declared_type": "u16",
+      "new": "width",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "field:R.ha",
+      "old": "ha",
+      "declared_type": "u16",
+      "new": "height",
+      "evidence": "Whole declared16-bit layout value supplied to the corresponding UiObj_SetRect coordinate/dimension operand; exact signedness and narrowing remain, no asset/header ownership claim."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "field:W.hc",
+      "old": "hc",
+      "declared_type": "s16",
+      "new": "x",
+      "evidence": "Whole element coordinate/dimension at the actual numeric offset combines with window x/y into the unchanged hit-rectangle endpoints; signedness and clipping behavior remain exact."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "field:W.he",
+      "old": "he",
+      "declared_type": "s16",
+      "new": "y",
+      "evidence": "Whole element coordinate/dimension at the actual numeric offset combines with window x/y into the unchanged hit-rectangle endpoints; signedness and clipping behavior remain exact."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "field:W.h10",
+      "old": "h10",
+      "declared_type": "u16",
+      "new": "width",
+      "evidence": "Whole element coordinate/dimension at the actual numeric offset combines with window x/y into the unchanged hit-rectangle endpoints; signedness and clipping behavior remain exact."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "field:W.h12",
+      "old": "h12",
+      "declared_type": "u16",
+      "new": "height",
+      "evidence": "Whole element coordinate/dimension at the actual numeric offset combines with window x/y into the unchanged hit-rectangle endpoints; signedness and clipping behavior remain exact."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "type",
+      "old": "O",
+      "declared_type": "struct O",
+      "new": "TitleChoiceWindowAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "param:Title_HandleMenuWindowMessage",
+      "old": "b",
+      "declared_type": "u32 *",
+      "new": "message",
+      "evidence": "Existing raw message-word pointer; switch IDs and all callback/return quirks unchanged."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "local:Title_HandleMenuWindowMessage:line65",
+      "old": "r",
+      "declared_type": "R *",
+      "new": "layoutRect",
+      "evidence": "Existing nullable layout pointer passed immediately to the same rect reads; original null dereference possibility is preserved."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "local:Title_HandleMenuWindowMessage:line67",
+      "old": "v",
+      "declared_type": "u32",
+      "new": "layoutResource",
+      "evidence": "Local u32 copy of the context resource operand, not a new loaded allocation."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "local:Title_HandleMenuWindowMessage:line62",
+      "old": "w",
+      "declared_type": "W *",
+      "new": "element",
+      "evidence": "Existing UiElement_FindById result in this exact lexical block; null behavior and underlying element kind remain unchanged."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "local:Title_HandleMenuWindowMessage:line78",
+      "old": "w",
+      "declared_type": "W *",
+      "new": "element",
+      "evidence": "Existing UiElement_FindById result in this exact lexical block; null behavior and underlying element kind remain unchanged."
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "scope": "field:G.wec",
+      "old": "wec",
+      "declared_type": "u32",
+      "new": "menuSelectionIndex",
+      "evidence": "Whole u32 selects existing per-entry visibility branches and is stored by Main input; raw menu operation codes remain unchanged."
+    },
+    {
+      "owner": "Title_Initialize",
+      "scope": "local:Title_Initialize:line66",
+      "old": "sp",
+      "declared_type": "struct (unnamed struct at /Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/ov010/Title_Initialize.c:66:5)",
+      "new": "loadDescriptor",
+      "evidence": "Existing12-byte DSL request descriptor cleared by the certified initializer; all raw byte operands and uninitialized/overwritten behavior preserved."
+    },
+    {
+      "owner": "Title_Initialize",
+      "scope": "field:anonymous.p",
+      "old": "p",
+      "declared_type": "u8 *",
+      "new": "resourceName",
+      "evidence": "Whole pointer at local descriptor+4 is the actual DSL name consumed by SubmitLoadDescriptor; byte flags and context word remain raw."
+    },
+    {
+      "owner": "Title_Initialize",
+      "scope": "local:Title_Initialize:line67",
+      "old": "s4",
+      "declared_type": "s32",
+      "new": "linkedProbeResult",
+      "evidence": "Existing signed output carrier receives the linked-payload probe0/1 value before raw runtime gates may override context flags."
+    },
+    {
+      "owner": "Title_Initialize",
+      "scope": "local:Title_Initialize:line67",
+      "old": "s0",
+      "declared_type": "s32",
+      "new": "directoryProbeResult",
+      "evidence": "Existing signed output carrier receives directory probe0/1 and feeds two separately gated context flags."
+    },
+    {
+      "owner": "Title_Initialize",
+      "scope": "local:Title_Initialize:line68",
+      "old": "p",
+      "declared_type": "u8 *",
+      "new": "contextBytes",
+      "evidence": "Byte alias of the existing gTitle allocation used for the same raw resource-record clears/word stores; no new record/layout meaning."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "type",
+      "old": "G",
+      "declared_type": "struct G",
+      "new": "TitleContextAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "type",
+      "old": "A",
+      "declared_type": "struct A",
+      "new": "TitleSceneCallbackAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "param:Title_Main",
+      "old": "a",
+      "declared_type": "A *",
+      "new": "scene",
+      "evidence": "Current scene callback access pointer; all callback argument codes and sequencing retained."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "field:A.cb",
+      "old": "cb",
+      "declared_type": "void (*)(int)",
+      "new": "callback",
+      "evidence": "Whole function pointer at0xc is invoked with existing raw callback argument codes; prototype and hidden ABI unchanged."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "field:G.w1c",
+      "old": "w1c",
+      "declared_type": "void *",
+      "new": "imageGroupWindow",
+      "evidence": "Whole pointer-sized UI ID/result stored by the corresponding explicit Initialize constructor and used in the same show/hit-test paths; void*/u32 declarations unchanged."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "field:G.w20",
+      "old": "w20",
+      "declared_type": "void *",
+      "new": "menuWindow",
+      "evidence": "Whole pointer-sized UI ID/result stored by the corresponding explicit Initialize constructor and used in the same show/hit-test paths; void*/u32 declarations unchanged."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "field:G.w24",
+      "old": "w24",
+      "declared_type": "void *",
+      "new": "imageControlWindow",
+      "evidence": "Whole pointer-sized UI ID/result stored by the corresponding explicit Initialize constructor and used in the same show/hit-test paths; void*/u32 declarations unchanged."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "field:G.w28",
+      "old": "w28",
+      "declared_type": "void *",
+      "new": "binaryChoiceWindow",
+      "evidence": "Whole pointer-sized UI ID/result stored by the corresponding explicit Initialize constructor and used in the same show/hit-test paths; void*/u32 declarations unchanged."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "field:G.w2c",
+      "old": "w2c",
+      "declared_type": "void *",
+      "new": "languageChoiceWindow",
+      "evidence": "Whole pointer-sized UI ID/result stored by the corresponding explicit Initialize constructor and used in the same show/hit-test paths; void*/u32 declarations unchanged."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "field:G.wec",
+      "old": "wec",
+      "declared_type": "s32",
+      "new": "menuSelectionIndex",
+      "evidence": "Whole signed32 private-view selection word; raw values, touch confirmation, bounds wrapping and caller behavior unchanged."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "field:G.wf0",
+      "old": "wf0",
+      "declared_type": "s32",
+      "new": "binaryChoiceIndex",
+      "evidence": "Whole signed32 private-view selection word; raw values, touch confirmation, bounds wrapping and caller behavior unchanged."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "field:G.wf4",
+      "old": "wf4",
+      "declared_type": "s32",
+      "new": "languageChoiceIndex",
+      "evidence": "Whole signed32 private-view selection word; raw values, touch confirmation, bounds wrapping and caller behavior unchanged."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "field:G.w10c",
+      "old": "w10c",
+      "declared_type": "void *",
+      "new": "soundPlayer",
+      "evidence": "Whole pointer-sized value physically returned from the void-C EventAudio_LoadMidi call and consumed by the actual SndPlayer APIs; no prototype/return repair."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "field:G.w140",
+      "old": "w140",
+      "declared_type": "s32",
+      "new": "timeoutCounter",
+      "evidence": "Whole signed32 counter produced by AdvanceTimeoutCounter; existing threshold and idle-loop comparisons unchanged, no time units."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "field:anonymous.t",
+      "old": "t",
+      "declared_type": "u32",
+      "new": "touchFlags",
+      "evidence": "Whole local u32 receives Touch_GetFlags and is read only through unchanged masks; valid-position return gates remain exact."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "local:Title_Main:line79",
+      "old": "psel",
+      "declared_type": "s32",
+      "new": "menuTouchConfirmIndex",
+      "evidence": "Remembered menu index used by the matching-hit confirmation test; raw-flag branches and -1 reset remain, no drag/default-policy claim."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "local:Title_Main:line81",
+      "old": "p1",
+      "declared_type": "s32",
+      "new": "binaryTouchConfirmIndex",
+      "evidence": "Remembered binary-choice hit/keyboard index; existing same-index confirmation and -1 resets retained."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "local:Title_Main:line82",
+      "old": "p2",
+      "declared_type": "s32",
+      "new": "languageTouchConfirmIndex",
+      "evidence": "Remembered language-choice hit/keyboard index; same-index confirmation and reset behavior unchanged."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "local:Title_Main:line84",
+      "old": "handle",
+      "declared_type": "s32",
+      "new": "effectHandle",
+      "evidence": "Exact opaque effect handle returned by StartEffectSequenceAndWait and later released."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "local:Title_Main:line85",
+      "old": "ta",
+      "declared_type": "u32",
+      "new": "binaryTouchFlags",
+      "evidence": "Raw touch-mask sample for the binary-choice loop; no gesture enum inference."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "local:Title_Main:line86",
+      "old": "tb",
+      "declared_type": "u32",
+      "new": "languageTouchFlags",
+      "evidence": "Raw touch-mask sample for the language-choice loop."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "local:Title_Main:line87",
+      "old": "obj",
+      "declared_type": "void *",
+      "new": "inputWindow",
+      "evidence": "Same window pointer reused for menu/binary/language hit testing; no ownership or subtype conversion."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "local:Title_Main:line88",
+      "old": "r6",
+      "declared_type": "s32",
+      "new": "binaryChoiceIndex",
+      "evidence": "Whole local signed binary selection value with exact0/1 wrap and casts unchanged."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "local:Title_Main:line89",
+      "old": "r7",
+      "declared_type": "s32",
+      "new": "languageChoiceIndex",
+      "evidence": "Whole local signed language selection value with existing0..2 wrap; no language enum."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "local:Title_Main:line91",
+      "old": "cnt",
+      "declared_type": "s32",
+      "new": "idleIterationCount",
+      "evidence": "Input-loop counter reset on the existing branches and incremented per loop iteration; also supplies existing zero-valued assignments. No frame/time guarantee."
+    },
+    {
+      "owner": "Title_Main",
+      "scope": "local:Title_Main:line95",
+      "old": "flag",
+      "declared_type": "s32",
+      "new": "selectionBlocked",
+      "evidence": "Local0/1 gate computed from exact raw context flag tests for selected entries; no new interpretation of those flags."
+    },
+    {
+      "owner": "Title_ProbeSaveAvailability",
+      "scope": "param:Title_ProbeSaveAvailability",
+      "old": "a",
+      "declared_type": "void *",
+      "new": "scene",
+      "evidence": "Same caller scene pointer forwarded unchanged to save helpers."
+    },
+    {
+      "owner": "Title_ProbeSaveAvailability",
+      "scope": "param:Title_ProbeSaveAvailability",
+      "old": "b",
+      "declared_type": "u32 *",
+      "new": "outLinkedProbePassed",
+      "evidence": "Whole optionality unchanged: initialized0, written1 only when linked-payload helper returns0. Original mandatory-pointer dereferences preserved."
+    },
+    {
+      "owner": "Title_ProbeSaveAvailability",
+      "scope": "param:Title_ProbeSaveAvailability",
+      "old": "c",
+      "declared_type": "u32 *",
+      "new": "outDirectoryProbePassed",
+      "evidence": "Initialized0 and written1 only when directory helper returns0; raw results/errors not reclassified."
+    },
+    {
+      "owner": "Title_ProbeSaveAvailability",
+      "scope": "local:Title_ProbeSaveAvailability:line12",
+      "old": "buf",
+      "declared_type": "u32",
+      "new": "ioState",
+      "evidence": "Existing opaque u32 caller-owned I/O carrier; cleanup consumes its original pointer/first-halfword behavior, no type/width repair."
+    },
+    {
+      "owner": "Title_StartEffectSequenceAndWait",
+      "scope": "type",
+      "old": "G",
+      "declared_type": "struct G",
+      "new": "TitleEffectMatrixAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_StartEffectSequenceAndWait",
+      "scope": "type",
+      "old": "A",
+      "declared_type": "struct A",
+      "new": "TitleSceneCallbackAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "Title_StartEffectSequenceAndWait",
+      "scope": "field:A.cb",
+      "old": "cb",
+      "declared_type": "void (*)(int)",
+      "new": "callback",
+      "evidence": "Whole function pointer at0xc receives unchanged raw callback code1; exact int prototype retained."
+    },
+    {
+      "owner": "Title_StartEffectSequenceAndWait",
+      "scope": "param:Title_StartEffectSequenceAndWait",
+      "old": "a",
+      "declared_type": "A *",
+      "new": "scene",
+      "evidence": "Current callback access pointer; no hidden-argument repair."
+    },
+    {
+      "owner": "Title_StartEffectSequenceAndWait",
+      "scope": "param:Title_StartEffectSequenceAndWait",
+      "old": "b",
+      "declared_type": "u32",
+      "new": "handleSelector",
+      "evidence": "Raw u32 narrows through the original u8 declaration before the exact common-handle acquire path; no resource/type enum."
+    },
+    {
+      "owner": "Title_StartEffectSequenceAndWait",
+      "scope": "param:Title_StartEffectSequenceAndWait",
+      "old": "c",
+      "declared_type": "u32",
+      "new": "sequenceIndex",
+      "evidence": "Same raw index starts and queries the sequence; the actual start receiver guards0/0xb and other failure paths unchanged."
+    },
+    {
+      "owner": "Title_StartEffectSequenceAndWait",
+      "scope": "param:Title_StartEffectSequenceAndWait",
+      "old": "d",
+      "declared_type": "s32",
+      "new": "countdown",
+      "evidence": "Signed counter is decremented only when initially nonzero and stops at zero; query-false also exits, including failed handles. Negative/overflow behavior unchanged."
+    },
+    {
+      "owner": "Title_StartEffectSequenceAndWait",
+      "scope": "local:Title_StartEffectSequenceAndWait:line23",
+      "old": "h",
+      "declared_type": "s32",
+      "new": "effectHandle",
+      "evidence": "Exact opaque handle returned and forwarded to start/query APIs; zero/invalid behavior and return unchanged."
+    },
+    {
+      "owner": "StaffRoll_CreateWindow",
+      "scope": "type",
+      "old": "G",
+      "declared_type": "struct G",
+      "new": "StaffRollContextAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "StaffRoll_IsWindowDone",
+      "scope": "type",
+      "old": "G",
+      "declared_type": "struct G",
+      "new": "StaffRollContextAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "StaffRoll_LoadResources",
+      "scope": "type",
+      "old": "G",
+      "declared_type": "struct G",
+      "new": "StaffRollContextAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "scope": "type",
+      "old": "G",
+      "declared_type": "struct G",
+      "new": "StaffRollContextAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "scope": "type",
+      "old": "G",
+      "declared_type": "struct G",
+      "new": "StaffRollContextAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "StaffRoll_CreateWindow",
+      "scope": "field:G.b",
+      "old": "b",
+      "declared_type": "u32",
+      "new": "backTexture",
+      "evidence": "Whole u32 cache-entry address from the named back-resource UiTexture_GetOrLoad call; no success/ownership guarantee."
+    },
+    {
+      "owner": "StaffRoll_CreateWindow",
+      "scope": "field:G.c",
+      "old": "c",
+      "declared_type": "u32",
+      "new": "initialTexture",
+      "evidence": "Whole u32 cache-entry address from the named initial-resource load; subsequent window page replacement is a separate slot."
+    },
+    {
+      "owner": "StaffRoll_LoadResources",
+      "scope": "field:G.b",
+      "old": "b",
+      "declared_type": "u32",
+      "new": "backTexture",
+      "evidence": "Whole u32 cache-entry address from the named back-resource UiTexture_GetOrLoad call; no success/ownership guarantee."
+    },
+    {
+      "owner": "StaffRoll_LoadResources",
+      "scope": "field:G.c",
+      "old": "c",
+      "declared_type": "u32",
+      "new": "initialTexture",
+      "evidence": "Whole u32 cache-entry address from the named initial-resource load; subsequent window page replacement is a separate slot."
+    },
+    {
+      "owner": "StaffRoll_CreateWindow",
+      "scope": "field:G.d",
+      "old": "d",
+      "declared_type": "u32",
+      "new": "windowId",
+      "evidence": "Whole u32 UiObj_Create result tested for registry absence and cleared only on the existing path; no lifetime/success guarantee."
+    },
+    {
+      "owner": "StaffRoll_IsWindowDone",
+      "scope": "field:G.d",
+      "old": "d",
+      "declared_type": "u32",
+      "new": "windowId",
+      "evidence": "Whole u32 UiObj_Create result tested for registry absence and cleared only on the existing path; no lifetime/success guarantee."
+    },
+    {
+      "owner": "StaffRoll_CreateWindow",
+      "scope": "local:StaffRoll_CreateWindow:line10",
+      "old": "s",
+      "declared_type": "struct (unnamed struct at /Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/ov015/StaffRoll_CreateWindow.c:10:5)",
+      "new": "constructorData",
+      "evidence": "Existing three-word constructor data; first word remains uninitialized and all operands/order are preserved."
+    },
+    {
+      "owner": "StaffRoll_IsWindowDone",
+      "scope": "local:StaffRoll_IsWindowDone:line9",
+      "old": "g",
+      "declared_type": "G *",
+      "new": "context",
+      "evidence": "Existing local alias of gStaffRoll, not a new allocation."
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "scope": "type",
+      "old": "O",
+      "declared_type": "struct O",
+      "new": "StaffRollSoundPlayerAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "scope": "type",
+      "old": "Self",
+      "declared_type": "struct Self",
+      "new": "StaffRollTaskAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "scope": "field:G.a",
+      "old": "a",
+      "declared_type": "O *",
+      "new": "soundPlayer",
+      "evidence": "Original O* receives the physical r0 from void-C EventAudio_LoadMidi and is consumed by SndPlayer APIs; opaque +b0 member remains raw."
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "scope": "local:StaffRoll_StateStep:line34",
+      "old": "g",
+      "declared_type": "G *",
+      "new": "context",
+      "evidence": "Whole existing gStaffRoll pointer; raw task states and teardown order unchanged."
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "scope": "type",
+      "old": "Self",
+      "declared_type": "struct Self",
+      "new": "StaffRollWindowAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "scope": "type",
+      "old": "Msg",
+      "declared_type": "struct Msg",
+      "new": "StaffRollMessageAccess",
+      "evidence": "Private per-file access type; actual omitted spans, declaration order, widths, signedness and prototypes remain unchanged. No complete global ownership is asserted."
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "scope": "field:G.a",
+      "old": "a",
+      "declared_type": "u32",
+      "new": "soundPlayer",
+      "evidence": "Whole u32 address passed to SndPlayer_Start/FadeVolume; declared integer type unchanged."
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "scope": "field:Self.f7c",
+      "old": "f7c",
+      "declared_type": "u32",
+      "new": "backTexture",
+      "evidence": "Whole u32 texture address copied from the first constructor operand and passed to the exact rectangle draw receiver."
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "scope": "field:Self.f80",
+      "old": "f80",
+      "declared_type": "u32",
+      "new": "pageTexture",
+      "evidence": "Whole u32 texture address copied from the second constructor operand, released/replaced by formatted-name loads on the existing phases."
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "scope": "field:Self.f84",
+      "old": "f84",
+      "declared_type": "s32",
+      "new": "updateCounter",
+      "evidence": "Whole signed32 increments on message8 and compares against existing coindexed schedule values; no frame/second units."
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "scope": "field:Self.f88",
+      "old": "f88",
+      "declared_type": "s32",
+      "new": "holdCountdown",
+      "evidence": "Whole signed32 is computed from adjacent schedule values minus0x86 then decremented only in the existing hold phase; no duration unit or bounds promise."
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "scope": "field:Self.f8c",
+      "old": "f8c",
+      "declared_type": "s32",
+      "new": "phaseCountdown",
+      "evidence": "Whole signed32 serves both load-delay and final-close-delay phases with the original0x40/0x3c seeds; no uniform phase or time-unit assumption."
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "scope": "field:Self.f90",
+      "old": "f90",
+      "declared_type": "s8",
+      "new": "drawRampValue",
+      "evidence": "Whole signed byte ramps toward0x1f/0 in two phases and, narrowed to u8, feeds the existing draw descriptor; no alpha/color policy beyond those operations."
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "scope": "field:Self.f91",
+      "old": "f91",
+      "declared_type": "s8",
+      "new": "phase",
+      "evidence": "Whole signed byte selects the existing0..7 switch; no new enum or state repair."
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "scope": "field:Self.f92",
+      "old": "f92",
+      "declared_type": "s8",
+      "new": "sequenceIndex",
+      "evidence": "Whole signed byte coindexes timing data and the formatted texture-name sequence; increments/truncation and unchecked reads preserved."
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "scope": "field:Self.f93",
+      "old": "f93",
+      "declared_type": "s8",
+      "new": "sequenceLimit",
+      "evidence": "Whole signed byte receives the first successful initialization scan index and gates the existing end test; it may remain unassigned if no comparison succeeds."
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "scope": "field:Msg.a",
+      "old": "a",
+      "declared_type": "u32",
+      "new": "backTexture",
+      "evidence": "Whole first message operand copies to the texture slot consumed by the rectangle draw API; raw message type and construction ABI unchanged."
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "scope": "field:Msg.b",
+      "old": "b",
+      "declared_type": "u32",
+      "new": "initialTexture",
+      "evidence": "Whole second message operand supplies the initial page texture, which may later be released/replaced."
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "scope": "local:StaffRoll_WindowProc:line95",
+      "old": "buf",
+      "declared_type": "u8[32]",
+      "new": "textureName",
+      "evidence": "Existing32-byte local receives the formatted lookup key; no raw asset text copied or formatting bound repaired."
+    }
+  ],
+  "holds": [
+    "Unknown save/result/state byte enums remain raw; no game language/menu operation enum is invented.",
+    "O.sub[88] is not renamed: the needed UI storage API proves only a smaller access view, not all88bytes. O.w7c[1] remains raw rather than pretending a full HitRects object.",
+    "W.w8 complete flags words, image control words104/108 and renderer44 remain raw; low-bit writes do not license whole-word meanings.",
+    "Title_Init/Shutdown macro-captured Self/cb/self and SET/BR captured o/sub/w stay unchanged; no free-capture exception requested.",
+    "Original touch return gates, mixed main scratch record, I/O halfword carriers, signed counters, negative/overflow paths, hidden physical r0 and per-TU prototypes remain exact.",
+    "Staff initialization scan may leave sequenceLimit unchanged when no comparison succeeds. Raw schedule anchors/tables remain unrenamed."
+  ],
+  "new_compiler_rebind_native_or_source_variants": 0
+}

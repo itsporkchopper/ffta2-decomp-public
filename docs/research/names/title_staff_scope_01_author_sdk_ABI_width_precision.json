@@ -1,0 +1,26 @@
+{
+  "status": "MANDATORY_ADDITIVE_PER_TU_OPERAND_WIDTH_PRECISION",
+  "map": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/semantic_plan.tsv",
+    "sha256": "97c1efc28475e62a21aa59b42c81dc0ddd201d3436759f90eee0f29dfb03fcc4",
+    "bytes": 35912
+  },
+  "binding": {
+    "owner": "Title_StartEffectSequenceAndWait",
+    "scope": "param:Title_StartEffectSequenceAndWait",
+    "old": "c",
+    "new": "sequenceIndex"
+  },
+  "precision": "The same source u32 variable supplies both operations, but the start call narrows it to u8 through this TU declaration; the activity query receives the full u32. The selector b likewise narrows through the declared u8 first operand. Original mismatch/invalid-input behavior and all declarations remain unchanged. No same-width or validity guarantee.",
+  "actual_source": {
+    "path": "src/ov010/Title_StartEffectSequenceAndWait.c",
+    "sha256": "fcbd0a311e6e97934bcb4115ea4728a12ff4510f3dca4f8f83fadc291b6da53a",
+    "bytes": 946
+  },
+  "new_name_map_source_or_compiler_change": false,
+  "other_limits": [
+    "Void-C EventAudio_LoadMidi still supplies physical r0 consumed as a player pointer/address; no return/prototype fix.",
+    "Touch_GetPos may return0 without writing, or write zeros then return0 on its other invalid path; callers use coordinates only behind the actual nonzero return gate.",
+    "Scalar signedness, negative counters, uninitialized first constructor word and mixed I/O scratch spans remain exact."
+  ]
+}

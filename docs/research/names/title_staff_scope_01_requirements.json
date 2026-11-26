@@ -1,0 +1,85 @@
+{
+  "status": "FINAL_ESSENTIAL_SCOPE_DURABLE_REQUIREMENTS",
+  "map": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/independent_review8/reviewed.tsv",
+    "sha256": "97c1efc28475e62a21aa59b42c81dc0ddd201d3436759f90eee0f29dfb03fcc4",
+    "bytes": 35912
+  },
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/semantic_plan.json",
+      "sha256": "1f8bba0885635de9cb51d9d192feba04fd33ce45c7a09b3ae7b4f30473738254",
+      "bytes": 62597
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/field_spans.json",
+      "sha256": "452e906b2944fd5dc8e9e94eabf046c2cb04af71bdbbaa08c25aa4b801cc32e2",
+      "bytes": 92350
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/declaration_partition.json",
+      "sha256": "0a39f66c60852511e066a067f126e6fd7bae0eccd73ed3c1a244877dfe844f5f",
+      "bytes": 170515
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/ABI_width_precision.json",
+      "sha256": "9b58bdf788a9c4de81d68320ddf64e635158387bc3aa61df93ca81e3b9fea4b6",
+      "bytes": 1499
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/macro_constraints.json",
+      "sha256": "85ec57d4f27b46b7454a70af201efa0a26c2034f427216424b1afd463a9c9bf6",
+      "bytes": 2821
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/history_scope_precision.json",
+      "sha256": "9ec7f686ae3219f57bb6078f8c6beb5944080b6791136aa01ed16dcb227fdc31",
+      "bytes": 12074
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/current_stage.json",
+      "sha256": "129b0b5c4765c1d442edbad9589d28cf87786c1e5d65082b3ac56dc86f517b74",
+      "bytes": 4905
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/Root_verification.json",
+      "sha256": "4c500f024633fd1ca000c09c58f314026998aeb724361e3906cb44a950dd2db8",
+      "bytes": 822
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_staff_scope_01/independent_review8/reconstruction_proof.json",
+      "sha256": "c07bea98e9af8625a45cd68e71e8d1887da444b76b647f6953678994e60a635a",
+      "bytes": 253280
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_staff_scope_01/independent_review8/semantic_history_proof.json",
+      "sha256": "70a94553109e577ea262444d419ba3b8f0113d57cc581c8d302b842f50da34fe",
+      "bytes": 4805
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/report.md",
+      "sha256": "2746fd1c77bf6f5b5ab8a69ee8a2f4da315905c0a79d928d30502825eacde0f6",
+      "bytes": 563
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/evidence.md",
+      "sha256": "5f9fdb96dc9a12589a5c097ee451712b2d26a8364101e7f3f0810a599b8f8fb1",
+      "bytes": 3588
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_staff_scope_01/independent_review8/report.md",
+      "sha256": "8c37062df5119ccf7c2f12daaf5a2a7781420cf96236df79ffc8bfb7145e8b87",
+      "bytes": 2965
+    }
+  ],
+  "preserve": [
+    "176primary/0tags/18productive/2noop/643CLI/467retained/803edits and exact scratch/current Root receipt.",
+    "ABI_width_precision exact9b58bdf7: low8 start versus full32 query, physicalr0, touch validity, unchanged constructor/signed paths.",
+    "49maps actual8299 row owner screen; original5632 filtered count remains explicitly historical.",
+    "Initial/current/disjointdata6 stage pins, all249author hashes and actual Root native/AST proof.",
+    "Peer record-type/anonymous-scope guard corrections remain reviewer-only metadata,0compiler/source variants."
+  ],
+  "application": "Root may apply exact reviewed map through normal rebind workflow using exact scratch hashes. No new names, fields, types/layouts, macro definitions, flags/prototypes or ABI behavior."
+}

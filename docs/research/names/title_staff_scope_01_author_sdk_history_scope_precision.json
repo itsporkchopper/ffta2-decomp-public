@@ -1,0 +1,304 @@
+{
+  "status": "PASS_ADDITIVE_COMPLETE_OWNER_ALIAS_SCREEN",
+  "original_capture_sha256": "fe8ad1dc003b57c4e4a7cad40252ad8a4b6062e4b4c531dd6d2a504b0a1a397c",
+  "precision": "Initial prior_raw_declaration_rows5632 used a scope-prefix filter that omitted legacy parameter/typedef spellings. Complete current and registry-old owner screening here examines every non-header four-plus-column map row independently of scope spelling; initial files remain unchanged.",
+  "map_count": 49,
+  "actual_all_declaration_rows": 8299,
+  "per_map": [
+    {
+      "path": "docs/research/names/actor_locals_01_map.tsv",
+      "sha256": "04650a16db88edea3ef8839071c7148d6bb56445adc0c977a267e03bc2198555",
+      "all_declaration_rows": 214,
+      "initial_prefix_filtered_rows": 140
+    },
+    {
+      "path": "docs/research/names/actor_locals_02_map.tsv",
+      "sha256": "f6bfe1111300bc44b0d59d8949bcba5c8ca7951d240286b5453a192089bfd90f",
+      "all_declaration_rows": 120,
+      "initial_prefix_filtered_rows": 58
+    },
+    {
+      "path": "docs/research/names/auction_locals_01_map.tsv",
+      "sha256": "6b477a0c203720b0b877af2ae6813cd990ad63bf2200df0a3d73cf3a903b97d5",
+      "all_declaration_rows": 119,
+      "initial_prefix_filtered_rows": 73
+    },
+    {
+      "path": "docs/research/names/auction_locals_02_map.tsv",
+      "sha256": "a5209ffdc535f7ef8f08e531de429dd254a69778fea3bbf0997014704e2692fd",
+      "all_declaration_rows": 145,
+      "initial_prefix_filtered_rows": 119
+    },
+    {
+      "path": "docs/research/names/charamake_locals_01_map.tsv",
+      "sha256": "01c8e184ee52b0e7e7684133a5d898e8a1df144bf0cf005be8eff139ec641c95",
+      "all_declaration_rows": 56,
+      "initial_prefix_filtered_rows": 56
+    },
+    {
+      "path": "docs/research/names/clan_pub_locals_01_map.tsv",
+      "sha256": "2034035aa08facd9a177e90eff36b586abda46602224fe040b36678f2920536f",
+      "all_declaration_rows": 68,
+      "initial_prefix_filtered_rows": 68
+    },
+    {
+      "path": "docs/research/names/efx_curve_locals_02_map.tsv",
+      "sha256": "03b5b93c5321c8b6130fa57bc5b695c9f586df26d13abe5c39d90b3b9e2a7647",
+      "all_declaration_rows": 92,
+      "initial_prefix_filtered_rows": 31
+    },
+    {
+      "path": "docs/research/names/efx_element_locals_01_map.tsv",
+      "sha256": "91b8ae0cf4a6aa915a1a6e64d51f6579b4c7ee63b0584f6521483d37f72a23c2",
+      "all_declaration_rows": 34,
+      "initial_prefix_filtered_rows": 22
+    },
+    {
+      "path": "docs/research/names/efx_locals_01_map.tsv",
+      "sha256": "0899ba05e3247ebbfba6e217110652391dc7d7cf0f4559979ee4ecf56e582b25",
+      "all_declaration_rows": 133,
+      "initial_prefix_filtered_rows": 89
+    },
+    {
+      "path": "docs/research/names/efx_locals_02_map.tsv",
+      "sha256": "5825c7ec2be5d88c4c8ba14a4ab07a9f73c4af4f380f3dd4b3282c3e121fd658",
+      "all_declaration_rows": 191,
+      "initial_prefix_filtered_rows": 129
+    },
+    {
+      "path": "docs/research/names/efx_locals_03_map.tsv",
+      "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+      "all_declaration_rows": 125,
+      "initial_prefix_filtered_rows": 100
+    },
+    {
+      "path": "docs/research/names/efx_node_locals_03_map.tsv",
+      "sha256": "31dd05ced10b4043c5cb9dd61b80b77ff83ec64a6ecfcc3dd83a3cf7d138718b",
+      "all_declaration_rows": 96,
+      "initial_prefix_filtered_rows": 72
+    },
+    {
+      "path": "docs/research/names/heap_locals_02_map.tsv",
+      "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+      "all_declaration_rows": 149,
+      "initial_prefix_filtered_rows": 109
+    },
+    {
+      "path": "docs/research/names/inventory_locals_01_map.tsv",
+      "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+      "all_declaration_rows": 61,
+      "initial_prefix_filtered_rows": 32
+    },
+    {
+      "path": "docs/research/names/item_locals_01_map.tsv",
+      "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+      "all_declaration_rows": 84,
+      "initial_prefix_filtered_rows": 72
+    },
+    {
+      "path": "docs/research/names/item_selector_locals_01_map.tsv",
+      "sha256": "99a18ebf6a80bc144e65610d74c518a19baefff868ee9306dc296aa59fc2c961",
+      "all_declaration_rows": 261,
+      "initial_prefix_filtered_rows": 193
+    },
+    {
+      "path": "docs/research/names/locals_heap_map.tsv",
+      "sha256": "0b31a55423c130e912c98b0a6cc82ddbd8ba1a39a728e67c5acf5ececf09ce2a",
+      "all_declaration_rows": 43,
+      "initial_prefix_filtered_rows": 0
+    },
+    {
+      "path": "docs/research/names/map_locals_01_map.tsv",
+      "sha256": "0056de91cb7154f273937cc68a2aadce0e3e8f3decd97604c7013ace0a674357",
+      "all_declaration_rows": 223,
+      "initial_prefix_filtered_rows": 180
+    },
+    {
+      "path": "docs/research/names/math_locals_01_map.tsv",
+      "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+      "all_declaration_rows": 264,
+      "initial_prefix_filtered_rows": 210
+    },
+    {
+      "path": "docs/research/names/menu_locals_01_map.tsv",
+      "sha256": "9dd0fc9cc3b40996b295e0f3f99002603d7fad9ffdbc15f9055ce9450e74a8cd",
+      "all_declaration_rows": 217,
+      "initial_prefix_filtered_rows": 158
+    },
+    {
+      "path": "docs/research/names/name_entry_locals_01_map.tsv",
+      "sha256": "4837ef8129275a1acf018cc1474917297c8c2efa0ee762a32443f6b24d35abc3",
+      "all_declaration_rows": 104,
+      "initial_prefix_filtered_rows": 104
+    },
+    {
+      "path": "docs/research/names/ov011_party_scope_01_map.tsv",
+      "sha256": "ec59d1bec3b4aafb4d4b95b89f0510673abc3a1804999560a87172ac86b19aaa",
+      "all_declaration_rows": 229,
+      "initial_prefix_filtered_rows": 229
+    },
+    {
+      "path": "docs/research/names/overlay_locals_01_map.tsv",
+      "sha256": "b4538d4374924eec6ec636892f4aa724ff984e718a436fd094d5bc5fc28eeb38",
+      "all_declaration_rows": 115,
+      "initial_prefix_filtered_rows": 86
+    },
+    {
+      "path": "docs/research/names/render_locals_01_map.tsv",
+      "sha256": "ae726d4d012a828bcf1700cf41464cd8a068e3869bf8c77552524291a9cbcb50",
+      "all_declaration_rows": 230,
+      "initial_prefix_filtered_rows": 159
+    },
+    {
+      "path": "docs/research/names/render_locals_02_map.tsv",
+      "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+      "all_declaration_rows": 228,
+      "initial_prefix_filtered_rows": 183
+    },
+    {
+      "path": "docs/research/names/runtime_locals_01_map.tsv",
+      "sha256": "e055cf39010c9bc75a8379c4d01b7addfc3f803a4943b14d7b203d576e5cc3a5",
+      "all_declaration_rows": 1,
+      "initial_prefix_filtered_rows": 0
+    },
+    {
+      "path": "docs/research/names/save_menu_locals_01_map.tsv",
+      "sha256": "9673f1a865456d3da3dbfb90019c456af7dac95872b2dc96b2650db9c1291b04",
+      "all_declaration_rows": 66,
+      "initial_prefix_filtered_rows": 66
+    },
+    {
+      "path": "docs/research/names/script_locals_02_map.tsv",
+      "sha256": "e59b3aeb4b68c4819d2da873f5a9c280814d3b4a145fdd93a985a25a16ad0f27",
+      "all_declaration_rows": 149,
+      "initial_prefix_filtered_rows": 86
+    },
+    {
+      "path": "docs/research/names/sdk_locals_01_map.tsv",
+      "sha256": "fb5dc68bf1e912542b5ee231a8dd69d0365d85a32bda1cb8152397ad84927dd8",
+      "all_declaration_rows": 166,
+      "initial_prefix_filtered_rows": 97
+    },
+    {
+      "path": "docs/research/names/sdk_locals_02_map.tsv",
+      "sha256": "b3bf2167c3dd688770ca4cf697cc77ff84db4aa630e0d47f4814fcd5c4f8af10",
+      "all_declaration_rows": 181,
+      "initial_prefix_filtered_rows": 68
+    },
+    {
+      "path": "docs/research/names/sdk_locals_03_map.tsv",
+      "sha256": "bde714847bb559061c6f6371d951c86fab9e74efe3edb1ab3cab501d37319578",
+      "all_declaration_rows": 196,
+      "initial_prefix_filtered_rows": 106
+    },
+    {
+      "path": "docs/research/names/sound_locals_01_map.tsv",
+      "sha256": "c71399f5b307e1345b98b9fd234a66c8bf6a8ac4e3afe36db49570b1feb13598",
+      "all_declaration_rows": 263,
+      "initial_prefix_filtered_rows": 233
+    },
+    {
+      "path": "docs/research/names/sound_locals_02_map.tsv",
+      "sha256": "ea35cf47e94eeaa8f37e76dc590dffcca84b4ca8a1cbbb5f86a224c2449cda2f",
+      "all_declaration_rows": 153,
+      "initial_prefix_filtered_rows": 96
+    },
+    {
+      "path": "docs/research/names/transform_locals_01_map.tsv",
+      "sha256": "4ebb67d8ac4092b4f1971a4368eadb4886440d1257834a23109445dff8645977",
+      "all_declaration_rows": 168,
+      "initial_prefix_filtered_rows": 116
+    },
+    {
+      "path": "docs/research/names/ui_locals_01_map.tsv",
+      "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+      "all_declaration_rows": 310,
+      "initial_prefix_filtered_rows": 205
+    },
+    {
+      "path": "docs/research/names/ui_locals_02_map.tsv",
+      "sha256": "11cfd3c681942cc2908c097e3711203c10f44cc6488d1309ab8dd3498dcf265d",
+      "all_declaration_rows": 146,
+      "initial_prefix_filtered_rows": 82
+    },
+    {
+      "path": "docs/research/names/ui_locals_03_map.tsv",
+      "sha256": "ee1db51ccb296d6096a28f9b6457f38c8a4af150ae566b6292f4104458e330fe",
+      "all_declaration_rows": 444,
+      "initial_prefix_filtered_rows": 321
+    },
+    {
+      "path": "docs/research/names/ui_locals_04_map.tsv",
+      "sha256": "110b8eb19c951cc545ce19fcc06f2691091adbe95409c40994d08231e0204ec7",
+      "all_declaration_rows": 275,
+      "initial_prefix_filtered_rows": 169
+    },
+    {
+      "path": "docs/research/names/ui_locals_05_map.tsv",
+      "sha256": "dbe901650e697a7c7a13d11ee6ebea6be8aa094db8fd03310724069fc3b45eb5",
+      "all_declaration_rows": 135,
+      "initial_prefix_filtered_rows": 85
+    },
+    {
+      "path": "docs/research/names/unit_locals_02_map.tsv",
+      "sha256": "41abb5e2a1655c70626b50c1f8f61399f62adb54d0739e590ea0e207462dccaa",
+      "all_declaration_rows": 154,
+      "initial_prefix_filtered_rows": 73
+    },
+    {
+      "path": "docs/research/names/unit_locals_03_map.tsv",
+      "sha256": "5111227a790ced1a7fa064b0404af7fd6b87224dc9575ebf9203c5b257d02e6c",
+      "all_declaration_rows": 67,
+      "initial_prefix_filtered_rows": 28
+    },
+    {
+      "path": "docs/research/names/unit_locals_04_map.tsv",
+      "sha256": "db0ced0bdd81cf4aabddc982f1868e3139171e16955aef65e64d7cd5c38a1f57",
+      "all_declaration_rows": 161,
+      "initial_prefix_filtered_rows": 78
+    },
+    {
+      "path": "docs/research/names/unit_locals_05_map.tsv",
+      "sha256": "e4a4194290d0c59ab1dbc691e554b389667455fcde8ae64e6df3ea4f4ccadce8",
+      "all_declaration_rows": 200,
+      "initial_prefix_filtered_rows": 78
+    },
+    {
+      "path": "docs/research/names/unit_locals_06_map.tsv",
+      "sha256": "5dc2e3c424bbb6d088631044acfd9faa8529c5e5794c2634d66cf67ecd4568b9",
+      "all_declaration_rows": 151,
+      "initial_prefix_filtered_rows": 69
+    },
+    {
+      "path": "docs/research/names/unit_locals_07_map.tsv",
+      "sha256": "3c9f7548c28874d3f78bb33078f9f78cc50405474aff2393d06813bc36de0df2",
+      "all_declaration_rows": 242,
+      "initial_prefix_filtered_rows": 122
+    },
+    {
+      "path": "docs/research/names/unit_locals_08_map.tsv",
+      "sha256": "bf3207dee780d72e547a4d745b56c1a75bf85916e80277d9cb7c9314898ab71c",
+      "all_declaration_rows": 378,
+      "initial_prefix_filtered_rows": 254
+    },
+    {
+      "path": "docs/research/names/unit_locals_09_map.tsv",
+      "sha256": "fea6597493c99cfd75da659b5f87e1b255736d2eaaefc4eac7aab37b8c1b2819",
+      "all_declaration_rows": 359,
+      "initial_prefix_filtered_rows": 242
+    },
+    {
+      "path": "docs/research/names/vm_locals_01_map.tsv",
+      "sha256": "067ab5e7f7de3dc29414cc449b28ae7dd247ca75bf2fae7d269dd1cf4ed62502",
+      "all_declaration_rows": 180,
+      "initial_prefix_filtered_rows": 133
+    },
+    {
+      "path": "docs/research/names/worldmap_locals_01_map.tsv",
+      "sha256": "72e50e86b9318ce870622f8130938a0da5d9dc1642235c1843ed6ed4979950b8",
+      "all_declaration_rows": 153,
+      "initial_prefix_filtered_rows": 153
+    }
+  ],
+  "alias_normalized_target_owner_hits": []
+}

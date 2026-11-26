@@ -1,0 +1,20 @@
+{
+  "status": "PASS_ROOT_EXTERNAL_SCRATCH_REBIND_AND_NATIVE_NOT_AUTHOR_EXECUTION",
+  "receipt": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/root_check/receipt.json",
+    "sha256": "7fdab3da1b244471035bb07029ca96e9e2338bdf60116ad835ea58f0a254546e",
+    "bytes": 6710
+  },
+  "log": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/root_check/rebind.log",
+    "sha256": "52f65286248af3050c35551b5ec47522f7aa60b0005054ee14972e1107e6f8d1",
+    "bytes": 79
+  },
+  "exit_code": 0,
+  "primary_bindings": 176,
+  "productive_files": 18,
+  "identifier_edits": 803,
+  "baseline_source_inputs_match_initial20": true,
+  "compiler_or_rebind_executed_by_author": 0,
+  "scope_still_not_applied_claim": "Only retained scratch/native evidence; actual production application belongs to Root."
+}

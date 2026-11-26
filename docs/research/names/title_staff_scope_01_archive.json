@@ -1,0 +1,102 @@
+{
+  "title_staff_scope_01_author_sdk_ABI_width_precision.json": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/ABI_width_precision.json",
+    "bytes": 1499,
+    "sha256": "9b58bdf788a9c4de81d68320ddf64e635158387bc3aa61df93ca81e3b9fea4b6"
+  },
+  "title_staff_scope_01_author_sdk_Root_verification.json": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/Root_verification.json",
+    "bytes": 822,
+    "sha256": "4c500f024633fd1ca000c09c58f314026998aeb724361e3906cb44a950dd2db8"
+  },
+  "title_staff_scope_01_author_sdk_current_stage.json": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/current_stage.json",
+    "bytes": 4905,
+    "sha256": "129b0b5c4765c1d442edbad9589d28cf87786c1e5d65082b3ac56dc86f517b74"
+  },
+  "title_staff_scope_01_author_sdk_declaration_partition.json": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/declaration_partition.json",
+    "bytes": 170515,
+    "sha256": "0a39f66c60852511e066a067f126e6fd7bae0eccd73ed3c1a244877dfe844f5f"
+  },
+  "title_staff_scope_01_author_sdk_evidence.md": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/evidence.md",
+    "bytes": 3588,
+    "sha256": "5f9fdb96dc9a12589a5c097ee451712b2d26a8364101e7f3f0810a599b8f8fb1"
+  },
+  "title_staff_scope_01_author_sdk_field_spans.json": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/field_spans.json",
+    "bytes": 92350,
+    "sha256": "452e906b2944fd5dc8e9e94eabf046c2cb04af71bdbbaa08c25aa4b801cc32e2"
+  },
+  "title_staff_scope_01_author_sdk_final_metadata.json": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/final_metadata.json",
+    "bytes": 3371,
+    "sha256": "4f1ab40f23b14e705ff0b27b8fa731af2da1f990b125e755066762da5f2dabda"
+  },
+  "title_staff_scope_01_author_sdk_history_scope_precision.json": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/history_scope_precision.json",
+    "bytes": 12074,
+    "sha256": "9ec7f686ae3219f57bb6078f8c6beb5944080b6791136aa01ed16dcb227fdc31"
+  },
+  "title_staff_scope_01_author_sdk_inventory.tsv": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/inventory.tsv",
+    "bytes": 50912,
+    "sha256": "6c4da2b674a68e601d5bbed6e36e1218113b1bd9ee6c5a9310536b45312246e5"
+  },
+  "title_staff_scope_01_author_sdk_macro_constraints.json": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/macro_constraints.json",
+    "bytes": 2821,
+    "sha256": "85ec57d4f27b46b7454a70af201efa0a26c2034f427216424b1afd463a9c9bf6"
+  },
+  "title_staff_scope_01_author_sdk_report.md": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/report.md",
+    "bytes": 563,
+    "sha256": "2746fd1c77bf6f5b5ab8a69ee8a2f4da315905c0a79d928d30502825eacde0f6"
+  },
+  "title_staff_scope_01_author_sdk_semantic_plan.json": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/semantic_plan.json",
+    "bytes": 62597,
+    "sha256": "1f8bba0885635de9cb51d9d192feba04fd33ce45c7a09b3ae7b4f30473738254"
+  },
+  "title_staff_scope_01_reconstruction_proof.json": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/independent_review8/reconstruction_proof.json",
+    "bytes": 253280,
+    "sha256": "c07bea98e9af8625a45cd68e71e8d1887da444b76b647f6953678994e60a635a"
+  },
+  "title_staff_scope_01_report.md": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/independent_review8/report.md",
+    "bytes": 2965,
+    "sha256": "8c37062df5119ccf7c2f12daaf5a2a7781420cf96236df79ffc8bfb7145e8b87"
+  },
+  "title_staff_scope_01_requirements.json": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/independent_review8/requirements.json",
+    "bytes": 4017,
+    "sha256": "9940254c9247e9cb792438529f58e43d713c2f683a53afc2be3f7c9a82b62e09"
+  },
+  "title_staff_scope_01_reviewed.tsv": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/independent_review8/reviewed.tsv",
+    "bytes": 35912,
+    "sha256": "97c1efc28475e62a21aa59b42c81dc0ddd201d3436759f90eee0f29dfb03fcc4"
+  },
+  "title_staff_scope_01_semantic_history_proof.json": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/independent_review8/semantic_history_proof.json",
+    "bytes": 4805,
+    "sha256": "70a94553109e577ea262444d419ba3b8f0113d57cc581c8d302b842f50da34fe"
+  },
+  "title_staff_scope_01_verdict.json": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/independent_review8/verdict.json",
+    "bytes": 2365,
+    "sha256": "d114b8071f129ef4cf12c2489b6f5a876d318c3a7a3f95eea38d8b094da7301c"
+  },
+  "title_staff_scope_01_title_staff_scope_01_root_author_inventory_replay.json": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/root_author_inventory_replay.json",
+    "bytes": 253,
+    "sha256": "87983dadd070eef3f86a442e841774f28cf6aad2a2586a7dd9f0ed8e76902dcb"
+  },
+  "title_staff_scope_01_root_check_receipt.json": {
+    "original": "build/research/names/naming-pass1/title_staff_scope_01/root_check/receipt.json",
+    "bytes": 6710,
+    "sha256": "7fdab3da1b244471035bb07029ca96e9e2338bdf60116ad835ea58f0a254546e"
+  }
+}

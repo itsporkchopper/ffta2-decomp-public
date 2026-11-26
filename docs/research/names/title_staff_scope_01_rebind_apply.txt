@@ -1,0 +1,2 @@
+176 rows, 18 files: 18 pass (tokens, AST, MATCH; 803 tokens to change), 0 fail
+rewrote 18 files under /Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming

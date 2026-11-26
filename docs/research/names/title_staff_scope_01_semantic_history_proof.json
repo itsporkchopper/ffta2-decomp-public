@@ -1,0 +1,86 @@
+{
+  "status": "PASS_ALL176_ROLE_AND_HISTORY_REVIEW",
+  "map": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/semantic_plan.tsv",
+    "sha256": "97c1efc28475e62a21aa59b42c81dc0ddd201d3436759f90eee0f29dfb03fcc4",
+    "bytes": 35912
+  },
+  "complete_author249_hash_size_replay": true,
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/final_metadata.json",
+    "sha256": "4f1ab40f23b14e705ff0b27b8fa731af2da1f990b125e755066762da5f2dabda",
+    "bytes": 3371
+  },
+  "initial20_model_capture": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/initial_capture.json",
+    "sha256": "fe8ad1dc003b57c4e4a7cad40252ad8a4b6062e4b4c531dd6d2a504b0a1a397c",
+    "bytes": 59793
+  },
+  "current_stage": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/current_stage.json",
+    "sha256": "129b0b5c4765c1d442edbad9589d28cf87786c1e5d65082b3ac56dc86f517b74",
+    "bytes": 4905
+  },
+  "disjoint_data6_bridge": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/committed_data6_stage_bridge.json",
+    "sha256": "98355ff52d4fb09e0f6324c68cd57afb82c8d9d5f20eedbdd9a612b26baf281a",
+    "bytes": 8475
+  },
+  "history_precision": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/history_scope_precision.json",
+    "sha256": "9ec7f686ae3219f57bb6078f8c6beb5944080b6791136aa01ed16dcb227fdc31",
+    "bytes": 12074
+  },
+  "prior_maps": 49,
+  "all_actual_prior_map_rows": 8299,
+  "initial_scope_prefix_filtered_rows5632_are_historical_only": true,
+  "alias_normalized_owner_hits": [],
+  "categories": {
+    "type": 35,
+    "field": 76,
+    "param": 21,
+    "local": 44
+  },
+  "whole_field_spans": 76,
+  "record_parents": 28,
+  "unselected_noops": [
+    "Title_GetLanguageChoiceIndex",
+    "Title_Shutdown"
+  ],
+  "retained_cli": 467,
+  "associated_tags": 0,
+  "raw_holds": [
+    "Unknown save/result/state byte enums remain raw; no game language/menu operation enum is invented.",
+    "O.sub[88] is not renamed: the needed UI storage API proves only a smaller access view, not all88bytes. O.w7c[1] remains raw rather than pretending a full HitRects object.",
+    "W.w8 complete flags words, image control words104/108 and renderer44 remain raw; low-bit writes do not license whole-word meanings.",
+    "Title_Init/Shutdown macro-captured Self/cb/self and SET/BR captured o/sub/w stay unchanged; no free-capture exception requested.",
+    "Original touch return gates, mixed main scratch record, I/O halfword carriers, signed counters, negative/overflow paths, hidden physical r0 and per-TU prototypes remain exact.",
+    "Staff initialization scan may leave sequenceLimit unchanged when no comparison succeeds. Raw schedule anchors/tables remain unrenamed."
+  ],
+  "ABI_width_precision": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/ABI_width_precision.json",
+    "sha256": "9b58bdf788a9c4de81d68320ddf64e635158387bc3aa61df93ca81e3b9fea4b6",
+    "bytes": 1499
+  },
+  "semantic_limits": [
+    "Title private window handles match distinct initialize producer slots and matching handlers; no new full global-structure or hit-rectangle extent claim.",
+    "Image-element x/y are signed16 and width/height unsigned16; all76 numeric spans independently derived from source declarations, not offset-like labels.",
+    "Directory slots is all4 existing0x2c records; linkedPayloadIndex remains signedbyte with negative test and no upper-bound guarantee. I/O word/halfword carriers remain opaque.",
+    "EventAudio void-C physicalr0/player consumption remains; per-TU prototype mismatches are untouched.",
+    "Effect handleSelector and sequenceIndex start operands narrow through declaredu8; activity query takes fullu32. Queryfalse or timeout is not guaranteed successful completion.",
+    "Touch coordinates are consumed only behind actual nonzero return gates; raw touch flags and partial/mixed scratch members remain.",
+    "Staff counters/ramp/index/limit keep signedness; failed initialization scan may leave sequenceLimit unchanged. First constructor word remains uninitialized.",
+    "Macro definitions/free captures and unselected shadowed locals stay literal; initial Title/Staff source symbols, raw flags/unknown arrays/tails/time units are unchanged."
+  ],
+  "literal_root_check_receipt_sha256": "7fdab3da1b244471035bb07029ca96e9e2338bdf60116ad835ea58f0a254546e",
+  "reviewer_process": {
+    "reconstruction_chunk": "476511",
+    "exit_code": 0,
+    "compiler_native_invocations": 0,
+    "first_record_type_guard_chunk": "7d5b3b",
+    "first_guard_exit1": true,
+    "second_anonymous_scope_guard_chunk": "365fab",
+    "second_guard_exit1": true
+  },
+  "no_production_Git_cache_writes": true
+}

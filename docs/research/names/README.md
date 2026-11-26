@@ -150,3 +150,5 @@ The [combined Name Entry, Staff Roll, and OV012 data ROM gate](ov012_ov015_name_
 [Party Menu scoped naming](ov011_party_scope_01_evidence.md) records 229 primary bindings across 16 files and six associated tags. Independent reconstruction matched all 1,450 identifier edits.
 
 [OV011 transition, resource, and comparator data](ov011_party_data_recon_01_evidence.md) records six reviewed data names and the five unresolved transition-preset identities.
+
+[Title and Staff Roll scoped naming](title_staff_scope_01_evidence.md) records 176 reviewed bindings across 18 files and 803 independently reconstructed identifier edits.

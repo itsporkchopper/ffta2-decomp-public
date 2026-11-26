@@ -1,0 +1,67 @@
+{
+  "status": "NINE_OWN_DEFINITIONS_RETAINED_NO_SELECTED_FREE_CAPTURE",
+  "definitions": [
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "line": 40,
+      "definition": "#define SET(id, v) UiElement_SetVisibleWithChildren(UiElement_FindById(o->sub, id), v)\n",
+      "sha256": "5165769aa1c7af5a955c21d1ada67505e435af617fa51388aa40ac48e6db6a2f"
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "line": 41,
+      "definition": "#define BR(id) w = UiElement_FindById(o->sub, id); func_020afbc0(w, gTitle->w108 & 0xff); UiElement_UpdateImagePolygonIds(w)\n",
+      "sha256": "dc69ecf33b2fafde763f935849191ed6938d4d6199b61cf2d5fec361277dcec6"
+    },
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "line": 45,
+      "definition": "#define SET(id, v) UiElement_SetVisibleWithChildren(UiElement_FindById(o->sub, id), v)\n",
+      "sha256": "5165769aa1c7af5a955c21d1ada67505e435af617fa51388aa40ac48e6db6a2f"
+    },
+    {
+      "owner": "Title_Initialize",
+      "line": 60,
+      "definition": "#define Q (gTitle)\n",
+      "sha256": "dd7ee2f01e7b21c00bd4c6c8066c6ad16158c0cc44fdfb1775008b4b3cb20e5d"
+    },
+    {
+      "owner": "Title_Initialize",
+      "line": 61,
+      "definition": "#define W32(o) (*(s32 *)(Q + (o)))\n",
+      "sha256": "027c73313840baa4532464b546483eebaaa3898a3e73ed232df7db1423e1bfe7"
+    },
+    {
+      "owner": "Title_Initialize",
+      "line": 62,
+      "definition": "#define WAIT(c) for (;;) { if (c) break; ((Self *)self)->cb(1); }\n",
+      "sha256": "145e54874070d9019bf586434f8c7ee36a0cc2f8b81ebf7261ffe6679c824e63"
+    },
+    {
+      "owner": "Title_Shutdown",
+      "line": 27,
+      "definition": "#define Q (gTitle)\n",
+      "sha256": "dd7ee2f01e7b21c00bd4c6c8066c6ad16158c0cc44fdfb1775008b4b3cb20e5d"
+    },
+    {
+      "owner": "Title_Shutdown",
+      "line": 28,
+      "definition": "#define W32(o) (*(s32 *)(Q + (o)))\n",
+      "sha256": "027c73313840baa4532464b546483eebaaa3898a3e73ed232df7db1423e1bfe7"
+    },
+    {
+      "owner": "Title_Shutdown",
+      "line": 29,
+      "definition": "#define WAITH(o) { u32 h = W32(o); for (;;) { if (UiObj_TestRegistryAbsence(h)) break; ((Self *)self)->cb(1); } }\n",
+      "sha256": "17d454d44d6998f7282edaf1a478af338cf86a306012bbfbbb6ab52c9cd6931a"
+    }
+  ],
+  "selected_macros": 0,
+  "associated_physical_tags": 0,
+  "limits": [
+    "Title Init/Shutdown Self/cb/self retain macro targets.",
+    "SET o/sub retained. BR free w retains its case8 declaration; only the distinct case1 w is selected with explicit line.",
+    "SET formal v is distinct from the selected local v; same spelling does not rename the macroformal.",
+    "No operators/formals/constants or other definition bytes may change. Root scratch/independent reconstruction must verify the final identities."
+  ]
+}

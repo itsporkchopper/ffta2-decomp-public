@@ -1,0 +1,55 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT_176_BINDING_MAP_AND18_ROOT_SCRATCH_OUTPUTS",
+  "blockers": [],
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "primary_bindings": 176,
+  "associated_physical_tags": 0,
+  "owners": 18,
+  "noops": 2,
+  "identifier_edits": 803,
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/independent_review8/reviewed.tsv",
+    "sha256": "97c1efc28475e62a21aa59b42c81dc0ddd201d3436759f90eee0f29dfb03fcc4",
+    "bytes": 35912
+  },
+  "reviewed_map_sha256": "97c1efc28475e62a21aa59b42c81dc0ddd201d3436759f90eee0f29dfb03fcc4",
+  "root_check_receipt": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/root_check/receipt.json",
+    "sha256": "7fdab3da1b244471035bb07029ca96e9e2338bdf60116ad835ea58f0a254546e",
+    "bytes": 6710
+  },
+  "root_check_receipt_sha256": "7fdab3da1b244471035bb07029ca96e9e2338bdf60116ad835ea58f0a254546e",
+  "proofs": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/independent_review8/reconstruction_proof.json",
+    "sha256": "c07bea98e9af8625a45cd68e71e8d1887da444b76b647f6953678994e60a635a",
+    "bytes": 253280
+  },
+  "semantic_history_proof": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/independent_review8/semantic_history_proof.json",
+    "sha256": "70a94553109e577ea262444d419ba3b8f0113d57cc581c8d302b842f50da34fe",
+    "bytes": 4805
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/independent_review8/report.md",
+    "sha256": "8c37062df5119ccf7c2f12daaf5a2a7781420cf96236df79ffc8bfb7145e8b87",
+    "bytes": 2965
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/independent_review8/requirements.json",
+    "sha256": "9940254c9247e9cb792438529f58e43d713c2f683a53afc2be3f7c9a82b62e09",
+    "bytes": 4017
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/final_metadata.json",
+    "sha256": "4f1ab40f23b14e705ff0b27b8fa731af2da1f990b125e755066762da5f2dabda",
+    "bytes": 3371
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/inventory.tsv",
+    "sha256": "6c4da2b674a68e601d5bbed6e36e1218113b1bd9ee6c5a9310536b45312246e5",
+    "bytes": 50912
+  },
+  "production_application_or_ROM_gate_claimed": false
+}
