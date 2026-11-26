@@ -3,128 +3,128 @@
 #pragma opt_propagation off
 #pragma opt_strength_reduction off
 
-typedef struct F {
+typedef struct WorldMapMiniAreaElementView {
     u8 pad0[8];
     u32 lo : 22;
-    u32 b22 : 1;
-} F;
-typedef struct R {
-    u8 pad0[4]; s16 h4, h6; u16 h8, ha;
-    s16 hc, he; u16 h10, h12;
-} R;
-typedef struct Q {
+    u32 visible : 1;
+} WorldMapMiniAreaElementView;
+typedef struct WorldMapMiniLayoutGeometryView {
+    u8 pad0[4]; s16 layoutX, layoutY; u16 layoutWidth, layoutHeight;
+    s16 elementX, elementY; u16 elementWidth, elementHeight;
+} WorldMapMiniLayoutGeometryView;
+typedef struct WorldMapMiniAreaGroupRecordView {
     u8 b0;
     u8 pad1[7];
-    u8 b8, b9, ba, bb, bc;
-} Q;
-typedef struct GP {
+    u8 firstAreaId, secondAreaId, thirdAreaId, fourthAreaId, fifthAreaId;
+} WorldMapMiniAreaGroupRecordView;
+typedef struct WorldMapMiniAreaGroupSourceView {
     u8 pad0[0x74];
-    s8 tab[1];
-} GP;
+    s8 areaGroupSlotPrefix[1];
+} WorldMapMiniAreaGroupSourceView;
 typedef struct Ent {
     u8 pad[0x54];
 } Ent;
-typedef struct G {
+typedef struct WorldMapMiniAreaMapStateView {
     u8 pad0[0x1c]; u32 f1c;
     u8 pad1[0x50 - 0x20];
-    u8 b50, b51, b52, b53;
-    struct { s16 h0, h2; u16 h4, h6; } w[1];
+    u8 notRuleResourceSlot, notRuleSelectedResourceSlot, ruleResourceSlot, ruleSelectedResourceSlot;
+    struct { s16 x, y; u16 width, height; } areaRectPrefix[1];
     u8 pad2[0x100 - 0x5c];
-    s32 f100;
-} G;
-typedef struct Obj {
+    s32 areaGroupIndex;
+} WorldMapMiniAreaMapStateView;
+typedef struct WorldMapMiniAreaMapObjectView {
     u8 pad[0x24];
-} Obj;
+} WorldMapMiniAreaMapObjectView;
 
-extern G *data_ov006_02136200;
+extern WorldMapMiniAreaMapStateView *data_ov006_02136200;
 extern u16 data_ov006_02136100;
 extern s8 data_021318a6;
-extern GP *func_020e89a0(void);
-extern R *UiElements_BuildFromLayout(void *, u32, s32, Obj *);
-extern void UiObj_SetRect(Obj *, s32, s32, u32, u32);
-extern void UiObj_SetDrawPriority(Obj *, s32);
+extern WorldMapMiniAreaGroupSourceView *func_020e89a0(void);
+extern WorldMapMiniLayoutGeometryView *UiElements_BuildFromLayout(void *, u32, s32, WorldMapMiniAreaMapObjectView *);
+extern void UiObj_SetRect(WorldMapMiniAreaMapObjectView *, s32, s32, u32, u32);
+extern void UiObj_SetDrawPriority(WorldMapMiniAreaMapObjectView *, s32);
 extern void *UiElement_FindById(void *, s32);
 extern s32 func_020afe10(void *);
-extern R *func_020afe8c(void *, s32);
+extern WorldMapMiniLayoutGeometryView *func_020afe8c(void *, s32);
 extern void UiElement_SetVisibleWithChildren(void *, s32);
-extern void UiObj_ShowTree(Obj *);
+extern void UiObj_ShowTree(WorldMapMiniAreaMapObjectView *);
 extern s32 func_020cad30(s32);
 extern void func_020b0b70(void *);
 extern s32 func_020e88e8(s32);
 extern void func_020b0b68(void *, u32);
-extern Q *func_020cb7a8(s32);
-extern void WorldMapMini_UpdateAreaIndicatorVisuals(s32, Obj *);
-extern void WorldMapMini_UpdateAreaElementVisuals(s32, Obj *, s32);
-extern s32 Stub_ReturnZero(Obj *, s32);
+extern WorldMapMiniAreaGroupRecordView *func_020cb7a8(s32);
+extern void WorldMapMini_UpdateAreaIndicatorVisuals(s32, WorldMapMiniAreaMapObjectView *);
+extern void WorldMapMini_UpdateAreaElementVisuals(s32, WorldMapMiniAreaMapObjectView *, s32);
+extern s32 Stub_ReturnZero(WorldMapMiniAreaMapObjectView *, s32);
 
-s32 WorldMapMini_HandleAreaMapMessage(Obj *self, u32 *ev)
+s32 WorldMapMini_HandleAreaMapMessage(WorldMapMiniAreaMapObjectView *self, u32 *message)
 {
-    GP *d;
-    d = func_020e89a0();
-    switch (ev[0]) {
+    WorldMapMiniAreaGroupSourceView *worldData;
+    worldData = func_020e89a0();
+    switch (message[0]) {
     case 1: {
-        R *r;
-        void *h;
+        WorldMapMiniLayoutGeometryView *geometry;
+        void *areaElementList;
         s32 n;
-        u32 t = data_ov006_02136200->f1c;
+        u32 mapLayoutId = data_ov006_02136200->f1c;
         if (self == 0) {
-            r = 0;
+            geometry = 0;
         } else {
-            r = UiElements_BuildFromLayout((u8 *)self + 0x24, t, 1, self);
+            geometry = UiElements_BuildFromLayout((u8 *)self + 0x24, mapLayoutId, 1, self);
         }
-        UiObj_SetRect(self, r->h4, r->h6, r->h8, r->ha);
+        UiObj_SetRect(self, geometry->layoutX, geometry->layoutY, geometry->layoutWidth, geometry->layoutHeight);
         UiObj_SetDrawPriority(self, 0x64);
-        h = UiElement_FindById((u8 *)self + 0x24, 0);
+        areaElementList = UiElement_FindById((u8 *)self + 0x24, 0);
         n = 0;
         goto c1;
     b1:
-        r = func_020afe8c(h, n);
+        geometry = func_020afe8c(areaElementList, n);
         n++;
-        *(s16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x54) = r->hc;
-        *(s16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x56) = r->he;
-        *(u16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x58) = r->h10;
-        *(u16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x5a) = r->h12;
+        *(s16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x54) = geometry->elementX;
+        *(s16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x56) = geometry->elementY;
+        *(u16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x58) = geometry->elementWidth;
+        *(u16 *)((u8 *)data_ov006_02136200 + n * 8 + 0x5a) = geometry->elementHeight;
     c1:
-        if (n < func_020afe10(h)) goto b1;
+        if (n < func_020afe10(areaElementList)) goto b1;
         UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)self + 0x24, 0x14), 0);
         UiObj_ShowTree(self);
         break;
     }
     case 8: {
-        s32 fl;
-        s32 v;
-        F *e3;
-        void *h;
+        s32 isAvailable;
+        s32 areaId;
+        WorldMapMiniAreaElementView *areaElement;
+        void *areaElementList;
         s32 i;
 
-        h = UiElement_FindById((u8 *)self + 0x24, 0);
+        areaElementList = UiElement_FindById((u8 *)self + 0x24, 0);
         i = 0;
         goto c2;
     b2:
-        fl = func_020cad30(i + 1) != 0 ? 1 : 0;
+        isAvailable = func_020cad30(i + 1) != 0 ? 1 : 0;
         {
-            F *e = (F *)func_020afe8c(h, i);
-            func_020b0b70(e);
-            e->b22 = fl;
+            WorldMapMiniAreaElementView *areaElement = (WorldMapMiniAreaElementView *)func_020afe8c(areaElementList, i);
+            func_020b0b70(areaElement);
+            areaElement->visible = isAvailable;
         }
         i++;
     c2:
-        if (i < func_020afe10(h)) goto b2;
+        if (i < func_020afe10(areaElementList)) goto b2;
         if (data_ov006_02136100 == 2) {
             i = 0;
             goto c3;
         b3:
             {
-                v = *(s8 *)((u8 *)d + data_ov006_02136200->f100 * 5 + 0x74 + i);
-                if (v != 0) {
-                    u32 b;
-                    e3 = (F *)func_020afe8c(h, v - 1);
-                    if (func_020e88e8(v) == 0x20) {
-                        if (data_021318a6 == v) b = data_ov006_02136200->b53; else b = data_ov006_02136200->b52;
+                areaId = *(s8 *)((u8 *)worldData + data_ov006_02136200->areaGroupIndex * 5 + 0x74 + i);
+                if (areaId != 0) {
+                    u32 resourceSlot;
+                    areaElement = (WorldMapMiniAreaElementView *)func_020afe8c(areaElementList, areaId - 1);
+                    if (func_020e88e8(areaId) == 0x20) {
+                        if (data_021318a6 == areaId) resourceSlot = data_ov006_02136200->ruleSelectedResourceSlot; else resourceSlot = data_ov006_02136200->ruleResourceSlot;
                     } else {
-                        if (data_021318a6 == v) b = data_ov006_02136200->b51; else b = data_ov006_02136200->b50;
+                        if (data_021318a6 == areaId) resourceSlot = data_ov006_02136200->notRuleSelectedResourceSlot; else resourceSlot = data_ov006_02136200->notRuleResourceSlot;
                     }
-                    func_020b0b68(e3, b);
+                    func_020b0b68(areaElement, resourceSlot);
                 }
             }
             i++;
@@ -134,13 +134,13 @@ s32 WorldMapMini_HandleAreaMapMessage(Obj *self, u32 *ev)
             goto c4;
         b4:
             {
-                Q *q = func_020cb7a8(i);
-                if (q->b0 != 0) {
-                    WorldMapMini_UpdateAreaIndicatorVisuals(q->b8, self);
-                    WorldMapMini_UpdateAreaIndicatorVisuals(q->b9, self);
-                    WorldMapMini_UpdateAreaIndicatorVisuals(q->ba, self);
-                    WorldMapMini_UpdateAreaIndicatorVisuals(q->bb, self);
-                    WorldMapMini_UpdateAreaIndicatorVisuals(q->bc, self);
+                WorldMapMiniAreaGroupRecordView *areaGroup = func_020cb7a8(i);
+                if (areaGroup->b0 != 0) {
+                    WorldMapMini_UpdateAreaIndicatorVisuals(areaGroup->firstAreaId, self);
+                    WorldMapMini_UpdateAreaIndicatorVisuals(areaGroup->secondAreaId, self);
+                    WorldMapMini_UpdateAreaIndicatorVisuals(areaGroup->thirdAreaId, self);
+                    WorldMapMini_UpdateAreaIndicatorVisuals(areaGroup->fourthAreaId, self);
+                    WorldMapMini_UpdateAreaIndicatorVisuals(areaGroup->fifthAreaId, self);
                 }
             }
             i++;
@@ -152,13 +152,13 @@ s32 WorldMapMini_HandleAreaMapMessage(Obj *self, u32 *ev)
             goto c5;
         b5:
             {
-                Q *q = func_020cb7a8(i);
-                if (q->b0 != 0) {
-                    WorldMapMini_UpdateAreaElementVisuals(q->b8, self, n);
-                    WorldMapMini_UpdateAreaElementVisuals(q->b9, self, n);
-                    WorldMapMini_UpdateAreaElementVisuals(q->ba, self, n);
-                    WorldMapMini_UpdateAreaElementVisuals(q->bb, self, n);
-                    WorldMapMini_UpdateAreaElementVisuals(q->bc, self, n);
+                WorldMapMiniAreaGroupRecordView *areaGroup = func_020cb7a8(i);
+                if (areaGroup->b0 != 0) {
+                    WorldMapMini_UpdateAreaElementVisuals(areaGroup->firstAreaId, self, n);
+                    WorldMapMini_UpdateAreaElementVisuals(areaGroup->secondAreaId, self, n);
+                    WorldMapMini_UpdateAreaElementVisuals(areaGroup->thirdAreaId, self, n);
+                    WorldMapMini_UpdateAreaElementVisuals(areaGroup->fourthAreaId, self, n);
+                    WorldMapMini_UpdateAreaElementVisuals(areaGroup->fifthAreaId, self, n);
                     n++;
                 }
             }

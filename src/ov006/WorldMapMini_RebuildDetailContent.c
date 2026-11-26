@@ -1,30 +1,30 @@
 #include "types.h"
 
-typedef struct BG {
+typedef struct WorldMapMiniTilemapResourceView {
     u8 pad0[0x14];
-    s32 f14;
-    u16 *f18;
+    s32 tilemapByteCount;
+    u16 *tilemapData;
     u8 pad1c[0x28 - 0x1c];
-} BG;
+} WorldMapMiniTilemapResourceView;
 
-typedef struct G {
+typedef struct WorldMapMiniDetailStateView {
     u8 pad0[0x100];
-    s32 f100;
+    s32 areaGroupIndex;
     u8 pad104[0x490 - 0x104];
-    BG bg[3];
+    WorldMapMiniTilemapResourceView tilemapResources[3];
     u8 pad508[0x57c - 0x508];
-    u32 f57c[16];
-    s32 f5bc;
-    u8 pad5c0[0x5cc - 0x5c0];
+    u32 detailTextIds[16];
+    s32 detailTextCount;
+    u8 characterBackupStorage[0x5cc - 0x5c0];
     s8 f5cc[8];
-} G;
+} WorldMapMiniDetailStateView;
 
-typedef struct W {
+typedef struct WorldMapMiniWorldStateView {
     u8 pad0[0x9c];
     u8 b0 : 1;
-} W;
+} WorldMapMiniWorldStateView;
 
-extern G *data_ov006_02136200;
+extern WorldMapMiniDetailStateView *data_ov006_02136200;
 extern u8 *func_020e89a0(void);
 extern s32 SaveData_GetByteVariable(s32);
 extern s32 func_020e8ab8(s32);
@@ -42,8 +42,8 @@ extern s32 func_020e88e8(s32);
 extern void WorldMapMini_Write2x3TilePattern(u16 *map, s32 x, s32 y, s32 kind);
 extern void WorldMapMini_Write2x2TilePattern(u16 *map, s32 x, s32 y, s32 n, u32 pal);
 extern u32 WorldMapMini_CreateTileTextWithCenterFlag(u32 a, s32 x, s32 y, u32 f);
-extern void MenuGraphics_QueueSubBgTilemap(BG *, s32);
-extern void func_02102670(BG *, s32);
+extern void MenuGraphics_QueueSubBgTilemap(WorldMapMiniTilemapResourceView *, s32);
+extern void func_02102670(WorldMapMiniTilemapResourceView *, s32);
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
@@ -53,24 +53,24 @@ void WorldMapMini_RebuildDetailContent(s32 mode)
     s32 id;
     s32 v;
     s32 c;
-    u16 *map2;
-    u8 *w;
+    u16 *detailTilemap;
+    u8 *worldData;
     s32 i;
     s32 a;
     s32 m1;
-    BG *bg;
+    WorldMapMiniTilemapResourceView *tilemapResource;
     s32 sv;
 
-    w = func_020e89a0();
+    worldData = func_020e89a0();
     sv = func_020e8ab8(SaveData_GetByteVariable(0x16));
     WorldMapMini_DisableSpriteEntriesByKey(1);
     WorldMapMini_DestroyDetailTextObjects();
-    id = (s32)data_ov006_02136200->bg[0].f18;
+    id = (s32)data_ov006_02136200->tilemapResources[0].tilemapData;
     if (mode == 0) {
-        bg = &data_ov006_02136200->bg[1];
+        tilemapResource = &data_ov006_02136200->tilemapResources[1];
     } else {
         WorldMapMini_BuildDetailValueSprites();
-        bg = &data_ov006_02136200->bg[2];
+        tilemapResource = &data_ov006_02136200->tilemapResources[2];
     }
     {
         u16 sa;
@@ -80,29 +80,29 @@ void WorldMapMini_RebuildDetailContent(s32 mode)
         sb = sa;
         sc = sa;
         i = sa;
-        map2 = bg->f18;
+        detailTilemap = tilemapResource->tilemapData;
         goto c0;
     b0:
         {
-            u8 *q;
-            if (((s8 *)(w + data_ov006_02136200->f100 * 5 + 0x74))[i] == 0) goto d0;
-            q = func_020cb688(((s8 *)(w + data_ov006_02136200->f100 * 5 + 0x74))[i]);
-            sa = (u16)(sa + q[5]);
-            sb = (u16)(sb + q[4]);
-            sc = (u16)(sc + q[3]);
+            u8 *groupRecord;
+            if (((s8 *)(worldData + data_ov006_02136200->areaGroupIndex * 5 + 0x74))[i] == 0) goto d0;
+            groupRecord = func_020cb688(((s8 *)(worldData + data_ov006_02136200->areaGroupIndex * 5 + 0x74))[i]);
+            sa = (u16)(sa + groupRecord[5]);
+            sb = (u16)(sb + groupRecord[4]);
+            sc = (u16)(sc + groupRecord[3]);
         }
         i++;
     c0:
         if (i < 5) goto b0;
     d0:
-        WorldMapMini_WriteTwoDigitTiles(map2, 0x10, 3, sa);
-        WorldMapMini_WriteTwoDigitTiles(map2, 0x16, 3, sb);
-        WorldMapMini_WriteTwoDigitTiles(map2, 0x1c, 3, sc);
+        WorldMapMini_WriteTwoDigitTiles(detailTilemap, 0x10, 3, sa);
+        WorldMapMini_WriteTwoDigitTiles(detailTilemap, 0x16, 3, sb);
+        WorldMapMini_WriteTwoDigitTiles(detailTilemap, 0x1c, 3, sc);
     }
-    c = func_020e8a70(data_ov006_02136200->f100);
+    c = func_020e8a70(data_ov006_02136200->areaGroupIndex);
     {
-        u32 r = WorldMapMini_CreateTileText(0x3e91, 2, 3);
-        data_ov006_02136200->f57c[data_ov006_02136200->f5bc++] = r;
+        u32 textId = WorldMapMini_CreateTileText(0x3e91, 2, 3);
+        data_ov006_02136200->detailTextIds[data_ov006_02136200->detailTextCount++] = textId;
     }
     i = 1;
     goto c1;
@@ -114,7 +114,7 @@ c1:
     i = 0;
     goto c2;
 b2:
-    if (((s8 *)(w + data_ov006_02136200->f100 * 5 + 0x74))[i] == 0) goto c3;
+    if (((s8 *)(worldData + data_ov006_02136200->areaGroupIndex * 5 + 0x74))[i] == 0) goto c3;
     i++;
 c2:
     if (i < 5) goto b2;
@@ -128,32 +128,32 @@ c3:
     if (c == 0) {
         goto c4;
     b4:
-        *(u16 *)((u8 *)map2 + ((i + 0xa2) << 1)) = (i + 0x210) | 0x5000;
-        *(u16 *)((u8 *)map2 + ((i + 0xc2) << 1)) = (i + 0x230) | 0x5000;
+        *(u16 *)((u8 *)detailTilemap + ((i + 0xa2) << 1)) = (i + 0x210) | 0x5000;
+        *(u16 *)((u8 *)detailTilemap + ((i + 0xc2) << 1)) = (i + 0x230) | 0x5000;
         i++;
     c4:
         if (i < 8) goto b4;
         i = 0;
         goto c5;
     b5:
-        *(u16 *)((u8 *)map2 + ((i + 0xb1) << 1)) = (i + 0x258) | 0x5000;
-        *(u16 *)((u8 *)map2 + ((i + 0xd1) << 1)) = (i + 0x278) | 0x5000;
+        *(u16 *)((u8 *)detailTilemap + ((i + 0xb1) << 1)) = (i + 0x258) | 0x5000;
+        *(u16 *)((u8 *)detailTilemap + ((i + 0xd1) << 1)) = (i + 0x278) | 0x5000;
         i++;
     c5:
         if (i < 8) goto b5;
     } else {
         goto c6;
     b6:
-        *(u16 *)((u8 *)map2 + ((i + 0xa2) << 1)) = (i + 0x250) | 0x5000;
-        *(u16 *)((u8 *)map2 + ((i + 0xc2) << 1)) = (i + 0x270) | 0x5000;
+        *(u16 *)((u8 *)detailTilemap + ((i + 0xa2) << 1)) = (i + 0x250) | 0x5000;
+        *(u16 *)((u8 *)detailTilemap + ((i + 0xc2) << 1)) = (i + 0x270) | 0x5000;
         i++;
     c6:
         if (i < 8) goto b6;
         i = 0;
         goto c7;
     b7:
-        *(u16 *)((u8 *)map2 + ((i + 0xb1) << 1)) = (i + 0x218) | 0x5000;
-        *(u16 *)((u8 *)map2 + ((i + 0xd1) << 1)) = (i + 0x238) | 0x5000;
+        *(u16 *)((u8 *)detailTilemap + ((i + 0xb1) << 1)) = (i + 0x218) | 0x5000;
+        *(u16 *)((u8 *)detailTilemap + ((i + 0xd1) << 1)) = (i + 0x238) | 0x5000;
         i++;
     c7:
         if (i < 8) goto b7;
@@ -163,7 +163,7 @@ c3:
     i = 0;
     goto c8;
 b8:
-    v = ((s8 *)(w + data_ov006_02136200->f100 * 5 + 0x74))[i];
+    v = ((s8 *)(worldData + data_ov006_02136200->areaGroupIndex * 5 + 0x74))[i];
     if (v == 0) goto d8;
     {
         s32 k;
@@ -173,34 +173,34 @@ b8:
             x = v + 0xfa0;
             k = 3;
         } else {
-            x = ((u16 *)w)[v + 0x16] + 0x2af8;
+            x = ((u16 *)worldData)[v + 0x16] + 0x2af8;
             k = 5;
         }
         r = x;
         a = i * 4;
         x = (u32)data_ov006_02136200;
-        ((G *)x)->f57c[((G *)x)->f5bc] = WorldMapMini_CreateTileText(r, k, a + 7);
-        data_ov006_02136200->f5bc++;
+        ((WorldMapMiniDetailStateView *)x)->detailTextIds[((WorldMapMiniDetailStateView *)x)->detailTextCount] = WorldMapMini_CreateTileText(r, k, a + 7);
+        data_ov006_02136200->detailTextCount++;
     }
     id = func_020e88e8(v);
-    if (id == 0x20 || (c != 0 && func_020e8ab8(v) == 0 && ((W *)w)->b0)) {
+    if (id == 0x20 || (c != 0 && func_020e8ab8(v) == 0 && ((WorldMapMiniWorldStateView *)worldData)->b0)) {
         id = 0x32e8;
-        WorldMapMini_Write2x3TilePattern(map2, 0, a + 7, 0);
+        WorldMapMini_Write2x3TilePattern(detailTilemap, 0, a + 7, 0);
     } else {
         id = id + 0x32c8;
-        WorldMapMini_Write2x3TilePattern(map2, 0, a + 7, m1);
+        WorldMapMini_Write2x3TilePattern(detailTilemap, 0, a + 7, m1);
     }
     if (c != 0) {
         v = i * 4;
-        WorldMapMini_Write2x3TilePattern(map2, 0, v + 7, 0);
-        WorldMapMini_Write2x2TilePattern(map2, 3, v + 7, i, data_ov006_02136200->f5cc[i]);
+        WorldMapMini_Write2x3TilePattern(detailTilemap, 0, v + 7, 0);
+        WorldMapMini_Write2x2TilePattern(detailTilemap, 3, v + 7, i, data_ov006_02136200->f5cc[i]);
     }
     if (mode == 0) {
-        if (((W *)w)->b0 && c != 0) {
+        if (((WorldMapMiniWorldStateView *)worldData)->b0 && c != 0) {
             if (sv == 0) id = 0x3ea2;
         }
-        { G *g = data_ov006_02136200; g->f57c[g->f5bc] = WorldMapMini_CreateTileTextWithCenterFlag(id, 0x13, a + 7, 0); }
-        data_ov006_02136200->f5bc++;
+        { WorldMapMiniDetailStateView *state = data_ov006_02136200; state->detailTextIds[state->detailTextCount] = WorldMapMini_CreateTileTextWithCenterFlag(id, 0x13, a + 7, 0); }
+        data_ov006_02136200->detailTextCount++;
     }
     i++;
 c8:
@@ -210,7 +210,7 @@ d8:
     id = -1;
     goto c9;
 b9:
-    WorldMapMini_Write2x3TilePattern(map2, v, i * 4 + 7, id);
+    WorldMapMini_Write2x3TilePattern(detailTilemap, v, i * 4 + 7, id);
     i++;
 c9:
     if (i < 4) goto b9;
@@ -234,17 +234,17 @@ c9:
         break;
     }
     if (id != 0) {
-        { G *g = data_ov006_02136200; g->f57c[g->f5bc] = WorldMapMini_CreateTileTextWithCenterFlag(id, 0, 0, 1); }
-        data_ov006_02136200->f5bc++;
+        { WorldMapMiniDetailStateView *state = data_ov006_02136200; state->detailTextIds[state->detailTextCount] = WorldMapMini_CreateTileTextWithCenterFlag(id, 0, 0, 1); }
+        data_ov006_02136200->detailTextCount++;
     }
-    if (bg->f14 == 0) {
-        MenuGraphics_QueueSubBgTilemap(bg, 2);
+    if (tilemapResource->tilemapByteCount == 0) {
+        MenuGraphics_QueueSubBgTilemap(tilemapResource, 2);
     } else {
-        func_02102670(bg, 2);
+        func_02102670(tilemapResource, 2);
     }
-    if (data_ov006_02136200->bg[0].f14 == 0) {
-        MenuGraphics_QueueSubBgTilemap(&data_ov006_02136200->bg[0], 0);
+    if (data_ov006_02136200->tilemapResources[0].tilemapByteCount == 0) {
+        MenuGraphics_QueueSubBgTilemap(&data_ov006_02136200->tilemapResources[0], 0);
     } else {
-        func_02102670(&data_ov006_02136200->bg[0], 0);
+        func_02102670(&data_ov006_02136200->tilemapResources[0], 0);
     }
 }
