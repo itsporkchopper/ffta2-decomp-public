@@ -1,12 +1,12 @@
 #include "types.h"
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gBattleScriptGetDirectionDeltaArgumentFormat[];
-s32 BattleScriptNative_GetDirectionDelta(void *s)
+s32 BattleScriptNative_GetDirectionDelta(void *vm)
 {
-    s32 a;
+    s32 directionCode;
     s32 *b, *c;
-    ScriptVm_ReadArguments(s, gBattleScriptGetDirectionDeltaArgumentFormat, &a, &b, &c);
-    switch (a) {
+    ScriptVm_ReadArguments(vm, gBattleScriptGetDirectionDeltaArgumentFormat, &directionCode, &b, &c);
+    switch (directionCode) {
     case 0: *b = 0; *c = 1; break;
     case 1: *b = -1; *c = 0; break;
     case 2: *b = 1; *c = 0; break;

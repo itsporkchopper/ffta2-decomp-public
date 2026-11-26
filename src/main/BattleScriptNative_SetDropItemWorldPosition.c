@@ -1,14 +1,14 @@
 #include "types.h"
 extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern const char gBattleScriptSetDropItemWorldPositionArgumentFormat[];
-typedef struct { u8 pad[0x10]; u16 h10, h12, h14; } T;
-s32 BattleScriptNative_SetDropItemWorldPosition(void *s)
+typedef struct { u8 pad[0x10]; u16 worldX, worldHeight, worldZ; } DropItemInstanceAccess;
+s32 BattleScriptNative_SetDropItemWorldPosition(void *vm)
 {
-    T *t;
-    s32 a, b, c;
-    ScriptVm_ReadArguments(s, gBattleScriptSetDropItemWorldPositionArgumentFormat, &t, &a, &b, &c);
-    t->h10 = a;
-    t->h12 = b;
-    t->h14 = c;
+    DropItemInstanceAccess *instance;
+    s32 worldX, worldHeight, worldZ;
+    ScriptVm_ReadArguments(vm, gBattleScriptSetDropItemWorldPositionArgumentFormat, &instance, &worldX, &worldHeight, &worldZ);
+    instance->worldX = worldX;
+    instance->worldHeight = worldHeight;
+    instance->worldZ = worldZ;
     return 2;
 }

@@ -6,32 +6,32 @@ extern void ItemIconRenderer_Init(void *);
 extern s32 ItemIconRenderer_AreLoadsComplete(void *);
 extern void ItemIconRenderer_DestroyOwned(void *);
 typedef struct { void (*f)(s32); } X;
-typedef struct { struct { u8 pad[0xc]; void (*f)(s32); } *vt; u8 pad[0x11c]; void *f120; } W;
-typedef struct { u8 pad[0x2d0]; W *f2d0; } S;
-s32 BattleScriptNative_SetItemIconRendererEnabled(S *s)
+typedef struct { struct { u8 pad[0xc]; void (*f)(s32); } *vt; u8 pad[0x11c]; void *itemIconRenderer; } BattleScriptContextAccess;
+typedef struct { u8 pad[0x2d0]; BattleScriptContextAccess *context; } BattleScriptVmAccess;
+s32 BattleScriptNative_SetItemIconRendererEnabled(BattleScriptVmAccess *vm)
 {
-    s32 a;
-    W *w = s->f2d0;
-    ScriptVm_ReadArguments(s, gBattleScriptSetItemIconRendererEnabledArgumentFormat, &a);
-    if (a != 0) {
-        if (w->f120 == 0) {
-            w->f120 = Mem_AllocHeap5(0x118);
-            ItemIconRenderer_Init(w->f120);
+    s32 enableRequest;
+    BattleScriptContextAccess *context = vm->context;
+    ScriptVm_ReadArguments(vm, gBattleScriptSetItemIconRendererEnabledArgumentFormat, &enableRequest);
+    if (enableRequest != 0) {
+        if (context->itemIconRenderer == 0) {
+            context->itemIconRenderer = Mem_AllocHeap5(0x118);
+            ItemIconRenderer_Init(context->itemIconRenderer);
             goto c1;
 b1:
-            w->vt->f(1);
+            context->vt->f(1);
 c1:
-            if (ItemIconRenderer_AreLoadsComplete(w->f120) == 0) goto b1;
+            if (ItemIconRenderer_AreLoadsComplete(context->itemIconRenderer) == 0) goto b1;
         }
     } else {
-        if (w->f120 != 0) {
+        if (context->itemIconRenderer != 0) {
             goto c2;
 b2:
-            w->vt->f(1);
+            context->vt->f(1);
 c2:
-            if (ItemIconRenderer_AreLoadsComplete(w->f120) == 0) goto b2;
-            ItemIconRenderer_DestroyOwned(w->f120);
-            w->f120 = 0;
+            if (ItemIconRenderer_AreLoadsComplete(context->itemIconRenderer) == 0) goto b2;
+            ItemIconRenderer_DestroyOwned(context->itemIconRenderer);
+            context->itemIconRenderer = 0;
         }
     }
     return 2;
