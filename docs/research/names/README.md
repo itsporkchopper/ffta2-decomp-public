@@ -1358,3 +1358,9 @@ native matching on the grid-scroll step.
 [Scope map](ov007_widget_grid_03_scope_map.tsv)
 [Scope review](ov007_widget_grid_03_scope_review.json)
 [Application receipt](ov007_widget_grid_03_scope_apply.json)
+
+The widget grid build at `d09738ea` matches the original ROM byte for
+byte. The final gate verified 29 source hashes, 12 function extents and
+540 tracked data exports. The inventory counted 11,755 primary bindings
+across 82 maps.
+[ROM verification](ov007_widget_grid_03_full_gate.json)
