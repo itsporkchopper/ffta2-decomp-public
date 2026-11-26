@@ -60,7 +60,7 @@ extern s32 func_021050fc(S *);
 extern s32 MenuWidget_CreateCompositeMenu(u8, u16, void *, s32);
 extern s32 func_ov007_02141ca0(void *, s32);
 extern void MenuWidget_SetVariantSelector(s32);
-extern void func_ov007_02141e88(s32, s32);
+extern void MenuWidget_RequestGridDetailsHidden(s32, s32);
 extern void func_ov007_02141d7c(s32);
 extern void func_0208a49c(s32, s32, s32, s32);
 
@@ -166,10 +166,10 @@ s32 func_02105460(S *s, u32 st)
         s->fa0 = func_ov007_02141ca0(&b13, data_02132400.f8->f468);
         break;
     case 16:
-        func_ov007_02141e88(s->fa0, 1);
+        MenuWidget_RequestGridDetailsHidden(s->fa0, 1);
         break;
     case 17:
-        func_ov007_02141e88(s->fa0, 0);
+        MenuWidget_RequestGridDetailsHidden(s->fa0, 0);
         break;
     case 15:
         func_ov007_02141d7c(s->fa0);

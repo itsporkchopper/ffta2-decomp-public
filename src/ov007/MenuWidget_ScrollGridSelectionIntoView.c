@@ -5,10 +5,10 @@ extern void func_ov007_0213f800(u32 o, s16 *out);
 extern s32 FX_Sqrt(s32 v);
 extern void LineStepper_Init(u8 *p, s32 a, s32 b, s32 c, s32 d);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_ov007_021409f0(u8 *p, s32 a, s32 b);
+extern void MenuWidget_ApplyGridScrollOffset(u8 *p, s32 a, s32 b);
 
 #pragma opt_lifetimes off
-u16 func_ov007_02140bd0(u8 *p, u32 a, u32 b)
+u16 MenuWidget_ScrollGridSelectionIntoView(u8 *p, u32 a, u32 b)
 {
     s16 pt[2];
     s16 sz[2];
@@ -91,7 +91,7 @@ u16 func_ov007_02140bd0(u8 *p, u32 a, u32 b)
         } else {
             MI_CpuFill8(p + 0x6d8, 0, 0x16);
             MI_CpuFill8(p + 0x6ee, 0, 0x16);
-            func_ov007_021409f0(p, (s16)nx, (s16)ny);
+            MenuWidget_ApplyGridScrollOffset(p, (s16)nx, (s16)ny);
             p[0x85] = 0;
         }
     }

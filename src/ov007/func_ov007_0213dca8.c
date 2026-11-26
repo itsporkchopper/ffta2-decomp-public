@@ -8,7 +8,7 @@ typedef struct {
     s32 b2 : 1;
     u8 pad3[0x309-0x2f0]; u8 result;
 } O;
-extern u32 func_ov007_02138ba4(u8 *a, u8 *b);
+extern u32 MenuWidget_TryGetListSelectionResult(u8 *a, u8 *b);
 extern u32 func_ov007_0213d28c(u8 *a, u8 *b);
 extern u32 func_ov007_0213bc98(u8 *a);
 u32 func_ov007_0213dca8(O *a, u8 *b)
@@ -22,7 +22,7 @@ u32 func_ov007_0213dca8(O *a, u8 *b)
     case 5:
         break;
     case 0:
-        return func_ov007_02138ba4((u8 *)a, b);
+        return MenuWidget_TryGetListSelectionResult((u8 *)a, b);
     case 4:
         return func_ov007_0213d28c((u8 *)a, b);
     case 6:

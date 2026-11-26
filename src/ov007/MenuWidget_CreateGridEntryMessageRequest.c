@@ -33,7 +33,7 @@ extern u32 MenuWidget_GetEntryDisplayVariant(u32 id);
 extern u8 *func_020e6010(Q *q);
 extern void func_020e5354(u8 *object);
 
-void func_ov007_02140fd0(u8 *p)
+void MenuWidget_CreateGridEntryMessageRequest(u8 *p)
 {
     Q q;
     Tb t;

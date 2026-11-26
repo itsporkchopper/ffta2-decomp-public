@@ -6,7 +6,7 @@ extern void MenuWidget_SetScrollIndicatorVisibility(u32 a, u32 b, u32 c);
 extern void MenuWidget_SetOscillatingCellOverlayOrigin(u32 a, s32 b, s32 c);
 extern void func_ov007_0213eca0(u32 a, s32 b, s32 c);
 
-void func_ov007_021409f0(u8 *p, s32 a, s32 b)
+void MenuWidget_ApplyGridScrollOffset(u8 *p, s32 a, s32 b)
 {
     s32 na;
     s32 nb;

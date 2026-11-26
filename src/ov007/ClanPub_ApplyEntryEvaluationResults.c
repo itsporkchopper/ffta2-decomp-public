@@ -12,7 +12,7 @@ typedef struct {
 } B;
 
 #pragma opt_strength_reduction off
-void func_ov007_02134a88(u8 *p)
+void ClanPub_ApplyEntryEvaluationResults(u8 *p)
 {
     s32 i;
     B buf;

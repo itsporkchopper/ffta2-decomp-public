@@ -53,10 +53,10 @@ extern u32 MenuWidget_CreateOscillatingCellOverlay(u32 a);
 extern u32 MenuWidget_CreateCellOverlay(u32 a);
 extern void MenuWidget_SetOscillatingCellOverlayVisibility(u32 a, u32 b);
 extern void MenuWidget_SetCellOverlayVisibility(u32 a, u32 b);
-extern void func_ov007_02140eb8(P *p, s32 a, u32 b);
+extern void MenuWidget_StartGridCellOverlayMove(P *p, s32 a, u32 b);
 extern void func_ov007_021400ac(u32 o, s16 *out);
-extern void func_ov007_02140bd0(P *p, u32 a, u32 b);
-extern void func_ov007_021409f0(P *p, s32 a, s32 b);
+extern void MenuWidget_ScrollGridSelectionIntoView(P *p, u32 a, u32 b);
+extern void MenuWidget_ApplyGridScrollOffset(P *p, s32 a, s32 b);
 extern void func_ov007_02141138(P *p);
 extern u32 MenuWidget_DestroyGridChildWhenClosed(u32 o);
 extern void func_ov007_02141a3c(P *p, u32 a);
@@ -65,18 +65,18 @@ extern BOOL func_ov007_02141cdc(u32 o);
 extern void func_ov007_021401b4(u32 o, u32 v);
 extern void UiTextPanel_HideById(u32 a);
 extern void func_ov007_02141d7c(u32 o);
-extern BOOL func_ov007_02140b24(P *p);
+extern BOOL MenuWidget_CanProcessGridInput(P *p);
 extern u32 Pad_GetPressed(void);
 extern u32 Touch_GetFlags(void);
 extern u32 UiTextPanel_GetTouchStateById(u32 a);
-extern void func_ov007_02140fd0(P *p);
+extern void MenuWidget_CreateGridEntryMessageRequest(P *p);
 extern void MenuWidget_HandleGridListInput(P *p);
-extern BOOL func_ov007_02140f18(P *p, u32 a, u32 b);
+extern BOOL MenuWidget_SelectGridCell(P *p, u32 a, u32 b);
 extern BOOL func_020f5120(u32 id);
 extern void ResourceLoad_RequestDestroy(u32 a);
 
 #pragma opt_lifetimes off
-u32 func_ov007_0214116c(P *p, M *m)
+u32 MenuWidget_HandleEntryGridMessage(P *p, M *m)
 {
     u32 z;
     s32 i;
@@ -145,7 +145,7 @@ u32 func_ov007_0214116c(P *p, M *m)
             MenuWidget_SetOscillatingCellOverlayVisibility(p->obj[3], 0);
             p->obj[4] = MenuWidget_CreateCellOverlay(r4);
             MenuWidget_SetCellOverlayVisibility(p->obj[4], 0);
-            func_ov007_02140eb8(p, p->f704, 0);
+            MenuWidget_StartGridCellOverlayMove(p, p->f704, 0);
         }
         func_ov007_021400ac(p->obj[5], rc);
         *(s16 *)((u8 *)p + 0x6d0) = rc[0];
@@ -153,11 +153,11 @@ u32 func_ov007_0214116c(P *p, M *m)
         *(s16 *)((u8 *)p + 0x6d2) = rc[1];
         *(s16 *)((u8 *)p + 0x6d6) = rc[3] - 0x8b;
         if (p->f706 == 0 && p->f708 == 0) {
-            func_ov007_02140bd0(p, 0, 0);
+            MenuWidget_ScrollGridSelectionIntoView(p, 0, 0);
         } else {
             nx = -p->f706;
             ny = -p->f708;
-            func_ov007_021409f0(p, nx, ny);
+            MenuWidget_ApplyGridScrollOffset(p, nx, ny);
             *(s16 *)((u8 *)p + 0x6d8) = nx;
             *(s16 *)((u8 *)p + 0x6ee) = ny;
         }
@@ -307,7 +307,7 @@ c3:
         }
         break;
     case 12:
-        if (func_ov007_02140b24(p) != 0) {
+        if (MenuWidget_CanProcessGridInput(p) != 0) {
             if (p->f72c.b2 == 0 && p->f728 == 0) {
                 r4 = Pad_GetPressed();
                 if (Touch_GetFlags() & 2) {
@@ -316,7 +316,7 @@ c3:
                     }
                 }
                 if (r4 & 0x800) {
-                    func_ov007_02140fd0(p);
+                    MenuWidget_CreateGridEntryMessageRequest(p);
                     break;
                 }
             }
@@ -328,7 +328,7 @@ c3:
     case 13:
         switch (m->f4) {
         case 0x8000:
-            func_ov007_02140f18(p, m->f8, 0);
+            MenuWidget_SelectGridCell(p, m->f8, 0);
             break;
         case 0x8001: {
             u32 id = *(u16 *)&p->cells[m->f8];
