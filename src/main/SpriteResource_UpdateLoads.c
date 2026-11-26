@@ -2,23 +2,23 @@
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
-typedef struct { u8 b0; u8 pad[6]; u8 b7; u8 pad2[8]; } E16;
-typedef struct { s16 n; s16 pad; E16 e[1]; } A;
-typedef struct { u16 h0; u16 h2; u32 w4; } E8;
-typedef struct { u8 pad[0x10]; E8 *tab; } P8;
-typedef struct N {
-    struct N *next; u8 pad[4]; s32 f8; u32 fc; void *f10; void *f14; struct N *f18;
-    u16 f1c; u8 b1e; u8 b1f; u32 f20; u32 f24;
-} N;
-typedef struct T {
-    struct T *next; u8 pad[4]; s32 f8; u32 fc; void *f10; void *f14; N *f18;
-    u16 arr[0x20]; s16 n; u8 b5e; u8 b5f; N *f60; void (*f64)(struct T *, void *); void *f68;
-} T;
+typedef struct { u8 opcode; u8 pad[6]; u8 graphicsId; u8 pad2[8]; } SpriteFrameCommandView;
+typedef struct { s16 commandCount; s16 pad; SpriteFrameCommandView e[1]; } SpriteAnimationCommandTableView;
+typedef struct { u16 pieceDataOffset; u16 graphicsByteCount; u32 archiveOffset; } SpriteGraphicsTableEntry;
+typedef struct { u8 pad[0x10]; SpriteGraphicsTableEntry *frameTableData; } SpriteFrameTableEntryView;
+typedef struct SpriteResourceNodeView {
+    struct SpriteResourceNodeView *next; u8 pad[4]; s32 refCount; u32 entryKey; void *payloadData; void *f14; struct SpriteResourceNodeView *frameTableEntry;
+    u16 resourceId; u8 directionBank; u8 layerIndex; u32 resourceFlags; u32 decodedByteCount;
+} SpriteResourceNodeView;
+typedef struct SpriteResourceLoadRequestView {
+    struct SpriteResourceLoadRequestView *next; u8 pad[4]; s32 f8; u32 resourceKey; void *archiveData; void *fileEntry; SpriteResourceNodeView *graphicsRequests;
+    u16 animationIds[0x20]; s16 animationCount; u8 requestFlags; u8 loadState; SpriteResourceNodeView *animationEntries; void (*completionCallback)(struct SpriteResourceLoadRequestView *, void *); void *callbackArgument;
+} SpriteResourceLoadRequestView;
 typedef struct {
     u8 pad[0x3dc0];
-    N *f3dc0; N *f3dc4; N *f3dc8; N *f3dcc; T *f3dd0; u32 f3dd4; u32 (*f3dd8)(u32);
-    void *(*f3ddc)(u32); void *(*f3de0)(u32); u32 f3de4; u32 f3de8;
-} C;
+    SpriteResourceNodeView *animationEntries; SpriteResourceNodeView *graphicsEntries; SpriteResourceNodeView *frameTableEntries; SpriteResourceNodeView *paletteEntries; SpriteResourceLoadRequestView *pendingLoads; u32 animationTable; u32 (*allocPrimaryBuffer)(u32);
+    void *(*allocAuxiliaryBuffer)(u32); void *(*allocReadBuffer)(u32); u32 cgArchiveIndex; u32 sstArchiveIndex;
+} SpriteResourceCacheView;
 static inline BOOL fl(u32 v)
 {
     switch (v & 0x80000000) { default: return 1; case 0: return 0; }
@@ -36,92 +36,92 @@ extern void Mem_Free(void *p);
 extern void *List_Append(void *l, void *n);
 extern void *List_Prepend(void *l, void *n);
 extern void *List_Remove(void *l, void *n);
-extern N *List_FindByKey(void *l, u32 k);
+extern SpriteResourceNodeView *List_FindByKey(void *l, u32 k);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void MI_UncompressLZ8(void *d, void *s);
 extern void func_0203cac4(void *p);
 extern BOOL SpriteResource_HasAnimationLayer(void *c, u32 a, u32 b, s32 j, s32 i);
 extern void SpriteResource_RetainAnimation(void *r, void *c, u32 a);
-extern N *SpriteResource_FindFreeGraphicsEntry(void *c);
-extern N *func_0203cf90(void *c);
-extern N *SpriteResource_FindFreeAnimationEntry(void *c);
-extern N *SpriteResource_FindFreePaletteEntry(void *c);
+extern SpriteResourceNodeView *SpriteResource_FindFreeGraphicsEntry(void *c);
+extern SpriteResourceNodeView *func_0203cf90(void *c);
+extern SpriteResourceNodeView *SpriteResource_FindFreeAnimationEntry(void *c);
+extern SpriteResourceNodeView *SpriteResource_FindFreePaletteEntry(void *c);
 extern s32 SpriteResource_AllocBuffer(void *c, u32 n);
 extern u32 SpriteResource_DecodeArchiveEntry(void *c, void *a, u32 b, void *out, void *outb);
 #define X x
-#define XR ((N *)x)
-#define XE ((E16 *)x)
-#define AN ((N *)again)
-#define IN ((N *)i)
-#define JE ((E8 *)j)
-#define IO ((N *)id)
-void SpriteResource_UpdateLoads(C *c)
+#define XR ((SpriteResourceNodeView *)x)
+#define XE ((SpriteFrameCommandView *)x)
+#define AN ((SpriteResourceNodeView *)again)
+#define IN ((SpriteResourceNodeView *)i)
+#define JE ((SpriteGraphicsTableEntry *)j)
+#define IO ((SpriteResourceNodeView *)id)
+void SpriteResource_UpdateLoads(SpriteResourceCacheView *cache)
 {
-    T *t;
+    SpriteResourceLoadRequestView *request;
     s32 i;
     s32 j;
     u32 id;
     s32 again;
     u32 x;
-    T *nx;
-    N *o;
-    N *o2;
+    SpriteResourceLoadRequestView *nextRequest;
+    SpriteResourceNodeView *animationEntry;
+    SpriteResourceNodeView *cachedEntry;
     s32 k;
-    u32 sz;
-    void *buf;
-    void *bufb;
-    t = c->f3dd0;
+    u32 readBytes;
+    void *decodedData;
+    void *packedEntry;
+    request = cache->pendingLoads;
     goto ocond;
 obody:
-    nx = t->next;
+    nextRequest = request->next;
     again = 0;
 top:
-    switch (t->b5f) {
+    switch (request->loadState) {
     case 0:
-        if (t->f10 == 0) {
+        if (request->archiveData == 0) {
             if (FileEntry_HasFreeSlot() <= 0) return;
-            t->f14 = FileEntry_OpenPacked(c->f3de8, gUnitSstPakPath, t->fc, 1);
-            sz = FileEntry_GetSize(t->f14);
-            t->f10 = (void *)c->f3de0(sz);
-            FileEntry_StartRead(t->f14, t->f10, sz);
+            request->fileEntry = FileEntry_OpenPacked(cache->sstArchiveIndex, gUnitSstPakPath, request->resourceKey, 1);
+            readBytes = FileEntry_GetSize(request->fileEntry);
+            request->archiveData = (void *)cache->allocReadBuffer(readBytes);
+            FileEntry_StartRead(request->fileEntry, request->archiveData, readBytes);
             break;
         }
-        if (t->f14 != 0) {
-            if (FileEntry_IsDone(t->f14) != 0) {
-                FileEntry_Close(t->f14);
-                t->f14 = 0;
+        if (request->fileEntry != 0) {
+            if (FileEntry_IsDone(request->fileEntry) != 0) {
+                FileEntry_Close(request->fileEntry);
+                request->fileEntry = 0;
             }
             break;
         }
-        if (t->f60 != 0) {
-            c->f3dc0 = List_Append(c->f3dc0, t->f60);
-            t->f60 = 0;
+        if (request->animationEntries != 0) {
+            cache->animationEntries = List_Append(cache->animationEntries, request->animationEntries);
+            request->animationEntries = 0;
             break;
         }
-        t->n--;
-        if (t->n < 0) {
-            Mem_Free(t->f10);
-            func_0203cac4(t->f18);
-            c->f3dd0 = List_Remove(c->f3dd0, t);
-            Mem_Free(t);
+        request->animationCount--;
+        if (request->animationCount < 0) {
+            Mem_Free(request->archiveData);
+            func_0203cac4(request->graphicsRequests);
+            cache->pendingLoads = List_Remove(cache->pendingLoads, request);
+            Mem_Free(request);
             return;
         }
         if (FileEntry_HasFreeSlot() <= 0) {
-            t->n++;
+            request->animationCount++;
             return;
         }
         again = 1;
-        id = t->arr[t->n];
+        id = request->animationIds[request->animationCount];
         i = 0;
         goto c1;
 b1:
         j = 0;
         goto c2;
 b2:
-        X = (t->fc << 16) | (i | (((j & 3) << 4) | (id << 8)));
-        o2 = List_FindByKey(c->f3dc0, X);
-        if (o2 != 0) {
-            SpriteResource_RetainAnimation(o2, c, t->fc);
+        X = (request->resourceKey << 16) | (i | (((j & 3) << 4) | (id << 8)));
+        cachedEntry = List_FindByKey(cache->animationEntries, X);
+        if (cachedEntry != 0) {
+            SpriteResource_RetainAnimation(cachedEntry, cache, request->resourceKey);
             again = 0;
         }
         j++;
@@ -140,69 +140,69 @@ b3:
         j = 0;
         goto c4;
 b4:
-        if (SpriteResource_HasAnimationLayer(c, t->fc, id, j, i)) {
+        if (SpriteResource_HasAnimationLayer(cache, request->resourceKey, id, j, i)) {
             X = i | (((j & 3) << 4) | (id << 8));
-            again = SpriteResource_DecodeArchiveEntry(c, t->f10, (u16)X, &buf, &bufb);
+            again = SpriteResource_DecodeArchiveEntry(cache, request->archiveData, (u16)X, &decodedData, &packedEntry);
             if (again != 0) {
-                o = SpriteResource_FindFreeAnimationEntry(c);
-                o->f10 = buf;
-                o->f24 = again;
-                o->fc = X | (t->fc << 16);
-                o->f1c = t->fc;
-                o->b1e = j;
-                o->b1f = i;
-                o->f8++;
-                x = (u32)List_FindByKey(c->f3dcc, t->fc);
+                animationEntry = SpriteResource_FindFreeAnimationEntry(cache);
+                animationEntry->payloadData = decodedData;
+                animationEntry->decodedByteCount = again;
+                animationEntry->entryKey = X | (request->resourceKey << 16);
+                animationEntry->resourceId = request->resourceKey;
+                animationEntry->directionBank = j;
+                animationEntry->layerIndex = i;
+                animationEntry->refCount++;
+                x = (u32)List_FindByKey(cache->paletteEntries, request->resourceKey);
                 if (XR == 0) {
-                    again = SpriteResource_DecodeArchiveEntry(c, t->f10, 0xf0, &buf, &bufb);
-                    x = (u32)SpriteResource_FindFreePaletteEntry(c);
-                    XR->f10 = buf;
+                    again = SpriteResource_DecodeArchiveEntry(cache, request->archiveData, 0xf0, &decodedData, &packedEntry);
+                    x = (u32)SpriteResource_FindFreePaletteEntry(cache);
+                    XR->payloadData = decodedData;
                     XR->f14 = (void *)again;
-                    XR->fc = t->fc;
-                    c->f3dcc = List_Prepend(c->f3dcc, XR);
+                    XR->entryKey = request->resourceKey;
+                    cache->paletteEntries = List_Prepend(cache->paletteEntries, XR);
                 }
-                XR->f8++;
-                o->f14 = XR;
-                x = (u32)List_FindByKey(c->f3dc8, t->fc);
+                XR->refCount++;
+                animationEntry->f14 = XR;
+                x = (u32)List_FindByKey(cache->frameTableEntries, request->resourceKey);
                 if (XR == 0) {
-                    again = SpriteResource_DecodeArchiveEntry(c, t->f10, 0xff, &buf, &bufb);
-                    x = (u32)func_0203cf90(c);
-                    XR->f10 = buf;
+                    again = SpriteResource_DecodeArchiveEntry(cache, request->archiveData, 0xff, &decodedData, &packedEntry);
+                    x = (u32)func_0203cf90(cache);
+                    XR->payloadData = decodedData;
                     XR->f14 = (void *)again;
-                    XR->fc = t->fc;
-                    c->f3dc8 = List_Prepend(c->f3dc8, XR);
+                    XR->entryKey = request->resourceKey;
+                    cache->frameTableEntries = List_Prepend(cache->frameTableEntries, XR);
                 }
-                XR->f8++;
-                o->f18 = XR;
-                if (t->b5e & 1) {
-                    A *a = (A *)((N *)o->f10);
+                XR->refCount++;
+                animationEntry->frameTableEntry = XR;
+                if (request->requestFlags & 1) {
+                    SpriteAnimationCommandTableView *commandTable = (SpriteAnimationCommandTableView *)((SpriteResourceNodeView *)animationEntry->payloadData);
                     k = 0;
-                    x = (u32)a->e;
+                    x = (u32)commandTable->e;
                     goto c5;
 b5:
-                    if (XE->b0 == 1) {
-                        o2 = List_FindByKey(c->f3dc4, (t->fc << 16) | XE->b7);
-                        if (o2 != 0) {
-                            o2->f8++;
+                    if (XE->opcode == 1) {
+                        cachedEntry = List_FindByKey(cache->graphicsEntries, (request->resourceKey << 16) | XE->graphicsId);
+                        if (cachedEntry != 0) {
+                            cachedEntry->refCount++;
                         } else {
-                            again = (s32)List_FindByKey(t->f18, XE->b7);
+                            again = (s32)List_FindByKey(request->graphicsRequests, XE->graphicsId);
                             if (AN == 0) {
-                                again = (s32)c->f3de0(0x18);
+                                again = (s32)cache->allocReadBuffer(0x18);
                                 MI_CpuFill8(AN, 0, 0x18);
-                                AN->fc = XE->b7;
-                                t->f18 = List_Append(t->f18, AN);
+                                AN->entryKey = XE->graphicsId;
+                                request->graphicsRequests = List_Append(request->graphicsRequests, AN);
                             }
-                            AN->f8++;
+                            AN->refCount++;
                         }
                     }
                     k++;
-                    x += sizeof(E16);
+                    x += sizeof(SpriteFrameCommandView);
 c5:
-                    if (k < ((A *)o->f10)->n) goto b5;
-                    t->b5f = 1;
+                    if (k < ((SpriteAnimationCommandTableView *)animationEntry->payloadData)->commandCount) goto b5;
+                    request->loadState = 1;
                 }
-                if (t->b5e & 1) o->f20 |= 1;
-                t->f60 = List_Prepend(t->f60, o);
+                if (request->requestFlags & 1) animationEntry->resourceFlags |= 1;
+                request->animationEntries = List_Prepend(request->animationEntries, animationEntry);
             }
         }
         j++;
@@ -214,47 +214,47 @@ c3:
         return;
     case 1:
     case 2:
-        if (t->f18 != 0) {
+        if (request->graphicsRequests != 0) {
             if (FileEntry_HasFreeSlot() <= 0) break;
-            i = (s32)t->f18;
-            j = (s32)((E8 *)((u8 *)((P8 *)t->f60->f18)->tab + 0) + IN->fc);
+            i = (s32)request->graphicsRequests;
+            j = (s32)((SpriteGraphicsTableEntry *)((u8 *)((SpriteFrameTableEntryView *)request->animationEntries->frameTableEntry)->frameTableData + 0) + IN->entryKey);
             if (IN->f14 == 0) {
-                IN->f10 = (void *)c->f3de0(JE->h2);
-                IN->f14 = (void *)FileEntry_OpenPacked(c->f3de4, gUnitCgPakPath, t->fc & ~0x80000000, 1);
-                FileEntry_StartReadRange((u32)IN->f14, IN->f10, JE->w4, JE->h2);
+                IN->payloadData = (void *)cache->allocReadBuffer(JE->graphicsByteCount);
+                IN->f14 = (void *)FileEntry_OpenPacked(cache->cgArchiveIndex, gUnitCgPakPath, request->resourceKey & ~0x80000000, 1);
+                FileEntry_StartReadRange((u32)IN->f14, IN->payloadData, JE->archiveOffset, JE->graphicsByteCount);
                 break;
             }
             if (FileEntry_IsDone((u32)IN->f14) == 0) break;
             FileEntry_Close((u32)IN->f14);
             IN->f14 = 0;
-            id = (u32)SpriteResource_FindFreeGraphicsEntry(c);
-            if (t->b5e & 2) IO->f10 = (void *)c->f3ddc(JE->h2);
-            else IO->f10 = (void *)SpriteResource_AllocBuffer(c, JE->h2);
-            IO->f14 = (void *)(u32)JE->h2;
-            MI_UncompressLZ8(IN->f10, IO->f10);
-            t->f18 = List_Remove(t->f18, IN);
-            if (fl(t->fc)) IO->fc = IN->fc | (t->fc << 16) | 0x80000000;
-            else IO->fc = IN->fc | (t->fc << 16);
-            c->f3dc4 = List_Append(c->f3dc4, IO);
-            IO->f8 = IN->f8;
-            if (IN->f10 != 0) Mem_Free(IN->f10);
+            id = (u32)SpriteResource_FindFreeGraphicsEntry(cache);
+            if (request->requestFlags & 2) IO->payloadData = (void *)cache->allocAuxiliaryBuffer(JE->graphicsByteCount);
+            else IO->payloadData = (void *)SpriteResource_AllocBuffer(cache, JE->graphicsByteCount);
+            IO->f14 = (void *)(u32)JE->graphicsByteCount;
+            MI_UncompressLZ8(IN->payloadData, IO->payloadData);
+            request->graphicsRequests = List_Remove(request->graphicsRequests, IN);
+            if (fl(request->resourceKey)) IO->entryKey = IN->entryKey | (request->resourceKey << 16) | 0x80000000;
+            else IO->entryKey = IN->entryKey | (request->resourceKey << 16);
+            cache->graphicsEntries = List_Append(cache->graphicsEntries, IO);
+            IO->refCount = IN->refCount;
+            if (IN->payloadData != 0) Mem_Free(IN->payloadData);
             Mem_Free(IN);
         }
-        if (t->f18 != 0) break;
-        if (t->b5f != 2) {
-            t->b5f = 0;
+        if (request->graphicsRequests != 0) break;
+        if (request->loadState != 2) {
+            request->loadState = 0;
             return;
         }
-        if (t->f64 != 0) t->f64(t, t->f68);
-        c->f3dd0 = List_Remove(c->f3dd0, t);
-        func_0203cac4(t->f18);
-        Mem_Free(t);
+        if (request->completionCallback != 0) request->completionCallback(request, request->callbackArgument);
+        cache->pendingLoads = List_Remove(cache->pendingLoads, request);
+        func_0203cac4(request->graphicsRequests);
+        Mem_Free(request);
         return;
     default:
         break;
     }
     if (again != 0) goto top;
-    t = nx;
+    request = nextRequest;
 ocond:
-    if (t != 0) goto obody;
+    if (request != 0) goto obody;
 }

@@ -5,53 +5,53 @@ typedef struct T {
 } T;
 typedef struct {
     u8 pad[0x3dc0];
-    void *f3dc0; void *f3dc4; u8 pad2[8]; void *f3dd0; u8 pad3[8]; void *(*f3ddc)(u32);
-} C;
-typedef struct { u8 pad[0x1c]; u16 arr[0x20]; s16 n; u8 b5e; } U;
+    void *animationEntries; void *graphicsEntries; u8 pad2[8]; void *pendingLoads; u8 pad3[8]; void *(*allocAuxiliaryBuffer)(u32);
+} SpriteResourceCacheView;
+typedef struct { u8 pad[0x1c]; u16 animationIds[0x20]; s16 animationCount; u8 requestFlags; } SpriteResourceLoadRequestView;
 extern BOOL SpriteResource_HasAnimationLayer(void *c, u32 a, u32 b, s32 j, s32 i);
 extern void *List_FindByKey(void *l, u32 k);
 extern void SpriteResource_RetainAnimation(void *r, void *c, u32 a);
 extern void *List_Append(void *l, void *n);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-void SpriteResource_RequestAnimation(C *c, u32 a, u32 b, s32 flag, s32 g)
+void SpriteResource_RequestAnimation(SpriteResourceCacheView *cache, u32 resourceId, u32 animationId, s32 flag, s32 g)
 {
-    s32 j;
-    s32 i;
-    s32 found;
-    void *r;
-    U *t;
-    s32 s;
-    found = 0;
-    i = 0;
+    s32 directionBank;
+    s32 layerIndex;
+    s32 retainedAnyLayer;
+    void *animationEntry;
+    SpriteResourceLoadRequestView *request;
+    s32 requestIndex;
+    retainedAnyLayer = 0;
+    layerIndex = 0;
     goto ocond;
 obody:
-    j = 0;
+    directionBank = 0;
     goto icond;
 ibody:
-    if (SpriteResource_HasAnimationLayer(c, a, b, j, i)) {
-        r = List_FindByKey(c->f3dc0, i | (((j & 3) << 4) | (b << 8)) | (a << 16));
-        if (r != 0) {
-            SpriteResource_RetainAnimation(r, c, a);
-            found = 1;
+    if (SpriteResource_HasAnimationLayer(cache, resourceId, animationId, directionBank, layerIndex)) {
+        animationEntry = List_FindByKey(cache->animationEntries, layerIndex | (((directionBank & 3) << 4) | (animationId << 8)) | (resourceId << 16));
+        if (animationEntry != 0) {
+            SpriteResource_RetainAnimation(animationEntry, cache, resourceId);
+            retainedAnyLayer = 1;
         }
     }
-    j++;
+    directionBank++;
 icond:
-    if (j < 2) goto ibody;
-    i++;
+    if (directionBank < 2) goto ibody;
+    layerIndex++;
 ocond:
-    if (i < 4) goto obody;
-    if (found == 1) return;
-    t = List_FindByKey(c->f3dd0, a);
-    if (t == 0) {
-        t = c->f3ddc(0x78);
-        MI_CpuFill8(t, 0, 0x78);
-        *(u32 *)((u8 *)t + 0xc) = a;
-        c->f3dd0 = List_Append(c->f3dd0, t);
+    if (layerIndex < 4) goto obody;
+    if (retainedAnyLayer == 1) return;
+    request = List_FindByKey(cache->pendingLoads, resourceId);
+    if (request == 0) {
+        request = cache->allocAuxiliaryBuffer(0x78);
+        MI_CpuFill8(request, 0, 0x78);
+        *(u32 *)((u8 *)request + 0xc) = resourceId;
+        cache->pendingLoads = List_Append(cache->pendingLoads, request);
     }
-    s = t->n;
-    t->n = s + 1;
-    t->arr[s] = b;
-    t->b5e = (flag != 0);
-    t->b5e = t->b5e | (u8)(g != 0 ? 2 : 0);
+    requestIndex = request->animationCount;
+    request->animationCount = requestIndex + 1;
+    request->animationIds[requestIndex] = animationId;
+    request->requestFlags = (flag != 0);
+    request->requestFlags = request->requestFlags | (u8)(g != 0 ? 2 : 0);
 }

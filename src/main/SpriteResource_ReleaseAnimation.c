@@ -1,94 +1,94 @@
 #include "types.h"
 #pragma opt_lifetimes off
-typedef struct { u8 b0; u8 pad[6]; u8 b7; u8 pad2[8]; } T;
-typedef struct { s16 n; s16 pad; T t[1]; } A;
-typedef struct N { struct N *next; u8 pad[4]; s32 f8; u32 fc; void *f10; void *f14; struct N *f18; } N;
-#define R N
-#define L N
+typedef struct { u8 opcode; u8 pad[6]; u8 graphicsId; u8 pad2[8]; } SpriteFrameCommandView;
+typedef struct { s16 commandCount; s16 pad; SpriteFrameCommandView t[1]; } SpriteAnimationCommandTableView;
+typedef struct SpriteResourceNodeView { struct SpriteResourceNodeView *next; u8 pad[4]; s32 refCount; u32 entryKey; void *payloadData; void *f14; struct SpriteResourceNodeView *graphicsRequests; } SpriteResourceNodeView;
+#define R SpriteResourceNodeView
+#define L SpriteResourceNodeView
 typedef struct {
-    u8 pad[8]; s32 f8; u32 fc; A *f10; R *f14; R *f18; u16 f1c; u16 pad3; u32 f20;
-} O;
+    u8 pad[8]; s32 refCount; u32 animationKey; SpriteAnimationCommandTableView *commandData; R *paletteEntry; R *frameTableEntry; u16 resourceId; u16 pad3; u32 resourceFlags;
+} SpriteAnimationEntryView;
 typedef struct {
     u8 pad[0x3dc0];
-    void *f3dc0; void *f3dc4; void *f3dc8; void *f3dcc; void *f3dd0;
-} C;
+    void *animationEntries; void *graphicsEntries; void *frameTableEntries; void *paletteEntries; void *pendingLoads;
+} SpriteResourceCacheView;
 extern void Mem_Free(void *p);
 extern void FileEntry_Close(void *p);
 extern void *List_Remove(void *l, void *n);
 extern L *List_FindByKey(void *l, u32 k);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-void SpriteResource_ReleaseAnimation(C *c, O *o)
+void SpriteResource_ReleaseAnimation(SpriteResourceCacheView *cache, SpriteAnimationEntryView *animationEntry)
 {
     s32 i;
-    T *e;
-    L *r;
-    N *n;
-    N *nx;
-    u32 fl, id;
-    o->f14->f8--;
-    if (o->f14->f8 <= 0) {
-        Mem_Free(o->f14->f10);
-        c->f3dcc = List_Remove(c->f3dcc, o->f14);
-        MI_CpuFill8(o->f14, 0, 0x18);
+    SpriteFrameCommandView *command;
+    L *resourceEntry;
+    SpriteResourceNodeView *graphicsRequest;
+    SpriteResourceNodeView *nextGraphicsRequest;
+    u32 resourceFlags, resourceId;
+    animationEntry->paletteEntry->refCount--;
+    if (animationEntry->paletteEntry->refCount <= 0) {
+        Mem_Free(animationEntry->paletteEntry->payloadData);
+        cache->paletteEntries = List_Remove(cache->paletteEntries, animationEntry->paletteEntry);
+        MI_CpuFill8(animationEntry->paletteEntry, 0, 0x18);
     }
-    o->f18->f8--;
-    if (o->f18->f8 <= 0) {
-        Mem_Free(o->f18->f10);
-        c->f3dc8 = List_Remove(c->f3dc8, o->f18);
-        MI_CpuFill8(o->f18, 0, 0x18);
+    animationEntry->frameTableEntry->refCount--;
+    if (animationEntry->frameTableEntry->refCount <= 0) {
+        Mem_Free(animationEntry->frameTableEntry->payloadData);
+        cache->frameTableEntries = List_Remove(cache->frameTableEntries, animationEntry->frameTableEntry);
+        MI_CpuFill8(animationEntry->frameTableEntry, 0, 0x18);
     }
     i = 0;
-    e = (T *)((u8 *)o->f10 + 4);
+    command = (SpriteFrameCommandView *)((u8 *)animationEntry->commandData + 4);
     goto cond;
 body:
-    if (e->b0 == 1) {
-        u32 k;
-        fl = o->f20;
-        id = o->f1c;
-        if (fl & 1) {
-            k = ((volatile T *)e)->b7 | (id << 16);
+    if (command->opcode == 1) {
+        u32 graphicsKey;
+        resourceFlags = animationEntry->resourceFlags;
+        resourceId = animationEntry->resourceId;
+        if (resourceFlags & 1) {
+            graphicsKey = ((volatile SpriteFrameCommandView *)command)->graphicsId | (resourceId << 16);
         } else {
-            k = ((volatile T *)e)->b7 | (id << 16) | 0x80000000;
+            graphicsKey = ((volatile SpriteFrameCommandView *)command)->graphicsId | (resourceId << 16) | 0x80000000;
         }
-        r = List_FindByKey(c->f3dc4, k);
-        if (r == 0) {
-            r = List_FindByKey(c->f3dd0, o->f1c);
-            if (r != 0) {
-                n = r->f18;
+        resourceEntry = List_FindByKey(cache->graphicsEntries, graphicsKey);
+        if (resourceEntry == 0) {
+            resourceEntry = List_FindByKey(cache->pendingLoads, animationEntry->resourceId);
+            if (resourceEntry != 0) {
+                graphicsRequest = resourceEntry->graphicsRequests;
                 goto icond;
 ibody:
                 {
-                    nx = n->next;
-                    if (n->fc == e->b7) {
-                        n->f8--;
-                        if (n->f8 <= 0) {
-                            if (n->f10 != 0) Mem_Free(n->f10);
-                            if (n->f14 != 0) FileEntry_Close(n->f14);
-                            r->f18 = List_Remove(r->f18, n);
-                            Mem_Free(n);
+                    nextGraphicsRequest = graphicsRequest->next;
+                    if (graphicsRequest->entryKey == command->graphicsId) {
+                        graphicsRequest->refCount--;
+                        if (graphicsRequest->refCount <= 0) {
+                            if (graphicsRequest->payloadData != 0) Mem_Free(graphicsRequest->payloadData);
+                            if (graphicsRequest->f14 != 0) FileEntry_Close(graphicsRequest->f14);
+                            resourceEntry->graphicsRequests = List_Remove(resourceEntry->graphicsRequests, graphicsRequest);
+                            Mem_Free(graphicsRequest);
                         }
                     }
-                    n = nx;
+                    graphicsRequest = nextGraphicsRequest;
                 }
 icond:
-                if (n != 0) goto ibody;
+                if (graphicsRequest != 0) goto ibody;
             }
         } else {
-            r->f8--;
-            if (r->f8 <= 0) {
-                Mem_Free(r->f10);
-                c->f3dc4 = List_Remove(c->f3dc4, r);
-                MI_CpuFill8(r, 0, 0x18);
+            resourceEntry->refCount--;
+            if (resourceEntry->refCount <= 0) {
+                Mem_Free(resourceEntry->payloadData);
+                cache->graphicsEntries = List_Remove(cache->graphicsEntries, resourceEntry);
+                MI_CpuFill8(resourceEntry, 0, 0x18);
             }
         }
     }
     i++;
-    e++;
+    command++;
 cond:
-    if (i < o->f10->n) goto body;
-    o->f8--;
-    if (o->f8 > 0) return;
-    Mem_Free(o->f10);
-    c->f3dc0 = List_Remove(c->f3dc0, o);
-    MI_CpuFill8(o, 0, 0x28);
+    if (i < animationEntry->commandData->commandCount) goto body;
+    animationEntry->refCount--;
+    if (animationEntry->refCount > 0) return;
+    Mem_Free(animationEntry->commandData);
+    cache->animationEntries = List_Remove(cache->animationEntries, animationEntry);
+    MI_CpuFill8(animationEntry, 0, 0x28);
 }

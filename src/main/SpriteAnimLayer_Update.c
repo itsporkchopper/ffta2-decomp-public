@@ -11,8 +11,8 @@ extern void SpriteAnim_FreePaletteRange(void *g, u32 v);
 extern u32 SpriteAnim_AllocPaletteRange(void *g, u32 v);
 extern void SpriteAnim_OnFrameGraphicsLoaded(void);
 
-typedef u32 (*Fn1)(u32);
-typedef void (*Fn1v)(u32);
+typedef u32 (*SpriteRangeAllocCallback)(u32);
+typedef void (*SpriteRangeFreeCallback)(u32);
 typedef s32 (*Fn5)(u32, u32, u32, u32, u32);
 
 typedef struct {
@@ -27,237 +27,237 @@ static inline BOOL hibit(u32 k)
 
 typedef struct {
     u8 pad[0x10];
-    u8 *f10;
-} Arr;
+    u8 *frameTableData;
+} SpriteFrameTableEntryView;
 
 typedef struct {
     u8 pad[0x10];
-    u8 *f10;
+    u8 *commandData;
     u8 pad2[4];
-    Arr *f18;
-    u16 f1c;
-} Scr;
+    SpriteFrameTableEntryView *frameTableEntry;
+    u16 resourceId;
+} SpriteAnimationEntryView;
 
 typedef struct {
-    Scr *f0;
-    u8 *f4;
-    u8 *f8;
-    u8 *fc;
-    u32 f10;
-    u32 f14;
-    u32 f18;
-    u32 f1c;
-    u32 f20;
-    u32 f24;
-    u16 f28;
-    u8 b2a;
-    u8 b2b;
+    SpriteAnimationEntryView *animationEntry;
+    u8 *pieceTable;
+    u8 *currentCommand;
+    u8 *graphicsRequest;
+    u32 textureAddress;
+    u32 textureSource;
+    u32 textureByteCount;
+    u32 paletteAddress;
+    u32 paletteSource;
+    u32 paletteByteCount;
+    u16 loadedGraphicsId;
+    u8 loadedPaletteIndex;
+    u8 paletteIndexOffset;
     u8 pad2c[4];
-    s8 b30;
-    s8 b31;
-    s16 s32_;
-    s16 s34;
-    u16 f36;
-    u16 f38;
+    s8 nextCommandIndex;
+    s8 currentCommandIndex;
+    s16 commandElapsed;
+    s16 commandDuration;
+    u16 layerFlags;
+    u16 paletteIndex;
     u8 pad3a[2];
-    s32 (*f3c)(u32, u32, u32, u32, u32);
-    u32 f40;
-} P;
+    s32 (*paletteUploadCallback)(u32, u32, u32, u32, u32);
+    u32 paletteUploadArgument;
+} SpriteAnimLayerStateView;
 
 typedef struct {
     u8 pad[0x3dc4];
-    void *f3dc4;
+    void *graphicsEntries;
     u8 pad2[0x3dcc - 0x3dc8];
-    void *f3dcc;
-} C;
+    void *paletteEntries;
+} SpriteResourceCacheView;
 
 typedef struct {
     u8 pad[0x5fa0];
-    C *fa0;
-} G;
+    SpriteResourceCacheView *resourceCache;
+} SpriteAnimManagerView;
 
 typedef struct {
     u8 pad[8];
-    s32 f8;
+    s32 refCount;
     u8 pad2[4];
-    u32 f10;
+    u32 graphicsData;
     u8 pad3[0x64 - 0x14];
-    void *f64;
-    void *f68;
-} Obj;
+    void *completionCallback;
+    void *callbackArgument;
+} SpriteResourceEntryAccessView;
 
 
 #pragma opt_propagation off
 
-u32 SpriteAnimLayer_Update(G *g, P *p, u32 a2, u32 a3, u32 flags, u32 x6, u32 x7)
+u32 SpriteAnimLayer_Update(SpriteAnimManagerView *manager, SpriteAnimLayerStateView *layer, u32 a2, u32 a3, u32 flags, u32 paletteOverride, u32 skipResourceUpdates)
 {
-    u32 r2;
-    u8 *cur;
-    Obj *obj;
-    u32 ret = 0;
+    u32 shouldUploadPalette;
+    u8 *command;
+    SpriteResourceEntryAccessView *graphicsEntry;
+    u32 updateResult = 0;
     u8 *r6;
-    u32 r7;
-    u32 loaded;
-    u32 r4;
-    u32 key;
+    u32 paletteBytes;
+    u32 textureAllocated;
+    u32 paletteIndex;
+    u32 graphicsKey;
 
     if ((flags & 1) == 0) return 0;
-    if (p->s32_ < p->s34) {
-        cur = p->f8;
-        if (cur != 0 && p->f28 != 0xffff) goto l56c;
-        cur = (u8 *)p->f0->f10 + 4 + p->b31 * 16;
-        p->f8 = cur;
+    if (layer->commandElapsed < layer->commandDuration) {
+        command = layer->currentCommand;
+        if (command != 0 && layer->loadedGraphicsId != 0xffff) goto l56c;
+        command = (u8 *)layer->animationEntry->commandData + 4 + layer->currentCommandIndex * 16;
+        layer->currentCommand = command;
     } else {
-        cur = (u8 *)p->f0->f10 + 4 + p->b30 * 16;
-        p->f8 = cur;
+        command = (u8 *)layer->animationEntry->commandData + 4 + layer->nextCommandIndex * 16;
+        layer->currentCommand = command;
     }
 l56c:
-    if ((p->f36 & 0x10) == 0) {
-        p->f8 = cur;
-        if ((flags & 0x200) == 0 && (p->f36 & 1) == 0) {
-            p->s32_ = p->s32_ + 1;
-            if (p->s32_ >= p->s34) p->s32_ = p->s34;
-            if (p->s34 != 0) {
-                if (p->s34 == 0) goto l664;
-                if (p->s34 > p->s32_) goto l664;
+    if ((layer->layerFlags & 0x10) == 0) {
+        layer->currentCommand = command;
+        if ((flags & 0x200) == 0 && (layer->layerFlags & 1) == 0) {
+            layer->commandElapsed = layer->commandElapsed + 1;
+            if (layer->commandElapsed >= layer->commandDuration) layer->commandElapsed = layer->commandDuration;
+            if (layer->commandDuration != 0) {
+                if (layer->commandDuration == 0) goto l664;
+                if (layer->commandDuration > layer->commandElapsed) goto l664;
             }
             if ((flags & 0x400) == 0) {
-                if (*(s16 *)p->f0->f10 <= p->b31 + 1) ret |= 2;
+                if (*(s16 *)layer->animationEntry->commandData <= layer->currentCommandIndex + 1) updateResult |= 2;
             }
-            p->b31 = p->b30;
-            cur = (u8 *)p->f0->f10 + 4 + p->b30 * 16;
-            p->f8 = cur;
-            p->s32_ = (ret & 2) ? *(u16 *)(cur + 2) : 0;
-            p->s34 = *(u16 *)(cur + 2);
-            p->b30 = p->b30 + 1;
-            if (*(s16 *)p->f0->f10 > p->b30) goto l664;
+            layer->currentCommandIndex = layer->nextCommandIndex;
+            command = (u8 *)layer->animationEntry->commandData + 4 + layer->nextCommandIndex * 16;
+            layer->currentCommand = command;
+            layer->commandElapsed = (updateResult & 2) ? *(u16 *)(command + 2) : 0;
+            layer->commandDuration = *(u16 *)(command + 2);
+            layer->nextCommandIndex = layer->nextCommandIndex + 1;
+            if (*(s16 *)layer->animationEntry->commandData > layer->nextCommandIndex) goto l664;
             if ((flags & 0x400) != 0) {
-                p->b30 = 0;
-                ret |= 4;
+                layer->nextCommandIndex = 0;
+                updateResult |= 4;
                 goto l664;
             }
-            p->b30 = *(s16 *)p->f0->f10 - 1;
+            layer->nextCommandIndex = *(s16 *)layer->animationEntry->commandData - 1;
         }
     }
 l664:
-    if (x7 != 0 || (p->f36 & 8)) goto l1b1c;
-    r7 = SpriteAnim_GetPaletteSize(p->f0->f10[3]);
-    if (cur[0] == 1) {
-        if (p->f28 == cur[7] && (flags & 0x100)) goto l918;
-        loaded = 0;
-        if (p->fc != 0) return ret;
-        key = cur[7] | (p->f0->f1c << 16);
-        obj = (Obj *)List_FindByKey(g->fa0->f3dc4, key);
-        if (obj == 0) {
-            key = ((p->f0->f1c << 16) | cur[7]) | 0x80000000;
-            obj = (Obj *)List_FindByKey(g->fa0->f3dc4, key);
-            if (obj == 0) {
-                p->fc = SpriteResource_RequestFrameGraphics(g->fa0, p->f0->f1c, cur[7], p->f0);
-                if (((Obj *)p->fc)->f64 == 0) {
-                    ((Obj *)p->fc)->f64 = (void *)SpriteAnim_OnFrameGraphicsLoaded;
-                    ((Obj *)p->fc)->f68 = g;
+    if (skipResourceUpdates != 0 || (layer->layerFlags & 8)) goto l1b1c;
+    paletteBytes = SpriteAnim_GetPaletteSize(layer->animationEntry->commandData[3]);
+    if (command[0] == 1) {
+        if (layer->loadedGraphicsId == command[7] && (flags & 0x100)) goto l918;
+        textureAllocated = 0;
+        if (layer->graphicsRequest != 0) return updateResult;
+        graphicsKey = command[7] | (layer->animationEntry->resourceId << 16);
+        graphicsEntry = (SpriteResourceEntryAccessView *)List_FindByKey(manager->resourceCache->graphicsEntries, graphicsKey);
+        if (graphicsEntry == 0) {
+            graphicsKey = ((layer->animationEntry->resourceId << 16) | command[7]) | 0x80000000;
+            graphicsEntry = (SpriteResourceEntryAccessView *)List_FindByKey(manager->resourceCache->graphicsEntries, graphicsKey);
+            if (graphicsEntry == 0) {
+                layer->graphicsRequest = SpriteResource_RequestFrameGraphics(manager->resourceCache, layer->animationEntry->resourceId, command[7], layer->animationEntry);
+                if (((SpriteResourceEntryAccessView *)layer->graphicsRequest)->completionCallback == 0) {
+                    ((SpriteResourceEntryAccessView *)layer->graphicsRequest)->completionCallback = (void *)SpriteAnim_OnFrameGraphicsLoaded;
+                    ((SpriteResourceEntryAccessView *)layer->graphicsRequest)->callbackArgument = manager;
                 }
-                return ret;
+                return updateResult;
             }
         }
-        r6 = p->f0->f18->f10 + cur[7] * 8;
-        if (p->b2a == cur[1] + p->b2b) r7 = 0;
-        if (func_020837b8(*(u16 *)(r6 + 2) + r7) == 0) {
-            p->f36 |= 0x10;
-            return ret;
+        r6 = layer->animationEntry->frameTableEntry->frameTableData + command[7] * 8;
+        if (layer->loadedPaletteIndex == command[1] + layer->paletteIndexOffset) paletteBytes = 0;
+        if (func_020837b8(*(u16 *)(r6 + 2) + paletteBytes) == 0) {
+            layer->layerFlags |= 0x10;
+            return updateResult;
         }
-        p->f36 &= ~0x10;
-        if (*(u16 *)(r6 + 2) != p->f18) {
-            if (p->f14 != 0) {
+        layer->layerFlags &= ~0x10;
+        if (*(u16 *)(r6 + 2) != layer->textureByteCount) {
+            if (layer->textureSource != 0) {
                 if (flags & 0x100000) {
-                    SpriteAnim_FreeTextureRange(g, p->f10);
+                    SpriteAnim_FreeTextureRange(manager, layer->textureAddress);
                 } else {
-                    (*(Fn1v *)((u8 *)g + 0x5fc0))(p->f10);
+                    (*(SpriteRangeFreeCallback *)((u8 *)manager + 0x5fc0))(layer->textureAddress);
                 }
             }
             if (flags & 0x100000) {
-                p->f10 = SpriteAnim_AllocTextureRange(g, *(u16 *)(r6 + 2));
-                loaded = 1;
+                layer->textureAddress = SpriteAnim_AllocTextureRange(manager, *(u16 *)(r6 + 2));
+                textureAllocated = 1;
             } else {
-                p->f10 = (*(Fn1 *)((u8 *)g + 0x5fb8))(*(u16 *)(r6 + 2));
-                loaded = 1;
+                layer->textureAddress = (*(SpriteRangeAllocCallback *)((u8 *)manager + 0x5fb8))(*(u16 *)(r6 + 2));
+                textureAllocated = 1;
             }
         }
-        p->f18 = *(u16 *)(r6 + 2);
-        p->f14 = obj->f10;
-        if (loaded != 0 || (flags & 0x40000000) == 0) {
-            if (func_0208364c(0, p->f10, p->f14, p->f18) == 0) {
-                p->f36 |= 0x10;
-                return ret;
+        layer->textureByteCount = *(u16 *)(r6 + 2);
+        layer->textureSource = graphicsEntry->graphicsData;
+        if (textureAllocated != 0 || (flags & 0x40000000) == 0) {
+            if (func_0208364c(0, layer->textureAddress, layer->textureSource, layer->textureByteCount) == 0) {
+                layer->layerFlags |= 0x10;
+                return updateResult;
             }
         }
-        p->f36 &= ~0x10;
-        if (hibit(key)) {
-            obj->f8 = obj->f8 - 1;
+        layer->layerFlags &= ~0x10;
+        if (hibit(graphicsKey)) {
+            graphicsEntry->refCount = graphicsEntry->refCount - 1;
         }
-        p->f4 = p->f0->f18->f10 + *(u16 *)r6;
-        ret |= 1;
-        p->f28 = cur[7];
+        layer->pieceTable = layer->animationEntry->frameTableEntry->frameTableData + *(u16 *)r6;
+        updateResult |= 1;
+        layer->loadedGraphicsId = command[7];
     }
 l918:
-    if (cur[0] == 1 || cur[0] == 5) {
-        p->f38 = cur[1];
+    if (command[0] == 1 || command[0] == 5) {
+        layer->paletteIndex = command[1];
     }
-    r4 = p->f38 & 0xff;
-    if ((flags & 0x10000) || (p->f36 & 2)) {
-        r2 = 1;
+    paletteIndex = layer->paletteIndex & 0xff;
+    if ((flags & 0x10000) || (layer->layerFlags & 2)) {
+        shouldUploadPalette = 1;
     } else {
-        r2 = 0;
+        shouldUploadPalette = 0;
     }
-    if (p->f36 & 0x20) r2 = 0;
-    if (p->b2a != r4 + p->b2b && r2 != 0 && r7 != 0) {
-        if (func_020837b8(r7) == 0) {
-            p->f36 |= 0x10;
-            return ret;
+    if (layer->layerFlags & 0x20) shouldUploadPalette = 0;
+    if (layer->loadedPaletteIndex != paletteIndex + layer->paletteIndexOffset && shouldUploadPalette != 0 && paletteBytes != 0) {
+        if (func_020837b8(paletteBytes) == 0) {
+            layer->layerFlags |= 0x10;
+            return updateResult;
         }
-        p->f36 &= ~0x10;
-        if (r7 != p->f24) {
-            if (p->f20 != 0) {
+        layer->layerFlags &= ~0x10;
+        if (paletteBytes != layer->paletteByteCount) {
+            if (layer->paletteSource != 0) {
                 if (flags & 0x100000) {
-                    SpriteAnim_FreePaletteRange(g, p->f1c);
+                    SpriteAnim_FreePaletteRange(manager, layer->paletteAddress);
                 } else {
-                    (*(Fn1v *)((u8 *)g + 0x5fc4))(p->f1c);
+                    (*(SpriteRangeFreeCallback *)((u8 *)manager + 0x5fc4))(layer->paletteAddress);
                 }
             }
             if (flags & 0x100000) {
-                p->f1c = SpriteAnim_AllocPaletteRange(g, r7);
+                layer->paletteAddress = SpriteAnim_AllocPaletteRange(manager, paletteBytes);
             } else {
-                p->f1c = (*(Fn1 *)((u8 *)g + 0x5fbc))(r7);
+                layer->paletteAddress = (*(SpriteRangeAllocCallback *)((u8 *)manager + 0x5fbc))(paletteBytes);
             }
         }
-        p->f24 = r7;
-        r6 = List_FindByKey(g->fa0->f3dcc, p->f0->f1c);
-        if (x6 != 0 && (p->f36 & 2) == 0) {
-            p->f20 = x6;
+        layer->paletteByteCount = paletteBytes;
+        r6 = List_FindByKey(manager->resourceCache->paletteEntries, layer->animationEntry->resourceId);
+        if (paletteOverride != 0 && (layer->layerFlags & 2) == 0) {
+            layer->paletteSource = paletteOverride;
         } else {
-            p->f20 = (u32)(*(u8 **)(r6 + 0x10) + r4 * 16 + p->f24 * p->b2b);
+            layer->paletteSource = (u32)(*(u8 **)(r6 + 0x10) + paletteIndex * 16 + layer->paletteByteCount * layer->paletteIndexOffset);
         }
         if ((flags & 0x20000) == 0) {
-            if (p->f3c != 0) {
-                if (p->f3c(1, p->f1c, p->f20, p->f24, p->f40) == 0) {
-                    p->f36 |= 0x10;
-                    return ret;
+            if (layer->paletteUploadCallback != 0) {
+                if (layer->paletteUploadCallback(1, layer->paletteAddress, layer->paletteSource, layer->paletteByteCount, layer->paletteUploadArgument) == 0) {
+                    layer->layerFlags |= 0x10;
+                    return updateResult;
                 }
             } else {
-                if (func_0208364c(1, p->f1c, p->f20, p->f24) == 0) {
-                    p->f36 |= 0x10;
-                    return ret;
+                if (func_0208364c(1, layer->paletteAddress, layer->paletteSource, layer->paletteByteCount) == 0) {
+                    layer->layerFlags |= 0x10;
+                    return updateResult;
                 }
             }
-            p->f36 &= ~0x10;
-            p->b2a = r4 + p->b2b;
+            layer->layerFlags &= ~0x10;
+            layer->loadedPaletteIndex = paletteIndex + layer->paletteIndexOffset;
         } else {
-            p->b2a = r4 + p->b2b;
+            layer->loadedPaletteIndex = paletteIndex + layer->paletteIndexOffset;
         }
     }
 l1b1c:
-    if (p->s34 == 0 && (flags & 0x200) == 0 && ((flags & 0x400) || (ret & 2) == 0)) {
-        ret |= SpriteAnimLayer_Update(g, p, a2, a3, flags, x6, x7);
+    if (layer->commandDuration == 0 && (flags & 0x200) == 0 && ((flags & 0x400) || (updateResult & 2) == 0)) {
+        updateResult |= SpriteAnimLayer_Update(manager, layer, a2, a3, flags, paletteOverride, skipResourceUpdates);
     }
-    return ret;
+    return updateResult;
 }
