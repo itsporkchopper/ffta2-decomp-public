@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 *data_ov012_021375c0;
+extern u8 *gCharaMakeState;
 extern void CharaMake_GetOrCreateState(void);
 extern void CharaMake_DestroyWindows(u8 *);
 extern s32 CharaMake_PollWindowDestruction(u8 *);
@@ -16,7 +16,7 @@ extern u32 Touch_GetFlags(void);
 extern s32 Touch_GetPos(u8 *, u8 *);
 
 void CharaMake_StateStep(u32 *self) {
-    u8 *state = data_ov012_021375c0;
+    u8 *state = gCharaMakeState;
     u8 b1, b0;
     s32 advanceInputBits;
     switch (self[2]) {
