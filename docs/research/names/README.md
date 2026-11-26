@@ -1328,3 +1328,10 @@ approved the two names at the exact installed bounds.
 [Installed DSD verification](ov007_clan_boundary_02_installed_dsd.json)
 [Anonymous ROM verification](ov007_clan_boundary_02_anonymous_rom.json)
 [Alias review](ov007_clan_boundary_02_alias_review.json)
+
+The named build at `b543edfc` matches the original ROM byte for byte.
+The final gate verified the affected source and all 540 tracked exports,
+including the two named ranges, the two-byte anonymous tail, the
+original biased base and the following resource-load descriptor.
+[Named ROM verification](ov007_clan_boundary_02_full_gate.json)
+[Final bounds](ov007_clan_boundary_02_final_bounds.json)
