@@ -178,3 +178,7 @@ All twelve affected C sources matched natively.
 [OV011 unit sort comparators](ov011_unit_sort_functions_01_evidence.md)
 cover the assigned-number and descending growth-stage callbacks. The
 historical assigned-number hold is preserved in the append-only ledger.
+
+The [OV011 menu unit list and record ROM gate](ov011_unit_list_and_record_full_gate.json)
+passed at `8ae84214`. It verified 12 source hashes, nine function
+bounds, and all 20 OV011 data exports.
