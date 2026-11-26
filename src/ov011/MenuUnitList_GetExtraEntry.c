@@ -10,6 +10,6 @@ typedef struct {
 
 extern G data_ov011_02143ca8;
 
-u32 func_ov011_021427fc(void) {
-    return data_ov011_02143ca8.w8;
+u32 MenuUnitList_GetExtraEntry(void) {
+    return data_ov011_02143ca8.wc;
 }

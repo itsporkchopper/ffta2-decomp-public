@@ -544,19 +544,19 @@ src/ov011/func_ov011_0213e178.c:
     complete
     .text       start:0x0213e178 end:0x0213e4cc
 
-src/ov011/func_ov011_021427d4.c:
+src/ov011/MenuUnitList_GetSelectedIndex.c:
     complete
     .text       start:0x021427d4 end:0x021427e8
 
-src/ov011/func_ov011_021427e8.c:
+src/ov011/MenuUnitList_GetCount.c:
     complete
     .text       start:0x021427e8 end:0x021427fc
 
-src/ov011/func_ov011_021427fc.c:
+src/ov011/MenuUnitList_GetEntries.c:
     complete
     .text       start:0x021427fc end:0x0214280c
 
-src/ov011/func_ov011_0214280c.c:
+src/ov011/MenuUnitList_GetExtraEntry.c:
     complete
     .text       start:0x0214280c end:0x0214281c
 
@@ -568,7 +568,7 @@ src/ov011/PartyMenu_ProcessViewRequest.c:
     complete
     .text       start:0x0213e4cc end:0x0213e7b4
 
-src/ov011/func_ov011_0214282c.c:
+src/ov011/MenuUnitSprite_CreateProjectedAnimation.c:
     complete
     .text       start:0x0214282c end:0x021429cc
 
@@ -676,7 +676,7 @@ src/ov011/func_ov011_02142d54.c:
     complete
     .text       start:0x02142d54 end:0x02142df8
 
-src/ov011/func_ov011_02142df8.c:
+src/ov011/MenuUnitList_InitializeRuntime.c:
     complete
     .text       start:0x02142df8 end:0x02142e84
 
@@ -692,7 +692,7 @@ src/ov011/func_ov011_02142edc.c:
     complete
     .text       start:0x02142edc end:0x02142f60
 
-src/ov011/func_ov011_02142f60.c:
+src/ov011/MenuUnitList_InitializeTemplateUnit.c:
     complete
     .text       start:0x02142f60 end:0x02142ffc
 
@@ -716,7 +716,7 @@ src/ov011/func_ov011_02140788.c:
     complete
     .text       start:0x02140788 end:0x021408f8
 
-src/ov011/func_ov011_02143230.c:
+src/ov011/MenuUnitList_ProcessSpriteCreationBatch.c:
     complete
     .text       start:0x02143230 end:0x021432ac
 
@@ -908,7 +908,7 @@ src/ov011/PartyMenu_ProcessUnitGridReorderInput.c:
     complete
     .text       start:0x02140ab4 end:0x02140d24
 
-src/ov011/func_ov011_02142ffc.c:
+src/ov011/MenuUnitList_BuildEntries.c:
     complete
     .text       start:0x02142ffc end:0x02143230
 

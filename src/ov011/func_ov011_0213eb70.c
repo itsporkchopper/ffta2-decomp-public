@@ -22,10 +22,10 @@ typedef struct {
     s32 f6 : 1;
 } Self;
 
-extern Item *func_ov011_021427fc(void);
-extern s32 func_ov011_021427e8(void);
-extern s32 func_ov011_021427d4(void);
-extern Item *func_ov011_0214280c(void);
+extern Item *MenuUnitList_GetEntries(void);
+extern s32 MenuUnitList_GetCount(void);
+extern s32 MenuUnitList_GetSelectedIndex(void);
+extern Item *MenuUnitList_GetExtraEntry(void);
 extern s32 func_0208ac10(void);
 extern void func_020a0798(s32);
 extern void MapCursor_SetSuspended(s32);
@@ -34,10 +34,10 @@ extern void MapCursor_SetTilePosition(u32, u32);
 #pragma opt_strength_reduction off
 void func_ov011_0213eb70(Self *self) {
     s32 i;
-    self->w4 = func_ov011_021427fc();
-    self->n7 = func_ov011_021427e8();
-    self->cur = func_ov011_021427d4();
-    self->w74 = func_ov011_0214280c();
+    self->w4 = MenuUnitList_GetEntries();
+    self->n7 = MenuUnitList_GetCount();
+    self->cur = MenuUnitList_GetSelectedIndex();
+    self->w74 = MenuUnitList_GetExtraEntry();
     self->n8 = self->n7;
     self->w6c = self->w70 = &self->w4[self->cur];
     i = 0;

@@ -41,11 +41,11 @@ extern s32 ItemInfo_IsTaskActive(void);
 extern void func_020dfe44(s32);
 extern void func_020cb968(s32, s32);
 extern s32 func_020cba64(void);
-extern void func_ov011_02142f60(void);
+extern void MenuUnitList_InitializeTemplateUnit(void);
 extern void func_020cba08(void);
 extern s32 func_ov011_02143b14(void);
-extern void func_ov011_02142ffc(s32);
-extern s32 func_ov011_02143230(void);
+extern void MenuUnitList_BuildEntries(s32);
+extern s32 MenuUnitList_ProcessSpriteCreationBatch(void);
 extern s32 func_ov011_02143b74(void);
 extern s32 func_0208abf0(void);
 extern void *EventAudio_LoadMidi(s32);
@@ -132,19 +132,19 @@ s32 func_ov011_02143350(void) {
         break;
     case 12:
         if (func_020cba64() == 0) break;
-        func_ov011_02142f60();
+        MenuUnitList_InitializeTemplateUnit();
         func_020cba08();
         data_ov011_02143ca8.h0 = 0xd;
         break;
     case 13:
         if (func_ov011_02143b14() == 0) break;
-        func_ov011_02142ffc(9);
-        func_ov011_02143230();
+        MenuUnitList_BuildEntries(9);
+        MenuUnitList_ProcessSpriteCreationBatch();
         data_ov011_02143ca8.h0 = 0xe;
         break;
     case 14:
         if (func_ov011_02143b74() == 0) break;
-        if (func_ov011_02143230() != 0) {
+        if (MenuUnitList_ProcessSpriteCreationBatch() != 0) {
             data_ov011_02143ca8.h0 = 0xe;
         } else if (func_0208abf0() == 0) {
             data_ov011_02143ca8.h0 = 0x11;

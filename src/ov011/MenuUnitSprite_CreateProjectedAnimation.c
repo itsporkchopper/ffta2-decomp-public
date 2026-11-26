@@ -36,7 +36,7 @@ static inline BOOL fl(void *o, u32 m) {
     return (Unit_GetProperty(o, 8) & m) != 0;
 }
 
-void func_ov011_0214282c(Self *self) {
+void MenuUnitSprite_CreateProjectedAnimation(Self *self) {
     G *g = &data_ov011_02143ca8;
     u32 a, b;
     if (self->p58 != 0) return;

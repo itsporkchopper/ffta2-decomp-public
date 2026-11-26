@@ -14,10 +14,10 @@ typedef struct {
 } G;
 
 extern G data_ov011_02143ca8;
-extern void func_ov011_0214282c(Ent *);
+extern void MenuUnitSprite_CreateProjectedAnimation(Ent *);
 
 #pragma opt_strength_reduction off
-s32 func_ov011_02143230(void) {
+s32 MenuUnitList_ProcessSpriteCreationBatch(void) {
     G *g = &data_ov011_02143ca8;
     s32 ret = 0;
     s32 i;
@@ -26,7 +26,7 @@ s32 func_ov011_02143230(void) {
     goto cond;
 body:
     if (i >= g->b145) goto done;
-    func_ov011_0214282c(&g->e8[i]);
+    MenuUnitSprite_CreateProjectedAnimation(&g->e8[i]);
     ret = 1;
     i++;
 cond:

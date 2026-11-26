@@ -8,6 +8,6 @@ typedef struct {
 
 extern G data_ov011_02143ca8;
 
-s32 func_ov011_021427e8(void) {
+s32 MenuUnitList_GetCount(void) {
     return data_ov011_02143ca8.b145;
 }

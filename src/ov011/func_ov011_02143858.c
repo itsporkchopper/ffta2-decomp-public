@@ -8,7 +8,7 @@ typedef struct {
 extern s32 FileEntry_AreAllDone(void);
 extern s32 EventAudio_IsStreamActive(void);
 extern void func_02020070(u32);
-extern void func_ov011_02142df8(void);
+extern void MenuUnitList_InitializeRuntime(void);
 extern s32 func_020885bc(void);
 extern void func_ov011_02142e84(void);
 extern s32 func_ov011_02143350(void);
@@ -23,7 +23,7 @@ void func_ov011_02143858(Self *self) {
         } else {
             func_02020070(0x1000);
         }
-        func_ov011_02142df8();
+        MenuUnitList_InitializeRuntime();
         self->w8 = 5;
         return;
     case 5:

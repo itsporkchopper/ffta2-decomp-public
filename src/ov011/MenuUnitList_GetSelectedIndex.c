@@ -8,6 +8,6 @@ typedef struct {
 
 extern G data_ov011_02143ca8;
 
-s32 func_ov011_021427d4(void) {
+s32 MenuUnitList_GetSelectedIndex(void) {
     return data_ov011_02143ca8.b144;
 }

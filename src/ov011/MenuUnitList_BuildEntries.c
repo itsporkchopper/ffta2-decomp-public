@@ -46,7 +46,7 @@ extern void ItemInfo_ShowEquipment(s32);
 extern u32 Unit_GetProperty(void *, s32);
 
 #pragma opt_lifetimes off
-void func_ov011_02142ffc(s32 arg) {
+void MenuUnitList_BuildEntries(s32 arg) {
     G *g = &data_ov011_02143ca8;
     u32 src[24];
     u32 dst[24];

@@ -14,7 +14,7 @@ extern s32 func_0208ac10(void);
 extern void func_02088410(s32);
 extern void SystemData_LoadTable(s32, s32);
 
-void func_ov011_02142df8(void) {
+void MenuUnitList_InitializeRuntime(void) {
     MI_CpuFill8(&data_ov011_02143ca8, 0, 0x14c);
     data_ov011_02143ca8.h0 = 1;
     func_020210b4(2);
