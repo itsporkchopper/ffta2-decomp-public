@@ -463,3 +463,7 @@ C draft's reference edits were verified by exact inverse. See the
 [review](ov008_shop_frontier_02_report.md),
 [application receipt](ov008_shop_frontier_02_root_apply_receipt.json),
 and [registered assembly check](ov008_shop_frontier_02_root_assembly_check_receipt.json).
+
+The [combined DTCM, OV008, and overview ROM gate](dtcm_ov008_overview_full_gate.json)
+passed at `22ed1642`. It verified 71 production source hashes, 24
+function extents, and 370 linked data exports on the byte-identical ROM.

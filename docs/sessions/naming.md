@@ -3,7 +3,11 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main 26626fd4. OV008 landed 24 names with 32 exact native
+Latest main 22ed1642. DTCM and OV008 landed 44 names alongside 138
+World Map overview bindings. The byte-identical build verified 71
+source hashes, 24 function extents and 370 data exports (0f092df2).
+
+At 26626fd4, OV008 landed 24 names with 32 exact native
 sources, 24 function extents, and 370 linked data exports (01c50201).
 The dormant C draft was verified separately by exact identifier inverse.
 
@@ -19,20 +23,16 @@ At 0be3ea38, the World Map lifecycle pass landed 245 scoped
 bindings in five files with 338 verified linked data exports and a
 byte-identical rebuilt ROM (b63e54f8).
 
-At aea4e148, twelve main data and twelve OV007 function
-names landed with 52 verified source hashes, 12 function extents,
-and 338 linked data exports (d4896d60).
-
-Landed coverage is 4105/9961 named symbols, 4080 registry entries,
-3695 canonical rows (3600 accepts and 95 drops), and 9867 scoped
-bindings across 60 maps.
+Landed coverage is 4149/9961 named symbols, 4124 registry entries,
+3739 canonical rows (3644 accepts and 95 drops), and 10005 scoped
+bindings across 61 maps.
 
 Pack001 retains 31 physical boundary questions and 73 raw trailing bytes.
 Three OV006 data extents remain held. All ITCM functions are named.
 The nine remaining OV003 holds were rechecked (3f81dcf4).
-OV008 applied 24 names in 38 native-matched sources and one dormant C draft.
-DTCM applied 20 data names in 28 native-matched sources. ROM gate pending.
-World Map overview applied 138 bindings in five native-matched sources.
+Eleven DTCM extents are held. The OV008 dormant C projection is verified.
+OV005 has 25 proposed names and two holds. Script twins have 43 matches.
+Sprite resource and animation scope has 437 declarations in five files.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
