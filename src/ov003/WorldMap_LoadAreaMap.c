@@ -94,7 +94,7 @@ extern const char gWorldMapAreaPathFmt[];
 extern const s32 gWorldMapAreaFileNames[];
 extern const char gWorldMapNodeGraPath[];
 extern const char gWorldMapAreaTextureKey[];
-extern const s32 data_ov003_0213ec60[];
+extern const s32 gWorldMapNodeDepthStorage[];
 
 extern void sprintf(void *buf, const char *fmt, ...);
 extern void WorldMap_UpdateAreaEfxChoiceCache(void);
@@ -375,9 +375,9 @@ sort_outer_test:
     goto depth_test;
 depth_body: {
         AreaNodeRuntimeAccess *node = depthSortEntries[k].node;
-        node->f2c = data_ov003_0213ec60[k * 3];
-        node->f28 = data_ov003_0213ec60[k * 3 + 1];
-        node->f24 = data_ov003_0213ec60[k * 3 + 2];
+        node->f2c = gWorldMapNodeDepthStorage[k * 3];
+        node->f28 = gWorldMapNodeDepthStorage[k * 3 + 1];
+        node->f24 = gWorldMapNodeDepthStorage[k * 3 + 2];
         if (node->effectSlot != 0) {
             node->effectSlot->depth = node->f2c;
         }

@@ -114,7 +114,7 @@ WorldMap_ChangeMusicTask kind:function(arm,size=0x54) addr:0x0213eb88
 WorldMap_StartMusicChange kind:function(arm,size=0x40) addr:0x0213ebdc
 WorldMap_IsMusicChangeComplete kind:function(arm,size=0x20) addr:0x0213ec1c
 WorldMap_SetAreaTextureVisible kind:function(arm,size=0x24) addr:0x0213ec3c
-data_ov003_0213ec60 kind:data(any) addr:0x0213ec60
+gWorldMapNodeDepthStorage kind:data(any) addr:0x0213ec60
 gWorldMapArea15FileSuffix kind:data(any) addr:0x0213ed00
 gWorldMapArea00FileSuffix kind:data(any) addr:0x0213ed08
 gWorldMapArea19FileSuffix kind:data(any) addr:0x0213ed10
