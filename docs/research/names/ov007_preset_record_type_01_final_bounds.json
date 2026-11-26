@@ -1,0 +1,22 @@
+{
+  "status": "PASS",
+  "main": "331700f5c483c856791dec8920a3fbeba7920590",
+  "anonymous_stage": "7182ea00796d35426706438e1042bcef9eacf245",
+  "full_gate_sha256": "f00eb3d2f0bd7d0c3a952fa50565a6c1761f0d3321ac1746be7d652b481bc3d9",
+  "anonymous_exports_sha256": "c9bc059d6cb2c06b8d2fc06b399f6cec5f7a8910c331f2b4294b5435830c508b",
+  "linked_baseline_sha256": "c5daa808de612c34f26491cd7727aac7c8ac714e745e4e9572d4b6d54d64c859",
+  "checked_exports": 538,
+  "sections": {
+    "gMenuWidgetListPresetTextVariantCountBase": "021428e9 g     O OV007\t00000001 gMenuWidgetListPresetTextVariantCountBase",
+    "gMenuWidgetListPresetFirstRecordType": "021428e6 g     O OV007\t00000001 gMenuWidgetListPresetFirstRecordType",
+    "data_ov007_021428e7": "021428e7 g     O OV007\t00000002 data_ov007_021428e7"
+  },
+  "lookups": [
+    "gMenuWidgetListPresetFirstRecordType",
+    "data_ov007_021428e7",
+    "data_ov007_021428e7 + 0x1",
+    "gMenuWidgetListPresetTextVariantCountBase"
+  ],
+  "tail_unclassified_and_anonymous": true,
+  "relocations_sha256": "f61688254042afaaa127cd20200634757765e150328e21ae6ee145ccf1bded37"
+}

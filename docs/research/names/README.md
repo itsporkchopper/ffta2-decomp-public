@@ -1252,3 +1252,9 @@ exports with the reviewed bounds before the one-byte name was applied.
 [Installed DSD verification](ov007_preset_record_type_01_installed_dsd.json)
 [Anonymous ROM verification](ov007_preset_record_type_01_intermediate_rom.json)
 [Alias review](ov007_preset_record_type_01_alias_review.json)
+
+The named build at `331700f5` matches the original ROM byte for byte.
+The final gate verified the one changed source and 538 linked exports,
+including the one-byte head, two-byte anonymous tail and one-byte successor.
+[ROM verification](ov007_preset_record_type_01_full_gate.json)
+[Final split bounds](ov007_preset_record_type_01_final_bounds.json)
