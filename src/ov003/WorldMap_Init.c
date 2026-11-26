@@ -1,71 +1,71 @@
 #include "types.h"
 
-typedef struct Self {
+typedef struct TaskCallbackAccess {
     u8 pad[0xc];
-    void (*cb)(s32);
-} Self;
+    void (*taskCallback)(s32);
+} TaskCallbackAccess;
 
-typedef struct H {
+typedef struct FileReadBufferAccess {
     u8 pad[0x10];
-    s32 f10;
-} H;
+    s32 readBuffer;
+} FileReadBufferAccess;
 
-typedef struct R {
+typedef struct AirLineTextureFileAccess {
     s16 s0;
     s16 s2;
     s8 b4;
     u8 pad5;
     s16 s6;
-    s32 w8;
+    s32 paletteByteOffset;
     u8 padc[4];
     u8 d[1];
-} R;
+} AirLineTextureFileAccess;
 
-typedef struct Pt { s16 x, y; } Pt;
-typedef struct D { u8 pad[8]; Pt pts[1]; } D;
+typedef struct WorldMapPointAccess { s16 x, y; } WorldMapPointAccess;
+typedef struct WorldMapPointTableAccess { u8 pad[8]; WorldMapPointAccess pts[1]; } WorldMapPointTableAccess;
 
-typedef struct Loc {
+typedef struct TextureCreateDescriptorAccess {
     s16 a, b, c;
     s8 d, e;
-} Loc;
+} TextureCreateDescriptorAccess;
 
-typedef struct Obj {
+typedef struct WorldMapEffectSlotAccess {
     u8 pad0[2];
-    s16 h2;
-    s32 f4;
-    s32 f8;
+    s16 transformMode;
+    s32 positionX;
+    s32 positionY;
     u8 padc[4];
-    s32 f10;
-    u8 f14[0x44 - 0x14];
-    s32 f44;
-    s32 f48;
+    s32 effectHandle;
+    u8 transformMatrix[0x44 - 0x14];
+    s32 scale;
+    s32 depth;
     u8 f4c[0x54 - 0x4c];
-    s32 f54;
-} Obj;
+    s32 horizontalScaleMultiplier;
+} WorldMapEffectSlotAccess;
 
-typedef struct G {
+typedef struct WorldMapInitAccess {
     u8 pad0[0xc0];
-    s32 fc0, fc4, fc8, fcc, fd0, fd4;
-    D *fd8;
+    s32 selectPaletteData, normalPaletteData, locaPaletteData, worldBackPaletteData, worldBack2PaletteData, worldMiniData;
+    WorldMapPointTableAccess *worldPointTable;
     u8 paddc[0xe4 - 0xdc];
-    s32 fe4, fe8, fec, ff0;
+    s32 shipLineData, fe8, scrollX, scrollY;
     u8 padf4[0xfc - 0xf4];
-    u8 bfc, bfd, bfe, bff;
-    s16 h100, h102;
+    u8 selectedPaletteSlot, normalPaletteSlot, locaPaletteSlot, mapUnderPaletteSlot;
+    s16 cursorAreaId, viewAreaId;
     u8 pad104[0x110 - 0x104];
-    u32 f110;
+    u32 zoomBits;
     u8 pad114[0x13c - 0x114];
-    s32 f13c, f140, f144, f148, f14c, f150, f154, f158, f15c;
+    s32 areaNodeRanges, nodeDefinitions, mapViewWindow, areaTextureWindow, f14c, f150, f154, f158, f15c;
     u8 pad160[4];
-    s32 f164, f168, f16c, f170, f174, f178, f17c, f180, f184, f188, f18c;
+    s32 nodeInfoPanel, areaInfoPanel, areaViewOverlayWindow, f170, menuButton, worldGraTexture, worldWinTexture, weatherWinTexture, mapUnderTexture, areaWeatherTexture, worldGraLayoutResource;
     s32 f190, f194, f198, f19c, f1a0, f1a4, f1a8, f1ac;
     u8 pad1b0[0x1bc - 0x1b0];
-    Obj *f1bc;
-    Obj *f1c0;
+    WorldMapEffectSlotAccess *cursorEffectSlot;
+    WorldMapEffectSlotAccess *markerEffectSlot;
     u8 pad1c4[0x2d8 - 0x1c4];
     s32 f2d8, f2dc;
     u8 pad2e0[0x837c - 0x2e0];
-    s16 h837c;
+    s16 textObjectId;
     u8 pad837e[0x8388 - 0x837e];
     s16 h8388;
     u8 pad838a[0x8393 - 0x838a];
@@ -76,9 +76,9 @@ typedef struct G {
     s32 f8470;
     u8 pad8474[0x8880 - 0x8474];
     s16 h8880, h8882, h8884, h8886;
-} G;
+} WorldMapInitAccess;
 
-extern G *gWorldMap;
+extern WorldMapInitAccess *gWorldMap;
 extern s32 data_0212f280;
 extern s8 gWorldMapAreaPointIndices[];
 extern u8 gWorldMapWinSys1TextureName[], gWorldMapWinSys2TextureName[], gWorldMapWinSys3TextureName[], gWorldMapWinMiskTextureName[];
@@ -111,10 +111,10 @@ extern s32 UiTexture_GetOrLoad(s32, void *, s32, s32);
 extern s32 UiLayout_Load(void *, s32);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 SaveData_GetByteVariable(s32);
-extern H *FileEntry_OpenAndRead(void *, s32);
+extern FileReadBufferAccess *FileEntry_OpenAndRead(void *, s32);
 extern s32 func_020918b4(void);
-extern s32 FileEntry_GetSize(H *);
-extern void FileEntry_Close(H *);
+extern s32 FileEntry_GetSize(FileReadBufferAccess *);
+extern void FileEntry_Close(FileReadBufferAccess *);
 extern u8 func_020a3828(s32, s32, s32);
 extern s32 UiTexture_PollTransfers(s32, s32);
 extern s32 func_020a4120(void *, void *, void *, s32);
@@ -130,7 +130,7 @@ extern s32 func_020cb1d4(s32);
 extern s32 func_020cb20c(s32);
 extern void WorldMap_SetNodeInfoPanelVisible(s32);
 extern void WorldMap_SetAreaInfoPanelVisible(s32);
-extern Obj *WorldMap_AllocateEffectSlot(void);
+extern WorldMapEffectSlotAccess *WorldMap_AllocateEffectSlot(void);
 extern s32 func_020d0f00(s32, void *, void *);
 extern void func_020d0f0c(s32, s32);
 extern void WorldMap_SetMenuButtonVisible(s32);
@@ -155,17 +155,17 @@ extern void WorldMap_HandleAreaInfoPanelMessage(void);
 extern void WorldMap_HandleMenuButtonMessage(void);
 extern void WorldMap_UpdateEffectTransformsAndTextPosition(void);
 
-#define WAIT(c) for (;;) { if (c) break; self->cb(1); }
+#define WAIT(c) for (;;) { if (c) break; self->taskCallback(1); }
 
 #pragma opt_propagation off
-void WorldMap_Init(Self *self)
+void WorldMap_Init(TaskCallbackAccess *self)
 {
-    u8 *p;
-    H *h0, *h1, *h2, *h4, *h3, *h5, *h6, *h7, *h8;
-    s32 z0, z1, z2, z3;
-    R *r;
-    Obj *o;
-    Loc l;
+    u8 *textureName;
+    FileReadBufferAccess *selectPaletteFile, *normalPaletteFile, *locaPaletteFile, *worldBack2PaletteFile, *worldBackPaletteFile, *worldMiniFile, *worldPointFile, *shipLineFile, *airLineTextureFile;
+    s32 selectPaletteFileBytes, normalPaletteFileBytes, locaPaletteFileBytes, worldBackPaletteFileBytes;
+    AirLineTextureFileAccess *airLineTextureData;
+    WorldMapEffectSlotAccess *effectSlot;
+    TextureCreateDescriptorAccess textureDescriptor;
 
     WAIT(FileEntry_AreAllDone());
     func_02020070(0x40000);
@@ -175,7 +175,7 @@ void WorldMap_Init(Self *self)
     func_02026454();
     gWorldMap = Mem_AllocFromHeap(6, 0x8dc4, 3, 1);
     MI_CpuFill8(gWorldMap, 0, 0x8dc4);
-    gWorldMap->h837c = -1;
+    gWorldMap->textObjectId = -1;
     gWorldMap->h8388 = -1;
     gWorldMap->f8394 = -1;
     gWorldMap->b8393 = 0;
@@ -189,119 +189,119 @@ void WorldMap_Init(Self *self)
     gWorldMap->f1a8 = Task_Create(6, func_020a4c64, 0, 0xa9);
     gWorldMap->f1ac = Task_Create(6, func_0208f96c, 0, 0xab);
     EventScript_CreateQueueTask(0x82);
-    p = gWorldMapWinSys1TextureName;
-    UiTexture_GetOrLoad(0, p, 2, 0);
-    p = gWorldMapWinSys2TextureName;
-    UiTexture_GetOrLoad(0, p, 2, 0);
-    p = gWorldMapWinSys3TextureName;
-    UiTexture_GetOrLoad(0, p, 2, 0);
-    p = gWorldMapWinMiskTextureName;
-    UiTexture_GetOrLoad(0, p, 2, 0);
-    p = gWorldMapWinEventTextureName;
-    UiTexture_GetOrLoad(0, p, 2, 0);
-    p = gWorldMapComFigureTextureName;
-    UiTexture_GetOrLoad(0, p, 2, 0);
-    p = gWorldMapComSignalTextureName;
-    UiTexture_GetOrLoad(0, p, 2, 0);
-    p = gWorldMapWinTitleTextureName;
-    UiTexture_GetOrLoad(0, p, 3, 0);
-    gWorldMap->f184 = UiTexture_GetOrLoad(0, gWorldMapMapUnderTextureName, 1, 0);
-    gWorldMap->f178 = UiTexture_GetOrLoad(0, gWorldMapWorldGraTextureName, 1, 0);
-    gWorldMap->f17c = UiTexture_GetOrLoad(0, gWorldMapWorldWinTextureName, 2, 0);
-    gWorldMap->f180 = UiTexture_GetOrLoad(0, gWorldMapWeatherWinTextureName, 2, 0);
-    gWorldMap->f188 = UiTexture_GetOrLoad(0, gWorldMapEriaWeatherTextureName, 2, 0);
-    gWorldMap->f18c = UiLayout_Load(gWorldMapWorldGraLayoutName, 1);
+    textureName = gWorldMapWinSys1TextureName;
+    UiTexture_GetOrLoad(0, textureName, 2, 0);
+    textureName = gWorldMapWinSys2TextureName;
+    UiTexture_GetOrLoad(0, textureName, 2, 0);
+    textureName = gWorldMapWinSys3TextureName;
+    UiTexture_GetOrLoad(0, textureName, 2, 0);
+    textureName = gWorldMapWinMiskTextureName;
+    UiTexture_GetOrLoad(0, textureName, 2, 0);
+    textureName = gWorldMapWinEventTextureName;
+    UiTexture_GetOrLoad(0, textureName, 2, 0);
+    textureName = gWorldMapComFigureTextureName;
+    UiTexture_GetOrLoad(0, textureName, 2, 0);
+    textureName = gWorldMapComSignalTextureName;
+    UiTexture_GetOrLoad(0, textureName, 2, 0);
+    textureName = gWorldMapWinTitleTextureName;
+    UiTexture_GetOrLoad(0, textureName, 3, 0);
+    gWorldMap->mapUnderTexture = UiTexture_GetOrLoad(0, gWorldMapMapUnderTextureName, 1, 0);
+    gWorldMap->worldGraTexture = UiTexture_GetOrLoad(0, gWorldMapWorldGraTextureName, 1, 0);
+    gWorldMap->worldWinTexture = UiTexture_GetOrLoad(0, gWorldMapWorldWinTextureName, 2, 0);
+    gWorldMap->weatherWinTexture = UiTexture_GetOrLoad(0, gWorldMapWeatherWinTextureName, 2, 0);
+    gWorldMap->areaWeatherTexture = UiTexture_GetOrLoad(0, gWorldMapEriaWeatherTextureName, 2, 0);
+    gWorldMap->worldGraLayoutResource = UiLayout_Load(gWorldMapWorldGraLayoutName, 1);
     data_0212f280 = UiLayout_Load(gWorldMapHelpLayoutName, 2);
     WAIT(UiResource_AreLoadsComplete());
-    gWorldMap->h100 = SaveData_GetByteVariable(0x16);
-    gWorldMap->h102 = gWorldMap->h100;
-    gWorldMap->f110 = 0x3f800000;
-    gWorldMap->fec = 0;
-    gWorldMap->ff0 = 0;
-    h0 = FileEntry_OpenAndRead(gWorldMapSSelectPalettePath, 6);
-    h1 = FileEntry_OpenAndRead(gWorldMapS01PalettePath, 6);
-    h2 = FileEntry_OpenAndRead(gWorldMapSLocaPalettePath, 6);
-    h3 = FileEntry_OpenAndRead(gWorldMapWolrdBackPalettePath, 6);
-    h4 = FileEntry_OpenAndRead(gWorldMapWolrdBack2PalettePath, 6);
-    h5 = FileEntry_OpenAndRead(gWorldMapWorldMiniPath, 6);
-    h6 = FileEntry_OpenAndRead(gWorldMapWorldPath, 6);
+    gWorldMap->cursorAreaId = SaveData_GetByteVariable(0x16);
+    gWorldMap->viewAreaId = gWorldMap->cursorAreaId;
+    gWorldMap->zoomBits = 0x3f800000;
+    gWorldMap->scrollX = 0;
+    gWorldMap->scrollY = 0;
+    selectPaletteFile = FileEntry_OpenAndRead(gWorldMapSSelectPalettePath, 6);
+    normalPaletteFile = FileEntry_OpenAndRead(gWorldMapS01PalettePath, 6);
+    locaPaletteFile = FileEntry_OpenAndRead(gWorldMapSLocaPalettePath, 6);
+    worldBackPaletteFile = FileEntry_OpenAndRead(gWorldMapWolrdBackPalettePath, 6);
+    worldBack2PaletteFile = FileEntry_OpenAndRead(gWorldMapWolrdBack2PalettePath, 6);
+    worldMiniFile = FileEntry_OpenAndRead(gWorldMapWorldMiniPath, 6);
+    worldPointFile = FileEntry_OpenAndRead(gWorldMapWorldPath, 6);
     if (func_020918b4() != 0) {
-        h7 = FileEntry_OpenAndRead(gWorldMapShipLinePath, 6);
-        if (gWorldMap->h100 == 9) {
-            h8 = FileEntry_OpenAndRead(gWorldMapAirLine2TexturePath, 6);
+        shipLineFile = FileEntry_OpenAndRead(gWorldMapShipLinePath, 6);
+        if (gWorldMap->cursorAreaId == 9) {
+            airLineTextureFile = FileEntry_OpenAndRead(gWorldMapAirLine2TexturePath, 6);
         } else {
-            h8 = FileEntry_OpenAndRead(gWorldMapAirLine1TexturePath, 6);
+            airLineTextureFile = FileEntry_OpenAndRead(gWorldMapAirLine1TexturePath, 6);
         }
     } else {
-        h7 = 0;
-        h8 = h7;
+        shipLineFile = 0;
+        airLineTextureFile = shipLineFile;
     }
-    z0 = FileEntry_GetSize(h0);
-    z1 = FileEntry_GetSize(h1);
-    z2 = FileEntry_GetSize(h2);
-    z3 = FileEntry_GetSize(h3);
-    FileEntry_GetSize(h4);
-    gWorldMap->fc0 = h0->f10;
-    gWorldMap->fc4 = h1->f10;
-    gWorldMap->fc8 = h2->f10;
-    gWorldMap->fcc = h3->f10;
-    gWorldMap->fd0 = h4->f10;
-    gWorldMap->fd4 = h5->f10;
-    gWorldMap->fd8 = (D *)h6->f10;
-    if (h7 == 0) {
-        r = 0;
-        gWorldMap->fe4 = (s32)r;
+    selectPaletteFileBytes = FileEntry_GetSize(selectPaletteFile);
+    normalPaletteFileBytes = FileEntry_GetSize(normalPaletteFile);
+    locaPaletteFileBytes = FileEntry_GetSize(locaPaletteFile);
+    worldBackPaletteFileBytes = FileEntry_GetSize(worldBackPaletteFile);
+    FileEntry_GetSize(worldBack2PaletteFile);
+    gWorldMap->selectPaletteData = selectPaletteFile->readBuffer;
+    gWorldMap->normalPaletteData = normalPaletteFile->readBuffer;
+    gWorldMap->locaPaletteData = locaPaletteFile->readBuffer;
+    gWorldMap->worldBackPaletteData = worldBackPaletteFile->readBuffer;
+    gWorldMap->worldBack2PaletteData = worldBack2PaletteFile->readBuffer;
+    gWorldMap->worldMiniData = worldMiniFile->readBuffer;
+    gWorldMap->worldPointTable = (WorldMapPointTableAccess *)worldPointFile->readBuffer;
+    if (shipLineFile == 0) {
+        airLineTextureData = 0;
+        gWorldMap->shipLineData = (s32)airLineTextureData;
     } else {
-        gWorldMap->fe4 = h7->f10;
-        r = (R *)h8->f10;
+        gWorldMap->shipLineData = shipLineFile->readBuffer;
+        airLineTextureData = (AirLineTextureFileAccess *)airLineTextureFile->readBuffer;
     }
     WAIT(FileEntry_AreAllDone());
-    FileEntry_Close(h0);
-    FileEntry_Close(h1);
-    FileEntry_Close(h2);
-    FileEntry_Close(h3);
-    FileEntry_Close(h4);
-    FileEntry_Close(h5);
-    FileEntry_Close(h6);
-    if (h7 != 0) {
-        FileEntry_Close(h7);
-        FileEntry_Close(h8);
+    FileEntry_Close(selectPaletteFile);
+    FileEntry_Close(normalPaletteFile);
+    FileEntry_Close(locaPaletteFile);
+    FileEntry_Close(worldBackPaletteFile);
+    FileEntry_Close(worldBack2PaletteFile);
+    FileEntry_Close(worldMiniFile);
+    FileEntry_Close(worldPointFile);
+    if (shipLineFile != 0) {
+        FileEntry_Close(shipLineFile);
+        FileEntry_Close(airLineTextureFile);
     }
-    gWorldMap->bfc = func_020a3828(gWorldMap->f178, gWorldMap->fc0, z0);
-    gWorldMap->bfd = func_020a3828(gWorldMap->f178, gWorldMap->fc4, z1);
-    gWorldMap->bfe = func_020a3828(gWorldMap->f178, gWorldMap->fc8, z2);
-    gWorldMap->bff = func_020a3828(gWorldMap->f184, gWorldMap->fcc, z3);
+    gWorldMap->selectedPaletteSlot = func_020a3828(gWorldMap->worldGraTexture, gWorldMap->selectPaletteData, selectPaletteFileBytes);
+    gWorldMap->normalPaletteSlot = func_020a3828(gWorldMap->worldGraTexture, gWorldMap->normalPaletteData, normalPaletteFileBytes);
+    gWorldMap->locaPaletteSlot = func_020a3828(gWorldMap->worldGraTexture, gWorldMap->locaPaletteData, locaPaletteFileBytes);
+    gWorldMap->mapUnderPaletteSlot = func_020a3828(gWorldMap->mapUnderTexture, gWorldMap->worldBackPaletteData, worldBackPaletteFileBytes);
     for (;;) {
-        if (UiTexture_PollTransfers(gWorldMap->f178, 0) != 0 && UiTexture_PollTransfers(gWorldMap->f184, 0) != 0) break;
-        self->cb(1);
+        if (UiTexture_PollTransfers(gWorldMap->worldGraTexture, 0) != 0 && UiTexture_PollTransfers(gWorldMap->mapUnderTexture, 0) != 0) break;
+        self->taskCallback(1);
     }
-    if (h7 != 0) {
-        u8 *q;
+    if (shipLineFile != 0) {
+        u8 *paletteData;
         s32 off;
-        l.a = 0;
-        l.b = r->s0;
-        l.c = r->s2;
-        l.d = r->b4;
-        l.e = 1;
-        q = r->d;
-        q += r->w8;
-        gWorldMap->fe8 = func_020a4120(&l, r->d, gWorldMapAirLineTextureKey, 1);
-        func_020a3828(gWorldMap->fe8, (s32)q, r->s6);
+        textureDescriptor.a = 0;
+        textureDescriptor.b = airLineTextureData->s0;
+        textureDescriptor.c = airLineTextureData->s2;
+        textureDescriptor.d = airLineTextureData->b4;
+        textureDescriptor.e = 1;
+        paletteData = airLineTextureData->d;
+        paletteData += airLineTextureData->paletteByteOffset;
+        gWorldMap->fe8 = func_020a4120(&textureDescriptor, airLineTextureData->d, gWorldMapAirLineTextureKey, 1);
+        func_020a3828(gWorldMap->fe8, (s32)paletteData, airLineTextureData->s6);
         WAIT(UiResource_AreLoadsComplete());
         {
             s32 i;
-            Pt *pts;
+            WorldMapPointAccess *pts;
             s32 x;
-            pts = gWorldMap->fd8->pts;
+            pts = gWorldMap->worldPointTable->pts;
             i = gWorldMapAreaPointIndices[9];
             x = pts[i].x;
             pts = &pts[i];
             gWorldMap->h8880 = x - 4;
-            gWorldMap->h8882 = pts->y - r->s2 + 4;
+            gWorldMap->h8882 = pts->y - airLineTextureData->s2 + 4;
         }
         gWorldMap->h8884 = 0xc8;
-        gWorldMap->h8886 = r->s2;
-        Mem_Free(r);
+        gWorldMap->h8886 = airLineTextureData->s2;
+        Mem_Free(airLineTextureData);
         gWorldMap->f170 = UiObj_Create(0, 0x7c, WorldMap_HandleAirLineMessage, 0);
         UiObj_ShowTree(gWorldMap->f170);
     }
@@ -313,60 +313,60 @@ void WorldMap_Init(Self *self)
     WAIT(SystemData_PollLoads());
     func_020e0f28();
     func_020f535c();
-    gWorldMap->f13c = func_020cb1d4(0);
-    gWorldMap->f140 = func_020cb20c(0);
-    gWorldMap->f144 = UiObj_Create(0, 0x7c, WorldMap_HandleMapViewMessage, 0);
-    gWorldMap->f148 = UiObj_Create(0, 0x7c, WorldMap_HandleAreaTextureMessage, 0);
-    gWorldMap->f16c = UiObj_Create(0, 0x7c, WorldMap_HandleAreaViewOverlayMessage, 0);
+    gWorldMap->areaNodeRanges = func_020cb1d4(0);
+    gWorldMap->nodeDefinitions = func_020cb20c(0);
+    gWorldMap->mapViewWindow = UiObj_Create(0, 0x7c, WorldMap_HandleMapViewMessage, 0);
+    gWorldMap->areaTextureWindow = UiObj_Create(0, 0x7c, WorldMap_HandleAreaTextureMessage, 0);
+    gWorldMap->areaViewOverlayWindow = UiObj_Create(0, 0x7c, WorldMap_HandleAreaViewOverlayMessage, 0);
     gWorldMap->f14c = UiObj_Create(0, 0x7c, func_ov003_02135b84, 0);
     gWorldMap->f150 = UiObj_Create(0, 0x7c, func_ov003_02135c48, 0);
     gWorldMap->f154 = UiObj_Create(0, 0x7c, func_ov003_02135d80, 0);
     gWorldMap->f158 = UiObj_Create(0, 0x7c, func_ov003_02135eb8, 0);
     gWorldMap->f15c = UiObj_Create(0, 0x7c, func_ov003_02135ff0, 0);
-    gWorldMap->f164 = UiObj_Create(0, 0x7c, WorldMap_HandleNodeInfoPanelMessage, 0);
-    gWorldMap->f168 = UiObj_Create(0, 0x7c, WorldMap_HandleAreaInfoPanelMessage, 0);
-    gWorldMap->f174 = UiObj_Create(0, 0x1c0, WorldMap_HandleMenuButtonMessage, 0);
-    UiObj_ShowTree(gWorldMap->f144);
-    UiObj_ShowTree(gWorldMap->f148);
+    gWorldMap->nodeInfoPanel = UiObj_Create(0, 0x7c, WorldMap_HandleNodeInfoPanelMessage, 0);
+    gWorldMap->areaInfoPanel = UiObj_Create(0, 0x7c, WorldMap_HandleAreaInfoPanelMessage, 0);
+    gWorldMap->menuButton = UiObj_Create(0, 0x1c0, WorldMap_HandleMenuButtonMessage, 0);
+    UiObj_ShowTree(gWorldMap->mapViewWindow);
+    UiObj_ShowTree(gWorldMap->areaTextureWindow);
     UiObj_ShowTree(gWorldMap->f14c);
     UiObj_ShowTree(gWorldMap->f150);
     UiObj_ShowTree(gWorldMap->f154);
     UiObj_ShowTree(gWorldMap->f158);
     UiObj_ShowTree(gWorldMap->f15c);
-    UiObj_ShowTree(gWorldMap->f164);
-    UiObj_ShowTree(gWorldMap->f168);
-    UiObj_ShowTree(gWorldMap->f16c);
-    UiObj_ShowTree(gWorldMap->f174);
+    UiObj_ShowTree(gWorldMap->nodeInfoPanel);
+    UiObj_ShowTree(gWorldMap->areaInfoPanel);
+    UiObj_ShowTree(gWorldMap->areaViewOverlayWindow);
+    UiObj_ShowTree(gWorldMap->menuButton);
     WorldMap_SetNodeInfoPanelVisible(0);
     WorldMap_SetAreaInfoPanelVisible(0);
-    o = WorldMap_AllocateEffectSlot();
-    gWorldMap->f1bc = o;
-    o->f44 = 0x1000;
-    o->h2 = 0;
-    o->f4 = 0;
-    o->f8 = 0;
-    o->f48 = 0x15bf0;
-    o->f10 = func_020d0f00(4, o->f14, o->f4c);
-    func_020d0f0c(o->f10, 1);
-    o = WorldMap_AllocateEffectSlot();
-    gWorldMap->f1c0 = o;
-    o->f44 = 0x1000;
-    o->h2 = 0;
-    o->f4 = 0;
-    o->f8 = 0;
-    if (h7 != 0) {
-        o->f48 = 0x15bf0;
-        o->f10 = func_020d0f00(0x10, o->f14, o->f4c);
-        func_020d0f0c(o->f10, 1);
-        if (gWorldMap->h100 == 9) o->f54 = -1; else o->f54 = 1;
+    effectSlot = WorldMap_AllocateEffectSlot();
+    gWorldMap->cursorEffectSlot = effectSlot;
+    effectSlot->scale = 0x1000;
+    effectSlot->transformMode = 0;
+    effectSlot->positionX = 0;
+    effectSlot->positionY = 0;
+    effectSlot->depth = 0x15bf0;
+    effectSlot->effectHandle = func_020d0f00(4, effectSlot->transformMatrix, effectSlot->f4c);
+    func_020d0f0c(effectSlot->effectHandle, 1);
+    effectSlot = WorldMap_AllocateEffectSlot();
+    gWorldMap->markerEffectSlot = effectSlot;
+    effectSlot->scale = 0x1000;
+    effectSlot->transformMode = 0;
+    effectSlot->positionX = 0;
+    effectSlot->positionY = 0;
+    if (shipLineFile != 0) {
+        effectSlot->depth = 0x15bf0;
+        effectSlot->effectHandle = func_020d0f00(0x10, effectSlot->transformMatrix, effectSlot->f4c);
+        func_020d0f0c(effectSlot->effectHandle, 1);
+        if (gWorldMap->cursorAreaId == 9) effectSlot->horizontalScaleMultiplier = -1; else effectSlot->horizontalScaleMultiplier = 1;
         WorldMap_SetMenuButtonVisible(0);
     } else {
-        o->f48 = 0x3adf8;
-        o->f10 = func_020d0f00(1, o->f14, o->f4c);
-        func_020d0f0c(o->f10, 1);
+        effectSlot->depth = 0x3adf8;
+        effectSlot->effectHandle = func_020d0f00(1, effectSlot->transformMatrix, effectSlot->f4c);
+        func_020d0f0c(effectSlot->effectHandle, 1);
         gWorldMap->f2d8 = 1;
         gWorldMap->f2dc = gWorldMap->f2d8;
-        func_020d0f0c(o->f10, gWorldMap->f2d8);
+        func_020d0f0c(effectSlot->effectHandle, gWorldMap->f2d8);
     }
     if ((func_02100c70() & 1) == 0) {
         gWorldMap->f8470 = EventAudio_LoadMidi(0x26);
@@ -378,7 +378,7 @@ void WorldMap_Init(Self *self)
         WorldMap_ResetCursorToArea(a, SaveData_GetByteVariable(0x16));
     }
     Task_SetPostCallback(self, WorldMap_UpdateEffectTransformsAndTextPosition);
-    self->cb(2);
+    self->taskCallback(2);
     if (gWorldMap->f8470 != 0) {
         SndPlayer_Start(gWorldMap->f8470, 0);
     }
