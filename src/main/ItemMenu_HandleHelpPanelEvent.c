@@ -20,7 +20,7 @@ typedef struct { u32 f0; u32 layoutResource; ItemMenuModeAccess *listState; } It
 
 extern char abs_000023de[];
 extern ItemMenuControlAccess data_02132410;
-extern const UiTransitionConfigCopy data_0211b808;
+extern const UiTransitionConfigCopy gItemMenuHelpPanelTransitionStorage;
 extern UiLayoutBoundsAccess *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void UiObj_SetRect(ItemMenuHelpPanelAccess *, s32, s32, u32, u32);
 extern void UiObj_ConfigureTransitions(ItemMenuHelpPanelAccess *, UiTransitionConfigCopy *);
@@ -48,7 +48,7 @@ s32 ItemMenu_HandleHelpPanelEvent(ItemMenuHelpPanelAccess *self, UiObjectMessage
             layout = UiElements_BuildFromLayout(self->f24, layoutResource, 5, self);
         }
         UiObj_SetRect(self, layout->x, layout->y, layout->width, layout->height);
-        transitions = data_0211b808;
+        transitions = gItemMenuHelpPanelTransitionStorage;
         UiObj_ConfigureTransitions(self, &transitions);
         self->f84 &= ~2;
         self->helpTextStorage = -1;

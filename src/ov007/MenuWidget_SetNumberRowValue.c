@@ -3,7 +3,7 @@
 extern void *UiElement_FindById(void *, int);
 extern void UiNumber_UpdateDigitImages(void *, int, int, int, u32);
 
-void func_ov007_0213bda0(u8 *a, u32 b)
+void MenuWidget_SetNumberRowValue(u8 *a, u32 b)
 {
     if (a == 0) {
         return;

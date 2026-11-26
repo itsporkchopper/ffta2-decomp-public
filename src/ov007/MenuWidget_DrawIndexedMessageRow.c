@@ -5,7 +5,7 @@ typedef struct { u32 pad[2]; u32 pad2 : 22; u32 f : 1; s16 x; s16 y; } B;
 extern B *UiElement_FindById(void *p, u32 i);
 extern void UiText_SetMessage(B *b, u32 id, u32 z);
 
-u32 func_ov007_02137410(u8 *p, void *l, u32 unused, u32 idx)
+u32 MenuWidget_DrawIndexedMessageRow(u8 *p, void *l, u32 unused, u32 idx)
 {
     u32 v = *(u8 *)(idx + *(u32 *)(p + 0x90));
     B *a = UiElement_FindById(l, 5);

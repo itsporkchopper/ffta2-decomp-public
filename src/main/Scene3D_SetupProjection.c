@@ -2,8 +2,8 @@
 typedef struct { s32 a, b, c; } V3;
 typedef struct { u16 h; u16 pad; s32 a; s32 b; } D34;
 extern D34 data_0212f034;
-extern const V3 data_0211a91c;
-extern const V3 data_0211a928;
+extern const V3 gScene3DProjectionLookAtTarget;
+extern const V3 gScene3DProjectionLookAtUp;
 extern s32 Scene_GetCurrentId(void);
 extern void func_ov000_01ffd158(s32 a, s32 b, u32 c, void *d);
 extern s32 DualScreen3D_IsEnabled(void);
@@ -43,8 +43,8 @@ void Scene3D_SetupProjection(void) {
         func_020f9804();
         break;
     case 4: case 5: case 6: case 7: case 8: case 9: case 10:
-        v20 = data_0211a91c;
-        v14 = data_0211a928;
+        v20 = gScene3DProjectionLookAtTarget;
+        v14 = gScene3DProjectionLookAtUp;
         { s32 *p = (s32 *)&z; p[0] = 0; p[1] = 0; p[2] = 0; }
         G3i_OrthoW_(0, -0x1800, 0, -0x2000, 0, 0x80000, 0x1000, 1, func_0203c118());
         G3i_LookAt_(&z, &v14, &v20, 1, big);

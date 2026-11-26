@@ -16,7 +16,7 @@ extern s32 SndPlayer_FinishArchiveLoad(u32);
 extern u32 func_020a5278(void *, u32, s32);
 extern void ItemIcon_UnloadSlot(s32);
 extern void UiObj_CallHandler(u32, void *);
-extern u8 data_0211b164[];
+extern u8 gResourceLoadReadyMessageTemplate[];
 extern u8 data_0211e1ec[];
 extern u32 data_021316b4[];
 
@@ -31,7 +31,7 @@ typedef struct {
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
 void ResourceLoad_Poll(ResourceLoadGroupView *group) {
-    UiReadyMessage message = *(UiReadyMessage *)data_0211b164;
+    UiReadyMessage message = *(UiReadyMessage *)gResourceLoadReadyMessageTemplate;
     ResourceLoadEntry *entries;
     ResourceLoadEntry *entry;
     ResourceLoadEntry *scanEntries;

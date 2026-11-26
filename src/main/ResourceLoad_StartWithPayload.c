@@ -6,7 +6,7 @@ typedef struct ResourceLoadDescriptor { u8 type; u8 pad[3]; u32 p; } ResourceLoa
 typedef struct UiLoadMessage { u32 messageId; u32 w1; u32 w2; } UiLoadMessage;
 typedef struct ResourceLoadStartInfo { u8 descriptorCount; u8 pad[3]; ResourceLoadDescriptor *descriptors; u32 receiver; u32 payload; } ResourceLoadStartInfo;
 
-extern const UiLoadMessage data_0211b17c;
+extern const UiLoadMessage gResourceLoadStartMessageTemplate;
 extern u32 UiResource_GetTextureNameCount(u32 p);
 extern u32 UiTexture_FindByName(u32 p);
 extern u32 UiTexture_IsLoadRequestInactive();
@@ -27,7 +27,7 @@ u32 ResourceLoad_StartWithPayload(ResourceLoadDescriptor *descriptors, s32 n, u3
     s32 j;
     u8 expandedCount;
     s32 textureCount;
-    message = data_0211b17c;
+    message = gResourceLoadStartMessageTemplate;
     message.w1 = payload;
     if (descriptors == 0 || n == 0) {
         if (receiver != 0) UiObj_CallHandler(receiver, &message);

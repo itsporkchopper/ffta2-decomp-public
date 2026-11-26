@@ -21,7 +21,7 @@ extern u8 data_ov007_02142798[];
 extern u32 func_020e5540(void);
 extern void func_020e5560(void *);
 extern void func_0210691c(u32);
-extern void func_ov007_0213bd0c(void *);
+extern void MenuWidget_HideContentElements(void *);
 extern void func_ov007_0213bce0(void *, u32);
 
 void func_ov007_0213c610(O *o)
@@ -75,7 +75,7 @@ void func_ov007_0213c610(O *o)
         if (v == 5) {
             o->fd1 = 13;
             o->fd4 = 10;
-            func_ov007_0213bd0c(o->fec);
+            MenuWidget_HideContentElements(o->fec);
             return;
         }
         flag = 0;

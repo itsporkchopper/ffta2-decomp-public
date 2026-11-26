@@ -32,9 +32,9 @@ typedef struct {
 
 extern s32 (data_021299c4[]);
 extern s32 (data_021299bc[]);
-extern const u8 (data_0211c380[]);
+extern const u8 (gUiInlineGraphicDrawTextureKeyStorage[]);
 extern const u8 (gUiInlineGraphicRectIndices[]);
-extern const u8 (data_0211c354[]);
+extern const u8 (gUiInlineGraphicPaletteIndexStorage[]);
 extern struct { u32 pad0; u8 b4; } data_02129998;
 extern UiInlineTextureAccess *UiTexture_FindByName(const void *p);
 extern UiInlineTextureRect *UiTexture_GetRect(UiInlineTextureAccess *t, s32 i);
@@ -91,7 +91,7 @@ void UiInlineGraphic_DrawQuad(UiInlineGraphicDrawParameters *parameters)
         fmt = 3;
         break;
     default:
-        texture = UiTexture_FindByName(data_0211c380);
+        texture = UiTexture_FindByName(gUiInlineGraphicDrawTextureKeyStorage);
         id = drawParameters->graphicId;
         if (id >= 0x19 && id <= 0x1b) {
             data_02129998.b4++;
@@ -103,7 +103,7 @@ void UiInlineGraphic_DrawQuad(UiInlineGraphicDrawParameters *parameters)
             textureRect = UiTexture_GetRect(texture, gUiInlineGraphicRectIndices[id]);
         }
         szb = texture->h12;
-        sza = data_0211c354[drawParameters->graphicId];
+        sza = gUiInlineGraphicPaletteIndexStorage[drawParameters->graphicId];
         fmt = texture->textureFormat;
         textureWidthCode = texture->textureWidthCode;
         textureHeightCode = texture->textureHeightCode;

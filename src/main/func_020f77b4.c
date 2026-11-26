@@ -14,7 +14,7 @@ extern struct { u32 pad; u8 *p; } data_02131b7c;
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
 extern s32 func_ov007_0213d8f8(s32);
-extern void func_ov007_0213d9bc(void *, u16 *, u16 *, s32);
+extern void MenuWidget_MapTouchHitToPadInput(void *, u16 *, u16 *, s32);
 s32 func_020f77b4(O *o)
 {
     u16 a;
@@ -29,7 +29,7 @@ s32 func_020f77b4(O *o)
     if (!o->f84_3) return -1;
     r = &((R *)(data_02131b7c.p + 0x410))[data_02131b7c.p[0xd]];
     cnt = func_ov007_0213d8f8(data_02131b7c.p[1]);
-    func_ov007_0213d9bc(o->fd4, &a, &b, 0x100);
+    MenuWidget_MapTouchHitToPadInput(o->fd4, &a, &b, 0x100);
     if (b & 0x200) {
         if (r->h6 == 0) {
             if (a & 0x200) {

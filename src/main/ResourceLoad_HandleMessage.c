@@ -49,7 +49,7 @@ extern u32 data_021316c0[];
 extern u32 data_021316b4[];
 extern u32 data_0211e0f8[];
 extern u8 data_0211e0f4[];
-extern u32 data_0211b170[];
+extern u32 gResourceLoadCommonBankReplacementIds[];
 
 typedef struct { u8 type; u8 b1; u8 b2; u8 b3; u32 f4; } ResourceLoadDescriptor;
 typedef struct { u8 count; u8 pad[3]; ResourceLoadDescriptor *descriptors; u32 receiver; u32 payload; } ResourceLoadStartInfo;
@@ -272,7 +272,7 @@ s32 ResourceLoad_HandleMessage(ResourceLoadGroupView *groupObject, u32 *messageW
                     x9 = 0;
                     goto c9a;
                 b9a:
-                    if (q->f4 == data_0211b170[x9]) goto d9a;
+                    if (q->f4 == gResourceLoadCommonBankReplacementIds[x9]) goto d9a;
                     x9++;
                 c9a:
                     if ((u32)x9 < 3) goto b9a;
@@ -282,7 +282,7 @@ s32 ResourceLoad_HandleMessage(ResourceLoadGroupView *groupObject, u32 *messageW
                         goto c9b;
                     b9b:
                         {
-                            n = data_0211b170[x9];
+                            n = gResourceLoadCommonBankReplacementIds[x9];
                             if (Sound_HasCommonBank(n) != 0) {
                                 q->fc = n;
                                 Sound_UnloadCommonBanks(n);

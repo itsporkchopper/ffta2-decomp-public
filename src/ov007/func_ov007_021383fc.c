@@ -57,10 +57,10 @@ extern void func_ov007_02138278(A *a);
 extern void UiObj_SetRect(A *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ShowTree(A *a);
 extern void MenuWidget_Dismiss(void *p);
-extern void *func_ov007_02136dbc(u32 a, u32 b);
-extern void *func_ov007_02136f9c(u32 a);
+extern void *MenuWidget_CreateTextChoice(u32 a, u32 b);
+extern void *MenuWidget_CreateIndexedTextPanel(u32 a);
 extern u32 func_ov007_02137c84(u32 a, u32 b);
-extern void *func_ov007_02137b5c(u32 a, u32 b, It *c);
+extern void *MenuWidget_CreateList(u32 a, u32 b, It *c);
 extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, u32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern void func_ov007_0213dd40(void *p, u32 a);
@@ -140,18 +140,18 @@ u32 func_ov007_021383fc(A *a, u32 *m)
             if (a->pac != 0) {
                 MenuWidget_Dismiss(a->pac);
             }
-            a->pac = func_ov007_02136dbc(a->mode, a->s->cur);
+            a->pac = MenuWidget_CreateTextChoice(a->mode, a->s->cur);
         }
         if (a->f86 != 0) {
             if (a->pb0 != 0) {
                 MenuWidget_Dismiss(a->pb0);
             }
-            a->pb0 = func_ov007_02136f9c(func_ov007_02137c84(a->mode, a->f85));
+            a->pb0 = MenuWidget_CreateIndexedTextPanel(func_ov007_02137c84(a->mode, a->f85));
         }
         if (a->pb4 != 0) {
             MenuWidget_Dismiss(a->pb4);
         }
-        a->pb4 = func_ov007_02137b5c(a->f88, a->mode, &a->s->e[a->s->cur]);
+        a->pb4 = MenuWidget_CreateList(a->f88, a->mode, &a->s->e[a->s->cur]);
         UiTextPanel_SetGroupOffset(0, 0, 0);
         UiTextPanel_SetGroupOffset(2, 0, 0xad);
         UiTextPanel_Show(0, a->f88, 0x23de, 0);

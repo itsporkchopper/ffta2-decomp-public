@@ -51,7 +51,7 @@ typedef struct {
     u8 savedScroll[8];
 } ItemMenuListStateAccess;
 extern struct { u32 f0; u32 layoutResource; ItemMenuListStateAccess *listState; } data_02132410;
-extern const UiTransitionHalfwordPair data_0211b818[4];
+extern const UiTransitionHalfwordPair gItemMenuItemListTransitionStorage[4];
 extern u8 data_0211e1ec[];
 extern UiLayoutBoundsAccess *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
@@ -132,7 +132,7 @@ s32 ItemMenu_HandleItemListEvent(ItemMenuListPanelAccess *panel, s32 *message)
         if (i < panel->visibleRowCount) goto lb1;
         panel->rowTextureResource = func_020a5278(data_0211e1ec, panel->visibleRowCount, 3);
         func_020b0c04(panel->iconElement, panel->rowTextureResource);
-        transitions = *(UiTransitionConfigCopy *)data_0211b818;
+        transitions = *(UiTransitionConfigCopy *)gItemMenuItemListTransitionStorage;
         UiObj_ConfigureTransitions(panel, transitions.pairs);
         panel->b84 &= ~2;
         UiObj_ShowTree(panel);

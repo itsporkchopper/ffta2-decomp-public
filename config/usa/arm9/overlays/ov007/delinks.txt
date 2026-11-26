@@ -104,7 +104,7 @@ src/ov007/func_ov007_021391fc.c:
     complete
     .text       start:0x021391fc end:0x0213921c
 
-src/ov007/func_ov007_0213af90.c:
+src/ov007/MenuWidget_SetAttachedTextRowVisibility.c:
     complete
     .text       start:0x0213af90 end:0x0213afc8
 
@@ -124,7 +124,7 @@ src/ov007/func_ov007_021369cc.c:
     complete
     .text       start:0x021369cc end:0x02136a64
 
-src/ov007/func_ov007_02136dbc.c:
+src/ov007/MenuWidget_CreateTextChoice.c:
     complete
     .text       start:0x02136dbc end:0x02136df4
 
@@ -148,15 +148,15 @@ src/ov007/func_ov007_0213bce0.c:
     complete
     .text       start:0x0213bce0 end:0x0213bd0c
 
-src/ov007/func_ov007_0213c2f0.c:
+src/ov007/MenuWidget_CreateHitRegion.c:
     complete
     .text       start:0x0213c2f0 end:0x0213c310
 
-src/ov007/func_ov007_0213bdf4.c:
+src/ov007/MenuWidget_UpdateNumberRowImage.c:
     complete
     .text       start:0x0213bdf4 end:0x0213be30
 
-src/ov007/func_ov007_0213c09c.c:
+src/ov007/MenuWidget_CreateNumberRow.c:
     complete
     .text       start:0x0213c09c end:0x0213c0d4
 
@@ -164,7 +164,7 @@ src/ov007/func_ov007_021356b0.c:
     complete
     .text       start:0x021356b0 end:0x021356e8
 
-src/ov007/func_ov007_0213a280.c:
+src/ov007/MenuWidget_DrawStringListRow.c:
     complete
     .text       start:0x0213a280 end:0x0213a310
 
@@ -208,7 +208,7 @@ src/ov007/func_ov007_021335f8.c:
     complete
     .text       start:0x021335f8 end:0x02133624
 
-src/ov007/func_ov007_02136f9c.c:
+src/ov007/MenuWidget_CreateIndexedTextPanel.c:
     complete
     .text       start:0x02136f9c end:0x02136fd0
 
@@ -292,7 +292,7 @@ src/ov007/func_ov007_0213e984.c:
     complete
     .text       start:0x0213e984 end:0x0213e9b8
 
-src/ov007/func_ov007_0213d3dc.c:
+src/ov007/MenuWidget_HandleMessageRequestHostMessage.c:
     complete
     .text       start:0x0213d3dc end:0x0213d4f4
 
@@ -348,7 +348,7 @@ src/ov007/func_ov007_02139504.c:
     complete
     .text       start:0x02139504 end:0x0213953c
 
-src/ov007/func_ov007_021397cc.c:
+src/ov007/MenuWidget_CreateTextRow.c:
     complete
     .text       start:0x021397cc end:0x02139808
 
@@ -392,7 +392,7 @@ src/ov007/func_ov007_02139e98.c:
     complete
     .text       start:0x02139e98 end:0x0213a0e4
 
-src/ov007/func_ov007_02137410.c:
+src/ov007/MenuWidget_DrawIndexedMessageRow.c:
     complete
     .text       start:0x02137410 end:0x02137468
 
@@ -612,7 +612,7 @@ src/ov007/func_ov007_02137c24.c:
     complete
     .text       start:0x02137c24 end:0x02137c60
 
-src/ov007/func_ov007_02137b5c.c:
+src/ov007/MenuWidget_CreateList.c:
     complete
     .text       start:0x02137b5c end:0x02137b98
 
@@ -936,15 +936,15 @@ src/ov007/func_ov007_02141138.c:
     complete
     .text       start:0x02141138 end:0x0214116c
 
-src/ov007/func_ov007_0213bd0c.c:
+src/ov007/MenuWidget_HideContentElements.c:
     complete
     .text       start:0x0213bd0c end:0x0213bda0
 
-src/ov007/func_ov007_0213bda0.c:
+src/ov007/MenuWidget_SetNumberRowValue.c:
     complete
     .text       start:0x0213bda0 end:0x0213bdf4
 
-src/ov007/func_ov007_0213d9bc.c:
+src/ov007/MenuWidget_MapTouchHitToPadInput.c:
     complete
     .text       start:0x0213d9bc end:0x0213da58
 

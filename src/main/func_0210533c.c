@@ -8,7 +8,7 @@ typedef struct {
 
 extern u16 Pad_GetPressed(void);
 extern u16 Pad_GetRepeat(void);
-extern void func_ov007_0213d9bc(s32, u16 *, u16 *, s32);
+extern void MenuWidget_MapTouchHitToPadInput(s32, u16 *, u16 *, s32);
 extern u32 func_ov007_021420d0(s32);
 extern u32 func_ov007_02142100(s32);
 extern u32 func_ov007_021420ac(s32);
@@ -28,7 +28,7 @@ u32 func_0210533c(S *s)
     a[0] = Pad_GetRepeat();
     r7 = 0;
     r4 = r7;
-    func_ov007_0213d9bc(s->f9c, &a[1], &a[0], 0x100);
+    MenuWidget_MapTouchHitToPadInput(s->f9c, &a[1], &a[0], 0x100);
     if (a[0] & 0x200) {
         r5 = func_ov007_021420d0(s->fa0);
         r7 = 1;

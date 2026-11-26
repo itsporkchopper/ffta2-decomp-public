@@ -43,7 +43,7 @@ extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
 extern u32 HitRects_HasOtherHitAt(void *a, u32 b, u32 c);
 extern void UiObj_SendControlEvent(void *a, u32 b, u32 c);
 extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
-extern void func_ov007_0213af90(void *a, u32 b);
+extern void MenuWidget_SetAttachedTextRowVisibility(void *a, u32 b);
 extern void Sound_PlayMenuEffect(u32 a);
 extern void UiList_HandleInput(void *a, u32 b, u32 c, u32 d, u32 e);
 
@@ -141,7 +141,7 @@ void MenuWidget_HandleListFocusInput(S *a) {
         }
         if (r7) {
             a->f5 = 1;
-            func_ov007_0213af90(a, a->f2 == 0);
+            MenuWidget_SetAttachedTextRowVisibility(a, a->f2 == 0);
             Sound_PlayMenuEffect(8);
             return;
         }

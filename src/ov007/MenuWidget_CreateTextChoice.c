@@ -6,7 +6,7 @@ extern u32 UiObj_Create(u32 a, u32 b, void *c, void *d);
 typedef struct { u8 a; u8 b; } A;
 typedef struct { u32 x; void *p; u32 y; } B;
 
-u32 func_ov007_02136dbc(u8 a, u8 b)
+u32 MenuWidget_CreateTextChoice(u8 a, u8 b)
 {
     A s;
     B t;

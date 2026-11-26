@@ -35,7 +35,7 @@ typedef struct {
     u16 ha;
 } Z;
 
-extern const L data_0211b8a8;
+extern const L gItemSelectHelpPanelTransitionStorage;
 
 extern Z *UiElements_BuildFromLayout(void *a, void *b, s32 c, void *d);
 extern void ItemSelect_SetItemHelp(void *o, u32 v);
@@ -65,7 +65,7 @@ u32 ItemSelect_HandleHelpPanelEvent(O *o, Msg *m)
         *(u32 *)((u8 *)o + 0x80) = 0;
         ItemSelect_SetItemHelp(o, a->h0);
         UiObj_SetRect(o, z->h4, z->h6, z->h8, z->ha);
-        l = data_0211b8a8;
+        l = gItemSelectHelpPanelTransitionStorage;
         UiObj_ConfigureTransitions(o, &l);
         UiObj_ShowTree(o);
         break;

@@ -3,7 +3,7 @@
 extern void *UiElement_FindById(void *, int);
 extern void UiImage_SetTextureRectIndex(void *, int);
 
-void func_ov007_0213bdf4(u8 *a, u32 b)
+void MenuWidget_UpdateNumberRowImage(u8 *a, u32 b)
 {
     if (a == 0) {
         return;

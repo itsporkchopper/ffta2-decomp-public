@@ -90,8 +90,8 @@ extern void func_ov007_0213b340(void *);
 extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
 extern u32 func_ov007_021355f0(void);
-extern u32 func_ov007_021397cc(u32, u32, u32);
-extern void func_ov007_0213af90(void *, u32);
+extern u32 MenuWidget_CreateTextRow(u32, u32, u32);
+extern void MenuWidget_SetAttachedTextRowVisibility(void *, u32);
 extern void HitRects_Register(void *);
 extern void func_ov007_02139808(void *, u32);
 extern void UiObj_HideTree(void *);
@@ -232,9 +232,9 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
     }
     case 3:
         if (data_ov007_02142970[0] == 2 && func_ov007_021355f0() != 0) {
-            o->f3fc = (void *)func_ov007_021397cc((u8)(o->f309 - 1), 0x4310, 0);
+            o->f3fc = (void *)MenuWidget_CreateTextRow((u8)(o->f309 - 1), 0x4310, 0);
             if (o->f30a == 0xff) {
-                func_ov007_0213af90(o, 1);
+                MenuWidget_SetAttachedTextRowVisibility(o, 1);
             }
         }
         if (o->f30a == 0xff) {
@@ -280,7 +280,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
             case 0x8000:
                 if (o->f2ec_4 && o->f2ec_2 && o->f3fc != 0) {
                     o->f2ec_4 = 0;
-                    func_ov007_0213af90(o, 0);
+                    MenuWidget_SetAttachedTextRowVisibility(o, 0);
                 }
                 o->f85 = 6;
                 break;

@@ -22,7 +22,7 @@ typedef struct {
 } S;
 extern R *UiElement_FindById(u32 a, u32 b);
 extern void UiText_SetString(R *r, u32 a, u32 b);
-u32 func_ov007_0213a280(S *a, u32 b, u32 c, u32 d) {
+u32 MenuWidget_DrawStringListRow(S *a, u32 b, u32 c, u32 d) {
     R *r;
     if (!a->f1) {
         return 0;

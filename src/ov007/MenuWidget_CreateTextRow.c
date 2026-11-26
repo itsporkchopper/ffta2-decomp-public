@@ -5,7 +5,7 @@ extern void MenuWidget_HandleTextRowMessage(void);
 
 typedef struct { u32 x; void *p; u32 y; } T;
 
-void func_ov007_021397cc(u8 a, u16 b, u32 c)
+void MenuWidget_CreateTextRow(u8 a, u16 b, u32 c)
 {
     T t;
     struct { u8 a; u16 b; u32 c; } args;

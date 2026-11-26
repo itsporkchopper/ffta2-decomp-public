@@ -25,7 +25,7 @@ extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ShowTree(void *);
 extern u32 Stub_ReturnZero(void *, s32);
 extern void UiObj_Destroy(void *);
-u32 func_ov007_0213d3dc(O *a, M *m)
+u32 MenuWidget_HandleMessageRequestHostMessage(O *a, M *m)
 {
     u16 *p;
     switch (m->type) {

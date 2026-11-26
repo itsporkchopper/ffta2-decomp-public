@@ -3,7 +3,7 @@
 extern void *UiElement_FindById(void *, int);
 extern void UiElement_SetVisibleWithChildren(void *, int);
 
-void func_ov007_0213bd0c(u8 *a)
+void MenuWidget_HideContentElements(u8 *a)
 {
     if (a == 0) {
         return;

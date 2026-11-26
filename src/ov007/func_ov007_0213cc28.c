@@ -65,13 +65,13 @@ extern u8 func_ov007_021362d0(u32 a, u32 b);
 extern void func_ov007_0213cbf0(void *o, void *a, void *b);
 extern void func_ov007_0213b2e4(void *a, void *b);
 extern void func_ov007_0213b340(void *a);
-extern void func_ov007_0213bda0(void *a, u32 b);
-extern void func_ov007_0213bdf4(void *a, u32 b);
+extern void MenuWidget_SetNumberRowValue(void *a, u32 b);
+extern void MenuWidget_UpdateNumberRowImage(void *a, u32 b);
 extern void MenuWidget_Dismiss(void *a);
 extern void *func_ov007_02139504(u32 a, u32 b);
 extern void *func_ov007_0213bb5c(u8 a, u8 b, u16 c, u32 d, u32 e, u8 f, u32 g, u32 h, u32 i);
-extern void *func_ov007_0213c09c(u32 a, u32 b);
-extern void *func_ov007_0213c2f0(void);
+extern void *MenuWidget_CreateNumberRow(u32 a, u32 b);
+extern void *MenuWidget_CreateHitRegion(void);
 extern u32 MenuWidget_IsReady(void *a);
 extern void func_ov007_0213c4f0(void *o, u32 k);
 extern void func_ov007_0213c610(void *o);
@@ -133,8 +133,8 @@ u32 func_ov007_0213cc28(O *o, Ev *ev)
         func_ov007_0213b2e4(o->fec, &m);
         func_ov007_0213b340(o->fec);
         if (o->ff0 != 0) {
-            func_ov007_0213bda0(o->ff0, o->f89);
-            func_ov007_0213bdf4(o->ff0, o->f88);
+            MenuWidget_SetNumberRowValue(o->ff0, o->f89);
+            MenuWidget_UpdateNumberRowImage(o->ff0, o->f88);
         }
         o->fc_1 = 0;
         } else {
@@ -166,13 +166,13 @@ u32 func_ov007_0213cc28(O *o, Ev *ev)
                 if (o->ff0 != 0) {
                     MenuWidget_Dismiss(o->ff0);
                 }
-                o->ff0 = func_ov007_0213c09c(o->f89, o->f88);
+                o->ff0 = MenuWidget_CreateNumberRow(o->f89, o->f88);
             }
             if (o->fc_3) {
                 if (o->ff4 != 0) {
                     MenuWidget_Dismiss(o->ff4);
                 }
-                o->ff4 = func_ov007_0213c2f0();
+                o->ff4 = MenuWidget_CreateHitRegion();
             }
         }
         if (o != 0) {

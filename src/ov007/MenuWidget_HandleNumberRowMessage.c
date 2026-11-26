@@ -38,8 +38,8 @@ extern void UiObj_HideTree(void *o);
 extern void UiObj_Destroy(void *o);
 extern void *UiElement_FindById(void *a, u32 b);
 extern void UiNumber_UpdateDigitImages(void *, u32, u32, u32, u32);
-extern void func_ov007_0213bda0(void *, u32);
-extern void func_ov007_0213bdf4(void *, u32);
+extern void MenuWidget_SetNumberRowValue(void *, u32);
+extern void MenuWidget_UpdateNumberRowImage(void *, u32);
 extern u32 Stub_ReturnZero(void *o, u32 a);
 
 u32 MenuWidget_HandleNumberRowMessage(Obj *o, u32 *ev)
@@ -72,8 +72,8 @@ u32 MenuWidget_HandleNumberRowMessage(Obj *o, u32 *ev)
         ((u8 *)o)[0x85] = d[1];
         ((u8 *)o)[0x84] = d[0];
         UiNumber_UpdateDigitImages(UiElement_FindById((u8 *)o + 0x24, 6), 0xc, 1, 0, ((u8 *)o)[0x84]);
-        func_ov007_0213bda0(o, ((u8 *)o)[0x84]);
-        func_ov007_0213bdf4(o, ((u8 *)o)[0x85]);
+        MenuWidget_SetNumberRowValue(o, ((u8 *)o)[0x84]);
+        MenuWidget_UpdateNumberRowImage(o, ((u8 *)o)[0x85]);
         UiObj_SetRect(o, c->f4, c->f6, c->f8, c->fa);
         HitRects_Init((u8 *)o + 0x88);
         box[0] = o->f1c;

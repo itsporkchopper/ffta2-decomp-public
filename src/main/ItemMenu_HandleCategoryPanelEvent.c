@@ -45,7 +45,7 @@ typedef struct { UiTransitionHalfwordPair pairs[4]; } UiTransitionConfigCopy;
 typedef struct { u8 refreshRequested : 1; } ItemMenuRefreshBitAccess;
 
 extern ItemMenuControlAccess data_02132410;
-extern const UiTransitionConfigCopy data_0211b7f8;
+extern const UiTransitionConfigCopy gItemMenuCategoryPanelTransitionStorage;
 extern UiLayoutBoundsAccess *UiElements_BuildFromLayout(void *, u32, u32, void *);
 extern void UiObj_SetRect(ItemMenuCategoryPanelAccess *, s32, s32, u32, u32);
 extern UiElementGeometryAccess *UiElement_FindById(void *, u32);
@@ -94,7 +94,7 @@ s32 ItemMenu_HandleCategoryPanelEvent(ItemMenuCategoryPanelAccess *self, UiObjec
         self->fd0 = UiElement_FindById(self->f24, 9);
         HitRects_Init(self->hitRectStorage);
         self->buildHitRectsPending = 1;
-        transitions = data_0211b7f8;
+        transitions = gItemMenuCategoryPanelTransitionStorage;
         UiObj_ConfigureTransitions(self, &transitions);
         self->f84 &= ~2;
         UiObj_ShowTree(self);

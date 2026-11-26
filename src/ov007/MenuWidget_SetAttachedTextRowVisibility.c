@@ -8,7 +8,7 @@ typedef struct {
     void *p3fc;
 } S;
 extern void MenuWidget_SetTextRowChildVisibility(void *a, s32 b);
-void func_ov007_0213af90(S *a, u32 b) {
+void MenuWidget_SetAttachedTextRowVisibility(S *a, u32 b) {
     if (a->p3fc != 0) {
         a->f2 = b;
         MenuWidget_SetTextRowChildVisibility(a->p3fc, a->f2);

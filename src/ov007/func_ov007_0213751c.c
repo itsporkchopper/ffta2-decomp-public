@@ -7,7 +7,7 @@ extern void UiImage_SetTextureRectIndex(B *b, u32 v);
 extern void func_ov007_0213713c(void *l, u32 i);
 extern u32 func_ov007_021361d8(u32 a);
 extern u32 func_ov007_0213721c(void *p, void *l, u32 a, u32 b);
-extern u32 func_ov007_02137410(void *p, void *l, u32 a, u32 b);
+extern u32 MenuWidget_DrawIndexedMessageRow(void *p, void *l, u32 a, u32 b);
 extern u32 func_ov007_02137468(void *p, void *l, u32 a, u32 b);
 
 typedef struct { u8 pad[0x9e]; s16 a9e; u8 pad2[2]; s16 aa2; s16 aa4; s16 aa6; s16 aa8; } T;
@@ -41,7 +41,7 @@ u32 func_ov007_0213751c(u8 *p, void *l, u32 a2, u32 idx)
         }
         break;
     case 1:
-        if (func_ov007_02137410(p, l, a2, idx) == 0) {
+        if (MenuWidget_DrawIndexedMessageRow(p, l, a2, idx) == 0) {
             return flag;
         }
         break;

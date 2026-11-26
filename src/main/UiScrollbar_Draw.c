@@ -24,7 +24,7 @@ typedef struct UiScrollbarTextureAccess {
 } UiScrollbarTextureAccess;
 typedef struct UiScrollbarTextureRect { u16 x, y, width, height; } UiScrollbarTextureRect;
 
-extern const u8 data_0211c39c[];
+extern const u8 gUiScrollbarTextureKeyStorage[];
 extern UiScrollbarTextureAccess *UiTexture_FindByName(const void *p);
 extern UiScrollbarTextureRect *UiTexture_GetRect(UiScrollbarTextureAccess *t, s32 i);
 extern s32 UiTexture_GetPaletteAddress(UiScrollbarTextureAccess *t, s32 z);
@@ -81,7 +81,7 @@ void UiScrollbar_Draw(UiScrollbarDrawInfo *drawInfo)
     G3_Translate(drawInfo->x, drawInfo->y + 9, drawInfo->z);
     W(0x4000480, 0x7fff);
     trackHeight = height - 0x12;
-    texture = UiTexture_FindByName(data_0211c39c);
+    texture = UiTexture_FindByName(gUiScrollbarTextureKeyStorage);
     if (texture != 0) {
         textureRect = UiTexture_GetRect(texture, 0x26);
         x0 = textureRect ? textureRect->x : 0;

@@ -3,7 +3,7 @@
 extern void UiObj_Create(int, int, void *, void *);
 extern void MenuWidget_HandleNumberRowMessage(void);
 
-void func_ov007_0213c09c(u8 a, u8 b)
+void MenuWidget_CreateNumberRow(u8 a, u8 b)
 {
     struct { u32 x; u8 *p; u32 y; } s;
     u8 buf[4];

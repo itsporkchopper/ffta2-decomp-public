@@ -28,7 +28,7 @@ extern u32 func_ov007_0213c310(void *, u32);
 extern void func_ov007_0213c4f0(void *, u32);
 extern u32 func_ov007_021362d0(u32, u32);
 extern void func_ov007_0213a268(void *, u32);
-extern void func_ov007_0213bdf4(void *, u32);
+extern void MenuWidget_UpdateNumberRowImage(void *, u32);
 extern void Sound_PlayMenuEffect(u32);
 extern void MenuWidget_HandleListScrollInput(void *);
 
@@ -118,7 +118,7 @@ void func_ov007_0213c774(O *o)
                     func_ov007_0213a268(o->fec, func_ov007_021362d0(o->f84, o->f88));
                 }
                 if (o->ff0 != 0) {
-                    func_ov007_0213bdf4(o->ff0, o->f88);
+                    MenuWidget_UpdateNumberRowImage(o->ff0, o->f88);
                 }
                 Sound_PlayMenuEffect(8);
             }
