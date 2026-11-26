@@ -1,0 +1,105 @@
+{
+  "status": "MANDATORY_DURABLE_EVIDENCE_FOR_ACCEPTED12",
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/reviewed.tsv",
+      "sha256": "ee582c1850ff7348956402f75e74aed198e51b8ea5f97b0ed6c7ad80e0a1302e",
+      "bytes": 5044
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/history_screen.json",
+      "sha256": "3094490403d851ffa88ebc767592d2b14380dd47629e646fe89da44b9aeceb0f",
+      "bytes": 2925
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/neutral_research_hold_closures.json",
+      "sha256": "24640f5e0d8023d822915c9f750701a449f08d337e79d31acafd3e39055f543d",
+      "bytes": 1328
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/staging_slot_precision.json",
+      "sha256": "9da956fef18febed1dcacd30121e6a42d123e54335bab7332da68f97d55fdacc",
+      "bytes": 1109
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/donor_animation_creator_reuse.json",
+      "sha256": "361bbf28b116dfc9ff35177bdeb02722e7500f2ebe6a32784af4824e9696263d",
+      "bytes": 1027
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/ABI_and_operation_limits.json",
+      "sha256": "1a0af8a2f4c8f1f859be23c00ff3e698771fb818b743258890688d395fb063fe",
+      "bytes": 1738
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/semantic_review.json",
+      "sha256": "7cf90d48a45c7840b1b6dc0de0505713249c8291cfe282a21ff471759397f6e4",
+      "bytes": 6759
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/scope58_stage_bridge.json",
+      "sha256": "11feb135a25a2e4d40caaf8bc3eb4dd8c353cea916fca398841b19b4fa2915fb",
+      "bytes": 3958
+    }
+  ],
+  "retain_full_original_tables": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/prior_decision_objects/73974475c16bf8f3eaa1446c7a04910ae653430be8b497a284c48cded432c757.tsv",
+      "sha256": "73974475c16bf8f3eaa1446c7a04910ae653430be8b497a284c48cded432c757",
+      "bytes": 289
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/prior_decision_objects/22207e2d366e165a80d9d7abffd3d514d6ef8db97c299a7d002b17cb1e0ced17.tsv",
+      "sha256": "22207e2d366e165a80d9d7abffd3d514d6ef8db97c299a7d002b17cb1e0ced17",
+      "bytes": 869
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/evidence.md",
+      "sha256": "b3f0e278bc80389c98a4cd98b8937abe625e35c38062f929ca670f747a3b62f4",
+      "bytes": 8022
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/report.md",
+      "sha256": "30e9e174afe6e80cad913f99a3e632d0f65deaf07dae1c8cef6e4be5525a1e02",
+      "bytes": 338
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/report.md",
+      "sha256": "7ad804a7e7d94f86b18e1938cdfbb5a4f4ece25729fac259ae693c4e882c4998",
+      "bytes": 1251
+    }
+  ],
+  "proof_sections": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/physical_and_projection.json",
+      "sha256": "d09feed8ae3a52a77d3e70a20c455814ca7a5d2a042a6b2967c84d2a652c22a4",
+      "bytes": 253219
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/reuse_proof.json",
+      "sha256": "90553c3f74b4a993f192e6d929bc0edb112409951ad50e534bacf8622d14bfb7",
+      "bytes": 14986
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/chronology.json",
+      "sha256": "6b7ff2e6c01967bef66b40d608a2dad52716482b8d8aa0fdc13ecd4492af94e8",
+      "bytes": 5703
+    }
+  ],
+  "pin_author_boundary": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/final_metadata.json",
+      "sha256": "a5338838e4d28d70144548f494604093c824d9744863324637d1fd7508b5cb22",
+      "bytes": 3832
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/inventory.tsv",
+      "sha256": "ad4ec686130ff0afee6b8bc64e0cfd0c3b4f4e64f3555a9402a9e690da2c5a2d",
+      "bytes": 36372
+    }
+  ],
+  "preserve_current_Root_application_then_native_and_ROM_gate_as_separate_results": true,
+  "canonical_policy": "Append the12 independently accepted function rows only. Retain exact two earlier research-held rows/tables and separate neutral-mechanics closure; do not claim gameplay-purpose resolution or delete old decisions. No old canonical target decision exists."
+}

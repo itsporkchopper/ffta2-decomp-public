@@ -1,0 +1,101 @@
+{
+  "status": "PASS_EXACT_SIX_TYPED_SUPPORT_PROJECTIONS",
+  "Root_scope_application": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_apply/receipt.json",
+    "sha256": "81aae900083ecae6c9e9bb5ad8cf101660dbdcd8660da14f8e7c2e16a194faf3",
+    "bytes": 4808
+  },
+  "independent_scope_verdict": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/independent_sdk/verdict.json",
+    "sha256": "f708d966f087f515e21707e3cbb8602131528d0925b50bb4e6b9eb534ef0361e",
+    "bytes": 2009
+  },
+  "sources": [
+    {
+      "owner": "MenuUnitList_GetExtraEntry",
+      "before": {
+        "path": "src/ov011/MenuUnitList_GetExtraEntry.c",
+        "sha256": "cf65869e6567532f331a473f0f2c6c6e63dff562bfa701eb3efe67b49d470fe3",
+        "bytes": 246
+      },
+      "current": {
+        "path": "src/ov011/MenuUnitList_GetExtraEntry.c",
+        "sha256": "2604790deb4fafeb931c5d42569f7f36beb2d0931897b093700bad323e0f43aa",
+        "bytes": 308
+      },
+      "approved_scratch_sha256": "2604790deb4fafeb931c5d42569f7f36beb2d0931897b093700bad323e0f43aa"
+    },
+    {
+      "owner": "MenuUnitList_GetEntries",
+      "before": {
+        "path": "src/ov011/MenuUnitList_GetEntries.c",
+        "sha256": "c7d65c1aedeaf66dd3f991e8f7acbfee773fe085cb99ffb524d6e7320e7c4966",
+        "bytes": 243
+      },
+      "current": {
+        "path": "src/ov011/MenuUnitList_GetEntries.c",
+        "sha256": "0de0fadc8febae1e5312eeb7793397eb8b61a7b6964e6211b4528713bc41b1b9",
+        "bytes": 293
+      },
+      "approved_scratch_sha256": "0de0fadc8febae1e5312eeb7793397eb8b61a7b6964e6211b4528713bc41b1b9"
+    },
+    {
+      "owner": "MenuUnitList_GetSelectedIndex",
+      "before": {
+        "path": "src/ov011/MenuUnitList_GetSelectedIndex.c",
+        "sha256": "723ca1bfd1bd2963f47119676e53ec257ac0af30a382c26a11855105e82b55bc",
+        "bytes": 215
+      },
+      "current": {
+        "path": "src/ov011/MenuUnitList_GetSelectedIndex.c",
+        "sha256": "ea7aa5e2554b2be4dbb9669a542f00d8684ff9b0d7baffd1ecc970971b560007",
+        "bytes": 287
+      },
+      "approved_scratch_sha256": "ea7aa5e2554b2be4dbb9669a542f00d8684ff9b0d7baffd1ecc970971b560007"
+    },
+    {
+      "owner": "MenuUnitList_InitializeRuntime",
+      "before": {
+        "path": "src/ov011/MenuUnitList_InitializeRuntime.c",
+        "sha256": "8374bac0019cb211d8a8379c504f96d6400aee1d7671f32394514db7dbaecba7",
+        "bytes": 800
+      },
+      "current": {
+        "path": "src/ov011/MenuUnitList_InitializeRuntime.c",
+        "sha256": "aa052e8221a9391bf4901e095bbafd986841355adea96e51639f1e0abeb04ac6",
+        "bytes": 868
+      },
+      "approved_scratch_sha256": "aa052e8221a9391bf4901e095bbafd986841355adea96e51639f1e0abeb04ac6"
+    },
+    {
+      "owner": "MenuUnitList_GetCount",
+      "before": {
+        "path": "src/ov011/MenuUnitList_GetCount.c",
+        "sha256": "eb45a1a1af8e5ef2c5e7f75bcb087aec2e476eb744992e5be79cabe9c5cc35d2",
+        "bytes": 207
+      },
+      "current": {
+        "path": "src/ov011/MenuUnitList_GetCount.c",
+        "sha256": "c9233236536a8e32985f8b25d95d1beb229e187275288b6ba22f40c4d37607c7",
+        "bytes": 255
+      },
+      "approved_scratch_sha256": "c9233236536a8e32985f8b25d95d1beb229e187275288b6ba22f40c4d37607c7"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "before": {
+        "path": "src/ov011/MenuUnitSprite_CreateProjectedAnimation.c",
+        "sha256": "9bf869fe77f13d587058fcf02ad25f396fef0fba350f9a85af7ab17abd65d268",
+        "bytes": 1929
+      },
+      "current": {
+        "path": "src/ov011/MenuUnitSprite_CreateProjectedAnimation.c",
+        "sha256": "f64726ea851ec49ee5d1d0b40259abf8440e1162adde762269972ec4e3249bda",
+        "bytes": 2478
+      },
+      "approved_scratch_sha256": "f64726ea851ec49ee5d1d0b40259abf8440e1162adde762269972ec4e3249bda"
+    }
+  ],
+  "all12_targets_and25_alias_containers_unchanged": true,
+  "original_author48_snapshot_unchanged": true
+}

@@ -1,0 +1,118 @@
+{
+  "status": "TRUTHFUL_PEER_HELPER_DIAGNOSTICS_NO_COMPILER",
+  "initial_guards": [
+    {
+      "script": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/check_initial_log_format_guard.py",
+        "sha256": "c3e64dd1724a8168091a850339059bb8d169e53ce6e6e718d52934696e5b7ce3",
+        "bytes": 11719
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/initial_log_format_guard.log",
+        "sha256": "a43a97cdcbcdcb9ab14c1732ff261362409489f3c324c96f1311934f2521c3eb",
+        "bytes": 749
+      },
+      "chunk": "0977ce",
+      "exit_code": 1,
+      "boundary": "After author inventory replay, first brief log: wrong check-output MATCH regex. Actual logs are native-certified brief REGISTERED(matched)/score0/diffmatch; corrected schema only, no graph yet."
+    },
+    {
+      "script": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/check_initial_shared_scratch_path_guard.py",
+        "sha256": "f8ed9b1667b155706efa2343829110d003150e63ad75a209820011f39fb0eb98",
+        "bytes": 11741
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/initial_shared_scratch_path_guard.log",
+        "sha256": "6e85634d587e5be38610d4e6f90a77d9c501335f3a7add4dce36b1b3f73723f7",
+        "bytes": 1092
+      },
+      "chunk": "87c690",
+      "exit_code": 1,
+      "boundary": "Exact first Scope58 support current/scratch bytes passed; logical naming-root relative path assumption failed for shared main build scratch. Corrected only to exact resolved same shared path."
+    },
+    {
+      "script": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/check_initial_ambiguous_entry_guard.py",
+        "sha256": "544fb725810b569c42b888fe47e94602278659efc9cfa01a610918c64256a21e",
+        "bytes": 11896
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/initial_ambiguous_entry_guard.log",
+        "sha256": "22c0a71a28eaa9d11a7c26588e929f8e320ec8db73f198ef3a1e1e4205cbd0af",
+        "bytes": 386
+      },
+      "chunk": "fdd483",
+      "exit_code": 1,
+      "boundary": "All48 original envelopes and748+96 qualified words passed, then graph exposed two known multi-overlay shared-entry leads. Corrected to explicitly retain/exclude those exact2 from module-qualified incoming authority; no source/ROM input change."
+    },
+    {
+      "script": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/reuse_check_initial_source_copy_schema_guard.py",
+        "sha256": "40be1e1b7f2d6ea97bdb487e3e3b31afc357866c73f9d2978aea7bde0c8cc905",
+        "bytes": 3251
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/reuse_initial_source_copy_schema_guard.log",
+        "sha256": "33c40a68ff9acb3bea97a676547dcca3c5c2294a92f9a6e089acf794d5fe5ea2",
+        "bytes": 972
+      },
+      "chunk": "127ff7",
+      "exit_code": 1,
+      "boundary": "Historical source path drift detected before reuse proof emission; select exact archived peer-approved scratch copy instead of present original path."
+    },
+    {
+      "script": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/reuse_check_initial_proof_path_schema_guard.py",
+        "sha256": "5af3f8e03d4edb15a07f8b7b056d7b02716a7f7b48b8d040db4029b7eabb2597",
+        "bytes": 3269
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/reuse_initial_proof_path_schema_guard.log",
+        "sha256": "0a5c7345f055867b72b6301982674df13d1c81016ba07123253dee0b76f42fdc",
+        "bytes": 610
+      },
+      "chunk": "9fdd8e",
+      "exit_code": 1,
+      "boundary": "Twelve complete reuse projections passed; prior_proof stored as path string rather than pin object. Read actual path, retaining independently hash-pinned source/authority."
+    }
+  ],
+  "successful_checks": {
+    "physical": {
+      "script": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/check.py",
+        "sha256": "b4fa38149a079c8e2b61ee0f9a0fab826343ca225f5af638f0fb34068b9809de",
+        "bytes": 12252
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/check_run.log",
+        "sha256": "ddfd925fa32913d1d47b37fb4da56ebde20ed5080a5c37f404aff55791cd780b",
+        "bytes": 596
+      },
+      "session_id": 98935,
+      "terminal_chunk": "04ef87",
+      "exit_code": 0
+    },
+    "reuse": {
+      "script": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/reuse_check.py",
+        "sha256": "a72621ba6c9f20705ff4952588a51a2385ba7d507953f4b703c6737422b13b99",
+        "bytes": 3307
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/reuse_check_run.log",
+        "sha256": "4cac1b71e99a5463486fde5dff36ea4af77d6c5d37a9f799531094e3e4c062dc",
+        "bytes": 200
+      },
+      "terminal_chunk": "79ccc0",
+      "exit_code": 0
+    }
+  },
+  "ad_hoc_metadata_inspection_errors": [
+    "slots-only Edge has no __dict__; subsequently inspected explicit slots.",
+    "main relocs path is arm9/relocs.txt, not nonexistent arm9/main/relocs.txt.",
+    "Registry is tools/renames.txt, not nonexistent function_renames.tsv."
+  ],
+  "all_foreign_validators_imported": 0,
+  "compiler_native_graph_compilation_production_actions": 0
+}

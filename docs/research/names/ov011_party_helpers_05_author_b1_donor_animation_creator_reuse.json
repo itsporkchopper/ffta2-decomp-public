@@ -1,0 +1,14 @@
+{
+  "status": "EXACT_ROOT_SCOPE97_APPLIED_MATCH_OUTPUT_PLUS_CURRENT_GLOBAL_ALIASES",
+  "root_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/root_apply/receipt.json",
+    "sha256": "b44faef0a36cee9079af76568bbe0cd1e6674f0971189406dda8996413d29a99"
+  },
+  "scratch": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/root_apply/scratch/ov011/MenuUnitSprite_CreateAnimationFromEntry.c",
+    "sha256": "211804ecfe45b5ecea35559f0cf120394207df4420048aa9b9c714ec422677b6"
+  },
+  "current_sha256": "1d2bccadee16b08f234f1a4d869c41ced6ac979fc4339189b6491abbe024e370",
+  "copy": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/reused/src/ov011/MenuUnitSprite_CreateAnimationFromEntry.c",
+  "earlier_guard": "Actual66a8e1 exit1: older author raw fullbody fails current-byte composition because Scope97 renamed private identifiers; no body output/copy/proposal/compiler action at that guard. Use exact Root native scoped output instead, no invented earlier match."
+}

@@ -1,0 +1,16 @@
+{
+  "status": "ADDITIVE_STAGING_SLOT_AND_REUSE_PRECISION",
+  "initial_contract": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/first_body_contracts_pending_support.json",
+    "sha256": "f84d0561c0e9741215257cc1bfea065880d34bc574beec8e6581b57d7c939309",
+    "bytes": 3164
+  },
+  "staging": "The initial provisional extra-record language denotes actual entries[signed count+1] staging record, NOT GetExtraEntry at stored header+0xc. Exact BuildEntries and scoped CreateAnimationFromEntry contracts distinguish these. No whole-header or allocated capacity inference.",
+  "creator_reuse": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/donor_animation_creator_reuse.json",
+    "sha256": "361bbf28b116dfc9ff35177bdeb02722e7500f2ebe6a32784af4824e9696263d",
+    "bytes": 1027
+  },
+  "initial_failed_guard": "66a8e1 exit1 compared old generic model with current scoped source before body output; exact Root Scope97 native output followed by accepted global aliases passes. No compiler or proposed variant.",
+  "macro_or_type_source_changes": 0
+}

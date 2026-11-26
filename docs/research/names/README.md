@@ -227,3 +227,7 @@ reproduced all 187 identifier edits and verified 25 field spans.
 The [sprite and unit-list scoped ROM gate](ov011_menu_sprite_scope_01_full_gate.json)
 passed at `0715f630`. It verified twelve exact source hashes and all
 20 OV011 data exports.
+
+[More OV011 Party Menu helpers](ov011_party_helpers_05_evidence.md)
+records twelve reviewed names, 25 native source matches, and the
+exact distinction between the two observed staging entries.

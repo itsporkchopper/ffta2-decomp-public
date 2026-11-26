@@ -1,0 +1,1 @@
+Helpers05 author:12 neutral function aliases pending independent semantic approval. Two old research rows require explicit additive neutral closures, with policy/action meanings retained unknown.48models/25C50tokens12moves; exact original-ROM/ref and reversible global projection pinned. No production, compiler/native/cache/Git changes.

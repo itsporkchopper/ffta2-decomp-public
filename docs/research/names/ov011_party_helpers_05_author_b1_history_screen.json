@@ -1,0 +1,48 @@
+{
+  "status": "METADATA_HISTORY_LOOKUP_NOT_NEW_ACCEPTANCE",
+  "TSV_paths": 10395,
+  "unique_contents": 850,
+  "matched_contents": [
+    {
+      "content_sha256": "73974475c16bf8f3eaa1446c7a04910ae653430be8b497a284c48cded432c757",
+      "bytes": 289,
+      "copy": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/prior_decision_objects/73974475c16bf8f3eaa1446c7a04910ae653430be8b497a284c48cded432c757.tsv",
+      "rows": [
+        {
+          "line": 1,
+          "row": "func\tfunc_ov011_0213384c\t-\tdrop\tRaw selection-window state handler also switches parent state and initiates fixed-point map-view movement on selected ID14. Its enclosing33aa8 action/presentation and remaining choice branches remain unidentified; no forced placement/command-purpose alias.",
+          "row_sha256_no_LF": "b9fb774de23e615e6f9ded2db70e0d7713872dbfeb2163d80e8d7c82054ceaac",
+          "row_sha256_LF": "73974475c16bf8f3eaa1446c7a04910ae653430be8b497a284c48cded432c757"
+        }
+      ],
+      "observed_paths": [
+        "docs/research/names/ov011_party_recon_01b_author_unresolved.tsv",
+        "build/research/names/naming-pass1/ov011_party_recon_01/last_author/early_held.tsv",
+        "build/research/names/naming-pass1/ov011_party_recon_01/last_author/unresolved.tsv",
+        "build/research/names/naming-pass1/ov011_party_recon_01_docs_archive/ov011_party_recon_01b_author_unresolved.tsv"
+      ]
+    },
+    {
+      "content_sha256": "22207e2d366e165a80d9d7abffd3d514d6ef8db97c299a7d002b17cb1e0ced17",
+      "bytes": 869,
+      "copy": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/prior_decision_objects/22207e2d366e165a80d9d7abffd3d514d6ef8db97c299a7d002b17cb1e0ced17.tsv",
+      "rows": [
+        {
+          "line": 1,
+          "row": "func\tfunc_ov011_02133140\t-\tdrop\tComplete callback is a selected-record action/message and map-transition state machine,but decisive action helpers40548/40660/40700 and its property8/bit0x200 purpose are not established. Do not guess dismissal,service or another gameplay action.",
+          "row_sha256_no_LF": "6852fe3c72fb95f7c104b6d47dacdbc6677540140d5bcf65e682f74a5b5f7a52",
+          "row_sha256_LF": "886eb98df7f4e4c7592207c33facd9e8c44112ff5be80a18b273c894453a5ff4"
+        }
+      ],
+      "observed_paths": [
+        "docs/research/names/ov011_party_recon_01b_naming-pass1_ov011_recon_01_unresolved.tsv",
+        "build/research/names/naming-pass1/ov011_party_recon_01/first_author/initial/build/research/names/naming-pass1/ov011_recon_01_unresolved.tsv",
+        "build/research/names/naming-pass1/ov011_party_recon_01_docs_archive/ov011_party_recon_01b_naming-pass1_ov011_recon_01_unresolved.tsv",
+        "build/research/names/naming-pass1/ov011_recon_01_early_held.tsv",
+        "build/research/names/naming-pass1/ov011_recon_01_unresolved.tsv"
+      ]
+    }
+  ],
+  "canonical_overlap": 0,
+  "old_role_gaps_not_cleared": true
+}

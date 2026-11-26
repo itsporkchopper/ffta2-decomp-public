@@ -16,11 +16,11 @@ Live coverage is 3721/9961 named symbols, 3696 registry entries,
 3311 canonical rows (3216 accepts and 95 drops), and 8729 scoped
 bindings across 53 maps.
 
-Helpers05 has twelve independently reviewed names (562b0908), ready
-for the next source application. The World Map helper batch has five
-proposals and nine holds in independent review. Its cursor scope
-cohort has twelve native briefs and 256 declarations.
-The eleven comparator holds have durable follow-up evidence.
+Twelve Helpers05 names are applied with 25 native source matches
+(5bdce072) and await the ROM gate. The World Map helper batch has
+five proposals and nine holds in independent review. Fresh loader
+evidence records 59 OV003 data export bounds. World Map cursor
+scope investigation and the eleven comparator holds remain open.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

@@ -1,0 +1,11 @@
+{
+  "status": "PRESERVE_ALL_ORIGINAL_TYPES_EXPRESSIONS_AND_ABI",
+  "limits": {
+    "boundary": "The named RuntimeHeader remains36bytes; all references to+0x145/+0x148 are existing separate physical accessviews and cannot enlarge named owner or classify mixed Unit/tail storage. count+1 staging slot is not GetExtraEntry stored pointer; allocation/count quirks unchanged.",
+    "ABI": "33d98/32fc0/33140 retain all pointer/scalar views and raw callback/hidden operands. SpriteAnim_AttachInstance C definition has one operand while calls physically pass a second embedded instance. 336fc RequestOpen zero-C-operand call unchanged. 3e178 void definition returns physical raw creator result used by existing s32 caller; no repaired declaration/return. LayoutRelativeX underdeclared physical argument unchanged.",
+    "rows": "bd20 signed1-bit flags, u8 count/derived differences, temporary type mutation/restoration, zero progress divisor and fixed capacity16 vs up to0x42 metadata scan remain exact; no stat/job/race semantics. Both ListB declarations are larger than existing0x510 clear, so no blanket clear/unused declaration tail statement.",
+    "palette": "42d54 leaves counter unchanged on missing-animation return1; <-1 returns0 before missing test. Nonnegative updater may skip work with absent palette/sourcebuffer. Negative branch frees only when shared p18 is nonnull; no always-restores/always-frees guarantee. Task Kill marks existing task, no immediate free.",
+    "holds": "Old3384c enclosing-action purpose and old33140 rawmask policy stay unknown. Proposed neutral operation names request additive independent closure of known mechanics only; exact old rows/tables retained."
+  },
+  "no_source_variants_or_compiler": true
+}

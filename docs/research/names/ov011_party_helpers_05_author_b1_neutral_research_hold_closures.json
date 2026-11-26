@@ -1,0 +1,22 @@
+{
+  "status": "TWO_NEW_NEUTRAL_RESEARCH_HOLD_CLOSURES_REQUESTED_NOT_CANONICAL_OVERRIDE",
+  "history": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/history_screen.json",
+    "sha256": "3094490403d851ffa88ebc767592d2b14380dd47629e646fe89da44b9aeceb0f",
+    "bytes": 2925
+  },
+  "closures": [
+    {
+      "symbol": "func_ov011_0213384c",
+      "old_gap": "Enclosing33aa8 command/action/presentation and chosen14 purpose unidentified",
+      "stronger": "Fresh exact33aa8 proves actual selection-window state integration; proposed neutral polling name makes no placement/command/gameplay assertion. Raw choice0x0e and movement2 remain opaque.",
+      "request": "Peer must explicitly support this neutral bounded operation; preserve exact old row/table even if accepted."
+    },
+    {
+      "symbol": "func_ov011_02133140",
+      "old_gap": "Unknown40548/40660/40700 and property8 bit0x200 purpose",
+      "stronger": "Fresh40548 selected entry/equipment/record clear;40660 actual repack/cursor;40700 already accepted roster-copy with exact fresh receipt. Name explicitly includes record actions while property-bit meaning/service/dismissal policies remain unknown.",
+      "request": "Preserve old row and append separate neutral closure; no policy or canonical old-drop deletion."
+    }
+  ]
+}

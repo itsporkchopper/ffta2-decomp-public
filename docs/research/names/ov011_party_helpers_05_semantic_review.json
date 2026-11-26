@@ -1,0 +1,80 @@
+{
+  "status": "PASS_ALL12_NAMES_AND_REASONS_UNCHANGED",
+  "rows": [
+    {
+      "old": "func_ov011_0213384c",
+      "support": "Selection object state polling is the complete operation: actual state3 cycles units; state7 stores u16 choice; choice0x0e requests close/move2; state9 resets choice; state5 destroys handle and maps return2/6. Enclosing33aa8 consumes these raw results. No selection meaning, command program, service or scene identity claimed."
+    },
+    {
+      "old": "func_ov011_02132fc0",
+      "support": "Message1 resolves entry texture rect0x24 width and view offsets;8 refreshes view offsets;0xb builds texture draw descriptors for runtime entries whose property8 includes mask0x200. Complete renderer020a4698 establishes the rectangle operation. Unknown messages use unchanged zero stub. No property-bit gameplay or texture content inference."
+    },
+    {
+      "old": "func_ov011_0213ea98",
+      "support": "Physical LDRip/MOVr2,1/BXip tail adapter forwards r0/r1 unchanged to HandleUnitCycleInput. Full receiver returns0xb on blocked/no-change and0x11 on actual cycle; flag1 enables original projection callback. Source u16/u32 caller differences retained."
+    },
+    {
+      "old": "func_ov011_02142c10",
+      "support": "Reads signed byte runtime+0x145, adds1 then multiplies0x70 to locate donor. Creator CreateAnimationFromEntry writes the same slot. Target/donor p58 guards precede transfer; InitForProjection clears only embedded0x54 span, attaches target instance, updates position, stores shared signed+148=0x1f and clears donor pointer. GetExtraEntry reads separate header+0xc and BuildEntries optionally publishes a descriptor there. No capacity, allocation or storage ownership promise."
+    },
+    {
+      "old": "func_ov011_02142d54",
+      "support": "Order is shared counter<-1 return0, absent target animation return1 unchanged counter, negative path conditionally resets palette and frees p18 then sets-1, nonnegative calls tint with0x7fff/low8 counter and decrements. Main receiver may skip tint if source palette/buffer absent. PollTintTask only calls Task_Kill after result, not immediate free."
+    },
+    {
+      "old": "func_ov011_0213bd20",
+      "support": "Complete0x42-record scan builds16-byte unit-type choice rows, with exact filters, learning thresholds, message metadata, signed1-bit availability fields, temporary byte6 type mutation and three raw property deltas. Fallback creates current/0x34 rows or current-type row. Final grid selection uses stored type. No inferred job/race/stat taxonomy. u8 count, potential zero divisor, stale flags and partial previous clear/capacity limits remain."
+    },
+    {
+      "old": "func_ov011_02137a00",
+      "support": "Ability-list window preparation sets raw parent/list mode, requests row storage, builds group choices and ability rows, configures grid/selection, message text and icon/palette, window rectangle/hit rectangles, then requests message panel. No guaranteed successful allocation/display or broader policy identity."
+    },
+    {
+      "old": "func_ov011_02133140",
+      "support": "Complete messages1/3/6/8 coordinate actual unit-record actions, loads, message objects and map movement. Fresh40548 clears selected entry/animation/equipment/Unit record and40660 repacks/cursor; fresh CopySelectedUnitToRoster copies exact0x11c with existing result branches. Neutral record-action name covers both branches without dismissal/service/property8 policy. Signed flags, old-state and callback quirks preserved."
+    },
+    {
+      "old": "func_ov011_021336fc",
+      "support": "Builds14 distinct string-backed raw choice IDs in existing partial-cleared ListB, restores stored choice, passes stack configuration to allocating/registered02055ab0, requests open through zero-operand C declaration and sets current ID. No specific command taxonomy or success/input guarantee."
+    },
+    {
+      "old": "func_ov011_0213e178",
+      "support": "Mode-dependent choice ID/pointer construction and previous-request selection feed same actual selection object creator. Unsupported modes keep zero count. Caller ProcessViewRequest consumes physical r0; source void definition remains. Final original BL02055ab0 at0213e49c is followed only by ADDsp0x4c and pop r3-r6,pc: r0 survives. No explicit open call in this owner."
+    },
+    {
+      "old": "func_ov011_02133d98",
+      "support": "Actual equipment slot clear/set API calls apply low16 item replacement. Returned changed-slot mask controls temporary old-word refresh and accumulates into context+66. Helper f20 updates item/price path only in1..19b; f58 is guarded by mask/null. Phase5/delay0x20 and optional raw unit callback remain. No transaction, price success, ownership or valid index guarantee."
+    },
+    {
+      "old": "func_ov011_02134c58",
+      "support": "Three complete callers prove flag0 stride0x94 p88 and flag1 stride8 p; text widths take maximum with original minimum0x58/0x6c and sixth-row correction, then add8 and signed16 truncate. Stores list width/raw flags, computes placement from layout element and original underdeclared LayoutRelativeX, rebuilds hits. Null/index/truncation and physical operand quirks remain."
+    }
+  ],
+  "complete48_sources_read": true,
+  "extra_models_added": 0,
+  "neutral_research_closures": [
+    {
+      "old": "func_ov011_0213384c",
+      "accepted": "PartyMenu_PollSelectionWindowState",
+      "old_gap_still_held": "Enclosing action/selected0x0e purpose",
+      "authority": "Complete fresh33aa8 selector-state integration supports only neutral polling mechanics"
+    },
+    {
+      "old": "func_ov011_02133140",
+      "accepted": "PartyMenu_HandleUnitRecordActionMessage",
+      "old_gap_still_held": "Gameplay bit0x200/dismissal/service identity",
+      "authority": "Complete fresh40548/40660/CopySelectedUnitToRoster establish record action branch mechanics"
+    }
+  ],
+  "historic_rows_retained_exact": true,
+  "canonical_override_or_deletion_required": false,
+  "unqualified_main_entry_edges_excluded": true,
+  "ABI_limits": {
+    "attachment": "One-operand SpriteAnim_AttachInstance definition preserves physicalr1 into List_Append; no prototype repair.",
+    "view_creator": "void-C return vs s32 caller retains physical creator result inr0.",
+    "open_and_layout": "RequestOpen zero-C-operands and LayoutRelativeX omitted physical argument unchanged.",
+    "typed_storage": "Header36,Unit284,anonymous state16 and all per-TU larger/smaller access views unchanged; counter at+148 is not a newly claimed header field.",
+    "bitfields": "Signed1-bit and signed counter behavior preserved; no compiler bitfield correction or semantic boolean guarantee."
+  },
+  "per_TU_type_operator_argument_order_and_control_bytes_unchanged": true
+}
