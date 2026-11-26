@@ -9,17 +9,17 @@ extern void SaveData_SetFlag(u32 a, u32 b);
 
 void WorldMap_ResetAuctionPhaseFlags(void)
 {
-    u8 *f;
+    u8 *groupFlags;
     s32 n;
     s32 i;
-    u8 *g = func_020e89a0();
+    u8 *auctionSave = func_020e89a0();
     i = 0;
     goto cond;
 body:
-    f = g + 0x6c;
-    if (f[i] & 2) {
-        f[i] &= ~2;
-        f[i] |= 1;
+    groupFlags = auctionSave + 0x6c;
+    if (groupFlags[i] & 2) {
+        groupFlags[i] &= ~2;
+        groupFlags[i] |= 1;
     }
     i++;
 cond:

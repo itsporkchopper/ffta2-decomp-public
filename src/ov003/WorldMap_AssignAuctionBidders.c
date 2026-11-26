@@ -3,14 +3,14 @@
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
 
-typedef struct W { u8 pad[0x9c]; u8 f0 : 1; u8 f1 : 1; u8 f2 : 1; u8 f3 : 1; u8 f4 : 1; u8 f5 : 1; } W;
-typedef struct P { u8 pad[0xd]; u8 b[20]; } P;
+typedef struct WorldMapAuctionAssignmentSaveAccess { u8 pad[0x9c]; u8 f0 : 1; u8 f1 : 1; u8 f2 : 1; u8 f3 : 1; u8 f4 : 1; u8 f5 : 1; } WorldMapAuctionAssignmentSaveAccess;
+typedef struct WorldMapBidderSlotWeightsAccess { u8 pad[0xd]; u8 slotWeights[20]; } WorldMapBidderSlotWeightsAccess;
 extern u8 *gWorldMap;
 extern u8 data_021318e4[];
-extern W *func_020e89a0(void);
+extern WorldMapAuctionAssignmentSaveAccess *func_020e89a0(void);
 extern u8 *func_020cb7a8(u32 a);
 extern u8 *func_020cb738(u32 a);
-extern P *func_020cb6c4(u32 a);
+extern WorldMapBidderSlotWeightsAccess *func_020cb6c4(u32 a);
 extern void WorldMap_BuildAuctionBidderList(s32 a, s32 b, u32 c);
 extern s32 func_020e8b6c(void);
 extern u32 Rand_NextU32(u32 a);
@@ -22,21 +22,21 @@ extern void SaveData_SetFlag(u32 a, u32 b);
 
 void WorldMap_AssignAuctionBidders(void)
 {
-    s32 r5;
-    s32 r6;
-    s32 r7;
-    s32 r8;
-    u32 r9;
+    s32 passIndex;
+    s32 assignmentSlot;
+    s32 selectionWeight;
+    s32 candidateIndex;
+    u32 bidderId;
     s32 t;
-    P *p;
-    u8 *f;
+    WorldMapBidderSlotWeightsAccess *bidderWeights;
+    u8 *groupFlags;
     s32 neg;
     u8 *row;
     s32 j;
-    s32 sel;
-    W *base;
+    s32 selectedBidderId;
+    WorldMapAuctionAssignmentSaveAccess *auctionSave;
     s32 i;
-    base = func_020e89a0();
+    auctionSave = func_020e89a0();
     i = 0;
     goto icond;
 ibody:
@@ -44,80 +44,80 @@ ibody:
     neg = -1;
     goto jcond;
 jbody:
-    row = (u8 *)base + i * 5;
-    r6 = (s8)(row + j)[0x74];
-    if (r6 == 0) goto inext;
+    row = (u8 *)auctionSave + i * 5;
+    assignmentSlot = (s8)(row + j)[0x74];
+    if (assignmentSlot == 0) goto inext;
     switch (func_020cb7a8(i)[0]) {
     case 2:
-        if (base->f1 != 0) goto jnext;
+        if (auctionSave->f1 != 0) goto jnext;
         break;
     case 5:
-        if (base->f2 != 0) goto jnext;
+        if (auctionSave->f2 != 0) goto jnext;
         break;
     case 9:
-        if (base->f3 != 0) goto jnext;
+        if (auctionSave->f3 != 0) goto jnext;
         break;
     case 10:
-        if (base->f4 != 0) goto jnext;
+        if (auctionSave->f4 != 0) goto jnext;
         break;
     case 0x11:
-        if (base->f5 == 0) break;
+        if (auctionSave->f5 == 0) break;
         goto jnext;
     }
-    sel = neg;
-    WorldMap_BuildAuctionBidderList(r6, i, func_020cb7a8(i)[0]);
-    r5 = 0;
+    selectedBidderId = neg;
+    WorldMap_BuildAuctionBidderList(assignmentSlot, i, func_020cb7a8(i)[0]);
+    passIndex = 0;
     goto pcond;
 pbody:
-    r8 = 0;
+    candidateIndex = 0;
     goto scond;
 sbody:
-    r9 = data_021318e4[r8];
-    if (r5 == 5) {
-        sel = r9;
+    bidderId = data_021318e4[candidateIndex];
+    if (passIndex == 5) {
+        selectedBidderId = bidderId;
         goto sdone;
     }
-    r7 = func_020cb738(*(gWorldMap + r9 + 0x888a))[1];
-    p = func_020cb6c4(r9);
-    switch (r6) {
-    case 1: r7 += p->b[0]; break;
-    case 2: r7 += p->b[1]; break;
-    case 3: r7 += p->b[2]; break;
-    case 4: r7 += p->b[3]; break;
-    case 5: r7 += p->b[4]; break;
-    case 6: r7 += p->b[5]; break;
-    case 7: r7 += p->b[6]; break;
-    case 8: r7 += p->b[7]; break;
-    case 9: r7 += p->b[8]; break;
-    case 10: r7 += p->b[9]; break;
-    case 11: r7 += p->b[10]; break;
-    case 12: r7 += p->b[11]; break;
-    case 13: r7 += p->b[12]; break;
-    case 14: r7 += p->b[13]; break;
-    case 15: r7 += p->b[14]; break;
-    case 16: r7 += p->b[15]; break;
-    case 17: r7 += p->b[16]; break;
-    case 18: r7 += p->b[17]; break;
-    case 19: r7 += p->b[18]; break;
-    case 20: r7 += p->b[19]; break;
+    selectionWeight = func_020cb738(*(gWorldMap + bidderId + 0x888a))[1];
+    bidderWeights = func_020cb6c4(bidderId);
+    switch (assignmentSlot) {
+    case 1: selectionWeight += bidderWeights->slotWeights[0]; break;
+    case 2: selectionWeight += bidderWeights->slotWeights[1]; break;
+    case 3: selectionWeight += bidderWeights->slotWeights[2]; break;
+    case 4: selectionWeight += bidderWeights->slotWeights[3]; break;
+    case 5: selectionWeight += bidderWeights->slotWeights[4]; break;
+    case 6: selectionWeight += bidderWeights->slotWeights[5]; break;
+    case 7: selectionWeight += bidderWeights->slotWeights[6]; break;
+    case 8: selectionWeight += bidderWeights->slotWeights[7]; break;
+    case 9: selectionWeight += bidderWeights->slotWeights[8]; break;
+    case 10: selectionWeight += bidderWeights->slotWeights[9]; break;
+    case 11: selectionWeight += bidderWeights->slotWeights[10]; break;
+    case 12: selectionWeight += bidderWeights->slotWeights[11]; break;
+    case 13: selectionWeight += bidderWeights->slotWeights[12]; break;
+    case 14: selectionWeight += bidderWeights->slotWeights[13]; break;
+    case 15: selectionWeight += bidderWeights->slotWeights[14]; break;
+    case 16: selectionWeight += bidderWeights->slotWeights[15]; break;
+    case 17: selectionWeight += bidderWeights->slotWeights[16]; break;
+    case 18: selectionWeight += bidderWeights->slotWeights[17]; break;
+    case 19: selectionWeight += bidderWeights->slotWeights[18]; break;
+    case 20: selectionWeight += bidderWeights->slotWeights[19]; break;
     }
-    if (r7 > 99) r7 = 99;
-    if (r7 != 0) {
-        if (Rand_NextU32(0) % 100 <= (u32)r7) {
-            sel = r9;
+    if (selectionWeight > 99) selectionWeight = 99;
+    if (selectionWeight != 0) {
+        if (Rand_NextU32(0) % 100 <= (u32)selectionWeight) {
+            selectedBidderId = bidderId;
             goto sdone;
         }
     }
-    r8++;
+    candidateIndex++;
 scond:
-    if (r8 < func_020e8b6c()) goto sbody;
+    if (candidateIndex < func_020e8b6c()) goto sbody;
 sdone:
-    if (sel >= 0) goto pdone;
-    r5++;
+    if (selectedBidderId >= 0) goto pdone;
+    passIndex++;
 pcond:
-    if (r5 < 6) goto pbody;
+    if (passIndex < 6) goto pbody;
 pdone:
-    if (sel >= 0) func_020e8948(r6, sel & 0xff);
+    if (selectedBidderId >= 0) func_020e8948(assignmentSlot, selectedBidderId & 0xff);
 jnext:
     j++;
 jcond:
@@ -129,9 +129,9 @@ icond:
     j = 0;
     goto c1;
 b1:
-    f = (u8 *)base + 0x6c;
-    t = f[j];
-    if (t & 2) f[j] = t | 1;
+    groupFlags = (u8 *)auctionSave + 0x6c;
+    t = groupFlags[j];
+    if (t & 2) groupFlags[j] = t | 1;
     j++;
 c1:
     if (j < 8) goto b1;
@@ -161,9 +161,9 @@ c1:
     j = 0;
     goto c2;
 b2:
-    f = (u8 *)base + 0x6c;
-    t = f[j];
-    if (t & 2) f[j] = t & ~1;
+    groupFlags = (u8 *)auctionSave + 0x6c;
+    t = groupFlags[j];
+    if (t & 2) groupFlags[j] = t & ~1;
     j++;
 c2:
     if (j < 8) goto b2;
