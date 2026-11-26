@@ -1,0 +1,121 @@
+{
+  "status": "TWO_EXACT_PRIOR_COMPLETE_NATIVE_BACKED_MODELS_REUSED",
+  "models": [
+    {
+      "owner": "WorldMap_FaceMarkerTowardCursor",
+      "source": {
+        "original": {
+          "path": "src/ov003/WorldMap_FaceMarkerTowardCursor.c",
+          "sha256": "18522986c29811f403bc51f7cdb8b08111e3de3f60910942029f54a2b7600136",
+          "bytes": 770
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/reused_sources/src/ov003/WorldMap_FaceMarkerTowardCursor.c",
+          "sha256": "18522986c29811f403bc51f7cdb8b08111e3de3f60910942029f54a2b7600136",
+          "bytes": 770
+        }
+      },
+      "exact_prior_typed_copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/Root_scratch/ov003/WorldMap_FaceMarkerTowardCursor.c",
+        "sha256": "18522986c29811f403bc51f7cdb8b08111e3de3f60910942029f54a2b7600136",
+        "bytes": 770
+      },
+      "Root_check_receipt": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/root_check/receipt.json",
+          "sha256": "3c1321d352557ef8783e40aaf885a6dde0788c9f75db20f0d00b9575f8d852e6",
+          "bytes": 4737
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/reused_authorities/build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/root_check/receipt.json",
+          "sha256": "3c1321d352557ef8783e40aaf885a6dde0788c9f75db20f0d00b9575f8d852e6",
+          "bytes": 4737
+        }
+      },
+      "Root_check_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/root_check/rebind.log",
+          "sha256": "85dae24a2b29262d8a45a2a6169d8482138add4101403fe753b3700298ef569b",
+          "bytes": 79
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/reused_authorities/build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/root_check/rebind.log",
+          "sha256": "85dae24a2b29262d8a45a2a6169d8482138add4101403fe753b3700298ef569b",
+          "bytes": 79
+        }
+      },
+      "prior_selected_projection": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/Root_scratch_projection.json",
+          "sha256": "edf3681bca996e0dce24b63f372407607f0d68b0f783586f74c38f3f97e95a3c",
+          "bytes": 75562
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/reused_authorities/build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/Root_scratch_projection.json",
+          "sha256": "edf3681bca996e0dce24b63f372407607f0d68b0f783586f74c38f3f97e95a3c",
+          "bytes": 75562
+        }
+      },
+      "semantic": "Current complete accepted typed source puts cursor pointer at+0x1bc and marker at+0x1c0; exact twelve-source Root token/AST/native receipt backs the scoped projection. No producer or visual subtype is guessed from the function name."
+    },
+    {
+      "owner": "WorldMap_UpdateNodeStateEffect",
+      "source": {
+        "original": {
+          "path": "src/ov003/WorldMap_UpdateNodeStateEffect.c",
+          "sha256": "88a9acbe492f6c21b5d4a793afaccd9581a21dd57ffd649c9d1d7c1962f46524",
+          "bytes": 5022
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/reused_sources/src/ov003/WorldMap_UpdateNodeStateEffect.c",
+          "sha256": "88a9acbe492f6c21b5d4a793afaccd9581a21dd57ffd649c9d1d7c1962f46524",
+          "bytes": 5022
+        }
+      },
+      "prior_copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/fresh_receivers/src/ov003/WorldMap_UpdateNodeStateEffect.c",
+        "sha256": "88a9acbe492f6c21b5d4a793afaccd9581a21dd57ffd649c9d1d7c1962f46524",
+        "bytes": 5022
+      },
+      "Root_current_byte_exact_native": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/receipt.json",
+          "sha256": "799762eb5e7e165084271fd000acd79cfebe93ccef6feeecd653ee6ca65729bc",
+          "bytes": 1876
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/reused_authorities/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/receipt.json",
+          "sha256": "799762eb5e7e165084271fd000acd79cfebe93ccef6feeecd653ee6ca65729bc",
+          "bytes": 1876
+        }
+      },
+      "Root_native_log": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/WorldMap_UpdateNodeStateEffect.txt",
+          "sha256": "557ab7c7c93873683901860b3cf2a32ab5eb11925edf25d10125f744978ccb53",
+          "bytes": 568
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/reused_authorities/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/receivers/WorldMap_UpdateNodeStateEffect.txt",
+          "sha256": "557ab7c7c93873683901860b3cf2a32ab5eb11925edf25d10125f744978ccb53",
+          "bytes": 568
+        }
+      },
+      "prior_complete_model": {
+        "original": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/complete_models_ROM_ABI.json",
+          "sha256": "7b8b0ff5814b491c13f93c8b80dcee459ca2853bcf6a028cb98513aa87eade6e",
+          "bytes": 205011
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/reused_authorities/build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/complete_models_ROM_ABI.json",
+          "sha256": "7b8b0ff5814b491c13f93c8b80dcee459ca2853bcf6a028cb98513aa87eade6e",
+          "bytes": 205011
+        }
+      },
+      "semantic": "Complete existing node-state update confirms node+0xc/+0x10 coordinate use and raw effect choices/conditional depth variants. It does not establish the uninitialized creation-path node+4/+8 producer; that access view is explicitly qualified only as the cursor-coordinate source in EnterAreaView."
+    }
+  ],
+  "new_Root_briefs": 0,
+  "compiler_native_cache_actions": 0
+}

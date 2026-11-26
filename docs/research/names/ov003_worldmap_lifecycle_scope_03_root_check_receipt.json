@@ -1,0 +1,29 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "48bb89df1217240eec86e861d22bab9e62e213f4e30abebd503a287b3fd52e64",
+  "verdict_sha256": "5c143c4cbda6dff87b102f789692e01cfa09d1d9b75c389eac5127f63531917a",
+  "preceding_receipt_sha256": "7367d21b63b100c8fb54b1fd019467f02316a4a32cfe93529cdc34ee7ddb5597",
+  "originals": {
+    "src/ov003/WorldMap_Init.c": "d92903d7c8e2db6e75dad363ec46413ff0620642efbbc547ce74ce8b70fc5b3b",
+    "src/ov003/WorldMap_EnterAreaView.c": "ba00ace7faaf599082374ec9e6951539cb9d487db7165c29e5221ffce4e80814",
+    "src/ov003/WorldMap_HandleMapViewMessage.c": "cbc4898dc62720b9e8fae072c345b333eb79dfb2ac234c3a3e087d809c687643",
+    "src/ov003/WorldMap_ExitAreaView.c": "f0a7597eadb6f15398aab5e9e8a62344250257593a30ad15afb2e8310ef3c60f",
+    "src/ov003/WorldMap_LoadAreaMap.c": "d2f59573f3e3d72c366633304057bf5faa20869c68d97fc66d52236fe9fb0d3b"
+  },
+  "scratch": {
+    "ov003/WorldMap_EnterAreaView.c": "4e014ed43cd95800c7cd1f0056a8ca4c4a861fc2513084ffab078a2fe6313f11",
+    "ov003/WorldMap_ExitAreaView.c": "846c1165eba6c01a633c1af708b4d76f46aeaeb9dc709f327e1ddf67297f069c",
+    "ov003/WorldMap_HandleMapViewMessage.c": "a7ee0ce79f323e82c2b3f0c1d2b8f438b301f7158e4696cc528b334a7fcd1644",
+    "ov003/WorldMap_Init.c": "c5dd2e7e3cce5a6fe8e994476d14a22a17661a943d39f0552ef6de482d0a5854",
+    "ov003/WorldMap_LoadAreaMap.c": "89d9953652b55b6d8b5d0677a938404cb89d1dcad7ac323670a344173b5a1ae3"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/root_check/scratch",
+  "sources": {
+    "src/ov003/WorldMap_EnterAreaView.c": "4e014ed43cd95800c7cd1f0056a8ca4c4a861fc2513084ffab078a2fe6313f11",
+    "src/ov003/WorldMap_ExitAreaView.c": "846c1165eba6c01a633c1af708b4d76f46aeaeb9dc709f327e1ddf67297f069c",
+    "src/ov003/WorldMap_HandleMapViewMessage.c": "a7ee0ce79f323e82c2b3f0c1d2b8f438b301f7158e4696cc528b334a7fcd1644",
+    "src/ov003/WorldMap_Init.c": "c5dd2e7e3cce5a6fe8e994476d14a22a17661a943d39f0552ef6de482d0a5854",
+    "src/ov003/WorldMap_LoadAreaMap.c": "89d9953652b55b6d8b5d0677a938404cb89d1dcad7ac323670a344173b5a1ae3"
+  },
+  "log_sha256": "ee5e92077027345d6647354e5c73ba3003d0f3f97c056fa9d55f6e2cda859ca4"
+}

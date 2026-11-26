@@ -1,0 +1,14 @@
+{
+  "status": "PRE_CERTIFICATION_READ_RECORDED_NO_AUTHORITY_INFERRED",
+  "actual_chunk": "2a019a",
+  "actual_exit_code": 0,
+  "operation": "Combined declarations read also printed head32 of src/main/UiObj_SetRect.c before requested fresh authority arrived.",
+  "observed_source": {
+    "path": "src/main/UiObj_SetRect.c",
+    "sha256": "409277d2499464e86d2878c965a46208baed2ad05d9769b0e5db00978ddde42d",
+    "bytes": 408
+  },
+  "scope": "Lines1..32, complete small body shown except final brace if beyond32; not represented as a certified pre-read.",
+  "required_closure": "Fresh current native receiver receipt/log and source equality before selected-role use. Root was notified immediately.",
+  "new_proposals_compiler_native_cache_Git_or_production_actions": 0
+}

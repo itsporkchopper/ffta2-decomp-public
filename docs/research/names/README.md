@@ -394,3 +394,9 @@ and [application receipt](main_data_frontier05_ov007_application.json).
 The [main data and OV007 ROM gate](main_data_frontier05_ov007_full_gate.json)
 passed at `aea4e148`, verifying 52 C source hashes, 12 function extents,
 and 338 linked data exports.
+
+The World Map lifecycle pass names 245 scoped bindings across five C
+files, with nine associated record tags. All 1,050 source identifier
+edits matched natively. See the [scope map](ov003_worldmap_lifecycle_scope_03_map.tsv),
+[independent review](ov003_worldmap_lifecycle_scope_03_final_report.md)
+and [application receipt](ov003_worldmap_lifecycle_scope_03_root_apply_receipt.json).

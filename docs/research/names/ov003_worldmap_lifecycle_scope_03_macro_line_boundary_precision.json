@@ -1,0 +1,9 @@
+{
+  "status": "PRESERVED_INDEPENDENT_STATIC_LINE_BOUNDARY_GUARD_FAILURE",
+  "failed_helper": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/independent_b1/numeric_failed_macro_line_boundary.py",
+  "sha256": "ec18132ae9dd9010085bac79d92917c5f3f9cfd8aaaf76d6fe033d21b5f3161b",
+  "completed_checks_before_guard": "All245 chosen declaration identities,133 independent numeric field spans/26 parents,9 associated tags,590CLI partition and58map no-overlap checks passed.",
+  "failure": "Own macro-line checksum omitted terminating newline, while pinned author definition lines include it. All four raw definition bytes otherwise equal.",
+  "correction": "Hash exact full definition line including existing newline; inputs and planned names untouched.",
+  "compiler_native_source_variants": 0
+}

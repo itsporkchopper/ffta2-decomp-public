@@ -1,0 +1,98 @@
+{
+  "status": "AUTHOR_ESSENTIAL_DURABLE_REQUIREMENTS",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/map.tsv",
+    "sha256": "48bb89df1217240eec86e861d22bab9e62e213f4e30abebd503a287b3fd52e64",
+    "bytes": 44476
+  },
+  "Root_check_receipt": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/root_check/receipt.json",
+    "sha256": "03a2023bba8d71807311fa29f9253e2bb3c8476d18f4fb1e079b98303df131aa",
+    "bytes": 2203
+  },
+  "exact_copy_companions": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/map.tsv",
+      "sha256": "48bb89df1217240eec86e861d22bab9e62e213f4e30abebd503a287b3fd52e64",
+      "bytes": 44476
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/early_precision.json",
+      "sha256": "d8eafd0b72d6d6a24b3c469737829f5839e2e6cd0ab26a6701cf7b06ff4a8cea",
+      "bytes": 5962
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/macro_capture_plan.json",
+      "sha256": "acf24adb96149ff54462cb6737048c0bd09fef4524dbbcbf715ab9d0c4e338ae",
+      "bytes": 7333
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/receiver_reuse.json",
+      "sha256": "c3085d0fbecc03fdb808381cf6485f3ddf7a939e6b329a3f4a7aed905ae665db",
+      "bytes": 6535
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/read_provenance/premature_rect_inspection.json",
+      "sha256": "02306190ddf3987ce1883b90d0ffbb16c708d1d1d17e3931c168d3cbe5933a98",
+      "bytes": 766
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/independent_b1/GP_coordinate_precision.json",
+      "sha256": "dab7f1c413b477a20995930efe42a38965827109c2dfdaf36d448b66f5c5aede",
+      "bytes": 3913
+    }
+  ],
+  "full_verbatim_sections": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/evidence.md",
+      "sha256": "9255aa2ef9d6d6452d2fb3211474847c7d7854d32ca5037622eb46f4d9e8a8bb",
+      "bytes": 2295
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/report.md",
+      "sha256": "59e7559c3078da576eecdfdf48a89d5f5f2493b2cfc00e3bd0b9b89b3cf37a4c",
+      "bytes": 248
+    }
+  ],
+  "proof_sections": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/validation.json",
+      "sha256": "ccc63c27902f835e8a84334338d336149b07c98b4b5a5e6a47b2f63a3963d796",
+      "bytes": 1264
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/Root_scratch_projection.json",
+      "sha256": "bdcd0e5cc1192d8feb4c35aefba6ed17a4f4968f6621da366203309db90e0acb",
+      "bytes": 153857
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/complete_models_and_ROM.json",
+      "sha256": "6b3f01912a215da40163e80e97f8602d3073c992df2eb807423a13051476f9de",
+      "bytes": 128477
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/current_primary_history.json",
+      "sha256": "e6581da41baf736e0b030f097d7e68d54045b0c47e500e54d012279b82a18092",
+      "bytes": 13472
+    }
+  ],
+  "optional_exact_companions": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/field_spans.json",
+      "sha256": "f4765ccdcb46a3638c3b5789497f95a2b6ef3212d9f64221b3cbe07bcda08df4",
+      "bytes": 273138
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/semantic_plan.json",
+      "sha256": "6d95e7d1de5db872bf7ac5becef097a8fcfc2500a32ee88e9511a5a1846ceb6a",
+      "bytes": 198232
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/coverage.json",
+      "sha256": "4648206f86551da144dc58044c39dca9ceeb4379be766573a1bee70df781d4dd",
+      "bytes": 128809
+    }
+  ],
+  "preserve": "Original245 names/records,133whole spans,9 physical tags,raw node/texture/T8/H8 limits,actual Root1050 result,GP invocation-versus-token coordinates and premature-read chronology. No new global canonical decisions.",
+  "generated_artifacts_need_not_all_be_durable": true
+}

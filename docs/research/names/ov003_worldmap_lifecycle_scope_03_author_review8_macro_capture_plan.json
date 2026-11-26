@@ -1,0 +1,233 @@
+{
+  "status": "EXACT_PER_TU_CAPTURE_AND_TYPE_ARGUMENT_PLAN",
+  "macros": [
+    {
+      "owner": "WorldMap_Init",
+      "name": "WAIT",
+      "source_byte": 5188,
+      "sha256": "d75416feb434c111241c2734109955fb79a156269a17cf0e126a6f7758247ef0",
+      "formals": [
+        "c"
+      ],
+      "selected_capture_tokens": [
+        {
+          "spelling": "cb",
+          "byte": 5235,
+          "target_scope": "field:Self.cb",
+          "target_declaration_byte": 70,
+          "new": "taskCallback"
+        }
+      ],
+      "selected_private_type_captures": 0
+    },
+    {
+      "owner": "WorldMap_EnterAreaView",
+      "name": "H8",
+      "source_byte": 1390,
+      "sha256": "886bdb42c44ea3eda5acc3b13f7f9714491b5621ff6af3ff5ca45a9e73d6bd88",
+      "formals": [
+        "g"
+      ],
+      "selected_capture_tokens": [],
+      "selected_private_type_captures": 0
+    },
+    {
+      "owner": "WorldMap_ExitAreaView",
+      "name": "H8",
+      "source_byte": 1034,
+      "sha256": "886bdb42c44ea3eda5acc3b13f7f9714491b5621ff6af3ff5ca45a9e73d6bd88",
+      "formals": [
+        "g"
+      ],
+      "selected_capture_tokens": [],
+      "selected_private_type_captures": 0
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "name": "GP",
+      "source_byte": 2663,
+      "sha256": "6a68cfa5e075574e543feb696d5015bc4d925678da7ae56d5c5110dbfbe854e0",
+      "formals": [
+        "t",
+        "off"
+      ],
+      "selected_capture_tokens": [],
+      "selected_private_type_captures": 0
+    }
+  ],
+  "source_definitions4": 4,
+  "header_definitions4": 4,
+  "ordinary_definition_capture_tokens1": [
+    {
+      "owner": "WorldMap_Init",
+      "macro": "WAIT",
+      "spelling": "cb",
+      "byte": 5235,
+      "target_scope": "field:Self.cb",
+      "target_declaration_byte": 70,
+      "new": "taskCallback"
+    }
+  ],
+  "private_type_free_captures0": 0,
+  "type_argument_uses": [
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "Obj",
+      "source_byte": 4949,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "Obj",
+      "source_byte": 8264,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7224,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7263,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7302,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7347,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7394,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7434,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7477,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7517,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7581,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7620,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7659,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7704,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7751,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7791,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7831,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7871,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7915,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7957,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 7999,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 8041,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 8079,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 8117,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 8792,
+      "kind": "type spelling in macro argument, not definition free capture"
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "type_scope": "E",
+      "source_byte": 8833,
+      "kind": "type spelling in macro argument, not definition free capture"
+    }
+  ],
+  "hold": "H8 freely captures the distinct private H record in Enter/Exit. Neither H type is selected there, and their macro bytes remain exact. Init H is a different declaration in a different TU and has no macro capture. GP formals t/off and all operators/constants stay exact.",
+  "WAIT_binding": "The one definition cb token is the exact Self field selected as taskCallback; self is an unchanged owner parameter. All WAIT expansions are in WorldMap_Init with the same Self declaration. Raw callback operands1/2 and argument evaluation order unchanged.",
+  "future_requirement": "Root check must prove actual selected macro-argument spelling/type/member target graph, not a same-spelling allowance. No private capture exception claimed."
+}

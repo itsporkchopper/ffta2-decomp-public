@@ -1,0 +1,11 @@
+# WorldMap lifecycle scope245
+
+The exact245 map is unchanged after independent early review. Five native-certified owner sources and590 declaration observations were frozen first. Selected names comprise36 private types,133 whole members in26 record parents,71 locals and5 parameters. Nine associated complete tags are counted separately;336 observations stay unchanged.
+
+Root actual session98515 exited zero with all five files token/AST/native MATCH and1050 identifier edits. The author separately compared every token and inverted all identifier edits to recover the exact originals. The four logical macros contain one ordinary WAIT.cb spelling edit. Both H8 private H captures remain raw. GP's26 selected type arguments are bound by actual macro invocation and identifier offsets in the mandatory independent coordinate precision; no private free-type capture exception is claimed.
+
+The complete source union is thirteen: five owners, six fresh receivers and two exact prior native-backed reuses. The current FaceMarkerTowardCursor typed/native copy proves cursor+1bc versus marker+1c0. The complete effect renderer proves position, matrix, scale, depth and pivot arithmetic. File-entry and rectangle receivers close their exact accessed words. No resource load, allocation, valid range, uniform live-state or whole backing-layout guarantee is introduced.
+
+Mandatory early_precision preserves the unknown node+4/+8 producer (named only for its current cursor-coordinate use), unclassified T8 trailing four bytes, raw f4c parameters, packed texture descriptor meanings, partial tails, callback protocols and heterogeneous integer/float/pointer carriers. The premature pre-certificate rectangle read is disclosed and later exact current native certification is pinned; it was never represented as valid earlier authority.
+
+All58 current primary maps and9388 rows are checked with their actual legacy headers and current alias normalization. No prior owner intersection or global canonical decision is reopened. Original images and outgoing qualified words are independently hashed/decoded. This is an author packet for final independent reconstruction, not an application or ROM-gate verdict. The author ran no compiler, native check, rebind, cache writer, Git mutation or production action.

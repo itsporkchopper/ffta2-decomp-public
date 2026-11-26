@@ -1,0 +1,5919 @@
+{
+  "status": "ALL590_OBSERVATIONS_ACCOUNTED",
+  "observations": [
+    {
+      "observation_index": 0,
+      "observation": [
+        "WorldMap_Init",
+        "type",
+        "Self",
+        ""
+      ],
+      "disposition": "SELECTED_ASSOCIATED_PHYSICAL_TAG"
+    },
+    {
+      "observation_index": 1,
+      "observation": [
+        "WorldMap_Init",
+        "field:Self.pad",
+        "pad",
+        "u8[12]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 2,
+      "observation": [
+        "WorldMap_Init",
+        "field:Self.cb",
+        "cb",
+        "void (*)(s32)"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 3,
+      "observation": [
+        "WorldMap_Init",
+        "type",
+        "Self",
+        "struct Self"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 4,
+      "observation": [
+        "WorldMap_Init",
+        "type",
+        "H",
+        ""
+      ],
+      "disposition": "SELECTED_ASSOCIATED_PHYSICAL_TAG"
+    },
+    {
+      "observation_index": 5,
+      "observation": [
+        "WorldMap_Init",
+        "field:H.pad",
+        "pad",
+        "u8[16]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 6,
+      "observation": [
+        "WorldMap_Init",
+        "field:H.f10",
+        "f10",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 7,
+      "observation": [
+        "WorldMap_Init",
+        "type",
+        "H",
+        "struct H"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 8,
+      "observation": [
+        "WorldMap_Init",
+        "type",
+        "R",
+        ""
+      ],
+      "disposition": "SELECTED_ASSOCIATED_PHYSICAL_TAG"
+    },
+    {
+      "observation_index": 9,
+      "observation": [
+        "WorldMap_Init",
+        "field:R.s0",
+        "s0",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 10,
+      "observation": [
+        "WorldMap_Init",
+        "field:R.s2",
+        "s2",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 11,
+      "observation": [
+        "WorldMap_Init",
+        "field:R.b4",
+        "b4",
+        "s8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 12,
+      "observation": [
+        "WorldMap_Init",
+        "field:R.pad5",
+        "pad5",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 13,
+      "observation": [
+        "WorldMap_Init",
+        "field:R.s6",
+        "s6",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 14,
+      "observation": [
+        "WorldMap_Init",
+        "field:R.w8",
+        "w8",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 15,
+      "observation": [
+        "WorldMap_Init",
+        "field:R.padc",
+        "padc",
+        "u8[4]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 16,
+      "observation": [
+        "WorldMap_Init",
+        "field:R.d",
+        "d",
+        "u8[1]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 17,
+      "observation": [
+        "WorldMap_Init",
+        "type",
+        "R",
+        "struct R"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 18,
+      "observation": [
+        "WorldMap_Init",
+        "type",
+        "Pt",
+        ""
+      ],
+      "disposition": "SELECTED_ASSOCIATED_PHYSICAL_TAG"
+    },
+    {
+      "observation_index": 19,
+      "observation": [
+        "WorldMap_Init",
+        "field:Pt.x",
+        "x",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 20,
+      "observation": [
+        "WorldMap_Init",
+        "field:Pt.y",
+        "y",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 21,
+      "observation": [
+        "WorldMap_Init",
+        "type",
+        "Pt",
+        "struct Pt"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 22,
+      "observation": [
+        "WorldMap_Init",
+        "type",
+        "D",
+        ""
+      ],
+      "disposition": "SELECTED_ASSOCIATED_PHYSICAL_TAG"
+    },
+    {
+      "observation_index": 23,
+      "observation": [
+        "WorldMap_Init",
+        "field:D.pad",
+        "pad",
+        "u8[8]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 24,
+      "observation": [
+        "WorldMap_Init",
+        "field:D.pts",
+        "pts",
+        "Pt[1]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 25,
+      "observation": [
+        "WorldMap_Init",
+        "type",
+        "D",
+        "struct D"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 26,
+      "observation": [
+        "WorldMap_Init",
+        "type",
+        "Loc",
+        ""
+      ],
+      "disposition": "SELECTED_ASSOCIATED_PHYSICAL_TAG"
+    },
+    {
+      "observation_index": 27,
+      "observation": [
+        "WorldMap_Init",
+        "field:Loc.a",
+        "a",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 28,
+      "observation": [
+        "WorldMap_Init",
+        "field:Loc.b",
+        "b",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 29,
+      "observation": [
+        "WorldMap_Init",
+        "field:Loc.c",
+        "c",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 30,
+      "observation": [
+        "WorldMap_Init",
+        "field:Loc.d",
+        "d",
+        "s8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 31,
+      "observation": [
+        "WorldMap_Init",
+        "field:Loc.e",
+        "e",
+        "s8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 32,
+      "observation": [
+        "WorldMap_Init",
+        "type",
+        "Loc",
+        "struct Loc"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 33,
+      "observation": [
+        "WorldMap_Init",
+        "type",
+        "Obj",
+        ""
+      ],
+      "disposition": "SELECTED_ASSOCIATED_PHYSICAL_TAG"
+    },
+    {
+      "observation_index": 34,
+      "observation": [
+        "WorldMap_Init",
+        "field:Obj.pad0",
+        "pad0",
+        "u8[2]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 35,
+      "observation": [
+        "WorldMap_Init",
+        "field:Obj.h2",
+        "h2",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 36,
+      "observation": [
+        "WorldMap_Init",
+        "field:Obj.f4",
+        "f4",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 37,
+      "observation": [
+        "WorldMap_Init",
+        "field:Obj.f8",
+        "f8",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 38,
+      "observation": [
+        "WorldMap_Init",
+        "field:Obj.padc",
+        "padc",
+        "u8[4]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 39,
+      "observation": [
+        "WorldMap_Init",
+        "field:Obj.f10",
+        "f10",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 40,
+      "observation": [
+        "WorldMap_Init",
+        "field:Obj.f14",
+        "f14",
+        "u8[48]"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 41,
+      "observation": [
+        "WorldMap_Init",
+        "field:Obj.f44",
+        "f44",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 42,
+      "observation": [
+        "WorldMap_Init",
+        "field:Obj.f48",
+        "f48",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 43,
+      "observation": [
+        "WorldMap_Init",
+        "field:Obj.f4c",
+        "f4c",
+        "u8[8]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 44,
+      "observation": [
+        "WorldMap_Init",
+        "field:Obj.f54",
+        "f54",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 45,
+      "observation": [
+        "WorldMap_Init",
+        "type",
+        "Obj",
+        "struct Obj"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 46,
+      "observation": [
+        "WorldMap_Init",
+        "type",
+        "G",
+        ""
+      ],
+      "disposition": "SELECTED_ASSOCIATED_PHYSICAL_TAG"
+    },
+    {
+      "observation_index": 47,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.pad0",
+        "pad0",
+        "u8[192]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 48,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.fc0",
+        "fc0",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 49,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.fc4",
+        "fc4",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 50,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.fc8",
+        "fc8",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 51,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.fcc",
+        "fcc",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 52,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.fd0",
+        "fd0",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 53,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.fd4",
+        "fd4",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 54,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.fd8",
+        "fd8",
+        "D *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 55,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.paddc",
+        "paddc",
+        "u8[8]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 56,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.fe4",
+        "fe4",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 57,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.fe8",
+        "fe8",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 58,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.fec",
+        "fec",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 59,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.ff0",
+        "ff0",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 60,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.padf4",
+        "padf4",
+        "u8[8]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 61,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.bfc",
+        "bfc",
+        "u8"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 62,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.bfd",
+        "bfd",
+        "u8"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 63,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.bfe",
+        "bfe",
+        "u8"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 64,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.bff",
+        "bff",
+        "u8"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 65,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.h100",
+        "h100",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 66,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.h102",
+        "h102",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 67,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.pad104",
+        "pad104",
+        "u8[12]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 68,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f110",
+        "f110",
+        "u32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 69,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.pad114",
+        "pad114",
+        "u8[40]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 70,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f13c",
+        "f13c",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 71,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f140",
+        "f140",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 72,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f144",
+        "f144",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 73,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f148",
+        "f148",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 74,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f14c",
+        "f14c",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 75,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f150",
+        "f150",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 76,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f154",
+        "f154",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 77,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f158",
+        "f158",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 78,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f15c",
+        "f15c",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 79,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.pad160",
+        "pad160",
+        "u8[4]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 80,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f164",
+        "f164",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 81,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f168",
+        "f168",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 82,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f16c",
+        "f16c",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 83,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f170",
+        "f170",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 84,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f174",
+        "f174",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 85,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f178",
+        "f178",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 86,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f17c",
+        "f17c",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 87,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f180",
+        "f180",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 88,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f184",
+        "f184",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 89,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f188",
+        "f188",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 90,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f18c",
+        "f18c",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 91,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f190",
+        "f190",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 92,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f194",
+        "f194",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 93,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f198",
+        "f198",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 94,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f19c",
+        "f19c",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 95,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f1a0",
+        "f1a0",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 96,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f1a4",
+        "f1a4",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 97,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f1a8",
+        "f1a8",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 98,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f1ac",
+        "f1ac",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 99,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.pad1b0",
+        "pad1b0",
+        "u8[12]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 100,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f1bc",
+        "f1bc",
+        "Obj *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 101,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f1c0",
+        "f1c0",
+        "Obj *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 102,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.pad1c4",
+        "pad1c4",
+        "u8[276]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 103,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f2d8",
+        "f2d8",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 104,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f2dc",
+        "f2dc",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 105,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.pad2e0",
+        "pad2e0",
+        "u8[32924]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 106,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.h837c",
+        "h837c",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 107,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.pad837e",
+        "pad837e",
+        "u8[10]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 108,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.h8388",
+        "h8388",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 109,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.pad838a",
+        "pad838a",
+        "u8[9]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 110,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.b8393",
+        "b8393",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 111,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f8394",
+        "f8394",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 112,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f8398",
+        "f8398",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 113,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.pad839c",
+        "pad839c",
+        "u8[212]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 114,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.f8470",
+        "f8470",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 115,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.pad8474",
+        "pad8474",
+        "u8[1036]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 116,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.h8880",
+        "h8880",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 117,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.h8882",
+        "h8882",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 118,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.h8884",
+        "h8884",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 119,
+      "observation": [
+        "WorldMap_Init",
+        "field:G.h8886",
+        "h8886",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 120,
+      "observation": [
+        "WorldMap_Init",
+        "type",
+        "G",
+        "struct G"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 121,
+      "observation": [
+        "WorldMap_Init",
+        "param:WorldMap_Init",
+        "self",
+        "Self *"
+      ],
+      "disposition": "RETAINED_OWNER_PARAMETER"
+    },
+    {
+      "observation_index": 122,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line163",
+        "p",
+        "u8 *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 123,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line164",
+        "h0",
+        "H *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 124,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line164",
+        "h1",
+        "H *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 125,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line164",
+        "h2",
+        "H *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 126,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line164",
+        "h4",
+        "H *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 127,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line164",
+        "h3",
+        "H *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 128,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line164",
+        "h5",
+        "H *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 129,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line164",
+        "h6",
+        "H *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 130,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line164",
+        "h7",
+        "H *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 131,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line164",
+        "h8",
+        "H *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 132,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line165",
+        "z0",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 133,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line165",
+        "z1",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 134,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line165",
+        "z2",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 135,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line165",
+        "z3",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 136,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line166",
+        "r",
+        "R *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 137,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line167",
+        "o",
+        "Obj *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 138,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line168",
+        "l",
+        "Loc"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 139,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line279",
+        "q",
+        "u8 *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 140,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line280",
+        "off",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 141,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line292",
+        "i",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 142,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line293",
+        "pts",
+        "Pt *"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 143,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line294",
+        "x",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 144,
+      "observation": [
+        "WorldMap_Init",
+        "local:WorldMap_Init:line377",
+        "a",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 145,
+      "observation": [
+        "WorldMap_Init",
+        "macro",
+        "WAIT",
+        ""
+      ],
+      "disposition": "RETAINED_MACRO_DECLARATION"
+    },
+    {
+      "observation_index": 0,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:P.x",
+        "x",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 1,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:P.y",
+        "y",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 2,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "type",
+        "P",
+        "struct P"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 3,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:Q.a",
+        "a",
+        "u16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 4,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:Q.h2",
+        "h2",
+        "u16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 5,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:Q.f4",
+        "f4",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 6,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:Q.f8",
+        "f8",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 7,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:Q.fc",
+        "fc",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 8,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:Q.pad",
+        "pad",
+        "u8[52]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 9,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:Q.f44",
+        "f44",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 10,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:Q.pad48",
+        "pad48",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 11,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:Q.f4c",
+        "f4c",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 12,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "type",
+        "Q",
+        "struct Q"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 13,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:T8.x",
+        "x",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 14,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:T8.y",
+        "y",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 15,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:T8.pad",
+        "pad",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 16,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "type",
+        "T8",
+        "struct T8"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 17,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:E30.pad",
+        "pad",
+        "u8[36]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 18,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:E30.f24",
+        "f24",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 19,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:E30.pad28",
+        "pad28",
+        "u8[8]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 20,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "type",
+        "E30",
+        "struct E30"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 21,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:E30b.pad",
+        "pad",
+        "u8[4]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 22,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:E30b.f4",
+        "f4",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 23,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:E30b.f8",
+        "f8",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 24,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:E30b.pad2",
+        "pad2",
+        "u8[36]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 25,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "type",
+        "E30b",
+        "struct E30b"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 26,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.pal",
+        "pal",
+        "u16[96]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 27,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.c0",
+        "c0",
+        "u16 *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 28,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.c4",
+        "c4",
+        "u16 *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 29,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.c8",
+        "c8",
+        "u16 *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 30,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.cc",
+        "cc",
+        "u16 *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 31,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.d0",
+        "d0",
+        "u16 *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 32,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.padd4",
+        "padd4",
+        "u32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 33,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.d8",
+        "d8",
+        "u8 *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 34,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.pad_dc",
+        "pad_dc",
+        "u8[16]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 35,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.ec",
+        "ec",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 36,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f0",
+        "f0",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 37,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.pad_f4",
+        "pad_f4",
+        "u8[8]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 38,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.bfc",
+        "bfc",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 39,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.bfd",
+        "bfd",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 40,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.bfe",
+        "bfe",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 41,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.bff",
+        "bff",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 42,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.mi",
+        "mi",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 43,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.mi2",
+        "mi2",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 44,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.pad_104",
+        "pad_104",
+        "u8[12]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 45,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f110",
+        "f110",
+        "float"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 46,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f114",
+        "f114",
+        "float"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 47,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f118",
+        "f118",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 48,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f11c",
+        "f11c",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 49,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f120",
+        "f120",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 50,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f124",
+        "f124",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 51,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f128",
+        "f128",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 52,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f12c",
+        "f12c",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 53,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f130",
+        "f130",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 54,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f134",
+        "f134",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 55,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f138",
+        "f138",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 56,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.pad_13c",
+        "pad_13c",
+        "u8[36]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 57,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f160",
+        "f160",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 58,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.pad_164",
+        "pad_164",
+        "u8[20]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 59,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f178",
+        "f178",
+        "void *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 60,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.pad_17c",
+        "pad_17c",
+        "u8[8]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 61,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f184",
+        "f184",
+        "void *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 62,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.pad_188",
+        "pad_188",
+        "u8[52]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 63,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f1bc",
+        "f1bc",
+        "Q *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 64,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.f1c0",
+        "f1c0",
+        "Q *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 65,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.a1c4",
+        "a1c4",
+        "Q *[16]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 66,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.a204",
+        "a204",
+        "Q *[16]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 67,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.pad244",
+        "pad244",
+        "u32[4]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 68,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.a254",
+        "a254",
+        "Q *[32]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 69,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:G.n2d4",
+        "n2d4",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 70,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "type",
+        "G",
+        "struct G"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 71,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:H.pad",
+        "pad",
+        "u8[864]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 72,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:H.f360",
+        "f360",
+        "E30 *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 73,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:H.pad_364",
+        "pad_364",
+        "u8[20]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 74,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:H.f378",
+        "f378",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 75,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:H.pad_37c",
+        "pad_37c",
+        "u8[28]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 76,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:H.f398",
+        "f398",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 77,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:H.f39c",
+        "f39c",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 78,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:H.t3a0",
+        "t3a0",
+        "T8[1]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 79,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:H.pad_3a8",
+        "pad_3a8",
+        "u8[1236]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 80,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:H.f87c",
+        "f87c",
+        "void *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 81,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "type",
+        "H",
+        "struct H"
+      ],
+      "disposition": "RETAINED_RAW_OR_UNUSED_TYPE"
+    },
+    {
+      "observation_index": 82,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:Self.pad",
+        "pad",
+        "u8[12]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 83,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "field:Self.fn",
+        "fn",
+        "void (*)(s32)"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 84,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "type",
+        "Self",
+        "struct Self"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 85,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "param:WorldMap_EnterAreaView",
+        "self",
+        "Self *"
+      ],
+      "disposition": "RETAINED_OWNER_PARAMETER"
+    },
+    {
+      "observation_index": 86,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "param:WorldMap_EnterAreaView",
+        "flag",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 87,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "param:WorldMap_EnterAreaView",
+        "tbl",
+        "P *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 88,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "param:WorldMap_EnterAreaView",
+        "idx",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 89,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line90",
+        "mi",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 90,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line91",
+        "sel",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 91,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line92",
+        "t",
+        "P *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 92,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line93",
+        "tp",
+        "P *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 93,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line94",
+        "b",
+        "T8 *"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 94,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line95",
+        "e",
+        "T8 *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 95,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line96",
+        "ex0",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 96,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line97",
+        "v14",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 97,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line98",
+        "v10",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 98,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line99",
+        "i",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 99,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line100",
+        "a11",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 100,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line101",
+        "ey0",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 101,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line102",
+        "a6",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 102,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line103",
+        "a7",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 103,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line104",
+        "a8",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 104,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line105",
+        "q0",
+        "Q *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 105,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line106",
+        "w",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 106,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line107",
+        "j",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 107,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line157",
+        "q",
+        "Q *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 108,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line175",
+        "q",
+        "Q *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 109,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line193",
+        "o",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 110,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line194",
+        "gg",
+        "G *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 111,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "local:WorldMap_EnterAreaView:line195",
+        "el",
+        "E30b *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 112,
+      "observation": [
+        "WorldMap_EnterAreaView",
+        "macro",
+        "H8",
+        ""
+      ],
+      "disposition": "RETAINED_MACRO_DECLARATION"
+    },
+    {
+      "observation_index": 0,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:T8.x",
+        "x",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 1,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:T8.y",
+        "y",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 2,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:T8.z",
+        "z",
+        "u16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 3,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:T8.w",
+        "w",
+        "u16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 4,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "type",
+        "T8",
+        "struct T8"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 5,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:P.x",
+        "x",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 6,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:P.y",
+        "y",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 7,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "type",
+        "P",
+        "struct P"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 8,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:E8.b0",
+        "b0",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 9,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:E8.b1",
+        "b1",
+        "u8"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 10,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:E8.b2",
+        "b2",
+        "u8"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 11,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:E8.b3",
+        "b3",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 12,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:E8.pad4",
+        "pad4",
+        "u8[4]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 13,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "type",
+        "E8",
+        "struct E8"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 14,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:E18.pad0",
+        "pad0",
+        "u8[3]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 15,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:E18.b3",
+        "b3",
+        "u8"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 16,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:E18.pad4",
+        "pad4",
+        "u8[20]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 17,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "type",
+        "E18",
+        "struct E18"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 18,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:Cfg.pad",
+        "pad",
+        "u8[4]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 19,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:Cfg.s4",
+        "s4",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 20,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:Cfg.s6",
+        "s6",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 21,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:Cfg.h8",
+        "h8",
+        "u16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 22,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:Cfg.ha",
+        "ha",
+        "u16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 23,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "type",
+        "Cfg",
+        "struct Cfg"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 24,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:B.pad0",
+        "pad0",
+        "u8[8]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 25,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:B.lo",
+        "lo",
+        "u32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 26,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:B.fl",
+        "fl",
+        "u32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 27,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:B.hi",
+        "hi",
+        "u32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 28,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:B.h0c",
+        "h0c",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 29,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:B.h0e",
+        "h0e",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 30,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:B.h10",
+        "h10",
+        "u16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 31,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:B.h12",
+        "h12",
+        "u16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 32,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "type",
+        "B",
+        "struct B"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 33,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:S.pad",
+        "pad",
+        "u8[28]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 34,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:S.h1c",
+        "h1c",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 35,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:S.h1e",
+        "h1e",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 36,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:S.pad20",
+        "pad20",
+        "u8[4]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 37,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:S.sub",
+        "sub",
+        "u8[71]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 38,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:S.b6b",
+        "b6b",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 39,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:S.h6c",
+        "h6c",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 40,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:S.h6e",
+        "h6e",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 41,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:S.f70",
+        "f70",
+        "u32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 42,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "type",
+        "S",
+        "struct S"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 43,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.pad0",
+        "pad0",
+        "u8[216]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 44,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.d8",
+        "d8",
+        "u8 *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 45,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.pad_dc",
+        "pad_dc",
+        "u8[16]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 46,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.ec",
+        "ec",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 47,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.f0",
+        "f0",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 48,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.f4",
+        "f4",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 49,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.f8",
+        "f8",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 50,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.bfc",
+        "bfc",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 51,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.bfd",
+        "bfd",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 52,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.bfe",
+        "bfe",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 53,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.bff",
+        "bff",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 54,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.mi",
+        "mi",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 55,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.mi2",
+        "mi2",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 56,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.pad_104",
+        "pad_104",
+        "u8[12]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 57,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.f110",
+        "f110",
+        "float"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 58,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.pad114",
+        "pad114",
+        "u8[40]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 59,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.f13c",
+        "f13c",
+        "E8 *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 60,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.f140",
+        "f140",
+        "E18 *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 61,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.pad144",
+        "pad144",
+        "u8[72]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 62,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.f18c",
+        "f18c",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 63,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.pad190",
+        "pad190",
+        "u8[33296]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 64,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.t83a0",
+        "t83a0",
+        "T8[21]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 65,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.pad_8448",
+        "pad_8448",
+        "u8[0]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 66,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.sb448",
+        "sb448",
+        "s8[21]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 67,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.pad_845d",
+        "pad_845d",
+        "u8[3]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 68,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.f460",
+        "f460",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 69,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.f464",
+        "f464",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 70,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "field:G.f468",
+        "f468",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 71,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "type",
+        "G",
+        "struct G"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 72,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "param:WorldMap_HandleMapViewMessage",
+        "self",
+        "S *"
+      ],
+      "disposition": "RETAINED_OWNER_PARAMETER"
+    },
+    {
+      "observation_index": 73,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "param:WorldMap_HandleMapViewMessage",
+        "msg",
+        "s32 *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 74,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "local:WorldMap_HandleMapViewMessage:line92",
+        "i",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 75,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "local:WorldMap_HandleMapViewMessage:line93",
+        "j",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 76,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "local:WorldMap_HandleMapViewMessage:line94",
+        "k",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 77,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "local:WorldMap_HandleMapViewMessage:line95",
+        "p2",
+        "E8 *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 78,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "local:WorldMap_HandleMapViewMessage:line96",
+        "o",
+        "B *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 79,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "local:WorldMap_HandleMapViewMessage:line97",
+        "r8",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 80,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "local:WorldMap_HandleMapViewMessage:line98",
+        "m",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 81,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "local:WorldMap_HandleMapViewMessage:line99",
+        "p",
+        "E8 *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 82,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "local:WorldMap_HandleMapViewMessage:line100",
+        "q",
+        "Cfg *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 83,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "local:WorldMap_HandleMapViewMessage:line101",
+        "x",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 84,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "local:WorldMap_HandleMapViewMessage:line153",
+        "sel",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 85,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "local:WorldMap_HandleMapViewMessage:line154",
+        "t",
+        "P *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 86,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "local:WorldMap_HandleMapViewMessage:line155",
+        "ty",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 87,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "local:WorldMap_HandleMapViewMessage:line156",
+        "tx",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 88,
+      "observation": [
+        "WorldMap_HandleMapViewMessage",
+        "local:WorldMap_HandleMapViewMessage:line163",
+        "list",
+        "void *"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 0,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:P.x",
+        "x",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 1,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:P.y",
+        "y",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 2,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "type",
+        "P",
+        "struct P"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 3,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:Q.pad",
+        "pad",
+        "u8[68]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 4,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:Q.f44",
+        "f44",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 5,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:Q.pad48",
+        "pad48",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 6,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:Q.f4c",
+        "f4c",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 7,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "type",
+        "Q",
+        "struct Q"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 8,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:T8.x",
+        "x",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 9,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:T8.y",
+        "y",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 10,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:T8.pad",
+        "pad",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 11,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "type",
+        "T8",
+        "struct T8"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 12,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.pal",
+        "pal",
+        "u16[96]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 13,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.c0",
+        "c0",
+        "u16 *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 14,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.c4",
+        "c4",
+        "u16 *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 15,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.c8",
+        "c8",
+        "u16 *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 16,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.cc",
+        "cc",
+        "u16 *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 17,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.d0",
+        "d0",
+        "u16 *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 18,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.padd4",
+        "padd4",
+        "u32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 19,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.d8",
+        "d8",
+        "u8 *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 20,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.pad_dc",
+        "pad_dc",
+        "u8[16]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 21,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.ec",
+        "ec",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 22,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.f0",
+        "f0",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 23,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.pad_f4",
+        "pad_f4",
+        "u8[8]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 24,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.bfc",
+        "bfc",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 25,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.bfd",
+        "bfd",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 26,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.bfe",
+        "bfe",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 27,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.bff",
+        "bff",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 28,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.mi",
+        "mi",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 29,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.mi2",
+        "mi2",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 30,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.pad_104",
+        "pad_104",
+        "u8[12]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 31,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.f110",
+        "f110",
+        "float"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 32,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.f114",
+        "f114",
+        "float"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 33,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.f118",
+        "f118",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 34,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.f11c",
+        "f11c",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 35,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.f120",
+        "f120",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 36,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.f124",
+        "f124",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 37,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.f128",
+        "f128",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 38,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.f12c",
+        "f12c",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 39,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.f130",
+        "f130",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 40,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.f134",
+        "f134",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 41,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.f138",
+        "f138",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 42,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.pad_13c",
+        "pad_13c",
+        "u8[60]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 43,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.f178",
+        "f178",
+        "void *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 44,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.pad_17c",
+        "pad_17c",
+        "u8[8]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 45,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.f184",
+        "f184",
+        "void *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 46,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.pad_188",
+        "pad_188",
+        "u8[56]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 47,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.f1c0",
+        "f1c0",
+        "Q *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 48,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.a1c4",
+        "a1c4",
+        "Q *[16]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 49,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.a204",
+        "a204",
+        "Q *[16]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 50,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.pad244",
+        "pad244",
+        "u32[4]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 51,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.a254",
+        "a254",
+        "Q *[32]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 52,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:G.n2d4",
+        "n2d4",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 53,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "type",
+        "G",
+        "struct G"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 54,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:H.pad",
+        "pad",
+        "u8[888]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 55,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:H.f378",
+        "f378",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 56,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:H.pad_37c",
+        "pad_37c",
+        "u8[28]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 57,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:H.f398",
+        "f398",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 58,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:H.f39c",
+        "f39c",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 59,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:H.t3a0",
+        "t3a0",
+        "T8[1]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 60,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:H.pad_3a8",
+        "pad_3a8",
+        "u8[1236]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 61,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:H.f87c",
+        "f87c",
+        "void *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 62,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "type",
+        "H",
+        "struct H"
+      ],
+      "disposition": "RETAINED_RAW_OR_UNUSED_TYPE"
+    },
+    {
+      "observation_index": 63,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:Self.pad",
+        "pad",
+        "u8[12]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 64,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "field:Self.fn",
+        "fn",
+        "void (*)(s32)"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 65,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "type",
+        "Self",
+        "struct Self"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 66,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "param:WorldMap_ExitAreaView",
+        "self",
+        "Self *"
+      ],
+      "disposition": "RETAINED_OWNER_PARAMETER"
+    },
+    {
+      "observation_index": 67,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "param:WorldMap_ExitAreaView",
+        "idx",
+        "s32"
+      ],
+      "disposition": "RETAINED_OWNER_PARAMETER"
+    },
+    {
+      "observation_index": 68,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "local:WorldMap_ExitAreaView:line89",
+        "mi",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 69,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "local:WorldMap_ExitAreaView:line90",
+        "tp",
+        "P *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 70,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "local:WorldMap_ExitAreaView:line91",
+        "i",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 71,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "local:WorldMap_ExitAreaView:line92",
+        "sx",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 72,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "local:WorldMap_ExitAreaView:line93",
+        "sy",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 73,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "local:WorldMap_ExitAreaView:line94",
+        "sel",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 74,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "local:WorldMap_ExitAreaView:line95",
+        "j",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 75,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "local:WorldMap_ExitAreaView:line96",
+        "ex",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 76,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "local:WorldMap_ExitAreaView:line132",
+        "q",
+        "Q *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 77,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "local:WorldMap_ExitAreaView:line150",
+        "q",
+        "Q *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 78,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "local:WorldMap_ExitAreaView:line165",
+        "b",
+        "T8 *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 79,
+      "observation": [
+        "WorldMap_ExitAreaView",
+        "macro",
+        "H8",
+        ""
+      ],
+      "disposition": "RETAINED_MACRO_DECLARATION"
+    },
+    {
+      "observation_index": 0,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "type",
+        "Obj",
+        ""
+      ],
+      "disposition": "SELECTED_ASSOCIATED_PHYSICAL_TAG"
+    },
+    {
+      "observation_index": 1,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Obj.pad0",
+        "pad0",
+        "u8[2]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 2,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Obj.s2",
+        "s2",
+        "s16"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 3,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Obj.f4",
+        "f4",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 4,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Obj.f8",
+        "f8",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 5,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Obj.fc",
+        "fc",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 6,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Obj.h",
+        "h",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 7,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Obj.f14",
+        "f14",
+        "s32[12]"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 8,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Obj.f44",
+        "f44",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 9,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Obj.f48",
+        "f48",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 10,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Obj.f4c",
+        "f4c",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 11,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "type",
+        "Obj",
+        "struct Obj"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 12,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:E.s0",
+        "s0",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 13,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:E.s2",
+        "s2",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 14,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:E.pad4",
+        "pad4",
+        "u8[8]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 15,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:E.c",
+        "c",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 16,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:E.d10",
+        "d10",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 17,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:E.f14",
+        "f14",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 18,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:E.f18",
+        "f18",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 19,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:E.f1c",
+        "f1c",
+        "s8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 20,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:E.f1d",
+        "f1d",
+        "s8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 21,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:E.f1e",
+        "f1e",
+        "s8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 22,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:E.f1f",
+        "f1f",
+        "s8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 23,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:E.o",
+        "o",
+        "Obj *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 24,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:E.f24",
+        "f24",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 25,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:E.f28",
+        "f28",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 26,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:E.f2c",
+        "f2c",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 27,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "type",
+        "E",
+        "struct E"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 28,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Img.w0",
+        "w0",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 29,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Img.w2",
+        "w2",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 30,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Img.b4",
+        "b4",
+        "s8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 31,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Img.pad5",
+        "pad5",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 32,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Img.w6",
+        "w6",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 33,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Img.sz8",
+        "sz8",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 34,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Img.padc",
+        "padc",
+        "u8[4]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 35,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Img.d",
+        "d",
+        "u8[1]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 36,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "type",
+        "Img",
+        "struct Img"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 37,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Loc.a",
+        "a",
+        "u16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 38,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Loc.b",
+        "b",
+        "u16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 39,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Loc.c",
+        "c",
+        "u16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 40,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Loc.d",
+        "d",
+        "s8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 41,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Loc.e",
+        "e",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 42,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "type",
+        "Loc",
+        "struct Loc"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 43,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Dummy.pad0",
+        "pad0",
+        "u8[4]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 44,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Dummy.f4",
+        "f4",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 45,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Dummy.pad5",
+        "pad5",
+        "u8[6]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 46,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Dummy.fb",
+        "fb",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 47,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Dummy.f6",
+        "f6",
+        "u16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 48,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "type",
+        "Dummy",
+        "struct Dummy"
+      ],
+      "disposition": "RETAINED_RAW_OR_UNUSED_TYPE"
+    },
+    {
+      "observation_index": 49,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Ent.pad0",
+        "pad0",
+        "u8[4]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 50,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Ent.f4",
+        "f4",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 51,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Ent.pad5",
+        "pad5",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 52,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Ent.f6",
+        "f6",
+        "u16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 53,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Ent.f8",
+        "f8",
+        "u16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 54,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Ent.fa",
+        "fa",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 55,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Ent.fb",
+        "fb",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 56,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Ent.fc",
+        "fc",
+        "u16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 57,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Ent.fe",
+        "fe",
+        "u16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 58,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Ent.f10",
+        "f10",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 59,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Ent.f11",
+        "f11",
+        "u8"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 60,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:Ent.pad12",
+        "pad12",
+        "u8[6]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 61,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "type",
+        "Ent",
+        "struct Ent"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 62,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:SK.p",
+        "p",
+        "void *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 63,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:SK.key",
+        "key",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 64,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "type",
+        "SK",
+        "struct SK"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 65,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:P2.x",
+        "x",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 66,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:P2.y",
+        "y",
+        "s16"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 67,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "type",
+        "P2",
+        "struct P2"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 68,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:G0.pad0",
+        "pad0",
+        "u8[220]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 69,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:G0.cnt",
+        "cnt",
+        "s32 *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 70,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:G0.e0",
+        "e0",
+        "s32"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 71,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:G0.pad1",
+        "pad1",
+        "u8[88]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 72,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:G0.t13c",
+        "t13c",
+        "u8 *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 73,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:G0.t140",
+        "t140",
+        "u8 *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 74,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "type",
+        "G0",
+        "struct G0"
+      ],
+      "disposition": "RETAINED_RAW_OR_UNUSED_TYPE"
+    },
+    {
+      "observation_index": 75,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:H.pad",
+        "pad",
+        "u8[16]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 76,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:H.img",
+        "img",
+        "Obj *"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 77,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "type",
+        "H",
+        "struct H"
+      ],
+      "disposition": "RETAINED_RAW_OR_UNUSED_TYPE"
+    },
+    {
+      "observation_index": 78,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:CB.pad",
+        "pad",
+        "u8[12]"
+      ],
+      "disposition": "RETAINED_RAW_USEFUL_OR_MIXED_FIELD"
+    },
+    {
+      "observation_index": 79,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "field:CB.cb",
+        "cb",
+        "void (*)(s32)"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 80,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "type",
+        "CB",
+        "struct CB"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 81,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:sprintf",
+        "buf",
+        "void *"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 82,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:sprintf",
+        "fmt",
+        "const char *"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 83,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:FileEntry_Open",
+        "name",
+        "const char *"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 84,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:FileEntry_GetSize",
+        "h",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 85,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:Mem_AllocFromHeap",
+        "a",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 86,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:Mem_AllocFromHeap",
+        "b",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 87,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:Mem_AllocFromHeap",
+        "c",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 88,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:Mem_AllocFromHeap",
+        "d",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 89,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:FileEntry_StartRead",
+        "h",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 90,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:FileEntry_StartRead",
+        "dst",
+        "void *"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 91,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:FileEntry_StartRead",
+        "n",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 92,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:FileEntry_StartReadRange",
+        "h",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 93,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:FileEntry_StartReadRange",
+        "dst",
+        "void *"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 94,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:FileEntry_StartReadRange",
+        "off",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 95,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:FileEntry_StartReadRange",
+        "n",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 96,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:FileEntry_Close",
+        "h",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 97,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:Mem_Free",
+        "p",
+        "void *"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 98,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:SaveData_GetByteVariable",
+        "a",
+        "u16"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 99,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:SaveData_GetFlag",
+        "a",
+        "u16"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 100,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:SaveData_SetFlag",
+        "a",
+        "u16"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 101,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:SaveData_SetFlag",
+        "b",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 102,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:SaveData_SetByteVariable",
+        "a",
+        "u16"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 103,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:SaveData_SetByteVariable",
+        "b",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 104,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:func_020d0f00",
+        "a",
+        "u8"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 105,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:func_020d0f00",
+        "b",
+        "void *"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 106,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:func_020d0f00",
+        "c",
+        "void *"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 107,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:func_020d0f0c",
+        "a",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 108,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:func_020d0f0c",
+        "b",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 109,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:WorldMap_BlitNodeImages",
+        "obj",
+        "void *"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 110,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:WorldMap_BlitNodeImages",
+        "dst",
+        "void *"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 111,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:WorldMap_BlitNodeImages",
+        "w",
+        "u32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 112,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:WorldMap_BlitNodeImages",
+        "start",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 113,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:WorldMap_BlitNodeImages",
+        "end",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 114,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:WorldMap_BlitNodeImages",
+        "buf",
+        "void *"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 115,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:func_020a4120",
+        "a",
+        "void *"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 116,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:func_020a4120",
+        "b",
+        "void *"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 117,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:func_020a4120",
+        "c",
+        "const char *"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 118,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:func_020a4120",
+        "d",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 119,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:func_020a3828",
+        "a",
+        "void *"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 120,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:func_020a3828",
+        "b",
+        "void *"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 121,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:func_020a3828",
+        "c",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 122,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:func_020b28f0",
+        "a",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 123,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:alloc",
+        "sz",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 124,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:alloc:line127",
+        "ge",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 125,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:alloc:line128",
+        "a",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 126,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:alloc2",
+        "sz",
+        "s32"
+      ],
+      "disposition": "RETAINED_OTHER_FUNCTION_PARAMETER"
+    },
+    {
+      "observation_index": 127,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:alloc2:line138",
+        "ge",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 128,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:alloc2:line139",
+        "a",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 129,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "param:WorldMap_LoadAreaMap",
+        "cb",
+        "CB *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 130,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line146",
+        "buf",
+        "u8[48]"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 131,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line147",
+        "loc",
+        "Loc"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 132,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line148",
+        "i",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 133,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line148",
+        "k",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 134,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line149",
+        "h1",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 135,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line149",
+        "h2",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 136,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line149",
+        "h3",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 137,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line150",
+        "img",
+        "Img *"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 138,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line151",
+        "pixels",
+        "u8 *"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 139,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line152",
+        "start",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 140,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line152",
+        "end",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 141,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line152",
+        "idx",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 142,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line152",
+        "j",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 143,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line153",
+        "cur",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 144,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line154",
+        "tm",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 145,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line155",
+        "cnt",
+        "s32 *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 146,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line156",
+        "pts",
+        "P2 *"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 147,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line157",
+        "v",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 148,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line158",
+        "p",
+        "u8 *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 149,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line159",
+        "r9",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 150,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line160",
+        "o",
+        "Obj *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 151,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line161",
+        "arr",
+        "SK *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 152,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line162",
+        "res",
+        "void *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 153,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line163",
+        "e",
+        "Ent *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 154,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line164",
+        "n",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 155,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line266",
+        "x",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 156,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line276",
+        "x",
+        "s32"
+      ],
+      "disposition": "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL"
+    },
+    {
+      "observation_index": 157,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line333",
+        "t",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 158,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line360",
+        "tp",
+        "void *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 159,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line361",
+        "tk",
+        "s32"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 160,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "local:WorldMap_LoadAreaMap:line377",
+        "q",
+        "E *"
+      ],
+      "disposition": "SELECTED_PRIMARY"
+    },
+    {
+      "observation_index": 161,
+      "observation": [
+        "WorldMap_LoadAreaMap",
+        "macro",
+        "GP",
+        ""
+      ],
+      "disposition": "RETAINED_MACRO_DECLARATION"
+    }
+  ],
+  "total": 590,
+  "selected_primary": 245,
+  "associated_tags": 9,
+  "retained": 336,
+  "counts": {
+    "SELECTED_ASSOCIATED_PHYSICAL_TAG": 9,
+    "RETAINED_RAW_USEFUL_OR_MIXED_FIELD": 242,
+    "SELECTED_PRIMARY": 245,
+    "RETAINED_OWNER_PARAMETER": 5,
+    "RETAINED_USEFUL_INDEX_COORDINATE_OR_MIXED_LOCAL": 36,
+    "RETAINED_MACRO_DECLARATION": 4,
+    "RETAINED_RAW_OR_UNUSED_TYPE": 5,
+    "RETAINED_OTHER_FUNCTION_PARAMETER": 44
+  }
+}

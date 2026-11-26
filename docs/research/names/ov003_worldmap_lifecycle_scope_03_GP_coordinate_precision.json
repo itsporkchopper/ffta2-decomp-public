@@ -1,0 +1,147 @@
+{
+  "status": "ADDITIVE_EXACT_INVOCATION_AND_SELECTED_TYPE_TOKEN_COORDINATES",
+  "original_macro_plan": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/macro_capture_plan.json",
+    "sha256": "acf24adb96149ff54462cb6737048c0bd09fef4524dbbcbf715ab9d0c4e338ae"
+  },
+  "meaning": "Original type_argument_uses.source_byte denotes GP invocation start. Selected type identifier begins three bytes later in each of the26 existing sites. No name/ID/type/macro/source change.",
+  "records": [
+    {
+      "type_scope": "Obj",
+      "invocation_byte": 4949,
+      "type_identifier_byte": 4952
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7224,
+      "type_identifier_byte": 7227
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7263,
+      "type_identifier_byte": 7266
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7302,
+      "type_identifier_byte": 7305
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7347,
+      "type_identifier_byte": 7350
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7394,
+      "type_identifier_byte": 7397
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7434,
+      "type_identifier_byte": 7437
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7477,
+      "type_identifier_byte": 7480
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7517,
+      "type_identifier_byte": 7520
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7581,
+      "type_identifier_byte": 7584
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7620,
+      "type_identifier_byte": 7623
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7659,
+      "type_identifier_byte": 7662
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7704,
+      "type_identifier_byte": 7707
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7751,
+      "type_identifier_byte": 7754
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7791,
+      "type_identifier_byte": 7794
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7831,
+      "type_identifier_byte": 7834
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7871,
+      "type_identifier_byte": 7874
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7915,
+      "type_identifier_byte": 7918
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7957,
+      "type_identifier_byte": 7960
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 7999,
+      "type_identifier_byte": 8002
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 8041,
+      "type_identifier_byte": 8044
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 8079,
+      "type_identifier_byte": 8082
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 8117,
+      "type_identifier_byte": 8120
+    },
+    {
+      "type_scope": "Obj",
+      "invocation_byte": 8264,
+      "type_identifier_byte": 8267
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 8792,
+      "type_identifier_byte": 8795
+    },
+    {
+      "type_scope": "E",
+      "invocation_byte": 8833,
+      "type_identifier_byte": 8836
+    }
+  ],
+  "actual_checker_history": {
+    "failed_helper": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/independent_b1/numeric_failed_GP_coordinate.py",
+    "sha256": "b3da73078489dbe47e9e1f04712e74066b0fe66bf70fec07bf3725d57c621313",
+    "completed_stage": "All245 declaration identities/133spans/26parents/9tags/58map proof and all4 full-line macro hashes passed; final GP coordinate comparison used a token-start convention instead of invocation-start.",
+    "correction": "Compare original source_byte with exact invocation start, preserve independently measured type identifier byte separately."
+  },
+  "new_native_compiler_source_variants": 0
+}

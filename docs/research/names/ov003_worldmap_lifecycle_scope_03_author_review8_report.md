@@ -1,0 +1,1 @@
+245 primary / 9 tags / 5 files / 1050 identifier edits. Root token/AST/native check passed; author exact inverse passed. Final independent review remains required. Raw/ABI/capture limits and both metadata/read provenance corrections are mandatory.

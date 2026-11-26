@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT245_SCOPE_BINDINGS9_ASSOCIATED_TAGS5_VERIFIED_SCRATCH_FILES",
+  "reviewed_map": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/independent_b1/reviewed_map.tsv",
+    "sha256": "48bb89df1217240eec86e861d22bab9e62e213f4e30abebd503a287b3fd52e64",
+    "bytes": 44476
+  },
+  "map_sha256": "48bb89df1217240eec86e861d22bab9e62e213f4e30abebd503a287b3fd52e64",
+  "root_check_receipt": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/root_check/receipt.json",
+    "sha256": "03a2023bba8d71807311fa29f9253e2bb3c8476d18f4fb1e079b98303df131aa",
+    "bytes": 2203
+  },
+  "root_check_receipt_sha256": "03a2023bba8d71807311fa29f9253e2bb3c8476d18f4fb1e079b98303df131aa",
+  "actual_root_session": 98515,
+  "actual_root_exit_code": 0,
+  "approved_scratch_hashes": {
+    "ov003/WorldMap_EnterAreaView.c": "4e014ed43cd95800c7cd1f0056a8ca4c4a861fc2513084ffab078a2fe6313f11",
+    "ov003/WorldMap_ExitAreaView.c": "846c1165eba6c01a633c1af708b4d76f46aeaeb9dc709f327e1ddf67297f069c",
+    "ov003/WorldMap_HandleMapViewMessage.c": "a7ee0ce79f323e82c2b3f0c1d2b8f438b301f7158e4696cc528b334a7fcd1644",
+    "ov003/WorldMap_Init.c": "c5dd2e7e3cce5a6fe8e994476d14a22a17661a943d39f0552ef6de482d0a5854",
+    "ov003/WorldMap_LoadAreaMap.c": "89d9953652b55b6d8b5d0677a938404cb89d1dcad7ac323670a344173b5a1ae3"
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/final_metadata.json",
+    "sha256": "b1b5450dbf83c631c68119180c1f877d4015178d1d47159266e3378e5eb39443",
+    "bytes": 7169
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/inventory.tsv",
+    "sha256": "d7235afc1bc2b7aa20b9c2f35fd35e48769272f4f08451b0ba7870ce1a0428e6",
+    "bytes": 20606
+  },
+  "mandatory_author_precision": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/early_precision.json",
+    "sha256": "d8eafd0b72d6d6a24b3c469737829f5839e2e6cd0ab26a6701cf7b06ff4a8cea",
+    "bytes": 5962
+  },
+  "mandatory_GP_precision": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/independent_b1/GP_coordinate_precision.json",
+    "sha256": "dab7f1c413b477a20995930efe42a38965827109c2dfdaf36d448b66f5c5aede",
+    "bytes": 3913
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/independent_b1/final_proofs.json",
+    "sha256": "0db4a6f04325e4a922aa5603cc540e7d23016a500cfd50ab8c9ccb539411656b",
+    "bytes": 121500
+  },
+  "typed_projection": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/independent_b1/output_proofs.json",
+    "sha256": "d0cac54fe6416c04e3e60231284e506fe96bb428a5e72f8afbaef45129c0deb5",
+    "bytes": 306920
+  },
+  "expanded_projection": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/independent_b1/expanded_proofs.json",
+    "sha256": "1d009285bf2dcf8128f167c3f7a127dcc5cc6e09c584cf01aadb66a643ac3818",
+    "bytes": 308482
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/independent_b1/final_report.md",
+    "sha256": "14a9ab9ab9df074c39ec6c2b03c88a285e40e2cc946f943ade72770632ca4e07",
+    "bytes": 2980
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/independent_b1/final_requirements.json",
+    "sha256": "1066f08c6a7f1072db56ede392612198075220f68e8f46ae9554a4a69e7b0840",
+    "bytes": 5645
+  },
+  "counts": {
+    "author_artifacts": 95,
+    "models": 13,
+    "images": 21,
+    "outgoing": 350,
+    "incoming": 5,
+    "files": 5,
+    "primary": 245,
+    "associated_tags": 9,
+    "fields": 133,
+    "parents": 26,
+    "source_edits": 1050,
+    "expanded_edits": 1056
+  },
+  "name_fixes_or_drops": 0,
+  "actual_production_application_or_ROM_gate_claimed": false,
+  "independent_compiler_native_cache_Git_source_actions": 0
+}

@@ -1,0 +1,67 @@
+{
+  "status": "MANDATORY_EARLY_ROLE_ABI_AND_STORAGE_LIMITS",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/map.tsv",
+    "sha256": "48bb89df1217240eec86e861d22bab9e62e213f4e30abebd503a287b3fd52e64",
+    "bytes": 44476
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/semantic_plan.json",
+    "sha256": "6d95e7d1de5db872bf7ac5becef097a8fcfc2500a32ee88e9511a5a1846ceb6a",
+    "bytes": 198232
+  },
+  "initial": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/initial_capture.json",
+    "sha256": "a244e8e4069eb4bc9be6e3bc02ba0b25bd38a2136d65f3324843d7d2cad615c1",
+    "bytes": 15436
+  },
+  "receiver_reuse": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/receiver_reuse.json",
+    "sha256": "c3085d0fbecc03fdb808381cf6485f3ddf7a939e6b329a3f4a7aed905ae665db",
+    "bytes": 6535
+  },
+  "producer_limits": {
+    "node_cursor_words": "EnterAreaView E30b +4/+8 are named cursorX/cursorY solely for their whole-word conversion into the accepted cursor effect coordinates in this TU. LoadAreaMap does not initialize those two words; no producer, initial value or uniform state-wide position invariant is claimed.",
+    "cursor_marker": "Current accepted FaceMarkerTowardCursor native scratch gives cursor+1bc and marker+1c0. Naming is not inferred from allocation order or visual content; current complete source and authority are pinned.",
+    "T8": "The eight-byte access view has proved first two signed16 coordinates. The trailing four bytes remain unclassified in this cohort, not independently established padding or widths/heights. Early Enter type reason used \"combined trailing extent word\"; narrow that phrase to \"combined unclassified trailing word\" without changing the proposed type name or map.",
+    "matrix": "Exactly the existing48-byte +14 member is the matrix accessed by certified MTX43 calls; no type/array conversion or backing allocation boundary is introduced."
+  },
+  "raw_holds": {
+    "texture_file_headers": "Packed width/height/format interpretations are not independently established by the descriptor-copy receiver. Img/R fields other than relative palette byte offset remain raw, including one-byte d tails.",
+    "texture_descriptor": "Eight-byte Loc is copied by the receiver, which overwrites its first u16 and byte7. No individual packed member labels, unique cache entry or successful creation guarantee.",
+    "effect_parameter": "All f4c words/arrays stay raw; level31/interpolation is not enough to label opacity, tint or ownership.",
+    "H8": "Both freely captured private H types remain raw. They are different TU declarations from the selected FileReadBufferAccess H in Init; no same-spelling-wide capture permission.",
+    "arrays": "Partial one-element point/rectangle/file tails, opaque subarrays and all unproved whole arrays remain unchanged. Existing useful pal array name is retained without asserting the blend routine byte/element count.",
+    "policy": "Raw node condition fields, save/flag gates, E runtime state bytes and depth variants remain. effectChoice is only the exact numeric value passed through existing constructor calls; no gameplay/event/weather taxonomy.",
+    "temporaries": "Exit idx becomes a coefficient, sx first carries a pointer then a scroll value, i first carries old scroll then loop state; Load h2 first carries file entry then palette offset, buf is reused by multiple operations. These bindings stay raw."
+  },
+  "ABI": {
+    "callbacks": "Init callback receives1 and2; Enter/Exit callbacks retain their raw conditional/repeated1 calls. Void handler prototypes and hidden incoming UI callback operands are not repaired.",
+    "effect_constructor": "Current callers retain their differing signed32/u8 first-formal declarations, three operands and physical return use. No change to raw negative/default choices or output-pointer extents.",
+    "file_io": "FileEntry_GetSize signed values and the existing sign/alignment allocation rules, pending reads, close ordering, post-close zero comparisons and unchecked failures remain exact.",
+    "geometry": "Rectangle setter writes u16 fields while local callback view uses signed16. Negative scroll division and narrowing remain unchanged. The +6c/+6e reference fields are not named half-size because the handler later overwrites them with mapped point values.",
+    "arithmetic": "Interpolation weights, exact256 bounds/increments8, float/fixed-point carriers, casts, wrapping and palette-slot error narrowing remain exact. No duration/time unit or valid-range promise."
+  },
+  "stage": {
+    "owners": 5,
+    "observations": 590,
+    "primary": 245,
+    "associated_complete_tags": 9,
+    "retained": 336,
+    "Root_native_owner_authority": "7367d21b63b100c8fb54b1fd019467f02316a4a32cfe93529cdc34ee7ddb5597",
+    "Root_current_map_screen": "81b4d4253515e276399c8a239e446563a71a902a2f795a79f2d91fe53cbf375c"
+  },
+  "component_zero_label_precision": "early_component selected_sources_or_new_Clang_native_cache_Git_production_actions=0 means zero newly created proposed sources and author tool actions, not zero captured owners. There are five current owner sources.",
+  "new_proposed_C_sources": 0,
+  "author_compiler_native_rebind_cache_Git_production_actions": 0,
+  "premature_rect_read_history": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/read_provenance/premature_rect_inspection.json",
+    "sha256": "02306190ddf3987ce1883b90d0ffbb16c708d1d1d17e3931c168d3cbe5933a98",
+    "bytes": 766
+  },
+  "actual_later_certificate": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/second_receiver_capture.json",
+    "sha256": "73a920d637f145aaeee111f9cbcf9a98e68616742228497b94b478cb0f96e517",
+    "bytes": 3121
+  }
+}

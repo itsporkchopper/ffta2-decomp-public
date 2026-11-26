@@ -27,10 +27,10 @@ Landed coverage is 4010/9961 named symbols, 3985 registry entries,
 bindings across 58 maps.
 
 Pack001 retains 31 physical boundary questions and 73 raw trailing bytes.
-World Map has 245 bindings in five native-matched scratch files
-(03a2023b). Exact output review is in progress.
+World Map applied 245 bindings in five native-matched C files
+(22996063). The full ROM gate is pending.
 OV006 has 37 native-matched functions and 17 linked data extents.
-The five Item Menu owners have 441 declaration observations.
+Item Menu has 234 proposed bindings across five native-matched owners.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

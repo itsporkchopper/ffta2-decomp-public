@@ -1,0 +1,246 @@
+function_symbol	scope	old	new	evidence
+WorldMap_Init	type	Self	TaskCallbackAccess	Task context passed to Task_SetPostCallback and called with existing raw operands1 and2. Private access view only; original record extent and representation unchanged.
+WorldMap_Init	type	H	FileReadBufferAccess	FileEntry_OpenAndRead result prefix through its allocated read-buffer word at+0x10. Private access view only; original record extent and representation unchanged.
+WorldMap_Init	type	R	AirLineTextureFileAccess	File buffer selected through the two named AirLine texture paths and consumed by the texture-request API. Private access view only; original record extent and representation unchanged.
+WorldMap_Init	type	Pt	WorldMapPointAccess	Signed16 X/Y pairs read from the world points resource. Private access view only; original record extent and representation unchanged.
+WorldMap_Init	type	D	WorldMapPointTableAccess	World resource prefix with points starting at+8; declared one-point tail remains raw. Private access view only; original record extent and representation unchanged.
+WorldMap_Init	type	Loc	TextureCreateDescriptorAccess	Exact eight-byte descriptor copied by the complete texture-request receiver; individual packed meanings remain raw. Private access view only; original record extent and representation unchanged.
+WorldMap_Init	type	Obj	WorldMapEffectSlotAccess	Effect slot transform/depth prefix matched by the complete renderer. Private access view only; original record extent and representation unchanged.
+WorldMap_Init	type	G	WorldMapInitAccess	Partial world-map initialization access, without claiming the full allocated state layout. Private access view only; original record extent and representation unchanged.
+WorldMap_Init	field:Self.cb	cb	taskCallback	Exact callback at+0xc invoked by WAIT with1 and directly with2; no interpretation of the raw argument protocol. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:H.f10	f10	readBuffer	Complete current FileEntry_OpenAndRead stores its allocated read destination in entry+0x10 before returning the entry; no completion/lifetime guarantee. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:R.w8	w8	paletteByteOffset	Added to the u8 payload start before the palette-slot update; no inferred file size or payload extent. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:Obj.h2	h2	transformMode	Renderer switch selects existing transform cases0/1/2 using the halfword at+2; numeric mode labels stay raw. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:Obj.f4	f4	positionX	Signed32 X carrier consumed by the complete effect-transform renderer. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:Obj.f8	f8	positionY	Signed32 Y carrier consumed by the same renderer. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:Obj.f10	f10	effectHandle	Word+0x10 receives the existing effect-constructor result and is passed to the existing effect APIs; no successful creation guarantee. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:Obj.f14	f14	transformMatrix	Whole48-byte field is the exact matrix region at+0x14 filled/transformed by MTX_Identity43_/TransApply43/ScaleApply43 in the certified renderer. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:Obj.f44	f44	scale	Signed32 scale multiplier at+0x44 consumed by MTX_ScaleApply43; existing fixed arithmetic unchanged. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:Obj.f48	f48	depth	Signed32+0x48 is negated into the matrix translation Z argument. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:Obj.f54	f54	horizontalScaleMultiplier	Signed32+0x54 multiplies the common scale in the renderer X scale argument, including existing-1/1 assignments. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.fc0	fc0	selectPaletteData	Read-buffer word from the named select-palette file; later used as one palette-blend source. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.fc4	fc4	normalPaletteData	Read-buffer word from the S01 palette file, paired with the nonselected-area palette-slot source. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.fc8	fc8	locaPaletteData	Read-buffer word from the distinct SLoca-named palette file; literal-derived identity only, not a gameplay or ownership claim. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.fcc	fcc	worldBackPaletteData	Read-buffer word from the first distinct world-back palette path. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.fd0	fd0	worldBack2PaletteData	Read-buffer word from the second distinct world-back palette path. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.fd4	fd4	worldMiniData	Read-buffer word from the named WorldMini resource, without a new format/extent claim. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.fd8	fd8	worldPointTable	Read-buffer pointer whose+8 point pairs are indexed through the certified area-point table. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.fe4	fe4	shipLineData	Read-buffer word from the named ship-line resource, or zero on the original skipped branch; no file-content taxonomy. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.fec	fec	scrollX	Signed32 scroll value consumed as X in the complete renderer at+0xec. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.ff0	ff0	scrollY	Signed32 scroll value consumed as Y in that renderer at+0xf0. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.bfc	bfc	selectedPaletteSlot	Byte from the texture palette-slot API using selectPaletteData; HandleMapViewMessage selects it for the current cursor-area element. Error/narrowing behavior unchanged. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.bfd	bfd	normalPaletteSlot	Byte from the same slot API using normalPaletteData, used by the complementary area-element branch. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.bfe	bfe	locaPaletteSlot	Byte result for locaPaletteData; no new range or visual-state invariant. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.bff	bff	mapUnderPaletteSlot	Byte result registered against the distinct map-under texture resource. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.h100	h100	cursorAreaId	Signed16+0x100 initialized from saved area byte and used by the independently accepted cursor contract. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.h102	h102	viewAreaId	Signed16+0x102 initialized from cursorAreaId and used by the map-view point lookup; no loaded/valid/display-success guarantee. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.f110	f110	zoomBits	Original u32 carrier receives literal float-one bits0x3f800000; complete renderer accesses the same+0x110 as float zoom. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.f144	f144	mapViewWindow	UiObj_Create result associated with the exact WorldMap_HandleMapViewMessage callback; no generic manager-ID equivalence. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.f148	f148	areaTextureWindow	UiObj_Create result associated with the exact area-texture handler. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.f164	f164	nodeInfoPanel	UiObj_Create result associated with the exact named node-info panel handler. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.f168	f168	areaInfoPanel	UiObj_Create result associated with the exact named area-info panel handler. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.f16c	f16c	areaViewOverlayWindow	UiObj_Create result associated with the exact named area-view overlay handler. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.f174	f174	menuButton	UiObj_Create result associated with the exact menu-button handler. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.f178	f178	worldGraTexture	Existing integer carrier for UiTexture_GetOrLoad result from the WorldGra texture key; no type repair or success guarantee. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.f17c	f17c	worldWinTexture	Existing carrier for the distinct WorldWin texture request. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.f180	f180	weatherWinTexture	Existing carrier for the distinct WeatherWin texture request. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.f184	f184	mapUnderTexture	Existing carrier for the distinct MapUnder texture request. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.f188	f188	areaWeatherTexture	Existing carrier for the distinct EriaWeather texture request; literal-derived identity. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.f18c	f18c	worldGraLayoutResource	Existing UiLayout_Load result for the WorldGra layout key, later passed as layout selector; no stronger handle subtype. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.h837c	h837c	textObjectId	Signed16 ID at+0x837c is checked against-1 and passed through the complete renderer text update path. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	local:WorldMap_Init:line163	p	textureName	Pointer successively assigned the existing named texture keys before UiTexture_GetOrLoad.
+WorldMap_Init	local:WorldMap_Init:line164	h0	selectPaletteFile	FileEntry_OpenAndRead result for the select-palette resource.
+WorldMap_Init	local:WorldMap_Init:line164	h1	normalPaletteFile	File-entry result for the S01 palette resource.
+WorldMap_Init	local:WorldMap_Init:line164	h2	locaPaletteFile	File-entry result for the SLoca palette resource.
+WorldMap_Init	local:WorldMap_Init:line164	h4	worldBack2PaletteFile	File-entry result for the second world-back palette resource.
+WorldMap_Init	local:WorldMap_Init:line164	h3	worldBackPaletteFile	File-entry result for the first world-back palette resource.
+WorldMap_Init	local:WorldMap_Init:line164	h5	worldMiniFile	File-entry result for the distinct WorldMini resource.
+WorldMap_Init	local:WorldMap_Init:line164	h6	worldPointFile	File-entry result for the world points resource.
+WorldMap_Init	local:WorldMap_Init:line164	h7	shipLineFile	Conditional ship-line entry or zero; existing post-close zero checks remain unchanged.
+WorldMap_Init	local:WorldMap_Init:line164	h8	airLineTextureFile	Conditional AirLine texture entry selected by the original saved-area branch.
+WorldMap_Init	local:WorldMap_Init:line165	z0	selectPaletteFileBytes	FileEntry_GetSize result used unchanged for the select-palette slot request.
+WorldMap_Init	local:WorldMap_Init:line165	z1	normalPaletteFileBytes	FileEntry_GetSize result used unchanged for the normal palette slot request.
+WorldMap_Init	local:WorldMap_Init:line165	z2	locaPaletteFileBytes	FileEntry_GetSize result used unchanged for the Loca palette slot request.
+WorldMap_Init	local:WorldMap_Init:line165	z3	worldBackPaletteFileBytes	FileEntry_GetSize result used unchanged for the world-back palette slot request.
+WorldMap_Init	local:WorldMap_Init:line166	r	airLineTextureData	Conditional texture-file read buffer; no initialized-data or extent guarantee.
+WorldMap_Init	local:WorldMap_Init:line167	o	effectSlot	WorldMap_AllocateEffectSlot result used through the current transform view.
+WorldMap_Init	local:WorldMap_Init:line168	l	textureDescriptor	Exact eight-byte local passed to the complete texture-request receiver.
+WorldMap_Init	local:WorldMap_Init:line279	q	paletteData	u8 payload start plus the original signed palette-byte offset.
+WorldMap_EnterAreaView	type	P	WorldMapPointAccess	Signed16 point pairs. Private access view only; original record extent and representation unchanged.
+WorldMap_EnterAreaView	type	Q	WorldMapEffectTransformAccess	Effect slot transform prefix matched by the complete renderer. Private access view only; original record extent and representation unchanged.
+WorldMap_EnterAreaView	type	T8	AreaElementRectAccess	Eight-byte area-element rectangle access; combined trailing extent word remains raw. Private access view only; original record extent and representation unchanged.
+WorldMap_EnterAreaView	type	E30	AreaNodeDepthAccess	0x30-byte node view containing the depth operand copied into an effect slot. Private access view only; original record extent and representation unchanged.
+WorldMap_EnterAreaView	type	E30b	AreaNodePositionAccess	0x30-byte node view containing existing integer X/Y coordinates. Private access view only; original record extent and representation unchanged.
+WorldMap_EnterAreaView	type	G	WorldMapEnterAreaAccess	Partial world-map area-entry state view. Private access view only; original record extent and representation unchanged.
+WorldMap_EnterAreaView	type	Self	YieldCallbackAccess	Partial context with the original one-argument callback. Private access view only; original record extent and representation unchanged.
+WorldMap_EnterAreaView	field:Q.h2	h2	transformMode	Original halfword+2 selects renderer transform cases0/1/2; no numeric enum names. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:Q.f4	f4	positionX	Complete effect renderer consumes signed32+4 as positionX. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:Q.f8	f8	positionY	Complete renderer consumes signed32+8 as positionY. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:Q.fc	fc	verticalOffset	Signed32+0xc is added to positionY before renderer translation. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:Q.f44	f44	scale	Renderer consumes signed32+0x44 as the common matrix scale. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:Q.pad48	pad48	depth	Despite its old spelling, this whole signed32+0x48 is the renderer depth operand; no padding claim. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:Self.fn	fn	yieldCallback	Called with1 only on the existing animated branch; no scheduler or callback-signature change. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:E30.f24	f24	depth	Whole signed32+0x24 is copied to the effect slot+0x48 depth carrier at area entry; no policy meaning for the other depth variants. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:E30b.f4	f4	cursorX	Whole signed32 word read from the0x30-byte node view and shifted12 into the cursor effect X coordinate in this TU. Its producer/other phases are not inferred; original access and width stay exact.
+WorldMap_EnterAreaView	field:E30b.f8	f8	cursorY	Whole signed32 word read from the0x30-byte node view and shifted12 into the cursor effect Y coordinate in this TU. Its producer/other phases are not inferred; original access and width stay exact.
+WorldMap_EnterAreaView	field:G.ec	ec	scrollX	Signed32+0xec is the complete renderer X scroll carrier. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.f0	f0	scrollY	Signed32+0xf0 is its Y scroll carrier. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.mi	mi	cursorAreaId	Signed16+0x100 indexes the area-point table under the accepted cursor-area contract. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.mi2	mi2	viewAreaId	Signed16+0x102 selects the point used by the map-view handler; no completion/validity guarantee. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.f110	f110	zoom	Complete renderer reads float+0x110 in the ordinary world-view transform. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.f118	f118	areaTranslationX	Signed32+0x118 is negated and combined with positionX in renderer transform case1; no screen-direction assertion. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.f11c	f11c	areaTranslationY	Signed32+0x11c is the corresponding case1 Y translation operand. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.f120	f120	areaPivotDeltaX	Existing pixel delta is shifted12 and added to areaTranslationX to form the case1 pivot. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.f124	f124	areaPivotDeltaY	Corresponding existing Y delta forms the case1 pivot; signed/unsigned arithmetic preserved. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.f128	f128	zoomPivotX	Complete renderer subtracts/adds signed32+0x128 as the world-view X zoom pivot. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.f12c	f12c	zoomPivotY	Complete renderer uses signed32+0x12c as the corresponding Y zoom pivot. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.f130	f130	areaScalePivotX	Case1 computes pivotX+(relativeX*areaScale)/4096 using this exact carrier. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.f134	f134	areaScalePivotY	Case1 corresponding Y pivot carrier. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.f138	f138	areaScale	Case1 fixed-point multiplier divided by4096 in the complete renderer. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.f160	f160	areaLabelWindow	UiObj_Create result with the exact AreaLabel handler callback. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.n2d4	n2d4	listedEffectCount	Signed count bounds the a254 pointer-list loop; no capacity or successful-append guarantee. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:H.f87c	f87c	effectSlot	Whole pointer at absolute+0x887c is the separately constructed/released effect slot, accessed through the unchanged H8 base. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	param:WorldMap_EnterAreaView	flag	animate	Zero starts at256 and skips callback yielding; nonzero runs the existing interpolation steps from0 and calls the callback. Formal type, narrowing, callback ABI and raw values unchanged.
+WorldMap_EnterAreaView	param:WorldMap_EnterAreaView	tbl	positions	Input signed16 X/Y pair table used to position the first area effect; no scene or path subtype. Formal type, narrowing, callback ABI and raw values unchanged.
+WorldMap_EnterAreaView	param:WorldMap_EnterAreaView	idx	nodeIndex	Index into the input positions and the current0x30-byte node records; no range validation added. Formal type, narrowing, callback ABI and raw values unchanged.
+WorldMap_ExitAreaView	type	P	WorldMapPointAccess	Signed16 point pairs. Private access view only; original record extent and representation unchanged.
+WorldMap_ExitAreaView	type	Q	WorldMapEffectTransformAccess	Sparse effect-slot scale/depth access. Private access view only; original record extent and representation unchanged.
+WorldMap_ExitAreaView	type	T8	AreaElementRectAccess	Eight-byte element record; trailing combined word remains raw. Private access view only; original record extent and representation unchanged.
+WorldMap_ExitAreaView	type	G	WorldMapExitAreaAccess	Partial area-exit transform view. Private access view only; original record extent and representation unchanged.
+WorldMap_ExitAreaView	type	Self	YieldCallbackAccess	Original one-argument callback context. Private access view only; original record extent and representation unchanged.
+WorldMap_ExitAreaView	field:Q.f44	f44	scale	Renderer consumes signed32+0x44 as the common matrix scale. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:Q.pad48	pad48	depth	Despite its old spelling, this whole signed32+0x48 is the renderer depth operand; no padding claim. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:Self.fn	fn	yieldCallback	Repeated callback with the unchanged operand1 during transition/scroll waiting. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:G.ec	ec	scrollX	Signed32+0xec is the complete renderer X scroll carrier. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:G.f0	f0	scrollY	Signed32+0xf0 is its Y scroll carrier. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:G.mi	mi	cursorAreaId	Signed16+0x100 indexes the area-point table under the accepted cursor-area contract. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:G.mi2	mi2	viewAreaId	Signed16+0x102 selects the point used by the map-view handler; no completion/validity guarantee. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:G.f110	f110	zoom	Complete renderer reads float+0x110 in the ordinary world-view transform. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:G.f118	f118	areaTranslationX	Signed32+0x118 is negated and combined with positionX in renderer transform case1; no screen-direction assertion. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:G.f11c	f11c	areaTranslationY	Signed32+0x11c is the corresponding case1 Y translation operand. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:G.f120	f120	areaPivotDeltaX	Existing pixel delta is shifted12 and added to areaTranslationX to form the case1 pivot. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:G.f124	f124	areaPivotDeltaY	Corresponding existing Y delta forms the case1 pivot; signed/unsigned arithmetic preserved. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:G.f128	f128	zoomPivotX	Complete renderer subtracts/adds signed32+0x128 as the world-view X zoom pivot. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:G.f12c	f12c	zoomPivotY	Complete renderer uses signed32+0x12c as the corresponding Y zoom pivot. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:G.f130	f130	areaScalePivotX	Case1 computes pivotX+(relativeX*areaScale)/4096 using this exact carrier. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:G.f134	f134	areaScalePivotY	Case1 corresponding Y pivot carrier. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:G.f138	f138	areaScale	Case1 fixed-point multiplier divided by4096 in the complete renderer. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:G.n2d4	n2d4	listedEffectCount	Original signed pointer-list loop bound; no capacity promise. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:H.f87c	f87c	effectSlot	Absolute+0x887c effect pointer released and zeroed here; no ownership of other slots. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	type	T8	AreaElementRectAccess	Eight-byte per-area rectangle view; only X/Y meanings are selected. Private access view only; original record extent and representation unchanged.
+WorldMap_HandleMapViewMessage	type	P	WorldMapPointAccess	Signed16 point pair. Private access view only; original record extent and representation unchanged.
+WorldMap_HandleMapViewMessage	type	E8	AreaNodeRangeAccess	Eight-byte area record containing inclusive node-index endpoints. Private access view only; original record extent and representation unchanged.
+WorldMap_HandleMapViewMessage	type	E18	AreaNodeLinkAccess	0x18-byte node prefix containing a linked area identifier. Private access view only; original record extent and representation unchanged.
+WorldMap_HandleMapViewMessage	type	Cfg	LayoutBoundsAccess	Layout result prefix passed to the exact rectangle setter. Private access view only; original record extent and representation unchanged.
+WorldMap_HandleMapViewMessage	type	B	MapAreaElementAccess	UI element access with rectangle coordinates and raw policy bits. Private access view only; original record extent and representation unchanged.
+WorldMap_HandleMapViewMessage	type	S	MapViewWindowAccess	Partial map-view callback object; raw flags/subarray/reference-point fields retained. Private access view only; original record extent and representation unchanged.
+WorldMap_HandleMapViewMessage	type	G	WorldMapViewAccess	Partial map-view state, link and geometry access. Private access view only; original record extent and representation unchanged.
+WorldMap_HandleMapViewMessage	field:E8.b1	b1	firstNodeIndex	First inclusive index for the current area node-range loop. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:E8.b2	b2	lastNodeIndex	Last inclusive index for that loop; no bounds repair or range guarantee. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:E18.b3	b3	linkedAreaId	Nonzero byte is used as an area-record index and compared with the outer area ID in the reciprocal-link walk; no policy label. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:Cfg.s4	s4	x	First rectangle coordinate forwarded to UiObj_SetRect. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:Cfg.s6	s6	y	Second rectangle coordinate forwarded to UiObj_SetRect. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:Cfg.h8	h8	width	Rectangle width input also used as width-minus256 for horizontal scroll extent. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:Cfg.ha	ha	height	Rectangle height input also used as height-minus192 for vertical scroll extent. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:B.h0c	h0c	x	Area element signed X coordinate copied to the same area rectangle used by Enter/Exit position math. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:B.h0e	h0e	y	Corresponding signed Y coordinate copied to that table. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:S.h1c	h1c	x	Exact rectangle setter first coordinate field at+0x1c, later set from negative scrollX/4096. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:S.h1e	h1e	y	Exact setter second coordinate field at+0x1e, later set from negative scrollY/4096. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:G.d8	d8	worldPointData	World resource pointer whose+8 signed point pairs drive map-view coordinates; no full file-layout or extent claim. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:G.ec	ec	scrollX	Complete renderer scroll-X word at+0xec. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:G.f0	f0	scrollY	Complete renderer scroll-Y word at+0xf0. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:G.f4	f4	horizontalScrollExtent	Layout width minus256, unchanged signed result at+0xf4; no lower clamp is added. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:G.f8	f8	verticalScrollExtent	Layout height minus192, unchanged signed result at+0xf8. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:G.mi	mi	cursorAreaId	Signed16+0x100 selects the area element in the existing raw branch. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:G.mi2	mi2	viewAreaId	Signed16+0x102 indexes the point-table mapping for the current map view. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:G.f110	f110	zoom	Float passed to the existing window-scale setter and shared renderer. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:G.f13c	f13c	areaNodeRanges	Pointer to eight-byte area records used for inclusive node loops. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	field:G.f140	f140	nodeDefinitions	Pointer to0x18-byte node records, accessed here for linked area IDs and in LoadAreaMap for raw replacement choices; no link-only whole-record invariant.
+WorldMap_HandleMapViewMessage	field:G.f18c	f18c	worldGraLayoutResource	Original layout-load result forwarded to UiElements_BuildFromLayout; no stronger handle subtype. Whole declared member only; neighboring raw fields retained.
+WorldMap_HandleMapViewMessage	param:WorldMap_HandleMapViewMessage	msg	message	Original signed32 message pointer; only raw values1 and8 have selected switch branches, no new enum names. Formal type, narrowing, callback ABI and raw values unchanged.
+WorldMap_LoadAreaMap	type	Obj	WorldMapEffectSlotAccess	Effect transform/handle prefix matched by the complete renderer. Private access view only; original record extent and representation unchanged.
+WorldMap_LoadAreaMap	type	E	AreaNodeRuntimeAccess	Exact0x30-byte runtime node record allocated per file count; raw state/variants retained. Private access view only; original record extent and representation unchanged.
+WorldMap_LoadAreaMap	type	Img	AreaTextureFileAccess	File buffer used to create the named area texture request; packed unknown members stay raw. Private access view only; original record extent and representation unchanged.
+WorldMap_LoadAreaMap	type	Loc	TextureCreateDescriptorAccess	Eight-byte descriptor copied by the complete texture-request receiver; no invented packed-member roles. Private access view only; original record extent and representation unchanged.
+WorldMap_LoadAreaMap	type	Ent	AreaNodeConditionAccess	Exact0x18-byte node entry used by the existing raw replacement-choice conditions. Private access view only; original record extent and representation unchanged.
+WorldMap_LoadAreaMap	type	SK	NodeDepthSortEntry	Whole pointer/key pair allocated with stride8 and sorted by node Y. Private access view only; original record extent and representation unchanged.
+WorldMap_LoadAreaMap	type	P2	WorldMapPointAccess	Signed16 point pairs in the loaded area record. Private access view only; original record extent and representation unchanged.
+WorldMap_LoadAreaMap	type	CB	YieldCallbackAccess	Partial context with the original one-argument callback. Private access view only; original record extent and representation unchanged.
+WorldMap_LoadAreaMap	field:Obj.s2	s2	transformMode	Halfword+2 selects exact renderer cases0/1/2. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	field:Obj.f4	f4	positionX	Renderer X coordinate at+4. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	field:Obj.f8	f8	positionY	Renderer Y coordinate at+8. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	field:Obj.fc	fc	verticalOffset	Renderer adds signed32+0xc to positionY before translation. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	field:Obj.h	h	effectHandle	Existing constructor result word+0x10 used by effect API calls; no success guarantee. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	field:Obj.f14	f14	transformMatrix	Whole twelve-s32 array at+0x14 is the48-byte matrix consumed by the certified renderer. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	field:Obj.f44	f44	scale	Common signed32 matrix scale at+0x44. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	field:Obj.f48	f48	depth	Signed32 depth at+0x48 is negated into renderer translation. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	field:E.c	c	x	Integer node X from the loaded point array. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	field:E.d10	d10	y	Integer node Y from the loaded point array and the exact sort-key source. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	field:E.f14	f14	effectChoice	Raw choice surviving the existing replacement/save-variable rules and passed to the effect constructor; no numeric-kind taxonomy. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	field:E.f18	f18	nodeIndex	Original absolute node-table index stored per runtime row. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	field:E.o	o	effectSlot	Pointer returned by the effect-slot allocator, or zero when the raw choice is zero; no successful allocation guarantee. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	field:Img.sz8	sz8	paletteByteOffset	Added to the u8 payload start for the subsequent palette-slot API call; does not establish total file/payload size. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	field:SK.p	p	node	Pointer to one existing0x30-byte runtime node record. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	field:SK.key	key	ySortKey	Whole signed32 key copied from node.y and compared by the existing ascending sort; tie behavior unchanged. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	field:CB.cb	cb	yieldCallback	Called with the unchanged operand1 while polling file/resource completion. Whole declared member only; neighboring raw fields retained.
+WorldMap_LoadAreaMap	param:WorldMap_LoadAreaMap	cb	yieldContext	Context containing the exact callback word at+0xc; no callback ABI repair. Formal type, narrowing, callback ABI and raw values unchanged.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line90	mi	cursorAreaId	Initial signed cursor-area ID used for the area rectangle and mapped point.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line91	sel	pointIndex	Area-to-point mapping result; no range guarantee.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line92	t	worldPoints	Point-pair base at world resource+8.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line93	tp	selectedPoint	Pointer to the mapped signed16 X/Y point.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line95	e	areaRect	Rectangle address after the original+0x8000 base adjustment; the intermediate b pointer remains raw.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line96	ex0	startScrollX	Original X scroll value interpolated toward targetScrollX.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line97	v14	targetScrollX	Mapped point X minus128, shifted12, used by the exact interpolation.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line98	v10	targetScrollY	Mapped point Y minus74, shifted12, used by the exact interpolation.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line100	a11	targetAreaTranslationX	Exact target X translation coefficient, retaining wrapping casts.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line101	ey0	startScrollY	Original Y scroll value interpolated toward targetScrollY.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line102	a6	targetAreaTranslationY	Exact target Y translation coefficient.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line103	a7	startAreaTranslationX	Original area-rectangle/point/scroll X expression before interpolation.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line104	a8	startAreaTranslationY	Corresponding original Y expression.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line105	q0	areaEffectSlot	First pointer in the existing area-effect array; no unproved visual-content subtype.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line106	w	inverseWeight	Exact256-i coefficient in the existing interpolation.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line157	q	effectSlot	Pointer selected from the first area-effect pointer array in this lexical block.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line175	q	effectSlot	Distinct lexical-block pointer selected from the second effect-pointer list.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line193	o	nodeByteOffset	Existing unsigned node index times0x30 byte stride, retained in signed carrier.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line194	gg	state	Temporary world-map state pointer reloaded between existing accesses.
+WorldMap_EnterAreaView	local:WorldMap_EnterAreaView:line195	el	nodePosition	Pointer to the current node words used as integer cursor coordinates; no uniform whole-node-state interpretation.
+WorldMap_ExitAreaView	local:WorldMap_ExitAreaView:line89	mi	previousAreaId	Area ID captured before the current cursor-area field changes to idx.
+WorldMap_ExitAreaView	local:WorldMap_ExitAreaView:line90	tp	selectedPoint	Mapped point used throughout the existing exit transform.
+WorldMap_ExitAreaView	local:WorldMap_ExitAreaView:line93	sy	targetScrollY	Y scroll value after the exact reset and clamp calls; no additional clamp/validity guarantee.
+WorldMap_ExitAreaView	local:WorldMap_ExitAreaView:line94	sel	pointIndex	Area-to-point mapping result.
+WorldMap_ExitAreaView	local:WorldMap_ExitAreaView:line96	ex	startScrollX	Saved X scroll value restored before the transition.
+WorldMap_ExitAreaView	local:WorldMap_ExitAreaView:line132	q	effectSlot	Block-local pointer from the existing first effect array.
+WorldMap_ExitAreaView	local:WorldMap_ExitAreaView:line150	q	effectSlot	Distinct block-local pointer from the existing pointer list.
+WorldMap_ExitAreaView	local:WorldMap_ExitAreaView:line165	b	previousAreaRect	Rectangle at exact absolute+0x83a0 plus previous-area stride eight.
+WorldMap_HandleMapViewMessage	local:WorldMap_HandleMapViewMessage:line94	k	areaId	Outer0..20 area index used in the exact reciprocal-link walk.
+WorldMap_HandleMapViewMessage	local:WorldMap_HandleMapViewMessage:line95	p2	linkedAreaRange	Eight-byte area range selected by the linked-area byte.
+WorldMap_HandleMapViewMessage	local:WorldMap_HandleMapViewMessage:line96	o	areaElement	UiElement_FindById result for an existing area-element-table entry.
+WorldMap_HandleMapViewMessage	local:WorldMap_HandleMapViewMessage:line98	m	linkedAreaId	Node byte+3 used as an area-range index and compared with the current area.
+WorldMap_HandleMapViewMessage	local:WorldMap_HandleMapViewMessage:line99	p	areaRange	Current eight-byte area range.
+WorldMap_HandleMapViewMessage	local:WorldMap_HandleMapViewMessage:line100	q	layoutBounds	Layout result whose rectangle values are forwarded to the certified rectangle setter.
+WorldMap_HandleMapViewMessage	local:WorldMap_HandleMapViewMessage:line101	x	layoutResource	Existing world-layout resource carrier forwarded unchanged to the layout builder.
+WorldMap_HandleMapViewMessage	local:WorldMap_HandleMapViewMessage:line153	sel	pointIndex	Mapped view-area point index.
+WorldMap_HandleMapViewMessage	local:WorldMap_HandleMapViewMessage:line154	t	worldPoints	World resource+8 signed16 point-pair base.
+WorldMap_LoadAreaMap	local:WorldMap_LoadAreaMap:line147	loc	textureDescriptor	Exact eight-byte descriptor copied into the texture request/cache entry; packed fields remain raw.
+WorldMap_LoadAreaMap	local:WorldMap_LoadAreaMap:line149	h1	areaTextureFile	File entry for the formatted area-texture request.
+WorldMap_LoadAreaMap	local:WorldMap_LoadAreaMap:line149	h3	nodeImageFile	File entry for the named node image resource; h2 is retained because it later carries a palette offset.
+WorldMap_LoadAreaMap	local:WorldMap_LoadAreaMap:line153	cur	effectChoice	Raw choice after exact replacement/save-variable tests, passed to the existing effect constructor.
+WorldMap_LoadAreaMap	local:WorldMap_LoadAreaMap:line155	cnt	areaFileWords	Loaded area-file base viewed as words for its count and point-array prefix; no larger type/extent claim.
+WorldMap_LoadAreaMap	local:WorldMap_LoadAreaMap:line157	v	readBytes	Original file/range byte count used for allocation and read requests.
+WorldMap_LoadAreaMap	local:WorldMap_LoadAreaMap:line158	p	areaNodeRange	Current eight-byte area range supplying inclusive node start/end bytes.
+WorldMap_LoadAreaMap	local:WorldMap_LoadAreaMap:line160	o	effectSlot	Allocated effect-slot pointer used through the current transform access view.
+WorldMap_LoadAreaMap	local:WorldMap_LoadAreaMap:line161	arr	depthSortEntries	Allocated eight-byte node-pointer/Y-key entries, sorted by the original comparisons.
+WorldMap_LoadAreaMap	local:WorldMap_LoadAreaMap:line162	res	areaTextureResource	Result of the exact named area-texture request, retaining its zero/failure and lifetime behavior.
+WorldMap_LoadAreaMap	local:WorldMap_LoadAreaMap:line163	e	nodeDefinition	One current0x18-byte node record containing the existing raw replacement-choice conditions.
+WorldMap_LoadAreaMap	local:WorldMap_LoadAreaMap:line164	n	nodeCount	First area-file word used as the existing allocation and sort loop count; no equivalence to the inclusive range is assumed.
+WorldMap_LoadAreaMap	local:WorldMap_LoadAreaMap:line333	t	slotEffectChoice	Raw-1 default or one of the existing0x15..0x18 choices for the additional effect slot; no enum/visual-policy label.
+WorldMap_LoadAreaMap	local:WorldMap_LoadAreaMap:line360	tp	swappedNode	Temporary pointer used only by the existing sort swap.
+WorldMap_LoadAreaMap	local:WorldMap_LoadAreaMap:line361	tk	swappedKey	Temporary signed key used only by that same swap.
+WorldMap_LoadAreaMap	local:WorldMap_LoadAreaMap:line377	q	node	Runtime node pointer selected from the sorted pointer/key pair.
+WorldMap_Init	field:G.f13c	f13c	areaNodeRanges	Existing getter result interpreted as eight-byte area ranges by the certified map-view handler. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.f140	f140	nodeDefinitions	Existing getter result addressed as0x18-byte linked-area/conditional-choice records by the two certified consumers. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.f1bc	f1bc	cursorEffectSlot	Exact+0x1bc slot matched to the accepted current FaceMarkerTowardCursor cursor view, separately reused by source/native proof. Whole declared member only; neighboring raw fields retained.
+WorldMap_Init	field:G.f1c0	f1c0	markerEffectSlot	Exact+0x1c0 slot matched to that accepted marker view; no permanent visual subtype or successful allocation claim. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.f1bc	f1bc	cursorEffectSlot	Exact+0x1bc pointer has the accepted current cursor role; existing post-entry node-coordinate assignment retained. Whole declared member only; neighboring raw fields retained.
+WorldMap_EnterAreaView	field:G.f1c0	f1c0	markerEffectSlot	Exact+0x1c0 pointer has the separately certified marker role; all raw effect state/scale updates unchanged. Whole declared member only; neighboring raw fields retained.
+WorldMap_ExitAreaView	field:G.f1c0	f1c0	markerEffectSlot	Exact+0x1c0 pointer matches the accepted current marker access view; no new effect-kind identity. Whole declared member only; neighboring raw fields retained.

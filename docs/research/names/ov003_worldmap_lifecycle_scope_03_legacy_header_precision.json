@@ -1,0 +1,8 @@
+{
+  "status": "PRESERVED_FINAL_STATIC_HEADER_SCHEMA_GUARD_FAILURE",
+  "failed_helper": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/independent_b1/final_failed_legacy_header.py",
+  "sha256": "6ad376014fcc1e4906f5966fce8288f96f669ddb810a6041b35f6be42cf98176",
+  "actual_completed_stage": "All95 author inventory/core pins,13 complete source/envelope models,21 images,350 outgoing and5 incoming original words passed. Header-only count for locals_heap_map stopped at44 versus43.",
+  "correction": "Exclude exact legacy header function_symbol/scope/old_identifier/new_identifier in locals_heap_map and sdk_locals01/02, alongside current old/new headers. No durable row or source changed.",
+  "new_compiler_native_source_variants": 0
+}

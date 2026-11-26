@@ -1,0 +1,38 @@
+{
+  "status": "PASS_AUTHOR245_READY_FOR_INDEPENDENT_FINAL_REVIEW",
+  "map_sha256": "48bb89df1217240eec86e861d22bab9e62e213f4e30abebd503a287b3fd52e64",
+  "Root_check_receipt_sha256": "03a2023bba8d71807311fa29f9253e2bb3c8476d18f4fb1e079b98303df131aa",
+  "Root_actual_session": 98515,
+  "Root_actual_exit_code": 0,
+  "primary": 245,
+  "categories": {
+    "types": 36,
+    "fields": 133,
+    "locals": 71,
+    "params": 5
+  },
+  "record_parents": 26,
+  "physical_complete_tags": 9,
+  "physical_forward_tags": 0,
+  "observations": 590,
+  "retained": 336,
+  "productive": 5,
+  "noops": 0,
+  "identifier_edits": 1050,
+  "source_macro_definitions": 4,
+  "header_macro_definitions": 4,
+  "definition_identifier_edits": 1,
+  "GP_type_argument_spellings": 26,
+  "private_type_captures": 0,
+  "complete_models": 13,
+  "original_images": 21,
+  "qualified_outgoing": 350,
+  "selected_incoming_metadata": 5,
+  "Root_projection": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/Root_scratch_projection.json",
+    "sha256": "bdcd0e5cc1192d8feb4c35aefba6ed17a4f4968f6621da366203309db90e0acb",
+    "bytes": 153857
+  },
+  "independent_final_approval_pending": true,
+  "author_compiler_native_rebind_cache_Git_production_actions": 0
+}
