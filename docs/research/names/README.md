@@ -784,3 +784,11 @@ records the byte-identical build at `230bf757`. It verifies nine source
 hashes, three function extents, and 425 data exports. Scope map inventory
 verified 10,619 bindings across 67 maps, including the 39 checked
 [wireless bindings](ov013_wireless_fifo_scope_01_map.tsv).
+
+`gWorldMapNodeDepthStorage` names the existing 152-byte storage used for
+signed depth lookups after World Map sorts its runtime nodes. The final
+two words and the logical record count remain unclassified. The eight
+bytes beyond the linked storage are outside the named symbol. The review
+also recorded 44 unresolved labels across World Map, Auction, Name Entry
+and Wireless. [Depth storage review](ov003_depth_storage_01_verdict.json)
+[Unresolved overlay labels](overlay_frontier_01_held.tsv)

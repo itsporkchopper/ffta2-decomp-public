@@ -1,0 +1,122 @@
+{
+  "status": "PASS_BOUNDED_BASE_STORAGE_ALIAS_ONLY",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/ov003_author/final_metadata.json",
+    "sha256": "53f703d44999528eae1c48231506d3bdaf1a7d50b25ddcc99ea73122ff0e6079",
+    "bytes": 2059
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/ov003_author/inventory.tsv",
+    "sha256": "07722378083e582afff5eefee555ab8afa8c3d6dc072c4c5eb6351e2686355bf",
+    "bytes": 5723
+  },
+  "author_artifacts": 34,
+  "accepted": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/ov003_independent_sdk/accepted.tsv",
+    "sha256": "d99c6bd84f5a72264e5169e78631e34036970a58361d1fffef563dd5f9272c6e",
+    "bytes": 469
+  },
+  "current_loader": {
+    "path": "src/ov003/WorldMap_LoadAreaMap.c",
+    "sha256": "89d9953652b55b6d8b5d0677a938404cb89d1dcad7ac323670a344173b5a1ae3",
+    "bytes": 12906
+  },
+  "actual_scope_receipt": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/root_apply/receipt.json",
+    "sha256": "22996063fdd91e4cc0f05b8f5e95048ee26f79048e0f8bd1283dcb0b069c31c6",
+    "bytes": 2203
+  },
+  "exact_prior_loader_output": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/root_apply/scratch/ov003/WorldMap_LoadAreaMap.c",
+    "sha256": "89d9953652b55b6d8b5d0677a938404cb89d1dcad7ac323670a344173b5a1ae3",
+    "bytes": 12906
+  },
+  "current_linked_witness": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/linked_candidates_230bf757.json",
+    "sha256": "28f975d3617e269ae7746c9c0f0fa02e1aa5d00d4fad74503e48098649bbd976",
+    "bytes": 10282
+  },
+  "linked_owner": {
+    "module": "ov003",
+    "name": "data_ov003_0213ec60",
+    "config": "data_ov003_0213ec60 kind:data(any) addr:0x0213ec60",
+    "exports": [
+      "0213ec60 00000098 N data_ov003_0213ec60"
+    ]
+  },
+  "owner_bytes_sha256": "ae5998bf9e3f6ed33d570d2369131a565b0dd72aa7da937cf12aed2f87e140f1",
+  "actual_size": 152,
+  "graph_next_symbol_estimate_not_size": 160,
+  "unowned_following_section_gap": 8,
+  "qualified_original_ref": {
+    "module": "ov003",
+    "source": "WorldMap_LoadAreaMap",
+    "literal": "0x2139920",
+    "original_word": "0x213ec60",
+    "ambiguous": false
+  },
+  "critical_original_words": {
+    "0x21398a8": "0xe59f5070",
+    "0x21398b0": "0xe0873087",
+    "0x21398b4": "0xe2832001",
+    "0x21398b8": "0xe2831002",
+    "0x21398c0": "0xe7953103",
+    "0x21398c4": "0xe7952102",
+    "0x21398c8": "0xe586302c",
+    "0x21398cc": "0xe7951101",
+    "0x21398d0": "0xe5862028",
+    "0x21398d4": "0xe5861024",
+    "0x21398e8": "0x15821048"
+  },
+  "role": "The existing base supplies signed s32 reads at3*k/+1/+2 after node y sorting,then writes node+2c/+28/+24; node+2c is forwarded to an existing effect slot depth+48. Ordinary storage name only.",
+  "complete_record_count_and_final_fragment_not_proved": true,
+  "old_hold_observations_preserved": [
+    {
+      "path": "docs/research/names/ov003_worldmap_data_03_author_b1_held.tsv",
+      "table_sha256": "df4385215fdc444656fe40d7a077e7c2b02ba9281af8fbe2b724e34176372b96",
+      "line": 1,
+      "row_sha256_with_LF": "df4385215fdc444656fe40d7a077e7c2b02ba9281af8fbe2b724e34176372b96",
+      "decision": "drop"
+    },
+    {
+      "path": "docs/research/names/ov003_worldmap_data_03_author_b1_out.tsv",
+      "table_sha256": "6c5b840132abfd82ab012fe983c370ac3e5d011158010c138017fd42a9cc742b",
+      "line": 1,
+      "row_sha256_with_LF": "df4385215fdc444656fe40d7a077e7c2b02ba9281af8fbe2b724e34176372b96",
+      "decision": "drop"
+    },
+    {
+      "path": "docs/research/names/ov003_worldmap_data_03_reviewed.tsv",
+      "table_sha256": "6c5b840132abfd82ab012fe983c370ac3e5d011158010c138017fd42a9cc742b",
+      "line": 1,
+      "row_sha256_with_LF": "df4385215fdc444656fe40d7a077e7c2b02ba9281af8fbe2b724e34176372b96",
+      "decision": "drop"
+    }
+  ],
+  "no_canonical_target_resolution": true,
+  "exact_ordinary_projection": [
+    {
+      "before": {
+        "path": "src/ov003/WorldMap_LoadAreaMap.c",
+        "sha256": "89d9953652b55b6d8b5d0677a938404cb89d1dcad7ac323670a344173b5a1ae3",
+        "bytes": 12906
+      },
+      "after_sha256": "e6514e9405066c288578285264320ae7940e9a3af7145c86fc517f85112c8459",
+      "identifier_words": 4,
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+        "sha256": "ccd9f1d0ed7ab71ac1597efd3d9a589f793200164999fb7c2524f84951a8f272",
+        "bytes": 11898
+      },
+      "after_sha256": "dead14d2fcf96b9527ce685c62a5090c439a89daa203e5a73d58f0e15feec71a",
+      "identifier_words": 1,
+      "inverse_exact": true
+    }
+  ],
+  "moves": 0,
+  "source_config_type_extent_reloc_storage_edits": false,
+  "compiler_native_Git_cache_production_actions": 0
+}

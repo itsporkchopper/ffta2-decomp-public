@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "scope": "ONE_ORDINARY_EXISTING_STORAGE_ALIAS",
+  "accepted": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/ov003_independent_sdk/accepted.tsv",
+    "sha256": "d99c6bd84f5a72264e5169e78631e34036970a58361d1fffef563dd5f9272c6e",
+    "bytes": 469
+  },
+  "accepted_sha256": "d99c6bd84f5a72264e5169e78631e34036970a58361d1fffef563dd5f9272c6e",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/ov003_author/final_metadata.json",
+    "sha256": "53f703d44999528eae1c48231506d3bdaf1a7d50b25ddcc99ea73122ff0e6079",
+    "bytes": 2059
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/ov003_independent_sdk/proofs.json",
+    "sha256": "8ca3c04bf9246cab770f57c33c9f245b871a6b63f9dcf30c2b383b4ba57219b8",
+    "bytes": 4884
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/ov003_independent_sdk/evidence.md",
+    "sha256": "7f805f2d00bbadb7409fab800f2cef1170bd290c4d03416e929fbe6c12eb790e",
+    "bytes": 1772
+  },
+  "keeps": 1,
+  "name_or_reason_fixes": 0,
+  "required_limits": [
+    "Preserve complete152-byte linked owner and following8-byte gap; no type/size/boundary/layout change.",
+    "Do not infer full triple count,all38 words classified,final-fragment identity,unused/padding or capacity bounds.",
+    "Retain all prior logical-array holds and eight function holds verbatim; record acceptance additively only for bounded storage-base role.",
+    "Exact ordinary rename only; Root owns native and full original-ROM gate."
+  ],
+  "compiler_native_Git_cache_production_actions": 0
+}

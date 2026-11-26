@@ -1,0 +1,37 @@
+{
+  "base_head": "b3b07e3921a4fb27c7ca48011be96d3698704ac3",
+  "input_pins": {
+    "build/research/names/naming-pass1/near_complete_round_01/ov003_independent_sdk/accepted.tsv": {
+      "table": "d99c6bd84f5a72264e5169e78631e34036970a58361d1fffef563dd5f9272c6e",
+      "verdict": "44313470c83d3fd78c420861d50570d62bbb8eadf5a41223a64722d49266aaba"
+    }
+  },
+  "accepted_sha256": "d99c6bd84f5a72264e5169e78631e34036970a58361d1fffef563dd5f9272c6e",
+  "aliases": 1,
+  "moved": {},
+  "rewritten": {
+    "config/usa/arm9/overlays/ov003/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "before": "ccd9f1d0ed7ab71ac1597efd3d9a589f793200164999fb7c2524f84951a8f272",
+      "after": "dead14d2fcf96b9527ce685c62a5090c439a89daa203e5a73d58f0e15feec71a",
+      "tokens": 1
+    },
+    "src/ov003/WorldMap_LoadAreaMap.c": {
+      "projected_path": "src/ov003/WorldMap_LoadAreaMap.c",
+      "before": "89d9953652b55b6d8b5d0677a938404cb89d1dcad7ac323670a344173b5a1ae3",
+      "after": "e6514e9405066c288578285264320ae7940e9a3af7145c86fc517f85112c8459",
+      "tokens": 4
+    }
+  },
+  "native": [
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "path": "src/ov003/WorldMap_LoadAreaMap.c",
+      "sha256": "e6514e9405066c288578285264320ae7940e9a3af7145c86fc517f85112c8459",
+      "log_sha256": "13213fa8f3f0bb57763d10b425a777334be7cb7e3774c495a94b4f4d1e7267f0",
+      "exit_code": 0
+    }
+  ],
+  "projected_only": [],
+  "registry_sha256": "4d11df7ec98d1dc9d4b91110d810ad57dc70a62fdd95a4b9942f7361211b685c"
+}
