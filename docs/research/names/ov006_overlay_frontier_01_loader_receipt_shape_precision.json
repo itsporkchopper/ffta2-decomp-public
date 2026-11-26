@@ -1,0 +1,6 @@
+{
+  "status": "CHECKER_ONLY_RECEIPT_SHAPE_ADAPTATION",
+  "failed_helper_sha256": "20e00da15987855f6c8b1d0e73bf26d4a77d0ac6be27117df43dc4e6aec6a9da",
+  "first_failure": "Top-level exit_code absent in single-owner batch receipt; actual records[0].exit_code=0 matched=true.",
+  "correction": "Check exact one record, current source/brief pins and per-record terminal success; no author/input/source/compiler change."
+}

@@ -1,0 +1,59 @@
+{
+  "status": "INDEPENDENT_EARLY_SEMANTIC_AND_PHYSICAL_PASS",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/early_out.tsv",
+    "sha256": "ffe7bcc498b996ddd889e80355384b78ffdb9717401d4e8a489b88f61e16d48f",
+    "bytes": 16003
+  },
+  "component": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/early_component.json",
+    "sha256": "8cb3f2b674360f926bcc149aa81b53a7274bf1851c11df3e49498d3c83bf8aee",
+    "bytes": 2805
+  },
+  "verified_inputs": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/verified_inputs.json",
+    "sha256": "8db65051be53ed2c1fb91418379f7993c3cb4a9ec358c79cc46f75d3f5388617",
+    "bytes": 31853
+  },
+  "models_ROM": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/complete_models_ROM.json",
+    "sha256": "1f97b38ba636e1be577c18197290dbc90773cb3c2f5f6e7b4b154daad9534f82",
+    "bytes": 187031
+  },
+  "bounds": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/storage_bounds_and_resource_keys.json",
+    "sha256": "ec5f66dfac74aafbbd5be845a5cbf4b01bfae5e5327f434f675a4a9fb0ac220c",
+    "bytes": 21281
+  },
+  "ABI": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/ABI_closure.json",
+    "sha256": "0e250a76b1534cdb287ea585dfefc52f347f4ec518e2bb93e513f41c6695c965",
+    "bytes": 7025
+  },
+  "contracts": {
+    "prefix": "Physical slot6 load and local mini-world resource/read/cleanup form coherent WorldMapMini runtime; preserve existing ov013 C spelling and ambiguous raw graph edges.",
+    "effects": "four 0x4c slots, first unused mark/init, updates translated matrix and forwards raw parameter; returns null when full; caller does not handle null.",
+    "sprites": "48 records stride10, find-only versus create mark/store split, signed16 key removal, conditional subOAM rendering. Void C create preserves original physicalr0 pointer. No capacity repair.",
+    "area_UI": "selectors0/1/4 create base/area/info windows; one-based area element indexing and raw group/property conditions retained. Text request caches update before constructor; no successful display guarantee.",
+    "detail": "31 columns by4rows for rowpalette/template copy/fill; two-digit tiles signed quotient/remainder with no range invariant; fulltext producerkind3 establishes IDs; center flag lowbit only.",
+    "load_lifecycle": "six graphics request records, four initial transfers, six finish polls; mode2 extras versus6 preserved. Five icon loop with0x200buffer and0x80stride unchanged; no capacity claim.",
+    "input": "bounds halve coordinates then nibble LUT; heldpad/touch outsidebox produces rawmovement and clampedcursor; availability/group gates only; cancel returns retained rawmode.",
+    "data": "13 full initialized key allocations have firstNUL plus exact zero suffix; suffix remains unclassified, no padding or underlyingformat semantics. Holds16=5+11,4=2+2,BSS32=4+28 unchanged.",
+    "ABI": "zeroformal getter incomingr0 signedslot, three void-return physicalr0 adapters, task callback yields and dispatcher overlay qualifier mismatch all preserved."
+  },
+  "counts": {
+    "rows": 53,
+    "keeps": 50,
+    "functions": 37,
+    "data": 13,
+    "holds": 3,
+    "models": 41,
+    "images": 21,
+    "outgoing_records": 451,
+    "physical_words": 450,
+    "linkedowners": 17
+  },
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "compiler_native_Git_source_actions": 0
+}

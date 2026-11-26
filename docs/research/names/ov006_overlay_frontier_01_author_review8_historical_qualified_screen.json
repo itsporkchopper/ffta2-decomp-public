@@ -1,0 +1,1056 @@
+{
+  "status": "PASS_QUALIFIED_PRIOR_ROWS_PRESERVED",
+  "target_symbols": [
+    "data_ov006_021360d0",
+    "data_ov006_02136100",
+    "data_ov006_02136104",
+    "data_ov006_02136114",
+    "data_ov006_02136124",
+    "data_ov006_02136130",
+    "data_ov006_02136144",
+    "data_ov006_02136154",
+    "data_ov006_02136160",
+    "data_ov006_02136168",
+    "data_ov006_02136174",
+    "data_ov006_0213619c",
+    "data_ov006_021361b4",
+    "data_ov006_021361d0",
+    "data_ov006_021361e4",
+    "data_ov006_02136200",
+    "func_ov006_02132fc0",
+    "func_ov006_02133038",
+    "func_ov006_021330c4",
+    "func_ov006_021332b4",
+    "func_ov006_02133470",
+    "func_ov006_02133534",
+    "func_ov006_02133578",
+    "func_ov006_021335b4",
+    "func_ov006_0213365c",
+    "func_ov006_0213399c",
+    "func_ov006_02133be8",
+    "func_ov006_02133e00",
+    "func_ov006_02133edc",
+    "func_ov006_02133f20",
+    "func_ov006_02133f64",
+    "func_ov006_02133fcc",
+    "func_ov006_02134074",
+    "func_ov006_02134234",
+    "func_ov006_0213433c",
+    "func_ov006_021343a8",
+    "func_ov006_0213444c",
+    "func_ov006_021344fc",
+    "func_ov006_021345b8",
+    "func_ov006_02134638",
+    "func_ov006_02134690",
+    "func_ov006_021346dc",
+    "func_ov006_02134cd0",
+    "func_ov006_02134d80",
+    "func_ov006_02134eac",
+    "func_ov006_02135840",
+    "func_ov006_0213589c",
+    "func_ov006_021358c4",
+    "func_ov006_0213593c",
+    "func_ov006_02135c48",
+    "func_ov006_02135ce8",
+    "func_ov006_02135db8",
+    "func_ov006_02136048"
+  ],
+  "tables": [
+    {
+      "paths": [
+        "docs/research/names/ov013_wireless_2026-11-25.tsv"
+      ],
+      "bytes": 35930,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov003_worldmap_lifecycle_scope_03/author_review8/history_authority/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov003_remaining_symbols_01/author_sdk/history/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 791726,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ui_extra_02_independent_inventory.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/27445cc5eca51891f86b7d206167693cf9941f99ec90161b36d2935675984f0a.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/27445cc5eca51891f86b7d206167693cf9941f99ec90161b36d2935675984f0a.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/27445cc5eca51891f86b7d206167693cf9941f99ec90161b36d2935675984f0a.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/27445cc5eca51891f86b7d206167693cf9941f99ec90161b36d2935675984f0a.tsv"
+      ],
+      "bytes": 60525,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ui_extra_02_inventory.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/c79f32c2d1d6944bc05a4d01bf95b8a4eb40ea7b418e99d9647ed2c9015c7aec.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/c79f32c2d1d6944bc05a4d01bf95b8a4eb40ea7b418e99d9647ed2c9015c7aec.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/c79f32c2d1d6944bc05a4d01bf95b8a4eb40ea7b418e99d9647ed2c9015c7aec.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/build/research/names/naming-pass1/ui_extra_02_inventory.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/c79f32c2d1d6944bc05a4d01bf95b8a4eb40ea7b418e99d9647ed2c9015c7aec.tsv"
+      ],
+      "bytes": 1464445,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ui_extra_05_inventory.tsv",
+        "build/research/names/naming-pass1/landing36_shared_history/content/c595ef95d62e04c9f7c7a4e850b8a343dc7c213335ea34ab8a8dd3c7899dfc0c.tsv"
+      ],
+      "bytes": 237650,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/unit_locals_04_inventory.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/2e5bb506297bc00574c7ee02bdb058df20d812670ad8f8fd065d389569c124f0.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/2e5bb506297bc00574c7ee02bdb058df20d812670ad8f8fd065d389569c124f0.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/unit_locals_04_inventory.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/2e5bb506297bc00574c7ee02bdb058df20d812670ad8f8fd065d389569c124f0.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/2e5bb506297bc00574c7ee02bdb058df20d812670ad8f8fd065d389569c124f0.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/2e5bb506297bc00574c7ee02bdb058df20d812670ad8f8fd065d389569c124f0.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/2e5bb506297bc00574c7ee02bdb058df20d812670ad8f8fd065d389569c124f0.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/2e5bb506297bc00574c7ee02bdb058df20d812670ad8f8fd065d389569c124f0.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/2e5bb506297bc00574c7ee02bdb058df20d812670ad8f8fd065d389569c124f0.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/2e5bb506297bc00574c7ee02bdb058df20d812670ad8f8fd065d389569c124f0.tsv"
+      ],
+      "bytes": 1347899,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/sdk_extra_15_inventory.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/5a9b0cb78f8a7ce2ab3980b0b4a8993d5f36ed0b323ae16c4287c72732faf0a5.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/5a9b0cb78f8a7ce2ab3980b0b4a8993d5f36ed0b323ae16c4287c72732faf0a5.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/5a9b0cb78f8a7ce2ab3980b0b4a8993d5f36ed0b323ae16c4287c72732faf0a5.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/sdk_extra_15_inventory.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/5a9b0cb78f8a7ce2ab3980b0b4a8993d5f36ed0b323ae16c4287c72732faf0a5.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/5a9b0cb78f8a7ce2ab3980b0b4a8993d5f36ed0b323ae16c4287c72732faf0a5.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/5a9b0cb78f8a7ce2ab3980b0b4a8993d5f36ed0b323ae16c4287c72732faf0a5.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/5a9b0cb78f8a7ce2ab3980b0b4a8993d5f36ed0b323ae16c4287c72732faf0a5.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/5a9b0cb78f8a7ce2ab3980b0b4a8993d5f36ed0b323ae16c4287c72732faf0a5.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/5a9b0cb78f8a7ce2ab3980b0b4a8993d5f36ed0b323ae16c4287c72732faf0a5.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/5a9b0cb78f8a7ce2ab3980b0b4a8993d5f36ed0b323ae16c4287c72732faf0a5.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/5a9b0cb78f8a7ce2ab3980b0b4a8993d5f36ed0b323ae16c4287c72732faf0a5.tsv"
+      ],
+      "bytes": 1079335,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ui_extra_01_inventory.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/6771eeb527c9b32a370dfa7ea9c7d485b0acb231f8053552624366c2785da405.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/6771eeb527c9b32a370dfa7ea9c7d485b0acb231f8053552624366c2785da405.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/ui_extra_01_inventory.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/6771eeb527c9b32a370dfa7ea9c7d485b0acb231f8053552624366c2785da405.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/6771eeb527c9b32a370dfa7ea9c7d485b0acb231f8053552624366c2785da405.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/6771eeb527c9b32a370dfa7ea9c7d485b0acb231f8053552624366c2785da405.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/6771eeb527c9b32a370dfa7ea9c7d485b0acb231f8053552624366c2785da405.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/6771eeb527c9b32a370dfa7ea9c7d485b0acb231f8053552624366c2785da405.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_inputs/ui_extra_01_inventory.tsv"
+      ],
+      "bytes": 1216426,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_original/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/unit_extra_02_original/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_observations/global/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_original/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_original/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_original/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/game_extra_06_snapshots/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_observations/global/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_original/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_current_observations/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/current_observations/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/frozen_observations/sound_extra_04_historical_ledger_snapshot.tsv"
+      ],
+      "bytes": 408809,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ui_locals_04_inventory.tsv",
+        "build/research/names/naming-pass1/landing35_shared_history/content/a18ffc2615ecbdf9338090566a93cf8213f22ac3680f0c8d15e0784b2a853bdb.tsv"
+      ],
+      "bytes": 224495,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/unit_extra_05_inventory.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/99cc5241d78465d94f8a342ba5656877c08d8afac61119a3fe01e9cb484a0df7.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_inputs/unit_extra_05_inventory.tsv"
+      ],
+      "bytes": 1340636,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_original/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/unit_extra_02_original/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_observations/global/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_original/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_original/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_original/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/overlay_extra_01_config/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_observations/global/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/game_extra_05_snapshots/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_original/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_current_observations/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/current_observations/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/frozen_observations/game_extra_06_history_before_append.tsv"
+      ],
+      "bytes": 393559,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/unit_extra_01_inventory.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/585a41d3e32fd4041e308ad00a1472f27c9a105e2d29b90300c1da400b402fa5.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/585a41d3e32fd4041e308ad00a1472f27c9a105e2d29b90300c1da400b402fa5.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/585a41d3e32fd4041e308ad00a1472f27c9a105e2d29b90300c1da400b402fa5.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/unit_extra_01_inventory.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/585a41d3e32fd4041e308ad00a1472f27c9a105e2d29b90300c1da400b402fa5.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/585a41d3e32fd4041e308ad00a1472f27c9a105e2d29b90300c1da400b402fa5.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/585a41d3e32fd4041e308ad00a1472f27c9a105e2d29b90300c1da400b402fa5.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/585a41d3e32fd4041e308ad00a1472f27c9a105e2d29b90300c1da400b402fa5.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/585a41d3e32fd4041e308ad00a1472f27c9a105e2d29b90300c1da400b402fa5.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/585a41d3e32fd4041e308ad00a1472f27c9a105e2d29b90300c1da400b402fa5.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/585a41d3e32fd4041e308ad00a1472f27c9a105e2d29b90300c1da400b402fa5.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/585a41d3e32fd4041e308ad00a1472f27c9a105e2d29b90300c1da400b402fa5.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/585a41d3e32fd4041e308ad00a1472f27c9a105e2d29b90300c1da400b402fa5.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/585a41d3e32fd4041e308ad00a1472f27c9a105e2d29b90300c1da400b402fa5.tsv"
+      ],
+      "bytes": 2041915,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ui_locals_01_independent_inventory.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/cb2e5821c20dd357b07f94d92884325d4b62cc6971c50d8b790e5aca9ba51b85.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/cb2e5821c20dd357b07f94d92884325d4b62cc6971c50d8b790e5aca9ba51b85.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/ui_locals_01_independent_inventory.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/cb2e5821c20dd357b07f94d92884325d4b62cc6971c50d8b790e5aca9ba51b85.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/cb2e5821c20dd357b07f94d92884325d4b62cc6971c50d8b790e5aca9ba51b85.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/cb2e5821c20dd357b07f94d92884325d4b62cc6971c50d8b790e5aca9ba51b85.tsv"
+      ],
+      "bytes": 1178213,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/unit_extra_02_inventory.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/790d2021ed754ae405a8d12e46ce160a6fa540295c85acbc9f0a3170806e38ba.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/790d2021ed754ae405a8d12e46ce160a6fa540295c85acbc9f0a3170806e38ba.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/790d2021ed754ae405a8d12e46ce160a6fa540295c85acbc9f0a3170806e38ba.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/unit_extra_02_inventory.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/790d2021ed754ae405a8d12e46ce160a6fa540295c85acbc9f0a3170806e38ba.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/790d2021ed754ae405a8d12e46ce160a6fa540295c85acbc9f0a3170806e38ba.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/790d2021ed754ae405a8d12e46ce160a6fa540295c85acbc9f0a3170806e38ba.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/790d2021ed754ae405a8d12e46ce160a6fa540295c85acbc9f0a3170806e38ba.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/790d2021ed754ae405a8d12e46ce160a6fa540295c85acbc9f0a3170806e38ba.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/790d2021ed754ae405a8d12e46ce160a6fa540295c85acbc9f0a3170806e38ba.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/790d2021ed754ae405a8d12e46ce160a6fa540295c85acbc9f0a3170806e38ba.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/790d2021ed754ae405a8d12e46ce160a6fa540295c85acbc9f0a3170806e38ba.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/790d2021ed754ae405a8d12e46ce160a6fa540295c85acbc9f0a3170806e38ba.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/790d2021ed754ae405a8d12e46ce160a6fa540295c85acbc9f0a3170806e38ba.tsv"
+      ],
+      "bytes": 2095282,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/resource_data_02_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/5e5ed71cdfca393774a68a348bcb3a16fd6eed1c2db96192ade8e0f43dce28e5.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/5e5ed71cdfca393774a68a348bcb3a16fd6eed1c2db96192ade8e0f43dce28e5.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/5e5ed71cdfca393774a68a348bcb3a16fd6eed1c2db96192ade8e0f43dce28e5.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/resource_data_02_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/5e5ed71cdfca393774a68a348bcb3a16fd6eed1c2db96192ade8e0f43dce28e5.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/5e5ed71cdfca393774a68a348bcb3a16fd6eed1c2db96192ade8e0f43dce28e5.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/5e5ed71cdfca393774a68a348bcb3a16fd6eed1c2db96192ade8e0f43dce28e5.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/5e5ed71cdfca393774a68a348bcb3a16fd6eed1c2db96192ade8e0f43dce28e5.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/5e5ed71cdfca393774a68a348bcb3a16fd6eed1c2db96192ade8e0f43dce28e5.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/5e5ed71cdfca393774a68a348bcb3a16fd6eed1c2db96192ade8e0f43dce28e5.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/5e5ed71cdfca393774a68a348bcb3a16fd6eed1c2db96192ade8e0f43dce28e5.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/5e5ed71cdfca393774a68a348bcb3a16fd6eed1c2db96192ade8e0f43dce28e5.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/5e5ed71cdfca393774a68a348bcb3a16fd6eed1c2db96192ade8e0f43dce28e5.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/5e5ed71cdfca393774a68a348bcb3a16fd6eed1c2db96192ade8e0f43dce28e5.tsv"
+      ],
+      "bytes": 2810,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ui_locals_02_inventory.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/65f46f0b0b0746112ee1894833974d950ec3f0bb8efd380b2d78558f1498d5c2.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/65f46f0b0b0746112ee1894833974d950ec3f0bb8efd380b2d78558f1498d5c2.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/65f46f0b0b0746112ee1894833974d950ec3f0bb8efd380b2d78558f1498d5c2.tsv"
+      ],
+      "bytes": 1330761,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/87b1e93d64ba0f610d2d7d15fa782915bd0bb91154086e4f9dccaea12d773f96.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/87b1e93d64ba0f610d2d7d15fa782915bd0bb91154086e4f9dccaea12d773f96.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_namespace/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/87b1e93d64ba0f610d2d7d15fa782915bd0bb91154086e4f9dccaea12d773f96.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_original/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/01_scope92/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/03_committed_b7c8ec67/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/02_scope92_namespace46/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/87b1e93d64ba0f610d2d7d15fa782915bd0bb91154086e4f9dccaea12d773f96.tsv",
+        "build/research/names/naming-pass1/unit_extra_02_original/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/efx_curve_locals_02_namespace/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/87b1e93d64ba0f610d2d7d15fa782915bd0bb91154086e4f9dccaea12d773f96.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/87b1e93d64ba0f610d2d7d15fa782915bd0bb91154086e4f9dccaea12d773f96.tsv",
+        "build/research/names/naming-pass1/inventory_locals_01_namespace/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_observations/global/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_original/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_original/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/87b1e93d64ba0f610d2d7d15fa782915bd0bb91154086e4f9dccaea12d773f96.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_original/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/87b1e93d64ba0f610d2d7d15fa782915bd0bb91154086e4f9dccaea12d773f96.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/87b1e93d64ba0f610d2d7d15fa782915bd0bb91154086e4f9dccaea12d773f96.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/87b1e93d64ba0f610d2d7d15fa782915bd0bb91154086e4f9dccaea12d773f96.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_observations/global/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/87b1e93d64ba0f610d2d7d15fa782915bd0bb91154086e4f9dccaea12d773f96.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/87b1e93d64ba0f610d2d7d15fa782915bd0bb91154086e4f9dccaea12d773f96.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_original/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_current_observations/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/87b1e93d64ba0f610d2d7d15fa782915bd0bb91154086e4f9dccaea12d773f96.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/sound_extra_05_namespace/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/sound_extra_05_stages/01_scope92/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/sound_extra_05_stages/03_committed_b7c8ec67/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/sound_extra_05_stages/02_scope92_namespace46/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/efx_curve_locals_02_namespace/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/inventory_locals_01_namespace/build/research/names/naming-pass1/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/current_observations/resource_data_02_out.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/frozen_observations/resource_data_02_out.tsv"
+      ],
+      "bytes": 14472,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ui_extra_01_independent_inventory.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/d8aad67eb216d1a9d0809ecc8991811f4b682436973c9e11b211ff3e6ec0df2a.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/d8aad67eb216d1a9d0809ecc8991811f4b682436973c9e11b211ff3e6ec0df2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/ui_extra_01_independent_inventory.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/d8aad67eb216d1a9d0809ecc8991811f4b682436973c9e11b211ff3e6ec0df2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/d8aad67eb216d1a9d0809ecc8991811f4b682436973c9e11b211ff3e6ec0df2a.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/d8aad67eb216d1a9d0809ecc8991811f4b682436973c9e11b211ff3e6ec0df2a.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/d8aad67eb216d1a9d0809ecc8991811f4b682436973c9e11b211ff3e6ec0df2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/d8aad67eb216d1a9d0809ecc8991811f4b682436973c9e11b211ff3e6ec0df2a.tsv"
+      ],
+      "bytes": 3408856,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ui_locals_01_inventory.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/6f362800bc8fe431f0325dd92b799acf3a25d22589e192374d8bb67ad9435c27.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/6f362800bc8fe431f0325dd92b799acf3a25d22589e192374d8bb67ad9435c27.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/ui_locals_01_inventory.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/6f362800bc8fe431f0325dd92b799acf3a25d22589e192374d8bb67ad9435c27.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/6f362800bc8fe431f0325dd92b799acf3a25d22589e192374d8bb67ad9435c27.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/ui_locals_01_inventory.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/core/ui_locals_01_inventory.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/6f362800bc8fe431f0325dd92b799acf3a25d22589e192374d8bb67ad9435c27.tsv"
+      ],
+      "bytes": 1490676,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ui_locals_05_inventory.tsv",
+        "build/research/names/naming-pass1/landing37_shared_history/content/30a054097ad89cfbc36f4532f0b11443608581b871d8f0c48dad1f1867d52ff7.tsv"
+      ],
+      "bytes": 91007,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/c9160bfccf2f82be3daa13314f30178ef589032fa1a1b7eb54efe5a8162d2204.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/c9160bfccf2f82be3daa13314f30178ef589032fa1a1b7eb54efe5a8162d2204.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_namespace/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/c9160bfccf2f82be3daa13314f30178ef589032fa1a1b7eb54efe5a8162d2204.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_original/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/01_scope92/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/03_committed_b7c8ec67/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/02_scope92_namespace46/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/c9160bfccf2f82be3daa13314f30178ef589032fa1a1b7eb54efe5a8162d2204.tsv",
+        "build/research/names/naming-pass1/unit_extra_02_original/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/efx_curve_locals_02_namespace/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/c9160bfccf2f82be3daa13314f30178ef589032fa1a1b7eb54efe5a8162d2204.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/c9160bfccf2f82be3daa13314f30178ef589032fa1a1b7eb54efe5a8162d2204.tsv",
+        "build/research/names/naming-pass1/inventory_locals_01_namespace/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_observations/global/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_original/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_original/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/c9160bfccf2f82be3daa13314f30178ef589032fa1a1b7eb54efe5a8162d2204.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_original/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/c9160bfccf2f82be3daa13314f30178ef589032fa1a1b7eb54efe5a8162d2204.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/c9160bfccf2f82be3daa13314f30178ef589032fa1a1b7eb54efe5a8162d2204.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/c9160bfccf2f82be3daa13314f30178ef589032fa1a1b7eb54efe5a8162d2204.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_observations/global/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/c9160bfccf2f82be3daa13314f30178ef589032fa1a1b7eb54efe5a8162d2204.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/c9160bfccf2f82be3daa13314f30178ef589032fa1a1b7eb54efe5a8162d2204.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_original/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_current_observations/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/c9160bfccf2f82be3daa13314f30178ef589032fa1a1b7eb54efe5a8162d2204.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/sound_extra_05_namespace/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/sound_extra_05_stages/01_scope92/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/sound_extra_05_stages/03_committed_b7c8ec67/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/sound_extra_05_stages/02_scope92_namespace46/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/efx_curve_locals_02_namespace/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/inventory_locals_01_namespace/build/research/names/naming-pass1/landing5_verified.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/current_observations/landing5_verified.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/frozen_observations/landing5_verified.tsv"
+      ],
+      "bytes": 33681,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ui_extra_04_inventory.tsv",
+        "build/research/names/naming-pass1/landing34_shared_history/content/bae3e51190ab9d1ae69eda2734dcb5869500c7173ec211625dd8426dbd6f4a52.tsv"
+      ],
+      "bytes": 348371,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ui_locals_02_independent_inventory.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/bb4bee11c66cbb0df19f41751c98535689d0039dfc818ba155b7999d94866937.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/bb4bee11c66cbb0df19f41751c98535689d0039dfc818ba155b7999d94866937.tsv"
+      ],
+      "bytes": 26740,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ui_extra_03_inventory.tsv",
+        "build/research/names/naming-pass1/landing32_shared_history/content/36714a971394cba1a189150ee56ac1b5bf42bc362fa0ce078895ae2f80a23a1d.tsv"
+      ],
+      "bytes": 185595,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/unit_extra_04_tables/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/overlay_extra_02_config/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/01_scope92/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/efx_curve_locals_02_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/game_unresolved_01_current/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/game_unresolved_01_discovery/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv"
+      ],
+      "bytes": 426942,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/unit_extra_04_tables/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_locals_02_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_extra_02_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_current/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/efx_node_locals_03_reference_sources/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv"
+      ],
+      "bytes": 445075,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/unit_extra_04_tables/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/sound_extra_04_current_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv"
+      ],
+      "bytes": 418335,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/unit_extra_04_tables/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/efx_element_locals_01_initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_extra_02_final_namespace/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_locals_03_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv"
+      ],
+      "bytes": 457800,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/unit_extra_04_tables/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/game_extra_04_snapshots/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 379101,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/unit_extra_04_tables/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/efx_locals_03_initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/runtime_locals_01_initial/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 465018,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/unit_extra_04_tables/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/03_committed_b7c8ec67/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/02_scope92_namespace46/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/inventory_locals_01_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/auction_locals_02_reference_sources/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 437112,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/final_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov004_auction_helpers_09/author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 690509,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov004_auction_helpers_08/author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/final_namespace02/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov004_auction_helpers_07/independent_review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 683073,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/current_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/current_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 648040,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/landing37_shared_history/content/bcf40938d8efd02fcaca1bb7700dc460012f4c4e1807a01188b0a6709b33e5a4.tsv"
+      ],
+      "bytes": 548923,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/current_canonical.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/current_canonical.tsv"
+      ],
+      "bytes": 484280,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv"
+      ],
+      "bytes": 477708,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/0b632d62d48d20bd23f0f96e4063a95876fe76c6dbe9e95ee14e66961d762737.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/0b632d62d48d20bd23f0f96e4063a95876fe76c6dbe9e95ee14e66961d762737.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/0b632d62d48d20bd23f0f96e4063a95876fe76c6dbe9e95ee14e66961d762737.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/0b632d62d48d20bd23f0f96e4063a95876fe76c6dbe9e95ee14e66961d762737.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_recordready/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/0b632d62d48d20bd23f0f96e4063a95876fe76c6dbe9e95ee14e66961d762737.tsv"
+      ],
+      "bytes": 492954,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/final_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov004_auction_helpers_07/author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/final_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/history/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov003_worldmap_frontier_04/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/history/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 678281,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/current_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_helpers05_scope_01/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 673626,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov004_auction_helpers_09/author_b1/final_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/initial_inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/current_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/final_inputs/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 697301,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/landing31_shared_history/content/35e15e7945040e747eb1d3061d49b9988f4eba7c5dad2cfef0b2fe01fbaa0fb0.tsv"
+      ],
+      "bytes": 505016,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov012_charamake_bss_01/author/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov012_input_tables_01/author/namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_recon_01/first_author/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_recon_01/last_author/initial/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 608946,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/initial_inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/current_namespace/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 718385,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/current_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/main_function_frontier_01/author_b1/namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/main_battle_script_format_scope_01/author_sdk/initial_inputs/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 738680,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/initial_inputs/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 703574,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/history/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 636439,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/current_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 655307,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/landing36_shared_history/content/d67ed513f07e39aceb60b4a9ed0d59ea40241364981c6152b63ac0d744a0c0fe.tsv"
+      ],
+      "bytes": 542409,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov012_remaining_01a_author/history/canonical_before.tsv",
+        "build/research/names/naming-pass1/ov012_remaining_01b_author/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/title_data_recon_01/author/namespace/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 593851,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/staffroll_data_recon_01/author/initial/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 595454,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/landing34_shared_history/content/13fab9a6e49643dd8d6146262b9791720fce4f1aef723cc5525519e1be51853b.tsv"
+      ],
+      "bytes": 527344,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov011_recon_01_namespace_final/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/nns_player_owner_boundary_01_inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/nns_player_owner_boundary_01_final_namespace/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 561773,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/history/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_unit_sort_functions_01/author_b1/history/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/inputs/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 632356,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/prior_evidence.tsv",
+        "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/frozen_metadata/build/research/names/naming-pass1/ov007_clan_menu_frontier_01/prior_evidence.tsv"
+      ],
+      "bytes": 302502,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/frozen_metadata/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/author_sdk/current_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/main_data_frontier_05/author_b1/namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/history_authority/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 782976,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_history/canonical_before.tsv",
+        "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 575451,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/landing33_shared_history/content/b722f27b83dd88e95241934a109260f4c2d1ae382a9c95f12e8d46256d2fcd71.tsv"
+      ],
+      "bytes": 519138,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/data_recon_01_review8/history/canonical_before.tsv"
+      ],
+      "bytes": 573553,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/clan_pub_extra_01_independent_stage_acf0ccc7/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 551259,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov011_party_data_recon_02/metadata_review8/semantic_author/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/current_history/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 630960,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/landing32_shared_history/content/0f64aee557d45e9a558cfb15ed0106f4eb861960b3a2b9e96d34f5db43bfae26.tsv"
+      ],
+      "bytes": 511766,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/landing35_shared_history/content/1528e061a5b52913d0b416b5e5dc806295bdb8926ae5a18caf0245513e5c6889.tsv"
+      ],
+      "bytes": 534890,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov011_unit_sort_keys_02/author_sdk/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/history/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 639435,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov011_party_recon_02/author_b1/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_data_recon_01/metadata_review8/historical_verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/initial/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 619646,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/evidence_inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 621496,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/save_menu_recon_01_review8/history/canonical_before.tsv"
+      ],
+      "bytes": 570396,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov012_data_recon_02/author/current_namespace/verified-2026-11-23.tsv"
+      ],
+      "bytes": 607392,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/name_entry_recon_02_author/history_current/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 587964,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/main_function_frontier_02/author_b1/namespace/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 755304,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/bounded_bss_remaining_01_namespace/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 556847,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov003_remaining_symbols_01/historical_references.tsv",
+        "build/research/names/naming-pass1/ov003_remaining_symbols_01/author_sdk/frozen/historical_references.tsv"
+      ],
+      "bytes": 365451,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/clan_pub_extra_02_namespace_initial/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 554518,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov011_recon_01_namespace_initial/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 559966,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov003_worldmap_helpers03_scope_01/author_review8/enclosure_inputs/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 690902,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/ov011_party_recon_01/first_author/current_stage/docs/research/names/verified-2026-11-23.tsv"
+      ],
+      "bytes": 609353,
+      "matching_rows": []
+    },
+    {
+      "paths": [
+        "build/research/names/naming-pass1/unit_locals_09_namespace_inputs/canonical.tsv"
+      ],
+      "bytes": 551563,
+      "matching_rows": []
+    }
+  ],
+  "direct_rows": [],
+  "current": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/existing_name_and_current_history.json",
+    "sha256": "eb793434679085fddc3d4ab2d1c4d87e3e4a9e528eb28b6e9a9960395c3bbc4b",
+    "bytes": 1129
+  },
+  "excludes": "This entire active cohort, including independent peer self-observations; no address-only inference or same-address overlay conflation.",
+  "policy": "No existing canonical target decision found in frozen current-history proof. Three partial-owner research holds do not become canonical drops. Existing617c name stays unchanged."
+}

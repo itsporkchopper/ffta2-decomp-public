@@ -1,0 +1,7 @@
+{
+  "status": "CHECKER_ONLY_HASH_CONVENTION_PRECISION",
+  "failed_helper_sha256": "16f4260e7e7a0bc4ad05bcd1d34ef6436733e5c396a2295a84c0b2ac2ba668af",
+  "first_failure": "Assumed string_sha256 included first NUL; original author convention excludes NUL and initialized_sha256 includes full allocation.",
+  "exact_correction": "Hash first-NUL-exclusive ASCII identity; retain inclusive length and full initialized allocation hash as independent measurements. All13 current original allocations verify; no asset bytes saved.",
+  "compiler_source_changes": 0
+}

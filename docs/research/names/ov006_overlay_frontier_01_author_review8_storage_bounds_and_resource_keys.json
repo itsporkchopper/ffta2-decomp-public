@@ -1,0 +1,702 @@
+{
+  "status": "EXACT17_LINKED_BOUNDS13_BOUNDED_RESOURCE_KEYS_THREE_PARTIAL_HOLDS_ONE_EXISTING",
+  "linked_authority": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/linked_baseline_d96a1119.json",
+    "sha256": "5bf5de7abd258d3d9a97b617193dff4ceffac1ec0019ace69e18acd17ea329fa",
+    "bytes": 1518
+  },
+  "owners": [
+    {
+      "owner": "gWorldMapMiniWorldMiniPath",
+      "module": "ov006",
+      "address": 34824572,
+      "linked_bytes": 32,
+      "physical_kind": "data",
+      "heuristic_bytes": 32,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_02134eac",
+          "source_module": "ov006",
+          "site": 34822164,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "EXISTING_NAME_RETAINED"
+    },
+    {
+      "owner": "data_ov006_021360d0",
+      "module": "ov006",
+      "address": 34824400,
+      "linked_bytes": 16,
+      "physical_kind": "data",
+      "heuristic_bytes": 48,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_021332b4",
+          "source_module": "ov006",
+          "site": 34813028,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "HELD_PARTIAL_OWNER",
+      "proved_prefix_bytes": 5,
+      "unclassified_tail_bytes": 11
+    },
+    {
+      "owner": "data_ov006_02136100",
+      "module": "ov006",
+      "address": 34824448,
+      "linked_bytes": 4,
+      "physical_kind": "data",
+      "heuristic_bytes": 4,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_0213365c",
+          "source_module": "ov006",
+          "site": 34814356,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02134eac",
+          "source_module": "ov006",
+          "site": 34822096,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_0213593c",
+          "source_module": "ov006",
+          "site": 34823232,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02136048",
+          "source_module": "ov006",
+          "site": 34824396,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "HELD_PARTIAL_OWNER",
+      "proved_prefix_bytes": 2,
+      "unclassified_tail_bytes": 2
+    },
+    {
+      "owner": "data_ov006_02136104",
+      "module": "ov006",
+      "address": 34824452,
+      "linked_bytes": 16,
+      "physical_kind": "data",
+      "heuristic_bytes": 16,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_02134eac",
+          "source_module": "ov006",
+          "site": 34822124,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "RESOURCE_KEY_CANDIDATE",
+      "initialized_sha256": "7831eb1a5c0608409de947eb05af8da163b91227319738e58110bb763a192e57",
+      "string_sha256": "fc595838111ed3974be89f76c91242395c854f953973e21d9253063a8a30e46c",
+      "string_bytes_including_nul": 16,
+      "unclassified_zero_tail_bytes": 0,
+      "actual_api": "UiTexture_GetOrLoad",
+      "provisional_name": "gWorldMapMiniMiniWorldBackTextureName",
+      "literal_derived_identity_only": true
+    },
+    {
+      "owner": "data_ov006_02136114",
+      "module": "ov006",
+      "address": 34824468,
+      "linked_bytes": 16,
+      "physical_kind": "data",
+      "heuristic_bytes": 16,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_02134eac",
+          "source_module": "ov006",
+          "site": 34822128,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "RESOURCE_KEY_CANDIDATE",
+      "initialized_sha256": "5b78451cad0f97309891d900834a76a9b34cb08323daa9a9e0057bb9a0192b50",
+      "string_sha256": "bfbe4c35e17e655245ddb509db40013f74c9eb6c7eda0ca3c7a1400c99720bcc",
+      "string_bytes_including_nul": 15,
+      "unclassified_zero_tail_bytes": 1,
+      "actual_api": "UiTexture_GetOrLoad",
+      "provisional_name": "gWorldMapMiniMiniWorldGraTextureName",
+      "literal_derived_identity_only": true
+    },
+    {
+      "owner": "data_ov006_02136124",
+      "module": "ov006",
+      "address": 34824484,
+      "linked_bytes": 12,
+      "physical_kind": "data",
+      "heuristic_bytes": 12,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_02134eac",
+          "source_module": "ov006",
+          "site": 34822132,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "RESOURCE_KEY_CANDIDATE",
+      "initialized_sha256": "e6e5fa55df81eac6debc371d93468fc69b0d2dcd48edf928211e370f47fab89b",
+      "string_sha256": "c43732393fd137eeaa0ad658412d52e5742f402bbe79ef721049fd9166722dd5",
+      "string_bytes_including_nul": 11,
+      "unclassified_zero_tail_bytes": 1,
+      "actual_api": "UiTexture_GetOrLoad",
+      "provisional_name": "gWorldMapMiniComFigureTextureName",
+      "literal_derived_identity_only": true
+    },
+    {
+      "owner": "data_ov006_02136130",
+      "module": "ov006",
+      "address": 34824496,
+      "linked_bytes": 20,
+      "physical_kind": "data",
+      "heuristic_bytes": 20,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_02134eac",
+          "source_module": "ov006",
+          "site": 34822136,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "RESOURCE_KEY_CANDIDATE",
+      "initialized_sha256": "1d78b66f96780498ce7d80d317c34b2a7aeef31a2a574d3b63bf42679cdf71d0",
+      "string_sha256": "cbb83c604b8cac52ba5aa4e17e3eb579e7447044d695e1ef51d60d8917c259a5",
+      "string_bytes_including_nul": 20,
+      "unclassified_zero_tail_bytes": 0,
+      "actual_api": "UiTexture_GetOrLoad",
+      "provisional_name": "gWorldMapMiniAucFoundation4bitTextureName",
+      "literal_derived_identity_only": true
+    },
+    {
+      "owner": "data_ov006_02136144",
+      "module": "ov006",
+      "address": 34824516,
+      "linked_bytes": 16,
+      "physical_kind": "data",
+      "heuristic_bytes": 16,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_02134eac",
+          "source_module": "ov006",
+          "site": 34822140,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "RESOURCE_KEY_CANDIDATE",
+      "initialized_sha256": "7d5ee60a2a5ed82aacfd58a7d3d62f1f66786720c255bdd53029a57876a4d59f",
+      "string_sha256": "ffee65b1777595b7dbe38807ce2297d41c0f7374d3298c76e56eb887dccff3c6",
+      "string_bytes_including_nul": 15,
+      "unclassified_zero_tail_bytes": 1,
+      "actual_api": "UiTexture_GetOrLoad",
+      "provisional_name": "gWorldMapMiniAucFoundationTextureName",
+      "literal_derived_identity_only": true
+    },
+    {
+      "owner": "data_ov006_02136154",
+      "module": "ov006",
+      "address": 34824532,
+      "linked_bytes": 12,
+      "physical_kind": "data",
+      "heuristic_bytes": 12,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_02134eac",
+          "source_module": "ov006",
+          "site": 34822144,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "RESOURCE_KEY_CANDIDATE",
+      "initialized_sha256": "069f0af4c4eb5a363325893292fc83cdeab6003cab0317a70f949353a028e8d7",
+      "string_sha256": "40ac63b475404a8a73ec0d9d46851c28f0fd249fe0bb5fb6b97c16bef70cf2a3",
+      "string_bytes_including_nul": 11,
+      "unclassified_zero_tail_bytes": 1,
+      "actual_api": "UiTexture_GetOrLoad",
+      "provisional_name": "gWorldMapMiniComSignalTextureName",
+      "literal_derived_identity_only": true
+    },
+    {
+      "owner": "data_ov006_02136160",
+      "module": "ov006",
+      "address": 34824544,
+      "linked_bytes": 8,
+      "physical_kind": "data",
+      "heuristic_bytes": 8,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_02134eac",
+          "source_module": "ov006",
+          "site": 34822148,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "RESOURCE_KEY_CANDIDATE",
+      "initialized_sha256": "94f298b8debbb9424d172860b57733872914e0a9ca76abc8127b34aacbe9d796",
+      "string_sha256": "ad331f186cf83940cffe4acf9d92257df2dd539125d34085b42d156810458dac",
+      "string_bytes_including_nul": 8,
+      "unclassified_zero_tail_bytes": 0,
+      "actual_api": "UiLayout_Load",
+      "provisional_name": "gWorldMapMiniAucSysLayoutName",
+      "literal_derived_identity_only": true
+    },
+    {
+      "owner": "data_ov006_02136168",
+      "module": "ov006",
+      "address": 34824552,
+      "linked_bytes": 12,
+      "physical_kind": "data",
+      "heuristic_bytes": 12,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_02134eac",
+          "source_module": "ov006",
+          "site": 34822152,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "RESOURCE_KEY_CANDIDATE",
+      "initialized_sha256": "7b5e262f8e42a32cf88388fc1cb2999b50dc12902d15fb3b1c19d85dddb39f0b",
+      "string_sha256": "80642c050f74c9d069afa22156748791e1c286c43bd5b662695b7603fdb29145",
+      "string_bytes_including_nul": 9,
+      "unclassified_zero_tail_bytes": 3,
+      "actual_api": "UiLayout_Load",
+      "provisional_name": "gWorldMapMiniMiniMapLayoutName",
+      "literal_derived_identity_only": true
+    },
+    {
+      "owner": "data_ov006_02136174",
+      "module": "ov006",
+      "address": 34824564,
+      "linked_bytes": 8,
+      "physical_kind": "data",
+      "heuristic_bytes": 8,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_02134eac",
+          "source_module": "ov006",
+          "site": 34822156,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "RESOURCE_KEY_CANDIDATE",
+      "initialized_sha256": "9676acae18bdf3a8a4157b581ed62516c927984d853180c5aea8d48fbc477d83",
+      "string_sha256": "106a5842fc5fce6f663176285ed1516dbb1e3d15c05abab12fdca46d60b539b7",
+      "string_bytes_including_nul": 5,
+      "unclassified_zero_tail_bytes": 3,
+      "actual_api": "UiLayout_Load",
+      "provisional_name": "gWorldMapMiniHelpLayoutName",
+      "literal_derived_identity_only": true
+    },
+    {
+      "owner": "data_ov006_0213619c",
+      "module": "ov006",
+      "address": 34824604,
+      "linked_bytes": 24,
+      "physical_kind": "data",
+      "heuristic_bytes": 24,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_02134eac",
+          "source_module": "ov006",
+          "site": 34822168,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "RESOURCE_KEY_CANDIDATE",
+      "initialized_sha256": "f173ec41d991babcdfb8eed31a636f06ca35860af04b637fecf9d24cb6bffaaa",
+      "string_sha256": "ce59d4b9b1676ba60aa1a9d1526acc34c68c9473a60cf34e3ce8e3c131da8824",
+      "string_bytes_including_nul": 24,
+      "unclassified_zero_tail_bytes": 0,
+      "actual_api": "FileEntry_OpenAndRead",
+      "provisional_name": "gWorldMapMiniSsNotRulePalettePath",
+      "literal_derived_identity_only": true
+    },
+    {
+      "owner": "data_ov006_021361b4",
+      "module": "ov006",
+      "address": 34824628,
+      "linked_bytes": 28,
+      "physical_kind": "data",
+      "heuristic_bytes": 28,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_02134eac",
+          "source_module": "ov006",
+          "site": 34822172,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "RESOURCE_KEY_CANDIDATE",
+      "initialized_sha256": "f7eb44c62e90115bd29a6edcdf632bbad6f882bb6bd97a5128eac986f6b7e5d4",
+      "string_sha256": "a73b0a21262bf59c4291bb9714ccad6b5ddc220178d5917d806638a87e327b0c",
+      "string_bytes_including_nul": 28,
+      "unclassified_zero_tail_bytes": 0,
+      "actual_api": "FileEntry_OpenAndRead",
+      "provisional_name": "gWorldMapMiniSsNotRuleSelPalettePath",
+      "literal_derived_identity_only": true
+    },
+    {
+      "owner": "data_ov006_021361d0",
+      "module": "ov006",
+      "address": 34824656,
+      "linked_bytes": 20,
+      "physical_kind": "data",
+      "heuristic_bytes": 20,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_02134eac",
+          "source_module": "ov006",
+          "site": 34822176,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "RESOURCE_KEY_CANDIDATE",
+      "initialized_sha256": "53cff96ad28ced61e58cb9dc06aaa72d6a3173869f4eeffb8da2eb5859bda138",
+      "string_sha256": "f9e1a573941605a5c6b5fa1a106bb386a7d37d3f8bd2a60ac1b4d850ea12a9c4",
+      "string_bytes_including_nul": 20,
+      "unclassified_zero_tail_bytes": 0,
+      "actual_api": "FileEntry_OpenAndRead",
+      "provisional_name": "gWorldMapMiniSsRulePalettePath",
+      "literal_derived_identity_only": true
+    },
+    {
+      "owner": "data_ov006_021361e4",
+      "module": "ov006",
+      "address": 34824676,
+      "linked_bytes": 28,
+      "physical_kind": "data",
+      "heuristic_bytes": 28,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_02134eac",
+          "source_module": "ov006",
+          "site": 34822180,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "RESOURCE_KEY_CANDIDATE",
+      "initialized_sha256": "7b715893395a9018ce8803c1832e37e9b868c259fded3265c32de6af5887c2c2",
+      "string_sha256": "77a2e4c3378005a24cb8de553ad4630982edff2f91c783e4a0a809ef048020ab",
+      "string_bytes_including_nul": 24,
+      "unclassified_zero_tail_bytes": 4,
+      "actual_api": "FileEntry_OpenAndRead",
+      "provisional_name": "gWorldMapMiniSsRuleSelPalettePath",
+      "literal_derived_identity_only": true
+    },
+    {
+      "owner": "data_ov006_02136200",
+      "module": "ov006",
+      "address": 34824704,
+      "linked_bytes": 32,
+      "physical_kind": "bss",
+      "heuristic_bytes": 1048576,
+      "aliases": [],
+      "interior_symbols": [],
+      "qualified_refs": [
+        {
+          "source": "func_ov006_02132fc0",
+          "source_module": "ov006",
+          "site": 34811956,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02133038",
+          "source_module": "ov006",
+          "site": 34812096,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_021330c4",
+          "source_module": "ov006",
+          "site": 34812584,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_021332b4",
+          "source_module": "ov006",
+          "site": 34813036,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02133534",
+          "source_module": "ov006",
+          "site": 34813300,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_021335b4",
+          "source_module": "ov006",
+          "site": 34813528,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_0213365c",
+          "source_module": "ov006",
+          "site": 34814352,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_0213399c",
+          "source_module": "ov006",
+          "site": 34814944,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02133be8",
+          "source_module": "ov006",
+          "site": 34815484,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02133e00",
+          "source_module": "ov006",
+          "site": 34815704,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02133edc",
+          "source_module": "ov006",
+          "site": 34815772,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02133f20",
+          "source_module": "ov006",
+          "site": 34815840,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02133fcc",
+          "source_module": "ov006",
+          "site": 34816112,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02134234",
+          "source_module": "ov006",
+          "site": 34816824,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_021346dc",
+          "source_module": "ov006",
+          "site": 34819244,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02134cd0",
+          "source_module": "ov006",
+          "site": 34819452,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02134d80",
+          "source_module": "ov006",
+          "site": 34819752,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02134eac",
+          "source_module": "ov006",
+          "site": 34822092,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02135840",
+          "source_module": "ov006",
+          "site": 34822296,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_0213589c",
+          "source_module": "ov006",
+          "site": 34822332,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_021358c4",
+          "source_module": "ov006",
+          "site": 34822456,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_0213593c",
+          "source_module": "ov006",
+          "site": 34823228,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02135c48",
+          "source_module": "ov006",
+          "site": 34823396,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02135ce8",
+          "source_module": "ov006",
+          "site": 34823600,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov006_02135db8",
+          "source_module": "ov006",
+          "site": 34824256,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "base_only": true,
+      "disposition": "HELD_PARTIAL_OWNER",
+      "proved_prefix_bytes": 4,
+      "unclassified_tail_bytes": 28
+    }
+  ],
+  "resource_candidates": 13,
+  "partial_holds": 3,
+  "existing_names": 1,
+  "raw_storage_or_asset_payload_saved": false,
+  "limits": "Resource-name aliases identify complete existing initialized storage, retaining unclassified zero tails without a padding/array/descriptor claim. Partial scalar/pointer records receive no whole-owner name or boundary operation."
+}

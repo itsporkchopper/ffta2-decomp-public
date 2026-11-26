@@ -1,0 +1,68 @@
+{
+  "status": "AUTHOR_REQUIREMENTS_PENDING_INDEPENDENT_REVIEW",
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/out.tsv",
+      "sha256": "5d6e01a57b800b960e60588241f17e160a3d64fce106ad50df2c9aa84d28fc37",
+      "bytes": 6184
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/held.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/semantic_plan.json",
+      "sha256": "2241122390c41b771ad32bb5d5c8da231ba23ba6980c1648c85ee1713e5c70b3",
+      "bytes": 20034
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/early_component.json",
+      "sha256": "1781ad7a4fea4fc196746cfd5e829c465cb976c0a22a34dc5d71f46e9446451b",
+      "bytes": 2329
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/history.json",
+      "sha256": "6ca4acf519980e48cd4e16fd56ea8af95d86d4fe3685b82429c767b820a1e442",
+      "bytes": 385
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/complete_models_ROM.json",
+      "sha256": "97b37944428d4ea93c45769921b53b4124de3834e2eb25036c79eeb75a4417b7",
+      "bytes": 101957
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/source_projection.json",
+      "sha256": "7c7e298a1cb58b4d84efecdcdeefbe2471e4d8bccd0fdfdc5cc2fc9c23dcc65e",
+      "bytes": 1301777
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/ABI_and_implementation_limits.json",
+      "sha256": "1135c0755bbf48be06b803b46e029e0c3d505be88d0058eb521025f34640da11",
+      "bytes": 3607
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/lint_observation.json",
+      "sha256": "e3667b6471b373a3fd83f7a7491e33327b5399e5ff933b70e57a8f97fdf43b6d",
+      "bytes": 871
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/chronology.json",
+      "sha256": "aa4d66e84b246c3451c4e356c999f230a41032c1113ad9219efb6347b2579ae6",
+      "bytes": 3145
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/evidence.md",
+      "sha256": "1e2b3b8b977293560d21e56b9d4c1cde4254e05c5fed54265f4900d1e8dcfd21",
+      "bytes": 1790
+    }
+  ],
+  "important_limits": [
+    "Four registered .s implementations remain assembly; no C regeneration.",
+    "Local prefixes do not recover official SDK identities.",
+    "Queue pop/free/time bounds, palette overrides and quad quirks are mandatory behavior limits.",
+    "Source projection includes tool asm_functions identifier entries, not assembly removal.",
+    "All Root native authorities are prior current-body observations, not proposed-alias MATCH claims."
+  ],
+  "no_alias_application_or_canonical_append_without_independent_approval": true
+}

@@ -1,0 +1,10 @@
+{
+  "durable_TSV_tables_scanned": 364,
+  "direct_target_rows": [],
+  "root_direct_history": {
+    "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/direct_historical_rows.json",
+    "sha256": "37517e5f3dc66819f61f5a7bb8ace1921282415f10551d2defa5c3eb0985b570",
+    "bytes": 3
+  },
+  "accepted_prior_names_not_assumed_from_address_adjacency": true
+}

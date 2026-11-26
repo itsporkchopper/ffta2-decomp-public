@@ -1,0 +1,968 @@
+{
+  "base_head": "93e60898e66de9a010bdce54302eb26f037485cc",
+  "input_pins": {
+    "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/reviewed.tsv": {
+      "table": "ffe7bcc498b996ddd889e80355384b78ffdb9717401d4e8a489b88f61e16d48f",
+      "verdict": "de9ad15c3339d1cb7e5c8c2b621c98036e5b4f8ae3a73a11253cfc33ba5e9d14"
+    },
+    "build/research/names/naming-pass1/itcm_remaining_symbols_01/independent_review8/reviewed.tsv": {
+      "table": "5d6e01a57b800b960e60588241f17e160a3d64fce106ad50df2c9aa84d28fc37",
+      "verdict": "94b1d4786c941b7939c96b3a5bc464acfe61f925ee782aae34e59bac42be7f6e"
+    }
+  },
+  "accepted_sha256": "68257be4a8e38a742a915305f09cf335336cce024b16210e54ac8b591f3816e4",
+  "aliases": 71,
+  "moved": {
+    "src/itcm/func_01ff8000.s": "src/itcm/Interrupt_DispatchPendingHandler.s",
+    "src/itcm/func_01ff8068.s": "src/itcm/Interrupt_ResumeWithThreadScheduling.s",
+    "src/itcm/func_01ff8218.s": "src/itcm/Reset_ClearSharedStateAndJumpToEntry.s",
+    "src/itcm/func_01ff82e4.s": "src/itcm/Reset_FillWords.s",
+    "src/itcm/func_01ff92e4.c": "src/itcm/GraphicsTransfer_LoadTexture.c",
+    "src/itcm/func_01ff9310.c": "src/itcm/GraphicsTransfer_LoadTexturePaletteWithOverride.c",
+    "src/itcm/func_01ff934c.c": "src/itcm/GraphicsTransfer_LoadClearImageColor.c",
+    "src/itcm/func_01ff9370.c": "src/itcm/GraphicsTransfer_LoadClearImageDepth.c",
+    "src/itcm/func_01ff9394.c": "src/itcm/GraphicsTransfer_LoadOrClearMainBg3Tilemap.c",
+    "src/itcm/func_01ff9400.c": "src/itcm/GraphicsTransfer_LoadMainObjExtendedPalette.c",
+    "src/itcm/func_01ff942c.c": "src/itcm/GraphicsTransfer_LoadMainBgExtendedPalette.c",
+    "src/itcm/func_01ff9458.c": "src/itcm/GraphicsTransfer_LoadSubObjExtendedPalette.c",
+    "src/itcm/func_01ff9484.c": "src/itcm/GraphicsTransfer_LoadSubBgExtendedPalette.c",
+    "src/itcm/func_01ff94b0.c": "src/itcm/GraphicsTransfer_CopyMappedTexturePaletteBytes.c",
+    "src/itcm/func_01ff958c.c": "src/itcm/GraphicsTransferQueue_PopReadEntry.c",
+    "src/itcm/func_01ff95cc.c": "src/itcm/GraphicsTransferQueue_ProcessVBlank.c",
+    "src/itcm/func_01ff97b4.c": "src/itcm/GraphicsTransferQueue_FreeDeferredSources.c",
+    "src/itcm/func_01ff9808.c": "src/itcm/Color_InterpolateRgb555.c",
+    "src/itcm/func_01ff98bc.c": "src/itcm/Graphics_SubtractRectsFromTexturedColorQuad.c",
+    "src/itcm/func_01ffa034.c": "src/itcm/Graphics_SubtractRectsFromColorQuad.c",
+    "src/itcm/func_01ffa5b4.c": "src/itcm/Graphics_SubtractRectsFromTexturedQuad.c",
+    "src/ov006/func_ov006_02132fc0.c": "src/ov006/WorldMapMini_AllocateEffectSlot.c",
+    "src/ov006/func_ov006_02133038.c": "src/ov006/WorldMapMini_HandleBaseWindowMessage.c",
+    "src/ov006/func_ov006_021330c4.c": "src/ov006/WorldMapMini_HandleAreaInfoWindowMessage.c",
+    "src/ov006/func_ov006_021332b4.c": "src/ov006/WorldMapMini_UpdateAreaElementVisuals.c",
+    "src/ov006/func_ov006_02133470.c": "src/ov006/WorldMapMini_UpdateAreaIndicatorVisuals.c",
+    "src/ov006/func_ov006_02133534.c": "src/ov006/WorldMapMini_FindFreeSpriteEntry.c",
+    "src/ov006/func_ov006_02133578.c": "src/ov006/WorldMapMini_CreateSpriteEntry.c",
+    "src/ov006/func_ov006_021335b4.c": "src/ov006/WorldMapMini_DrawSprites.c",
+    "src/ov006/func_ov006_0213365c.c": "src/ov006/WorldMapMini_HandleAreaMapMessage.c",
+    "src/ov006/func_ov006_0213399c.c": "src/ov006/WorldMapMini_UpdateAreaText.c",
+    "src/ov006/func_ov006_02133be8.c": "src/ov006/WorldMapMini_BeginSubBgGraphicsLoad.c",
+    "src/ov006/func_ov006_02133e00.c": "src/ov006/WorldMapMini_QueueSubBgGraphicsAndWait.c",
+    "src/ov006/func_ov006_02133edc.c": "src/ov006/WorldMapMini_DisableSpriteEntriesByKey.c",
+    "src/ov006/func_ov006_02133f20.c": "src/ov006/WorldMapMini_DestroyDetailTextObjects.c",
+    "src/ov006/func_ov006_02133f64.c": "src/ov006/WorldMapMini_SetDetailRowPalette.c",
+    "src/ov006/func_ov006_02133fcc.c": "src/ov006/WorldMapMini_UpdateDetailRowPalettes.c",
+    "src/ov006/func_ov006_02134074.c": "src/ov006/WorldMapMini_AddScaledValueSprites.c",
+    "src/ov006/func_ov006_02134234.c": "src/ov006/WorldMapMini_BuildDetailValueSprites.c",
+    "src/ov006/func_ov006_0213433c.c": "src/ov006/WorldMapMini_WriteTwoDigitTiles.c",
+    "src/ov006/func_ov006_021343a8.c": "src/ov006/WorldMapMini_CreateTileText.c",
+    "src/ov006/func_ov006_0213444c.c": "src/ov006/WorldMapMini_Write2x3TilePattern.c",
+    "src/ov006/func_ov006_021344fc.c": "src/ov006/WorldMapMini_CreateTileTextWithCenterFlag.c",
+    "src/ov006/func_ov006_021345b8.c": "src/ov006/WorldMapMini_CopyDetailRowTemplateTiles.c",
+    "src/ov006/func_ov006_02134638.c": "src/ov006/WorldMapMini_FillDetailRowFromTemplateCell.c",
+    "src/ov006/func_ov006_02134690.c": "src/ov006/WorldMapMini_Write2x2TilePattern.c",
+    "src/ov006/func_ov006_021346dc.c": "src/ov006/WorldMapMini_RebuildDetailContent.c",
+    "src/ov006/func_ov006_02134cd0.c": "src/ov006/WorldMapMini_WaitForSubBgGraphicsLoad.c",
+    "src/ov006/func_ov006_02134d80.c": "src/ov006/WorldMapMini_LoadDetailItemIconTiles.c",
+    "src/ov006/func_ov006_02134eac.c": "src/ov006/WorldMapMini_Initialize.c",
+    "src/ov006/func_ov006_02135840.c": "src/ov006/WorldMapMini_ReleaseSubPalettesAndCharacters.c",
+    "src/ov006/func_ov006_0213589c.c": "src/ov006/WorldMapMini_ReleaseSubBg0Tilemap.c",
+    "src/ov006/func_ov006_021358c4.c": "src/ov006/WorldMapMini_ReleaseSubBgTilemaps.c",
+    "src/ov006/func_ov006_0213593c.c": "src/ov006/WorldMapMini_Cleanup.c",
+    "src/ov006/func_ov006_02135c48.c": "src/ov006/WorldMapMini_GetAreaAt.c",
+    "src/ov006/func_ov006_02135ce8.c": "src/ov006/WorldMapMini_UpdateEffectTransformsAndSprites.c",
+    "src/ov006/func_ov006_02135db8.c": "src/ov006/WorldMapMini_HandleCursorInput.c",
+    "src/ov006/func_ov006_02136048.c": "src/ov006/WorldMapMini_Run.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/itcm/delinks.txt": {
+      "projected_path": "config/usa/arm9/itcm/delinks.txt",
+      "before": "35e5b47ed47e49ec4114d0ae6b3eefe06e1c869625d332e1853c5914431f7d8b",
+      "after": "82f09d4d9eb97b6b9807573863fdf40a8cff2a403dc8466aceede2963318731a",
+      "tokens": 21
+    },
+    "config/usa/arm9/itcm/symbols.txt": {
+      "projected_path": "config/usa/arm9/itcm/symbols.txt",
+      "before": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+      "after": "b5e02ec54f624a5f237ea9f10e0d256c438ed1ac39ecd14e5b43ca4222c00023",
+      "tokens": 21
+    },
+    "config/usa/arm9/overlays/ov006/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov006/delinks.txt",
+      "before": "b03cbcfb42994f6e7be967330377eeb2e171eba0897d8dbbd30a1166bc27f83a",
+      "after": "ed4afa6913930474f7fd4241b7176be534bd131ecf05db85ea3bcbbde773011c",
+      "tokens": 37
+    },
+    "config/usa/arm9/overlays/ov006/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov006/symbols.txt",
+      "before": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+      "after": "0dabf45c8c9b4915b6b7e947f55f54c92fe1021dd8e2001d84ff438dd596d7f3",
+      "tokens": 50
+    },
+    "src/itcm/OSi_DoResetSystem.c": {
+      "projected_path": "src/itcm/OSi_DoResetSystem.c",
+      "before": "62dcab63417e3b13e3eade62f573a6c25db4312b07ded880cbfc9e389aff384b",
+      "after": "23ca2a77acfb09ce6d75f161810c5601fe301f36ed58009587f46745e1bbac77",
+      "tokens": 2
+    },
+    "src/itcm/func_01ff8000.s": {
+      "projected_path": "src/itcm/Interrupt_DispatchPendingHandler.s",
+      "before": "b40af418446eb6b7646c9da5a149c744af9aa3f19f919214c069c978e4cf8fa6",
+      "after": "32aeb5ac52d53f0c525f1135efd52557eb761399f923a3526f8c7e14d2456d15",
+      "tokens": 8
+    },
+    "src/itcm/func_01ff8068.s": {
+      "projected_path": "src/itcm/Interrupt_ResumeWithThreadScheduling.s",
+      "before": "6946f64f1d40f6e75b970c40c6b123208168a6ca87466420ee3b907f46c0e3d3",
+      "after": "8e2b8430477c8d26383982519522db7e4a9b5f93299243477538fb6e9d8e958b",
+      "tokens": 6
+    },
+    "src/itcm/func_01ff8218.s": {
+      "projected_path": "src/itcm/Reset_ClearSharedStateAndJumpToEntry.s",
+      "before": "5a753561787af6ce10c64ae5a78eb69d6f2c64dc5b527a19a991675e1bbca9c9",
+      "after": "3f2e0f8fee2d07e8199c928eed4db3ef4de02a4807fc27bbc2705a740fb06e0e",
+      "tokens": 10
+    },
+    "src/itcm/func_01ff82e4.s": {
+      "projected_path": "src/itcm/Reset_FillWords.s",
+      "before": "b2db3d90bed714446f2c7dad33bcb5f33ef75273013312a6c55f45cdfdde6d1e",
+      "after": "9fd46e1cd5b32416ea108ba76458d385771ae95c832f46afa861f1475478fdc1",
+      "tokens": 6
+    },
+    "src/itcm/func_01ff92e4.c": {
+      "projected_path": "src/itcm/GraphicsTransfer_LoadTexture.c",
+      "before": "3dacd2172dff084fdd678771250cf3e1f990b4d4f677cc9aa76b4a037e56942c",
+      "after": "1e4a34e8301c8ce6af49ac2630e1e03cd996bf0511fbeed98f3241913e918ae3",
+      "tokens": 1
+    },
+    "src/itcm/func_01ff9310.c": {
+      "projected_path": "src/itcm/GraphicsTransfer_LoadTexturePaletteWithOverride.c",
+      "before": "42367d6cd5e61267acbdc25840debba82f97bccee80a521d99d8c0a62d6a5fd9",
+      "after": "a1e7442b4030b4b2eafe3f799bfa7d928f4e80355d7b4919726b91dd8f1be45a",
+      "tokens": 1
+    },
+    "src/itcm/func_01ff934c.c": {
+      "projected_path": "src/itcm/GraphicsTransfer_LoadClearImageColor.c",
+      "before": "ab6e543842902b1b1c36bf347444286399526ddda68156a64d0a2f57d8a1ca78",
+      "after": "be5b04bc9a933ba595d0a45d7524120f62fa2210cc910322729e1258a97eca39",
+      "tokens": 1
+    },
+    "src/itcm/func_01ff9370.c": {
+      "projected_path": "src/itcm/GraphicsTransfer_LoadClearImageDepth.c",
+      "before": "add994692c99d58b43147a99c2d667a1726675d520b87c15e924d8adfe9fd672",
+      "after": "74037069ca44e4e22b62505563f8f620c9dfe502c4b71a6407ee985d71e0b883",
+      "tokens": 1
+    },
+    "src/itcm/func_01ff9394.c": {
+      "projected_path": "src/itcm/GraphicsTransfer_LoadOrClearMainBg3Tilemap.c",
+      "before": "03fd05cdb118b9351e7139bea8574fabc2a460ea5373abafb4f55567fed4482d",
+      "after": "269f504665a753d9858d37ea052868ecc7d933c804180259d20c30723e130bf8",
+      "tokens": 1
+    },
+    "src/itcm/func_01ff9400.c": {
+      "projected_path": "src/itcm/GraphicsTransfer_LoadMainObjExtendedPalette.c",
+      "before": "13a2f48eaba173bd23f1016d2d292ee3dade1d2e8ab3ff9b041ae5b1d33152b3",
+      "after": "1ce12eb51033527e6bbfefd88085924f75589e086d5801fbe9836012ad3e7b5f",
+      "tokens": 1
+    },
+    "src/itcm/func_01ff942c.c": {
+      "projected_path": "src/itcm/GraphicsTransfer_LoadMainBgExtendedPalette.c",
+      "before": "dddd9e523a91b496477bc45957cbca34a116422e67ea6f46faa6e15a48361eda",
+      "after": "d5cfaee835e82b7f069799471c9b824aaf0d1fc49661ecff7760c34061ef8bf4",
+      "tokens": 1
+    },
+    "src/itcm/func_01ff9458.c": {
+      "projected_path": "src/itcm/GraphicsTransfer_LoadSubObjExtendedPalette.c",
+      "before": "52c15a50a9d9b058e5f7feb64117c1f6fad0d8d5ea1ec7a7729222b5dd424e1c",
+      "after": "dafe84341f3a2d7a076b39a25580367105b16cefd55f72a2235ed9bbe23d2c1a",
+      "tokens": 1
+    },
+    "src/itcm/func_01ff9484.c": {
+      "projected_path": "src/itcm/GraphicsTransfer_LoadSubBgExtendedPalette.c",
+      "before": "2d7dc859d8c4b8e8b8fb4a8afc9468913b0d4dd5669a06ff92c960a8fd57476a",
+      "after": "832d6a49f23def909b3dc8b66f18bcff823587d378378721b154666ea7ebcedb",
+      "tokens": 1
+    },
+    "src/itcm/func_01ff94b0.c": {
+      "projected_path": "src/itcm/GraphicsTransfer_CopyMappedTexturePaletteBytes.c",
+      "before": "b77b20deaa07aa92d2eb51718895d9997bbddf6f46005edc4fdce6d60bbc779b",
+      "after": "c8243a3a77208c156d94da1c69353ac88166c186b84b5176532dc8eb47a618ff",
+      "tokens": 1
+    },
+    "src/itcm/func_01ff958c.c": {
+      "projected_path": "src/itcm/GraphicsTransferQueue_PopReadEntry.c",
+      "before": "4afa15aa5f0c12e4e7e65e41513cacce1bee6d28d77be03e24058f6277c6bc1d",
+      "after": "fb35e39c3e3f898788933732d0bd35d1184a99f3414584c04e9574ad106810d2",
+      "tokens": 1
+    },
+    "src/itcm/func_01ff95cc.c": {
+      "projected_path": "src/itcm/GraphicsTransferQueue_ProcessVBlank.c",
+      "before": "5860dbf68b6f4e3f62c7f33563c99084ff8dfb23e603a6f40c9e9d5e9aeab897",
+      "after": "63cbb2f826a875f2077fb4152986c69d3607dc0536042298033c9c7298153564",
+      "tokens": 4
+    },
+    "src/itcm/func_01ff97b4.c": {
+      "projected_path": "src/itcm/GraphicsTransferQueue_FreeDeferredSources.c",
+      "before": "e98f3bcd445ccc35fc835a54ace70f8dd84687e129eb55d6c1743be8d820dd34",
+      "after": "74c94e1e0617ebe4a97574bfcd4d18012bfe28615c983fd5317a3628fb0203ee",
+      "tokens": 1
+    },
+    "src/itcm/func_01ff9808.c": {
+      "projected_path": "src/itcm/Color_InterpolateRgb555.c",
+      "before": "1fb1d00f14ee107ee4bb5193adb43eeac24cb763975ff76f55a636d6cc682289",
+      "after": "09673056624bb3e5ab199a1a82aa6a9d5ac28cbc4a94a58f0d971d775dbc2b96",
+      "tokens": 1
+    },
+    "src/itcm/func_01ff98bc.c": {
+      "projected_path": "src/itcm/Graphics_SubtractRectsFromTexturedColorQuad.c",
+      "before": "08026700fab62138eddba4bb8bd15e8e361b9eb550f145fba32893538d225ccc",
+      "after": "cc5761e130ea5173db03169942471113523ae9e6972000cf40839e965cb86cc1",
+      "tokens": 19
+    },
+    "src/itcm/func_01ffa034.c": {
+      "projected_path": "src/itcm/Graphics_SubtractRectsFromColorQuad.c",
+      "before": "42ae8df5621ceee5a63526f87a585b336d9dee7387b1dbc2971b34c6753a621c",
+      "after": "ab04125899d34eeb86d145455b1988d7df1c0d2655b67fd15126f74f28da55b9",
+      "tokens": 19
+    },
+    "src/itcm/func_01ffa5b4.c": {
+      "projected_path": "src/itcm/Graphics_SubtractRectsFromTexturedQuad.c",
+      "before": "ce3017ab270e3fff8b1eec8b8685f6a2c55eeb4e919403081f28ba7a3f602866",
+      "after": "4d7aa0810a74d46dc7cabf7b83fb2a9da86b4dd6e502582efcf2fd29a0b00435",
+      "tokens": 10
+    },
+    "src/main/CARDi_TryReadCardDma.c": {
+      "projected_path": "src/main/CARDi_TryReadCardDma.c",
+      "before": "ae3c11a7188b1c7048300d548e33738c8c69f72455ba0c3f39c4c3f2b0062ce6",
+      "after": "b9314a2bbf8b871128dd116bd8c3d0da5ee1bc363587be72e7a944d9a2a8cbfe",
+      "tokens": 2
+    },
+    "src/main/Entry.s": {
+      "projected_path": "src/main/Entry.s",
+      "before": "6c353fa59bff660ab2350ecfda9a4a188c4aabfb9df15de082e9a2cff31623b6",
+      "after": "3e2278861b330e207e6be3386cabcc1840525af4ac10fde6b52d3c532cbbcda6",
+      "tokens": 2
+    },
+    "src/main/System_HandleVBlank.c": {
+      "projected_path": "src/main/System_HandleVBlank.c",
+      "before": "0e55ca124a0b653cb898f3e60264e60b7516e3da5bff1aeddee1ee71e2b86c89",
+      "after": "cac2982e60b871565db7be169b45e1d9675eb616aeb51fc5edb1f1bb416892cf",
+      "tokens": 2
+    },
+    "src/main/func_020d4be0.c": {
+      "projected_path": "src/main/func_020d4be0.c",
+      "before": "472f4cedb7625e3ac32ca0b9d629aaf2f339bb76002efd7bbe088c9e4e357700",
+      "after": "64c405620510d4298e427f0a62864e22c92449a8feaba71d103afef0e081606e",
+      "tokens": 2
+    },
+    "src/main/func_020d52e0.c": {
+      "projected_path": "src/main/func_020d52e0.c",
+      "before": "58fb16106efb2562b77eb59c055fd003b7520c9c87a381bac78c418872124ba1",
+      "after": "8a6252eb2ed2fd4324d06e5cee0d0ddc8f0ff19e7628f308080f32bc49e5f9ee",
+      "tokens": 4
+    },
+    "src/ov000/func_ov000_01ffb4f0.c": {
+      "projected_path": "src/ov000/func_ov000_01ffb4f0.c",
+      "before": "79553be04299ee5fa5134d73231fb777249132d7dfc34a59f533a57929fb5c2a",
+      "after": "9f206dc806d4d17d9367f012ecda3a860ce6a00bfc2c35826f4a91fdf0b669b7",
+      "tokens": 2
+    },
+    "src/ov000/func_ov000_01ffbfac.c": {
+      "projected_path": "src/ov000/func_ov000_01ffbfac.c",
+      "before": "ca850849b422ffa59357fe0e49ab098e64b35dc3749260491ccdf5f8b28383b4",
+      "after": "767cfba3dce45dc91e78b33503b958d1be518194761a9dae76c74148d9ad24e7",
+      "tokens": 2
+    },
+    "src/ov006/func_ov006_02132fc0.c": {
+      "projected_path": "src/ov006/WorldMapMini_AllocateEffectSlot.c",
+      "before": "3356ce24a31c594ff3b29ca32bb47e99d29514340e1defd6eee1401386b083ba",
+      "after": "5ead8f05429b7b9bf92382a91994023fc7fa18aa181b1c10306d086d2ea770f9",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_02133038.c": {
+      "projected_path": "src/ov006/WorldMapMini_HandleBaseWindowMessage.c",
+      "before": "bfac0d4a3b7cf91455c97284d49d3fc8f3916ab628855b3bf659427ff03adad4",
+      "after": "2f424acf7e4a17af9aa917e0edfd3b10e40d17dd08b6f9f3c690dc93ca46a556",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_021330c4.c": {
+      "projected_path": "src/ov006/WorldMapMini_HandleAreaInfoWindowMessage.c",
+      "before": "e58fa0fe5b045b292c7963593273a81878ab5098afd1d6ed91b37efd9cbac69f",
+      "after": "648b52bc8740669af9eff4876fa91c76cbd998dc56d0ceb401aea24ee66c50f8",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_021332b4.c": {
+      "projected_path": "src/ov006/WorldMapMini_UpdateAreaElementVisuals.c",
+      "before": "2c2b8bce9cf6abab669fb19e2b14e6f21de5a23d7f64d45ad2ff3f27a4c25c9b",
+      "after": "32894d76a405f373acae78b6557b6449f789df91604ea4668259a2db1ce32ec6",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_02133470.c": {
+      "projected_path": "src/ov006/WorldMapMini_UpdateAreaIndicatorVisuals.c",
+      "before": "e6c0f830a29c96e222180e3ab2b7b62933ebdd2d1ee6b32cdbf9d864990c6791",
+      "after": "18ae0228570bf8135ba61583be1d7cd50a0facefc6c6590a79ae1a74ec77dcc2",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_02133534.c": {
+      "projected_path": "src/ov006/WorldMapMini_FindFreeSpriteEntry.c",
+      "before": "ced66594b2f49867db585bb3567dd91228e1f7877f122527a359b08a961b72df",
+      "after": "7171e61974db3e5895e048e5c93a2de0c406c55f9eef522b802c7089bfbb3fd2",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_02133578.c": {
+      "projected_path": "src/ov006/WorldMapMini_CreateSpriteEntry.c",
+      "before": "698f400cf45dc83698029e6a3906f966c9dfccc35f6330713ad50edb6604d8e6",
+      "after": "470e9329a341eddf4d0aa1bc2c64feef9504e6625bb6810a2142441fe05f6141",
+      "tokens": 3
+    },
+    "src/ov006/func_ov006_021335b4.c": {
+      "projected_path": "src/ov006/WorldMapMini_DrawSprites.c",
+      "before": "d9db838c76f46ccbd7d33e2b11543df8e9f4f841cba98ffac1cc5803674aaf30",
+      "after": "1206e23c1234da3b51edb5ad7987bbf45deb71bc2017a52ef9317976a1c6750f",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_0213365c.c": {
+      "projected_path": "src/ov006/WorldMapMini_HandleAreaMapMessage.c",
+      "before": "816d10c033034e56fc636891af65b29b28ac80db77d9df2feccae879a644b59b",
+      "after": "c51f5a0803916a72faf848fe88e072a3185f444f8dd5d423c5d7ed9fd37d0206",
+      "tokens": 13
+    },
+    "src/ov006/func_ov006_0213399c.c": {
+      "projected_path": "src/ov006/WorldMapMini_UpdateAreaText.c",
+      "before": "2584b85efbf473d322d6aa88470cc90d6db8d24dc76fe514e802edb4d0a59b8e",
+      "after": "bc5a8c6c38c9e2096c2ec1b96074b10c1d7a9405e3f2216f76a5a39ae6802a46",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_02133be8.c": {
+      "projected_path": "src/ov006/WorldMapMini_BeginSubBgGraphicsLoad.c",
+      "before": "9a5a220f26772e0037ddd31445769c96e6b84d01ba0d9ca0da66183d659c808e",
+      "after": "4653d903ec3d0eff8629782adc3464b5556eb6a506d08ab4ecce38f785e9f13e",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_02133e00.c": {
+      "projected_path": "src/ov006/WorldMapMini_QueueSubBgGraphicsAndWait.c",
+      "before": "f9b305c26e7e62d9b9012ef3d9fd5ef41cf4e48c89c30782974088a0e8519953",
+      "after": "3b61fa0614991b9d89c0fb98a24bfedc4037c3e5ce3f9a452106b1fbf7d18971",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_02133edc.c": {
+      "projected_path": "src/ov006/WorldMapMini_DisableSpriteEntriesByKey.c",
+      "before": "a9e323ade3f6e1c034a64fc88fa0d768ecd566e3754899a6a537268dacdce38e",
+      "after": "1027fb9fe4473cf7059e598c99892f81a2f7c26339252121694006cb8a621bf5",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_02133f20.c": {
+      "projected_path": "src/ov006/WorldMapMini_DestroyDetailTextObjects.c",
+      "before": "0b1c60213463be05790726b8cc1d161e0aa242443126e9478c600d882c3e9570",
+      "after": "d522eff45cd468414e2b9c4d468eef4a6db2f15b6654c042c6a2091a2426b91b",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_02133f64.c": {
+      "projected_path": "src/ov006/WorldMapMini_SetDetailRowPalette.c",
+      "before": "f9bb1ef10ba0f7e4aeab148510be6aab4cc8e38471a888024ad3cd909494d1e5",
+      "after": "dea4dd8a3996abb3a4bf566d9b87f69aed5811125956fcd6d6cdfa3e90d1d70e",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_02133fcc.c": {
+      "projected_path": "src/ov006/WorldMapMini_UpdateDetailRowPalettes.c",
+      "before": "6787b1cf5155969a10a8da5f09be68ca0d9dfe6ef3e0dd3dbd4bd3c67b72cf4a",
+      "after": "554b6d256256720771ad4b18a751aade4bbb81d9092276fa80392cb89d16fe2b",
+      "tokens": 3
+    },
+    "src/ov006/func_ov006_02134074.c": {
+      "projected_path": "src/ov006/WorldMapMini_AddScaledValueSprites.c",
+      "before": "8ac75438f8fbb63faa0df19b7f6fce06454cf9b8b950f4b9efb770f69a20523d",
+      "after": "2be3e9b2ad707e0a3689bbe0de7520c35ae3e35e3bc39011cb997f0a0990b4a4",
+      "tokens": 11
+    },
+    "src/ov006/func_ov006_02134234.c": {
+      "projected_path": "src/ov006/WorldMapMini_BuildDetailValueSprites.c",
+      "before": "6620929257bdbed990f19e1bd4b74e634b470ecdbe5bf6c10f1865ce8cda3286",
+      "after": "e37634e8d559c512ee75e1341fc3cf672e8dd83bfd4f6016d27285ddc451bc6e",
+      "tokens": 10
+    },
+    "src/ov006/func_ov006_0213433c.c": {
+      "projected_path": "src/ov006/WorldMapMini_WriteTwoDigitTiles.c",
+      "before": "414f2294dfcd0ad05d6597ae156cc38a4214631edce58ca96e3738f53cface09",
+      "after": "2623dc5ef65c90ec2d27de53dd75b754c12211d619b9346e94b76c8fadd5ddc6",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_021343a8.c": {
+      "projected_path": "src/ov006/WorldMapMini_CreateTileText.c",
+      "before": "a822f60bf474c2e58709ed2f87d7cca8b2b8d1a851ac26f3d3683b945dcfb4aa",
+      "after": "cabe48a249c1ad6270fbea6bcbc7f8ed102c3a333e5b36ab384039250e730aba",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_0213444c.c": {
+      "projected_path": "src/ov006/WorldMapMini_Write2x3TilePattern.c",
+      "before": "e5d258c5edb7fcae056c5573b8afe65dac4252c8254d3fd4fce7cda52ab0e211",
+      "after": "d8c9c0e9e10537dbdbe6804ff714cd834d05f81a2699088f81890ffcbd86ec89",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_021344fc.c": {
+      "projected_path": "src/ov006/WorldMapMini_CreateTileTextWithCenterFlag.c",
+      "before": "262ea6f16884169b8292c674cc990ab9d0aa3ecf2f9c1f8189c0280384090922",
+      "after": "33596a4e623eb1a45720f32b347d1eb05510b72b67b5f55388411fba55036650",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_021345b8.c": {
+      "projected_path": "src/ov006/WorldMapMini_CopyDetailRowTemplateTiles.c",
+      "before": "704172ba8bce1b4e80cef490de8a0f817a5ae083a460f4c7931a9eae0a3a059a",
+      "after": "f0d44498c89e4527d9ad65c8471a81f6a220933b324f0b309e2d94fe46172724",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_02134638.c": {
+      "projected_path": "src/ov006/WorldMapMini_FillDetailRowFromTemplateCell.c",
+      "before": "03a46abc69e623307db1ad293b3b22584336bd61f723ff3993b4e0b95b06b7cc",
+      "after": "3cd590ec51ff3d327fd006e21a1820f6080cbab0e45dd001b8e1abc78eda98f9",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_02134690.c": {
+      "projected_path": "src/ov006/WorldMapMini_Write2x2TilePattern.c",
+      "before": "b9f387e878cf9542a7ae2d00f4b04b67e8096b7243e6c04e3be59d1f9cf6f1ae",
+      "after": "efe1d07b8020a280b9c17e8c9bc6d240cb6a8958cedf4d0e4ce935bfdd88181b",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_021346dc.c": {
+      "projected_path": "src/ov006/WorldMapMini_RebuildDetailContent.c",
+      "before": "4b2f2961ade5542c20294867415601d0d70b08a1f7c1232f295779cfb3e495c9",
+      "after": "aa2f34fa843d7fb2c76e0040d57fdca48e97573eb351cb592dcb527b00bbd92d",
+      "tokens": 30
+    },
+    "src/ov006/func_ov006_02134cd0.c": {
+      "projected_path": "src/ov006/WorldMapMini_WaitForSubBgGraphicsLoad.c",
+      "before": "79ec71713e01160792716438926ee87339d02229b5dbbe67226bd12196da6a9b",
+      "after": "384bfe588f6de049f0570b71e9a999193b6f9b2aee22b2e8f9cdfd2a4f008f41",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_02134d80.c": {
+      "projected_path": "src/ov006/WorldMapMini_LoadDetailItemIconTiles.c",
+      "before": "a0382c5b3d71ec2b418b2f7a9e142acae5b3385c20c1a6507d81c8a49922a141",
+      "after": "ca744e85553b822d5fd830dee3cd6474e6c3e501396d22e96003a3ee2f429912",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_02134eac.c": {
+      "projected_path": "src/ov006/WorldMapMini_Initialize.c",
+      "before": "a8f0db850648ecec62849bb7095a8dbdc5d15b280689b5dcf8db30d2d32a45e7",
+      "after": "db16338390883acffcf22c176b09662039353cae15eca8db94a79594ce984187",
+      "tokens": 51
+    },
+    "src/ov006/func_ov006_02135840.c": {
+      "projected_path": "src/ov006/WorldMapMini_ReleaseSubPalettesAndCharacters.c",
+      "before": "b05044f5b0bca9ce40fe998c7c8b4c32e0b38f71f78ebd45c0ee748e18d30330",
+      "after": "52232e7bc6b0b5152baf974065e7977bc971b39e7316d03a33b8031772bac43d",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_0213589c.c": {
+      "projected_path": "src/ov006/WorldMapMini_ReleaseSubBg0Tilemap.c",
+      "before": "7fb395a60c15397727c17e0f1de229865dfe16340aac5fd5c658be86db7e9966",
+      "after": "fe4838d60c8378ad2dc532180252e2a619fe7e7c6c430c9c99842222a650f58f",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_021358c4.c": {
+      "projected_path": "src/ov006/WorldMapMini_ReleaseSubBgTilemaps.c",
+      "before": "7b3c6945be2e7cf3e058eb84087002ce0c253fb24658d5682c5ef0a4827981af",
+      "after": "25c642055dd7ad943d3e3f47a386c3778f337aa0cbe0af04bc5ee378db985f1d",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_0213593c.c": {
+      "projected_path": "src/ov006/WorldMapMini_Cleanup.c",
+      "before": "b1b6dded9a1e40d7cce70e5d799c4bee7f69608e48c9f7f1c7c23aa4140cc96e",
+      "after": "85c485d8c63d06a35da4e06bad3455881819a9d837b511aa0c1d845fff90f36e",
+      "tokens": 7
+    },
+    "src/ov006/func_ov006_02135c48.c": {
+      "projected_path": "src/ov006/WorldMapMini_GetAreaAt.c",
+      "before": "3245977fdecd421bbf41ee96f8a93bcdc0534dae7250111f30a964c568196126",
+      "after": "95a5d426621dfada5798a4fdd14dd5c6fd38ea0546c0938b9a7570aeba693afb",
+      "tokens": 1
+    },
+    "src/ov006/func_ov006_02135ce8.c": {
+      "projected_path": "src/ov006/WorldMapMini_UpdateEffectTransformsAndSprites.c",
+      "before": "91111181aafef21a97470f2ef983829ba0e43d315abe9b15a88676be34820273",
+      "after": "0619cc95da4df5fadbc0250269d0c0749e7a9a49b014e6b970f6529ebe3474c4",
+      "tokens": 3
+    },
+    "src/ov006/func_ov006_02135db8.c": {
+      "projected_path": "src/ov006/WorldMapMini_HandleCursorInput.c",
+      "before": "16720171edee14e0c7789802137c9bfcbbbd1d936db2ca363ddd3dd875e653f9",
+      "after": "9d0daef9c9f08e88759413d6a1a1eb0ff9e3c7760bbd79bd8a7922e20111f09e",
+      "tokens": 3
+    },
+    "src/ov006/func_ov006_02136048.c": {
+      "projected_path": "src/ov006/WorldMapMini_Run.c",
+      "before": "b3b1c80f30808f25b989d5baf70e8688aeb0a8c782427db1a5274e7de022df72",
+      "after": "4f9c7268a93601e8111947df1650a208901368c993dc017ff5413b6059b2bd92",
+      "tokens": 9
+    },
+    "tools/asm_functions.txt": {
+      "projected_path": "tools/asm_functions.txt",
+      "before": "4fa509555963ae2beadb9bdba28acdf46e8b68b545febcce1ea511f666ffcc82",
+      "after": "65e8ae70e267f97e182010bcd4b2788113d000efbc29b59e793b7d5dbf1a5494",
+      "tokens": 4
+    }
+  },
+  "native": [
+    {
+      "owner": "OSi_DoResetSystem",
+      "path": "src/itcm/OSi_DoResetSystem.c",
+      "sha256": "23ca2a77acfb09ce6d75f161810c5601fe301f36ed58009587f46745e1bbac77",
+      "log_sha256": "feea7cf5d95872c7be1cb2a2d6b1439f93ae91845d9ff9599b6b117e0d9a4b0a",
+      "exit_code": 0
+    },
+    {
+      "owner": "Interrupt_DispatchPendingHandler",
+      "path": "src/itcm/Interrupt_DispatchPendingHandler.s",
+      "sha256": "32aeb5ac52d53f0c525f1135efd52557eb761399f923a3526f8c7e14d2456d15",
+      "log_sha256": "c28c04e77bc4c8171ff52ba0a7d228961f8244db2450587b9f5e33b23003fece",
+      "exit_code": 0
+    },
+    {
+      "owner": "Interrupt_ResumeWithThreadScheduling",
+      "path": "src/itcm/Interrupt_ResumeWithThreadScheduling.s",
+      "sha256": "8e2b8430477c8d26383982519522db7e4a9b5f93299243477538fb6e9d8e958b",
+      "log_sha256": "28baddf5052b026eb9fb8f8e5af885a67d019f9639c97919253b791f51408177",
+      "exit_code": 0
+    },
+    {
+      "owner": "Reset_ClearSharedStateAndJumpToEntry",
+      "path": "src/itcm/Reset_ClearSharedStateAndJumpToEntry.s",
+      "sha256": "3f2e0f8fee2d07e8199c928eed4db3ef4de02a4807fc27bbc2705a740fb06e0e",
+      "log_sha256": "4f4b7aad8a64a362d8b77ecd2389db9c8368b3cdb09dbfde459498a7a15fda92",
+      "exit_code": 0
+    },
+    {
+      "owner": "Reset_FillWords",
+      "path": "src/itcm/Reset_FillWords.s",
+      "sha256": "9fd46e1cd5b32416ea108ba76458d385771ae95c832f46afa861f1475478fdc1",
+      "log_sha256": "58d376f38fedf681a76cf7636c52330e23cdb1440ef353a91b05aa371bf15b0a",
+      "exit_code": 0
+    },
+    {
+      "owner": "GraphicsTransfer_LoadTexture",
+      "path": "src/itcm/GraphicsTransfer_LoadTexture.c",
+      "sha256": "1e4a34e8301c8ce6af49ac2630e1e03cd996bf0511fbeed98f3241913e918ae3",
+      "log_sha256": "56c1852d8349bbb0d2695a819d4b58c7ec709a1b62c244b3f8b383ef5ff7ad54",
+      "exit_code": 0
+    },
+    {
+      "owner": "GraphicsTransfer_LoadTexturePaletteWithOverride",
+      "path": "src/itcm/GraphicsTransfer_LoadTexturePaletteWithOverride.c",
+      "sha256": "a1e7442b4030b4b2eafe3f799bfa7d928f4e80355d7b4919726b91dd8f1be45a",
+      "log_sha256": "e44548584f6fcc4d71c401a057b1fdfcd51e45593266c1df58e3b06004aca7b0",
+      "exit_code": 0
+    },
+    {
+      "owner": "GraphicsTransfer_LoadClearImageColor",
+      "path": "src/itcm/GraphicsTransfer_LoadClearImageColor.c",
+      "sha256": "be5b04bc9a933ba595d0a45d7524120f62fa2210cc910322729e1258a97eca39",
+      "log_sha256": "6d64e25e011bdfb08435e9120131ef5d622b232dc3d97cb2ee094285ee15a3fd",
+      "exit_code": 0
+    },
+    {
+      "owner": "GraphicsTransfer_LoadClearImageDepth",
+      "path": "src/itcm/GraphicsTransfer_LoadClearImageDepth.c",
+      "sha256": "74037069ca44e4e22b62505563f8f620c9dfe502c4b71a6407ee985d71e0b883",
+      "log_sha256": "a210ae75066516a5c7861888389928796ca782a9fd1d3d7ddabd275805dabbc8",
+      "exit_code": 0
+    },
+    {
+      "owner": "GraphicsTransfer_LoadOrClearMainBg3Tilemap",
+      "path": "src/itcm/GraphicsTransfer_LoadOrClearMainBg3Tilemap.c",
+      "sha256": "269f504665a753d9858d37ea052868ecc7d933c804180259d20c30723e130bf8",
+      "log_sha256": "34febdc1a4b23e2ceef1f5e82a0a8b725eac7a1c935c2710a05f8e16b72e7f22",
+      "exit_code": 0
+    },
+    {
+      "owner": "GraphicsTransfer_LoadMainObjExtendedPalette",
+      "path": "src/itcm/GraphicsTransfer_LoadMainObjExtendedPalette.c",
+      "sha256": "1ce12eb51033527e6bbfefd88085924f75589e086d5801fbe9836012ad3e7b5f",
+      "log_sha256": "5f83aafd0863976ed17ce0bd9102cc96cc02cd836f6aca77e3b9605fe73f64da",
+      "exit_code": 0
+    },
+    {
+      "owner": "GraphicsTransfer_LoadMainBgExtendedPalette",
+      "path": "src/itcm/GraphicsTransfer_LoadMainBgExtendedPalette.c",
+      "sha256": "d5cfaee835e82b7f069799471c9b824aaf0d1fc49661ecff7760c34061ef8bf4",
+      "log_sha256": "6766aec5e137d950f500e5b1e27d4926d816949502f0811ebedc663c88ea8065",
+      "exit_code": 0
+    },
+    {
+      "owner": "GraphicsTransfer_LoadSubObjExtendedPalette",
+      "path": "src/itcm/GraphicsTransfer_LoadSubObjExtendedPalette.c",
+      "sha256": "dafe84341f3a2d7a076b39a25580367105b16cefd55f72a2235ed9bbe23d2c1a",
+      "log_sha256": "5de5e8f82485fcdce0a17c911e88355070d168045ec567e7832a957917c921c7",
+      "exit_code": 0
+    },
+    {
+      "owner": "GraphicsTransfer_LoadSubBgExtendedPalette",
+      "path": "src/itcm/GraphicsTransfer_LoadSubBgExtendedPalette.c",
+      "sha256": "832d6a49f23def909b3dc8b66f18bcff823587d378378721b154666ea7ebcedb",
+      "log_sha256": "d836a5e48fa27f2e371729554ae598f6899a9b7f016813d4501f29c7dd757e79",
+      "exit_code": 0
+    },
+    {
+      "owner": "GraphicsTransfer_CopyMappedTexturePaletteBytes",
+      "path": "src/itcm/GraphicsTransfer_CopyMappedTexturePaletteBytes.c",
+      "sha256": "c8243a3a77208c156d94da1c69353ac88166c186b84b5176532dc8eb47a618ff",
+      "log_sha256": "1a069ac2058972f69dd75d5969f394f5d450b2f269a858ac83fcaf417f245791",
+      "exit_code": 0
+    },
+    {
+      "owner": "GraphicsTransferQueue_PopReadEntry",
+      "path": "src/itcm/GraphicsTransferQueue_PopReadEntry.c",
+      "sha256": "fb35e39c3e3f898788933732d0bd35d1184a99f3414584c04e9574ad106810d2",
+      "log_sha256": "ba14f833ddfd9f48b289ff5c39d636c5e157f74c7d6242dbd672db7660995ae2",
+      "exit_code": 0
+    },
+    {
+      "owner": "GraphicsTransferQueue_ProcessVBlank",
+      "path": "src/itcm/GraphicsTransferQueue_ProcessVBlank.c",
+      "sha256": "63cbb2f826a875f2077fb4152986c69d3607dc0536042298033c9c7298153564",
+      "log_sha256": "bd2fb67321aeafb9d2960f6b3924f14f75a40b8ed89f4d48a97959d261f96707",
+      "exit_code": 0
+    },
+    {
+      "owner": "GraphicsTransferQueue_FreeDeferredSources",
+      "path": "src/itcm/GraphicsTransferQueue_FreeDeferredSources.c",
+      "sha256": "74c94e1e0617ebe4a97574bfcd4d18012bfe28615c983fd5317a3628fb0203ee",
+      "log_sha256": "53067d8cda2871b6090b28c20c6e222d482310bec9f92ffe81ee6cf88f12f76a",
+      "exit_code": 0
+    },
+    {
+      "owner": "Color_InterpolateRgb555",
+      "path": "src/itcm/Color_InterpolateRgb555.c",
+      "sha256": "09673056624bb3e5ab199a1a82aa6a9d5ac28cbc4a94a58f0d971d775dbc2b96",
+      "log_sha256": "8056a869b324ca6462ecdac51c097a9311e1a2bca88358f16804c84b35540b72",
+      "exit_code": 0
+    },
+    {
+      "owner": "Graphics_SubtractRectsFromTexturedColorQuad",
+      "path": "src/itcm/Graphics_SubtractRectsFromTexturedColorQuad.c",
+      "sha256": "cc5761e130ea5173db03169942471113523ae9e6972000cf40839e965cb86cc1",
+      "log_sha256": "855309bb77f56bdb982a4c118afa58ac877cddb3c786a56202df1f9d22a44df2",
+      "exit_code": 0
+    },
+    {
+      "owner": "Graphics_SubtractRectsFromColorQuad",
+      "path": "src/itcm/Graphics_SubtractRectsFromColorQuad.c",
+      "sha256": "ab04125899d34eeb86d145455b1988d7df1c0d2655b67fd15126f74f28da55b9",
+      "log_sha256": "046aad84d659774b9e868e6adac1ac2a2c1bc68edccd6dfded9557fdfa1a8c31",
+      "exit_code": 0
+    },
+    {
+      "owner": "Graphics_SubtractRectsFromTexturedQuad",
+      "path": "src/itcm/Graphics_SubtractRectsFromTexturedQuad.c",
+      "sha256": "4d7aa0810a74d46dc7cabf7b83fb2a9da86b4dd6e502582efcf2fd29a0b00435",
+      "log_sha256": "adda045f246f4f202505d761fbe7fdab3a8d13120ebfc6c7706fc68cfe70a522",
+      "exit_code": 0
+    },
+    {
+      "owner": "CARDi_TryReadCardDma",
+      "path": "src/main/CARDi_TryReadCardDma.c",
+      "sha256": "b9314a2bbf8b871128dd116bd8c3d0da5ee1bc363587be72e7a944d9a2a8cbfe",
+      "log_sha256": "0d96f8c313fd9d4469107437401ff0751d5c399bc4a2f37431d0acf135f1cf91",
+      "exit_code": 0
+    },
+    {
+      "owner": "Entry",
+      "path": "src/main/Entry.s",
+      "sha256": "3e2278861b330e207e6be3386cabcc1840525af4ac10fde6b52d3c532cbbcda6",
+      "log_sha256": "1764e63d6d361817535aa04bf0eb2ba01d0c5ea7d1bb698d8f24ba00c7ec56f2",
+      "exit_code": 0
+    },
+    {
+      "owner": "System_HandleVBlank",
+      "path": "src/main/System_HandleVBlank.c",
+      "sha256": "cac2982e60b871565db7be169b45e1d9675eb616aeb51fc5edb1f1bb416892cf",
+      "log_sha256": "aaa6fa3a8b5004a26eb8e89c1285aa08774f50b257995918c4edc4f9ba7ffb31",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_020d4be0",
+      "path": "src/main/func_020d4be0.c",
+      "sha256": "64c405620510d4298e427f0a62864e22c92449a8feaba71d103afef0e081606e",
+      "log_sha256": "b42170463884e9460d10220fbc088ad8a07402eb56d83ff4466ec8b1fbb4ec3f",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_020d52e0",
+      "path": "src/main/func_020d52e0.c",
+      "sha256": "8a6252eb2ed2fd4324d06e5cee0d0ddc8f0ff19e7628f308080f32bc49e5f9ee",
+      "log_sha256": "5b06671d7ff8282962b7d10cf709bc4293a2f64f7732ec41e702d6b194e3e50a",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov000_01ffb4f0",
+      "path": "src/ov000/func_ov000_01ffb4f0.c",
+      "sha256": "9f206dc806d4d17d9367f012ecda3a860ce6a00bfc2c35826f4a91fdf0b669b7",
+      "log_sha256": "ddb7f8644d163dd509eb288d93dfc3b8ec48e6d7b281949072ab14c56fdc9aad",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov000_01ffbfac",
+      "path": "src/ov000/func_ov000_01ffbfac.c",
+      "sha256": "767cfba3dce45dc91e78b33503b958d1be518194761a9dae76c74148d9ad24e7",
+      "log_sha256": "ed1be89ed37597e1918ea7864df60e71d5c8e77d0f6809485b9e5bdf9ff04792",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_AllocateEffectSlot",
+      "path": "src/ov006/WorldMapMini_AllocateEffectSlot.c",
+      "sha256": "5ead8f05429b7b9bf92382a91994023fc7fa18aa181b1c10306d086d2ea770f9",
+      "log_sha256": "74fa9895071f92b1b27221c75f085d17c23543bb74ad46bf9b4cef932aeecb3a",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_HandleBaseWindowMessage",
+      "path": "src/ov006/WorldMapMini_HandleBaseWindowMessage.c",
+      "sha256": "2f424acf7e4a17af9aa917e0edfd3b10e40d17dd08b6f9f3c690dc93ca46a556",
+      "log_sha256": "09978c186d7018650f416333eb3ee0d0b8f8823b071e53fe740861b819d2db35",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaInfoWindowMessage",
+      "path": "src/ov006/WorldMapMini_HandleAreaInfoWindowMessage.c",
+      "sha256": "648b52bc8740669af9eff4876fa91c76cbd998dc56d0ceb401aea24ee66c50f8",
+      "log_sha256": "e64476a4f32380036f3d4cbb0f3ba5621779e16b2791c8e73c85436dd2e07f95",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_UpdateAreaElementVisuals",
+      "path": "src/ov006/WorldMapMini_UpdateAreaElementVisuals.c",
+      "sha256": "32894d76a405f373acae78b6557b6449f789df91604ea4668259a2db1ce32ec6",
+      "log_sha256": "9c7ee090ed3a2e87353eba5f8a113f755dee1a5a70e43c707d23d2384000d484",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_UpdateAreaIndicatorVisuals",
+      "path": "src/ov006/WorldMapMini_UpdateAreaIndicatorVisuals.c",
+      "sha256": "18ae0228570bf8135ba61583be1d7cd50a0facefc6c6590a79ae1a74ec77dcc2",
+      "log_sha256": "886b5fa805ec5851e4863ed2a7b5ab4b5cd63172a301a64717dbcf2c78bc3752",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_FindFreeSpriteEntry",
+      "path": "src/ov006/WorldMapMini_FindFreeSpriteEntry.c",
+      "sha256": "7171e61974db3e5895e048e5c93a2de0c406c55f9eef522b802c7089bfbb3fd2",
+      "log_sha256": "72027cbd234662bbeb0929c2bc0413efff8b5fe9a61f739be05d708f56740d74",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_CreateSpriteEntry",
+      "path": "src/ov006/WorldMapMini_CreateSpriteEntry.c",
+      "sha256": "470e9329a341eddf4d0aa1bc2c64feef9504e6625bb6810a2142441fe05f6141",
+      "log_sha256": "51b0f043d94053fcea8079aa179f2097043783fdb656c2c592c569c56c9163eb",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_DrawSprites",
+      "path": "src/ov006/WorldMapMini_DrawSprites.c",
+      "sha256": "1206e23c1234da3b51edb5ad7987bbf45deb71bc2017a52ef9317976a1c6750f",
+      "log_sha256": "daf70924ca496686f6f57e77b69d1790907e1b55a6a9149df53135eb4ff24161",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_HandleAreaMapMessage",
+      "path": "src/ov006/WorldMapMini_HandleAreaMapMessage.c",
+      "sha256": "c51f5a0803916a72faf848fe88e072a3185f444f8dd5d423c5d7ed9fd37d0206",
+      "log_sha256": "2067087b7b36235abf1efb330cc4370ffb083443c63622d07a98284144e61fc2",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_UpdateAreaText",
+      "path": "src/ov006/WorldMapMini_UpdateAreaText.c",
+      "sha256": "bc5a8c6c38c9e2096c2ec1b96074b10c1d7a9405e3f2216f76a5a39ae6802a46",
+      "log_sha256": "9d523c85b902e6240cb48eee4fbfd025c1353d232351e4750c895eb9601aa0f9",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_BeginSubBgGraphicsLoad",
+      "path": "src/ov006/WorldMapMini_BeginSubBgGraphicsLoad.c",
+      "sha256": "4653d903ec3d0eff8629782adc3464b5556eb6a506d08ab4ecce38f785e9f13e",
+      "log_sha256": "8dec6d50a0365412f58678023732e160271f51248737ab7e2ad49b86a76c9307",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_QueueSubBgGraphicsAndWait",
+      "path": "src/ov006/WorldMapMini_QueueSubBgGraphicsAndWait.c",
+      "sha256": "3b61fa0614991b9d89c0fb98a24bfedc4037c3e5ce3f9a452106b1fbf7d18971",
+      "log_sha256": "d8f7d23312323b22c5ba6dba5c9a57912d4708db4c6952689cbf1af261088ce5",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_DisableSpriteEntriesByKey",
+      "path": "src/ov006/WorldMapMini_DisableSpriteEntriesByKey.c",
+      "sha256": "1027fb9fe4473cf7059e598c99892f81a2f7c26339252121694006cb8a621bf5",
+      "log_sha256": "38e1ed8ce809d0004aa410c991ea05ce4131c2e2fb155f178e957b6d7bae4df0",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_DestroyDetailTextObjects",
+      "path": "src/ov006/WorldMapMini_DestroyDetailTextObjects.c",
+      "sha256": "d522eff45cd468414e2b9c4d468eef4a6db2f15b6654c042c6a2091a2426b91b",
+      "log_sha256": "1e426d9c430a5b0e0fae5b111326f7e14d62bc0c7b9742e9822f3dd78877fb62",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_SetDetailRowPalette",
+      "path": "src/ov006/WorldMapMini_SetDetailRowPalette.c",
+      "sha256": "dea4dd8a3996abb3a4bf566d9b87f69aed5811125956fcd6d6cdfa3e90d1d70e",
+      "log_sha256": "422b70f0a79795c6224b20e2740c32fbc0a27094fed81139135af7276dbce4d4",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_UpdateDetailRowPalettes",
+      "path": "src/ov006/WorldMapMini_UpdateDetailRowPalettes.c",
+      "sha256": "554b6d256256720771ad4b18a751aade4bbb81d9092276fa80392cb89d16fe2b",
+      "log_sha256": "5fa5683f9f364305f5e54fdb9880b8591e4b4912e96261f4e6e859b0ce9086ff",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_AddScaledValueSprites",
+      "path": "src/ov006/WorldMapMini_AddScaledValueSprites.c",
+      "sha256": "2be3e9b2ad707e0a3689bbe0de7520c35ae3e35e3bc39011cb997f0a0990b4a4",
+      "log_sha256": "915dab805e7180abea7eda9e94c577675a2f2a5d82667d50e5b13899cb485d53",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_BuildDetailValueSprites",
+      "path": "src/ov006/WorldMapMini_BuildDetailValueSprites.c",
+      "sha256": "e37634e8d559c512ee75e1341fc3cf672e8dd83bfd4f6016d27285ddc451bc6e",
+      "log_sha256": "a4524ba76fe5fb3080aa999178684c6ef0622f290c162e1926372a936197298f",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_WriteTwoDigitTiles",
+      "path": "src/ov006/WorldMapMini_WriteTwoDigitTiles.c",
+      "sha256": "2623dc5ef65c90ec2d27de53dd75b754c12211d619b9346e94b76c8fadd5ddc6",
+      "log_sha256": "8e54fb4a3593e1367ab780d3389fdacc6dbd9243536d1c676299593e9db9460a",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_CreateTileText",
+      "path": "src/ov006/WorldMapMini_CreateTileText.c",
+      "sha256": "cabe48a249c1ad6270fbea6bcbc7f8ed102c3a333e5b36ab384039250e730aba",
+      "log_sha256": "0644e6ade88f1272238370e34c0b225acdb4061233f621e5e83d965655e00705",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_Write2x3TilePattern",
+      "path": "src/ov006/WorldMapMini_Write2x3TilePattern.c",
+      "sha256": "d8c9c0e9e10537dbdbe6804ff714cd834d05f81a2699088f81890ffcbd86ec89",
+      "log_sha256": "214f3963b2d4a171e62e73adff31b434d7efb0151861f9479b08f660a5df8fdb",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_CreateTileTextWithCenterFlag",
+      "path": "src/ov006/WorldMapMini_CreateTileTextWithCenterFlag.c",
+      "sha256": "33596a4e623eb1a45720f32b347d1eb05510b72b67b5f55388411fba55036650",
+      "log_sha256": "673c54f52536e3510e09498998f513c94a78948b546cbe64da86e41b9de0da5f",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_CopyDetailRowTemplateTiles",
+      "path": "src/ov006/WorldMapMini_CopyDetailRowTemplateTiles.c",
+      "sha256": "f0d44498c89e4527d9ad65c8471a81f6a220933b324f0b309e2d94fe46172724",
+      "log_sha256": "768869ff6e33f05ec144a9de2cebad207ff1a94c0f89892a17ec8f2833cbce3e",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_FillDetailRowFromTemplateCell",
+      "path": "src/ov006/WorldMapMini_FillDetailRowFromTemplateCell.c",
+      "sha256": "3cd590ec51ff3d327fd006e21a1820f6080cbab0e45dd001b8e1abc78eda98f9",
+      "log_sha256": "dc34ad8043b6bc2d5712b4afefa3a372b4337e90a2fbaba8c95012fe17cb7c41",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_Write2x2TilePattern",
+      "path": "src/ov006/WorldMapMini_Write2x2TilePattern.c",
+      "sha256": "efe1d07b8020a280b9c17e8c9bc6d240cb6a8958cedf4d0e4ce935bfdd88181b",
+      "log_sha256": "837dce49eb6da1f6105e921563ca3fdf51b290b25291b5af3aaf00d42ebfaaec",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_RebuildDetailContent",
+      "path": "src/ov006/WorldMapMini_RebuildDetailContent.c",
+      "sha256": "aa2f34fa843d7fb2c76e0040d57fdca48e97573eb351cb592dcb527b00bbd92d",
+      "log_sha256": "7d97fd305b4f231ffb7e4ca2ba08e863d4ac6a418a2c9f9fc7d720d096c188ee",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_WaitForSubBgGraphicsLoad",
+      "path": "src/ov006/WorldMapMini_WaitForSubBgGraphicsLoad.c",
+      "sha256": "384bfe588f6de049f0570b71e9a999193b6f9b2aee22b2e8f9cdfd2a4f008f41",
+      "log_sha256": "287e861006ee4482d73887eefd68dc191e9bfa2808b6cf6b0c83cfa853b519a5",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_LoadDetailItemIconTiles",
+      "path": "src/ov006/WorldMapMini_LoadDetailItemIconTiles.c",
+      "sha256": "ca744e85553b822d5fd830dee3cd6474e6c3e501396d22e96003a3ee2f429912",
+      "log_sha256": "f6ee27a7868ab2e875f7539e76136522007804fb85cb2f26b7f3e136d8f964a8",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_Initialize",
+      "path": "src/ov006/WorldMapMini_Initialize.c",
+      "sha256": "db16338390883acffcf22c176b09662039353cae15eca8db94a79594ce984187",
+      "log_sha256": "20ffd0ad319dfa28f791ecdad902ff6e919536fb9b214b37842ca050d7638233",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_ReleaseSubPalettesAndCharacters",
+      "path": "src/ov006/WorldMapMini_ReleaseSubPalettesAndCharacters.c",
+      "sha256": "52232e7bc6b0b5152baf974065e7977bc971b39e7316d03a33b8031772bac43d",
+      "log_sha256": "b2b351875c3aa07abb4de2265460b990506eddb832916ac0b22acf8c94d2c3d7",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_ReleaseSubBg0Tilemap",
+      "path": "src/ov006/WorldMapMini_ReleaseSubBg0Tilemap.c",
+      "sha256": "fe4838d60c8378ad2dc532180252e2a619fe7e7c6c430c9c99842222a650f58f",
+      "log_sha256": "92a0509e690aa65aadc1449a5b8769e2fe684e6b7f494a4f74ada9b23ddadd5a",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_ReleaseSubBgTilemaps",
+      "path": "src/ov006/WorldMapMini_ReleaseSubBgTilemaps.c",
+      "sha256": "25c642055dd7ad943d3e3f47a386c3778f337aa0cbe0af04bc5ee378db985f1d",
+      "log_sha256": "6e7a97eea8cb376d64a504397c9ddc574ef6feb09f214ea4b89c5c3093a3c839",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_Cleanup",
+      "path": "src/ov006/WorldMapMini_Cleanup.c",
+      "sha256": "85c485d8c63d06a35da4e06bad3455881819a9d837b511aa0c1d845fff90f36e",
+      "log_sha256": "344983d7e00d88ed27bc62b23b2f3e87abe70c6e020421236b4bf5a467d19837",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_GetAreaAt",
+      "path": "src/ov006/WorldMapMini_GetAreaAt.c",
+      "sha256": "95a5d426621dfada5798a4fdd14dd5c6fd38ea0546c0938b9a7570aeba693afb",
+      "log_sha256": "ac40db96416b10abf9db504560cc39707924cbdd0c6a585dd9a5d2e64f8a4700",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_UpdateEffectTransformsAndSprites",
+      "path": "src/ov006/WorldMapMini_UpdateEffectTransformsAndSprites.c",
+      "sha256": "0619cc95da4df5fadbc0250269d0c0749e7a9a49b014e6b970f6529ebe3474c4",
+      "log_sha256": "07249d56c8f46199d7f58ec5c5ca0f61a19bf3c64f75d3881a146c8ca499c333",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_HandleCursorInput",
+      "path": "src/ov006/WorldMapMini_HandleCursorInput.c",
+      "sha256": "9d0daef9c9f08e88759413d6a1a1eb0ff9e3c7760bbd79bd8a7922e20111f09e",
+      "log_sha256": "b932834f95d8eab61cadc378971c6e00a4a9f3272a9ece0ee1538cfa689a947c",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_Run",
+      "path": "src/ov006/WorldMapMini_Run.c",
+      "sha256": "4f9c7268a93601e8111947df1650a208901368c993dc017ff5413b6059b2bd92",
+      "log_sha256": "261ed22cff37cd8afa2870bd5135cf1b5d1033f23727f57f1045cf9d1f27cb70",
+      "exit_code": 0
+    }
+  ],
+  "registry_sha256": "1cb2024c85247e537411646f26d721f7ebed1e4f6c05f7e62e95252048d3091d"
+}

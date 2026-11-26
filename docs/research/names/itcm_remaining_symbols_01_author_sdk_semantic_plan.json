@@ -1,0 +1,432 @@
+{
+  "status": "FROZEN_EARLY_AUTHOR21_BEFORE_ALIAS_APPLICATION_OR_INDEPENDENT_APPROVAL",
+  "table": {
+    "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/early_out.tsv",
+    "sha256": "5d6e01a57b800b960e60588241f17e160a3d64fce106ad50df2c9aa84d28fc37",
+    "bytes": 6184
+  },
+  "supported": 21,
+  "held": 0,
+  "selected": [
+    {
+      "owner": "func_01ff9394",
+      "source": {
+        "path": "src/itcm/func_01ff9394.c",
+        "sha256": "03fd05cdb118b9351e7139bea8574fabc2a460ea5373abafb4f55567fed4482d",
+        "bytes": 535
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff9394.c",
+        "sha256": "03fd05cdb118b9351e7139bea8574fabc2a460ea5373abafb4f55567fed4482d",
+        "bytes": 535
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ff95cc",
+      "source": {
+        "path": "src/itcm/func_01ff95cc.c",
+        "sha256": "5860dbf68b6f4e3f62c7f33563c99084ff8dfb23e603a6f40c9e9d5e9aeab897",
+        "bytes": 2204
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff95cc.c",
+        "sha256": "5860dbf68b6f4e3f62c7f33563c99084ff8dfb23e603a6f40c9e9d5e9aeab897",
+        "bytes": 2204
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ff92e4",
+      "source": {
+        "path": "src/itcm/func_01ff92e4.c",
+        "sha256": "3dacd2172dff084fdd678771250cf3e1f990b4d4f677cc9aa76b4a037e56942c",
+        "bytes": 241
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff92e4.c",
+        "sha256": "3dacd2172dff084fdd678771250cf3e1f990b4d4f677cc9aa76b4a037e56942c",
+        "bytes": 241
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ff934c",
+      "source": {
+        "path": "src/itcm/func_01ff934c.c",
+        "sha256": "ab6e543842902b1b1c36bf347444286399526ddda68156a64d0a2f57d8a1ca78",
+        "bytes": 287
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff934c.c",
+        "sha256": "ab6e543842902b1b1c36bf347444286399526ddda68156a64d0a2f57d8a1ca78",
+        "bytes": 287
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ff9370",
+      "source": {
+        "path": "src/itcm/func_01ff9370.c",
+        "sha256": "add994692c99d58b43147a99c2d667a1726675d520b87c15e924d8adfe9fd672",
+        "bytes": 287
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff9370.c",
+        "sha256": "add994692c99d58b43147a99c2d667a1726675d520b87c15e924d8adfe9fd672",
+        "bytes": 287
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ff9400",
+      "source": {
+        "path": "src/itcm/func_01ff9400.c",
+        "sha256": "13a2f48eaba173bd23f1016d2d292ee3dade1d2e8ab3ff9b041ae5b1d33152b3",
+        "bytes": 287
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff9400.c",
+        "sha256": "13a2f48eaba173bd23f1016d2d292ee3dade1d2e8ab3ff9b041ae5b1d33152b3",
+        "bytes": 287
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ff942c",
+      "source": {
+        "path": "src/itcm/func_01ff942c.c",
+        "sha256": "dddd9e523a91b496477bc45957cbca34a116422e67ea6f46faa6e15a48361eda",
+        "bytes": 281
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff942c.c",
+        "sha256": "dddd9e523a91b496477bc45957cbca34a116422e67ea6f46faa6e15a48361eda",
+        "bytes": 281
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ff9458",
+      "source": {
+        "path": "src/itcm/func_01ff9458.c",
+        "sha256": "52c15a50a9d9b058e5f7feb64117c1f6fad0d8d5ea1ec7a7729222b5dd424e1c",
+        "bytes": 293
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff9458.c",
+        "sha256": "52c15a50a9d9b058e5f7feb64117c1f6fad0d8d5ea1ec7a7729222b5dd424e1c",
+        "bytes": 293
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ff9484",
+      "source": {
+        "path": "src/itcm/func_01ff9484.c",
+        "sha256": "2d7dc859d8c4b8e8b8fb4a8afc9468913b0d4dd5669a06ff92c960a8fd57476a",
+        "bytes": 287
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff9484.c",
+        "sha256": "2d7dc859d8c4b8e8b8fb4a8afc9468913b0d4dd5669a06ff92c960a8fd57476a",
+        "bytes": 287
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ff94b0",
+      "source": {
+        "path": "src/itcm/func_01ff94b0.c",
+        "sha256": "b77b20deaa07aa92d2eb51718895d9997bbddf6f46005edc4fdce6d60bbc779b",
+        "bytes": 263
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff94b0.c",
+        "sha256": "b77b20deaa07aa92d2eb51718895d9997bbddf6f46005edc4fdce6d60bbc779b",
+        "bytes": 263
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ff97b4",
+      "source": {
+        "path": "src/itcm/func_01ff97b4.c",
+        "sha256": "e98f3bcd445ccc35fc835a54ace70f8dd84687e129eb55d6c1743be8d820dd34",
+        "bytes": 430
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff97b4.c",
+        "sha256": "e98f3bcd445ccc35fc835a54ace70f8dd84687e129eb55d6c1743be8d820dd34",
+        "bytes": 430
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ffa5b4",
+      "source": {
+        "path": "src/itcm/func_01ffa5b4.c",
+        "sha256": "ce3017ab270e3fff8b1eec8b8685f6a2c55eeb4e919403081f28ba7a3f602866",
+        "bytes": 5010
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ffa5b4.c",
+        "sha256": "ce3017ab270e3fff8b1eec8b8685f6a2c55eeb4e919403081f28ba7a3f602866",
+        "bytes": 5010
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ff9310",
+      "source": {
+        "path": "src/itcm/func_01ff9310.c",
+        "sha256": "42367d6cd5e61267acbdc25840debba82f97bccee80a521d99d8c0a62d6a5fd9",
+        "bytes": 335
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff9310.c",
+        "sha256": "42367d6cd5e61267acbdc25840debba82f97bccee80a521d99d8c0a62d6a5fd9",
+        "bytes": 335
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ff98bc",
+      "source": {
+        "path": "src/itcm/func_01ff98bc.c",
+        "sha256": "08026700fab62138eddba4bb8bd15e8e361b9eb550f145fba32893538d225ccc",
+        "bytes": 5465
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff98bc.c",
+        "sha256": "08026700fab62138eddba4bb8bd15e8e361b9eb550f145fba32893538d225ccc",
+        "bytes": 5465
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ff958c",
+      "source": {
+        "path": "src/itcm/func_01ff958c.c",
+        "sha256": "4afa15aa5f0c12e4e7e65e41513cacce1bee6d28d77be03e24058f6277c6bc1d",
+        "bytes": 259
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff958c.c",
+        "sha256": "4afa15aa5f0c12e4e7e65e41513cacce1bee6d28d77be03e24058f6277c6bc1d",
+        "bytes": 259
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ff9808",
+      "source": {
+        "path": "src/itcm/func_01ff9808.c",
+        "sha256": "1fb1d00f14ee107ee4bb5193adb43eeac24cb763975ff76f55a636d6cc682289",
+        "bytes": 521
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff9808.c",
+        "sha256": "1fb1d00f14ee107ee4bb5193adb43eeac24cb763975ff76f55a636d6cc682289",
+        "bytes": 521
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ffa034",
+      "source": {
+        "path": "src/itcm/func_01ffa034.c",
+        "sha256": "42ae8df5621ceee5a63526f87a585b336d9dee7387b1dbc2971b34c6753a621c",
+        "bytes": 4062
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ffa034.c",
+        "sha256": "42ae8df5621ceee5a63526f87a585b336d9dee7387b1dbc2971b34c6753a621c",
+        "bytes": 4062
+      },
+      "implementation": "matching C"
+    },
+    {
+      "owner": "func_01ff8068",
+      "source": {
+        "path": "src/itcm/func_01ff8068.s",
+        "sha256": "6946f64f1d40f6e75b970c40c6b123208168a6ca87466420ee3b907f46c0e3d3",
+        "bytes": 2588
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff8068.s",
+        "sha256": "6946f64f1d40f6e75b970c40c6b123208168a6ca87466420ee3b907f46c0e3d3",
+        "bytes": 2588
+      },
+      "implementation": "registered assembly, never decompiled"
+    },
+    {
+      "owner": "func_01ff8000",
+      "source": {
+        "path": "src/itcm/func_01ff8000.s",
+        "sha256": "b40af418446eb6b7646c9da5a149c744af9aa3f19f919214c069c978e4cf8fa6",
+        "bytes": 958
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff8000.s",
+        "sha256": "b40af418446eb6b7646c9da5a149c744af9aa3f19f919214c069c978e4cf8fa6",
+        "bytes": 958
+      },
+      "implementation": "registered assembly, never decompiled"
+    },
+    {
+      "owner": "func_01ff8218",
+      "source": {
+        "path": "src/itcm/func_01ff8218.s",
+        "sha256": "5a753561787af6ce10c64ae5a78eb69d6f2c64dc5b527a19a991675e1bbca9c9",
+        "bytes": 1481
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff8218.s",
+        "sha256": "5a753561787af6ce10c64ae5a78eb69d6f2c64dc5b527a19a991675e1bbca9c9",
+        "bytes": 1481
+      },
+      "implementation": "registered assembly, never decompiled"
+    },
+    {
+      "owner": "func_01ff82e4",
+      "source": {
+        "path": "src/itcm/func_01ff82e4.s",
+        "sha256": "b2db3d90bed714446f2c7dad33bcb5f33ef75273013312a6c55f45cdfdde6d1e",
+        "bytes": 415
+      },
+      "frozen_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/frozen/src/itcm/func_01ff82e4.s",
+        "sha256": "b2db3d90bed714446f2c7dad33bcb5f33ef75273013312a6c55f45cdfdde6d1e",
+        "bytes": 415
+      },
+      "implementation": "registered assembly, never decompiled"
+    }
+  ],
+  "rows": [
+    {
+      "owner": "func_01ff9394",
+      "name": "GraphicsTransfer_LoadOrClearMainBg3Tilemap",
+      "reason": "NULL source clears the actual BG3 screen address plus byte offset; nonNULL uses GX_LoadBG3Scr. DMA versus CPU path uses existing DMA-ID and size>0x1c tests. BG mode can yield a zero base; no new guard or invariant."
+    },
+    {
+      "owner": "func_01ff95cc",
+      "name": "GraphicsTransferQueue_ProcessVBlank",
+      "reason": "VBlank caller drives secondary then primary ring processing. Each head is obtained and popped before optional nonzero-length execution; byte totals decrease, primary free-marked sources enter deferred list. Existing VCOUNT early exits and pending BG affine update remain exact; not a guaranteed full drain or uniform time window."
+    },
+    {
+      "owner": "func_01ff92e4",
+      "name": "GraphicsTransfer_LoadTexture",
+      "reason": "Begins texture loading, forwards source/destination offset/size unchanged to GX_LoadTex, then ends the transaction. This is a local transfer-table wrapper name, not an official SDK API identification."
+    },
+    {
+      "owner": "func_01ff934c",
+      "name": "GraphicsTransfer_LoadClearImageColor",
+      "reason": "Brackets GX_LoadClearImageColor(source,third operand) with Begin/EndLoadClearImage. Second wrapper operand is ignored; no source/prototype or width repair."
+    },
+    {
+      "owner": "func_01ff9370",
+      "name": "GraphicsTransfer_LoadClearImageDepth",
+      "reason": "Brackets GX_LoadClearImageDepth(source,third operand) with Begin/EndLoadClearImage. Second wrapper operand is ignored; no source/prototype or width repair."
+    },
+    {
+      "owner": "func_01ff9400",
+      "name": "GraphicsTransfer_LoadMainObjExtendedPalette",
+      "reason": "Brackets the existing GX OBJ extended-palette load with its Begin/End calls, forwarding all three operands. Local transfer wrapper; no recovered SDK identity or new allocation claim."
+    },
+    {
+      "owner": "func_01ff942c",
+      "name": "GraphicsTransfer_LoadMainBgExtendedPalette",
+      "reason": "Brackets the existing GX BG extended-palette load with its Begin/End calls, forwarding all three operands. Local transfer wrapper; no recovered SDK identity."
+    },
+    {
+      "owner": "func_01ff9458",
+      "name": "GraphicsTransfer_LoadSubObjExtendedPalette",
+      "reason": "Brackets the existing GXS OBJ extended-palette load with its Begin/End calls, forwarding all three operands. Local transfer wrapper; no recovered SDK identity."
+    },
+    {
+      "owner": "func_01ff9484",
+      "name": "GraphicsTransfer_LoadSubBgExtendedPalette",
+      "reason": "Brackets the existing GXS BG extended-palette load with its Begin/End calls, forwarding all three operands. Local transfer wrapper; no recovered SDK identity."
+    },
+    {
+      "owner": "func_01ff94b0",
+      "name": "GraphicsTransfer_CopyMappedTexturePaletteBytes",
+      "reason": "Resets texture-palette bank mapping via Begin, performs MI_CpuCopy8 directly to the supplied absolute destination, then End waits/restores prior bank state. Distinct from the palette-base-plus-offset GX_LoadTexPltt wrapper; no destination validation."
+    },
+    {
+      "owner": "func_01ff97b4",
+      "name": "GraphicsTransferQueue_FreeDeferredSources",
+      "reason": "When transfer state exists, passes each recorded source address to Mem_FreeAny and finally resets deferred count. The VBlank processor appends free-marked primary transfer sources; no release-success or duplicate-pointer guarantee."
+    },
+    {
+      "owner": "func_01ffa5b4",
+      "name": "Graphics_SubtractRectsFromTexturedQuad",
+      "reason": "Recursively subtracts axis-aligned exclusion rectangles from a quad, interpolating both signed texture-coordinate arrays at splits and emitting remaining0x30-byte records. Covered input emits nothing; caller packs the emitted values as texture/vertex commands. Original divide/overflow/recursion and output-capacity assumptions unchanged."
+    },
+    {
+      "owner": "func_01ff9310",
+      "name": "GraphicsTransfer_LoadTexturePaletteWithOverride",
+      "reason": "Performs GX texture-palette Begin/Load/End, then the exact posthook optionally replaces a64-byte palette with transformed RGB555 values under its raw enable/destination-list gates. No unconditional color transform or success claim."
+    },
+    {
+      "owner": "func_01ff98bc",
+      "name": "Graphics_SubtractRectsFromTexturedColorQuad",
+      "reason": "Recursively subtracts exclusion rectangles, interpolating RGB555 colors plus unsigned texture-coordinate carriers and emitting remaining0x38-byte records. Preserve right-edge color interpolation using c1 twice, integer signedness/narrowing and unchecked output capacity."
+    },
+    {
+      "owner": "func_01ff958c",
+      "name": "GraphicsTransferQueue_PopReadEntry",
+      "reason": "Empty ring returns0; otherwise advances head modulo the existing capacity byte and decrements count, returning1 before the caller executes that saved entry. No capacity-zero guard or ABI/type change."
+    },
+    {
+      "owner": "func_01ff9808",
+      "name": "Color_InterpolateRgb555",
+      "reason": "Interpolates each packed5-bit RGB channel as start+step*(end-start)/denominator, clamps each result0..31 and repacks bits0..14. No denominator-zero guard, overflow repair or high-bit preservation promise."
+    },
+    {
+      "owner": "func_01ffa034",
+      "name": "Graphics_SubtractRectsFromColorQuad",
+      "reason": "Recursively subtracts exclusion rectangles from a colored quad and emits outside pieces with interpolated RGB555 values. Whole-record copy remains0x38 bytes although recursive temporaries do not initialize the trailing32 bytes; callers consume coordinates/colors only. No buffer/initialization fix."
+    },
+    {
+      "owner": "func_01ff8068",
+      "name": "Interrupt_ResumeWithThreadScheduling",
+      "reason": "Assembly interrupt-return continuation wakes the linked waiter chain, conditionally selects a runnable thread, invokes optional switch hook and saves/restores CPU/coprocessor contexts. Preserve register banks, CPSR/SPSR, IRQ stack convention and direct return path; no official SDK spelling claim."
+    },
+    {
+      "owner": "func_01ff8000",
+      "name": "Interrupt_DispatchPendingHandler",
+      "reason": "Registered assembly IRQ dispatcher first tests master enable and enabled/pending intersection, acknowledges one selected pending bit, then branches to its handler-table entry with the scheduling continuation in lr. Preserve all physical register and exceptional-return conventions."
+    },
+    {
+      "owner": "func_01ff8218",
+      "name": "Reset_ClearSharedStateAndJumpToEntry",
+      "reason": "Certified OSi_DoResetSystem enters this assembly phase after ROM reload. It disables interrupts, performs exact IPC handshake/shared-state clears while preserving one word, restores boot register values and branches to the header entry. No ordinary C return/signature or official SDK identity claim."
+    },
+    {
+      "owner": "func_01ff82e4",
+      "name": "Reset_FillWords",
+      "reason": "Assembly reset helper repeats the supplied32-bit word from destination while signed pointer comparison remains below destination+byteCount. Preserve original word stride, overflow/signed-compare and partial-length behavior; no generalized safe memset contract."
+    }
+  ],
+  "whole_group_limits": [
+    "Local GraphicsTransfer names assert source/dispatch operation, not recovered official SDK identities.",
+    "Queue removal occurs before execution; free-marked sources are deferred and reclaimed separately.",
+    "Clear-image wrappers retain ignored second operand.",
+    "Palette posthook can skip or override the first upload under raw gates; direct-copy palette destination is absolute.",
+    "Recursive exclusions preserve channel/interpolant quirks and uninitialized color-only trailing words. No capacity or denominator guards added.",
+    "Four selected .s owners remain assembly with physical register/IRQ/reset calling conventions unchanged."
+  ],
+  "history": {
+    "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/history.json",
+    "sha256": "6ca4acf519980e48cd4e16fd56ea8af95d86d4fe3685b82429c767b820a1e442",
+    "bytes": 385
+  },
+  "original_ROM": {
+    "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/complete_models_ROM.json",
+    "sha256": "97b37944428d4ea93c45769921b53b4124de3834e2eb25036c79eeb75a4417b7",
+    "bytes": 101957
+  },
+  "author_compiler_native_cache_Git_operations": 0
+}

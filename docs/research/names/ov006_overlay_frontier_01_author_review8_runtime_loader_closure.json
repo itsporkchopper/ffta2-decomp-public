@@ -1,0 +1,68 @@
+{
+  "status": "PASS_ADDITIVE_EXACT_LOADER_ARGUMENT_IDENTITY",
+  "original41": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/complete_models_ROM.json",
+    "sha256": "1f97b38ba636e1be577c18197290dbc90773cb3c2f5f6e7b4b154daad9534f82",
+    "bytes": 187031
+  },
+  "fresh_receipt": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/slot_loader/receipt.json",
+    "sha256": "7ee2da134230cfe52eae5e0554e73b968b283889cb4fb7ad2ca0ff31be1e90f7",
+    "bytes": 606
+  },
+  "source": {
+    "path": "src/main/Overlay_LoadSlot.c",
+    "sha256": "110c43b636226f42b8f0d64304fca339c14549f7d3ca17566f56c849b3810f92",
+    "bytes": 313
+  },
+  "brief": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/slot_loader/Overlay_LoadSlot.brief.txt",
+    "sha256": "aecfbd6019346175367ceda248f9b1d6ee25464a5efa7fdc9ffa9d873382cae5",
+    "bytes": 507
+  },
+  "owner": "Overlay_LoadSlot",
+  "module": "main",
+  "address": 33824208,
+  "code_bytes": 64,
+  "original_code_sha256": "9e43de944c715e76dc227f0b09b1ec7172708be4e71ca861c4b6154f34fca99c",
+  "qualified_refs": [
+    {
+      "module": "main",
+      "site": 33824240,
+      "word": "0xeb000006",
+      "kind": "arm_call",
+      "target": "Overlay_UnloadCurrent",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": 33824252,
+      "word": "0xebff2bea",
+      "kind": "arm_call",
+      "target": "FS_LoadOverlay",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "module": "main",
+      "site": 33824268,
+      "word": "0x211c114",
+      "kind": "load",
+      "target": "gLoadedOverlayId",
+      "target_module": "main",
+      "addend": 0,
+      "ambiguous": false
+    }
+  ],
+  "union_complete_models": 42,
+  "original41_records": 451,
+  "original41_unique_words": 450,
+  "limits": [
+    "Absolute input6 passes unchanged to FS_LoadOverlay(0,n); no slot-to-overlay remapping in this body.",
+    "Return value of FS_LoadOverlay is not checked; no successful load guarantee. Cache/current-ID guard remains.",
+    "Dispatcher physical target02136048 is runtime slot6/OV006; raw ambiguous metadata and legacy OV013 C spelling remain unchanged."
+  ]
+}

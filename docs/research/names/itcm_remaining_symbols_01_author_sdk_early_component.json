@@ -1,0 +1,59 @@
+{
+  "status": "FROZEN_EARLY_SEMANTIC_REVIEW_INPUT_NOT_FINAL_APPROVAL",
+  "table": {
+    "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/early_out.tsv",
+    "sha256": "5d6e01a57b800b960e60588241f17e160a3d64fce106ad50df2c9aa84d28fc37",
+    "bytes": 6184
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/semantic_plan.json",
+    "sha256": "2241122390c41b771ad32bb5d5c8da231ba23ba6980c1648c85ee1713e5c70b3",
+    "bytes": 20034
+  },
+  "original_ROM": {
+    "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/complete_models_ROM.json",
+    "sha256": "97b37944428d4ea93c45769921b53b4124de3834e2eb25036c79eeb75a4417b7",
+    "bytes": 101957
+  },
+  "history": {
+    "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/history.json",
+    "sha256": "6ca4acf519980e48cd4e16fd56ea8af95d86d4fe3685b82429c767b820a1e442",
+    "bytes": 385
+  },
+  "native_sources": {
+    "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/initial_capture.json",
+    "sha256": "c0b4566cf43cc50623d973fc0dd2d3e0b9d9ac5668a7e8a51a10b360b2539292",
+    "bytes": 9083
+  },
+  "receiver_captures": [
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/first_receiver_capture.json",
+      "sha256": "97d59dc93050b33c755ab1b887253c573e6b3fc73e208812f511ef3ae75d4b9d",
+      "bytes": 4861
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/remaining_receivers_capture.json",
+      "sha256": "bc8da9da7bc87b9558bb5eb422e6d1f5c83114e7ff83b44aa3a7f6c150203729",
+      "bytes": 1126
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/transfer_receiver_capture.json",
+      "sha256": "2f9d14393ada9d05574d553f672eb8d401539bc73d70c89e154fd343a8bb86f3",
+      "bytes": 2449
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/entry_receiver_capture.json",
+      "sha256": "1ad28f5f93323cf743d9c6f3bc42e529e1df444fa9416419663fe6b7b48de67d",
+      "bytes": 892
+    }
+  ],
+  "counts": {
+    "supported": 21,
+    "held": 0,
+    "models": 39,
+    "outgoing": 258,
+    "incoming": 66,
+    "selected_C": 17,
+    "selected_ASM": 4
+  }
+}

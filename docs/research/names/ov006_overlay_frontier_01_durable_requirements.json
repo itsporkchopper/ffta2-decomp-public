@@ -1,0 +1,98 @@
+{
+  "status": "MANDATORY_DURABLE_RECORD_REQUIREMENTS",
+  "inherit_author_requirements": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/durable_record_requirements.json",
+    "sha256": "906e9de95fa311aeebb2721e6e26d2b47c65ddf79ea316f4af563913c427a512",
+    "bytes": 4273
+  },
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/reviewed.tsv",
+      "sha256": "ffe7bcc498b996ddd889e80355384b78ffdb9717401d4e8a489b88f61e16d48f",
+      "bytes": 16003
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/accepted.tsv",
+      "sha256": "f5a1b223d551a2ccbf5665cbe1b91fdba708c534c611288f7cf775f28635f2c6",
+      "bytes": 15189
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/held.tsv",
+      "sha256": "f547cbce0f3b9f39368f368f40cb49d7947ff8464bcd2fa35110f502b080822e",
+      "bytes": 814
+    }
+  ],
+  "full_reports": [
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/final_proofs.json",
+      "sha256": "227ec5663d38052f6ad9383bc9705ff55a4691604fd45fe65534b8779885913f",
+      "bytes": 1632679
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/report.md",
+      "sha256": "a6ec244f5d5473c76bae815137310751755731dcaa1884f1d963acf2ea9029f7",
+      "bytes": 1297
+    }
+  ],
+  "retain_companions": [
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/runtime_loader_closure.json",
+      "sha256": "7a3039a0155ba9384ee001fccdf419b1e54e86f64fd6626c66df465d4d2af874",
+      "bytes": 2280
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/subsystem_and_prefix.json",
+      "sha256": "bf56c430753b94b203612b54e37bbab406cce3418db316fc043db3caa4d1bee7",
+      "bytes": 4120
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/storage_bounds_and_resource_keys.json",
+      "sha256": "ec5f66dfac74aafbbd5be845a5cbf4b01bfae5e5327f434f675a4a9fb0ac220c",
+      "bytes": 21281
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/ABI_closure.json",
+      "sha256": "0e250a76b1534cdb287ea585dfefc52f347f4ec518e2bb93e513f41c6695c965",
+      "bytes": 7025
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/historical_qualified_screen.json",
+      "sha256": "4646d99de2f53c3eb43c9f368b9b6137c7b18393eb42d3c95e2f98f320f571d0",
+      "bytes": 81356
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/early_proofs.json",
+      "sha256": "a7ba0d0992c6d97f6a6e64577d78ceaed4fff32213de39f15ccfda957dd07f2c",
+      "bytes": 3535
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/source_projection.json",
+      "sha256": "d81023648a1f46dd2eddf50f167399d7eec2779d688f907df70f5de9d451c969",
+      "bytes": 1644687
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/string_hash_precision.json",
+      "sha256": "cccd165f3e67c7b54acd2d19dbd98c0cee6cf040bf65f545c27d5c03e02c8b68",
+      "bytes": 557
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/loader_receipt_shape_precision.json",
+      "sha256": "474ac92e45cc79d3eb6bdd3743fa565b895489749be9da2292a00898050965a7",
+      "bytes": 416
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/move_count_shape_precision.json",
+      "sha256": "0918a3dd6b05e65ed160186830a5f792b896cf65da2a136435679a681136f0f7",
+      "bytes": 446
+    }
+  ],
+  "limits": [
+    "Ordinary aliases only; no sizes,types,layout,ABI,expressions,operators or bug repairs.",
+    "Preserve original41/451 metadata records/450 distinct physical words; certified loader makes union42, not retroactively42 in early frozen proof.",
+    "Physical slot6 resolves OV006; preserve raw ambiguous candidates and distinct func_ov013_02136048 C spelling.",
+    "13 resource keys name bounded full existing allocations; firstNUL+exact zero suffix verified but suffix unclassified, no padding/allocation/format inference.",
+    "Three research holds remain16=5+11,4=2+2,BSS32=4+28; exclude32-byte section gap and preserve existing617c name/row.",
+    "All37 WorldMapMini new-prefix lint observations are accepted as a coherent runtime-local family, not gameplay/auction/ownership taxonomy.",
+    "Void-return physicalr0 adapters, zeroformal getter physicalr0, signed arithmetic/counter/capacity quirks and callback waits retained."
+  ]
+}

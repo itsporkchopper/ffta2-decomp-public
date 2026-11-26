@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "decision": "GO_EXACT21_ITCM_FUNCTION_ALIASES",
+  "author_metadata_sha256": "d9b71f0ad98181ccb007da0a277dce922395b42a99ca959f8aaf749a42bfc79d",
+  "author_inventory_sha256": "9445377efe5029d5ac44ec310defb0606e1769a22572f89f496fbe6d15005597",
+  "table_sha256": "5d6e01a57b800b960e60588241f17e160a3d64fce106ad50df2c9aa84d28fc37",
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/independent_review8/reviewed.tsv",
+    "sha256": "5d6e01a57b800b960e60588241f17e160a3d64fce106ad50df2c9aa84d28fc37",
+    "bytes": 6184
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/independent_review8/proofs.json",
+    "sha256": "fe5d3bea4cafc0edcf01cab26400ef77ef029648e8e9f5a392b09bb7bd25b3df",
+    "bytes": 3326
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/independent_review8/report.md",
+    "sha256": "e362280462ddc264d328c668a335992bb094fe971b01fc6526cb22a380e76664",
+    "bytes": 1960
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/independent_review8/durable_record_requirements.json",
+    "sha256": "ef6ff6b582bb87c0c62bc4e3db66d69a252808628a67f171f336fa186ea2aa68",
+    "bytes": 4491
+  },
+  "accepted": 21,
+  "held": 0,
+  "fixes": 0,
+  "selected_C": 17,
+  "selected_ASM": 4,
+  "models": 39,
+  "images": 21,
+  "application_authorized_scope": "Only exact reviewed global aliases and corresponding ordinary metadata/path/registration projection. No prototype/layout/operand/size changes.",
+  "production_applied_by_reviewer": false
+}

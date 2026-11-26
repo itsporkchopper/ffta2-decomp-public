@@ -1,0 +1,39 @@
+{
+  "status": "PASS_AUTHOR_EVIDENCE_READY_NOT_APPLICATION_APPROVAL",
+  "rows": 53,
+  "keep": 50,
+  "functions": 37,
+  "data": 13,
+  "holds": 3,
+  "models_initial": 41,
+  "models_union": 42,
+  "images": 21,
+  "original41_records": 451,
+  "original41_unique_words": 450,
+  "production": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/current_production_projection.json",
+    "sha256": "9a689ebb717bb7910f726772d98ba9de45736560e5533164898a07f20a9af80c",
+    "bytes": 1276027
+  },
+  "dependencies": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/dependency_validation.json",
+    "sha256": "74b22b63eb2fb0c72980e06a2424376e9dea07ae92f602be75f123868778e9cd",
+    "bytes": 1315029
+  },
+  "compiler_native_cache_Git_production_actions": 0,
+  "history": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/historical_qualified_screen.json",
+    "sha256": "4646d99de2f53c3eb43c9f368b9b6137c7b18393eb42d3c95e2f98f320f571d0",
+    "bytes": 81356
+  },
+  "loader": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/runtime_loader_closure.json",
+    "sha256": "7a3039a0155ba9384ee001fccdf419b1e54e86f64fd6626c66df465d4d2af874",
+    "bytes": 2280
+  },
+  "diagnostic_history": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/diagnostics/01_inline_ROM_syntax.json",
+    "sha256": "bd31693a5ad769f52c348343ba2d6d4f4c98b6f6571a1a1ce3770e8280f90212",
+    "bytes": 516
+  }
+}

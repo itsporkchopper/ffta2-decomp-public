@@ -1,0 +1,1 @@
+Ready for independent final review: exact50 keep rows and3 research holds, unchanged early table. Root owns application, native checks and final ROM gate. Required evidence is the full evidence/report, exact tables, ABI and loader qualification, bounds, current projection and historical limits. No production outcome is claimed.

@@ -1,0 +1,28 @@
+{
+  "status": "NO_CURRENT_CANONICAL_OR_REGISTRY_DECISIONS_FOR53_QUALIFIED_TARGETS_EXISTING_NAME_RETAINED",
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "d5cb72b5b2d2371568cfa4984a4c0a709cb26dc2a77f8d00a27e37f8d35c8f2d",
+    "bytes": 791726
+  },
+  "registry": {
+    "path": "tools/renames.txt",
+    "sha256": "0e8d89b6407aa07cdb46e228ee36fbaf630dd346f7868414087fc5d0c23ee8a6",
+    "bytes": 160449
+  },
+  "target_decision_rows": [],
+  "excluded_existing_symbol": "gWorldMapMiniWorldMiniPath",
+  "existing_full_canonical_rows": [
+    {
+      "line": 691,
+      "row": [
+        "data",
+        "data_ov006_0213617c",
+        "gWorldMapMiniWorldMiniPath",
+        "keep",
+        "FileEntry_OpenAndRead loads mini_world_mini.bin; returned buffer stored in scene state and freed by func_ov006_0213593c; verified bytes 'worldmap/mini_world_mini.bin'."
+      ]
+    }
+  ],
+  "limits": "Existing root-qualified symbol spelling and raw original row are preserved. Older ignored direct proposal tables will be inventoried separately; same addresses in other overlays are not target identity."
+}

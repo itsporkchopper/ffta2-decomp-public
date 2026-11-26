@@ -1,0 +1,9 @@
+{
+  "actual_session": 13266,
+  "actual_chunk": "fb827b",
+  "exit_code": 1,
+  "stage": "After143 rehash,39models,258out66in,current7711/fullprojection count+inverse assertions; before proof outputs",
+  "cause": "Peer metadata kind guard used TSV func instead of actual namegraph kind function. Exact all21 actual kind=function and module=itcm checked separately in722393 exit0.",
+  "failed_helper_sha256": "8894c55d249d078ddf9520741f9fb4b0a5d400787d5d20617355c0c8b069ab3c",
+  "compiler_native_source_mutations": 0
+}

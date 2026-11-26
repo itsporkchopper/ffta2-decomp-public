@@ -1,0 +1,243 @@
+{
+  "status": "ORIGINAL_WORDS_CLOSE_VOID_RETURN_AND_HIDDEN_R0_CONTRACTS",
+  "return_windows": [
+    {
+      "owner": "func_ov006_02133578",
+      "call_site": 34813324,
+      "callee": "func_ov006_02133534",
+      "post_call_words": [
+        {
+          "at": 34813328,
+          "word": "0xe3a01001"
+        },
+        {
+          "at": 34813332,
+          "word": "0xe5c01000"
+        },
+        {
+          "at": 34813336,
+          "word": "0xe1c060b2"
+        },
+        {
+          "at": 34813340,
+          "word": "0xe1c050b4"
+        },
+        {
+          "at": 34813344,
+          "word": "0xe1c070b6"
+        },
+        {
+          "at": 34813348,
+          "word": "0xe59d1018"
+        },
+        {
+          "at": 34813352,
+          "word": "0xe5c04001"
+        },
+        {
+          "at": 34813356,
+          "word": "0xe1c010b8"
+        },
+        {
+          "at": 34813360,
+          "word": "0xe8bd80f8"
+        }
+      ],
+      "r0_preserved_to_return": true,
+      "limit": "Original C void return remains void; actual callers use physical entry pointer or text ID. No prototype repair."
+    },
+    {
+      "owner": "func_ov006_021343a8",
+      "call_site": 34817088,
+      "callee": "func_02056fb4",
+      "post_call_words": [
+        {
+          "at": 34817092,
+          "word": "0xe28dd028"
+        },
+        {
+          "at": 34817096,
+          "word": "0xe8bd8070"
+        }
+      ],
+      "r0_preserved_to_return": true,
+      "limit": "Original C void return remains void; actual callers use physical entry pointer or text ID. No prototype repair."
+    },
+    {
+      "owner": "func_ov006_021344fc",
+      "call_site": 34817452,
+      "callee": "func_02056fb4",
+      "post_call_words": [
+        {
+          "at": 34817456,
+          "word": "0xe28dd028"
+        },
+        {
+          "at": 34817460,
+          "word": "0xe8bd80f8"
+        }
+      ],
+      "r0_preserved_to_return": true,
+      "limit": "Original C void return remains void; actual callers use physical entry pointer or text ID. No prototype repair."
+    }
+  ],
+  "hidden_getter": {
+    "owner": "func_ov006_02134234",
+    "call_site": 34816636,
+    "callee": "func_020cb688",
+    "words_before_call": [
+      {
+        "at": 34816620,
+        "word": "0xe0880009"
+      },
+      {
+        "at": 34816624,
+        "word": "0xe1d007d4"
+      },
+      {
+        "at": 34816628,
+        "word": "0xe3500000"
+      },
+      {
+        "at": 34816632,
+        "word": "0xa00002a"
+      }
+    ],
+    "physical_r0": "ADD r0,r8,r9; LDRSB r0,[r0,#0x74]; CMP r0,#0; BEQ skips; BL getter leaves the loaded signed slot byte as its actual incoming index.",
+    "callee_contract": "SystemData table27/stride28, signed index clamped0..31; nullable table result. Current caller zero-formal prototype is preserved."
+  },
+  "dispatcher": {
+    "owner": "func_020f64b0",
+    "load_literal_site": 34563320,
+    "load_literal_word": 6,
+    "literal_ldr_site": 34563256,
+    "literal_ldr_word": "0xe59f0038",
+    "physical_call_site": 34563268,
+    "call_word": "0xeb00fedf",
+    "raw_metadata_candidates": [
+      {
+        "target": "func_ov006_02136048",
+        "module": "ov006",
+        "address": 34824264,
+        "ambiguous": true
+      },
+      {
+        "target": "func_ov013_02136048",
+        "module": "ov013",
+        "address": 34824264,
+        "ambiguous": true
+      }
+    ],
+    "runtime_resolution": "Certified complete dispatcher loads absolute slot6, then calls physical02136048 before unloading. Slot6 supplies OV006 code. Raw metadata ambiguity is not erased.",
+    "legacy_C_qualifier": "Source currently declares/calls func_ov013_02136048. Preserve this existing mismatch; ordinary OV006 aliases do not rewrite that different-module spelling. Any correction is separately Root-owned."
+  },
+  "models": 41,
+  "images21": {
+    "main": {
+      "base": 33554432,
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": 33521664,
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": 41811968,
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": 33533216,
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": 34811840,
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": 34811840,
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": 34811840,
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": 34811840,
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": 34811840,
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": 34811840,
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": 34811840,
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": 34811840,
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": 34811840,
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": 34811840,
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": 34811840,
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": 34811840,
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": 34811840,
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": 34811840,
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": 34861248,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "prototype_and_operand_changes": 0
+}

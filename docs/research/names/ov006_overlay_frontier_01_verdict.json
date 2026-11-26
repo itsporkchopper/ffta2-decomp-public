@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT50_ORDINARY_ALIASES_RETAIN3_RESEARCH_HOLDS",
+  "exact_table_sha256": "ffe7bcc498b996ddd889e80355384b78ffdb9717401d4e8a489b88f61e16d48f",
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/reviewed.tsv",
+    "sha256": "ffe7bcc498b996ddd889e80355384b78ffdb9717401d4e8a489b88f61e16d48f",
+    "bytes": 16003
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/accepted.tsv",
+    "sha256": "f5a1b223d551a2ccbf5665cbe1b91fdba708c534c611288f7cf775f28635f2c6",
+    "bytes": 15189
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/held.tsv",
+    "sha256": "f547cbce0f3b9f39368f368f40cb49d7947ff8464bcd2fa35110f502b080822e",
+    "bytes": 814
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/final_metadata.json",
+    "sha256": "82ba20f76b43eb3dfca77f7e2ad3b9412412376374754a77c35f7a8499f638a5",
+    "bytes": 2843
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/inventory.tsv",
+    "sha256": "9ea9d5a9046e90387f5f82d5876df786e54f820b48ad6865d22589b9e713bca3",
+    "bytes": 33997
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/final_proofs.json",
+    "sha256": "227ec5663d38052f6ad9383bc9705ff55a4691604fd45fe65534b8779885913f",
+    "bytes": 1632679
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/report.md",
+    "sha256": "a6ec244f5d5473c76bae815137310751755731dcaa1884f1d963acf2ea9029f7",
+    "bytes": 1297
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/durable_requirements.json",
+    "sha256": "882a1064d9bcc299d735dd7301f8b07ba783949bc278d205324dc7f54290fb01",
+    "bytes": 4833
+  },
+  "counts": {
+    "author_artifacts": 165,
+    "keeps": 50,
+    "functions": 37,
+    "data": 13,
+    "research_holds": 3,
+    "original_models": 41,
+    "complete_union": 42,
+    "images": 21,
+    "original_outgoing_records": 451,
+    "original_physical_words": 450,
+    "C_paths": 37,
+    "C_tokens": 169,
+    "moves": 37,
+    "config_paths": 2,
+    "full_tree_paths": 7711
+  },
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "application_native_build_authority": "Root only; no application or later native/ROM results claimed by this verdict",
+  "compiler_native_actions": 0
+}

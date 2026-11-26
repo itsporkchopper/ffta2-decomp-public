@@ -1,0 +1,281 @@
+{
+  "status": "PASS_CURRENT7711_EXACT_AUTHOR_PROJECTION_AND_INVERSE",
+  "author": {
+    "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/source_projection.json",
+    "sha256": "7c7e298a1cb58b4d84efecdcdeefbe2471e4d8bccd0fdfdc5cc2fc9c23dcc65e",
+    "bytes": 1301777
+  },
+  "current_input_deltas": [],
+  "effects": [
+    {
+      "path": "config/usa/arm9/itcm/delinks.txt",
+      "projected_path": "config/usa/arm9/itcm/delinks.txt",
+      "before": "35e5b47ed47e49ec4114d0ae6b3eefe06e1c869625d332e1853c5914431f7d8b",
+      "after": "82f09d4d9eb97b6b9807573863fdf40a8cff2a403dc8466aceede2963318731a",
+      "edits": 21,
+      "inverse_exact": true
+    },
+    {
+      "path": "config/usa/arm9/itcm/symbols.txt",
+      "projected_path": "config/usa/arm9/itcm/symbols.txt",
+      "before": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+      "after": "b5e02ec54f624a5f237ea9f10e0d256c438ed1ac39ecd14e5b43ca4222c00023",
+      "edits": 21,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/OSi_DoResetSystem.c",
+      "projected_path": "src/itcm/OSi_DoResetSystem.c",
+      "before": "62dcab63417e3b13e3eade62f573a6c25db4312b07ded880cbfc9e389aff384b",
+      "after": "23ca2a77acfb09ce6d75f161810c5601fe301f36ed58009587f46745e1bbac77",
+      "edits": 2,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff8000.s",
+      "projected_path": "src/itcm/Interrupt_DispatchPendingHandler.s",
+      "before": "b40af418446eb6b7646c9da5a149c744af9aa3f19f919214c069c978e4cf8fa6",
+      "after": "32aeb5ac52d53f0c525f1135efd52557eb761399f923a3526f8c7e14d2456d15",
+      "edits": 8,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff8068.s",
+      "projected_path": "src/itcm/Interrupt_ResumeWithThreadScheduling.s",
+      "before": "6946f64f1d40f6e75b970c40c6b123208168a6ca87466420ee3b907f46c0e3d3",
+      "after": "8e2b8430477c8d26383982519522db7e4a9b5f93299243477538fb6e9d8e958b",
+      "edits": 6,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff8218.s",
+      "projected_path": "src/itcm/Reset_ClearSharedStateAndJumpToEntry.s",
+      "before": "5a753561787af6ce10c64ae5a78eb69d6f2c64dc5b527a19a991675e1bbca9c9",
+      "after": "3f2e0f8fee2d07e8199c928eed4db3ef4de02a4807fc27bbc2705a740fb06e0e",
+      "edits": 10,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff82e4.s",
+      "projected_path": "src/itcm/Reset_FillWords.s",
+      "before": "b2db3d90bed714446f2c7dad33bcb5f33ef75273013312a6c55f45cdfdde6d1e",
+      "after": "9fd46e1cd5b32416ea108ba76458d385771ae95c832f46afa861f1475478fdc1",
+      "edits": 6,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff92e4.c",
+      "projected_path": "src/itcm/GraphicsTransfer_LoadTexture.c",
+      "before": "3dacd2172dff084fdd678771250cf3e1f990b4d4f677cc9aa76b4a037e56942c",
+      "after": "1e4a34e8301c8ce6af49ac2630e1e03cd996bf0511fbeed98f3241913e918ae3",
+      "edits": 1,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff9310.c",
+      "projected_path": "src/itcm/GraphicsTransfer_LoadTexturePaletteWithOverride.c",
+      "before": "42367d6cd5e61267acbdc25840debba82f97bccee80a521d99d8c0a62d6a5fd9",
+      "after": "a1e7442b4030b4b2eafe3f799bfa7d928f4e80355d7b4919726b91dd8f1be45a",
+      "edits": 1,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff934c.c",
+      "projected_path": "src/itcm/GraphicsTransfer_LoadClearImageColor.c",
+      "before": "ab6e543842902b1b1c36bf347444286399526ddda68156a64d0a2f57d8a1ca78",
+      "after": "be5b04bc9a933ba595d0a45d7524120f62fa2210cc910322729e1258a97eca39",
+      "edits": 1,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff9370.c",
+      "projected_path": "src/itcm/GraphicsTransfer_LoadClearImageDepth.c",
+      "before": "add994692c99d58b43147a99c2d667a1726675d520b87c15e924d8adfe9fd672",
+      "after": "74037069ca44e4e22b62505563f8f620c9dfe502c4b71a6407ee985d71e0b883",
+      "edits": 1,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff9394.c",
+      "projected_path": "src/itcm/GraphicsTransfer_LoadOrClearMainBg3Tilemap.c",
+      "before": "03fd05cdb118b9351e7139bea8574fabc2a460ea5373abafb4f55567fed4482d",
+      "after": "269f504665a753d9858d37ea052868ecc7d933c804180259d20c30723e130bf8",
+      "edits": 1,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff9400.c",
+      "projected_path": "src/itcm/GraphicsTransfer_LoadMainObjExtendedPalette.c",
+      "before": "13a2f48eaba173bd23f1016d2d292ee3dade1d2e8ab3ff9b041ae5b1d33152b3",
+      "after": "1ce12eb51033527e6bbfefd88085924f75589e086d5801fbe9836012ad3e7b5f",
+      "edits": 1,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff942c.c",
+      "projected_path": "src/itcm/GraphicsTransfer_LoadMainBgExtendedPalette.c",
+      "before": "dddd9e523a91b496477bc45957cbca34a116422e67ea6f46faa6e15a48361eda",
+      "after": "d5cfaee835e82b7f069799471c9b824aaf0d1fc49661ecff7760c34061ef8bf4",
+      "edits": 1,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff9458.c",
+      "projected_path": "src/itcm/GraphicsTransfer_LoadSubObjExtendedPalette.c",
+      "before": "52c15a50a9d9b058e5f7feb64117c1f6fad0d8d5ea1ec7a7729222b5dd424e1c",
+      "after": "dafe84341f3a2d7a076b39a25580367105b16cefd55f72a2235ed9bbe23d2c1a",
+      "edits": 1,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff9484.c",
+      "projected_path": "src/itcm/GraphicsTransfer_LoadSubBgExtendedPalette.c",
+      "before": "2d7dc859d8c4b8e8b8fb4a8afc9468913b0d4dd5669a06ff92c960a8fd57476a",
+      "after": "832d6a49f23def909b3dc8b66f18bcff823587d378378721b154666ea7ebcedb",
+      "edits": 1,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff94b0.c",
+      "projected_path": "src/itcm/GraphicsTransfer_CopyMappedTexturePaletteBytes.c",
+      "before": "b77b20deaa07aa92d2eb51718895d9997bbddf6f46005edc4fdce6d60bbc779b",
+      "after": "c8243a3a77208c156d94da1c69353ac88166c186b84b5176532dc8eb47a618ff",
+      "edits": 1,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff958c.c",
+      "projected_path": "src/itcm/GraphicsTransferQueue_PopReadEntry.c",
+      "before": "4afa15aa5f0c12e4e7e65e41513cacce1bee6d28d77be03e24058f6277c6bc1d",
+      "after": "fb35e39c3e3f898788933732d0bd35d1184a99f3414584c04e9574ad106810d2",
+      "edits": 1,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff95cc.c",
+      "projected_path": "src/itcm/GraphicsTransferQueue_ProcessVBlank.c",
+      "before": "5860dbf68b6f4e3f62c7f33563c99084ff8dfb23e603a6f40c9e9d5e9aeab897",
+      "after": "63cbb2f826a875f2077fb4152986c69d3607dc0536042298033c9c7298153564",
+      "edits": 4,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff97b4.c",
+      "projected_path": "src/itcm/GraphicsTransferQueue_FreeDeferredSources.c",
+      "before": "e98f3bcd445ccc35fc835a54ace70f8dd84687e129eb55d6c1743be8d820dd34",
+      "after": "74c94e1e0617ebe4a97574bfcd4d18012bfe28615c983fd5317a3628fb0203ee",
+      "edits": 1,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff9808.c",
+      "projected_path": "src/itcm/Color_InterpolateRgb555.c",
+      "before": "1fb1d00f14ee107ee4bb5193adb43eeac24cb763975ff76f55a636d6cc682289",
+      "after": "09673056624bb3e5ab199a1a82aa6a9d5ac28cbc4a94a58f0d971d775dbc2b96",
+      "edits": 1,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ff98bc.c",
+      "projected_path": "src/itcm/Graphics_SubtractRectsFromTexturedColorQuad.c",
+      "before": "08026700fab62138eddba4bb8bd15e8e361b9eb550f145fba32893538d225ccc",
+      "after": "cc5761e130ea5173db03169942471113523ae9e6972000cf40839e965cb86cc1",
+      "edits": 19,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ffa034.c",
+      "projected_path": "src/itcm/Graphics_SubtractRectsFromColorQuad.c",
+      "before": "42ae8df5621ceee5a63526f87a585b336d9dee7387b1dbc2971b34c6753a621c",
+      "after": "ab04125899d34eeb86d145455b1988d7df1c0d2655b67fd15126f74f28da55b9",
+      "edits": 19,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/itcm/func_01ffa5b4.c",
+      "projected_path": "src/itcm/Graphics_SubtractRectsFromTexturedQuad.c",
+      "before": "ce3017ab270e3fff8b1eec8b8685f6a2c55eeb4e919403081f28ba7a3f602866",
+      "after": "4d7aa0810a74d46dc7cabf7b83fb2a9da86b4dd6e502582efcf2fd29a0b00435",
+      "edits": 10,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/main/CARDi_TryReadCardDma.c",
+      "projected_path": "src/main/CARDi_TryReadCardDma.c",
+      "before": "ae3c11a7188b1c7048300d548e33738c8c69f72455ba0c3f39c4c3f2b0062ce6",
+      "after": "b9314a2bbf8b871128dd116bd8c3d0da5ee1bc363587be72e7a944d9a2a8cbfe",
+      "edits": 2,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/main/Entry.s",
+      "projected_path": "src/main/Entry.s",
+      "before": "6c353fa59bff660ab2350ecfda9a4a188c4aabfb9df15de082e9a2cff31623b6",
+      "after": "3e2278861b330e207e6be3386cabcc1840525af4ac10fde6b52d3c532cbbcda6",
+      "edits": 2,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/main/System_HandleVBlank.c",
+      "projected_path": "src/main/System_HandleVBlank.c",
+      "before": "0e55ca124a0b653cb898f3e60264e60b7516e3da5bff1aeddee1ee71e2b86c89",
+      "after": "cac2982e60b871565db7be169b45e1d9675eb616aeb51fc5edb1f1bb416892cf",
+      "edits": 2,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/main/func_020d4be0.c",
+      "projected_path": "src/main/func_020d4be0.c",
+      "before": "472f4cedb7625e3ac32ca0b9d629aaf2f339bb76002efd7bbe088c9e4e357700",
+      "after": "64c405620510d4298e427f0a62864e22c92449a8feaba71d103afef0e081606e",
+      "edits": 2,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/main/func_020d52e0.c",
+      "projected_path": "src/main/func_020d52e0.c",
+      "before": "58fb16106efb2562b77eb59c055fd003b7520c9c87a381bac78c418872124ba1",
+      "after": "8a6252eb2ed2fd4324d06e5cee0d0ddc8f0ff19e7628f308080f32bc49e5f9ee",
+      "edits": 4,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov000/func_ov000_01ffb4f0.c",
+      "projected_path": "src/ov000/func_ov000_01ffb4f0.c",
+      "before": "79553be04299ee5fa5134d73231fb777249132d7dfc34a59f533a57929fb5c2a",
+      "after": "9f206dc806d4d17d9367f012ecda3a860ce6a00bfc2c35826f4a91fdf0b669b7",
+      "edits": 2,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov000/func_ov000_01ffbfac.c",
+      "projected_path": "src/ov000/func_ov000_01ffbfac.c",
+      "before": "ca850849b422ffa59357fe0e49ab098e64b35dc3749260491ccdf5f8b28383b4",
+      "after": "767cfba3dce45dc91e78b33503b958d1be518194761a9dae76c74148d9ad24e7",
+      "edits": 2,
+      "inverse_exact": true
+    },
+    {
+      "path": "tools/asm_functions.txt",
+      "projected_path": "tools/asm_functions.txt",
+      "before": "4fa509555963ae2beadb9bdba28acdf46e8b68b545febcce1ea511f666ffcc82",
+      "after": "65e8ae70e267f97e182010bcd4b2788113d000efbc29b59e793b7d5dbf1a5494",
+      "edits": 4,
+      "inverse_exact": true
+    }
+  ],
+  "paths": 7711,
+  "affected_C": 24,
+  "affected_ASM": 5,
+  "total_rewrites": 32,
+  "identifier_tokens": 159,
+  "moves": 21,
+  "sidecar_edits": 0,
+  "actual_item_menu_application": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/root_apply/receipt.json",
+    "sha256": "43ac6609f2590858f2a8abc4b6071dfde13f971c7f818197c01c96da642f9e3e",
+    "bytes": 2306
+  },
+  "item_menu_overlap": [],
+  "limits": "Observed current7711 are all exact frozen author manifest hashes; no speculative before/after stage labels. Ordinary global replacement also renames ASM comments/directives and asm_functions registrations; all numeric operands, section/type/size syntax and nonidentifier bytes are fixed. tools/renames and canonical appends separately Root-owned."
+}

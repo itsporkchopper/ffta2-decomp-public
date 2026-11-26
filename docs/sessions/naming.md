@@ -28,8 +28,8 @@ Landed coverage is 4010/9961 named symbols, 3985 registry entries,
 bindings across 60 maps.
 
 Pack001 retains 31 physical boundary questions and 73 raw trailing bytes.
-OV006 has 50 proposed names and three evidence holds in peer review.
-ITCM has 21 proposed function names, including four assembly functions.
+OV006 and ITCM applied 71 names in 66 native-matched files (b4aa20d4).
+The full ROM gate is pending. Three OV006 data extents remain held.
 The nine remaining OV003 holds were rechecked (3f81dcf4).
 OV008 has 24 exact registered owners and 19 fresh supporting matches.
 

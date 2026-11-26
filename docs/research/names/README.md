@@ -415,3 +415,15 @@ See the [scope map](main_item_menu_list_scope_01_map.tsv),
 The [Item Menu ROM gate](main_item_menu_list_scope_01_full_gate.json)
 passed at `7a265c38`, verifying all five source hashes and 338 linked
 data exports against the byte-identical rebuilt ROM.
+
+The OV006 review approved 37 functions and 13 resource-key symbols for
+the World Map overview. Three storage extents remain held. The dispatcher
+evidence records the runtime slot and the pre-existing C qualifier.
+See the [OV006 review](ov006_overlay_frontier_01_report.md).
+
+The ITCM review approved 21 function names covering transfers, rectangle
+operations, interrupts, and reset. The combined application matched 66
+source files and verified all five affected assembly envelopes. See the
+[ITCM review](itcm_remaining_symbols_01_report.md),
+[application receipt](ov006_itcm_application.json), and
+[assembly checks](ov006_itcm_assembly_checks.json).

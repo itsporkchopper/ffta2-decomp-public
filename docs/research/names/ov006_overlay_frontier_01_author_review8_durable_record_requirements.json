@@ -1,0 +1,89 @@
+{
+  "status": "AUTHOR_REQUIRED_DURABLE_RECORDS",
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/early_out.tsv",
+      "sha256": "ffe7bcc498b996ddd889e80355384b78ffdb9717401d4e8a489b88f61e16d48f",
+      "bytes": 16003
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/early_keep_only.tsv",
+      "sha256": "f5a1b223d551a2ccbf5665cbe1b91fdba708c534c611288f7cf775f28635f2c6",
+      "bytes": 15189
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/early_held.tsv",
+      "sha256": "f547cbce0f3b9f39368f368f40cb49d7947ff8464bcd2fa35110f502b080822e",
+      "bytes": 814
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/ABI_closure.json",
+      "sha256": "0e250a76b1534cdb287ea585dfefc52f347f4ec518e2bb93e513f41c6695c965",
+      "bytes": 7025
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/runtime_loader_closure.json",
+      "sha256": "7a3039a0155ba9384ee001fccdf419b1e54e86f64fd6626c66df465d4d2af874",
+      "bytes": 2280
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/subsystem_and_prefix.json",
+      "sha256": "bf56c430753b94b203612b54e37bbab406cce3418db316fc043db3caa4d1bee7",
+      "bytes": 4120
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/storage_bounds_and_resource_keys.json",
+      "sha256": "ec5f66dfac74aafbbd5be845a5cbf4b01bfae5e5327f434f675a4a9fb0ac220c",
+      "bytes": 21281
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/historical_qualified_screen.json",
+      "sha256": "4646d99de2f53c3eb43c9f368b9b6137c7b18393eb42d3c95e2f98f320f571d0",
+      "bytes": 81356
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/existing_name_and_current_history.json",
+      "sha256": "eb793434679085fddc3d4ab2d1c4d87e3e4a9e528eb28b6e9a9960395c3bbc4b",
+      "bytes": 1129
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/current_production_projection.json",
+      "sha256": "9a689ebb717bb7910f726772d98ba9de45736560e5533164898a07f20a9af80c",
+      "bytes": 1276027
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/complete_models_ROM.json",
+      "sha256": "1f97b38ba636e1be577c18197290dbc90773cb3c2f5f6e7b4b154daad9534f82",
+      "bytes": 187031
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/validation.json",
+      "sha256": "f6497b632ccbd6af6536a5d25c554aaf9e5b269c84d20ef76bf08ff602f142c1",
+      "bytes": 1558
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/dependency_validation.json",
+      "sha256": "74b22b63eb2fb0c72980e06a2424376e9dea07ae92f602be75f123868778e9cd",
+      "bytes": 1315029
+    }
+  ],
+  "full_reports": [
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/evidence.md",
+      "sha256": "485f44b1c3d62736736efe667ea60eec4293b8f6c6598578348f4881cfc6b7b4",
+      "bytes": 1812
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/report.md",
+      "sha256": "dfcf9a4952db0eb73a0384ae29d097bf35ea02662dba93dc7c2cbe34569cdf55",
+      "bytes": 330
+    }
+  ],
+  "policy": [
+    "Preserve early immutable table and exact independent reviewed table if later reasons narrow.",
+    "Retain raw ambiguous dispatcher candidates and distinct legacy OV013 spelling; no qualifier repair in this batch.",
+    "Preserve all three research holds without canonical drop append, existing617c accepted row, exact qualified prior observations.",
+    "Carry actual author/helper chronology; initial inline syntax guard was zero compiler and standalone physical evidence succeeded.",
+    "Root must recheck exact selected/current projection, apply ordinary alias tooling, native matched owners and final original-ROM gate; no result claimed here."
+  ]
+}

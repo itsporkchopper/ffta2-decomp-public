@@ -1,0 +1,45 @@
+{
+  "queue_layout": {
+    "entry_bytes": 16,
+    "ring_entry_count_declared": 128,
+    "ring_bytes": 2056,
+    "primary_ring": 0,
+    "secondary_ring": 2056,
+    "deferred_sources": 4112,
+    "deferred_count_u16": 4624,
+    "affine_pending_u8": 4626,
+    "affine_matrix_storage": 4628,
+    "affine_s16_values": [
+      4644,
+      4646,
+      4648,
+      4650
+    ],
+    "allocator_clear_bytes": 4652,
+    "proof": "InitializeState allocates/clears0x122c and sets each capacity; full processor and deferred-free views agree. No new context/type/whole-data alias."
+  },
+  "pop_order": "GetReadEntry captures head; PopReadEntry advances/decrements before ExecuteEntry. Secondary first, then primary; zero lengths skip execution but still subtract. Total arithmetic and ring modulo retain original widths and missing guards.",
+  "VCOUNT": "Initial check rejects only<0xbf; upper0xd1 bound is tested after an iteration. Pending affine update can run with empty queues without a uniform upper-bound guarantee. No guaranteed complete drain.",
+  "deferred_free": "Only primary free-marked sources are added. FreeDeferredSources reloads current global state at loop conditions, frees each recorded value, then resets its current count. No uniqueness or free-success guarantee.",
+  "GX_wrappers": [
+    "Clear-image second wrapper operand is ignored; third carries length.",
+    "Mapped palette-copy destination is absolute; ordinary GX palette-load adds stored bank base. Begin/End bank state changes and DMA wait remain in called APIs.",
+    "Palette override first performs ordinary transaction, then raw enable==1/size==0x40/not-listed destination can trigger a transformed replacement upload. No universal transform or gameplay policy label.",
+    "NULL BG3 source uses actual mode-dependent screen pointer and can form a zero-base address; existing CPU/DMA cutoff preserved."
+  ],
+  "quad_subtraction": {
+    "behavior": "Fully contained input emits nothing. Overlapping exclusions split recursively; remaining pieces are emitted. Rectangle tests, narrowing, signed/unsigned arithmetic and zero-denominator/output-capacity assumptions stay unchanged.",
+    "textured_color": "0x38-byte records; right-edge c2 interpolation deliberately uses c1,c1; unsigned texture carriers retain unsigned division behavior.",
+    "color_only": "Only coordinates/colors are initialized in split temporaries; existing0x38-byte copy includes uninitialized trailing32 bytes. Current caller consumes first24 bytes only.",
+    "textured": "0x30-byte record; both signed texture-coordinate arrays are interpolated and caller packs them as UV commands."
+  },
+  "ASM_preservation": {
+    "selected": 4,
+    "never_decompiled": true,
+    "dispatcher": "Master enable and enabled/pending intersection tested; one selected bit acknowledged; indirect handler tail branch sets lr to the separate scheduling continuation. Normal C ABI not asserted.",
+    "continuation": "Wake-list stores/links and signed/halfword state views remain exact. Thread-switch request gate, optional hook, coprocessor save/restore, register banks and SPSR/CPSR handling are preserved.",
+    "reset": "Called after exact OSi ROM reload. IPC handshake, shared clears, preserved word, register reload and header-entry jump retain physical operands and nonstandard return convention.",
+    "fill": "r0 word retained; r1 advances4; r12=end; signed address comparison is exact. No safe arbitrary-byte memset claim."
+  },
+  "official_SDK_identity": "All new aliases are local descriptive operation names. They do not claim recovered official Nintendo API spellings."
+}

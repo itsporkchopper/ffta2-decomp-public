@@ -1,0 +1,93 @@
+{
+  "status": "REQUIRED_EXACT_PEER_AND_AUTHOR_EVIDENCE",
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/independent_review8/reviewed.tsv",
+      "sha256": "5d6e01a57b800b960e60588241f17e160a3d64fce106ad50df2c9aa84d28fc37",
+      "bytes": 6184
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/independent_review8/proofs.json",
+      "sha256": "fe5d3bea4cafc0edcf01cab26400ef77ef029648e8e9f5a392b09bb7bd25b3df",
+      "bytes": 3326
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/independent_review8/physical_ABI_and_assembly.json",
+      "sha256": "d82e1eb1d0ebe64251f071f176d4f0833db575134322231379b5c1c5dabdd30f",
+      "bytes": 123478
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/independent_review8/projection_and_stage.json",
+      "sha256": "dfc2a47bd0ab96321b874d1dd84a6cdc1f5e09527be8c9ae2e032f8b029210e7",
+      "bytes": 11950
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/ABI_and_implementation_limits.json",
+      "sha256": "1135c0755bbf48be06b803b46e029e0c3d505be88d0058eb521025f34640da11",
+      "bytes": 3607
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/chronology.json",
+      "sha256": "aa4d66e84b246c3451c4e356c999f230a41032c1113ad9219efb6347b2579ae6",
+      "bytes": 3145
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/complete_models_ROM.json",
+      "sha256": "97b37944428d4ea93c45769921b53b4124de3834e2eb25036c79eeb75a4417b7",
+      "bytes": 101957
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/final_metadata.json",
+      "sha256": "d9b71f0ad98181ccb007da0a277dce922395b42a99ca959f8aaf749a42bfc79d",
+      "bytes": 3904
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/inventory.tsv",
+      "sha256": "9445377efe5029d5ac44ec310defb0606e1769a22572f89f496fbe6d15005597",
+      "bytes": 28284
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/durable_requirements.json",
+      "sha256": "2dd0feba4f30705b5bc4b40e20e1e4a48373d3a7caaf2bf31b159647e0cf3744",
+      "bytes": 3097
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/independent_review8/diagnostics/01_brief_case_guard.json",
+      "sha256": "ee9ce0d38175f7e60649fc6af9e07a90fe6cd9893effaa39b055de75fd738f4e",
+      "bytes": 438
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/independent_review8/diagnostics/01_brief_case_guard.py",
+      "sha256": "e3672d49e97e6bb88f0ecd57412b0439ac7dfe466c5757e63e0e0d59b79312b8",
+      "bytes": 13759
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/independent_review8/diagnostics/02_graph_kind_guard.json",
+      "sha256": "bc99c0b100e4adb01710fb5e770e3fcb32c9dd41810fedc375e3f37426f1785e",
+      "bytes": 515
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/independent_review8/diagnostics/02_graph_kind_guard.py",
+      "sha256": "8894c55d249d078ddf9520741f9fb4b0a5d400787d5d20617355c0c8b069ab3c",
+      "bytes": 13852
+    }
+  ],
+  "full_reports": [
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/independent_review8/report.md",
+      "sha256": "e362280462ddc264d328c668a335992bb094fe971b01fc6526cb22a380e76664",
+      "bytes": 1960
+    },
+    {
+      "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/evidence.md",
+      "sha256": "1e2b3b8b977293560d21e56b9d4c1cde4254e05c5fed54265f4900d1e8dcfd21",
+      "bytes": 1790
+    }
+  ],
+  "requirements": [
+    "Preserve author early/final table unchanged, all143 inventory hashes and truthful metadata-only guard chronology.",
+    "Preserve exact4 ASM sources/native authority and original ROM/code/qualified references; do not convert to C or claim official SDK identities.",
+    "Carry queue/VCOUNT/return conventions and all quad uninitialized/signedness/c1 anomaly/denominator/output-capacity limits.",
+    "Append only21 accepted aliases; no held decisions are introduced. Root must exact-recheck current affected bytes, ordinary alias metadata/registration/path projection, native and full originalROM gate."
+  ]
+}

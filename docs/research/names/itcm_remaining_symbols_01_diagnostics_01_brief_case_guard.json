@@ -1,0 +1,8 @@
+{
+  "actual_chunk": "cae33c",
+  "exit_code": 1,
+  "stage": "Before graph/model/projection evidence output",
+  "cause": "Uppercase MATCH-only regex incorrectly applied to native C brief whose exact body states REGISTERED (matched), score0, diff: match; uppercase MATCH applies to assembly check logs.",
+  "failed_helper_sha256": "e3672d49e97e6bb88f0ecd57412b0439ac7dfe466c5757e63e0e0d59b79312b8",
+  "compiler_native_source_mutations": 0
+}

@@ -1,0 +1,67 @@
+{
+  "status": "FROZEN_AUTHOR_PACKET_READY_FOR_INDEPENDENT_FINAL_REVIEW",
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/inventory.tsv",
+    "sha256": "9ea9d5a9046e90387f5f82d5876df786e54f820b48ad6865d22589b9e713bca3",
+    "bytes": 33997
+  },
+  "inventory_entries": 165,
+  "table": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/early_out.tsv",
+    "sha256": "ffe7bcc498b996ddd889e80355384b78ffdb9717401d4e8a489b88f61e16d48f",
+    "bytes": 16003
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/early_keep_only.tsv",
+    "sha256": "f5a1b223d551a2ccbf5665cbe1b91fdba708c534c611288f7cf775f28635f2c6",
+    "bytes": 15189
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/early_held.tsv",
+    "sha256": "f547cbce0f3b9f39368f368f40cb49d7947ff8464bcd2fa35110f502b080822e",
+    "bytes": 814
+  },
+  "validation": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/validation.json",
+    "sha256": "f6497b632ccbd6af6536a5d25c554aaf9e5b269c84d20ef76bf08ff602f142c1",
+    "bytes": 1558
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/evidence.md",
+    "sha256": "485f44b1c3d62736736efe667ea60eec4293b8f6c6598578348f4881cfc6b7b4",
+    "bytes": 1812
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/report.md",
+    "sha256": "dfcf9a4952db0eb73a0384ae29d097bf35ea02662dba93dc7c2cbe34569cdf55",
+    "bytes": 330
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/durable_record_requirements.json",
+    "sha256": "906e9de95fa311aeebb2721e6e26d2b47c65ddf79ea316f4af563913c427a512",
+    "bytes": 4273
+  },
+  "initial_core": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/early_component.json",
+    "sha256": "8cb3f2b674360f926bcc149aa81b53a7274bf1851c11df3e49498d3c83bf8aee",
+    "bytes": 2805
+  },
+  "runtime_loader_addendum": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/runtime_loader_closure.json",
+    "sha256": "7a3039a0155ba9384ee001fccdf419b1e54e86f64fd6626c66df465d4d2af874",
+    "bytes": 2280
+  },
+  "source_projection": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/current_production_projection.json",
+    "sha256": "9a689ebb717bb7910f726772d98ba9de45736560e5533164898a07f20a9af80c",
+    "bytes": 1276027
+  },
+  "counts": {
+    "functions37": 37,
+    "data13": 13,
+    "research_holds3": 3,
+    "initial_models41": 41,
+    "additive_union42": 42
+  },
+  "production_applied": false
+}

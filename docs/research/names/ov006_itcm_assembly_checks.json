@@ -1,0 +1,40 @@
+{
+  "application_sha256": "b4aa20d4c6ff3a18d80f6dbe402c457d15f2442cb8b746b4ec4e8a43bd251ce7",
+  "assembly_envelopes": [
+    {
+      "owner": "Interrupt_DispatchPendingHandler",
+      "path": "src/itcm/Interrupt_DispatchPendingHandler.s",
+      "sha256": "32aeb5ac52d53f0c525f1135efd52557eb761399f923a3526f8c7e14d2456d15",
+      "log_sha256": "c8fc3502443fde9bbb399b2852bf7cacb68352a80ed1d8539757444ad4ba197e",
+      "exit_code": 0
+    },
+    {
+      "owner": "Interrupt_ResumeWithThreadScheduling",
+      "path": "src/itcm/Interrupt_ResumeWithThreadScheduling.s",
+      "sha256": "8e2b8430477c8d26383982519522db7e4a9b5f93299243477538fb6e9d8e958b",
+      "log_sha256": "7555a31d175878d4bea1c527069156395bafe4804a60de0d128798e73bd62c05",
+      "exit_code": 0
+    },
+    {
+      "owner": "Reset_ClearSharedStateAndJumpToEntry",
+      "path": "src/itcm/Reset_ClearSharedStateAndJumpToEntry.s",
+      "sha256": "3f2e0f8fee2d07e8199c928eed4db3ef4de02a4807fc27bbc2705a740fb06e0e",
+      "log_sha256": "ad22e94da9b19bb8c1d776b2c052f630429cbfb540a0e95dc0feda3656742a22",
+      "exit_code": 0
+    },
+    {
+      "owner": "Reset_FillWords",
+      "path": "src/itcm/Reset_FillWords.s",
+      "sha256": "9fd46e1cd5b32416ea108ba76458d385771ae95c832f46afa861f1475478fdc1",
+      "log_sha256": "8642e1e7f48a6e12bf38d314295881cc34b3836135b3f80129160f056d041562",
+      "exit_code": 0
+    },
+    {
+      "owner": "Entry",
+      "path": "src/main/Entry.s",
+      "sha256": "3e2278861b330e207e6be3386cabcc1840525af4ac10fde6b52d3c532cbbcda6",
+      "log_sha256": "726abc2cfe6ad7ff6b20c7683d6c2ae4c680905837a7851675e7e4b5fecc077e",
+      "exit_code": 0
+    }
+  ]
+}

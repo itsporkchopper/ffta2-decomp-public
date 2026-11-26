@@ -1,0 +1,139 @@
+{
+  "status": "PASS_ALL37_REACHABLE_LOCAL_FUNCTION_OR_CALLBACK_COMPONENT",
+  "root": "func_ov006_02136048",
+  "edges": {
+    "func_ov006_02135840": [],
+    "func_ov006_02135c48": [],
+    "func_ov006_021343a8": [],
+    "func_ov006_0213399c": [],
+    "func_ov006_02134234": [
+      "func_ov006_02134074"
+    ],
+    "func_ov006_021330c4": [],
+    "func_ov006_02133e00": [],
+    "func_ov006_0213433c": [],
+    "func_ov006_02134690": [],
+    "func_ov006_02133f20": [],
+    "func_ov006_02133534": [],
+    "func_ov006_0213589c": [],
+    "func_ov006_02134d80": [],
+    "func_ov006_021344fc": [],
+    "func_ov006_02134638": [],
+    "func_ov006_02134eac": [
+      "func_ov006_02132fc0",
+      "func_ov006_02133038",
+      "func_ov006_021330c4",
+      "func_ov006_02133578",
+      "func_ov006_0213365c",
+      "func_ov006_0213399c",
+      "func_ov006_02133be8",
+      "func_ov006_02133e00",
+      "func_ov006_021346dc",
+      "func_ov006_02134cd0",
+      "func_ov006_02134d80",
+      "func_ov006_02135ce8"
+    ],
+    "func_ov006_02132fc0": [],
+    "func_ov006_02133578": [
+      "func_ov006_02133534"
+    ],
+    "func_ov006_02133038": [],
+    "func_ov006_02133f64": [],
+    "func_ov006_021358c4": [],
+    "func_ov006_021345b8": [],
+    "func_ov006_0213593c": [
+      "func_ov006_02135840",
+      "func_ov006_0213589c",
+      "func_ov006_021358c4"
+    ],
+    "func_ov006_02134cd0": [],
+    "func_ov006_02136048": [
+      "func_ov006_0213399c",
+      "func_ov006_02134eac",
+      "func_ov006_0213593c",
+      "func_ov006_02135db8"
+    ],
+    "func_ov006_02133fcc": [
+      "func_ov006_02133f64"
+    ],
+    "func_ov006_0213444c": [],
+    "func_ov006_021335b4": [],
+    "func_ov006_02133470": [],
+    "func_ov006_02135db8": [
+      "func_ov006_02135c48"
+    ],
+    "func_ov006_021332b4": [],
+    "func_ov006_021346dc": [
+      "func_ov006_02133edc",
+      "func_ov006_02133f20",
+      "func_ov006_02133fcc",
+      "func_ov006_02134234",
+      "func_ov006_0213433c",
+      "func_ov006_021343a8",
+      "func_ov006_0213444c",
+      "func_ov006_021344fc",
+      "func_ov006_021345b8",
+      "func_ov006_02134638",
+      "func_ov006_02134690"
+    ],
+    "func_ov006_02133be8": [],
+    "func_ov006_02135ce8": [
+      "func_ov006_021335b4"
+    ],
+    "func_ov006_0213365c": [
+      "func_ov006_021332b4",
+      "func_ov006_02133470"
+    ],
+    "func_ov006_02133edc": [],
+    "func_ov006_02134074": [
+      "func_ov006_02133578"
+    ]
+  },
+  "reachable": [
+    "func_ov006_02132fc0",
+    "func_ov006_02133038",
+    "func_ov006_021330c4",
+    "func_ov006_021332b4",
+    "func_ov006_02133470",
+    "func_ov006_02133534",
+    "func_ov006_02133578",
+    "func_ov006_021335b4",
+    "func_ov006_0213365c",
+    "func_ov006_0213399c",
+    "func_ov006_02133be8",
+    "func_ov006_02133e00",
+    "func_ov006_02133edc",
+    "func_ov006_02133f20",
+    "func_ov006_02133f64",
+    "func_ov006_02133fcc",
+    "func_ov006_02134074",
+    "func_ov006_02134234",
+    "func_ov006_0213433c",
+    "func_ov006_021343a8",
+    "func_ov006_0213444c",
+    "func_ov006_021344fc",
+    "func_ov006_021345b8",
+    "func_ov006_02134638",
+    "func_ov006_02134690",
+    "func_ov006_021346dc",
+    "func_ov006_02134cd0",
+    "func_ov006_02134d80",
+    "func_ov006_02134eac",
+    "func_ov006_02135840",
+    "func_ov006_0213589c",
+    "func_ov006_021358c4",
+    "func_ov006_0213593c",
+    "func_ov006_02135c48",
+    "func_ov006_02135ce8",
+    "func_ov006_02135db8",
+    "func_ov006_02136048"
+  ],
+  "prefix": "WorldMapMini",
+  "meaning": "Neutral miniature world-map/area overview subsystem: area-coordinate lookup, cursor input, area element/text visuals, map window handlers, optional detail tiles/sprites and common initialization/release; no auction/clan/territory policy ownership.",
+  "runtime": {
+    "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/runtime_loader_closure.json",
+    "sha256": "7a3039a0155ba9384ee001fccdf419b1e54e86f64fd6626c66df465d4d2af874",
+    "bytes": 2280
+  },
+  "shared_resource_limits": "Auc and other resource basenames are literal identities only; shared asset usage does not establish business ownership."
+}

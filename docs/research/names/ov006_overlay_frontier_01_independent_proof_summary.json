@@ -1,0 +1,110 @@
+{
+  "full_proof": {
+    "original": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/final_proofs.json",
+    "bytes": 1632679,
+    "sha256": "227ec5663d38052f6ad9383bc9705ff55a4691604fd45fe65534b8779885913f"
+  },
+  "proof": {
+    "status": "INDEPENDENT_FINAL_PASS",
+    "author_metadata": {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/final_metadata.json",
+      "sha256": "82ba20f76b43eb3dfca77f7e2ad3b9412412376374754a77c35f7a8499f638a5",
+      "bytes": 2843
+    },
+    "author_inventory": {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/inventory.tsv",
+      "sha256": "9ea9d5a9046e90387f5f82d5876df786e54f820b48ad6865d22589b9e713bca3",
+      "bytes": 33997
+    },
+    "author_required_companions": {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/durable_record_requirements.json",
+      "sha256": "906e9de95fa311aeebb2721e6e26d2b47c65ddf79ea316f4af563913c427a512",
+      "bytes": 4273
+    },
+    "reviewed": {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/reviewed.tsv",
+      "sha256": "ffe7bcc498b996ddd889e80355384b78ffdb9717401d4e8a489b88f61e16d48f",
+      "bytes": 16003
+    },
+    "accepted": {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/accepted.tsv",
+      "sha256": "f5a1b223d551a2ccbf5665cbe1b91fdba708c534c611288f7cf775f28635f2c6",
+      "bytes": 15189
+    },
+    "held": {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/held.tsv",
+      "sha256": "f547cbce0f3b9f39368f368f40cb49d7947ff8464bcd2fa35110f502b080822e",
+      "bytes": 814
+    },
+    "early_semantic_physical": {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/early_proofs.json",
+      "sha256": "a7ba0d0992c6d97f6a6e64577d78ceaed4fff32213de39f15ccfda957dd07f2c",
+      "bytes": 3535
+    },
+    "early_verdict": {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/early_verdict.json",
+      "sha256": "a24c1b4c999e9945b0b6748d5c86470b0b3360b95f72de9a0d83e365f05b13ee",
+      "bytes": 729
+    },
+    "original_source_projection": {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/independent_b1/source_projection.json",
+      "sha256": "d81023648a1f46dd2eddf50f167399d7eec2779d688f907df70f5de9d451c969",
+      "bytes": 1644687
+    },
+    "author_current_projection": {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/current_production_projection.json",
+      "sha256": "9a689ebb717bb7910f726772d98ba9de45736560e5533164898a07f20a9af80c",
+      "bytes": 1276027
+    },
+    "actual_ItemMenu_disjoint_stage": {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/root_apply/receipt.json",
+      "sha256": "43ac6609f2590858f2a8abc4b6071dfde13f971c7f818197c01c96da642f9e3e",
+      "bytes": 2306
+    },
+    "changes_since_independent_projection": {},
+    "loader_addendum": {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/runtime_loader_closure.json",
+      "sha256": "7a3039a0155ba9384ee001fccdf419b1e54e86f64fd6626c66df465d4d2af874",
+      "bytes": 2280
+    },
+    "prefix": {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/subsystem_and_prefix.json",
+      "sha256": "bf56c430753b94b203612b54e37bbab406cce3418db316fc043db3caa4d1bee7",
+      "bytes": 4120
+    },
+    "history": {
+      "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/historical_qualified_screen.json",
+      "sha256": "4646d99de2f53c3eb43c9f368b9b6137c7b18393eb42d3c95e2f98f320f571d0",
+      "bytes": 81356
+    },
+    "counts": {
+      "author_artifacts": 165,
+      "keeps": 50,
+      "functions": 37,
+      "data": 13,
+      "research_holds": 3,
+      "original_models": 41,
+      "complete_union": 42,
+      "images": 21,
+      "original_outgoing_records": 451,
+      "original_physical_words": 450,
+      "C_paths": 37,
+      "C_tokens": 169,
+      "moves": 37,
+      "config_paths": 2,
+      "full_tree_paths": 7711
+    },
+    "limits": [
+      "Ordinary aliases only; no sizes,types,layout,ABI,expressions,operators or bug repairs.",
+      "Preserve original41/451 metadata records/450 distinct physical words; certified loader makes union42, not retroactively42 in early frozen proof.",
+      "Physical slot6 resolves OV006; preserve raw ambiguous candidates and distinct func_ov013_02136048 C spelling.",
+      "13 resource keys name bounded full existing allocations; firstNUL+exact zero suffix verified but suffix unclassified, no padding/allocation/format inference.",
+      "Three research holds remain16=5+11,4=2+2,BSS32=4+28; exclude32-byte section gap and preserve existing617c name/row.",
+      "All37 WorldMapMini new-prefix lint observations are accepted as a coherent runtime-local family, not gameplay/auction/ownership taxonomy.",
+      "Void-return physicalr0 adapters, zeroformal getter physicalr0, signed arithmetic/counter/capacity quirks and callback waits retained."
+    ],
+    "name_fixes": 0,
+    "reason_fixes": 0,
+    "compiler_native_cache_Git_production_actions": 0
+  }
+}

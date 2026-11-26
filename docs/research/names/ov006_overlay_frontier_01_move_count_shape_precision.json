@@ -1,0 +1,6 @@
+{
+  "status": "CHECKER_ONLY_COUNT_SHAPE_ADAPTATION",
+  "failed_helper_sha256": "d70699b96b584f948608c2bb8e227938c1fb418728e74d3b49711d6e9d6c02d6",
+  "first_failure": "Author projection moves is scalar37; own independent projection retains list37. All165pins and42models/currentstage had passed before final scalar count guard.",
+  "correction": "Compare author scalar37 with independently enumerated37 moves; no author/source/compiler change."
+}

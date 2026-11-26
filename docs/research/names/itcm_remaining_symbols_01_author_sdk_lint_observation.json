@@ -1,0 +1,27 @@
+{
+  "command": "/usr/bin/python3 -B tools/names.py lint build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/early_out.tsv",
+  "actual_chunk": "2d10d1",
+  "exit_code": 0,
+  "rows": 21,
+  "errors": 0,
+  "warnings": [
+    {
+      "owner": "func_01ff8068",
+      "warning": "new module prefix Interrupt_ (vote here: OSi (3/3))"
+    },
+    {
+      "owner": "func_01ff8000",
+      "warning": "new module prefix Interrupt_ (vote here: OSi (3/3))"
+    },
+    {
+      "owner": "func_01ff8218",
+      "warning": "new module prefix Reset_ (vote here: OSi (8/8))"
+    },
+    {
+      "owner": "func_01ff82e4",
+      "warning": "new module prefix Reset_ (vote here: OSi (9/9))"
+    }
+  ],
+  "resolution": "Intentional local role prefixes avoid asserting official SDK function identities. No name altered solely to silence a prefix heuristic.",
+  "read_only": true
+}
