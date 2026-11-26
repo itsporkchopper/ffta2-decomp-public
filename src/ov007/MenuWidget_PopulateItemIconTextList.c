@@ -21,7 +21,7 @@ extern void UiList_ConfigureGrid(u32 a, s32 b, u32 c, u32 d);
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
-void func_ov007_0213f250(u8 *p, u32 id)
+void MenuWidget_PopulateItemIconTextList(u8 *p, u32 id)
 {
     u8 buf[0x20];
     u32 on = 1;

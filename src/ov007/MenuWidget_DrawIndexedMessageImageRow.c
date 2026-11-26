@@ -5,7 +5,7 @@ typedef struct { u32 pad[2]; u32 pad2 : 22; u32 visible : 1; u32 pad4 : 9; s16 x
 extern MenuWidgetRowElementAccess *UiElement_FindById(void *p, u32 i);
 extern void UiText_SetMessage(MenuWidgetRowElementAccess *b, u32 id, u32 z);
 extern u32 func_020f5ff8(u32 a);
-extern void func_ov007_02136964(MenuWidgetRowElementAccess *b, u32 a);
+extern void MenuWidget_ApplyImageStyle(MenuWidgetRowElementAccess *b, u32 a);
 
 u32 MenuWidget_DrawIndexedMessageImageRow(u8 *window, void *rowElements, u32 unused, u32 rowIndex)
 {
@@ -21,6 +21,6 @@ u32 MenuWidget_DrawIndexedMessageImageRow(u8 *window, void *rowElements, u32 unu
     { u32 indicatorVisible; switch (func_020f5ff8(rowValue)) { default: indicatorVisible = 0; break; case 0: indicatorVisible = 1; } indicatorElement->visible = indicatorVisible; }
     b = UiElement_FindById(rowElements, 0x16);
     b->visible = 1;
-    func_ov007_02136964(b, rowValue);
+    MenuWidget_ApplyImageStyle(b, rowValue);
     return 1;
 }

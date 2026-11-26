@@ -10,7 +10,7 @@ static inline s32 calc(T *t)
     return t->a9e * t->aa6 + (t->aa8 + t->aa2);
 }
 
-s32 func_ov007_02137c24(u8 *p)
+s32 MenuWidget_GetListVisibleColumnBaseIndex(u8 *p)
 {
     T *t;
     if (p == 0) {

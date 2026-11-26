@@ -26,7 +26,7 @@ extern void func_020b18dc(void *p, u32 i);
 extern MenuWidgetLayoutRectView *UiElements_BuildFromLayout(void *p, void *a, u32 b, void *c);
 extern MenuWidgetListElementView *UiElement_FindById(void *p, u32 i);
 extern void UiList_SetItemDrawCallback(void *p, void *f);
-extern void func_ov007_021371d0(MenuWidgetListWindowView *o, void *a, u32 b);
+extern void MenuWidget_ApplyListRecord(MenuWidgetListWindowView *o, void *a, u32 b);
 extern void UiObj_SetRect(MenuWidgetListWindowView *o, s32 a, s32 b, u32 c, u32 d);
 extern void MenuWidget_AdjustListViewport(MenuWidgetListWindowView *o);
 extern void UiList_InitHitRects(void *a, void *b, u32 c, u32 d);
@@ -92,7 +92,7 @@ u32 MenuWidget_HandleListMessage(MenuWidgetListWindowView *window, u32 *message)
             }
         }
         UiList_SetItemDrawCallback(window->listState, MenuWidget_DrawListRow);
-        func_ov007_021371d0(window, *(void **)(initArgs + 4), 1);
+        MenuWidget_ApplyListRecord(window, *(void **)(initArgs + 4), 1);
         *(u32 *)((u8 *)window + 0x80) = 0;
         UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
         MenuWidget_AdjustListViewport(window);

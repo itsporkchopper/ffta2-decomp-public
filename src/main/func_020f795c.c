@@ -38,7 +38,7 @@ extern void SaveData_SetFlag(s32, s32);
 extern u32 func_ov007_0213e6b4(s32);
 extern u32 MenuWidget_DestroyIfClosed(u32);
 extern void func_ov007_0213dd6c(u32, s32);
-extern void func_ov007_0213dd40(u32, s32);
+extern void MenuWidget_SetInteractionEnabled(u32, s32);
 extern u32 func_020f6d08(u32);
 extern u32 func_020f7090(u32, void *);
 extern u32 func_ov007_0213e65c(void *, u32);
@@ -95,7 +95,7 @@ s32 func_020f795c(Sx *self)
             return 3;
         case 2:
             func_ov007_0213dd6c(*(u32 *)((u8 *)self + 0xd0), 1);
-            func_ov007_0213dd40(*(u32 *)((u8 *)self + 0xd0), 1);
+            MenuWidget_SetInteractionEnabled(*(u32 *)((u8 *)self + 0xd0), 1);
             return 9;
         }
         break;
@@ -147,7 +147,7 @@ s32 func_020f795c(Sx *self)
         return 9;
     case 9: {
         if (data_02131b7c.q->b0 == 3 && SaveData_GetFlag(0x4b) == 0 && MenuWidget_IsReady(*(u32 *)((u8 *)self + 0xd0)) != 0) {
-            func_ov007_0213dd40(*(u32 *)((u8 *)self + 0xd0), 0);
+            MenuWidget_SetInteractionEnabled(*(u32 *)((u8 *)self + 0xd0), 0);
             SaveData_SetFlag(0x4b, 1);
             self->b82 = 2;
             return 0x13;

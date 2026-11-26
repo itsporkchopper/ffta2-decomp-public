@@ -8,7 +8,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 UiObj_Create(u32 a, u32 b, void *c, void *d);
 extern void MenuWidget_HandleMaskedIconListMessage();
 
-u32 func_ov007_02140004(u32 a, u32 b, u32 c, u32 d, Fl *e)
+u32 MenuWidget_CreateMaskedIconList(u32 a, u32 b, u32 c, u32 d, Fl *e)
 {
     B t;
     A s;

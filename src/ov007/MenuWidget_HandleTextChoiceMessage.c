@@ -62,7 +62,7 @@ extern u8 func_ov007_021361a4(u32 m, u32 i);
 extern void UiText_SetMessage(B *b, u32 id, u32 z);
 extern s32 func_02085498(u32 id, u32 v);
 extern void HitRects_Add(void *p, Rc *r, u32 n);
-extern void func_ov007_02136a64(O *o, u32 idx);
+extern void MenuWidget_SetTextChoiceSelection(O *o, u32 idx);
 extern void UiObj_ConfigureTransitions(O *o, T *t);
 extern void UiObj_ShowTree(O *o);
 extern void HitRects_Register(void *p);
@@ -132,7 +132,7 @@ b2:
 c2:
             if (i < 3) goto b2;
         }
-        func_ov007_02136a64(o, arg[1]);
+        MenuWidget_SetTextChoiceSelection(o, arg[1]);
         tmp = gMenuWidgetTextChoiceTransitionStorage;
         UiObj_ConfigureTransitions(o, &tmp);
         UiObj_ShowTree(o);

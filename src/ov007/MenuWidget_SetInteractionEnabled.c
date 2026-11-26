@@ -8,7 +8,7 @@ typedef struct {
     u32 b4 : 1;
     u32 b5 : 1;
 } O;
-void func_ov007_0213dd40(O *o, u32 b)
+void MenuWidget_SetInteractionEnabled(O *o, u32 b)
 {
     u32 v;
     if (o == 0) return;

@@ -12,7 +12,7 @@ extern u8 *func_020cb344(u32 a);
 extern void UiImage_SetTextureRectIndex(u32 a, u32 b);
 extern void UiImage_SetPaletteIndex(u32 a, u32 b);
 
-void func_ov007_02136964(u32 a, u32 b, u32 i)
+void MenuWidget_ApplyImageStyle(u32 a, u32 b, u32 i)
 {
     E *t;
     u8 *p;

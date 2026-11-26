@@ -11,7 +11,7 @@ extern void UiImage_SetTextureRectIndex(Ent *e, u32 a);
 extern void UiImage_SetPaletteIndex(Ent *e, u32 a);
 
 #pragma opt_lifetimes off
-BOOL func_ov007_0213f8f0(u8 *p, u8 *base, u32 unused, u32 idx)
+BOOL MenuWidget_DrawMaskedIconListItem(u8 *p, u8 *base, u32 unused, u32 idx)
 {
     s16 r[4];
     Q *q;

@@ -20,7 +20,7 @@ extern void func_ov007_0213622c(u8 *a, u8 *b, u32 c, u32 d);
 extern u32 func_ov007_0213e2a4(u32 a);
 extern u8 (gMenuWidgetPanelImagePresets)[];
 extern u8 (gMenuWidgetPanelImageElementIds)[];
-extern Q (data_ov007_021424d0)[][3];
+extern Q (gMenuWidgetPanelVisibilityPresets)[][3];
 extern u8 (data_ov007_02142770)[];
 extern u8 (data_ov007_02142778)[];
 extern u8 (data_ov007_02142970)[];
@@ -75,7 +75,7 @@ b1:
     i++;
 c1:
     if (i < 4) goto b1;
-    q = data_ov007_021424d0[r5];
+    q = gMenuWidgetPanelVisibilityPresets[r5];
     i = 0;
     z = i;
     goto c2;

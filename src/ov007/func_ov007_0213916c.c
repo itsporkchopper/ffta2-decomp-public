@@ -15,7 +15,7 @@ typedef struct P {
 } P;
 
 extern O *UiElement_FindById(void *a, u32 b);
-extern void func_ov007_02136964(O *o, u32 v);
+extern void MenuWidget_ApplyImageStyle(O *o, u32 v);
 
 void func_ov007_0213916c(u8 *a, u32 b, u32 c)
 {
@@ -28,7 +28,7 @@ void func_ov007_0213916c(u8 *a, u32 b, u32 c)
     *(u16 *)(a + 0x86) = c;
     o = UiElement_FindById(a + 0x24, 0x51);
     if (b == 7) {
-        func_ov007_02136964(o, c);
+        MenuWidget_ApplyImageStyle(o, c);
         f = 1;
     }
     o->f = f;

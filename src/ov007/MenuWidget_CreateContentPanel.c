@@ -5,7 +5,7 @@ extern void MenuWidget_HandleContentPanelMessage(void);
 
 typedef struct { u32 x; void *p; u32 y; } T;
 
-void func_ov007_02139504(u8 a, u16 b)
+void MenuWidget_CreateContentPanel(u8 a, u16 b)
 {
     T t;
     struct { u8 a; u16 b; } args;

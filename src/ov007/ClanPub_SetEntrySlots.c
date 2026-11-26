@@ -11,7 +11,7 @@ typedef struct ClanPubEntrySlotView {
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_020f560c(u32 id, u32 *p, u32 n);
-extern void func_ov007_021341d4(u8 *a, s32 idx);
+extern void ClanPub_UpdateEntryEvaluation(u8 *a, s32 idx);
 
 void ClanPub_SetEntrySlots(u8 *window, s32 entryIndex, u32 *src, s32 requestedSlotCount, s32 flag)
 {
@@ -54,5 +54,5 @@ end:
     if (entryIndex < 0) {
         return;
     }
-    func_ov007_021341d4(window, entryIndex);
+    ClanPub_UpdateEntryEvaluation(window, entryIndex);
 }

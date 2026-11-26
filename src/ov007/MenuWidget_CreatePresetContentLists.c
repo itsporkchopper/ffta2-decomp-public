@@ -15,7 +15,7 @@ typedef struct {
     u8 pad12[0xe];
 } Msg;
 
-void func_ov007_0213bbec(u16 a, u8 b)
+void MenuWidget_CreatePresetContentLists(u16 a, u8 b)
 {
     struct { u32 x; Msg *p; u32 y; } w;
     Msg m;

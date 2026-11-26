@@ -27,7 +27,7 @@ typedef struct {
     u8 g, h, pad12[2];
     u32 i, j, k;
 } Sr;
-void func_ov007_0213b2e4(D *d, Sr *s) {
+void MenuWidget_CopyContentListsParameters(D *d, Sr *s) {
     d->f84 = s->a;
     d->f86 = s->b;
     d->f87 = s->c;

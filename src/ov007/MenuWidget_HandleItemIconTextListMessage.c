@@ -12,7 +12,7 @@ extern void UiList_SetItemDrawCallback(u32 a, void *b);
 extern void UiText_SetMessage(u8 *e, u32 a, u32 b);
 extern u32 Mem_AllocFromHeap(u32 a, u32 b, u32 c, u32 d);
 extern void Mem_Free(u32 a);
-extern void func_ov007_0213f250(u8 *p, u32 id);
+extern void MenuWidget_PopulateItemIconTextList(u8 *p, u32 id);
 extern BOOL MenuWidget_DrawItemIconTextListItem(u8 *p, u8 *base, u32 unused, s32 idx);
 extern u32 ResourceLoad_Start(u8 *a, u32 b, u8 *c);
 extern u32 func_020e524c(u32 a);
@@ -47,7 +47,7 @@ s32 MenuWidget_HandleItemIconTextListMessage(u8 *p, u32 *m)
         UiList_SetItemDrawCallback(v, MenuWidget_DrawItemIconTextListItem);
         UiText_SetMessage(UiElement_FindById(p + 0x24, 9), 0x42a5, 0);
         *(u32 *)(p + 0xa8) = Mem_AllocFromHeap(5, 0x300, 5, *(u32 *)(p + 0x80) = 0);
-        func_ov007_0213f250(p, a[0]);
+        MenuWidget_PopulateItemIconTextList(p, a[0]);
         *(u32 *)(p + 0xb0) = ResourceLoad_Start(data_ov007_021427c8, 1, p);
         UiObj_SetRect(p, c->a, c->b, c->c, c->d);
         break;

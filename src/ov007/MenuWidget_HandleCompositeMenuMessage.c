@@ -63,13 +63,13 @@ extern void UiObj_ShowTree(void *o);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 func_ov007_021362d0(u32 a, u32 b);
 extern void func_ov007_0213cbf0(void *o, void *a, void *b);
-extern void func_ov007_0213b2e4(void *a, void *b);
+extern void MenuWidget_CopyContentListsParameters(void *a, void *b);
 extern void MenuWidget_RefreshContentLists(void *a);
 extern void MenuWidget_SetNumberRowValue(void *a, u32 b);
 extern void MenuWidget_UpdateNumberRowImage(void *a, u32 b);
 extern void MenuWidget_Dismiss(void *a);
-extern void *func_ov007_02139504(u32 a, u32 b);
-extern void *func_ov007_0213bb5c(u8 a, u8 b, u16 c, u32 d, u32 e, u8 f, u32 g, u32 h, u32 i);
+extern void *MenuWidget_CreateContentPanel(u32 a, u32 b);
+extern void *MenuWidget_CreateContentLists(u8 a, u8 b, u16 c, u32 d, u32 e, u8 f, u32 g, u32 h, u32 i);
 extern void *MenuWidget_CreateNumberRow(u32 a, u32 b);
 extern void *MenuWidget_CreateHitRegion(void);
 extern u32 MenuWidget_IsReady(void *a);
@@ -130,7 +130,7 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
         }
         contentUpdate.iconSourceData = (u32)window + 0x92;
         contentUpdate.previewResourceLoadGroup = (u32)window->resourceLoadGroup;
-        func_ov007_0213b2e4(window->contentLists, &contentUpdate);
+        MenuWidget_CopyContentListsParameters(window->contentLists, &contentUpdate);
         MenuWidget_RefreshContentLists(window->contentLists);
         if (window->numberRow != 0) {
             MenuWidget_SetNumberRowValue(window->numberRow, window->pageCount);
@@ -152,7 +152,7 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
         if (window->contentPanel != 0) {
             MenuWidget_Dismiss(window->contentPanel);
         }
-        window->contentPanel = func_ov007_02139504(window->f84, window->f86);
+        window->contentPanel = MenuWidget_CreateContentPanel(window->f84, window->f86);
         if (!window->fc_4) {
             if (window->contentLists != 0) {
                 MenuWidget_Dismiss(window->contentLists);
@@ -161,7 +161,7 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
             if (window->fd0 != 9) {
                 secondarySourceData = (u32)window + 0xb0;
             }
-            window->contentLists = func_ov007_0213bb5c(window->f84, r4, window->f86, d, e, *((u8 *)window + 0x91), (u32)window + 0x92, secondarySourceData, (u32)window->resourceLoadGroup);
+            window->contentLists = MenuWidget_CreateContentLists(window->f84, r4, window->f86, d, e, *((u8 *)window + 0x91), (u32)window + 0x92, secondarySourceData, (u32)window->resourceLoadGroup);
             if (window->pageCount > 1) {
                 if (window->numberRow != 0) {
                     MenuWidget_Dismiss(window->numberRow);

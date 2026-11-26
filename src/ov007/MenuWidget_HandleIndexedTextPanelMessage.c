@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_ov007_02136df4(void *p, u32 i);
+extern void MenuWidget_UpdateIndexedTextPanel(void *p, u32 i);
 extern void UiObj_ShowTree(void *p);
 extern void UiObj_HideTree(void *p);
 extern void UiObj_Destroy(void *p);
@@ -19,7 +19,7 @@ u32 MenuWidget_HandleIndexedTextPanelMessage(MenuWidgetIndexedTextPanelView *win
         ((u8 *)window)[0x7c] = 3;
         ((u8 *)window)[0x84] = initArgs[0];
         UiTextPanel_Show(1, 0x63, 0x4274, 0);
-        func_ov007_02136df4(window, ((u8 *)window)[0x84]);
+        MenuWidget_UpdateIndexedTextPanel(window, ((u8 *)window)[0x84]);
         UiObj_ShowTree(window);
         break;
     }

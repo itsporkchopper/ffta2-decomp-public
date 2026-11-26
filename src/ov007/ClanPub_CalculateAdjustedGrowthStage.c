@@ -6,7 +6,7 @@ extern u32 _fmul(u32 a, u32 b);
 extern s32 _ffix(u32 a);
 extern u32 _fflt(s32 a);
 
-s32 func_ov007_021334e8(u32 a, u32 id, s32 flag)
+s32 ClanPub_CalculateAdjustedGrowthStage(u32 a, u32 id, s32 flag)
 {
     s32 v = Unit_GetProperty(a, 0xe);
     u32 m = func_ov007_02133480(a, id, flag);

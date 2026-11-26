@@ -43,7 +43,7 @@ extern void UiObj_Destroy(void *p);
 extern u32 Stub_ReturnZero(P *p, u32 v);
 extern u32 func_020e51f0(u32 a, void *b);
 extern u32 func_ov007_02140504(u32 a, Fl *b);
-extern u32 func_ov007_02140004(void *a, s32 b, u32 c, P *d, Fl *e);
+extern u32 MenuWidget_CreateMaskedIconList(void *a, s32 b, u32 c, P *d, Fl *e);
 extern void UiTextPanel_SetGroupOffset(s32 a, s32 b, s32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern u32 func_ov007_0213f7c8(u32 a, u32 b);
@@ -133,7 +133,7 @@ u32 func_ov007_0214116c(P *p, M *m)
         loc.b0 = p->f72c.b5;
         loc.b1 = p->f72c.b6;
         p->obj[6] = func_ov007_02140504(r4, &loc);
-        p->obj[5] = func_ov007_02140004(p->cells, p->f704, r4, p, &loc);
+        p->obj[5] = MenuWidget_CreateMaskedIconList(p->cells, p->f704, r4, p, &loc);
         UiTextPanel_SetGroupOffset(0, 0, -0x36);
         UiTextPanel_SetGroupOffset(2, 0, 0xad);
         if (p->f72c.b4 == 0) {

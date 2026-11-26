@@ -15,7 +15,7 @@ extern u8 *func_020cbac8(void);
 extern u8 *func_020cbab8(void);
 extern void ClanPub_BuildEntryEvaluationSummary(u8 *out, u32 id, u8 *ent, u8 *arr, u32 cnt);
 
-void func_ov007_021341d4(u8 *a, s32 idx)
+void ClanPub_UpdateEntryEvaluation(u8 *a, s32 idx)
 {
     s32 off;
     E *e;

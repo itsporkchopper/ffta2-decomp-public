@@ -83,7 +83,7 @@ extern u32 ClanPub_GetResource(void);
 extern u8 *ClanPub_GetSelectedEntry(S *a);
 extern u32 ClanPub_CreateEntryHeader(u32 a, u32 b, u32 c, u32 d);
 extern void ClanPub_SuspendMapCursor(void);
-extern void func_ov007_0213dd40(u32 a, u32 b);
+extern void MenuWidget_SetInteractionEnabled(u32 a, u32 b);
 extern void func_0208a49c(u32 a, u32 b, u32 c, u32 d);
 
 u32 ClanPub_SetState(S *a, u32 state)
@@ -205,14 +205,14 @@ u32 ClanPub_SetState(S *a, u32 state)
     case 12:
         switch (a->f7d) {
         case 1:
-            func_ov007_0213dd40(a->f2c8, 0);
+            MenuWidget_SetInteractionEnabled(a->f2c8, 0);
             a->f7f = 8;
             break;
         case 2:
             a->f7f = 8;
             break;
         case 3:
-            func_ov007_0213dd40(a->f2c8, 0);
+            MenuWidget_SetInteractionEnabled(a->f2c8, 0);
             a->f7f = 8;
             break;
         }

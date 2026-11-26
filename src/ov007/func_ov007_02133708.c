@@ -17,7 +17,7 @@ extern u32 _fdiv(u32 a, u32 b);
 extern u32 _ffixu(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u16 func_ov007_0213300c(u8 *a, u32 b);
-extern s32 func_ov007_021334e8(u32 a, u32 id, s32 flag);
+extern s32 ClanPub_CalculateAdjustedGrowthStage(u32 a, u32 id, s32 flag);
 extern u32 gClanPubSlotEvaluationWeights[];
 extern u8 gClanPubSlotEvaluationThresholds[];
 
@@ -87,7 +87,7 @@ body:
             }
             d = y / 10;
             x = p[2] * func_ov007_0213300c(p, 1) / 100;
-            y = func_ov007_021334e8(*(u32 *)e, id, 0);
+            y = ClanPub_CalculateAdjustedGrowthStage(*(u32 *)e, id, 0);
             if (x - y > 0) {
                 d += x - y;
             }

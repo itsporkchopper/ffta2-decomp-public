@@ -20,7 +20,7 @@ typedef struct {
     u32 f1c;
 } Msg;
 
-void func_ov007_0213bb5c(u8 a, u8 b, u16 c, u32 d, u32 e, u8 f, u32 g, u32 h, u32 i)
+void MenuWidget_CreateContentLists(u8 a, u8 b, u16 c, u32 d, u32 e, u8 f, u32 g, u32 h, u32 i)
 {
     struct { u32 x; Msg *p; u32 y; } w;
     Msg m;

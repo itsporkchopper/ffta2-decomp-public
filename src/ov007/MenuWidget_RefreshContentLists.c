@@ -4,7 +4,7 @@
 extern void MenuWidget_SetupStringList(void *, u32, u32);
 extern void MenuWidget_SetupIconTextList(void *);
 extern void MenuWidget_SetupUnitPreviewList(void *);
-extern void func_ov007_0213a268(void *, u32);
+extern void MenuWidget_SetContentListView(void *, u32);
 extern u8 ItemIcon_CopyTextureAndGetPaletteIndex(u8 *, u32);
 extern void func_020b3be0(u32, u32, u32, u32);
 
@@ -77,7 +77,7 @@ void MenuWidget_RefreshContentLists(MenuWidgetContentListsAccess *window)
     c2:
         if (iconIndex < window->secondaryIconSourceData[8]) goto b2;
     }
-    func_ov007_0213a268(window, window->f87);
+    MenuWidget_SetContentListView(window, window->f87);
     func_020b3be0(window->stringListState, window->f1d7, window->f1d7, 0);
     if (window->f86 != 0 && window->f86 != 7) {
         u32 previewIndex = window->f30a;

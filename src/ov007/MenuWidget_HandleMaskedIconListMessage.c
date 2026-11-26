@@ -9,7 +9,7 @@ typedef struct Ob { u8 pad[0xc]; s16 a; s16 b; u16 c; u16 d; u32 e; } Ob;
 typedef struct Tg { u8 pad[0x7c]; u32 f7c; } Tg;
 
 extern Tbl data_ov007_02142800;
-extern void func_ov007_0213f8f0();
+extern void MenuWidget_DrawMaskedIconListItem();
 extern Rc *UiElements_BuildFromLayout(u8 *p, u32 a, u32 b, u8 *c);
 extern Ob *UiElement_FindById(u8 *p, u32 i);
 extern void UiList_SetItemDrawCallback(u32 a, void *b);
@@ -44,7 +44,7 @@ s32 MenuWidget_HandleMaskedIconListMessage(u8 *p, s32 *m)
         }
         o = UiElement_FindById(p + 0x24, 0);
         *(u32 *)(p + 0x88) = o->e;
-        UiList_SetItemDrawCallback(*(u32 *)(p + 0x88), func_ov007_0213f8f0);
+        UiList_SetItemDrawCallback(*(u32 *)(p + 0x88), MenuWidget_DrawMaskedIconListItem);
         func_020b3be0(*(u32 *)(p + 0x88), 0, a->b, 0);
         *(s16 *)(p + 0x8c) = o->a;
         *(s16 *)(p + 0x8e) = o->b;

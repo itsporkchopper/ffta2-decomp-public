@@ -7,7 +7,7 @@ extern u32 ClanPub_CalculateAverageSlotGrowthStage(u8 *e);
 extern BOOL func_ov007_02133120(u16 *p, s32 a, s32 lim);
 extern u32 _ffltu(u32 v);
 extern u32 _fdiv(u32 a, u32 b);
-extern u32 func_ov007_021334e8(u32 a, u32 id, s32 flag);
+extern u32 ClanPub_CalculateAdjustedGrowthStage(u32 a, u32 id, s32 flag);
 extern u32 _fflt(s32 v);
 extern u32 _fmul(u32 a, u32 b);
 extern u32 _fadd(u32 a, u32 b);
@@ -59,7 +59,7 @@ b2:
         slotUnit = *(u32 *)slot;
         if (slotUnit != 0) {
             contributionBits = _fdiv(_ffltu(entry[0x48]), _ffltu(entry[0x49]));
-            contributionBits = _fmul(contributionBits, _fflt(func_ov007_021334e8(slotUnit, id, i == 0)));
+            contributionBits = _fmul(contributionBits, _fflt(ClanPub_CalculateAdjustedGrowthStage(slotUnit, id, i == 0)));
             contributionBits = _fmul(contributionBits, gClanPubSlotContributionWeights[slot[0xb]]);
             weightedSumBits = _fadd(weightedSumBits, contributionBits);
         }

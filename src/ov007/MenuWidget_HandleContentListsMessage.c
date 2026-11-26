@@ -79,7 +79,7 @@ extern void *UiElements_BuildFromLayout(void *a, void *b, u32 c, void *d);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern u32 *UiElement_FindById(void *, u32);
 extern void UiElement_SetVisibleWithChildren(void *, u32);
-extern void func_ov007_0213b2e4(void *, void *);
+extern void MenuWidget_CopyContentListsParameters(void *, void *);
 extern u8 func_ov007_02136894(u32, void *, void *, u32);
 extern u32 Mem_AllocFromHeap(u32, u32, u32, u32);
 extern void Mem_Free(void *);
@@ -175,7 +175,7 @@ u32 MenuWidget_HandleContentListsMessage(MenuWidgetContentListsAccess *window, M
         *(u32 *)((u8 *)window + 0x2ec) = 0;
         window->f2ec_5 = 0;
         window->attachedTextRow = 0;
-        func_ov007_0213b2e4(window, initArgs);
+        MenuWidget_CopyContentListsParameters(window, initArgs);
         window->textPanelId = 0x61;
         window->f1d4 = 0x62;
         window->panelMessageId = 0x23de;

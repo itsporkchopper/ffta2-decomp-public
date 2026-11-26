@@ -53,7 +53,7 @@ extern u32 func_021064cc(u32 a);
 extern u32 func_ov007_02137cb8(u32 a, u32 b);
 extern u32 func_ov007_02137c60(u32 a);
 extern void func_ov007_02137fc4(A *a, u32 b);
-extern void func_ov007_02138278(A *a);
+extern void MenuWidget_ApplyListSelectionState(A *a);
 extern void UiObj_SetRect(A *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ShowTree(A *a);
 extern void MenuWidget_Dismiss(void *p);
@@ -63,7 +63,7 @@ extern u32 func_ov007_02137c84(u32 a, u32 b);
 extern void *MenuWidget_CreateList(u32 a, u32 b, It *c);
 extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, u32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
-extern void func_ov007_0213dd40(void *p, u32 a);
+extern void MenuWidget_SetInteractionEnabled(void *p, u32 a);
 extern u32 MenuWidget_IsReady(void *p);
 extern void MenuWidget_CloseTree(void *p);
 extern void UiTextPanel_HideById(u32 a);
@@ -75,15 +75,15 @@ extern u32 Touch_GetFlags(void);
 extern u32 UiTextPanel_GetTouchStateById(u32 a);
 extern u32 Touch_GetPos(u8 *a, u8 *b);
 extern s32 HitRects_FindAt(void *a, u32 b, u32 c, u32 d);
-extern void func_ov007_02136a64(void *p, u32 a);
-extern void func_ov007_021371d0(void *p, It *e, u32 c);
+extern void MenuWidget_SetTextChoiceSelection(void *p, u32 a);
+extern void MenuWidget_ApplyListRecord(void *p, It *e, u32 c);
 extern void Sound_PlayMenuEffect(u32 a);
-extern void func_ov007_02136df4(void *p, u32 a);
+extern void MenuWidget_UpdateIndexedTextPanel(void *p, u32 a);
 extern u32 func_020f8780(u32 a, u32 b);
 extern u32 func_02106518(u32 a, u32 b);
 extern void func_ov007_021380c8(A *a);
 extern void Sound_PlayMenuHenseiEffect(u32 a);
-extern u16 func_ov007_02137c24(void *p);
+extern u16 MenuWidget_GetListVisibleColumnBaseIndex(void *p);
 extern void UiObj_Destroy(void *p);
 extern u32 Stub_ReturnZero(A *a, u32 b);
 
@@ -129,7 +129,7 @@ u32 MenuWidget_HandleListSelectionMessage(A *a, u32 *m)
         a->f85 = func_ov007_02137cb8(a->mode, r);
         a->f86 = func_ov007_02137c60(a->mode);
         func_ov007_02137fc4(a, 0);
-        func_ov007_02138278(a);
+        MenuWidget_ApplyListSelectionState(a);
         UiObj_SetRect(a, 0, 0, 0x100, 0xc0);
         UiObj_ShowTree(a);
         break;
@@ -161,7 +161,7 @@ u32 MenuWidget_HandleListSelectionMessage(A *a, u32 *m)
         break;
     case 8:
         if (a->pb4 != 0) {
-            func_ov007_0213dd40(a->pb4, a->b5 == 0);
+            MenuWidget_SetInteractionEnabled(a->pb4, a->b5 == 0);
         }
         if (a->b5 == 0) {
             if (a->b0 == 0) {
@@ -260,10 +260,10 @@ u32 MenuWidget_HandleListSelectionMessage(A *a, u32 *m)
                     }
                     if (r6 != 0) {
                         if (a->pac != 0) {
-                            func_ov007_02136a64(a->pac, a->s->cur);
+                            MenuWidget_SetTextChoiceSelection(a->pac, a->s->cur);
                         }
                         if (a->pb4 != 0) {
-                            func_ov007_021371d0(a->pb4, &a->s->e[a->s->cur], 0);
+                            MenuWidget_ApplyListRecord(a->pb4, &a->s->e[a->s->cur], 0);
                         }
                         Sound_PlayMenuEffect(8);
                     }
@@ -274,7 +274,7 @@ u32 MenuWidget_HandleListSelectionMessage(A *a, u32 *m)
                         a->f85 = 0;
                     }
                     r5 = func_ov007_02137c84(a->mode, a->f85);
-                    func_ov007_02136df4(a->pb0, r5);
+                    MenuWidget_UpdateIndexedTextPanel(a->pb0, r5);
                     r7 = a->mode;
                     if (data_ov007_02142970[0] == 0) {
                         func_020f8780(r7, r5);
@@ -282,7 +282,7 @@ u32 MenuWidget_HandleListSelectionMessage(A *a, u32 *m)
                         func_02106518(r7, r5);
                     }
                     func_ov007_021380c8(a);
-                    func_ov007_021371d0(a->pb4, &a->s->e[a->s->cur], 0);
+                    MenuWidget_ApplyListRecord(a->pb4, &a->s->e[a->s->cur], 0);
                     Sound_PlayMenuHenseiEffect(3);
                 }
                 if (a->s->e[a->s->cur].w2 == 0) {
@@ -298,7 +298,7 @@ u32 MenuWidget_HandleListSelectionMessage(A *a, u32 *m)
         case 0x8000:
             it = &a->s->e[a->s->cur];
             it->w6 = m[2];
-            it->w4 = func_ov007_02137c24(a->pb4);
+            it->w4 = MenuWidget_GetListVisibleColumnBaseIndex(a->pb4);
             it->b1 = it->w6 - it->w4;
             break;
         case 0x8001:

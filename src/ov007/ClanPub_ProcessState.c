@@ -47,7 +47,7 @@ extern BOOL func_ov007_02133fdc(ClanPubStateAccess *a);
 extern void func_ov007_0213413c(ClanPubStateAccess *a, u32 b);
 extern BOOL func_ov007_0213dca8(u32 a, ClanPubWidgetEventAccess *b);
 extern void ClanPub_HandleUnitScrollInput(ClanPubStateAccess *a);
-extern void func_ov007_0213dd40(u32 a, u32 b);
+extern void MenuWidget_SetInteractionEnabled(u32 a, u32 b);
 extern void func_ov007_02134040(ClanPubStateAccess *a);
 extern void func_ov007_021340a4(ClanPubStateAccess *a);
 extern BOOL func_020f5230(u32 a);
@@ -116,7 +116,7 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
         switch (eventKind) {
         case 1:
         case 2:
-            func_ov007_0213dd40(window->f2c8, 0);
+            MenuWidget_SetInteractionEnabled(window->f2c8, 0);
             window->b3 = 0;
             return 6;
         case 6:
@@ -127,7 +127,7 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
         case 7:
             window->idx = event.value;
             entryChecksPassed = 1;
-            func_ov007_0213dd40(window->f2c8, 0);
+            MenuWidget_SetInteractionEnabled(window->f2c8, 0);
             window->b3 = 0;
             if (func_020f5230(window->ids[window->idx]) != 0) {
                 entryChecksPassed = 0;
@@ -169,7 +169,7 @@ u32 ClanPub_ProcessState(ClanPubStateAccess *window)
         case 7:
             break;
         }
-        func_ov007_0213dd40(window->f2c8, 1);
+        MenuWidget_SetInteractionEnabled(window->f2c8, 1);
         return 5;
     case 7:
         if (window->delayCounter != 0) {
@@ -262,12 +262,12 @@ end12:
             }
             switch (window->f7d) {
             case 1:
-                func_ov007_0213dd40(window->f2c8, 1);
+                MenuWidget_SetInteractionEnabled(window->f2c8, 1);
                 return 5;
             case 2:
                 return 3;
             case 3:
-                func_ov007_0213dd40(window->f2c8, 1);
+                MenuWidget_SetInteractionEnabled(window->f2c8, 1);
                 return 5;
             }
         }

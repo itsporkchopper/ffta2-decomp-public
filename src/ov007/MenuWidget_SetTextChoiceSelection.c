@@ -6,7 +6,7 @@ extern u32 MenuWidget_CollectTextChoiceElements(u8 *p, u32 *out);
 #pragma opt_propagation off
 typedef struct { u32 pad[2]; u32 pad2 : 27; u32 f : 1; } B;
 
-void func_ov007_02136a64(u8 *p, u32 idx)
+void MenuWidget_SetTextChoiceSelection(u8 *p, u32 idx)
 {
     u32 arr[3];
     u32 n; s32 i;

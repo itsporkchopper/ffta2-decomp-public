@@ -4,7 +4,7 @@ extern void MI_CpuCopy8(void *a, void *b, u32 n);
 extern void func_ov007_02136fd0(void *p, void *q, u32 r);
 extern void MenuWidget_ApplyListImagePreset(void *p, u32 i);
 
-void func_ov007_021371d0(u8 *p, u8 *q, u32 r)
+void MenuWidget_ApplyListRecord(u8 *p, u8 *q, u32 r)
 {
     if (q[0] >= 10) return;
     MI_CpuCopy8(q, p + 0x88, 0xc);

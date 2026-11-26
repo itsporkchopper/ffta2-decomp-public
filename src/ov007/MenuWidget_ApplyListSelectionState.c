@@ -35,7 +35,7 @@ typedef struct A {
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
-void func_ov007_02138278(A *a)
+void MenuWidget_ApplyListSelectionState(A *a)
 {
     s32 i;
     s32 j;
