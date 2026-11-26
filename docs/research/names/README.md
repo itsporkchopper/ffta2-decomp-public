@@ -254,3 +254,9 @@ all 79 linked data exports.
 The [World Map resource key ROM gate](ov003_worldmap_data_03_full_gate.json)
 passed at `26584983`, verifying three exact C source hashes and
 all 79 linked data exports against the preceding build.
+
+[World Map event and auction helpers](ov003_worldmap_helpers_03_author_b1_evidence.md)
+records eleven function names and the existing hold on the three-choice menu.
+The [independent review](ov003_worldmap_helpers_03_independent_sdk_verdict.json)
+and [application receipt](ov003_worldmap_helpers_03_root_apply_receipt.json)
+cover sixteen affected C files and 52 identifier substitutions.

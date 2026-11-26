@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/final_metadata.json",
+    "sha256": "e7660f5021d1b4daaffd2638800d664fff64c86610be666a5289f58ea6a1912e",
+    "bytes": 3863
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/inventory.tsv",
+    "sha256": "a18d3d1765898e91ee01bf5f7f3f3d92034fb38fcec845516ab59627c98415cf",
+    "bytes": 33872
+  },
+  "author_artifacts179": 179,
+  "author_core_pins": 13,
+  "table": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/out.tsv",
+    "sha256": "c539a6ed32d3877a3282849491d0e8dcc5b7242ed2a721bcd86e30b2755283ed",
+    "bytes": 4928
+  },
+  "independent_complete_semantic_and_ROM_screen": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/early_semantics.json",
+    "sha256": "85761665a535d6747c7166e177c3583605bd6405bbec70f57339f459a0baa3ce",
+    "bytes": 218524
+  },
+  "source_projection": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/source_projection.json",
+    "sha256": "1f916adeed025a179ab17c93ea4a539b9f30e9dfc7b554523d1a22e79688183f",
+    "bytes": 2454309
+  },
+  "metric_precision": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/metric_precision.json",
+    "sha256": "55cc59a1c15ab888dd14dbd176e93865dcff839a59635fef1955780b76f2e8e6",
+    "bytes": 1944
+  },
+  "models49": 49,
+  "original_images21": 21,
+  "original_envelopes49": 49,
+  "configured_outgoing_words560": 560,
+  "all_model_incoming_records839": 839,
+  "selected11_outgoing175": 175,
+  "selected11_incoming24": 24,
+  "source_effects": {
+    "C_files": 16,
+    "identifier_edits": 52,
+    "moves": 11,
+    "production_paths": 7711,
+    "macros_changed": 0,
+    "sidecars_changed": 0,
+    "exact_inverse": true
+  },
+  "data36_disjoint_stage": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/data36_disjoint_stage.json",
+    "sha256": "19726a897611a3a56446d9b5bef75851ed3c426f48aadd2f26f45fe91fb60d60",
+    "bytes": 9296
+  },
+  "current63_namespace_tables_checked": true,
+  "retained_old_canonical_drop": [
+    {
+      "line": 3061,
+      "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+      "no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+      "with_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+    }
+  ],
+  "canonical_revival_authorized": false,
+  "names_reasons_fixes": 0,
+  "ABI": "Raw per-TU declarations and signedness,physical group/bidder r0 forwarding into zero-C-operand getter calls, callback+0xc(1), nonreturning scene adapter and literal/code distinctions preserved.",
+  "limits": "Phase mismatch does not skip savedvariable0 while auction updater does. Removal-idle checks onlynode signed16+2,not allEFXstates. Auction scores/signs/sentinel32/stickytemp/uncheckednullable metadata and4seed vs5related slots retained.",
+  "compiler_native_Git_cache_source_actions": 0,
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

@@ -1,0 +1,245 @@
+{
+  "status": "EXACT_APPLIED_DATA36_DISJOINT49MODEL_STAGE",
+  "root_receipt": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/root_apply/receipt.json",
+    "sha256": "0b57c8b7491d298a7edf4b49b73bd4d8cea0d457b15ce8726a29b8321165c067"
+  },
+  "receipt_copy": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/inputs/data36_actual_apply_receipt.json",
+  "reviewed_data_table": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/reviewed.tsv",
+    "sha256": "6c5b840132abfd82ab012fe983c370ac3e5d011158010c138017fd42a9cc742b"
+  },
+  "all49_sources_unchanged": [
+    {
+      "path": "src/ov003/func_ov003_0213a920.c",
+      "sha256": "d874bdd0a0833ae6fc3e5395acccc1abcae9af0ee7c9414eba6bb6c921b19e2f"
+    },
+    {
+      "path": "src/ov003/func_ov003_0213ae04.c",
+      "sha256": "b175937062a60e5c25d49d47ad67a579bff4812e897372af581f2ca98c4a8c81"
+    },
+    {
+      "path": "src/ov003/func_ov003_0213d2dc.c",
+      "sha256": "b095057b6e59b0a74dffe162b64834e346c15c049eacf53d4503ed5552645bef"
+    },
+    {
+      "path": "src/ov003/func_ov003_0213aa0c.c",
+      "sha256": "f3982ec34082ae4100c4cbc054bf6ca315d27965bc7d3c1644dbd42d8f17e77a"
+    },
+    {
+      "path": "src/ov003/func_ov003_02139e78.c",
+      "sha256": "42c6ebe9e459b7d1ed3f987c8ac735525693f2490ef07a588e23ea1ea0923fc6"
+    },
+    {
+      "path": "src/ov003/func_ov003_0213a978.c",
+      "sha256": "7a7968f30ac720381b8e47dbf7dc239d0f0d56409e9c34403bf6f4f2ef32a66d"
+    },
+    {
+      "path": "src/ov003/func_ov003_02132fe8.c",
+      "sha256": "471cf7b10a521748c6dd6cb6b643bec42794fa68a64a47710b9daaa323af26b0"
+    },
+    {
+      "path": "src/ov003/func_ov003_02138920.c",
+      "sha256": "9d6bed4aa62a993eafa7c27dce8cf76e5ce352e800248bfd5534ddc51ebe7582"
+    },
+    {
+      "path": "src/ov003/func_ov003_0213b054.c",
+      "sha256": "9e1abccf23af19b13d19befad74d76ddb6a2bcba462d63a8f65fb80809eafcc1"
+    },
+    {
+      "path": "src/ov003/func_ov003_0213a170.c",
+      "sha256": "e187aed126795c2146eae7a5e08d04da5ea2342e40ec5762d6400ff04773aa86"
+    },
+    {
+      "path": "src/ov003/func_ov003_0213a8f0.c",
+      "sha256": "bb3e8fdcc9222b1d1ee24ae9e9779151adf32e8d1a1988c2c9e9570ca1e3bb18"
+    },
+    {
+      "path": "src/ov003/func_ov003_0213add0.c",
+      "sha256": "8d24fb82a73f7d663a2182f1d83298bc128f175a69241fb3ef075987b9869c65"
+    },
+    {
+      "path": "src/main/func_02100c54.c",
+      "sha256": "24dcedfde4c0f8479efca150d48c6e3088b978a4e2131c2ad6b1d5be893826fc"
+    },
+    {
+      "path": "src/main/func_020e8a70.c",
+      "sha256": "0e27b2222f86cdcd651de1f52d70ba6ed5835dbe2c200fa97bd65f19c72d23cd"
+    },
+    {
+      "path": "src/main/func_020e89b4.c",
+      "sha256": "7ebbc6fd5059ec19246d6531188e7c6e7c976a45903e200114340ca2759affa0"
+    },
+    {
+      "path": "src/main/func_020e8b6c.c",
+      "sha256": "9034c7dd10a0f71c0489c5430180cc04d3952d47070546963eb34784bc21b103"
+    },
+    {
+      "path": "src/main/func_02100d28.c",
+      "sha256": "127932f8060374940f39b8ff08beb58c4a29a9e283f38cdeaed025c203510641"
+    },
+    {
+      "path": "src/main/func_0201d61c.c",
+      "sha256": "54282c5b1ea4ca294e99a7a652b84a261b5c34a649c83257e02946ed13eda0d4"
+    },
+    {
+      "path": "src/main/func_020e88e8.c",
+      "sha256": "5542c1f2210a67b386019c2fa5283d3ad92a04d330b5add31485f849d657c6c6"
+    },
+    {
+      "path": "src/main/func_02091f4c.c",
+      "sha256": "e67fbff02af85881cb0b57fd61084229c52074fddf5b3ff6f1160af5960605e9"
+    },
+    {
+      "path": "src/main/func_020caa5c.c",
+      "sha256": "c9ace9b297e4565c743125cf4f08c28be9c6dc710fd20fa68d8d5eea45cf41ef"
+    },
+    {
+      "path": "src/main/func_020cb738.c",
+      "sha256": "7c6af146cc028bf854dc77a308b9114c4bbfd543eb2aedd46664d69841aea3ac"
+    },
+    {
+      "path": "src/main/func_020e8948.c",
+      "sha256": "262ea57b530389b011b424637f31bdc005a1dae2ac0a4c3363ea54a93cf6616b"
+    },
+    {
+      "path": "src/main/func_0201d62c.c",
+      "sha256": "e34d62200812c871521ab2b89fa1010a61391bbac1c221b526ee1d850eb918f7"
+    },
+    {
+      "path": "src/main/func_020cb7a8.c",
+      "sha256": "8052a8ef2faf51e6ebc35e7ec89fbb032bdad6fdc4906ee9d77fb8d513400a95"
+    },
+    {
+      "path": "src/main/func_02100c70.c",
+      "sha256": "02066b05c903e159a0462cda00efd4f9b4856f1e4a251e5d3a8b37d3ab5fbfe4"
+    },
+    {
+      "path": "src/main/func_020d3b40.c",
+      "sha256": "5410b31664e133f1439221f1ccdc71b1a4523ff3dfdcb792c14981179721c9c0"
+    },
+    {
+      "path": "src/main/func_020cb6c4.c",
+      "sha256": "7493fb5e0ab01846526c08535252a6e6365abcdd564e6a5887d32bb707bfc615"
+    },
+    {
+      "path": "src/ov003/WorldMap_TryAddBidder.c",
+      "sha256": "7ff04913e3702e3047543e2b569e37d557a12a4e8b62f95ac94a6c5be7588c9d"
+    },
+    {
+      "path": "src/main/SaveData_SetFlag.c",
+      "sha256": "9dafdc3f99796750ce616382fbbbeb68c6f1debe55a4c3c843b6c3fde3592bf9"
+    },
+    {
+      "path": "src/main/func_020cab04.c",
+      "sha256": "8c1a94daa91a2c383369b0c7957f3d039d61d59bcdf0deaa6a60faeeeaff5661"
+    },
+    {
+      "path": "src/main/SaveData_GetFlag.c",
+      "sha256": "9ec01673f19c1bb5b59e5b06cfd1b6f4b965abaeee153daed45e271198d2ec33"
+    },
+    {
+      "path": "src/main/func_020ef450.c",
+      "sha256": "b176c80eed17b0c6577a7023c3cb8fda29d45cc8bed35ecd0a9649cb0f39529a"
+    },
+    {
+      "path": "src/main/func_020caa84.c",
+      "sha256": "39492663cd4fa813eaab4f0082ce83a07ece56b9701593724d0dd901e8ac121d"
+    },
+    {
+      "path": "src/main/func_0210cec4.c",
+      "sha256": "30b739c17429609ccd0372d70bbc573a0f08a1fc56ca14aaa9522908a27ab1f6"
+    },
+    {
+      "path": "src/main/SaveData_SetByteVariable.c",
+      "sha256": "d4bf36378d0278fad1e3335ef54e252d77d083be1b30e5b56003a9be0af75c6e"
+    },
+    {
+      "path": "src/main/func_020e89a0.c",
+      "sha256": "bdf1b2085ede3957d7627d78785c0b10d98ab72992cb472d64ee4343eb7df022"
+    },
+    {
+      "path": "src/main/SaveData_GetByteVariable.c",
+      "sha256": "037b4f59d3cb7e29eba1a8a5dfdde552cf1e0f1b0de8e4f0e3dd865a483a815e"
+    },
+    {
+      "path": "src/main/func_020cad30.c",
+      "sha256": "b58488c19d6f0434c22423845294769ae3d61944ce3ef5edfab2ec0c35f936d9"
+    },
+    {
+      "path": "src/ov003/WorldMap_TravelAreaRoute.c",
+      "sha256": "8c3c643be4db39d162110865cca8ce494b262d53a13fea3e402681f6814c25cb"
+    },
+    {
+      "path": "src/ov003/WorldMap_UpdateAuctionState.c",
+      "sha256": "07c801e5cc6eafd781b13868c51343d36b9d7c4697c870483ea645c6c23c5fd3"
+    },
+    {
+      "path": "src/ov003/WorldMap_UpdateNodeStateEffect.c",
+      "sha256": "88a9acbe492f6c21b5d4a793afaccd9581a21dd57ffd649c9d1d7c1962f46524"
+    },
+    {
+      "path": "src/ov003/WorldMap_RunNodeMenu.c",
+      "sha256": "19a29097bbc7eb63acfc7e8d37794c65b388b9829f7fdc5f73aba7f0b0e434e8"
+    },
+    {
+      "path": "src/ov003/WorldMap_ReleaseNodeStateEffect.c",
+      "sha256": "b7d83ed0bb0d4ac9eb7d54c4207c331c630c77b7e4fe8c17cdfb447ba3631b0c"
+    },
+    {
+      "path": "src/ov003/WorldMap_TravelWorldRoute.c",
+      "sha256": "d60138b7941c16a628b4c2274516bbcd3982159f702beaf6c42a760172ccf239"
+    },
+    {
+      "path": "src/ov003/WorldMap_PlayFlaggedMusicAndEffect.c",
+      "sha256": "8a3f35f7e1089760c27a09bc2efdb9803faeb4052bbc738c3536e98e78cb6dd2"
+    },
+    {
+      "path": "src/ov003/WorldMap_UpdateNodeStateEffects.c",
+      "sha256": "6857152a5fc7fb8845941195f0aca266f594823f073ff1674f5723e6ad645377"
+    },
+    {
+      "path": "src/ov003/WorldMap_RunAreaMap.c",
+      "sha256": "20270f5235a0bfebe98cc0a599d71c4f9f606194521e9d2c486b8a6172962fc4"
+    },
+    {
+      "path": "src/ov003/WorldMap_RunMenu.c",
+      "sha256": "b6fdf328c67adb800b02764d898f3d024cf5fc7c27b6a06fd0d175cdd77b5ace"
+    }
+  ],
+  "namespace": [
+    {
+      "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "initial_sha256": "2f2bb47a2f73734de22e04a3e2142965c8e777ee4c8ee1c173ece9fde4135a00",
+      "current_sha256": "3723604c8d1c6ddef95a1265ae90df4b719a2caea250d56c4e217bb8a4be9961",
+      "initial_unchanged_prefix": false
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/relocs.txt",
+      "initial_sha256": "3b5252453fae91fa658489b9e49914352b511407ae7577c521f7210b6cc0fe80",
+      "current_sha256": "3b5252453fae91fa658489b9e49914352b511407ae7577c521f7210b6cc0fe80",
+      "initial_unchanged_prefix": true
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/delinks.txt",
+      "initial_sha256": "8762bafbfbdc1874f28f086c0b9faf4a4c9b31e7c16adf8998c61c0f34efd268",
+      "current_sha256": "8762bafbfbdc1874f28f086c0b9faf4a4c9b31e7c16adf8998c61c0f34efd268",
+      "initial_unchanged_prefix": true
+    },
+    {
+      "path": "tools/renames.txt",
+      "initial_sha256": "4840f9f934af8c6a1f2dec8f5d3f779d2946a183441725f7e5484b7039ae79e2",
+      "current_sha256": "34c20cd121f6cb6a4e22c49a1646461dbb6028a68166bc19c29a1fae1d8fa980",
+      "initial_unchanged_prefix": true
+    },
+    {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "initial_sha256": "7070c9f94e57ebf9fe78f7edf0c3146fabfafddfb4ed574e078de20610f03f70",
+      "current_sha256": "7070c9f94e57ebf9fe78f7edf0c3146fabfafddfb4ed574e078de20610f03f70",
+      "initial_unchanged_prefix": true
+    }
+  ],
+  "only_data_symbol_names_changed_in_ov003_config": true,
+  "code5eb41_cursorScope_gate_pending_at_Root_notice": true,
+  "no_new_compiler_or_native": true
+}

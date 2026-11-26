@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "decision": "APPROVED_EXACT11_FUNCTION_ALIASES_KEEP_EXISTING_CANONICAL_HOLD",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/final_metadata.json",
+    "sha256": "e7660f5021d1b4daaffd2638800d664fff64c86610be666a5289f58ea6a1912e",
+    "bytes": 3863
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/inventory.tsv",
+    "sha256": "a18d3d1765898e91ee01bf5f7f3f3d92034fb38fcec845516ab59627c98415cf",
+    "bytes": 33872
+  },
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/out.tsv",
+    "sha256": "c539a6ed32d3877a3282849491d0e8dcc5b7242ed2a721bcd86e30b2755283ed",
+    "bytes": 4928
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/reviewed.tsv",
+    "sha256": "c539a6ed32d3877a3282849491d0e8dcc5b7242ed2a721bcd86e30b2755283ed",
+    "bytes": 4928
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/proofs.json",
+    "sha256": "34e642f1fd98c0368843ba8416473cb3202f8a94d9c6030b0a702cbf273f6d1e",
+    "bytes": 3635
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/report.md",
+    "sha256": "ec2c8994f8eb52b52a0d3835222c4a128afab0d8160d49d8d42a4d563d169d08",
+    "bytes": 1373
+  },
+  "metric_precision": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/metric_precision.json",
+    "sha256": "55cc59a1c15ab888dd14dbd176e93865dcff839a59635fef1955780b76f2e8e6",
+    "bytes": 1944
+  },
+  "accepted": 11,
+  "held": 1,
+  "names_reasons_fixes": 0,
+  "no_canonical_revival": true,
+  "no_new_hold_append": true,
+  "source_projection": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/source_projection.json",
+    "sha256": "1f916adeed025a179ab17c93ea4a539b9f30e9dfc7b554523d1a22e79688183f",
+    "bytes": 2454309
+  },
+  "integration": "Apply11 exactkeep pairs only, preserve original2fe8 canonicaldrop/researchrows. Root owns current guard/native/fullROM proof."
+}

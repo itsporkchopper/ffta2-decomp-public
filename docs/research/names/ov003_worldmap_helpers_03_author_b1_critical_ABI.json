@@ -1,0 +1,74 @@
+{
+  "status": "BOUNDED_ORIGINAL_HIDDEN_R0_AND_NONRETURN_ADAPTER",
+  "r0_forwarding": [
+    {
+      "owner": "func_ov003_0213a920",
+      "first_callee": "func_020cb7a8",
+      "call": {
+        "owner": "func_ov003_0213a920",
+        "source_module": "ov003",
+        "site": 34842916,
+        "kind": "arm_call",
+        "target": 34387880,
+        "qualifier": "main",
+        "row": "from:0x0213a924 kind:arm_call to:0x020cb7a8 module:main",
+        "word": "0xebfe439f"
+      },
+      "prefix_words": [
+        "0xe92d4010"
+      ],
+      "no_r0_write_before_first_call": true,
+      "meaning": "Actual physicalentryr0 passed unchanged to realindexedgetter while C omitsoperand; keepdecls/formals unchanged."
+    },
+    {
+      "owner": "WorldMap_TryAddBidder",
+      "first_callee": "func_020cb6c4",
+      "call": {
+        "owner": "WorldMap_TryAddBidder",
+        "source_module": "ov003",
+        "site": 34842720,
+        "kind": "arm_call",
+        "target": 34387652,
+        "qualifier": "main",
+        "row": "from:0x0213a860 kind:arm_call to:0x020cb6c4 module:main",
+        "word": "0xebfe4397"
+      },
+      "prefix_words": [
+        "0xe92d4070",
+        "0xe1a05000"
+      ],
+      "no_r0_write_before_first_call": true,
+      "meaning": "Actual physicalentryr0 passed unchanged to realindexedgetter while C omitsoperand; keepdecls/formals unchanged."
+    }
+  ],
+  "scene_adapter": {
+    "owner": "func_020caa5c",
+    "module": "main",
+    "source": {
+      "path": "src/main/func_020caa5c.c",
+      "sha256": "c9ace9b297e4565c743125cf4f08c28be9c6dc710fd20fa68d8d5eea45cf41ef",
+      "bytes": 217
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/fresh_support/src/main/func_020caa5c.c",
+      "sha256": "c9ace9b297e4565c743125cf4f08c28be9c6dc710fd20fa68d8d5eea45cf41ef",
+      "bytes": 217
+    },
+    "basis": "Root17freshsupport8f12",
+    "address": 34384476,
+    "bytes": 40,
+    "symbol": {
+      "name": "func_020caa5c",
+      "kind": "function(arm,size=0x28)",
+      "address": 34384476,
+      "row": "func_020caa5c kind:function(arm,size=0x28) addr:0x020caa5c"
+    },
+    "original_envelope": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/original_ROM/main/func_020caa5c.bin",
+      "sha256": "f81413f69f5c7ace020a0d73faf0bcf9c8bab01c69a4d8e9c4c2bbf053fb5515",
+      "bytes": 40
+    }
+  },
+  "scene_adapter_C_contract": "Scene_RequestChange thenforevercallbackyield; no promisedreturn/restoration afterdispatch.",
+  "no_source_type_or_prototype_repair": true
+}

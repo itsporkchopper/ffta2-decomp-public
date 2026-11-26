@@ -1,0 +1,34 @@
+{
+  "status": "ADDITIVE_PREOUTPUT_PEER_SCHEMA_PRECISION",
+  "initial_script": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/final_review_initial_incoming_schema.py",
+    "sha256": "34c48b542304e42b1d8e71119ea589cb37b1aeb65e31532f6c2ea228d36c2895",
+    "bytes": 10289
+  },
+  "initial_tool_chunk": "e9d848",
+  "initial_exit_code": 1,
+  "failure": "KeyError word: author incoming entries are qualified metadata rows without a precomputed word convenience field; outgoing entries have word.",
+  "no_final_outputs_emitted_by_initial_attempt": true,
+  "correction": "Always derive actual original word from source module/site; compare supplied word only where present, and independently verify actual load target or decoded branch target for every incoming/outgoing row.",
+  "corrected_script": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/final_review.py",
+    "sha256": "b7b2ca4babe358738b79ead423bd781a5fdc1fd7b32aac1ea77ac4715605f169",
+    "bytes": 10305
+  },
+  "corrected_session": 91852,
+  "terminal_chunk": "14e987",
+  "actual_exit_code": 0,
+  "final_verdict": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/verdict.json",
+    "sha256": "398a31889ac1c34c8b80459615ef38546887efe37017664cc7a4fc2041753dd8",
+    "bytes": 2214
+  },
+  "sealed_inventory": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/inventory.tsv",
+    "sha256": "61f7a6cd136023c56e72daefe1d05fbcade01c0b7a3b951953fa6d1cd0fd4452",
+    "bytes": 2003
+  },
+  "original_inventory_unchanged": true,
+  "compiler_native_source_actions": 0,
+  "required_exact_additive_copy": true
+}

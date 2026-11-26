@@ -21,11 +21,11 @@ Landed coverage is 3774/9961 named symbols, 3749 registry entries,
 3364 canonical rows (3269 accepts and 95 drops), and 8856 scoped
 bindings across 54 maps.
 
-Eleven World Map helper names cleared independent review (398a3188).
-The next OV011 scope map passed native scratch checks in eleven
-files (c8720b2e), with independent review underway. OV009 save-menu
-data investigation has seven additional matched receiver bodies
-(0821ae66).
+Eleven World Map helper names cleared independent review (398a3188)
+and were applied with sixteen native source matches (baf3d393).
+The next OV011 scope map has an independently reproduced 783 edits
+across eleven files (3f712750). OV009 save-menu data investigation
+has nine additional matched receiver bodies (0821ae66, b8395ac6).
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

@@ -1,0 +1,13 @@
+{
+  "head": "7757e8c33f8bfea46b00e1ea49e1bc3aa3729ad3",
+  "table_sha256": "c539a6ed32d3877a3282849491d0e8dcc5b7242ed2a721bcd86e30b2755283ed",
+  "review_sha256": "398a31889ac1c34c8b80459615ef38546887efe37017664cc7a4fc2041753dd8",
+  "projected_paths": 7711,
+  "exact_effects": 18,
+  "C_files": 16,
+  "scope_C_tokens": 52,
+  "moves": 11,
+  "keeps": 11,
+  "existing_hold_canonical_line": 3061,
+  "canonical_sha256": "527f325d066e75a0c7670014a72e9bdee0126e228101d44ea3a210abf5809d36"
+}

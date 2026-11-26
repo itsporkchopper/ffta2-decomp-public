@@ -1,0 +1,145 @@
+{
+  "archived": {
+    "ov003_worldmap_helpers_03_author_b1_complete_models_ROM.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+      "bytes": 506021,
+      "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95"
+    },
+    "ov003_worldmap_helpers_03_author_b1_critical_ABI.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/critical_ABI.json",
+      "bytes": 2585,
+      "sha256": "3c982695664edda23b88fa0880a79ba344921222c13d994183d1f9986887f33b"
+    },
+    "ov003_worldmap_helpers_03_author_b1_data36_disjoint_stage.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/data36_disjoint_stage.json",
+      "bytes": 9296,
+      "sha256": "19726a897611a3a56446d9b5bef75851ed3c426f48aadd2f26f45fe91fb60d60"
+    },
+    "ov003_worldmap_helpers_03_author_b1_evidence.md": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/evidence.md",
+      "bytes": 7352,
+      "sha256": "cf79e9f34aa46417418f857cbc58e8f82e61b6c0580fbc894806442fe1569ab8"
+    },
+    "ov003_worldmap_helpers_03_author_b1_final_metadata.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/final_metadata.json",
+      "bytes": 3863,
+      "sha256": "e7660f5021d1b4daaffd2638800d664fff64c86610be666a5289f58ea6a1912e"
+    },
+    "ov003_worldmap_helpers_03_author_b1_held.tsv": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/held.tsv",
+      "bytes": 273,
+      "sha256": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+    },
+    "ov003_worldmap_helpers_03_author_b1_history_screen.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/history_screen.json",
+      "bytes": 22723,
+      "sha256": "fec187553fde1cfb93e0432de2bc9c598148b5c6da347ad8bdb81ed0e2167806"
+    },
+    "ov003_worldmap_helpers_03_author_b1_incoming_body_reuse.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/incoming_body_reuse.json",
+      "bytes": 21169,
+      "sha256": "3eec4cf389669fd2f2388eac2a3b0680b5c7459d96756bb45e987007346e18e0"
+    },
+    "ov003_worldmap_helpers_03_author_b1_inventory.tsv": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/inventory.tsv",
+      "bytes": 33872,
+      "sha256": "a18d3d1765898e91ee01bf5f7f3f3d92034fb38fcec845516ab59627c98415cf"
+    },
+    "ov003_worldmap_helpers_03_author_b1_operation_and_ABI_limits.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/operation_and_ABI_limits.json",
+      "bytes": 1591,
+      "sha256": "429919bb3cc41daa749fc6a3479381bfb7ed802dcd3cbf548ce31e91e1b73ead"
+    },
+    "ov003_worldmap_helpers_03_author_b1_out.tsv": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/out.tsv",
+      "bytes": 4928,
+      "sha256": "c539a6ed32d3877a3282849491d0e8dcc5b7242ed2a721bcd86e30b2755283ed"
+    },
+    "ov003_worldmap_helpers_03_author_b1_prior_complete_reuse.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/prior_complete_reuse.json",
+      "bytes": 86456,
+      "sha256": "735f28249dca3f1f31df416163ebba2a736b84af53303e421212b47c72c5eac5"
+    },
+    "ov003_worldmap_helpers_03_author_b1_report.md": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/report.md",
+      "bytes": 392,
+      "sha256": "4edfdf1f404ef6265f41eee829f61f46fc947967d525ea701798dbe9b969df81"
+    },
+    "ov003_worldmap_helpers_03_author_b1_requirements.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/requirements.json",
+      "bytes": 3306,
+      "sha256": "2a0ef840e189ed604debdcdd096e2ecf723ca2659493505c820bbc1e1b4c6a96"
+    },
+    "ov003_worldmap_helpers_03_author_b1_source_effects.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/source_effects.json",
+      "bytes": 23420,
+      "sha256": "8a5cfb57f5c2ff4b3aac5ade778c2134e389d9a7d6eb5f0d9a7361741482ab72"
+    },
+    "ov003_worldmap_helpers_03_independent_sdk_durable_requirements.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/durable_requirements.json",
+      "bytes": 5194,
+      "sha256": "85cb1b33d5c412ba4fd8465cda45ab121057f8a0037b7acf707a03d318cbbdcb"
+    },
+    "ov003_worldmap_helpers_03_independent_sdk_early_semantics.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/early_semantics.json",
+      "bytes": 218524,
+      "sha256": "85761665a535d6747c7166e177c3583605bd6405bbec70f57339f459a0baa3ce"
+    },
+    "ov003_worldmap_helpers_03_independent_sdk_incoming_schema_precision.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/incoming_schema_precision.json",
+      "bytes": 1718,
+      "sha256": "e58191eec438dc584ab5240443f2240efb932ea8ad8bebf0cb1cbda61437c113"
+    },
+    "ov003_worldmap_helpers_03_independent_sdk_inventory.tsv": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/inventory.tsv",
+      "bytes": 2003,
+      "sha256": "61f7a6cd136023c56e72daefe1d05fbcade01c0b7a3b951953fa6d1cd0fd4452"
+    },
+    "ov003_worldmap_helpers_03_independent_sdk_metric_precision.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/metric_precision.json",
+      "bytes": 1944,
+      "sha256": "55cc59a1c15ab888dd14dbd176e93865dcff839a59635fef1955780b76f2e8e6"
+    },
+    "ov003_worldmap_helpers_03_independent_sdk_proofs.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/proofs.json",
+      "bytes": 3635,
+      "sha256": "34e642f1fd98c0368843ba8416473cb3202f8a94d9c6030b0a702cbf273f6d1e"
+    },
+    "ov003_worldmap_helpers_03_independent_sdk_report.md": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/report.md",
+      "bytes": 1373,
+      "sha256": "ec2c8994f8eb52b52a0d3835222c4a128afab0d8160d49d8d42a4d563d169d08"
+    },
+    "ov003_worldmap_helpers_03_independent_sdk_reviewed.tsv": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/reviewed.tsv",
+      "bytes": 4928,
+      "sha256": "c539a6ed32d3877a3282849491d0e8dcc5b7242ed2a721bcd86e30b2755283ed"
+    },
+    "ov003_worldmap_helpers_03_independent_sdk_verdict.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/verdict.json",
+      "bytes": 2214,
+      "sha256": "398a31889ac1c34c8b80459615ef38546887efe37017664cc7a4fc2041753dd8"
+    },
+    "ov003_worldmap_helpers_03_root_apply_accepted.tsv": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/accepted.tsv",
+      "bytes": 4655,
+      "sha256": "f143d7d925d43431fa04a0ac46c9dce4b53c88b23f6388791b70dbddc9fbb0c7"
+    },
+    "ov003_worldmap_helpers_03_root_apply_receipt.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_apply/receipt.json",
+      "bytes": 12107,
+      "sha256": "baf3d393fda2b5f5bca1c6d4e95f30bce4d3534e1a5984ca9cec3bee46c44553"
+    },
+    "ov003_worldmap_helpers_03_root_current_guard.json": {
+      "original": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/root_current_guard.json",
+      "bytes": 481,
+      "sha256": "59353654afb828ad2d17edfebf40170f1a5c5dfd685b8561093314cefa77391f"
+    }
+  },
+  "full_peer_projection": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/source_projection.json",
+    "sha256": "1f916adeed025a179ab17c93ea4a539b9f30e9dfc7b554523d1a22e79688183f",
+    "bytes": 2454309
+  },
+  "current_projection_verified_by": "ov003_worldmap_helpers_03_root_current_guard.json"
+}

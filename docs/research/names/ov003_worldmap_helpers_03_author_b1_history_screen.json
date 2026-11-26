@@ -1,0 +1,376 @@
+{
+  "status": "EXACT_GLOBAL_PRIOR_DECISION_AND_RESEARCH_OBSERVATIONS",
+  "TSV_paths": 10589,
+  "unique_contents": 897,
+  "matching_contents": [
+    {
+      "sha256": "746f656e9a2ab0db53a60b370dcf3353b851feed6b755d2ff76960ed521c3955",
+      "bytes": 3471,
+      "rows": [
+        {
+          "line": 5,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "docs/research/names/ov003_recon_02_early_supported.tsv",
+        "build/research/names/naming-pass1/ov003_recon_02_early_supported.tsv",
+        "build/research/names/naming-pass1/ov003_recon_02_independent_b1_inputs/author_early746f.tsv"
+      ]
+    },
+    {
+      "sha256": "beef516f78bf10d7eaab49695d1c07b986fd3aef789c7ea3fd8515acb4ef5bf9",
+      "bytes": 3516,
+      "rows": [
+        {
+          "line": 5,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "docs/research/names/ov003_recon_02_independent_b1_reviewed.tsv",
+        "docs/research/names/ov003_recon_02_out02.tsv",
+        "build/research/names/naming-pass1/ov003_recon_02_independent_b1_inputs/final_frozen_components/ov003_recon_02_out02.tsv",
+        "build/research/names/naming-pass1/ov003_recon_02_independent_b1_inputs/frozen_components/ov003_recon_02_out02.tsv",
+        "build/research/names/naming-pass1/ov003_recon_02_independent_b1_reviewed.tsv",
+        "build/research/names/naming-pass1/ov003_recon_02_out02.tsv"
+      ]
+    },
+    {
+      "sha256": "17e9b58988a1711b5da08ead6b325b7736ef9c9d24b090dd6cd56e30fc2ffff3",
+      "bytes": 3520,
+      "rows": [
+        {
+          "line": 5,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "docs/research/names/ov003_recon_02_out.tsv",
+        "build/research/names/naming-pass1/ov003_recon_02_independent_b1_inputs/final_frozen_components/ov003_recon_02_out.tsv",
+        "build/research/names/naming-pass1/ov003_recon_02_independent_b1_inputs/frozen_components/ov003_recon_02_out.tsv",
+        "build/research/names/naming-pass1/ov003_recon_02_out.tsv"
+      ]
+    },
+    {
+      "sha256": "7070c9f94e57ebf9fe78f7edf0c3146fabfafddfb4ed574e078de20610f03f70",
+      "bytes": 655307,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/current_namespace/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "de6255e2291c3b84b403f5911ab1865b762ea375d556e3f3d56ca7cebd37bb47",
+      "bytes": 573553,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/data_recon_01_review8/history/canonical_before.tsv"
+      ]
+    },
+    {
+      "sha256": "c019567e6a84bcfaa93771e86ad6e6a142dedb06c8eaaa8ddc3fff782a964392",
+      "bytes": 575451,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_history/canonical_before.tsv"
+      ]
+    },
+    {
+      "sha256": "28b69ca20ffffb0c0b8572c5bf7ed347927c18877f3a1c0e5b5cdde5f3abca2c",
+      "bytes": 587964,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/name_entry_recon_02_author/history_current/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "f7b4b0e76483e8e2a175d91eff4f8470310b07e1c4df3b091ac9e47bf0d92a7a",
+      "bytes": 3504,
+      "rows": [
+        {
+          "line": 5,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov003_recon_02_independent_b1_reviewed_early.tsv"
+      ]
+    },
+    {
+      "sha256": "17de4f94a1216248a511a074c5d3a4d88a6583140c11e56fa481536faffb8afb",
+      "bytes": 235,
+      "rows": [
+        {
+          "line": 1,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThree-choice window lifecycle and mode-8 transitions are established, but actual menu-option roles and disabling-predicate semantics remain unproved; retain current source/prototypes and leave anonymous.",
+          "sha256_no_LF": "b7989886c061d5f11e06cdd469435a37b21c10705be02085f059fc0e29c50e1e",
+          "sha256_LF": "17de4f94a1216248a511a074c5d3a4d88a6583140c11e56fa481536faffb8afb"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov003_recon_02_unresolved.tsv"
+      ]
+    },
+    {
+      "sha256": "c2bb4c5a48ea3b629d4c71adc810880e8c2f293eae0e6ca9f88e7b7fe363fd2e",
+      "bytes": 648040,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/current_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/current_namespace/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "5c8d799b17fb885151cbd53a85ce60b12f5bab9e2ba54cb403f4c304e70a54da",
+      "bytes": 636439,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/history/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "c58f89f4be0ac9abc6a020fcb39df1b2d7db95d28e846077679ee5e0bc9423ad",
+      "bytes": 632356,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/history/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_unit_sort_functions_01/author_b1/history/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "e98e391bbe760bbf6a1518f6666a919ade71bb086362fe292d675524356862a3",
+      "bytes": 619646,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_data_recon_01/metadata_review8/historical_verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_recon_02/author_b1/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/initial/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "3205fb46154443ff09c862cde421cf89d13f32c1cb4e4376e20431d2e2d4a194",
+      "bytes": 630960,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_party_data_recon_02/metadata_review8/semantic_author/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/current_history/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/initial/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "ed3d6b6c0abec6441b023f1cae78663442fc2ec48bee2d01115e507a584b10f1",
+      "bytes": 639435,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/history/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_unit_sort_keys_02/author_sdk/inputs/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "3920596fa203af3d1a44aafb69c215a06e9df12d97a0398d88c48087af3d1ef1",
+      "bytes": 621496,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/evidence_inputs/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "6197b937cb9a6b4fb5d411982d2340c140213f259c494936d716d4933fa08de7",
+      "bytes": 609353,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_party_recon_01/first_author/current_stage/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "77247d8f6aa20f6c82ff7d585bb3cab214493f5213410908dcf756baeec42c53",
+      "bytes": 608946,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_party_recon_01/first_author/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_recon_01/last_author/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov012_charamake_bss_01/author/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov012_input_tables_01/author/namespace/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "1dd9a18cd02b82650bda3a43982095191c9f2b3133ac1165a8b1cb0bce258520",
+      "bytes": 607392,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov012_data_recon_02/author/current_namespace/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "b93697a27217fa3417818412ebf9c63a4eb67453f09fd395cdc29702f1e7bc5a",
+      "bytes": 593851,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov012_remaining_01a_author/history/canonical_before.tsv",
+        "build/research/names/naming-pass1/ov012_remaining_01b_author/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/title_data_recon_01/author/namespace/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "a9b75d48ca8278ab15c556d40fc7e617de60f310e4b451cdda4e0dc81d773c67",
+      "bytes": 570396,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/save_menu_recon_01_review8/history/canonical_before.tsv"
+      ]
+    },
+    {
+      "sha256": "49099689e47e300f3d809b1b2f4a64128b6df211990eb0e35c6296bde2e2f3e5",
+      "bytes": 595454,
+      "rows": [
+        {
+          "line": 3061,
+          "row": "func\tfunc_ov003_02132fe8\t\tdrop\tThe three-choice window lifecycle, mode-8 transitions and third-choice return to a submenu are proved, but the actual menu-option/domain roles and two disabling predicates remain unestablished; do not invent a save/load or system-menu label.",
+          "sha256_no_LF": "a3ff45fb1b77a309168d17acd80e8b6a16b09c61dd770ea2a80a25caba1764b8",
+          "sha256_LF": "37003c16554bf373b76779c23e45b13f4e0ca3deab4f60b6969496339db72eda"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/staffroll_data_recon_01/author/initial/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    }
+  ],
+  "own_author_prefix_excluded": true
+}

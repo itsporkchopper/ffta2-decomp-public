@@ -1,0 +1,58 @@
+{
+  "status": "PASS_ADDITIVE_SET_PRECISION_ORIGINALS_UNCHANGED",
+  "author_core": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/author_b1/complete_models_ROM.json",
+    "sha256": "ec4476243229a95edc2960d493f948c71495c1286711a963f87fe07c6d82ae95",
+    "bytes": 506021
+  },
+  "peer_early": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/independent_sdk/early_semantics.json",
+    "sha256": "85761665a535d6747c7166e177c3583605bd6405bbec70f57339f459a0baa3ce",
+    "bytes": 218524
+  },
+  "configured_outgoing_rows560": true,
+  "peer_Graph_destination_edges561": true,
+  "common_unique_source_site_kind_word_count": 560,
+  "duplicate_physical_site": "main0x020caa90",
+  "exact_dual_destination_edges": [
+    {
+      "source_module": "main",
+      "source": "func_020caa84",
+      "site": "0x20caa90",
+      "word": "0xeb01a5ec",
+      "kind": "arm_call",
+      "target_module": "ov003",
+      "target": "WorldMap_UnloadArea",
+      "offset": 0,
+      "ambiguous": true
+    },
+    {
+      "source_module": "main",
+      "source": "func_020caa84",
+      "site": "0x20caa90",
+      "word": "0xeb01a5ec",
+      "kind": "arm_call",
+      "target_module": "ov009",
+      "target": "SaveMenu_SanitizeMetadataByteArrays",
+      "offset": 0,
+      "ambiguous": true
+    }
+  ],
+  "reason": "One actual module:overlays(3,9) relocation is expanded into two ambiguous Graph edges. Neither target resolves exclusive module ownership; actual code word unchanged.",
+  "author_selected11_incoming24": true,
+  "peer_all12_incoming25": true,
+  "extra_held_owner_incoming": [
+    {
+      "source_module": "ov003",
+      "source": "WorldMap_RunMenu",
+      "site": "0x21338bc",
+      "word": "0xebfffdc9",
+      "kind": "arm_call",
+      "target_module": "ov003",
+      "target": "func_ov003_02132fe8",
+      "offset": 0,
+      "ambiguous": false
+    }
+  ],
+  "no_new_original_word_or_semantic_correction": true
+}
