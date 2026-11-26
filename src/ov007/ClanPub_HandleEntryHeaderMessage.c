@@ -37,7 +37,7 @@ typedef struct MenuWidgetTransitionWords { u16 v[8]; } MenuWidgetTransitionWords
 
 extern u32 data_0212f28c;
 extern u8 gClanPubEntryHeaderResourceLoadDescriptor[];
-extern MenuWidgetTransitionWords data_ov007_0214226c;
+extern MenuWidgetTransitionWords gClanPubEntryHeaderTransitions;
 extern u8 gClanPubEntryHeaderResourceName[];
 
 extern u32 ResourceLoad_Start(void *a, u32 b, void *c);
@@ -93,7 +93,7 @@ u32 ClanPub_HandleEntryHeaderMessage(ClanPubEntryHeaderAccess *window, ClanPubEn
         UiNumber_SetValue(UiElement_FindById(window->elements, 0xf), 0, window->entryCount);
         UiText_SetMessage(UiElement_FindById(window->elements, 0xc), (u16)(window->messageOffset + 0xfa0), 0);
         UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
-        transitionWords = data_ov007_0214226c;
+        transitionWords = gClanPubEntryHeaderTransitions;
         UiObj_ConfigureTransitions(window, &transitionWords);
         UiObj_SetDrawPriority(window, 0x65);
         UiObj_ShowTree(window);
