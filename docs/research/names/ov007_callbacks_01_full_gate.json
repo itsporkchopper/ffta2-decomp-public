@@ -1,0 +1,2545 @@
+{
+  "main": "a5ef7591165f6bc0bd285af35c94957eaedc6051",
+  "baseline": "eb589e6f13ad7f776e9502ec6a259f19f65c021f",
+  "land_session": 67568,
+  "land_exit": 0,
+  "byte_cmp_exit": 0,
+  "rom_sha1": "7ec7646c527be6af87e3c7ab0ed454f952842001",
+  "link_seconds": 40,
+  "functions_matched": 7626,
+  "matched_code_bytes": 1508502,
+  "source_pins": {
+    "src/ov007/ClanPub_InitializeEntryPrefix.c": "f00e8ee01116524ccb46925d2bc3b5ccbb420ef49ff2ebade771ab8df84c64bb",
+    "src/ov007/MenuWidget_ApplyListRowVisibilityPreset.c": "76c6a4ec6af134253cf2911048ec6e6aad4d4ec95b1de4dfe1b18123e20e1ce3",
+    "src/ov007/MenuWidget_CollectEntryPreviews.c": "abd644b4a2a054f1fbfd58cb785f6443c07afe8c22b654c9d45e04e32a3a02a6",
+    "src/ov007/MenuWidget_CollectStringSegments.c": "47f9714db033cbedd09c78aa6a8cb40e35e4da0d165692e701c99a43b8623cd0",
+    "src/ov007/MenuWidget_CollectTextChoiceElements.c": "11db8db0f0edd8f03aaf50d2c2b6730e0747d92c83a670de39797d2ea5dcff5b",
+    "src/ov007/MenuWidget_CreateTextPanelHost.c": "326529e08f56186073bb6eef6cbc23a518bca4edcb598e61a2191fa991b03e7f",
+    "src/ov007/MenuWidget_DrawIndexedMessageImageRow.c": "8ed7a2347dda9be2e272ed60e9a60df5ee663f1afb485a4f63750cc846c7dfd6",
+    "src/ov007/MenuWidget_PollClosedObject.c": "e7afb5ff434eb77be399541b50831e60a190230e4f39db957e917d4c8aa28424",
+    "src/ov007/MenuWidget_RefreshContentLists.c": "63d40ba52c9a68589fa82000135849e4b9dd5c7520a5df4699e32a87196e7038",
+    "src/ov007/ClanPub_BuildEntryEvaluationSummary.c": "1c69413bf28241bc8821b290eddd5727a3772ac1fa34612d9ce4e06d100fac8b",
+    "src/ov007/ClanPub_CalculateAverageSlotGrowthStage.c": "5951ffdeb1e557337a1fa93d7738c90c46ca9560f3c79df94624951ee55b3795",
+    "src/ov007/ClanPub_CreateEntryHeader.c": "21afc4984d52fedd4b5a78cf91eb849ba16c4ab44c45af8b5710a3b3c94d20bc",
+    "src/ov007/ClanPub_HandleEntryHeaderMessage.c": "4b4e02bd03f005b7aec64ed933a2b131098c02cd2d29348ee6539ef417d02263",
+    "src/ov007/MenuWidget_AdjustListViewport.c": "41f141b3bfd5a0f17b245e51eea226756fd0f6d3ad370383a3373fc188e0dc30",
+    "src/ov007/MenuWidget_ApplyListImagePreset.c": "bfec8eabfb3e107abb7f23eae02af7cc76e0924896c84db5ac50f3c0aab4c6d2",
+    "src/ov007/MenuWidget_CreateCompositeMenu.c": "318367243eca0ce111b39cd46e9b6d2a06f03e925bae83242bf76a8156a06f74",
+    "src/ov007/MenuWidget_DrawUnitPreviewListRow.c": "8415ad0fc7ee9d8108ba78626862b862c6c5a70c14fb8f3243231844ac8febed",
+    "src/ov007/MenuWidget_HandleCompositeMenuInput.c": "320e04689f5542343552b7bd5f7bee2cb2a760ef6abd67b3148294ed19c9099e",
+    "src/ov007/MenuWidget_HandleCompositeMenuMessage.c": "28709d7aab41aaa79a8344d6ea8bce521ee56944a046536cc644f00806f57f28",
+    "src/ov007/MenuWidget_HandleContentListsMessage.c": "eab668403fecf49b0d6fdaa044e1b2a6c0d22b475f61d9d50243882b8e854f0c",
+    "src/ov007/MenuWidget_HandleContentPanelMessage.c": "b168c6e9fbed30040dd741b3d3e78c9804b52fff0501cdbbb6e1eefbc8a99e64",
+    "src/ov007/MenuWidget_HandleItemIconTextListMessage.c": "4108c4c26c90ab55cd217f31d2c0ee09cf3766ad0bdacf485d690cb10ec963ca",
+    "src/ov007/MenuWidget_HandleListSelectionMessage.c": "8064f1e30d94a5214a85b0d872148e407398ab2a3c0a0d0d751fbed752475e54",
+    "src/ov007/MenuWidget_HandleMaskedIconListMessage.c": "c25403e9a06c6047bb49ec2b523524d0ff855feaa7fc3b93987c712e0d8362fb",
+    "src/ov007/MenuWidget_SetupUnitPreviewList.c": "9f3f3f44bbd3403248433b45d72c427d92768621e88c9137db1057815585b671",
+    "src/ov007/func_ov007_021341d4.c": "b9f5992f8ec8b5bde375e47f38608fcb87753b56a3c521e349ad268d863660ec",
+    "src/ov007/func_ov007_02136304.c": "938f70c0e5ce47d447a23e035ff07045c714fd8b8d3c0001e345e9719e7796cd",
+    "src/ov007/func_ov007_02136964.c": "491e858b40cfd1a5d22a664e411bbfd1c9f64d4829e4293123d9d3e60c910b3e",
+    "src/ov007/func_ov007_021371d0.c": "ea1fa2330b3f2588ff77de4c99b9359da0e493ce8031dd09c76e8039720b1dd6",
+    "src/ov007/func_ov007_02138c00.c": "7de66c390d5091914191392d891e6568fc6aab30b3bd7650e97f08a660c27903",
+    "src/ov007/func_ov007_02139504.c": "f3c7439587641b3bc289874caeb6f8bb5c3c074820f47270a1809bbb515d83a3",
+    "src/ov007/func_ov007_0213bb5c.c": "69a7e3ce2ae46ab42dc7d55b3a0dc800e01d14b3a54d59038ccac63d4106c2db",
+    "src/ov007/func_ov007_0213bbec.c": "61f114690ae188c73d2c826c7c7ddb9bf6d98e83c88759dfb108b772398fc528",
+    "src/ov007/func_ov007_0213d7bc.c": "1772f19496bf88a1197f492476a6916a19beeb452c20edab72eba120ee81049e",
+    "src/ov007/func_ov007_0213f7c8.c": "ce545cac9016d7d5e9f0d89a8538c0f46bd6c9c84a662db8338bb8404be301c9",
+    "src/ov007/func_ov007_02140004.c": "eb66d73a4adbb029a1144d244c362ecfc25477ee2cf7c5723b6be498ffcb54e8"
+  },
+  "function_exports": {
+    "ClanPub_BuildEntryEvaluationSummary": [
+      "02133a28",
+      "00000258",
+      "N"
+    ],
+    "ClanPub_CalculateAverageSlotGrowthStage": [
+      "021339c4",
+      "00000064",
+      "N"
+    ],
+    "ClanPub_HandleEntryHeaderMessage": [
+      "02133c80",
+      "00000288",
+      "N"
+    ],
+    "MenuWidget_ApplyListImagePreset": [
+      "021370c0",
+      "0000007c",
+      "N"
+    ],
+    "MenuWidget_DrawUnitPreviewListRow": [
+      "0213a70c",
+      "0000051c",
+      "N"
+    ],
+    "MenuWidget_HandleCompositeMenuInput": [
+      "0213c774",
+      "00000278",
+      "N"
+    ],
+    "MenuWidget_HandleCompositeMenuMessage": [
+      "0213cc28",
+      "00000664",
+      "N"
+    ],
+    "MenuWidget_HandleContentListsMessage": [
+      "0213b45c",
+      "00000700",
+      "N"
+    ],
+    "MenuWidget_HandleContentPanelMessage": [
+      "0213921c",
+      "000002e8",
+      "N"
+    ],
+    "MenuWidget_HandleItemIconTextListMessage": [
+      "0213f578",
+      "00000250",
+      "N"
+    ],
+    "MenuWidget_HandleListSelectionMessage": [
+      "021383fc",
+      "000007a8",
+      "N"
+    ],
+    "MenuWidget_HandleMaskedIconListMessage": [
+      "0213fdc8",
+      "0000023c",
+      "N"
+    ]
+  },
+  "data_exports": {
+    "data_021189e8": [
+      "021189e8",
+      "00000700",
+      "N"
+    ],
+    "data_0211a934": [
+      "0211a934",
+      "00000010",
+      "N"
+    ],
+    "data_0211a944": [
+      "0211a944",
+      "00000010",
+      "N"
+    ],
+    "data_0211a954": [
+      "0211a954",
+      "00000010",
+      "N"
+    ],
+    "data_0211bde8": [
+      "0211bde8",
+      "00000004",
+      "N"
+    ],
+    "data_0211bdec": [
+      "0211bdec",
+      "00000004",
+      "N"
+    ],
+    "data_0211bdf0": [
+      "0211bdf0",
+      "00000004",
+      "N"
+    ],
+    "data_0211bdf4": [
+      "0211bdf4",
+      "00000004",
+      "N"
+    ],
+    "data_0211bdf8": [
+      "0211bdf8",
+      "00000004",
+      "N"
+    ],
+    "data_0211e87c": [
+      "0211e87c",
+      "00000004",
+      "N"
+    ],
+    "data_0211e884": [
+      "0211e884",
+      "00000008",
+      "N"
+    ],
+    "data_02120a74": [
+      "02120a74",
+      "00000004",
+      "N"
+    ],
+    "data_02121140": [
+      "02121140",
+      "00000020",
+      "N"
+    ],
+    "data_0212138c": [
+      "0212138c",
+      "00000014",
+      "N"
+    ],
+    "data_021213a0": [
+      "021213a0",
+      "00000020",
+      "N"
+    ],
+    "data_02124774": [
+      "02124774",
+      "00000008",
+      "N"
+    ],
+    "data_021247bc": [
+      "021247bc",
+      "000005b4",
+      "N"
+    ],
+    "data_02124db0": [
+      "02124db0",
+      "0000000c",
+      "N"
+    ],
+    "data_02127f28": [
+      "02127f28",
+      "000000ec",
+      "N"
+    ],
+    "data_021287a0": [
+      "021287a0",
+      "000000b4",
+      "N"
+    ],
+    "data_021298dc": [
+      "021298dc",
+      "00000004",
+      "N"
+    ],
+    "data_021298e8": [
+      "021298e8",
+      "00000078",
+      "N"
+    ],
+    "data_021318b0": [
+      "021318b0",
+      "00000001",
+      "N"
+    ],
+    "data_021318b1": [
+      "021318b1",
+      "00000001",
+      "N"
+    ],
+    "data_021318b2": [
+      "021318b2",
+      "00000001",
+      "N"
+    ],
+    "data_021318b3": [
+      "021318b3",
+      "0000002d",
+      "N"
+    ],
+    "data_021318e4": [
+      "021318e4",
+      "00000008",
+      "N"
+    ],
+    "data_02131cd8": [
+      "02131cd8",
+      "00000008",
+      "N"
+    ],
+    "data_02132c14": [
+      "02132c14",
+      "00000062",
+      "N"
+    ],
+    "data_02132c76": [
+      "02132c76",
+      "0000000c",
+      "N"
+    ],
+    "data_02132c82": [
+      "02132c82",
+      "00000008",
+      "N"
+    ],
+    "data_02132c8a": [
+      "02132c8a",
+      "0000002c",
+      "N"
+    ],
+    "data_02132cb6": [
+      "02132cb6",
+      "00000008",
+      "N"
+    ],
+    "data_02132cbe": [
+      "02132cbe",
+      "00000008",
+      "N"
+    ],
+    "data_02132cc6": [
+      "02132cc6",
+      "0000000a",
+      "N"
+    ],
+    "data_02132f94": [
+      "02132f94",
+      "00000010",
+      "N"
+    ],
+    "data_027e0000": [
+      "027e0000",
+      "00000021",
+      "N"
+    ],
+    "data_027e0021": [
+      "027e0021",
+      "00000037",
+      "N"
+    ],
+    "data_027e0058": [
+      "027e0058",
+      "00000004",
+      "N"
+    ],
+    "data_027e005c": [
+      "027e005c",
+      "00000004",
+      "N"
+    ],
+    "data_027e0868": [
+      "027e0868",
+      "00000766",
+      "N"
+    ],
+    "data_027e0fce": [
+      "027e0fce",
+      "0000009a",
+      "N"
+    ],
+    "data_027e1068": [
+      "027e1068",
+      "00000004",
+      "N"
+    ],
+    "data_027e106c": [
+      "027e106c",
+      "00000004",
+      "N"
+    ],
+    "data_027e12c0": [
+      "027e12c0",
+      "00000008",
+      "N"
+    ],
+    "data_027e12c8": [
+      "027e12c8",
+      "00000008",
+      "N"
+    ],
+    "data_027e1368": [
+      "027e1368",
+      "00000018",
+      "N"
+    ],
+    "data_ov004_0213dd80": [
+      "0213dd80",
+      "00000008",
+      "N"
+    ],
+    "data_ov004_0213e0c4": [
+      "0213e0c4",
+      "00000004",
+      "N"
+    ],
+    "data_ov005_02138d16": [
+      "02138d16",
+      "00000016",
+      "N"
+    ],
+    "data_ov006_021360d0": [
+      "021360d0",
+      "00000010",
+      "N"
+    ],
+    "data_ov006_02136100": [
+      "02136100",
+      "00000004",
+      "N"
+    ],
+    "data_ov006_02136200": [
+      "02136200",
+      "00000020",
+      "N"
+    ],
+    "data_ov007_021421c8": [
+      "021421c8",
+      "00000020",
+      "N"
+    ],
+    "data_ov007_021421e8": [
+      "021421e8",
+      "00000050",
+      "N"
+    ],
+    "data_ov007_0214226c": [
+      "0214226c",
+      "00000018",
+      "N"
+    ],
+    "data_ov007_021423ab": [
+      "021423ab",
+      "00000001",
+      "N"
+    ],
+    "data_ov007_021423ac": [
+      "021423ac",
+      "00000034",
+      "N"
+    ],
+    "data_ov007_021424d0": [
+      "021424d0",
+      "000000f6",
+      "N"
+    ],
+    "data_ov007_021425ea": [
+      "021425ea",
+      "00000014",
+      "N"
+    ],
+    "data_ov007_02142612": [
+      "02142612",
+      "00000010",
+      "N"
+    ],
+    "data_ov007_02142970": [
+      "02142970",
+      "00000014",
+      "N"
+    ],
+    "data_ov009_02134e60": [
+      "02134e60",
+      "00000002",
+      "N"
+    ],
+    "data_ov011_02143de8": [
+      "02143de8",
+      "00000010",
+      "N"
+    ],
+    "data_ov011_02143e00": [
+      "02143e00",
+      "00000020",
+      "N"
+    ],
+    "data_ov012_0213745c": [
+      "0213745c",
+      "00000002",
+      "N"
+    ],
+    "data_ov012_0213745e": [
+      "0213745e",
+      "0000000e",
+      "N"
+    ],
+    "data_ov012_0213746c": [
+      "0213746c",
+      "00000002",
+      "N"
+    ],
+    "data_ov012_0213746e": [
+      "0213746e",
+      "00000002",
+      "N"
+    ],
+    "data_ov012_02137470": [
+      "02137470",
+      "00000024",
+      "N"
+    ],
+    "data_ov012_02137494": [
+      "02137494",
+      "00000002",
+      "N"
+    ],
+    "data_ov012_02137496": [
+      "02137496",
+      "00000004",
+      "N"
+    ],
+    "data_ov012_0213749a": [
+      "0213749a",
+      "00000002",
+      "N"
+    ],
+    "data_ov012_0213749c": [
+      "0213749c",
+      "00000028",
+      "N"
+    ],
+    "data_ov012_021374c4": [
+      "021374c4",
+      "00000010",
+      "N"
+    ],
+    "data_ov012_021374fc": [
+      "021374fc",
+      "00000010",
+      "N"
+    ],
+    "data_ov012_0213752c": [
+      "0213752c",
+      "00000019",
+      "N"
+    ],
+    "data_ov012_02137545": [
+      "02137545",
+      "00000013",
+      "N"
+    ],
+    "data_ov012_021375c4": [
+      "021375c4",
+      "00000004",
+      "N"
+    ],
+    "data_ov013_0213c250": [
+      "0213c250",
+      "00000001",
+      "N"
+    ],
+    "data_ov013_0213c251": [
+      "0213c251",
+      "00000001",
+      "N"
+    ],
+    "data_ov013_0213c252": [
+      "0213c252",
+      "00000001",
+      "N"
+    ],
+    "data_ov013_0213c253": [
+      "0213c253",
+      "00000001",
+      "N"
+    ],
+    "data_ov013_0213c254": [
+      "0213c254",
+      "00000001",
+      "N"
+    ],
+    "data_ov013_0213c255": [
+      "0213c255",
+      "00000ef7",
+      "N"
+    ],
+    "data_ov013_0213d170": [
+      "0213d170",
+      "00000014",
+      "N"
+    ],
+    "data_ov013_0213ebdc": [
+      "0213ebdc",
+      "00000040",
+      "N"
+    ],
+    "data_ov013_0213ec1c": [
+      "0213ec1c",
+      "00000020",
+      "N"
+    ],
+    "data_ov013_0213ec3c": [
+      "0213ec3c",
+      "00000984",
+      "N"
+    ],
+    "gAuction": [
+      "0213e0c8",
+      "00000018",
+      "N"
+    ],
+    "gAuctionBarTextureNameStorage": [
+      "0213df50",
+      "00000008",
+      "N"
+    ],
+    "gAuctionBetTimingGaugeBarTextureFileName": [
+      "0213de68",
+      "0000001c",
+      "N"
+    ],
+    "gAuctionChip2TextureNameStorage": [
+      "0213df28",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionChipTextureNameStorage": [
+      "0213df1c",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionChoiceDescriptionMessageIds": [
+      "0213dd88",
+      "00000004",
+      "N"
+    ],
+    "gAuctionComFigureTextureNameStorage": [
+      "0213dfbc",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionComSignalTextureNameStorage": [
+      "0213dfb0",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionCommand11ArgumentFormatStorage": [
+      "0213de00",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionCommand12ArgumentFormatStorage": [
+      "0213de0c",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionFigureTextureFileName": [
+      "0213de58",
+      "00000010",
+      "N"
+    ],
+    "gAuctionFigureTextureNameStorage": [
+      "0213df44",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionFoundation4BitTextureName": [
+      "0213dff8",
+      "00000014",
+      "N"
+    ],
+    "gAuctionFoundationTextureNameStorage": [
+      "0213dfc8",
+      "00000010",
+      "N"
+    ],
+    "gAuctionFukiFlipTextureNameStorage": [
+      "0213df64",
+      "00000010",
+      "N"
+    ],
+    "gAuctionFukiTextureNameStorage": [
+      "0213df58",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionGaugePalettePath": [
+      "0213e0a0",
+      "00000018",
+      "N"
+    ],
+    "gAuctionHelpLayoutNameStorage": [
+      "0213e038",
+      "00000008",
+      "N"
+    ],
+    "gAuctionIconTextureNameStorage": [
+      "0213e00c",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionInputHitRects": [
+      "0213dd8c",
+      "00000060",
+      "N"
+    ],
+    "gAuctionLayoutName": [
+      "0213e018",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionLocalizedResourcePathFmt": [
+      "0213df00",
+      "00000010",
+      "N"
+    ],
+    "gAuctionMainSbnFileName": [
+      "0213de34",
+      "00000010",
+      "N"
+    ],
+    "gAuctionMiniMapLayoutNameStorage": [
+      "0213e024",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionMiniWorldBackTextureName": [
+      "0213dfd8",
+      "00000010",
+      "N"
+    ],
+    "gAuctionMiniWorldGraTextureNameStorage": [
+      "0213dfe8",
+      "00000010",
+      "N"
+    ],
+    "gAuctionNextPointIndication2TextureFileName": [
+      "0213dea4",
+      "00000020",
+      "N"
+    ],
+    "gAuctionNextPointIndicationTextureFileName": [
+      "0213de84",
+      "00000020",
+      "N"
+    ],
+    "gAuctionPointSignTextureFileName": [
+      "0213de44",
+      "00000014",
+      "N"
+    ],
+    "gAuctionPointSignTextureNameStorage": [
+      "0213df34",
+      "00000010",
+      "N"
+    ],
+    "gAuctionProgressEventMessageId": [
+      "02131cc0",
+      "00000004",
+      "N"
+    ],
+    "gAuctionResourceFileNames": [
+      "0213dec4",
+      "00000020",
+      "N"
+    ],
+    "gAuctionScriptEntryEmptyArgFormatStorage": [
+      "0213e0b8",
+      "00000008",
+      "N"
+    ],
+    "gAuctionSharedResourcePathFmt": [
+      "0213df10",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionSpriteSystem": [
+      "0213e0c0",
+      "00000004",
+      "N"
+    ],
+    "gAuctionSsNotRulePalettePath": [
+      "0213e040",
+      "00000018",
+      "N"
+    ],
+    "gAuctionSsNotRuleSelPalettePath": [
+      "0213e058",
+      "0000001c",
+      "N"
+    ],
+    "gAuctionSsRulePalettePath": [
+      "0213e074",
+      "00000014",
+      "N"
+    ],
+    "gAuctionSsRuleSelPalettePath": [
+      "0213e088",
+      "00000018",
+      "N"
+    ],
+    "gAuctionSubActionChoiceTransitionStorage": [
+      "02138cd6",
+      "00000010",
+      "N"
+    ],
+    "gAuctionSubAvailableBalanceWindowTransitions": [
+      "02138d06",
+      "00000010",
+      "N"
+    ],
+    "gAuctionSubBarTextureNameStorage": [
+      "02138d6c",
+      "00000008",
+      "N"
+    ],
+    "gAuctionSubChargeAmountWindowTransitions": [
+      "02138cf6",
+      "00000010",
+      "N"
+    ],
+    "gAuctionSubChoiceHelpMessageIds": [
+      "02138d40",
+      "00000008",
+      "N"
+    ],
+    "gAuctionSubChoiceResultMessageIds": [
+      "02138ccc",
+      "0000000a",
+      "N"
+    ],
+    "gAuctionSubComFigureTextureNameStorage": [
+      "02138d74",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionSubFoundation4BitTextureNameStorage": [
+      "02138d80",
+      "00000014",
+      "N"
+    ],
+    "gAuctionSubFoundationTextureNameStorage": [
+      "02138d94",
+      "00000010",
+      "N"
+    ],
+    "gAuctionSubHelpLayoutNameStorage": [
+      "02138dac",
+      "00000014",
+      "N"
+    ],
+    "gAuctionSubInitialBranchEntered": [
+      "021318a5",
+      "00000001",
+      "N"
+    ],
+    "gAuctionSubItemPreviewTransitionStorage": [
+      "02138ce6",
+      "00000010",
+      "N"
+    ],
+    "gAuctionSubUiDslResourceNameStorage": [
+      "02138da4",
+      "00000008",
+      "N"
+    ],
+    "gAuctionSysResourceName": [
+      "0213e030",
+      "00000008",
+      "N"
+    ],
+    "gAuctionTextureNames": [
+      "0213dee4",
+      "0000001c",
+      "N"
+    ],
+    "gAuctionThresholdLabelMessageId": [
+      "02131cc4",
+      "00000004",
+      "N"
+    ],
+    "gAuctionTip2TextureFileName": [
+      "0213de24",
+      "00000010",
+      "N"
+    ],
+    "gAuctionTipTextureFileName": [
+      "0213de18",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionWinMiskTextureNameStorage": [
+      "0213df98",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionWinSys1TextureNameStorage": [
+      "0213df74",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionWinSys2TextureNameStorage": [
+      "0213df8c",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionWinSys3TextureNameStorage": [
+      "0213df80",
+      "0000000c",
+      "N"
+    ],
+    "gAuctionWinTitleTextureNameStorage": [
+      "0213dfa4",
+      "0000000c",
+      "N"
+    ],
+    "gAudioStreamDeferredLoopStartSampleOffset": [
+      "02127798",
+      "00000004",
+      "N"
+    ],
+    "gBattleScriptAddCurvePointArgumentFormat": [
+      "0211dc88",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptCreateItemIconInstanceArgumentFormat": [
+      "0211dd94",
+      "00000004",
+      "N"
+    ],
+    "gBattleScriptCreateUnitActorAfterimagesArgumentFormat": [
+      "0211dcc4",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptDestroyUnitActorAfterimagesArgumentFormat": [
+      "0211dccc",
+      "00000004",
+      "N"
+    ],
+    "gBattleScriptEvaluateCurvePointArgumentFormat": [
+      "0211dc90",
+      "0000000c",
+      "N"
+    ],
+    "gBattleScriptGetDirectionDeltaArgumentFormat": [
+      "0211dca4",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptGetDirectionFromDeltaArgumentFormat": [
+      "0211dd78",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptGetUnitActorAnimationAndDirectionArgumentFormat": [
+      "0211dc4c",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptGetUnitActorDirectionArgumentFormat": [
+      "0211dc7c",
+      "00000004",
+      "N"
+    ],
+    "gBattleScriptMoveCameraToWorldPositionArgumentFormat": [
+      "0211dcd8",
+      "0000000c",
+      "N"
+    ],
+    "gBattleScriptPlayUnitActorAnimationArgumentFormat": [
+      "0211dc44",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptQueueUnitActorAnimationArgumentFormat": [
+      "0211dd10",
+      "0000000c",
+      "N"
+    ],
+    "gBattleScriptQueueUnitActorStateAnimationArgumentFormat": [
+      "0211dcb4",
+      "00000004",
+      "N"
+    ],
+    "gBattleScriptQueueUnitActorStateAnimationWithModeArgumentFormat": [
+      "0211dd64",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptReleaseDropItemInstanceArgumentFormat": [
+      "0211dd1c",
+      "00000004",
+      "N"
+    ],
+    "gBattleScriptRequestEffectReleaseArgumentFormat": [
+      "0211dd8c",
+      "00000004",
+      "N"
+    ],
+    "gBattleScriptSetCurveRangeArgumentFormat": [
+      "0211dc9c",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptSetDropItemAlphaArgumentFormat": [
+      "0211dd2c",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptSetDropItemScaleArgumentFormat": [
+      "0211dd34",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptSetDropItemWorldPositionArgumentFormat": [
+      "0211dd20",
+      "0000000c",
+      "N"
+    ],
+    "gBattleScriptSetItemIconRendererEnabledArgumentFormat": [
+      "0211dd90",
+      "00000004",
+      "N"
+    ],
+    "gBattleScriptSetUnitActorAnimationLayerVisibleArgumentFormat": [
+      "0211dd58",
+      "0000000c",
+      "N"
+    ],
+    "gBattleScriptSetUnitActorAnimationLoopingArgumentFormat": [
+      "0211dc54",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptSetUnitActorAnimationPausedArgumentFormat": [
+      "0211dc5c",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptSetUnitActorDirectionArgumentFormat": [
+      "0211dc80",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptSetUnitActorPivotArgumentFormat": [
+      "0211dc74",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptSetUnitActorRotationArgumentFormat": [
+      "0211dc64",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptSetUnitActorScaleArgumentFormat": [
+      "0211dc6c",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptStartCommonEffectArgumentFormat": [
+      "0211dd80",
+      "0000000c",
+      "N"
+    ],
+    "gBattleScriptStartCurrentEffectSequenceArgumentFormat": [
+      "0211dce4",
+      "00000004",
+      "N"
+    ],
+    "gBattleScriptTurnUnitActorArgumentFormat": [
+      "0211dd70",
+      "00000008",
+      "N"
+    ],
+    "gBattleScriptUpdateUnitActorAfterimagesArgumentFormat": [
+      "0211dcd0",
+      "00000008",
+      "N"
+    ],
+    "gBtStatusDslResourceName": [
+      "02143c84",
+      "0000000c",
+      "N"
+    ],
+    "gCallbackQueueThread0Stack": [
+      "027e0068",
+      "00000800",
+      "N"
+    ],
+    "gCharaMakeDslResourceName": [
+      "021375a0",
+      "0000000c",
+      "N"
+    ],
+    "gCharaMakeState": [
+      "021375c0",
+      "00000004",
+      "N"
+    ],
+    "gClanPubDslResourceKeyStorage": [
+      "021428b8",
+      "0000000c",
+      "N"
+    ],
+    "gClanPubEntryHeaderDslKeyStorage": [
+      "021428a0",
+      "0000000c",
+      "N"
+    ],
+    "gClanPubEntryHeaderResourceLoadDescriptor": [
+      "02142264",
+      "00000008",
+      "N"
+    ],
+    "gClanPubResourceLoadDescriptors": [
+      "02142284",
+      "00000060",
+      "N"
+    ],
+    "gClanPubResourceLookupKeyStorage": [
+      "021428d8",
+      "0000000c",
+      "N"
+    ],
+    "gClanPubSlotContributionWeights": [
+      "02142254",
+      "00000010",
+      "N"
+    ],
+    "gClanPubSlotEvaluationThresholds": [
+      "02142238",
+      "0000000c",
+      "N"
+    ],
+    "gClanPubSlotEvaluationWeights": [
+      "02142244",
+      "00000010",
+      "N"
+    ],
+    "gClanPubTextureResourceKeyStorage": [
+      "021428c4",
+      "00000014",
+      "N"
+    ],
+    "gCurrentTransformMatrix": [
+      "027e1328",
+      "00000010",
+      "N"
+    ],
+    "gCurrentTransformPostMatrix": [
+      "027e12e8",
+      "00000040",
+      "N"
+    ],
+    "gCurrentTransformTranslationRow": [
+      "027e1358",
+      "00000010",
+      "N"
+    ],
+    "gCurrentTransformYRow": [
+      "027e1338",
+      "00000010",
+      "N"
+    ],
+    "gCurrentTransformZRow": [
+      "027e1348",
+      "00000010",
+      "N"
+    ],
+    "gDgtHash2Test0ExpectedDigestStorage": [
+      "0211ba18",
+      "00000018",
+      "N"
+    ],
+    "gDgtHash2Test1ExpectedDigestStorage": [
+      "0211ba30",
+      "00000018",
+      "N"
+    ],
+    "gDgtHash2Test1InputStorage": [
+      "0211ba48",
+      "0000003c",
+      "N"
+    ],
+    "gDgtHash2Test2ExpectedDigestStorage": [
+      "0211b9e8",
+      "00000018",
+      "N"
+    ],
+    "gDgtHash2Test3ExpectedDigestStorage": [
+      "0211ba00",
+      "00000018",
+      "N"
+    ],
+    "gDgtHash2Test3InputStorage": [
+      "0211ba84",
+      "00000044",
+      "N"
+    ],
+    "gDgtHash2TestInput0": [
+      "0211b9e4",
+      "00000004",
+      "N"
+    ],
+    "gEfxAudioBattleCommonArchiveTag": [
+      "0211bfbc",
+      "00000014",
+      "N"
+    ],
+    "gEfxAudioCommonArchiveSkipTag": [
+      "0211bf60",
+      "00000010",
+      "N"
+    ],
+    "gEfxAudioEmptyArchivePathSentinel": [
+      "0211bf84",
+      "00000004",
+      "N"
+    ],
+    "gEfxAudioEventArchivePlaybackTag": [
+      "0211bfe4",
+      "00000008",
+      "N"
+    ],
+    "gEfxAudioEventArchiveSkipTag": [
+      "0211bf70",
+      "00000008",
+      "N"
+    ],
+    "gEfxAudioMenuCommonArchiveTag": [
+      "0211bfd0",
+      "00000014",
+      "N"
+    ],
+    "gEfxAudioSumnArchivePlaybackTag": [
+      "0211bfec",
+      "00000008",
+      "N"
+    ],
+    "gEfxAudioSumnArchiveSkipTag": [
+      "0211bf78",
+      "00000008",
+      "N"
+    ],
+    "gEfxCommonAllResourceFilePath": [
+      "0211c140",
+      "00000018",
+      "N"
+    ],
+    "gFxSinCosSecondQuadrantView": [
+      "02115774",
+      "00001000",
+      "N"
+    ],
+    "gGraphicsCenteredQuadProjectionMatrix": [
+      "027e1274",
+      "00000040",
+      "N"
+    ],
+    "gGraphicsClippedQuadProjectionMatrix": [
+      "027e1074",
+      "00000040",
+      "N"
+    ],
+    "gGraphicsCommandContext": [
+      "027e1070",
+      "00000004",
+      "N"
+    ],
+    "gGraphicsCommandTemplateBody": [
+      "027e1190",
+      "00000044",
+      "N"
+    ],
+    "gGraphicsCommandTemplateHeader": [
+      "027e117c",
+      "00000014",
+      "N"
+    ],
+    "gGraphicsCommandTrailer": [
+      "027e1174",
+      "00000008",
+      "N"
+    ],
+    "gGraphicsDefaultProjectionMatrix": [
+      "027e1204",
+      "00000040",
+      "N"
+    ],
+    "gGraphicsDepthScaledViewMatrix": [
+      "027e11d4",
+      "00000030",
+      "N"
+    ],
+    "gGraphicsNormalizedThirdColumn": [
+      "027e12b4",
+      "0000000c",
+      "N"
+    ],
+    "gGraphicsOffsetQuadProjectionMatrix": [
+      "027e10b4",
+      "00000040",
+      "N"
+    ],
+    "gGraphicsProjectionScratchMatrix": [
+      "027e10f4",
+      "00000040",
+      "N"
+    ],
+    "gGraphicsQuadViewMatrix": [
+      "027e1244",
+      "00000030",
+      "N"
+    ],
+    "gGraphicsToonTable": [
+      "027e1134",
+      "00000040",
+      "N"
+    ],
+    "gHelpDslResourceName": [
+      "02143c90",
+      "00000010",
+      "N"
+    ],
+    "gItemInfoAbilityProgressBarTemplate": [
+      "02132d50",
+      "00000100",
+      "N"
+    ],
+    "gItemInfoBg0TilemapLoad": [
+      "02132b2c",
+      "00000028",
+      "N"
+    ],
+    "gItemInfoBg2TilemapLoad": [
+      "02132b54",
+      "00000028",
+      "N"
+    ],
+    "gItemInfoBgCharacterLoad": [
+      "02132b7c",
+      "00000024",
+      "N"
+    ],
+    "gItemInfoBgPaletteLoad": [
+      "02132ba0",
+      "00000024",
+      "N"
+    ],
+    "gItemInfoComparisonStats": [
+      "021326d8",
+      "00000010",
+      "N"
+    ],
+    "gItemInfoDetailCachedMessageIds": [
+      "02132c00",
+      "00000014",
+      "N"
+    ],
+    "gItemInfoDetailTextHandleSlot1": [
+      "02132bdc",
+      "00000004",
+      "N"
+    ],
+    "gItemInfoDetailTextHandleSlot2": [
+      "02132be0",
+      "00000004",
+      "N"
+    ],
+    "gItemInfoDetailTextHandleSlot3": [
+      "02132be4",
+      "00000004",
+      "N"
+    ],
+    "gItemInfoDetailTextHandleSlot4": [
+      "02132be8",
+      "00000004",
+      "N"
+    ],
+    "gItemInfoDetailTextHandleSlot5": [
+      "02132bec",
+      "00000004",
+      "N"
+    ],
+    "gItemInfoDetailTextHandleSlot6": [
+      "02132bf0",
+      "00000004",
+      "N"
+    ],
+    "gItemInfoDetailTextHandleSlot7": [
+      "02132bf4",
+      "00000004",
+      "N"
+    ],
+    "gItemInfoDetailTextHandleSlot8": [
+      "02132bf8",
+      "00000004",
+      "N"
+    ],
+    "gItemInfoDetailTextHandleSlot9": [
+      "02132bfc",
+      "00000004",
+      "N"
+    ],
+    "gItemInfoFirstUnitLabelObjectId": [
+      "0211e880",
+      "00000004",
+      "N"
+    ],
+    "gItemInfoIconCharOffsets": [
+      "021326e8",
+      "0000001c",
+      "N"
+    ],
+    "gItemInfoIconClearTransferBuffer": [
+      "02132cd0",
+      "00000080",
+      "N"
+    ],
+    "gItemInfoItemNameObjectId": [
+      "0211e88c",
+      "00000004",
+      "N"
+    ],
+    "gItemInfoSharedCharacterLoad": [
+      "02132abc",
+      "00000024",
+      "N"
+    ],
+    "gItemInfoSpriteLoad": [
+      "02132ae0",
+      "00000028",
+      "N"
+    ],
+    "gItemMenuAbilityPreviewDslNameStorage": [
+      "02139b24",
+      "00000008",
+      "N"
+    ],
+    "gItemMenuAbilityPreviewTextureKeyStorage": [
+      "02139b2c",
+      "00000014",
+      "N"
+    ],
+    "gItemMenuAbilityPreviewTransitions": [
+      "02139ad0",
+      "00000010",
+      "N"
+    ],
+    "gItemMenuCategoryPanelTransitionStorage": [
+      "0211b7f8",
+      "00000010",
+      "N"
+    ],
+    "gItemMenuHelpPanelTransitionStorage": [
+      "0211b808",
+      "00000010",
+      "N"
+    ],
+    "gItemMenuItemListTransitionStorage": [
+      "0211b818",
+      "00000010",
+      "N"
+    ],
+    "gItemSelectHelpPanelTransitionStorage": [
+      "0211b8a8",
+      "00000010",
+      "N"
+    ],
+    "gLanguageFallbackResourceCodeUs": [
+      "0211be14",
+      "00000004",
+      "N"
+    ],
+    "gLanguageResourceCodeDe": [
+      "0211be08",
+      "00000004",
+      "N"
+    ],
+    "gLanguageResourceCodeEs": [
+      "0211be0c",
+      "00000004",
+      "N"
+    ],
+    "gLanguageResourceCodeFr": [
+      "0211be10",
+      "00000004",
+      "N"
+    ],
+    "gLanguageResourceCodeUs": [
+      "0211be04",
+      "00000004",
+      "N"
+    ],
+    "gMenuConstructedUnit": [
+      "02143ccc",
+      "0000011c",
+      "N"
+    ],
+    "gMenuItemIconTextureCacheName": [
+      "02143c68",
+      "00000010",
+      "N"
+    ],
+    "gMenuSpritesContext": [
+      "02143df8",
+      "00000004",
+      "N"
+    ],
+    "gMenuSpritesDslName": [
+      "02143c60",
+      "00000008",
+      "N"
+    ],
+    "gMenuSpritesHeapId": [
+      "02143dfc",
+      "00000004",
+      "N"
+    ],
+    "gMenuSpritesSupplementalDslName": [
+      "02143c78",
+      "0000000c",
+      "N"
+    ],
+    "gMenuUnitListRuntimeHeader": [
+      "02143ca8",
+      "00000024",
+      "N"
+    ],
+    "gMenuWidgetAlternateMessageGroupLoadDescriptors": [
+      "021422f4",
+      "00000010",
+      "N"
+    ],
+    "gMenuWidgetHitRegionTransitionStorage": [
+      "021426fc",
+      "00000010",
+      "N"
+    ],
+    "gMenuWidgetImageStyleMappings": [
+      "02142340",
+      "0000001b",
+      "N"
+    ],
+    "gMenuWidgetListImageElementIds": [
+      "02142304",
+      "00000004",
+      "N"
+    ],
+    "gMenuWidgetListImagePresets": [
+      "0214235b",
+      "00000028",
+      "N"
+    ],
+    "gMenuWidgetListRowVisibilityGroup0Storage": [
+      "0214230c",
+      "00000006",
+      "N"
+    ],
+    "gMenuWidgetListRowVisibilityGroup1Storage": [
+      "02142322",
+      "0000000a",
+      "N"
+    ],
+    "gMenuWidgetListRowVisibilityGroup2Storage": [
+      "0214232c",
+      "0000000a",
+      "N"
+    ],
+    "gMenuWidgetListRowVisibilityPresets": [
+      "021423e0",
+      "000000f0",
+      "N"
+    ],
+    "gMenuWidgetListTransitionPrefixStorage": [
+      "021425fe",
+      "0000000e",
+      "N"
+    ],
+    "gMenuWidgetMessageGroupLoadDescriptors": [
+      "021422e4",
+      "00000010",
+      "N"
+    ],
+    "gMenuWidgetNumberRowTransitionStorage": [
+      "021426ec",
+      "00000010",
+      "N"
+    ],
+    "gMenuWidgetPanelImageElementIds": [
+      "02142308",
+      "00000004",
+      "N"
+    ],
+    "gMenuWidgetPanelImagePresets": [
+      "02142383",
+      "00000028",
+      "N"
+    ],
+    "gMenuWidgetPanelVisibilityGroup1Storage": [
+      "02142336",
+      "0000000a",
+      "N"
+    ],
+    "gMenuWidgetPanelVisibilityGroup2Storage": [
+      "02142318",
+      "0000000a",
+      "N"
+    ],
+    "gMenuWidgetPanelVisibilityGroupStorage": [
+      "02142312",
+      "00000006",
+      "N"
+    ],
+    "gMenuWidgetTextChoiceMessageIdPrefixStorage": [
+      "021425c6",
+      "00000014",
+      "N"
+    ],
+    "gMenuWidgetTextChoiceTransitionStorage": [
+      "021425da",
+      "00000010",
+      "N"
+    ],
+    "gMenuWidgetTextPanelHostTransitionStorage": [
+      "021427b8",
+      "00000010",
+      "N"
+    ],
+    "gMenuWidgetTextRowTransitionStorage": [
+      "02142622",
+      "00000010",
+      "N"
+    ],
+    "gMslCLocaleAmPmStorage": [
+      "0211bad8",
+      "00000008",
+      "N"
+    ],
+    "gMslCLocaleDateFormatStorage": [
+      "0211bbd8",
+      "0000000c",
+      "N"
+    ],
+    "gMslCLocaleDateTimeFormatStorage": [
+      "0211bbfc",
+      "00000010",
+      "N"
+    ],
+    "gMslCLocaleDayNamesStorage": [
+      "0211bc0c",
+      "00000058",
+      "N"
+    ],
+    "gMslCLocaleMonthNamesStorage": [
+      "0211bc64",
+      "00000088",
+      "N"
+    ],
+    "gMslCLocaleTimeFormatStorage": [
+      "0211bad4",
+      "00000004",
+      "N"
+    ],
+    "gMslCLocaleTimeZoneStorage": [
+      "0211bad0",
+      "00000004",
+      "N"
+    ],
+    "gMslDecimalTwoTo0DigitsStorage": [
+      "0211bde0",
+      "00000004",
+      "N"
+    ],
+    "gMslDecimalTwoTo1DigitsStorage": [
+      "0211bde4",
+      "00000004",
+      "N"
+    ],
+    "gMslDecimalTwoToNegative16DigitsStorage": [
+      "0211bda0",
+      "00000010",
+      "N"
+    ],
+    "gMslDecimalTwoToNegative1DigitsStorage": [
+      "0211bddc",
+      "00000004",
+      "N"
+    ],
+    "gMslDecimalTwoToNegative2DigitsStorage": [
+      "0211bdd8",
+      "00000004",
+      "N"
+    ],
+    "gMslDecimalTwoToNegative53DigitsStorage": [
+      "0211bd60",
+      "00000028",
+      "N"
+    ],
+    "gMslDecimalTwoToNegative5DigitsStorage": [
+      "0211bdc8",
+      "00000008",
+      "N"
+    ],
+    "gMslDecimalTwoToNegative64DigitsStorage": [
+      "0211bd30",
+      "00000030",
+      "N"
+    ],
+    "gMslDecimalTwoToNegative6DigitsStorage": [
+      "0211bdc0",
+      "00000008",
+      "N"
+    ],
+    "gMslDecimalTwoToNegative7DigitsStorage": [
+      "0211bdb8",
+      "00000008",
+      "N"
+    ],
+    "gMslDecimalTwoToNegative8DigitsStorage": [
+      "0211bdb0",
+      "00000008",
+      "N"
+    ],
+    "gMslPrintfHexFloatZeroStorage": [
+      "0211bcec",
+      "00000008",
+      "N"
+    ],
+    "gMslPrintfNarrowEmptyStorage": [
+      "0211bd28",
+      "00000004",
+      "N"
+    ],
+    "gMslPrintfNegativeLowercaseInfinityStorage": [
+      "0211bcfc",
+      "00000008",
+      "N"
+    ],
+    "gMslPrintfNegativeLowercaseNaNStorage": [
+      "0211bd14",
+      "00000008",
+      "N"
+    ],
+    "gMslPrintfNegativeUppercaseInfinityStorage": [
+      "0211bcf4",
+      "00000008",
+      "N"
+    ],
+    "gMslPrintfNegativeUppercaseNaNStorage": [
+      "0211bd0c",
+      "00000008",
+      "N"
+    ],
+    "gMslPrintfWideEmptyStorage": [
+      "0211bd24",
+      "00000004",
+      "N"
+    ],
+    "gNameEntryActionTransitions": [
+      "0213751c",
+      "00000010",
+      "N"
+    ],
+    "gNameEntryKeyboardTransitions": [
+      "021374ec",
+      "00000010",
+      "N"
+    ],
+    "gNameEntryLayoutSelectorTransitions": [
+      "0213750c",
+      "00000010",
+      "N"
+    ],
+    "gNameEntryModeMessageTransitions": [
+      "021374dc",
+      "00000010",
+      "N"
+    ],
+    "gNameEntryModeTextElementIds": [
+      "021374d8",
+      "00000004",
+      "N"
+    ],
+    "gNameEntryModeTextMessageIds": [
+      "021374d4",
+      "00000004",
+      "N"
+    ],
+    "gNameEntryResourceLoadDescriptors": [
+      "02137558",
+      "00000040",
+      "N"
+    ],
+    "gNameEntryResourceLoadName": [
+      "021375ac",
+      "00000008",
+      "N"
+    ],
+    "gNameEntryResourceLookupName": [
+      "021375b4",
+      "0000000c",
+      "N"
+    ],
+    "gNameEntryWindow": [
+      "021375c8",
+      "00000018",
+      "N"
+    ],
+    "gOsIrqWaitQueue": [
+      "027e0060",
+      "00000008",
+      "N"
+    ],
+    "gPartyMenu": [
+      "02143ca0",
+      "00000008",
+      "N"
+    ],
+    "gPartyMenuBankedListTransitionPreset": [
+      "02143be0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuBankedPanelPositiveYTransitionPreset": [
+      "02143bf0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuEntryTextureName": [
+      "02143c40",
+      "0000000c",
+      "N"
+    ],
+    "gPartyMenuNegativeXTransitionPreset": [
+      "02143bc0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuNegativeYTransitionPreset": [
+      "02143bd0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuPositiveXTransitionPreset": [
+      "02143bb0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuWindowTransitionPresets": [
+      "02143c4c",
+      "00000014",
+      "N"
+    ],
+    "gRandLcgState": [
+      "027e12d0",
+      "00000018",
+      "N"
+    ],
+    "gResourceHeap4BaseAndSize": [
+      "02132f8c",
+      "00000008",
+      "N"
+    ],
+    "gResourceLoadCommonBankReplacementIds": [
+      "0211b170",
+      "0000000c",
+      "N"
+    ],
+    "gResourceLoadReadyMessageTemplate": [
+      "0211b164",
+      "0000000c",
+      "N"
+    ],
+    "gResourceLoadStartMessageTemplate": [
+      "0211b17c",
+      "0000000c",
+      "N"
+    ],
+    "gSaveMenu": [
+      "02134e6c",
+      "00000014",
+      "N"
+    ],
+    "gSaveMenuBackupLockId": [
+      "02134e62",
+      "00000002",
+      "N"
+    ],
+    "gSaveMenuComFigureTextureName": [
+      "02134e18",
+      "0000000c",
+      "N"
+    ],
+    "gSaveMenuComSignalTextureName": [
+      "02134e30",
+      "0000000c",
+      "N"
+    ],
+    "gSaveMenuDataLayoutName": [
+      "02134e3c",
+      "00000008",
+      "N"
+    ],
+    "gSaveMenuHelpLayoutName": [
+      "02134e44",
+      "0000001c",
+      "N"
+    ],
+    "gSaveMenuRewriteSourceBuffer": [
+      "02134e64",
+      "00000004",
+      "N"
+    ],
+    "gSaveMenuSlotIoBuffer": [
+      "02134e68",
+      "00000004",
+      "N"
+    ],
+    "gSaveMenuWinMiskTextureName": [
+      "02134e0c",
+      "0000000c",
+      "N"
+    ],
+    "gSaveMenuWinSys1TextureName": [
+      "02134e00",
+      "0000000c",
+      "N"
+    ],
+    "gSaveMenuWinTitleTextureName": [
+      "02134e24",
+      "0000000c",
+      "N"
+    ],
+    "gScene3DProjectionLookAtTarget": [
+      "0211a91c",
+      "0000000c",
+      "N"
+    ],
+    "gScene3DProjectionLookAtUp": [
+      "0211a928",
+      "0000000c",
+      "N"
+    ],
+    "gScriptBuiltinAButtonQueryArgumentFormat": [
+      "0211c010",
+      "00000004",
+      "N"
+    ],
+    "gScriptBuiltinAbsArgumentFormat": [
+      "0211bff8",
+      "00000004",
+      "N"
+    ],
+    "gScriptBuiltinBButtonQueryArgumentFormat": [
+      "0211c014",
+      "00000004",
+      "N"
+    ],
+    "gScriptBuiltinFunctionTaskEnableArgumentFormat": [
+      "0211c060",
+      "00000008",
+      "N"
+    ],
+    "gScriptBuiltinMenuCueArgumentFormat": [
+      "0211c024",
+      "00000004",
+      "N"
+    ],
+    "gScriptBuiltinReadSaveFlagArgumentFormat": [
+      "0211c048",
+      "00000004",
+      "N"
+    ],
+    "gScriptBuiltinReadSavedByteArgumentFormat": [
+      "0211c054",
+      "00000004",
+      "N"
+    ],
+    "gScriptBuiltinSoundEfxArgumentFormat": [
+      "0211c028",
+      "00000008",
+      "N"
+    ],
+    "gScriptBuiltinSqrtArgumentFormat": [
+      "0211bffc",
+      "00000004",
+      "N"
+    ],
+    "gScriptBuiltinWaitFramesArgumentFormat": [
+      "0211c000",
+      "00000004",
+      "N"
+    ],
+    "gScriptBuiltinWriteSaveFlagArgumentFormat": [
+      "0211c04c",
+      "00000008",
+      "N"
+    ],
+    "gScriptBuiltinWriteSavedByteArgumentFormat": [
+      "0211c058",
+      "00000008",
+      "N"
+    ],
+    "gScriptFunctionTaskEmptyArgumentFormat": [
+      "0211bff4",
+      "00000004",
+      "N"
+    ],
+    "gShopMainChoiceCallbacks": [
+      "02139b10",
+      "00000014",
+      "N"
+    ],
+    "gShopMainChoiceMessageStorage": [
+      "02139b04",
+      "0000000c",
+      "N"
+    ],
+    "gShopMainMessageWindowId": [
+      "02139b00",
+      "00000004",
+      "N"
+    ],
+    "gShopRecipeGroupHelpTransitions": [
+      "02139a4c",
+      "00000010",
+      "N"
+    ],
+    "gShopRecipeGroupListTransitions": [
+      "02139a5c",
+      "00000010",
+      "N"
+    ],
+    "gShopRecipeSelectionTextTransitions": [
+      "02139a6c",
+      "00000010",
+      "N"
+    ],
+    "gShopSellCategoryItemBounds": [
+      "02139aac",
+      "00000024",
+      "N"
+    ],
+    "gShopSellCategoryPanelTransitions": [
+      "02139a7c",
+      "00000010",
+      "N"
+    ],
+    "gShopSellItemHelpTransitions": [
+      "02139a8c",
+      "00000010",
+      "N"
+    ],
+    "gShopSellItemListTransitions": [
+      "02139a9c",
+      "00000010",
+      "N"
+    ],
+    "gShopSubBgIconFallbackBuffer": [
+      "02139c90",
+      "00000080",
+      "N"
+    ],
+    "gShopSubBgIconSlotAddresses": [
+      "02139b54",
+      "0000000c",
+      "N"
+    ],
+    "gShopSubDisplayBgCharacterLoad": [
+      "02139c24",
+      "00000024",
+      "N"
+    ],
+    "gShopSubDisplayBgPaletteLoad": [
+      "02139c48",
+      "00000024",
+      "N"
+    ],
+    "gShopSubDisplayBgTilemapLoad": [
+      "02139bfc",
+      "00000028",
+      "N"
+    ],
+    "gShopSubDisplayObjPaletteLoad": [
+      "02139bd8",
+      "00000024",
+      "N"
+    ],
+    "gShopSubDisplaySpriteLoad": [
+      "02139bb0",
+      "00000028",
+      "N"
+    ],
+    "gUiDigitFormatsAndImagePhaseLimits": [
+      "0211a98c",
+      "0000000c",
+      "N"
+    ],
+    "gUiInlineGraphicDrawTextureKeyStorage": [
+      "0211c380",
+      "00000008",
+      "N"
+    ],
+    "gUiInlineGraphicPaletteIndexStorage": [
+      "0211c354",
+      "0000001c",
+      "N"
+    ],
+    "gUiInlineGraphicRectIndices": [
+      "0211c338",
+      "0000001c",
+      "N"
+    ],
+    "gUiInlineGraphicWidthTextureKeyStorage": [
+      "0211c388",
+      "00000008",
+      "N"
+    ],
+    "gUiObjectPoolAndSavedRenderCounters": [
+      "02130f4c",
+      "0000000c",
+      "N"
+    ],
+    "gUiScrollbarTextureKeyStorage": [
+      "0211c39c",
+      "0000000c",
+      "N"
+    ],
+    "gUnitSortComparators": [
+      "02143c00",
+      "0000003c",
+      "N"
+    ],
+    "gWirelessConnectionPhaseBlocked": [
+      "0213d168",
+      "00000004",
+      "N"
+    ],
+    "gWirelessGameInfoStagingStorage": [
+      "02140060",
+      "00000080",
+      "N"
+    ],
+    "gWirelessHandshakeCancelPollDisabled": [
+      "0213d18d",
+      "00000001",
+      "N"
+    ],
+    "gWirelessHandshakeChildData": [
+      "0213d188",
+      "00000004",
+      "N"
+    ],
+    "gWirelessHandshakeParentData": [
+      "0213d184",
+      "00000004",
+      "N"
+    ],
+    "gWirelessHandshakeStarted": [
+      "0213d18c",
+      "00000001",
+      "N"
+    ],
+    "gWirelessMessageToggleCounter": [
+      "02138200",
+      "00000001",
+      "N"
+    ],
+    "gWirelessMessageToggleStorage": [
+      "02138201",
+      "00000003",
+      "N"
+    ],
+    "gWirelessPhaseSnapshot": [
+      "02138204",
+      "00000004",
+      "N"
+    ],
+    "gWirelessPortCallbackHeaderStorage": [
+      "0213f610",
+      "00000014",
+      "N"
+    ],
+    "gWirelessPortCallbackMetadataStorage": [
+      "0213f624",
+      "00000010",
+      "N"
+    ],
+    "gWirelessPortCallbackTailStorage": [
+      "0213f634",
+      "0000002c",
+      "N"
+    ],
+    "gWirelessSelectedParentIndex": [
+      "0213d16c",
+      "00000004",
+      "N"
+    ],
+    "gWirelessSendPacketName": [
+      "021381c0",
+      "00000008",
+      "N"
+    ],
+    "gWirelessTgidCounter": [
+      "021381dc",
+      "00000004",
+      "N"
+    ],
+    "gWirelessWmWorkStorage": [
+      "0213e6c0",
+      "0000051c",
+      "N"
+    ],
+    "gWorldMap": [
+      "0213f0a0",
+      "00000020",
+      "N"
+    ],
+    "gWorldMapAirLine1TexturePath": [
+      "0213eff0",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapAirLine2TexturePath": [
+      "0213efd8",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapAirLineTextureKey": [
+      "0213f008",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapArea00FileSuffix": [
+      "0213ed08",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea01FileSuffix": [
+      "0213ed20",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea02FileSuffix": [
+      "0213ed18",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea03FileSuffix": [
+      "0213ed80",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea04FileSuffix": [
+      "0213ed28",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea05FileSuffix": [
+      "0213ed48",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea06FileSuffix": [
+      "0213ed68",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea07FileSuffix": [
+      "0213ed50",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea08FileSuffix": [
+      "0213ed78",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea09FileSuffix": [
+      "0213edac",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapArea10FileSuffix": [
+      "0213ed58",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea11FileSuffix": [
+      "0213eda0",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapArea12FileSuffix": [
+      "0213ed38",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea13FileSuffix": [
+      "0213ed30",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea14FileSuffix": [
+      "0213ed88",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapArea15FileSuffix": [
+      "0213ed00",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea16FileSuffix": [
+      "0213ed94",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapArea17FileSuffix": [
+      "0213ed40",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea18FileSuffix": [
+      "0213ed70",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea19FileSuffix": [
+      "0213ed10",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea20FileSuffix": [
+      "0213ed60",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapAreaElementIds": [
+      "0213ee44",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapAreaFileNames": [
+      "0213edb8",
+      "00000054",
+      "N"
+    ],
+    "gWorldMapAreaPathFmt": [
+      "0213f048",
+      "0000001c",
+      "N"
+    ],
+    "gWorldMapAreaPointIndices": [
+      "0213ee2c",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapAreaTextureKey": [
+      "0213f07c",
+      "00000024",
+      "N"
+    ],
+    "gWorldMapComFigureTextureName": [
+      "0213eea8",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapComSignalTextureName": [
+      "0213eeb4",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapDirectionSequences": [
+      "0213ee0c",
+      "00000020",
+      "N"
+    ],
+    "gWorldMapEriaWeatherTextureName": [
+      "0213eefc",
+      "00000010",
+      "N"
+    ],
+    "gWorldMapHelpLayoutName": [
+      "0213ef18",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapKakusiNodePathFmt": [
+      "0213f014",
+      "00000020",
+      "N"
+    ],
+    "gWorldMapMainMenuResumeState": [
+      "0213143e",
+      "00000001",
+      "N"
+    ],
+    "gWorldMapMapUnderTextureName": [
+      "0213eecc",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapMiniAucFoundation4bitTextureName": [
+      "02136130",
+      "00000014",
+      "N"
+    ],
+    "gWorldMapMiniAucFoundationTextureName": [
+      "02136144",
+      "00000010",
+      "N"
+    ],
+    "gWorldMapMiniAucSysLayoutName": [
+      "02136160",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapMiniComFigureTextureName": [
+      "02136124",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapMiniComSignalTextureName": [
+      "02136154",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapMiniHelpLayoutName": [
+      "02136174",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapMiniMiniMapLayoutName": [
+      "02136168",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapMiniMiniWorldBackTextureName": [
+      "02136104",
+      "00000010",
+      "N"
+    ],
+    "gWorldMapMiniMiniWorldGraTextureName": [
+      "02136114",
+      "00000010",
+      "N"
+    ],
+    "gWorldMapMiniSsNotRulePalettePath": [
+      "0213619c",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapMiniSsNotRuleSelPalettePath": [
+      "021361b4",
+      "0000001c",
+      "N"
+    ],
+    "gWorldMapMiniSsRulePalettePath": [
+      "021361d0",
+      "00000014",
+      "N"
+    ],
+    "gWorldMapMiniSsRuleSelPalettePath": [
+      "021361e4",
+      "0000001c",
+      "N"
+    ],
+    "gWorldMapMiniWorldMiniPath": [
+      "0213617c",
+      "00000020",
+      "N"
+    ],
+    "gWorldMapNodeDepthStorage": [
+      "0213ec60",
+      "00000098",
+      "N"
+    ],
+    "gWorldMapNodeGraPath": [
+      "0213f064",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapNodeGraTextureKey": [
+      "0213ee5c",
+      "00000010",
+      "N"
+    ],
+    "gWorldMapS01PalettePath": [
+      "0213ef38",
+      "00000014",
+      "N"
+    ],
+    "gWorldMapSLocaPalettePath": [
+      "0213ef4c",
+      "00000014",
+      "N"
+    ],
+    "gWorldMapSSelectPalettePath": [
+      "0213ef20",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapShipLinePath": [
+      "0213efc0",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapTexturePathFmt": [
+      "0213f034",
+      "00000014",
+      "N"
+    ],
+    "gWorldMapWeatherWinTextureName": [
+      "0213eef0",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWinEventTextureName": [
+      "0213ee9c",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWinMiskTextureName": [
+      "0213ee90",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWinSys1TextureName": [
+      "0213ee6c",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWinSys2TextureName": [
+      "0213ee78",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWinSys3TextureName": [
+      "0213ee84",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWinTitleTextureName": [
+      "0213eec0",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWolrdBack2PalettePath": [
+      "0213ef78",
+      "0000001c",
+      "N"
+    ],
+    "gWorldMapWolrdBackPalettePath": [
+      "0213ef60",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapWorldGraLayoutName": [
+      "0213ef0c",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWorldGraTextureName": [
+      "0213eed8",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWorldMiniPath": [
+      "0213ef94",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapWorldPath": [
+      "0213efac",
+      "00000014",
+      "N"
+    ],
+    "gWorldMapWorldWinTextureName": [
+      "0213eee4",
+      "0000000c",
+      "N"
+    ]
+  },
+  "input_pins": {
+    "build/research/names/naming-pass1/ov007_callbacks_round_01/scope_root_apply/receipt.json": "fbaf8bfd975e691e01ee881815a1da71e0176eadf222d5d9915d7a1a9ffcd12e",
+    "build/research/names/naming-pass1/ov007_callbacks_round_01/combined_alias_root_apply/receipt.json": "2b03dab88cce8f9eadf0c93c4b5cc2792a6d978dcd95c202766e0aca78c56306",
+    "build/research/names/naming-pass1/ov007_callbacks_round_01/linked_baseline_eb589e6f.json": "1c8ca62028160e8073d4696820c4a53254293cdab6980933c2939288f7135067"
+  },
+  "log": "/Users/jocole/misc-repos/ffta2-decomp-land-20261126-143837.log",
+  "log_sha256": "23391ac635f07cc38f1a463d64870ef7e0969ee6c0463b207abf99b78e8487d3"
+}

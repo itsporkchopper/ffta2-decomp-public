@@ -994,3 +994,8 @@ matching after both the scoped edits and its data-symbol rename.
 [Scope map](ov007_callbacks_01_scope_map.tsv)
 [Scope review](ov007_callbacks_01_scope_verdict.json)
 [Symbol application receipt](ov007_callbacks_01_alias_apply.json)
+
+The ROM build at `a5ef7591` matches the original byte for byte. The gate
+verified 36 source hashes, 12 function extents and 485 data exports. The
+scope inventory counted 11,074 primary bindings across 74 maps.
+[Combined ROM verification](ov007_callbacks_01_full_gate.json)
