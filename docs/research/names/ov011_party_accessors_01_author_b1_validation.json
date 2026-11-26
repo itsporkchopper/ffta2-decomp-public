@@ -1,0 +1,48 @@
+{
+  "status": "PASS_AUTHOR_STATIC_IDENTIFIER_PROJECTION_PENDING_PEER",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/out.tsv",
+    "sha256": "d597cc00e13d600d81a84e241bd0bc71fa456e7b70bb48c6ab459326443c1908",
+    "bytes": 3066
+  },
+  "early": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/early_component.json",
+    "sha256": "0ba3e947f1bd6f49d79df936c96d4c8573f0724412940bdf8189bf714c20f4f2",
+    "bytes": 1754
+  },
+  "models": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/complete_models_ROM.json",
+    "sha256": "6042a9c9b50ac5c3fc99c1dcb7e520fccbc467e7335fbed5e42bc8fd6bf5262f",
+    "bytes": 245121
+  },
+  "effects": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/source_effects_namespace.json",
+    "sha256": "c7528d30aa6b4fb6508000378fbc32e7cb76992cbe949752700cb990c9255d2e",
+    "bytes": 43651
+  },
+  "abi": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/ABI_and_limits.json",
+    "sha256": "755b0634ca252a8713f1f71f239d1e14951d9a1baeec8b6f00aa21c0d80699f1",
+    "bytes": 3524
+  },
+  "rows": 10,
+  "supported": 9,
+  "held": 1,
+  "models_count": 32,
+  "original_images": 21,
+  "qualified_outgoing": 435,
+  "qualified_incoming": 72,
+  "affected_C_files": 12,
+  "C_identifier_tokens": 28,
+  "source_moves": 9,
+  "macro_definition_edits": 0,
+  "sidecars": 0,
+  "all_affected_C_occurrences_are_identifiers": true,
+  "exact_full_file_inverse": true,
+  "proposal_source_files_emitted": 0,
+  "compiler_native_cache_Git_production_actions": 0,
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

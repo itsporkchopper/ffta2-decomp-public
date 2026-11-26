@@ -1,0 +1,40 @@
+{
+  "status": "FROZEN_AUTHOR_EARLY_REVIEW_INPUT_NOT_APPROVAL",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/out.tsv",
+    "sha256": "d597cc00e13d600d81a84e241bd0bc71fa456e7b70bb48c6ab459326443c1908",
+    "bytes": 3066
+  },
+  "models": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/complete_models_ROM.json",
+    "sha256": "6042a9c9b50ac5c3fc99c1dcb7e520fccbc467e7335fbed5e42bc8fd6bf5262f",
+    "bytes": 245121
+  },
+  "effects": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/source_effects_namespace.json",
+    "sha256": "c7528d30aa6b4fb6508000378fbc32e7cb76992cbe949752700cb990c9255d2e",
+    "bytes": 43651
+  },
+  "unresolved": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/unresolved.tsv",
+    "sha256": "c52ca02ffc2748ccfd00e0d1ed703e8e739cc8e11b9635e2cc2af043e56f7a11",
+    "bytes": 210
+  },
+  "target_rows": 10,
+  "supported": 9,
+  "held": 1,
+  "models_count": 32,
+  "stage": "Root4ordinaryaliasesandDFCboundaryapplied;actualgatea14bc547,namingdocs-onlye751220b;alltargetsandneededreceivershash-guardedcurrent.",
+  "canonical_drops_untouched": [
+    {
+      "line": 207,
+      "row": "func\tfunc_ov011_02143858\t\tdrop\tCallback drives separate bt_status transition context 02143ca8; trace dispatcher 0208aab4 and 02143350 before assigning PartyMenu domain."
+    },
+    {
+      "line": 346,
+      "row": "data\tdata_ov011_02143ca8\t\tdrop\tThis is distinct bt_status lifecycle/list context rather than established hensei-menu singleton; trace 02143350/02142ffc to identify scene purpose."
+    }
+  ],
+  "macro_def_changes": 0,
+  "no_compiler_native_Git_cache_production_actions": true
+}

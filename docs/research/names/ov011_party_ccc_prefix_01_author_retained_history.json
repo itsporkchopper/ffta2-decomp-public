@@ -1,0 +1,37 @@
+{
+  "status": "ADDITIVE_PREFIX_ROLE_PROPOSAL_PRESERVES_OLD_WHOLE_OBJECT_HOLDS",
+  "prior_ordinary_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_data_recon_02/metadata_review8/semantic_author/out.tsv",
+    "sha256": "7ca2df24517a17a4ce2ebf8e2289600064739d71b79abd644cec4575b8deca0e",
+    "bytes": 1718
+  },
+  "whole300_research_drop": [
+    {
+      "raw": "data\tdata_ov011_02143ccc\t\tdrop\tLinked300-byte BSS storage is used as a unit-construction destination, but the broad initializer clear covers0x11c=284 bytes and conditional paths cover less. Subsequent configuration/ability operations do not establish the final16-byte role here. Hold whole-owner naming; no tail-unused, boundary or full Unit extent claim.",
+      "row_sha256": "0125b36051b8e8fd8ea1bb58496254b7ad55a9785972fe39cdcf8805dfa9877a"
+    }
+  ],
+  "canonical_base": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "c58f89f4be0ac9abc6a020fcb39df1b2d7db95d28e846077679ee5e0bc9423ad",
+    "bytes": 632356
+  },
+  "ca8_canonical_drops": [
+    {
+      "raw": "func\tfunc_ov011_02143858\t\tdrop\tCallback drives separate bt_status transition context 02143ca8; trace dispatcher 0208aab4 and 02143350 before assigning PartyMenu domain.",
+      "row_sha256": "6b9abca8054ee732dab64bce26a89823e1e878cb321237e766fa4f754d4d1cf6"
+    },
+    {
+      "raw": "data\tdata_ov011_02143ca8\t\tdrop\tThis is distinct bt_status lifecycle/list context rather than established hensei-menu singleton; trace 02143350/02142ffc to identify scene purpose.",
+      "row_sha256": "0a602445e64d0ee053732950ee69e9bd2606e2138c2ac5bd7f5016435c489a19"
+    }
+  ],
+  "sealed_prior_coverage": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/final_metadata.json",
+    "sha256": "664cc776f5de50ca02a28a5cfc9029f016c1f4165304b1a47d387fd9834a62e0",
+    "bytes": 2230
+  },
+  "no_old_file_rewrite": true,
+  "no_alias_for16byte_suffix": true,
+  "no_canonical_drop_resolution": true
+}

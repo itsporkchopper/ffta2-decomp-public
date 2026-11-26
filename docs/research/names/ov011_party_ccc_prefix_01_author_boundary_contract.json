@@ -1,0 +1,97 @@
+{
+  "status": "FROZEN_SPECIFIC_CONDITIONAL_284_PREFIX_ALIAS_PENDING_INDEPENDENT_REVIEW_AND_ROOT_GUARDED_APPLICATION",
+  "module": "ov011",
+  "old_symbol": "data_ov011_02143ccc",
+  "proposed_name": "gMenuConstructedUnit",
+  "old_kind": "bss",
+  "old_row": "data_ov011_02143ccc kind:bss addr:0x02143ccc",
+  "old_linked_bytes": 300,
+  "proved_span": [
+    34880716,
+    34881000
+  ],
+  "proved_bytes": 284,
+  "anonymous_tail": [
+    34881000,
+    34881016
+  ],
+  "tail_bytes": 16,
+  "anonymous_insert_row": "data_ov011_02143de8 kind:bss addr:0x02143de8",
+  "exact_successor": {
+    "name": "gMenuSpritesContext",
+    "address": "0x02143df8",
+    "bytes": 4
+  },
+  "current_symbols": {
+    "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+    "sha256": "cdd9ab2df3bcf2a24102a18718988ee0a16e5aec0aa5070a933061a63add4051",
+    "bytes": 17414
+  },
+  "after_boundary": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/projected/symbols_after_boundary.txt",
+    "sha256": "951b18634ad68c03dbead5264066ae4327010ba47cf4868036fc49a9ff17a985",
+    "bytes": 17459
+  },
+  "after_boundary_and_alias": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/projected/symbols_after_boundary_and_alias.txt",
+    "sha256": "714e9692271e829300050ced9029c5fa955b3a0191fba97f8e12e06563360e95",
+    "bytes": 17460
+  },
+  "whole_module_BSS": {
+    "start": "0x02143ca0",
+    "end": "0x02143e20"
+  },
+  "source_BSS_cuts": [],
+  "qualified_direct_refs": [
+    {
+      "source_module": "ov011",
+      "site": 34877432,
+      "kind": "load",
+      "target": 34880716,
+      "addend": 0,
+      "target_modules": [
+        "ov011"
+      ],
+      "row": "from:0x02142ff8 kind:load to:0x02143ccc module:overlay(11)"
+    }
+  ],
+  "indirect_ca8_views": "Covered in sealed664cc776 model, retained unchanged. G.b24[288] crosses into suffix-controlword; not a new ownership declaration.",
+  "prefix_semantics": "Existing standard284-byte Unit record, script-configured/constructed and appended menu use. No runtimeguarantee, gameplay scene, recruitment, roster insertion or callback identity inferred.",
+  "extent_proof": "Shared completeUnit constructor+independent two roster loops stride284+separate contextu32 exactlyatprefixend; never clear-count-only inference.",
+  "tail_semantics": "Mixed contextcontrolword, list-control/countdown bytes and clear-only/unclassified bytes. Preserve anonymous16, not padding/unused or a complete menu-state record.",
+  "historical_whole300_hold": [
+    {
+      "raw": "data\tdata_ov011_02143ccc\t\tdrop\tLinked300-byte BSS storage is used as a unit-construction destination, but the broad initializer clear covers0x11c=284 bytes and conditional paths cover less. Subsequent configuration/ability operations do not establish the final16-byte role here. Hold whole-owner naming; no tail-unused, boundary or full Unit extent claim.",
+      "row_sha256": "0125b36051b8e8fd8ea1bb58496254b7ad55a9785972fe39cdcf8805dfa9877a"
+    }
+  ],
+  "canonical_ca8_holds": [
+    {
+      "raw": "func\tfunc_ov011_02143858\t\tdrop\tCallback drives separate bt_status transition context 02143ca8; trace dispatcher 0208aab4 and 02143350 before assigning PartyMenu domain.",
+      "row_sha256": "6b9abca8054ee732dab64bce26a89823e1e878cb321237e766fa4f754d4d1cf6"
+    },
+    {
+      "raw": "data\tdata_ov011_02143ca8\t\tdrop\tThis is distinct bt_status lifecycle/list context rather than established hensei-menu singleton; trace 02143350/02142ffc to identify scene purpose.",
+      "row_sha256": "0a602445e64d0ee053732950ee69e9bd2606e2138c2ac5bd7f5016435c489a19"
+    }
+  ],
+  "Root_mechanical_only_fixture": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/root_layout_fixture_post_dfc/receipt.json",
+    "sha256": "100137a9ed2cb1ead7dfb90e946ef9c92e3c95daaccb23f9b6f9e1d7c6b5840b",
+    "bytes": 29528
+  },
+  "Root_fixture_counts": {
+    "objects": 238,
+    "normalized_relocs": 2226,
+    "address_lookups": 300
+  },
+  "source_types_prototypes_and_all_bytes_retained": true,
+  "required_before_application": [
+    "Independent exact TSV/boundary/source projection approval.",
+    "Root explicit worktree/currentbytes/21tables/source/canonical guard matching preview; no generic/manual config write.",
+    "Install exact anonymousDE8boundary only (300\u2192284+16), then normal tools/rename.py alias; preserve allotherfieldbytes and successor.",
+    "Actual native/qualifiedlookups/export/link/fullROM proof belongs toRoot; this packet claims no production result."
+  ],
+  "application_performed": false,
+  "new_fixture_or_compiler_run": false
+}

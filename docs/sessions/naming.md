@@ -18,13 +18,14 @@ Current coverage is 3676/9960 named symbols, 3651 registry entries,
 3266 canonical rows (3171 accepts and 95 drops), and 8475 scoped
 bindings across 50 maps.
 
-The 300-byte export at 02143ccc holds a 284-byte Unit record followed
-by 16 bytes of mixed context state. Review8 sealed the coverage
-(664cc776), and the current isolated fixture verified the proposed
-boundary (100137a9). The exact prefix name and nine adjacent OV011
-function proposals are in review or preparation. No production
-change is applied to that export. The historical bt_status hold
-still requires a qualified identity.
+Ten reviewed OV011 names await the full ROM gate. All twelve
+affected C files matched (aeb8ab3a), with nine moves. The 284-byte
+constructed Unit export keeps a separate anonymous 16-byte tail.
+After landing, expected global coverage is 3686/9961.
+
+A 97-binding OV011 scope map passed exact scratch checks in ten
+files and is in independent review. The next comparator group has
+two supported names and eleven evidence holds in review.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

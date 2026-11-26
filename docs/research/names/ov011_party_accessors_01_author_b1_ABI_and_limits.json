@@ -1,0 +1,67 @@
+{
+  "status": "PRESERVE_EXISTING_ABI_TYPES_AND_BUGS",
+  "original_disassembly": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/ROM/ov011/func_ov011_021427d4.disasm.txt",
+      "sha256": "74c7966d4a5f777052018ac2f0f8ff5f7c7c145b4a7b5e10318fa4b3a5763601",
+      "bytes": 444
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/ROM/ov011/func_ov011_021427e8.disasm.txt",
+      "sha256": "a0e33ddf025f2a8d5176f15bb2d79ead77381909dec98cb046b7975f1e036156",
+      "bytes": 444
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/ROM/ov011/func_ov011_021427fc.disasm.txt",
+      "sha256": "632e7bd3f5ce0a478243822adccdf4aae5952b77ad33207f28d48b7418d46f70",
+      "bytes": 389
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/ROM/ov011/func_ov011_0214280c.disasm.txt",
+      "sha256": "7cdd89c2da6f4c983c4aaebd11af70e2c4ae0bb094b6e11b484c87d786f836c9",
+      "bytes": 390
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/ROM/ov011/func_ov011_0214281c.disasm.txt",
+      "sha256": "37c9b488a66cc871e5dd304c2b68c49f50f4ce253051fcd9317087af49a18e61",
+      "bytes": 399
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/ROM/ov011/func_ov011_0214282c.disasm.txt",
+      "sha256": "d41b6192b1c70b37b3eaab48af170e407a21269d3216455fc68c08a654e91892",
+      "bytes": 4049
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/ROM/ov011/func_ov011_02142df8.disasm.txt",
+      "sha256": "11d990a5c2e6424f83dd539d250f9c7b4adabc48152838af4fc770f362afbd4c",
+      "bytes": 1438
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/ROM/ov011/func_ov011_02143230.disasm.txt",
+      "sha256": "81ff73edb9da63ccaa3a3c995df8eddb36ac243d2dda8c6b43bbd18a3fef5036",
+      "bytes": 1469
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/ROM/ov011/func_ov011_02142f60.disasm.txt",
+      "sha256": "f92fc4c9aa019367ea920fffffc74e5a8e1e7a86175a83a6a0813c0be7d0d2a4",
+      "bytes": 1610
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/ROM/ov011/func_ov011_02142ffc.disasm.txt",
+      "sha256": "3b6baf5e0f5b29a2a54a0b1805e2a51bb563da801649132c170893e0c3c9ffba",
+      "bytes": 5646
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/ROM/main/SpriteAnim_AttachInstance.disasm.txt",
+      "sha256": "4bc7de74824e702ac16bd8871fce25afc5af27d88962803e96e2fcdb187418f3",
+      "bytes": 454
+    }
+  ],
+  "getters": "b144/b145signedbyte\u2192s32;array/extra u32definitions vs pointercallers;w140unclassifiedu32hold",
+  "attachment": "SpriteAnim_AttachInstance oneformaldefinition;4282ctwooperandcall and physicalr1forwarding toList_Append retained.",
+  "palette": "Existingextern3rdargu32 whileactualreceiveru8;lowbyte semantics unchanged.",
+  "initializer": "clear0x14c,notwhole-symbolsize;existingstate/resourcecalls andrawmode5branches",
+  "template": "Existingcaller-ownedBSSunit,notallocator/rosterinsertion;all0x3cindex/0x1cstackconfig/0x11cunitrecord/mixedtail bounds retained.",
+  "batch": "return1oniterationnotnewanimation;progress+=width signed,notactualiterations;zero/negative widths/overshoot unchanged.",
+  "no_source_or_type_changes": true
+}

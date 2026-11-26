@@ -169,3 +169,8 @@ All ten changed files passed their [native checks](ov011_party_data_recon_02_nat
 
 The [OV011 DSL and sprite data ROM gate](ov011_party_data_recon_02_full_gate.json)
 passed at `a14bc547`, with ten exact source hashes and 19 linked exports.
+
+[OV011 menu unit list and sprite names](ov011_party_accessors_01_evidence.md)
+cover nine functions. The [constructed menu unit](ov011_party_ccc_prefix_01_evidence.md)
+covers the 284-byte Unit record and keeps the 16-byte adjacent span anonymous.
+All twelve affected C sources matched natively.

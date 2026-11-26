@@ -1,0 +1,2 @@
+module	old_symbol	proposed_name	start	end	proved_bytes	anonymous_boundary	exact_insert_row	retained_tail_end
+ov011	data_ov011_02143ccc	gMenuConstructedUnit	0x02143ccc	0x02143de8	284	data_ov011_02143de8	data_ov011_02143de8 kind:bss addr:0x02143de8	0x02143df8

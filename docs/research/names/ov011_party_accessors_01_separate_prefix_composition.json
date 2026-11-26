@@ -1,0 +1,92 @@
+{
+  "status": "PASS_MECHANICAL_COMMUTATION_WITH_SEPARATELY_PEER_APPROVED_PREFIX_NOT_SELF_APPROVAL",
+  "prefix_peer_verdict": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_independent_sdk/verdict.json",
+    "sha256": "f8fb9d1caf5ff2425839d542602da1224904dcc1e32e04461747a1d00d6113b0",
+    "bytes": 2531
+  },
+  "current_boundary_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/root_writer_apply.json",
+    "sha256": "812513ee2ec18f9e302133889d7c1aca7e7c387d4bd6c00bb8e73017ff2bf3cb",
+    "bytes": 468
+  },
+  "source_files": [
+    {
+      "original": "src/ov011/func_ov011_0213eb70.c",
+      "future_path": "src/ov011/func_ov011_0213eb70.c",
+      "combined_sha256": "18167c94d7a4642c2b78985c3d61dbbb35db353e7e50318dcac828b78e031c0a",
+      "extra_prefix_identifier_edits": 0
+    },
+    {
+      "original": "src/ov011/func_ov011_021427d4.c",
+      "future_path": "src/ov011/MenuUnitList_GetSelectedIndex.c",
+      "combined_sha256": "c49b730eef2ce3f5c40c205e6472defa4d5dee1e4db9287d51fdd08b86d6155c",
+      "extra_prefix_identifier_edits": 0
+    },
+    {
+      "original": "src/ov011/func_ov011_021427e8.c",
+      "future_path": "src/ov011/MenuUnitList_GetCount.c",
+      "combined_sha256": "103ef14e31dcda625d17f241ff563aabf375d40ada5c54dca39fe06887071b45",
+      "extra_prefix_identifier_edits": 0
+    },
+    {
+      "original": "src/ov011/func_ov011_021427fc.c",
+      "future_path": "src/ov011/MenuUnitList_GetEntries.c",
+      "combined_sha256": "5fcc64003db0de1b6efc79c2507feb3a79f157d68cf12441089a4474758b64b6",
+      "extra_prefix_identifier_edits": 0
+    },
+    {
+      "original": "src/ov011/func_ov011_0214280c.c",
+      "future_path": "src/ov011/MenuUnitList_GetExtraEntry.c",
+      "combined_sha256": "1f8f8b6639176d00f39a5ff4c6518f1ce6c2a7302dddacb5816888de12ed0d89",
+      "extra_prefix_identifier_edits": 0
+    },
+    {
+      "original": "src/ov011/func_ov011_0214282c.c",
+      "future_path": "src/ov011/MenuUnitSprite_CreateProjectedAnimation.c",
+      "combined_sha256": "f78b77b43ab7397b1d496b0ba3d472fa5b4eb8c0513e9c6a2d9c3fad890651f3",
+      "extra_prefix_identifier_edits": 0
+    },
+    {
+      "original": "src/ov011/func_ov011_02142df8.c",
+      "future_path": "src/ov011/MenuUnitList_InitializeRuntime.c",
+      "combined_sha256": "ca06230e488f2cc73686c35192a1317ac885d06b36a2eb21adad0193d594bfcb",
+      "extra_prefix_identifier_edits": 0
+    },
+    {
+      "original": "src/ov011/func_ov011_02142f60.c",
+      "future_path": "src/ov011/MenuUnitList_InitializeTemplateUnit.c",
+      "combined_sha256": "7e5746742a812766fd9a69f20864e1f2138f0e15fd020e838d67a21bc17c8d8a",
+      "extra_prefix_identifier_edits": 2
+    },
+    {
+      "original": "src/ov011/func_ov011_02142ffc.c",
+      "future_path": "src/ov011/MenuUnitList_BuildEntries.c",
+      "combined_sha256": "8b06489d9772c6839ed8f1cc8fe343f166758559a3188c8ca95cfcff914e0769",
+      "extra_prefix_identifier_edits": 0
+    },
+    {
+      "original": "src/ov011/func_ov011_02143230.c",
+      "future_path": "src/ov011/MenuUnitList_ProcessSpriteCreationBatch.c",
+      "combined_sha256": "fadc1a25a86e85137c89716ccd688d791769491d12a10865bb4b08a71a61aa84",
+      "extra_prefix_identifier_edits": 0
+    },
+    {
+      "original": "src/ov011/func_ov011_02143350.c",
+      "future_path": "src/ov011/func_ov011_02143350.c",
+      "combined_sha256": "3adf55d44f3cebfc9d99b6d74078f74e1385ad28a6808b843ae8f2d1cff59bdd",
+      "extra_prefix_identifier_edits": 0
+    },
+    {
+      "original": "src/ov011/func_ov011_02143858.c",
+      "future_path": "src/ov011/func_ov011_02143858.c",
+      "combined_sha256": "b6cad728f0d28c88c6f52bf8f96ce52ad9dbeb53177e93e8f40ca0615ac2ce43",
+      "extra_prefix_identifier_edits": 0
+    }
+  ],
+  "function_identifier_edits": 28,
+  "separately_approved_prefix_identifier_edits": 2,
+  "total_source_identifier_edits": 30,
+  "moves": 9,
+  "scope": "This verdict approves9functionaliases only; prefix semantic approval belongs to SDK verdict and actual boundary/application toRoot."
+}

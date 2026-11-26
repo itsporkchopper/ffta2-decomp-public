@@ -1,0 +1,16 @@
+{
+  "status": "PASS_ROOT_AND_PEER_STAGE_PROJECTIONS_IDENTICAL",
+  "Root_bridge": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/root_boundary_stage_bridge.json",
+    "sha256": "ec6df0ed891c21b1d112e22b527cc92191f5b41fbe9406ad809e13b87a830a9a",
+    "bytes": 767
+  },
+  "peer_bridge": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/independent_review8/boundary_stage_bridge.json",
+    "sha256": "2bc274eda38acabff14d578ee59a4e67720f44254ff3dd48d99e8d73f20c9c25",
+    "bytes": 740
+  },
+  "current_function9_symbols_sha256": "f29ac0d31f7a8503a7057d044ba712940695e299d330daa8af8c774f0497da28",
+  "with_separately_peer_approved_prefix_sha256": "2d58287763b6698984e351ece8bf016ac18be4d6740b4ae5ccf5f2006fa7e0c5",
+  "prefix_semantics_owned_by_SDK": true
+}

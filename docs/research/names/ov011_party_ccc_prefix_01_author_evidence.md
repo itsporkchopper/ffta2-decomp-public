@@ -1,0 +1,9 @@
+# Specific CCC Unit-prefix proposal
+
+Propose gMenuConstructedUnit only for the284-byte standard Unit span[02143ccc,02143de8). It is constructed from a script-indexed configuration and appended as an extra selected menu entry, then consumed by ItemInfo and sprite setup. The name asserts no scene, recruitment, permanent roster membership or callback category. The rawmode1 path and script index stay unclassified; all existing invalid-input and ABI behavior is retained.
+
+This is conditional on the exact checked300→284+16 representation. Keep[02143de8,02143df8) anonymous under data_ov011_02143de8. Its known contextcontrols and unclassified bytes do not become part of the Unit name or a new complete menu-state label. Root's existing100137a9 isolated fixture already verifies238objects/2226normalized relocations/all300lookups. That is mechanical-only, and is not rerun or treated as production approval here.
+
+The boundary follows independent standard-record stride and complete constructor/adjacent-control evidence sealed at664cc776, not merely a clear count. The current source rawG.b24[288] crosses the first suffix-controlword; keep this access view and every declaration unchanged. Insert one exact anonymous BSS row, then apply the one ordinary alias. Static projected effect is one C file/two identifier tokens and one symbol-name token after insertion. No source move, allocation/initialized/NOBITS byte, prototype, type/layout, address, relocation or successor change.
+
+Both old limits survive: the entire300-byte object remains unsupported as a Unit alias, and the broaderca8/43858 canonical scene/context drops are not resolved. Exact raw original decisions, source/config/coverage/fixture pins and anonymous16 are in the contract/history. A peer must approve this exact row and futureRoot guarded operation before application. No compiler/native/DSD/cache/Git/production action or new semantic body analysis was performed for this proposal.

@@ -1,0 +1,24 @@
+{
+  "status": "MANDATORY_ONE_REASON_ONLY_PRECISION",
+  "author_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/out.tsv",
+    "sha256": "d597cc00e13d600d81a84e241bd0bc71fa456e7b70bb48c6ab459326443c1908",
+    "bytes": 3066
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/independent_review8/reviewed.tsv",
+    "sha256": "1f8ed382dc3befaf5b7a6e5a384cf96cb142a93d39365d6bbf3615558dfba12c",
+    "bytes": 3131
+  },
+  "changes": [
+    {
+      "old_symbol": "func_ov011_02142f60",
+      "old_reason": "Indexes the current template table by scriptstate+0x1c, builds a0x1c config with clamped biased-growth byte, initializes existing unit storage, rerolls duplicate name and learns template abilities. No roster insertion, heap allocation, unique-name guarantee or meaning for the surrounding16-byte tail.",
+      "new_reason": "Indexes the current template table by scriptstate+0x1c, builds a0x1c config with flags0 roster-property average followed by the existing sequential record-byte bounds tests, initializes existing unit storage, rerolls duplicate name and learns template abilities. No roster insertion, heap allocation, unique-name guarantee or meaning for the surrounding16-byte tail.",
+      "name_unchanged": true,
+      "why": "No applied bias is implied by flags0; sequential lower/upper comparisons preserve invalid/reversed-bound behavior."
+    }
+  ],
+  "all_first4_columns_and_order_unchanged": true,
+  "no_name_or_source_or_native_change": true
+}

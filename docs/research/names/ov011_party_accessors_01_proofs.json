@@ -1,0 +1,5149 @@
+{
+  "status": "PASS_INDEPENDENT_ALL9_ALIASES_AND1_HOLD",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/final_metadata.json",
+    "sha256": "d1dfbdfd980450ef60a7491eec98396ada3d9172bd437ef2acb1b175ee1d56ed",
+    "bytes": 2746
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/inventory.tsv",
+    "sha256": "6096ee2e5ba90cd4dd0302a3e7b28e145fc1d4126f3a38c36beb79845eb06669",
+    "bytes": 39058
+  },
+  "all203_author_artifact_hash_sizes_verified": true,
+  "complete_models": 32,
+  "original_images": 21,
+  "original_outgoing_records": 435,
+  "original_incoming_records": 72,
+  "selected9_incoming_records": [
+    {
+      "owner": "func_ov011_02142f60",
+      "source": "func_ov011_02143350",
+      "module": "ov011",
+      "site": 34878892,
+      "kind": "arm_call",
+      "offset": 0
+    },
+    {
+      "owner": "func_ov011_021427d4",
+      "source": "func_ov011_0213eb70",
+      "module": "ov011",
+      "site": 34859912,
+      "kind": "arm_call",
+      "offset": 0
+    },
+    {
+      "owner": "func_ov011_02142df8",
+      "source": "func_ov011_02143858",
+      "module": "ov011",
+      "site": 34879672,
+      "kind": "arm_call",
+      "offset": 0
+    },
+    {
+      "owner": "func_ov011_02142ffc",
+      "source": "func_ov011_02143350",
+      "module": "ov011",
+      "site": 34878932,
+      "kind": "arm_call",
+      "offset": 0
+    },
+    {
+      "owner": "func_ov011_021427e8",
+      "source": "func_ov011_0213eb70",
+      "module": "ov011",
+      "site": 34859904,
+      "kind": "arm_call",
+      "offset": 0
+    },
+    {
+      "owner": "func_ov011_0214282c",
+      "source": "func_ov011_02143230",
+      "module": "ov011",
+      "site": 34878068,
+      "kind": "arm_call",
+      "offset": 0
+    },
+    {
+      "owner": "func_ov011_021427fc",
+      "source": "func_ov011_0213eb70",
+      "module": "ov011",
+      "site": 34859896,
+      "kind": "arm_call",
+      "offset": 0
+    },
+    {
+      "owner": "func_ov011_02143230",
+      "source": "func_ov011_02143350",
+      "module": "ov011",
+      "site": 34878936,
+      "kind": "arm_call",
+      "offset": 0
+    },
+    {
+      "owner": "func_ov011_02143230",
+      "source": "func_ov011_02143350",
+      "module": "ov011",
+      "site": 34878968,
+      "kind": "arm_call",
+      "offset": 0
+    },
+    {
+      "owner": "func_ov011_0214280c",
+      "source": "func_ov011_0213eb70",
+      "module": "ov011",
+      "site": 34859920,
+      "kind": "arm_call",
+      "offset": 0
+    }
+  ],
+  "checked_original_refs": [
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_021427d4",
+      "source_module": "ov011",
+      "site": 34875364,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880680
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_021427e8",
+      "source_module": "ov011",
+      "site": 34875384,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880680
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_021427fc",
+      "source_module": "ov011",
+      "site": 34875400,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880680
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214280c",
+      "source_module": "ov011",
+      "site": 34875416,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880680
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214281c",
+      "source_module": "ov011",
+      "site": 34875432,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880680
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34875476,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34875496,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34875528,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34875572,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34875592,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34875624,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818300
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34875636,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34875652,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34875684,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33807476
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34875700,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33808608
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34875712,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818176
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34875728,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33813272
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34875736,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876152
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34875748,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34875780,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818268
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34875844,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880680
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CreateUnit",
+      "source_module": "main",
+      "site": 34318640,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34314400
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CreateUnit",
+      "source_module": "main",
+      "site": 34318660,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34313056
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CreateUnit",
+      "source_module": "main",
+      "site": 34318672,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34313920
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CreateUnit",
+      "source_module": "main",
+      "site": 34318684,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34542924
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CreateUnit",
+      "source_module": "main",
+      "site": 34318692,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34318144
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CollectUnits",
+      "source_module": "main",
+      "site": 34321696,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34329216
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CollectUnits",
+      "source_module": "main",
+      "site": 34321724,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CollectUnits",
+      "source_module": "main",
+      "site": 34321764,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CollectUnits",
+      "source_module": "main",
+      "site": 34321796,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CollectUnits",
+      "source_module": "main",
+      "site": 34321836,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CollectUnits",
+      "source_module": "main",
+      "site": 34321884,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CollectUnits",
+      "source_module": "main",
+      "site": 34321916,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34298240
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CollectUnits",
+      "source_module": "main",
+      "site": 34321948,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CollectUnits",
+      "source_module": "main",
+      "site": 34321980,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CollectUnits",
+      "source_module": "main",
+      "site": 34322076,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33592724
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CollectUnits",
+      "source_module": "main",
+      "site": 34322144,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34121600
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CollectUnits",
+      "source_module": "main",
+      "site": 34322192,
+      "kind": "load",
+      "target_module": "main",
+      "target_address": 34321632
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_021429fc",
+      "source_module": "ov011",
+      "site": 34875928,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818200
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_021429fc",
+      "source_module": "ov011",
+      "site": 34875940,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33809304
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_021429fc",
+      "source_module": "ov011",
+      "site": 34875952,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_021429fc",
+      "source_module": "ov011",
+      "site": 34875988,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_021429fc",
+      "source_module": "ov011",
+      "site": 34876020,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_021429fc",
+      "source_module": "ov011",
+      "site": 34876064,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880680
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142c10",
+      "source_module": "ov011",
+      "site": 34876500,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818300
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142c10",
+      "source_module": "ov011",
+      "site": 34876512,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818176
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142c10",
+      "source_module": "ov011",
+      "site": 34876520,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876152
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142c10",
+      "source_module": "ov011",
+      "site": 34876544,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880680
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142d54",
+      "source_module": "ov011",
+      "site": 34876840,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33817984
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142d54",
+      "source_module": "ov011",
+      "site": 34876848,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33681800
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142d54",
+      "source_module": "ov011",
+      "site": 34876888,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818076
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142d54",
+      "source_module": "ov011",
+      "site": 34876916,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880680
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142df8",
+      "source_module": "ov011",
+      "site": 34876936,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33592724
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142df8",
+      "source_module": "ov011",
+      "site": 34876956,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33689780
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142df8",
+      "source_module": "ov011",
+      "site": 34876964,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34213492
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142df8",
+      "source_module": "ov011",
+      "site": 34876972,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34093284
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142df8",
+      "source_module": "ov011",
+      "site": 34876988,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34097912
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142df8",
+      "source_module": "ov011",
+      "site": 34876992,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142df8",
+      "source_module": "ov011",
+      "site": 34877016,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34097912
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142df8",
+      "source_module": "ov011",
+      "site": 34877024,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34112528
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142df8",
+      "source_module": "ov011",
+      "site": 34877028,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142df8",
+      "source_module": "ov011",
+      "site": 34877048,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34385260
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142df8",
+      "source_module": "ov011",
+      "site": 34877056,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880680
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143230",
+      "source_module": "ov011",
+      "site": 34878068,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875436
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143230",
+      "source_module": "ov011",
+      "site": 34878120,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880680
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_021432ac",
+      "source_module": "ov011",
+      "site": 34878152,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875900
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_021432ac",
+      "source_module": "ov011",
+      "site": 34878188,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33681800
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_021432ac",
+      "source_module": "ov011",
+      "site": 34878212,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33681800
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_021432ac",
+      "source_module": "ov011",
+      "site": 34878228,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880680
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_020cbac8",
+      "source_module": "main",
+      "site": 34388692,
+      "kind": "load",
+      "target_module": "main",
+      "target_address": 34804808
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02091aac",
+      "source_module": "main",
+      "site": 34151096,
+      "kind": "load",
+      "target_module": "main",
+      "target_address": 34795216
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_020963e8",
+      "source_module": "main",
+      "site": 34169884,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34298280
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CalculateBiasedGrowthAverage",
+      "source_module": "main",
+      "site": 34311312,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34329216
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CalculateBiasedGrowthAverage",
+      "source_module": "main",
+      "site": 34311356,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CalculateBiasedGrowthAverage",
+      "source_module": "main",
+      "site": 34311388,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CalculateBiasedGrowthAverage",
+      "source_module": "main",
+      "site": 34311420,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "UnitRoster_CalculateBiasedGrowthAverage",
+      "source_module": "main",
+      "site": 34311468,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33660220
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142f60",
+      "source_module": "ov011",
+      "site": 34877288,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34388680
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142f60",
+      "source_module": "ov011",
+      "site": 34877316,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33592724
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142f60",
+      "source_module": "ov011",
+      "site": 34877320,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34151084
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142f60",
+      "source_module": "ov011",
+      "site": 34877340,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34169832
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142f60",
+      "source_module": "ov011",
+      "site": 34877348,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34311304
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142f60",
+      "source_module": "ov011",
+      "site": 34877396,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34313056
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142f60",
+      "source_module": "ov011",
+      "site": 34877408,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34313920
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142f60",
+      "source_module": "ov011",
+      "site": 34877420,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34168984
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142f60",
+      "source_module": "ov011",
+      "site": 34877432,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880716
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142ffc",
+      "source_module": "ov011",
+      "site": 34877468,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34322912
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142ffc",
+      "source_module": "ov011",
+      "site": 34877496,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33592724
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142ffc",
+      "source_module": "ov011",
+      "site": 34877548,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34867064
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142ffc",
+      "source_module": "ov011",
+      "site": 34877576,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34121600
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142ffc",
+      "source_module": "ov011",
+      "site": 34877628,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33681716
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142ffc",
+      "source_module": "ov011",
+      "site": 34877644,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33592724
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142ffc",
+      "source_module": "ov011",
+      "site": 34877648,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34880408
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142ffc",
+      "source_module": "ov011",
+      "site": 34877796,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142ffc",
+      "source_module": "ov011",
+      "site": 34877812,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142ffc",
+      "source_module": "ov011",
+      "site": 34877844,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142ffc",
+      "source_module": "ov011",
+      "site": 34877944,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34673808
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142ffc",
+      "source_module": "ov011",
+      "site": 34877952,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34673852
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142ffc",
+      "source_module": "ov011",
+      "site": 34877992,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880680
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878400,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34115260
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878420,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34140232
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878440,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211736
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878448,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211440
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878456,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211808
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878460,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878472,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34142740
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878480,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34140400
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878500,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34140672
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878512,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878524,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878536,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878560,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34144820
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878572,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34143080
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878584,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34143080
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878588,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211788
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878616,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34685936
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878628,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220552
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878636,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34230572
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878648,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34230116
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878664,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34230116
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878668,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878692,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34230116
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878696,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34113528
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878708,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34228304
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878728,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34228304
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878744,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34880224
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878768,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34113728
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878776,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34230648
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878788,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220564
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878804,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34677620
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878824,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34471492
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878828,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878860,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34388328
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878880,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34388580
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878892,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34877280
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878896,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34388488
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878916,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34880276
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878932,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34877436
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878936,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34878000
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878956,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34880372
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878968,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34878000
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34878996,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122736
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879028,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34180772
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879068,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33825384
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879088,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33825888
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879108,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34878232
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879128,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122680
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879156,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34878124
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879164,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34230272
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879172,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34230272
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879180,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34230272
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879188,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34230272
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879208,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34686152
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879224,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211736
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879232,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211440
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879240,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211808
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879260,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34140724
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879280,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34140776
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879312,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33826100
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879372,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33825696
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879412,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33685524
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879424,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34880332
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879428,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34116036
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879432,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211420
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879436,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34140276
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879444,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220644
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879468,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220564
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879480,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34877072
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879500,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34140372
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879512,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34880304
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879552,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880680
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879560,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880644
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879564,
+      "kind": "load",
+      "target_module": "main",
+      "target_address": 34796172
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879568,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880656
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879572,
+      "kind": "load",
+      "target_module": "main",
+      "target_address": 34796160
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143858",
+      "source_module": "ov011",
+      "site": 34879628,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33685524
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143858",
+      "source_module": "ov011",
+      "site": 34879640,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34151172
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143858",
+      "source_module": "ov011",
+      "site": 34879656,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33685616
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143858",
+      "source_module": "ov011",
+      "site": 34879668,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33685616
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143858",
+      "source_module": "ov011",
+      "site": 34879672,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876920
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143858",
+      "source_module": "ov011",
+      "site": 34879688,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34112956
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143858",
+      "source_module": "ov011",
+      "site": 34879700,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34877060
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143858",
+      "source_module": "ov011",
+      "site": 34879716,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34878288
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02143858",
+      "source_module": "ov011",
+      "site": 34879728,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34877148
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0213eb70",
+      "source_module": "ov011",
+      "site": 34859896,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875388
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0213eb70",
+      "source_module": "ov011",
+      "site": 34859904,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875368
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0213eb70",
+      "source_module": "ov011",
+      "site": 34859912,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875348
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0213eb70",
+      "source_module": "ov011",
+      "site": 34859920,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875404
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0213eb70",
+      "source_module": "ov011",
+      "site": 34860020,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0213eb70",
+      "source_module": "ov011",
+      "site": 34860056,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211736
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0213eb70",
+      "source_module": "ov011",
+      "site": 34860064,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211440
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_0213eb70",
+      "source_module": "ov011",
+      "site": 34860080,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211556
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169000,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169032,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169060,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34309292
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169080,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34309292
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169100,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34309292
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169120,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34309292
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169140,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34309292
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169160,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34309292
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169172,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169184,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34324968
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169232,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34309292
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169252,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34309292
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169272,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34309292
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169292,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34309292
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169300,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34324968
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169320,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34309292
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169340,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34309292
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34169352,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34309700
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313108,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33592724
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313120,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33592724
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313164,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34385904
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313212,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313228,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313276,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34312948
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313292,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313308,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313364,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313392,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313416,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313448,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313480,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34312276
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313516,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34312900
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313536,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313552,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313568,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313584,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313600,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313616,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313632,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34313648,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224
+    },
+    {
+      "category": "outgoing",
+      "owner": "SpriteInstance_InitForProjection",
+      "source_module": "main",
+      "site": 33818316,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33592724
+    },
+    {
+      "category": "outgoing",
+      "owner": "SpriteInstance_InitForProjection",
+      "source_module": "main",
+      "site": 33818348,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818276
+    },
+    {
+      "category": "outgoing",
+      "owner": "SpriteInstance_InitForProjection",
+      "source_module": "main",
+      "site": 33818360,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818268
+    },
+    {
+      "category": "outgoing",
+      "owner": "SpriteInstance_InitForProjection",
+      "source_module": "main",
+      "site": 33818372,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818236
+    },
+    {
+      "category": "outgoing",
+      "owner": "SpriteInstance_InitForProjection",
+      "source_module": "main",
+      "site": 33818388,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818224
+    },
+    {
+      "category": "outgoing",
+      "owner": "SpriteAnim_AttachInstance",
+      "source_module": "main",
+      "site": 33818188,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33822112
+    },
+    {
+      "category": "outgoing",
+      "owner": "SpriteAnim_Create",
+      "source_module": "main",
+      "site": 33807500,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33807248
+    },
+    {
+      "category": "outgoing",
+      "owner": "SpriteAnim_Create",
+      "source_module": "main",
+      "site": 33807516,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33592724
+    },
+    {
+      "category": "outgoing",
+      "owner": "SpriteAnim_Create",
+      "source_module": "main",
+      "site": 33807588,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33803176
+    },
+    {
+      "category": "outgoing",
+      "owner": "SpriteAnim_Create",
+      "source_module": "main",
+      "site": 33807652,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33803188
+    },
+    {
+      "category": "outgoing",
+      "owner": "SpriteAnim_Create",
+      "source_module": "main",
+      "site": 33807780,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33812976
+    },
+    {
+      "category": "outgoing",
+      "owner": "SpriteAnim_Create",
+      "source_module": "main",
+      "site": 33807816,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33803780
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142af8",
+      "source_module": "ov011",
+      "site": 34876200,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34144848
+    },
+    {
+      "category": "outgoing",
+      "owner": "func_ov011_02142af8",
+      "source_module": "ov011",
+      "site": 34876224,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818252
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34870936,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34675052
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34870952,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34675036
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34870972,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211824
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34870980,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861240
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34870988,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34859888
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34870996,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34859688
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871004,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34864272
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871024,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34225908
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871040,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33685524
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871060,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33685616
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871068,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34851444
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871124,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34864456
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871144,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34166516
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871204,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33896672
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871212,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34856640
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871228,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34817672
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871260,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211440
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871268,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211736
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871272,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871316,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871360,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875420
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871428,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34856020
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871436,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34855632
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871460,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34856080
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871480,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34858188
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871504,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34864900
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871520,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871532,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871548,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34853868
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871560,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34853816
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871564,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871580,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34646480
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871592,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34646496
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871600,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34497320
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871616,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34475772
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871628,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34853816
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871644,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34121052
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871668,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34472632
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871684,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34121052
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871704,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34121148
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871720,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34121172
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871748,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33896672
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871772,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211440
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871780,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211736
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871812,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34862972
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871832,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34856080
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871860,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34862088
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871880,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34862732
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871920,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871960,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861864
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871988,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34474896
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34871996,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34474896
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872004,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211736
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872012,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33896252
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872032,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34476380
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872052,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220776
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872076,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872116,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861864
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872152,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34856152
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872172,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34476432
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872204,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33896672
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872308,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34856640
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872400,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34859004
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872416,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211556
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872424,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33895964
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872488,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34476232
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872612,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34610052
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872628,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34677556
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872652,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34610052
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872668,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34677556
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872684,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34476380
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872720,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34475772
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872732,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34853816
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872768,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34610052
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872784,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34677556
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872916,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34864900
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34872936,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122784
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873008,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34864784
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873036,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34864784
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873056,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34475248
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873096,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34476348
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873116,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34856020
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873124,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34853628
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873148,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34853696
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873168,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34859736
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873176,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33895964
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873184,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861396
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873188,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861456
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873196,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211824
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873216,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873228,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873256,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34853868
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873268,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34853816
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873288,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33680088
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873296,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33680104
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873312,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34382928
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873320,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211720
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873336,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211736
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873344,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211440
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873348,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34870644
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873380,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34382840
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873404,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34384140
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873424,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211592
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873524,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880672
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873528,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34870644
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873552,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34475200
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873572,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34475200
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873592,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873604,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873636,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220776
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873652,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220776
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873688,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34472632
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873696,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34474896
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873704,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34474896
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873712,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211736
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873720,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211440
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873768,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220776
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873784,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220776
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873788,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873800,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34646660
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873844,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34474896
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873848,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34497436
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873852,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34646616
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873860,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34868964
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873908,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34472660
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873964,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211736
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873988,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34859004
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34873996,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875852
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874028,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34859396
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874052,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211556
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874080,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211488
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874104,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34858932
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874160,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34864900
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874180,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34859004
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874212,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34472632
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874248,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34864900
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874300,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211556
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874304,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874328,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874356,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220776
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874388,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874460,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34474896
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874476,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34475248
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874520,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211440
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874536,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34864456
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874544,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34472632
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874564,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34166516
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874584,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34472660
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874604,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33895964
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874612,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34853628
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874636,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34853696
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874656,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220096
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874664,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34859736
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874672,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861396
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874676,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220068
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874696,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33705132
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874708,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876248
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874728,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33705164
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874744,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876140
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874760,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876548
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874792,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33676080
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874820,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33705200
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874828,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220884
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874848,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33705308
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874888,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34677600
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874912,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220096
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874932,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34864272
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874952,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34225908
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874972,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34859688
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34874980,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34851444
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875008,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34864900
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875040,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211440
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875048,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34211736
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875084,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34646660
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875092,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34497484
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875096,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34646660
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875104,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34646728
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875112,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34868624
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875140,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34497608
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875148,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34646768
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875200,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34474896
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875204,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34497436
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875208,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34646616
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875232,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34868964
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875240,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34474896
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875244,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34497436
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875248,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34646616
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875268,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34869268
+    },
+    {
+      "category": "outgoing",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875272,
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34869188
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_021427d4",
+      "source_module": "ov011",
+      "site": 34859912,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875348
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_021427e8",
+      "source_module": "ov011",
+      "site": 34859904,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875368
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_021427fc",
+      "source_module": "ov011",
+      "site": 34859896,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875388
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_0214280c",
+      "source_module": "ov011",
+      "site": 34859920,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875404
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_0214281c",
+      "source_module": "ov011",
+      "site": 34871360,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875420
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_0214282c",
+      "source_module": "ov011",
+      "site": 34878068,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875436
+    },
+    {
+      "category": "incoming",
+      "owner": "UnitRoster_CreateUnit",
+      "source_module": "main",
+      "site": 34170580,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34318628
+    },
+    {
+      "category": "incoming",
+      "owner": "UnitRoster_CollectUnits",
+      "source_module": "main",
+      "site": 34323060,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34321676
+    },
+    {
+      "category": "incoming",
+      "owner": "UnitRoster_CollectUnits",
+      "source_module": "main",
+      "site": 34323116,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34321676
+    },
+    {
+      "category": "incoming",
+      "owner": "UnitRoster_CollectUnits",
+      "source_module": "main",
+      "site": 34323136,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34321676
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_021429fc",
+      "source_module": "ov011",
+      "site": 34866596,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875900
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_021429fc",
+      "source_module": "ov011",
+      "site": 34869248,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875900
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_021429fc",
+      "source_module": "ov011",
+      "site": 34878152,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34875900
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02142c10",
+      "source_module": "ov011",
+      "site": 34869256,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876432
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02142d54",
+      "source_module": "ov011",
+      "site": 34869288,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876756
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02142df8",
+      "source_module": "ov011",
+      "site": 34879672,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876920
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02143230",
+      "source_module": "ov011",
+      "site": 34878936,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34878000
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02143230",
+      "source_module": "ov011",
+      "site": 34878968,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34878000
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_021432ac",
+      "source_module": "ov011",
+      "site": 34879156,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34878124
+    },
+    {
+      "category": "incoming",
+      "owner": "func_020cbac8",
+      "source_module": "ov007",
+      "site": 34816620,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34388680
+    },
+    {
+      "category": "incoming",
+      "owner": "func_020cbac8",
+      "source_module": "ov011",
+      "site": 34877288,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34388680
+    },
+    {
+      "category": "incoming",
+      "owner": "func_020cbac8",
+      "source_module": "main",
+      "site": 34170020,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34388680
+    },
+    {
+      "category": "incoming",
+      "owner": "func_020cbac8",
+      "source_module": "main",
+      "site": 34170624,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34388680
+    },
+    {
+      "category": "incoming",
+      "owner": "func_020cbac8",
+      "source_module": "main",
+      "site": 34170852,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34388680
+    },
+    {
+      "category": "incoming",
+      "owner": "func_020cbac8",
+      "source_module": "main",
+      "site": 34326156,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34388680
+    },
+    {
+      "category": "incoming",
+      "owner": "func_020cbac8",
+      "source_module": "main",
+      "site": 34587104,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34388680
+    },
+    {
+      "category": "incoming",
+      "owner": "func_02091aac",
+      "source_module": "ov011",
+      "site": 34877320,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34151084
+    },
+    {
+      "category": "incoming",
+      "owner": "func_020963e8",
+      "source_module": "ov011",
+      "site": 34877340,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34169832
+    },
+    {
+      "category": "incoming",
+      "owner": "func_020963e8",
+      "source_module": "main",
+      "site": 34170092,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34169832
+    },
+    {
+      "category": "incoming",
+      "owner": "UnitRoster_CalculateBiasedGrowthAverage",
+      "source_module": "ov011",
+      "site": 34877348,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34311304
+    },
+    {
+      "category": "incoming",
+      "owner": "UnitRoster_CalculateBiasedGrowthAverage",
+      "source_module": "main",
+      "site": 34170268,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34311304
+    },
+    {
+      "category": "incoming",
+      "owner": "UnitRoster_CalculateBiasedGrowthAverage",
+      "source_module": "main",
+      "site": 34170536,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34311304
+    },
+    {
+      "category": "incoming",
+      "owner": "UnitRoster_CalculateBiasedGrowthAverage",
+      "source_module": "main",
+      "site": 34176620,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34311304
+    },
+    {
+      "category": "incoming",
+      "owner": "UnitRoster_CalculateBiasedGrowthAverage",
+      "source_module": "main",
+      "site": 34198708,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34311304
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02142f60",
+      "source_module": "ov011",
+      "site": 34878892,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34877280
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02142ffc",
+      "source_module": "ov011",
+      "site": 34878932,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34877436
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02143350",
+      "source_module": "ov011",
+      "site": 34879716,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34878288
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02143858",
+      "source_module": "main",
+      "site": 34122420,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34879576
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_0213eb70",
+      "source_module": "ov011",
+      "site": 34870988,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34859888
+    },
+    {
+      "category": "incoming",
+      "owner": "func_02096098",
+      "source_module": "ov011",
+      "site": 34877420,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34168984
+    },
+    {
+      "category": "incoming",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34170356,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34168984
+    },
+    {
+      "category": "incoming",
+      "owner": "func_02096098",
+      "source_module": "main",
+      "site": 34170592,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34168984
+    },
+    {
+      "category": "incoming",
+      "owner": "SpriteAnim_SetLayerPaletteOffset",
+      "source_module": "ov011",
+      "site": 34875728,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33813272
+    },
+    {
+      "category": "incoming",
+      "owner": "Unit_InitRecord",
+      "source_module": "ov011",
+      "site": 34877396,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34313056
+    },
+    {
+      "category": "incoming",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34160720,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34313056
+    },
+    {
+      "category": "incoming",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34160948,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34313056
+    },
+    {
+      "category": "incoming",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34310788,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34313056
+    },
+    {
+      "category": "incoming",
+      "owner": "Unit_InitRecord",
+      "source_module": "main",
+      "site": 34318660,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34313056
+    },
+    {
+      "category": "incoming",
+      "owner": "SpriteInstance_InitForProjection",
+      "source_module": "ov011",
+      "site": 34875624,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818300
+    },
+    {
+      "category": "incoming",
+      "owner": "SpriteInstance_InitForProjection",
+      "source_module": "ov011",
+      "site": 34876500,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818300
+    },
+    {
+      "category": "incoming",
+      "owner": "SpriteInstance_InitForProjection",
+      "source_module": "main",
+      "site": 33921292,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818300
+    },
+    {
+      "category": "incoming",
+      "owner": "SpriteAnim_AttachInstance",
+      "source_module": "ov011",
+      "site": 34875712,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818176
+    },
+    {
+      "category": "incoming",
+      "owner": "SpriteAnim_AttachInstance",
+      "source_module": "ov011",
+      "site": 34876512,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818176
+    },
+    {
+      "category": "incoming",
+      "owner": "SpriteAnim_AttachInstance",
+      "source_module": "main",
+      "site": 33918592,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818176
+    },
+    {
+      "category": "incoming",
+      "owner": "SpriteAnim_Create",
+      "source_module": "ov004",
+      "site": 34812560,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33807476
+    },
+    {
+      "category": "incoming",
+      "owner": "SpriteAnim_Create",
+      "source_module": "ov011",
+      "site": 34875684,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33807476
+    },
+    {
+      "category": "incoming",
+      "owner": "SpriteAnim_Create",
+      "source_module": "ov011",
+      "site": 34876352,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33807476
+    },
+    {
+      "category": "incoming",
+      "owner": "SpriteAnim_Create",
+      "source_module": "main",
+      "site": 33915888,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33807476
+    },
+    {
+      "category": "incoming",
+      "owner": "SpriteAnim_Create",
+      "source_module": "main",
+      "site": 33917316,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33807476
+    },
+    {
+      "category": "incoming",
+      "owner": "SpriteAnim_Create",
+      "source_module": "main",
+      "site": 33917436,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33807476
+    },
+    {
+      "category": "incoming",
+      "owner": "SpriteInstance_SetColor",
+      "source_module": "ov011",
+      "site": 34875780,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818268
+    },
+    {
+      "category": "incoming",
+      "owner": "SpriteInstance_SetColor",
+      "source_module": "ov011",
+      "site": 34876128,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818268
+    },
+    {
+      "category": "incoming",
+      "owner": "SpriteInstance_SetColor",
+      "source_module": "main",
+      "site": 33818360,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818268
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02142af8",
+      "source_module": "ov011",
+      "site": 34866896,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876152
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02142af8",
+      "source_module": "ov011",
+      "site": 34867380,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876152
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02142af8",
+      "source_module": "ov011",
+      "site": 34867828,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876152
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02142af8",
+      "source_module": "ov011",
+      "site": 34868208,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876152
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02142af8",
+      "source_module": "ov011",
+      "site": 34868348,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876152
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02142af8",
+      "source_module": "ov011",
+      "site": 34868480,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876152
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02142af8",
+      "source_module": "ov011",
+      "site": 34875736,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876152
+    },
+    {
+      "category": "incoming",
+      "owner": "func_ov011_02142af8",
+      "source_module": "ov011",
+      "site": 34876520,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876152
+    },
+    {
+      "category": "incoming",
+      "owner": "PartyMenu_ProcessTask",
+      "source_module": "ov011",
+      "site": 34875340,
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34870668
+    }
+  ],
+  "independent_effects": [
+    {
+      "path": "config/usa/arm9/overlays/ov011/delinks.txt",
+      "before_sha256": "3e696787ca2b18889b7804f4d20238da44fd4a56551afdf9743b1d1d6e17ecfd",
+      "after_sha256": "3a4fd717f71eb096aacf5b9a2a99cfc4bcb22bf882c8a8bbf5ce3b5d3f9abc9e",
+      "identifier_edits": [
+        {
+          "offset": 13678,
+          "old": "func_ov011_021427d4",
+          "new": "MenuUnitList_GetSelectedIndex",
+          "line": 547
+        },
+        {
+          "offset": 13773,
+          "old": "func_ov011_021427e8",
+          "new": "MenuUnitList_GetCount",
+          "line": 551
+        },
+        {
+          "offset": 13868,
+          "old": "func_ov011_021427fc",
+          "new": "MenuUnitList_GetEntries",
+          "line": 555
+        },
+        {
+          "offset": 13963,
+          "old": "func_ov011_0214280c",
+          "new": "MenuUnitList_GetExtraEntry",
+          "line": 559
+        },
+        {
+          "offset": 14257,
+          "old": "func_ov011_0214282c",
+          "new": "MenuUnitSprite_CreateProjectedAnimation",
+          "line": 571
+        },
+        {
+          "offset": 16919,
+          "old": "func_ov011_02142df8",
+          "new": "MenuUnitList_InitializeRuntime",
+          "line": 679
+        },
+        {
+          "offset": 17299,
+          "old": "func_ov011_02142f60",
+          "new": "MenuUnitList_InitializeTemplateUnit",
+          "line": 695
+        },
+        {
+          "offset": 17884,
+          "old": "func_ov011_02143230",
+          "new": "MenuUnitList_ProcessSpriteCreationBatch",
+          "line": 719
+        },
+        {
+          "offset": 22641,
+          "old": "func_ov011_02142ffc",
+          "new": "MenuUnitList_BuildEntries",
+          "line": 911
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+      "before_sha256": "951b18634ad68c03dbead5264066ae4327010ba47cf4868036fc49a9ff17a985",
+      "after_sha256": "f29ac0d31f7a8503a7057d044ba712940695e299d330daa8af8c774f0497da28",
+      "identifier_edits": [
+        {
+          "offset": 13821,
+          "old": "func_ov011_021427d4",
+          "new": "MenuUnitList_GetSelectedIndex",
+          "line": 200
+        },
+        {
+          "offset": 13886,
+          "old": "func_ov011_021427e8",
+          "new": "MenuUnitList_GetCount",
+          "line": 201
+        },
+        {
+          "offset": 13951,
+          "old": "func_ov011_021427fc",
+          "new": "MenuUnitList_GetEntries",
+          "line": 202
+        },
+        {
+          "offset": 14016,
+          "old": "func_ov011_0214280c",
+          "new": "MenuUnitList_GetExtraEntry",
+          "line": 203
+        },
+        {
+          "offset": 14146,
+          "old": "func_ov011_0214282c",
+          "new": "MenuUnitSprite_CreateProjectedAnimation",
+          "line": 205
+        },
+        {
+          "offset": 14915,
+          "old": "func_ov011_02142df8",
+          "new": "MenuUnitList_InitializeRuntime",
+          "line": 216
+        },
+        {
+          "offset": 15174,
+          "old": "func_ov011_02142f60",
+          "new": "MenuUnitList_InitializeTemplateUnit",
+          "line": 220
+        },
+        {
+          "offset": 15239,
+          "old": "func_ov011_02142ffc",
+          "new": "MenuUnitList_BuildEntries",
+          "line": 221
+        },
+        {
+          "offset": 15305,
+          "old": "func_ov011_02143230",
+          "new": "MenuUnitList_ProcessSpriteCreationBatch",
+          "line": 222
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov011/func_ov011_0213eb70.c",
+      "before_sha256": "0d6189cb14f03b4bc5aba37d96fee1280c675aec2469afc275d1234b349acbb1",
+      "after_sha256": "18167c94d7a4642c2b78985c3d61dbbb35db353e7e50318dcac828b78e031c0a",
+      "identifier_edits": [
+        {
+          "offset": 354,
+          "old": "func_ov011_021427fc",
+          "new": "MenuUnitList_GetEntries",
+          "line": 25
+        },
+        {
+          "offset": 392,
+          "old": "func_ov011_021427e8",
+          "new": "MenuUnitList_GetCount",
+          "line": 26
+        },
+        {
+          "offset": 430,
+          "old": "func_ov011_021427d4",
+          "new": "MenuUnitList_GetSelectedIndex",
+          "line": 27
+        },
+        {
+          "offset": 470,
+          "old": "func_ov011_0214280c",
+          "new": "MenuUnitList_GetExtraEntry",
+          "line": 28
+        },
+        {
+          "offset": 752,
+          "old": "func_ov011_021427fc",
+          "new": "MenuUnitList_GetEntries",
+          "line": 37
+        },
+        {
+          "offset": 790,
+          "old": "func_ov011_021427e8",
+          "new": "MenuUnitList_GetCount",
+          "line": 38
+        },
+        {
+          "offset": 829,
+          "old": "func_ov011_021427d4",
+          "new": "MenuUnitList_GetSelectedIndex",
+          "line": 39
+        },
+        {
+          "offset": 868,
+          "old": "func_ov011_0214280c",
+          "new": "MenuUnitList_GetExtraEntry",
+          "line": 40
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov011/func_ov011_021427d4.c",
+      "before_sha256": "030cdf2e401f88a3c32e710c0eef5daa13f844d4ae67854eb6e71e6e7bf6f66c",
+      "after_sha256": "c49b730eef2ce3f5c40c205e6472defa4d5dee1e4db9287d51fdd08b86d6155c",
+      "identifier_edits": [
+        {
+          "offset": 124,
+          "old": "func_ov011_021427d4",
+          "new": "MenuUnitList_GetSelectedIndex",
+          "line": 11
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov011/func_ov011_021427e8.c",
+      "before_sha256": "168cc3f59fd43d9b95cb9745e633b5f0810e0c3c3bd7b190a959c9fe1c74e290",
+      "after_sha256": "103ef14e31dcda625d17f241ff563aabf375d40ada5c54dca39fe06887071b45",
+      "identifier_edits": [
+        {
+          "offset": 124,
+          "old": "func_ov011_021427e8",
+          "new": "MenuUnitList_GetCount",
+          "line": 11
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov011/func_ov011_021427fc.c",
+      "before_sha256": "fc6f5bb27bf1e668e81721f8eef3cff66c7b7d4c8d79f441944c61aa498b14a6",
+      "after_sha256": "5fcc64003db0de1b6efc79c2507feb3a79f157d68cf12441089a4474758b64b6",
+      "identifier_edits": [
+        {
+          "offset": 160,
+          "old": "func_ov011_021427fc",
+          "new": "MenuUnitList_GetEntries",
+          "line": 13
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov011/func_ov011_0214280c.c",
+      "before_sha256": "fddc0a01dfcee2ff62b2bf6d63d565e55cc7f5d43d800b61339f4c04c06885c6",
+      "after_sha256": "1f8f8b6639176d00f39a5ff4c6518f1ce6c2a7302dddacb5816888de12ed0d89",
+      "identifier_edits": [
+        {
+          "offset": 160,
+          "old": "func_ov011_0214280c",
+          "new": "MenuUnitList_GetExtraEntry",
+          "line": 13
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov011/func_ov011_0214282c.c",
+      "before_sha256": "cd695c63826e3bf113518fd529d6e9c9fcd3d668871a514b2ea2fcf8af01a2c1",
+      "after_sha256": "f78b77b43ab7397b1d496b0ba3d472fa5b4eb8c0513e9c6a2d9c3fad890651f3",
+      "identifier_edits": [
+        {
+          "offset": 906,
+          "old": "func_ov011_0214282c",
+          "new": "MenuUnitSprite_CreateProjectedAnimation",
+          "line": 39
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov011/func_ov011_02142df8.c",
+      "before_sha256": "f36fefb0337238cda11870cfa7177c603994f5906cbd3c3b7b0b8c1d1fd531eb",
+      "after_sha256": "ca06230e488f2cc73686c35192a1317ac885d06b36a2eb21adad0193d594bfcb",
+      "identifier_edits": [
+        {
+          "offset": 384,
+          "old": "func_ov011_02142df8",
+          "new": "MenuUnitList_InitializeRuntime",
+          "line": 17
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov011/func_ov011_02142f60.c",
+      "before_sha256": "565026cf5c98a7fd67dcb293bfff3684eadecc7aa71ec3b74c46efd609977cb5",
+      "after_sha256": "0844d8fb313284f8fe49f2d5d329a044c0c63b5400226fb18a4192698886078b",
+      "identifier_edits": [
+        {
+          "offset": 589,
+          "old": "func_ov011_02142f60",
+          "new": "MenuUnitList_InitializeTemplateUnit",
+          "line": 29
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov011/func_ov011_02142ffc.c",
+      "before_sha256": "ae32489eb48b28ded57428a5b1f7469a270b3d2626bb0f182d86c16080a040a0",
+      "after_sha256": "8b06489d9772c6839ed8f1cc8fe343f166758559a3188c8ca95cfcff914e0769",
+      "identifier_edits": [
+        {
+          "offset": 980,
+          "old": "func_ov011_02142ffc",
+          "new": "MenuUnitList_BuildEntries",
+          "line": 49
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov011/func_ov011_02143230.c",
+      "before_sha256": "9672244fab14dffacd87f07fd6b68bdadc45f8ddec7d91a269ba964f47c86239",
+      "after_sha256": "fadc1a25a86e85137c89716ccd688d791769491d12a10865bb4b08a71a61aa84",
+      "identifier_edits": [
+        {
+          "offset": 224,
+          "old": "func_ov011_0214282c",
+          "new": "MenuUnitSprite_CreateProjectedAnimation",
+          "line": 17
+        },
+        {
+          "offset": 292,
+          "old": "func_ov011_02143230",
+          "new": "MenuUnitList_ProcessSpriteCreationBatch",
+          "line": 20
+        },
+        {
+          "offset": 494,
+          "old": "func_ov011_0214282c",
+          "new": "MenuUnitSprite_CreateProjectedAnimation",
+          "line": 29
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov011/func_ov011_02143350.c",
+      "before_sha256": "a7791849bf5da628b1c8ca582c2a8db2989f9bb8c00c595f6aa2f246ea25ff8d",
+      "after_sha256": "3adf55d44f3cebfc9d99b6d74078f74e1385ad28a6808b843ae8f2d1cff59bdd",
+      "identifier_edits": [
+        {
+          "offset": 1282,
+          "old": "func_ov011_02142f60",
+          "new": "MenuUnitList_InitializeTemplateUnit",
+          "line": 44
+        },
+        {
+          "offset": 1392,
+          "old": "func_ov011_02142ffc",
+          "new": "MenuUnitList_BuildEntries",
+          "line": 47
+        },
+        {
+          "offset": 1429,
+          "old": "func_ov011_02143230",
+          "new": "MenuUnitList_ProcessSpriteCreationBatch",
+          "line": 48
+        },
+        {
+          "offset": 4354,
+          "old": "func_ov011_02142f60",
+          "new": "MenuUnitList_InitializeTemplateUnit",
+          "line": 135
+        },
+        {
+          "offset": 4523,
+          "old": "func_ov011_02142ffc",
+          "new": "MenuUnitList_BuildEntries",
+          "line": 141
+        },
+        {
+          "offset": 4555,
+          "old": "func_ov011_02143230",
+          "new": "MenuUnitList_ProcessSpriteCreationBatch",
+          "line": 142
+        },
+        {
+          "offset": 4703,
+          "old": "func_ov011_02143230",
+          "new": "MenuUnitList_ProcessSpriteCreationBatch",
+          "line": 147
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "path": "src/ov011/func_ov011_02143858.c",
+      "before_sha256": "99777c318d898d8c22585f57d571e53088ea49706ddd89de5af4c08f82b34807",
+      "after_sha256": "b6cad728f0d28c88c6f52bf8f96ce52ad9dbeb53177e93e8f40ca0615ac2ce43",
+      "identifier_edits": [
+        {
+          "offset": 201,
+          "old": "func_ov011_02142df8",
+          "new": "MenuUnitList_InitializeRuntime",
+          "line": 11
+        },
+        {
+          "offset": 655,
+          "old": "func_ov011_02142df8",
+          "new": "MenuUnitList_InitializeRuntime",
+          "line": 26
+        }
+      ],
+      "exact_inverse": true
+    }
+  ],
+  "moves": [
+    {
+      "old": "src/ov011/func_ov011_021427d4.c",
+      "new": "src/ov011/MenuUnitList_GetSelectedIndex.c"
+    },
+    {
+      "old": "src/ov011/func_ov011_021427e8.c",
+      "new": "src/ov011/MenuUnitList_GetCount.c"
+    },
+    {
+      "old": "src/ov011/func_ov011_021427fc.c",
+      "new": "src/ov011/MenuUnitList_GetEntries.c"
+    },
+    {
+      "old": "src/ov011/func_ov011_0214280c.c",
+      "new": "src/ov011/MenuUnitList_GetExtraEntry.c"
+    },
+    {
+      "old": "src/ov011/func_ov011_0214282c.c",
+      "new": "src/ov011/MenuUnitSprite_CreateProjectedAnimation.c"
+    },
+    {
+      "old": "src/ov011/func_ov011_02142df8.c",
+      "new": "src/ov011/MenuUnitList_InitializeRuntime.c"
+    },
+    {
+      "old": "src/ov011/func_ov011_02142f60.c",
+      "new": "src/ov011/MenuUnitList_InitializeTemplateUnit.c"
+    },
+    {
+      "old": "src/ov011/func_ov011_02142ffc.c",
+      "new": "src/ov011/MenuUnitList_BuildEntries.c"
+    },
+    {
+      "old": "src/ov011/func_ov011_02143230.c",
+      "new": "src/ov011/MenuUnitList_ProcessSpriteCreationBatch.c"
+    }
+  ],
+  "source_files": 12,
+  "source_identifier_edits": 28,
+  "config_paths": 2,
+  "config_identifier_edits": 18,
+  "all_old_non_name_module_address_size_kind_order_relocation_fields_unchanged": true,
+  "exact_inverse": true,
+  "full_source_header_ASM_and_sidecar_scan": true,
+  "author_frozen_symbol_count": 9960,
+  "current_symbol_count": 9961,
+  "boundary_stage_bridge": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/independent_review8/boundary_stage_bridge.json",
+    "sha256": "2bc274eda38acabff14d578ee59a4e67720f44254ff3dd48d99e8d73f20c9c25",
+    "bytes": 740
+  },
+  "macro_definitions_and_freecaptures_exact": true,
+  "ABI": {
+    "getter_words": "u32-return getters versus pointer-callers retained; signed count/selection bytes unchanged.",
+    "attachment": "OriginalSpriteAnim_AttachInstance oneargumentC body preserves physicalr1 into List_Append; caller passes instance inr1. Exact6originalinstructions verified, no declaration repair.",
+    "palette_offset": "Actual receiver byte5b consumes low8 of existingu32calleroperand; no type/widening or paletteidentity inference.",
+    "projection_instance": "InitForProjection clears0x54 atentry+4 ending atentry+0x58; caller field/projection/worldcoordinate operations and raw flags preserved."
+  },
+  "reason_precision": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/independent_review8/reason_erratum.json",
+    "sha256": "e324291ade238f8b3664f16cd2b2adae7442f259a8a19062a993237a3e8c8019",
+    "bytes": 1551
+  },
+  "separate_prefix_composition": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/independent_review8/separate_prefix_composition.json",
+    "sha256": "2280c6f636df002fd7274cff85908807456ad4e1af2fccc108c20951975937eb",
+    "bytes": 4060
+  },
+  "canonical_drops_untouched": [
+    {
+      "line": 207,
+      "row": "func\tfunc_ov011_02143858\t\tdrop\tCallback drives separate bt_status transition context 02143ca8; trace dispatcher 0208aab4 and 02143350 before assigning PartyMenu domain."
+    },
+    {
+      "line": 346,
+      "row": "data\tdata_ov011_02143ca8\t\tdrop\tThis is distinct bt_status lifecycle/list context rather than established hensei-menu singleton; trace 02143350/02142ffc to identify scene purpose."
+    }
+  ],
+  "no_new_canonical_resolution": true,
+  "prefix_qualification": {
+    "prefix": "MenuUnitList",
+    "new_prefix_warning_count": 8,
+    "disposition": "ACCEPT_NEUTRAL_PROVED_OPERATION_FAMILY",
+    "evidence": "Exact getter fields are consumed by current3eb70 menu-list adapter; shared42ffc builder/extra-unit publication/runtime and43230 creation batching form the actual producer/consumer chain.",
+    "limits": "Not an original source-TU or class identity, wholeca8data-owner name, PartyMenu/hensei equivalence, or BtStatus scene/callback policy. Existingca8/43858drops and raw4281c hold unchanged."
+  },
+  "raw_behavior_limits": [
+    "Creator early-return and stale rawflag behavior remain; no success guarantee.",
+    "Builder signed counts/null/allocation/rawpolicy/comparator/index and template-extra cached-field quirks unchanged.",
+    "Batch returns1 for attemptediteration,not actual animationcreation; configured signed width canzero/negative/overshoot.",
+    "Runtimeclear14c is not a wholeobject/scene ownership claim and does not cover allunknownbytes."
+  ],
+  "compiler_native_cache_Git_production_actions": 0
+}

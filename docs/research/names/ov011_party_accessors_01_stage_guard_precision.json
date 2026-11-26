@@ -1,0 +1,9 @@
+{
+  "status": "PEER_CURRENT_CONFIG_GUARD_BEFORE_FINAL_PROOF_OUTPUT",
+  "initial_session": 76586,
+  "actual_initial_exit_code": 1,
+  "initial_script_sha256": "0a3a20868174a3825b92a563274e44c654b950400642e3f8c79f5644e4e40530",
+  "cause": "Root separately installed exactCCC_DE8 anonymous boundary; frozen author config/source projection retained. Newscript bridges only812513ee exactone_row insertion; allC/source/othernamespaceinputs stillrechecked.",
+  "source_semantics_or_names_changed": false,
+  "compiler_native_Git_cache_production_actions": 0
+}

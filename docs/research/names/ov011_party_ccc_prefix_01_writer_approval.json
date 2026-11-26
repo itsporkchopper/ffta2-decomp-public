@@ -1,0 +1,87 @@
+{
+  "status": "PASS",
+  "decision": "approve_exact_guarded_CCC284_plus_anonymous16_writer",
+  "writer": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/root_install_boundary.py",
+    "sha256": "1a0a248634b35fee9c40644b70f7412aa35bcb1610393fab79ea777489e75ecd",
+    "bytes": 7821
+  },
+  "reviewed_copy": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/writer_independent_b1/reviewed_writer.py",
+    "sha256": "1a0a248634b35fee9c40644b70f7412aa35bcb1610393fab79ea777489e75ecd",
+    "bytes": 7821
+  },
+  "inputs": {
+    "root_writer_dry_run.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/root_writer_dry_run.json",
+      "sha256": "dc0280f8ab330aa8f080f835e11c2e95a1dc48490cc2ff516e3f984bd36baf32",
+      "bytes": 468
+    },
+    "root_writer_wrong_root.log": {
+      "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/root_writer_wrong_root.log",
+      "sha256": "f6887ca9b79806027948d9707ad8d8a592c5ef0c0128dcaf773e2352a455b6d5",
+      "bytes": 53
+    },
+    "prefix_independent_sdk/verdict.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_independent_sdk/verdict.json",
+      "sha256": "f8fb9d1caf5ff2425839d542602da1224904dcc1e32e04461747a1d00d6113b0",
+      "bytes": 2531
+    },
+    "root_layout_fixture_post_dfc/receipt.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/root_layout_fixture_post_dfc/receipt.json",
+      "sha256": "100137a9ed2cb1ead7dfb90e946ef9c92e3c95daaccb23f9b6f9e1d7c6b5840b",
+      "bytes": 29528
+    }
+  },
+  "prior_checked_pattern": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/writer_independent_b1/verdict.json",
+    "sha256": "45e2af126f28c1331b361dede38e69c276472ae24431bce7d71c4231355002d4",
+    "bytes": 2952
+  },
+  "checks": {
+    "one_exact_insertion": "ExactoldCCCrow+exactsuccessorgMenuSpritesContextrow adjacency occurs once;replaceonce addsanonymous02143de8 between;original/projected hashes match bothcontractandfixture.",
+    "preserved_geometry": "BSS[02143ca0,02143e20)align32 exact;only300\u2192284+16 exports;allotherrows/nextDF8 andpreviousDFC4+32 sourcegeometry retained by exactsource fixturepins.",
+    "current_input_guard": "Cleanresolvedagent/naming;config/usa/arm9+src+renames+canonical exacta14bcbaseline;docs-onlye751 advance allowed.",
+    "qualification_collision": "All21qualifiedoverlay11tailrefs absent;newname/tailname unused,DE8addressunoccupied;currentwholeconfig hashes fixed.",
+    "semantic_gate": "EmbeddedexactSDKf8fb9d1cPASSandconditional284-prefixdecision;rejectwhole300orwhole16approval;fourstructuredpath/hash/bytes checkedagainstactualinputs;exactaliasandanonymous16row/spans.",
+    "atomic": "CurrentHEAD/input recheck beforewrite;sameparenttemp,modepreserved;rechecknonsymlinktarget+exactbeforebytes;os.replaceonlythen;finallycleanup.",
+    "python": "ActualPython3.9.6syntax/dryrunPASS;wrongrootrejectPASS."
+  },
+  "tests": [
+    {
+      "test": "dry_run",
+      "exit_code": 0,
+      "stdout": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/writer_independent_b1/dry_run.stdout",
+        "sha256": "dc0280f8ab330aa8f080f835e11c2e95a1dc48490cc2ff516e3f984bd36baf32",
+        "bytes": 468
+      },
+      "stderr": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/writer_independent_b1/dry_run.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      }
+    },
+    {
+      "test": "wrong_root",
+      "exit_code": 1,
+      "stdout": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/writer_independent_b1/wrong_root.stdout",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "bytes": 0
+      },
+      "stderr": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/writer_independent_b1/wrong_root.stderr",
+        "sha256": "f6887ca9b79806027948d9707ad8d8a592c5ef0c0128dcaf773e2352a455b6d5",
+        "bytes": 53
+      }
+    }
+  ],
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "blockers": [],
+  "application_performed": false,
+  "scope": "Writerimplementationreviewonly;SDKsemanticreviewremainsseparate. No--apply/compiler/native/DSD/cache/Gitmutation/productionwrite."
+}

@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "decision": "approve_exact_conditional_284_prefix_alias",
+  "blockers": [],
+  "author": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/final_metadata.json",
+    "sha256": "ad389a3cc220a6447209dd0ef203f61025ae022b41f2e8555a43310149771cd1",
+    "bytes": 3104
+  },
+  "contract": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/boundary_contract.json",
+    "sha256": "92a1f458b989b852d214ca56d543242036d084f46dc5ba3afa50e64823a56d87",
+    "bytes": 4632
+  },
+  "table": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_independent_sdk/reviewed.tsv",
+    "sha256": "9a5cb40e71da850db27dbf137fa9bf7c5ff26c2bea085babf73b6c321dcc526d",
+    "bytes": 498
+  },
+  "fixture": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/root_layout_fixture_post_dfc/receipt.json",
+    "sha256": "100137a9ed2cb1ead7dfb90e946ef9c92e3c95daaccb23f9b6f9e1d7c6b5840b",
+    "bytes": 29528
+  },
+  "semantic_alias": {
+    "module": "ov011",
+    "old": "data_ov011_02143ccc",
+    "new": "gMenuConstructedUnit",
+    "kind": "bss",
+    "start": 34880716,
+    "end": 34881000,
+    "bytes": 284,
+    "role": "Constructed standard Unit record, appended selected menu entry under rawmode1; no scene/recruitment/roster ownership/unique lifetime guarantee."
+  },
+  "required_anonymous_boundary": {
+    "module": "ov011",
+    "name": "data_ov011_02143de8",
+    "start": 34881000,
+    "end": 34881016,
+    "bytes": 16,
+    "exact_row": "data_ov011_02143de8 kind:bss addr:0x02143de8",
+    "whole_tail_role": "mixed and partially unclassified; no alias approved"
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_independent_sdk/proofs.json",
+    "sha256": "fe7bea78ad55b9d20c860b64c872eb2473c0896b5813f32a689aa4a7686af496",
+    "bytes": 1263134
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_independent_sdk/report.md",
+    "sha256": "c9589cc7f226a68c5095a41206c9e6b8f714a06a74855bb3efdaf05a5fd2c0de",
+    "bytes": 897
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_independent_sdk/durable_requirements.json",
+    "sha256": "a066d6d78abef48940f113549500bc90ee220f622c74f713f5e94336242b422e",
+    "bytes": 2989
+  },
+  "whole_300_alias_approved": false,
+  "whole_16_tail_alias_approved": false,
+  "production_application_performed": false
+}

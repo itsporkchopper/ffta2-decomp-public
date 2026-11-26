@@ -1,0 +1,67 @@
+{
+  "status": "FULLY_FROZEN_AUTHOR_CONDITIONAL284_UNIT_PREFIX_ALIAS_PENDING_PEER",
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/inventory.tsv",
+    "sha256": "a3102431ddca90fb49ec7044ed74c6261189853a4dde01186f486cf6ee1ec7ad",
+    "bytes": 4788
+  },
+  "artifact_count": 25,
+  "core": {
+    "out.tsv": {
+      "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/out.tsv",
+      "sha256": "9a5cb40e71da850db27dbf137fa9bf7c5ff26c2bea085babf73b6c321dcc526d",
+      "bytes": 498
+    },
+    "boundaries.tsv": {
+      "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/boundaries.tsv",
+      "sha256": "36355f6afa9da444cf0c4fe3aa546ea770af15a9c7d2fd44773f0c9cd85d647d",
+      "bytes": 258
+    },
+    "boundary_contract.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/boundary_contract.json",
+      "sha256": "92a1f458b989b852d214ca56d543242036d084f46dc5ba3afa50e64823a56d87",
+      "bytes": 4632
+    },
+    "source_ABI_projection.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/source_ABI_projection.json",
+      "sha256": "e07e06f5325e63cd5cb1e8442adc140413a1c19854af7c74ed67cea3515617fc",
+      "bytes": 13203
+    },
+    "retained_history.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/retained_history.json",
+      "sha256": "5a3b04794708f989a9c034f80e7bedd37def6f0cc41d25c773172fbebf03787e",
+      "bytes": 1994
+    },
+    "evidence.md": {
+      "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/evidence.md",
+      "sha256": "96c60f6c122faa8f3ff29a9622034f14e4e24d709cd9bd3c91766fe8a032ca94",
+      "bytes": 1960
+    },
+    "report.md": {
+      "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/report.md",
+      "sha256": "9dd63a8cc30f0431a92bc58174f8950c7b031e73a12e1bbb853ac7c754d78ef8",
+      "bytes": 240
+    },
+    "validation.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/validation.json",
+      "sha256": "48981b6b8d973f749d8d4af936de5f7bc2d6410b73b2bb541a42a07c3b7bf305",
+      "bytes": 610
+    },
+    "requirements.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/requirements.json",
+      "sha256": "e9c0b77996bbd33e3bf130fc1e69eb51e1a7239d1d3a7336d147126ca1e0a706",
+      "bytes": 3085
+    }
+  },
+  "coverage_base": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/final_metadata.json",
+    "sha256": "664cc776f5de50ca02a28a5cfc9029f016c1f4165304b1a47d387fd9834a62e0",
+    "bytes": 2230
+  },
+  "Root_existing_fixture": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/root_layout_fixture_post_dfc/receipt.json",
+    "sha256": "100137a9ed2cb1ead7dfb90e946ef9c92e3c95daaccb23f9b6f9e1d7c6b5840b",
+    "bytes": 29528
+  },
+  "no_new_analyses_native_or_tracked_writes": true
+}
