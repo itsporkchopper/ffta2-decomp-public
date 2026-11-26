@@ -12,7 +12,7 @@ extern Ent data_ov007_021421e8[];
 extern u32 Unit_GetProperty(u32 a, u32 b);
 
 #pragma opt_strength_reduction off
-BOOL func_ov007_02133368(u32 a, u32 key)
+BOOL ClanPub_UnitMatchesEvaluationGroup(u32 a, u32 key)
 {
     u32 v;
     u32 i;

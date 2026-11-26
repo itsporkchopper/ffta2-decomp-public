@@ -2,7 +2,7 @@
 
 extern u8 *func_020cb288(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern void func_ov007_02133098(u8 *out, u32 id);
+extern void ClanPub_BuildEntryEvaluationThresholds(u8 *out, u32 id);
 extern u8 func_ov007_02133530(u32 a, u32 id);
 extern u32 func_ov007_0213357c(u32 a, u32 id);
 extern u8 func_ov007_021335e8(u32 a);
@@ -36,7 +36,7 @@ void ClanPub_BuildEntrySlotEvaluations(u8 *evaluation, u32 entryId, u32 *slotUni
         return;
     }
     MI_CpuFill8(evaluation, 0, 0x54);
-    func_ov007_02133098(evaluation + 0x4c, entryId);
+    ClanPub_BuildEntryEvaluationThresholds(evaluation + 0x4c, entryId);
     *(u32 *)evaluation = slotUnits[0];
     if (*(u32 *)evaluation != 0) {
         evaluation[8] = func_ov007_02133530(*(u32 *)evaluation, entryId);

@@ -3,7 +3,7 @@
 extern u8 *func_020cb288(u32 id);
 extern u16 func_ov007_0213300c(u8 *a, u32 b);
 
-void func_ov007_02133098(u16 *out, u32 id)
+void ClanPub_BuildEntryEvaluationThresholds(u16 *out, u32 id)
 {
     u8 *p = func_020cb288(id);
     s32 m = func_ov007_0213300c(p, 2);
