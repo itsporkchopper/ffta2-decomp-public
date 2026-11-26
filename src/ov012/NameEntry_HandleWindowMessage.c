@@ -39,7 +39,7 @@ typedef struct {
 } O;
 
 extern O *gNameEntryWindow;
-extern u8 data_ov012_02137558[];
+extern u8 gNameEntryResourceLoadDescriptors[];
 extern u8 gNameEntryResourceLookupName[];
 
 extern void *ResourceLoad_Start(void *, u32, void *);
@@ -100,7 +100,7 @@ s32 NameEntry_HandleWindowMessage(O *o, u32 *m)
         o->f88 = 5;
         o->f8c = 0;
         o->f90 = 5;
-        o->f200 = ResourceLoad_Start(data_ov012_02137558, 8, o);
+        o->f200 = ResourceLoad_Start(gNameEntryResourceLoadDescriptors, 8, o);
         func_020847bc();
         UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
         break;

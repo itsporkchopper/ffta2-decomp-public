@@ -93,7 +93,7 @@ gNameEntryLayoutSelectorTransitions kind:data(any) addr:0x0213750c
 gNameEntryActionTransitions kind:data(any) addr:0x0213751c
 data_ov012_0213752c kind:data(any) addr:0x0213752c
 data_ov012_02137545 kind:data(any) addr:0x02137545
-data_ov012_02137558 kind:data(any) addr:0x02137558
+gNameEntryResourceLoadDescriptors kind:data(any) addr:0x02137558
 gCharaMakeDslResourceName kind:data(any) addr:0x021375a0
 gNameEntryResourceLoadName kind:data(any) addr:0x021375ac
 gNameEntryResourceLookupName kind:data(any) addr:0x021375b4
