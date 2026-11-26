@@ -1,0 +1,81 @@
+EfxPool_CreateInstance	type	H	EfxPoolHandleBits	Private in-file access/prototype/buffer type only. Names describe its actual complete use context; all declared extents, anonymous/forward tags, opaque fields and mixed runtime/request views remain unchanged.
+EfxPool_CreateInstance	type	N	EfxPoolEntryAccess	Private in-file access/prototype/buffer type only. Names describe its actual complete use context; all declared extents, anonymous/forward tags, opaque fields and mixed runtime/request views remain unchanged.
+EfxPool_CreateInstance	type	G	EfxPoolAccess	Private in-file access/prototype/buffer type only. Names describe its actual complete use context; all declared extents, anonymous/forward tags, opaque fields and mixed runtime/request views remain unchanged.
+EfxPool_CreateInstance	type	Req	EfxPoolInstanceRequest	Private in-file access/prototype/buffer type only. Names describe its actual complete use context; all declared extents, anonymous/forward tags, opaque fields and mixed runtime/request views remain unchanged.
+EfxPool_CreateInstance	type	Q	EfxInstancePrototype	Private in-file access/prototype/buffer type only. Names describe its actual complete use context; all declared extents, anonymous/forward tags, opaque fields and mixed runtime/request views remain unchanged.
+EfxPool_CreateInstance	type	P	EfxInstanceAccess	Private in-file access/prototype/buffer type only. Names describe its actual complete use context; all declared extents, anonymous/forward tags, opaque fields and mixed runtime/request views remain unchanged.
+EfxPool_CreateInstance	field:H.idx:line4	idx	slotIndex	Low6-bit index selects one of16 pool entries after explicit index<16 guard; remaining encoded-handle bits stay raw.
+EfxPool_CreateInstance	field:N.w0:line10	w0	handle	Compared to the complete input handle after slot lookup and returned unchanged on successful instance setup; no uniqueness/generation-range invariant.
+EfxPool_CreateInstance	field:N.w4:line11	w4	resourceGroup	Copied to instance+0x1d0; matching ImportLoadedResource view writes the actual Efx_CreateResourceGroup pointer into this word. Existing u32 representation remains.
+EfxPool_CreateInstance	field:N.w8:line12	w8	instance	Receives the actual Efx_CreateInstance result pointer after its existing null test.
+EfxPool_CreateInstance	field:N.h14:line14	h14	resourceId	Same pool-entry u16 feeds resource-group prototype resourceId in the complete import operation; selected numeric ID tests preserve their exact raw branches.
+EfxPool_CreateInstance	field:N.lo16:line15	lo16	state	Low4-bit state is required to equal5 and becomes6 after creation. No enum or meaning is assigned to the high nibble.
+EfxPool_CreateInstance	field:N.b20:line20	b20	sequenceResourceIndex	Matching import view indexes the128-pointer current sequence-resource table with this byte; no range guard below128 is invented.
+EfxPool_CreateInstance	field:G.t:line26	t	entries	Whole16-element pool entry array is addressed by the guarded low6-bit handle index. Existing40-byte entry views, list links and raw fields remain exact.
+EfxPool_CreateInstance	field:Req.w4:line35	w4	initialData	Original u32 copy-source carrier passed to MI_CpuCopy8 for instance+0x10. It is not retyped as a pointer or assumed valid/bounded.
+EfxPool_CreateInstance	field:Req.w8:line36	w8	initialDataSize	Original unchecked u32 byte-count passed to the copy and narrowed into instance byte+0x1ef. No0x1a4 capacity or <=255 guarantee.
+EfxPool_CreateInstance	field:Req.h:line37	h	handle	Selects the pool entry by exact encoded-handle equality; -1 takes the original dual-screen request path.
+EfxPool_CreateInstance	field:Q.a:line51	a	typeIndex	Prototype first byte1 selects gEfxInstancesByType[1] in the complete constructor; no broader enum meaning.
+EfxPool_CreateInstance	field:Q.h:line54	h	handle	Prototype word+4 copies the existing pool request handle into the full0x22c prototype.
+EfxPool_CreateInstance	field:P.w1d0:line72	w1d0	resourceGroup	Receives the current entry resource-group pointer carrier at instance+0x1d0; no u32-to-pointer type repair.
+EfxPool_CreateInstance	field:P.b1ef:line78	b1ef	initialDataSize	Stores the low8 bits of the original requested copy byte-count, including all current truncation behavior.
+EfxPool_CreateInstance	field:P.b1f0:line79	b1f0	sequenceResourceIndex	This private write view stores the entry byte used as the current sequence-resource table index by the complete import operation; no claim about every instance kind or another file view.
+EfxPool_CreateInstance	param:find	w	handle	Exact encoded input used for low6-bit slot lookup and full-word identity check.
+EfxPool_CreateInstance	param:EfxPool_CreateInstance	r	request	The exact incoming pool request; -1 handle also forwards the same record to dual-screen request handling.
+EfxPool_CreateInstance	local:find:line113	n	entry	Local selected pool entry or null.
+EfxPool_CreateInstance	local:find:line114	h	handleBits	Existing pointer cast into the local32-bit handle bit view; no alias/type repair.
+EfxPool_CreateInstance	local:EfxPool_CreateInstance:line128	n	entry	Result of existing guarded pool-handle lookup.
+EfxPool_CreateInstance	local:EfxPool_CreateInstance:line129	p	instance	Result of full0x22c Efx instance construction.
+EfxPool_CreateInstance	local:EfxPool_CreateInstance:line130	q	prototype	Full0x22c zero-filled prototype passed to the complete constructor.
+EfxPool_ImportLoadedResource	type	Buf	EfxArchivePathBuffer	Private in-file access/prototype/buffer type only. Names describe its actual complete use context; all declared extents, anonymous/forward tags, opaque fields and mixed runtime/request views remain unchanged.
+EfxPool_ImportLoadedResource	type	Req	EfxResourceGroupPrototype	Private in-file access/prototype/buffer type only. Names describe its actual complete use context; all declared extents, anonymous/forward tags, opaque fields and mixed runtime/request views remain unchanged.
+EfxPool_ImportLoadedResource	type	N	EfxPoolEntryAccess	Private in-file access/prototype/buffer type only. Names describe its actual complete use context; all declared extents, anonymous/forward tags, opaque fields and mixed runtime/request views remain unchanged.
+EfxPool_ImportLoadedResource	type	TT	EfxSequenceResourceTableAccess	Private in-file access/prototype/buffer type only. Names describe its actual complete use context; all declared extents, anonymous/forward tags, opaque fields and mixed runtime/request views remain unchanged.
+EfxPool_ImportLoadedResource	field:Buf.b:line5	b	path	Whole256-byte local staging array receives the existing256-byte prefix copy, appended entry archive name and EfxAudio_RetainArchive path argument; no bounds/termination guarantee.
+EfxPool_ImportLoadedResource	field:Req.b0:line9	b0	typeIndex	Prototype byte1 selects current resource-group list1 in the complete group constructor.
+EfxPool_ImportLoadedResource	field:Req.h4:line11	h4	resourceId	Prototype u16+4 is the same resource identity compared by the complete group finder; copied from the pool-entry u16.
+EfxPool_ImportLoadedResource	field:N.w4:line49	w4	resourceGroup	Receives the full0x24c group constructor result. Its existing u32 return declaration remains unchanged.
+EfxPool_ImportLoadedResource	field:N.wc:line51	wc	loadRequestIndex	Passed to the complete load-buffer getter, which indexes the existing16-byte request table, and to request reset. No index bound added.
+EfxPool_ImportLoadedResource	field:N.w10:line52	w10	resourceByteCount	Second parser operand sets resourceEnd=resourceData+sizeBytes in the complete current parser; the caller u32 declaration versus actual s32 receiver remains exact.
+EfxPool_ImportLoadedResource	field:N.h14:line53	h14	resourceId	Copied into the resource-group prototype u16 identity.
+EfxPool_ImportLoadedResource	field:N.b16:line54	b16	state	Low4-bit state becomes4 on parse failure or8 before the audio scan on success; raw numeric semantics and high nibble stay unchanged.
+EfxPool_ImportLoadedResource	field:N.b20:line59	b20	sequenceResourceIndex	Direct u8 index into the declared128-pointer current sequence-resource table. No valid-range or resource-presence invariant.
+EfxPool_ImportLoadedResource	field:TT.e:line64	e	resources	Whole128-pointer sequence-resource array after its retained leading word. It is indexed without a new bound check; each resource is scanned for16 nullable sequence lists.
+EfxPool_ImportLoadedResource	param:EfxPool_ImportLoadedResource	n	entry	Incoming pool entry whose resource, request index and state are updated; sole qualified caller is separately certified.
+EfxPool_ImportLoadedResource	local:EfxPool_ImportLoadedResource:line85	u	sequenceResource	Selected pointer from the current sequence-resource table.
+EfxPool_ImportLoadedResource	local:EfxPool_ImportLoadedResource:line86	t	sequenceList	One of16 nullable lists at selected resource+0x2c, with byte+3 group count.
+EfxPool_ImportLoadedResource	local:EfxPool_ImportLoadedResource:line88	q	prototype	Full0x24c zero-filled resource-group prototype.
+EfxPool_ImportLoadedResource	local:EfxPool_ImportLoadedResource:line90	r9	sequenceGroup	Nullable list entry tested for raw type2; byte+0x10 controls its0x34-stride entry scan.
+EfxPool_ImportLoadedResource	local:EfxPool_ImportLoadedResource:line91	e	entryData	Raw0x34-stride group entry tested for kind5/archive fields. Unused typed Ent/Grp/Lst/Top views and unknown entry fields stay raw.
+EfxMap_CreateInstance	type	Obj	EfxInstanceAccess	Private in-file access/prototype/buffer type only. Names describe its actual complete use context; all declared extents, anonymous/forward tags, opaque fields and mixed runtime/request views remain unchanged.
+EfxMap_CreateInstance	type	Slot	EfxMapEntryAccess	Private in-file access/prototype/buffer type only. Names describe its actual complete use context; all declared extents, anonymous/forward tags, opaque fields and mixed runtime/request views remain unchanged.
+EfxMap_CreateInstance	type	Req	EfxInstancePrototype	Private in-file access/prototype/buffer type only. Names describe its actual complete use context; all declared extents, anonymous/forward tags, opaque fields and mixed runtime/request views remain unchanged.
+EfxMap_CreateInstance	field:Obj.f1d0:line11	f1d0	resourceGroup	Receives the matched map-entry resource-group carrier at the common instance+0x1d0 slot.
+EfxMap_CreateInstance	field:Obj.f1ef:line16	f1ef	initialDataSize	Stores low8 bits of signed c even when c<=0 bypasses the copy; no nonnegative/range guarantee.
+EfxMap_CreateInstance	field:Slot.f8:line31	f8	resourceGroup	Source carrier written to instance+0x1d0; no pointer representation/layout change.
+EfxMap_CreateInstance	field:Slot.fc:line32	fc	instance	Receives the constructed instance pointer after the existing null test.
+EfxMap_CreateInstance	field:Slot.f18:line34	f18	state	Signed8-bit state must be at least5 and becomes6 after creation; signed comparison and raw enum values retained.
+EfxMap_CreateInstance	field:Req.a:line39	a	typeIndex	Prototype first byte3 selects gEfxInstancesByType[3].
+EfxMap_CreateInstance	field:Req.d:line42	d	handle	Prototype word+4 receives the exact matched/returned map entry ID; no uniqueness or validity range guarantee.
+EfxMap_CreateInstance	param:EfxMap_CreateInstance	b	initialData	Copy source used only when signed c>0; original void-pointer representation and unchecked count preserved.
+EfxMap_CreateInstance	param:EfxMap_CreateInstance	c	initialDataSize	Signed byte-count controls the positive-only copy but is always narrowed into instance byte+0x1ef.
+EfxMap_CreateInstance	param:EfxMap_CreateInstance	d	handle	Exact map-entry ID searched over at most8 entries and copied into the prototype; existing zero-ID early exit retained.
+EfxMap_CreateInstance	local:EfxMap_CreateInstance:line59	o	instance	Result of the full0x22c constructor, accessed through an unchanged0x21c private view.
+EfxMap_CreateInstance	local:EfxMap_CreateInstance:line60	s	entry	Matched map entry; search stopping/failed state and allocation-mode cleanup remain exact.
+EfxCommon_CreateInstance	type	X	EfxInstanceAccess	Private in-file access/prototype/buffer type only. Names describe its actual complete use context; all declared extents, anonymous/forward tags, opaque fields and mixed runtime/request views remain unchanged.
+EfxCommon_CreateInstance	type	P	EfxCommonEntryAccess	Private in-file access/prototype/buffer type only. Names describe its actual complete use context; all declared extents, anonymous/forward tags, opaque fields and mixed runtime/request views remain unchanged.
+EfxCommon_CreateInstance	type	B	EfxResourceGroupQueryAccess	Private in-file access/prototype/buffer type only. Names describe its actual complete use context; all declared extents, anonymous/forward tags, opaque fields and mixed runtime/request views remain unchanged.
+EfxCommon_CreateInstance	field:X.b0:line4	b0	typeIndex	Prototype byte2 selects gEfxInstancesByType[2]; same private type also accesses the returned instance. Unknown prototype/runtime bytes remain raw.
+EfxCommon_CreateInstance	field:X.w4:line7	w4	handle	Prototype identity combines the incremented signed counter masked0x0fffffff with0x20000000; copied to the selected entry and returned. No no-wrap/uniqueness guarantee.
+EfxCommon_CreateInstance	field:X.w1d0:line18	w1d0	resourceGroup	Receives the exact pointer carrier returned by the complete resource-group finder.
+EfxCommon_CreateInstance	field:P.f0:line26	f0	handle	Receives prototype+4 and is returned as the common-instance handle.
+EfxCommon_CreateInstance	field:P.f8:line28	f8	instance	Receives the constructed instance pointer; acquisition failure releases that result on the existing path.
+EfxCommon_CreateInstance	field:B.b0:line33	b0	typeIndex	Only this query byte2 and u16 resource ID0 are read by the complete finder; the remainder of this0x24c local is not initialized or newly named.
+EfxCommon_CreateInstance	field:B.h4:line36	h4	resourceId	Finder compares this u16 identity against existing groups; source repeats ID0 until a match, with no timeout or repair.
+EfxCommon_CreateInstance	field:global:data_02127d0c.e:line41	e	handleEntryStorage	Whole0x200-byte coarse storage equals32 actual16-byte common handle entries in the complete allocator. This is a private composite array view, including its last named overlapping subview, not a new global extent claim.
+EfxCommon_CreateInstance	field:global:data_02127d0c.n:line42	n	handleCounter	Signed counter at+0x200 is incremented and masked into the28-bit identity; no signed-overflow or wrap repair.
+EfxCommon_CreateInstance	local:EfxCommon_CreateInstance:line56	x	instance	Returned0x22c Efx instance pointer.
+EfxCommon_CreateInstance	local:EfxCommon_CreateInstance:line57	p	entry	First free or recycled16-byte common handle entry from the complete allocator, whose parameter is unused.
+EfxCommon_CreateInstance	local:EfxCommon_CreateInstance:line58	r7	resourceGroup	Actual resource-group finder result used for instance+0x1d0.
+EfxCommon_CreateInstance	local:EfxCommon_CreateInstance:line59	x2	prototype	Full0x22c zero-filled prototype copied by the constructor.
+EfxCommon_CreateInstance	local:EfxCommon_CreateInstance:line60	b	groupQuery	Partially initialized0x24c query: only type byte2 and u16 resource ID0 are meaningful to the finder; other bytes remain untouched.

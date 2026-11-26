@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT81_SCOPED_BINDINGS_AND5_ASSOCIATED_TAGS",
+  "exact_map_sha256": "43870062e0d5cd40cae6ad7e3806b67a4e63e3bdf55eb427e3d547ef97ddaded",
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/independent_b1/reviewed.tsv",
+    "sha256": "43870062e0d5cd40cae6ad7e3806b67a4e63e3bdf55eb427e3d547ef97ddaded",
+    "bytes": 15287
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/final_metadata.json",
+    "sha256": "a470d30148e396f7b93b46083876605ac56c84c04416b26a8f9bf4fded9050b9",
+    "bytes": 2921
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/inventory.tsv",
+    "sha256": "429dfbd645d5fab4fddd5e53fc4013d1fe1f4fb9d6c950598ca26f51c85b61a9",
+    "bytes": 17669
+  },
+  "root_check": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/root_native_map_check/receipt.json",
+    "sha256": "a61957f6db3fd3ba8c9f4f99fd30808d8584ba07a83760b301da3377825ecd76",
+    "bytes": 2318
+  },
+  "root_check_sha256": "a61957f6db3fd3ba8c9f4f99fd30808d8584ba07a83760b301da3377825ecd76",
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/independent_b1/final_proofs.json",
+    "sha256": "d6e20902e2f6791bc01b9fdebd3cb1de4666e8d98bea45fd629cc7593195cf2d",
+    "bytes": 55705
+  },
+  "projection": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/independent_b1/projection_proofs.json",
+    "sha256": "4841933b480bd8928dbd7687e4c40af49ff1d329f2e950eedf20de34632fb6ee",
+    "bytes": 165090
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/independent_b1/report.md",
+    "sha256": "bff71afc7ecdb84490406bb796bff0c860abdd9b799252dcaf12c5edd4632d08",
+    "bytes": 1451
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/independent_b1/durable_requirements.json",
+    "sha256": "be1b134eca64cacdee021c09b9d388ea51ea5aa6032cfc66f127209a4e0baa9a",
+    "bytes": 4723
+  },
+  "counts": {
+    "primary": 81,
+    "types": 16,
+    "fields": 42,
+    "params": 6,
+    "locals": 17,
+    "tags": 5,
+    "field_parents": 17,
+    "CLI": 257,
+    "selectedCLI": 86,
+    "retainedCLI": 171,
+    "files": 4,
+    "edits": 387,
+    "complete_models": 11
+  },
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "compiler_native_actions": 0,
+  "application_authority": "Root applies exact scratch/source map and runs original-ROM gate; no application or new compiler/native run by independent reviewer."
+}

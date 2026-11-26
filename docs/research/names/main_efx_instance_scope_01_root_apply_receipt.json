@@ -1,0 +1,16 @@
+{
+  "head": "ab1675f2700b8d4729544fad4e2efd3bfa221cbe",
+  "exit_code": 0,
+  "reviewed_map_sha256": "43870062e0d5cd40cae6ad7e3806b67a4e63e3bdf55eb427e3d547ef97ddaded",
+  "verdict_sha256": "57a2388b9c54f81e9b1c472d5601edd993eba78d08099bad074054ed340a6727",
+  "preceding_receipt_sha256": "a61957f6db3fd3ba8c9f4f99fd30808d8584ba07a83760b301da3377825ecd76",
+  "log_sha256": "28c54c661e1ece412d5f77f4a2d07cf68373d044ab542e5aab59f17655fdd70c",
+  "tool_sha256": "8f6c001be54c9b0c9e1d645409127bd6dfce5da2e808fec114524e62c41839c7",
+  "tokens": 387,
+  "sources": {
+    "src/main/EfxCommon_CreateInstance.c": "135e384d36657f9b8c071e4324591717b10a51b08354eab75e1d3dc54ece6bd5",
+    "src/main/EfxMap_CreateInstance.c": "110a77f411d9c8dda7cac81d7308800330a4a740295eaca314a8496e80c100cf",
+    "src/main/EfxPool_CreateInstance.c": "43f251ee40be6fd5e48cd956c228f644e2a1129a7dc6fc2f0205158d78ca7eb0",
+    "src/main/EfxPool_ImportLoadedResource.c": "db067424007e48f1a61c18cfd7267b46dfdd79cce544a7a71f428bb4434d6f23"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "status": "FROZEN_AUTHOR_PACKET_READY_FOR_INDEPENDENT_FINAL_REVIEW",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/map.tsv",
+    "sha256": "43870062e0d5cd40cae6ad7e3806b67a4e63e3bdf55eb427e3d547ef97ddaded",
+    "bytes": 15287
+  },
+  "root_check_sha256": "a61957f6db3fd3ba8c9f4f99fd30808d8584ba07a83760b301da3377825ecd76",
+  "inventory": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/inventory.tsv",
+    "sha256": "429dfbd645d5fab4fddd5e53fc4013d1fe1f4fb9d6c950598ca26f51c85b61a9",
+    "bytes": 17669
+  },
+  "inventory_entries": 86,
+  "plan": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/semantic_plan.json",
+    "sha256": "5b81c4d8bc9a6ce2750d1366d20d719915b0a8d9885eaee13b260523ab5f26a1",
+    "bytes": 220684
+  },
+  "spans": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/numeric_spans.json",
+    "sha256": "1528a6388213ce62ff7f398ab30ed85491197fdce6a592873ac4caf4165e5b29",
+    "bytes": 100607
+  },
+  "ROM_ABI": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/complete_models_ROM_ABI.json",
+    "sha256": "3c4b6e8820fd76540e1c555fcd82637136cec4e83e16f1b0d528136ffc45c786",
+    "bytes": 147733
+  },
+  "scratch": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/scratch_projection.json",
+    "sha256": "be89089ec88b1a3db9715c97f0e98daad285e68b2821b5ea6435e7661c71c9ca",
+    "bytes": 64080
+  },
+  "history": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/history_namespace_and_current_stage.json",
+    "sha256": "9786199f6a49537ffcb100a08c33da479c4bc943700a06994be46521f60bccc3",
+    "bytes": 8609
+  },
+  "validation": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/validation.json",
+    "sha256": "5c1e414b9f4dfb9d77d31e78c42bdc81d627daecaf9b00d47e19063db6ed31eb",
+    "bytes": 860
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/evidence.md",
+    "sha256": "3449c97d9ebfda94d773dd97a361518d937068e24f1605441a606f425aebd10b",
+    "bytes": 2498
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/report.md",
+    "sha256": "c12ccdbd067eb85ac85d6407103e0f88707d0888d81c681d81c96ef81cba8615",
+    "bytes": 437
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/durable_record_requirements.json",
+    "sha256": "e3262aba5648b8d5c842d4a7a0f517272f3a4af211465c9953dd16435eaf1663",
+    "bytes": 4362
+  },
+  "counts": {
+    "primary81": 81,
+    "tags5": 5,
+    "fields42": 42,
+    "models11": 11,
+    "files4": 4,
+    "identifier_edits387": 387
+  },
+  "production_applied": false
+}

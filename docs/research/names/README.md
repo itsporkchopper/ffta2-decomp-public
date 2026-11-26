@@ -509,3 +509,21 @@ ordered Perl rules from a file. The gate took 48 seconds after the change.
 The preceding gate took 431 seconds. Each link took 41 seconds. The
 [scanner review](integrate_registry_scan_01_verdict.json) covers both
 ripgrep and the grep fallback.
+
+The final OV008 function pass names 20 Shop and Item Menu routines. It
+covers message windows, recipe ingredients, list state, and preview
+resources. All 70 OV008 functions now have names. The accompanying data
+pass names 14 transition descriptors, callbacks, and load states.
+`data_ov008_02139b04` remains held because two of its twelve linked bytes
+have no established role. All 41 affected C files matched, including the
+files shared by the two passes. See the [function review](ov008_remaining_functions_01_reviewed.tsv),
+[data review](ov008_remaining_data_01_reviewed.tsv), and
+[joint application receipt](ov008_remaining_symbols_01_root_apply_receipt.json).
+
+The effect instance pass names 81 bindings and five associated tags in
+four C files. The review establishes allocation and resource-group roles,
+resource pool slots, and handles used during instance creation. The scope
+map keeps the unused argument and mixed data views in the source with their
+original identifiers. See the [scope map](main_efx_instance_scope_01_map.tsv),
+[field spans](main_efx_instance_scope_01_numeric_spans.json), and
+[application receipt](main_efx_instance_scope_01_root_apply_receipt.json).

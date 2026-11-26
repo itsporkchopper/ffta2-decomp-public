@@ -1,0 +1,42 @@
+{
+  "head": "e64d195f76c2fbf0933853c13821792b34ffa2be",
+  "map_sha256": "43870062e0d5cd40cae6ad7e3806b67a4e63e3bdf55eb427e3d547ef97ddaded",
+  "tool_sha256": "8f6c001be54c9b0c9e1d645409127bd6dfce5da2e808fec114524e62c41839c7",
+  "check_log_sha256": "6fa371e4913063c9e57d9d1039772de508245009a178bb3ed5c5aa64028fdb73",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "tools/rebind.py",
+    "check",
+    "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/map.tsv"
+  ],
+  "exit": 0,
+  "sources_unchanged": true,
+  "tokens": 387,
+  "records": [
+    {
+      "source": "src/main/EfxCommon_CreateInstance.c",
+      "before": "7c51bfb76c1445e64ec68e5e01b8cd9b91fec290a2ee674e66492e2b07ddf492",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_efx_instance_scope_01/root_native_map_check/proposed/main/EfxCommon_CreateInstance.c",
+      "proposal_sha256": "135e384d36657f9b8c071e4324591717b10a51b08354eab75e1d3dc54ece6bd5"
+    },
+    {
+      "source": "src/main/EfxMap_CreateInstance.c",
+      "before": "3c0757a3c8103a353696385eece06f37325af7a1d3be5119fb66d0cd45dfaf8a",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_efx_instance_scope_01/root_native_map_check/proposed/main/EfxMap_CreateInstance.c",
+      "proposal_sha256": "110a77f411d9c8dda7cac81d7308800330a4a740295eaca314a8496e80c100cf"
+    },
+    {
+      "source": "src/main/EfxPool_CreateInstance.c",
+      "before": "a3089bf58f864c6dab8474e0107113e34c4193e2749e8e31f5bbf29dde8241ad",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_efx_instance_scope_01/root_native_map_check/proposed/main/EfxPool_CreateInstance.c",
+      "proposal_sha256": "43f251ee40be6fd5e48cd956c228f644e2a1129a7dc6fc2f0205158d78ca7eb0"
+    },
+    {
+      "source": "src/main/EfxPool_ImportLoadedResource.c",
+      "before": "426fce5c8dd4b5aad07f9b6c97414ba921e2ba81e9b33729ec865e270fecf17c",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_efx_instance_scope_01/root_native_map_check/proposed/main/EfxPool_ImportLoadedResource.c",
+      "proposal_sha256": "db067424007e48f1a61c18cfd7267b46dfdd79cce544a7a71f428bb4434d6f23"
+    }
+  ]
+}

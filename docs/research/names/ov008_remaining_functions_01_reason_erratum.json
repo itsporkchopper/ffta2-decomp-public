@@ -1,0 +1,22 @@
+{
+  "status": "ONE_AGREED_REASON_ONLY_PRECISION_NAMES_ACTIONS_ORDER_UNCHANGED",
+  "author": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/author_b1_functions/out.tsv",
+    "sha256": "87478cf3e1e320158ac675f564903a5cd9fa3662c997a08af8f9241613fb4a9e",
+    "bytes": 5755
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/independent_review8_functions/reviewed.tsv",
+    "sha256": "dd8692a9b4146efb067f8ab16086906d9c6e1e0cfa007c7885a4cb0c8048a7a3",
+    "bytes": 5794
+  },
+  "owner": "func_ov008_02138e04",
+  "before": "If the shared preview context exists, submits its DSL descriptor and obtains two existing preview texture-cache entries, including the entry backed by ItemIcon palette data. Stores three results without waiting or checking failures; no image-content, resource-key payload or exclusive Shop ownership claim.",
+  "after": "If the shared preview context exists, submits its DSL descriptor and obtains two preview texture-cache results through the existing cache-or-create API paths, including the result backed by ItemIcon palette data. Stores three results without waiting or checking failures; no image-content, resource-key payload or exclusive Shop ownership claim.",
+  "evidence": [
+    "Complete fresh func_020a5354 andfunc_020a5278 return an existing texture-cache hit, or reserve cache/load request/buffer on miss.",
+    "B1 agreed this additive wording; original author175/table87478cf3 are not rewritten."
+  ],
+  "name_fixes": 0,
+  "drops": 0
+}

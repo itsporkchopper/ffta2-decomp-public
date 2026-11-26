@@ -1,0 +1,56 @@
+{
+  "status": "PRESERVE_REAL_KINDS_BOUNDS_AND_PHASES",
+  "initial_capture": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_author_review8/initial_capture.json",
+    "sha256": "4f58a7040b81b0f0705df29b81ec4df1611f379f3fafff800a5ba80e42fd25b9",
+    "bytes": 151756
+  },
+  "roles": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_author_review8/whole_owner_roles.json",
+    "sha256": "60651a6b8db923e5f6b51920f372f8bc8c8e147add48052aec4714ad796b5ddf",
+    "bytes": 29837
+  },
+  "choice_and_section": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_author_review8/choice_and_section_closure.json",
+    "sha256": "c1b9166fa92a5da78cc5b65ff1b39c633bf430df66509993851d307514fa43ef",
+    "bytes": 13767
+  },
+  "source_effects": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_author_review8/source_effects_and_namespace.json",
+    "sha256": "444c139d26f974ff1bbf75ebb1a9075887a193c7dd9056572ee02d0a13b7b0c9",
+    "bytes": 1278583
+  },
+  "precision": [
+    "Five original_initialized_sha256 fields in the initial generic capture are SHA256(empty) from a slice beyond initialized image end0x02139b40; they are not hashes of physical BSS storage. Actual kind:bss and36/40-byte linked/source spans are independent premises.",
+    "ad0 occupies16bytes only. Source ctor range is empty atae0; linked WRITEW(0) emits4bytes before alignment toDATA_STARTb00. Preserve this distinction, never call all32bytes padding or ad0 tail.",
+    "The twelve bytes atb04 have only ten reachable message-ID bytes; final two zero bytes remain unclassified, so whole owner held. No sentinel, array-length6, zero padding or new boundary claimed.",
+    "Seven transition descriptor pairs each keep two unclassified byte7 stride members. No change to16-byte allocation or claim of unconditional14-byte consumption.",
+    "One free data global is changed in the existing object macro TAB, plus ordinary TUs references. This is the same-global alias projection; every other macro definition byte is fixed by exact inversion. No private macro exception or measured expanded-AST count is claimed.",
+    "Choice capture limit text contains an unused Existing29? planning fragment, not a factual model-count assertion. Actual final union is28=13fresh consumers+12current-byte-exact prior native APIs+three choice supports (two fresh target bodies plus one exact prior native creator)."
+  ],
+  "unknowns": [
+    {
+      "owner": "data_ov008_02139b04",
+      "linked_bytes": 12,
+      "proved_read_span": [
+        0,
+        10
+      ],
+      "unclassified_tail_span": [
+        10,
+        12
+      ],
+      "disposition": "HOLD_WHOLE_OWNER_NO_BOUNDARY_OPERATION"
+    },
+    {
+      "owner": "data_ov008_02139ad0",
+      "excluded_span": [
+        "0x02139ae0",
+        "0x02139b00"
+      ],
+      "excluded_bytes": 32,
+      "disposition": "OUTSIDE_LINKED_AND_SOURCE_RODATA_OWNER"
+    }
+  ],
+  "new_native_compiler_cache_Git_production_actions": 0
+}

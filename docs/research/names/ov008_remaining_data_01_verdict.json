@@ -1,0 +1,60 @@
+{
+  "status": "PASS",
+  "decision": "APPROVED_EXACT14_ORDINARY_ALIASES_WITH_ONE_UNCHANGED_HOLD",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_author_review8/final_metadata.json",
+    "sha256": "63b8424613ed97a5a0227369fc9e054d352a3a984362ad32957c2913668560a0",
+    "bytes": 3663
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_author_review8/inventory.tsv",
+    "sha256": "402e72fea8bbc70b7def73f12b82499ca6fd4f53718fd0292c4b4943a6f7f241",
+    "bytes": 25008
+  },
+  "table": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_independent_sdk/reviewed.tsv",
+    "sha256": "34808ff925774bebc8e124864ae544e5e6ccd9ad448df39fc2d7623132023a1e",
+    "bytes": 5503
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_independent_sdk/accepted.tsv",
+    "sha256": "23d3c5057abcdc650a365be46e11e2c22c352e022be9643bb5a251c1bce75727",
+    "bytes": 5097
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_independent_sdk/held.tsv",
+    "sha256": "30cd2d88b32e0e29e59c2e0c4378711d0904818ddc9e9ec5d6eef314f9ca0a40",
+    "bytes": 406
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_author_review8/durable_record_requirements.json",
+    "sha256": "8680f841bfa891fc492865962b0339988730875ccc83b61d13b177c7f354ea2c",
+    "bytes": 4987
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_independent_sdk/proofs.json",
+    "sha256": "0a7c2c0064a72526ec88d136a312bda9f148f8f3b2732bffb67cd0f0a7e99c3d",
+    "bytes": 42301
+  },
+  "enclosing_proofs": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_independent_sdk/enclosing_proofs.json",
+    "sha256": "7022a37e4deb3972f13d24d0f80116426e40abfac1c12c72287709f1b6b22d71",
+    "bytes": 7081
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_independent_sdk/durable_requirements.json",
+    "sha256": "d010bc9ac0dd8ebafa54aa5aaf3ba5a76c2672f88f0197a3d23331dd22eb9921",
+    "bytes": 7181
+  },
+  "mandatory_peer_precision": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_independent_sdk/peer_precision.json",
+    "sha256": "c46e1520b0a4f1a9d524c41348472265d6af609570ba69e2b8a1a786daf5052a",
+    "bytes": 2229
+  },
+  "keep": 14,
+  "hold": 1,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "boundary_operations": 0,
+  "compiler_native_replays": 0
+}

@@ -1,0 +1,778 @@
+{
+  "status": "PASS15_ACTUAL_LINKED_OWNERS14_NAMES_ONE_PARTIAL_HOLD",
+  "targets": [
+    {
+      "owner": "data_ov008_02139a4c",
+      "module": "ov008",
+      "address": 34839116,
+      "linked_bytes": 16,
+      "estimated_interval_bytes": 16,
+      "linked_type": "N",
+      "original_initialized_sha256": "acf5051a887c49df4b82117dc82eba71b1b866885546d3c704671f3504f3e2fe",
+      "same_address_aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Shop_HandleRecipeGroupHelpMessage",
+          "module": "ov008",
+          "site": 34814100,
+          "kind": "load",
+          "word": "0x2139a4c",
+          "target": "data_ov008_02139a4c",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [],
+      "config_row": "data_ov008_02139a4c kind:data(any) addr:0x02139a4c",
+      "physical_storage_kind": "initialized",
+      "disposition": "keep",
+      "proposed": "gShopRecipeGroupHelpTransitions",
+      "reason": "Distinct16-byte allocation copied by the complete recipe-group help handler and passed to UiObj_ConfigureTransitions as two8-byte descriptors. Both slots retain their exact widths/flags; bytes7/15 are unclassified internal stride bytes, not independently proved padding. No movement or asset-purpose claim.",
+      "initialized_payload_bytes": 16,
+      "descriptor_stride": 8,
+      "descriptor_count": 2,
+      "internal_unclassified_bytes": [
+        7,
+        15
+      ],
+      "descriptor_read_spans": [
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          15
+        ]
+      ],
+      "limit": "Duration0 or null object can bypass value loads. Names identify complete existing pair allocations, without an all-bytes-read or padding invariant."
+    },
+    {
+      "owner": "data_ov008_02139a5c",
+      "module": "ov008",
+      "address": 34839132,
+      "linked_bytes": 16,
+      "estimated_interval_bytes": 16,
+      "linked_type": "N",
+      "original_initialized_sha256": "a0e076058ab70e8b24f425a3a833a2eb418301401fb57f476063c3b317764163",
+      "same_address_aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Shop_HandleRecipeGroupListMessage",
+          "module": "ov008",
+          "site": 34816628,
+          "kind": "load",
+          "word": "0x2139a5c",
+          "target": "data_ov008_02139a5c",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [],
+      "config_row": "data_ov008_02139a5c kind:data(any) addr:0x02139a5c",
+      "physical_storage_kind": "initialized",
+      "disposition": "keep",
+      "proposed": "gShopRecipeGroupListTransitions",
+      "reason": "Distinct16-byte allocation copied by the complete recipe-group list handler and passed as two8-byte transition descriptors. Context is the actual list window; no identity with equal-byte neighbors, movement-policy or internal-byte padding claim.",
+      "initialized_payload_bytes": 16,
+      "descriptor_stride": 8,
+      "descriptor_count": 2,
+      "internal_unclassified_bytes": [
+        7,
+        15
+      ],
+      "descriptor_read_spans": [
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          15
+        ]
+      ],
+      "limit": "Duration0 or null object can bypass value loads. Names identify complete existing pair allocations, without an all-bytes-read or padding invariant."
+    },
+    {
+      "owner": "data_ov008_02139a6c",
+      "module": "ov008",
+      "address": 34839148,
+      "linked_bytes": 16,
+      "estimated_interval_bytes": 16,
+      "linked_type": "N",
+      "original_initialized_sha256": "e785019666e0903ad9c1cd75b2eafa02c383bcdf317aa701bcdf7318d6be1834",
+      "same_address_aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Shop_HandleRecipeSelectionTextMessage",
+          "module": "ov008",
+          "site": 34818468,
+          "kind": "load",
+          "word": "0x2139a6c",
+          "target": "data_ov008_02139a6c",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [],
+      "config_row": "data_ov008_02139a6c kind:data(any) addr:0x02139a6c",
+      "physical_storage_kind": "initialized",
+      "disposition": "keep",
+      "proposed": "gShopRecipeSelectionTextTransitions",
+      "reason": "Distinct16-byte allocation copied by the complete recipe-selection text handler into a temporary before configuring two transition slots. This names actual text-window use, not the dialogue contents or a guaranteed visible-state result.",
+      "initialized_payload_bytes": 16,
+      "descriptor_stride": 8,
+      "descriptor_count": 2,
+      "internal_unclassified_bytes": [
+        7,
+        15
+      ],
+      "descriptor_read_spans": [
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          15
+        ]
+      ],
+      "limit": "Duration0 or null object can bypass value loads. Names identify complete existing pair allocations, without an all-bytes-read or padding invariant."
+    },
+    {
+      "owner": "data_ov008_02139a7c",
+      "module": "ov008",
+      "address": 34839164,
+      "linked_bytes": 16,
+      "estimated_interval_bytes": 16,
+      "linked_type": "N",
+      "original_initialized_sha256": "fd33eff33d3f494cd49b2e672fd84917187dd2e599dbc4dc0f32e02b2bac7ca7",
+      "same_address_aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Shop_HandleSellCategoryPanelMessage",
+          "module": "ov008",
+          "site": 34824400,
+          "kind": "load",
+          "word": "0x2139a7c",
+          "target": "data_ov008_02139a7c",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [],
+      "config_row": "data_ov008_02139a7c kind:data(any) addr:0x02139a7c",
+      "physical_storage_kind": "initialized",
+      "disposition": "keep",
+      "proposed": "gShopSellCategoryPanelTransitions",
+      "reason": "Distinct16-byte allocation copied by the complete sell-category panel handler and passed to the two-slot transition configurator. Keeps unconsumed internal stride bytes and all conditional duration/flag handling unchanged.",
+      "initialized_payload_bytes": 16,
+      "descriptor_stride": 8,
+      "descriptor_count": 2,
+      "internal_unclassified_bytes": [
+        7,
+        15
+      ],
+      "descriptor_read_spans": [
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          15
+        ]
+      ],
+      "limit": "Duration0 or null object can bypass value loads. Names identify complete existing pair allocations, without an all-bytes-read or padding invariant."
+    },
+    {
+      "owner": "data_ov008_02139a8c",
+      "module": "ov008",
+      "address": 34839180,
+      "linked_bytes": 16,
+      "estimated_interval_bytes": 16,
+      "linked_type": "N",
+      "original_initialized_sha256": "61ab433785a4bd6db7b5dd6922f5655ca78f44142551c54615f1bd345257f098",
+      "same_address_aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Shop_HandleSellItemHelpMessage",
+          "module": "ov008",
+          "site": 34825264,
+          "kind": "load",
+          "word": "0x2139a8c",
+          "target": "data_ov008_02139a8c",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [],
+      "config_row": "data_ov008_02139a8c kind:data(any) addr:0x02139a8c",
+      "physical_storage_kind": "initialized",
+      "disposition": "keep",
+      "proposed": "gShopSellItemHelpTransitions",
+      "reason": "Distinct16-byte allocation copied by the complete sell-item help handler and configured as two transition descriptors. Describes the independently named consumer role only; no physical direction, content taxonomy or padding claim.",
+      "initialized_payload_bytes": 16,
+      "descriptor_stride": 8,
+      "descriptor_count": 2,
+      "internal_unclassified_bytes": [
+        7,
+        15
+      ],
+      "descriptor_read_spans": [
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          15
+        ]
+      ],
+      "limit": "Duration0 or null object can bypass value loads. Names identify complete existing pair allocations, without an all-bytes-read or padding invariant."
+    },
+    {
+      "owner": "data_ov008_02139a9c",
+      "module": "ov008",
+      "address": 34839196,
+      "linked_bytes": 16,
+      "estimated_interval_bytes": 16,
+      "linked_type": "N",
+      "original_initialized_sha256": "5a7a58269a3a694741e35fe81bf35c9faba831ab89c8df81e4c8a9452a8258d1",
+      "same_address_aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Shop_HandleSellItemListMessage",
+          "module": "ov008",
+          "site": 34827248,
+          "kind": "load",
+          "word": "0x2139a9c",
+          "target": "data_ov008_02139a9c",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [],
+      "config_row": "data_ov008_02139a9c kind:data(any) addr:0x02139a9c",
+      "physical_storage_kind": "initialized",
+      "disposition": "keep",
+      "proposed": "gShopSellItemListTransitions",
+      "reason": "Distinct16-byte allocation copied by the complete sell-item list handler and configured as two transition descriptors. Equal storage bytes, if any, remain separate allocations; no merge or field/type/layout edit.",
+      "initialized_payload_bytes": 16,
+      "descriptor_stride": 8,
+      "descriptor_count": 2,
+      "internal_unclassified_bytes": [
+        7,
+        15
+      ],
+      "descriptor_read_spans": [
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          15
+        ]
+      ],
+      "limit": "Duration0 or null object can bypass value loads. Names identify complete existing pair allocations, without an all-bytes-read or padding invariant."
+    },
+    {
+      "owner": "data_ov008_02139ad0",
+      "module": "ov008",
+      "address": 34839248,
+      "linked_bytes": 16,
+      "estimated_interval_bytes": 48,
+      "linked_type": "N",
+      "original_initialized_sha256": "e785019666e0903ad9c1cd75b2eafa02c383bcdf317aa701bcdf7318d6be1834",
+      "same_address_aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "ItemMenu_InitializeAbilityPreview",
+          "module": "ov008",
+          "site": 34836996,
+          "kind": "load",
+          "word": "0x2139ad0",
+          "target": "data_ov008_02139ad0",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [],
+      "config_row": "data_ov008_02139ad0 kind:data(any) addr:0x02139ad0",
+      "physical_storage_kind": "initialized",
+      "disposition": "keep",
+      "proposed": "gItemMenuAbilityPreviewTransitions",
+      "reason": "Exact16-byte linked allocation passed directly by the complete ability-preview initializer to the two-slot configurator. Ends at source and linked RODATA_END0x02139ae0; the heuristic48-byte interval crosses a linked constructor word and alignment to DATA_START0x02139b00. All32 excluded bytes remain outside this name; no boundary operation.",
+      "initialized_payload_bytes": 16,
+      "descriptor_stride": 8,
+      "descriptor_count": 2,
+      "internal_unclassified_bytes": [
+        7,
+        15
+      ],
+      "descriptor_read_spans": [
+        [
+          0,
+          7
+        ],
+        [
+          8,
+          15
+        ]
+      ],
+      "limit": "Duration0 or null object can bypass value loads. Names identify complete existing pair allocations, without an all-bytes-read or padding invariant.",
+      "excluded_after_owner": {
+        "start": "0x02139ae0",
+        "end": "0x02139b00",
+        "bytes": 32,
+        "source_ctor": "empty ae0..ae0",
+        "linked_ctor": "WRITEW(0) ae0..ae4",
+        "data_start": "0x02139b00"
+      }
+    },
+    {
+      "owner": "data_ov008_02139b00",
+      "module": "ov008",
+      "address": 34839296,
+      "linked_bytes": 4,
+      "estimated_interval_bytes": 4,
+      "linked_type": "N",
+      "original_initialized_sha256": "ad95131bc0b799c0b1af477fb14fcf26a6a9f76079e48bf090acb7e8367bfd0e",
+      "same_address_aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Shop_RunMainChoiceMenu",
+          "module": "ov008",
+          "site": 34813468,
+          "kind": "load",
+          "word": "0x2139b00",
+          "target": "data_ov008_02139b00",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Shop_RunMainChoiceMenu",
+          "module": "ov008",
+          "site": 34813472,
+          "kind": "load",
+          "word": "0x2139b00",
+          "target": "data_ov008_02139b00",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Shop_RunRecipeMenuExitSequence",
+          "module": "ov008",
+          "site": 34819980,
+          "kind": "load",
+          "word": "0x2139b00",
+          "target": "data_ov008_02139b00",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [],
+      "config_row": "data_ov008_02139b00 kind:data(any) addr:0x02139b00",
+      "physical_storage_kind": "initialized",
+      "disposition": "keep",
+      "proposed": "gShopMainMessageWindowId",
+      "reason": "Whole initialized4-byte slot initialized/reset to-1, populated by the complete message-window creator and passed to existing Obj_*ById state/close operations by both main choice flow and recipe exit. The producer output pointer is also computed as u16-message-table-base minus two elements, exactly b00. No pointer ownership, uniqueness, destruction success or prototype repair.",
+      "initialized_payload_bytes": 4
+    },
+    {
+      "owner": "data_ov008_02139b04",
+      "module": "ov008",
+      "address": 34839300,
+      "linked_bytes": 12,
+      "estimated_interval_bytes": 12,
+      "linked_type": "N",
+      "original_initialized_sha256": "48ef840da5fc0edb4a25e7dcaf3dea91cb3f3baa93176b1807df82878fc0b067",
+      "same_address_aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Shop_RunMainChoiceMenu",
+          "module": "ov008",
+          "site": 34813484,
+          "kind": "load",
+          "word": "0x2139b04",
+          "target": "data_ov008_02139b04",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [],
+      "config_row": "data_ov008_02139b04 kind:data(any) addr:0x02139b04",
+      "physical_storage_kind": "initialized",
+      "disposition": "drop",
+      "proposed": "",
+      "reason": "Hold whole12-byte owner: the complete main-choice constructor proves at most five selectable entries, and the consumer uses only five u16 message IDs (10bytes). Final2bytes have no proved sentinel/array-entry/padding role. Its address-minus4 is the neighboring message-window slot, not an interior field. Keep the exact owner anonymous; no split or zero-tail interpretation.",
+      "initialized_payload_bytes": 12
+    },
+    {
+      "owner": "data_ov008_02139b10",
+      "module": "ov008",
+      "address": 34839312,
+      "linked_bytes": 20,
+      "estimated_interval_bytes": 20,
+      "linked_type": "N",
+      "original_initialized_sha256": "073a78df65570a1c2b19c7933975c0b7d8856e6d7e3f24435794ff69cc25c55c",
+      "same_address_aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Shop_RunMainChoiceMenu",
+          "module": "ov008",
+          "site": 34813480,
+          "kind": "load",
+          "word": "0x2139b10",
+          "target": "data_ov008_02139b10",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "source": "data_ov008_02139b10",
+          "module": "ov008",
+          "site": 34839312,
+          "kind": "load",
+          "word": "0x210a230",
+          "target": "ItemMenu_RunBuyList",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov008_02139b10",
+          "module": "ov008",
+          "site": 34839316,
+          "kind": "load",
+          "word": "0x210a298",
+          "target": "ItemMenu_RunSellList",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov008_02139b10",
+          "module": "ov008",
+          "site": 34839320,
+          "kind": "load",
+          "word": "0x210a300",
+          "target": "func_0210a300",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov008_02139b10",
+          "module": "ov008",
+          "site": 34839324,
+          "kind": "load",
+          "word": "0x2134fe0",
+          "target": "Shop_RunRecipeSelectionMenu",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "data_ov008_02139b10",
+          "module": "ov008",
+          "site": 34839328,
+          "kind": "load",
+          "word": "0x2136ec0",
+          "target": "Shop_RunSellItemList",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "config_row": "data_ov008_02139b10 kind:data(any) addr:0x02139b10",
+      "physical_storage_kind": "initialized",
+      "disposition": "keep",
+      "proposed": "gShopMainChoiceCallbacks",
+      "reason": "Whole20-byte table contains five module-qualified function pointers, coindexed with the complete3-or5-choice constructor and conditional main-choice dispatch. Entry2 is only checked for nonzero before returning1, so this routine does not call every entry. No new callback prototype, policy enum, bounds guard or lifecycle claim.",
+      "initialized_payload_bytes": 20
+    },
+    {
+      "owner": "data_ov008_02139bb0",
+      "module": "ov008",
+      "address": 34839472,
+      "linked_bytes": 40,
+      "estimated_interval_bytes": 40,
+      "linked_type": "N",
+      "original_initialized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "same_address_aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Shop_QueueSubObjItemIcon",
+          "module": "ov008",
+          "site": 34830716,
+          "kind": "load",
+          "word": "0x2139bb0",
+          "target": "data_ov008_02139bb0",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Shop_DrawSubDisplayPreviewSprites",
+          "module": "ov008",
+          "site": 34834364,
+          "kind": "load",
+          "word": "0x2139bb0",
+          "target": "data_ov008_02139bb0",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Shop_RunSubDisplayPreviewTask",
+          "module": "ov008",
+          "site": 34835544,
+          "kind": "load",
+          "word": "0x2139bb0",
+          "target": "data_ov008_02139bb0",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Shop_StopSubDisplayPreview",
+          "module": "ov008",
+          "site": 34835808,
+          "kind": "load",
+          "word": "0x2139bb0",
+          "target": "data_ov008_02139bb0",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [],
+      "config_row": "data_ov008_02139bb0 kind:bss addr:0x02139bb0",
+      "physical_storage_kind": "bss",
+      "disposition": "keep",
+      "proposed": "gShopSubDisplaySpriteLoad",
+      "reason": "Whole40-byte BSS resource-load record is cleared exactly0x28, initialized for resource0x49, completed by FinishSpriteLoad and uploaded to sub OBJ textures; its list pointer is used by preview drawing and its texture offset by icon queueing. Complete receiver layout spans40bytes, including raw allocation flags. It is a load-state owner, not a texture-byte array; existing private pointer-typed offset view remains unchanged.",
+      "initialized_payload_bytes": 0,
+      "initial_capture_empty_slice_precision": "The initial generic original_initialized_sha256 equals SHA256(empty) because BSS is beyond the original initialized image; it is not a hash of the36/40-byte storage. Actual BSS extent comes only from linked/config/source ownership proof."
+    },
+    {
+      "owner": "data_ov008_02139bd8",
+      "module": "ov008",
+      "address": 34839512,
+      "linked_bytes": 36,
+      "estimated_interval_bytes": 36,
+      "linked_type": "N",
+      "original_initialized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "same_address_aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Shop_RunSubDisplayPreviewTask",
+          "module": "ov008",
+          "site": 34835540,
+          "kind": "load",
+          "word": "0x2139bd8",
+          "target": "data_ov008_02139bd8",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Shop_StopSubDisplayPreview",
+          "module": "ov008",
+          "site": 34835804,
+          "kind": "load",
+          "word": "0x2139bd8",
+          "target": "data_ov008_02139bd8",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [],
+      "config_row": "data_ov008_02139bd8 kind:bss addr:0x02139bd8",
+      "physical_storage_kind": "bss",
+      "disposition": "keep",
+      "proposed": "gShopSubDisplayObjPaletteLoad",
+      "reason": "Whole36-byte BSS resource-load record is cleared exactly0x24, initialized for resource0x48, completed by FinishResourceLoad, uploaded to sub OBJ palette and released by the preview stop path. The complete palette receiver spans36bytes. Raw resource-header words/flags and upload/free behavior remain exact; no palette payload or loaded-success invariant.",
+      "initialized_payload_bytes": 0,
+      "initial_capture_empty_slice_precision": "The initial generic original_initialized_sha256 equals SHA256(empty) because BSS is beyond the original initialized image; it is not a hash of the36/40-byte storage. Actual BSS extent comes only from linked/config/source ownership proof."
+    },
+    {
+      "owner": "data_ov008_02139bfc",
+      "module": "ov008",
+      "address": 34839548,
+      "linked_bytes": 40,
+      "estimated_interval_bytes": 40,
+      "linked_type": "N",
+      "original_initialized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "same_address_aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Shop_RunSubDisplayPreviewTask",
+          "module": "ov008",
+          "site": 34835536,
+          "kind": "load",
+          "word": "0x2139bfc",
+          "target": "data_ov008_02139bfc",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Shop_StopSubDisplayPreview",
+          "module": "ov008",
+          "site": 34835800,
+          "kind": "load",
+          "word": "0x2139bfc",
+          "target": "data_ov008_02139bfc",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [],
+      "config_row": "data_ov008_02139bfc kind:bss addr:0x02139bfc",
+      "physical_storage_kind": "bss",
+      "disposition": "keep",
+      "proposed": "gShopSubDisplayBgTilemapLoad",
+      "reason": "Whole40-byte BSS resource-load record is cleared exactly0x28, initialized for resource0x47, completed by FinishTilemapLoad and uploaded to sub BG0 using original argument0; stop passes the same base to tilemap release. Complete receiver spans40bytes. No file-controlled size bound, data ownership repair or render-success claim.",
+      "initialized_payload_bytes": 0,
+      "initial_capture_empty_slice_precision": "The initial generic original_initialized_sha256 equals SHA256(empty) because BSS is beyond the original initialized image; it is not a hash of the36/40-byte storage. Actual BSS extent comes only from linked/config/source ownership proof."
+    },
+    {
+      "owner": "data_ov008_02139c24",
+      "module": "ov008",
+      "address": 34839588,
+      "linked_bytes": 36,
+      "estimated_interval_bytes": 36,
+      "linked_type": "N",
+      "original_initialized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "same_address_aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Shop_RunSubDisplayPreviewTask",
+          "module": "ov008",
+          "site": 34835532,
+          "kind": "load",
+          "word": "0x2139c24",
+          "target": "data_ov008_02139c24",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Shop_StopSubDisplayPreview",
+          "module": "ov008",
+          "site": 34835796,
+          "kind": "load",
+          "word": "0x2139c24",
+          "target": "data_ov008_02139c24",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [],
+      "config_row": "data_ov008_02139c24 kind:bss addr:0x02139c24",
+      "physical_storage_kind": "bss",
+      "disposition": "keep",
+      "proposed": "gShopSubDisplayBgCharacterLoad",
+      "reason": "Whole36-byte BSS resource-load record is cleared exactly0x24, initialized for resource0x46, completed by FinishCharacterLoad and uploaded to sub BG0 using original argument0; stop passes the same base to character release. Complete receiver spans36bytes, preserving its raw allocation flag word and all signed offsets.",
+      "initialized_payload_bytes": 0,
+      "initial_capture_empty_slice_precision": "The initial generic original_initialized_sha256 equals SHA256(empty) because BSS is beyond the original initialized image; it is not a hash of the36/40-byte storage. Actual BSS extent comes only from linked/config/source ownership proof."
+    },
+    {
+      "owner": "data_ov008_02139c48",
+      "module": "ov008",
+      "address": 34839624,
+      "linked_bytes": 36,
+      "estimated_interval_bytes": 36,
+      "linked_type": "N",
+      "original_initialized_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "same_address_aliases": [],
+      "interior_symbols": [],
+      "incoming": [
+        {
+          "source": "Shop_RunSubDisplayPreviewTask",
+          "module": "ov008",
+          "site": 34835528,
+          "kind": "load",
+          "word": "0x2139c48",
+          "target": "data_ov008_02139c48",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Shop_StopSubDisplayPreview",
+          "module": "ov008",
+          "site": 34835792,
+          "kind": "load",
+          "word": "0x2139c48",
+          "target": "data_ov008_02139c48",
+          "target_module": "ov008",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [],
+      "config_row": "data_ov008_02139c48 kind:bss addr:0x02139c48",
+      "physical_storage_kind": "bss",
+      "disposition": "keep",
+      "proposed": "gShopSubDisplayBgPaletteLoad",
+      "reason": "Whole36-byte BSS resource-load record is cleared exactly0x24, initialized for resource0x45, completed by FinishResourceLoad and uploaded to sub BG palette; stop passes the same base to palette release. Complete receiver spans36bytes. No initialized-ROM payload exists and no resource format/size guarantee is invented.",
+      "initialized_payload_bytes": 0,
+      "initial_capture_empty_slice_precision": "The initial generic original_initialized_sha256 equals SHA256(empty) because BSS is beyond the original initialized image; it is not a hash of the36/40-byte storage. Actual BSS extent comes only from linked/config/source ownership proof."
+    }
+  ],
+  "initial": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_author_review8/initial_capture.json",
+    "sha256": "4f58a7040b81b0f0705df29b81ec4df1611f379f3fafff800a5ba80e42fd25b9",
+    "bytes": 151756
+  },
+  "receiver_reuse": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_author_review8/reused12_API_models.json",
+    "sha256": "f30386eb2826af166b98e3081a0d11893fd0390d6302f7bd638204bab842ea64",
+    "bytes": 45421
+  },
+  "choice_and_section": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/packs/001_author_review8/choice_and_section_closure.json",
+    "sha256": "c1b9166fa92a5da78cc5b65ff1b39c633bf430df66509993851d307514fa43ef",
+    "bytes": 13767
+  },
+  "limits": [
+    "TSV operational kind data includes five physical BSS owners without changing config kind:bss.",
+    "No initialized data or asset payload bytes are persisted, only hashes, reference words, technical offsets and source code.",
+    "Six neighboring transition records and the separate ability-preview record remain distinct addresses even if payload bytes agree.",
+    "Initial heuristic ad0 interval48 is superseded only as a metadata interpretation by linked/source16; no configured metadata or storage change proposed."
+  ]
+}

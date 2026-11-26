@@ -1,0 +1,2006 @@
+{
+  "status": "PASS_INDEPENDENT_FINAL81_SEMANTICS_NUMERIC_IDENTITY_PROJECTION_ENCLOSURE",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/final_metadata.json",
+    "sha256": "a470d30148e396f7b93b46083876605ac56c84c04416b26a8f9bf4fded9050b9",
+    "bytes": 2921
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/inventory.tsv",
+    "sha256": "429dfbd645d5fab4fddd5e53fc4013d1fe1f4fb9d6c950598ca26f51c85b61a9",
+    "bytes": 17669
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/durable_record_requirements.json",
+    "sha256": "e3262aba5648b8d5c842d4a7a0f517272f3a4af211465c9953dd16435eaf1663",
+    "bytes": 4362
+  },
+  "projection": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/independent_b1/projection_proofs.json",
+    "sha256": "4841933b480bd8928dbd7687e4c40af49ff1d329f2e950eedf20de34632fb6ee",
+    "bytes": 165090
+  },
+  "root_check": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/root_native_map_check/receipt.json",
+    "sha256": "a61957f6db3fd3ba8c9f4f99fd30808d8584ba07a83760b301da3377825ecd76",
+    "bytes": 2318
+  },
+  "current_models": [
+    {
+      "path": "src/main/EfxPool_CreateInstance.c",
+      "sha256": "a3089bf58f864c6dab8474e0107113e34c4193e2749e8e31f5bbf29dde8241ad",
+      "bytes": 3416
+    },
+    {
+      "path": "src/main/EfxPool_ImportLoadedResource.c",
+      "sha256": "426fce5c8dd4b5aad07f9b6c97414ba921e2ba81e9b33729ec865e270fecf17c",
+      "bytes": 3057
+    },
+    {
+      "path": "src/main/EfxMap_CreateInstance.c",
+      "sha256": "3c0757a3c8103a353696385eece06f37325af7a1d3be5119fb66d0cd45dfaf8a",
+      "bytes": 2269
+    },
+    {
+      "path": "src/main/EfxCommon_CreateInstance.c",
+      "sha256": "7c51bfb76c1445e64ec68e5e01b8cd9b91fec290a2ee674e66492e2b07ddf492",
+      "bytes": 2357
+    },
+    {
+      "path": "src/main/Efx_CreateInstance.c",
+      "sha256": "8f2f85720db2505b7065f1a107da295ec8770beaac25892910f338aec337bb5a",
+      "bytes": 1330
+    },
+    {
+      "path": "src/main/Efx_CreateResourceGroup.c",
+      "sha256": "1d9872d7cacefec9bb3dd38b32d6f40e0cb63426c7169b83e83faea3a9c9e430",
+      "bytes": 1845
+    },
+    {
+      "path": "src/main/Efx_FindResourceGroup.c",
+      "sha256": "fb1ed2688d79b11855b8186e1ab3e53cfe64c0075c23bc5b0a871a5531cda6cd",
+      "bytes": 507
+    },
+    {
+      "path": "src/main/EfxCommon_AcquireHandleEntry.c",
+      "sha256": "dc9b84748558ed4db4af715b5168ea57941d35dfc76dcebe56226d537633d70a",
+      "bytes": 711
+    },
+    {
+      "path": "src/main/Efx_GetLoadBuffer.c",
+      "sha256": "fb9b791fdee1c049b1d8410a1f93638dbef5ac1ef2ba4dbe0166cdab780b7782",
+      "bytes": 179
+    },
+    {
+      "path": "src/main/Efx_ParseResource.c",
+      "sha256": "2b0aaae89c67d3d3ea4718a1d506731022e15b0177ed4d3100da5f405b92255f",
+      "bytes": 8831
+    },
+    {
+      "path": "src/main/EfxPool_UpdateLoads.c",
+      "sha256": "b03d5f5990329f35a939210743dba1db2295ea41c59b2904a02780ea8d679f07",
+      "bytes": 1802
+    }
+  ],
+  "ROM_images": {
+    "main": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/main.bin",
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330",
+      "bytes": 1173728
+    },
+    "itcm": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/itcm.bin",
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe",
+      "bytes": 11552
+    },
+    "dtcm": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/dtcm.bin",
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce",
+      "bytes": 96
+    },
+    "ov000": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov000.bin",
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a",
+      "bytes": 20608
+    },
+    "ov001": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov001.bin",
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "bytes": 32
+    },
+    "ov002": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov002.bin",
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c",
+      "bytes": 416
+    },
+    "ov003": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov003.bin",
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f",
+      "bytes": 49376
+    },
+    "ov004": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov004.bin",
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8",
+      "bytes": 45312
+    },
+    "ov005": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov005.bin",
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5",
+      "bytes": 24064
+    },
+    "ov006": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov006.bin",
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc",
+      "bytes": 12864
+    },
+    "ov007": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov007.bin",
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94",
+      "bytes": 63904
+    },
+    "ov008": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov008.bin",
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61",
+      "bytes": 27520
+    },
+    "ov009": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov009.bin",
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3",
+      "bytes": 7840
+    },
+    "ov010": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov010.bin",
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0",
+      "bytes": 10208
+    },
+    "ov011": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov011.bin",
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764",
+      "bytes": 68832
+    },
+    "ov012": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov012.bin",
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478",
+      "bytes": 17920
+    },
+    "ov013": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov013.bin",
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9",
+      "bytes": 21024
+    },
+    "ov014": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov014.bin",
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34",
+      "bytes": 1120
+    },
+    "ov015": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov015.bin",
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c",
+      "bytes": 1728
+    },
+    "ov016": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov016.bin",
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "bytes": 32
+    },
+    "ov017": {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov017.bin",
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "bytes": 32
+    }
+  },
+  "original_envelopes": [
+    {
+      "owner": "EfxPool_CreateInstance",
+      "module": "main",
+      "address": 33702972,
+      "code_bytes": 680,
+      "original_code_sha256": "0b11043633b46563108b963502756921a700f445ce8cb3d2fc96b12d3d86fa4a"
+    },
+    {
+      "owner": "EfxPool_ImportLoadedResource",
+      "module": "main",
+      "address": 33707220,
+      "code_bytes": 656,
+      "original_code_sha256": "fa65f56bbb5f46b365459a2cebd784e828a755ce277bcf5b1891c25b84cff99c"
+    },
+    {
+      "owner": "EfxMap_CreateInstance",
+      "module": "main",
+      "address": 33698852,
+      "code_bytes": 432,
+      "original_code_sha256": "d84081d97f8a3e161c9f33847d4f268d3556b28dc9944d7e39fe27f02b5ae402"
+    },
+    {
+      "owner": "EfxCommon_CreateInstance",
+      "module": "main",
+      "address": 33691240,
+      "code_bytes": 400,
+      "original_code_sha256": "aa974c5bc14a292852c937a8a2ff21da5bc4cf00c8bba0b91a77c34a63874f52"
+    },
+    {
+      "owner": "Efx_CreateInstance",
+      "module": "main",
+      "address": 33716672,
+      "code_bytes": 184,
+      "original_code_sha256": "081c85f82b84adf4388cc975f961ba3283d779babe76212f905031e3d0ab325f"
+    },
+    {
+      "owner": "Efx_CreateResourceGroup",
+      "module": "main",
+      "address": 33716440,
+      "code_bytes": 232,
+      "original_code_sha256": "c1b2478d35c52e8b86a3a897d076fbaf21a183608b629edf2308fce936bfa6d2"
+    },
+    {
+      "owner": "Efx_FindResourceGroup",
+      "module": "main",
+      "address": 33716268,
+      "code_bytes": 80,
+      "original_code_sha256": "5253ef172d49d29c394ba962ad89f391957ea7b5276d61231a02574dbcdafa44"
+    },
+    {
+      "owner": "EfxCommon_AcquireHandleEntry",
+      "module": "main",
+      "address": 33691684,
+      "code_bytes": 128,
+      "original_code_sha256": "c017c26997b5bae631ee6a3af25a350f2eec1124812be34cc3006b4faf8aea44"
+    },
+    {
+      "owner": "Efx_GetLoadBuffer",
+      "module": "main",
+      "address": 33858116,
+      "code_bytes": 16,
+      "original_code_sha256": "951ae78102f4323867d137430b20b2d3d469fe9d69eb5158d2c80d96d09af4eb"
+    },
+    {
+      "owner": "Efx_ParseResource",
+      "module": "main",
+      "address": 33752284,
+      "code_bytes": 1536,
+      "original_code_sha256": "8197d4174ec094799098b5a7629ba50d1a788f1c51fea75c3dd20936d8741c7d"
+    },
+    {
+      "owner": "EfxPool_UpdateLoads",
+      "module": "main",
+      "address": 33708324,
+      "code_bytes": 276,
+      "original_code_sha256": "e6190cd61dd85fd50c34b3e89dce37586ad65c8ae4fcc19c5261a5ad28eda400"
+    }
+  ],
+  "qualified_records": [
+    {
+      "module": "main",
+      "site": 33703000,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "DualScreen3D_StartEffectTask",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33703008,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "DualScreen3D_SetEffectRequest",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33703132,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuFill8",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33703160,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_CreateInstance",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33703208,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuCopy8",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33703608,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_02026ec0",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33703644,
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_02128068",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33703736,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33704172,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33704252,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33704480,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33704576,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33704724,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33705076,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33705288,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33705560,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33709724,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33709888,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 34077696,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 34079456,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 34081788,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 34086912,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 34573916,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 34582812,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33707248,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_SetAllocMode",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707264,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuFill8",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707296,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_CreateResourceGroup",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707316,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_GetLoadBuffer",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707328,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_ParseResource",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707348,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_ResetLoadRequest",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707368,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_ResetAllocMode",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707412,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_ResetLoadRequest",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707672,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "strstr",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707692,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "strstr",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707712,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "strstr",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707732,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "strcat",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707748,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxAudio_RetainArchive",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707844,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_ResetAllocMode",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707856,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxCurrentSequenceResourceTable",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707860,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxAudioEventArchiveSkipTag",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707864,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxAudioCommonArchiveSkipTag",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707868,
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_02119800",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33707872,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxAudioSumnArchiveSkipTag",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33708508,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_ImportLoadedResource",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_ImportLoadedResource"
+    },
+    {
+      "module": "main",
+      "site": 33698880,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_02036c8c",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33698888,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_SetAllocMode",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33698928,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_02036c9c",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33698932,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_ResetAllocMode",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33698976,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_02036c9c",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33698980,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_ResetAllocMode",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33699008,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_02036c9c",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33699012,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_ResetAllocMode",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33699040,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuFill8",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33699068,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_CreateInstance",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33699116,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuCopy8",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33699240,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_02036c9c",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33699244,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_ResetAllocMode",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33699260,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_02036c9c",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33699264,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_ResetAllocMode",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33699280,
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_02127f28",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33701360,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxMap_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33701540,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxMap_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxMap_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33691272,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_SetAllocMode",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33691288,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuFill8",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33691360,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_FindResourceGroup",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33691380,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_CreateInstance",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33691396,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxCommon_AcquireHandleEntry",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33691412,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_ReleaseInstance",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33691476,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuCopy8",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33691596,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_ResetAllocMode",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33691616,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_ResetAllocMode",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33691636,
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_02127d0c",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33692788,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxCommon_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33692852,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxCommon_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33692916,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxCommon_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33709380,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxCommon_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33709416,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxCommon_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33709644,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxCommon_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33709796,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxCommon_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33782888,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxCommon_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 34444072,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxCommon_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxCommon_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33716696,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_AllocTailByCategory",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33716716,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuCopy8",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33716784,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxTransform_InitList",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33716800,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_InitSequenceContexts",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33716816,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxNode_InitContext",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33716836,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxInstancesByType",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33716840,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxCurrentInstance",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33716844,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxCurrentTransformList",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33716848,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxCurrentSequenceSlots",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33716852,
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_02128b80",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33691380,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "Efx_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33699068,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "Efx_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33703160,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "Efx_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 34409892,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_CreateInstance",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "Efx_CreateInstance"
+    },
+    {
+      "module": "main",
+      "site": 33716464,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_AllocByCategory",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33716484,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuCopy8",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33716568,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_02036744",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33716584,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxSequenceResource_InitTable",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33716600,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxTransformResource_InitTable",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33716616,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxNodeResource_InitTable",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33716632,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxElementResource_InitTable",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33716644,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxResourceGroupsByType",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33716648,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxCurrentResourceGroup",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33716652,
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_02128f1c",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33716656,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxCurrentSequenceResourceTable",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33716660,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxCurrentTransformResourceTableSlot",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33716664,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxCurrentNodeResourceTableSlot",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33716668,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxCurrentElementResourceTableSlot",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33692496,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_CreateResourceGroup",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33700200,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_CreateResourceGroup",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33707296,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_CreateResourceGroup",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 34409732,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_CreateResourceGroup",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "Efx_CreateResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33716344,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxResourceGroupsByType",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_FindResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33691360,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_FindResourceGroup",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "Efx_FindResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 34409872,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_FindResourceGroup",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "Efx_FindResourceGroup"
+    },
+    {
+      "module": "main",
+      "site": 33691748,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_ReleaseInstance",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxCommon_AcquireHandleEntry"
+    },
+    {
+      "module": "main",
+      "site": 33691804,
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_02127d0c",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxCommon_AcquireHandleEntry"
+    },
+    {
+      "module": "main",
+      "site": 33691808,
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_02127efc",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxCommon_AcquireHandleEntry"
+    },
+    {
+      "module": "main",
+      "site": 33691396,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxCommon_AcquireHandleEntry",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxCommon_AcquireHandleEntry"
+    },
+    {
+      "module": "main",
+      "site": 34409908,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxCommon_AcquireHandleEntry",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxCommon_AcquireHandleEntry"
+    },
+    {
+      "module": "main",
+      "site": 33858128,
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_021298e4",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_GetLoadBuffer"
+    },
+    {
+      "module": "main",
+      "site": 33700224,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_GetLoadBuffer",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "Efx_GetLoadBuffer"
+    },
+    {
+      "module": "main",
+      "site": 33707316,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_GetLoadBuffer",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "Efx_GetLoadBuffer"
+    },
+    {
+      "module": "main",
+      "site": 33752300,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "strcmp",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33752336,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "strcmp",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33752372,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "strcmp",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33752688,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_AllocByCategory",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33752732,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuCopy8",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33752784,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxNodeResource_Bind",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33752900,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_AllocByCategory",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33752944,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuCopy8",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33752996,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxElementResource_Bind",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753092,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_AllocByCategory",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753136,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuCopy8",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753188,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxTransformResource_Bind",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753364,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_AllocByCategory",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753428,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuCopy8",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753456,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuFill8",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753608,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxSequenceResource_BindDescriptor",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753636,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxSequenceResource_BindCommandDescriptor",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753672,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxSequenceResource_BindCommandEntry",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753744,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_ParseResourceChunk",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753760,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_ParseResourceChunk",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753796,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxVersion10Magic",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753800,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxParseVersion",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753804,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxVersion9Magic",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753808,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxVersion8Magic",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753812,
+      "kind": "load",
+      "target_module": "main",
+      "target": "gEfxCurrentResourceGroup",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33753816,
+      "kind": "load",
+      "target_module": "dtcm",
+      "target": "data_027e1368",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33692508,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_ParseResource",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33700232,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_ParseResource",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33707328,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_ParseResource",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 34409744,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_ParseResource",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "Efx_ParseResource"
+    },
+    {
+      "module": "main",
+      "site": 33708440,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_BeginResourceLoad",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_UpdateLoads"
+    },
+    {
+      "module": "main",
+      "site": 33708452,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_PollLoadRequest",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_UpdateLoads"
+    },
+    {
+      "module": "main",
+      "site": 33708468,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Efx_GetLoadSize",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_UpdateLoads"
+    },
+    {
+      "module": "main",
+      "site": 33708508,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_ImportLoadedResource",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_UpdateLoads"
+    },
+    {
+      "module": "main",
+      "site": 33708520,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_TryCompleteLoadCancellation",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_UpdateLoads"
+    },
+    {
+      "module": "main",
+      "site": 33708528,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020836a4",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_UpdateLoads"
+    },
+    {
+      "module": "main",
+      "site": 33708544,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_02023fac",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_UpdateLoads"
+    },
+    {
+      "module": "main",
+      "site": 33708592,
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_02128068",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_UpdateLoads"
+    },
+    {
+      "module": "main",
+      "site": 33708596,
+      "kind": "load",
+      "target_module": "main",
+      "target": "data_02127f28",
+      "addend": 0,
+      "direction": "outgoing",
+      "model": "EfxPool_UpdateLoads"
+    },
+    {
+      "module": "main",
+      "site": 33711392,
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EfxPool_UpdateLoads",
+      "addend": 0,
+      "direction": "incoming",
+      "model": "EfxPool_UpdateLoads"
+    }
+  ],
+  "header": {
+    "path": "include/types.h",
+    "sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+    "bytes": 479
+  },
+  "header_macros": [
+    "#define FFTA2_TYPES_H",
+    "#define TRUE 1",
+    "#define FALSE 0",
+    "#define NULL ((void *)0)"
+  ],
+  "private_macro_captures": 0,
+  "source_macros": 0,
+  "history_current_unique_TSV_payloads": 339,
+  "history_owner_hits": [],
+  "original62map10204basis": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/frozen/build/research/names/naming-pass1/main_efx_instance_scope_01/primary_scope_history.json",
+    "sha256": "f325445bb0278bae117086dae6a213729c5261c2074f140f0283e83e8e287c88",
+    "bytes": 268
+  },
+  "parser_exact_prior_independent_reuse": {
+    "prior_verdict": {
+      "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/independent_b1/verdict.json",
+      "sha256": "df8aeecf0b66ac580465d8b34fd61e04cd163f0a3fbbc0fbdc6642672ecf63b7",
+      "bytes": 2657
+    },
+    "parser_source": {
+      "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/frozen/src/main/Efx_ParseResource.c",
+      "sha256": "2b0aaae89c67d3d3ea4718a1d506731022e15b0177ed4d3100da5f405b92255f",
+      "bytes": 8831
+    },
+    "native": {
+      "owner": "Efx_ParseResource",
+      "source_path": "src/main/Efx_ParseResource.c",
+      "source_sha256": "2b0aaae89c67d3d3ea4718a1d506731022e15b0177ed4d3100da5f405b92255f",
+      "brief": "build/research/names/naming-pass1/dtcm_data_frontier_01/first_receivers/Efx_ParseResource.brief.txt",
+      "brief_sha256": "e2db91f2af10b547a611060706118a33ed57484e95549dddf0e74563c3022188",
+      "exit_code": 0,
+      "matched": true
+    },
+    "method": "Already independently inspected complete DTCM parser; exact current hash and native authority measured, no new body/AST/compiler read required."
+  },
+  "author_diagnostics": [
+    {
+      "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/diagnostics/01_parameter_and_label_namespace.json",
+      "sha256": "89394afa725a3c4ed3c0d1d1cdbceaf6702e047f3f7a8e5bb89674d90c40089e",
+      "bytes": 519
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/author_review8/diagnostics/02_unused_argument_body_slice.json",
+      "sha256": "f8fe859098942a090f69603279964c75918adfed293994a11b40866dfc50cd5f",
+      "bytes": 563
+    }
+  ],
+  "independent_checker_chronology": {
+    "path": "build/research/names/naming-pass1/main_efx_instance_scope_01/independent_b1/checker_chronology.json",
+    "sha256": "85c076adf61d565861abb8fea0dbe0b9a9ce344f029ffb24aaa7407c253e1366",
+    "bytes": 4358
+  },
+  "counts": {
+    "primary": 81,
+    "types": 16,
+    "fields": 42,
+    "params": 6,
+    "locals": 17,
+    "tags": 5,
+    "field_parents": 17,
+    "CLI": 257,
+    "selectedCLI": 86,
+    "retainedCLI": 171,
+    "files": 4,
+    "edits": 387,
+    "complete_models": 11
+  },
+  "limits": [
+    "Actual constructor prototypes are copied0x22c/0x24c; Common query B remains partially initialized and read only through type byte/resourceId. No new initialized/padding invariant.",
+    "Full instance allocation0x22c differs from Map private access view0x21c, which retains its original end and declaration.",
+    "Pool data[0x1a4] overlaps constructor transform/sequence/node contexts at+0x38/+0x40/+0x88; it remains raw data, not a renamed payload-only array.",
+    "Common handle allocator ignores d; that raw argument remains d and its instance+0x1f0 write is not renamed. Existing recycling and post-increment copy order remain exact.",
+    "Import loadRequestIndex is actually an unbounded request-table index. Resource byte count has caller-u32 versus actual-parser-s32 interpretation; no cast/prototype repair.",
+    "Common handle counter is signed; masking28bits supplies no no-wrap/unique-handle guarantee. The full0x200 storage is a32x16 composite private view including the distinct named last-entry address.",
+    "Map signed count<=0 skips the copy but still truncates into byte+0x1ef. Common null src stores a byte and forces size1; Pool copies without a count guard.",
+    "Resource-group results are actual pointers carried by existing u32 declarations/fields; resourceGroup names do not alter representation.",
+    "Scales/colors/modes/flags, partial input fields, unknown counters and unused typed resource entry views stay raw.",
+    "No name or reason correction requested; reviewed map is byteexact author map.",
+    "Selected private types are file-local access/prototype/storage views only; all associated tag spellings/record/type connections retain unchanged source semantics.",
+    "Root actual AST/token/native check is separate authority; independent proof is source/CLI typed lexical projection and numeric declaration layout, not a claim of independent Clang execution or retained raw AST graphs.",
+    "Author pre-output label-namespace and unused-argument-body-slice guards remain frozen history.",
+    "Root must apply exact approved sources and run original-ROM gate; existing earlier gate330bf38d is a disjoint prior stage, not an EFX application or gate."
+  ],
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "compiler_native_cache_Git_production_actions": 0
+}

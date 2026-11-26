@@ -1,0 +1,182 @@
+{
+  "status": "PASS_ALL20_OPERATION_NAMES_NO_NAME_CHANGES_OR_DROPS",
+  "rows": [
+    [
+      "func",
+      "func_ov008_02132fc0",
+      "Shop_CreateMessageWindow",
+      "keep",
+      "Builds the existing0x18-byte message-window request, copies one encoded message record and stores the constructor ID through out. Exact constructor publishes its object; no invented scene/asset or changed ABI."
+    ],
+    [
+      "func",
+      "func_ov008_02133034",
+      "Shop_SetMessageWindowText",
+      "keep",
+      "Invokes the existing per-object reset dispatch, copies one encoded message record and applies it to the stored window ID. No new wait, allocation or text payload is inferred."
+    ],
+    [
+      "func",
+      "func_ov008_021349f8",
+      "Shop_SortRecipeIngredientIds",
+      "keep",
+      "Orders the three numeric ingredient IDs used by full recipe consumers. Third-ID0 uses the exact two-item path; when the third ID is nonzero and any equality defeats every strict permutation, output stays unwritten. No sorting/capacity repair."
+    ],
+    [
+      "func",
+      "func_ov008_02134f90",
+      "Shop_CloseItemSelector",
+      "keep",
+      "For nonnull selector, requests the original recursive close flags, yields until its completion bit is reported, then invokes the existing UiObj destruction wrapper and returns0. Existing flag gates and nontermination/failure behavior remain."
+    ],
+    [
+      "func",
+      "func_ov008_02136c00",
+      "Shop_IsItemInSellCategory",
+      "keep",
+      "Rejects IDs outside[0x1af,0x27b), then tests the supplied raw category between two adjacent boundaries from the copied nine-word table. Named sell-category callers establish role; category labels and unchecked selector bounds remain raw."
+    ],
+    [
+      "func",
+      "func_ov008_02136c9c",
+      "Shop_CollectSellCategoryItems",
+      "keep",
+      "Clears0x198 output bytes, scans the positive-owned inventory-entry enumeration and appends item IDs satisfying the exact sell-category predicate. Retain u8 count wrapping, missing pointer/output-bound checks and existing order."
+    ],
+    [
+      "func",
+      "func_ov008_02137690",
+      "Shop_HasSelectedPreviewIngredient",
+      "keep",
+      "Returns whether the selected signed-index slot in the preview ingredient storage is nonzero. Existing negative/invalid indices are not validated; no inventory availability or recipe-completion claim."
+    ],
+    [
+      "func",
+      "func_ov008_021376b4",
+      "Shop_GetPreviewIngredientBySlot",
+      "keep",
+      "Returns the stored u16 ingredient choice for unsigned slot0..2, or0 for all other inputs. It reads current preview choices, not an external recipe definition or quantity."
+    ],
+    [
+      "func",
+      "func_ov008_0213770c",
+      "Shop_ReleaseSubBgIconSlots",
+      "keep",
+      "Visits exactly three preview character offsets, releases each through the certified sub BG1 heap-offset API and stores-1. Callee ignores-1; no clearing of tile/image contents or release-success guarantee."
+    ],
+    [
+      "func",
+      "func_ov008_02137748",
+      "Shop_QueueSubBgIconFallback",
+      "keep",
+      "Queues the retained0x80-byte fallback block to the requested sub BG1 icon offset without free-after-submit. Preserve unchecked index and ignored queue outcomes; fallback bytes are not called blank."
+    ],
+    [
+      "func",
+      "func_ov008_02137980",
+      "Shop_BeginSubDisplayPreviewTransition",
+      "keep",
+      "Handles original modes0/1: starts signed scroll velocity, resets ingredient/handle/indicator state on mode0, or starts at scroll0x30 with negative velocity and refreshes result message/icon on mode1. Raw mode/state and deferred completion remain."
+    ],
+    [
+      "func",
+      "func_ov008_02137aec",
+      "Shop_IsPreviewScrollStopped",
+      "keep",
+      "Returns whether the exact signed16 preview scroll velocity equals0. Does not establish task/resource/animation completion or any additional mode policy."
+    ],
+    [
+      "func",
+      "func_ov008_02137b08",
+      "Shop_SetPreviewRecipeGroup",
+      "keep",
+      "Under existing nonzero/table/mode gates, stores the group ID, marks preview dirty and derives up to three ingredient group codes from the first recipe after the original ordering helper. Retain physicalr0 through the zero-C-operand getter, NULL/duplicate-output and byte-count quirks."
+    ],
+    [
+      "func",
+      "func_ov008_02137bbc",
+      "Shop_SetPreviewIngredientSlot",
+      "keep",
+      "Stores the incoming u8 selected-slot carrier and marks preview dirty. No slot validation, immediate refresh or actual UI focus movement is added."
+    ],
+    [
+      "func",
+      "func_ov008_02137bdc",
+      "Shop_SetPreviewIngredient",
+      "keep",
+      "Updates current-slot item-selector mask0x2 bookkeeping, sound, name/icon and stored ingredient, then recomputes exact matching-result/indicator fields and result message/icon. Raw eligibility helper, shifts, unchecked slot, ordering equality and duplicate-result policies remain unchanged; no crafting transaction."
+    ],
+    [
+      "func",
+      "func_ov008_02138114",
+      "Shop_RequestSelectedIngredientDecrements",
+      "keep",
+      "For each of three nonzero stored ingredient IDs, independently calls Inventory_AdjustQuantity with delta-1 and ignores its result. Preserve duplicate calls, ID clamping, absent-entry no-op and quantity-floor behavior; no successful consumption guarantee."
+    ],
+    [
+      "func",
+      "func_ov008_021387d0",
+      "Shop_UpdatePreviewIngredientGroupLabels",
+      "keep",
+      "Refreshes up to the existing count of ingredient-group label objects with raw code-derived message IDs and existing position arithmetic, then destroys remaining slots through index2. No message text, group taxonomy, width-unit or count validation claim."
+    ],
+    [
+      "func",
+      "func_ov008_02138e04",
+      "ItemMenu_LoadAbilityPreviewResources",
+      "keep",
+      "If the shared preview context exists, submits its DSL descriptor and obtains two preview texture-cache results through the existing cache-or-create API paths, including the result backed by ItemIcon palette data. Stores three results without waiting or checking failures; no image-content, resource-key payload or exclusive Shop ownership claim."
+    ],
+    [
+      "func",
+      "func_ov008_02138edc",
+      "ItemMenu_IsAbilityPreviewTaskIdle",
+      "keep",
+      "Returns1 when the context is absent or its tracked task word is0, otherwise0. Full task producer/cleanup confirms that word; this is not a scheduler-free or resource-success guarantee."
+    ],
+    [
+      "func",
+      "func_ov008_02138f5c",
+      "ItemMenu_IsAbilityPreviewBusy",
+      "keep",
+      "Reports a busy preview only when a tracked task and window exist and the window last lifecycle-message code is neither2 nor5. Complete window handler produces those phase codes and main item-list caller blocks view switching while nonzero; no input-ready or complete-resource invariant."
+    ]
+  ],
+  "complete_author_models55": 55,
+  "additional_peer_model": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/independent_review8_functions/additional_scroll_ROM_completion.json",
+    "sha256": "be61b08876b5070b05ad7f705c2821e41f0d0004ac448078fdcfcfaba7fc88cd",
+    "bytes": 769
+  },
+  "author_three_reason_history": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/author_b1_functions/early_reason_precision.json",
+    "sha256": "8cfde4935afc22be0e1e1832ea040ad1c7d41673b7a23d4696f281fdf88b561d",
+    "bytes": 2532
+  },
+  "one_peer_reason_precision": {
+    "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/independent_review8_functions/reason_erratum.json",
+    "sha256": "8570ed4e8a1b5825bc57f972f148035ade2cd58b5233500dbc3249f7d5c17294",
+    "bytes": 1542
+  },
+  "operation_limits": {
+    "message_windows": "Whole fresh constructor appends and publishes an object ID. Reset/text update receivers dispatch by object kind and no-op on absent ID. No payload copied or ownership claim.",
+    "ingredient_sort": "Numeric u16 ascending permutation operation; zero third element takes the two-ID path. If third is nonzero and any equality defeats all six strict cases, output stays unwritten; callers may then read uninitialized stack output. No repair.",
+    "selector_close": "Nonnull window gets guarded recursive close flags. Signed completion bit is polled across callback yields, then existing destroy wrapper invoked. No guaranteed termination or destruction success.",
+    "sell_category": "Bounded item-ID family0x1af..0x27a and adjacent raw category endpoints. Complete named sell-category flow supplies the domain; selector labels/bounds stay raw. Collector clears0x198, uses positive-owned enumeration, allows u8 wrap and unchecked outputs.",
+    "ingredient_queries": "Current signed selected index has no guard; unsigned explicit getter accepts0..2 only. Neither returns a recipe definition nor establishes stock availability.",
+    "icon_slots": "Three offsets released through sub BG1 heap API, -1 ignored, then set-1. Fallback0x80 bytes are queued without free-on-submit; content is not called blank.",
+    "preview_transition": "Modes0/1 start velocity+8/-8 and preserve mode0 omission of immediate mode write. Complete additional scroll consumer advances/clamps/zeros velocity; stop query only reads signed velocity0, not task/resource completion.",
+    "group_setter": "Original incoming r0 reaches zero-formal SystemData table25 getter before guards; index is clamped0..105 by that actual receiver. Nonzero/table/rawmode gates, u16/u8 truncations, first-recipe descriptor and group-code fields stay exact.",
+    "ingredient_setter": "Raw current slot drives mask0x2 bookkeeping, sounds, text/icon requests and stored choice; exact0..9 recipe scan recomputes result/masks with raw eligibility, duplicate matches and shift behavior. It performs no crafting transaction.",
+    "decrements": "Each nonzero of3 stored IDs independently requests delta-1; duplicates repeat and return values are ignored. Complete inventory receiver clamps IDs to0x27a, permits absent-entry no-op and floors negative totals0.",
+    "labels": "Current group-code count drives message-ID/position arithmetic; residual slots through2 are destroyed. No count bound, taxonomy or pixel-unit inference.",
+    "ability_resources": "Context-null returns. DSL submission and two cache-or-create results are stored without waits/checks. Existing u8 narrowing and raw pointer/integer declarations remain unchanged.",
+    "task_idle_busy": "Tracked task word+0xc is created/killed/cleared by complete prior task; absent/0 returns idle. Busy additionally requires window+0x10 and last lifecycle code not2/5. Complete handler writes actual codes and ItemMenu caller blocks view switching on busy. No scheduler-release, input-readiness or resource-success guarantee."
+  },
+  "historical_limits": [
+    "No target owner prior canonical decision found; equal physical entry address in main dispatchers slots2/12 is not OV008 ownership.",
+    "Pending data14 and remaining data owner roles/holds are separate. This function review neither reopens b04 unknown2-byte tail nor names full resource/coordinate owners.",
+    "Two other-overlay main callers and the raw8/11 support-call ambiguity remain qualified; no module/prototype repair."
+  ],
+  "new_compiler_native_Git_cache_production_actions": 0
+}
