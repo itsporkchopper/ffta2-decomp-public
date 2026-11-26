@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void UiObj_Create(u32 a, u32 b, void *c, void *d);
-extern s32 func_ov007_0213f09c(u8 *a, u32 *b);
+extern s32 MenuWidget_HandleTextPanelHostMessage(u8 *a, u32 *b);
 
 void func_ov007_0213f214(u16 a, u32 b, u32 c)
 {
@@ -10,5 +10,5 @@ void func_ov007_0213f214(u16 a, u32 b, u32 c)
     s.b = b;
     s.c = c;
     s.e = &s;
-    UiObj_Create(0, 0x88, func_ov007_0213f09c, &s.d);
+    UiObj_Create(0, 0x88, MenuWidget_HandleTextPanelHostMessage, &s.d);
 }

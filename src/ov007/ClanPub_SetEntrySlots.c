@@ -13,7 +13,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_020f560c(u32 id, u32 *p, u32 n);
 extern void func_ov007_021341d4(u8 *a, s32 idx);
 
-void func_ov007_021342a4(u8 *a, s32 idx, u32 *src, s32 cnt, s32 flag)
+void ClanPub_SetEntrySlots(u8 *a, s32 idx, u32 *src, s32 cnt, s32 flag)
 {
     E *e;
     u32 v;

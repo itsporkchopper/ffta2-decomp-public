@@ -47,7 +47,7 @@ extern void func_02040720(u32 a, u32 b);
 extern u32 func_ov007_0213a70c(void);
 
 #pragma opt_strength_reduction off
-void func_ov007_0213ac28(S *a) {
+void MenuWidget_SetupUnitPreviewList(S *a) {
     u8 *t;
     s32 i;
     P *p;

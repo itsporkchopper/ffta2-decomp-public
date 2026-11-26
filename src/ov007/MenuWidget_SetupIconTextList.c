@@ -50,7 +50,7 @@ extern u32 func_020e524c(u32 a);
 extern void func_020b0c04(void *a, u32 b);
 extern u32 MenuWidget_DrawIconTextListItem(void);
 
-void func_ov007_0213a578(S *a) {
+void MenuWidget_SetupIconTextList(S *a) {
     Ent *e;
     u8 *t;
     s32 i;

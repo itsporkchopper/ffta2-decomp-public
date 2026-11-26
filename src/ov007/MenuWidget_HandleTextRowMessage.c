@@ -61,7 +61,7 @@ extern void HitRects_Unregister(void *a);
 extern void UiObj_Destroy(MenuWidgetTextRowWindowView *a);
 extern u32 Stub_ReturnZero(MenuWidgetTextRowWindowView *a, u32 b);
 extern u8 data_ov007_02142970[];
-extern MenuWidgetTransitionStorage data_ov007_02142622;
+extern MenuWidgetTransitionStorage gMenuWidgetTextRowTransitionStorage;
 
 u32 MenuWidget_HandleTextRowMessage(MenuWidgetTextRowWindowView *window, u32 *message)
 {
@@ -104,7 +104,7 @@ u32 MenuWidget_HandleTextRowMessage(MenuWidgetTextRowWindowView *window, u32 *me
         hitRect.right = hitRect.x + window->width;
         hitRect.bottom = hitRect.y + window->height - 4;
         HitRects_Add((u8 *)window + 0x84, &hitRect, 8);
-        transitions = data_ov007_02142622;
+        transitions = gMenuWidgetTextRowTransitionStorage;
         UiObj_ConfigureTransitions(window, &transitions);
         UiObj_ShowTree(window);
         break;

@@ -20,7 +20,7 @@ typedef struct Obj {
 typedef struct Arr { u16 h[8]; } Arr;
 
 extern u8 data_ov007_02142970;
-extern Arr data_ov007_021426ec;
+extern Arr gMenuWidgetNumberRowTransitionStorage;
 extern void *func_020f86fc(void);
 extern void *func_0210649c(void);
 extern void *ClanPub_GetResource(void);
@@ -81,7 +81,7 @@ u32 MenuWidget_HandleNumberRowMessage(Obj *o, u32 *ev)
         box[2] = o->f1c + o->f20;
         box[3] = o->f1e + o->f22;
         HitRects_Add((u8 *)o + 0x88, box, 8);
-        arr = data_ov007_021426ec;
+        arr = gMenuWidgetNumberRowTransitionStorage;
         UiObj_ConfigureTransitions(o, &arr);
         UiObj_SetDrawPriority(o, 0x62);
         UiObj_ShowTree(o);

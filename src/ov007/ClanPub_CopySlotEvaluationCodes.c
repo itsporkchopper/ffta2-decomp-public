@@ -5,7 +5,7 @@ typedef struct {
     u8 f;
 } E;
 extern u8 *gClanPubWindow;
-extern u16 *func_ov007_02133f48(u8 *s);
+extern u16 *ClanPub_GetSelectedEntry(u8 *s);
 extern void func_ov007_02133708(u8 *t, u32 id, u32 a, u32 b);
 
 #pragma opt_strength_reduction off
@@ -17,7 +17,7 @@ void ClanPub_CopySlotEvaluationCodes(u32 slotValuesAddress, u8 *out, s32 n)
     if (gClanPubWindow == 0) {
         return;
     }
-    func_ov007_02133708(evaluationScratch, *func_ov007_02133f48(gClanPubWindow), slotValuesAddress, n);
+    func_ov007_02133708(evaluationScratch, *ClanPub_GetSelectedEntry(gClanPubWindow), slotValuesAddress, n);
     i = 0;
     evaluationCodeBase = evaluationScratch + 11;
     goto cond;

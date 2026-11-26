@@ -40,7 +40,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern void *func_020f6b74(s32, void *);
 extern void func_020f7164(O *);
 extern void func_ov007_0213dd6c(void *, s32);
-extern void *func_ov007_0213dc44(u32);
+extern void *MenuWidget_CreateMessageRequestHost(u32);
 extern void *func_020f7054(u32, void *, void *);
 extern s32 func_ov007_0213e5c0(void *, u32);
 extern void func_020f677c(void *);
@@ -48,7 +48,7 @@ extern void MenuWidget_Dismiss(void *);
 extern void *func_ov007_0213d7bc(u32, void *, u32);
 extern void MenuWidget_CloseTree(void *);
 extern s32 func_020f71e4(O *);
-extern void *func_ov007_0213d91c(u32, u32, void *, u32);
+extern void *MenuWidget_CreateCompositeMenu(u32, u32, void *, u32);
 extern s32 func_ov007_0213df34(u32, void *, s32);
 extern void func_020f65f8(void *);
 extern void func_020e639c(void);
@@ -85,7 +85,7 @@ s32 func_020f7274(O *o, u32 st)
             x = (u32)abs_0000b05f;
             break;
         }
-        o->fd8 = func_ov007_0213dc44(x);
+        o->fd8 = MenuWidget_CreateMessageRequestHost(x);
         break;
     }
     case 3:
@@ -122,7 +122,7 @@ s32 func_020f7274(O *o, u32 st)
         o->f84_3 = func_020f71e4(o);
         p = data_02131b7c[0].p;
         sc.fl0 = o->f84_3;
-        o->fd4 = func_ov007_0213d91c(p->b2, p->h4, &sc, p->f45c);
+        o->fd4 = MenuWidget_CreateCompositeMenu(p->b2, p->h4, &sc, p->f45c);
         break;
     case 13:
         MenuWidget_CloseTree(o->fd4);

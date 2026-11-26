@@ -57,7 +57,7 @@ extern void func_0210cc84(s32);
 extern void func_ov007_021360b4(s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_021050fc(S *);
-extern s32 func_ov007_0213d91c(u8, u16, void *, s32);
+extern s32 MenuWidget_CreateCompositeMenu(u8, u16, void *, s32);
 extern s32 func_ov007_02141ca0(void *, s32);
 extern void MenuWidget_SetVariantSelector(s32);
 extern void func_ov007_02141e88(s32, s32);
@@ -128,13 +128,13 @@ s32 func_02105460(S *s, u32 st)
         }
         switch (data_02132400.f8->f1) {
         case 0:
-            s->f9c = func_ov007_0213d91c(data_02132400.f8->f3, data_02132400.f8->f6, &b9, data_02132400.f8->f45c);
+            s->f9c = MenuWidget_CreateCompositeMenu(data_02132400.f8->f3, data_02132400.f8->f6, &b9, data_02132400.f8->f45c);
             break;
         case 1:
         case 2:
             return 0;
         case 3:
-            s->f9c = func_ov007_0213d91c(data_02132400.f8->f3, data_02132400.f8->f6, &b9, data_02132400.f8->f45c);
+            s->f9c = MenuWidget_CreateCompositeMenu(data_02132400.f8->f3, data_02132400.f8->f6, &b9, data_02132400.f8->f45c);
             break;
         case 4:
             return 0;

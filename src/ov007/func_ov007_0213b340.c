@@ -1,9 +1,9 @@
 #pragma opt_lifetimes off
 #include "types.h"
 
-extern void func_ov007_0213a310(void *, u32, u32);
-extern void func_ov007_0213a578(void *);
-extern void func_ov007_0213ac28(void *);
+extern void MenuWidget_SetupStringList(void *, u32, u32);
+extern void MenuWidget_SetupIconTextList(void *);
+extern void MenuWidget_SetupUnitPreviewList(void *);
 extern void func_ov007_0213a268(void *, u32);
 extern u8 ItemIcon_CopyTextureAndGetPaletteIndex(u8 *, u32);
 extern void func_020b3be0(u32, u32, u32, u32);
@@ -52,10 +52,10 @@ void func_ov007_0213b340(S *s)
 {
     int i;
     u8 *p;
-    func_ov007_0213a310(s, s->f1d8, s->f1dc);
+    MenuWidget_SetupStringList(s, s->f1d8, s->f1dc);
     if (s->f86 != 0 && s->f86 != 7) {
-        func_ov007_0213a578(s);
-        func_ov007_0213ac28(s);
+        MenuWidget_SetupIconTextList(s);
+        MenuWidget_SetupUnitPreviewList(s);
     }
     if (s->f84 == 0 && (s->f86 != 0 && s->f86 != 7)) {
         p = s->f2e8;

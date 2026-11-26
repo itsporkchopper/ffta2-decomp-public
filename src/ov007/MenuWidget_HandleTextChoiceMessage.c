@@ -48,8 +48,8 @@ typedef struct {
 } Rc;
 
 extern u8 data_ov007_02142970[];
-extern u16 data_ov007_021425c6[];
-extern T data_ov007_021425da;
+extern u16 gMenuWidgetTextChoiceMessageIdPrefixStorage[];
+extern T gMenuWidgetTextChoiceTransitionStorage;
 
 extern u32 func_020f86fc(void);
 extern u32 func_0210649c(void);
@@ -114,7 +114,7 @@ u32 MenuWidget_HandleTextChoiceMessage(O *o, M *m)
             goto c1;
 b1:
             {
-                u32 t = data_ov007_021425c6[func_ov007_021361a4(o->b1c8, (u8)i)];
+                u32 t = gMenuWidgetTextChoiceMessageIdPrefixStorage[func_ov007_021361a4(o->b1c8, (u8)i)];
                 UiText_SetMessage(arr[i], t, 0);
                 rc.x0 = o->x + arr[i]->xc;
                 rc.y0 = o->y + arr[i]->ye;
@@ -133,7 +133,7 @@ c2:
             if (i < 3) goto b2;
         }
         func_ov007_02136a64(o, arg[1]);
-        tmp = data_ov007_021425da;
+        tmp = gMenuWidgetTextChoiceTransitionStorage;
         UiObj_ConfigureTransitions(o, &tmp);
         UiObj_ShowTree(o);
         break;

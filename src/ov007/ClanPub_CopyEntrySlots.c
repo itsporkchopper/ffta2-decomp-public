@@ -10,9 +10,9 @@ typedef struct E {
 } E;
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern E *func_ov007_02133f48(u8 *a);
+extern E *ClanPub_GetSelectedEntry(u8 *a);
 
-u8 func_ov007_02134378(u8 *a, s32 idx, u32 *dst, s32 cnt)
+u8 ClanPub_CopyEntrySlots(u8 *a, s32 idx, u32 *dst, s32 cnt)
 {
     E *e;
     s32 i;
@@ -26,7 +26,7 @@ u8 func_ov007_02134378(u8 *a, s32 idx, u32 *dst, s32 cnt)
     if (idx == -1) {
         e = (E *)(a + 0xac);
     } else {
-        e = func_ov007_02133f48(a);
+        e = ClanPub_GetSelectedEntry(a);
         if (e == 0) {
             return 0;
         }

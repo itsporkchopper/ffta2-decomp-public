@@ -30,7 +30,7 @@ typedef struct {
 } M;
 
 extern S *data_ov007_02142968;
-extern u8 data_ov007_021422e4[];
+extern u8 gMenuWidgetMessageGroupLoadDescriptors[];
 extern u8 data_ov007_021422f4[];
 extern u32 func_ov007_02135ba8(u32 sel, void *a, u32 b);
 extern u32 ResourceLoad_Start(void *a, u32 b, void *c);
@@ -69,7 +69,7 @@ u32 func_ov007_02135bf0(S *a, M *m)
         a->d8 = 0;
         switch (a->b84) {
         case 0:
-            tbl = data_ov007_021422e4;
+            tbl = gMenuWidgetMessageGroupLoadDescriptors;
             sz = 0x41;
             cnt = 2;
             break;

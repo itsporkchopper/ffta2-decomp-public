@@ -20,7 +20,7 @@ typedef struct MenuWidgetHitRegionWindowView {
 typedef struct MenuWidgetTransitionStorage { u16 descriptorStorage[8]; } MenuWidgetTransitionStorage;
 
 extern u8 data_ov007_02142970;
-extern MenuWidgetTransitionStorage data_ov007_021426fc;
+extern MenuWidgetTransitionStorage gMenuWidgetHitRegionTransitionStorage;
 extern void *func_020f86fc(void);
 extern void *func_0210649c(void);
 extern void *ClanPub_GetResource(void);
@@ -71,7 +71,7 @@ u32 MenuWidget_HandleHitRegionMessage(MenuWidgetHitRegionWindowView *window, u32
         hitRect[2] = window->x + window->width;
         hitRect[3] = window->y + window->height;
         HitRects_Add((u8 *)window + 0x84, hitRect, 2);
-        transitions = data_ov007_021426fc;
+        transitions = gMenuWidgetHitRegionTransitionStorage;
         UiObj_ConfigureTransitions(window, &transitions);
         UiObj_SetDrawPriority(window, 0x61);
         UiObj_ShowTree(window);

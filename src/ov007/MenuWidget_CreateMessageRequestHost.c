@@ -4,7 +4,7 @@ typedef struct { u32 x; A *p; u32 y; } B;
 extern void MenuWidget_HandleMessageRequestHostMessage(void);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void UiObj_Create(u32 a, u32 b, void *c, void *d);
-void func_ov007_0213dc44(u16 a)
+void MenuWidget_CreateMessageRequestHost(u16 a)
 {
     A s;
     B t;

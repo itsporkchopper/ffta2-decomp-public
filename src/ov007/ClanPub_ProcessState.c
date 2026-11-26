@@ -59,7 +59,7 @@ extern u32 MenuWidget_DestroyIfClosed(u32 a);
 extern BOOL func_020cba64(void);
 extern BOOL func_02047768(void);
 extern void MenuWidget_SetListHitTestEnabled(u32 a, u32 b);
-extern u32 func_ov007_0213dc44(u32 a);
+extern u32 MenuWidget_CreateMessageRequestHost(u32 a);
 extern BOOL func_02089508(void);
 extern BOOL func_0208a5bc(void);
 extern void UiObj_HideTree(ClanPubStateAccess *a);
@@ -250,7 +250,7 @@ end12:
             if (window->f2c8 != 0) {
                 MenuWidget_SetListHitTestEnabled(window->f2c8, 0);
             }
-            window->f2cc = func_ov007_0213dc44(next);
+            window->f2cc = MenuWidget_CreateMessageRequestHost(next);
             return 0xd;
         }
         break;

@@ -63,10 +63,10 @@ extern u32 data_02131b88;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern u32 func_ov007_0213e2a4(u32 a);
-extern u32 func_ov007_0213d91c(u32 a, u32 b, void *c, u32 d);
+extern u32 MenuWidget_CreateCompositeMenu(u32 a, u32 b, void *c, u32 d);
 extern u32 ClanPub_GetAdjustedRosterCount(S *a, s32 i);
 extern void MenuWidget_Destroy(u32 a);
-extern void func_ov007_021342a4(S *a, s32 idx, void *src, s32 cnt, s32 flag);
+extern void ClanPub_SetEntrySlots(S *a, s32 idx, void *src, s32 cnt, s32 flag);
 extern u32 func_ov007_0213451c(S *a);
 extern void func_ov007_021340a4(S *a);
 extern u32 func_ov007_0213dc38(u32 a, u32 b);
@@ -80,8 +80,8 @@ extern void MenuWidget_CloseTree(u32 a);
 extern void func_ov007_0213413c(S *a, u32 b);
 extern void func_ov007_021344ac(S *a);
 extern u32 ClanPub_GetResource(void);
-extern u8 *func_ov007_02133f48(S *a);
-extern u32 func_ov007_02133f08(u32 a, u32 b, u32 c, u32 d);
+extern u8 *ClanPub_GetSelectedEntry(S *a);
+extern u32 ClanPub_CreateEntryHeader(u32 a, u32 b, u32 c, u32 d);
 extern void ClanPub_SuspendMapCursor(void);
 extern void func_ov007_0213dd40(u32 a, u32 b);
 extern void func_0208a49c(u32 a, u32 b, u32 c, u32 d);
@@ -108,7 +108,7 @@ u32 ClanPub_SetState(S *a, u32 state)
         MI_CpuFill8(&fl, 0, 4);
         fl.b1 = 1;
         r4 = func_ov007_0213e2a4(a->id);
-        a->f2c4 = func_ov007_0213d91c(arr[r4], a->id, &fl, 0);
+        a->f2c4 = MenuWidget_CreateCompositeMenu(arr[r4], a->id, &fl, 0);
         a->f84 = ClanPub_GetAdjustedRosterCount(a, -1);
         if (a->f84 == 0) {
             a->b5 = 1;
@@ -118,7 +118,7 @@ u32 ClanPub_SetState(S *a, u32 state)
         if (a->f2c8 != 0) {
             MenuWidget_Destroy(a->f2c8);
         }
-        func_ov007_021342a4(a, a->idx, a->fb4, 6, 1);
+        ClanPub_SetEntrySlots(a, a->idx, a->fb4, 6, 1);
         r4 = func_ov007_0213451c(a);
         if (r4 == 0xff) {
             a->idx = a->count;
@@ -187,11 +187,11 @@ u32 ClanPub_SetState(S *a, u32 state)
     case 10:
         func_ov007_021344ac(a);
         k = ClanPub_GetResource();
-        e = func_ov007_02133f48(a);
+        e = ClanPub_GetSelectedEntry(a);
         if (a->b7 == 0) {
             MI_CpuCopy8(e, a->fac, 0x20);
         }
-        a->f2c0 = func_ov007_02133f08(e[2], a->idx, a->count, k);
+        a->f2c0 = ClanPub_CreateEntryHeader(e[2], a->idx, a->count, k);
         a->b4 = 1;
         Sound_PlayMenuEffect(0xc);
         break;

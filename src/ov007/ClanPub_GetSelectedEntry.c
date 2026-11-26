@@ -9,7 +9,7 @@ typedef struct Sx {
     Ent7c ents[1];
 } Sx;
 
-Ent7c *func_ov007_02133f48(Sx *a)
+Ent7c *ClanPub_GetSelectedEntry(Sx *a)
 {
     if (a == 0) {
         return 0;

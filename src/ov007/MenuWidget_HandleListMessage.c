@@ -47,8 +47,8 @@ extern void *func_020f86fc(void);
 extern void *func_0210649c(void);
 extern void *ClanPub_GetResource(void);
 extern u8 data_ov007_02142970[];
-extern MenuWidgetTransitionChunk data_ov007_021425fe[];
-extern void func_ov007_0213751c(void);
+extern MenuWidgetTransitionChunk gMenuWidgetListTransitionPrefixStorage[];
+extern void MenuWidget_DrawListRow(void);
 
 u32 MenuWidget_HandleListMessage(MenuWidgetListWindowView *window, u32 *message)
 {
@@ -91,7 +91,7 @@ u32 MenuWidget_HandleListMessage(MenuWidgetListWindowView *window, u32 *message)
                 ((MenuWidgetListByteView *)window->listState)->fbf = v1;
             }
         }
-        UiList_SetItemDrawCallback(window->listState, func_ov007_0213751c);
+        UiList_SetItemDrawCallback(window->listState, MenuWidget_DrawListRow);
         func_ov007_021371d0(window, *(void **)(initArgs + 4), 1);
         *(u32 *)((u8 *)window + 0x80) = 0;
         UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
@@ -100,7 +100,7 @@ u32 MenuWidget_HandleListMessage(MenuWidgetListWindowView *window, u32 *message)
         {
             u32 i;
             MenuWidgetTransitionChunk *transitionDestination = transitions;
-            MenuWidgetTransitionChunk *transitionSource = data_ov007_021425fe;
+            MenuWidgetTransitionChunk *transitionSource = gMenuWidgetListTransitionPrefixStorage;
             for (i = 4; i != 0; i--) {
                 *transitionDestination = *transitionSource;
                 transitionSource++;

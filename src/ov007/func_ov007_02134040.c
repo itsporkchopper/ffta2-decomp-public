@@ -13,12 +13,12 @@ typedef struct Sx {
     u32 f2bc;
 } Sx;
 
-extern Ent7c *func_ov007_02133f48(Sx *a);
+extern Ent7c *ClanPub_GetSelectedEntry(Sx *a);
 extern BOOL func_020acea4(u32 a);
 
 void func_ov007_02134040(Sx *a)
 {
-    Ent7c *p = func_ov007_02133f48(a);
+    Ent7c *p = ClanPub_GetSelectedEntry(a);
     if (p == 0) {
         a->b3 = 0;
         return;

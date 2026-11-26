@@ -40,7 +40,7 @@ typedef struct {
     u8 entryRecordStorage[0x1f0];
 } ClanPubSnapshotAccess;
 
-extern u8 data_ov007_02142284[];
+extern u8 gClanPubResourceLoadDescriptors[];
 extern ClanPubWindowAccess *gClanPubWindow;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
@@ -92,7 +92,7 @@ u32 ClanPub_HandleMessage(ClanPubWindowAccess *window, ClanPubMessageAccess *mes
                 window->refreshWorkingEntryPending = 1;
             }
         }
-        window->resourceLoadHandle = ResourceLoad_Start(data_ov007_02142284, 0xc, window);
+        window->resourceLoadHandle = ResourceLoad_Start(gClanPubResourceLoadDescriptors, 0xc, window);
         window->state = 1;
         UiObj_SetRect(window, 0, 0, 0x100, 0xc0);
         MenuWidget_SetResourceSource(2);

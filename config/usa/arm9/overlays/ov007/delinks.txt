@@ -188,7 +188,7 @@ src/ov007/ClanPub_CopyEntryPrefixes.c:
     complete
     .text       start:0x0213557c end:0x021355f0
 
-src/ov007/func_ov007_0213a310.c:
+src/ov007/MenuWidget_SetupStringList.c:
     complete
     .text       start:0x0213a310 end:0x0213a3bc
 
@@ -400,7 +400,7 @@ src/ov007/func_ov007_0213a0e4.c:
     complete
     .text       start:0x0213a0e4 end:0x0213a268
 
-src/ov007/func_ov007_0213f09c.c:
+src/ov007/MenuWidget_HandleTextPanelHostMessage.c:
     complete
     .text       start:0x0213f09c end:0x0213f214
 
@@ -424,11 +424,11 @@ src/ov007/func_ov007_0213c310.c:
     complete
     .text       start:0x0213c310 end:0x0213c4f0
 
-src/ov007/func_ov007_02133f48.c:
+src/ov007/ClanPub_GetSelectedEntry.c:
     complete
     .text       start:0x02133f48 end:0x02133f74
 
-src/ov007/func_ov007_02133f08.c:
+src/ov007/ClanPub_CreateEntryHeader.c:
     complete
     .text       start:0x02133f08 end:0x02133f48
 
@@ -520,11 +520,11 @@ src/ov007/func_ov007_0213f8b4.c:
     complete
     .text       start:0x0213f8b4 end:0x0213f8f0
 
-src/ov007/func_ov007_0213d91c.c:
+src/ov007/MenuWidget_CreateCompositeMenu.c:
     complete
     .text       start:0x0213d91c end:0x0213d9bc
 
-src/ov007/func_ov007_0213751c.c:
+src/ov007/MenuWidget_DrawListRow.c:
     complete
     .text       start:0x0213751c end:0x02137724
 
@@ -576,11 +576,11 @@ src/ov007/func_ov007_021341d4.c:
     complete
     .text       start:0x021341d4 end:0x021342a4
 
-src/ov007/func_ov007_021342a4.c:
+src/ov007/ClanPub_SetEntrySlots.c:
     complete
     .text       start:0x021342a4 end:0x02134378
 
-src/ov007/func_ov007_02134378.c:
+src/ov007/ClanPub_CopyEntrySlots.c:
     complete
     .text       start:0x02134378 end:0x02134408
 
@@ -696,7 +696,7 @@ src/ov007/func_ov007_021367d8.c:
     complete
     .text       start:0x021367d8 end:0x0213681c
 
-src/ov007/func_ov007_0213dc44.c:
+src/ov007/MenuWidget_CreateMessageRequestHost.c:
     complete
     .text       start:0x0213dc44 end:0x0213dc8c
 
@@ -1024,7 +1024,7 @@ src/ov007/func_ov007_0214116c.c:
     complete
     .text       start:0x0214116c end:0x02141a3c
 
-src/ov007/func_ov007_0213ac28.c:
+src/ov007/MenuWidget_SetupUnitPreviewList.c:
     complete
     .text       start:0x0213ac28 end:0x0213ad48
 
@@ -1136,7 +1136,7 @@ src/ov007/func_ov007_0213e440.c:
     complete
     .text       start:0x0213e440 end:0x0213e530
 
-src/ov007/func_ov007_0213a578.c:
+src/ov007/MenuWidget_SetupIconTextList.c:
     complete
     .text       start:0x0213a578 end:0x0213a70c
 

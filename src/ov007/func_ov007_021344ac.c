@@ -26,7 +26,7 @@ typedef struct Sx {
     E ents[1];
 } Sx;
 
-extern E *func_ov007_02133f48(Sx *a);
+extern E *ClanPub_GetSelectedEntry(Sx *a);
 extern void func_020f5618(u32 id);
 extern void func_020cba08(void);
 extern u32 func_ov007_02132fc0(u32 id);
@@ -34,7 +34,7 @@ extern void MapCursor_SetSuspended(u32 a);
 
 void func_ov007_021344ac(Sx *a)
 {
-    E *e = func_ov007_02133f48(a);
+    E *e = ClanPub_GetSelectedEntry(a);
     func_020f5618(e->id);
     if (a->b0 != 0) {
         func_020cba08();
