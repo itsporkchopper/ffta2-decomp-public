@@ -366,3 +366,7 @@ records 31 base-address names. The prior boundary findings and the 73
 unclassified trailing bytes remain documented. Their
 [application receipt](main_function_frontier02_prefix31_application.json)
 verifies 52 names and native matches across 57 C files.
+
+The [main function and base storage ROM gate](main_function_frontier02_prefix31_full_gate.json)
+passed at `247e653a`, verifying 57 C source hashes, 21 function extents,
+and 321 linked data exports.
