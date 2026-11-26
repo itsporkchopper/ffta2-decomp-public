@@ -1,0 +1,127 @@
+{
+  "main": "a14bc54714a7a7de137944498093aa61734d4019",
+  "baseline": "8976e4938bbe7c7ee7f314dcb65a1c79c265cf79",
+  "land_session": 50100,
+  "land_exit": 0,
+  "byte_cmp_exit": 0,
+  "rom_sha1": "7ec7646c527be6af87e3c7ab0ed454f952842001",
+  "link_seconds": 42,
+  "functions_matched": 7626,
+  "matched_code_bytes": 1508502,
+  "source_pins": {
+    "src/ov011/func_ov011_02143350.c": "a7791849bf5da628b1c8ca582c2a8db2989f9bb8c00c595f6aa2f246ea25ff8d",
+    "src/ov011/func_ov011_02143900.c": "b420174aff79850e29220e8f0568f54779aa5b39518dc8666a0742c20437013a",
+    "src/ov011/func_ov011_02143984.c": "0f01dd15c755ef44ff1b096fc14a5a63562ddbbe0be5aca0a706efd1765aec18",
+    "src/ov011/func_ov011_02143a50.c": "8de254e3bc4e9fbda266db1226e766c7ef76055cc7a9a36f7d3aca75620446ef",
+    "src/ov011/func_ov011_02143ae0.c": "1b89f0ad1e9d5cf674bfa626076db37c1fcbe5a76b71e82340e33d821ecc0d59",
+    "src/ov011/func_ov011_02143b14.c": "c3f2047fcf701b1c5f1498a945430e6f2abc4b9b1243fbf2f9f93bcb4421a5ba",
+    "src/ov011/func_ov011_02143b30.c": "e0b03dd0587e0ba4f8658a574c8b0a67067d7ae4c8a5472706ee9f30d1a5940a",
+    "src/ov011/func_ov011_02143b4c.c": "f239f27e6acf1549fd32863bb22f269015922fef046b34c0dfb6993560dad26d",
+    "src/ov011/func_ov011_02143b74.c": "c8ef737e2a6c4c831555b0005bbcc9b607b7851d43f3649e0ca64427105565cc",
+    "src/ov011/func_ov011_02143b98.c": "189b3d29c1655c67eed25c31117b26075d608edc8f8a377fb5877cb495edcb55"
+  },
+  "function_exports": {},
+  "data_exports": {
+    "data_ov011_02143ca8": [
+      "02143ca8",
+      "00000024",
+      "N"
+    ],
+    "data_ov011_02143ccc": [
+      "02143ccc",
+      "0000012c",
+      "N"
+    ],
+    "data_ov011_02143e00": [
+      "02143e00",
+      "00000020",
+      "N"
+    ],
+    "gBtStatusDslResourceName": [
+      "02143c84",
+      "0000000c",
+      "N"
+    ],
+    "gHelpDslResourceName": [
+      "02143c90",
+      "00000010",
+      "N"
+    ],
+    "gMenuItemIconTextureCacheName": [
+      "02143c68",
+      "00000010",
+      "N"
+    ],
+    "gMenuSpritesContext": [
+      "02143df8",
+      "00000004",
+      "N"
+    ],
+    "gMenuSpritesDslName": [
+      "02143c60",
+      "00000008",
+      "N"
+    ],
+    "gMenuSpritesHeapId": [
+      "02143dfc",
+      "00000004",
+      "N"
+    ],
+    "gMenuSpritesSupplementalDslName": [
+      "02143c78",
+      "0000000c",
+      "N"
+    ],
+    "gPartyMenu": [
+      "02143ca0",
+      "00000008",
+      "N"
+    ],
+    "gPartyMenuBankedListTransitionPreset": [
+      "02143be0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuBankedPanelPositiveYTransitionPreset": [
+      "02143bf0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuEntryTextureName": [
+      "02143c40",
+      "0000000c",
+      "N"
+    ],
+    "gPartyMenuNegativeXTransitionPreset": [
+      "02143bc0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuNegativeYTransitionPreset": [
+      "02143bd0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuPositiveXTransitionPreset": [
+      "02143bb0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuWindowTransitionPresets": [
+      "02143c4c",
+      "00000014",
+      "N"
+    ],
+    "gUnitSortComparators": [
+      "02143c00",
+      "0000003c",
+      "N"
+    ]
+  },
+  "input_pins": {
+    "build/research/names/naming-pass1/ov011_party_data_recon_02/root_apply_v2/receipt.json": "546da92c4216781c200009b3dcbbdefe2e1569fa34cd7591140a8ddd48e7122a",
+    "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/expected_linked_ov011_19_data.json": "eb1ea54831b444c3e79d912b5563d98a9446efdfd5eff5cffde092547586de88"
+  },
+  "log": "/Users/jocole/misc-repos/ffta2-decomp-land-20261125-212314.log",
+  "log_sha256": "9b77c31382e3ea9d2a6f5008333c533f0251d696012935d19df608b4dad1907e"
+}

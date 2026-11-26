@@ -16,3 +16,7 @@ The 300-byte unit construction export remains held. The original
 separately reviewed split.
 [Preserved research holds](ov011_party_data_recon_02_author_unresolved.tsv)
 [Bounded heap-ID evidence](ov011_party_dfc_boundary_01_evidence.md)
+
+The full ROM build at `a14bc547` verified ten source hashes and all 19
+OV011 linked data exports. It reproduced the original ROM byte for byte.
+[Full ROM verification](ov011_party_data_recon_02_full_gate.json)

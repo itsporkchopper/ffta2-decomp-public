@@ -166,3 +166,6 @@ bounds agree with their recorded inputs.
 records three data aliases. The independently reviewed [menu sprite heap ID](ov011_party_dfc_boundary_01_evidence.md)
 occupies four bytes and precedes the 32-byte anonymous BSS range.
 All ten changed files passed their [native checks](ov011_party_data_recon_02_native_receipt.json).
+
+The [OV011 DSL and sprite data ROM gate](ov011_party_data_recon_02_full_gate.json)
+passed at `a14bc547`, with ten exact source hashes and 19 linked exports.
