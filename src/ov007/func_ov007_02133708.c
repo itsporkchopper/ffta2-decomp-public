@@ -18,8 +18,8 @@ extern u32 _ffixu(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u16 func_ov007_0213300c(u8 *a, u32 b);
 extern s32 func_ov007_021334e8(u32 a, u32 id, s32 flag);
-extern u32 data_ov007_02142244[];
-extern u8 data_ov007_02142238[];
+extern u32 gClanPubSlotEvaluationWeights[];
+extern u8 gClanPubSlotEvaluationThresholds[];
 
 #pragma opt_strength_reduction off
 void func_ov007_02133708(u8 *r, u32 id, u32 *ptrs, u32 cnt)
@@ -51,7 +51,7 @@ void func_ov007_02133708(u8 *r, u32 id, u32 *ptrs, u32 cnt)
         } else {
             r[0xb] = 2;
         }
-        sum = _fmul(_ffltu(r[8]), data_ov007_02142244[r[0xb]]);
+        sum = _fmul(_ffltu(r[8]), gClanPubSlotEvaluationWeights[r[0xb]]);
         n++;
     }
     i = 1;
@@ -91,7 +91,7 @@ body:
             if (x - y > 0) {
                 d += x - y;
             }
-            row = (u32)data_ov007_02142238 + t * 4;
+            row = (u32)gClanPubSlotEvaluationThresholds + t * 4;
             idx = 3;
             goto wc;
 wb:
@@ -107,7 +107,7 @@ wd:
             }
             e[0xb] = idx;
         }
-        sum = _fadd(sum, _fmul(_ffltu(e[8]), data_ov007_02142244[e[0xb]]));
+        sum = _fadd(sum, _fmul(_ffltu(e[8]), gClanPubSlotEvaluationWeights[e[0xb]]));
         n++;
     }
 next:

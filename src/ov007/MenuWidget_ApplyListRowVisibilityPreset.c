@@ -6,7 +6,7 @@ typedef struct { u32 v; L *l; } E;
 typedef struct { E e[3]; } R;
 extern B *UiElement_FindById(void *p, u32 i);
 extern R data_ov007_021423e0[];
-void func_ov007_0213713c(void *p, u32 idx)
+void MenuWidget_ApplyListRowVisibilityPreset(void *p, u32 idx)
 {
     s32 i;
     s32 j;

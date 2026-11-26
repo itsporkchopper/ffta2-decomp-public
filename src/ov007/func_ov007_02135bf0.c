@@ -31,7 +31,7 @@ typedef struct {
 
 extern S *data_ov007_02142968;
 extern u8 gMenuWidgetMessageGroupLoadDescriptors[];
-extern u8 data_ov007_021422f4[];
+extern u8 gMenuWidgetAlternateMessageGroupLoadDescriptors[];
 extern u32 func_ov007_02135ba8(u32 sel, void *a, u32 b);
 extern u32 ResourceLoad_Start(void *a, u32 b, void *c);
 extern void UiObj_SetRect(S *a, u32 b, u32 c, u32 d, u32 e);
@@ -74,7 +74,7 @@ u32 func_ov007_02135bf0(S *a, M *m)
             cnt = 2;
             break;
         case 1:
-            tbl = data_ov007_021422f4;
+            tbl = gMenuWidgetAlternateMessageGroupLoadDescriptors;
             sz = 0x48;
             cnt = 2;
             break;

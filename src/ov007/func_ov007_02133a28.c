@@ -15,7 +15,7 @@ extern u32 _ffixu(u32 a);
 extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u16 func_ov007_0213300c(u8 *a, u8 *b);
 extern s32 _ffix(u32 a);
-extern u32 data_ov007_02142254[];
+extern u32 gClanPubSlotContributionWeights[];
 
 typedef struct Item {
     u8 pad[0x3a];
@@ -60,7 +60,7 @@ b2:
         if (v != 0) {
             a = _fdiv(_ffltu(ent[0x48]), _ffltu(ent[0x49]));
             a = _fmul(a, _fflt(func_ov007_021334e8(v, id, i == 0)));
-            a = _fmul(a, data_ov007_02142254[e[0xb]]);
+            a = _fmul(a, gClanPubSlotContributionWeights[e[0xb]]);
             sum = _fadd(sum, a);
         }
     }

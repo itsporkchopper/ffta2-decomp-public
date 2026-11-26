@@ -86,7 +86,7 @@ extern void Mem_Free(void *);
 extern void *ResourceLoad_Start(void *, u32, void *);
 extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
 extern void UiTextPanel_Show(u32, u32, u32, u32);
-extern void func_ov007_0213b340(void *);
+extern void MenuWidget_RefreshContentLists(void *);
 extern void UiObj_ConfigureTransitions(void *, void *);
 extern void UiObj_ShowTree(void *);
 extern u32 func_ov007_021355f0(void);
@@ -224,7 +224,7 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         if (o->f1d2 != 0xffff) {
             UiTextPanel_Show(0, o->f1d5, o->f1d2, 0);
         }
-        func_ov007_0213b340(o);
+        MenuWidget_RefreshContentLists(o);
         *(Arr *)arr = *(Arr *)data_ov007_021426dc;
         UiObj_ConfigureTransitions(o, arr);
         UiObj_ShowTree(o);

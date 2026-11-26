@@ -3,7 +3,7 @@
 extern s32 MenuWidget_IsClosed(void *a);
 extern void UiObj_Destroy(void *a);
 
-void *func_ov007_02136288(void *a)
+void *MenuWidget_PollClosedObject(void *a)
 {
     if (a == 0) {
         return 0;

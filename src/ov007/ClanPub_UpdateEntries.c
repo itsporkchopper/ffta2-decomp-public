@@ -1,7 +1,7 @@
 #include "types.h"
 
 extern void func_ov007_021341d4(u8 *a, s32 i);
-extern void func_ov007_021349d8(u8 *out, u32 id);
+extern void ClanPub_InitializeEntryPrefix(u8 *out, u32 id);
 
 #pragma opt_strength_reduction off
 void ClanPub_UpdateEntries(u8 *a)
@@ -13,7 +13,7 @@ body:
     if (((s32)(*(u32 *)(a + 0xa8) << 27)) >> 31) {
         func_ov007_021341d4(a, i);
     } else {
-        func_ov007_021349d8(a + 0xcc + i * 0x7c, *(u16 *)(a + 0x8c + i * 2));
+        ClanPub_InitializeEntryPrefix(a + 0xcc + i * 0x7c, *(u16 *)(a + 0x8c + i * 2));
     }
     i++;
 cond:

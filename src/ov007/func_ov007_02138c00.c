@@ -19,7 +19,7 @@ extern void UiImage_SetPaletteIndex(O *o, u32 a);
 extern void func_ov007_0213622c(u8 *a, u8 *b, u32 c, u32 d);
 extern u32 func_ov007_0213e2a4(u32 a);
 extern u8 (data_ov007_02142383)[];
-extern u8 (data_ov007_02142308)[];
+extern u8 (gMenuWidgetPanelImageElementIds)[];
 extern Q (data_ov007_021424d0)[][3];
 extern u8 (data_ov007_02142770)[];
 extern u8 (data_ov007_02142778)[];
@@ -50,7 +50,7 @@ void func_ov007_02138c00(u8 *a, s32 b)
         }
     }
     i = 0;
-    t = data_ov007_02142308;
+    t = gMenuWidgetPanelImageElementIds;
     goto c1;
 b1:
     p9 = (s32)(data_ov007_02142383 + r5 * 4);
@@ -106,7 +106,7 @@ c2:
         UiImage_SetTextureRectIndex(r4, data_ov007_02142770[r6]);
         UiImage_SetPaletteIndex(r4, data_ov007_02142778[r6]);
     }
-    o = G(data_ov007_02142308[0]);
+    o = G(gMenuWidgetPanelImageElementIds[0]);
     { s32 fl; switch (r5) { default: fl = 0; break; case 0: fl = 1; } o->f = fl; }
     if (data_ov007_02142970[0] == 2) {
         G(0x3d)->f = 0;

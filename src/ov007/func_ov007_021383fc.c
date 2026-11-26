@@ -67,7 +67,7 @@ extern void func_ov007_0213dd40(void *p, u32 a);
 extern u32 MenuWidget_IsReady(void *p);
 extern void MenuWidget_CloseTree(void *p);
 extern void UiTextPanel_HideById(u32 a);
-extern void *func_ov007_02136288(void *p);
+extern void *MenuWidget_PollClosedObject(void *p);
 extern void UiObj_HideTree(A *a);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
@@ -198,13 +198,13 @@ u32 func_ov007_021383fc(A *a, u32 *m)
                 a->c0 = 1;
             } else if (a->c0 != 0) {
                 if (a->pac != 0) {
-                    a->pac = func_ov007_02136288(a->pac);
+                    a->pac = MenuWidget_PollClosedObject(a->pac);
                 }
                 if (a->pb0 != 0) {
-                    a->pb0 = func_ov007_02136288(a->pb0);
+                    a->pb0 = MenuWidget_PollClosedObject(a->pb0);
                 }
                 if (a->pb4 != 0) {
-                    a->pb4 = func_ov007_02136288(a->pb4);
+                    a->pb4 = MenuWidget_PollClosedObject(a->pb4);
                 }
                 if (a->pac == 0 && a->pb0 == 0 && a->pb4 == 0) {
                     a->c0 = 0;

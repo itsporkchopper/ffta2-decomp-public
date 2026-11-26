@@ -64,7 +64,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 func_ov007_021362d0(u32 a, u32 b);
 extern void func_ov007_0213cbf0(void *o, void *a, void *b);
 extern void func_ov007_0213b2e4(void *a, void *b);
-extern void func_ov007_0213b340(void *a);
+extern void MenuWidget_RefreshContentLists(void *a);
 extern void MenuWidget_SetNumberRowValue(void *a, u32 b);
 extern void MenuWidget_UpdateNumberRowImage(void *a, u32 b);
 extern void MenuWidget_Dismiss(void *a);
@@ -76,7 +76,7 @@ extern u32 MenuWidget_IsReady(void *a);
 extern void func_ov007_0213c4f0(void *o, u32 k);
 extern void func_ov007_0213c610(void *o);
 extern void MenuWidget_CloseTree(void *a);
-extern void *func_ov007_02136288(void *a);
+extern void *MenuWidget_PollClosedObject(void *a);
 extern void UiObj_HideTree(void *o);
 extern void func_ov007_0213c774(void *o);
 extern void UiObj_Destroy(void *o);
@@ -131,7 +131,7 @@ u32 func_ov007_0213cc28(O *o, Ev *ev)
         m.f14 = (u32)o + 0x92;
         m.f1c = (u32)o->f100;
         func_ov007_0213b2e4(o->fec, &m);
-        func_ov007_0213b340(o->fec);
+        MenuWidget_RefreshContentLists(o->fec);
         if (o->ff0 != 0) {
             MenuWidget_SetNumberRowValue(o->ff0, o->f89);
             MenuWidget_UpdateNumberRowImage(o->ff0, o->f88);
@@ -205,10 +205,10 @@ u32 func_ov007_0213cc28(O *o, Ev *ev)
                 o->f80_1 = 0;
                 o->fc_0 = 1;
             } else if (o->fc_0) {
-                if (o->fe8 != 0) o->fe8 = func_ov007_02136288(o->fe8);
-                if (o->fec != 0) o->fec = func_ov007_02136288(o->fec);
-                if (o->ff0 != 0) o->ff0 = func_ov007_02136288(o->ff0);
-                if (o->ff4 != 0) o->ff4 = func_ov007_02136288(o->ff4);
+                if (o->fe8 != 0) o->fe8 = MenuWidget_PollClosedObject(o->fe8);
+                if (o->fec != 0) o->fec = MenuWidget_PollClosedObject(o->fec);
+                if (o->ff0 != 0) o->ff0 = MenuWidget_PollClosedObject(o->ff0);
+                if (o->ff4 != 0) o->ff4 = MenuWidget_PollClosedObject(o->ff4);
                 if (o->fe8 == 0 && o->fec == 0 && o->ff0 == 0 && o->ff4 == 0) {
                     o->fc_0 = 0;
                     UiObj_HideTree(o);

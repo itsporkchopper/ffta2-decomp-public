@@ -21,7 +21,7 @@ typedef struct {
     O *p;
 } Q;
 
-extern u32 func_ov007_0213e440(u32 a, E *buf, u32 n);
+extern u32 MenuWidget_CollectEntryPreviews(u32 a, E *buf, u32 n);
 extern u32 func_ov007_02135874(u32 v);
 
 #pragma opt_strength_reduction off
@@ -32,7 +32,7 @@ u8 func_ov007_02136894(u32 a, Q *q, O *o, u32 max)
     s32 cnt;
     u8 n;
     s32 i;
-    cnt = func_ov007_0213e440(a, buf, 4);
+    cnt = MenuWidget_CollectEntryPreviews(a, buf, 4);
     if (cnt == 0) {
         return 0;
     }

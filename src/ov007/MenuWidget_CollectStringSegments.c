@@ -3,7 +3,7 @@
 extern u32 func_02085224(u32 a, u32 b);
 extern u32 Text_GetNextSegment(void);
 
-u8 func_ov007_021367d8(u32 a, u32 *out, u32 max)
+u8 MenuWidget_CollectStringSegments(u32 a, u32 *out, u32 max)
 {
     u8 n = 0;
     u32 r = func_02085224(a, 0);

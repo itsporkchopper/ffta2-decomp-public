@@ -7,7 +7,7 @@ extern void UiText_SetMessage(B *b, u32 id, u32 z);
 extern u32 func_020f5ff8(u32 a);
 extern void func_ov007_02136964(B *b, u32 a);
 
-u32 func_ov007_02137468(u8 *p, void *l, u32 unused, u32 idx)
+u32 MenuWidget_DrawIndexedMessageImageRow(u8 *p, void *l, u32 unused, u32 idx)
 {
     u32 v = *(u8 *)(idx + *(u32 *)(p + 0x90));
     B *a = UiElement_FindById(l, 5);

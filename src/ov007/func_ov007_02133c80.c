@@ -36,7 +36,7 @@ typedef struct R {
 typedef struct H16 { u16 v[8]; } H16;
 
 extern u32 data_0212f28c;
-extern u8 data_ov007_02142264[];
+extern u8 gClanPubEntryHeaderResourceLoadDescriptor[];
 extern H16 data_ov007_0214226c;
 extern u8 data_ov007_021428ac[];
 
@@ -80,7 +80,7 @@ u32 func_ov007_02133c80(S *a, Msg *m)
             a->f88 = 1;
             flag--;
         }
-        a->f90 = ResourceLoad_Start(data_ov007_02142264, flag, a);
+        a->f90 = ResourceLoad_Start(gClanPubEntryHeaderResourceLoadDescriptor, flag, a);
         break;
     case 7:
         v = a->f8c;

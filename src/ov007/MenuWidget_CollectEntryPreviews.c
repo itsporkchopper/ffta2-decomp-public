@@ -28,7 +28,7 @@ typedef struct Fl { s32 b0 : 1; s32 b1 : 1; } Fl;
 
 #pragma opt_strength_reduction off
 #pragma opt_common_subs off
-s32 func_ov007_0213e440(u32 a, Ent *out)
+s32 MenuWidget_CollectEntryPreviews(u32 a, Ent *out)
 {
     Sm sm;
     Ent buf[4];

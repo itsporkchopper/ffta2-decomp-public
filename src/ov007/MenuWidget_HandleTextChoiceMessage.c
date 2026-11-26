@@ -56,7 +56,7 @@ extern u32 func_0210649c(void);
 extern u32 ClanPub_GetResource(void);
 extern R *UiElements_BuildFromLayout(void *p, u32 a, u32 b, void *o);
 extern void UiObj_SetRect(O *o, s32 a, s32 b, u32 c, u32 d);
-extern u32 func_ov007_021369cc(O *o, B **out);
+extern u32 MenuWidget_CollectTextChoiceElements(O *o, B **out);
 extern void HitRects_Init(void *p);
 extern u8 func_ov007_021361a4(u32 m, u32 i);
 extern void UiText_SetMessage(B *b, u32 id, u32 z);
@@ -107,7 +107,7 @@ u32 MenuWidget_HandleTextChoiceMessage(O *o, M *m)
         UiObj_SetRect(o, r->h4, r->h6, r->h8, r->ha);
         *(u32 *)((u8 *)o + 0x80) = 0;
         o->b1c8 = arg[0];
-        n = func_ov007_021369cc(o, arr);
+        n = MenuWidget_CollectTextChoiceElements(o, arr);
         HitRects_Init(o->sub);
         if (n != 0) {
             i = 0;

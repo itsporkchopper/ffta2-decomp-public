@@ -39,7 +39,7 @@ extern void UiList_SetVisibleRowCount(MenuWidgetListChildView *q);
 extern void func_020b18dc(void *a, u32 b);
 extern void UiList_SetItemDrawCallback(MenuWidgetListChildView *q, void *cb);
 extern void Map_GetViewPosition(void *a, void *b);
-extern u8 func_ov007_0213e440(u32 a, void *b, u32 c);
+extern u8 MenuWidget_CollectEntryPreviews(u32 a, void *b, u32 c);
 extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 func_020e5260(u32 a, u32 b);
 extern u32 UnitActor_GetRenderInstanceByUnit(u32 a);
@@ -68,7 +68,7 @@ void MenuWidget_SetupUnitPreviewList(MenuWidgetUnitPreviewListView *window) {
     }
     UiList_SetItemDrawCallback(window->listState, func_ov007_0213a70c);
     Map_GetViewPosition(&window->mapViewX, &window->mapViewY);
-    window->previewCount = func_ov007_0213e440(window->f88, window->previewEntries, 4);
+    window->previewCount = MenuWidget_CollectEntryPreviews(window->f88, window->previewEntries, 4);
     MI_CpuFill8(window->runtimeUnits, 0, 0x10);
     previewIndex = 0;
     goto cond;

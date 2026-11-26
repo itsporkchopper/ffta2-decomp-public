@@ -47,7 +47,7 @@ extern u32 func_ov007_02140004(void *a, s32 b, u32 c, P *d, Fl *e);
 extern void UiTextPanel_SetGroupOffset(s32 a, s32 b, s32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern u32 func_ov007_0213f7c8(u32 a, u32 b);
-extern u32 func_ov007_0213f214(u32 a, u32 b, u32 c);
+extern u32 MenuWidget_CreateTextPanelHost(u32 a, u32 b, u32 c);
 extern u32 func_ov007_0213ef98(u32 a);
 extern u32 func_ov007_0213eb1c(u32 a);
 extern u32 func_ov007_0213ee20(u32 a);
@@ -139,7 +139,7 @@ u32 func_ov007_0214116c(P *p, M *m)
         if (p->f72c.b4 == 0) {
             UiTextPanel_Show(0, 0x71, 0x23de, 1);
             p->obj[1] = func_ov007_0213f7c8(p->f86, r4);
-            p->obj[2] = func_ov007_0213f214(0x233b, p->f86 != 0xffff, r4);
+            p->obj[2] = MenuWidget_CreateTextPanelHost(0x233b, p->f86 != 0xffff, r4);
             p->obj[0] = func_ov007_0213ef98(r4);
             p->obj[3] = func_ov007_0213eb1c(r4);
             func_ov007_0213e984(p->obj[3], 0);

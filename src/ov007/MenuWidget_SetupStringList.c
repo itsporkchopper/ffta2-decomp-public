@@ -25,7 +25,7 @@ extern u32 UiList_GetVisibleRowCount(Q *q);
 extern void UiList_SetVisibleRowCount(Q *q);
 extern void func_020b18dc(void *a, u32 b);
 extern void UiList_SetItemDrawCallback(Q *q, void *cb);
-extern u32 func_ov007_021367d8(u32 a, void *b, u32 c);
+extern u32 MenuWidget_CollectStringSegments(u32 a, void *b, u32 c);
 extern u32 MenuWidget_DrawStringListRow(void);
 void MenuWidget_SetupStringList(S *a, u32 b, u32 c) {
     u8 *t;
@@ -42,7 +42,7 @@ void MenuWidget_SetupStringList(S *a, u32 b, u32 c) {
     }
     UiList_SetItemDrawCallback(a->p3e4, MenuWidget_DrawStringListRow);
     if (a->f84 == 0) {
-        a->f1d6 = func_ov007_021367d8(b, a->f1e0, 0x40);
+        a->f1d6 = MenuWidget_CollectStringSegments(b, a->f1e0, 0x40);
         a->f1dc = c;
     }
 }

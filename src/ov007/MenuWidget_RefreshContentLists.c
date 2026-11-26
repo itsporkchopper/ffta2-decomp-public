@@ -48,7 +48,7 @@ typedef struct {
 } S;
 
 #pragma opt_strength_reduction off
-void func_ov007_0213b340(S *s)
+void MenuWidget_RefreshContentLists(S *s)
 {
     int i;
     u8 *p;
