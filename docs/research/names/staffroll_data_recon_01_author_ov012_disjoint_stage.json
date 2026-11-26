@@ -1,0 +1,58 @@
+{
+  "root_apply": {
+    "path": "build/research/names/naming-pass1/ov012_combined_recon_root_apply/receipt.json",
+    "sha256": "b3696b9e9fcdc15045b859d4bd4533ead69d184e8d512f61dfb19c537a99b28a",
+    "bytes": 23898
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov012_combined_recon_root_apply/accepted.tsv",
+    "sha256": "95a5d2885ff95f7c9805b0f72275d5ec9eb1b0d8e74e4acff99c3bfe24f5d16e",
+    "bytes": 9024
+  },
+  "aliases": 28,
+  "namespace_deltas": [
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/staffroll_data_recon_01/author/namespace/config/usa/arm9/overlays/ov012/symbols.txt",
+        "sha256": "ac6f626ca8f328522cf3bbe70e261f17cae0184127d25e39eab470806daca97d",
+        "bytes": 6694
+      },
+      "current": {
+        "path": "config/usa/arm9/overlays/ov012/symbols.txt",
+        "sha256": "9a661214e39a063613dbd7735d86ce459eef493b17393fd84a4801751aaebfd6",
+        "bytes": 7075
+      },
+      "proof": "Exact disjoint acceptedOV01228 aliases/source moves only"
+    },
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/staffroll_data_recon_01/author/namespace/config/usa/arm9/overlays/ov012/delinks.txt",
+        "sha256": "d5db69c70dca8b192244ca8d761867ac7428708cfac87b93259767d9953f3b3e",
+        "bytes": 8029
+      },
+      "current": {
+        "path": "config/usa/arm9/overlays/ov012/delinks.txt",
+        "sha256": "e1ed39ef84d397913e669b307e6bbc4c28055f4de72f89deab682f40aeb7c2e1",
+        "bytes": 8363
+      },
+      "proof": "Exact disjoint acceptedOV01228 aliases/source moves only"
+    }
+  ],
+  "registry_before": {
+    "path": "build/research/names/naming-pass1/staffroll_data_recon_01/author/initial/tools/renames.txt",
+    "sha256": "f08737890d0925b8f6017cb99d8b79b44b221ce7aef1c4c0de57e0d7c018c8ba",
+    "bytes": 137897
+  },
+  "registry_current": {
+    "path": "tools/renames.txt",
+    "sha256": "2267a47d269f86cde9197888084fb8fe1c40eceff3254142fbd54b0b05a4abaa",
+    "bytes": 139398
+  },
+  "unchanged_selected_and_support_sources": 7,
+  "initial_capture": {
+    "path": "build/research/names/naming-pass1/staffroll_data_recon_01/author/initial_capture.json",
+    "sha256": "99e72a1ffbcb6fc1a0e59289bb6ebcf6a2943633d5a85308395376d794cb3ed8",
+    "bytes": 19517
+  },
+  "limit": "Current applied identifier stage only,no new gate assertion. Initial namespace remains immutable."
+}

@@ -1,0 +1,7 @@
+PASS: approve the three texture-name aliases unchanged and retain both timing research holds. All five exact author decisions are preserved in reviewed.tsv.
+
+The four certified Staff Roll bodies and exact reused texture/Create/InitRecord contracts establish the basename-to-texture flow. The initial cycling field is later replaced by formatted numbered-name requests. Back names a literal basename, without claiming decoded visual content or successful loading. Existing 12/12/40-byte storage remains unchanged; trailing zeros are unclassified.
+
+The first timing symbol is a four-byte linked export used as a wider indexed base. The adjacent export is 216 bytes, while next-symbol metadata spans 248 because it crosses a 32-byte section gap. The actual comparison stops at index52; the last physical word has no established role. Both holds remain appropriate. No combined owner, new extent, timing unit or array contract is asserted.
+
+All 92 author artifacts, seven current sources and original code envelopes, 21 original images, 72 model references and five exact-start data literals verify independently. The static projection changes only two C files (six identifiers) and three symbol-name tokens, with exact inversion and no moves. Prior decision/registry and ignored-table screens found no target conflict. OV012 changes are separately pinned and leave all seven sources unchanged. No compiler, cache, Git or production changes; no ROM gate claimed.

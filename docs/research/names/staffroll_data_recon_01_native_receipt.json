@@ -1,0 +1,49 @@
+{
+  "base_head": "05d109501a94ce83f0f3b3993ffcbc66940e3a1b",
+  "input_pins": {
+    "build/research/names/naming-pass1/staffroll_data_recon_01/independent_review8/reviewed.tsv": {
+      "table": "b5c785edd96e2b4487cbd7c36a193ec7a83c1567e242619205b3d0b3c6eea1f9",
+      "verdict": "b11fd6571fb46f438937058e269d2ead8a87bc91873d81fcdd56b69bf418cb99"
+    }
+  },
+  "accepted_sha256": "6fdd9d4a76aa0babe2c25c7cd84a3c7d07322ad719517de38b8f7d6f908c8f02",
+  "aliases": 3,
+  "moved": {},
+  "rewritten": {
+    "config/usa/arm9/overlays/ov015/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov015/symbols.txt",
+      "before": "2017072d88a5305f58ff76f1c99a3bb7b15834f945a1e108bbad1ee1e0751f60",
+      "after": "ce96cd56a7c4d9747e055c365641ae36c26f603ab86cc5f9505e2c1c8d30fc7a",
+      "tokens": 3
+    },
+    "src/ov015/StaffRoll_LoadResources.c": {
+      "projected_path": "src/ov015/StaffRoll_LoadResources.c",
+      "before": "a6296e89625075425645e0d175199c8ca7abbdda950bf6d28c45ccdfac652e82",
+      "after": "222764148c7fd54ec1237fadcd1ccd1ae6e350de8c9d3964744aef47372d6268",
+      "tokens": 4
+    },
+    "src/ov015/StaffRoll_WindowProc.c": {
+      "projected_path": "src/ov015/StaffRoll_WindowProc.c",
+      "before": "1adbbb009a4eddfbe87e116d3e1fc941920b34475b164dc1b14f611a100d542c",
+      "after": "a168dd50322f346fa9e63e41835b67014306cfeede7ae284944a53bb887678bb",
+      "tokens": 2
+    }
+  },
+  "native": [
+    {
+      "owner": "StaffRoll_LoadResources",
+      "path": "src/ov015/StaffRoll_LoadResources.c",
+      "sha256": "222764148c7fd54ec1237fadcd1ccd1ae6e350de8c9d3964744aef47372d6268",
+      "log_sha256": "1d9c4bf7b4db3f9b9d514f0fe52f52fae2bfc6b6efaadc5a2f7a5ce439351e4c",
+      "exit_code": 0
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "path": "src/ov015/StaffRoll_WindowProc.c",
+      "sha256": "a168dd50322f346fa9e63e41835b67014306cfeede7ae284944a53bb887678bb",
+      "log_sha256": "ee6f20fbd6ccdacf21f4192306ca7120bdaa6f749a1ff377d4a90e0c6f4a0e3c",
+      "exit_code": 0
+    }
+  ],
+  "registry_sha256": "d87cf249ae00020df6c57d3b5a534bebc23b3ad4cd41cbca9e42678e0946c2c8"
+}

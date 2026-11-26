@@ -1,0 +1,58 @@
+{
+  "status": "FROZEN_REQUIREMENTS",
+  "reviewed_five_decisions": {
+    "path": "build/research/names/naming-pass1/staffroll_data_recon_01/independent_review8/reviewed.tsv",
+    "sha256": "b5c785edd96e2b4487cbd7c36a193ec7a83c1567e242619205b3d0b3c6eea1f9",
+    "bytes": 1773
+  },
+  "exact_companions": [
+    {
+      "path": "build/research/names/naming-pass1/staffroll_data_recon_01/independent_review8/proofs.json",
+      "sha256": "b22654f7705dc358245d54dd4f23900744c8e79d5390f6a28a12b5526faff1e2",
+      "bytes": 21396
+    },
+    {
+      "path": "build/research/names/naming-pass1/staffroll_data_recon_01/author/out.tsv",
+      "sha256": "b5c785edd96e2b4487cbd7c36a193ec7a83c1567e242619205b3d0b3c6eea1f9",
+      "bytes": 1773
+    },
+    {
+      "path": "build/research/names/naming-pass1/staffroll_data_recon_01/author/proofs.json",
+      "sha256": "749881cd10192e5fb4d3d74c9eb518f2a3b9bb27208a6de1d334a22a389b612d",
+      "bytes": 54177
+    },
+    {
+      "path": "build/research/names/naming-pass1/staffroll_data_recon_01/author/history.json",
+      "sha256": "95b49fcbba1c3c87c541ce79a39b74e87a13d0b5e91e24e785f03c5d2be626d3",
+      "bytes": 1165
+    },
+    {
+      "path": "build/research/names/naming-pass1/staffroll_data_recon_01/author/ov012_disjoint_stage.json",
+      "sha256": "60bbf03fe355fa20a122841325762011a5d82d6aaf3505543def22b9a103a6fc",
+      "bytes": 2388
+    },
+    {
+      "path": "build/research/names/naming-pass1/staffroll_data_recon_01/author/unresolved.tsv",
+      "sha256": "7ab12ff360746e926f4333210a675d58e1e16343a8c163c09fa047d3aae370a6",
+      "bytes": 399
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/staffroll_data_recon_01/author/evidence.md",
+      "sha256": "614cc0d848b0f7ef20f3116bcd7603c733fb8b93fef69e2819a8270fb1963de9",
+      "bytes": 3754
+    },
+    {
+      "path": "build/research/names/naming-pass1/staffroll_data_recon_01/independent_review8/report.md",
+      "sha256": "182bca4f47960270aeb7df262143ea74a67321586b639b9b5efaf24241b043e1",
+      "bytes": 1459
+    }
+  ],
+  "preserve": [
+    "Two timing research holds, section-clamped sizes and unclassified final word",
+    "Uninterpreted string suffix bytes and exact original five intervals",
+    "Author92 artifacts and original metadata remain immutable"
+  ],
+  "no_automatic_canonical_resolution": true
+}

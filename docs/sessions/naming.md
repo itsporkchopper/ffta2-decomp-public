@@ -3,27 +3,27 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main a3368f9e. The four Title data aliases landed with exact
-linked exports and a byte-identical ROM, gate 7be0da0c. Title has no
-anonymous functions and one anonymous 24-byte data symbol with an
-unknown four-byte tail. Title14 and Name Entry21 plus CharaMake
-scope56 previously landed at 931d3fdc and b8d233ba.
+Latest main 05d10950. OV012's 24 Name Entry function and four transition
+record names landed with 32 exact source hashes, 24 function bounds,
+and 24 data exports. Full gate 94ce32f3 passed direct ROM comparison.
+The separate slot 12 entry point is OV012's sole anonymous function.
+Two passive-layout transition records remain anonymous.
 
-Twenty-four Name Entry functions and four transition records are
-independently reviewed and applied with 32 native matches, receipt
-b3696b9e. Full-ROM verification is pending. Two passive-layout records
-and the separate slot 12 entry point stay anonymous.
+Earlier Title14, Name Entry21 plus CharaMake scope56, and Title data4
+landed at 931d3fdc, b8d233ba, and a3368f9e. All four gates matched
+7626 functions and 1508502 code bytes. ROM SHA-1
+7ec7646c527be6af87e3c7ab0ed454f952842001.
 
-With these pending aliases: 3598 named symbols, 3573 registry entries,
-3185 canonical rows with 3093 accepts and 92 historical drops, and
-7966 scoped bindings in 47 maps.
+Staff Roll's three reviewed texture names are applied, with two native
+matches and two separate unnamed timing owners. Full gate pending.
+With Staff Roll queued: 3601 named symbols, 3576 registry entries, 3190
+canonical rows with 3096 accepts and 94 historical drops, and 7966
+scoped bindings across 47 maps.
 
-Latest verified build reproduced all 7626 functions and 1508502 code
-bytes. ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
-
-Name Entry scoped naming is in author review. The original 21 briefs
-and 202 declaration rows are sealed. Three Staff Roll data candidates
-and two holds are in author review.
+Name Entry scope104 independently reviewing exact bindings and scratch
+files. All 21 root checks passed tokens, AST and native comparison with
+492 identifier edits. Five separate OV012 data owners are in author
+review with fresh consumer evidence.
 
 Root owns native checks, Git, config, caches, and docs. Investigators
 write ignored evidence.

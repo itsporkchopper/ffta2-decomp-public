@@ -1,0 +1,22 @@
+{
+  "head": "a3368f9e9be2f564813afd35392c8e4110fa23c3",
+  "elf": "../ffta2-decomp-landing/build/usa/arm9.o",
+  "target_list_sha256": "36ba9f8ea5f184b13dd61ec31d677b0bd911a7942bdce387d71dfb31ae641493",
+  "exports": {
+    "data_ov015_02133544": [
+      "02133544 00000004 N data_ov015_02133544"
+    ],
+    "data_ov015_02133548": [
+      "02133548 000000d8 N data_ov015_02133548"
+    ],
+    "data_ov015_02133640": [
+      "02133640 0000000c N data_ov015_02133640"
+    ],
+    "data_ov015_0213364c": [
+      "0213364c 0000000c N data_ov015_0213364c"
+    ],
+    "data_ov015_02133658": [
+      "02133658 00000028 N data_ov015_02133658"
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "direct_prior_TSV_screen": {
+    "command": "rg -l --glob *.tsv <five exact old IDs or three proposed names> docs/research/names build/research/names/naming-pass1",
+    "actual_exit_code": 1,
+    "stdout": "",
+    "phase": "Before author out.tsv was written",
+    "direct_prior_rows": 0
+  },
+  "canonical_current": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "472e4154c98ce30bd93542ec0104f580edbfdc52a3773f12abde25d20c17f8bf",
+    "bytes": 605619
+  },
+  "registry_current": {
+    "path": "tools/renames.txt",
+    "sha256": "2267a47d269f86cde9197888084fb8fe1c40eceff3254142fbd54b0b05a4abaa",
+    "bytes": 139398
+  },
+  "older_global_owner": "Existing gStaffRoll alias is a separate BSS object;no target data owner accepted previously",
+  "root_targets": {
+    "path": "build/research/names/naming-pass1/staffroll_data_recon_01/targets.txt",
+    "sha256": "36ba9f8ea5f184b13dd61ec31d677b0bd911a7942bdce387d71dfb31ae641493",
+    "bytes": 374
+  },
+  "numeric_precision": "Root approximate list says0xf8 for33548;actual linked export/section-clamped extent is0xd8. Preserve original list as metadata observation,not owner evidence."
+}

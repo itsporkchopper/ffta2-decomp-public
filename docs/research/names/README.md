@@ -130,3 +130,7 @@ The [combined Name Entry and CharaMake ROM gate](name_entry_charamake_scope_gate
 The [Title resource ROM gate](title_data_recon_01_gate.json) passed at `a3368f9e`. All four renamed exports and the remaining anonymous export kept their linked addresses, sizes, and types.
 
 [Name Entry window operations and transition records](name_entry_remaining_01_evidence.md) records 24 reviewed function names, four transition records, and three precise holds. All 32 affected source files matched natively.
+
+[Staff Roll texture names](staffroll_data_recon_01_evidence.md) records three reviewed basenames and two timing owners with open bounds or roles. Both affected functions matched natively.
+
+The [Name Entry window and transition ROM gate](name_entry_remaining_01_gate.json) passed at `05d10950`, with 32 exact source hashes, 24 exact function bounds, and all 24 affected or retained data exports verified.

@@ -1,0 +1,802 @@
+{
+  "status": "PASS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/staffroll_data_recon_01/author/final_metadata.json",
+    "sha256": "b6b306d223fc0dcce412af18fddec959097a26428e2d0de98b4b7195ab0f6e8a",
+    "bytes": 2660
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/staffroll_data_recon_01/author/inventory.tsv",
+    "sha256": "6a0cc3b8f5f6581600ef295a9c23cacd33bb07c8812b0d5e6044dd8230e88ce6",
+    "bytes": 16980
+  },
+  "author_artifacts_verified": 92,
+  "early_independent_physical_proof": {
+    "path": "build/research/names/naming-pass1/staffroll_data_recon_01/independent_review8/preliminary.json",
+    "sha256": "8f9d9df97b1cd476a2c5d424d60dcc4677fae2e2b19e4993593c5e826116159e",
+    "bytes": 14656
+  },
+  "model_sources": 7,
+  "original_images": 21,
+  "original_envelopes": 7,
+  "complete_original_model_refs": [
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x21331b4",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_SetRect",
+      "target_address": "0x20b278c",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x21331c4",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "SndPlayer_Start",
+      "target_address": "0x2042460",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x21331d4",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_0208a55c",
+      "target_address": "0x208a55c",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x213321c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_ShowTree",
+      "target_address": "0x20b25c8",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x213335c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "OS_SPrintf",
+      "target_address": "0x2006be8",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x2133364",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiTexture_Release",
+      "target_address": "0x20a2d04",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x2133378",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiTexture_GetOrLoad",
+      "target_address": "0x20a41dc",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x21333ac",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiTexture_IsLoadRequestInactive",
+      "target_address": "0x20a3f2c",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x21333c4",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiTexture_Release",
+      "target_address": "0x20a2d04",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x21333dc",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "SndPlayer_FadeVolume",
+      "target_address": "0x2042534",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x21333ec",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_0208a55c",
+      "target_address": "0x208a55c",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x213341c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_RequestDestroy",
+      "target_address": "0x20b26d8",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x2133454",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020a4698",
+      "target_address": "0x20a4698",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x2133490",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020a4600",
+      "target_address": "0x20a4600",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x213349c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Stub_ReturnZero",
+      "target_address": "0x20b27f8",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x21334b4",
+      "kind": "load",
+      "target_module": "ov015",
+      "target": "gStaffRoll",
+      "target_address": "0x2133680",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x21334b8",
+      "kind": "load",
+      "target_module": "ov015",
+      "target": "data_ov015_02133544",
+      "target_address": "0x2133544",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x21334bc",
+      "kind": "load",
+      "target_module": "ov015",
+      "target": "data_ov015_02133548",
+      "target_address": "0x2133548",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_WindowProc",
+      "module": "ov015",
+      "site": "0x21334c0",
+      "kind": "load",
+      "target_module": "ov015",
+      "target": "data_ov015_02133658",
+      "target_address": "0x2133658",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_LoadResources",
+      "module": "ov015",
+      "site": "0x2132fd4",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiTexture_GetOrLoad",
+      "target_address": "0x20a41dc",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_LoadResources",
+      "module": "ov015",
+      "site": "0x2132ff0",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiTexture_GetOrLoad",
+      "target_address": "0x20a41dc",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_LoadResources",
+      "module": "ov015",
+      "site": "0x2133000",
+      "kind": "load",
+      "target_module": "ov015",
+      "target": "data_ov015_02133640",
+      "target_address": "0x2133640",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_LoadResources",
+      "module": "ov015",
+      "site": "0x2133004",
+      "kind": "load",
+      "target_module": "ov015",
+      "target": "gStaffRoll",
+      "target_address": "0x2133680",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_LoadResources",
+      "module": "ov015",
+      "site": "0x2133008",
+      "kind": "load",
+      "target_module": "ov015",
+      "target": "data_ov015_0213364c",
+      "target_address": "0x213364c",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiTexture_GetOrLoad",
+      "module": "main",
+      "site": "0x20a41f8",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiTexture_FindByName",
+      "target_address": "0x20a370c",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiTexture_GetOrLoad",
+      "module": "main",
+      "site": "0x20a420c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiTexture_ReserveCacheEntry",
+      "target_address": "0x20a2c7c",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiTexture_GetOrLoad",
+      "module": "main",
+      "site": "0x20a4218",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiTexture_UsesLocalizedPath",
+      "target_address": "0x20a287c",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiTexture_GetOrLoad",
+      "module": "main",
+      "site": "0x20a4224",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Language_GetResourceCode",
+      "target_address": "0x201d65c",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiTexture_GetOrLoad",
+      "module": "main",
+      "site": "0x20a4238",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "OS_SPrintf",
+      "target_address": "0x2006be8",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiTexture_GetOrLoad",
+      "module": "main",
+      "site": "0x20a424c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "OS_SPrintf",
+      "target_address": "0x2006be8",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiTexture_GetOrLoad",
+      "module": "main",
+      "site": "0x20a4258",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiResource_BeginFileLoadRequest",
+      "target_address": "0x20a3ce8",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiTexture_GetOrLoad",
+      "module": "main",
+      "site": "0x20a429c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiTexture_GetPixelHeapId",
+      "target_address": "0x20a2d50",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiTexture_GetOrLoad",
+      "module": "main",
+      "site": "0x20a42a4",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "GraphicsHeap_AllocTailById",
+      "target_address": "0x20a1810",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiTexture_GetOrLoad",
+      "module": "main",
+      "site": "0x20a42c8",
+      "kind": "load",
+      "target_module": "main",
+      "target": "gUiTextureLoadLocalizedPathFmt",
+      "target_address": "0x211d10c",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiTexture_GetOrLoad",
+      "module": "main",
+      "site": "0x20a42cc",
+      "kind": "load",
+      "target_module": "main",
+      "target": "gUiTextureLoadSharedPathFmt",
+      "target_address": "0x211d128",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x2133058",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuFill8",
+      "target_address": "0x2009594",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x2133060",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020210b4",
+      "target_address": "0x20210b4",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x2133068",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "GraphicsHeap_Init",
+      "target_address": "0x20a0e74",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x2133070",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020838e4",
+      "target_address": "0x20838e4",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x2133078",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_02088410",
+      "target_address": "0x2088410",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x213307c",
+      "kind": "arm_call",
+      "target_module": "ov015",
+      "target": "StaffRoll_LoadResources",
+      "target_address": "0x2132fc0",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x2133084",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Sound_UnloadCommonBanks",
+      "target_address": "0x20a2a64",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x2133094",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020885bc",
+      "target_address": "0x20885bc",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x21330a0",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_02026454",
+      "target_address": "0x2026454",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x21330a8",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_02088ebc",
+      "target_address": "0x2088ebc",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x21330b0",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "EventAudio_LoadMidi",
+      "target_address": "0x2098ea4",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x21330c8",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "SndPlayer_FinishArchiveLoad",
+      "target_address": "0x2042268",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x21330d4",
+      "kind": "arm_call",
+      "target_module": "ov015",
+      "target": "StaffRoll_CreateWindow",
+      "target_address": "0x21334c4",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x21330e4",
+      "kind": "arm_call",
+      "target_module": "ov015",
+      "target": "StaffRoll_IsWindowDone",
+      "target_address": "0x213350c",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x2133108",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "SndPlayer_UnloadArchive",
+      "target_address": "0x20423a0",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x2133118",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Sound_RequestCommonBanks",
+      "target_address": "0x20a2a08",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x213312c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Sound_FinishCommonBankLoads",
+      "target_address": "0x20a2a14",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x2133138",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_02089188",
+      "target_address": "0x2089188",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x213313c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_02026e88",
+      "target_address": "0x2026e88",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x2133140",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_02083d20",
+      "target_address": "0x2083d20",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x2133144",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020a2c4c",
+      "target_address": "0x20a2c4c",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x2133148",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiResource_ReleaseAllLoadRequests",
+      "target_address": "0x20a3cb8",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x213314c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020b1950",
+      "target_address": "0x20b1950",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x2133150",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "GraphicsHeap_Shutdown",
+      "target_address": "0x20a152c",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_StateStep",
+      "module": "ov015",
+      "site": "0x2133160",
+      "kind": "load",
+      "target_module": "ov015",
+      "target": "gStaffRoll",
+      "target_address": "0x2133680",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_CreateWindow",
+      "module": "ov015",
+      "site": "0x21334f0",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_Create",
+      "target_address": "0x20b1cfc",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_CreateWindow",
+      "module": "ov015",
+      "site": "0x2133504",
+      "kind": "load",
+      "target_module": "ov015",
+      "target": "gStaffRoll",
+      "target_address": "0x2133680",
+      "ambiguous": false
+    },
+    {
+      "owner": "StaffRoll_CreateWindow",
+      "module": "ov015",
+      "site": "0x2133508",
+      "kind": "load",
+      "target_module": "ov015",
+      "target": "StaffRoll_WindowProc",
+      "target_address": "0x2133164",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiObj_Create",
+      "module": "main",
+      "site": "0x20b1d28",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_ReservePoolSlot",
+      "target_address": "0x20b1a04",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiObj_Create",
+      "module": "main",
+      "site": "0x20b1d54",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "Mem_AllocFromHeap",
+      "target_address": "0x201f134",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiObj_Create",
+      "module": "main",
+      "site": "0x20b1d80",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_InitRecord",
+      "target_address": "0x20b1bc4",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiObj_InitRecord",
+      "module": "main",
+      "site": "0x20b1bf8",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "MI_CpuFill8",
+      "target_address": "0x2009594",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiObj_InitRecord",
+      "module": "main",
+      "site": "0x20b1c94",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "func_020b18dc",
+      "target_address": "0x20b18dc",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiObj_InitRecord",
+      "module": "main",
+      "site": "0x20b1cbc",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_SetRect",
+      "target_address": "0x20b278c",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiObj_InitRecord",
+      "module": "main",
+      "site": "0x20b1ce0",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target": "UiObj_CallHandler",
+      "target_address": "0x20b2800",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiObj_InitRecord",
+      "module": "main",
+      "site": "0x20b1cec",
+      "kind": "load",
+      "target_module": "main",
+      "target": "gUiObjectInitMessageTemplate",
+      "target_address": "0x211a998",
+      "ambiguous": false
+    },
+    {
+      "owner": "UiObj_InitRecord",
+      "module": "main",
+      "site": "0x20b1cf0",
+      "kind": "load",
+      "target_module": "main",
+      "target": "Stub_ReturnZero",
+      "target_address": "0x20b27f8",
+      "ambiguous": false
+    }
+  ],
+  "original_ref_count": 72,
+  "target_exact_start_literals": 5,
+  "timing_topology": {
+    "linked_bytes": [
+      4,
+      216
+    ],
+    "automatic_next_symbol_sizes": [
+      4,
+      248
+    ],
+    "first_stopping_comparison_index": 52,
+    "comparison_read_end_exclusive": "0x0213361c",
+    "unclassified_final_word": [
+      "0x0213361c",
+      "0x02133620"
+    ],
+    "section_gap_excluded": [
+      "0x02133620",
+      "0x02133640"
+    ],
+    "timing_values_reproduced": false
+  },
+  "effects": [
+    {
+      "path": "src/ov015/StaffRoll_LoadResources.c",
+      "before_sha256": "a6296e89625075425645e0d175199c8ca7abbdda950bf6d28c45ccdfac652e82",
+      "after_sha256": "222764148c7fd54ec1237fadcd1ccd1ae6e350de8c9d3964744aef47372d6268",
+      "tokens": 4,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov015/StaffRoll_WindowProc.c",
+      "before_sha256": "1adbbb009a4eddfbe87e116d3e1fc941920b34475b164dc1b14f611a100d542c",
+      "after_sha256": "a168dd50322f346fa9e63e41835b67014306cfeede7ae284944a53bb887678bb",
+      "tokens": 2,
+      "inverse_exact": true
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/symbols.txt",
+      "before_sha256": "2017072d88a5305f58ff76f1c99a3bb7b15834f945a1e108bbad1ee1e0751f60",
+      "after_sha256": "ce96cd56a7c4d9747e055c365641ae36c26f603ab86cc5f9505e2c1c8d30fc7a",
+      "tokens": 3,
+      "inverse_exact": true
+    }
+  ],
+  "C_files": 2,
+  "C_identifier_edits": 6,
+  "moves": 0,
+  "type_size_extent_ABI_changes": 0,
+  "history_prior_target_rows": [],
+  "prior_ignored_target_table_files": [],
+  "disjoint_OV012_stage": {
+    "path": "build/research/names/naming-pass1/staffroll_data_recon_01/author/ov012_disjoint_stage.json",
+    "sha256": "60bbf03fe355fa20a122841325762011a5d82d6aaf3505543def22b9a103a6fc",
+    "bytes": 2388
+  },
+  "no_compiler_cache_Git_production_writes": true
+}
