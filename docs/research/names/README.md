@@ -340,3 +340,7 @@ four-byte source and 31 separate questions about linked object extents.
 [Item graphics and heap BSS](main_ranked_pack004_author_sdk_evidence.md)
 records 19 storage names and eight holds. Their [application receipt](main_ranked_pack001_004_application.json)
 verifies 20 symbol replacements and native matches in 14 C files.
+
+The [DGT and BSS ROM gate](main_ranked_pack001_004_full_gate.json)
+passed at `dcc7e1bc`, verifying 14 C source hashes and the original
+addresses, sizes, and linked types of 289 data exports.
