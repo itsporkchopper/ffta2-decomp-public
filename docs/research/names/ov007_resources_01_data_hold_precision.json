@@ -1,0 +1,18 @@
+{
+  "status": "MANDATORY_ADDITIVE_HOLD_REASON_PRECISION",
+  "governs": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/data_author/held.tsv",
+    "sha256": "c5b6704d780c7e6e452976cf605efa8961f7f99cffda43ce28416989bf48a4f4",
+    "old_row_sha256_LF": "937c9628929ad6eb7105d302ac23955e8ed548cf1468c22a32b9c3d125ddac8c"
+  },
+  "effective_reviewed_held": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/data_author/reviewed_held.tsv",
+    "sha256": "37758496ab69673eda1c8619edc08064160da7fbd4b12fa0ebfd607f098b664f"
+  },
+  "old_row": "data\tdata_ov007_021426ca\t\tdrop\tRetain18-byte owner: preview renderer reads six u16 indicator element IDs from first12 bytes; final6 bytes remain unclassified, not a proved nine-ID array or padding.",
+  "effective_row": "data\tdata_ov007_021426ca\t\tdrop\tRetain mixed18-byte owner: first12 bytes are six preview-indicator u16 IDs; final6 are two content-list u16 element IDs plus two raw route-comparison bytes reached through260c+0xca/+0xcc and230c+0x3ce/+0x3cf. Distinct full roles do not justify a whole indicator-array alias; preserve biased references and boundaries.",
+  "reason": "The certified same-current content-lists callback positively identifies the final6 bytes through two existing biased bases. The whole18-byte owner still mixes preview indicators and content-list controls, so the hold disposition is unchanged.",
+  "accepted_sha256": "319662c2c724292efac22f2a058efb2b00e640e9c29a078a6df62359c88fdcf6",
+  "old_artifacts_preserved": true,
+  "optional_boundary_lead_sha256": "a871b33458ca4b12c3ffeab059ca7a3f70a9cce7d485aaa9c3b44ca831eac228"
+}

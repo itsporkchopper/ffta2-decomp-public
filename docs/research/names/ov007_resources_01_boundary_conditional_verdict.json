@@ -1,0 +1,79 @@
+{
+  "status": "PASS_CONDITIONAL_FUTURE_ONLY",
+  "candidate_names_sha256": "038f0b127c7993b170b0a07bc5b71f6b90a13530a708196ab5aec743ed266c33",
+  "author_contract_sha256": "42ff9a79076c8981e9d22de3358e30379ceafb481d5ba18bf30e8faa85ecb5cd",
+  "data_lead_sha256": "a871b33458ca4b12c3ffeab059ca7a3f70a9cce7d485aaa9c3b44ca831eac228",
+  "root_preview_sha256": "4b329eb93f1528e9e715a63548b3c0b94abd53fb35550b7a6796a66d23c7db27",
+  "conditional_supported": 2,
+  "currently_authorized_aliases": 0,
+  "current_whole18_hold_preserved": true,
+  "current_stage": "402f6e2379210162593298a63d605cffc2a61c7e",
+  "source_pins": [
+    {
+      "owner": "MenuWidget_DrawUnitPreviewListRow",
+      "source_path": "src/ov007/MenuWidget_DrawUnitPreviewListRow.c",
+      "source_sha256": "87302792c33cf895fae48a839688f9c0037fcd70276578c17696ec762fd90105",
+      "brief": "build/research/names/naming-pass1/ov007_resources_round_01/data_support_native/MenuWidget_DrawUnitPreviewListRow.brief.txt",
+      "brief_sha256": "902ed7247035885bc65fd58b3d95046028d45edc3a126e73641ed5be0d75383d",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "MenuWidget_HandleContentListsMessage",
+      "source_path": "src/ov007/MenuWidget_HandleContentListsMessage.c",
+      "source_sha256": "c6d84061a74f3d31a4a699dcab8e217002d9035cadb2274b6378a3ca60280d52",
+      "brief": "build/research/names/naming-pass1/ov007_resources_round_01/data_support_native/MenuWidget_HandleContentListsMessage.brief.txt",
+      "brief_sha256": "b9790ed831dd493f27b53887c28c48347cf8ba79752252caa86f2931f5228304",
+      "exit_code": 0,
+      "matched": true
+    }
+  ],
+  "original_bounds_verified": [
+    {
+      "span": "whole",
+      "address": "0x021426ca",
+      "bytes": 18,
+      "sha256": "84aa8f9adfce1194e16c9f32c33b60a029657c843c1eb1f602c12603ac1b7eb5"
+    },
+    {
+      "span": "head",
+      "address": "0x021426ca",
+      "bytes": 12,
+      "sha256": "b4aa634dbd256a7bca494819a8a760ac0bd435cc7c640a116dbc1ed822668c4e"
+    },
+    {
+      "span": "tail",
+      "address": "0x021426d6",
+      "bytes": 6,
+      "sha256": "a7982abc455304facc7bbdba6c2ff7920dc05c7ef7d9f85b87da1c971418ccb0"
+    }
+  ],
+  "literal_sites_verified": [
+    {
+      "at": "0x0213ac24",
+      "word": "0x021426ca",
+      "consumer": "MenuWidget_DrawUnitPreviewListRow"
+    },
+    {
+      "at": "0x0213bb38",
+      "word": "0x0214260c",
+      "consumer": "MenuWidget_HandleContentListsMessage"
+    },
+    {
+      "at": "0x0213bb3c",
+      "word": "0x0214230c",
+      "consumer": "MenuWidget_HandleContentListsMessage"
+    }
+  ],
+  "head_covered_bytes": 12,
+  "tail_covered_bytes": 6,
+  "fixes": 0,
+  "requirements": [
+    "Refresh actual future stage pins and namespace before any install",
+    "Separately reviewed guarded actual12+6 anonymous boundary installation",
+    "Exact installed DSD/linked geometry/all-byte lookups/normalized relocations and anonymous intermediate ROM proof before aliases",
+    "Then exact alias/native/full-ROM verification, preserving source biases, types, widths and original whole-owner hold"
+  ],
+  "evidence_sha256": "687ee6f62b7472dbcbbe0964dd21b9f33e85fffc92a9785abeb36285fea811cf",
+  "verification_limits": "Read-only current source/registration and original bytes; copied-config Root preview cited, no reviewer DSD/compiler/native/cache/Git/config/source action"
+}

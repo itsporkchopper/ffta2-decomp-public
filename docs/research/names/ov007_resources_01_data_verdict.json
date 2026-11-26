@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "decision": "Approve the exact reviewed ten ordinary aliases and retain the effective eight holds. No live boundary authorization.",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/data_author/final_metadata.json",
+    "sha256": "7e0ab2890aea276cf3aac15bce48544aee5ec11887c7df8c8dae7e367d3c0545",
+    "bytes": 5170
+  },
+  "author_accepted_sha256": "319662c2c724292efac22f2a058efb2b00e640e9c29a078a6df62359c88fdcf6",
+  "accepted_sha256": "a44e310b1400aac68f044e36d1f49fcefee99ea53966ae0c7b2c6df50fa2effa",
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/data_independent_b1/accepted.tsv",
+    "sha256": "a44e310b1400aac68f044e36d1f49fcefee99ea53966ae0c7b2c6df50fa2effa",
+    "bytes": 2840
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/data_independent_b1/held.tsv",
+    "sha256": "37758496ab69673eda1c8619edc08064160da7fbd4b12fa0ebfd607f098b664f",
+    "bytes": 2023
+  },
+  "reason_precision": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/data_independent_b1/reason_precision.json",
+    "sha256": "78ec716d6b8f1b9bf0770c64a350f493497186604547548ecae637f183c7e16e",
+    "bytes": 1545
+  },
+  "mandatory_author_hold_precision": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/data_author/hold_evidence_precision.json",
+    "sha256": "487bdbc2c1da1bf62c973d8480784d5a0572e8425491921db71b2318c212ef07",
+    "bytes": 1647
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/data_independent_b1/proofs.json",
+    "sha256": "546fba89e4af1ac4a9949d9e0b56be507a68a13b553c264b1a6b1580574f1906",
+    "bytes": 10974
+  },
+  "fixture_proofs": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/data_independent_b1/fixture_proofs.json",
+    "sha256": "9a970c89670d40761f65eb771dcf66f331524a19edc9c77caf197b6ca0c91f99",
+    "bytes": 1873
+  },
+  "root_boundary_viability_receipt": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/boundary_dsd_fixture/receipt.json",
+    "sha256": "4b329eb93f1528e9e715a63548b3c0b94abd53fb35550b7a6796a66d23c7db27",
+    "bytes": 1070
+  },
+  "optional_boundary_lead": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/data_author/optional_boundary_26ca.json",
+    "sha256": "a871b33458ca4b12c3ffeab059ca7a3f70a9cce7d485aaa9c3b44ca831eac228",
+    "bytes": 2902
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/data_independent_b1/evidence.md",
+    "sha256": "d135313500b4ea4cdd2b509804857f31de8e19ebe3356f9a91050d94a083f809",
+    "bytes": 5561
+  },
+  "counts": {
+    "accepted": 10,
+    "held": 8,
+    "current_complete_models": 18,
+    "linked_bounds": 18,
+    "configured_direct_original_literals": 18,
+    "additional_biased_original_literal": 1,
+    "projected_C_files": 7,
+    "source_substitutions": 20,
+    "symbol_config_substitutions": 10,
+    "moves": 0
+  },
+  "historical_resolution": {
+    "data_ov007_02142612": "Explicit additive acceptance of named shared ContentPanel transition storage; all prior research drop rows stay byte-exact.",
+    "data_ov007_0214226c": "Retain mixed24-byte owner hold exactly."
+  },
+  "scope_limits": [
+    "No source-base rebasing, boundary/type/layout/ABI repair, new game/scene policy or asset payload copied.",
+    "The fixture12+6 split requires separate exact guarded installation and native/link/full-ROM review before any live application."
+  ],
+  "review_actions": "Pure current input/hash/original-byte and ELF verification only; no native/compiler/DSD/Git/config/production writes."
+}

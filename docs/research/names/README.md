@@ -1036,3 +1036,40 @@ data exports. The four named split segments retained their exact linked
 bounds. The scope inventory counted 11,208 primary bindings in 75 maps.
 [Combined ROM verification](ov007_boundary_widget_01_full_gate.json)
 [Final split bounds](ov007_boundary_widget_01_split_gate.json)
+
+## OV007 widget resources and cell overlays
+
+Seventeen function names cover list refresh and selection helpers,
+entry evaluation, message hosts, and the two cell-overlay families.
+One constructor remains open because its callback role is unresolved.
+The paired cell overlays use the same grid origin. One family also
+applies the original periodic child Y offset.
+[Function names](ov007_resources_01_functions_accepted.tsv)
+[Open function](ov007_resources_01_functions_held.tsv)
+[Function review](ov007_resources_01_functions_verdict.json)
+
+Ten data names cover transitions, element IDs, resource descriptors and
+entry-group presets. Evidence for the content panel now establishes
+the complete 16-byte transition preset, with the earlier research
+hold preserved. Eight data labels remain open. The 92-byte indexed
+text BSS owner has 62 bytes of established buffer use.
+[Data names](ov007_resources_01_data_accepted.tsv)
+[Open data labels](ov007_resources_01_data_held.tsv)
+[Data review](ov007_resources_01_data_verdict.json)
+
+The 18-byte mixed indicator and list-visibility object has a proposed
+12+6 byte split. An isolated DSD preview preserved allocated storage
+and 1,731 relocations across 296 objects. The two proposed names
+passed conditional semantic review. The current linked object still
+occupies 18 bytes.
+[Split preview](ov007_resources_01_boundary_preview.json)
+[Candidate names](ov007_resources_01_boundary_candidate_names.tsv)
+[Conditional review](ov007_resources_01_boundary_conditional_verdict.json)
+
+Ten widget and entry sources gained 119 scoped names, with 52
+field spans verified. Independent reconstruction reproduced all 526
+edits. Three sources passed native matching after both their scoped
+and global identifier changes.
+[Scope map](ov007_resources_01_scope_map.tsv)
+[Scope review](ov007_resources_01_scope_verdict.json)
+[Application receipt](ov007_resources_01_alias_apply.json)

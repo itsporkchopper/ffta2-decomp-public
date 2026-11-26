@@ -1,0 +1,637 @@
+{
+  "base_head": "d18b16d4580721af10a7c12fe6a165f51d3af1b1",
+  "input_pins": {
+    "build/research/names/naming-pass1/ov007_resources_round_01/functions_independent_review8/accepted.tsv": {
+      "table": "0d0d795f34a2cc794170df12c912073cca765df48905c9be3a728a240f9ad1c5",
+      "verdict": "0e4b4bf0d7325489f19aaac6ff1ca84afdc8af0d5facdca5ff0671ec8fbf450a"
+    },
+    "build/research/names/naming-pass1/ov007_resources_round_01/data_independent_b1/accepted.tsv": {
+      "table": "a44e310b1400aac68f044e36d1f49fcefee99ea53966ae0c7b2c6df50fa2effa",
+      "verdict": "ddd2293b2e43e0f0eab8f997ad1ccd3137ae86a9572f99bc17aca278bbe559f9"
+    }
+  },
+  "accepted_sha256": "a4af2964e552342b2689bcaa3ea1d9c3d95edd7260678c0974f6ccfe6a6db2a7",
+  "aliases": 27,
+  "moved": {
+    "src/ov007/func_ov007_02133708.c": "src/ov007/ClanPub_BuildEntrySlotEvaluations.c",
+    "src/ov007/func_ov007_02135bf0.c": "src/ov007/MenuWidget_HandleIndexedMessageHostMessage.c",
+    "src/ov007/func_ov007_021362d0.c": "src/ov007/MenuWidget_GetCompositePageView.c",
+    "src/ov007/func_ov007_02136894.c": "src/ov007/MenuWidget_BuildPreviewUnitLoadDescriptors.c",
+    "src/ov007/func_ov007_02136fd0.c": "src/ov007/MenuWidget_ConfigureListRecordGrid.c",
+    "src/ov007/func_ov007_0213916c.c": "src/ov007/MenuWidget_SetContentPanelVariant.c",
+    "src/ov007/func_ov007_02139808.c": "src/ov007/MenuWidget_SetUnitPreviewVisibility.c",
+    "src/ov007/func_ov007_0213a0e4.c": "src/ov007/MenuWidget_RefreshContentListView.c",
+    "src/ov007/func_ov007_0213d30c.c": "src/ov007/MenuWidget_SubmitHostMessageRequest.c",
+    "src/ov007/func_ov007_0213d7bc.c": "src/ov007/MenuWidget_CreateListSelectionHost.c",
+    "src/ov007/func_ov007_0213dc38.c": "src/ov007/ClanPub_CreatePresetContentLists.c",
+    "src/ov007/func_ov007_0213e348.c": "src/ov007/MenuWidget_InitializeEntryPreview.c",
+    "src/ov007/func_ov007_0213e764.c": "src/ov007/MenuWidget_StepOscillatingCellOverlayPosition.c",
+    "src/ov007/func_ov007_0213e7cc.c": "src/ov007/MenuWidget_StartOscillatingCellOverlayMove.c",
+    "src/ov007/func_ov007_0213eb7c.c": "src/ov007/MenuWidget_StepCellOverlayPosition.c",
+    "src/ov007/func_ov007_0213ebe4.c": "src/ov007/MenuWidget_StartCellOverlayMove.c",
+    "src/ov007/func_ov007_0213f7c8.c": "src/ov007/MenuWidget_CreateItemIconTextList.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/overlays/ov007/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov007/delinks.txt",
+      "before": "63f7d0ce735f8fd2b059135112033c33a4982acc38b709263b8d2fec3aeee3f0",
+      "after": "b10ed0a9b60b5898416a6629566ebce29fd114017a2097bb54ee858befa119a5",
+      "tokens": 17
+    },
+    "config/usa/arm9/overlays/ov007/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "before": "6493f7a866a429955919f0f24b17a719715f4ff87596aefae39bcedc358b1417",
+      "after": "502d33c6e54175a77f229af12069b1916a60d17381db0b087492bcd2716eb397",
+      "tokens": 27
+    },
+    "src/main/func_020f7274.c": {
+      "projected_path": "src/main/func_020f7274.c",
+      "before": "90cfc1125e09990ee6d8368d9dd6f4fb327c30df2ab00034567a100ac7acbe7f",
+      "after": "5ad3fba815df4af1c66af6fe37a74252635acaf360320680e3b2a4f595ac0a77",
+      "tokens": 2
+    },
+    "src/main/func_02105460.c": {
+      "projected_path": "src/main/func_02105460.c",
+      "before": "2641e1b6e9e66a39bec4a4175e437d733754893855681f4da51cba784d62f726",
+      "after": "e981dd1329900a9a393c1e482cd10cd3b780c4aeb7ccfd7adf9116736b0e55c3",
+      "tokens": 2
+    },
+    "src/ov007/ClanPub_CopySlotEvaluationCodes.c": {
+      "projected_path": "src/ov007/ClanPub_CopySlotEvaluationCodes.c",
+      "before": "5965a0969a0c7d09abf2ab37bc6aa47c4a6d759f7ee4b7b7c380a20fc64e80e1",
+      "after": "8ebce950b8b0baefed919d8999614bc30f1490a38220400ab2ba711953e3b6a4",
+      "tokens": 2
+    },
+    "src/ov007/ClanPub_HandleEntryHeaderMessage.c": {
+      "projected_path": "src/ov007/ClanPub_HandleEntryHeaderMessage.c",
+      "before": "a808d0b46b31340b6f6aece604bee52b2122bf578e5bc7e493821338962c36cc",
+      "after": "c56388132ad695b769f5926998a411b7630b7027744caba204ba1d551b8a2ba0",
+      "tokens": 2
+    },
+    "src/ov007/ClanPub_SetState.c": {
+      "projected_path": "src/ov007/ClanPub_SetState.c",
+      "before": "669ab50ab687d37a2f4ec35386819604b54b30d10c6974f0335b0ddf2af072c3",
+      "after": "990717a81c142acdeadc7f9b1d94667ff5a2910625abf5d4d446cb91c19d1e4f",
+      "tokens": 2
+    },
+    "src/ov007/ClanPub_UpdateEntryEvaluation.c": {
+      "projected_path": "src/ov007/ClanPub_UpdateEntryEvaluation.c",
+      "before": "a373461557e126f007d24b2b79efc7a7316f86962c5d4b52b2979ea24fc4884e",
+      "after": "73b47bc2b9eafe57d5a83d006ea9493f5d569a35c05224b246dce3d59963adfe",
+      "tokens": 2
+    },
+    "src/ov007/MenuWidget_ApplyListRecord.c": {
+      "projected_path": "src/ov007/MenuWidget_ApplyListRecord.c",
+      "before": "95b3578f42bef7a80ed2e84bba7b376e38432ef4a57871b1b00cf23b1ef0a8f8",
+      "after": "e87d7e8bb709dddf5e787e8d906b9cf642e8f8764923487b53fd3f50da78992f",
+      "tokens": 2
+    },
+    "src/ov007/MenuWidget_CollectEntryPreviews.c": {
+      "projected_path": "src/ov007/MenuWidget_CollectEntryPreviews.c",
+      "before": "abd644b4a2a054f1fbfd58cb785f6443c07afe8c22b654c9d45e04e32a3a02a6",
+      "after": "46d53c1dc84d05912529620e38773d51cf0b983d2ab4c9d126c1e0009e5bbb5b",
+      "tokens": 2
+    },
+    "src/ov007/MenuWidget_DrawMaskedIconListItem.c": {
+      "projected_path": "src/ov007/MenuWidget_DrawMaskedIconListItem.c",
+      "before": "ff609065bdb50914bd0eb164f798bb1ebbdaf708dcb114fb72d67b28bc3955c0",
+      "after": "a5e800ae8a4b01bcdde066093f9c2f694172f3ac147316d2ea3cc6c3a118b609",
+      "tokens": 2
+    },
+    "src/ov007/MenuWidget_HandleCompositeMenuInput.c": {
+      "projected_path": "src/ov007/MenuWidget_HandleCompositeMenuInput.c",
+      "before": "57e5361cd52a76d1742739e625e2c5d83381f330c96c58f5b4ec352ba1655105",
+      "after": "b2389e070571cc84d6a9cbc98670a6ac23bd6f624774e14d6460069a253382b4",
+      "tokens": 2
+    },
+    "src/ov007/MenuWidget_HandleCompositeMenuMessage.c": {
+      "projected_path": "src/ov007/MenuWidget_HandleCompositeMenuMessage.c",
+      "before": "322adce28fc56e8239a90ddbed92cd26e994b6d40c1436eb7a88675511bd307e",
+      "after": "a03751d89fd7c8c4c0dad53e36eb1390925e63c8be8e26ecae4e167ebcf00b14",
+      "tokens": 3
+    },
+    "src/ov007/MenuWidget_HandleContentListsMessage.c": {
+      "projected_path": "src/ov007/MenuWidget_HandleContentListsMessage.c",
+      "before": "c6d84061a74f3d31a4a699dcab8e217002d9035cadb2274b6378a3ca60280d52",
+      "after": "be3fb517f817186c10f18e90e472f89915087b02cf212a77488155c5a8dad89c",
+      "tokens": 6
+    },
+    "src/ov007/MenuWidget_HandleContentPanelMessage.c": {
+      "projected_path": "src/ov007/MenuWidget_HandleContentPanelMessage.c",
+      "before": "4dce67be92b9ac8be9b1dbb7a3487004a821953d8134b9652e24f22b497885f9",
+      "after": "6c2281a7a3c4ca01ec0cd8fb9e41325bf5dafceee5d4469bfdd0f4afd3a1671c",
+      "tokens": 6
+    },
+    "src/ov007/MenuWidget_HandleItemIconTextListMessage.c": {
+      "projected_path": "src/ov007/MenuWidget_HandleItemIconTextListMessage.c",
+      "before": "f86235e5f59b5296e09fbddd1b862d33138d84b1aa971f78614e487ecb66d2f4",
+      "after": "647044530ad9795830ef2c6df9b0bffbd243e57bdb6316ea02470182ed691a06",
+      "tokens": 4
+    },
+    "src/ov007/MenuWidget_HandleMaskedIconListMessage.c": {
+      "projected_path": "src/ov007/MenuWidget_HandleMaskedIconListMessage.c",
+      "before": "b8d370adc3690b296e3542e853e83ec27f8546bdfcbd677c44fd87b996b8d98b",
+      "after": "df82f21db9794a0669b17eb4e2be10252c0c1b9c00c996f30e715643deb4e16c",
+      "tokens": 2
+    },
+    "src/ov007/MenuWidget_HandleMessageRequestHostMessage.c": {
+      "projected_path": "src/ov007/MenuWidget_HandleMessageRequestHostMessage.c",
+      "before": "c3c5ff5a7e996668193523c6d34891b18611b5327fdadc9e228541b76d94b106",
+      "after": "92c9149a42984cb80bde4e2ed5dd7b281c8451857bbf4feef7987b0103368c5b",
+      "tokens": 2
+    },
+    "src/ov007/MenuWidget_SetContentListView.c": {
+      "projected_path": "src/ov007/MenuWidget_SetContentListView.c",
+      "before": "d0bd56edc1fa299fd21bfdaa5daece47750dc46ed5bd2d1b85ef3a6f8d5ad4e1",
+      "after": "588d569e79191d1bd8840262702bfdd70fcb5addef339106a7ed00980ede765b",
+      "tokens": 2
+    },
+    "src/ov007/func_ov007_02133708.c": {
+      "projected_path": "src/ov007/ClanPub_BuildEntrySlotEvaluations.c",
+      "before": "2af6a5a2774f190ede100a209bfc96f1d3d9f069c40c1d312dbef196eb897201",
+      "after": "8b00a2d955abc961f75ced89911d238ab1c5ea088fbb98806221cac2166bb195",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_02135bf0.c": {
+      "projected_path": "src/ov007/MenuWidget_HandleIndexedMessageHostMessage.c",
+      "before": "51b3ca4283a909b0550c08479a08fcb4db62dd61ae91f68ee7e814959a9c7f8b",
+      "after": "0b711551fd8492329686758c8bc68c4659936c5d2dfe19d182423823b7a29623",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_02136058.c": {
+      "projected_path": "src/ov007/func_ov007_02136058.c",
+      "before": "b10123d77e2d9e0c0af10c8b7ba3bfe230bc3dc3d3d3ecb3612ceafae5007705",
+      "after": "8876c21af7ee2028cfa48b50925f2326639b1397b769f8420621636c98e55d04",
+      "tokens": 2
+    },
+    "src/ov007/func_ov007_021362d0.c": {
+      "projected_path": "src/ov007/MenuWidget_GetCompositePageView.c",
+      "before": "8230452490164609a794390a34517b0c294977408396fa53b6f3f3d661026abf",
+      "after": "58c4fe4e97c79cf0d188189ab68621da3d725f07a56fe9e9792d521ca18185c5",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_02136894.c": {
+      "projected_path": "src/ov007/MenuWidget_BuildPreviewUnitLoadDescriptors.c",
+      "before": "a37d778b571d4be192e0d8cffa37d080c7de5d2d57ac85dfc5c5c6c7460d91fa",
+      "after": "072121cdee975ac9cf7b999a1e037ad17508302d669f8bdfff1c090704f21a28",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_02136fd0.c": {
+      "projected_path": "src/ov007/MenuWidget_ConfigureListRecordGrid.c",
+      "before": "dd867b8b27dd06f99a3a2aedd759114f1cc64b430cee8a2e6e0145eeb64a0cd7",
+      "after": "947f25ccb599f638ee83738e6862a834bde0f5b7b16563e26139d14e33ef7e64",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_0213916c.c": {
+      "projected_path": "src/ov007/MenuWidget_SetContentPanelVariant.c",
+      "before": "e542b573d6f9aca31c96b755a30dda6c6577a8c498f8f0355e8c4ed0bb38f9ab",
+      "after": "171c202c6710ff08c55f627855ee9b386bada059aaba28abe4e80fa6e3d9d47c",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_02139808.c": {
+      "projected_path": "src/ov007/MenuWidget_SetUnitPreviewVisibility.c",
+      "before": "95d8147d11bf6e5b7330dc04e017a358ee4ab319e40a4a757ba624b71fa1f96a",
+      "after": "c377eb15a9ec439e6d388a92a3bb317c18e2fd67c899437d63fc2147043bb908",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_02139b10.c": {
+      "projected_path": "src/ov007/func_ov007_02139b10.c",
+      "before": "401d1f6106479d1a7c831d0f07218f3e54f0633582784b5470d263bec0c63518",
+      "after": "daaf1c2e16e2c20a2792f19c08552431a30d06b9799c067140d890fff4459130",
+      "tokens": 4
+    },
+    "src/ov007/func_ov007_02139e80.c": {
+      "projected_path": "src/ov007/func_ov007_02139e80.c",
+      "before": "22cbab43e7338d569080d487a6c42e704c31fcd9ea56e587bf5823a76277b654",
+      "after": "8fc8d197de6399f64520d2d28a0b2e4d4504a272b12884aa7d333cfabe8babca",
+      "tokens": 2
+    },
+    "src/ov007/func_ov007_0213a0e4.c": {
+      "projected_path": "src/ov007/MenuWidget_RefreshContentListView.c",
+      "before": "747034b986ff065fc309ff8f73932afd431cc5c6061f2564763ad3f7902fa6da",
+      "after": "1d23a64506c65fb22016248bf5ca7d978d6910df891fc4de25a34901de878163",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_0213b2bc.c": {
+      "projected_path": "src/ov007/func_ov007_0213b2bc.c",
+      "before": "14c7aefdaa219da8a1e7e299775e6652120035eb0a7a25474189679e4fac5a79",
+      "after": "d4dcf9512f1a33215d2c3b88ec48af547cdeb429c1b30502e9239b3ba3303e66",
+      "tokens": 2
+    },
+    "src/ov007/func_ov007_0213ca5c.c": {
+      "projected_path": "src/ov007/func_ov007_0213ca5c.c",
+      "before": "61cce8e0c6507d0e155aca1125ce625316d4f7a7f0e8e655b5bdd38caa8f8fa4",
+      "after": "3d6a1e1087d81ccaebd0bdea0eefbd595ad72dbe523bde2efc471bd49fd25440",
+      "tokens": 2
+    },
+    "src/ov007/func_ov007_0213d30c.c": {
+      "projected_path": "src/ov007/MenuWidget_SubmitHostMessageRequest.c",
+      "before": "5e3d4a2a58409e25e81c4e2ce120a3ccf924fae9132988fff70a6c693e3436a8",
+      "after": "5179af3874fc701f126c6e9790d1caf652d69222ed8b80d8fe63cb199122860a",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_0213d7bc.c": {
+      "projected_path": "src/ov007/MenuWidget_CreateListSelectionHost.c",
+      "before": "1772f19496bf88a1197f492476a6916a19beeb452c20edab72eba120ee81049e",
+      "after": "6ddce9ea21d7d5b15bfed9db4db284dad2d48148e506d1970e94d4eb1badff73",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_0213daf0.c": {
+      "projected_path": "src/ov007/func_ov007_0213daf0.c",
+      "before": "44256653ae17a8517f3e2360a5ecdec801363ec4381b7e9aeeb7e093e241fde6",
+      "after": "bef5a357a625bbefb502956bc4bbb474a09865f433a3c26d3b14651b3830f709",
+      "tokens": 2
+    },
+    "src/ov007/func_ov007_0213dc38.c": {
+      "projected_path": "src/ov007/ClanPub_CreatePresetContentLists.c",
+      "before": "5d04ff4f8fad444334de9814aa9b6fcae2437022a0c5a9efc19bf1a9f52c4c59",
+      "after": "2110e4520f6597be76c27c85a4b5fb0cb5d3e1c8ffbe804e30a306f919338137",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_0213e348.c": {
+      "projected_path": "src/ov007/MenuWidget_InitializeEntryPreview.c",
+      "before": "ec221bf320b0080fd82a81a44c59d26c24cb8a53563010b11506a7f37479a23e",
+      "after": "a22a9c8c0709940f3ac35dd4741a713d4e16705f7423158d4af4ba052ea5e484",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_0213e764.c": {
+      "projected_path": "src/ov007/MenuWidget_StepOscillatingCellOverlayPosition.c",
+      "before": "a19393a30e6712a77d20889ecd3d7ddaec7c38e2a2b66f73b2ab8e3d8fd24807",
+      "after": "02d42433ea7a3010126d8b29c8e69ea8d87f028e56c28e73a477eedce63583f6",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_0213e7cc.c": {
+      "projected_path": "src/ov007/MenuWidget_StartOscillatingCellOverlayMove.c",
+      "before": "661b855015ac9a17115b8525db246812c55a4ebef50ade7becfda71764bfe103",
+      "after": "a6f898dea2f727598c3793afdbbb95e3a051379f72780da828985ff0959623be",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_0213e9b8.c": {
+      "projected_path": "src/ov007/func_ov007_0213e9b8.c",
+      "before": "eede9a0ea2b736ecbe106668b280884a2bad83fe320aa0daef61e4d54efa4232",
+      "after": "2109e7412fed9bc6dd853e8bc06cadfbd642d59284aabbe4e2ec5cb2ec51186d",
+      "tokens": 2
+    },
+    "src/ov007/func_ov007_0213eb7c.c": {
+      "projected_path": "src/ov007/MenuWidget_StepCellOverlayPosition.c",
+      "before": "acd8b61d700a8ae9e072f374bb593bd3b8a9979bfe48e7201b45481bf2e6b8de",
+      "after": "aefa8ceaa5fae99d5f9fc5604222a0248857da3f91ee9de3d9fb62284d6c1c58",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_0213ebe4.c": {
+      "projected_path": "src/ov007/MenuWidget_StartCellOverlayMove.c",
+      "before": "505ec15befefd110a05d27fae71a3affc7b71b4600d9ab60256910d45e1aaef1",
+      "after": "7d17fbefb903bd7c7d944bb1f17dc60d3dad1ecd9d4f6c1a25634e5a5ec99f8a",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_0213ecf0.c": {
+      "projected_path": "src/ov007/func_ov007_0213ecf0.c",
+      "before": "546ebb3e2ab43522d3e686306ab9e48ed37396bbe1222ed1c65febf21dc78bf3",
+      "after": "990372e7c4ebdb19c8ac5a94022f393fd79e4696a469da0d9304ceb6d2804f80",
+      "tokens": 2
+    },
+    "src/ov007/func_ov007_0213f7c8.c": {
+      "projected_path": "src/ov007/MenuWidget_CreateItemIconTextList.c",
+      "before": "ce545cac9016d7d5e9f0d89a8538c0f46bd6c9c84a662db8338bb8404be301c9",
+      "after": "be220f9dcda4f7b85fb48795f5103da9a588a3417fea5a8048eaac1eb9212b3c",
+      "tokens": 1
+    },
+    "src/ov007/func_ov007_02140eb8.c": {
+      "projected_path": "src/ov007/func_ov007_02140eb8.c",
+      "before": "207ed057de033e59b397352b2ee01f22f5c4076212c08ccad36e9e9f344c4e12",
+      "after": "2265585d04e00b988ecd29d1ead47991482c0faea999d87393d3829d41299fe5",
+      "tokens": 4
+    },
+    "src/ov007/func_ov007_0214116c.c": {
+      "projected_path": "src/ov007/func_ov007_0214116c.c",
+      "before": "4d0525d89720b8d74bea897261e62b763af00043f15771952a46b198757006de",
+      "after": "c313812e9729a1593ba2e795148f047056ecbe664962dc6f9fd63a0fbc013b8b",
+      "tokens": 2
+    },
+    "src/ov007/func_ov007_02141e88.c": {
+      "projected_path": "src/ov007/func_ov007_02141e88.c",
+      "before": "ed2c681b36d16ab659ab51000b10194ff38eaa63e47f0f848bb6f5796453200e",
+      "after": "e25da5d665324645d7ef1b5fcff5bf16f0e820f628a8fae4057c6f0d94dd3288",
+      "tokens": 2
+    }
+  },
+  "native": [
+    {
+      "owner": "func_020f7274",
+      "path": "src/main/func_020f7274.c",
+      "sha256": "5ad3fba815df4af1c66af6fe37a74252635acaf360320680e3b2a4f595ac0a77",
+      "log_sha256": "a9bf50042d803c777d68c06637b36eb51c2b47ce488f29cc48b1f24a13ad25d5",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_02105460",
+      "path": "src/main/func_02105460.c",
+      "sha256": "e981dd1329900a9a393c1e482cd10cd3b780c4aeb7ccfd7adf9116736b0e55c3",
+      "log_sha256": "858f0f0dcfb8974e1f700ebcd42c3643bb9d829761b1f11bc807e33be54dafee",
+      "exit_code": 0
+    },
+    {
+      "owner": "ClanPub_BuildEntrySlotEvaluations",
+      "path": "src/ov007/ClanPub_BuildEntrySlotEvaluations.c",
+      "sha256": "8b00a2d955abc961f75ced89911d238ab1c5ea088fbb98806221cac2166bb195",
+      "log_sha256": "ba2b02fb02437b3ea0b6d5004a1776f47685ed0b21591e2a45eb356893013441",
+      "exit_code": 0
+    },
+    {
+      "owner": "ClanPub_CopySlotEvaluationCodes",
+      "path": "src/ov007/ClanPub_CopySlotEvaluationCodes.c",
+      "sha256": "8ebce950b8b0baefed919d8999614bc30f1490a38220400ab2ba711953e3b6a4",
+      "log_sha256": "34ef9f2bc45d3fa08eaae6b00c08e7c871efa455d26abbede394f2990aa45392",
+      "exit_code": 0
+    },
+    {
+      "owner": "ClanPub_CreatePresetContentLists",
+      "path": "src/ov007/ClanPub_CreatePresetContentLists.c",
+      "sha256": "2110e4520f6597be76c27c85a4b5fb0cb5d3e1c8ffbe804e30a306f919338137",
+      "log_sha256": "f9c98b44542421293aa1a669df99f6c3f09d353519bb547d6a005580052f622b",
+      "exit_code": 0
+    },
+    {
+      "owner": "ClanPub_HandleEntryHeaderMessage",
+      "path": "src/ov007/ClanPub_HandleEntryHeaderMessage.c",
+      "sha256": "c56388132ad695b769f5926998a411b7630b7027744caba204ba1d551b8a2ba0",
+      "log_sha256": "0b78b3013078d7d8a0b7083fc05c63f8a83e20a957f190cf9190495eb67cc4c4",
+      "exit_code": 0
+    },
+    {
+      "owner": "ClanPub_SetState",
+      "path": "src/ov007/ClanPub_SetState.c",
+      "sha256": "990717a81c142acdeadc7f9b1d94667ff5a2910625abf5d4d446cb91c19d1e4f",
+      "log_sha256": "82765bc11a4bbc6082efd8944dbd972b0f3f6d22e063c7d5f09f382b506792ac",
+      "exit_code": 0
+    },
+    {
+      "owner": "ClanPub_UpdateEntryEvaluation",
+      "path": "src/ov007/ClanPub_UpdateEntryEvaluation.c",
+      "sha256": "73b47bc2b9eafe57d5a83d006ea9493f5d569a35c05224b246dce3d59963adfe",
+      "log_sha256": "83b341ef370b7c268315a82c268cf327efa8dd5a8637cc39974ebab734cb64be",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_ApplyListRecord",
+      "path": "src/ov007/MenuWidget_ApplyListRecord.c",
+      "sha256": "e87d7e8bb709dddf5e787e8d906b9cf642e8f8764923487b53fd3f50da78992f",
+      "log_sha256": "a19a1ef6934063b6d749847abc1e40429ec6c196d0cce27dbba68b5185994f9a",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_BuildPreviewUnitLoadDescriptors",
+      "path": "src/ov007/MenuWidget_BuildPreviewUnitLoadDescriptors.c",
+      "sha256": "072121cdee975ac9cf7b999a1e037ad17508302d669f8bdfff1c090704f21a28",
+      "log_sha256": "d77571771e00f7fd227ddc8e8b53af0e694ec238f4cef5d4edcd3d2936b60e8e",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_CollectEntryPreviews",
+      "path": "src/ov007/MenuWidget_CollectEntryPreviews.c",
+      "sha256": "46d53c1dc84d05912529620e38773d51cf0b983d2ab4c9d126c1e0009e5bbb5b",
+      "log_sha256": "b19948c8300774b9d6e3513a9cc6bb4d794dce27ac64e7c49ef407199474995c",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_ConfigureListRecordGrid",
+      "path": "src/ov007/MenuWidget_ConfigureListRecordGrid.c",
+      "sha256": "947f25ccb599f638ee83738e6862a834bde0f5b7b16563e26139d14e33ef7e64",
+      "log_sha256": "719b1d2e77020bf7ab2e6346a5f2409ed33ec4fd12eaefedee8a79041006545a",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_CreateItemIconTextList",
+      "path": "src/ov007/MenuWidget_CreateItemIconTextList.c",
+      "sha256": "be220f9dcda4f7b85fb48795f5103da9a588a3417fea5a8048eaac1eb9212b3c",
+      "log_sha256": "aa311e18a77bfe2082b91f8a92ffc8650cc3e989709602a330cf980744a5665c",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_CreateListSelectionHost",
+      "path": "src/ov007/MenuWidget_CreateListSelectionHost.c",
+      "sha256": "6ddce9ea21d7d5b15bfed9db4db284dad2d48148e506d1970e94d4eb1badff73",
+      "log_sha256": "904103da1681684c2be2c6c900553420c99bf72af7def132095654431af1ad54",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_DrawMaskedIconListItem",
+      "path": "src/ov007/MenuWidget_DrawMaskedIconListItem.c",
+      "sha256": "a5e800ae8a4b01bcdde066093f9c2f694172f3ac147316d2ea3cc6c3a118b609",
+      "log_sha256": "1483d44f24d794300797b095a9798d0bac72a2782015fd8503f931a597ab2d4b",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_GetCompositePageView",
+      "path": "src/ov007/MenuWidget_GetCompositePageView.c",
+      "sha256": "58c4fe4e97c79cf0d188189ab68621da3d725f07a56fe9e9792d521ca18185c5",
+      "log_sha256": "ffa29bbc30e5664d4dc4a01a07288bd1d10016a1edbea69510c4caa33db24b54",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_HandleCompositeMenuInput",
+      "path": "src/ov007/MenuWidget_HandleCompositeMenuInput.c",
+      "sha256": "b2389e070571cc84d6a9cbc98670a6ac23bd6f624774e14d6460069a253382b4",
+      "log_sha256": "7460d3126f4d099b6094fe257a37c96873e463a7493c4b4c21d24068bd01cba2",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_HandleCompositeMenuMessage",
+      "path": "src/ov007/MenuWidget_HandleCompositeMenuMessage.c",
+      "sha256": "a03751d89fd7c8c4c0dad53e36eb1390925e63c8be8e26ecae4e167ebcf00b14",
+      "log_sha256": "6ff1739aa241ee894e0f5e391f9cb529735691c70e655f66d369d493b95d3975",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_HandleContentListsMessage",
+      "path": "src/ov007/MenuWidget_HandleContentListsMessage.c",
+      "sha256": "be3fb517f817186c10f18e90e472f89915087b02cf212a77488155c5a8dad89c",
+      "log_sha256": "c0bc50a94f472e279625ac1fa62cd22a22d3489fc57ebb52f9d5e1082260ed1a",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_HandleContentPanelMessage",
+      "path": "src/ov007/MenuWidget_HandleContentPanelMessage.c",
+      "sha256": "6c2281a7a3c4ca01ec0cd8fb9e41325bf5dafceee5d4469bfdd0f4afd3a1671c",
+      "log_sha256": "5945a7ebf467adf2dbab0788065bb14b380aba7b9376c6f6c8ac1fbaf2e000e5",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_HandleIndexedMessageHostMessage",
+      "path": "src/ov007/MenuWidget_HandleIndexedMessageHostMessage.c",
+      "sha256": "0b711551fd8492329686758c8bc68c4659936c5d2dfe19d182423823b7a29623",
+      "log_sha256": "b38c4fed9117a4aaab61510527d4b729c3aae641f11bc1ab4a57c4da33190a0a",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_HandleItemIconTextListMessage",
+      "path": "src/ov007/MenuWidget_HandleItemIconTextListMessage.c",
+      "sha256": "647044530ad9795830ef2c6df9b0bffbd243e57bdb6316ea02470182ed691a06",
+      "log_sha256": "febc544af6f05651e5f3c37244b02014ff8f90e85e45abf1a1949ea6a1d9d516",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_HandleMaskedIconListMessage",
+      "path": "src/ov007/MenuWidget_HandleMaskedIconListMessage.c",
+      "sha256": "df82f21db9794a0669b17eb4e2be10252c0c1b9c00c996f30e715643deb4e16c",
+      "log_sha256": "e3a5656998b172dbb45f4e4916c6890d9dd3ffbfe8c66cd4afd540d9ff90f7ce",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_HandleMessageRequestHostMessage",
+      "path": "src/ov007/MenuWidget_HandleMessageRequestHostMessage.c",
+      "sha256": "92c9149a42984cb80bde4e2ed5dd7b281c8451857bbf4feef7987b0103368c5b",
+      "log_sha256": "05d12932e0fb0cfba635e06f5721c52f9251714d65100d8e111f216dc34dffe0",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_InitializeEntryPreview",
+      "path": "src/ov007/MenuWidget_InitializeEntryPreview.c",
+      "sha256": "a22a9c8c0709940f3ac35dd4741a713d4e16705f7423158d4af4ba052ea5e484",
+      "log_sha256": "2997d26fbe68ce2317441b73be6237e776f049d3852aa5a29bf2c264449cb883",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_RefreshContentListView",
+      "path": "src/ov007/MenuWidget_RefreshContentListView.c",
+      "sha256": "1d23a64506c65fb22016248bf5ca7d978d6910df891fc4de25a34901de878163",
+      "log_sha256": "739dbacc3bf93e3dc66639bd08ebe6e4ed4a9cc8ff7cabcd39f29319299dad95",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_SetContentListView",
+      "path": "src/ov007/MenuWidget_SetContentListView.c",
+      "sha256": "588d569e79191d1bd8840262702bfdd70fcb5addef339106a7ed00980ede765b",
+      "log_sha256": "f1e3ad96bf478d8458e0c1f8519e00bd02ecf756fc7bf4adb65d044bbdf54e4b",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_SetContentPanelVariant",
+      "path": "src/ov007/MenuWidget_SetContentPanelVariant.c",
+      "sha256": "171c202c6710ff08c55f627855ee9b386bada059aaba28abe4e80fa6e3d9d47c",
+      "log_sha256": "9cb99771bdd2e2259ca6f83f4b2be5c02c832153f0ad4da26d752bec1b7d9f6a",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_SetUnitPreviewVisibility",
+      "path": "src/ov007/MenuWidget_SetUnitPreviewVisibility.c",
+      "sha256": "c377eb15a9ec439e6d388a92a3bb317c18e2fd67c899437d63fc2147043bb908",
+      "log_sha256": "15b215ae3deaf661c923f06d27cbfba3970c693ebe07d1c54f87397a352a1030",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_StartCellOverlayMove",
+      "path": "src/ov007/MenuWidget_StartCellOverlayMove.c",
+      "sha256": "7d17fbefb903bd7c7d944bb1f17dc60d3dad1ecd9d4f6c1a25634e5a5ec99f8a",
+      "log_sha256": "f2be81134a2b4fcc685f9f68e063c7f1cca647157215b1b5f59fd9a12c3d8d76",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_StartOscillatingCellOverlayMove",
+      "path": "src/ov007/MenuWidget_StartOscillatingCellOverlayMove.c",
+      "sha256": "a6f898dea2f727598c3793afdbbb95e3a051379f72780da828985ff0959623be",
+      "log_sha256": "38e004b2f69218f2d3151e777560a48e1aadf13d61e5e5923435fe6c7d4e3fcd",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_StepCellOverlayPosition",
+      "path": "src/ov007/MenuWidget_StepCellOverlayPosition.c",
+      "sha256": "aefa8ceaa5fae99d5f9fc5604222a0248857da3f91ee9de3d9fb62284d6c1c58",
+      "log_sha256": "c8edfa6322c026e3de8e4dadbd97ccf01156350e757bf8f6214d44255be90b56",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_StepOscillatingCellOverlayPosition",
+      "path": "src/ov007/MenuWidget_StepOscillatingCellOverlayPosition.c",
+      "sha256": "02d42433ea7a3010126d8b29c8e69ea8d87f028e56c28e73a477eedce63583f6",
+      "log_sha256": "d032325831177fe0fc1838c0db821898dfa018799f3cdb15c7fbc6b0e7bcba6f",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuWidget_SubmitHostMessageRequest",
+      "path": "src/ov007/MenuWidget_SubmitHostMessageRequest.c",
+      "sha256": "5179af3874fc701f126c6e9790d1caf652d69222ed8b80d8fe63cb199122860a",
+      "log_sha256": "d9088830fb2e756f37a38bc7db5f9b95f470c49abaa0f711c14754189deb3e76",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_02136058",
+      "path": "src/ov007/func_ov007_02136058.c",
+      "sha256": "8876c21af7ee2028cfa48b50925f2326639b1397b769f8420621636c98e55d04",
+      "log_sha256": "5827d8e2a08f7c210e733022f94575309fe79a45f21f2dbdec77c322f0c789eb",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_02139b10",
+      "path": "src/ov007/func_ov007_02139b10.c",
+      "sha256": "daaf1c2e16e2c20a2792f19c08552431a30d06b9799c067140d890fff4459130",
+      "log_sha256": "2808f61ea22b096a237ac978b26cd5e86e38f62d4546d42dcd292e940c67b922",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_02139e80",
+      "path": "src/ov007/func_ov007_02139e80.c",
+      "sha256": "8fc8d197de6399f64520d2d28a0b2e4d4504a272b12884aa7d333cfabe8babca",
+      "log_sha256": "6a69b0f8baf35b8748485f57c9cb2c0dfe222642f5b60a9f786861a2ab8ee1e3",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_0213b2bc",
+      "path": "src/ov007/func_ov007_0213b2bc.c",
+      "sha256": "d4dcf9512f1a33215d2c3b88ec48af547cdeb429c1b30502e9239b3ba3303e66",
+      "log_sha256": "d238a93f375e5d7668556a6ddca0bc087b2f9637e443853233e9c1abd99dc259",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_0213ca5c",
+      "path": "src/ov007/func_ov007_0213ca5c.c",
+      "sha256": "3d6a1e1087d81ccaebd0bdea0eefbd595ad72dbe523bde2efc471bd49fd25440",
+      "log_sha256": "6858b32ace372e1492150808f69b4773e99b40e3363efb9bc9ea3d9ae707a5de",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_0213daf0",
+      "path": "src/ov007/func_ov007_0213daf0.c",
+      "sha256": "bef5a357a625bbefb502956bc4bbb474a09865f433a3c26d3b14651b3830f709",
+      "log_sha256": "913b559d87dc2b7c54cde6005f3ced5049bc5d182bdf2ac037cb15cd40d03a12",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_0213e9b8",
+      "path": "src/ov007/func_ov007_0213e9b8.c",
+      "sha256": "2109e7412fed9bc6dd853e8bc06cadfbd642d59284aabbe4e2ec5cb2ec51186d",
+      "log_sha256": "15d22f7db1ad2c5f5105c3a44ed041283390294c2ce71bb694724ddd4763517f",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_0213ecf0",
+      "path": "src/ov007/func_ov007_0213ecf0.c",
+      "sha256": "990372e7c4ebdb19c8ac5a94022f393fd79e4696a469da0d9304ceb6d2804f80",
+      "log_sha256": "f30d9017e32afd13ae82bc1e40fc369ce52efc42cdee6327da4b907d74a4f4ed",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_02140eb8",
+      "path": "src/ov007/func_ov007_02140eb8.c",
+      "sha256": "2265585d04e00b988ecd29d1ead47991482c0faea999d87393d3829d41299fe5",
+      "log_sha256": "075a0e0e7f693228436033e6acbd19b48106829b3ea99776dedd115f1522d0ed",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_0214116c",
+      "path": "src/ov007/func_ov007_0214116c.c",
+      "sha256": "c313812e9729a1593ba2e795148f047056ecbe664962dc6f9fd63a0fbc013b8b",
+      "log_sha256": "174cd199dbc715c100f71767ffe5febc0cfd5c06c3e2ed33e245740745d95627",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov007_02141e88",
+      "path": "src/ov007/func_ov007_02141e88.c",
+      "sha256": "e25da5d665324645d7ef1b5fcff5bf16f0e820f628a8fae4057c6f0d94dd3288",
+      "log_sha256": "2d35e5a5feeb029fa1aebd8fad4b8bdaf76ead398e8a6502e076517d25ed1319",
+      "exit_code": 0
+    }
+  ],
+  "projected_only": [],
+  "registry_sha256": "9f7f8050bc8cff5a5482e7ca68d6e73a3cb9500c56574ea51a33710c899ce29b"
+}

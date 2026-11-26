@@ -1,0 +1,93 @@
+{
+  "status": "OPTIONAL_BOUNDARY_LEAD_ONLY_NO_ALIAS_OR_INSTALL_AUTHORITY",
+  "old": "data_ov007_021426ca",
+  "module": "ov007",
+  "address": "0x021426ca",
+  "old_bytes": 18,
+  "linked_witness": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/linked_candidates_0c461fa7.json",
+    "sha256": "35e32ed97f4c830e6f458039621704ed20a11b4f36904b3e581ed751be6b6cde"
+  },
+  "head": {
+    "address": "0x021426ca",
+    "bytes": 12,
+    "sha256": "b4aa634dbd256a7bca494819a8a760ac0bd435cc7c640a116dbc1ed822668c4e",
+    "role": "six u16 preview-indicator element IDs",
+    "consumer": {
+      "path": "src/ov007/MenuWidget_DrawUnitPreviewListRow.c",
+      "line": 197,
+      "loop_guard": "indicatorIndex<6",
+      "width_bytes": 2
+    }
+  },
+  "tail": {
+    "new_anonymous_address": "0x021426d6",
+    "bytes": 6,
+    "sha256": "a7982abc455304facc7bbdba6c2ff7920dc05c7ef7d9f85b87da1c971418ccb0",
+    "role": "two u16 content-list visibility element IDs followed by two raw route-comparison bytes",
+    "consumer": {
+      "path": "src/ov007/MenuWidget_HandleContentListsMessage.c",
+      "lines": [
+        127,
+        128,
+        129,
+        130
+      ],
+      "reads": [
+        {
+          "base": "data_ov007_0214260c",
+          "offset": "0xca",
+          "absolute": "0x021426d6",
+          "bytes": 2
+        },
+        {
+          "base": "data_ov007_0214260c",
+          "offset": "0xcc",
+          "absolute": "0x021426d8",
+          "bytes": 2
+        },
+        {
+          "base": "gMenuWidgetListRowVisibilityGroup0Storage",
+          "offset": "0x3ce",
+          "absolute": "0x021426da",
+          "bytes": 1
+        },
+        {
+          "base": "gMenuWidgetListRowVisibilityGroup0Storage",
+          "offset": "0x3cf",
+          "absolute": "0x021426db",
+          "bytes": 1
+        }
+      ]
+    }
+  },
+  "next_unchanged_owner": {
+    "name": "data_ov007_021426dc",
+    "address": "0x021426dc"
+  },
+  "original_literal_sites": [
+    {
+      "at": "0x0213ac24",
+      "word": "0x021426ca",
+      "consumer": "MenuWidget_DrawUnitPreviewListRow"
+    },
+    {
+      "at": "0x0213bb38",
+      "word": "0x0214260c",
+      "consumer": "MenuWidget_HandleContentListsMessage"
+    },
+    {
+      "at": "0x0213bb3c",
+      "word": "0x0214230c",
+      "consumer": "MenuWidget_HandleContentListsMessage"
+    }
+  ],
+  "configured_outgoing_from_old_owner": [],
+  "required_preservation": [
+    "All current source base identifiers and numerical offsets remain exact; no source rebase.",
+    "Exact18-byte storage, successor, sections, all byte lookups and resolved relocation addresses.",
+    "Root copied-config DSD preview is mechanical geometry only; future semantic review and guarded actual boundary/native/full-ROM proof required.",
+    "Existing whole18-byte hold and accepted10 table remain unchanged; no head/tail aliases authored here."
+  ],
+  "production_actions": 0
+}

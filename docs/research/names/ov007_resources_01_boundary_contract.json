@@ -1,0 +1,207 @@
+{
+  "status": "CONDITIONAL_FUTURE_SEMANTIC_PROPOSAL_ONLY_NO_ORDINARY_ALIAS_AUTHORITY",
+  "candidate_names_sha256": "038f0b127c7993b170b0a07bc5b71f6b90a13530a708196ab5aec743ed266c33",
+  "optional_boundary_lead": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/data_author/optional_boundary_26ca.json",
+    "sha256": "a871b33458ca4b12c3ffeab059ca7a3f70a9cce7d485aaa9c3b44ca831eac228"
+  },
+  "root_mechanical_fixture": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/boundary_dsd_fixture/receipt.json",
+    "sha256": "4b329eb93f1528e9e715a63548b3c0b94abd53fb35550b7a6796a66d23c7db27",
+    "objects": 296,
+    "normalized_relocations": 1731,
+    "unchanged_storage": true,
+    "production_writes": 0,
+    "mechanical_viability_only": true
+  },
+  "original_image_sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94",
+  "old_owner": {
+    "name": "data_ov007_021426ca",
+    "module": "ov007",
+    "address": "0x021426ca",
+    "bytes": 18,
+    "original_sha256": "84aa8f9adfce1194e16c9f32c33b60a029657c843c1eb1f602c12603ac1b7eb5",
+    "whole_owner_mixed_hold_preserved": true
+  },
+  "required_boundary": {
+    "head": {
+      "old": "data_ov007_021426ca",
+      "address": "0x021426ca",
+      "bytes": 12,
+      "original_sha256": "b4aa634dbd256a7bca494819a8a760ac0bd435cc7c640a116dbc1ed822668c4e",
+      "proposed_name": "gMenuWidgetUnitPreviewIndicatorElementIds",
+      "whole_role": "six u16 preview-indicator element IDs"
+    },
+    "tail": {
+      "new_anonymous_old": "data_ov007_021426d6",
+      "address": "0x021426d6",
+      "bytes": 6,
+      "original_sha256": "a7982abc455304facc7bbdba6c2ff7920dc05c7ef7d9f85b87da1c971418ccb0",
+      "proposed_name": "gMenuWidgetContentListsVisibilityPreset",
+      "whole_role": "two u16 content-list visibility element IDs then two raw route-comparison bytes"
+    },
+    "section": ".rodata",
+    "next_label_address": "0x021426dc",
+    "no_byte_size_or_resolved_address_change": true
+  },
+  "source_authority": [
+    {
+      "owner": "MenuWidget_DrawUnitPreviewListRow",
+      "source_path": "src/ov007/MenuWidget_DrawUnitPreviewListRow.c",
+      "source_sha256": "87302792c33cf895fae48a839688f9c0037fcd70276578c17696ec762fd90105",
+      "brief": "build/research/names/naming-pass1/ov007_resources_round_01/data_support_native/MenuWidget_DrawUnitPreviewListRow.brief.txt",
+      "brief_sha256": "902ed7247035885bc65fd58b3d95046028d45edc3a126e73641ed5be0d75383d",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "MenuWidget_HandleContentListsMessage",
+      "source_path": "src/ov007/MenuWidget_HandleContentListsMessage.c",
+      "source_sha256": "c6d84061a74f3d31a4a699dcab8e217002d9035cadb2274b6378a3ca60280d52",
+      "brief": "build/research/names/naming-pass1/ov007_resources_round_01/data_support_native/MenuWidget_HandleContentListsMessage.brief.txt",
+      "brief_sha256": "b9790ed831dd493f27b53887c28c48347cf8ba79752252caa86f2931f5228304",
+      "exit_code": 0,
+      "matched": true
+    }
+  ],
+  "configured_and_biased_original_literal_sites": [
+    {
+      "at": "0x0213ac24",
+      "word": "0x021426ca",
+      "consumer": "MenuWidget_DrawUnitPreviewListRow"
+    },
+    {
+      "at": "0x0213bb38",
+      "word": "0x0214260c",
+      "consumer": "MenuWidget_HandleContentListsMessage"
+    },
+    {
+      "at": "0x0213bb3c",
+      "word": "0x0214230c",
+      "consumer": "MenuWidget_HandleContentListsMessage"
+    }
+  ],
+  "tail_source_reads": [
+    {
+      "base": "data_ov007_0214260c",
+      "offset": "0xca",
+      "absolute": "0x021426d6",
+      "bytes": 2
+    },
+    {
+      "base": "data_ov007_0214260c",
+      "offset": "0xcc",
+      "absolute": "0x021426d8",
+      "bytes": 2
+    },
+    {
+      "base": "gMenuWidgetListRowVisibilityGroup0Storage",
+      "offset": "0x3ce",
+      "absolute": "0x021426da",
+      "bytes": 1
+    },
+    {
+      "base": "gMenuWidgetListRowVisibilityGroup0Storage",
+      "offset": "0x3cf",
+      "absolute": "0x021426db",
+      "bytes": 1
+    }
+  ],
+  "preserve_source_expressions": true,
+  "source_rebase_authorized": false,
+  "type_or_extent_inference_authorized": false,
+  "source_contracts": {
+    "head": {
+      "path": "src/ov007/MenuWidget_DrawUnitPreviewListRow.c",
+      "line": 197,
+      "guard": "indicatorIndex<6",
+      "ID_width_bytes": 2,
+      "existing_policy": "Visibility from entry indicatorCount, imageVariantThreshold and raw window flag; no category or unchecked-row repair.",
+      "loop_guard_line": 209
+    },
+    "tail": {
+      "path": "src/ov007/MenuWidget_HandleContentListsMessage.c",
+      "read_lines": [
+        127,
+        128,
+        129,
+        130
+      ],
+      "loop_lines": [
+        160,
+        172
+      ],
+      "existing_policy": "For each of two indexed elements, visibility is1 only when initArgs.f0==0 and its copied route byte equals data_ov007_02142970[1], else0. Original conversion to u8 and missing pointer validation remain."
+    }
+  },
+  "namespace_collisions": [],
+  "required_future_gates": [
+    "Independent semantic review of this exact two-row conditional table.",
+    "Refresh current source/namespace/config/linked preimages at actual future application stage.",
+    "Separately approved guarded actual12+6 boundary installation and exact linked bounds/sections/all-byte lookups/normalized-relocation verification; copied-config DSD preview alone is not installation authority.",
+    "Only afterward ordinary alias lint/projection/native/full original-ROM checks, with the biased source expressions unchanged."
+  ],
+  "uncertainty": [
+    "Raw route values and context byte do not establish a scene/enum taxonomy.",
+    "Raw indicator threshold/count/image policy is not a gameplay category.",
+    "No new C record or interleaved layout is introduced; six-byte tail is physically u16[2] then u8[2] as observed.",
+    "No claim that graph references enumerate every computed access."
+  ],
+  "ordinary_aliases_currently_authorized": 0,
+  "production_actions": 0,
+  "input_pins": {
+    "build/research/names/naming-pass1/ov007_resources_round_01/data_author/optional_boundary_26ca.json": {
+      "sha256": "a871b33458ca4b12c3ffeab059ca7a3f70a9cce7d485aaa9c3b44ca831eac228",
+      "bytes": 2902
+    },
+    "build/research/names/naming-pass1/ov007_resources_round_01/boundary_dsd_fixture/receipt.json": {
+      "sha256": "4b329eb93f1528e9e715a63548b3c0b94abd53fb35550b7a6796a66d23c7db27",
+      "bytes": 1070
+    },
+    "build/research/names/naming-pass1/ov007_resources_round_01/data_author/native_authority.json": {
+      "sha256": "68d9f45e4bc55077bfc8ce077eaf0475369fc03596ad91887957dbb111933415",
+      "bytes": 16113
+    },
+    "src/ov007/MenuWidget_DrawUnitPreviewListRow.c": {
+      "sha256": "87302792c33cf895fae48a839688f9c0037fcd70276578c17696ec762fd90105",
+      "bytes": 7311
+    },
+    "build/research/names/naming-pass1/ov007_resources_round_01/data_support_native/MenuWidget_DrawUnitPreviewListRow.brief.txt": {
+      "sha256": "902ed7247035885bc65fd58b3d95046028d45edc3a126e73641ed5be0d75383d",
+      "bytes": 548
+    },
+    "src/ov007/MenuWidget_HandleContentListsMessage.c": {
+      "sha256": "c6d84061a74f3d31a4a699dcab8e217002d9035cadb2274b6378a3ca60280d52",
+      "bytes": 12146
+    },
+    "build/research/names/naming-pass1/ov007_resources_round_01/data_support_native/MenuWidget_HandleContentListsMessage.brief.txt": {
+      "sha256": "b9790ed831dd493f27b53887c28c48347cf8ba79752252caa86f2931f5228304",
+      "bytes": 652
+    },
+    "build/research/names/naming-pass1/ov007_resources_round_01/data_support_native/receipt.json": {
+      "sha256": "97996c8fafe2f83cce8df2689b9d1524d75db0eeee821bc4234eea26af6b6325",
+      "bytes": 6047
+    },
+    "tools/renames.txt": {
+      "sha256": "14c282657f6e99d8d7cafc1fdc20cc1c0017a31c5eb718a1d7f3205357b8cede",
+      "bytes": 188162
+    },
+    "config/usa/arm9/overlays/ov007/symbols.txt": {
+      "sha256": "6493f7a866a429955919f0f24b17a719715f4ff87596aefae39bcedc358b1417",
+      "bytes": 25481
+    },
+    "build/research/names/naming-pass1/ov007_resources_round_01/data_author/reviewed_held.tsv": {
+      "sha256": "37758496ab69673eda1c8619edc08064160da7fbd4b12fa0ebfd607f098b664f",
+      "bytes": 2023
+    },
+    "build/research/names/naming-pass1/ov007_resources_round_01/data_author/hold_evidence_precision.json": {
+      "sha256": "487bdbc2c1da1bf62c973d8480784d5a0572e8425491921db71b2318c212ef07",
+      "bytes": 1647
+    },
+    "build/research/names/naming-pass1/ov007_resources_round_01/data_author/accepted.tsv": {
+      "sha256": "319662c2c724292efac22f2a058efb2b00e640e9c29a078a6df62359c88fdcf6",
+      "bytes": 2813
+    }
+  },
+  "evidence_sha256": "c6c8ff350c4500f625e1e90f4f887727fadf125b321b1d5cd213d44c5a5ccf4a"
+}

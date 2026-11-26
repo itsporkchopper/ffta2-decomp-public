@@ -1,0 +1,182 @@
+{
+  "status": "PASS",
+  "reviewed_map": "build/research/names/naming-pass1/ov007_resources_round_01/scope_independent_sdk/reviewed_map.tsv",
+  "reviewed_map_sha256": "a60e2d891aa80eacc1e9a5f3a61ba02b15ba3271bbcf5013088518e6cc1805bb",
+  "map_sha256": "a60e2d891aa80eacc1e9a5f3a61ba02b15ba3271bbcf5013088518e6cc1805bb",
+  "author_finish_sha256": "5d3d5a9f82356ee1754f95cf07f207d9ac1eb8ccf5369cc5fab71a469abcf016",
+  "root_check_receipt_sha256": "9140eda13001ad6bf6332829684465cf3fb542cdaed527684c415a8d61164fe0",
+  "mandatory_history_precision_sha256": "6fb144f80dabedd6e608a868592d5105bed2f7a1a499398aceb9f1357d3aa3ad",
+  "counts": {
+    "primary": 119,
+    "associated_tags": 11,
+    "observed": 318,
+    "selected_observations": 130,
+    "retained": 188,
+    "productive_files": 10,
+    "identifier_edits": 526,
+    "numeric_fields": 52,
+    "physical_field_parents": 14
+  },
+  "current_native_backed_models": 17,
+  "author_enclosing_artifacts_verified": 20,
+  "original_issues_or_required_map_changes": [],
+  "pins": {
+    "finish.json": {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/finish.json",
+      "sha256": "5d3d5a9f82356ee1754f95cf07f207d9ac1eb8ccf5369cc5fab71a469abcf016"
+    },
+    "root_check": {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_root_check/receipt.json",
+      "sha256": "9140eda13001ad6bf6332829684465cf3fb542cdaed527684c415a8d61164fe0"
+    },
+    "root_log": {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_root_check/rebind.log",
+      "sha256": "5cdd85339aa2795b05fbe9af923e4408c17646de277f397485e4f5c4e7248180"
+    },
+    "reviewed_map": {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_independent_sdk/reviewed_map.tsv",
+      "sha256": "a60e2d891aa80eacc1e9a5f3a61ba02b15ba3271bbcf5013088518e6cc1805bb"
+    },
+    "reconstruction": {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_independent_sdk/reconstruction.json",
+      "sha256": "8bf11714ba4bc718f99fbbfadef708eed65563aab19fc0f4ad16e14b1e921c04"
+    },
+    "retained": {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_independent_sdk/retained_declarations.json",
+      "sha256": "c854cc21e22c95ec444adb784d1f8f1e62363d3bfd598e2c1e5768b18196b9a7"
+    },
+    "fields_history": {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_independent_sdk/field_and_history_proofs.json",
+      "sha256": "1e2a98a47c757163eb70ebe144af991c941ed5d2a1da562199881bf50551481b"
+    },
+    "mandatory_history_precision": {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_independent_sdk/history_precision.json",
+      "sha256": "6fb144f80dabedd6e608a868592d5105bed2f7a1a499398aceb9f1357d3aa3ad"
+    },
+    "authority_replay": {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_independent_sdk/authority_replay.json",
+      "sha256": "6ad35864d717eb3535252e31040192d39889095f72d8b361c5bd156627e68dc5"
+    },
+    "evidence": {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_independent_sdk/evidence.md",
+      "sha256": "a83aa023f1070dc3852cf74410e2dc717494ee2ab756a7b018513ebab088be67"
+    }
+  },
+  "author_artifacts": [
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/additional_current_authority.json",
+      "sha256": "1ca28c8ae49d974ff148d037df67d56a23755b54dbccd87937883d8868920641",
+      "bytes": 3978
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/baseline/ClanPub_HandleEntryHeaderMessage.c",
+      "sha256": "4b4e02bd03f005b7aec64ed933a2b131098c02cd2d29348ee6539ef417d02263",
+      "bytes": 3378
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/baseline/MenuWidget_ApplyListRecord.c",
+      "sha256": "9d0f811535cc40d062ef17dee76e22880ccca9c1cd9560f294c13972eaf7f0ce",
+      "bytes": 390
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/baseline/MenuWidget_ApplyListSelectionState.c",
+      "sha256": "d0e8944f0711709b67fd66b395a5a337b92efb0c558c29b1a168221ee194818f",
+      "bytes": 2004
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/baseline/MenuWidget_CopyContentListsParameters.c",
+      "sha256": "25d1ff8d52a4de00d4b6a361aaa954021d0f40187c34786db6dff9a2885de2f9",
+      "bytes": 777
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/baseline/MenuWidget_CreateContentLists.c",
+      "sha256": "09e4e7537ee6d888b4e93a48c69a4a33a1ea4bb27067694be08b393864a9b88c",
+      "bytes": 769
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/baseline/MenuWidget_CreateContentPanel.c",
+      "sha256": "65966a2b62a560cb109d161960d5c54d38d033fcfe694f4fcbf7a4cbf412c4bd",
+      "bytes": 394
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/baseline/MenuWidget_CreatePresetContentLists.c",
+      "sha256": "fe3a6ed6621cd6713357a6befab1b050c973322b0180898385b19f16ad79a5b9",
+      "bytes": 598
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/baseline/MenuWidget_GetListVisibleColumnBaseIndex.c",
+      "sha256": "7fa0fb919b1ae27113285d65c9c8c88549ed1edc6ebf7ddfed38960fcdd01d57",
+      "bytes": 436
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/baseline/MenuWidget_HandleItemIconTextListMessage.c",
+      "sha256": "1e7aa444106e21ecb88e616b9a51b82b8ef8fcdfced0a9a3ba3e21cfa7af92b8",
+      "bytes": 3396
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/baseline/MenuWidget_SetTextChoiceSelection.c",
+      "sha256": "fcce4f1430cac529ebfd1cc83d3a6a045fb988329c6d5a7a2031ad06015b164b",
+      "bytes": 626
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/binding_account.json",
+      "sha256": "c834b77008353c4ce55ac9f0b25ffc4c5bd104a6dd4b612ed85fd23b34528f1b",
+      "bytes": 72190
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/current_authority.json",
+      "sha256": "66fd1807c0252303d2f1b9e820a3da59290a85b6de508ad65a972a2b93706dec",
+      "bytes": 8055
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/evidence.md",
+      "sha256": "0f630f1ff9a32c06d63872badebf6522c5de9d721b361e789a0a543171348805",
+      "bytes": 5665
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/field_spans.json",
+      "sha256": "d8532b247d845b5ecd218d065d8e16869320af68d39c2ace72f95d32c4812868",
+      "bytes": 14739
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/freeze_scope.py",
+      "sha256": "cddcb05acf1d9f486837385c03759cf1b2e2d5b4ce6ce2ebb70de6ee8fd30940",
+      "bytes": 13848
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/initial_metadata.json",
+      "sha256": "8ccdc4fea4eac883f14cd3cfbf9170d36c77372ced8c4b22fcae58263fc3a392",
+      "bytes": 20968
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/proposed_map.tsv",
+      "sha256": "a60e2d891aa80eacc1e9a5f3a61ba02b15ba3271bbcf5013088518e6cc1805bb",
+      "bytes": 18435
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/root_witness.json",
+      "sha256": "5537bf9d671cad00a5757ab03eaa5cfc3c17d563eb9053820981c1d41f9dd0b1",
+      "bytes": 642
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov007_resources_round_01/scope_author/support_authority.json",
+      "sha256": "c445e56dd6bbee4eb793baf4ffc725bc4f3ac8d645d8e3964a35adc059fd25a5",
+      "bytes": 1293
+    }
+  ],
+  "independent_derivation_before_actual_scratch_read": true,
+  "all_actual_scratch_bytes_match_independent_projection": true,
+  "all_changed_identifiers_inverse_exact": true,
+  "history": {
+    "complete_schema_tables": 93,
+    "complete_schema_observations": 13636,
+    "alias_normalized_owner_hits": 0,
+    "author_original_basis_retained": true
+  },
+  "application_requirements": [
+    "Use the exact map and original source pins; no type/layout/ABI/behavior changes.",
+    "Apply scoped substitutions before separately approved ordinary global/data aliases, and verify their composed current bytes/native/full-ROM gate.",
+    "Retain the mandatory additive history precision and all188 unselected identities."
+  ],
+  "compiler_Clang_rebind_native_Git_cache_source_config_mutations_by_peer": 0
+}

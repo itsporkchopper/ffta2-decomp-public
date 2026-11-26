@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "accepted_sha256": "0d0d795f34a2cc794170df12c912073cca765df48905c9be3a728a240f9ad1c5",
+  "held_sha256": "65e1ce2a652351f860bec7db05d959faae9aeedfa1a2ae93b481811d09edd589",
+  "author_final_metadata_sha256": "88f7d68ffdb7c4d0c42e359dc92dbdaaef28788e631a865525fba03a23268a21",
+  "author_inventory_sha256": "44d064a986ef1356c7d9e96a2b2113293aabf9607ed8f4c0f21f86526aa9cdc2",
+  "author_original_evidence_sha256": "8eaf064b639b9b20d683494fe963fbcd7f78df707f1b1dc9e14d1fae006c0a82",
+  "accepted": 17,
+  "held": 1,
+  "fixes": 0,
+  "reason_changes": 0,
+  "all18_dispositions_reviewed": true,
+  "model_source_pins_verified": 45,
+  "original_function_envelopes": 18,
+  "qualified_original_outgoing": 115,
+  "qualified_original_incoming": 27,
+  "projection": {
+    "paths": 42,
+    "source_paths": 40,
+    "whole_words": 102,
+    "moves": 17,
+    "inverse": "exact"
+  },
+  "history": "No selected-ID direct five-column prior rows; related callback holds preserved verbatim",
+  "requirements": [
+    "Apply exact accepted17 only; retain held40504 and related whole-callback historical holds",
+    "Preserve all source types/layout/ABI and qualifiers; no boundary or prototype changes",
+    "Root must compose approved scope/data effects and verify current native/full ROM outcome"
+  ],
+  "verification_limits": "Read/hash/original-byte decoding and static projection only; no reviewer native/Clang/compiler/rebind/Git/cache/production action",
+  "artifacts": {
+    "mechanical_review.json": "da3bcdf0ed548b22cf03fa1e39a3d120270b85eb4e6c739077a06186cf6f5e7f",
+    "history_review.json": "fca074adcfdbe7c381efa7d2762807f2be37a2e5f8bc2ec179af91ad4c512b56",
+    "initial_scan.json": "78acb53ae356b3279fbaae0071dcd2b53db6289b28e663274d6688535858be7c",
+    "evidence.md": "4b74b3f4f8070df85cfbf273f0177e6f1da77d28398d6d1692622184d855f35d",
+    "original_incoming_review.json": "a24eda31a44b5c5c3744987f30d6550d84a3d2c7b82db8bc30021a8a382b0709",
+    "guard_precision.json": "62e2a657d03c26f8249f0f8f5d9a3d1ac862fd43445ce70bc2647db2ae4306e1",
+    "held.tsv": "65e1ce2a652351f860bec7db05d959faae9aeedfa1a2ae93b481811d09edd589",
+    "accepted.tsv": "0d0d795f34a2cc794170df12c912073cca765df48905c9be3a728a240f9ad1c5"
+  }
+}

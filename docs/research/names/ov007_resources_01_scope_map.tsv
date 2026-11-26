@@ -1,0 +1,120 @@
+function_symbol	scope	old	new	evidence
+MenuWidget_CreateContentLists	type	Msg	MenuWidgetContentListsInitStorage	Entire zero-filled init storage; raw selectors and message policy unchanged; declared access size 0x20
+MenuWidget_CreateContentLists	field:Msg.f8	f8	stringTable	Matched parameter-copy receiver stores into content+0x1d8 for string setup; complete declared member 0x8+0x4
+MenuWidget_CreateContentLists	field:Msg.f14	f14	iconSourceData	Receiver stores whole word into+0x2f0 for icon source; complete declared member 0x14+0x4
+MenuWidget_CreateContentLists	field:Msg.f18	f18	secondaryIconSourceData	Receiver stores into+0x3f8 for secondary icon source; complete declared member 0x18+0x4
+MenuWidget_CreateContentLists	field:Msg.f1c	f1c	previewResourceLoadGroup	Receiver stores into+0x404; handle may be shared, no success/lifetime claim; complete declared member 0x1c+0x4
+MenuWidget_CreateContentLists	param:MenuWidget_CreateContentLists	d	stringTable	Original32-bit carrier copied to init+8
+MenuWidget_CreateContentLists	param:MenuWidget_CreateContentLists	g	iconSourceData	Original32-bit carrier copied to init+0x14
+MenuWidget_CreateContentLists	param:MenuWidget_CreateContentLists	h	secondaryIconSourceData	Original32-bit carrier copied to init+0x18
+MenuWidget_CreateContentLists	param:MenuWidget_CreateContentLists	i	previewResourceLoadGroup	Original32-bit carrier copied to init+0x1c
+MenuWidget_CreateContentLists	field	p	initArgs	Pointer in outer create-message word1; outer x/y remain unwritten; complete declared member 0x4+0x4
+MenuWidget_CreateContentLists	local:MenuWidget_CreateContentLists:line25	w	createMessage	Declared12-byte partial outer carrier
+MenuWidget_CreateContentLists	local:MenuWidget_CreateContentLists:line26	m	initStorage	Complete32-byte zero-filled local init record
+MenuWidget_CreateContentPanel	type	T	MenuWidgetCreateMessageStorage	Partial outer carrier with only pointer word1 written; declared access size 0xc
+MenuWidget_CreateContentPanel	field:T.p	p	initArgs	Points to original four-byte local raw selector/u16 init prefix; complete declared member 0x4+0x4
+MenuWidget_CreateContentPanel	local:MenuWidget_CreateContentPanel:line10	t	createMessage	Original outer create carrier; args and raw parameters retained
+MenuWidget_CopyContentListsParameters	type	D	MenuWidgetContentParametersAccess	Private destination view; zero-length pad3 and all raw fields preserved; declared access size 0x408
+MenuWidget_CopyContentListsParameters	type	Sr	MenuWidgetContentListsInitStorage	Exact source storage; two packed byte selectors and all padding remain unchanged; declared access size 0x20
+MenuWidget_CopyContentListsParameters	field:D.f1d8	f1d8	stringTable	Copied string table consumed by current string setup; complete declared member 0x1d8+0x4
+MenuWidget_CopyContentListsParameters	field:D.f2f0	f2f0	iconSourceData	Copied icon source consumed by current refresh; complete declared member 0x2f0+0x4
+MenuWidget_CopyContentListsParameters	field:D.f3f8	f3f8	secondaryIconSourceData	Copied secondary icon source consumed by current refresh; complete declared member 0x3f8+0x4
+MenuWidget_CopyContentListsParameters	field:D.f404	f404	previewResourceLoadGroup	Copied original group used in preview resource query; complete declared member 0x404+0x4
+MenuWidget_CopyContentListsParameters	field:Sr.e	e	stringTable	Original source word for destination+0x1d8; complete declared member 0x8+0x4
+MenuWidget_CopyContentListsParameters	field:Sr.i	i	iconSourceData	Original source word for destination+0x2f0; complete declared member 0x14+0x4
+MenuWidget_CopyContentListsParameters	field:Sr.j	j	secondaryIconSourceData	Original source word for destination+0x3f8; complete declared member 0x18+0x4
+MenuWidget_CopyContentListsParameters	field:Sr.k	k	previewResourceLoadGroup	Original source word for destination+0x404; complete declared member 0x1c+0x4
+MenuWidget_CopyContentListsParameters	param:MenuWidget_CopyContentListsParameters	d	window	Original destination access view
+MenuWidget_CopyContentListsParameters	param:MenuWidget_CopyContentListsParameters	s	initArgs	Original source record; no new allocation or validation
+MenuWidget_GetListVisibleColumnBaseIndex	type	T	MenuWidgetListSelectionAccess	Signed list coordinate access view; unused cursor-row field retained; declared access size 0xaa
+MenuWidget_GetListVisibleColumnBaseIndex	field:T.a9e	a9e	columnCount	Exact ConfigureGrid stores signed column count here; complete declared member 0x9e+0x2
+MenuWidget_GetListVisibleColumnBaseIndex	field:T.aa2	aa2	cursorColumn	Current exact normalization writer stores cursor-column residual; complete declared member 0xa2+0x2
+MenuWidget_GetListVisibleColumnBaseIndex	field:T.aa6	aa6	scrollRow	Current normalization writer stores signed base row; complete declared member 0xa6+0x2
+MenuWidget_GetListVisibleColumnBaseIndex	field:T.aa8	aa8	scrollColumn	Current normalization writer stores signed base column; complete declared member 0xa8+0x2
+MenuWidget_GetListVisibleColumnBaseIndex	param:MenuWidget_GetListVisibleColumnBaseIndex	p	window	List pointer read from original owner+0x1d8; null returns0
+MenuWidget_GetListVisibleColumnBaseIndex	param:calc	t	listState	Static inline helper uses original columnCount*scrollRow+scrollColumn+cursorColumn
+MenuWidget_GetListVisibleColumnBaseIndex	local:MenuWidget_GetListVisibleColumnBaseIndex:line15	t	listState	Original list access pointer; raw null and signed arithmetic unchanged
+MenuWidget_ApplyListSelectionState	type	It	MenuWidgetListRecordStorage	Complete declared12-byte record; raw preset/value-mode identities unchanged; declared access size 0xc
+MenuWidget_ApplyListSelectionState	type	S	MenuWidgetListRecordsAccess	Declared one-record prefix at+0x404, not runtime capacity; declared access size 0x410
+MenuWidget_ApplyListSelectionState	type	Ent	MenuWidgetListSelectionState	Complete eight-byte saved selection record; declared access size 0x8
+MenuWidget_ApplyListSelectionState	type	A	MenuWidgetSelectionStateAccess	Private owner view with one declared state record; unchecked count remains; declared access size 0xac
+MenuWidget_ApplyListSelectionState	field:It.b0	b0	presetIndex	Same raw record byte selects original image preset through ApplyListRecord; no enum labels; complete declared member 0x0+0x1
+MenuWidget_ApplyListSelectionState	field:It.b1	b1	selectionOffset	Original selected index minus visible-column base or0xff sentinel; no row-unit assertion; complete declared member 0x1+0x1
+MenuWidget_ApplyListSelectionState	field:It.w2	w2	valueCount	Original value-array loop bound and selected-index clamp; zero/underflow behavior unchanged; complete declared member 0x2+0x2
+MenuWidget_ApplyListSelectionState	field:It.w4	w4	visibleColumnBaseIndex	Current host stores GetListVisibleColumnBaseIndex result at this same offset; complete declared member 0x4+0x2
+MenuWidget_ApplyListSelectionState	field:It.w6	w6	selectedValueIndex	Original per-record value index, restored/clamped or found by value search; complete declared member 0x6+0x2
+MenuWidget_ApplyListSelectionState	field:It.p8	p8	values	Originalvoid pointer read asu8 oru16 array by raw mode; no uniform element type; complete declared member 0x8+0x4
+MenuWidget_ApplyListSelectionState	field:S.n	n	recordCount	Originalu8 number of logical records; no declared-one capacity assertion; complete declared member 0x0+0x1
+MenuWidget_ApplyListSelectionState	field:S.cur	cur	selectedRecordIndex	Originalu8 current record; u16 initial value truncation and zero-count wrap preserved; complete declared member 0x1+0x1
+MenuWidget_ApplyListSelectionState	field:S.e	e	records	Entire declared single-record prefix only; actual indices remain unchecked; complete declared member 0x404+0xc
+MenuWidget_ApplyListSelectionState	field:Ent.w0	w0	presetIndex	Rawu16 match key compared with recordu8 preset byte without new narrowing; complete declared member 0x0+0x2
+MenuWidget_ApplyListSelectionState	field:Ent.w2	w2	visibleColumnBaseIndex	Copied into record base index before original arithmetic; complete declared member 0x2+0x2
+MenuWidget_ApplyListSelectionState	field:Ent.w4	w4	preferredValue	Zero disables original value search; raw value identity is unclassified; complete declared member 0x4+0x2
+MenuWidget_ApplyListSelectionState	field:Ent.w6	w6	selectionOffset	Originalu16 offset feedsu8 offset andu16 selected index; narrowing retained; complete declared member 0x6+0x2
+MenuWidget_ApplyListSelectionState	field:A.f8a	f8a	preferredPresetIndex	Raw match key can override the initial selected record; complete declared member 0x8a+0x2
+MenuWidget_ApplyListSelectionState	field:A.f8c	f8c	initialRecordIndex	Copied tou8 current record before original clamp; complete declared member 0x8c+0x2
+MenuWidget_ApplyListSelectionState	field:A.f8e	f8e	selectionStateCount	Original iteration bound; declared state[1] is not capacity; complete declared member 0x8e+0x2
+MenuWidget_ApplyListSelectionState	field:A.ent	ent	selectionStates	Entire declared single eight-byte state prefix only; complete declared member 0x90+0x8
+MenuWidget_ApplyListSelectionState	field:A.s	s	recordStorage	Pointer to original counted record-storage view; complete declared member 0xa8+0x4
+MenuWidget_ApplyListSelectionState	param:MenuWidget_ApplyListSelectionState	a	window	Owner of original saved selection inputs
+MenuWidget_ApplyListSelectionState	local:MenuWidget_ApplyListSelectionState:line40	i	recordIndex	Index reused for preferred-record search and all-record update
+MenuWidget_ApplyListSelectionState	local:MenuWidget_ApplyListSelectionState:line41	j	stateIndex	Saved-state search index
+MenuWidget_ApplyListSelectionState	local:MenuWidget_ApplyListSelectionState:line42	k	valueIndex	Originalu16 value-search index
+MenuWidget_ApplyListSelectionState	local:MenuWidget_ApplyListSelectionState:line43	s	recordsForSelection	First loop record-storage pointer
+MenuWidget_ApplyListSelectionState	local:MenuWidget_ApplyListSelectionState:line44	post_s	recordsForUpdate	Second loop record-storage pointer
+MenuWidget_ApplyListSelectionState	local:MenuWidget_ApplyListSelectionState:line45	it	record	Current record being restored
+MenuWidget_ApplyListSelectionState	local:MenuWidget_ApplyListSelectionState:line46	en	selectionState	Current saved state record
+MenuWidget_ApplyListSelectionState	local:MenuWidget_ApplyListSelectionState:line83	v	candidateValue	Rawu32 initialized0 and loaded through mode-dependent byte/halfword view
+MenuWidget_ApplyListRecord	param:MenuWidget_ApplyListRecord	p	window	Destination owner; original record copy starts+0x88
+MenuWidget_ApplyListRecord	param:MenuWidget_ApplyListRecord	q	record	Original12-byte input and raw byte0 preset selector; range guard and third argument unchanged
+MenuWidget_SetTextChoiceSelection	type	B	MenuWidgetChoiceElementFlagAccess	Raw bit27 access prefix; bit meaning remains unclassified; declared access size 0xc
+MenuWidget_SetTextChoiceSelection	param:MenuWidget_SetTextChoiceSelection	p	window	Selector source+0x1c8 and selection destination+0x1c9
+MenuWidget_SetTextChoiceSelection	param:MenuWidget_SetTextChoiceSelection	idx	selectionIndex	Originalu32 bound test thenu8 store, no new validation
+MenuWidget_SetTextChoiceSelection	local:MenuWidget_SetTextChoiceSelection:line11	arr	choiceElements	Whole three-u32 output buffer; helper count2 still writes3 handles
+MenuWidget_SetTextChoiceSelection	local:MenuWidget_SetTextChoiceSelection:line12	n	choiceCount	Original logical count returned by element collector
+MenuWidget_SetTextChoiceSelection	local:MenuWidget_SetTextChoiceSelection:line12	i	choiceIndex	Logical choice loop index
+MenuWidget_SetTextChoiceSelection	local:MenuWidget_SetTextChoiceSelection:line21	v	notSelected	Exact local0/1 for i!=selectionIndex; destination bit27 is deliberately unnamed
+MenuWidget_CreatePresetContentLists	type	Msg	MenuWidgetPresetContentInitStorage	Whole zero-filled raw preset init record; fixed selectors1/5/3 and unknown parameters retained; declared access size 0x20
+MenuWidget_CreatePresetContentLists	field	p	initArgs	Original create-message word1 pointer; outer x/y remain unwritten; complete declared member 0x4+0x4
+MenuWidget_CreatePresetContentLists	local:MenuWidget_CreatePresetContentLists:line20	w	createMessage	Partial12-byte outer create carrier
+MenuWidget_CreatePresetContentLists	local:MenuWidget_CreatePresetContentLists:line21	m	initStorage	Complete32-byte zero-filled preset init storage
+ClanPub_HandleEntryHeaderMessage	type	S	ClanPubEntryHeaderAccess	Private handler view; signed lifecycle bits remain raw; declared access size 0x94
+ClanPub_HandleEntryHeaderMessage	type	Msg	ClanPubEntryHeaderEvent	Existing type/data fields retained; declared access size 0x8
+ClanPub_HandleEntryHeaderMessage	type	R	MenuWidgetLayoutRectAccess	Original layout rectangle prefix; declared access size 0xc
+ClanPub_HandleEntryHeaderMessage	type	H16	MenuWidgetTransitionWords	Complete original transition copy only, no data-owner boundary change; declared access size 0x10
+ClanPub_HandleEntryHeaderMessage	field:S.sub	sub	elements	Whole declared element-group byte storage passed to layout/find APIs; no new struct type; complete declared member 0x24+0x58
+ClanPub_HandleEntryHeaderMessage	field:S.f84	f84	messageOffset	Byte offset added to0xfa0 for message; complete declared member 0x84+0x1
+ClanPub_HandleEntryHeaderMessage	field:S.f85	f85	entryIndex	Constructor supplies selected index; handler displays index+1; complete declared member 0x85+0x1
+ClanPub_HandleEntryHeaderMessage	field:S.f86	f86	entryCount	Constructor supplies count; handler displays it unchanged; complete declared member 0x86+0x1
+ClanPub_HandleEntryHeaderMessage	field:S.f88	f88	cacheWasPresent	Records only whether original global cache was nonzero at initialization; not validity/ownership; complete declared member 0x88+0x4
+ClanPub_HandleEntryHeaderMessage	field:S.f8c	f8c	layoutResource	Original resource operand passed to layout selector0x10; complete declared member 0x8c+0x4
+ClanPub_HandleEntryHeaderMessage	field:S.f90	f90	resourceLoadGroup	Original ResourceLoad_Start result and destruction request; no completion/success guarantee; complete declared member 0x90+0x4
+ClanPub_HandleEntryHeaderMessage	field:R.s4	s4	x	Original signed-origin/unsigned-dimension layout operand passed to UiObj_SetRect; complete declared member 0x4+0x2
+ClanPub_HandleEntryHeaderMessage	field:R.s6	s6	y	Original signed-origin/unsigned-dimension layout operand passed to UiObj_SetRect; complete declared member 0x6+0x2
+ClanPub_HandleEntryHeaderMessage	field:R.u8	u8	width	Original signed-origin/unsigned-dimension layout operand passed to UiObj_SetRect; complete declared member 0x8+0x2
+ClanPub_HandleEntryHeaderMessage	field:R.u10	u10	height	Original signed-origin/unsigned-dimension layout operand passed to UiObj_SetRect; complete declared member 0xa+0x2
+ClanPub_HandleEntryHeaderMessage	param:ClanPub_HandleEntryHeaderMessage	a	window	Entry-header callback owner
+ClanPub_HandleEntryHeaderMessage	param:ClanPub_HandleEntryHeaderMessage	m	message	Original two-word callback carrier
+ClanPub_HandleEntryHeaderMessage	local:ClanPub_HandleEntryHeaderMessage:line63	r	layoutRect	Original layout result
+ClanPub_HandleEntryHeaderMessage	local:ClanPub_HandleEntryHeaderMessage:line64	buf	transitionWords	Complete16-byte copied transition storage
+ClanPub_HandleEntryHeaderMessage	local:ClanPub_HandleEntryHeaderMessage:line65	d	initArgs	Original byte/u32 constructor init prefix
+ClanPub_HandleEntryHeaderMessage	local:ClanPub_HandleEntryHeaderMessage:line66	flag	descriptorCount	Originalu8 count1 or0 passed to ResourceLoad_Start; not retypedBOOL
+ClanPub_HandleEntryHeaderMessage	local:ClanPub_HandleEntryHeaderMessage:line67	v	layoutResource	Original cached layout resource operand
+MenuWidget_HandleItemIconTextListMessage	type	Fl	MenuWidgetItemListFlagAccess	Signed lifecycle bits remain raw and unchanged; declared access size 0x4
+MenuWidget_HandleItemIconTextListMessage	type	Cfg	MenuWidgetLayoutRectAccess	Layout rectangle prefix; declared access size 0xc
+MenuWidget_HandleItemIconTextListMessage	type	Tbl	MenuWidgetTransitionWords	Complete transition-copy storage; declared access size 0x10
+MenuWidget_HandleItemIconTextListMessage	field:Cfg.a	a	x	Original signed-origin/unsigned-size operand forwarded to UiObj_SetRect; complete declared member 0x4+0x2
+MenuWidget_HandleItemIconTextListMessage	field:Cfg.b	b	y	Original signed-origin/unsigned-size operand forwarded to UiObj_SetRect; complete declared member 0x6+0x2
+MenuWidget_HandleItemIconTextListMessage	field:Cfg.c	c	width	Original signed-origin/unsigned-size operand forwarded to UiObj_SetRect; complete declared member 0x8+0x2
+MenuWidget_HandleItemIconTextListMessage	field:Cfg.d	d	height	Original signed-origin/unsigned-size operand forwarded to UiObj_SetRect; complete declared member 0xa+0x2
+MenuWidget_HandleItemIconTextListMessage	param:MenuWidget_HandleItemIconTextListMessage	p	window	Item-icon/text callback owner; literal data offsets unchanged
+MenuWidget_HandleItemIconTextListMessage	param:MenuWidget_HandleItemIconTextListMessage	m	message	Original raw callback carrier
+MenuWidget_HandleItemIconTextListMessage	local:MenuWidget_HandleItemIconTextListMessage:line31	fl	flags	Raw signed lifecycle flag view, no individual policy names
+MenuWidget_HandleItemIconTextListMessage	local:MenuWidget_HandleItemIconTextListMessage:line34	a	initArgs	Original init halfword/u32 access view
+MenuWidget_HandleItemIconTextListMessage	local:MenuWidget_HandleItemIconTextListMessage:line35	c	layoutRect	Original layout result
+MenuWidget_HandleItemIconTextListMessage	local:MenuWidget_HandleItemIconTextListMessage:line36	v	rowList	Element8 payload installed as list callback target
+MenuWidget_HandleItemIconTextListMessage	local:MenuWidget_HandleItemIconTextListMessage:line37	id	layoutResource	Original init+4u32 layout operand
+MenuWidget_HandleItemIconTextListMessage	local:MenuWidget_HandleItemIconTextListMessage:line56	r5	loadedResource	Original type11 resource query output, no success assumption
+MenuWidget_HandleItemIconTextListMessage	local:MenuWidget_HandleItemIconTextListMessage:line57	o	rowListState	Original list pointer at owner+0xac
+MenuWidget_HandleItemIconTextListMessage	local:MenuWidget_HandleItemIconTextListMessage:line58	base	childWindow	Original list child pointer at+0x7c carried asu32
+MenuWidget_HandleItemIconTextListMessage	local:MenuWidget_HandleItemIconTextListMessage:line59	t	transitionWords	Complete16-byte transition copy

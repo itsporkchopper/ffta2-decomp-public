@@ -1,0 +1,26 @@
+{
+  "scope": "Reason-only width/offset precision, governing the repeated group1 header wording in author evidence. All first four columns remain exact.",
+  "changes": [
+    {
+      "old": "data_ov007_02142662",
+      "author_reason": "Whole48-byte preset is an8-byte header plus four10-byte element-ID rows consumed by raw group1 display; preserve unused header word4/byte7, sentinel exits, conditional field reads and unchecked input counts without inferred content categories.",
+      "reviewed_reason": "Whole48-byte preset is an8-byte header plus four10-byte element-ID rows consumed by raw group1 display; preserve the mode1-unconsumed u16 at byte offset+4 and byte+7, sentinel exits, conditional field reads and unchecked input counts without inferred content categories."
+    }
+  ],
+  "author_accepted": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/data_author/accepted.tsv",
+    "sha256": "319662c2c724292efac22f2a058efb2b00e640e9c29a078a6df62359c88fdcf6",
+    "bytes": 2813
+  },
+  "reviewed_accepted": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/data_independent_b1/accepted.tsv",
+    "sha256": "a44e310b1400aac68f044e36d1f49fcefee99ea53966ae0c7b2c6df50fa2effa",
+    "bytes": 2840
+  },
+  "mandatory_author_hold_precision": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/data_author/hold_evidence_precision.json",
+    "sha256": "487bdbc2c1da1bf62c973d8480784d5a0572e8425491921db71b2318c212ef07",
+    "bytes": 1647
+  },
+  "originals_preserved": true
+}

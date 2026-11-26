@@ -1,0 +1,19 @@
+{
+  "status": "MANDATORY_ADDITIVE_HISTORY_BASIS_PRECISION",
+  "author_finish_sha256": "5d3d5a9f82356ee1754f95cf07f207d9ac1eb8ccf5369cc5fab71a469abcf016",
+  "preserve_original_author_basis": {
+    "tables": 91,
+    "observations": 10981,
+    "description": "Recorded author screen basis; retains all original evidence and counts as that parser basis only."
+  },
+  "independent_complete_schema_screen": {
+    "tables": 93,
+    "observations": 13636,
+    "owner_hits": 0,
+    "basis": "All durable TSV rows with at least4 columns and type/typedef/field/param/parameter/local scopes; alias-normalized; duplicate-inclusive observations, not distinct applied maps",
+    "proofs_sha256": "1e2a98a47c757163eb70ebe144af991c941ed5d2a1da562199881bf50551481b"
+  },
+  "effective_qualification": "Author91/10981 is not a claim to the complete legacy/current-schema-inclusive inventory. Peer93/13636 independently gives zero alias-normalized owner hits; no selected map/binding/type/layout/native correction.",
+  "map_sha256": "a60e2d891aa80eacc1e9a5f3a61ba02b15ba3271bbcf5013088518e6cc1805bb",
+  "original_author_artifacts_modified": false
+}
