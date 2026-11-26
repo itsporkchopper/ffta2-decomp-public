@@ -260,7 +260,7 @@ src/ov007/func_ov007_0213e738.c:
     complete
     .text       start:0x0213e738 end:0x0213e764
 
-src/ov007/func_ov007_0213e764.c:
+src/ov007/MenuWidget_StepOscillatingCellOverlayPosition.c:
     complete
     .text       start:0x0213e764 end:0x0213e7cc
 
@@ -276,7 +276,7 @@ src/ov007/func_ov007_0213d3a8.c:
     complete
     .text       start:0x0213d3a8 end:0x0213d3dc
 
-src/ov007/func_ov007_0213e7cc.c:
+src/ov007/MenuWidget_StartOscillatingCellOverlayMove.c:
     complete
     .text       start:0x0213e7cc end:0x0213e888
 
@@ -304,7 +304,7 @@ src/ov007/func_ov007_0213eb50.c:
     complete
     .text       start:0x0213eb50 end:0x0213eb7c
 
-src/ov007/func_ov007_0213eb7c.c:
+src/ov007/MenuWidget_StepCellOverlayPosition.c:
     complete
     .text       start:0x0213eb7c end:0x0213ebe4
 
@@ -324,7 +324,7 @@ src/ov007/MenuWidget_SetTextRowChildVisibility.c:
     complete
     .text       start:0x0213953c end:0x02139584
 
-src/ov007/func_ov007_0213ebe4.c:
+src/ov007/MenuWidget_StartCellOverlayMove.c:
     complete
     .text       start:0x0213ebe4 end:0x0213eca0
 
@@ -356,7 +356,7 @@ src/ov007/MenuWidget_ApplyListRecord.c:
     complete
     .text       start:0x021371d0 end:0x0213721c
 
-src/ov007/func_ov007_02139808.c:
+src/ov007/MenuWidget_SetUnitPreviewVisibility.c:
     complete
     .text       start:0x02139808 end:0x02139864
 
@@ -372,7 +372,7 @@ src/ov007/func_ov007_0213ef98.c:
     complete
     .text       start:0x0213ef98 end:0x0213efcc
 
-src/ov007/func_ov007_0213916c.c:
+src/ov007/MenuWidget_SetContentPanelVariant.c:
     complete
     .text       start:0x0213916c end:0x021391fc
 
@@ -396,7 +396,7 @@ src/ov007/MenuWidget_DrawIndexedMessageRow.c:
     complete
     .text       start:0x02137410 end:0x02137468
 
-src/ov007/func_ov007_0213a0e4.c:
+src/ov007/MenuWidget_RefreshContentListView.c:
     complete
     .text       start:0x0213a0e4 end:0x0213a268
 
@@ -452,7 +452,7 @@ src/ov007/func_ov007_0213d7ac.c:
     complete
     .text       start:0x0213d7ac end:0x0213d7bc
 
-src/ov007/func_ov007_0213d7bc.c:
+src/ov007/MenuWidget_CreateListSelectionHost.c:
     complete
     .text       start:0x0213d7bc end:0x0213d7f8
 
@@ -504,7 +504,7 @@ src/ov007/func_ov007_0213d7f8.c:
     complete
     .text       start:0x0213d7f8 end:0x0213d8f8
 
-src/ov007/func_ov007_0213f7c8.c:
+src/ov007/MenuWidget_CreateItemIconTextList.c:
     complete
     .text       start:0x0213f7c8 end:0x0213f800
 
@@ -600,7 +600,7 @@ src/ov007/func_ov007_021362b4.c:
     complete
     .text       start:0x021362b4 end:0x021362d0
 
-src/ov007/func_ov007_021362d0.c:
+src/ov007/MenuWidget_GetCompositePageView.c:
     complete
     .text       start:0x021362d0 end:0x02136304
 
@@ -648,7 +648,7 @@ src/ov007/func_ov007_0213dbe4.c:
     complete
     .text       start:0x0213dbe4 end:0x0213dc38
 
-src/ov007/func_ov007_0213dc38.c:
+src/ov007/ClanPub_CreatePresetContentLists.c:
     complete
     .text       start:0x0213dc38 end:0x0213dc44
 
@@ -712,7 +712,7 @@ src/ov007/MenuWidget_HandleCompositeMenuInput.c:
     complete
     .text       start:0x0213c774 end:0x0213c9ec
 
-src/ov007/func_ov007_02133708.c:
+src/ov007/ClanPub_BuildEntrySlotEvaluations.c:
     complete
     .text       start:0x02133708 end:0x021339c4
 
@@ -756,7 +756,7 @@ src/ov007/func_ov007_0213e2a4.c:
     complete
     .text       start:0x0213e2a4 end:0x0213e348
 
-src/ov007/func_ov007_0213e348.c:
+src/ov007/MenuWidget_InitializeEntryPreview.c:
     complete
     .text       start:0x0213e348 end:0x0213e440
 
@@ -768,7 +768,7 @@ src/ov007/ClanPub_HandleMessage.c:
     complete
     .text       start:0x02135158 end:0x02135440
 
-src/ov007/func_ov007_02135bf0.c:
+src/ov007/MenuWidget_HandleIndexedMessageHostMessage.c:
     complete
     .text       start:0x02135bf0 end:0x0213602c
 
@@ -972,11 +972,11 @@ src/ov007/MenuWidget_HandleGridListInput.c:
     complete
     .text       start:0x0213fb80 end:0x0213fdc8
 
-src/ov007/func_ov007_02136894.c:
+src/ov007/MenuWidget_BuildPreviewUnitLoadDescriptors.c:
     complete
     .text       start:0x02136894 end:0x02136964
 
-src/ov007/func_ov007_02136fd0.c:
+src/ov007/MenuWidget_ConfigureListRecordGrid.c:
     complete
     .text       start:0x02136fd0 end:0x021370c0
 
@@ -1028,7 +1028,7 @@ src/ov007/MenuWidget_SetupUnitPreviewList.c:
     complete
     .text       start:0x0213ac28 end:0x0213ad48
 
-src/ov007/func_ov007_0213d30c.c:
+src/ov007/MenuWidget_SubmitHostMessageRequest.c:
     complete
     .text       start:0x0213d30c end:0x0213d3a8
 
