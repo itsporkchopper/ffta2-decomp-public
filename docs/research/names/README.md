@@ -746,3 +746,7 @@ number lookup, the map initialization query, and the current MIDI ID
 setter. Two raw script-state operations remain held. See the
 [reviewed functions](main_high_refs_03_peer_reviewed.tsv) and
 [combined application receipt](auction_sub_and_main_global_03_apply_receipt.json).
+
+The [third Auction Sub and main ROM gate](auction_sub_and_main_global_03_full_gate.json)
+passed at `2dbd810e`. It verified 45 source hashes, 30 function extents,
+and 425 linked data exports. The rebuilt ROM was byte-identical.
