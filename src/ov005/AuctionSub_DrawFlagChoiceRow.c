@@ -8,7 +8,7 @@ extern void *UiElement_FindById(void *, s32);
 extern void UiElement_SetVisibleWithChildren(void *, u8);
 extern void UiText_SetMessage(void *, u16, s32);
 
-s32 func_ov005_02137384(O *o, void *w, s32 unused, u32 id)
+s32 AuctionSub_DrawFlagChoiceRow(O *o, void *w, s32 unused, u32 id)
 {
     P *p = o->p;
     u32 v;

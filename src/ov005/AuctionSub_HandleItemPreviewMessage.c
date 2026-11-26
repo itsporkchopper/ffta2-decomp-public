@@ -19,7 +19,7 @@ extern void UiImage_QueueTextureUpload(void *, u32, void *, u32);
 extern void UiImage_SetPaletteIndex(void *, u32);
 extern s32 Stub_ReturnZero(void *, u32);
 
-s32 func_ov005_021341ac(Obj *o, s32 *msg)
+s32 AuctionSub_HandleItemPreviewMessage(Obj *o, s32 *msg)
 {
     T16 t;
     P *p;

@@ -22,9 +22,9 @@ extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
 extern void UiList_HandleInput(void *, u32, u32, u32, u32);
 extern s32 Stub_ReturnZero(void *, s32);
-extern s32 func_ov005_02136fd8(void *, void *, void *, u32);
+extern s32 AuctionSub_DrawCounterRow(void *, void *, void *, u32);
 
-s32 func_ov005_02137160(O *o, M *m)
+s32 AuctionSub_HandleCounterListMessage(O *o, M *m)
 {
     s32 t = m->type;
     if (t > 5) goto hi;
@@ -53,7 +53,7 @@ L1:
         }
         UiObj_SetRect(o, t->s4, t->s6, t->u8, t->ua);
         o->p = *(Pc **)(UiElement_FindById((u8 *)o + 0x24, 0x15) + 0x14);
-        UiList_SetItemDrawCallback(o->p, func_ov005_02136fd8);
+        UiList_SetItemDrawCallback(o->p, AuctionSub_DrawCounterRow);
         if (o->p != 0) o->p->bb = -1;
         if (o->p != 0) o->p->b9 = 4;
         {

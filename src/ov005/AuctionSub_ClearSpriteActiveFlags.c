@@ -3,7 +3,7 @@
 extern u8 *gAuctionSub;
 
 #pragma opt_strength_reduction off
-void func_ov005_02133004(void)
+void AuctionSub_ClearSpriteActiveFlags(void)
 {
     int i = 0;
     goto cond;

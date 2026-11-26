@@ -14,9 +14,9 @@ extern void SubOam_ClearRange(s32, s32);
 extern void MenuGraphics_QueueSubOam(void);
 extern void func_ov005_02134778(s32);
 extern void MenuGraphics_ReleaseSprites(void *, s32);
-extern void func_ov005_0213343c(s32);
-extern void func_ov005_021334c4(s32);
-extern void func_ov005_021334a0(s32);
+extern void AuctionSub_ReleasePaletteAndCharacterResources(s32);
+extern void AuctionSub_ReleaseBgTilemaps(s32);
+extern void AuctionSub_ReleaseSubBg0Tilemap(s32);
 extern void func_02099e94(void);
 extern void UiTexture_Release(void);
 extern void MenuGraphics_ResetSubDisplay(void);
@@ -24,7 +24,7 @@ extern void func_020ebd50(s32);
 extern void UiResource_FreeLoadedData(void *);
 extern void Mem_Free(void *);
 
-void func_ov005_021359dc(C *c, s32 a, s32 b)
+void AuctionSub_Shutdown(C *c, s32 a, s32 b)
 {
     void *h;
     if (*(void **)(gAuctionSub + 0x44) != 0) {
@@ -69,9 +69,9 @@ void func_ov005_021359dc(C *c, s32 a, s32 b)
     MenuGraphics_QueueSubOam();
     if (a == 1) func_ov005_02134778(1);
     MenuGraphics_ReleaseSprites(gAuctionSub + 0x160, 1);
-    func_ov005_0213343c(a);
-    func_ov005_021334c4(a);
-    func_ov005_021334a0(a);
+    AuctionSub_ReleasePaletteAndCharacterResources(a);
+    AuctionSub_ReleaseBgTilemaps(a);
+    AuctionSub_ReleaseSubBg0Tilemap(a);
     func_02099e94();
     if (*(s32 *)(gAuctionSub + 0x3fc) != 0) UiTexture_Release();
     if (b == 0) {

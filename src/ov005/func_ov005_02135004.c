@@ -12,8 +12,8 @@ extern void func_ov005_02133038(s32);
 extern void func_ov005_02134778(s32);
 extern void func_ov005_02134e30(void);
 extern void func_ov005_02134f38(void *);
-extern s32 func_ov005_02134618(s32, s32, s32);
-extern s32 func_ov005_021346bc(s32, s32, s32, s32);
+extern s32 AuctionSub_CreatePositionedText(s32, s32, s32);
+extern s32 AuctionSub_CreateTextWithCentering(s32, s32, s32, s32);
 extern void func_ov005_021348cc(void *, s32);
 extern void func_ov005_02134954(void *, s32);
 extern s32 func_ov005_021335f8(void);
@@ -63,7 +63,7 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
     r8 = *(u16 **)(s0c + 0x18);
     if (b != 0) func_ov005_02134f38(r8);
     if (b != 0) {
-        s32 r = func_ov005_02134618(0x3e91, 2, 3);
+        s32 r = AuctionSub_CreatePositionedText(0x3e91, 2, 3);
         PUSH(r);
     }
     if (b != 0) {
@@ -77,7 +77,7 @@ void func_ov005_02135004(s32 a, s32 b, s32 c)
         case 0x11: icon = 0x3ea7; break;
         }
         if (icon != 0) {
-            s32 r = func_ov005_021346bc(icon, 0, 0, 1);
+            s32 r = AuctionSub_CreateTextWithCentering(icon, 0, 0, 1);
             PUSH(r);
         }
     }
@@ -158,7 +158,7 @@ b5:
             t = 5;
         }
         off = i * 4;
-        r = func_ov005_02134618(icon, t, off + 7);
+        r = AuctionSub_CreatePositionedText(icon, t, off + 7);
         PUSH(r);
         {
             s32 k = func_020e88e8(v);
@@ -187,7 +187,7 @@ b5:
                 }
             }
         have:
-            r = func_ov005_021346bc(icon, 0x13, off + 7, 0);
+            r = AuctionSub_CreateTextWithCentering(icon, 0x13, off + 7, 0);
             PUSH(r);
         }
     }

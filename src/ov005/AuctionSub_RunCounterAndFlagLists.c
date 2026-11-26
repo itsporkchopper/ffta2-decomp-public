@@ -6,8 +6,8 @@ typedef struct O { u8 pad[0x7c]; void *p; } O;
 typedef struct G { u8 pad[0x3ee]; s8 f3ee; u8 pad1[4]; s8 f3f3; s32 v3f4; } G;
 extern G *gAuctionSub;
 extern O *UiObj_Create(s32, s32, void *, s32);
-extern void func_ov005_02137160(void);
-extern void func_ov005_021376b8(void);
+extern void AuctionSub_HandleCounterListMessage(void);
+extern void AuctionSub_HandleFlagChoiceListMessage(void);
 extern void func_ov005_021374c0(void);
 extern void UiTextPanel_SetGroupOffset(s32, s32, s32);
 extern void UiTextPanel_Show(s32, s32, s32, s32);
@@ -23,14 +23,14 @@ extern void UiTextPanel_HideById(s32);
 extern void UiObj_RequestDestroy(void *);
 extern s32 UiObj_TestRegistryAbsence(void *);
 
-void func_ov005_0213788c(C *c)
+void AuctionSub_RunCounterAndFlagLists(C *c)
 {
     O *a, *b;
     u32 r;
     gAuctionSub->f3ee = 0;
     gAuctionSub->v3f4 = 1;
-    a = UiObj_Create(0, 0x1c4, func_ov005_02137160, 0);
-    b = UiObj_Create(0, 0x1c4, func_ov005_021376b8, 0);
+    a = UiObj_Create(0, 0x1c4, AuctionSub_HandleCounterListMessage, 0);
+    b = UiObj_Create(0, 0x1c4, AuctionSub_HandleFlagChoiceListMessage, 0);
     func_ov005_021374c0();
     UiTextPanel_SetGroupOffset(0, 0, -0xac);
     UiTextPanel_Show(0, 0x80, 0x3e98, 0);

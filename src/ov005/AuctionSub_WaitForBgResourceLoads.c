@@ -6,7 +6,7 @@ extern int MenuGraphics_FinishResourceLoad(u8 *);
 extern int MenuGraphics_FinishCharacterLoad(u8 *);
 extern int MenuGraphics_FinishTilemapLoad(u8 *);
 
-void func_ov005_02133388(Obj *p)
+void AuctionSub_WaitForBgResourceLoads(Obj *p)
 {
     for (;;) {
         if (MenuGraphics_FinishResourceLoad(gAuctionSub + 0x48)

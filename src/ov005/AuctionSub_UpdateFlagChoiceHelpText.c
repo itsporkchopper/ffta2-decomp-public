@@ -9,7 +9,7 @@ extern void *Msg_GetString(u16, s32, s32 *);
 extern void UiText_SetString(void *, void *, s32);
 extern void *Text_GetNextSegment(void *);
 
-void func_ov005_02137504(O *o)
+void AuctionSub_UpdateFlagChoiceHelpText(O *o)
 {
     P *p = o->p;
     u32 id;

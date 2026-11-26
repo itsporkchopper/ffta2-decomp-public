@@ -14,7 +14,7 @@ extern void MenuGraphics_DrawSubSprites(s32, void *, s32, s32, s32, s32, s32, s3
 extern void MenuGraphics_QueueSubOam(void);
 
 #pragma opt_strength_reduction off
-void func_ov005_02136b98(void)
+void AuctionSub_DrawSpriteEntries(void)
 {
     s32 i;
     SubOam_ClearRange(0, -1);

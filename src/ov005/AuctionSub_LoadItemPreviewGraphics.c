@@ -18,7 +18,7 @@ extern void memcpy(u8 *, u8 *, s32);
 extern void Mem_Free(u8 *);
 
 #pragma opt_strength_reduction off
-void func_ov005_02138b14(O *obj)
+void AuctionSub_LoadItemPreviewGraphics(O *obj)
 {
     u8 tmp[0x80];
     s32 i;

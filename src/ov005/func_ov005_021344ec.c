@@ -19,7 +19,7 @@ extern void MI_CpuFill8(void *, u32, u32);
 extern void Msg_CopyRecord(u16, void *);
 extern void func_02054034(void *, void *);
 extern s32 func_ov005_0213430c(void);
-extern s32 func_ov005_021341ac(void);
+extern s32 AuctionSub_HandleItemPreviewMessage(void);
 extern s32 func_ov005_021343f4(void);
 
 void func_ov005_021344ec(s32 unused, s32 a, s32 b)
@@ -32,7 +32,7 @@ void func_ov005_021344ec(s32 unused, s32 a, s32 b)
         *(void **)(gAuctionSub + 0x3c) = UiObj_Create(0, 0x7c, func_ov005_0213430c, 0);
     }
     if (func_ov005_021335f8() != 0) {
-        *(void **)(gAuctionSub + 0x40) = UiObj_Create(0, 0x7c, func_ov005_021341ac, 0);
+        *(void **)(gAuctionSub + 0x40) = UiObj_Create(0, 0x7c, AuctionSub_HandleItemPreviewMessage, 0);
     }
     if (*(u32 *)(gAuctionSub + 0x44) == 0) {
         *(void **)(gAuctionSub + 0x44) = UiObj_Create(0, 0x7c, func_ov005_021343f4, 0);

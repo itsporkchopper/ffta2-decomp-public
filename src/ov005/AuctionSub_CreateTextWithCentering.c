@@ -23,7 +23,7 @@ extern u32 Text_ResolveSubstitution(u32, u32 *);
 extern void Msg_GetString(u16, void *, void *);
 extern void func_02056fb4(void *);
 
-void func_ov005_021346bc(u32 a, s32 b, s32 c, u32 d)
+void AuctionSub_CreateTextWithCentering(u32 a, s32 b, s32 c, u32 d)
 {
     Req r;
 

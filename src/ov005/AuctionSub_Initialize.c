@@ -18,7 +18,7 @@ extern u16 *Scene_GetPreviousState(void);
 extern void MenuGraphics_ResetSubDisplay(void);
 extern u8 *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuFill8(void *, u32, u32);
-extern void func_ov005_02133120(s32);
+extern void AuctionSub_BeginBgResourceLoads(s32);
 extern void func_020f655c(void);
 extern void MenuGraphics_BeginResourceLoad(void *, u32, u32);
 extern s32 MenuGraphics_FinishSpriteLoad(void *);
@@ -29,7 +29,7 @@ extern s32 MenuGraphics_PollSpriteTextureTransfer(void *);
 extern s32 MenuGraphics_PollPaletteTransfer(void *);
 extern H *FileEntry_OpenAndRead(void *, s32);
 extern s32 FileEntry_GetSize(void *);
-extern void func_ov005_02133388(void *);
+extern void AuctionSub_WaitForBgResourceLoads(void *);
 extern s32 SystemData_PollLoads(void);
 extern s32 FileEntry_AreAllDone(void);
 extern void FileEntry_Close(void *);
@@ -43,14 +43,14 @@ extern u32 UiDsl_SubmitLoadDescriptor(void *);
 extern u32 UiLayout_Load(void *, s32);
 extern u8 *func_020e89a0(void);
 extern s32 func_ov005_021335f8(void);
-extern void func_ov005_02138b14(void *);
+extern void AuctionSub_LoadItemPreviewGraphics(void *);
 extern void func_ov005_02135004(s32, s32, s32);
-extern void func_ov005_02133534(void *);
+extern void AuctionSub_QueueBgResourcesAndWait(void *);
 extern void func_020e0f28(void);
 extern void Mem_Free(void *);
 
 #pragma opt_propagation off
-void func_ov005_0213563c(C *c)
+void AuctionSub_Initialize(C *c)
 {
     u8 *d;
     u8 *r4;
@@ -64,7 +64,7 @@ void func_ov005_0213563c(C *c)
     if (*Scene_GetPreviousState() != 6) MenuGraphics_ResetSubDisplay();
     gAuctionSub = Mem_AllocFromHeap(6, 0x994, 3, 1);
     MI_CpuFill8(gAuctionSub, 0, 0x994);
-    func_ov005_02133120(6);
+    AuctionSub_BeginBgResourceLoads(6);
     func_020f655c();
     d = gAuctionSub;
     MI_CpuFill8(d + 0x160, 0, 0x28);
@@ -89,7 +89,7 @@ void func_ov005_0213563c(C *c)
     h = FileEntry_OpenAndRead(gAuctionSubBetTimingGaugeBarTexturePath, 6);
     r4 = h->v;
     r8 = FileEntry_GetSize(h);
-    func_ov005_02133388(c);
+    AuctionSub_WaitForBgResourceLoads(c);
     for (;;) {
         if (SystemData_PollLoads() && FileEntry_AreAllDone()) break;
         c->cb(1);
@@ -132,9 +132,9 @@ void func_ov005_0213563c(C *c)
     lc:
         if (i < 5) goto lb;
     }
-    func_ov005_02138b14(c);
+    AuctionSub_LoadItemPreviewGraphics(c);
     func_ov005_02135004(*(s32 *)(gAuctionSub + 0x15c), 1, 0);
-    func_ov005_02133534(c);
+    AuctionSub_QueueBgResourcesAndWait(c);
     func_020e0f28();
     Mem_Free(r4);
 }

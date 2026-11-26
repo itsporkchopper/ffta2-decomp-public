@@ -18,7 +18,7 @@ extern s32 func_0201e554(void *, u32, u32, u32, u32, u32);
 extern void func_ov005_021363c8(void *, u32, u32);
 extern void UiObj_RequestDestroy(void *);
 extern s32 UiObj_TestRegistryAbsence(void *);
-extern s32 func_ov005_0213387c(void);
+extern s32 AuctionSub_HandleActionChoiceListMessage(void);
 
 s32 func_ov005_02133bd8(Obj *a)
 {
@@ -30,7 +30,7 @@ s32 func_ov005_02133bd8(Obj *a)
     u8 x0, x1, x2, x3;
 
     *(s8 *)(gAuctionSub + 0x3ef) = -1;
-    h = UiObj_Create(0, 0x1c4, func_ov005_0213387c, 0);
+    h = UiObj_Create(0, 0x1c4, AuctionSub_HandleActionChoiceListMessage, 0);
     s0 = data_021318ac.b[0];
     s1 = data_021318ac.b[1];
     s2 = data_021318ac.b[2];

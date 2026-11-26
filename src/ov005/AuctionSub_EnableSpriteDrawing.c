@@ -2,7 +2,7 @@
 
 extern u8 *gAuctionSub;
 
-void func_ov005_021330c4(void)
+void AuctionSub_EnableSpriteDrawing(void)
 {
     *(u32 *)(gAuctionSub + 0x1ac) = 1;
 }

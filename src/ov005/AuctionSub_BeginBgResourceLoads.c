@@ -18,7 +18,7 @@ extern S *gAuctionSub;
 extern void MI_CpuFill8(void *, u32, u32);
 extern void MenuGraphics_BeginResourceLoad(void *, s32, s32);
 
-void func_ov005_02133120(s32 x)
+void AuctionSub_BeginBgResourceLoads(s32 x)
 {
     B24 *p;
     B2 *r;

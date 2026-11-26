@@ -4,7 +4,7 @@ extern void Sound_PlayMenuExtEffect(u32);
 extern void Sound_PlayMenuHenseiEffect(u32);
 extern void Sound_PlayMenuEffect(void);
 
-void func_ov005_021330dc(u32 a)
+void AuctionSub_PlayMenuSound(u32 a)
 {
     if (a & 0x8000) {
         Sound_PlayMenuExtEffect(a & 0x7fff);

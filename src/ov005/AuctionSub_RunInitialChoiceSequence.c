@@ -15,7 +15,7 @@ extern void func_020ca4ac(void);
 extern void *func_ov005_0213402c(s32);
 extern s32 func_ov005_021364c8(C *, s32, void *);
 
-s32 func_ov005_021369cc(C *c, s32 a)
+s32 AuctionSub_RunInitialChoiceSequence(C *c, s32 a)
 {
     u8 x, y;
     u32 r;

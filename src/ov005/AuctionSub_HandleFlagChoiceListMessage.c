@@ -12,7 +12,7 @@ extern u8 *UiElement_FindById(void *, s32);
 extern void UiList_SetItemDrawCallback(void *, void *);
 extern void UiList_InitHitRects(void *, void *, s32, s32);
 extern void UiObj_ShowTree(void *);
-extern void func_ov005_02137504(void *);
+extern void AuctionSub_UpdateFlagChoiceHelpText(void *);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
 extern u32 Pad_GetPressed(void);
@@ -21,9 +21,9 @@ extern u32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern void UiList_HandleInput(void *, u32, u32, u32, u32);
 extern s32 Stub_ReturnZero(void *, s32);
-extern s32 func_ov005_02137384(void);
+extern s32 AuctionSub_DrawFlagChoiceRow(void);
 
-s32 func_ov005_021376b8(O *o, M *m)
+s32 AuctionSub_HandleFlagChoiceListMessage(O *o, M *m)
 {
     s32 c = m->type;
     if (c > 5) goto hi;
@@ -51,12 +51,12 @@ L1:
         }
         UiObj_SetRect(o, t->s4, t->s6, t->u8, t->ua);
         o->p = *(Pc **)(UiElement_FindById((u8 *)o + 0x24, 0x15) + 0x14);
-        UiList_SetItemDrawCallback(o->p, func_ov005_02137384);
+        UiList_SetItemDrawCallback(o->p, AuctionSub_DrawFlagChoiceRow);
         if (o->p != 0) o->p->b9 = -1;
         if (o->p != 0) o->p->b8 = -1;
         UiList_InitHitRects(o->p, (u8 *)o + 0x80, 0xffff, 0);
         if (o->p != 0) o->p->bf = 0x81;
-        func_ov005_02137504(o);
+        AuctionSub_UpdateFlagChoiceHelpText(o);
         UiObj_ShowTree(o);
         goto Lend;
     }
@@ -79,7 +79,7 @@ L12:
         goto Lend;
     }
 L13:
-    func_ov005_02137504(o);
+    AuctionSub_UpdateFlagChoiceHelpText(o);
     if (m->v != 0x8001) {
         if (m->v == 0x8002) gAuctionSub->f3f3 = 1;
     }

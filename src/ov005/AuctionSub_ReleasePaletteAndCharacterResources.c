@@ -5,7 +5,7 @@ extern void MenuGraphics_ReleaseSubBgPalette(u8 *, u32);
 extern void MenuGraphics_ReleaseSubBgCharacters(u8 *, u32, u32);
 extern void MenuGraphics_ReleaseSubObjPalette(u8 *, u32);
 
-void func_ov005_0213343c(u32 a)
+void AuctionSub_ReleasePaletteAndCharacterResources(u32 a)
 {
     MenuGraphics_ReleaseSubBgPalette(gAuctionSub + 0x48, a);
     MenuGraphics_ReleaseSubBgPalette(gAuctionSub + 0x6c, a);

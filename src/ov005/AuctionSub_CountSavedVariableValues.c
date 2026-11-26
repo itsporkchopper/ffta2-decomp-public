@@ -6,7 +6,7 @@ extern u8 *gAuctionSub;
 extern s32 SaveData_GetByteVariable(u16);
 
 #pragma opt_strength_reduction off
-void func_ov005_02135edc(void)
+void AuctionSub_CountSavedVariableValues(void)
 {
     s32 i, j, x;
     i = 0;

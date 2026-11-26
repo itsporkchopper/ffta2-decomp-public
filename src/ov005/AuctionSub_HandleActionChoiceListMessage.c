@@ -34,7 +34,7 @@ extern void UiList_HandleInput(void *, u32, u32, u32, u32);
 extern s32 Stub_ReturnZero(void *, u32);
 extern s32 func_ov005_02133614(void);
 
-s32 func_ov005_0213387c(Obj *o, s32 *msg)
+s32 AuctionSub_HandleActionChoiceListMessage(Obj *o, s32 *msg)
 {
     s32 ra[4];
     T16 t;

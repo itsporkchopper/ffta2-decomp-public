@@ -22,7 +22,7 @@ extern u32 Text_ResolveSubstitution(u32, u32 *);
 extern void Msg_GetString(u16, void *, void *);
 extern void func_02056fb4(void *);
 
-void func_ov005_02134618(int a, u32 b, int c)
+void AuctionSub_CreatePositionedText(int a, u32 b, int c)
 {
     Req r;
 

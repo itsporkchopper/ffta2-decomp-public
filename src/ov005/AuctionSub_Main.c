@@ -8,12 +8,12 @@ extern s8 data_021318a4;
 extern s8 gAuctionSubInitialBranchEntered;
 extern u8 *func_020e89a0(void);
 extern u16 *Scene_GetPreviousState(void);
-extern void func_ov005_0213563c(O *);
+extern void AuctionSub_Initialize(O *);
 extern void func_ov005_02136e74(void);
-extern void func_ov005_02133004(void);
-extern void func_ov005_021330c4(void);
+extern void AuctionSub_ClearSpriteActiveFlags(void);
+extern void AuctionSub_EnableSpriteDrawing(void);
 extern void Task_SetPostCallback(void *, void *);
-extern void func_ov005_02136b98(void);
+extern void AuctionSub_DrawSpriteEntries(void);
 extern void func_ov005_02135004(s32, s32, s32);
 extern u8 *func_020bd270(void);
 extern void func_020917dc(s32);
@@ -22,14 +22,14 @@ extern void Unit_ResolveSelector(s32);
 extern s32 func_020a48b0(void);
 extern void func_02099e50(s32, s32);
 extern s32 UiResource_AreLoadsComplete(void);
-extern s32 func_ov005_021369cc(O *, s32);
+extern s32 AuctionSub_RunInitialChoiceSequence(O *, s32);
 extern s32 func_ov005_02136afc(O *, s32);
 extern s32 func_ov005_02133bd8(O *);
 extern void SaveData_GetByteVariable(s32);
 extern void func_ov005_021361b4(void);
 extern void func_020e8964(O *, s32);
-extern void func_ov005_021359dc(O *, s32, s32);
-extern void func_ov005_0213788c(O *);
+extern void AuctionSub_Shutdown(O *, s32, s32);
+extern void AuctionSub_RunCounterAndFlagLists(O *);
 extern void SaveData_SetFlag(s32, s32);
 
 s32 AuctionSub_Main(O *obj)
@@ -39,11 +39,11 @@ s32 AuctionSub_Main(O *obj)
     u16 *p4 = Scene_GetPreviousState();
     u8 *sv;
 
-    func_ov005_0213563c(obj);
+    AuctionSub_Initialize(obj);
     func_ov005_02136e74();
-    func_ov005_02133004();
-    func_ov005_021330c4();
-    Task_SetPostCallback(obj, func_ov005_02136b98);
+    AuctionSub_ClearSpriteActiveFlags();
+    AuctionSub_EnableSpriteDrawing();
+    Task_SetPostCallback(obj, AuctionSub_DrawSpriteEntries);
     *(s32 *)(gAuctionSub + 0x15c) = 0;
     func_ov005_02135004(*(s32 *)(gAuctionSub + 0x15c), *p4 != 6, 0);
     st = 0;
@@ -59,7 +59,7 @@ s32 AuctionSub_Main(O *obj)
         *(s32 *)(gAuctionSub + 0x158) = *(u16 *)(sv + 0x25e0);
         if (gAuctionSubInitialBranchEntered == 0 && data_021318a4 == 0) {
             gAuctionSubInitialBranchEntered = 1;
-            st = func_ov005_021369cc(obj, st);
+            st = AuctionSub_RunInitialChoiceSequence(obj, st);
         } else {
             st = func_ov005_02136afc(obj, st);
         }
@@ -72,20 +72,20 @@ s32 AuctionSub_Main(O *obj)
             func_ov005_021361b4();
             func_020e8964(obj, 1);
             *(u16 *)(sv + 0x25e0) = *(s32 *)(gAuctionSub + 0x158);
-            func_ov005_021359dc(obj, 1, 0);
+            AuctionSub_Shutdown(obj, 1, 0);
             return 2;
         case 2:
-            func_ov005_0213788c(obj);
+            AuctionSub_RunCounterAndFlagLists(obj);
             break;
         case 1:
             func_020e8964(obj, 0x21);
-            func_ov005_021359dc(obj, 0, 2);
+            AuctionSub_Shutdown(obj, 0, 2);
             SaveData_SetFlag(0x711, 1);
             return 3;
         case 4:
             data_021318a4 = 0;
             gAuctionSubInitialBranchEntered = 0;
-            func_ov005_021359dc(obj, 0, 1);
+            AuctionSub_Shutdown(obj, 0, 1);
             return 1;
         }
     }

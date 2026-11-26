@@ -14,7 +14,7 @@ extern H *func_020e89a0(void);
 extern void UiNumber_SetValue(void *, s32, s32);
 extern void UiElement_SetVisibleWithChildren(void *, s32);
 
-s32 func_ov005_02136fd8(void *unused, void *w, void *unused2, u32 idx)
+s32 AuctionSub_DrawCounterRow(void *unused, void *w, void *unused2, u32 idx)
 {
     s32 n;
     u8 *t;

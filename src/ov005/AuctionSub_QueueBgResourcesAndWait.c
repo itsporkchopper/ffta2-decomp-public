@@ -9,7 +9,7 @@ extern int MenuGraphics_PollPaletteTransfer(u8 *);
 extern int MenuGraphics_PollCharacterTransfer(u8 *);
 extern int MenuGraphics_PollTilemapTransfer(u8 *);
 
-void func_ov005_02133534(Obj *p)
+void AuctionSub_QueueBgResourcesAndWait(Obj *p)
 {
     MenuGraphics_QueueSubBgPalette(gAuctionSub + 0x48);
     MenuGraphics_QueueSubBgCharacters(gAuctionSub + 0x90, 0);

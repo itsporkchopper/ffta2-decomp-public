@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern void func_ov005_021330dc(u32);
+extern void AuctionSub_PlayMenuSound(u32);
 extern u8 *AuctionSub_QueueSprite(s32, s32, s32, s32, s32);
 extern void func_ov005_0213307c(u8 *);
 
@@ -11,7 +11,7 @@ void func_ov005_02137b14(S7 *obj)
 {
     u8 *e;
     S6 *s;
-    func_ov005_021330dc(0x8019);
+    AuctionSub_PlayMenuSound(0x8019);
     s = obj->p;
     e = AuctionSub_QueueSprite(8, 0x80, (s->b << 5) + 0x60, 0, 2);
     do {
