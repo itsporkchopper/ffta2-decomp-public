@@ -1,0 +1,351 @@
+{
+  "status": "ALL8_EXACT_EXISTING_LINKED_SPANS_NO_BOUNDARY_CHANGE",
+  "linked": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/linked_baseline_1c7b72fa.json",
+    "sha256": "3585c45c40530bb372084cdfcf9410320fda1a1db6dbb73f0ebf115f7b3383fc",
+    "bytes": 41708
+  },
+  "old_all26": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/all_26_data_exacts.json",
+    "sha256": "d4bba1e87185e1ed1a0b9b6ac4ffbaf0ea7461d2fb1159ac2c1afd833ab7b44c",
+    "bytes": 2508
+  },
+  "records": [
+    {
+      "original": {
+        "owner": "data_ov013_02138204",
+        "module": "ov013",
+        "address": 34832900,
+        "linked_bytes": 4,
+        "linked_line": "02138204 00000004 N data_ov013_02138204",
+        "current_config_size_estimate": 4,
+        "incoming": [
+          {
+            "source": "func_ov013_02133f30",
+            "module": "ov013",
+            "site": 34815900,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          },
+          {
+            "source": "func_ov013_02133fa0",
+            "module": "ov013",
+            "site": 34816028,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ]
+      },
+      "decision": [
+        "data",
+        "data_ov013_02138204",
+        "gWirelessPhaseSnapshot",
+        "keep",
+        "Exact4-byte word stores the session phase in the system-state callback and is compared with the current phase by the post-sharing callback before incrementing phase ticks. Preserve existing initialization/lifetime and callback scheduling; this is a phase snapshot, not a frame counter or lock."
+      ]
+    },
+    {
+      "original": {
+        "owner": "data_ov013_0213d168",
+        "module": "ov013",
+        "address": 34853224,
+        "linked_bytes": 4,
+        "linked_line": "0213d168 00000004 N data_ov013_0213d168",
+        "current_config_size_estimate": 4,
+        "incoming": [
+          {
+            "source": "func_ov013_021333f0",
+            "module": "ov013",
+            "site": 34813112,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          },
+          {
+            "source": "func_ov013_02133fa0",
+            "module": "ov013",
+            "site": 34816024,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          },
+          {
+            "source": "Wireless_RunSessionTask",
+            "module": "ov013",
+            "site": 34817524,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ]
+      },
+      "decision": [
+        "data",
+        "data_ov013_0213d168",
+        "gWirelessConnectionPhaseBlocked",
+        "keep",
+        "Exact4-byte signed word is initialized1 and assigned0/1 from the raw WH-state3 or state2-with-no-found-parent predicate. The session bypasses normal phase dispatch while it is1 except in scan phase3, whose poll retains its existing wait/finalize branches. The name describes those actual gates, not a new error/state enumeration or general wireless availability guarantee."
+      ]
+    },
+    {
+      "original": {
+        "owner": "data_ov013_0213d16c",
+        "module": "ov013",
+        "address": 34853228,
+        "linked_bytes": 4,
+        "linked_line": "0213d16c 00000004 N data_ov013_0213d16c",
+        "current_config_size_estimate": 4,
+        "incoming": [
+          {
+            "source": "Wireless_AddFoundParent",
+            "module": "ov013",
+            "site": 34812364,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          },
+          {
+            "source": "func_ov013_0213320c",
+            "module": "ov013",
+            "site": 34812696,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          },
+          {
+            "source": "func_ov013_021333f0",
+            "module": "ov013",
+            "site": 34813116,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          },
+          {
+            "source": "Wireless_RunSessionTask",
+            "module": "ov013",
+            "site": 34817516,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ]
+      },
+      "decision": [
+        "data",
+        "data_ov013_0213d16c",
+        "gWirelessSelectedParentIndex",
+        "keep",
+        "Exact4-byte signed selection word is reset-1 before scanning, set0 whenever a new found parent is appended and used as a nonnegative stride0xc0 parent-array index by the connection poll. Preserve automatic0 selection, unchecked upper bound and -1 sentinel; no UI selection or best-parent policy claim."
+      ]
+    },
+    {
+      "original": {
+        "owner": "data_ov013_0213d170",
+        "module": "ov013",
+        "address": 34853232,
+        "linked_bytes": 20,
+        "linked_line": "0213d170 00000014 N data_ov013_0213d170",
+        "current_config_size_estimate": 20,
+        "incoming": [
+          {
+            "source": "func_ov013_02133584",
+            "module": "ov013",
+            "site": 34814180,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          },
+          {
+            "source": "func_ov013_021338fc",
+            "module": "ov013",
+            "site": 34815056,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          },
+          {
+            "source": "Wireless_BuildSendPacket",
+            "module": "ov013",
+            "site": 34815784,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          },
+          {
+            "source": "Wireless_RunSessionTask",
+            "module": "ov013",
+            "site": 34817556,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ]
+      },
+      "decision": [
+        "data",
+        "data_ov013_0213d170",
+        "",
+        "drop",
+        "Exact20-byte linked owner is only classified at +0 word (send dirty/pending), +8 u16 (session stamp) and +0xc byte (handshake step); packet builder and both handshake bodies preserve thirteen other unclassified bytes. No whole20-byte handshake-record or padding/unused/allocation inference. Keep this owner anonymous; a future bounded storage-view proposal would require explicit scope/extent semantics separately."
+      ]
+    },
+    {
+      "original": {
+        "owner": "data_ov013_0213d184",
+        "module": "ov013",
+        "address": 34853252,
+        "linked_bytes": 4,
+        "linked_line": "0213d184 00000004 N data_ov013_0213d184",
+        "current_config_size_estimate": 4,
+        "incoming": [
+          {
+            "source": "func_ov013_021338fc",
+            "module": "ov013",
+            "site": 34815064,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ]
+      },
+      "decision": [
+        "data",
+        "data_ov013_0213d184",
+        "gWirelessHandshakeParentData",
+        "keep",
+        "Exact4-byte pointer slot is cleared at child-handshake start and caches the existing aid0 shared-data pointer read for peer step bytes. Preserve stale pointer/lifetime behavior, unguarded later reads and original underdeclared void-return forwarding; this is not owned packet storage."
+      ]
+    },
+    {
+      "original": {
+        "owner": "data_ov013_0213d188",
+        "module": "ov013",
+        "address": 34853256,
+        "linked_bytes": 4,
+        "linked_line": "0213d188 00000004 N data_ov013_0213d188",
+        "current_config_size_estimate": 4,
+        "incoming": [
+          {
+            "source": "func_ov013_02133584",
+            "module": "ov013",
+            "site": 34814188,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ]
+      },
+      "decision": [
+        "data",
+        "data_ov013_0213d188",
+        "gWirelessHandshakeChildData",
+        "keep",
+        "Exact4-byte pointer slot is cleared at parent-handshake start and caches the last valid aid1..15 shared-data pointer returned by the certified finder. Preserve last-match selection, stale pointer/lifetime behavior and unguarded later reads; no first/best child, allocation or exclusive ownership claim."
+      ]
+    },
+    {
+      "original": {
+        "owner": "data_ov013_0213d18c",
+        "module": "ov013",
+        "address": 34853260,
+        "linked_bytes": 1,
+        "linked_line": "0213d18c 00000001 N data_ov013_0213d18c",
+        "current_config_size_estimate": 1,
+        "incoming": [
+          {
+            "source": "func_ov013_02133584",
+            "module": "ov013",
+            "site": 34814176,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          },
+          {
+            "source": "func_ov013_021338fc",
+            "module": "ov013",
+            "site": 34815052,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          },
+          {
+            "source": "Wireless_RunSessionTask",
+            "module": "ov013",
+            "site": 34817572,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ]
+      },
+      "decision": [
+        "data",
+        "data_ov013_0213d18c",
+        "gWirelessHandshakeStarted",
+        "keep",
+        "Exact signed byte is initialized0, set1 at either handshake start and cleared on the existing abort/timeout paths; successful paths may leave it set. Session outer timeout is tested only while this byte is0. Preserve sticky-on-success semantics and raw writes; it does not mean continuously active or completed handshake."
+      ]
+    },
+    {
+      "original": {
+        "owner": "data_ov013_0213d18d",
+        "module": "ov013",
+        "address": 34853261,
+        "linked_bytes": 1,
+        "linked_line": "0213d18d 00000001 N data_ov013_0213d18d",
+        "current_config_size_estimate": 1,
+        "incoming": [
+          {
+            "source": "func_ov013_02133584",
+            "module": "ov013",
+            "site": 34814192,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          },
+          {
+            "source": "func_ov013_021338fc",
+            "module": "ov013",
+            "site": 34815068,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          },
+          {
+            "source": "Wireless_RunSessionTask",
+            "module": "ov013",
+            "site": 34817568,
+            "kind": "load",
+            "addend": 0,
+            "ambiguous": false
+          }
+        ]
+      },
+      "decision": [
+        "data",
+        "data_ov013_0213d18d",
+        "gWirelessHandshakeCancelPollDisabled",
+        "keep",
+        "Exact signed byte gates only the session inline Pad_GetPressed/Touch_GetFlags cancellation-poll block, is set during the later handshake steps and cleared on initialization/error paths. Preserve other unconditional cancellation/error checks and sticky success behavior; no blanket input lock or guarantee that every cancellation route is disabled."
+      ]
+    }
+  ],
+  "byte_extents": [
+    4,
+    4,
+    4,
+    20,
+    4,
+    4,
+    1,
+    1
+  ],
+  "no_sizing_split_layout_or_padding_claim": true,
+  "holds": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/held.tsv",
+    "sha256": "002e16707dd4689f982ec3b8238bb465a63cf7dd488ff7b2afbbf9e51ce79373",
+    "bytes": 936
+  }
+}

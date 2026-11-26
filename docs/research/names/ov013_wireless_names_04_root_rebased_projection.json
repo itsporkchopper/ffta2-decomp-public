@@ -1,0 +1,183 @@
+{
+  "alias_pairs": {
+    "data_ov013_02138204": "gWirelessPhaseSnapshot",
+    "data_ov013_0213d168": "gWirelessConnectionPhaseBlocked",
+    "data_ov013_0213d16c": "gWirelessSelectedParentIndex",
+    "data_ov013_0213d184": "gWirelessHandshakeParentData",
+    "data_ov013_0213d188": "gWirelessHandshakeChildData",
+    "data_ov013_0213d18c": "gWirelessHandshakeStarted",
+    "data_ov013_0213d18d": "gWirelessHandshakeCancelPollDisabled",
+    "func_ov013_02133008": "Wireless_NoOpGameInfoCallback",
+    "func_ov013_0213320c": "Wireless_BeginParentOrScanAttempt",
+    "func_ov013_02133340": "Wireless_PollParentConnection",
+    "func_ov013_021333c4": "Wireless_PollParentHandshakeReady",
+    "func_ov013_021333f0": "Wireless_PollScanAndConnect",
+    "func_ov013_02133584": "Wireless_StepParentHandshake",
+    "func_ov013_021338fc": "Wireless_StepChildHandshake",
+    "func_ov013_02133f30": "Wireless_UpdateSessionSystemState",
+    "func_ov013_02133fa0": "Wireless_UpdateSessionSharingState",
+    "func_ov013_02135440": "WH_StartKeySharing",
+    "func_ov013_02135498": "WH_EndKeySharing",
+    "func_ov013_0213563c": "WH_SetGameGroupId",
+    "func_ov013_0213564c": "WH_GetLinkLevel"
+  },
+  "effects": {
+    "config/usa/arm9/overlays/ov013/delinks.txt": {
+      "after": "7bbc99ee2830a496dc91a422989bb47cd108cbdeb9278ac38336b61890fbef1f",
+      "before": "31dad0571080336b9a1a61a076bf48b36be30ac58e9c783e875d42e7ce5dcd29",
+      "projected_path": "config/usa/arm9/overlays/ov013/delinks.txt",
+      "tokens": 13
+    },
+    "config/usa/arm9/overlays/ov013/symbols.txt": {
+      "after": "01e12c0e2e767a1b62445251a1db891ffdb1ceb36e41c2c33f78c34927024591",
+      "before": "b8a4a2ea305d79a007c969467f42ff6ce127ab94b47d241c393cf970be4b5b3e",
+      "projected_path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "tokens": 20
+    },
+    "src/ov013/WH_StateOutStartChildMP.c": {
+      "after": "6ecf63a5cfc575c36361cd5e73dddc96b7cc73278012eecc9d4de2650e431ccc",
+      "before": "2cc65ad567e08066f82f43bc52e1b54eff6840b271d4ec8b66895968673c709c",
+      "projected_path": "src/ov013/WH_StateOutStartChildMP.c",
+      "tokens": 2
+    },
+    "src/ov013/WirelessManager_Finalize.c": {
+      "after": "071c9587b3f2632610baf10e8e4274d30fbf17862d06a0a2e0430b4220020ef9",
+      "before": "113a7b33247a706874e33f79f33a2c95b2fdbc718a95d844ec068a8fd9de870e",
+      "projected_path": "src/ov013/WirelessManager_Finalize.c",
+      "tokens": 2
+    },
+    "src/ov013/Wireless_AddFoundParent.c": {
+      "after": "515d40c215dac9150dbacf2061830be50225219c9a19bd7db17d4f84ced3b289",
+      "before": "fc3d5bc829bc7175f6c7d8212cf60aae25e5ffba798fec7b2186b833d52c1865",
+      "projected_path": "src/ov013/Wireless_AddFoundParent.c",
+      "tokens": 2
+    },
+    "src/ov013/Wireless_BuildSendPacket.c": {
+      "after": "73fcf8389d7c683354fd0dd4f738304ae0885063da83c5565e9a3000f6e45c3e",
+      "before": "72e66348b68bb0ba5b1007710b397876ad61c7dc60a75bff3b54814ee118e5d4",
+      "projected_path": "src/ov013/Wireless_BuildSendPacket.c",
+      "tokens": 3
+    },
+    "src/ov013/Wireless_RunSessionTask.c": {
+      "after": "6132e76532d767dbb8a11c46ee910a6f69de4c906bd19c93798878a2132e662c",
+      "before": "4fdda2e76f1990afd3c0da07c2518d96f57fee33b43f138f3c5e8be830368345",
+      "projected_path": "src/ov013/Wireless_RunSessionTask.c",
+      "tokens": 30
+    },
+    "src/ov013/Wireless_UpdateGameInfo.c": {
+      "after": "95100386009e3261b6ba25a05b8bcbbf7546fb6d8a3e44c99b465990e4aaea64",
+      "before": "4db13775cf6d885829175e729630ef88255bab4fefaf113174949395000e9e84",
+      "projected_path": "src/ov013/Wireless_UpdateGameInfo.c",
+      "tokens": 2
+    },
+    "src/ov013/func_ov013_02133008.c": {
+      "after": "205440050e38532ce0df83891f62b043c0697d3ad41ba0696950bcf0f9eee260",
+      "before": "caa17f80a2139c35cacb031aa4fecbe82ad86eb8e6646c1c93e7132efcdd3176",
+      "projected_path": "src/ov013/Wireless_NoOpGameInfoCallback.c",
+      "tokens": 1
+    },
+    "src/ov013/func_ov013_0213320c.c": {
+      "after": "3f64ade263d4216aa53fdd939cb858ae2b03b157a268e286fb8e38a6c5afbcba",
+      "before": "73cfb13f682bded4511d2f0bbc3c9d21344a69b9991c3ba9bdf0125f1e425553",
+      "projected_path": "src/ov013/Wireless_BeginParentOrScanAttempt.c",
+      "tokens": 3
+    },
+    "src/ov013/func_ov013_02133340.c": {
+      "after": "d845f3fec675ba8b016fddba85523163458666890bcdf005a84002b7f809ed59",
+      "before": "c272d980ab4d2af57b6fd28816be1833ee3af61af67977a08e52a6d92958f7fb",
+      "projected_path": "src/ov013/Wireless_PollParentConnection.c",
+      "tokens": 1
+    },
+    "src/ov013/func_ov013_021333c4.c": {
+      "after": "fa2f8d762ca1902eb383a56e8f5ebdce6898c279be6b54fb3d454f7e796b128c",
+      "before": "7e7583dbb700fa879e390b56ffb8031292a9530790047278efd40ea46a51f990",
+      "projected_path": "src/ov013/Wireless_PollParentHandshakeReady.c",
+      "tokens": 1
+    },
+    "src/ov013/func_ov013_021333f0.c": {
+      "after": "1dd35f12323e3df7ec0f29aaf3d945c20fe893de43c832cbef4836cffa8e40eb",
+      "before": "896b3160d4444f58e26a0a019ba067a5adb0c66c0cda527abca53b6cf756a34b",
+      "projected_path": "src/ov013/Wireless_PollScanAndConnect.c",
+      "tokens": 6
+    },
+    "src/ov013/func_ov013_02133584.c": {
+      "after": "44ff229f0d062ab930f182f10abff5ccb3388cd3b622a7c4a2d3aa1a5a8ed2ae",
+      "before": "80196c32efbdfdd0ca49cfb4e1db95cb6decde1bb76b314951c1c0309cb29006",
+      "projected_path": "src/ov013/Wireless_StepParentHandshake.c",
+      "tokens": 15
+    },
+    "src/ov013/func_ov013_021338fc.c": {
+      "after": "d641092c66d52b4dbe1b24700dd87b7bbed3dd789c309c1cbf6b663dc460e101",
+      "before": "84fd66974a477f71f7d10b60cecae795d379c537e7308dc37526081c24463251",
+      "projected_path": "src/ov013/Wireless_StepChildHandshake.c",
+      "tokens": 16
+    },
+    "src/ov013/func_ov013_02133f30.c": {
+      "after": "ea66d23e8830f7e1ca12635b593692eb1cbfdef2a96b7eaaeb1fad0325cd51c9",
+      "before": "dd8351a9271379bfe65715c9438bddf05f8ea34f39d7894571a6058f421f8b98",
+      "projected_path": "src/ov013/Wireless_UpdateSessionSystemState.c",
+      "tokens": 3
+    },
+    "src/ov013/func_ov013_02133fa0.c": {
+      "after": "87b4de5ec10724dc173dc1511b80960b71e7faf48a8e73c596d247d534f4d741",
+      "before": "f66c691c731f63aaf7a89d0d4f45de07ae023e1a73b9c11e14273eaa84b3076f",
+      "projected_path": "src/ov013/Wireless_UpdateSessionSharingState.c",
+      "tokens": 6
+    },
+    "src/ov013/func_ov013_02135440.c": {
+      "after": "707641de06b49387d7a582226b3d600a9d7a5e191407199fac04fe0306698d6e",
+      "before": "2748d042781736a7b2ba096b7288c6896496db2a9545c31fe68b07eee30606cb",
+      "projected_path": "src/ov013/WH_StartKeySharing.c",
+      "tokens": 1
+    },
+    "src/ov013/func_ov013_02135498.c": {
+      "after": "d628b49cdedba9008b627c520d28206b4dcd1e6edac73a435796fff2433b1fd8",
+      "before": "2016469d2bfffa6431c094d2e38ff4818a3247eaa8195615511baa91777468cc",
+      "projected_path": "src/ov013/WH_EndKeySharing.c",
+      "tokens": 1
+    },
+    "src/ov013/func_ov013_0213563c.c": {
+      "after": "750b86b6bc87da774bcf1408bdd67492578bd19e4a4a6ee681dc151aa54dde3c",
+      "before": "07f19dfa8948854ef4d1ec6f92eb7aa22b16263be1c8eda4b0fab17062966cad",
+      "projected_path": "src/ov013/WH_SetGameGroupId.c",
+      "tokens": 1
+    },
+    "src/ov013/func_ov013_0213564c.c": {
+      "after": "5e51d7fa2dfc4da6b2af736631795cec195af1c2ea4fab95158a8dc7f578c0ea",
+      "before": "8a2f60dc3a5f83b096b702200b8232d1a6df8278b18d9c07dd0cae5e46fff3f6",
+      "projected_path": "src/ov013/WH_GetLinkLevel.c",
+      "tokens": 1
+    }
+  },
+  "head": "2b0e3c77b1ec94ac0e3247ac66e66290459f9170",
+  "linked_data": {
+    "data_ov013_02138204": [
+      "02138204 00000004 N data_ov013_02138204"
+    ],
+    "data_ov013_0213d168": [
+      "0213d168 00000004 N data_ov013_0213d168"
+    ],
+    "data_ov013_0213d16c": [
+      "0213d16c 00000004 N data_ov013_0213d16c"
+    ],
+    "data_ov013_0213d184": [
+      "0213d184 00000004 N data_ov013_0213d184"
+    ],
+    "data_ov013_0213d188": [
+      "0213d188 00000004 N data_ov013_0213d188"
+    ],
+    "data_ov013_0213d18c": [
+      "0213d18c 00000001 N data_ov013_0213d18c"
+    ],
+    "data_ov013_0213d18d": [
+      "0213d18d 00000001 N data_ov013_0213d18d"
+    ]
+  },
+  "overlap_with_pack003": [
+    "config/usa/arm9/overlays/ov013/symbols.txt",
+    "src/ov013/Wireless_BuildSendPacket.c",
+    "src/ov013/Wireless_RunSessionTask.c"
+  ],
+  "prior_canonical_rows": [],
+  "table_sha256": "74d8f54069e9243f3aa1656ce897167939817ce9e5e4948aabfabbae98f701cf"
+}

@@ -1,0 +1,9 @@
+{
+  "status": "PRESERVED_PREOUTPUT_METADATA_GUARD_AND_CORRECTION",
+  "failed_helper": "check_selected_failed_ambiguous_count.py",
+  "actual_chunk": "515e61",
+  "actual_exit_code": 1,
+  "stage": "Before selected proof or production manifest output; all25 source pins and original outgoing checks had completed in memory.",
+  "precision": "Six ambiguous main CALL records exist at the shared numeric address: two in020add1c and four in020a6fd4. The original old identifier appears three times only in020add1c. Additional graph edges do not establish wireless caller roles. Neither uncertified main complete body is read or reinterpreted; no alias or repair is accepted.",
+  "new_native_compiler_replay": 0
+}

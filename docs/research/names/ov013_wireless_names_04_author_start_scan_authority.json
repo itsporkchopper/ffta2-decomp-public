@@ -1,0 +1,16 @@
+{
+  "receipt_path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack004_start_scan/receipt.json",
+  "receipt_sha256": "f5c66119cd3b419553f13a1a2e861e130fd1d457e089011974c52a2769e9ce20",
+  "records": [
+    {
+      "owner": "WH_StateOutStartScan",
+      "source_path": "src/ov013/WH_StateOutStartScan.c",
+      "source_sha256": "235c7d5b27003c8c44332feee34ae8cd7bf5f0b33f23e6fdf4455e62f7dca8d3",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack004_start_scan/WH_StateOutStartScan.brief.txt",
+      "brief_sha256": "8bf72209d899dd273106cd73e525d280fcfacb5531c2f8d2573585338d713ad8",
+      "exit_code": 0,
+      "matched": true
+    }
+  ],
+  "status": "PASS_CURRENT_NATIVE_SOURCE_BEFORE_BODY_READ"
+}

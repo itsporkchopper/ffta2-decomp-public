@@ -1,0 +1,47 @@
+{
+  "status": "PASS_ACTUAL_PACK002_LANDED_SOURCE_STAGE",
+  "initial": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/initial_metadata.json",
+    "sha256": "02d433fcac80aa394ddbeb976828352c90f4c6768b585765b573f27cba0d63b2",
+    "bytes": 55552
+  },
+  "Pack002_actual_apply": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/root_pack002_apply/receipt.json",
+    "sha256": "2c3c2265829aa7a8ec39936c64d6b0ec3a73eab956da3780bbeaa9d3591eb2b6",
+    "bytes": 16883
+  },
+  "Pack002_actual_gate": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_functions_full_gate.json",
+    "sha256": "164d0a42a4eab2134a880f14c0cd51e9227056e6a2686b18069155ae76acecec",
+    "bytes": 41950
+  },
+  "main": "4a7dcec4a5622f35cde24491bfb53ff825efeb01",
+  "changed_model_sources": [
+    "src/ov013/WM_SetParentParameter.c"
+  ],
+  "support_bridge": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/pack002_support_stage_bridge.json",
+    "sha256": "409000a900614ac90f651e006e409052bbb500ae2849eaf7b57c668b3b606354",
+    "bytes": 1523
+  },
+  "unchanged_target14": true,
+  "actual_first_guard": {
+    "chunk": "2a5b0d",
+    "exit_code": 1,
+    "stage": "After five complete decisive receiver captures/readouts; sixth WM_SetParentParameter current source hash differed during actual Pack002 alias apply, before sixth source copy/body read.",
+    "raw_stderr_separate_file": false,
+    "diagnostic": "AssertionError in initial inline current-source equality guard",
+    "production_or_compiler_actions": 0
+  },
+  "actual_recovery": {
+    "chunk": "72d144",
+    "exit_code": 0,
+    "method": "Read exact7da5c421 Git content, verify all7 fresh native hashes, preserve original source copies, then pin actual Root two-identifier current bridge.",
+    "helper": {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/capture_decisive7.py",
+      "sha256": "5dead6cae45b2c3e034e850b501fd5ca03c7c82ca01f9f78071dad351f19cd3a",
+      "bytes": 1840
+    }
+  },
+  "pending_Pack003": "No actual Pack003 apply has been incorporated. Expected code overlap only Wireless_RunSessionTask and Wireless_BuildSendPacket plus OV013 symbols config. Recompose only from exact future actual receipt if applied."
+}

@@ -1,0 +1,32 @@
+{
+  "status": "ONE_AGREED_REASON_ONLY_PRECISION",
+  "author_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/early_out.tsv",
+    "sha256": "74d8f54069e9243f3aa1656ce897167939817ce9e5e4948aabfabbae98f701cf",
+    "bytes": 8911
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/reviewed.tsv",
+    "sha256": "96014f06b8e0851df38af014c299fb94379385c0ac35a025f47344d0b8c2d03c",
+    "bytes": 9002
+  },
+  "old_row": [
+    "func",
+    "func_ov013_02133584",
+    "Wireless_StepParentHandshake",
+    "keep",
+    "Parent-path phase5 polls the last valid child shared-data entry, publishes the original four numbered step bytes through send-state fields and advances on matching peer bytes, with randomized initial wait and existing timeout/finalize/result branches. Preserve fallthrough, stale cached pointer, unchecked reads, signed counters, 1.5*b final wait arithmetic and parent-specific return polarity; step codes are not assigned gameplay meanings."
+  ],
+  "new_row": [
+    "func",
+    "func_ov013_02133584",
+    "Wireless_StepParentHandshake",
+    "keep",
+    "Parent-path phase5 polls the last valid child shared-data entry, publishes the original four numbered step bytes through send-state fields and advances on matching peer bytes, with randomized initial wait and existing timeout/finalize/result branches. Preserve fallthrough, stale cached pointer, unchecked reads, signed counters, exact (s32)((u32)b + (u32)(b / 2)) final wait arithmetic, with signed division truncating toward zero and u32 wrapping and parent-specific return polarity; step codes are not assigned gameplay meanings."
+  ],
+  "all_first_four_columns_and_row_order_exact": true,
+  "all_other21_rows_exact": true,
+  "agreement": "Author B1 explicitly agreed exact expression and preservation of original74d8 table.",
+  "names_changed": 0,
+  "source_changes": 0
+}

@@ -1,0 +1,21 @@
+{
+  "actual_first_exit": 1,
+  "actual_chunk": "f9d762",
+  "stage": "After complete25-model/source/ROM construction and history output, before ABI metadata file; direct-B shape guard wrongly assumed first MOV and last B.",
+  "actual_raw_words": [
+    "0xe59fc004",
+    "0xe3a00000",
+    "0xe12fff1c",
+    "0x02133330"
+  ],
+  "actual_shape": "LDR ip literal; MOV r0,0; BX ip; target literal. Tail forwarding remains supported; no direct B instruction.",
+  "failed_helper": "failed_direct_branch_guard/build_final_core.py",
+  "failed_partial_outputs": [
+    "complete_models_ROM.json",
+    "stage_and_chronology.json",
+    "history_and_role_limits.json"
+  ],
+  "correction": "Exact four-word literal/BX thunk guard; retained original source/prototypes/ROM and all names.",
+  "compiler_native_source_actions": 0,
+  "raw_stderr_separate_file": false
+}

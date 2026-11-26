@@ -647,3 +647,11 @@ files matched. See the [reviewed table](ov013_wireless_data_03_peer_reviewed.tsv
 The [third wireless data ROM gate](ov013_wireless_data_03_full_gate.json)
 passed at `2b0e3c77`. The rebuilt ROM was byte-identical, with five source
 hashes and 411 linked data exports verified.
+
+The fourth OV013 wireless pass names 13 functions and seven data labels
+for connection attempts, the parent and child handshake, key sharing,
+and session state. The review refined the parent wait explanation and
+retained two holds, including the shared-address overlay-7 calls. The
+19 affected C files matched. See the [reviewed table](ov013_wireless_names_04_peer_reviewed.tsv),
+[independent review](ov013_wireless_names_04_peer_verdict.json), and
+[application receipt](ov013_wireless_names_04_root_apply_receipt.json).

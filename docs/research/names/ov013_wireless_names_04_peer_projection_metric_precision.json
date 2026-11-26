@@ -1,0 +1,9 @@
+{
+  "status": "PRESERVED_OWN_PREOUTPUT_METRIC_GUARD_AND_ACTUAL_RENAME_CONTRACT",
+  "failed_helper": "check_selected_failed_projection_count.py",
+  "actual_chunk": "2400dc",
+  "actual_exit_code": 1,
+  "partial_execution_session": 50806,
+  "stage": "After source/ROM checks and lexical computation, before output manifest/proof.",
+  "precision": "tools/rename.py applies whole-word replacements including comments. Independent noncomment lexical scan counts129; the existing explanatory comment in Wireless_RunSessionTask adds one selected data_ov013_0213d16c word, so actual ordinary rename projection is130. Both metrics are preserved. All21 broad projected hashes are compared to actual Root preflight; no non-name text change or compiler/native replay."
+}

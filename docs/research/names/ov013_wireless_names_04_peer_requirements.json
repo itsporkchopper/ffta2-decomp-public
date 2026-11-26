@@ -1,0 +1,96 @@
+{
+  "status": "MANDATORY_EXACT_PEER_EVIDENCE_FOR20_ALIASES_TWO_HOLDS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/final_metadata.json",
+    "sha256": "f9705519c37e023bfa6d9cb7667b4f19076e97cea9e756c01aecfd0e2f3acff9",
+    "bytes": 2670
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/inventory.tsv",
+    "sha256": "12e05171feb3bc50b71478890b1fce81ea3ea2dd7e4fb76bdf9afe47d1039e6d",
+    "bytes": 31869
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/requirements.json",
+    "sha256": "ea7a324bdea35dcb5dd38815826c29d5ae30a8b22ab53145aca4efe06c77f206",
+    "bytes": 6777
+  },
+  "reviewed_table_sha256": "96014f06b8e0851df38af014c299fb94379385c0ac35a025f47344d0b8c2d03c",
+  "required_peer_artifacts": [
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/reviewed.tsv",
+      "sha256": "96014f06b8e0851df38af014c299fb94379385c0ac35a025f47344d0b8c2d03c",
+      "bytes": 9002
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/accepted.tsv",
+      "sha256": "fb43dba23a404a76fb4a9b0961a817d8798fc0805ad4705fb20a651aab4de055",
+      "bytes": 8066
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/held.tsv",
+      "sha256": "002e16707dd4689f982ec3b8238bb465a63cf7dd488ff7b2afbbf9e51ce79373",
+      "bytes": 936
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/reason_erratum.json",
+      "sha256": "acf4f85256cd121e52b954e9a65a03238ed639804e3b0227858a7bc01847c3b5",
+      "bytes": 1971
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/semantic_review.json",
+      "sha256": "41d3d01159207246e053de93b825d65dceb86ecb6113dd055b32d174e4edd202",
+      "bytes": 3371
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/selected_proofs.json",
+      "sha256": "f42f7c43e6305d1c800b5412891ac5bb9ce54a12b550277fd54f5718fb231ba3",
+      "bytes": 119669
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/enclosing_proofs.json",
+      "sha256": "3b8806eacdbef1d56726147e81082f46cdb3166e1f9e016c662d0513ff9ed15d",
+      "bytes": 23453
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/qualified_hold_precision.json",
+      "sha256": "b017392c1618ac6827b923e8e34359bb1b2f8d6de7f3ebba96bd345ed10fac8c",
+      "bytes": 706
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/projection_metric_precision.json",
+      "sha256": "c180105ba2ee032f9d714c78f5366f8a401116edae0d86177c9532c09453b1d0",
+      "bytes": 758
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/pack003_stage_precision.json",
+      "sha256": "3b8ceb65b84554cc0318fa273497b381c01ad0b1c7501e1a349d46559d413d48",
+      "bytes": 725
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/word_representation_precision.json",
+      "sha256": "5f04bb28fbdb949132cfaeb5190e04e1e713c2f962af7e9a4600edcac65fc86b",
+      "bytes": 667
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/canonical_append_precision.json",
+      "sha256": "d853356980a9b42a3079b80e819139108381287473b02634d9c190f59d4a2875",
+      "bytes": 948
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/report.md",
+      "sha256": "718a80ace5f9103098347675b466657c57675bfaef7da676f8b553e1509994e9",
+      "bytes": 2035
+    }
+  ],
+  "preserve_author_early_and_final_bytes": true,
+  "old_research_drop_preserved_no_revival": true,
+  "both_holds_not_accepted_or_repaired": true,
+  "exact_parent_wait_and_comment_metric_precisions_required": true,
+  "Root_application_obligations": [
+    "Use only twenty accepted reviewed pairs; current exact source/config hashes must match composed stage.",
+    "Preserve both holds and all raw types,widths,ABI,flags,bounds and pointer assumptions.",
+    "Perform ordinary rename and exact native/source projection with final byte-identical full ROM gate."
+  ],
+  "no_replay_needed_for_completed_evidence": true
+}

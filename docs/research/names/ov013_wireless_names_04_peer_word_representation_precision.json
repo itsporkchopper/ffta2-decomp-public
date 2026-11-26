@@ -1,0 +1,9 @@
+{
+  "status": "PRESERVED_PREOUTPUT_REPRESENTATION_GUARD_CORRECTION",
+  "failed_helper": "finalize_failed_word_spelling.py",
+  "actual_chunk": "576d76",
+  "actual_exit_code": 1,
+  "stage": "Author167 inventory and envelope checks passed; string-spelling comparison of original words stopped before final proof/report/verdict writes.",
+  "precision": "Author words use fixed eight-digit hex; peer words use canonical hex without leading zeroes. Compare parsed u32 values at the exact source site. Independent normalized comparison confirms all215 actual outgoing words exact. No new graph/compiler/native replay or source issue.",
+  "corrected_helper": "finalize.py"
+}

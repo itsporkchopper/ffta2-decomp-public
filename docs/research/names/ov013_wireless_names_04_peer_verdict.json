@@ -1,0 +1,42 @@
+{
+  "status": "PASS",
+  "scope": "EXACT20_OV013_PACK004_ALIASES_TWO_UNCHANGED_HOLDS",
+  "author_table_sha256": "74d8f54069e9243f3aa1656ce897167939817ce9e5e4948aabfabbae98f701cf",
+  "reviewed_table_sha256": "96014f06b8e0851df38af014c299fb94379385c0ac35a025f47344d0b8c2d03c",
+  "accepted_table_sha256": "fb43dba23a404a76fb4a9b0961a817d8798fc0805ad4705fb20a651aab4de055",
+  "author_metadata_sha256": "f9705519c37e023bfa6d9cb7667b4f19076e97cea9e756c01aecfd0e2f3acff9",
+  "author_inventory_sha256": "12e05171feb3bc50b71478890b1fce81ea3ea2dd7e4fb76bdf9afe47d1039e6d",
+  "author_frozen_artifacts": 167,
+  "accepted": 20,
+  "function_aliases": 13,
+  "data_aliases": 7,
+  "held": 2,
+  "names_or_pair_changes": 0,
+  "reason_only_precisions": 1,
+  "selected_proofs": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/selected_proofs.json",
+    "sha256": "f42f7c43e6305d1c800b5412891ac5bb9ce54a12b550277fd54f5718fb231ba3",
+    "bytes": 119669
+  },
+  "enclosing_proofs": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/enclosing_proofs.json",
+    "sha256": "3b8806eacdbef1d56726147e81082f46cdb3166e1f9e016c662d0513ff9ed15d",
+    "bytes": 23453
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/durable_requirements.json",
+    "sha256": "39bd7a6caf4a17768b81ecfc73d450ee9725a00b28c1ac48d5a873c47330650b",
+    "bytes": 4774
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/report.md",
+    "sha256": "718a80ace5f9103098347675b466657c57675bfaef7da676f8b553e1509994e9",
+    "bytes": 2035
+  },
+  "current_landed_Pack003_proof": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_data_full_gate.json",
+    "sha256": "c35e44f467f3445bb13942ea9074ae767aa7b1cfe77bb70492dd0e9e146059fd",
+    "bytes": 38742
+  },
+  "no_production_application_or_Pack004_ROM_result_claimed": true
+}

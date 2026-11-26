@@ -1,0 +1,20 @@
+{
+  "status": "AUTHOR_REASON_ONLY_EXACT_ARITHMETIC_QUALIFICATION",
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/out.tsv",
+    "sha256": "74d8f54069e9243f3aa1656ce897167939817ce9e5e4948aabfabbae98f701cf",
+    "bytes": 8911
+  },
+  "old": "func_ov013_02133584",
+  "new": "Wireless_StepParentHandshake",
+  "original_phrase": "1.5*b final wait arithmetic",
+  "governing_source_expression": "(s32)((u32)b + (u32)(b / 2))",
+  "governing_meaning": "b/2 is signed division truncating toward zero, then cast to u32 before u32 addition/wrap and final s32 conversion. No floating-point multiplication or overflow-free mathematical1.5*b identity is asserted.",
+  "source": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/sources/src/ov013/func_ov013_02133584.c",
+    "sha256": "80196c32efbdfdd0ca49cfb4e1db95cb6decde1bb76b314951c1c0309cb29006",
+    "bytes": 4151
+  },
+  "source_line": 93,
+  "scope": "Governs the exact original reason and repeated evidence without modifying the frozen table,names,actions,source or ABI. Peer reviewed row may state this expression explicitly."
+}

@@ -1,0 +1,32 @@
+{
+  "status": "PASS_EXACT_TWO_IDENTIFIER_SUPPORT_PROJECTION_AFTER_REAL_ROOT_NATIVE_APPLY",
+  "apply": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/root_pack002_apply/receipt.json",
+    "sha256": "2c3c2265829aa7a8ec39936c64d6b0ec3a73eab956da3780bbeaa9d3591eb2b6",
+    "bytes": 16883
+  },
+  "old": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/support/src/ov013/WM_SetParentParameter.c",
+    "sha256": "c481a6c9b5b2764f7f5df9c93ed2cdb4b6b9852bbd940ca3d0186aae115b157e",
+    "bytes": 933
+  },
+  "current": {
+    "path": "src/ov013/WM_SetParentParameter.c",
+    "sha256": "4c7c15e5f39b8f09b2dc1850fd72497fb0c28dbceeb4e706779daaad302730c2",
+    "bytes": 939
+  },
+  "copy": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/current_support/src/ov013/WM_SetParentParameter.c",
+    "sha256": "4c7c15e5f39b8f09b2dc1850fd72497fb0c28dbceeb4e706779daaad302730c2",
+    "bytes": 939
+  },
+  "actual_effect": {
+    "projected_path": "src/ov013/WM_SetParentParameter.c",
+    "before": "c481a6c9b5b2764f7f5df9c93ed2cdb4b6b9852bbd940ca3d0186aae115b157e",
+    "after": "4c7c15e5f39b8f09b2dc1850fd72497fb0c28dbceeb4e706779daaad302730c2",
+    "tokens": 2
+  },
+  "target14_all_original": true,
+  "early14target_overlap": 0,
+  "history": "Actual inline guard2a5b0d stopped before reading sixth support during application; corrected immutable-git retrieval72d144 passed all7. No author compiler/native/body change."
+}

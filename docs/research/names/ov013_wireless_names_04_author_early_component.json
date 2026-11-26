@@ -1,0 +1,76 @@
+{
+  "status": "EARLY20_SUPPORTED_TWO_PRECISE_HOLDS_PENDING_INDEPENDENT_REVIEW",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/early_out.tsv",
+    "sha256": "74d8f54069e9243f3aa1656ce897167939817ce9e5e4948aabfabbae98f701cf",
+    "bytes": 8911
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/early_accepted.tsv",
+    "sha256": "4a887ef2b464c2ee48c117f206b8bb8477a5fd4d3818cc044cdd4833761d778f",
+    "bytes": 7975
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/early_held.tsv",
+    "sha256": "002e16707dd4689f982ec3b8238bb465a63cf7dd488ff7b2afbbf9e51ce79373",
+    "bytes": 936
+  },
+  "counts": {
+    "targets": 22,
+    "function_targets": 14,
+    "function_keeps": 13,
+    "function_holds": 1,
+    "data_targets": 8,
+    "data_keeps": 7,
+    "data_holds": 1,
+    "complete_models": 25
+  },
+  "initial": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/initial_metadata.json",
+    "sha256": "02d433fcac80aa394ddbeb976828352c90f4c6768b585765b573f27cba0d63b2",
+    "bytes": 55552
+  },
+  "three_exact_reused_receivers": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/three_current_receivers_reuse.json",
+    "sha256": "f0dccc19dca06b59d9104d08db5f88a06cc69a41e2a7f9bdf4487a1db50ad58b",
+    "bytes": 1949
+  },
+  "decisive7": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/decisive7_authority.json",
+    "sha256": "d2d344a057aaea79d9c86297ea61722a35cfa7195241fcec6ecb72b74c432b1d",
+    "bytes": 7148
+  },
+  "last_scan": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/start_scan_authority.json",
+    "sha256": "a0ff41aeedb17042afddadabbc7958328f71e74dc32f410da2450a6453f8bad1",
+    "bytes": 831
+  },
+  "actual_Pack002_support_stage": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/pack002_support_stage_bridge.json",
+    "sha256": "409000a900614ac90f651e006e409052bbb500ae2849eaf7b57c668b3b606354",
+    "bytes": 1523
+  },
+  "fresh_decisive_receivers": [
+    "Wireless_UpdateGameInfo",
+    "Wireless_GetSharedData",
+    "Wireless_FindChildSharedData",
+    "Wireless_GetParentSharedData",
+    "WH_StateInSetParentParam",
+    "WM_SetParentParameter",
+    "WH_StateInEndChildMP",
+    "WH_StateOutStartScan"
+  ],
+  "history": [
+    {
+      "file": {
+        "path": "docs/research/names/ov013_wireless_2026-11-25.tsv",
+        "sha256": "ea960313409577d663f90d4d2065d58c9796367ab24ae5babed89cef89553e25",
+        "bytes": 35930
+      },
+      "line": 106,
+      "row": "func\tfunc_ov013_021358a0\t\tdrop\tReturns WM_MeasureChannel(callback, 3, 17, channel, 30), wh.c's measure helper (WirelessManager_RequestChannelMeasurement fits), but src/main/func_020add1c.c declares this symbol for its one-argument overlays(7,13) call that is ov007 ClanPub_HasValueInOtherEntries, so repoint that extern before naming it.",
+      "row_sha256": "75b085c4ad37699a92f7f25ba764127681bf87059459467d78acb2da59ad73c6"
+    }
+  ],
+  "no_new_native_compiler_source_variants_Git_production_actions": true
+}

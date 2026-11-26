@@ -1,0 +1,58 @@
+{
+  "status": "PASS20_OPERATION_OR_STORAGE_NAMES_TWO_UNCHANGED_HOLDS",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/reviewed.tsv",
+    "sha256": "96014f06b8e0851df38af014c299fb94379385c0ac35a025f47344d0b8c2d03c",
+    "bytes": 9002
+  },
+  "selected_proof": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_independent_review8/selected_proofs.json",
+    "sha256": "f42f7c43e6305d1c800b5412891ac5bb9ce54a12b550277fd54f5718fb231ba3",
+    "bytes": 119669
+  },
+  "counts": {
+    "function_aliases": 13,
+    "data_aliases": 7,
+    "held": 2,
+    "complete_models": 25
+  },
+  "source_contracts": [
+    "Parent/child roles are grounded in actual session phase callers and aid0 versus last valid aid1..15 pointer getters. No delivery/authentication/completion claim.",
+    "Parent wait expression is exactly signed b/2 followed by unsigned addition and cast; step counters and opposing return polarities stay fixed.",
+    "Parent handshake readiness tests low3 raw bits at shared-data byte9; matching builder writes its phase1 predicate there. No exclusive enum or validity guarantee.",
+    "Selected parent index keeps -1 and automatic0 writes, nonnegative-only check, unchecked upper bound and0xc0 stride.",
+    "Handshake pointer globals are four-byte pointer slots; allocation, ownership and freshness are unproved. Getter with no-formal void declaration preserves physical r0 through actual LDR ip/MOV r0,0/BX ip tail thunk.",
+    "Started and cancel-poll-disabled are signed one-byte storage, sticky on successful paths; outer timeout and inline cancellation checks are precisely scoped. Unconditional cancellation/error paths remain.",
+    "Phase snapshot is exact signed word and post-sharing comparison guard; no frame-rate or locking rule.",
+    "Game-group ID is exact unsigned parent-parameter word2/+8, passed through whole parent block and compared against scan game-info+0x3c, preserving raw caller value.",
+    "Key-sharing wrappers preserve raw state-before-request order, errors, nonrollback, continuation and original integer success convention.",
+    "No-op game-info callback is original ARM BX LR only. Link-level getter is original LDR ip/BX ip forwarding thunk, no units or official public API equivalence inferred."
+  ],
+  "parent_getter_original_words": [
+    "0xe59fc004",
+    "0xe3a00000",
+    "0xe12fff1c",
+    "0x02133330"
+  ],
+  "link_getter_original_words": [
+    "0xe59fc000",
+    "0xe12fff1c",
+    "0x021369a0"
+  ],
+  "hold_scope": [
+    "358a0: exact prior research drop remains. Six ambiguous main graph calls are not reinterpreted as wireless. The three old-label tokens in020add1c remain; neither main body is newly read or repaired.",
+    "d170: only4+2+1 bytes have specific observed roles;13 internal bytes are unclassified and no whole20-byte record alias is accepted."
+  ],
+  "namespace_policy": "New globals only; no private binding, type/field, macro-capture, extent or registration permission.",
+  "projection_metrics": {
+    "noncomment_source_identifiers": 96,
+    "selected_name_comment_words": 1,
+    "ordinary_source_whole_words": 97,
+    "config_identifiers": 33,
+    "total_whole_words": 130,
+    "files": 21,
+    "source_files": 19,
+    "moves": 13
+  },
+  "zero_new_native_compiler_Git_source_cache_actions": true
+}

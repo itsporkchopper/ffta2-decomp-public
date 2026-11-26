@@ -1,0 +1,10 @@
+{
+  "status": "PRESERVED_PREOUTPUT_CURRENT_STAGE_GUARD",
+  "failed_helper": "check_selected_failed_pack003_stage.py",
+  "actual_chunk": "97fbcb",
+  "actual_exit_code": 1,
+  "stage": "Current model equality guard before source/ROM/projection outputs.",
+  "actual_apply_sha256": "c392636e4b2dee2140346d225b418ddf1cfc8344bf979344bbd715a48d33d98c",
+  "precision": "Five independent Pack003 data aliases applied while peer metadata work ran. Only BuildSendPacket and RunSessionTask among25 models changed, by exact approved names. Current-native logs and whole-word inverse close the bridge; current full manifest and composed Pack004 hashes are measured separately from baseline Root preflight.",
+  "native_compiler_replay": 0
+}

@@ -1,0 +1,65 @@
+{
+  "status": "FULL_AUTHOR_FREEZE_PENDING_INDEPENDENT_REVIEW",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/out.tsv",
+    "sha256": "74d8f54069e9243f3aa1656ce897167939817ce9e5e4948aabfabbae98f701cf",
+    "bytes": 8911
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/accepted.tsv",
+    "sha256": "4a887ef2b464c2ee48c117f206b8bb8477a5fd4d3818cc044cdd4833761d778f",
+    "bytes": 7975
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/held.tsv",
+    "sha256": "002e16707dd4689f982ec3b8238bb465a63cf7dd488ff7b2afbbf9e51ce79373",
+    "bytes": 936
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/inventory.tsv",
+    "sha256": "12e05171feb3bc50b71478890b1fce81ea3ea2dd7e4fb76bdf9afe47d1039e6d",
+    "bytes": 31869
+  },
+  "inventory_entries": 167,
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/requirements.json",
+    "sha256": "ea7a324bdea35dcb5dd38815826c29d5ae30a8b22ab53145aca4efe06c77f206",
+    "bytes": 6777
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/evidence.md",
+    "sha256": "3ea89d041a420200a5d0d841ef7f7e6c3d847e2b55c53ba19ffff10e9d96bc8b",
+    "bytes": 4191
+  },
+  "models": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/complete_models_ROM.json",
+    "sha256": "69572b895166742ffd3874bf7fe9ff028881ae01849c341a030000de1a8d05e4",
+    "bytes": 148548
+  },
+  "ordinary_source_config_projection": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/ordinary_tool_projection_and_Pack003_stage.json",
+    "sha256": "b304ddc720292c57adee9de5b2de1bed24cf60206aabf0eea8dd34130b4a6d21",
+    "bytes": 38774
+  },
+  "counts": {
+    "targets": 22,
+    "functions": 14,
+    "function_keeps": 13,
+    "function_holds": 1,
+    "data": 8,
+    "data_keeps": 7,
+    "data_holds": 1,
+    "models": 25,
+    "outgoing_physical_words": 215,
+    "incoming_physical_words": 44,
+    "production_paths": 21,
+    "source_C": 19,
+    "executable_identifiers": 96,
+    "source_comment_word": 1,
+    "config_words": 33,
+    "total_whole_words": 130,
+    "moves": 13
+  },
+  "stage": "Pack002 actual landed4a7dcec4; Pack003 actual5-data applyc392636e isolated/native-matched and ROM pending. Original source/model stages preserved.",
+  "new_author_native_compiler_cache_Git_production_actions": 0
+}

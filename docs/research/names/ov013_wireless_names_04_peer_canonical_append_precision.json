@@ -1,0 +1,14 @@
+{
+  "status": "PASS_PRESERVED_HISTORICAL_PREFIX_AFTER_ACTUAL_FIVE_ROW_APPEND",
+  "failed_helper": "finalize_failed_historical_fullfile_stage.py",
+  "actual_chunk": "aca1d0",
+  "actual_exit_code": 1,
+  "execution_session": 41783,
+  "stage": "Before final proof/report/verdict output, after all167 inventory/25envelope/215out44in/current7711/21effects checks.",
+  "old_canonical_sha256": "c110376f73ff647323fa3367803b8966eb5df252ed8b7b415079ae8e704ea059",
+  "old_bytes": 887770,
+  "current_canonical_sha256": "ae6357ce507c211ffcc6903216a833c75f3a56e0e28f0c82115c604b36227df1",
+  "current_bytes": 889900,
+  "precision": "The actual five independently approved Pack003 rows append2130 bytes. Every original887770 byte is exact and both old supporting rows retain their exact line/content/hash. A mutable current-path hash cannot replace the original historical-prefix check. Old author history is preserved unchanged.",
+  "native_compiler_replay": 0
+}

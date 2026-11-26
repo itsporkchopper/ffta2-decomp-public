@@ -1,0 +1,114 @@
+{
+  "receipt_path": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack004_decisive7/receipt.json",
+  "receipt_sha256": "e57c5ce7791b4ffbfd70036d7df8fcb3b88c4fc3c91bdd9a125e66729b82c236",
+  "records": [
+    {
+      "native": {
+        "owner": "Wireless_UpdateGameInfo",
+        "source_path": "src/ov013/Wireless_UpdateGameInfo.c",
+        "source_sha256": "4db13775cf6d885829175e729630ef88255bab4fefaf113174949395000e9e84",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack004_decisive7/Wireless_UpdateGameInfo.brief.txt",
+        "brief_sha256": "30ba10cd47f848baae2a85346559bd15f6b0558a26ff5f109978ac2d97758dd7",
+        "exit_code": 0,
+        "matched": true
+      },
+      "landed_sha256": "4db13775cf6d885829175e729630ef88255bab4fefaf113174949395000e9e84",
+      "copy": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/support/src/ov013/Wireless_UpdateGameInfo.c",
+      "actual_current_sha256": "4db13775cf6d885829175e729630ef88255bab4fefaf113174949395000e9e84",
+      "same_current": true
+    },
+    {
+      "native": {
+        "owner": "Wireless_GetSharedData",
+        "source_path": "src/ov013/Wireless_GetSharedData.c",
+        "source_sha256": "a647f3ed47891353611c2b41516cfa2057a8d2c4bc1dc77a9144875dc615b7af",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack004_decisive7/Wireless_GetSharedData.brief.txt",
+        "brief_sha256": "e2e28a8e58a52cfddb6ee59fef33e1bd15b228c95d6a27cdb5ff152cd3924461",
+        "exit_code": 0,
+        "matched": true
+      },
+      "landed_sha256": "a647f3ed47891353611c2b41516cfa2057a8d2c4bc1dc77a9144875dc615b7af",
+      "copy": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/support/src/ov013/Wireless_GetSharedData.c",
+      "actual_current_sha256": "a647f3ed47891353611c2b41516cfa2057a8d2c4bc1dc77a9144875dc615b7af",
+      "same_current": true
+    },
+    {
+      "native": {
+        "owner": "Wireless_FindChildSharedData",
+        "source_path": "src/ov013/Wireless_FindChildSharedData.c",
+        "source_sha256": "c1dc865fb77d73c846c9a0e2636021d018ce7896f72253168e3c708504001a13",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack004_decisive7/Wireless_FindChildSharedData.brief.txt",
+        "brief_sha256": "0788d9ef133af7eec6e1aee6ff2e141d2312efe4ee1122afd8c1c78f8159c455",
+        "exit_code": 0,
+        "matched": true
+      },
+      "landed_sha256": "c1dc865fb77d73c846c9a0e2636021d018ce7896f72253168e3c708504001a13",
+      "copy": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/support/src/ov013/Wireless_FindChildSharedData.c",
+      "actual_current_sha256": "c1dc865fb77d73c846c9a0e2636021d018ce7896f72253168e3c708504001a13",
+      "same_current": true
+    },
+    {
+      "native": {
+        "owner": "Wireless_GetParentSharedData",
+        "source_path": "src/ov013/Wireless_GetParentSharedData.c",
+        "source_sha256": "ace0158b0d7f2c7af6fca38ae3d702da6a8a546065088d444409d695d73ff678",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack004_decisive7/Wireless_GetParentSharedData.brief.txt",
+        "brief_sha256": "8b25b4e0afb12fa9b76d4a41858599bddba48a79ad6dfa654f2fd74479485366",
+        "exit_code": 0,
+        "matched": true
+      },
+      "landed_sha256": "ace0158b0d7f2c7af6fca38ae3d702da6a8a546065088d444409d695d73ff678",
+      "copy": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/support/src/ov013/Wireless_GetParentSharedData.c",
+      "actual_current_sha256": "ace0158b0d7f2c7af6fca38ae3d702da6a8a546065088d444409d695d73ff678",
+      "same_current": true
+    },
+    {
+      "native": {
+        "owner": "WH_StateInSetParentParam",
+        "source_path": "src/ov013/WH_StateInSetParentParam.c",
+        "source_sha256": "22399b20a0c71fd6095f3649dc5a6e2cc635f96b27734cf3b288165d51045293",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack004_decisive7/WH_StateInSetParentParam.brief.txt",
+        "brief_sha256": "ac7a669e83f64854659e6d42f956557413a9312cade49a8dc6f31ec1fe4ae94e",
+        "exit_code": 0,
+        "matched": true
+      },
+      "landed_sha256": "22399b20a0c71fd6095f3649dc5a6e2cc635f96b27734cf3b288165d51045293",
+      "copy": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/support/src/ov013/WH_StateInSetParentParam.c",
+      "actual_current_sha256": "22399b20a0c71fd6095f3649dc5a6e2cc635f96b27734cf3b288165d51045293",
+      "same_current": true
+    },
+    {
+      "native": {
+        "owner": "WM_SetParentParameter",
+        "source_path": "src/ov013/WM_SetParentParameter.c",
+        "source_sha256": "c481a6c9b5b2764f7f5df9c93ed2cdb4b6b9852bbd940ca3d0186aae115b157e",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack004_decisive7/WM_SetParentParameter.brief.txt",
+        "brief_sha256": "4caffdf6f147a35cd8a03c6b3c907469a608ca161b209cbadf97b5459a042635",
+        "exit_code": 0,
+        "matched": true
+      },
+      "landed_sha256": "c481a6c9b5b2764f7f5df9c93ed2cdb4b6b9852bbd940ca3d0186aae115b157e",
+      "copy": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/support/src/ov013/WM_SetParentParameter.c",
+      "actual_current_sha256": "4c7c15e5f39b8f09b2dc1850fd72497fb0c28dbceeb4e706779daaad302730c2",
+      "same_current": false
+    },
+    {
+      "native": {
+        "owner": "WH_StateInEndChildMP",
+        "source_path": "src/ov013/WH_StateInEndChildMP.c",
+        "source_sha256": "7cbf236ab3a2a63571fc00ce923c303148c7105e475da064e64a3958f8ea7eca",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack004_decisive7/WH_StateInEndChildMP.brief.txt",
+        "brief_sha256": "0ba73843337840668ca10c2b536a3e9dc6a911d96b03199a7644207481e3b31d",
+        "exit_code": 0,
+        "matched": true
+      },
+      "landed_sha256": "7cbf236ab3a2a63571fc00ce923c303148c7105e475da064e64a3958f8ea7eca",
+      "copy": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/004_author_b1/support/src/ov013/WH_StateInEndChildMP.c",
+      "actual_current_sha256": "7cbf236ab3a2a63571fc00ce923c303148c7105e475da064e64a3958f8ea7eca",
+      "same_current": true
+    }
+  ],
+  "landed_source_equality": "7da5c421",
+  "status": "PASS7_EXACT_FRESH_NATIVE_SOURCES_RECOVERED_FROM_IMMUTABLE_LANDED_GIT",
+  "chronology": "Initial inline current-equality guard2a5b0d exited1 before sixth source WM_SetParentParameter was opened, after five completed source reads/copies. Pack002 application changed its two identifiers concurrently; immutable landed retrieval preserves exact fresh-native preimage. No compiler/native/body variant; actual apply bridge pending."
+}
