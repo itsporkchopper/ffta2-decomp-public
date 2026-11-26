@@ -1,0 +1,60 @@
+{
+  "status": "PASS_CONDITIONAL_FUTURE_ONLY",
+  "conditional": true,
+  "candidate_names_sha256": "efa38a652ee258c8033915b861369ba34306dbc4f2976832492a264c076bbfdf",
+  "author_optional_boundary_sha256": "c7d0974003d123b3399f842ce10b4fe1d11798dad9324950dfd5ebba4309b003",
+  "reviewed_naming_stage": "7f1733ebb684c6d28dc9c8fefe5095f4f4f15d56",
+  "reviewed_production_stage": "552acfb85baec18d6a8fe1f5fe339ff49429b815",
+  "source_authority": {
+    "owner": "MenuWidget_HandleIndexedMessageHostMessage",
+    "source_path": "src/ov007/MenuWidget_HandleIndexedMessageHostMessage.c",
+    "source_sha256": "f92b9024a62462bbf8d5dcddd1ea7c7af1d62a339f9f15e021789a61e0875238",
+    "brief": "build/research/names/naming-pass1/ov007_callbacks_round_01a/data_support_native/MenuWidget_HandleIndexedMessageHostMessage.brief.txt",
+    "brief_sha256": "66b0c35128e71a8384b3a562ae1920d5eba103afbe5d849eca6c413a808ec39d",
+    "exit_code": 0,
+    "matched": true
+  },
+  "native_receipt_sha256": "cc51d6a283ba09200f3b9888a3288d648957cee7d91765b19655c8c5a5e6df80",
+  "fixture_sha256": "fd91f9131a240961a2d2f192c9cbca7f56966c60cdfe5c773c2292280e8fae00",
+  "required_boundary": {
+    "old": "data_ov007_02142968",
+    "tail": "data_ov007_0214296c",
+    "head_bytes": 4,
+    "tail_bytes": 4,
+    "physical_section": ".bss",
+    "ELF_section_kind": "SHT_NOBITS",
+    "tail_remains_anonymous": true
+  },
+  "supported_future_name": "gMenuWidgetIndexedMessageHost",
+  "currently_authorized_ordinary_aliases": 0,
+  "whole8_hold_preserved": true,
+  "canonical_adjacent_hold": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "line": 345,
+    "sha256_LF": "76daa2a6ede72762d78b980da9e2158fb7a46d7a04e0cf299d8ed3696d16a0aa",
+    "bytes": 20,
+    "unchanged": true
+  },
+  "current_geometry_replay": {
+    "objects": 296,
+    "normalized_relocations": 1731,
+    "containing_BSS_section_bytes": 128,
+    "only_symbol_delta": "8 to4+4",
+    "storage_unchanged": true
+  },
+  "bss_payload_hashed_or_fabricated": false,
+  "requirements": [
+    "Future-stage refreshed current source/native/config/namespace/linked guards",
+    "Separately approved guarded actual4+4 anonymous BSS install and actual DSD/all-byte lookup/successor/relocation proof",
+    "Exact anonymous linked bounds/sections before name; then ordinary alias native/link/full original-ROM gates",
+    "Preserve whole8 hold, canonical adjacent2970 row345, unknown anonymous tail, pointer width and all source expressions"
+  ],
+  "artifacts": {
+    "candidate_names.tsv": "efa38a652ee258c8033915b861369ba34306dbc4f2976832492a264c076bbfdf",
+    "proofs.json": "104c9f5f18541b435405d58d363a4827d6264af82e78c4633cb0ca98f6b064e0",
+    "review_fixture.py": "cad245013c1face31a27ee29fa8062bce93472feea723c7c0b0c1cd11e4bc748",
+    "reviewer_precision.json": "7b1b2cd1383abca946a999fbc8984e65f02641664f3febf66253b788e908ba38",
+    "evidence.md": "8f9ad5b52ec2a29078235a97efc79354f297854bc7a14b45e58a6f0f6f175757"
+  },
+  "reviewer_native_or_production_actions": 0
+}

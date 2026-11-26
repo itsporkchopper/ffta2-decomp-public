@@ -1,0 +1,22 @@
+{
+  "status": "MANDATORY_ADDITIVE_HISTORY_BASIS_PRECISION",
+  "author_initial": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/scope_author/initial_metadata.json",
+    "sha256": "fc1f2a7af9272349dd3913b1299655eeb9cce4c31ba15958d0d7a048ad7fa2f3"
+  },
+  "author_basis": {
+    "tables": 93,
+    "observations": 11190,
+    "meaning": "Narrower recorded parser basis retained unchanged"
+  },
+  "independent_complete_schema_basis": {
+    "tables": 95,
+    "observations": 13345,
+    "owner_hits": 0,
+    "proof": {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/scope_independent_sdk/history.json",
+      "sha256": "dbb01162504a4ac500807d0fad43df551d3096b2f97d5b5a656c571bf2ab39be"
+    }
+  },
+  "limit": "Duplicate-inclusive durable table observations, not distinct primary maps. No selected binding/name/layout correction."
+}

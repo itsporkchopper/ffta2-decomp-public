@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "accepted_sha256": "fb6f1910e9dda9ae81ee1fa685c4c89bad17681a13591894cebfa267d8f2b2bd",
+  "held_sha256": "3ceb20a9dda046602e0b33d9cb3b05bc43b2b50444ee21be5d350eedbfe3fadf",
+  "author_final_metadata_sha256": "c2899a7e7cca5ed8dda8997cde4862f25aedcd2e24149f4977fc32fbda825210",
+  "author_inventory_sha256": "2333ab00b71481930c7268e12fe095241a1812dd1889065df022ab2062898901",
+  "author_proofs_sha256": "4e042b617c51e38f3f1f10348aff94cc618bee4352697a2a30760adf47600c9a",
+  "accepted": 15,
+  "held": 3,
+  "all18_dispositions_reviewed": true,
+  "fixes": 0,
+  "reason_changes": 0,
+  "blind_contracts_sha256": "f3fe14c992f7507abbe0e0af518d7aa2927744960743227471c51b385653c9f1",
+  "current_model_source_pins_verified": 38,
+  "author_inventory_entries_verified": 14,
+  "original_registered_envelopes": 18,
+  "qualified_original_outgoing": 73,
+  "qualified_original_incoming": 26,
+  "additional_unconfigured_literal_tail_triples_verified": 2,
+  "projection": {
+    "paths": 33,
+    "source_paths": 31,
+    "whole_words": 89,
+    "moves": 15,
+    "inverse": "exact"
+  },
+  "prior_hold_policy": "Both old wrapper research exclusions retained verbatim; no old hold acceptance. Separate35680 overlay-route exclusion remains unchanged.",
+  "requirements": [
+    "Exact accepted15 only; preserve held3 and all prior excluded rows",
+    "356b0/356e8 names describe inspected result protocol only; no confirmation/completion/valid-index or null-window guarantee",
+    "Preserve all raw selectors/counts/widths, underdeclared physical arguments and void-C physical result forwarding; no ABI/type/source repair",
+    "Root composes exact scope/boundary/global stages and verifies current native/link/full-ROM outcomes"
+  ],
+  "artifacts": {
+    "scan.json": "a41552885eec21754045c77a361f10b395e591c0e1577a809157a45061c5ce25",
+    "blind_contracts.json": "f3fe14c992f7507abbe0e0af518d7aa2927744960743227471c51b385653c9f1",
+    "mechanical_history_review.json": "a45210441c11b09b6f8c14e82e40982bff35f8080ed18aa9bdae00b28c317fdd",
+    "proof_binding.json": "7412adda5586081e6f307eb6bd9f7788c559af4e43a77afbcaff95bc7de823f5",
+    "accepted.tsv": "fb6f1910e9dda9ae81ee1fa685c4c89bad17681a13591894cebfa267d8f2b2bd",
+    "held.tsv": "3ceb20a9dda046602e0b33d9cb3b05bc43b2b50444ee21be5d350eedbfe3fadf",
+    "evidence.md": "d13d598fc3b6612e54695d59d0ce3eac720172ae3b0785f4de3c21aa3203454a"
+  },
+  "verification_limits": "Read/hash/complete decisive bodies and pure original-byte/static projection checks only; no reviewer native/compiler/Clang/rebind/Git/source/config/cache actions"
+}

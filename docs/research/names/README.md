@@ -1117,3 +1117,35 @@ data exports, including both new data segments. The scope inventory
 counted 11,420 primary bindings across 77 maps.
 [ROM verification](ov007_indicator_01_full_gate.json)
 [Final split bounds](ov007_indicator_01_split_gate.json)
+
+## OV007 callback details and choice-window data
+
+Fifteen function names cover cell-overlay construction and animation,
+script-side entry selection results, indexed messages, and preview
+setup. The result predicates preserve the original script protocol,
+including null and raw-state behavior. Three function labels remain open.
+[Function names](ov007_callback_detail_01_functions_accepted.tsv)
+[Open functions](ov007_callback_detail_01_functions_held.tsv)
+[Function review](ov007_callback_detail_01_functions_verdict.json)
+
+Four data names cover content-view element IDs, choice-window message
+IDs and callback flags, and the existing one-byte list-preset row count
+base. The list consumers retain their original cross-label strides.
+Fourteen data labels remain open.
+[Data names](ov007_callback_detail_01_data_accepted.tsv)
+[Open data labels](ov007_callback_detail_01_data_held.tsv)
+[Data review](ov007_callback_detail_01_data_verdict.json)
+
+A copied DSD preview tested the proposed 4+4 byte indexed-message
+host BSS split. It preserved allocated storage and 1,731 relocations
+across 296 objects. The pointer name has conditional approval for
+the first four bytes. The second half's role remains open.
+[Split preview](ov007_callback_detail_01_boundary_preview.json)
+[Conditional review](ov007_callback_detail_01_boundary_conditional_verdict.json)
+
+Ten callback sources gained 67 scoped names, including 23 fields.
+Independent reconstruction reproduced all 338 edits and accounted for
+124 retained declarations. Four files matched after both edit groups.
+[Scope map](ov007_callback_detail_01_scope_map.tsv)
+[Scope review](ov007_callback_detail_01_scope_verdict.json)
+[Application receipt](ov007_callback_detail_01_alias_apply.json)

@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "semantic_decision": "APPROVE_EXACT_UNCHANGED_SCOPE_MAP",
+  "reviewed_map_sha256": "0aa37a9ae6c17a0a0933aa46a9c6b7205303a76f4ee4a0abfd73b6fd983835f0",
+  "map_sha256": "0aa37a9ae6c17a0a0933aa46a9c6b7205303a76f4ee4a0abfd73b6fd983835f0",
+  "root_check_receipt_sha256": "2ca96d2d6bc626495c5150f3dda10ea30671287d9ce1b5b22d3ed352cd1630d2",
+  "author_finish_sha256": "4b779ee857d6688139291a68e6bfa23924133cb6874bedf5596dd03e9a3ac4cb",
+  "counts": {
+    "primary": 67,
+    "associated_tags": 4,
+    "observed": 195,
+    "selected_observations": 71,
+    "retained": 124,
+    "productive_files": 10,
+    "identifier_edits": 338,
+    "numeric_fields": 23,
+    "physical_field_parents": 8
+  },
+  "semantic_name_fixes": 0,
+  "reason_fixes": 0,
+  "required_companions": {
+    "reconstruction": {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/scope_independent_sdk/reconstruction.json",
+      "sha256": "2242e92eae28ba635ba12316fa59f597badd29f430b8dbd82eb2a187790786e1"
+    },
+    "history_precision": {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/scope_independent_sdk/history_precision.json",
+      "sha256": "0f6137ab17ff1a4ff8d8ad5287ea16d2e67e39f42c9ef7d6100761aee55b1f44"
+    },
+    "history": {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/scope_independent_sdk/history.json",
+      "sha256": "dbb01162504a4ac500807d0fad43df551d3096b2f97d5b5a656c571bf2ab39be"
+    },
+    "evidence": {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/scope_independent_sdk/evidence.md",
+      "sha256": "1126ab210c26b140e7b8f226eba91c8bc71269548dc6e1bd797fa76137158de0"
+    },
+    "author_support_reuse": {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/scope_author/support_reuses.json",
+      "sha256": "0f94580e50809857b289cedf20cefef31b833f0b1f660120ff7d36d410c99e52"
+    },
+    "author_fields": {
+      "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/scope_author/field_spans.json",
+      "sha256": "e839bab2c32c061e07d8a80aca39d536ce03b6bd8b8589755addced854d42872"
+    }
+  },
+  "requirements": [
+    "Exact reviewed map and10 Root original/scratch postimage pins; no source rebase or ABI/layout repair",
+    "Retain raw flags/modes/unwritten carrier words/unchecked counts and failure behavior",
+    "Scope first, separately approved global aliases compose afterward with exact current preimages and native/original-ROM verification by Root",
+    "Mandatory additive history basis precision; author original artifacts stay immutable"
+  ],
+  "no_compiler_native_rebind_cache_git_or_production_actions": true
+}

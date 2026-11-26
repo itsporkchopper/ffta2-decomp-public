@@ -1,0 +1,68 @@
+function_symbol	scope	old	new	evidence
+MenuWidget_HandleCellOverlayMessage	type	Fl	MenuWidgetCellOverlayFlagAccess	Original signed lifecycle-bit view; every individual bit stays raw; exact declared size 0x4
+MenuWidget_HandleCellOverlayMessage	type	Cfg	MenuWidgetLayoutRectAccess	Original layout-return prefix; padding remains unclassified; exact declared size 0xc
+MenuWidget_HandleCellOverlayMessage	field:Cfg.a	a	x	Original signed16 origins and unsigned16 dimensions forwarded to UiObj_SetRect; whole declared member 0x4+0x2
+MenuWidget_HandleCellOverlayMessage	field:Cfg.b	b	y	Original signed16 origins and unsigned16 dimensions forwarded to UiObj_SetRect; whole declared member 0x6+0x2
+MenuWidget_HandleCellOverlayMessage	field:Cfg.c	c	width	Original signed16 origins and unsigned16 dimensions forwarded to UiObj_SetRect; whole declared member 0x8+0x2
+MenuWidget_HandleCellOverlayMessage	field:Cfg.d	d	height	Original signed16 origins and unsigned16 dimensions forwarded to UiObj_SetRect; whole declared member 0xa+0x2
+MenuWidget_HandleCellOverlayMessage	param:MenuWidget_HandleCellOverlayMessage	p	window	Callback owner; original null/pointer behavior unchanged
+MenuWidget_HandleCellOverlayMessage	param:MenuWidget_HandleCellOverlayMessage	m	message	Original raw u32 message carrier; no new struct or enum
+MenuWidget_HandleCellOverlayMessage	local:MenuWidget_HandleCellOverlayMessage:line16	fl	lifecycleFlags	Raw signed-bit carrier at owner+0x80; no bit semantics added
+MenuWidget_HandleCellOverlayMessage	local:MenuWidget_HandleCellOverlayMessage:line19	ip	initArgs	Original u32 init prefix reached through message word1
+MenuWidget_HandleCellOverlayMessage	local:MenuWidget_HandleCellOverlayMessage:line20	id	layoutResource	Original init word0 supplied to the existing layout builder
+MenuWidget_HandleCellOverlayMessage	local:MenuWidget_HandleCellOverlayMessage:line21	c	layoutRect	Original layout-return rectangle access pointer
+MenuWidget_HandleOscillatingCellOverlayMessage	type	Fl	MenuWidgetCellOverlayFlagAccess	Original signed lifecycle-bit view; every individual bit stays raw; exact declared size 0x4
+MenuWidget_HandleOscillatingCellOverlayMessage	type	Cfg	MenuWidgetLayoutRectAccess	Original layout-return prefix; padding remains unclassified; exact declared size 0xc
+MenuWidget_HandleOscillatingCellOverlayMessage	field:Cfg.a	a	x	Original signed16 origins and unsigned16 dimensions forwarded to UiObj_SetRect; whole declared member 0x4+0x2
+MenuWidget_HandleOscillatingCellOverlayMessage	field:Cfg.b	b	y	Original signed16 origins and unsigned16 dimensions forwarded to UiObj_SetRect; whole declared member 0x6+0x2
+MenuWidget_HandleOscillatingCellOverlayMessage	field:Cfg.c	c	width	Original signed16 origins and unsigned16 dimensions forwarded to UiObj_SetRect; whole declared member 0x8+0x2
+MenuWidget_HandleOscillatingCellOverlayMessage	field:Cfg.d	d	height	Original signed16 origins and unsigned16 dimensions forwarded to UiObj_SetRect; whole declared member 0xa+0x2
+MenuWidget_HandleOscillatingCellOverlayMessage	param:MenuWidget_HandleOscillatingCellOverlayMessage	p	window	Callback owner; original null/pointer behavior unchanged
+MenuWidget_HandleOscillatingCellOverlayMessage	param:MenuWidget_HandleOscillatingCellOverlayMessage	m	message	Original raw u32 message carrier; no new struct or enum
+MenuWidget_HandleOscillatingCellOverlayMessage	local:MenuWidget_HandleOscillatingCellOverlayMessage:line20	fl	lifecycleFlags	Raw signed-bit carrier at owner+0x80; no bit semantics added
+MenuWidget_HandleOscillatingCellOverlayMessage	local:MenuWidget_HandleOscillatingCellOverlayMessage:line23	ip	initArgs	Original u32 init prefix reached through message word1
+MenuWidget_HandleOscillatingCellOverlayMessage	local:MenuWidget_HandleOscillatingCellOverlayMessage:line24	id	layoutResource	Original init word0 supplied to the existing layout builder
+MenuWidget_HandleOscillatingCellOverlayMessage	local:MenuWidget_HandleOscillatingCellOverlayMessage:line25	c	layoutRect	Original layout-return rectangle access pointer
+MenuWidget_HandleOscillatingCellOverlayMessage	local:MenuWidget_HandleOscillatingCellOverlayMessage:line26	r	oscillatingElement	Element0 supplies original saved child-position baseline; no artwork identity
+ClanPub_AreSlotThresholdsMet	param:ClanPub_AreSlotThresholdsMet	a	slotEvaluation	Original u32 pointer supplies unit word0 and raw evaluation byte8
+ClanPub_AreSlotThresholdsMet	param:ClanPub_AreSlotThresholdsMet	p	thresholds	Four original u16 thresholds; no new bound or null check
+ClanPub_AreSlotThresholdsMet	local:ClanPub_AreSlotThresholdsMet:line8	r	growthStageLimit	Original property0xe value passed as helper cap; current getter/writer prove growth stage
+MenuWidget_CreateIndexedMessageHost	param:MenuWidget_CreateIndexedMessageHost	v	mode	Original u8 raw host mode; no selector enum
+MenuWidget_CreateIndexedMessageHost	field	b	mode	Raw mode byte in original self-referential create carrier; whole declared member 0x0+0x1
+MenuWidget_CreateIndexedMessageHost	field	p	initArgs	Original pointer to carrier byte0; outer unwritten words preserved; whole declared member 0x8+0x4
+MenuWidget_CreateIndexedMessageHost	local:MenuWidget_CreateIndexedMessageHost:line14	s	createStorage	Whole declared16-byte self-referential carrier; requested object size is not its size
+MenuWidget_HideUnitPreviewsIfDisabled	param:MenuWidget_HideUnitPreviewsIfDisabled	a	window	Original preview owner passed only on zero second operand
+MenuWidget_HideUnitPreviewsIfDisabled	param:MenuWidget_HideUnitPreviewsIfDisabled	b	enabled	Zero requests hide; nonzero does nothing, not an enable operation
+MenuWidget_GetEntryMessageOffset	param:MenuWidget_GetEntryMessageOffset	a	entryId	Original physical r0 entry input forwarded through the underdeclared tail receiver; no ABI repair
+MenuWidget_ApplyOscillatingCellOverlayPosition	param:MenuWidget_ApplyOscillatingCellOverlayPosition	p	window	Original owner whose signed16 position+offset pairs narrow into rectangle origin; null returns
+MenuWidget_ApplyCellOverlayPosition	param:MenuWidget_ApplyCellOverlayPosition	p	window	Original owner whose signed16 position+offset pairs narrow into rectangle origin; null returns
+MenuWidget_CreateIndexedMessageRequest	type	S	MenuWidgetIndexedMessageRequestStorage	Whole original request carrier; all raw flags/policy and both clear ranges retained; exact declared size 0x34
+MenuWidget_CreateIndexedMessageRequest	field:S.f24	f24	messageId	Original u16 input stored in existing s16 carrier; exact bit narrowing unchanged; whole declared member 0x24+0x2
+MenuWidget_CreateIndexedMessageRequest	field:S.f28	f28	host	Original host pointer carried as u32 across the smaller second clear; whole declared member 0x28+0x4
+MenuWidget_CreateIndexedMessageRequest	param:MenuWidget_CreateIndexedMessageRequest	a	host	Existing request-host owner input
+MenuWidget_CreateIndexedMessageRequest	param:MenuWidget_CreateIndexedMessageRequest	sel	mode	Raw mode0/1 selects original group-range dimension path; invalid modes unchanged
+MenuWidget_CreateIndexedMessageRequest	param:MenuWidget_CreateIndexedMessageRequest	b	messageId	Original u16 indexed message operand
+MenuWidget_CreateIndexedMessageRequest	local:MenuWidget_CreateIndexedMessageRequest:line29	s	requestStorage	Whole52-byte local request carrier with original partial re-clear
+MenuWidget_CreateIndexedMessageRequest	local:MenuWidget_CreateIndexedMessageRequest:line30	r	messageRequest	Original raw factory result returned after no-formal follow-up; no success/ownership claim
+MenuWidget_UpdateEntryGroupDisplays	type	E	MenuWidgetEntryGroupDisplayItem	Declared local item; mixed value/flag bytes remain raw; exact declared size 0x4
+MenuWidget_UpdateEntryGroupDisplays	type	L	MenuWidgetEntryGroupDisplayStorage	Declared four-item local storage; unchecked count preserved; exact declared size 0x12
+MenuWidget_UpdateEntryGroupDisplays	type	Obj	MenuWidgetElementFlagAccess	Original element flag-word prefix; other bits remain unclassified; exact declared size 0xc
+MenuWidget_UpdateEntryGroupDisplays	type	T	MenuWidgetEntryGroupsAccess	Original three-group input access prefix; declared arrays are not runtime bounds; exact declared size 0x20
+MenuWidget_UpdateEntryGroupDisplays	type	S	MenuWidgetEntryGroupDisplayAccess	Original owner access view, not allocation extent; exact declared size 0x404
+MenuWidget_UpdateEntryGroupDisplays	field:L.n	n	itemCount	Original copied per-group count, no clamp; whole declared member 0x0+0x1
+MenuWidget_UpdateEntryGroupDisplays	field:L.e	e	items	Entire declared four-item array; no count/capacity repair; whole declared member 0x2+0x10
+MenuWidget_UpdateEntryGroupDisplays	field:T.n0	n0	group0Count	Whole existing count or group array copied into original display carrier; raw payload identities held; whole declared member 0x8+0x1
+MenuWidget_UpdateEntryGroupDisplays	field:T.e0	e0	group0Items	Whole existing count or group array copied into original display carrier; raw payload identities held; whole declared member 0xa+0x8
+MenuWidget_UpdateEntryGroupDisplays	field:T.n1	n1	group1Count	Whole existing count or group array copied into original display carrier; raw payload identities held; whole declared member 0x12+0x1
+MenuWidget_UpdateEntryGroupDisplays	field:T.e1	e1	group1Items	Whole existing count or group array copied into original display carrier; raw payload identities held; whole declared member 0x13+0x8
+MenuWidget_UpdateEntryGroupDisplays	field:T.n2	n2	group2Count	Whole existing count or group array copied into original display carrier; raw payload identities held; whole declared member 0x1b+0x1
+MenuWidget_UpdateEntryGroupDisplays	field:T.e2	e2	group2Values	Whole existing count or group array copied into original display carrier; raw payload identities held; whole declared member 0x1c+0x4
+MenuWidget_UpdateEntryGroupDisplays	field:Obj.f8	f8	flags	Original u32 flag word with only existing visibility-mask clear; no new individual flag names; whole declared member 0x8+0x4
+MenuWidget_UpdateEntryGroupDisplays	field:S.p3f8	p3f8	entryGroups	Original pointer to the three-group access prefix; whole declared member 0x3f8+0x4
+MenuWidget_UpdateEntryGroupDisplays	field:S.f400	f400	resourceLoadGroup	Same owner field is assigned ResourceLoad_Start in current content-list callback; query may return zero; whole declared member 0x400+0x4
+MenuWidget_UpdateEntryGroupDisplays	param:MenuWidget_UpdateEntryGroupDisplays	a	window	Original content-list owner access pointer
+MenuWidget_UpdateEntryGroupDisplays	param:MenuWidget_UpdateEntryGroupDisplays	b	displayFlag	Raw u32 forwarded to group display receiver; not a whole-window enable invariant
+MenuWidget_UpdateEntryGroupDisplays	local:MenuWidget_UpdateEntryGroupDisplays:line48	l	displayStorage	Original local carrier reused for each of three groups
+MenuWidget_UpdateEntryGroupDisplays	local:MenuWidget_UpdateEntryGroupDisplays:line49	i	itemIndex	Original signed long item/copy/fill index
+MenuWidget_UpdateEntryGroupDisplays	local:MenuWidget_UpdateEntryGroupDisplays:line50	o	textElement	Original two trailing text-element pointers whose flag/text is cleared
+MenuWidget_UpdateEntryGroupDisplays	local:MenuWidget_UpdateEntryGroupDisplays:line51	r	loadedResource	Original type11 load-group query result used for resource association; no success guarantee

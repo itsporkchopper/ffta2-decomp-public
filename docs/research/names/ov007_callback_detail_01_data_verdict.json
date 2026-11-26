@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "decision": "Approve exact reviewed four ordinary aliases and retain all14 holds; optional BSS geometry is viability only.",
+  "accepted_sha256": "b2fcdcb81ade7e23c57eaaf3cb6a7c3bcc2987b725562e5dbb81cd0432f256a8",
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/data_independent_b1/accepted.tsv",
+    "sha256": "b2fcdcb81ade7e23c57eaaf3cb6a7c3bcc2987b725562e5dbb81cd0432f256a8",
+    "bytes": 1128
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/data_independent_b1/held.tsv",
+    "sha256": "c46fbd5faeffb1e5de11144ba3f9d3ca75af6b7b9692f3089197ca6b67060737",
+    "bytes": 3084
+  },
+  "author_accepted": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/data_author/accepted.tsv",
+    "sha256": "dcce7977bfef8208a61faba89f6d902efb4e53b066c6aba819befd57b960bde2",
+    "bytes": 1125
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/data_author/final_metadata.json",
+    "sha256": "c7d032c9990350995a10f52afcd3f4af97ffcf71913d42f7eb436a44af7883d0",
+    "bytes": 6471
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/data_author/inventory.tsv",
+    "sha256": "3c7a8cfc1aa097aa15b6f32edcc315074d7304af025a4af8752ae570a3565fd2",
+    "bytes": 3304
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/data_independent_b1/proofs.json",
+    "sha256": "fa846702988ad327ecbec724e83330813f96d381c7a1a88c82767cf4bcd10460",
+    "bytes": 12576
+  },
+  "fixture_proofs": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/data_independent_b1/fixture_proofs.json",
+    "sha256": "fee41ea8464f8656abf77f33ae6bca87fa8231e9017adf2f685c1d573c3a8c21",
+    "bytes": 1889
+  },
+  "mandatory_reason_precision": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/data_independent_b1/reason_precision.json",
+    "sha256": "a978a9112aedde598df2341ed93e43a9171cc2dacc898a9afb55fa5202ee4cd2",
+    "bytes": 1233
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/data_independent_b1/evidence.md",
+    "sha256": "8048d87fdf562daae07da7b9c3ed1a04ea5ae7ff073bd6efefba2baeb7300e82",
+    "bytes": 6033
+  },
+  "optional_geometry": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/data_author/optional_boundary_2968.json",
+    "sha256": "c7d0974003d123b3399f842ce10b4fe1d11798dad9324950dfd5ebba4309b003",
+    "bytes": 3126
+  },
+  "root_fixture": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/boundary_dsd_fixture/receipt.json",
+    "sha256": "fd91f9131a240961a2d2f192c9cbca7f56966c60cdfe5c773c2292280e8fae00",
+    "bytes": 1057
+  },
+  "counts": {
+    "ordinary_accepted": 4,
+    "held": 14,
+    "current_complete_models": 20,
+    "linked_bounds": 18,
+    "qualified_original_literals": 21,
+    "C_paths": 6,
+    "source_identifier_substitutions": 16,
+    "config_identifier_substitutions": 4,
+    "moves": 0
+  },
+  "optional_boundary_authority": {
+    "conditional_head_role_supported": true,
+    "current_whole8_hold_preserved": true,
+    "tail4_anonymous_unknown": true,
+    "neighbor_canonical_row345_preserved": true,
+    "live_install_or_extra_alias_authority": false
+  },
+  "requirements": [
+    "Use the exact reviewed table and current source preimages; compose pending function/scope aliases through actual Root receipts and native/full-ROM gates.",
+    "Preserve cross-label offsets and cropped base width at28e4; all272c observer/child/closing paths and ABI remain exact.",
+    "No live optional boundary applies under this ordinary verdict. Separate guarded structural review/application is required."
+  ],
+  "review_actions": "Read/hash/pure original/ELF checks only; ignored evidence writes, no compiler/native/DSD/Git/cache/source/config actions."
+}

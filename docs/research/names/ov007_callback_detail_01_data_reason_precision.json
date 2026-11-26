@@ -1,0 +1,21 @@
+{
+  "changes": [
+    {
+      "old": "data_ov007_021426c2",
+      "author_reason": "Whole8-byte owner is four u16 element IDs used by the content-view reset/selection loop; preserve raw view index, signed ready flag, conditional list setup and missing bounds/pointer guards.",
+      "reviewed_reason": "Whole8-byte owner is four u16 element IDs used by the content-view reset/selection loop; preserve raw view index, raw signed gate flag, conditional list setup and missing bounds/pointer guards."
+    }
+  ],
+  "executable_tuples_unchanged": true,
+  "author_accepted": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/data_author/accepted.tsv",
+    "sha256": "dcce7977bfef8208a61faba89f6d902efb4e53b066c6aba819befd57b960bde2",
+    "bytes": 1125
+  },
+  "reviewed_accepted": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/data_independent_b1/accepted.tsv",
+    "sha256": "b2fcdcb81ade7e23c57eaaf3cb6a7c3bcc2987b725562e5dbb81cd0432f256a8",
+    "bytes": 1128
+  },
+  "governing_limit": "The26c2 signed bit is only an observed raw display gate; all repeated ready-bit descriptions in author evidence are narrowed to that per-receiver gate role. Original author files stay unchanged."
+}

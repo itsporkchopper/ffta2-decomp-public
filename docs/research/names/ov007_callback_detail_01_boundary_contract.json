@@ -1,0 +1,71 @@
+{
+  "status": "OPTIONAL_CONDITIONAL_NAME_AND_GEOMETRY_ONLY_NOT_ORDINARY_APPLY_AUTHORITY",
+  "candidate_names_sha256": "efa38a652ee258c8033915b861369ba34306dbc4f2976832492a264c076bbfdf",
+  "old_owner": {
+    "module": "ov007",
+    "name": "data_ov007_02142968",
+    "address": "0x02142968",
+    "bytes": 8,
+    "kind": "bss",
+    "ordinary_whole_owner_hold_preserved": true
+  },
+  "head": {
+    "address": "0x02142968",
+    "bytes": 4,
+    "proposed_name": "gMenuWidgetIndexedMessageHost",
+    "proved_role": "ARM32 pointer published as current callback owner in init and unconditionally cleared in destroy; no validity/ownership/lifetime guarantee"
+  },
+  "tail": {
+    "new_anonymous_label": "data_ov007_0214296c",
+    "address": "0x0214296c",
+    "bytes": 4,
+    "classification": "unknown; keep anonymous; not proved padding or another pointer"
+  },
+  "next_unchanged_owner": {
+    "name": "data_ov007_02142970",
+    "address": "0x02142970",
+    "canonical_hold": {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "line": 345,
+      "sha256_LF": "76daa2a6ede72762d78b980da9e2158fb7a46d7a04e0cf299d8ed3696d16a0aa",
+      "row_preserved": true
+    }
+  },
+  "source_authority": {
+    "owner": "MenuWidget_HandleIndexedMessageHostMessage",
+    "source_path": "src/ov007/MenuWidget_HandleIndexedMessageHostMessage.c",
+    "source_sha256": "f92b9024a62462bbf8d5dcddd1ea7c7af1d62a339f9f15e021789a61e0875238",
+    "brief": "build/research/names/naming-pass1/ov007_callbacks_round_01a/data_support_native/MenuWidget_HandleIndexedMessageHostMessage.brief.txt",
+    "brief_sha256": "66b0c35128e71a8384b3a562ae1920d5eba103afbe5d849eca6c413a808ec39d",
+    "exit_code": 0,
+    "matched": true
+  },
+  "source_pointer_width_bytes": 4,
+  "original_literal_site": {
+    "module": "ov007",
+    "at": "0x02136018",
+    "word": "0x02142968"
+  },
+  "linked_witness": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/linked_candidates_552acfb8.json",
+    "sha256": "36744bdcbfbacad5fc3967a38d53d527588443fc7cabf5ca3c6c0f94a0936a8f"
+  },
+  "copied_DSD_fixture": {
+    "path": "build/research/names/naming-pass1/ov007_callbacks_round_01a/boundary_dsd_fixture/receipt.json",
+    "sha256": "fd91f9131a240961a2d2f192c9cbca7f56966c60cdfe5c773c2292280e8fae00",
+    "objects": 296,
+    "normalized_relocations": 1731,
+    "storage_unchanged": true,
+    "viability_only": true
+  },
+  "source_rebase_or_C_type_change": false,
+  "required_future_gates": [
+    "Independent semantic review of exact bounded head name and separate4+4 boundary approval.",
+    "Refresh exact current native/source/config/linked preimages; graph absence of other references does not prove unreferenced tail.",
+    "Guarded actual BSS split and exact linked sizes/sections, all byte lookups and resolved relocations; copied-config fixture alone does not install or prove distinct object allocation.",
+    "Ordinary alias lint/projection/native/link/full original-ROM gates after verified installation."
+  ],
+  "ordinary_aliases_currently_authorized": 0,
+  "BSS_original_bytes_fabricated_or_hashed": false,
+  "production_actions": 0
+}
