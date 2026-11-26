@@ -867,3 +867,8 @@ API operands through the queue entry to the dispatcher.
 [Scope map](graphics_and_effects_scope_01_map.tsv)
 [Operand order evidence](graphics_and_effects_scope_01_argument_order.json)
 [Application receipt](graphics_and_effects_scope_01_root_apply.json)
+
+The ROM build at `db015df5` matches the original byte for byte. The gate
+verified 53 source hashes, 14 function extents and 430 data exports. The
+scope inventory counted 10,797 primary bindings across 70 maps.
+[Combined ROM verification](transform_data_scope_01_full_gate.json)

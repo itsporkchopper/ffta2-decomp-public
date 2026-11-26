@@ -3,28 +3,28 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main f52416dc landed 14 effects and sprite names, ten menu and
-object names, and 89 Name Entry bindings. The ROM gate checked 50 source
-hashes, 24 function extents and 425 data exports (21446a12). All 7626
-functions and 1508502 code bytes match. Original ROM SHA-1
-7ec7646c527be6af87e3c7ab0ed454f952842001.
+Latest main db015df5 landed 14 OV000 transform and graphics functions,
+seven Shop, Item Menu and audio data names, and 48 graphics and effects
+bindings. The ROM gate checked 53 sources, 14 function extents and 430
+data exports (e0d797d4). All 7626 functions and 1508502 code bytes match.
+Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
 
-Coverage is 4417/9961 global symbols, 4392 registry entries, 4007
-canonical rows (3912 accepts and 95 drops), and 10749 scoped bindings
-across 69 maps (52b4dc42).
+Coverage is 4438/9961 global symbols, 4413 registry entries, 4028
+canonical rows (3933 accepts and 95 drops), and 10797 scoped bindings
+across 70 maps (bb013852).
 
-At a03963f3 nine global names and 41 Auction Sub bindings landed
-(e7c8e0c1). At 230bf757 two numeric window handlers, their transition
-tables, the six-choice query and 39 wireless bindings landed (c14f1fcd).
-World Map has names for all 59 data symbols and 108/116 functions.
+OV000 has 29/81 functions named. OV008 has all 70 functions named and
+21/35 data names. The Shop main-choice storage has a two-byte tail with
+an open role. The EfxMap owner has seven unclassified bytes, and the
+other open effects and RTC labels have precise reasons in the data hold
+table. The earlier overlay, script and menu holds also have separate
+records.
 
-Four menu helpers still lack enough evidence to name their full roles.
-The prior 44 overlay holds and seven EventScript cases retain specific
-evidence gaps. OV005 has 73/74 functions and 14/15 data labels named.
-The per-area flag query, six bytes of the counter preset and the upper
-word of the shared main 8-byte value remain unclassified.
+At f52416dc 24 effects and menu names and 89 Name Entry bindings landed
+(21446a12). At a03963f3 nine globals and 41 Auction Sub bindings landed
+(e7c8e0c1). World Map has names for all 59 data symbols and 108/116
+functions.
 
-Current passes and receipts are in main_ui_effects_round_01/. The 425
-checked data exports provide the linked baseline for future data work.
+Current receipts and linked baseline are in data_transform_scope_round_01/.
 Root owns native checks, Git, config, caches and docs. Investigators
 write ignored evidence.
