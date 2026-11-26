@@ -1,29 +1,29 @@
 #include "types.h"
 
-typedef struct { u32 f0; } M;
-typedef struct { s16 x; s16 y; } Pt;
-typedef struct { Pt p[4]; } Q;
-typedef struct { u8 pad[4]; s16 f4; s16 f6; u16 f8; u16 fa; } P;
+typedef struct { u32 messageId; } UiObjectMessageAccess;
+typedef struct { s16 x; s16 y; } UiTransitionHalfwordPair;
+typedef struct { UiTransitionHalfwordPair pairs[4]; } UiTransitionConfigCopy;
+typedef struct { u8 pad[4]; s16 x; s16 y; u16 width; u16 height; } UiLayoutBoundsAccess;
 
 typedef struct {
     u8 pad0[0x24];
     u8 f24[0x80 - 0x24];
-    s32 f80;
+    s32 nextPanel;
     u8 f84;
     u8 pad2[0xc8 - 0x85];
-    s32 fc8;
-} S;
+    s32 helpTextStorage;
+} ItemMenuHelpPanelAccess;
 
-typedef struct { u8 b0 : 1; } Fl;
-typedef struct { u32 f0; s32 f4; } G;
-typedef struct { u32 f0; u32 f4; G *f8; } H;
+typedef struct { u8 refreshRequested : 1; } ItemMenuRefreshBitAccess;
+typedef struct { u32 f0; s32 menuMode; } ItemMenuModeAccess;
+typedef struct { u32 f0; u32 layoutResource; ItemMenuModeAccess *listState; } ItemMenuControlAccess;
 
 extern char abs_000023de[];
-extern H data_02132410;
-extern const Q data_0211b808;
-extern P *UiElements_BuildFromLayout(void *, u32, u32, void *);
-extern void UiObj_SetRect(S *, s32, s32, u32, u32);
-extern void UiObj_ConfigureTransitions(S *, Q *);
+extern ItemMenuControlAccess data_02132410;
+extern const UiTransitionConfigCopy data_0211b808;
+extern UiLayoutBoundsAccess *UiElements_BuildFromLayout(void *, u32, u32, void *);
+extern void UiObj_SetRect(ItemMenuHelpPanelAccess *, s32, s32, u32, u32);
+extern void UiObj_ConfigureTransitions(ItemMenuHelpPanelAccess *, UiTransitionConfigCopy *);
 extern s32 Heap_AllocById(u32, u32);
 extern void func_02107854(u32, u32);
 extern void func_0210a9e0(u32, u32);
@@ -32,32 +32,32 @@ extern void UiTextPanel_Show(u32, u32, s32, u32);
 extern void UiTextPanel_HideById(u32);
 extern void UiObj_ShowTree(s32);
 extern void Heap_FreeById(u32, s32 *);
-extern void ItemMenu_UpdateItemHelp(S *);
-extern s32 Stub_ReturnZero(S *, u32);
+extern void ItemMenu_UpdateItemHelp(ItemMenuHelpPanelAccess *);
+extern s32 Stub_ReturnZero(ItemMenuHelpPanelAccess *, u32);
 
-s32 ItemMenu_HandleHelpPanelEvent(S *self, M *msg)
+s32 ItemMenu_HandleHelpPanelEvent(ItemMenuHelpPanelAccess *self, UiObjectMessageAccess *msg)
 {
-    switch (msg->f0) {
+    switch (msg->messageId) {
     case 1: {
-        P *p;
-        Q q;
-        u32 k = data_02132410.f4;
+        UiLayoutBoundsAccess *layout;
+        UiTransitionConfigCopy transitions;
+        u32 layoutResource = data_02132410.layoutResource;
         if (self == 0) {
-            p = 0;
+            layout = 0;
         } else {
-            p = UiElements_BuildFromLayout(self->f24, k, 5, self);
+            layout = UiElements_BuildFromLayout(self->f24, layoutResource, 5, self);
         }
-        UiObj_SetRect(self, p->f4, p->f6, p->f8, p->fa);
-        q = data_0211b808;
-        UiObj_ConfigureTransitions(self, &q);
+        UiObj_SetRect(self, layout->x, layout->y, layout->width, layout->height);
+        transitions = data_0211b808;
+        UiObj_ConfigureTransitions(self, &transitions);
         self->f84 &= ~2;
-        self->fc8 = -1;
+        self->helpTextStorage = -1;
         break;
     }
     case 3:
-        if (self->fc8 == -1) self->fc8 = Heap_AllocById(1, 0x3200);
-        if (data_02132410.f8 != 0) {
-            if (data_02132410.f8->f4 != 2) {
+        if (self->helpTextStorage == -1) self->helpTextStorage = Heap_AllocById(1, 0x3200);
+        if (data_02132410.listState != 0) {
+            if (data_02132410.listState->menuMode != 2) {
                 func_02107854(0, -0x4a);
             } else {
                 func_0210a9e0(0, -0x4a);
@@ -66,8 +66,8 @@ s32 ItemMenu_HandleHelpPanelEvent(S *self, M *msg)
             UiTextPanel_SetGroupOffset(2, 0, 0xad);
             UiTextPanel_Show(0, 0x4a, (s32)abs_000023de, 0);
         }
-        if (self->f80 != 0) UiObj_ShowTree(self->f80);
-        ((Fl *)&self->f84)->b0 = 1;
+        if (self->nextPanel != 0) UiObj_ShowTree(self->nextPanel);
+        ((ItemMenuRefreshBitAccess *)&self->f84)->refreshRequested = 1;
         break;
     case 5:
         self->f84 |= 2;
@@ -81,9 +81,9 @@ s32 ItemMenu_HandleHelpPanelEvent(S *self, M *msg)
         self->f84 &= ~4;
         break;
     case 6:
-        if (self->fc8 != -1) {
-            Heap_FreeById(1, &self->fc8);
-            self->fc8 = -1;
+        if (self->helpTextStorage != -1) {
+            Heap_FreeById(1, &self->helpTextStorage);
+            self->helpTextStorage = -1;
         }
         UiTextPanel_SetGroupOffset(2, 0, 0);
         self->f84 |= 4;
