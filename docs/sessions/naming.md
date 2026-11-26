@@ -3,26 +3,26 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main 01771f2b landed 14 OV007 widget helpers, 13 scene and UI
-data names and 71 scoped widget bindings. The ROM gate checked 42
-sources, 14 function extents and 446 data exports (aa9569ec). All 7626
-functions and 1508502 code bytes match. Original ROM SHA-1
-7ec7646c527be6af87e3c7ab0ed454f952842001.
+Latest main 229dc814 landed 11 OV007 functions, nine data names and
+49 scoped widget bindings. The ROM gate checked 38 sources, 11 function
+extents and 458 data exports (181408ec). All 7626 functions and 1508502
+code bytes match. Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
 
-Coverage is 4465/9961 global symbols, 4440 registry entries, 4055
-canonical rows (3960 accepts and 95 drops), and 10868 scoped bindings
-across 71 maps (d60b32f9).
+Coverage is 4485/9961 global symbols, 4460 registry entries, 4075
+canonical rows (3980 accepts and 95 drops), and 10917 scoped bindings
+across 72 maps (8e2d52f1).
 
-OV007 has 55/295 functions and 1/88 data symbols named. The fullscreen
-message-request host has a verified lifecycle and an open raw program
-ID role. Three heap descriptors have verified component sizes and open
-mode roles. Their evidence is in scene_and_ui_data_01_held.tsv.
+OV007 has 66/295 functions and 10/88 data names. Four selected functions
+remain open, including the main call that may resolve to OV007 or OV011.
+The 14-byte list transition and 20-byte text-choice message prefixes
+have verified bounds. The mixed-context BSS block at 0x02142970 and
+other two selected data holds remain open in the frontier record.
 
-At db015df5 14 transform functions, seven Shop and audio data names and
-48 graphics bindings landed (e0d797d4). The EfxMap owner still has seven
-unclassified bytes. At f52416dc 24 effects and menu names and 89 Name
-Entry bindings landed (21446a12).
+At 01771f2b 14 OV007 widget helpers, 13 scene and UI data names and 71
+widget bindings landed (aa9569ec). The raw message-request program ID
+and three heap preset modes remain open. At db015df5 14 transform
+functions, seven data names and 48 graphics bindings landed (e0d797d4).
 
-Current receipts and linked baseline are in widget_data_round_01/.
+Current receipts and linked baseline are in clan_pub_frontier_round_01/.
 Root owns native checks, Git, config, caches and docs. Investigators
 write ignored evidence.

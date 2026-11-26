@@ -922,3 +922,8 @@ remain open, including the existing mixed-context block at `0x02142970`.
 [Data aliases](ov007_frontier_data_01_accepted.tsv)
 [Open data labels](ov007_frontier_data_01_held.tsv)
 [Combined application receipt](ov007_frontier_01_root_apply.json)
+
+The ROM build at `229dc814` matches the original byte for byte. The gate
+verified 38 source hashes, 11 function extents and 458 data exports. The
+scope inventory counted 10,917 primary bindings across 72 maps.
+[Combined ROM verification](clan_pub_frontier_01_full_gate.json)
