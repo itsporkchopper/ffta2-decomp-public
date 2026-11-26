@@ -1,0 +1,145 @@
+{
+  "status": "PRIMARY_SOURCE_SYMBOL_OPERATION_CORRESPONDENCE_NOT_BYTE_VERSION_IDENTITY",
+  "provenance": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/provenance.json",
+    "sha256": "6553e88df27136a5c77ce0d00a437803866706441bde920f884f2df1f0cd1eeb",
+    "bytes": 3087
+  },
+  "references": [
+    {
+      "old": "func_ov013_02136048",
+      "SDK_name": "WmGetCommandBuffer4Arm7",
+      "reference": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_system.c",
+        "sha256": "1d86be4b3537271616635e0794d01c2874873fc238f3aef00a6016495fa25870",
+        "bytes": 19998
+      },
+      "definition_line": 170
+    },
+    {
+      "old": "func_ov013_021361e8",
+      "SDK_name": "WMi_CheckIdle",
+      "reference": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_system.c",
+        "sha256": "1d86be4b3537271616635e0794d01c2874873fc238f3aef00a6016495fa25870",
+        "bytes": 19998
+      },
+      "definition_line": 266
+    },
+    {
+      "old": "func_ov013_02136670",
+      "SDK_name": "WmClearFifoRecvFlag",
+      "reference": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_system.c",
+        "sha256": "1d86be4b3537271616635e0794d01c2874873fc238f3aef00a6016495fa25870",
+        "bytes": 19998
+      },
+      "definition_line": 513
+    },
+    {
+      "old": "func_ov013_021366ec",
+      "SDK_name": "WMi_GetMPReadyAIDs",
+      "reference": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_system.c",
+        "sha256": "1d86be4b3537271616635e0794d01c2874873fc238f3aef00a6016495fa25870",
+        "bytes": 19998
+      },
+      "definition_line": 682
+    },
+    {
+      "old": "func_ov013_02136d78",
+      "SDK_name": "WmCheckParentParameter",
+      "reference": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_standard.c",
+        "sha256": "05d1159723d4f51e6a1bb022c16b58d96dce25f3f876e6a7cb7ca13ba8d6a183",
+        "bytes": 14616
+      },
+      "definition_line": 203
+    },
+    {
+      "old": "func_ov013_02136dc8",
+      "SDK_name": "WMi_StartParentEx",
+      "reference": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_standard.c",
+        "sha256": "05d1159723d4f51e6a1bb022c16b58d96dce25f3f876e6a7cb7ca13ba8d6a183",
+        "bytes": 14616
+      },
+      "definition_line": 223
+    },
+    {
+      "old": "func_ov013_02137154",
+      "SDK_name": "WMi_StartMP",
+      "reference": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_mp.c",
+        "sha256": "29f1f0d87ce3404834702bd458159232bc3d35ef6c17d765cd4aa13bf0b099e6",
+        "bytes": 9929
+      },
+      "definition_line": 5
+    },
+    {
+      "old": "func_ov013_02137abc",
+      "SDK_name": "WmDataSharingSetDataCallback",
+      "reference": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_ds.c",
+        "sha256": "93f4dfa00462a263af7e59a0573388701e2e475aa7dd341bec1c9db228d02ee7",
+        "bytes": 21139
+      },
+      "definition_line": 297
+    },
+    {
+      "old": "func_ov013_02137b94",
+      "SDK_name": "WmDataSharingReceiveCallback_Parent",
+      "reference": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_ds.c",
+        "sha256": "93f4dfa00462a263af7e59a0573388701e2e475aa7dd341bec1c9db228d02ee7",
+        "bytes": 21139
+      },
+      "definition_line": 340
+    },
+    {
+      "old": "func_ov013_02137cc0",
+      "SDK_name": "WmDataSharingReceiveCallback_Child",
+      "reference": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_ds.c",
+        "sha256": "93f4dfa00462a263af7e59a0573388701e2e475aa7dd341bec1c9db228d02ee7",
+        "bytes": 21139
+      },
+      "definition_line": 389
+    },
+    {
+      "old": "func_ov013_02137db4",
+      "SDK_name": "WmDataSharingReceiveData",
+      "reference": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_ds.c",
+        "sha256": "93f4dfa00462a263af7e59a0573388701e2e475aa7dd341bec1c9db228d02ee7",
+        "bytes": 21139
+      },
+      "definition_line": 451
+    },
+    {
+      "old": "func_ov013_02137e80",
+      "SDK_name": "WmDataSharingSendDataSet",
+      "reference": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_ds.c",
+        "sha256": "93f4dfa00462a263af7e59a0573388701e2e475aa7dd341bec1c9db228d02ee7",
+        "bytes": 21139
+      },
+      "definition_line": 498
+    },
+    {
+      "old": "func_ov013_02138028",
+      "SDK_name": "WmGetSharedDataAddress",
+      "reference": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_ds.c",
+        "sha256": "93f4dfa00462a263af7e59a0573388701e2e475aa7dd341bec1c9db228d02ee7",
+        "bytes": 21139
+      },
+      "definition_line": 581
+    }
+  ],
+  "limits": [
+    "Current native C/ROM is authoritative; reference code is not imported into production or used to repair types/prototypes/control.",
+    "SDK_DEBUG/assert/version differences are not treated as missing native behavior.",
+    "Raw values, truncation, partial views, callback ABI, pre-dereference/loop/index behavior remain exactly shipped."
+  ]
+}

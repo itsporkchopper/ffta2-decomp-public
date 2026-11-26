@@ -1,0 +1,50 @@
+{
+  "status": "PASS_EXACT_EIGHT_IDENTIFIER_DATA_STAGE_AND_CURRENT_NATIVE",
+  "original": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/support/src/ov013/WmReceiveFifo.c",
+    "sha256": "cf29b32c384b0d406717f2e24ba9846ac198131f40b42b4818c34b737562698f",
+    "bytes": 5236
+  },
+  "current": {
+    "path": "src/ov013/WmReceiveFifo.c",
+    "sha256": "dd0dc5475fae1cb9cdbe64e6522b5deec5e02330c70cef4156a2de3dad9df31d",
+    "bytes": 5354
+  },
+  "current_copy": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/current_support/src/ov013/WmReceiveFifo.c",
+    "sha256": "dd0dc5475fae1cb9cdbe64e6522b5deec5e02330c70cef4156a2de3dad9df31d",
+    "bytes": 5354
+  },
+  "actual_data_apply": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/root_pack001_apply/receipt.json",
+    "sha256": "506aaa00c51bdf5286ad60b02e35c02f74cfcbf8de89d6fa424327bf38d26b15",
+    "bytes": 2118
+  },
+  "accepted_data": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/root_pack001_apply/accepted.tsv",
+    "sha256": "1103ae6936a0219c791090dcf8a975a13721d9f8e95d319b30738bc9385e9182",
+    "bytes": 2133
+  },
+  "current_native_receipt": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_receivers_and_current_fifo/receipt.json",
+    "sha256": "2b006b2e301f559376c03ab55cc21092dc352b7d4ef4f585e69bf2c92360da80",
+    "bytes": 5287
+  },
+  "current_native_record": {
+    "owner": "WmReceiveFifo",
+    "source_path": "src/ov013/WmReceiveFifo.c",
+    "source_sha256": "dd0dc5475fae1cb9cdbe64e6522b5deec5e02330c70cef4156a2de3dad9df31d",
+    "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_receivers_and_current_fifo/WmReceiveFifo.brief.txt",
+    "brief_sha256": "6200513fab3227c309a1a140844470920b620f317a75c1b766f5e35cacb54e27",
+    "exit_code": 0,
+    "matched": true
+  },
+  "current_brief": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_receivers_and_current_fifo/WmReceiveFifo.brief.txt",
+    "sha256": "6200513fab3227c309a1a140844470920b620f317a75c1b766f5e35cacb54e27",
+    "bytes": 479
+  },
+  "identifier_edits": 8,
+  "inverse_exact": true,
+  "other_nine_receipt_models_not_inspected_for_this_packet": true
+}

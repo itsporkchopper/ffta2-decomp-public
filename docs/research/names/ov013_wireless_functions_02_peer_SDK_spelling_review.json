@@ -1,0 +1,64 @@
+{
+  "status": "APPROVE_EXACT_SDK_SPELLINGS_AND_DISTINCT_HELPERS",
+  "provenance": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/provenance.json",
+    "sha256": "6553e88df27136a5c77ce0d00a437803866706441bde920f884f2df1f0cd1eeb",
+    "bytes": 3087
+  },
+  "all13_function_definition_labels_verified": true,
+  "private_getter": {
+    "proposed": "WmGetSharedDataAddress",
+    "owner": "func_ov013_02138028",
+    "module": "ov013",
+    "address": 34832424,
+    "bytes": 48,
+    "source": {
+      "path": "src/ov013/func_ov013_02138028.c",
+      "sha256": "157901b90ff9b30d1f41af6db2e3a271d074b6294780fe2acc79c04d3a97b1ae",
+      "bytes": 265
+    },
+    "arity": 4,
+    "role": "Unchecked population-ranked payload offset from supplied base,bitmap,AID and16-bit dataLength at sharing-info+0x810."
+  },
+  "public_getter": {
+    "existing": "WM_GetSharedDataAddress",
+    "module": "ov013",
+    "address": 34832340,
+    "bytes": 84,
+    "source": {
+      "path": "src/ov013/WM_GetSharedDataAddress.c",
+      "sha256": "6972e13b4f07a75e0b432a976218ad6ab791949c4a2531bfbab9be666f9ea292",
+      "bytes": 502
+    },
+    "arity": 3,
+    "role": "Reads two dataset bitmap halfwords,retains source NULL branches,tests participant and received bits,then delegates address calculation.",
+    "source_reads_precede_NULL_branches": "Source ordering only; no new physical load/NULL-safety assertion."
+  },
+  "public_API_header_exposes_only_WM_underscore_name": true,
+  "both_distinct_definition_spellings_in_same_primary_reference_file": true,
+  "exact_two_private_helper_callers": [
+    "WM_GetSharedDataAddress",
+    "func_ov013_02137db4"
+  ],
+  "lint_warnings_preserved": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_effective_root_lint.log",
+    "sha256": "2bd2c8ae663eadcb64253a7f9f1bee89c20ce5cfa99b8c1c5fb824ef2b56c886",
+    "bytes": 1132
+  },
+  "lint": {
+    "rows": 13,
+    "errors": 0,
+    "warnings": 10
+  },
+  "rename_check": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_effective_root_rename_check.log",
+    "sha256": "e96bd9f0afa42fdc5175f480066b3a33c9d7dc3863d1ff9d04fedaba328f5b68",
+    "bytes": 20
+  },
+  "disposition": "Keep all exact13 spellings,including Wm/WMi casing and Parent/Child underscores. Similarity is deliberate SDK-internal-versus-public identity,not replacement or collision.",
+  "reference_limits": [
+    "Pinned SDK source is naming/operation correspondence,not exact ROM/compiler/version/type identity.",
+    "Reference WmDataSharingSendDataSet calls WM_GetConnectedAIDs; shipped code instead calls selected readiness getter at021366ec reading status+0x86. Preserve this actual version difference.",
+    "Reference SDK debug/assert branches and pointer prototypes do not justify importing validation,type or ABI changes."
+  ]
+}

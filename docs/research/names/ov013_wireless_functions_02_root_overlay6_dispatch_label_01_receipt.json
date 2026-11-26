@@ -1,0 +1,17 @@
+{
+  "stage_head": "8d8b124d464e66320a8c448c807a85f440d65281",
+  "source": "src/main/func_020f64b0.c",
+  "source_sha256": "fde771eddb80bf2e5d772bde623fc5fd586d8a0ddf0c5dd28bd18e79c7aae951",
+  "candidate": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay6_dispatch_label_01/func_020f64b0.c",
+  "candidate_sha256": "a38b5fec8b63e156be661ce264034e9cb61d533d1f916a9bb142556f3f3e78a0",
+  "old_source_word": "func_ov013_02136048",
+  "proposed_source_word": "WorldMapMini_Run",
+  "byte_offsets": [
+    145,
+    370
+  ],
+  "ambiguous_config_relocation": "from:0x020f64c4 kind:arm_call to:0x02136048 module:overlays(6,13)",
+  "actual_check_exit": 0,
+  "actual_check_log_sha256": "232aa1a957dbfb0be35e69cb319892ed0e7cd8c880cf98fd86f86994f2c82be9",
+  "production_source_unchanged": true
+}

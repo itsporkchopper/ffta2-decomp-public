@@ -1,0 +1,90 @@
+{
+  "status": "PASS_AUTHOR_ONLY_PENDING_INDEPENDENT_GLOBAL_ALIAS_APPROVAL",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/out.tsv",
+    "sha256": "e7026a18db51267a53ea63482db649204b3ab055a4fbd614fc9020b618c9f1ef",
+    "bytes": 5227
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/accepted.tsv",
+    "sha256": "e7026a18db51267a53ea63482db649204b3ab055a4fbd614fc9020b618c9f1ef",
+    "bytes": 5227
+  },
+  "counts": {
+    "models": 23,
+    "targets": 13,
+    "certified_public_receivers": 5,
+    "current_FIFO": 1,
+    "real_command_senders": 2,
+    "physical_dispatch_context": 2,
+    "outgoing_observations": 119,
+    "outgoing_physical_words": 118,
+    "selected_incoming_observations": 30,
+    "selected_incoming_physical_words": 30
+  },
+  "effects": {
+    "affected_C": 25,
+    "identifier_edits": 68,
+    "moves": 13
+  },
+  "original_early": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/early_out.tsv",
+    "sha256": "fa7a480d313bdd5f610c6f7e40b73cc5794e5243be972cc1e7eb622adb5ef077",
+    "bytes": 5081
+  },
+  "original_conditional": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/conditional_command_buffer.tsv",
+    "sha256": "d3086197fc65f7a072f8fa447860496d0efdba6ef8f2b1e7a6042429ec880b5c",
+    "bytes": 675
+  },
+  "initial_hold": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/held_initial.tsv",
+    "sha256": "8cb6c32443b509d39bcec3e6782a14ccf99e90ec4ff637af2a8b65a413449fcb",
+    "bytes": 445
+  },
+  "prerequisite": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/prerequisite_resolution.json",
+    "sha256": "b9c206acd875d6d48ce63cb686308996fe85a981e41ae49245702f3696afeb19",
+    "bytes": 3466
+  },
+  "current_namespace": [
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/current_namespace/config/usa/arm9/overlays/ov013/symbols.txt",
+      "sha256": "a1f328ac975225c79c3b91134f1d69cf8ae5ad26fc66a1b8d3470c22983b4e6f",
+      "bytes": 11951
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/current_namespace/config/usa/arm9/overlays/ov013/delinks.txt",
+      "sha256": "478f037e86bef29984a3de7b95996d2c5224dd919183bd8238519bb18be0f44c",
+      "bytes": 13324
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/current_namespace/config/usa/arm9/overlays/ov013/relocs.txt",
+      "sha256": "834969db3c22fbd5cde7be4f47e76e2382abab193b8031cc6c3019e5c36c0a0c",
+      "bytes": 46650
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/current_namespace/tools/renames.txt",
+      "sha256": "088d0cffedfa6bc08792d8e60e62075e650faaf67531e6e974759e80b932e27e",
+      "bytes": 174158
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/current_namespace/docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "c2c2453e743b681f165e904ebca875392a318f79a359b465779c23d4d3627c1f",
+      "bytes": 882543
+    }
+  ],
+  "Root_lint_and_exact_projection": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/Root_preflight_and_lint_disposition.json",
+    "sha256": "4bb74e32d28c5f1d8b4997de47bf139cc707ccd9a501fe4726d2553bb26a71ea",
+    "bytes": 3536
+  },
+  "strict_source_inverse": true,
+  "unchanged_types_layout_numeric_ABI_macros_comments_strings": true,
+  "new_native_compiler_source_variants_Git_cache_production_actions": 0,
+  "limits": [
+    "No new global-alias native result is claimed; Root owns that application and later original-ROM proof.",
+    "Exact research hold is preserved; one additive acceptance is requested after its specific dispatcher prerequisite is actually closed.",
+    "No data aliases,types,object bounds,callback signatures or raw enum policies change."
+  ]
+}

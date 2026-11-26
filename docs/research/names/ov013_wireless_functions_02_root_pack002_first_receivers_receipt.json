@@ -1,0 +1,51 @@
+{
+  "head": "8d8b124d464e66320a8c448c807a85f440d65281",
+  "targets_sha256": "e89726349dd362ecbb0a85934e05fbe298ed3fe02061035c7cbe5621805d16fe",
+  "records": [
+    {
+      "owner": "WM_StartParent",
+      "source_path": "src/ov013/WM_StartParent.c",
+      "source_sha256": "9f1e31494e3f9dd255bc34be04c19ca7361ef714b1a705aabaa7e596b1f11fd4",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_first_receivers/WM_StartParent.brief.txt",
+      "brief_sha256": "55d56e6bad11702640d8fb02cb06cb94034dd9c0005649673a2e0e6d27af73ae",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "WM_StartMP",
+      "source_path": "src/ov013/WM_StartMP.c",
+      "source_sha256": "6bfaddde574f6b673a3a24baa0d6387b8dcaff39e4c4aa4b004d153937c79a7b",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_first_receivers/WM_StartMP.brief.txt",
+      "brief_sha256": "4d0a6f964ac61d35f35e43d26b7359249a9ab5205839cb52cdca601ff563740a",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "WM_StartDataSharing",
+      "source_path": "src/ov013/WM_StartDataSharing.c",
+      "source_sha256": "bb75540e22f4036c63ecd566f9efd0eb8d62b574ed90d1182cbeb36e872c5d98",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_first_receivers/WM_StartDataSharing.brief.txt",
+      "brief_sha256": "6648e4be87e24cf83dd49fb855153e81fdd0361be1503a6dab1b0ba5c9f9da84",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "WM_StepDataSharing",
+      "source_path": "src/ov013/WM_StepDataSharing.c",
+      "source_sha256": "22d8503719f5559994ae55bcbece61aaa1977dbfced8c97e6149aca6de08abeb",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_first_receivers/WM_StepDataSharing.brief.txt",
+      "brief_sha256": "4e4836cb3b9dc5c8f6083465e0e30a28a0b3ee1cac15bcf3657e623b8292de1e",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "WM_GetSharedDataAddress",
+      "source_path": "src/ov013/WM_GetSharedDataAddress.c",
+      "source_sha256": "6972e13b4f07a75e0b432a976218ad6ab791949c4a2531bfbab9be666f9ea292",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_first_receivers/WM_GetSharedDataAddress.brief.txt",
+      "brief_sha256": "18cdd3606d1f981ab49e2d448e461425d0a7f2fc3f191e61729b99a80e6400ee",
+      "exit_code": 0,
+      "matched": true
+    }
+  ]
+}

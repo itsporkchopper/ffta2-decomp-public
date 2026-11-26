@@ -1,0 +1,62 @@
+{
+  "status": "PASS_EXACT_ROOT_PROJECTION_MATCH_AUTHOR_SOURCE_EFFECTS_WARNINGS_SUBMITTED_FOR_PEER_DISPOSITION",
+  "early_lint": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_early_root_lint.log",
+    "sha256": "57a6cfaffc32171581e5e0fbf04bd6618945144ba9c111bbd649ffbba44c0d46",
+    "bytes": 1032
+  },
+  "effective_lint": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_effective_root_lint.log",
+    "sha256": "2bd2c8ae663eadcb64253a7f9f1bee89c20ce5cfa99b8c1c5fb824ef2b56c886",
+    "bytes": 1132
+  },
+  "Root_preflight": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_effective_projection_preflight.json",
+    "sha256": "532a9ddd0ffbec7c379513631383699e6e88d5eaa795b197ae843ddeeec668b5",
+    "bytes": 8114
+  },
+  "table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/out.tsv",
+    "sha256": "e7026a18db51267a53ea63482db649204b3ab055a4fbd614fc9020b618c9f1ef",
+    "bytes": 5227
+  },
+  "counts": {
+    "effective_rows": 13,
+    "lint_errors": 0,
+    "lint_warnings": 10,
+    "early_rows": 12,
+    "early_warnings": 9,
+    "production_paths": 27,
+    "C_sources": 25,
+    "C_identifier_edits": 68,
+    "config_identifier_edits": 26,
+    "total_identifier_edits": 94,
+    "moves": 13
+  },
+  "all25_independent_in_memory_source_hashes_match_Root": true,
+  "zero_direct_canonical_rows": true,
+  "warning_lines": [
+    "warning: func_ov013_02136048 -> WmGetCommandBuffer4Arm7: game function not in Module_VerbNoun form",
+    "warning: func_ov013_02136670 -> WmClearFifoRecvFlag: game function not in Module_VerbNoun form",
+    "warning: func_ov013_02136d78 -> WmCheckParentParameter: game function not in Module_VerbNoun form",
+    "warning: func_ov013_02137abc -> WmDataSharingSetDataCallback: game function not in Module_VerbNoun form",
+    "warning: func_ov013_02137b94 -> WmDataSharingReceiveCallback_Parent: new module prefix WmDataSharingReceiveCallback_ (vote here: WM (3/3))",
+    "warning: func_ov013_02137cc0 -> WmDataSharingReceiveCallback_Child: new module prefix WmDataSharingReceiveCallback_ (vote here: WM (1/1))",
+    "warning: func_ov013_02137db4 -> WmDataSharingReceiveData: game function not in Module_VerbNoun form",
+    "warning: func_ov013_02137e80 -> WmDataSharingSendDataSet: game function not in Module_VerbNoun form",
+    "warning: func_ov013_02138028 -> WmGetSharedDataAddress: differs from existing WM_GetSharedDataAddress only by case or underscores",
+    "warning: func_ov013_02138028 -> WmGetSharedDataAddress: game function not in Module_VerbNoun form"
+  ],
+  "categories": {
+    "Module_VerbNoun": 7,
+    "new_prefix": 2,
+    "case_or_underscores_similarity": 1
+  },
+  "author_disposition": "All warnings expected from exact primary SDK spellings, not invented local prefixes. Seven Wm file-local forms omit the project Module_VerbNoun style; two existing SDK parent/child callback suffix forms trigger prefix heuristics; the tenth warning is private WmGetSharedDataAddress versus distinct public WM_GetSharedDataAddress. Require independent explicit review; no collision suppression or global normalization is requested.",
+  "distinct_getter_proof": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_spelling_and_distinct_getters.json",
+    "sha256": "25f0f105476481a123d2ff90f33dfd567280c792c0bd48373ddfc4b197280850",
+    "bytes": 4063
+  },
+  "native_global_alias_check_pending_Root": true
+}

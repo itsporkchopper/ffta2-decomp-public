@@ -1,0 +1,408 @@
+{
+  "status": "PASS25_C68_IDENTIFIERS_2_CONFIG26_IDENTIFIERS13_MOVES",
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/reviewed.tsv",
+    "sha256": "e7026a18db51267a53ea63482db649204b3ab055a4fbd614fc9020b618c9f1ef",
+    "bytes": 5227
+  },
+  "root_preflight": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_effective_projection_preflight.json",
+    "sha256": "532a9ddd0ffbec7c379513631383699e6e88d5eaa795b197ae843ddeeec668b5"
+  },
+  "author_source_effects": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/source_effects.json",
+    "sha256": "5cb18cf18b30a7fa711de7f71547f3f26b925d41db44d4e9f0ed9f36f81f9a4f",
+    "bytes": 21858
+  },
+  "C": [
+    {
+      "source": {
+        "path": "src/ov013/WM_Finish.c",
+        "sha256": "64d4d445478331fb4d372d666836a65eff20c862ef7bd1073e3f6cc924d1a561",
+        "bytes": 763
+      },
+      "projected_path": "src/ov013/WM_Finish.c",
+      "projected_sha256": "7e881c27a06ee82368eac32ea1132d0279d540583cad802bbcc8987874a1e5ff",
+      "edits": 2,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/WM_GetSharedDataAddress.c",
+        "sha256": "6972e13b4f07a75e0b432a976218ad6ab791949c4a2531bfbab9be666f9ea292",
+        "bytes": 502
+      },
+      "projected_path": "src/ov013/WM_GetSharedDataAddress.c",
+      "projected_sha256": "599f5df2d5a5c00dceb44a9fc8e9542192b18245307db9a11cd9a71d4a097c9f",
+      "edits": 2,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/WM_Reset.c",
+        "sha256": "c3685f3488cebde0cf206a870b808fe93e74576ce357553075b16317b199985f",
+        "bytes": 374
+      },
+      "projected_path": "src/ov013/WM_Reset.c",
+      "projected_sha256": "f2e6d2d4a7c287b8bee17fdfbd36b0c07306a4569bc297988bb3637545a74759",
+      "edits": 2,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/WM_SetParentParameter.c",
+        "sha256": "c481a6c9b5b2764f7f5df9c93ed2cdb4b6b9852bbd940ca3d0186aae115b157e",
+        "bytes": 933
+      },
+      "projected_path": "src/ov013/WM_SetParentParameter.c",
+      "projected_sha256": "4c7c15e5f39b8f09b2dc1850fd72497fb0c28dbceeb4e706779daaad302730c2",
+      "edits": 2,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/WM_StartDataSharing.c",
+        "sha256": "bb75540e22f4036c63ecd566f9efd0eb8d62b574ed90d1182cbeb36e872c5d98",
+        "bytes": 2389
+      },
+      "projected_path": "src/ov013/WM_StartDataSharing.c",
+      "projected_sha256": "6e8b7d58bad7e53d1900311faadae84c08a2956bacd237a903442f0d031d3340",
+      "edits": 8,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/WM_StartMP.c",
+        "sha256": "6bfaddde574f6b673a3a24baa0d6387b8dcaff39e4c4aa4b004d153937c79a7b",
+        "bytes": 410
+      },
+      "projected_path": "src/ov013/WM_StartMP.c",
+      "projected_sha256": "60ee99f15185b939a5ca6ae988e05372b40ebcb9219fa4c1157c0f84420a6166",
+      "edits": 2,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/WM_StartParent.c",
+        "sha256": "9f1e31494e3f9dd255bc34be04c19ca7361ef714b1a705aabaa7e596b1f11fd4",
+        "bytes": 135
+      },
+      "projected_path": "src/ov013/WM_StartParent.c",
+      "projected_sha256": "ddaf4d2d8eac5f69c5ab1d848b040a5865429297c12b0bc1a1eb1f6dc4629fbb",
+      "edits": 2,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/WM_StepDataSharing.c",
+        "sha256": "22d8503719f5559994ae55bcbece61aaa1977dbfced8c97e6149aca6de08abeb",
+        "bytes": 3341
+      },
+      "projected_path": "src/ov013/WM_StepDataSharing.c",
+      "projected_sha256": "33631746084c7a0ad7cc3acedffaebf9cb9641c77ced8d6d189535940989c872",
+      "edits": 10,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/WMi_SendCommand.c",
+        "sha256": "c5718c63fdc50af532afdad33d67f2349e87e89b6fc11a719c833600e9c7700d",
+        "bytes": 770
+      },
+      "projected_path": "src/ov013/WMi_SendCommand.c",
+      "projected_sha256": "66564d999f9838238c8c6f2ca90985f06449a43ff39485d242b58202167df74f",
+      "edits": 2,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/WMi_SendCommandDirect.c",
+        "sha256": "4d333d9f4dd23593754c8b10e51ba037e26113001983c92a4d0f450b46b90f81",
+        "bytes": 578
+      },
+      "projected_path": "src/ov013/WMi_SendCommandDirect.c",
+      "projected_sha256": "3d10a81154a5b8543d6f3038455a73875f2904949e768b207718a33beefc9879",
+      "edits": 2,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/WmInitCore.c",
+        "sha256": "3a07408e3defadb83145a341acbd14cb5bf8d7c3848801825d5f93e46655a7f0",
+        "bytes": 2488
+      },
+      "projected_path": "src/ov013/WmInitCore.c",
+      "projected_sha256": "fa71afa76b79ba75bd41fe0640e0f27559d6fd299ad2eaacb76156bd3c3521aa",
+      "edits": 2,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/WmReceiveFifo.c",
+        "sha256": "dd0dc5475fae1cb9cdbe64e6522b5deec5e02330c70cef4156a2de3dad9df31d",
+        "bytes": 5354
+      },
+      "projected_path": "src/ov013/WmReceiveFifo.c",
+      "projected_sha256": "b50870cb920f1dd61adb72b6fb33b533e1e4f4c20608bc650a8c005968b5cdd3",
+      "edits": 2,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/func_ov013_02136048.c",
+        "sha256": "0cda36a5b24ca4f83b4841ec7a8a2c0cfcacac48048b7f1534ef667d2b7ee7ef",
+        "bytes": 422
+      },
+      "projected_path": "src/ov013/WmGetCommandBuffer4Arm7.c",
+      "projected_sha256": "43590b23e16e94a7710d07cdadfb8cdac68777fa89ba689133143daa38366d85",
+      "edits": 1,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/func_ov013_021361e8.c",
+        "sha256": "1fff99fa90863a873b19a454c395d5365e05062a0cef6966781ec2647ff75bf4",
+        "bytes": 456
+      },
+      "projected_path": "src/ov013/WMi_CheckIdle.c",
+      "projected_sha256": "cb9d4bcbd6f6fe3da858e52a5b3390ecc9f082449014399ac9ba2ac8fe9a373e",
+      "edits": 1,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/func_ov013_02136670.c",
+        "sha256": "0b8b24d8540ec776b541f449c0d016ffcab4287c105b9fb1f2976bc18f07b4dc",
+        "bytes": 132
+      },
+      "projected_path": "src/ov013/WmClearFifoRecvFlag.c",
+      "projected_sha256": "4b36bda0f9ad768ce681bba720350f83ee351accd7444d9116ba1f8f3bf1c361",
+      "edits": 1,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/func_ov013_021366ec.c",
+        "sha256": "1c5928b82cd3c34d8607a64c383ccbc7e46d3a5a74c1029e36693d8367202914",
+        "bytes": 604
+      },
+      "projected_path": "src/ov013/WMi_GetMPReadyAIDs.c",
+      "projected_sha256": "3b503b1b58f5c0c98e1cfc64d9ff4267d50960798d4e38432c1c08ffd00916b1",
+      "edits": 1,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/func_ov013_02136d78.c",
+        "sha256": "24652df54700864f578d64320c8a7b24da3113b49749fd682237ff0a1c081a98",
+        "bytes": 328
+      },
+      "projected_path": "src/ov013/WmCheckParentParameter.c",
+      "projected_sha256": "5c872dc36d48d12dc0e47369c9b52f68ddf493712686a158f3ea51e06a8342d3",
+      "edits": 1,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/func_ov013_02136dc8.c",
+        "sha256": "f12a6013af8809d34396b120ffe813c2811081d4c67a027df5aee8de08515aec",
+        "bytes": 542
+      },
+      "projected_path": "src/ov013/WMi_StartParentEx.c",
+      "projected_sha256": "038dde85f5970fbf30cc49e36dba8eb6f6a69a0f20c24aa345ede8fa474a83a5",
+      "edits": 1,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/func_ov013_02137154.c",
+        "sha256": "ab27a663791ced438b8285ab56db5ed3d6013e0c164f8ee5980e427b7fad916f",
+        "bytes": 1689
+      },
+      "projected_path": "src/ov013/WMi_StartMP.c",
+      "projected_sha256": "4ca9656937a606563cf9c05e66736319b69c6ffb234b736c2343d9ca2db179fa",
+      "edits": 1,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/func_ov013_02137abc.c",
+        "sha256": "212085e30fb7c6f243f2f25baea39bfed2e4a8ffb0510a20e0bf6c8a29292690",
+        "bytes": 1127
+      },
+      "projected_path": "src/ov013/WmDataSharingSetDataCallback.c",
+      "projected_sha256": "9212a7a7c2a86de475edf32ed43bf87a9a7c2c16dfd2e0b5e69050c5d2da0928",
+      "edits": 5,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/func_ov013_02137b94.c",
+        "sha256": "912847a106b7b5a76b014b202c8d8517c7c4642135e7994873dd151988c8cd62",
+        "bytes": 1446
+      },
+      "projected_path": "src/ov013/WmDataSharingReceiveCallback_Parent.c",
+      "projected_sha256": "22ac84f32a82a60b9e54f6aad00419249806b4885b84af1b1c7d70946512db59",
+      "edits": 8,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/func_ov013_02137cc0.c",
+        "sha256": "f1cfad9c274596aab279c46091e84ebb8c8e699f7f23b0857a729702b5fd9089",
+        "bytes": 1268
+      },
+      "projected_path": "src/ov013/WmDataSharingReceiveCallback_Child.c",
+      "projected_sha256": "a254ba057d65ce303ae3dc9a6f0b8bd4961bc5fad1b0752e0ebe7310920e035a",
+      "edits": 1,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/func_ov013_02137db4.c",
+        "sha256": "86aa217836694010d400358ef07ac7a02d3a540c902f7e71921c6a514ce9b4e2",
+        "bytes": 1212
+      },
+      "projected_path": "src/ov013/WmDataSharingReceiveData.c",
+      "projected_sha256": "8df4de0ded94a20eb74803e44c95087224878ca0e13da4da2c08aef8f70915c1",
+      "edits": 3,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/func_ov013_02137e80.c",
+        "sha256": "838d4e077f064607623cb528923fdb010c8654046079c726460abdd1e8dc2131",
+        "bytes": 1606
+      },
+      "projected_path": "src/ov013/WmDataSharingSendDataSet.c",
+      "projected_sha256": "676813da88619757ed49c4bb1cf28cdcecf753c34cb12500a9c34b1559a37a95",
+      "edits": 5,
+      "forward_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "source": {
+        "path": "src/ov013/func_ov013_02138028.c",
+        "sha256": "157901b90ff9b30d1f41af6db2e3a271d074b6294780fe2acc79c04d3a97b1ae",
+        "bytes": 265
+      },
+      "projected_path": "src/ov013/WmGetSharedDataAddress.c",
+      "projected_sha256": "8ce57e6d358250e00ed02d4ed76b3064bc1be40039dc5b54ef21e8a03b7c8938",
+      "edits": 1,
+      "forward_exact": true,
+      "inverse_exact": true
+    }
+  ],
+  "config": [
+    {
+      "path": "config/usa/arm9/overlays/ov013/delinks.txt",
+      "before": "478f037e86bef29984a3de7b95996d2c5224dd919183bd8238519bb18be0f44c",
+      "after": "31dad0571080336b9a1a61a076bf48b36be30ac58e9c783e875d42e7ce5dcd29",
+      "tokens": 13,
+      "inverse_exact": true
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "before": "a1f328ac975225c79c3b91134f1d69cf8ae5ad26fc66a1b8d3470c22983b4e6f",
+      "after": "4d328a536953b2c4310873829a84310f79cb905d192a014a2a47b78d6e555557",
+      "tokens": 13,
+      "inverse_exact": true
+    }
+  ],
+  "moves": [
+    {
+      "old": "src/ov013/func_ov013_02136048.c",
+      "new": "src/ov013/WmGetCommandBuffer4Arm7.c"
+    },
+    {
+      "old": "src/ov013/func_ov013_021361e8.c",
+      "new": "src/ov013/WMi_CheckIdle.c"
+    },
+    {
+      "old": "src/ov013/func_ov013_02136670.c",
+      "new": "src/ov013/WmClearFifoRecvFlag.c"
+    },
+    {
+      "old": "src/ov013/func_ov013_021366ec.c",
+      "new": "src/ov013/WMi_GetMPReadyAIDs.c"
+    },
+    {
+      "old": "src/ov013/func_ov013_02136d78.c",
+      "new": "src/ov013/WmCheckParentParameter.c"
+    },
+    {
+      "old": "src/ov013/func_ov013_02136dc8.c",
+      "new": "src/ov013/WMi_StartParentEx.c"
+    },
+    {
+      "old": "src/ov013/func_ov013_02137154.c",
+      "new": "src/ov013/WMi_StartMP.c"
+    },
+    {
+      "old": "src/ov013/func_ov013_02137abc.c",
+      "new": "src/ov013/WmDataSharingSetDataCallback.c"
+    },
+    {
+      "old": "src/ov013/func_ov013_02137b94.c",
+      "new": "src/ov013/WmDataSharingReceiveCallback_Parent.c"
+    },
+    {
+      "old": "src/ov013/func_ov013_02137cc0.c",
+      "new": "src/ov013/WmDataSharingReceiveCallback_Child.c"
+    },
+    {
+      "old": "src/ov013/func_ov013_02137db4.c",
+      "new": "src/ov013/WmDataSharingReceiveData.c"
+    },
+    {
+      "old": "src/ov013/func_ov013_02137e80.c",
+      "new": "src/ov013/WmDataSharingSendDataSet.c"
+    },
+    {
+      "old": "src/ov013/func_ov013_02138028.c",
+      "new": "src/ov013/WmGetSharedDataAddress.c"
+    }
+  ],
+  "total_identifiers": 94,
+  "macro_definition_captures": 0,
+  "main_dispatcher_excluded": true,
+  "complete_inverse": true,
+  "Root_full_tree_authority_reused_no_new_full_tree_replay": true,
+  "canonical_zero_target_rows": true,
+  "canonical_current": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "c2c2453e743b681f165e904ebca875392a318f79a359b465779c23d4d3627c1f",
+    "bytes": 882543
+  },
+  "exact_casefold_name_collisions": [],
+  "normalized_underscore_similarity": [
+    {
+      "proposed": "WmGetSharedDataAddress",
+      "existing": "WM_GetSharedDataAddress"
+    }
+  ],
+  "no_tracked_source_variant_written": true
+}

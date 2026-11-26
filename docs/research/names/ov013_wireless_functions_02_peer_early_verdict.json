@@ -1,0 +1,31 @@
+{
+  "status": "PASS",
+  "decision": "EARLY_GO_EXACT13_INCLUDING_POSTLANDED_PREREQUISITE_COMMAND_BUFFER_ALIAS",
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/reviewed.tsv",
+    "sha256": "e7026a18db51267a53ea63482db649204b3ab055a4fbd614fc9020b618c9f1ef",
+    "bytes": 5227
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/early_proofs.json",
+    "sha256": "e3bb7cef407cbe419f8b5214b5c231086bbebffce85706783fbb604d1215d2bc",
+    "bytes": 19829
+  },
+  "mandatory_SDK_spelling_review": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/SDK_spelling_review.json",
+    "sha256": "a363af9fb0c1795bbf1985bc26156870f524ce4b87adec5ff2d2c8f9cbf25e23",
+    "bytes": 2890
+  },
+  "prerequisite_resolution": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/prerequisite_resolution.json",
+    "sha256": "b9c206acd875d6d48ce63cb686308996fe85a981e41ae49245702f3696afeb19",
+    "bytes": 3466
+  },
+  "keep": 13,
+  "hold": 0,
+  "original12keep1hold_remains_immutable": true,
+  "canonical_revivals": 0,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "final_author_enclosure_and_projection_review_pending": true
+}

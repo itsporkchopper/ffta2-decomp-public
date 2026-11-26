@@ -1,0 +1,93 @@
+{
+  "status": "AUTHOR_DISPOSITION_REQUIRES_INDEPENDENT_REVIEW",
+  "provenance": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/provenance.json",
+    "sha256": "6553e88df27136a5c77ce0d00a437803866706441bde920f884f2df1f0cd1eeb",
+    "bytes": 3087
+  },
+  "all13_exact_names": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_name_correspondence.json",
+    "sha256": "5aae1aad56ec3b3086e9b1c5ebdf8e1530406b8314776ce107e809a3b1dfc989",
+    "bytes": 5747
+  },
+  "private": {
+    "old": "func_ov013_02138028",
+    "new": "WmGetSharedDataAddress",
+    "module": "ov013",
+    "address": 34832424,
+    "code_bytes": 48,
+    "source": {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/sources/src/ov013/func_ov013_02138028.c",
+      "sha256": "157901b90ff9b30d1f41af6db2e3a271d074b6294780fe2acc79c04d3a97b1ae",
+      "bytes": 265
+    },
+    "signature": "u32 (B *b, u32 v, u32 base, u32 n)",
+    "operation": "Unchecked population-ranked payload offset: base + dataLength * popcount(v & ((1<<n)-1)).",
+    "incoming": [
+      {
+        "source": "func_ov013_02137db4",
+        "source_module": "ov013",
+        "site": 34831908,
+        "word": "0xeb00007f",
+        "kind": "arm_call",
+        "target": "func_ov013_02138028",
+        "target_module": "ov013",
+        "target_address": 34832424,
+        "addend": 0,
+        "ambiguous": false
+      },
+      {
+        "source": "WM_GetSharedDataAddress",
+        "source_module": "ov013",
+        "site": 34832416,
+        "word": "0xeb000000",
+        "kind": "arm_call",
+        "target": "func_ov013_02138028",
+        "target_module": "ov013",
+        "target_address": 34832424,
+        "addend": 0,
+        "ambiguous": false
+      }
+    ],
+    "SDK_definition_line": 581
+  },
+  "public": {
+    "name": "WM_GetSharedDataAddress",
+    "module": "ov013",
+    "address": 34832340,
+    "code_bytes": 84,
+    "source": {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/support/src/ov013/WM_GetSharedDataAddress.c",
+      "sha256": "6972e13b4f07a75e0b432a976218ad6ab791949c4a2531bfbab9be666f9ea292",
+      "bytes": 502
+    },
+    "native_authority": {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/fresh5_support_authority.json",
+      "sha256": "b24757048603986052450ee1eeabe92c64df0049d2d12b4d1e8df8cca209209b",
+      "bytes": 2776
+    },
+    "signature": "u32 (void *a, u16 *p, u32 n)",
+    "operation": "Existing public wrapper reads p[0]/p[1], retains source NULL branches and tests both membership bits, then passes a,v0,p+4,n to the private helper.",
+    "calls_private": [
+      {
+        "source": "WM_GetSharedDataAddress",
+        "source_module": "ov013",
+        "site": 34832416,
+        "word": "0xeb000000",
+        "kind": "arm_call",
+        "target": "func_ov013_02138028",
+        "target_module": "ov013",
+        "target_address": 34832424,
+        "addend": 0,
+        "ambiguous": false
+      }
+    ],
+    "SDK_definition": "WM_GetSharedDataAddress in same pinned wm_ds.c reference"
+  },
+  "disposition": "Retain both exact case-sensitive names. Wm is SDK-private file-local spelling; WM_ is public API spelling. Actual bodies, addresses, arities, caller sets and reference definitions distinguish them. Similarity is expected, not a collision or wrapper replacement.",
+  "other_style_warnings": "Retain exact SDK Wm/WMi casing and the Parent/Child suffix underscores established by all13 primary reference definitions. No local prefix/style normalization; every proposed name remains unique in the current case-sensitive namespace.",
+  "limits": [
+    "Do not turn source p[0]/p[1] placement into an independently established physical pre-load claim without ARM instruction analysis.",
+    "Do not change either source signature to the reference prototype; unchecked shifts, casts, widths and numeric predicates stay exact."
+  ]
+}

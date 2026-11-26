@@ -620,3 +620,13 @@ passed token, Clang AST, and native match checks. See the
 The [Shop UI scope ROM gate](ov008_shop_ui_scope_01_full_gate.json)
 passed at `1c7b72fa`. The rebuilt ROM was byte-identical, with all four
 source hashes and 411 linked data exports verified.
+
+The second OV013 wireless pass names 13 command, state, and data-sharing
+functions. The linked overlay-6 dispatcher correction cleared the earlier
+hold on the wireless command-buffer getter. The original hold is recorded
+in the review. The public `WM_GetSharedDataAddress` validates membership
+and calls the internal `WmGetSharedDataAddress` to compute the payload
+address. Both names follow the SDK source. All 25 affected C files matched.
+See the [reviewed names](ov013_wireless_functions_02_peer_reviewed.tsv),
+[SDK spelling review](ov013_wireless_functions_02_peer_lint_disposition.json),
+and [application receipt](ov013_wireless_functions_02_root_apply_receipt.json).

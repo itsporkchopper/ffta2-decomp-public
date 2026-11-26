@@ -1,0 +1,18 @@
+{
+  "head": "bd89fbaa31ff8e5e17caaaf88e3f514a515e2321",
+  "exit_code": 0,
+  "sources": {
+    "src/main/func_020f64b0.c": "a38b5fec8b63e156be661ce264034e9cb61d533d1f916a9bb142556f3f3e78a0"
+  },
+  "source_preimage_sha256": "fde771eddb80bf2e5d772bde623fc5fd586d8a0ddf0c5dd28bd18e79c7aae951",
+  "identifier_offsets": [
+    145,
+    370
+  ],
+  "independent_verdict_sha256": "fd392afb4067f5d55d4f6c59843cc4887afb828f9f7f467c6dd58b30406638d5",
+  "author_physical_proof_sha256": "7268a3d338a4238462a8079c66ab5f1637412da3efa24d8aead35fb4f5dc38ec",
+  "scratch_receipt_sha256": "2064d6158d90cede10042bf00864a10e6b6dd512e48853b3f36821b7f564bf72",
+  "native_log_sha256": "232aa1a957dbfb0be35e69cb319892ed0e7cd8c880cf98fd86f86994f2c82be9",
+  "unchanged_relocations_sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+  "remaining_OV013_source_references": 5
+}

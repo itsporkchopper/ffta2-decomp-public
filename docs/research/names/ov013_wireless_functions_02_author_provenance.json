@@ -1,0 +1,50 @@
+{
+  "status": "PRIMARY_SDK_SOURCE_REFERENCE_ONLY_NOT_ROM_OR_NATIVE_IDENTITY",
+  "repository": "https://github.com/ljtpetersen/ntrtwl-NitroSDK",
+  "commit": "dae3b0e96624b8ad17300b82cc7b560057ca8131",
+  "files": [
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_system.c",
+      "url": "https://raw.githubusercontent.com/ljtpetersen/ntrtwl-NitroSDK/dae3b0e96624b8ad17300b82cc7b560057ca8131/libraries/wm/src/wm_system.c",
+      "repo_path": "libraries/wm/src/wm_system.c",
+      "sha256": "1d86be4b3537271616635e0794d01c2874873fc238f3aef00a6016495fa25870",
+      "bytes": 19998
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_standard.c",
+      "url": "https://raw.githubusercontent.com/ljtpetersen/ntrtwl-NitroSDK/dae3b0e96624b8ad17300b82cc7b560057ca8131/libraries/wm/src/wm_standard.c",
+      "repo_path": "libraries/wm/src/wm_standard.c",
+      "sha256": "05d1159723d4f51e6a1bb022c16b58d96dce25f3f876e6a7cb7ca13ba8d6a183",
+      "bytes": 14616
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_mp.c",
+      "url": "https://raw.githubusercontent.com/ljtpetersen/ntrtwl-NitroSDK/dae3b0e96624b8ad17300b82cc7b560057ca8131/libraries/wm/src/wm_mp.c",
+      "repo_path": "libraries/wm/src/wm_mp.c",
+      "sha256": "29f1f0d87ce3404834702bd458159232bc3d35ef6c17d765cd4aa13bf0b099e6",
+      "bytes": 9929
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_ds.c",
+      "url": "https://raw.githubusercontent.com/ljtpetersen/ntrtwl-NitroSDK/dae3b0e96624b8ad17300b82cc7b560057ca8131/libraries/wm/src/wm_ds.c",
+      "repo_path": "libraries/wm/src/wm_ds.c",
+      "sha256": "93f4dfa00462a263af7e59a0573388701e2e475aa7dd341bec1c9db228d02ee7",
+      "bytes": 21139
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_arm9_private.h",
+      "url": "https://raw.githubusercontent.com/ljtpetersen/ntrtwl-NitroSDK/dae3b0e96624b8ad17300b82cc7b560057ca8131/libraries/wm/src/wm_arm9_private.h",
+      "repo_path": "libraries/wm/src/wm_arm9_private.h",
+      "sha256": "793a0e79ea6f6fb4976b32e6c284941fe357b629920dafd520ccf515aefc85ae",
+      "bytes": 3193
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/SDK_reference/wm_api.h",
+      "url": "https://raw.githubusercontent.com/ljtpetersen/ntrtwl-NitroSDK/dae3b0e96624b8ad17300b82cc7b560057ca8131/include/nitro/wm/ARM9/wm_api.h",
+      "repo_path": "include/nitro/wm/ARM9/wm_api.h",
+      "sha256": "120069137c03ad2db1ae87b0da25c3c460f51e6be60aa7fe9744c5bd2c305e43",
+      "bytes": 9856
+    }
+  ],
+  "limits": "Existing shipped ROM/native C remains authority. Reference used only to verify SDK symbol/operation correspondence; no claim exact version/bytes/type or ABI equivalence, no code imported into production."
+}

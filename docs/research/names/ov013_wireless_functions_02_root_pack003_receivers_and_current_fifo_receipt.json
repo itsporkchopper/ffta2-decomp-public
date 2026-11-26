@@ -1,0 +1,96 @@
+{
+  "head": "31be189cd6e34318b95830567be66fc6de76d056",
+  "targets_sha256": "40a901b2e0340aeb644fb0adebf67d79dfecd21a7afa3dd0fe333b0aca89f4a4",
+  "records": [
+    {
+      "owner": "WH_StateInInitialize",
+      "source_path": "src/ov013/WH_StateInInitialize.c",
+      "source_sha256": "3891a80872d905277147295588e708305e5344000b7fe87ef65f0a2e95a8912e",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_receivers_and_current_fifo/WH_StateInInitialize.brief.txt",
+      "brief_sha256": "c650d5d7f9fcf2dd0de90f552082e68f20e79a8f43dd3f65a129826f521b20b0",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "WM_GetNextTgid",
+      "source_path": "src/ov013/WM_GetNextTgid.c",
+      "source_sha256": "c43eac857a6fe0cfdc79407c2944475b57fbd6e78bc0b3e631a7117a5384df0a",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_receivers_and_current_fifo/WM_GetNextTgid.brief.txt",
+      "brief_sha256": "1170c0d07ea32e8647553acea5ff2628500fa6c83e898e637c973bcfd68a0204",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "Wireless_AddFoundParent",
+      "source_path": "src/ov013/Wireless_AddFoundParent.c",
+      "source_sha256": "fc3d5bc829bc7175f6c7d8212cf60aae25e5ffba798fec7b2186b833d52c1865",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_receivers_and_current_fifo/Wireless_AddFoundParent.brief.txt",
+      "brief_sha256": "bcbbc3692d8d155bdfe18705ef114783e4fdd79b4c6424b454472635990d78fc",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "Wireless_BuildSendPacket",
+      "source_path": "src/ov013/Wireless_BuildSendPacket.c",
+      "source_sha256": "cc4be688bae54532f781243dbd254379698a21f1860e1cc1a7328e9d657833c2",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_receivers_and_current_fifo/Wireless_BuildSendPacket.brief.txt",
+      "brief_sha256": "54324c839dd8dc194a40c216d7315963e0e3c7b34520ef73c6bb014fc9527b2a",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "Wireless_OpenMessageWindow",
+      "source_path": "src/ov013/Wireless_OpenMessageWindow.c",
+      "source_sha256": "e8cac35c22532227c17f96a9b62451eea28a930be6da776a272ed004e7cbed94",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_receivers_and_current_fifo/Wireless_OpenMessageWindow.brief.txt",
+      "brief_sha256": "36d2ea391462fb4820be8e40484e70cef237ec8f790f25fd26b9cca38f15e079",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "Wireless_RunSessionTask",
+      "source_path": "src/ov013/Wireless_RunSessionTask.c",
+      "source_sha256": "60a8fe09b663743843e0074f4f1c7f9f2bf58943064c7c39090914e29ff53793",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_receivers_and_current_fifo/Wireless_RunSessionTask.brief.txt",
+      "brief_sha256": "3ceeb335e2b46b59da00a169a474c063503476b687c7bb8a7e3b91629044e00a",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "source_path": "src/ov013/WmReceiveFifo.c",
+      "source_sha256": "dd0dc5475fae1cb9cdbe64e6522b5deec5e02330c70cef4156a2de3dad9df31d",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_receivers_and_current_fifo/WmReceiveFifo.brief.txt",
+      "brief_sha256": "6200513fab3227c309a1a140844470920b620f317a75c1b766f5e35cacb54e27",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_020cad48",
+      "source_path": "src/main/func_020cad48.c",
+      "source_sha256": "9216059be6f3dd813966d5f1d0e41627c0d9f42f3ec24311f95cbf0ede7a97ab",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_receivers_and_current_fifo/func_020cad48.brief.txt",
+      "brief_sha256": "8fbab25712edd93dfd7be40909cdac6ec36a3720b066c17dc7e78ba1363c546a",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_020cad54",
+      "source_path": "src/main/func_020cad54.c",
+      "source_sha256": "f20f4d72e27fefb830a5afed950f3f5cc13a72e21c728e1a41f80d49d7f5c0da",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_receivers_and_current_fifo/func_020cad54.brief.txt",
+      "brief_sha256": "789bc0e24ca325ba1f343ab997095e41e84b3bb22d07d085c3e93d356bfd44ea",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_020cad60",
+      "source_path": "src/main/func_020cad60.c",
+      "source_sha256": "b4b8dd30060620f6e1712f62cb5d58b407b9f7cda2fd12f4ce290e309c383e99",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack003_receivers_and_current_fifo/func_020cad60.brief.txt",
+      "brief_sha256": "8fb36e17ad6dd601012b3eca0665322c1c3edfd258568dc4e01a5c6e56e4ebf4",
+      "exit_code": 0,
+      "matched": true
+    }
+  ]
+}

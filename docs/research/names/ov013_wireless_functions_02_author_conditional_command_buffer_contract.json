@@ -1,0 +1,37 @@
+{
+  "status": "CONDITIONAL_ONE_ALIAS_NOT_YET_APPLICATION_AUTHORITY",
+  "row": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/conditional_command_buffer.tsv",
+    "sha256": "d3086197fc65f7a072f8fa447860496d0efdba6ef8f2b1e7a6042429ec880b5c",
+    "bytes": 675
+  },
+  "old_exact_hold": {
+    "path": "docs/research/names/ov013_wireless_2026-11-25.tsv",
+    "line": 121,
+    "row": "func\tfunc_ov013_02136048\t\tdrop\tTakes a buffer from data_ov013_0213f5c8 without blocking and jams it back unless its 0x8000 free flag is set, which is WmGetCommandBuffer4Arm7 (per reference wm_system.c), but src/main/func_020f64b0.c declares this symbol for its overlays(6,13) call made after loading overlay 6 (func_ov006_02136048), so repoint that extern before naming it.",
+    "row_sha256": "64833277cd3e7372ce1feb1cabb8cd376868b6f78f39729657bc3079961b9561"
+  },
+  "prerequisite_physical_proof": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/dispatcher_name_repair_proof.json",
+    "sha256": "7268a3d338a4238462a8079c66ab5f1637412da3efa24d8aead35fb4f5dc38ec",
+    "bytes": 7010
+  },
+  "Root_read_only_native_check": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay6_dispatch_label_01/receipt.json",
+    "sha256": "2064d6158d90cede10042bf00864a10e6b6dd512e48853b3f36821b7f564bf72"
+  },
+  "real_two_sender_role_proof": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/senders2_native_authority.json",
+    "sha256": "b426f24087c5cb6edfd107b4b25a3e1eae1078594bb210c5ef3f8e4c479ad657",
+    "bytes": 1529
+  },
+  "getter_current_native": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/initial_metadata.json",
+    "sha256": "578ce1f1df55f2c5084c53bd4cdaf3f1c76c8b4c3b571a0200f1176a085da777",
+    "bytes": 33876
+  },
+  "independent_semantic_fix_approval_required": true,
+  "actual_source_fix_apply_and_ROM_validation_required": true,
+  "future_append_only_research_hold_acceptance_required": true,
+  "ordinary_base_table_hold_unchanged": true
+}

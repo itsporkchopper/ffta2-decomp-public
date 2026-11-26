@@ -1,0 +1,43 @@
+{
+  "status": "INDEPENDENT_EXPLICIT_ACCEPTANCE_OF_ALL10_HEURISTIC_WARNINGS",
+  "author_warning_record": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/Root_preflight_and_lint_disposition.json",
+    "sha256": "4bb74e32d28c5f1d8b4997de47bf139cc707ccd9a501fe4726d2553bb26a71ea",
+    "bytes": 3536
+  },
+  "exact_effective_log": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_effective_root_lint.log",
+    "sha256": "2bd2c8ae663eadcb64253a7f9f1bee89c20ce5cfa99b8c1c5fb824ef2b56c886",
+    "bytes": 1132
+  },
+  "warning_lines": [
+    "warning: func_ov013_02136048 -> WmGetCommandBuffer4Arm7: game function not in Module_VerbNoun form",
+    "warning: func_ov013_02136670 -> WmClearFifoRecvFlag: game function not in Module_VerbNoun form",
+    "warning: func_ov013_02136d78 -> WmCheckParentParameter: game function not in Module_VerbNoun form",
+    "warning: func_ov013_02137abc -> WmDataSharingSetDataCallback: game function not in Module_VerbNoun form",
+    "warning: func_ov013_02137b94 -> WmDataSharingReceiveCallback_Parent: new module prefix WmDataSharingReceiveCallback_ (vote here: WM (3/3))",
+    "warning: func_ov013_02137cc0 -> WmDataSharingReceiveCallback_Child: new module prefix WmDataSharingReceiveCallback_ (vote here: WM (1/1))",
+    "warning: func_ov013_02137db4 -> WmDataSharingReceiveData: game function not in Module_VerbNoun form",
+    "warning: func_ov013_02137e80 -> WmDataSharingSendDataSet: game function not in Module_VerbNoun form",
+    "warning: func_ov013_02138028 -> WmGetSharedDataAddress: differs from existing WM_GetSharedDataAddress only by case or underscores",
+    "warning: func_ov013_02138028 -> WmGetSharedDataAddress: game function not in Module_VerbNoun form"
+  ],
+  "seven_Module_VerbNoun": "Accept exact pinned SDK Wm internal forms instead of inventing project-style replacements; complete shipped operations independently support them.",
+  "two_callback_prefix_votes": "Accept exact SDK WmDataSharingReceiveCallback_Parent/Child definitions; own-AID0/nonzero installation is independently proved. Prefix votes are heuristic,not scope authority.",
+  "one_similar_getter": "Accept WmGetSharedDataAddress and preserve WM_GetSharedDataAddress. Different addresses,4versus3 formal operands,arithmetic-versus-filter wrapper,calls and exact SDK definitions establish distinct identities.",
+  "SDK_internal_not_C_static_claim": "Internal describes reference API ownership/usage,not a blanket C static linkage claim. In particular the pinned WmGetSharedDataAddress definition is non-static and absent from public wm_api.h.",
+  "mandatory_exact_primary_reference_and_body_proof": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/SDK_spelling_review.json",
+    "sha256": "a363af9fb0c1795bbf1985bc26156870f524ce4b87adec5ff2d2c8f9cbf25e23",
+    "bytes": 2890
+  },
+  "no_collision_suppression_or_global_normalization": true,
+  "rename_check": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_effective_root_rename_check.log",
+    "sha256": "e96bd9f0afa42fdc5175f480066b3a33c9d7dc3863d1ff9d04fedaba328f5b68",
+    "bytes": 20
+  },
+  "errors": 0,
+  "warnings": 10,
+  "name_fixes": 0
+}

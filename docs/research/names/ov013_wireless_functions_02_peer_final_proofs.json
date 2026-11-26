@@ -1,0 +1,51 @@
+{
+  "status": "PASS_FINAL13_UNCHANGED_AUTHOR129_ENCLOSURE",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/final_metadata.json",
+    "sha256": "a5690603e5d445c37c21774e217c588165f1a34234df60e7395be27e33bb1d4e",
+    "bytes": 2470
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/inventory.tsv",
+    "sha256": "a798f925e9c7fe26803e728d1ddb1e13d2edd040247e950648b02f5a2421e8a7",
+    "bytes": 24014
+  },
+  "author129_hash_sizes_PASS": true,
+  "early_semantics_original_ROM_and_native_witnesses": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/early_proofs.json",
+    "sha256": "e3bb7cef407cbe419f8b5214b5c231086bbebffce85706783fbb604d1215d2bc",
+    "bytes": 19829
+  },
+  "source_projection": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/source_projection.json",
+    "sha256": "44aece3695b40d115e85eec887f4fff3c6f8e26c1e0d40c9b039474d26f94136",
+    "bytes": 14191
+  },
+  "lint_disposition": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/lint_disposition.json",
+    "sha256": "70d73d65846acddbf4333321d346c9eb4c04775e8a9b866c7e0b9c1d5c0f2f47",
+    "bytes": 3283
+  },
+  "SDK_internal_public_getter_separation": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/SDK_spelling_review.json",
+    "sha256": "a363af9fb0c1795bbf1985bc26156870f524ce4b87adec5ff2d2c8f9cbf25e23",
+    "bytes": 2890
+  },
+  "prerequisite_resolution": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/prerequisite_resolution.json",
+    "sha256": "b9c206acd875d6d48ce63cb686308996fe85a981e41ae49245702f3696afeb19",
+    "bytes": 3466
+  },
+  "old12keep1hold_and_exact_prior_research_row_preserved": true,
+  "canonical_revivals": 0,
+  "models": 23,
+  "original_images": 2,
+  "outgoing_qualified_observations": 119,
+  "outgoing_physical_words": 118,
+  "selected_incoming_raw_metadata": 30,
+  "actual_OV013_selected_incoming": 29,
+  "ambiguous_main_slot6_context": 1,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "new_compiler_native_Git_cache_source_config_actions": 0
+}

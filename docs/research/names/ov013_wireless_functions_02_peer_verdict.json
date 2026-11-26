@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "decision": "FINAL_GO_EXACT13_SDK_OPERATION_ALIASES_POSTLANDED_DISPATCH_PREREQUISITE",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/final_metadata.json",
+    "sha256": "a5690603e5d445c37c21774e217c588165f1a34234df60e7395be27e33bb1d4e",
+    "bytes": 2470
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/inventory.tsv",
+    "sha256": "a798f925e9c7fe26803e728d1ddb1e13d2edd040247e950648b02f5a2421e8a7",
+    "bytes": 24014
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/reviewed.tsv",
+    "sha256": "e7026a18db51267a53ea63482db649204b3ab055a4fbd614fc9020b618c9f1ef",
+    "bytes": 5227
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/reviewed.tsv",
+    "sha256": "e7026a18db51267a53ea63482db649204b3ab055a4fbd614fc9020b618c9f1ef",
+    "bytes": 5227
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/final_proofs.json",
+    "sha256": "ee0fe54994bee92a88954f1e83c29d768bc33efae647502a9897990bc68d98bf",
+    "bytes": 2344
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/durable_requirements.json",
+    "sha256": "1c48c0550f426835273e2acab0438faa7a64a17005e6b738d74857640abac2bd",
+    "bytes": 12290
+  },
+  "mandatory_lint_disposition": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/lint_disposition.json",
+    "sha256": "70d73d65846acddbf4333321d346c9eb4c04775e8a9b866c7e0b9c1d5c0f2f47",
+    "bytes": 3283
+  },
+  "keep": 13,
+  "hold": 0,
+  "original_hold_preserved_additively": true,
+  "canonical_revivals": 0,
+  "C_files": 25,
+  "C_identifiers": 68,
+  "config_identifiers": 26,
+  "moves": 13,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "compiler_native_replay": 0
+}

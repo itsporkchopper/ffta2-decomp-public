@@ -1,0 +1,171 @@
+{
+  "status": "PASS_ACTUAL_MAIN7da5_WITH_ORIGINAL_HISTORY_PRESERVED",
+  "initial": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/initial_metadata.json",
+    "sha256": "578ce1f1df55f2c5084c53bd4cdaf3f1c76c8b4c3b571a0200f1176a085da777",
+    "bytes": 33876
+  },
+  "original_namespace": [
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/dtcm/symbols.txt",
+      "sha256": "2160f52dd780fbca8a2183374f9ffd29fd110a02ae4b6453de7a94505225da99",
+      "bytes": 1553
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/itcm/symbols.txt",
+      "sha256": "b5e02ec54f624a5f237ea9f10e0d256c438ed1ac39ecd14e5b43ca4222c00023",
+      "bytes": 4266
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov000/symbols.txt",
+      "sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+      "bytes": 5779
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov001/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov002/symbols.txt",
+      "sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+      "bytes": 65
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov003/symbols.txt",
+      "sha256": "ccd9f1d0ed7ab71ac1597efd3d9a589f793200164999fb7c2524f84951a8f272",
+      "bytes": 11898
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov004/symbols.txt",
+      "sha256": "b9667d76be29ea55148c25dba28ee95c83bc3f991b081ef3bd0c5e9778de8b58",
+      "bytes": 14953
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov005/symbols.txt",
+      "sha256": "a129500a624a337540c02f2c5925d2588a61b1058829b8cd4e9654cac1a3342b",
+      "bytes": 5950
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov006/symbols.txt",
+      "sha256": "0dabf45c8c9b4915b6b7e947f55f54c92fe1021dd8e2001d84ff438dd596d7f3",
+      "bytes": 4001
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov007/symbols.txt",
+      "sha256": "e1f5eb8d063a6a6a0d42be03a8178f87bff9553479205fc5781c0cc0416b73b7",
+      "bytes": 24011
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov008/symbols.txt",
+      "sha256": "e4d2a4c719096b2905682ba3a1d9801951f3aa4f5c4acda1a3d0fa5454b0dbbd",
+      "bytes": 7122
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov009/symbols.txt",
+      "sha256": "bc4fafe5c053083e75e4edb1a9dbacfb7d009a2be3b0d388e9c30097e5a854f1",
+      "bytes": 1929
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov010/symbols.txt",
+      "sha256": "82a3f428f0abff91dd4569cedf829af399d7fab2e2917184ecccdae7c99a8478",
+      "bytes": 1422
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov011/symbols.txt",
+      "sha256": "aa6155d577810b6e79031f7392f6a4b7ee727688cd8704c2a082ea6dea51bc40",
+      "bytes": 18166
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov012/symbols.txt",
+      "sha256": "b3ea09d721082e20cb2032c03ebb6431afa40bdf51a2617dbd698301a046adc3",
+      "bytes": 7170
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov013/delinks.txt",
+      "sha256": "478f037e86bef29984a3de7b95996d2c5224dd919183bd8238519bb18be0f44c",
+      "bytes": 13324
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov013/relocs.txt",
+      "sha256": "834969db3c22fbd5cde7be4f47e76e2382abab193b8031cc6c3019e5c36c0a0c",
+      "bytes": 46650
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov013/symbols.txt",
+      "sha256": "736dcc48fb8e3f64523f30139784e4ab2e7f4251a4852ad1c03e036390f6641b",
+      "bytes": 11894
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov014/symbols.txt",
+      "sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+      "bytes": 275
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov015/symbols.txt",
+      "sha256": "ce96cd56a7c4d9747e055c365641ae36c26f603ab86cc5f9505e2c1c8d30fc7a",
+      "bytes": 652
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov016/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/overlays/ov017/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/config/usa/arm9/symbols.txt",
+      "sha256": "3d673b4884951e8e6a764146a9eb91cf603c5a619aca10e14783ab87865679e9",
+      "bytes": 483259
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "b2c2611fbaef440742cb4d4920a834035b2eb4dc8d41a942fa900c97c86f18bc",
+      "bytes": 874521
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/namespace/tools/renames.txt",
+      "sha256": "1e20664de5ef2c4cc24ade5dc670d3f5dc81641de3a9f68682bbb35a24701391",
+      "bytes": 173203
+    }
+  ],
+  "actual_main": "7da5c4210289fad384ff3598e26c95c49e379ecc",
+  "actual_full_gate": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/pack001_dispatch_full_gate.json",
+    "sha256": "dad0465176c9b6d8e98b6f16af863ff142ed45ad0ba0cf5c0e7a86eec46d13aa",
+    "bytes": 38659
+  },
+  "data4_apply": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/root_pack001_apply/receipt.json",
+    "sha256": "506aaa00c51bdf5286ad60b02e35c02f74cfcbf8de89d6fa424327bf38d26b15",
+    "bytes": 2118
+  },
+  "dispatch_apply": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay6_dispatch_label_01/root_apply/receipt.json",
+    "sha256": "25a31d6e0e2a0da13f40bb33c8cbdb9d280154cf2f325f568b188a7910282d43",
+    "bytes": 871
+  },
+  "prerequisite_resolution": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/prerequisite_resolution.json",
+    "sha256": "b9c206acd875d6d48ce63cb686308996fe85a981e41ae49245702f3696afeb19",
+    "bytes": 3466
+  },
+  "current_FIFO_bridge": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/current_FIFO_stage_bridge.json",
+    "sha256": "31e836e19640990822276965aaa83432cff28a6a6e68981d1b9901852b40b1ac",
+    "bytes": 2369
+  },
+  "history_rows": [
+    {
+      "path": "docs/research/names/ov013_wireless_2026-11-25.tsv",
+      "line": 121,
+      "row": "func\tfunc_ov013_02136048\t\tdrop\tTakes a buffer from data_ov013_0213f5c8 without blocking and jams it back unless its 0x8000 free flag is set, which is WmGetCommandBuffer4Arm7 (per reference wm_system.c), but src/main/func_020f64b0.c declares this symbol for its overlays(6,13) call made after loading overlay 6 (func_ov006_02136048), so repoint that extern before naming it.",
+      "row_sha256": "64833277cd3e7372ce1feb1cabb8cd376868b6f78f39729657bc3079961b9561"
+    }
+  ],
+  "history_policy": "Preserve original research row121 verbatim and original early held row. A separate appended acceptance is requested solely after independently approved exact dispatcher repair actually landed and ROM gated. No canonical drop revival is requested.",
+  "future_global_aliases_pending_independent_review": true
+}

@@ -1,0 +1,15 @@
+{
+  "head": "b0d8084073d7e32eea5fe5ac4b25a92877ad93fc",
+  "targets_sha256": "923db4ecd1fb1b99feb92dc18ab1c400a4e5ae68f42e59973c295ad253396afb",
+  "records": [
+    {
+      "owner": "WMi_SendCommandDirect",
+      "source_path": "src/ov013/WMi_SendCommandDirect.c",
+      "source_sha256": "4d333d9f4dd23593754c8b10e51ba037e26113001983c92a4d0f450b46b90f81",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/pack002_send_command_direct/WMi_SendCommandDirect.brief.txt",
+      "brief_sha256": "5d829ae27ed0e339af36ab672f920b18ebd02437aa96c07ca2826db0b8fb0383",
+      "exit_code": 0,
+      "matched": true
+    }
+  ]
+}

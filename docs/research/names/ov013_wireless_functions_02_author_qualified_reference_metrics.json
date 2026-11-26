@@ -1,0 +1,48 @@
+{
+  "status": "EXACT_CONFIGURED_OBSERVATIONS_DISTINCT_FROM_PHYSICAL_WORDS_AND_RUNTIME_SELECTION",
+  "counts": {
+    "models": 23,
+    "targets": 13,
+    "certified_public_receivers": 5,
+    "current_FIFO": 1,
+    "real_command_senders": 2,
+    "physical_dispatch_context": 2,
+    "outgoing_observations": 119,
+    "outgoing_physical_words": 118,
+    "selected_incoming_observations": 30,
+    "selected_incoming_physical_words": 30
+  },
+  "duplicate_outgoing_observation_group": [
+    {
+      "source": "func_020f64b0",
+      "source_module": "main",
+      "site": 34563268,
+      "word": "0xeb00fedf",
+      "kind": "arm_call",
+      "target": "WorldMapMini_Run",
+      "target_module": "ov006",
+      "target_address": 34824264,
+      "addend": 0,
+      "ambiguous": true
+    },
+    {
+      "source": "func_020f64b0",
+      "source_module": "main",
+      "site": 34563268,
+      "word": "0xeb00fedf",
+      "kind": "arm_call",
+      "target": "func_ov013_02136048",
+      "target_module": "ov013",
+      "target_address": 34824264,
+      "addend": 0,
+      "ambiguous": true
+    }
+  ],
+  "incoming": {
+    "configured_observations": 30,
+    "physical_sites": 30,
+    "real_OV013_sites": 29,
+    "shared_main_site_with_explicit_requested_slot6": 1
+  },
+  "explanation": "The same original main branch word at0x020f64c4 remains configured overlays(6,13), producing two qualified outgoing observations. It physically occurs once and source now names WorldMapMini_Run after requesting overlay6. The selected getter incoming graph still records that ambiguous main edge; it is not an additional OV013 runtime caller. No relocation precision is discarded."
+}

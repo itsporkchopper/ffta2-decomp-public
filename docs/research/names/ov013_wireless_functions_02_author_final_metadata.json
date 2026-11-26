@@ -1,0 +1,59 @@
+{
+  "status": "FULL_AUTHOR_FREEZE_PENDING_INDEPENDENT_REVIEW",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/out.tsv",
+    "sha256": "e7026a18db51267a53ea63482db649204b3ab055a4fbd614fc9020b618c9f1ef",
+    "bytes": 5227
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/accepted.tsv",
+    "sha256": "e7026a18db51267a53ea63482db649204b3ab055a4fbd614fc9020b618c9f1ef",
+    "bytes": 5227
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/inventory.tsv",
+    "sha256": "a798f925e9c7fe26803e728d1ddb1e13d2edd040247e950648b02f5a2421e8a7",
+    "bytes": 24014
+  },
+  "inventory_entries": 129,
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/requirements.json",
+    "sha256": "15ff9420b0f12693fb8ffa6a7a42f5fb0cacd0d09400037958dbb9ee600b9144",
+    "bytes": 8918
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/evidence.md",
+    "sha256": "cc6268e9165df5232650b3e40bcb78be30d84f392677833db6578aa6550afed7",
+    "bytes": 3575
+  },
+  "validation": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/final_validation.json",
+    "sha256": "ab79e1e194bd0bc845de77bdb50fe61e4b3edf4dbfd9894f6d50b40c23dc992b",
+    "bytes": 4156
+  },
+  "whole_model_proof": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/complete_models_ROM.json",
+    "sha256": "99fc340c72a787f9837b2cf89456415794b74d432ab2453d513fb671ecade451",
+    "bytes": 87214
+  },
+  "source_effects": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/source_effects.json",
+    "sha256": "5cb18cf18b30a7fa711de7f71547f3f26b925d41db44d4e9f0ed9f36f81f9a4f",
+    "bytes": 21858
+  },
+  "counts": {
+    "targets": 13,
+    "keeps": 13,
+    "final_holds": 0,
+    "initial_held_preserved": 1,
+    "models": 23,
+    "C_sources": 25,
+    "C_identifier_edits": 68,
+    "config_paths": 2,
+    "config_identifier_edits": 26,
+    "total_identifiers": 94,
+    "moves": 13
+  },
+  "stage": "Actual original-ROM-gated main7da5c421; later naming proof-doc-only preflight1c7b72fa. Original earlier stages preserved.",
+  "new_author_native_compiler_Git_cache_production_actions": 0
+}

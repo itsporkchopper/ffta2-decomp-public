@@ -1,0 +1,170 @@
+{
+  "head": "1c7b72fa414b8b004f56d575f5afacad4bb6785e",
+  "table_sha256": "e7026a18db51267a53ea63482db649204b3ab055a4fbd614fc9020b618c9f1ef",
+  "effects": {
+    "config/usa/arm9/overlays/ov013/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov013/delinks.txt",
+      "before": "478f037e86bef29984a3de7b95996d2c5224dd919183bd8238519bb18be0f44c",
+      "after": "31dad0571080336b9a1a61a076bf48b36be30ac58e9c783e875d42e7ce5dcd29",
+      "tokens": 13
+    },
+    "config/usa/arm9/overlays/ov013/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "before": "a1f328ac975225c79c3b91134f1d69cf8ae5ad26fc66a1b8d3470c22983b4e6f",
+      "after": "4d328a536953b2c4310873829a84310f79cb905d192a014a2a47b78d6e555557",
+      "tokens": 13
+    },
+    "src/ov013/WM_Finish.c": {
+      "projected_path": "src/ov013/WM_Finish.c",
+      "before": "64d4d445478331fb4d372d666836a65eff20c862ef7bd1073e3f6cc924d1a561",
+      "after": "7e881c27a06ee82368eac32ea1132d0279d540583cad802bbcc8987874a1e5ff",
+      "tokens": 2
+    },
+    "src/ov013/WM_GetSharedDataAddress.c": {
+      "projected_path": "src/ov013/WM_GetSharedDataAddress.c",
+      "before": "6972e13b4f07a75e0b432a976218ad6ab791949c4a2531bfbab9be666f9ea292",
+      "after": "599f5df2d5a5c00dceb44a9fc8e9542192b18245307db9a11cd9a71d4a097c9f",
+      "tokens": 2
+    },
+    "src/ov013/WM_Reset.c": {
+      "projected_path": "src/ov013/WM_Reset.c",
+      "before": "c3685f3488cebde0cf206a870b808fe93e74576ce357553075b16317b199985f",
+      "after": "f2e6d2d4a7c287b8bee17fdfbd36b0c07306a4569bc297988bb3637545a74759",
+      "tokens": 2
+    },
+    "src/ov013/WM_SetParentParameter.c": {
+      "projected_path": "src/ov013/WM_SetParentParameter.c",
+      "before": "c481a6c9b5b2764f7f5df9c93ed2cdb4b6b9852bbd940ca3d0186aae115b157e",
+      "after": "4c7c15e5f39b8f09b2dc1850fd72497fb0c28dbceeb4e706779daaad302730c2",
+      "tokens": 2
+    },
+    "src/ov013/WM_StartDataSharing.c": {
+      "projected_path": "src/ov013/WM_StartDataSharing.c",
+      "before": "bb75540e22f4036c63ecd566f9efd0eb8d62b574ed90d1182cbeb36e872c5d98",
+      "after": "6e8b7d58bad7e53d1900311faadae84c08a2956bacd237a903442f0d031d3340",
+      "tokens": 8
+    },
+    "src/ov013/WM_StartMP.c": {
+      "projected_path": "src/ov013/WM_StartMP.c",
+      "before": "6bfaddde574f6b673a3a24baa0d6387b8dcaff39e4c4aa4b004d153937c79a7b",
+      "after": "60ee99f15185b939a5ca6ae988e05372b40ebcb9219fa4c1157c0f84420a6166",
+      "tokens": 2
+    },
+    "src/ov013/WM_StartParent.c": {
+      "projected_path": "src/ov013/WM_StartParent.c",
+      "before": "9f1e31494e3f9dd255bc34be04c19ca7361ef714b1a705aabaa7e596b1f11fd4",
+      "after": "ddaf4d2d8eac5f69c5ab1d848b040a5865429297c12b0bc1a1eb1f6dc4629fbb",
+      "tokens": 2
+    },
+    "src/ov013/WM_StepDataSharing.c": {
+      "projected_path": "src/ov013/WM_StepDataSharing.c",
+      "before": "22d8503719f5559994ae55bcbece61aaa1977dbfced8c97e6149aca6de08abeb",
+      "after": "33631746084c7a0ad7cc3acedffaebf9cb9641c77ced8d6d189535940989c872",
+      "tokens": 10
+    },
+    "src/ov013/WMi_SendCommand.c": {
+      "projected_path": "src/ov013/WMi_SendCommand.c",
+      "before": "c5718c63fdc50af532afdad33d67f2349e87e89b6fc11a719c833600e9c7700d",
+      "after": "66564d999f9838238c8c6f2ca90985f06449a43ff39485d242b58202167df74f",
+      "tokens": 2
+    },
+    "src/ov013/WMi_SendCommandDirect.c": {
+      "projected_path": "src/ov013/WMi_SendCommandDirect.c",
+      "before": "4d333d9f4dd23593754c8b10e51ba037e26113001983c92a4d0f450b46b90f81",
+      "after": "3d10a81154a5b8543d6f3038455a73875f2904949e768b207718a33beefc9879",
+      "tokens": 2
+    },
+    "src/ov013/WmInitCore.c": {
+      "projected_path": "src/ov013/WmInitCore.c",
+      "before": "3a07408e3defadb83145a341acbd14cb5bf8d7c3848801825d5f93e46655a7f0",
+      "after": "fa71afa76b79ba75bd41fe0640e0f27559d6fd299ad2eaacb76156bd3c3521aa",
+      "tokens": 2
+    },
+    "src/ov013/WmReceiveFifo.c": {
+      "projected_path": "src/ov013/WmReceiveFifo.c",
+      "before": "dd0dc5475fae1cb9cdbe64e6522b5deec5e02330c70cef4156a2de3dad9df31d",
+      "after": "b50870cb920f1dd61adb72b6fb33b533e1e4f4c20608bc650a8c005968b5cdd3",
+      "tokens": 2
+    },
+    "src/ov013/func_ov013_02136048.c": {
+      "projected_path": "src/ov013/WmGetCommandBuffer4Arm7.c",
+      "before": "0cda36a5b24ca4f83b4841ec7a8a2c0cfcacac48048b7f1534ef667d2b7ee7ef",
+      "after": "43590b23e16e94a7710d07cdadfb8cdac68777fa89ba689133143daa38366d85",
+      "tokens": 1
+    },
+    "src/ov013/func_ov013_021361e8.c": {
+      "projected_path": "src/ov013/WMi_CheckIdle.c",
+      "before": "1fff99fa90863a873b19a454c395d5365e05062a0cef6966781ec2647ff75bf4",
+      "after": "cb9d4bcbd6f6fe3da858e52a5b3390ecc9f082449014399ac9ba2ac8fe9a373e",
+      "tokens": 1
+    },
+    "src/ov013/func_ov013_02136670.c": {
+      "projected_path": "src/ov013/WmClearFifoRecvFlag.c",
+      "before": "0b8b24d8540ec776b541f449c0d016ffcab4287c105b9fb1f2976bc18f07b4dc",
+      "after": "4b36bda0f9ad768ce681bba720350f83ee351accd7444d9116ba1f8f3bf1c361",
+      "tokens": 1
+    },
+    "src/ov013/func_ov013_021366ec.c": {
+      "projected_path": "src/ov013/WMi_GetMPReadyAIDs.c",
+      "before": "1c5928b82cd3c34d8607a64c383ccbc7e46d3a5a74c1029e36693d8367202914",
+      "after": "3b503b1b58f5c0c98e1cfc64d9ff4267d50960798d4e38432c1c08ffd00916b1",
+      "tokens": 1
+    },
+    "src/ov013/func_ov013_02136d78.c": {
+      "projected_path": "src/ov013/WmCheckParentParameter.c",
+      "before": "24652df54700864f578d64320c8a7b24da3113b49749fd682237ff0a1c081a98",
+      "after": "5c872dc36d48d12dc0e47369c9b52f68ddf493712686a158f3ea51e06a8342d3",
+      "tokens": 1
+    },
+    "src/ov013/func_ov013_02136dc8.c": {
+      "projected_path": "src/ov013/WMi_StartParentEx.c",
+      "before": "f12a6013af8809d34396b120ffe813c2811081d4c67a027df5aee8de08515aec",
+      "after": "038dde85f5970fbf30cc49e36dba8eb6f6a69a0f20c24aa345ede8fa474a83a5",
+      "tokens": 1
+    },
+    "src/ov013/func_ov013_02137154.c": {
+      "projected_path": "src/ov013/WMi_StartMP.c",
+      "before": "ab27a663791ced438b8285ab56db5ed3d6013e0c164f8ee5980e427b7fad916f",
+      "after": "4ca9656937a606563cf9c05e66736319b69c6ffb234b736c2343d9ca2db179fa",
+      "tokens": 1
+    },
+    "src/ov013/func_ov013_02137abc.c": {
+      "projected_path": "src/ov013/WmDataSharingSetDataCallback.c",
+      "before": "212085e30fb7c6f243f2f25baea39bfed2e4a8ffb0510a20e0bf6c8a29292690",
+      "after": "9212a7a7c2a86de475edf32ed43bf87a9a7c2c16dfd2e0b5e69050c5d2da0928",
+      "tokens": 5
+    },
+    "src/ov013/func_ov013_02137b94.c": {
+      "projected_path": "src/ov013/WmDataSharingReceiveCallback_Parent.c",
+      "before": "912847a106b7b5a76b014b202c8d8517c7c4642135e7994873dd151988c8cd62",
+      "after": "22ac84f32a82a60b9e54f6aad00419249806b4885b84af1b1c7d70946512db59",
+      "tokens": 8
+    },
+    "src/ov013/func_ov013_02137cc0.c": {
+      "projected_path": "src/ov013/WmDataSharingReceiveCallback_Child.c",
+      "before": "f1cfad9c274596aab279c46091e84ebb8c8e699f7f23b0857a729702b5fd9089",
+      "after": "a254ba057d65ce303ae3dc9a6f0b8bd4961bc5fad1b0752e0ebe7310920e035a",
+      "tokens": 1
+    },
+    "src/ov013/func_ov013_02137db4.c": {
+      "projected_path": "src/ov013/WmDataSharingReceiveData.c",
+      "before": "86aa217836694010d400358ef07ac7a02d3a540c902f7e71921c6a514ce9b4e2",
+      "after": "8df4de0ded94a20eb74803e44c95087224878ca0e13da4da2c08aef8f70915c1",
+      "tokens": 3
+    },
+    "src/ov013/func_ov013_02137e80.c": {
+      "projected_path": "src/ov013/WmDataSharingSendDataSet.c",
+      "before": "838d4e077f064607623cb528923fdb010c8654046079c726460abdd1e8dc2131",
+      "after": "676813da88619757ed49c4bb1cf28cdcecf753c34cb12500a9c34b1559a37a95",
+      "tokens": 5
+    },
+    "src/ov013/func_ov013_02138028.c": {
+      "projected_path": "src/ov013/WmGetSharedDataAddress.c",
+      "before": "157901b90ff9b30d1f41af6db2e3a271d074b6294780fe2acc79c04d3a97b1ae",
+      "after": "8ce57e6d358250e00ed02d4ed76b3064bc1be40039dc5b54ef21e8a03b7c8938",
+      "tokens": 1
+    }
+  },
+  "canonical_prior_rows": [],
+  "source_qualified_fix_preserved": true
+}

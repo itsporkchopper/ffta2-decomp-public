@@ -1,0 +1,395 @@
+{
+  "status": "PASS_EFFECTIVE13_NAMES_UNCHANGED",
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/reviewed.tsv",
+    "sha256": "e7026a18db51267a53ea63482db649204b3ab055a4fbd614fc9020b618c9f1ef",
+    "bytes": 5227
+  },
+  "original12keep1hold": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/early_out.tsv",
+    "sha256": "fa7a480d313bdd5f610c6f7e40b73cc5794e5243be972cc1e7eb622adb5ef077",
+    "bytes": 5081
+  },
+  "prerequisite_resolution": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/prerequisite_resolution.json",
+    "sha256": "b9c206acd875d6d48ce63cb686308996fe85a981e41ae49245702f3696afeb19",
+    "bytes": 3466
+  },
+  "all23_model_source_native_authority_and_envelopes_pass": [
+    {
+      "owner": "func_ov013_02136048",
+      "source": {
+        "path": "src/ov013/func_ov013_02136048.c",
+        "sha256": "0cda36a5b24ca4f83b4841ec7a8a2c0cfcacac48048b7f1534ef667d2b7ee7ef",
+        "bytes": 422
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/initial_metadata.json",
+        "sha256": "578ce1f1df55f2c5084c53bd4cdaf3f1c76c8b4c3b571a0200f1176a085da777",
+        "bytes": 33876
+      },
+      "original_envelope_sha256": "b92ae28bf86bb63962954c49dc6127967cb505072df13adabb1f0a6e3af57f80"
+    },
+    {
+      "owner": "func_ov013_021361e8",
+      "source": {
+        "path": "src/ov013/func_ov013_021361e8.c",
+        "sha256": "1fff99fa90863a873b19a454c395d5365e05062a0cef6966781ec2647ff75bf4",
+        "bytes": 456
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/initial_metadata.json",
+        "sha256": "578ce1f1df55f2c5084c53bd4cdaf3f1c76c8b4c3b571a0200f1176a085da777",
+        "bytes": 33876
+      },
+      "original_envelope_sha256": "7df61892b71f7ed76ea3465fc29e851b17c2e14181d7f8dbc7b5d4a812abf746"
+    },
+    {
+      "owner": "func_ov013_02136670",
+      "source": {
+        "path": "src/ov013/func_ov013_02136670.c",
+        "sha256": "0b8b24d8540ec776b541f449c0d016ffcab4287c105b9fb1f2976bc18f07b4dc",
+        "bytes": 132
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/initial_metadata.json",
+        "sha256": "578ce1f1df55f2c5084c53bd4cdaf3f1c76c8b4c3b571a0200f1176a085da777",
+        "bytes": 33876
+      },
+      "original_envelope_sha256": "6610ec877f496c73347f0d9fb183db3229357ad42f88e4d4e3f515a8baeeb947"
+    },
+    {
+      "owner": "func_ov013_021366ec",
+      "source": {
+        "path": "src/ov013/func_ov013_021366ec.c",
+        "sha256": "1c5928b82cd3c34d8607a64c383ccbc7e46d3a5a74c1029e36693d8367202914",
+        "bytes": 604
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/initial_metadata.json",
+        "sha256": "578ce1f1df55f2c5084c53bd4cdaf3f1c76c8b4c3b571a0200f1176a085da777",
+        "bytes": 33876
+      },
+      "original_envelope_sha256": "7e478d9e03a9396931f9fccf71d78d13e88c03e1b2b122bfb070433adf6f6399"
+    },
+    {
+      "owner": "func_ov013_02136d78",
+      "source": {
+        "path": "src/ov013/func_ov013_02136d78.c",
+        "sha256": "24652df54700864f578d64320c8a7b24da3113b49749fd682237ff0a1c081a98",
+        "bytes": 328
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/initial_metadata.json",
+        "sha256": "578ce1f1df55f2c5084c53bd4cdaf3f1c76c8b4c3b571a0200f1176a085da777",
+        "bytes": 33876
+      },
+      "original_envelope_sha256": "2f1843e33d357ecd5502f1fb80f9df73a8c811adff31591a9d132a7798244b47"
+    },
+    {
+      "owner": "func_ov013_02136dc8",
+      "source": {
+        "path": "src/ov013/func_ov013_02136dc8.c",
+        "sha256": "f12a6013af8809d34396b120ffe813c2811081d4c67a027df5aee8de08515aec",
+        "bytes": 542
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/initial_metadata.json",
+        "sha256": "578ce1f1df55f2c5084c53bd4cdaf3f1c76c8b4c3b571a0200f1176a085da777",
+        "bytes": 33876
+      },
+      "original_envelope_sha256": "386da47c33a288e4fa7089538058369d8c1e896b6ebb80061f2e916434a6b9db"
+    },
+    {
+      "owner": "func_ov013_02137154",
+      "source": {
+        "path": "src/ov013/func_ov013_02137154.c",
+        "sha256": "ab27a663791ced438b8285ab56db5ed3d6013e0c164f8ee5980e427b7fad916f",
+        "bytes": 1689
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/initial_metadata.json",
+        "sha256": "578ce1f1df55f2c5084c53bd4cdaf3f1c76c8b4c3b571a0200f1176a085da777",
+        "bytes": 33876
+      },
+      "original_envelope_sha256": "a3edec639d570687d36441b0fb3de00b489dd1b4d27dc79696bbf8beb9453d59"
+    },
+    {
+      "owner": "func_ov013_02137abc",
+      "source": {
+        "path": "src/ov013/func_ov013_02137abc.c",
+        "sha256": "212085e30fb7c6f243f2f25baea39bfed2e4a8ffb0510a20e0bf6c8a29292690",
+        "bytes": 1127
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/initial_metadata.json",
+        "sha256": "578ce1f1df55f2c5084c53bd4cdaf3f1c76c8b4c3b571a0200f1176a085da777",
+        "bytes": 33876
+      },
+      "original_envelope_sha256": "d48596b0bdbaa891c50ee34737d6211e1d61503b772742fc218ea53e4323bf67"
+    },
+    {
+      "owner": "func_ov013_02137b94",
+      "source": {
+        "path": "src/ov013/func_ov013_02137b94.c",
+        "sha256": "912847a106b7b5a76b014b202c8d8517c7c4642135e7994873dd151988c8cd62",
+        "bytes": 1446
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/initial_metadata.json",
+        "sha256": "578ce1f1df55f2c5084c53bd4cdaf3f1c76c8b4c3b571a0200f1176a085da777",
+        "bytes": 33876
+      },
+      "original_envelope_sha256": "deca5397102ca1347477643fd21283342ece84851bbdb571d9af8b9eebcf5ac6"
+    },
+    {
+      "owner": "func_ov013_02137cc0",
+      "source": {
+        "path": "src/ov013/func_ov013_02137cc0.c",
+        "sha256": "f1cfad9c274596aab279c46091e84ebb8c8e699f7f23b0857a729702b5fd9089",
+        "bytes": 1268
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/initial_metadata.json",
+        "sha256": "578ce1f1df55f2c5084c53bd4cdaf3f1c76c8b4c3b571a0200f1176a085da777",
+        "bytes": 33876
+      },
+      "original_envelope_sha256": "6e895df5d5042a9969c8f493c92708c69bd0eeb3c3d5d5f9617dd1458593c016"
+    },
+    {
+      "owner": "func_ov013_02137db4",
+      "source": {
+        "path": "src/ov013/func_ov013_02137db4.c",
+        "sha256": "86aa217836694010d400358ef07ac7a02d3a540c902f7e71921c6a514ce9b4e2",
+        "bytes": 1212
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/initial_metadata.json",
+        "sha256": "578ce1f1df55f2c5084c53bd4cdaf3f1c76c8b4c3b571a0200f1176a085da777",
+        "bytes": 33876
+      },
+      "original_envelope_sha256": "d56428a2a5bd57b39579504abfbdd246398697eb9a6924fab46db5df9199771d"
+    },
+    {
+      "owner": "func_ov013_02137e80",
+      "source": {
+        "path": "src/ov013/func_ov013_02137e80.c",
+        "sha256": "838d4e077f064607623cb528923fdb010c8654046079c726460abdd1e8dc2131",
+        "bytes": 1606
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/initial_metadata.json",
+        "sha256": "578ce1f1df55f2c5084c53bd4cdaf3f1c76c8b4c3b571a0200f1176a085da777",
+        "bytes": 33876
+      },
+      "original_envelope_sha256": "94cb0632b8b9c5b9339ada5b3d42cb8298fadd8fcb6602717ebdca92f186b05d"
+    },
+    {
+      "owner": "func_ov013_02138028",
+      "source": {
+        "path": "src/ov013/func_ov013_02138028.c",
+        "sha256": "157901b90ff9b30d1f41af6db2e3a271d074b6294780fe2acc79c04d3a97b1ae",
+        "bytes": 265
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/initial_metadata.json",
+        "sha256": "578ce1f1df55f2c5084c53bd4cdaf3f1c76c8b4c3b571a0200f1176a085da777",
+        "bytes": 33876
+      },
+      "original_envelope_sha256": "0285811b290614b3fed756b71986adcda33e1c879ebf2585cfad7c4f986c419e"
+    },
+    {
+      "owner": "WM_StartParent",
+      "source": {
+        "path": "src/ov013/WM_StartParent.c",
+        "sha256": "9f1e31494e3f9dd255bc34be04c19ca7361ef714b1a705aabaa7e596b1f11fd4",
+        "bytes": 135
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/fresh5_support_authority.json",
+        "sha256": "b24757048603986052450ee1eeabe92c64df0049d2d12b4d1e8df8cca209209b",
+        "bytes": 2776
+      },
+      "original_envelope_sha256": "d889e3d9681ceaf37477e8b22bca47c215ca38e8073f7de43e042bbd4d6fb00f"
+    },
+    {
+      "owner": "WM_StartMP",
+      "source": {
+        "path": "src/ov013/WM_StartMP.c",
+        "sha256": "6bfaddde574f6b673a3a24baa0d6387b8dcaff39e4c4aa4b004d153937c79a7b",
+        "bytes": 410
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/fresh5_support_authority.json",
+        "sha256": "b24757048603986052450ee1eeabe92c64df0049d2d12b4d1e8df8cca209209b",
+        "bytes": 2776
+      },
+      "original_envelope_sha256": "f569788f71a4238d511ebc97870315e6fc92910e0f9f64b7e7e1b5c243072f03"
+    },
+    {
+      "owner": "WM_StartDataSharing",
+      "source": {
+        "path": "src/ov013/WM_StartDataSharing.c",
+        "sha256": "bb75540e22f4036c63ecd566f9efd0eb8d62b574ed90d1182cbeb36e872c5d98",
+        "bytes": 2389
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/fresh5_support_authority.json",
+        "sha256": "b24757048603986052450ee1eeabe92c64df0049d2d12b4d1e8df8cca209209b",
+        "bytes": 2776
+      },
+      "original_envelope_sha256": "90560b14650802f17e1ddea2d5972aece92070b1d9e2c7cac6c6282a7b1fc9a7"
+    },
+    {
+      "owner": "WM_StepDataSharing",
+      "source": {
+        "path": "src/ov013/WM_StepDataSharing.c",
+        "sha256": "22d8503719f5559994ae55bcbece61aaa1977dbfced8c97e6149aca6de08abeb",
+        "bytes": 3341
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/fresh5_support_authority.json",
+        "sha256": "b24757048603986052450ee1eeabe92c64df0049d2d12b4d1e8df8cca209209b",
+        "bytes": 2776
+      },
+      "original_envelope_sha256": "3b28ddd641b2fd5e53250ca90d5a81963d05372b7b46143569b48b03f4272dad"
+    },
+    {
+      "owner": "WM_GetSharedDataAddress",
+      "source": {
+        "path": "src/ov013/WM_GetSharedDataAddress.c",
+        "sha256": "6972e13b4f07a75e0b432a976218ad6ab791949c4a2531bfbab9be666f9ea292",
+        "bytes": 502
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/fresh5_support_authority.json",
+        "sha256": "b24757048603986052450ee1eeabe92c64df0049d2d12b4d1e8df8cca209209b",
+        "bytes": 2776
+      },
+      "original_envelope_sha256": "c8bf0f57baada5237db6bebe24e3a38990684c90734768ddd98fd2bb7aaef39a"
+    },
+    {
+      "owner": "WMi_SendCommand",
+      "source": {
+        "path": "src/ov013/WMi_SendCommand.c",
+        "sha256": "c5718c63fdc50af532afdad33d67f2349e87e89b6fc11a719c833600e9c7700d",
+        "bytes": 770
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/senders2_native_authority.json",
+        "sha256": "b426f24087c5cb6edfd107b4b25a3e1eae1078594bb210c5ef3f8e4c479ad657",
+        "bytes": 1529
+      },
+      "original_envelope_sha256": "0f4e402301e57010ff0fcc781f2e57317951b706e2e3fe64946780ace5a8ff8c"
+    },
+    {
+      "owner": "WMi_SendCommandDirect",
+      "source": {
+        "path": "src/ov013/WMi_SendCommandDirect.c",
+        "sha256": "4d333d9f4dd23593754c8b10e51ba037e26113001983c92a4d0f450b46b90f81",
+        "bytes": 578
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/senders2_native_authority.json",
+        "sha256": "b426f24087c5cb6edfd107b4b25a3e1eae1078594bb210c5ef3f8e4c479ad657",
+        "bytes": 1529
+      },
+      "original_envelope_sha256": "8558519232eae8858677c7baa5469d939efb7523fbb06c2b1ff47d48bdc7d7e3"
+    },
+    {
+      "owner": "WmReceiveFifo",
+      "source": {
+        "path": "src/ov013/WmReceiveFifo.c",
+        "sha256": "dd0dc5475fae1cb9cdbe64e6522b5deec5e02330c70cef4156a2de3dad9df31d",
+        "bytes": 5354
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/current_FIFO_stage_bridge.json",
+        "sha256": "31e836e19640990822276965aaa83432cff28a6a6e68981d1b9901852b40b1ac",
+        "bytes": 2369
+      },
+      "original_envelope_sha256": "71eddf4cc211d9dad5f00d2eea8d26bea6deee5a230cb1dc962e2d115c970916"
+    },
+    {
+      "owner": "func_020f64b0",
+      "source": {
+        "path": "src/main/func_020f64b0.c",
+        "sha256": "a38b5fec8b63e156be661ce264034e9cb61d533d1f916a9bb142556f3f3e78a0",
+        "bytes": 520
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/prerequisite_resolution.json",
+        "sha256": "b9c206acd875d6d48ce63cb686308996fe85a981e41ae49245702f3696afeb19",
+        "bytes": 3466
+      },
+      "original_envelope_sha256": "0dac8bc11173bc8c20fe838c57940bb28c950fd14de8d215d97ef393e9e21f07"
+    },
+    {
+      "owner": "Overlay_LoadSlot",
+      "source": {
+        "path": "src/main/Overlay_LoadSlot.c",
+        "sha256": "110c43b636226f42b8f0d64304fca339c14549f7d3ca17566f56c849b3810f92",
+        "bytes": 313
+      },
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/runtime_loader_closure.json",
+        "sha256": "7a3039a0155ba9384ee001fccdf419b1e54e86f64fd6626c66df465d4d2af874",
+        "bytes": 2280
+      },
+      "original_envelope_sha256": "9e43de944c715e76dc227f0b09b1ec7172708be4e71ca861c4b6154f34fca99c"
+    }
+  ],
+  "original_main_and_OV013_images_pass": [
+    {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/main.bin",
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330",
+      "bytes": 1173728
+    },
+    {
+      "path": "build/research/names/naming-pass1/unit_extra_03_rom/ov013.bin",
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9",
+      "bytes": 21024
+    }
+  ],
+  "outgoing_qualified119_physical118": true,
+  "selected_incoming30_raw_metadata": true,
+  "ambiguous_dispatch_edge_is_not_a_wireless_runtime_caller": "Raw overlays6,13 edge remains in configured30 incoming observations; actual main source/runtime slot6 targets WorldMapMini_Run and is excluded from alias projection.",
+  "input_pins": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/input_pins.json",
+    "sha256": "8a335cd914d5fa76e229a59827215d6f010fb1f98c155aac2a6c960bc5d4ddb5",
+    "bytes": 46434
+  },
+  "contracts": {
+    "func_ov013_02136048": "Nonblocking receive from existing command queue; invalidate2-byte header; accept mask0x8000 or rejam with blocking operand1. Both native senders marshal/copy,cache-store,PXI tag10 publish,and requeue. Landed dispatcher repair closes only old caller-name ambiguity; no allocation/success claim.",
+    "func_ov013_021361e8": "Initialized-check propagation; invalidate state halfword,reject unsigned0/1 with3,otherwise0. SDK CheckIdle label retains this exact broader predicate.",
+    "func_ov013_02136670": "Conditional clear of literal halfword027fff96 mask1; FIFO completion calls it before marking non-shared response buffers accepted. No atomicity/hardware taxonomy repair.",
+    "func_ov013_021366ec": "Save/restore interrupts;NULL system work\u21920,else invalidate/read status+86 halfword. This ready mask is used by actual data-sharing send/setup/step paths; no equivalence to cached connected mask.",
+    "func_ov013_02136d78": "Three partial-view checks only:length<=112,period10..1000,channel1..14;direct pointer access,no NULL/all-fields validation.",
+    "func_ov013_02136dc8": "State2 check,clear own AID/connected mask,callback8,send command8 with unchanged option,original result0\u21922. Public wrapper supplies1;raw second operand not normalized.",
+    "func_ov013_02137154": "Get status before checks,require states7/8 and original status gates,receive size multiple64/send size multiple32 and conditional minimum tests. Clear64-byte request,callback14,receive length unsigned-halved,copy16-byte temp params,send direct. All prototype widths and errors retained.",
+    "func_ov013_02137abc": "Only current parent/child port callback and matching nonNULL argument accepted. Result0 advances parent sequence/send index only;10 rolls back child and sets4;other errors5. Four-slot modulo retained.",
+    "func_ov013_02137b94": "Own-AID0 setup callback. Event21 accepts participant data/sends;7 sends;9/26 clear participant pending bit in current/optional next ring entry then send(s). Other exact events/errors preserved.",
+    "func_ov013_02137cc0": "Nonzero-own-AID setup callback. Event21 dereferences payload bitmap,clamps length>512 only when mismatched expected length,then independently requires length>=4 and own-AID membership;copies to512-stride ring and records seq>>1. No broader safety validation.",
+    "func_ov013_02137db4": "Participant and pending-bit gating,current/optional next ring entry;copy or clear full dataLength at population-ranked offset,then under interrupt mask move pending bit to received. Also accepts locally submitted data;not network-only.",
+    "func_ov013_02137e80": "Only zero pending bitmap triggers next/double ring preparation and readiness-filtered submit. Restore interrupts before send;optional parent-bit clear;result7 recordsffff/advance,0/2 retain success/operating path,others state5. No delivery/retry/lifetime guarantee.",
+    "func_ov013_02138028": "Pure unchecked4-operand ranked offset helper,distinct from public3-operand validation wrapper. Both exact SDK spellings supported by shared definition/call graph."
+  },
+  "SDK_spelling_review": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_independent_sdk/SDK_spelling_review.json",
+    "sha256": "a363af9fb0c1795bbf1985bc26156870f524ce4b87adec5ff2d2c8f9cbf25e23",
+    "bytes": 2890
+  },
+  "exact_old_research_hold_retained": [
+    {
+      "path": "docs/research/names/ov013_wireless_2026-11-25.tsv",
+      "line": 121,
+      "row": "func\tfunc_ov013_02136048\t\tdrop\tTakes a buffer from data_ov013_0213f5c8 without blocking and jams it back unless its 0x8000 free flag is set, which is WmGetCommandBuffer4Arm7 (per reference wm_system.c), but src/main/func_020f64b0.c declares this symbol for its overlays(6,13) call made after loading overlay 6 (func_ov006_02136048), so repoint that extern before naming it.",
+      "row_sha256": "64833277cd3e7372ce1feb1cabb8cd376868b6f78f39729657bc3079961b9561"
+    }
+  ],
+  "canonical_revivals": 0,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "new_receiver_requests": [],
+  "compiler_native_cache_Git_source_config_actions": 0
+}
