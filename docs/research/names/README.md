@@ -838,3 +838,8 @@ labels remain open pending stronger evidence for their behavior.
 [Menu aliases](main_menu_helpers_01_accepted.tsv)
 [Open menu labels](main_menu_helpers_01_held.tsv)
 [Combined application receipt](main_effects_and_menu_01_root_apply.json)
+
+The ROM build at `f52416dc` matches the original byte for byte. The gate
+verified 50 source hashes, 24 function extents and 425 data exports. The
+scope inventory counted 10,749 primary bindings across 69 maps.
+[Combined ROM verification](effects_menu_name_entry_01_full_gate.json)
