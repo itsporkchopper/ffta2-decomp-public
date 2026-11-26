@@ -13,12 +13,12 @@ typedef struct {
     s8 b145;
 } G;
 
-extern G data_ov011_02143ca8;
+extern G gMenuUnitListRuntimeHeader;
 extern void func_ov011_021429fc(Ent *);
 extern void Mem_Free(void *);
 
 void func_ov011_021432ac(void) {
-    G *g = &data_ov011_02143ca8;
+    G *g = &gMenuUnitListRuntimeHeader;
     Ent *e = g->e8;
     s32 i = 0;
     goto cond;

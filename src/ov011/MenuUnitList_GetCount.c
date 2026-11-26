@@ -6,8 +6,8 @@ typedef struct {
     s8 b145;
 } G;
 
-extern G data_ov011_02143ca8;
+extern G gMenuUnitListRuntimeHeader;
 
 s32 MenuUnitList_GetCount(void) {
-    return data_ov011_02143ca8.b145;
+    return gMenuUnitListRuntimeHeader.b145;
 }

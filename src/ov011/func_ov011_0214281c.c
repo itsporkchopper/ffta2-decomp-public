@@ -8,8 +8,8 @@ typedef struct {
     u32 w140;
 } G;
 
-extern G data_ov011_02143ca8;
+extern G gMenuUnitListRuntimeHeader;
 
 u32 func_ov011_0214281c(void) {
-    return data_ov011_02143ca8.w140;
+    return gMenuUnitListRuntimeHeader.w140;
 }

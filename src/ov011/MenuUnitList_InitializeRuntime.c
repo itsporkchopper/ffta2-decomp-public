@@ -4,7 +4,7 @@ typedef struct {
     u16 h0;
 } G;
 
-extern G data_ov011_02143ca8;
+extern G gMenuUnitListRuntimeHeader;
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_020210b4(s32);
 extern void GraphicsHeap_Init(s32);
@@ -15,8 +15,8 @@ extern void func_02088410(s32);
 extern void SystemData_LoadTable(s32, s32);
 
 void MenuUnitList_InitializeRuntime(void) {
-    MI_CpuFill8(&data_ov011_02143ca8, 0, 0x14c);
-    data_ov011_02143ca8.h0 = 1;
+    MI_CpuFill8(&gMenuUnitListRuntimeHeader, 0, 0x14c);
+    gMenuUnitListRuntimeHeader.h0 = 1;
     func_020210b4(2);
     GraphicsHeap_Init(3);
     func_020838e4(3);

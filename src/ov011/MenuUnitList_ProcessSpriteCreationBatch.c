@@ -13,12 +13,12 @@ typedef struct {
     s8 b147;
 } G;
 
-extern G data_ov011_02143ca8;
+extern G gMenuUnitListRuntimeHeader;
 extern void MenuUnitSprite_CreateProjectedAnimation(Ent *);
 
 #pragma opt_strength_reduction off
 s32 MenuUnitList_ProcessSpriteCreationBatch(void) {
-    G *g = &data_ov011_02143ca8;
+    G *g = &gMenuUnitListRuntimeHeader;
     s32 ret = 0;
     s32 i;
     if (g->b146 >= g->b145) return 0;

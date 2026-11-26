@@ -2,6 +2,6 @@
 
 extern void *gMenuSpritesContext;
 
-BOOL func_ov011_02143b30(void) {
+BOOL MenuSprites_IsContextMissing(void) {
     return gMenuSpritesContext == 0;
 }

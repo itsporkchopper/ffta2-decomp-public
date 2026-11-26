@@ -788,35 +788,35 @@ src/ov011/func_ov011_02143958.c:
     complete
     .text       start:0x02143958 end:0x02143984
 
-src/ov011/func_ov011_02143984.c:
+src/ov011/MenuSprites_CreateContextTask.c:
     complete
     .text       start:0x02143984 end:0x02143a50
 
-src/ov011/func_ov011_02143a50.c:
+src/ov011/MenuSprites_DestroyContextTask.c:
     complete
     .text       start:0x02143a50 end:0x02143ae0
 
-src/ov011/func_ov011_02143ae0.c:
+src/ov011/MenuSprites_StartContextCreationTask.c:
     complete
     .text       start:0x02143ae0 end:0x02143b14
 
-src/ov011/func_ov011_02143b14.c:
+src/ov011/MenuSprites_HasContext.c:
     complete
     .text       start:0x02143b14 end:0x02143b30
 
-src/ov011/func_ov011_02143b30.c:
+src/ov011/MenuSprites_IsContextMissing.c:
     complete
     .text       start:0x02143b30 end:0x02143b4c
 
-src/ov011/func_ov011_02143b4c.c:
+src/ov011/MenuSprites_StartContextDestructionTask.c:
     complete
     .text       start:0x02143b4c end:0x02143b74
 
-src/ov011/func_ov011_02143b74.c:
+src/ov011/MenuSprites_IsResourceLoadQueueEmpty.c:
     complete
     .text       start:0x02143b74 end:0x02143b98
 
-src/ov011/func_ov011_02143b98.c:
+src/ov011/MenuSprites_GetAnimationManager.c:
     complete
     .text       start:0x02143b98 end:0x02143bb0
 
@@ -844,7 +844,7 @@ src/ov011/func_ov011_0213ca74.c:
     complete
     .text       start:0x0213ca74 end:0x0213d238
 
-src/ov011/func_ov011_02143900.c:
+src/ov011/MenuSprites_AllocFromHeap.c:
     complete
     .text       start:0x02143900 end:0x02143930
 

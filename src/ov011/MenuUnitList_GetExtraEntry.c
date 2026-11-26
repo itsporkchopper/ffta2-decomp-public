@@ -8,8 +8,8 @@ typedef struct {
     u32 w140;
 } G;
 
-extern G data_ov011_02143ca8;
+extern G gMenuUnitListRuntimeHeader;
 
 u32 MenuUnitList_GetExtraEntry(void) {
-    return data_ov011_02143ca8.wc;
+    return gMenuUnitListRuntimeHeader.wc;
 }

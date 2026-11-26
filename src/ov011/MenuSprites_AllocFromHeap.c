@@ -1,7 +1,7 @@
 #include "types.h"
 extern s32 gMenuSpritesHeapId;
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
-void *func_ov011_02143900(s32 size) {
+void *MenuSprites_AllocFromHeap(s32 size) {
     s32 n, sg, k;
     k = gMenuSpritesHeapId;
     n = size; sg = size < 0 ? 0 : (n = size, 1);

@@ -12,19 +12,19 @@ typedef struct {
 } Big;
 
 extern Big *gMenuSpritesContext;
-extern s32 func_ov011_02143b74(void);
+extern s32 MenuSprites_IsResourceLoadQueueEmpty(void);
 extern void SpriteAnim_FreeManager(void *);
 extern void SpriteResource_FreeCache(void *);
 extern void Task_Kill(void *);
 extern void Mem_Free(void *);
 
-void func_ov011_02143a50(Self *self) {
+void MenuSprites_DestroyContextTask(Self *self) {
     s32 one = 1;
     goto cond;
 body:
     self->fn(one);
 cond:
-    if (func_ov011_02143b74() == 0) goto body;
+    if (MenuSprites_IsResourceLoadQueueEmpty() == 0) goto body;
     SpriteAnim_FreeManager((u8 *)gMenuSpritesContext + 0x1ec + 0x3c00);
     SpriteResource_FreeCache(gMenuSpritesContext);
     Task_Kill(gMenuSpritesContext->p9db8);

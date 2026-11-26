@@ -15,13 +15,13 @@ typedef struct {
     s8 b148;
 } G;
 
-extern G data_ov011_02143ca8;
+extern G gMenuUnitListRuntimeHeader;
 extern void SpriteInstance_InitForProjection(void *);
 extern void SpriteAnim_AttachInstance(void *, void *);
 extern void func_ov011_02142af8(void *);
 
 void func_ov011_02142c10(Ent *self) {
-    G *g = &data_ov011_02143ca8;
+    G *g = &gMenuUnitListRuntimeHeader;
     Ent *e = &g->e8[((s8 *)g)[0x145] + 1];
     void *p = e->p58;
     if (p == 0) return;

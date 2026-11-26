@@ -7,6 +7,6 @@ typedef struct {
 
 extern Big *gMenuSpritesContext;
 
-BOOL func_ov011_02143b74(void) {
+BOOL MenuSprites_IsResourceLoadQueueEmpty(void) {
     return gMenuSpritesContext->wdd0 == 0;
 }

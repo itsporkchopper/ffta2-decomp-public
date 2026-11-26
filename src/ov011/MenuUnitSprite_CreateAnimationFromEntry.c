@@ -22,14 +22,14 @@ typedef struct {
     u8 pad14[0x145 - 0x14];
 } MenuSpriteContextAccess;
 
-extern MenuSpriteContextAccess data_ov011_02143ca8;
+extern MenuSpriteContextAccess gMenuUnitListRuntimeHeader;
 extern u32 Unit_GetProperty(void *, s32);
 extern u32 UnitData_GetProperty(u32, u32, u32);
 extern MenuSpriteAnimationFlagsAccess *SpriteAnim_Create(void *, u32, u32, s32, s32);
 extern void func_0203e0e0(void *, void *);
 
 void MenuUnitSprite_CreateAnimationFromEntry(MenuSpriteEntryAccess *self, u32 a) {
-    MenuSpriteContextAccess *context = &data_ov011_02143ca8;
+    MenuSpriteContextAccess *context = &gMenuUnitListRuntimeHeader;
     MenuSpriteEntryAccess *extraEntry = &context->entries[((s8 *)context)[0x145] + 1];
     u32 r;
     if (extraEntry->animation != 0) return;

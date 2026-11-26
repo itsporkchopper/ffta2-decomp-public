@@ -13,7 +13,7 @@ typedef struct {
 
 extern void *gMenuSpritesHeapId;
 extern Big *gMenuSpritesContext;
-extern Big *func_ov011_02143900(s32);
+extern Big *MenuSprites_AllocFromHeap(s32);
 extern void MenuSprites_UpdateTask(void);
 extern void func_ov011_02143958(void);
 extern void MI_CpuFill8(void *, s32, s32);
@@ -23,12 +23,12 @@ extern void Mem_AllocHeap5(void);
 extern void SpriteAnim_InitManager(void *, void *);
 extern Obj *Task_Create(void *, void *, s32, s32);
 
-void func_ov011_02143984(Obj *self) {
+void MenuSprites_CreateContextTask(Obj *self) {
     Big *p;
     gMenuSpritesHeapId = self->w8;
-    p = func_ov011_02143900(0x9dc0);
+    p = MenuSprites_AllocFromHeap(0x9dc0);
     MI_CpuFill8(p, 0, 0x9dc0);
-    SpriteResource_InitCacheBlocking(p, self, func_ov011_02143900, Mem_AllocHeap5, Mem_AllocHeap5Tail);
+    SpriteResource_InitCacheBlocking(p, self, MenuSprites_AllocFromHeap, Mem_AllocHeap5, Mem_AllocHeap5Tail);
     SpriteAnim_InitManager((u8 *)p + 0x1ec + 0x3c00, p);
     p->p9db8 = Task_Create(gMenuSpritesHeapId, MenuSprites_UpdateTask, 0, 0xaa);
     p->p9db8->w8 = p;

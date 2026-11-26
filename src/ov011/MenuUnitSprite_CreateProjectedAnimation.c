@@ -20,7 +20,7 @@ typedef struct {
     u32 w140;
 } G;
 
-extern G data_ov011_02143ca8;
+extern G gMenuUnitListRuntimeHeader;
 extern s32 func_0208ac10(void);
 extern u32 Unit_GetProperty(void *, s32);
 extern void SpriteInstance_InitForProjection(void *);
@@ -37,7 +37,7 @@ static inline BOOL fl(void *o, u32 m) {
 }
 
 void MenuUnitSprite_CreateProjectedAnimation(Self *self) {
-    G *g = &data_ov011_02143ca8;
+    G *g = &gMenuUnitListRuntimeHeader;
     u32 a, b;
     if (self->p58 != 0) return;
     self->h6c = 0;

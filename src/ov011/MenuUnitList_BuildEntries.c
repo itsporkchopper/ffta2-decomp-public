@@ -33,13 +33,13 @@ typedef struct {
     s8 b147;
 } G;
 
-extern G data_ov011_02143ca8;
+extern G gMenuUnitListRuntimeHeader;
 extern s32 UnitList_CollectUnits(s32, s32, void *, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern s32 func_ov011_02140778(s32);
 extern void Array_SortRecordsWithWorkspace(void *, void *, s32, s32, s32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
-extern void *func_ov011_02143b98(void);
+extern void *MenuSprites_GetAnimationManager(void);
 extern s32 func_0208ac10(void);
 extern void ItemInfo_SetUnit(void *);
 extern void ItemInfo_ShowEquipment(s32);
@@ -47,7 +47,7 @@ extern u32 Unit_GetProperty(void *, s32);
 
 #pragma opt_lifetimes off
 void MenuUnitList_BuildEntries(s32 arg) {
-    G *g = &data_ov011_02143ca8;
+    G *g = &gMenuUnitListRuntimeHeader;
     u32 src[24];
     u32 dst[24];
     u8 buf[0x64];
@@ -71,7 +71,7 @@ c1:
     size = m; sg = m < 0 ? 0 : (size = m, 1);
     g->e8 = Mem_AllocFromHeap(7, size >= 0 ? size : -size, 2, sg);
     MI_CpuFill8(g->e8, 0, size);
-    g->p10 = func_ov011_02143b98();
+    g->p10 = MenuSprites_GetAnimationManager();
     i = 0;
     g->p18 = 0;
     g->ec = 0;

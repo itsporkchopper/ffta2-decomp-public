@@ -16,7 +16,7 @@ typedef struct {
     void *p10;
 } G;
 
-extern G data_ov011_02143ca8;
+extern G gMenuUnitListRuntimeHeader;
 extern s32 func_0208ac10(void);
 extern u32 Unit_GetProperty(void *, s32);
 extern void SpriteAnim_DetachInstance(void *, void *);
@@ -27,7 +27,7 @@ static inline BOOL fl(void *o, u32 m) {
 }
 
 void func_ov011_021429fc(Self *self) {
-    G *g = &data_ov011_02143ca8;
+    G *g = &gMenuUnitListRuntimeHeader;
     s32 r;
     if (self->p58 != 0) {
         SpriteAnim_DetachInstance(self->p58, (u8 *)self + 4);

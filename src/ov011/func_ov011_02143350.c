@@ -9,7 +9,7 @@ typedef struct {
     void *p20;
 } G;
 
-extern G data_ov011_02143ca8;
+extern G gMenuUnitListRuntimeHeader;
 extern u8 gBtStatusDslResourceName[];
 extern u8 gHelpDslResourceName[];
 extern void *data_0212f28c;
@@ -33,7 +33,7 @@ extern void ItemIcon_StartPaletteLoad(s32);
 extern void ItemIcon_StartBankRead(s32, s32);
 extern void func_020887f8(void);
 extern void *UiLayout_Load(void *, s32);
-extern void func_ov011_02143ae0(s32);
+extern void MenuSprites_StartContextCreationTask(s32);
 extern s32 func_020888c0(void);
 extern s32 ItemIcon_PollLoads(void);
 extern s32 Sound_FinishCommonBankLoads(s32);
@@ -43,10 +43,10 @@ extern void func_020cb968(s32, s32);
 extern s32 func_020cba64(void);
 extern void MenuUnitList_InitializeTemplateUnit(void);
 extern void func_020cba08(void);
-extern s32 func_ov011_02143b14(void);
+extern s32 MenuSprites_HasContext(void);
 extern void MenuUnitList_BuildEntries(s32);
 extern s32 MenuUnitList_ProcessSpriteCreationBatch(void);
-extern s32 func_ov011_02143b74(void);
+extern s32 MenuSprites_IsResourceLoadQueueEmpty(void);
 extern s32 func_0208abf0(void);
 extern void *EventAudio_LoadMidi(s32);
 extern s32 SndPlayer_FinishArchiveLoad(void *);
@@ -61,22 +61,22 @@ extern s32 func_0208f268(void);
 extern void SndPlayer_FadeVolume(void *, s32, s32);
 extern void SndPlayer_UnloadArchive(void *);
 extern s32 FileEntry_AreAllDone(void);
-extern void func_ov011_02143b4c(void);
+extern void MenuSprites_StartContextDestructionTask(void);
 extern void func_020891c4(void);
 extern void MapCursor_DisableGlobal(void);
 extern void Map_ReleaseContext(void);
 extern void Sound_UnloadCommonBanks(s32);
 extern void func_ov011_02142e90(void);
 extern s32 Map_IsContextMissing(void);
-extern s32 func_ov011_02143b30(void);
+extern s32 MenuSprites_IsContextMissing(void);
 
 s32 func_ov011_02143350(void) {
-    G *g = &data_ov011_02143ca8;
+    G *g = &gMenuUnitListRuntimeHeader;
     s32 a, b, c;
-    switch (data_ov011_02143ca8.h0) {
+    switch (gMenuUnitListRuntimeHeader.h0) {
     case 1:
         func_02088ebc(0);
-        data_ov011_02143ca8.h0 = 4;
+        gMenuUnitListRuntimeHeader.h0 = 4;
         break;
     case 4:
         if (Map_IsInitialized() == 0) break;
@@ -89,7 +89,7 @@ s32 func_ov011_02143350(void) {
             func_0208fa14(1);
             func_0208f0f0(v);
         }
-        data_ov011_02143ca8.h0 = 5;
+        gMenuUnitListRuntimeHeader.h0 = 5;
         break;
     case 5:
         if (Map_IsLoaded() == 0) break;
@@ -99,7 +99,7 @@ s32 func_ov011_02143350(void) {
             func_0208fb68(1, 0);
         }
         MapCursor_InitForCurrentMap();
-        data_ov011_02143ca8.h0 = 9;
+        gMenuUnitListRuntimeHeader.h0 = 9;
         break;
     case 9:
         g->w1c = ResourceHeap_Alloc(0, 0x18000);
@@ -113,8 +113,8 @@ s32 func_ov011_02143350(void) {
         func_020887f8();
         data_0212f28c = UiLayout_Load(gBtStatusDslResourceName, 2);
         data_0212f280 = UiLayout_Load(gHelpDslResourceName, 2);
-        func_ov011_02143ae0(6);
-        data_ov011_02143ca8.h0 = 10;
+        MenuSprites_StartContextCreationTask(6);
+        gMenuUnitListRuntimeHeader.h0 = 10;
         break;
     case 10:
         a = 0xd;
@@ -124,49 +124,49 @@ s32 func_ov011_02143350(void) {
         if (ItemInfo_IsTaskActive() == 0 || c == 0) break;
         func_020dfe44(0);
         if (func_0208ac10() == 1) a = 0xb;
-        data_ov011_02143ca8.h0 = a;
+        gMenuUnitListRuntimeHeader.h0 = a;
         break;
     case 11:
         func_020cb968(0, 7);
-        data_ov011_02143ca8.h0 = 0xc;
+        gMenuUnitListRuntimeHeader.h0 = 0xc;
         break;
     case 12:
         if (func_020cba64() == 0) break;
         MenuUnitList_InitializeTemplateUnit();
         func_020cba08();
-        data_ov011_02143ca8.h0 = 0xd;
+        gMenuUnitListRuntimeHeader.h0 = 0xd;
         break;
     case 13:
-        if (func_ov011_02143b14() == 0) break;
+        if (MenuSprites_HasContext() == 0) break;
         MenuUnitList_BuildEntries(9);
         MenuUnitList_ProcessSpriteCreationBatch();
-        data_ov011_02143ca8.h0 = 0xe;
+        gMenuUnitListRuntimeHeader.h0 = 0xe;
         break;
     case 14:
-        if (func_ov011_02143b74() == 0) break;
+        if (MenuSprites_IsResourceLoadQueueEmpty() == 0) break;
         if (MenuUnitList_ProcessSpriteCreationBatch() != 0) {
-            data_ov011_02143ca8.h0 = 0xe;
+            gMenuUnitListRuntimeHeader.h0 = 0xe;
         } else if (func_0208abf0() == 0) {
-            data_ov011_02143ca8.h0 = 0x11;
+            gMenuUnitListRuntimeHeader.h0 = 0x11;
         } else {
             void *t = EventAudio_LoadMidi(0x27);
             g->p20 = t;
-            data_ov011_02143ca8.h0 = 2;
-            if (t == 0) data_ov011_02143ca8.h0 = 0x11;
+            gMenuUnitListRuntimeHeader.h0 = 2;
+            if (t == 0) gMenuUnitListRuntimeHeader.h0 = 0x11;
         }
         break;
     case 2:
         if (SndPlayer_FinishArchiveLoad(g->p20) == 0) break;
         SndPlayer_Start(g->p20, 0);
-        data_ov011_02143ca8.h0 = 0x11;
+        gMenuUnitListRuntimeHeader.h0 = 0x11;
         break;
     case 17:
         func_ov011_02143318();
-        data_ov011_02143ca8.h0 = 0x12;
+        gMenuUnitListRuntimeHeader.h0 = 0x12;
         break;
     case 18:
         if (func_0208abb8() == 0) break;
-        data_ov011_02143ca8.h0 = 0xf;
+        gMenuUnitListRuntimeHeader.h0 = 0xf;
         break;
     case 15:
         func_ov011_021432ac();
@@ -181,19 +181,19 @@ s32 func_ov011_02143350(void) {
         func_020a0798(0);
         MapCursor_SetSuspended(1);
         MapCursor_SetWrapEnabled(0);
-        data_ov011_02143ca8.h0 = 6;
+        gMenuUnitListRuntimeHeader.h0 = 6;
         break;
     case 6:
         Map_RequestUnload();
-        data_ov011_02143ca8.h0 = 7;
+        gMenuUnitListRuntimeHeader.h0 = 7;
         break;
     case 7:
         if (func_0208f268() == 0) break;
         if (g->p20 != 0) {
             SndPlayer_FadeVolume(g->p20, 0x10, 0);
-            data_ov011_02143ca8.h0 = 3;
+            gMenuUnitListRuntimeHeader.h0 = 3;
         } else {
-            data_ov011_02143ca8.h0 = 8;
+            gMenuUnitListRuntimeHeader.h0 = 8;
         }
         break;
     case 3:
@@ -201,26 +201,26 @@ s32 func_ov011_02143350(void) {
             SndPlayer_UnloadArchive(g->p20);
             g->p20 = 0;
         }
-        if (g->p20 == 0) data_ov011_02143ca8.h0 = 8;
+        if (g->p20 == 0) gMenuUnitListRuntimeHeader.h0 = 8;
         break;
     case 8:
         if (FileEntry_AreAllDone() == 0) break;
-        func_ov011_02143b4c();
+        MenuSprites_StartContextDestructionTask();
         func_020891c4();
         MapCursor_DisableGlobal();
         Map_ReleaseContext();
         Sound_UnloadCommonBanks(8);
-        data_ov011_02143ca8.h0 = 0x10;
+        gMenuUnitListRuntimeHeader.h0 = 0x10;
         break;
     case 16:
         if (Sound_FinishCommonBankLoads(g->b4) == 0) break;
         func_ov011_02142e90();
-        data_ov011_02143ca8.h0 = 0x13;
+        gMenuUnitListRuntimeHeader.h0 = 0x13;
         break;
     case 19:
         if (Map_IsContextMissing() == 0) break;
-        if (func_ov011_02143b30() == 0) break;
-        data_ov011_02143ca8.h0 = 0x14;
+        if (MenuSprites_IsContextMissing() == 0) break;
+        gMenuUnitListRuntimeHeader.h0 = 0x14;
         return 4;
     case 20:
         break;

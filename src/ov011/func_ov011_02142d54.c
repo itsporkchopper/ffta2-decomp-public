@@ -14,13 +14,13 @@ typedef struct {
     s8 b148;
 } G;
 
-extern G data_ov011_02143ca8;
+extern G gMenuUnitListRuntimeHeader;
 extern void func_02040580(void *, void *, void *, s32);
 extern void Mem_Free(void *);
 extern void func_020405dc(void *, void *, s32, s32);
 
 s32 func_ov011_02142d54(Ent *self) {
-    G *g = &data_ov011_02143ca8;
+    G *g = &gMenuUnitListRuntimeHeader;
     if (g->b148 < -1) return 0;
     if (self->p58 == 0) return 1;
     if (g->b148 < 0) {
