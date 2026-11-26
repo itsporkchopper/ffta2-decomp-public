@@ -1,0 +1,30 @@
+{
+  "status": "ACTUAL_CURRENT_DECL_SELECTORS_AND_MANUAL_SUM_PRECISION",
+  "second_guard": {
+    "helper": {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/build_plan_v2.py",
+      "sha256": "7c33b4a45596edf0bcf56275bf4db85f248beabac224098c3780340e194145f4",
+      "bytes": 32449
+    },
+    "chunk": "5b317f",
+    "exit_code": 1,
+    "cause": "Two local b declarations used guessed113/152 instead of actual certified CLI105/148; no map or proposed outputs were written."
+  },
+  "actual_selectors": {
+    "child_b": 105,
+    "repeat_b": 148,
+    "first_visible_v": 159,
+    "selected_v": 174
+  },
+  "manual_RunP_size": {
+    "initial_precision_literal": "8+512+2048+44",
+    "correct": "8+512+2048+36=2604=0xa2c",
+    "computed_layout_unchanged": true
+  },
+  "original_layout_precision": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/layout_reader_precision.json",
+    "sha256": "92880b8bfc2d3f35a9610b670239ee4990ae236e739a2c3d11c2a8a5984650f5",
+    "bytes": 1614
+  },
+  "no_source_or_type_or_compiler_change": true
+}

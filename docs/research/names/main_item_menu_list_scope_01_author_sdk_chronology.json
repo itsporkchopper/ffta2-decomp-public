@@ -1,0 +1,91 @@
+{
+  "actual_stages": [
+    {
+      "stage": "initial/native baseline",
+      "receipt": {
+        "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/current/receipt.json",
+        "sha256": "2f9c3e0454c85c20f460f47cfe2b49b9c8affdbabde5be48d7da21fc9405a72a",
+        "bytes": 3785
+      }
+    },
+    {
+      "stage": "pure numeric metadata reader guard failures",
+      "precision": {
+        "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/plan_guard_precision.json",
+        "sha256": "4854268ec7b788269ef0ad8acf31b98d78d004be18115dc1e90fbefe2096e856",
+        "bytes": 1102
+      },
+      "original_precision": {
+        "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/layout_reader_precision.json",
+        "sha256": "92880b8bfc2d3f35a9610b670239ee4990ae236e739a2c3d11c2a8a5984650f5",
+        "bytes": 1614
+      },
+      "actual_failures": [
+        "build_plan.py chunk163391 exit1: multidimensional-product pointer-marker guard, before map output",
+        "build_plan_v2.py chunk5b317f exit1: line selectors did not match certified local declarations"
+      ]
+    },
+    {
+      "stage": "exact early234 map published",
+      "component": {
+        "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/early_component.json",
+        "sha256": "e037b1b13f77d8ae7a4a8ca7f734c85eb55433599f73002e22b4f34944cf79e5",
+        "bytes": 2024
+      },
+      "map": {
+        "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/map.tsv",
+        "sha256": "38eaa20984e21427d67f9a6451260af8aed369917803370d41d65f2e2ba6799e",
+        "bytes": 49429
+      },
+      "plan": {
+        "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/semantic_plan.json",
+        "sha256": "014d2390260940f5fa6f7859bb9a841d3ad6d74b0ea445ed0c463207fdd23cff",
+        "bytes": 260841
+      },
+      "actual_run": "build_plan_v3.py chunk42832f exit0"
+    },
+    {
+      "stage": "prepared whole-body/ROM evidence without proposed output",
+      "core": {
+        "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/prepared_core.json",
+        "sha256": "eca03c7d010d4604029b74ade02ecaa393cacc99794af08ef1e7c873d2257473",
+        "bytes": 3220
+      },
+      "actual_run": "prepare_evidence.py chunk4a800c exit0"
+    },
+    {
+      "stage": "later current history59/9633 added; original58/9388 retained",
+      "precision": {
+        "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/later_history_precision.json",
+        "sha256": "7ec93656c32855fdb523a97b2475fe3c766a08d2e9e6b62355cc0ec7bc72a390",
+        "bytes": 855
+      }
+    },
+    {
+      "stage": "independent earlyGO unchanged",
+      "verdict": {
+        "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/early_verdict.json",
+        "sha256": "d4d1a63962d4110585df61000745241553f5cc436cdb38d2838be31c9fe62737",
+        "bytes": 3036
+      }
+    },
+    {
+      "stage": "actual Root scratch",
+      "receipt": {
+        "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/root_check/receipt.json",
+        "sha256": "cddab2f1425bb0bd01c7941d617c522dcbf3f301bf71037cfade94b2fa4e49af",
+        "bytes": 2306
+      },
+      "session": 18595,
+      "exit_code": 0,
+      "summary": "5 files tokens/AST/native MATCH;1243 identifier edits"
+    }
+  ],
+  "preseal_lexical_guard_precision": {
+    "initial_script": "seal_final.py",
+    "actual_chunk": "afb878",
+    "exit_code": 1,
+    "reason": "Initial macro-block regex accepted a first line before backslash continuations; capture count guard stopped before proof/final wrapper outputs. Corrected continuation-aware lexical matching only; same Root outputs and compiler history."
+  },
+  "no_author_proposed_source_variant_or_compiler_native_cache_Git_action": true
+}

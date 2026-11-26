@@ -1,0 +1,7 @@
+{
+  "status": "CHECKER_ONLY_COORDINATE_NORMALIZATION",
+  "failed_helper_sha256": "de8250e4e600aca679d620e1645d7b5122728676ebd1ce15fa4d89fbd29fa6f1",
+  "first_failure": "Compared original and renamed physical invocation byte offsets after longer preceding identifiers",
+  "correction": "Compare exact macro identity, invocation source line and declaration capture targets; preserve original byte coordinates separately. All normalized token comparisons completed before this metadata guard.",
+  "compiler_source_actions": 0
+}

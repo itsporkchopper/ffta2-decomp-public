@@ -1,0 +1,58 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT_SCOPE_MAP_AND_EXACT_ROOT_SCRATCH",
+  "map_sha256": "38eaa20984e21427d67f9a6451260af8aed369917803370d41d65f2e2ba6799e",
+  "reviewed_map": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/reviewed.tsv",
+    "sha256": "38eaa20984e21427d67f9a6451260af8aed369917803370d41d65f2e2ba6799e",
+    "bytes": 49429
+  },
+  "root_check_receipt_sha256": "cddab2f1425bb0bd01c7941d617c522dcbf3f301bf71037cfade94b2fa4e49af",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/final_metadata.json",
+    "sha256": "ed75275f21050e6deeb337d3a8226da7009a05a7ea6e359c38f5b0c8a7af9447",
+    "bytes": 6266
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/inventory.tsv",
+    "sha256": "bd83aad56f2a87300057116d2624565234c7c21b7d8739fcaa6ee0300c4bdd99",
+    "bytes": 13413
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/final_proofs.json",
+    "sha256": "723b0857149707508a90d8e63514710c234dfe7f002d3317ad9f9bf6c7c0db5e",
+    "bytes": 4473
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/report.md",
+    "sha256": "ecb393906b44a8c3687fc70be496238df90c8b0d116dfd10edcf8c3f788edec5",
+    "bytes": 1208
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/durable_requirements.json",
+    "sha256": "5698ff51e01fa2aa9e427945868d321451c917caa1aefbfc70231c680e29862d",
+    "bytes": 3383
+  },
+  "counts": {
+    "author_artifacts": 69,
+    "author_models": 19,
+    "images": 21,
+    "outgoing": 387,
+    "incoming": 7,
+    "owners": 5,
+    "primary": 234,
+    "tags": 10,
+    "edits": 1243,
+    "expanded_edits": 1257,
+    "fields": 116,
+    "field_parents": 38,
+    "typed_member_uses": 397,
+    "WAITC_definition_tokens": 2,
+    "WAITC_invocations": 8,
+    "WAITC_capture_expansions": 16
+  },
+  "name_fixes": 0,
+  "drops": 0,
+  "production_application_authority": "Root only; exact approved scratch and source preimages",
+  "compiler_native_actions": 0
+}

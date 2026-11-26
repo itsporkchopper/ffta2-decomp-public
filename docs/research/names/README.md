@@ -404,3 +404,10 @@ and [application receipt](ov003_worldmap_lifecycle_scope_03_root_apply_receipt.j
 The [World Map lifecycle ROM gate](ov003_worldmap_lifecycle_scope_03_full_gate.json)
 passed at `0be3ea38`, verifying all five source hashes and 338 linked
 data exports against the byte-identical rebuilt ROM.
+
+The Item Menu pass names 234 scoped bindings across five C files,
+with ten associated record tags. All 1,243 identifier edits matched
+natively, including two identifiers in the `WAITC` macro definition.
+See the [scope map](main_item_menu_list_scope_01_map.tsv),
+[independent review](main_item_menu_list_scope_01_report.md), and
+[application receipt](main_item_menu_list_scope_01_root_apply_receipt.json).

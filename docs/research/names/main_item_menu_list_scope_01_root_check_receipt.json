@@ -1,0 +1,29 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "38eaa20984e21427d67f9a6451260af8aed369917803370d41d65f2e2ba6799e",
+  "verdict_sha256": "d4d1a63962d4110585df61000745241553f5cc436cdb38d2838be31c9fe62737",
+  "preceding_receipt_sha256": "2f9c3e0454c85c20f460f47cfe2b49b9c8affdbabde5be48d7da21fc9405a72a",
+  "originals": {
+    "src/main/ItemMenu_HandleCategoryPanelEvent.c": "f0e82b3c9e5e39ef1140d7a2707bbbe6b39a0a764afa93d9ea3f1f8bbf70586f",
+    "src/main/ItemMenu_HandleHelpPanelEvent.c": "33da89583d5f16ba42fd3807e6ead99e3f06e4b4768cf5874c5fb93e6777fff1",
+    "src/main/ItemMenu_HandleItemListEvent.c": "2010c28e6b0e9176311667aa9a3f80c91c7d04e5c636e9829653de46f04435f6",
+    "src/main/ItemMenu_HandleQuantitySelectorEvent.c": "bd16e762bb7bed9400eae00897a30962b66c67c2da27f72a477d222a227d2bda",
+    "src/main/ItemMenu_RunItemList.c": "4a63b015bc4b752f4466c3444416c79e6fb6340c885b6128e7d707a349891026"
+  },
+  "scratch": {
+    "main/ItemMenu_HandleCategoryPanelEvent.c": "0f7a5c3a5c6079d7d518a9bc7213becea4c4a7526b4e0b513c718e9878bcfc01",
+    "main/ItemMenu_HandleHelpPanelEvent.c": "c8a1a02726a20613776445f2a831b824a93ab752c515f500886338303eb1cc90",
+    "main/ItemMenu_HandleItemListEvent.c": "61aa7840a944776abdafd5592f44bdec3ff00f77bcc80220e9cea51ece609ac0",
+    "main/ItemMenu_HandleQuantitySelectorEvent.c": "3942c011cf439a5a582f91ae13d9d009018f1897b61cc9fa4f2c2400c9a0d376",
+    "main/ItemMenu_RunItemList.c": "a08f6fe8fdb44869c431cedb2b1f506b539742b68b955e50a8827a65d6bec084"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_item_menu_list_scope_01/root_check/scratch",
+  "sources": {
+    "src/main/ItemMenu_HandleCategoryPanelEvent.c": "0f7a5c3a5c6079d7d518a9bc7213becea4c4a7526b4e0b513c718e9878bcfc01",
+    "src/main/ItemMenu_HandleHelpPanelEvent.c": "c8a1a02726a20613776445f2a831b824a93ab752c515f500886338303eb1cc90",
+    "src/main/ItemMenu_HandleItemListEvent.c": "61aa7840a944776abdafd5592f44bdec3ff00f77bcc80220e9cea51ece609ac0",
+    "src/main/ItemMenu_HandleQuantitySelectorEvent.c": "3942c011cf439a5a582f91ae13d9d009018f1897b61cc9fa4f2c2400c9a0d376",
+    "src/main/ItemMenu_RunItemList.c": "a08f6fe8fdb44869c431cedb2b1f506b539742b68b955e50a8827a65d6bec084"
+  },
+  "log_sha256": "f621dd7ab0e1a93794a3822bbfb6543eb6269442efcf64aa04922291486f1fea"
+}

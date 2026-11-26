@@ -1,0 +1,4869 @@
+{
+  "status": "ALL441_OBSERVATIONS_ACCOUNTED",
+  "total": 441,
+  "primary": 234,
+  "associated_tags": 10,
+  "selected_observations": 244,
+  "retained": 197,
+  "counts": {
+    "SELECTED_PRIMARY_OR_ASSOCIATED_TAG": 244,
+    "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD": 90,
+    "RETAINED_EXISTING_MEANINGFUL_OR_UNUSED_DECLARATION": 5,
+    "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL": 18,
+    "RETAINED_EXTERN_OR_INLINE_PARAMETER": 81,
+    "RETAINED_MACRO_FORMAL_OPERATOR_AND_IDENTIFIER": 3
+  },
+  "observations": [
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 0,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:M.f0",
+        "f0",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 1,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "type",
+        "M",
+        "struct M"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 2,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:E.pad",
+        "pad",
+        "u8[8]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 3,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:E.f8",
+        "f8",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 4,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:E.fc",
+        "fc",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 5,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:E.fe",
+        "fe",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 6,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:E.f10",
+        "f10",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 7,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:E.f12",
+        "f12",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 8,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "type",
+        "E",
+        "struct E"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 9,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:G.pad",
+        "pad",
+        "u8[2576]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 10,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:G.fa10",
+        "fa10",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 11,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:G.pad2",
+        "pad2",
+        "u8[16]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 12,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:G.fa24",
+        "fa24",
+        "u8[8]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 13,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "type",
+        "G",
+        "struct G"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 14,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:H.f0",
+        "f0",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 15,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:H.f4",
+        "f4",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 16,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:H.f8",
+        "f8",
+        "G *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 17,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "type",
+        "H",
+        "struct H"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 18,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:Pt.x",
+        "x",
+        "s16"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 19,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:Pt.y",
+        "y",
+        "s16"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 20,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "type",
+        "Pt",
+        "struct Pt"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 21,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:P.pad",
+        "pad",
+        "u8[4]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 22,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:P.f4",
+        "f4",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 23,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:P.f6",
+        "f6",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 24,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:P.f8",
+        "f8",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 25,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:P.fa",
+        "fa",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 26,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "type",
+        "P",
+        "struct P"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 27,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:S.pad0",
+        "pad0",
+        "u8[28]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 28,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:S.f1c",
+        "f1c",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 29,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:S.f1e",
+        "f1e",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 30,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:S.pad1",
+        "pad1",
+        "u8[4]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 31,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:S.f24",
+        "f24",
+        "u8[96]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 32,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:S.f84",
+        "f84",
+        "u8"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 33,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:S.pad2",
+        "pad2",
+        "u8[3]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 34,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:S.e88",
+        "e88",
+        "E *[8]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 35,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:S.ea8",
+        "ea8",
+        "E *[8]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 36,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:S.fc8",
+        "fc8",
+        "E *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 37,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:S.fcc",
+        "fcc",
+        "E *"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 38,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:S.fd0",
+        "fd0",
+        "E *"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 39,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:S.fd4",
+        "fd4",
+        "u8[324]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 40,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:S.f218",
+        "f218",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 41,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "type",
+        "S",
+        "struct S"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 42,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:Q.p",
+        "p",
+        "Pt[4]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 43,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "type",
+        "Q",
+        "struct Q"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 44,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "field:Fl.b0",
+        "b0",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 45,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "type",
+        "Fl",
+        "struct Fl"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 46,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "param:ItemMenu_HandleCategoryPanelEvent",
+        "self",
+        "S *"
+      ],
+      "decision": "RETAINED_EXISTING_MEANINGFUL_OR_UNUSED_DECLARATION"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 47,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "param:ItemMenu_HandleCategoryPanelEvent",
+        "msg",
+        "M *"
+      ],
+      "decision": "RETAINED_EXISTING_MEANINGFUL_OR_UNUSED_DECLARATION"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 48,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "local:ItemMenu_HandleCategoryPanelEvent:line67",
+        "p",
+        "P *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 49,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "local:ItemMenu_HandleCategoryPanelEvent:line68",
+        "q",
+        "Q"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 50,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "local:ItemMenu_HandleCategoryPanelEvent:line69",
+        "k",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 51,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "local:ItemMenu_HandleCategoryPanelEvent:line109",
+        "i",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 52,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "local:ItemMenu_HandleCategoryPanelEvent:line110",
+        "a",
+        "E *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 53,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "local:ItemMenu_HandleCategoryPanelEvent:line111",
+        "b",
+        "E *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 54,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "local:ItemMenu_HandleCategoryPanelEvent:line112",
+        "cnt",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 55,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "local:ItemMenu_HandleCategoryPanelEvent:line113",
+        "n",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 56,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "local:ItemMenu_HandleCategoryPanelEvent:line114",
+        "buf",
+        "s32[4]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleCategoryPanelEvent",
+      "local_observation_index": 57,
+      "observation": [
+        "ItemMenu_HandleCategoryPanelEvent",
+        "local:ItemMenu_HandleCategoryPanelEvent:line152",
+        "e",
+        "E *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 0,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:M.f0",
+        "f0",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 1,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "type",
+        "M",
+        "struct M"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 2,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:Pt.x",
+        "x",
+        "s16"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 3,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:Pt.y",
+        "y",
+        "s16"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 4,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "type",
+        "Pt",
+        "struct Pt"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 5,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:Q.p",
+        "p",
+        "Pt[4]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 6,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "type",
+        "Q",
+        "struct Q"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 7,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:P.pad",
+        "pad",
+        "u8[4]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 8,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:P.f4",
+        "f4",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 9,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:P.f6",
+        "f6",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 10,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:P.f8",
+        "f8",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 11,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:P.fa",
+        "fa",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 12,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "type",
+        "P",
+        "struct P"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 13,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:S.pad0",
+        "pad0",
+        "u8[36]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 14,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:S.f24",
+        "f24",
+        "u8[92]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 15,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:S.f80",
+        "f80",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 16,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:S.f84",
+        "f84",
+        "u8"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 17,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:S.pad2",
+        "pad2",
+        "u8[67]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 18,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:S.fc8",
+        "fc8",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 19,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "type",
+        "S",
+        "struct S"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 20,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:Fl.b0",
+        "b0",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 21,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "type",
+        "Fl",
+        "struct Fl"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 22,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:G.f0",
+        "f0",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 23,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:G.f4",
+        "f4",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 24,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "type",
+        "G",
+        "struct G"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 25,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:H.f0",
+        "f0",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 26,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:H.f4",
+        "f4",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 27,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "field:H.f8",
+        "f8",
+        "G *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 28,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "type",
+        "H",
+        "struct H"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 29,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "param:ItemMenu_HandleHelpPanelEvent",
+        "self",
+        "S *"
+      ],
+      "decision": "RETAINED_EXISTING_MEANINGFUL_OR_UNUSED_DECLARATION"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 30,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "param:ItemMenu_HandleHelpPanelEvent",
+        "msg",
+        "M *"
+      ],
+      "decision": "RETAINED_EXISTING_MEANINGFUL_OR_UNUSED_DECLARATION"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 31,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "local:ItemMenu_HandleHelpPanelEvent:line42",
+        "p",
+        "P *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 32,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "local:ItemMenu_HandleHelpPanelEvent:line43",
+        "q",
+        "Q"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleHelpPanelEvent",
+      "local_observation_index": 33,
+      "observation": [
+        "ItemMenu_HandleHelpPanelEvent",
+        "local:ItemMenu_HandleHelpPanelEvent:line44",
+        "k",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 0,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:F8.pad",
+        "pad",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 1,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:F8.b22",
+        "b22",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 2,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:F8.mid",
+        "mid",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 3,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:F8.b31",
+        "b31",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 4,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "type",
+        "F8",
+        "struct F8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 5,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:B.pad",
+        "pad",
+        "u8[8]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 6,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:B.f8",
+        "f8",
+        "F8"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 7,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "type",
+        "B",
+        "struct B"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 8,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:W0.pad",
+        "pad",
+        "u8[124]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 9,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:W0.f7c",
+        "f7c",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 10,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:W0.pad80",
+        "pad80",
+        "u8[68]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 11,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:W0.fc4",
+        "fc4",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 12,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "type",
+        "W0",
+        "struct W0"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 13,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:WW.pad",
+        "pad",
+        "u8[158]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 14,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:WW.f9e",
+        "f9e",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 15,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:WW.fa0",
+        "fa0",
+        "s16"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 16,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:WW.fa2",
+        "fa2",
+        "s16"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 17,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:WW.fa4",
+        "fa4",
+        "s16"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 18,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:WW.fa6",
+        "fa6",
+        "s16"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 19,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:WW.fa8",
+        "fa8",
+        "s16"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 20,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "type",
+        "WW",
+        "struct WW"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 21,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "type",
+        "S",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 22,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:S.pad",
+        "pad",
+        "u8[132]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 23,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:S.f",
+        "f",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 24,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "type",
+        "S",
+        "struct S"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 25,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:Bu.pad",
+        "pad",
+        "u8[8]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 26,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:Bu.f8",
+        "f8",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 27,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "type",
+        "Bu",
+        "struct Bu"
+      ],
+      "decision": "RETAINED_EXISTING_MEANINGFUL_OR_UNUSED_DECLARATION"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 28,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:E.pad",
+        "pad",
+        "u8[20]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 29,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:E.f14",
+        "f14",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 30,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "type",
+        "E",
+        "struct E"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 31,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:T.pad",
+        "pad",
+        "u8[4]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 32,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:T.h4",
+        "h4",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 33,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:T.h6",
+        "h6",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 34,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:T.h8",
+        "h8",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 35,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:T.ha",
+        "ha",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 36,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "type",
+        "T",
+        "struct T"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 37,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:Pt.a",
+        "a",
+        "u16"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 38,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:Pt.b",
+        "b",
+        "u16"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 39,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "type",
+        "Pt",
+        "struct Pt"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 40,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:P4.p",
+        "p",
+        "Pt[4]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 41,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "type",
+        "P4",
+        "struct P4"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 42,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.pad0",
+        "pad0",
+        "u8[124]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 43,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f7c",
+        "f7c",
+        "S *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 44,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f80",
+        "f80",
+        "S *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 45,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.b84",
+        "b84",
+        "u8"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 46,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.pad85",
+        "pad85",
+        "u8[3]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 47,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f88",
+        "f88",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 48,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.pad8c",
+        "pad8c",
+        "u8"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 49,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.b8d",
+        "b8d",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 50,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.b8e",
+        "b8e",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 51,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.pad8f",
+        "pad8f",
+        "u8"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 52,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f90",
+        "f90",
+        "u8[324]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 53,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f1d4",
+        "f1d4",
+        "void **"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 54,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f1d8",
+        "f1d8",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 55,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f1dc",
+        "f1dc",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 56,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f1e0",
+        "f1e0",
+        "void *"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 57,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f1e4",
+        "f1e4",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 58,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f1e8",
+        "f1e8",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 59,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f1ec",
+        "f1ec",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 60,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f1f0",
+        "f1f0",
+        "B *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 61,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f1f4",
+        "f1f4",
+        "B *"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 62,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f1f8",
+        "f1f8",
+        "B *"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 63,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f1fc",
+        "f1fc",
+        "B *"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 64,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f200",
+        "f200",
+        "B *"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 65,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f204",
+        "f204",
+        "void *"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 66,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f208",
+        "f208",
+        "void *"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 67,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:O.f20c",
+        "f20c",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 68,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "type",
+        "O",
+        "struct O"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 69,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:Q.f0",
+        "f0",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 70,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:Q.f4",
+        "f4",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 71,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:Q.h8",
+        "h8",
+        "u16[1280]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 72,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:Q.ba08",
+        "ba08",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 73,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:Q.ba09",
+        "ba09",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 74,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:Q.pada",
+        "pada",
+        "u8[2]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 75,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:Q.fa0c",
+        "fa0c",
+        "u16 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 76,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:Q.fa10",
+        "fa10",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 77,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:Q.ba14",
+        "ba14",
+        "u8[8]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 78,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field:Q.ba1c",
+        "ba1c",
+        "u8[8]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 79,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "type",
+        "Q",
+        "struct Q"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 80,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field",
+        "f0",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 81,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field",
+        "f4",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 82,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "field",
+        "f8",
+        "Q *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 83,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiElements_BuildFromLayout",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 84,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiElements_BuildFromLayout",
+        "b",
+        "u32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 85,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiElements_BuildFromLayout",
+        "c",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 86,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiElements_BuildFromLayout",
+        "d",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 87,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiObj_SetRect",
+        "o",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 88,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiObj_SetRect",
+        "a",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 89,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiObj_SetRect",
+        "b",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 90,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiObj_SetRect",
+        "c",
+        "u32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 91,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiObj_SetRect",
+        "d",
+        "u32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 92,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiElement_FindById",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 93,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiElement_FindById",
+        "id",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 94,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiList_SetItemDrawCallback",
+        "w",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 95,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiList_SetItemDrawCallback",
+        "fn",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 96,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiList_InitHitRects",
+        "w",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 97,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiList_InitHitRects",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 98,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiList_InitHitRects",
+        "b",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 99,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiList_InitHitRects",
+        "c",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 100,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiList_GetVisibleRowCount",
+        "w",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 101,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:Mem_AllocByCategory",
+        "n",
+        "u32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 102,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:Mem_AllocByCategory",
+        "z",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 103,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:MI_CpuFill8",
+        "p",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 104,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:MI_CpuFill8",
+        "v",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 105,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:MI_CpuFill8",
+        "n",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 106,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:func_020a5278",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 107,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:func_020a5278",
+        "b",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 108,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:func_020a5278",
+        "c",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 109,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:func_020b0c04",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 110,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:func_020b0c04",
+        "b",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 111,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiObj_ConfigureTransitions",
+        "o",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 112,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiObj_ConfigureTransitions",
+        "p",
+        "Pt *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 113,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiObj_ShowTree",
+        "o",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 114,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:Sound_PlayMenuEffect",
+        "a",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 115,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:HitRects_Register",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 116,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:HitRects_Unregister",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 117,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiList_HandleInput",
+        "w",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 118,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiList_HandleInput",
+        "a",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 119,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiList_HandleInput",
+        "b",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 120,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiList_HandleInput",
+        "c",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 121,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiList_HandleInput",
+        "d",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 122,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:ItemInfo_SetItem",
+        "a",
+        "u32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 123,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:Mem_FreeAny",
+        "p",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 124,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:UiTexture_Release",
+        "p",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 125,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:Stub_ReturnZero",
+        "o",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 126,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:Stub_ReturnZero",
+        "a",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 127,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:ItemMenu_HandleItemListEvent",
+        "o",
+        "O *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 128,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "param:ItemMenu_HandleItemListEvent",
+        "m",
+        "s32 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 129,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "local:ItemMenu_HandleItemListEvent:line84",
+        "i",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 130,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "local:ItemMenu_HandleItemListEvent:line87",
+        "t",
+        "T *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 131,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "local:ItemMenu_HandleItemListEvent:line88",
+        "w",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 132,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "local:ItemMenu_HandleItemListEvent:line89",
+        "buf",
+        "P4"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 133,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "local:ItemMenu_HandleItemListEvent:line90",
+        "k",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 134,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "local:ItemMenu_HandleItemListEvent:line105",
+        "b",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 135,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "local:ItemMenu_HandleItemListEvent:line147",
+        "w",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 136,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "local:ItemMenu_HandleItemListEvent:line148",
+        "a",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 137,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "local:ItemMenu_HandleItemListEvent:line148",
+        "b",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 138,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "local:ItemMenu_HandleItemListEvent:line148",
+        "c",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 139,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "local:ItemMenu_HandleItemListEvent:line158",
+        "w",
+        "WW *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 140,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "local:ItemMenu_HandleItemListEvent:line159",
+        "v",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 141,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "local:ItemMenu_HandleItemListEvent:line173",
+        "w",
+        "WW *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleItemListEvent",
+      "local_observation_index": 142,
+      "observation": [
+        "ItemMenu_HandleItemListEvent",
+        "local:ItemMenu_HandleItemListEvent:line174",
+        "v",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 0,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:G8.f0",
+        "f0",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 1,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:G8.f4",
+        "f4",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 2,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "type",
+        "G8",
+        "struct G8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 3,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field",
+        "f0",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 4,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field",
+        "f4",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 5,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field",
+        "f8",
+        "G8 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 6,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field",
+        "fc",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 7,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field",
+        "f10",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 8,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field",
+        "f14",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 9,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field",
+        "f18",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 10,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:E.pad",
+        "pad",
+        "u8[12]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 11,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:E.hc",
+        "hc",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 12,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:E.he",
+        "he",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 13,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:E.h10",
+        "h10",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 14,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:E.h12",
+        "h12",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 15,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "type",
+        "E",
+        "struct E"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 16,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:T.pad",
+        "pad",
+        "u8[4]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 17,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:T.h4",
+        "h4",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 18,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:T.h6",
+        "h6",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 19,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:T.h8",
+        "h8",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 20,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:T.ha",
+        "ha",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 21,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "type",
+        "T",
+        "struct T"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 22,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:O.pad0",
+        "pad0",
+        "u8[28]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 23,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:O.h1c",
+        "h1c",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 24,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:O.h1e",
+        "h1e",
+        "s16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 25,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:O.pad20",
+        "pad20",
+        "u8[4]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 26,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:O.f24",
+        "f24",
+        "u8[88]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 27,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:O.f7c",
+        "f7c",
+        "u8[324]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 28,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:O.b1c0",
+        "b1c0",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 29,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:O.b1c1",
+        "b1c1",
+        "s8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 30,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:O.h1c2",
+        "h1c2",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 31,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "type",
+        "O",
+        "struct O"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 32,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:R.a",
+        "a",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 33,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:R.b",
+        "b",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 34,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:R.c",
+        "c",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 35,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "field:R.d",
+        "d",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 36,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "type",
+        "R",
+        "struct R"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 37,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiElements_BuildFromLayout",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 38,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiElements_BuildFromLayout",
+        "b",
+        "u32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 39,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiElements_BuildFromLayout",
+        "c",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 40,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiElements_BuildFromLayout",
+        "d",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 41,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiObj_SetRect",
+        "o",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 42,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiObj_SetRect",
+        "a",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 43,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiObj_SetRect",
+        "b",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 44,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiObj_SetRect",
+        "c",
+        "u32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 45,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiObj_SetRect",
+        "d",
+        "u32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 46,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiElement_FindById",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 47,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiElement_FindById",
+        "id",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 48,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiText_SetMessage",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 49,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiText_SetMessage",
+        "b",
+        "u32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 50,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiText_SetMessage",
+        "c",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 51,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiTexture_FindByName",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 52,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:func_020b0c04",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 53,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:func_020b0c04",
+        "b",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 54,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:ItemIcon_CopyTextureAndGetPaletteIndex",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 55,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:ItemIcon_CopyTextureAndGetPaletteIndex",
+        "b",
+        "u32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 56,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiImage_SetPaletteIndex",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 57,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiImage_SetPaletteIndex",
+        "b",
+        "u32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 58,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiImage_SetTextureRectIndex",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 59,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiImage_SetTextureRectIndex",
+        "b",
+        "u32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 60,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:HitRects_Init",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 61,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:HitRects_Add",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 62,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:HitRects_Add",
+        "r",
+        "R *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 63,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:HitRects_Add",
+        "n",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 64,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiNumber_SetValue",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 65,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiNumber_SetValue",
+        "b",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 66,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiNumber_SetValue",
+        "c",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 67,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:UiObj_ShowTree",
+        "o",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 68,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:HitRects_Register",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 69,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:HitRects_Unregister",
+        "a",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 70,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:ItemMenu_GetBuyPrice",
+        "a",
+        "u32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 71,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:ItemMenu_GetSellPrice",
+        "a",
+        "u32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 72,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:Stub_ReturnZero",
+        "o",
+        "void *"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 73,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:Stub_ReturnZero",
+        "a",
+        "s32"
+      ],
+      "decision": "RETAINED_EXTERN_OR_INLINE_PARAMETER"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 74,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:ItemMenu_HandleQuantitySelectorEvent",
+        "o",
+        "O *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 75,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "param:ItemMenu_HandleQuantitySelectorEvent",
+        "m",
+        "s32 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 76,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line43",
+        "t",
+        "T *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 77,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line44",
+        "k",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 78,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line45",
+        "h",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 79,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line46",
+        "x",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 80,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line46",
+        "y",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 81,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line47",
+        "a",
+        "E *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 82,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line47",
+        "b",
+        "E *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 83,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line48",
+        "r",
+        "R"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 84,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line49",
+        "x0",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 85,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line49",
+        "y0",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 86,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line49",
+        "x1",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 87,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line49",
+        "y1",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 88,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line50",
+        "ax",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 89,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line50",
+        "ay",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 90,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line50",
+        "aw",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 91,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line50",
+        "ah",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 92,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line50",
+        "bx",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 93,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line50",
+        "bw",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_HandleQuantitySelectorEvent",
+      "local_observation_index": 94,
+      "observation": [
+        "ItemMenu_HandleQuantitySelectorEvent",
+        "local:ItemMenu_HandleQuantitySelectorEvent:line124",
+        "v",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 0,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "A",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 1,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:A.pad",
+        "pad",
+        "u8[12]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 2,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:A.fc",
+        "fc",
+        "void (*)(s32)"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 3,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "A",
+        "struct A"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 4,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "P",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 5,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:P.f0",
+        "f0",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 6,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:P.f4",
+        "f4",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 7,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:P.h8",
+        "h8",
+        "u16[256]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 8,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:P.rows",
+        "rows",
+        "u8[8][256]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 9,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:P.fa08",
+        "fa08",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 10,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:P.fa09",
+        "fa09",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 11,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:P.pada",
+        "pada",
+        "u8[2]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 12,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:P.fa0c",
+        "fa0c",
+        "u16 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 13,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:P.fa10",
+        "fa10",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 14,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:P.fa14",
+        "fa14",
+        "u8[8]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 15,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:P.fa1c",
+        "fa1c",
+        "u8[8]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 16,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:P.fa24",
+        "fa24",
+        "u8[8]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 17,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "P",
+        "struct P"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 18,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "G",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 19,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:G.f0",
+        "f0",
+        "s32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 20,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:G.f4",
+        "f4",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 21,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:G.f8",
+        "f8",
+        "P *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 22,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:G.fc",
+        "fc",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 23,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:G.b10",
+        "b10",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 24,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:G.b11",
+        "b11",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 25,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:G.b12",
+        "b12",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 26,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:G.pad13",
+        "pad13",
+        "u8"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 27,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:G.f14",
+        "f14",
+        "s32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 28,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "G",
+        "struct G"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 29,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "X",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 30,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:X.f0",
+        "f0",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 31,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:X.f4",
+        "f4",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 32,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:X.b8",
+        "b8",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 33,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "X",
+        "struct X"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 34,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "Fl",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 35,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:Fl.b0",
+        "b0",
+        "u8"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 36,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:Fl.b1",
+        "b1",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 37,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:Fl.b2",
+        "b2",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 38,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "Fl",
+        "struct Fl"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 39,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "O",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 40,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:O.pad0",
+        "pad0",
+        "u8[124]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 41,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:O.f7c",
+        "f7c",
+        "struct O *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 42,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:O.f80",
+        "f80",
+        "struct O *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 43,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:O.f84",
+        "f84",
+        "Fl"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 44,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:O.pad85",
+        "pad85",
+        "u8[3]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 45,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:O.f88",
+        "f88",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 46,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:O.b8c",
+        "b8c",
+        "s8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 47,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:O.pad8d",
+        "pad8d",
+        "u8"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 48,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:O.b8e",
+        "b8e",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 49,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "O",
+        "struct O"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 50,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "Wd",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 51,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:Wd.lo",
+        "lo",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 52,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:Wd.b2",
+        "b2",
+        "u32"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 53,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "Wd",
+        "struct Wd"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 54,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "It",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 55,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:It.pad",
+        "pad",
+        "u8[36]"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 56,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:It.lo",
+        "lo",
+        "u8"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 57,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:It.b5",
+        "b5",
+        "u8"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 58,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "It",
+        "struct It"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 59,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "Idb",
+        ""
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 60,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:Idb.id",
+        "id",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 61,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:Idb.a",
+        "a",
+        "u8"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 62,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "field:Idb.b",
+        "b",
+        "u8"
+      ],
+      "decision": "HELD_RAW_OR_ALREADY_MEANINGFUL_FIELD"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 63,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "type",
+        "Idb",
+        "struct Idb"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 64,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "param:ItemMenu_RunItemList",
+        "a",
+        "A *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 65,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line156",
+        "r4",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 66,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line157",
+        "r5",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 67,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line158",
+        "r6",
+        "O *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 68,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line159",
+        "r7",
+        "O *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 69,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line160",
+        "r8",
+        "O *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 70,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line161",
+        "r10",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 71,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line162",
+        "r11",
+        "s32"
+      ],
+      "decision": "RETAINED_MEANINGFUL_COMPONENT_OR_MIXED_LOCAL"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 72,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line163",
+        "b244",
+        "u16[256]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 73,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line164",
+        "b44",
+        "u16[256]"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 74,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line165",
+        "sp40",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 75,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line166",
+        "idb",
+        "Idb"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 76,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line167",
+        "sp38",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 77,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line168",
+        "sp35",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 78,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line169",
+        "sp34",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 79,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line170",
+        "flag",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 80,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line171",
+        "x2c",
+        "O *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 81,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line172",
+        "sp28",
+        "u16"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 82,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line173",
+        "sp24",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 83,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line174",
+        "sp20",
+        "void *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 84,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line175",
+        "sp1c",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 85,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line176",
+        "sp18",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 86,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line177",
+        "sp14",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 87,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line178",
+        "sp10",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 88,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line179",
+        "sp0c",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 89,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line180",
+        "inp",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 90,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line181",
+        "lim",
+        "u32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 91,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line268",
+        "idx",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 92,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line291",
+        "c",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 93,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line399",
+        "k",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 94,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line414",
+        "k",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 95,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line415",
+        "lv",
+        "u8"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 96,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line432",
+        "p",
+        "P *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 97,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line441",
+        "cnd",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 98,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line456",
+        "w",
+        "s16 *"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 99,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line457",
+        "u",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 100,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line457",
+        "v",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 101,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line578",
+        "v",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 102,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line598",
+        "cnd",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 103,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line613",
+        "cnd",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 104,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line669",
+        "v",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 105,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line679",
+        "v",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 106,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line690",
+        "v",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 107,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "local:ItemMenu_RunItemList:line702",
+        "v",
+        "s32"
+      ],
+      "decision": "SELECTED_PRIMARY_OR_ASSOCIATED_TAG"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 108,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "macro",
+        "WAITC",
+        ""
+      ],
+      "decision": "RETAINED_MACRO_FORMAL_OPERATOR_AND_IDENTIFIER"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 109,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "macro",
+        "XCAT",
+        ""
+      ],
+      "decision": "RETAINED_MACRO_FORMAL_OPERATOR_AND_IDENTIFIER"
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "local_observation_index": 110,
+      "observation": [
+        "ItemMenu_RunItemList",
+        "macro",
+        "XCAT2",
+        ""
+      ],
+      "decision": "RETAINED_MACRO_FORMAL_OPERATOR_AND_IDENTIFIER"
+    }
+  ]
+}

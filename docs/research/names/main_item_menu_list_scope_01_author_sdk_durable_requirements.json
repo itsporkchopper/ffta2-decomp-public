@@ -1,0 +1,110 @@
+{
+  "status": "AUTHOR_REQUIRED_COMPANIONS_PENDING_FINAL_INDEPENDENT_APPROVAL",
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/map.tsv",
+      "sha256": "38eaa20984e21427d67f9a6451260af8aed369917803370d41d65f2e2ba6799e",
+      "bytes": 49429
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/semantic_plan.json",
+      "sha256": "014d2390260940f5fa6f7859bb9a841d3ad6d74b0ea445ed0c463207fdd23cff",
+      "bytes": 260841
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/field_spans.json",
+      "sha256": "bb0a265a8b4d102a4f3a758b2f0db0138b907f92ea66704615c0f18bc93dc4a5",
+      "bytes": 217743
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/declaration_accounting.json",
+      "sha256": "5f858ffd048f1bf135019007d57bf2559f54903168cf55901de95501274c5cba",
+      "bytes": 126783
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/macro_capture_plan.json",
+      "sha256": "b47aef6573d73fb911dcf216200e128475b5ae31010df30bfb0ad2edbc0b6866",
+      "bytes": 1410
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/ABI_and_hold_limits.json",
+      "sha256": "6992dc66c1e118597ed1a990638bee793b5e822fd4f1554b37dc2f9dffb849d4",
+      "bytes": 2351
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/complete_models_ROM.json",
+      "sha256": "814727c8343607ef29e9ad08c49442dd904c97e05ea04f0aaca549c60f2c7316",
+      "bytes": 145628
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/trusted_formatter_role.json",
+      "sha256": "dba285b8f5578ef2aa8de58b061b6002b0643eda91e889734f0043747f91778b",
+      "bytes": 1273
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/prior_scope_screen.json",
+      "sha256": "601c8cea98723e374059d50ca9beca2c00d81d2e7f02de0c0144e3ed4bdf7a22",
+      "bytes": 11226
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/later_history_precision.json",
+      "sha256": "7ec93656c32855fdb523a97b2475fe3c766a08d2e9e6b62355cc0ec7bc72a390",
+      "bytes": 855
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/Root_scratch_projection.json",
+      "sha256": "f7021ae405aead8cee7d188430a8a1d503a2c0c99330dbdb881c2d4fdde4017d",
+      "bytes": 206183
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/chronology.json",
+      "sha256": "8a011fe55823cd474bb2278659bacbaf87e455ffc3d85e9abd2a1a8973a35329",
+      "bytes": 3953
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/layout_reader_precision.json",
+      "sha256": "92880b8bfc2d3f35a9610b670239ee4990ae236e739a2c3d11c2a8a5984650f5",
+      "bytes": 1614
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/plan_guard_precision.json",
+      "sha256": "4854268ec7b788269ef0ad8acf31b98d78d004be18115dc1e90fbefe2096e856",
+      "bytes": 1102
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/prepared_core.json",
+      "sha256": "eca03c7d010d4604029b74ade02ecaa393cacc99794af08ef1e7c873d2257473",
+      "bytes": 3220
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/early_component.json",
+      "sha256": "e037b1b13f77d8ae7a4a8ca7f734c85eb55433599f73002e22b4f34944cf79e5",
+      "bytes": 2024
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/evidence.md",
+      "sha256": "544d973005148ee38ee4b0382612cbe090ca2616e58534522ca67d6d91c542f9",
+      "bytes": 1647
+    }
+  ],
+  "Root_authorities": [
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/root_check/receipt.json",
+      "sha256": "cddab2f1425bb0bd01c7941d617c522dcbf3f301bf71037cfade94b2fa4e49af",
+      "bytes": 2306
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/root_check/rebind.log",
+      "sha256": "f621dd7ab0e1a93794a3822bbfb6543eb6269442efcf64aa04922291486f1fea",
+      "bytes": 78
+    }
+  ],
+  "limits": [
+    "Map234 and all early snapshots remain unchanged.",
+    "Ten associated tags are separate from234 primary bindings.",
+    "Do not infer initialization of unit0 checker output or missing allocation/null guards.",
+    "WAITC captures are ordinary exact parameter/member bindings, not a private-type capture exception.",
+    "All mixed/raw/unknown observations remain retained; no type,layout,ABI or behavior changes.",
+    "Heap_FreeById reuse is semantic-source evidence, not a newly compiled receiver."
+  ]
+}

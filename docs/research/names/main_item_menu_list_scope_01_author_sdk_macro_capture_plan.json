@@ -1,0 +1,49 @@
+{
+  "status": "EXACT_ORDINARY_SAME_BINDING_PARAM_MEMBER_FREE_CAPTURE_REQUEST",
+  "owner": "ItemMenu_RunItemList",
+  "logical_definitions": [
+    {
+      "source_byte": 113,
+      "bytes": 25,
+      "sha256": "b874a77e818f6aac42a24f441f2a05096ccebeb23ac9665e48af9183aebf6aff",
+      "name": "XCAT2"
+    },
+    {
+      "source_byte": 138,
+      "bytes": 31,
+      "sha256": "7c0358cde55fd68a2134e0bdff2519abeb996e9ccd51003715ae8e6fae75188e",
+      "name": "XCAT"
+    },
+    {
+      "source_byte": 169,
+      "bytes": 157,
+      "sha256": "ea23ee94041cfb2211488362baef4ec15e8eb3d44101f53f1b24430896012b97",
+      "name": "WAITC"
+    }
+  ],
+  "WAITC_source_invocations": 8,
+  "free_capture_tokens": 2,
+  "expanded_selected_ref_expectation": 16,
+  "captures": [
+    {
+      "old": "a",
+      "new": "task",
+      "definition_byte": 252,
+      "target_scope": "param:ItemMenu_RunItemList",
+      "target_declaration_byte": 4437,
+      "expanded_uses": 8
+    },
+    {
+      "old": "fc",
+      "new": "yieldCallback",
+      "definition_byte": 255,
+      "target_scope": "field:A.fc",
+      "target_declaration_byte": 366,
+      "expanded_uses": 8
+    }
+  ],
+  "private_type_captures": 0,
+  "definition_formals_XCAT_XCAT2_a_b_and_WAITC_cnt_cond_unchanged": true,
+  "operators_paste_labels_LINE_and_all_other_bytes_fixed": true,
+  "Root_proposed_spellingLocation_expanded_target_token_AST_native_still_required": true
+}

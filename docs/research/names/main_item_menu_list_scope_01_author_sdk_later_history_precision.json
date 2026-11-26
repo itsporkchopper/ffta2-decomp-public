@@ -1,0 +1,16 @@
+{
+  "status": "ADDITIVE_LATER_PRIMARY_MAP_HISTORY",
+  "root_authority": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/all59_current_map_intersections.json",
+    "sha256": "5ae65269f276a01caf90400aa845ed68b69036566a76632ca01ffbc6ed99fd07"
+  },
+  "observed_head": "0be3ea38ca6adfe5e86ee67342fafd9e85db3cad",
+  "prior_frozen_58_map_basis": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/prior_scope_screen.json",
+    "sha256": "601c8cea98723e374059d50ca9beca2c00d81d2e7f02de0c0144e3ed4bdf7a22"
+  },
+  "actual_later_maps": 59,
+  "actual_later_rows": 9633,
+  "normalized_owner_hits": 0,
+  "limits": "Original58/9388 is retained as its original measured stage. Current Root59/9633 and all59 exact table hashes are additional current authority; no selected map bytes or names changed."
+}

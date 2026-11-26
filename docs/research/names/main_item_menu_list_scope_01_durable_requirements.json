@@ -1,0 +1,69 @@
+{
+  "status": "REQUIRED_FOR_DURABLE_ACCEPTANCE",
+  "inherit_author_requirements": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/durable_requirements.json",
+    "sha256": "891edf4865c51857e03e123ac49dece5e55fb43b8752aaf06b6572a113d6145f",
+    "bytes": 5022
+  },
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/reviewed.tsv",
+      "sha256": "38eaa20984e21427d67f9a6451260af8aed369917803370d41d65f2e2ba6799e",
+      "bytes": 49429
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/final_proofs.json",
+      "sha256": "723b0857149707508a90d8e63514710c234dfe7f002d3317ad9f9bf6c7c0db5e",
+      "bytes": 4473
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/report.md",
+      "sha256": "ecb393906b44a8c3687fc70be496238df90c8b0d116dfd10edcf8c3f788edec5",
+      "bytes": 1208
+    }
+  ],
+  "preserve": [
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/early_verdict.json",
+      "sha256": "d4d1a63962d4110585df61000745241553f5cc436cdb38d2838be31c9fe62737",
+      "bytes": 3036
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/early_proofs.json",
+      "sha256": "ee5245e4e9246a0d3438e349612edd45d7d522603e46c99cf026389227d0b7a5",
+      "bytes": 111612
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/output_proofs.json",
+      "sha256": "39e0a4e0744aceb959af7a3618658bae624a06a06aa921338eeb15eada1518cb",
+      "bytes": 375063
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/expanded_proofs.json",
+      "sha256": "a64d1285a32622e4bdf33caf03f4fd11b58315637e913c9ac716fa233ec0ada3",
+      "bytes": 254985
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/anonymous_global_scope_precision.json",
+      "sha256": "bcb1e111ebbf6d980e5730f54167bd4f30f775196577732c2487a0dee8d332ef",
+      "bytes": 511
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/named_extern_scope_precision.json",
+      "sha256": "dfa83af09365ba9297f38b0dd31f1a746bcba0f1c42b8287b3f6dabf01de8b95",
+      "bytes": 395
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/expanded_offset_precision.json",
+      "sha256": "a34be7c37c3663350c68c9f8b3dd9789d91b6547567a4be4630df6d4dcaa537a",
+      "bytes": 525
+    }
+  ],
+  "limits": [
+    "Raw modes/mixed arrays/header policy and all197 retained observations remain unchanged.",
+    "HitRectStorage finalbyte0x143 is clear-only/unclassified; no padding claim.",
+    "Selected parameter/member WAITC captures resolve to the same scoped declarations; all XCAT/XCAT2/WAITC formals,pasting,LINE,labels,operators and other macro bytes unchanged.",
+    "Root actual tokens/AST/native receipt is pinned; independent checks use typed source projection/manual ARM32 layouts and source macro expansion, not an invented retained-AST replay.",
+    "Signed quantity/unsigned writes, unwritten failed compatibility output, callbacks/prototypes/control/bugs retained."
+  ]
+}

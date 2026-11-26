@@ -28,9 +28,11 @@ Landed coverage is 4010/9961 named symbols, 3985 registry entries,
 bindings across 59 maps.
 
 Pack001 retains 31 physical boundary questions and 73 raw trailing bytes.
-OV006 has 37 native-matched functions and 17 linked data extents.
-Item Menu has 234 proposed bindings across five native-matched owners.
-The nine remaining OV003 symbols are in a review of their earlier holds.
+Item Menu applied 234 bindings in five native-matched sources (43ac6609).
+The full ROM gate is pending.
+OV006 has 50 proposed names and three evidence holds in peer review.
+ITCM has 21 proposed function names, including four assembly functions.
+The nine remaining OV003 holds were rechecked (3f81dcf4).
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

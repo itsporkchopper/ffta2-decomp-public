@@ -1,0 +1,7 @@
+{
+  "status": "CHECKER_ONLY_EXACT_ANONYMOUS_RECORD_SCOPE_ADAPTATION",
+  "failed_helper_sha256": "c000c9a3c88742efcff62a3b78666e60d577da656a40bb4b770e23d50009a75e",
+  "first_failure": "ItemMenu_HandleItemListEvent anonymous extern record data_02132410.f8 lacked CLI scope=field mapping",
+  "correction": "Map only exact unqualified field CLI rows in these per-file inventories to the unique anonymous extern data_02132410 record; named record fields remain scope-qualified.",
+  "source_or_compiler_actions": 0
+}

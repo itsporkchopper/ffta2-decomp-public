@@ -1,0 +1,72 @@
+{
+  "status": "PREPARED_AUTHOR_SCOPE234_NO_SCRATCH_RESULT_OR_APPROVAL_CLAIM",
+  "early_component": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/early_component.json",
+    "sha256": "e037b1b13f77d8ae7a4a8ca7f734c85eb55433599f73002e22b4f34944cf79e5",
+    "bytes": 2024
+  },
+  "map": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/map.tsv",
+    "sha256": "38eaa20984e21427d67f9a6451260af8aed369917803370d41d65f2e2ba6799e",
+    "bytes": 49429
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/semantic_plan.json",
+    "sha256": "014d2390260940f5fa6f7859bb9a841d3ad6d74b0ea445ed0c463207fdd23cff",
+    "bytes": 260841
+  },
+  "fields": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/field_spans.json",
+    "sha256": "bb0a265a8b4d102a4f3a758b2f0db0138b907f92ea66704615c0f18bc93dc4a5",
+    "bytes": 217743
+  },
+  "coverage": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/declaration_accounting.json",
+    "sha256": "5f858ffd048f1bf135019007d57bf2559f54903168cf55901de95501274c5cba",
+    "bytes": 126783
+  },
+  "macros": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/macro_capture_plan.json",
+    "sha256": "b47aef6573d73fb911dcf216200e128475b5ae31010df30bfb0ad2edbc0b6866",
+    "bytes": 1410
+  },
+  "complete_models": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/complete_models_ROM.json",
+    "sha256": "814727c8343607ef29e9ad08c49442dd904c97e05ea04f0aaca549c60f2c7316",
+    "bytes": 145628
+  },
+  "ABI_limits": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/ABI_and_hold_limits.json",
+    "sha256": "6992dc66c1e118597ed1a990638bee793b5e822fd4f1554b37dc2f9dffb849d4",
+    "bytes": 2351
+  },
+  "history": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/prior_scope_screen.json",
+    "sha256": "601c8cea98723e374059d50ca9beca2c00d81d2e7f02de0c0144e3ed4bdf7a22",
+    "bytes": 11226
+  },
+  "formatter_role": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/trusted_formatter_role.json",
+    "sha256": "dba285b8f5578ef2aa8de58b061b6002b0643eda91e889734f0043747f91778b",
+    "bytes": 1273
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/prepared_evidence.md",
+    "sha256": "bd0723cae5b817727a999f10a6b657abfb03f1d556bad53c62436555336b5adf",
+    "bytes": 1520
+  },
+  "metadata_guards": [
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/layout_reader_precision.json",
+      "sha256": "92880b8bfc2d3f35a9610b670239ee4990ae236e739a2c3d11c2a8a5984650f5",
+      "bytes": 1614
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/plan_guard_precision.json",
+      "sha256": "4854268ec7b788269ef0ad8acf31b98d78d004be18115dc1e90fbefe2096e856",
+      "bytes": 1102
+    }
+  ],
+  "Root_scratch_pending": true,
+  "independent_semantic_GO_pending": true
+}

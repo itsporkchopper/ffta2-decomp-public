@@ -1,0 +1,48 @@
+{
+  "status": "READY_FOR_INDEPENDENT_EARLY_SEMANTIC_SCREEN",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/map.tsv",
+    "sha256": "38eaa20984e21427d67f9a6451260af8aed369917803370d41d65f2e2ba6799e",
+    "bytes": 49429
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/semantic_plan.json",
+    "sha256": "014d2390260940f5fa6f7859bb9a841d3ad6d74b0ea445ed0c463207fdd23cff",
+    "bytes": 260841
+  },
+  "fields": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/field_spans.json",
+    "sha256": "bb0a265a8b4d102a4f3a758b2f0db0138b907f92ea66704615c0f18bc93dc4a5",
+    "bytes": 217743
+  },
+  "coverage": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/declaration_accounting.json",
+    "sha256": "5f858ffd048f1bf135019007d57bf2559f54903168cf55901de95501274c5cba",
+    "bytes": 126783
+  },
+  "macro": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/macro_capture_plan.json",
+    "sha256": "b47aef6573d73fb911dcf216200e128475b5ae31010df30bfb0ad2edbc0b6866",
+    "bytes": 1410
+  },
+  "prior": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/prior_scope_screen.json",
+    "sha256": "601c8cea98723e374059d50ca9beca2c00d81d2e7f02de0c0144e3ed4bdf7a22",
+    "bytes": 11226
+  },
+  "source_capture": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/initial_capture.json",
+    "sha256": "cf190e4924659177acb218211206e61ad8809dbeecce66c55759063108584767",
+    "bytes": 68333
+  },
+  "support": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/support_capture.json",
+    "sha256": "e1e378997084f15813e31957eee8d4194b7d3e82bbbdbbe70c13d1aa30bc3403",
+    "bytes": 6953
+  },
+  "primary": 234,
+  "fields_count": 116,
+  "associated_tags": 10,
+  "observations": 441,
+  "no_proposed_C_or_Clang": true
+}

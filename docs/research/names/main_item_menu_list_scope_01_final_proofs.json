@@ -1,0 +1,98 @@
+{
+  "status": "INDEPENDENT_FINAL_PASS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/final_metadata.json",
+    "sha256": "ed75275f21050e6deeb337d3a8226da7009a05a7ea6e359c38f5b0c8a7af9447",
+    "bytes": 6266
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/inventory.tsv",
+    "sha256": "bd83aad56f2a87300057116d2624565234c7c21b7d8739fcaa6ee0300c4bdd99",
+    "bytes": 13413
+  },
+  "author_required_companions": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/durable_requirements.json",
+    "sha256": "891edf4865c51857e03e123ac49dece5e55fb43b8752aaf06b6572a113d6145f",
+    "bytes": 5022
+  },
+  "reviewed_map": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/reviewed.tsv",
+    "sha256": "38eaa20984e21427d67f9a6451260af8aed369917803370d41d65f2e2ba6799e",
+    "bytes": 49429
+  },
+  "root_check_receipt_sha256": "cddab2f1425bb0bd01c7941d617c522dcbf3f301bf71037cfade94b2fa4e49af",
+  "root_check": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/root_check/receipt.json",
+    "sha256": "cddab2f1425bb0bd01c7941d617c522dcbf3f301bf71037cfade94b2fa4e49af",
+    "bytes": 2306
+  },
+  "typed_projection": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/output_proofs.json",
+    "sha256": "39e0a4e0744aceb959af7a3618658bae624a06a06aa921338eeb15eada1518cb",
+    "bytes": 375063
+  },
+  "expanded_projection": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/expanded_proofs.json",
+    "sha256": "a64d1285a32622e4bdf33caf03f4fd11b58315637e913c9ac716fa233ec0ada3",
+    "bytes": 254985
+  },
+  "early_semantics_numeric_CLI": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/early_proofs.json",
+    "sha256": "ee5245e4e9246a0d3438e349612edd45d7d522603e46c99cf026389227d0b7a5",
+    "bytes": 111612
+  },
+  "early_verdict": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/early_verdict.json",
+    "sha256": "d4d1a63962d4110585df61000745241553f5cc436cdb38d2838be31c9fe62737",
+    "bytes": 3036
+  },
+  "later_history": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/all59_current_map_intersections.json",
+    "sha256": "5ae65269f276a01caf90400aa845ed68b69036566a76632ca01ffbc6ed99fd07",
+    "bytes": 7604
+  },
+  "counts": {
+    "author_artifacts": 69,
+    "author_models": 19,
+    "images": 21,
+    "outgoing": 387,
+    "incoming": 7,
+    "owners": 5,
+    "primary": 234,
+    "tags": 10,
+    "edits": 1243,
+    "expanded_edits": 1257,
+    "fields": 116,
+    "field_parents": 38,
+    "typed_member_uses": 397,
+    "WAITC_definition_tokens": 2,
+    "WAITC_invocations": 8,
+    "WAITC_capture_expansions": 16
+  },
+  "no_findings": true,
+  "limits": [
+    "Raw modes/mixed arrays/header policy and all197 retained observations remain unchanged.",
+    "HitRectStorage finalbyte0x143 is clear-only/unclassified; no padding claim.",
+    "Selected parameter/member WAITC captures resolve to the same scoped declarations; all XCAT/XCAT2/WAITC formals,pasting,LINE,labels,operators and other macro bytes unchanged.",
+    "Root actual tokens/AST/native receipt is pinned; independent checks use typed source projection/manual ARM32 layouts and source macro expansion, not an invented retained-AST replay.",
+    "Signed quantity/unsigned writes, unwritten failed compatibility output, callbacks/prototypes/control/bugs retained."
+  ],
+  "checker_history": [
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/anonymous_global_scope_precision.json",
+      "sha256": "bcb1e111ebbf6d980e5730f54167bd4f30f775196577732c2487a0dee8d332ef",
+      "bytes": 511
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/named_extern_scope_precision.json",
+      "sha256": "dfa83af09365ba9297f38b0dd31f1a746bcba0f1c42b8287b3f6dabf01de8b95",
+      "bytes": 395
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/expanded_offset_precision.json",
+      "sha256": "a34be7c37c3663350c68c9f8b3dd9789d91b6547567a4be4630df6d4dcaa537a",
+      "bytes": 525
+    }
+  ],
+  "compiler_native_cache_Git_production_actions": 0
+}

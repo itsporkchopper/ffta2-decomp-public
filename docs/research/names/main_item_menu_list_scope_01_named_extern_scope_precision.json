@@ -1,0 +1,7 @@
+{
+  "status": "CHECKER_ONLY_NAMED_EXTERN_TYPED_BASE_ADAPTATION",
+  "failed_helper_sha256": "903abe7bc59e145ebe42ee5f29e9cbecc3e520f6a06306d42e4ff92d750ca8ec",
+  "first_failure": "RunItemList data_0211e82c typed field base",
+  "correction": "Read actual extern X data_0211e82c declaration and resolve X members; do not infer same field spelling across records.",
+  "source_compiler_actions": 0
+}

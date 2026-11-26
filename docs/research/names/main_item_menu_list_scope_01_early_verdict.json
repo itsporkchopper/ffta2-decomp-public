@@ -1,0 +1,71 @@
+{
+  "status": "EARLY_GO",
+  "decision": "SUPPORT_EXACT234_PRIMARY10_ASSOCIATED_TAGS_FOR_ROOT_SCRATCH",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/map.tsv",
+    "sha256": "38eaa20984e21427d67f9a6451260af8aed369917803370d41d65f2e2ba6799e",
+    "bytes": 49429
+  },
+  "reviewed_exact_map": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/reviewed_early_map.tsv",
+    "sha256": "38eaa20984e21427d67f9a6451260af8aed369917803370d41d65f2e2ba6799e",
+    "bytes": 49429
+  },
+  "early_component": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/early_component.json",
+    "sha256": "e037b1b13f77d8ae7a4a8ca7f734c85eb55433599f73002e22b4f34944cf79e5",
+    "bytes": 2024
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/early_proofs.json",
+    "sha256": "ee5245e4e9246a0d3438e349612edd45d7d522603e46c99cf026389227d0b7a5",
+    "bytes": 111612
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/independent_b1/early_report.md",
+    "sha256": "5ea416ce8350cd45fdc512500cf62e996e79e970c847963e17fab771635507ee",
+    "bytes": 3143
+  },
+  "mandatory_raw_limits": [
+    "Q.h8[0x500] remains mixed item/flag storage;no whole fieldrename.",
+    "All broad panel f24 arrays andpadding-like members remain raw.",
+    "Raw availability bytes retain exact ==0 versus==1 behavior.",
+    "Unknown requestpolicy bytes,modevalues,headerbits/Wd/Item bit taxonomy and mixed r4/r5/r10/r11 remain.",
+    "HitRect324storage namesbufferrole only;clear-only bytes/rawcontrol unchanged.",
+    "WAITC only a/fc capture;XCATmacroformals a/b notbindings.",
+    "No newprototype/sign/type/layout/control/expression/bounds,8bitcounts andinvalid/null paths kept."
+  ],
+  "additive_current59_history": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/all59_current_map_intersections.json",
+    "sha256": "5ae65269f276a01caf90400aa845ed68b69036566a76632ca01ffbc6ed99fd07",
+    "bytes": 7604
+  },
+  "source_macro_capture": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/macro_capture_plan.json",
+    "sha256": "b47aef6573d73fb911dcf216200e128475b5ae31010df30bfb0ad2edbc0b6866",
+    "bytes": 1410
+  },
+  "counts": {
+    "primary": 234,
+    "types": 42,
+    "fields": 116,
+    "record_parents": 38,
+    "locals": 71,
+    "params": 5,
+    "associated_tags": 10,
+    "CLI_observations": 441,
+    "selectedCLI": 244,
+    "retainedCLI": 197,
+    "WAITC_free_capture_tokens": 2,
+    "WAITC_invocations": 8,
+    "expanded_selected_capture_references": 16,
+    "latest_prior_maps": 59,
+    "latest_prior_primaries": 9633,
+    "prior_owner_overlaps": 0
+  },
+  "name_fixes": 0,
+  "drops": 0,
+  "conditional_on_actual_root_typed_expanded_inverse_native_scratch": true,
+  "final_output_or_production_approval": false,
+  "independent_source_compiler_native_Git_cache_actions": 0
+}

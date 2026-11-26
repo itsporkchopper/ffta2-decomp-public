@@ -1,0 +1,23 @@
+{
+  "status": "EXACT_SCOPE_ROLES_WITH_MIXED_RECORDS_AND_SOURCE_ABI_PRESERVED",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/map.tsv",
+    "sha256": "38eaa20984e21427d67f9a6451260af8aed369917803370d41d65f2e2ba6799e",
+    "bytes": 49429
+  },
+  "whole_field_names_apply_only_declared_spans": true,
+  "limits": {
+    "mixed_item_storage": "ItemList.Q.h8[1280] includes actualRunP.h8[256] andP.rows[8][256]; Q.h8 held,RunP.h8whole512Bclear proven. Allrowflagarray bytes remain existing rows,not renamed/newlytyped.",
+    "broad_object_spans": "Allpanel f24 arrays include unrelated object/internal/linkedpanel storage andstayraw. Allpad-style fields untouched.",
+    "category_states": "Bytearray0/1writer roles; categorydisplay uses !=1 whileavailablecount uses ==0. No conflation forother rawvalues.",
+    "hitrect_storage": "Init clears exactly324B and setsbyte322; Add writes16x20Bcoordinate/flag records ands16count320. SourceAddW viewdeclares p[2]thenon at324; that on member isunusedthere. No claiming finalclear-only byte323 isclassified padding or importing that unusedmember asinitoffset.",
+    "lookup_and_null_paths": "U8list countwrap,empty count-1 underflows,uncheckedcategory/row/slot indices,missing allocationandlayoutnullguards remain.",
+    "item_checker": "Unit0 returnsbeforeout write; originalsp40 may remainuninitialized. Wrapperflags1/20/10/40/400 tests yieldcompatibility onlyalong existingpath; requestbytesa/b remainraw.",
+    "quantity": "Signed8 readers/u8writer ands8Inventorydelta preserve originalwrap. quantityInputAccepted maytrue onexplicitwrap assigning samevalue; no quantity-changed invariant.",
+    "raw_modes": "No constant/enum rewrites. UIopen/close eventbits name only exact message5/6 observations,not objectlifetime or registrationabsence.",
+    "heap": "HeapID1 canremapto8 inscene9; freewrapperinvalidates onnonzero only,callerunconditionally stores-1. No release-success or fixedphysicalheap guarantee.",
+    "yield_macro": "WAITC only2freeidentifier captures a/fc; XCAT/XCAT2a/b formals remainfixed.8invocations/16selectedexpandedrefs expected,0private-typecapture.",
+    "typing": "Alltypes,argumentcounts,underdeclaredUiObj_SetHitTestEnabled call,void/wordpointer carriers/callback ABI unchanged."
+  },
+  "prepared_no_root_scratch_placeholder": true
+}

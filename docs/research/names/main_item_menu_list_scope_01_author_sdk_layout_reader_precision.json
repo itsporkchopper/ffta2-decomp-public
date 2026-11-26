@@ -1,0 +1,32 @@
+{
+  "status": "ARM32_MULTIDIMENSIONAL_AND_EXTERN_RECORD_ADAPTATION",
+  "first_plan_guard": {
+    "helper": {
+      "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/build_plan.py",
+      "sha256": "9d11bb55deacda201234ba0897a71a3c16addeb0a51095a731f64d2b032293c1",
+      "bytes": 32168
+    },
+    "chunk": "163391",
+    "exit_code": 1,
+    "phase": "Before any plan outputs",
+    "cause": "Arithmetic stream used star product and old reader interpreted that array-expression star as a pointer marker; replaced only synthetic arithmetic with evaluated dimension product.",
+    "no_source_or_type_or_compiler_change": true
+  },
+  "prior_reader": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/field_independent_sdk/layout_math.py",
+    "sha256": "79ce34ba549cb8d333ff6bceba9a1b5f618e42a8e6525970bf040d5ebbf22d74",
+    "bytes": 9593
+  },
+  "anonymous_global_basis": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/early_review_v3.py",
+    "sha256": "08019a946ffa4bc15faa0c3cee3934b3b7081f5716197d05e2177107269853d8",
+    "bytes": 13746
+  },
+  "diagnostic": {
+    "chunk": "655664",
+    "exit_code": 0,
+    "observation": "Old reader rejected2anonymousextern records and treated[8][256] as8 rather than2048 elements; no proposed output/Clang failure."
+  },
+  "correction": "Arithmetic token stream multiplies dimensions only; real declaration offsets/types/dimensions/source bytes remain unchanged. ActualRunP size0xa2c matches independent manual8+512+2048+44 arithmetic.",
+  "no_C_type_or_source_change": true
+}

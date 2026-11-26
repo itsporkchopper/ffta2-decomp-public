@@ -1,0 +1,25 @@
+{
+  "status": "ACCEPTED_OPERATION_ROLE_CONTEXT_NOT_PRIOR_SCOPED_BINDINGS",
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "d5cb72b5b2d2371568cfa4984a4c0a709cb26dc2a77f8d00a27e37f8d35c8f2d",
+    "bytes": 791726
+  },
+  "exact_rows": [
+    {
+      "line": 2435,
+      "row": "func\tfunc_021077b0\tItemMenu_UpdateItemHelp\tkeep\tUpdates four item help text elements for the selected item through the shared item-help formatter when the panel redraw flag is set.",
+      "sha256_without_line_ending": "3562b44e291eeafff88f986ed37bc9fc11b916f48bf35b23f21ac5ec456011d1"
+    },
+    {
+      "line": 2457,
+      "row": "func\tfunc_0210ad1c\tItemMenu_FormatItemHelp\tkeep\tPopulates the item help text segments and type/attribute annotations from actual item records and message strings, using the caller text storage and elements.",
+      "sha256_without_line_ending": "61dc3db0f0f07f3a696e7d2a7a1b66e4ae4089a82328b86cc7c187c5067860b7"
+    }
+  ],
+  "complete_current_UpdateItemHelp_native": {
+    "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/root_first_receivers/receipt.json",
+    "sha256": "ae6a98acdb8ad31f7007a68e66c703b1c79cac46547e2dd34d52be5135314a70"
+  },
+  "no_new_unbriefed_formatter_body_read": true
+}
