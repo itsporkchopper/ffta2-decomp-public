@@ -1,0 +1,71 @@
+{
+  "status": "PASS_ALL14_DECISIONS_UNCHANGED",
+  "complete40_certified_or_measured_sources_read": true,
+  "rows": [
+    {
+      "old": "func_ov003_021388c0",
+      "assessment": "Accept HasPendingNodeStateEffects. Saved area variable0x16 selects8-byte range; inclusive first/last nodes check flags0x58d+node. Loader sets these for pending existing node-state change; complete UpdateNodeStateEffect consumes/clears them with raw gates/delays, and RunAreaMap suppresses actual pad/touch while any remain. Statekind9/gates mean no eventual effect/progress guarantee. Not a world-wide scan or count."
+    },
+    {
+      "old": "func_ov003_0213d348",
+      "assessment": "Accept HitTestSelectedNode. Only successful Touch_GetPos path reads its bytes. Signed selected+0x108 indexes unchecked0x30-stride node; inclusive +/-8 tests use node integer coordinates plus signed+118/+11c division4096, not a forced shift. Returns same selected index or-1. RunAreaMap stores touch result for subsequent confirmation. No nearest-node search or valid-index guarantee."
+    },
+    {
+      "old": "func_ov003_02136128",
+      "assessment": "Accept HandleAreaLabelMessage. EnterAreaView creates/shows the exact callback; initial layout0x10 uses saved area variable0x16+0xfa0 as message key and sets existing bit23 via actual receiver. Initial case1 falls into8, which writes element bit22 from shared cached EFX choice!=-1 and area-view gate. No text payload, asset category, reliable success or inferred bit policy."
+    },
+    {
+      "old": "func_ov003_0213673c",
+      "assessment": "Accept HandleAreaViewOverlayMessage. Init creates this callback at WorldMap+16c using layout2; initial handler marks existing flags/kind2 child bit0x10 through full main receiver. Periodic case8 writes low5 of control+8378 to element/mapped children through exact afbc0, visibility uses the full word!=0, polygon IDs update conditionally. EnterAreaView and node-effect update both write same control. No asset, alpha, child-ownership or new type claim."
+    },
+    {
+      "old": "func_ov003_02139d40",
+      "assessment": "Accept PlayFlaggedMusicAndEffect. Flag0x2c guards entire operation. Existing calls fade/unload, load MIDI0x30, poll/yield until load, start, clear flag then allocate/configure effect0x0f at marker position. Actual status5 polling precedes release. Missing slot is dereferenced unchecked, handle failures/callback meaning and flag/story/music contents remain unknown. No completed-on-first-call or null success guarantee."
+    },
+    {
+      "old": "func_ov003_02135b84",
+      "assessment": "Retain hold. Fixed layout0xb and priority0x63 establish UI protocol/polygon update, not a distinctive visual purpose; no forced ordinal/background/frame/marker alias."
+    },
+    {
+      "old": "func_ov003_02135c48",
+      "assessment": "Retain hold. Full producer establishes cached choice0/layout0xc/EFX0x15 and exact generic sibling protocol, not a distinctive effect/weather/asset identity."
+    },
+    {
+      "old": "func_ov003_02135d80",
+      "assessment": "Retain hold. Choice1/layout0xd/EFX0x16 correspondence is not an intrinsic operation/domain name."
+    },
+    {
+      "old": "func_ov003_02135eb8",
+      "assessment": "Retain hold. Choice2/layout0xe/EFX0x17 correspondence does not establish distinct visual meaning."
+    },
+    {
+      "old": "func_ov003_02135ff0",
+      "assessment": "Retain hold. Choice3/layout0xf/EFX0x18 correspondence does not establish distinct visual meaning. Cache may persist across areas while metadata40 remains unchanged."
+    },
+    {
+      "old": "func_ov003_0213c4e0",
+      "assessment": "Retain exact canonical drop185. +0x6a getter is used in cursor/route filtering; no intrinsic visibility/unlock category established."
+    },
+    {
+      "old": "func_ov003_0213c4d0",
+      "assessment": "Retain exact canonical drop186. Void-C adapter a+1 forwards physicalr0 through cad30 to flag+0x50; net+0x51 does not establish intrinsic category."
+    },
+    {
+      "old": "func_ov003_021337f4",
+      "assessment": "Retain exact research hold. Adds0x4e0 with low16 truncation and tailcalls setter while preserving physicalr1 from two-arg callers despite one-arg C declaration. Current/arrival and noncurrent kind9 auto-marking rule defeats an unqualified visited-category label."
+    },
+    {
+      "old": "func_ov003_0213380c",
+      "assessment": "Retain exact research hold. Corresponding0x4e0 getter with routes/link tests does not establish intrinsic flag category."
+    }
+  ],
+  "ABI_limits": [
+    "All existing underdeclared callback and physical operands remain exact.",
+    "SaveData_GetFlag void-C definition retains physical return convention used by callers.",
+    "No UI null guard, fixed-point arithmetic, bitfield layout or flag normalization added.",
+    "No dialogue/text/asset payload copied."
+  ],
+  "nine_holds_not_new_canonical_drops": true,
+  "canonical_drop_revival_requested": false,
+  "meaningful_names5_only": true
+}

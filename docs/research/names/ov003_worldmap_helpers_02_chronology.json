@@ -1,0 +1,42 @@
+{
+  "status": "EXACT_DISJOINT_STAGE_CORRECTION_NO_INPUT_REWRITE",
+  "pre_stage_checker": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/independent_review8/check_pre_helpers05_namespace_guard.py",
+    "sha256": "606db1db00bb63a41a386a0ea32df2145dca3df89fcf6e5ff6fbb640fdbbcb13",
+    "bytes": 10962
+  },
+  "pre_stage_log": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/independent_review8/pre_helpers05_namespace_guard.log",
+    "sha256": "85f2783547010ffe467928d6f0b60d897a33ffcb5eec4125c9094c0540bb74a3",
+    "bytes": 723
+  },
+  "initial_process_session": 80625,
+  "initial_terminal_chunk": "90e565",
+  "initial_exit_code": 1,
+  "initial_stage": "All40 models/22briefs/18reuses/21images/575out498in/9C15token5move inverses passed. Strict final63namespace hash guard found actual concurrently applied Helpers05 two OV011 config changes.",
+  "corrected_checker": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/independent_review8/check.py",
+    "sha256": "af55b2b883df30e6557744306236ab4ab764b0d7468fd5d195c9812402dae423",
+    "bytes": 12419
+  },
+  "successful_log": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/independent_review8/check_run.log",
+    "sha256": "90d0a3e3377985f826d8dba51114d264f045cb4910d06c781ce0b49ca2c90ce2",
+    "bytes": 970
+  },
+  "successful_process_session": 17905,
+  "successful_terminal_chunk": "9df315",
+  "successful_exit_code": 0,
+  "peer_measured_stage": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/independent_review8/helpers05_stage_bridge.json",
+    "sha256": "5061dacd8e90385d795d337f2c01f67929ab6b245ae90a21e0e73a65530545fe",
+    "bytes": 2124
+  },
+  "Root_corroborating_stage": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/root_helpers05_disjoint_bridge.json",
+    "sha256": "0761d18fee8409e27c4e67f1401f46b66f3ea1b75855ac67fe7e5aa60a8e8a10",
+    "bytes": 1162
+  },
+  "author_originals_unchanged": true,
+  "compiler_native_graph_compilation_cache_production_actions": 0
+}

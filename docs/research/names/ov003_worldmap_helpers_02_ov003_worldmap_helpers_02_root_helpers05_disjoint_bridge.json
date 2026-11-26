@@ -1,0 +1,27 @@
+{
+  "status": "PASS_DISJOINT_OV01112_ONLY",
+  "before": "0715f6309fa426e25dff95260821bfbacad3bed6",
+  "after": "226d39d09a5b53bc5c2ba7696569b39140f5d16e",
+  "apply_sha256": "5bdce072c9b8a9f81b1f70d102d4712368446e59bd92d33e4d61a23e515b320f",
+  "config_changed": {
+    "config/usa/arm9/overlays/ov011/delinks.txt": {
+      "before": "57967d578d51857c2bd706157867e4527d0df8f0af76bfa911fe196daa7dddde",
+      "after": "2a4bbe44e6450c1cfc6ae9b8e9a7ad38aa02b33855f2798ae237d45576068d46"
+    },
+    "config/usa/arm9/overlays/ov011/symbols.txt": {
+      "before": "95b0b86fcb9543369eb8e4e6862d86822ddfaf4dca60d121d0f462af56111646",
+      "after": "aa6155d577810b6e79031f7392f6a4b7ee727688cd8704c2a082ea6dea51bc40"
+    }
+  },
+  "ov003_source_and_config_changes": 0,
+  "registry": {
+    "before": "38803bc96aeffecff06310d9ed6c70a153f7123c7a2cb9904cf605d4a20fbc71",
+    "after": "bc10585767622256cf6c509e58be430f719b5e00735aa2aa1f1f26ed2325c35b",
+    "appended": 12
+  },
+  "ledger": {
+    "before": "c2bb4c5a48ea3b629d4c71adc810880e8c2f293eae0e6ca9f88e7b7fe363fd2e",
+    "after": "cf0d37af783cbf796f5c0ee1f3084e07ace9f5604bad401c58fba2beea5c9c27",
+    "appended": 12
+  }
+}

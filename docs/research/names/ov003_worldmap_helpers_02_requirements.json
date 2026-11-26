@@ -1,0 +1,108 @@
+{
+  "status": "MANDATORY_DURABLE_REVIEWED5_AND_RETAINED9",
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/independent_review8/reviewed.tsv",
+      "sha256": "03f94ce4ae55b528fb522dbe78c774c0959c8be4c06e379b60d2b23bd60311e4",
+      "bytes": 4106
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/independent_review8/reviewed_keep.tsv",
+      "sha256": "7b2a629e0e0a833b6f121e0a81ba56c157d2814aea9a9d20f91aa1410f879b56",
+      "bytes": 2223
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/independent_review8/reviewed_hold.tsv",
+      "sha256": "1310ccc33be6a51bb4d10143c22cb560f2a10646fb28d9f20c18f7f28bce0b94",
+      "bytes": 1883
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/history_screen.json",
+      "sha256": "1cf37a8536758e83de33ddc6feea10352d20d2bf3308ba1a7937316bfaa7c46c",
+      "bytes": 100568
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/sibling_and_flag_limits.json",
+      "sha256": "e86f49cfd7db3a8cdeaa2b6d7bb997d4ac8e4c2a763a041232733d6d744f3c1b",
+      "bytes": 2012
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/critical_flag_adapter_words.json",
+      "sha256": "d31afc3812948696abbfde8507b09a49e6dfe95887e1499d046d3393fec968fe",
+      "bytes": 2529
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/ABI_and_operation_limits.json",
+      "sha256": "9179067119ed21badd5f141d6585ea21b9ab1d6cf1ac402c020d30697a631437",
+      "bytes": 1997
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/metadata_count_precision.json",
+      "sha256": "e082cb5c63b556d38386f2b2498ff87bf2f6e8a49e41d4fa85d7d7f0ca8e596b",
+      "bytes": 778
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/independent_review8/semantic_review.json",
+      "sha256": "ac1e851d348fcb3c7d2186c6683b3e4dfe0d28c4c60e2f40f116742e86e27cf5",
+      "bytes": 4974
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/independent_review8/helpers05_stage_bridge.json",
+      "sha256": "5061dacd8e90385d795d337f2c01f67929ab6b245ae90a21e0e73a65530545fe",
+      "bytes": 2124
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/root_helpers05_disjoint_bridge.json",
+      "sha256": "0761d18fee8409e27c4e67f1401f46b66f3ea1b75855ac67fe7e5aa60a8e8a10",
+      "bytes": 1162
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/evidence.md",
+      "sha256": "965f11ac4f4b8fddf4f507066582944fad3292cc8da63c6b9395855926a06eae",
+      "bytes": 7030
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/report.md",
+      "sha256": "8ec899411342d550bdd5389f80571cde4d62bdaa53517f16a2b4ecbda9b3f0bc",
+      "bytes": 350
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/independent_review8/report.md",
+      "sha256": "9762a712b169cef17a4c255bacd91ed718c76db48ae09423b56fd09171787bc2",
+      "bytes": 1347
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/independent_review8/reviewed_hold.tsv",
+      "sha256": "1310ccc33be6a51bb4d10143c22cb560f2a10646fb28d9f20c18f7f28bce0b94",
+      "bytes": 1883
+    }
+  ],
+  "proof_sections": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/independent_review8/proofs.json",
+      "sha256": "fc998d71cd743ec6001e1fac3d0aa8b0c98616bc9050a70f15f4ca06f3bc3945",
+      "bytes": 317293
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/independent_review8/chronology.json",
+      "sha256": "182cb0c8aad7ff8605f002f86e69b637b468b55cab45e2da1a4c5a0be28f2443",
+      "bytes": 2084
+    }
+  ],
+  "author_boundary": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/final_metadata.json",
+      "sha256": "e09ccd7e64c9cdfd5957077e8742e5c7a1713a25982d9f1dfa15a1b148ef2d5c",
+      "bytes": 3851
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/inventory.tsv",
+      "sha256": "78a5ee698f3cf309a3cabbca05e65c00fce3b937ddc275dd97378b2b06a1a2f0",
+      "bytes": 28172
+    }
+  ],
+  "canonical_policy": "Append only5 accepted keep rows; preserve existing canonical drop185/186 byte-exact and archive all9 research holds without adding duplicate canonical drops. No canonical or research-held flag purpose revival.",
+  "actual_Root_application_native_ROM_gate_separate": true
+}

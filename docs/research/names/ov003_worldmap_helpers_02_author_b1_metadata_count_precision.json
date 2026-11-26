@@ -1,0 +1,15 @@
+{
+  "status": "ADDITIVE_STATIC_TOKEN_COUNT_PRECISION_NO_PAIR_CHANGE",
+  "actual_initial_tool_chunk": "289b7e",
+  "exit_code": 1,
+  "stage": "All40 source/current/image/envelope/ref and static projection/inverse work complete; metadata count guard expected13 Ctokens but mechanically derived15 across9 Cfiles. No final metadata/inventory emitted.",
+  "failed_helper": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/seal_initial_count_guard.py",
+    "sha256": "01489129682f6807c614e74b3f13fcb798d59d5043318e8786d5b73977050799"
+  },
+  "actual_C_files": 9,
+  "actual_identifier_tokens": 15,
+  "earlier_estimate": 13,
+  "table_sha256": "03f94ce4ae55b528fb522dbe78c774c0959c8be4c06e379b60d2b23bd60311e4",
+  "source_variants_compiler_native": 0
+}

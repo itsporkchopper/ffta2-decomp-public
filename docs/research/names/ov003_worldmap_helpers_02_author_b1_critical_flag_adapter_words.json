@@ -1,0 +1,68 @@
+{
+  "status": "ORIGINAL_HELD_WRAPPER_WORDS_NOT_NEW_FLAG_POLICY",
+  "wrappers": {
+    "func_ov003_021337f4": {
+      "envelope": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/original_ROM/ov003/func_ov003_021337f4.bin",
+        "sha256": "46c0e5e9281b613520a317dac26fc2d74892b379463fe0646f6eabdd997684ef",
+        "bytes": 24
+      },
+      "words": [
+        "0xe2800e4e",
+        "0xe1a00800",
+        "0xe59fc004",
+        "0xe1a00820",
+        "0xe12fff1c",
+        "0x20d0c20"
+      ],
+      "retained": "Exact existing tail/physical operands and return carriers; C definitions/prototypes untouched"
+    },
+    "func_ov003_0213380c": {
+      "envelope": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/original_ROM/ov003/func_ov003_0213380c.bin",
+        "sha256": "6a8c710476b01111ce7597ba99691f42336eef48a68ab6d2a7155f00d65dd13b",
+        "bytes": 24
+      },
+      "words": [
+        "0xe2800e4e",
+        "0xe1a00800",
+        "0xe59fc004",
+        "0xe1a00820",
+        "0xe12fff1c",
+        "0x20d0bf8"
+      ],
+      "retained": "Exact existing tail/physical operands and return carriers; C definitions/prototypes untouched"
+    },
+    "func_ov003_0213c4d0": {
+      "envelope": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/original_ROM/ov003/func_ov003_0213c4d0.bin",
+        "sha256": "05ee14094e8d00f83f195b833e1cb14f1ca83a309ca7bc325a6be76d7c8da3cb",
+        "bytes": 16
+      },
+      "words": [
+        "0xe59fc004",
+        "0xe2800001",
+        "0xe12fff1c",
+        "0x20cad30"
+      ],
+      "retained": "Exact existing tail/physical operands and return carriers; C definitions/prototypes untouched"
+    },
+    "func_ov003_0213c4e0": {
+      "envelope": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/original_ROM/ov003/func_ov003_0213c4e0.bin",
+        "sha256": "433cc687cbee96843f4368d4950a6557117bc4e5a45d54bf1db5b7e6a32dc7e3",
+        "bytes": 24
+      },
+      "words": [
+        "0xe280006a",
+        "0xe1a00800",
+        "0xe59fc004",
+        "0xe1a00820",
+        "0xe12fff1c",
+        "0x20d0bf8"
+      ],
+      "retained": "Exact existing tail/physical operands and return carriers; C definitions/prototypes untouched"
+    }
+  },
+  "semantics": "337f4 hiddenphysicalr1 preserved from two-arg callers; c4d0 void-C wrapper forwards actual getterr0. Neither missing operand/return is repaired. Formalcanonicaldrops unchanged."
+}

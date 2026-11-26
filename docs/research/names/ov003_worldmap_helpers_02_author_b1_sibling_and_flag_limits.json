@@ -1,0 +1,44 @@
+{
+  "status": "FOUR_DISTINCT_SIBLINGS_RETAINED_NOT_NAMED_FROM_ORDINALS",
+  "siblings": [
+    {
+      "owner": "func_ov003_02135c48",
+      "layout": "0x0c",
+      "comparison": 0,
+      "draw_priority": "0x62",
+      "visibility": "g8398==comparison && g839c!=0",
+      "element_control": "if g887c nonnull: control=*(u32*)(g887c+0x4c)&0xff; actual main setter masks low5 bits",
+      "effect": "0x15"
+    },
+    {
+      "owner": "func_ov003_02135d80",
+      "layout": "0x0d",
+      "comparison": 1,
+      "draw_priority": "0x62",
+      "visibility": "g8398==comparison && g839c!=0",
+      "element_control": "if g887c nonnull: control=*(u32*)(g887c+0x4c)&0xff; actual main setter masks low5 bits",
+      "effect": "0x16"
+    },
+    {
+      "owner": "func_ov003_02135eb8",
+      "layout": "0x0e",
+      "comparison": 2,
+      "draw_priority": "0x62",
+      "visibility": "g8398==comparison && g839c!=0",
+      "element_control": "if g887c nonnull: control=*(u32*)(g887c+0x4c)&0xff; actual main setter masks low5 bits",
+      "effect": "0x17"
+    },
+    {
+      "owner": "func_ov003_02135ff0",
+      "layout": "0x0f",
+      "comparison": 3,
+      "draw_priority": "0x62",
+      "visibility": "g8398==comparison && g839c!=0",
+      "element_control": "if g887c nonnull: control=*(u32*)(g887c+0x4c)&0xff; actual main setter masks low5 bits",
+      "effect": "0x18"
+    }
+  ],
+  "cache": "Metadata40 change controls whether area metadata/random reroll occurs; otherwise metadata42 choice reused even across area changes. No area-local-cache guarantee.",
+  "flag_limits": "0x4e0 getters/setter are used for current/arrival and auto-marking noncurrent kind9 nodes, plus route link tests; visited/category label not proved. Setter one-C-arg wrapper forwards hidden physicalr1 supplied by two-arg callers. c4d0 void-C tail forwards raw physicalr0 from cad30->GetFlag(n+0x50), yielding+0x51 bank; c4e0 filters cursor/routes with+0x6a but intrinsic visibility/unlock policy unknown.",
+  "preserve_all_prior_drops": true
+}

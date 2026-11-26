@@ -231,3 +231,7 @@ passed at `0715f630`. It verified twelve exact source hashes and all
 [More OV011 Party Menu helpers](ov011_party_helpers_05_evidence.md)
 records twelve reviewed names, 25 native source matches, and the
 exact distinction between the two observed staging entries.
+
+[OV003 World Map helpers](ov003_worldmap_helpers_02_evidence.md)
+records five reviewed names, nine native source matches, and nine
+held candidates.

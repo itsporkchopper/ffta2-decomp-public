@@ -1,0 +1,1 @@
+WorldMap Helpers02 author packet:5supported neutral function aliases,9precise holds,all14owners accounted.40complete models/22fresh18reuse;9C15tokens5moves,zero macro changes/sidecars. Both formalcanonicaldrops and earlier research flag holds preserved, no revivals. Independent semantic review and Root actual apply/native/ROM gate remain separate.

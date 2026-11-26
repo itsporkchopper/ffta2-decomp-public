@@ -1,0 +1,57 @@
+{
+  "status": "PASS_EXACT_DISJOINT_HELPERS05_STAGE",
+  "Root_application": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_05/root_apply/receipt.json",
+    "sha256": "5bdce072c9b8a9f81b1f70d102d4712368446e59bd92d33e4d61a23e515b320f",
+    "bytes": 17707
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_05/independent_review8/reviewed.tsv",
+    "sha256": "ee582c1850ff7348956402f75e74aed198e51b8ea5f97b0ed6c7ad80e0a1302e",
+    "bytes": 5044
+  },
+  "namespace_changed": [
+    {
+      "before": {
+        "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+        "sha256": "95b0b86fcb9543369eb8e4e6862d86822ddfaf4dca60d121d0f462af56111646",
+        "bytes": 18001
+      },
+      "current": {
+        "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+        "sha256": "aa6155d577810b6e79031f7392f6a4b7ee727688cd8704c2a082ea6dea51bc40",
+        "bytes": 18166
+      }
+    },
+    {
+      "before": {
+        "path": "config/usa/arm9/overlays/ov011/delinks.txt",
+        "sha256": "57967d578d51857c2bd706157867e4527d0df8f0af76bfa911fe196daa7dddde",
+        "bytes": 24260
+      },
+      "current": {
+        "path": "config/usa/arm9/overlays/ov011/delinks.txt",
+        "sha256": "2a4bbe44e6450c1cfc6ae9b8e9a7ad38aa02b33855f2798ae237d45576068d46",
+        "bytes": 24425
+      }
+    }
+  ],
+  "canonical_before": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "c2bb4c5a48ea3b629d4c71adc810880e8c2f293eae0e6ca9f88e7b7fe363fd2e",
+    "bytes": 648040
+  },
+  "canonical_current": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "cf0d37af783cbf796f5c0ee1f3084e07ace9f5604bad401c58fba2beea5c9c27",
+    "bytes": 653084
+  },
+  "canonical_append_exact": true,
+  "registry_current": {
+    "path": "tools/renames.txt",
+    "sha256": "bc10585767622256cf6c509e58be430f719b5e00735aa2aa1f1f26ed2325c35b",
+    "bytes": 146431
+  },
+  "all40_worldmap_models_and9_projection_C_exact": true,
+  "no_OV003_or_main_model_change": true
+}

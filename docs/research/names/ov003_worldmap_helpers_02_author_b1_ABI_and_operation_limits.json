@@ -1,0 +1,16 @@
+{
+  "status": "PRESERVE_ABI_CONTROL_LAYOUT_AND_OPAQUE_POLICIES",
+  "limits": {
+    "UI": "Initial message1 fallthrough8 stays exact for label and static siblings;3673c init does not fall through. Null-object branches still lead to existing null layout dereferences, no guards added. Raw bit22/bit23 are preserved without visibility-policy naming; low5 main-element setter forwards raw control to mapped childrange, no alpha/color/ID decode claimed.",
+    "touch": "Touch outputs read only under valid return. Selected index+0x108 is unchecked; rectangle is inclusive +/-8, offset arithmetic uses signed division by4096 (not forced arithmetic shift), and any invalid count/index stays unchanged.",
+    "pending": "0x58d is exact pending-state-effect domain from loader/complete consumer, with transitions that may be gated/dirty/delayed. Scan uses current saved area inclusive node range; no eventual progress or full world-wide scan guarantee.",
+    "sequence": "9d40 allocates effect slot and dereferences it withoutNULLcheck; waits untilstatus5 withyield callback. Flag0x2c trigger meaning/music asset content unknown; preserveexactMIDI0x30/effect0x0f/rawdepth0x15fd8 and existing helper/handle ABI.",
+    "held_flags": "Preserve both formalcanonicaldrops and original0x4e0 researchholds. SourceflagSet wrapper omitsphysicalr1 in C; currentcallers passvalue1 but nofixedvalue/prototype repair. c4d0 wrapper Cvoid and getter extern signed/u32 views remain exact. Noncurrentkind9 auto-marking prevents an unsupported literal-visited name.",
+    "siblings": "Fourcachedchoice0..3 layouts0x0c..0x0f remainheld; random/cacheproducerdoes not prove weather/asset categories. Allcaps/offsets/layouts/types/order preserved; no ordinal alias forced."
+  },
+  "critical_adapters": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/critical_flag_adapter_words.json",
+    "sha256": "d31afc3812948696abbfde8507b09a49e6dfe95887e1499d046d3393fec968fe",
+    "bytes": 2529
+  }
+}

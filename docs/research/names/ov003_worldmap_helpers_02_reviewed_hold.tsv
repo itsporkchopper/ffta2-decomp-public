@@ -1,0 +1,9 @@
+func	func_ov003_02135b84	-	drop	Builds fixed layout0x0b and periodically updates element polygon IDs, but actual visual/asset role of this always-present map UI layer remains unproved. Do not replace it with an ordinal layout alias or infer a background/frame/marker from priority0x63.
+func	func_ov003_0213c4e0		drop	Only flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.
+func	func_ov003_0213380c		drop	Adds0x4e0 then reads save flag; no proved flag category.
+func	func_ov003_021337f4		drop	Adds0x4e0 then sets save flag; no proved flag category.
+func	func_ov003_02135c48	-	drop	Same UI protocol as three siblings, selected by raw cached EFX choice0 and layout0x0c. Full producer proves random/cached area metadata choice and low5 control forwarding, not a distinctive effect/weather/asset meaning. Hold until the selected layout/EFX0x15 domain is independently established.
+func	func_ov003_02135d80	-	drop	Same UI protocol as three siblings, selected by raw cached EFX choice1 and layout0x0d. Distinct effect/weather/asset meaning remains unproved; keep exact choice1 comparator/EFX0x16 relationship, do not transplant a sibling label.
+func	func_ov003_02135eb8	-	drop	Same UI protocol as three siblings, selected by raw cached EFX choice2 and layout0x0e. Distinct effect/weather/asset meaning remains unproved; keep exact choice2 comparator/EFX0x17 relationship, do not transplant a sibling label.
+func	func_ov003_02135ff0	-	drop	Same UI protocol as three siblings, selected by raw cached EFX choice3 and layout0x0f. Distinct effect/weather/asset meaning remains unproved; keep exact choice3 comparator/EFX0x18 relationship, do not transplant a sibling label.
+func	func_ov003_0213c4d0		drop	Only +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.

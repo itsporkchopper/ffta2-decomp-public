@@ -1,0 +1,1315 @@
+{
+  "status": "EXACT_HISTORY_OBSERVATIONS_NOT_REOPENING_CANONICAL_DROPS",
+  "observed_TSV_paths": 10431,
+  "unique_TSV_contents": 855,
+  "matching_contents": [
+    {
+      "sha256": "c2bb4c5a48ea3b629d4c71adc810880e8c2f293eae0e6ca9f88e7b7fe363fd2e",
+      "bytes": 648040,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/current_namespace/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "1c7a7f49e26eda0f66b174a0d224f39ec179b96004d560a2b903ee3e0ea91d92",
+      "bytes": 8092,
+      "rows": [
+        {
+          "line": 16,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 17,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/efx_curve_locals_02_namespace/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/inventory_locals_01_namespace/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/1c7a7f49e26eda0f66b174a0d224f39ec179b96004d560a2b903ee3e0ea91d92.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_current_observations/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_original/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_namespace/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/01_scope92/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/02_scope92_namespace46/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/03_committed_b7c8ec67/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/current_observations/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/frozen_observations/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_observations/global/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_original/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_observations/global/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_original/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/1c7a7f49e26eda0f66b174a0d224f39ec179b96004d560a2b903ee3e0ea91d92.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/1c7a7f49e26eda0f66b174a0d224f39ec179b96004d560a2b903ee3e0ea91d92.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_original/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/1c7a7f49e26eda0f66b174a0d224f39ec179b96004d560a2b903ee3e0ea91d92.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/efx_curve_locals_02_namespace/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/inventory_locals_01_namespace/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/sound_extra_05_namespace/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/sound_extra_05_stages/01_scope92/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/sound_extra_05_stages/02_scope92_namespace46/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/sound_extra_05_stages/03_committed_b7c8ec67/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_02_original/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/1c7a7f49e26eda0f66b174a0d224f39ec179b96004d560a2b903ee3e0ea91d92.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/1c7a7f49e26eda0f66b174a0d224f39ec179b96004d560a2b903ee3e0ea91d92.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/1c7a7f49e26eda0f66b174a0d224f39ec179b96004d560a2b903ee3e0ea91d92.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/1c7a7f49e26eda0f66b174a0d224f39ec179b96004d560a2b903ee3e0ea91d92.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/1c7a7f49e26eda0f66b174a0d224f39ec179b96004d560a2b903ee3e0ea91d92.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/1c7a7f49e26eda0f66b174a0d224f39ec179b96004d560a2b903ee3e0ea91d92.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/1c7a7f49e26eda0f66b174a0d224f39ec179b96004d560a2b903ee3e0ea91d92.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/1c7a7f49e26eda0f66b174a0d224f39ec179b96004d560a2b903ee3e0ea91d92.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_original/build/research/names/naming-pass1/D_overlays_01_out.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/1c7a7f49e26eda0f66b174a0d224f39ec179b96004d560a2b903ee3e0ea91d92.tsv"
+      ]
+    },
+    {
+      "sha256": "551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9",
+      "bytes": 437112,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/auction_locals_02_reference_sources/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/inventory_locals_01_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/02_scope92_namespace46/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/03_committed_b7c8ec67/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/551457de8a8768d9f6fac58e834062470e0b2c18e07adf1ab8f9edb17d924fe9.tsv"
+      ]
+    },
+    {
+      "sha256": "0cf655196975309bf234c6acd9f2bfa040312ee9e21400031137b096f2bb5800",
+      "bytes": 556847,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/bounded_bss_remaining_01_namespace/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a",
+      "bytes": 1448,
+      "rows": [
+        {
+          "line": 6,
+          "row": "func\tfunc_ov003_021337f4\t\tdrop\tAdds0x4e0 then sets save flag; no proved flag category.",
+          "sha256_no_LF": "360e8ceb4c469425529b819e96e65585220554fa67a9eaed8c6ce6a32cf878a7",
+          "sha256_LF": "ef6c548219a33f86a3703cd014ba034fbe903ed784134cab63a6a6b123c17b21"
+        },
+        {
+          "line": 7,
+          "row": "func\tfunc_ov003_0213380c\t\tdrop\tAdds0x4e0 then reads save flag; no proved flag category.",
+          "sha256_no_LF": "baf624a3085b6ce805292b578debc8bec32dcff757831a8ec73591692b657204",
+          "sha256_LF": "0c06e2d4fbed01e2be970718c56e0f58e3e23cd14f7337b1123d71a423288910"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/bounded_bss_remaining_01_prior/observed_7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_current_observations/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_original/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/current_observations/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/frozen_observations/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_observations/global/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_original/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_observations/global/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_original/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_original/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_extra_02_original/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_original/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv"
+      ]
+    },
+    {
+      "sha256": "e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa",
+      "bytes": 8758,
+      "rows": [
+        {
+          "line": 6,
+          "row": "func\tfunc_ov003_021337f4\t\tdrop\tAdds0x4e0 then sets save flag; no proved flag category.",
+          "sha256_no_LF": "360e8ceb4c469425529b819e96e65585220554fa67a9eaed8c6ce6a32cf878a7",
+          "sha256_LF": "ef6c548219a33f86a3703cd014ba034fbe903ed784134cab63a6a6b123c17b21"
+        },
+        {
+          "line": 7,
+          "row": "func\tfunc_ov003_0213380c\t\tdrop\tAdds0x4e0 then reads save flag; no proved flag category.",
+          "sha256_no_LF": "baf624a3085b6ce805292b578debc8bec32dcff757831a8ec73591692b657204",
+          "sha256_LF": "0c06e2d4fbed01e2be970718c56e0f58e3e23cd14f7337b1123d71a423288910"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/bounded_bss_remaining_01_prior/observed_e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_current_observations/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_original/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/current_observations/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/frozen_observations/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_observations/global/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_original/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_observations/global/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_original/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_original/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_extra_02_original/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_original/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv"
+      ]
+    },
+    {
+      "sha256": "4a24f549ca84f9fa2c22fce3d3c65db8b4d989625618388cd60bf91e6e587132",
+      "bytes": 551259,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/clan_pub_extra_01_independent_stage_acf0ccc7/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "e513df7a76a0b16f9d204a9a18d64c7db13403222ea029022de853e605e829e6",
+      "bytes": 554518,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/clan_pub_extra_02_namespace_initial/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "de6255e2291c3b84b403f5911ab1865b762ea375d556e3f3d56ca7cebd37bb47",
+      "bytes": 573553,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/data_recon_01_review8/history/canonical_before.tsv"
+      ]
+    },
+    {
+      "sha256": "369d22f27deaa63a6490e1f632be4af268429bd74bc8d6423d4fe824b3b6acee",
+      "bytes": 15747,
+      "rows": [
+        {
+          "line": 66,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 67,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/efx_curve_locals_02_namespace/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/inventory_locals_01_namespace/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/369d22f27deaa63a6490e1f632be4af268429bd74bc8d6423d4fe824b3b6acee.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_current_observations/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_original/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_namespace/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/01_scope92/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/02_scope92_namespace46/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/03_committed_b7c8ec67/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/current_observations/landing2_verified.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/frozen_observations/landing2_verified.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_observations/global/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_original/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_observations/global/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_original/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/369d22f27deaa63a6490e1f632be4af268429bd74bc8d6423d4fe824b3b6acee.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/369d22f27deaa63a6490e1f632be4af268429bd74bc8d6423d4fe824b3b6acee.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_original/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/369d22f27deaa63a6490e1f632be4af268429bd74bc8d6423d4fe824b3b6acee.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/efx_curve_locals_02_namespace/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/inventory_locals_01_namespace/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/sound_extra_05_namespace/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/sound_extra_05_stages/01_scope92/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/sound_extra_05_stages/02_scope92_namespace46/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_original/build/research/names/naming-pass1/sound_extra_05_stages/03_committed_b7c8ec67/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_02_original/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/369d22f27deaa63a6490e1f632be4af268429bd74bc8d6423d4fe824b3b6acee.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/369d22f27deaa63a6490e1f632be4af268429bd74bc8d6423d4fe824b3b6acee.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/369d22f27deaa63a6490e1f632be4af268429bd74bc8d6423d4fe824b3b6acee.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/369d22f27deaa63a6490e1f632be4af268429bd74bc8d6423d4fe824b3b6acee.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/369d22f27deaa63a6490e1f632be4af268429bd74bc8d6423d4fe824b3b6acee.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/369d22f27deaa63a6490e1f632be4af268429bd74bc8d6423d4fe824b3b6acee.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/369d22f27deaa63a6490e1f632be4af268429bd74bc8d6423d4fe824b3b6acee.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/369d22f27deaa63a6490e1f632be4af268429bd74bc8d6423d4fe824b3b6acee.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_original/build/research/names/naming-pass1/landing2_verified.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/369d22f27deaa63a6490e1f632be4af268429bd74bc8d6423d4fe824b3b6acee.tsv"
+      ]
+    },
+    {
+      "sha256": "1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74",
+      "bytes": 426942,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/efx_curve_locals_02_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/game_unresolved_01_current/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/game_unresolved_01_discovery/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/overlay_extra_02_config/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/sound_extra_05_stages/01_scope92/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/1ddbfd9067b1b62f528ed328507fafefd2785ba862fab8136fab63eb7fae0a74.tsv"
+      ]
+    },
+    {
+      "sha256": "6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42",
+      "bytes": 457800,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/efx_element_locals_01_initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_extra_02_final_namespace/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_locals_03_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/6a70511f8940ffa44d786cce5fed68994e1d6fc6f9a48d1ec98b99f8bbd87c42.tsv"
+      ]
+    },
+    {
+      "sha256": "402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768",
+      "bytes": 465018,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/efx_locals_03_initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/runtime_locals_01_initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/402601d44ad2b9fad75c967c06b1bc4f182d7887ee7eabbb4e19bfb5277d8768.tsv"
+      ]
+    },
+    {
+      "sha256": "7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9",
+      "bytes": 445075,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/efx_node_locals_03_reference_sources/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_extra_01_current/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_02_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_locals_02_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/7eac89f44f2dc2250f28818d9b65e8700342195487370decec0e50854cb7a8e9.tsv"
+      ]
+    },
+    {
+      "sha256": "04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7",
+      "bytes": 379101,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/game_extra_04_snapshots/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/04674db6afb05f97012d250ed26096c4c225522a5e205272b4ba1b9b0a9ffeb7.tsv"
+      ]
+    },
+    {
+      "sha256": "511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab",
+      "bytes": 393559,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/game_extra_05_snapshots/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/overlay_extra_01_config/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_current_observations/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_original/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/current_observations/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/frozen_observations/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_observations/global/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_original/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_observations/global/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_original/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_original/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/unit_extra_02_original/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_original/build/research/names/naming-pass1/game_extra_06_history_before_append.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/511e63effcfbb4738c55e4e6f16bc968bced6aa1c957b129f2bf510dea379fab.tsv"
+      ]
+    },
+    {
+      "sha256": "0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172",
+      "bytes": 408809,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/game_extra_06_snapshots/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_current_observations/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_original/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/current_observations/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/frozen_observations/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_observations/global/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_original/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_observations/global/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_original/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_original/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/unit_extra_02_original/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_original/build/research/names/naming-pass1/sound_extra_04_historical_ledger_snapshot.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/0c2499c7384952a376e3e654cce86e5ae1d49a9e82b6f3aced383c422ca45172.tsv"
+      ]
+    },
+    {
+      "sha256": "0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75",
+      "bytes": 477708,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/landing31_shared_history/content/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/0b559396fd50d2447b73f2aa2a415281a877e473e5013045c61341425b1c3b75.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_original/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "0b632d62d48d20bd23f0f96e4063a95876fe76c6dbe9e95ee14e66961d762737",
+      "bytes": 492954,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/landing31_shared_history/content/0b632d62d48d20bd23f0f96e4063a95876fe76c6dbe9e95ee14e66961d762737.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_recordready/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/0b632d62d48d20bd23f0f96e4063a95876fe76c6dbe9e95ee14e66961d762737.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/0b632d62d48d20bd23f0f96e4063a95876fe76c6dbe9e95ee14e66961d762737.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/0b632d62d48d20bd23f0f96e4063a95876fe76c6dbe9e95ee14e66961d762737.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/0b632d62d48d20bd23f0f96e4063a95876fe76c6dbe9e95ee14e66961d762737.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "35e15e7945040e747eb1d3061d49b9988f4eba7c5dad2cfef0b2fe01fbaa0fb0",
+      "bytes": 505016,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/landing31_shared_history/content/35e15e7945040e747eb1d3061d49b9988f4eba7c5dad2cfef0b2fe01fbaa0fb0.tsv"
+      ]
+    },
+    {
+      "sha256": "49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936",
+      "bytes": 484280,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/landing31_shared_history/content/49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/current_canonical.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/current_canonical.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/49afa9339f9562d88841d79c6e0ecb2e336bc121f207ca7fd7387456870df936.tsv"
+      ]
+    },
+    {
+      "sha256": "f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64",
+      "bytes": 418335,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/landing31_shared_history/content/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/sound_extra_04_current_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/f6a67090a7433ee69a23378ee4cd8616c15347d4ff185dc41313430c86648c64.tsv"
+      ]
+    },
+    {
+      "sha256": "0f64aee557d45e9a558cfb15ed0106f4eb861960b3a2b9e96d34f5db43bfae26",
+      "bytes": 511766,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/landing32_shared_history/content/0f64aee557d45e9a558cfb15ed0106f4eb861960b3a2b9e96d34f5db43bfae26.tsv"
+      ]
+    },
+    {
+      "sha256": "b722f27b83dd88e95241934a109260f4c2d1ae382a9c95f12e8d46256d2fcd71",
+      "bytes": 519138,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/landing33_shared_history/content/b722f27b83dd88e95241934a109260f4c2d1ae382a9c95f12e8d46256d2fcd71.tsv"
+      ]
+    },
+    {
+      "sha256": "13fab9a6e49643dd8d6146262b9791720fce4f1aef723cc5525519e1be51853b",
+      "bytes": 527344,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/landing34_shared_history/content/13fab9a6e49643dd8d6146262b9791720fce4f1aef723cc5525519e1be51853b.tsv"
+      ]
+    },
+    {
+      "sha256": "1528e061a5b52913d0b416b5e5dc806295bdb8926ae5a18caf0245513e5c6889",
+      "bytes": 534890,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/landing35_shared_history/content/1528e061a5b52913d0b416b5e5dc806295bdb8926ae5a18caf0245513e5c6889.tsv"
+      ]
+    },
+    {
+      "sha256": "d67ed513f07e39aceb60b4a9ed0d59ea40241364981c6152b63ac0d744a0c0fe",
+      "bytes": 542409,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/landing36_shared_history/content/d67ed513f07e39aceb60b4a9ed0d59ea40241364981c6152b63ac0d744a0c0fe.tsv"
+      ]
+    },
+    {
+      "sha256": "bcf40938d8efd02fcaca1bb7700dc460012f4c4e1807a01188b0a6709b33e5a4",
+      "bytes": 548923,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/landing37_shared_history/content/bcf40938d8efd02fcaca1bb7700dc460012f4c4e1807a01188b0a6709b33e5a4.tsv"
+      ]
+    },
+    {
+      "sha256": "c019567e6a84bcfaa93771e86ad6e6a142dedb06c8eaaa8ddc3fff782a964392",
+      "bytes": 575451,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov012_recon_01_review8/charamake_history/canonical_before.tsv"
+      ]
+    },
+    {
+      "sha256": "28b69ca20ffffb0c0b8572c5bf7ed347927c18877f3a1c0e5b5cdde5f3abca2c",
+      "bytes": 587964,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/name_entry_recon_02_author/history_current/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "6c60c6d99d403a22f0655451e4441ae77a0827e6d855bad7fe9066a2be3a47e3",
+      "bytes": 561773,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/nns_player_owner_boundary_01_final_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/nns_player_owner_boundary_01_inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_recon_01_namespace_final/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "5c8d799b17fb885151cbd53a85ce60b12f5bab9e2ba54cb403f4c304e70a54da",
+      "bytes": 636439,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/history/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "c58f89f4be0ac9abc6a020fcb39df1b2d7db95d28e846077679ee5e0bc9423ad",
+      "bytes": 632356,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_party_accessors_01/author_b1/history/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/prefix_author/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_unit_sort_functions_01/author_b1/history/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "e98e391bbe760bbf6a1518f6666a919ade71bb086362fe292d675524356862a3",
+      "bytes": 619646,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_party_data_recon_01/author_sdk/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_data_recon_01/metadata_review8/historical_verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_recon_02/author_b1/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/initial/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "3205fb46154443ff09c862cde421cf89d13f32c1cb4e4376e20431d2e2d4a194",
+      "bytes": 630960,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_party_data_recon_02/metadata_review8/semantic_author/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/current_history/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/author_b1/initial/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "ed3d6b6c0abec6441b023f1cae78663442fc2ec48bee2d01115e507a584b10f1",
+      "bytes": 639435,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/history/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_helpers_05/author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_unit_sort_keys_02/author_sdk/inputs/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "3920596fa203af3d1a44aafb69c215a06e9df12d97a0398d88c48087af3d1ef1",
+      "bytes": 621496,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_party_presets_01/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/title_staff_scope_01/author_sdk/evidence_inputs/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "6197b937cb9a6b4fb5d411982d2340c140213f259c494936d716d4933fa08de7",
+      "bytes": 609353,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_party_recon_01/first_author/current_stage/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "77247d8f6aa20f6c82ff7d585bb3cab214493f5213410908dcf756baeec42c53",
+      "bytes": 608946,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_party_recon_01/first_author/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_recon_01/last_author/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov011_party_scope_01/author/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov012_charamake_bss_01/author/inputs/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/ov012_input_tables_01/author/namespace/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "df3cc6db20c2f4df7e3c8a1b11b1cc071f42c36e79c1ab819b62d4e3b51030dd",
+      "bytes": 559966,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov011_recon_01_namespace_initial/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "1dd9a18cd02b82650bda3a43982095191c9f2b3133ac1165a8b1cb0bce258520",
+      "bytes": 607392,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov012_data_recon_02/author/current_namespace/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "b93697a27217fa3417818412ebf9c63a4eb67453f09fd395cdc29702f1e7bc5a",
+      "bytes": 593851,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/ov012_remaining_01a_author/history/canonical_before.tsv",
+        "build/research/names/naming-pass1/ov012_remaining_01b_author/initial/docs/research/names/verified-2026-11-23.tsv",
+        "build/research/names/naming-pass1/title_data_recon_01/author/namespace/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "a9b75d48ca8278ab15c556d40fc7e617de60f310e4b451cdda4e0dc81d773c67",
+      "bytes": 570396,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/save_menu_recon_01_review8/history/canonical_before.tsv"
+      ]
+    },
+    {
+      "sha256": "49099689e47e300f3d809b1b2f4a64128b6df211990eb0e35c6296bde2e2f3e5",
+      "bytes": 595454,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/staffroll_data_recon_01/author/initial/docs/research/names/verified-2026-11-23.tsv"
+      ]
+    },
+    {
+      "sha256": "cb863c8981c98e3ad39c2168d426c517f6f8a0ee6f8f13d25fa100d673ac4341",
+      "bytes": 551563,
+      "rows": [
+        {
+          "line": 185,
+          "row": "func\tfunc_ov003_0213c4e0\t\tdrop\tOnly flag-bank base is established; callers func_ov003_0213cd84/0213be28 are leads for its actual visibility/unlock meaning.",
+          "sha256_no_LF": "6e618b06099a5340b6b935bc6b38bed6a17aa0531d94b7a81b660805cbb2690e",
+          "sha256_LF": "a3e0f4f9f02627aa354009d3ce30d6bd109d594524b6ec52211311834906d2fa"
+        },
+        {
+          "line": 186,
+          "row": "func\tfunc_ov003_0213c4d0\t\tdrop\tOnly +0x51 flag-bank arithmetic is established; trace connection filtering in func_ov003_0213cd84 before naming meaning.",
+          "sha256_no_LF": "c57c8d1d4488722ec43603c030584a14cebd6b6f92b4a87db8e6419a62b85f17",
+          "sha256_LF": "e3ff818fd02f02f5ce40c74f17f581c4a40219f9521ac257a09f0fe5e74b4be9"
+        }
+      ],
+      "observed_paths": [
+        "build/research/names/naming-pass1/unit_locals_09_namespace_inputs/canonical.tsv"
+      ]
+    }
+  ],
+  "current_canonical_copy": {
+    "original": {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "c2bb4c5a48ea3b629d4c71adc810880e8c2f293eae0e6ca9f88e7b7fe363fd2e",
+      "bytes": 648040
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "c2bb4c5a48ea3b629d4c71adc810880e8c2f293eae0e6ca9f88e7b7fe363fd2e",
+      "bytes": 648040
+    }
+  }
+}

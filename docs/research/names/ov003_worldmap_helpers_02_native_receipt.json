@@ -1,0 +1,152 @@
+{
+  "base_head": "226d39d09a5b53bc5c2ba7696569b39140f5d16e",
+  "input_pins": {
+    "build/research/names/naming-pass1/ov003_worldmap_helpers_02/independent_review8/reviewed.tsv": {
+      "table": "03f94ce4ae55b528fb522dbe78c774c0959c8be4c06e379b60d2b23bd60311e4",
+      "verdict": "f1bfe5f3f0320d6bce284ce0750438e3ef03ff4e47f1eff90ca9bb80751960a1"
+    }
+  },
+  "accepted_sha256": "7b2a629e0e0a833b6f121e0a81ba56c157d2814aea9a9d20f91aa1410f879b56",
+  "aliases": 5,
+  "moved": {
+    "src/ov003/func_ov003_02136128.c": "src/ov003/WorldMap_HandleAreaLabelMessage.c",
+    "src/ov003/func_ov003_0213673c.c": "src/ov003/WorldMap_HandleAreaViewOverlayMessage.c",
+    "src/ov003/func_ov003_021388c0.c": "src/ov003/WorldMap_HasPendingNodeStateEffects.c",
+    "src/ov003/func_ov003_02139d40.c": "src/ov003/WorldMap_PlayFlaggedMusicAndEffect.c",
+    "src/ov003/func_ov003_0213d348.c": "src/ov003/WorldMap_HitTestSelectedNode.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/overlays/ov003/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov003/delinks.txt",
+      "before": "d75dba23a9048d5546961d55336e54307362b4a59d33022458fd082e6d88e737",
+      "after": "8762bafbfbdc1874f28f086c0b9faf4a4c9b31e7c16adf8998c61c0f34efd268",
+      "tokens": 5
+    },
+    "config/usa/arm9/overlays/ov003/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "before": "00b92d646cacdb56c72bfaee1208073fdc1f0838ccec72663d922a1d7d1f719d",
+      "after": "2f2bb47a2f73734de22e04a3e2142965c8e777ee4c8ee1c173ece9fde4135a00",
+      "tokens": 5
+    },
+    "src/ov003/WorldMap_EnterAreaView.c": {
+      "projected_path": "src/ov003/WorldMap_EnterAreaView.c",
+      "before": "be8863dcaacf019b80aff6f6c7541896ff5f7a5ece98db0a435f6d3f02d10552",
+      "after": "ba00ace7faaf599082374ec9e6951539cb9d487db7165c29e5221ffce4e80814",
+      "tokens": 2
+    },
+    "src/ov003/WorldMap_Init.c": {
+      "projected_path": "src/ov003/WorldMap_Init.c",
+      "before": "5e8ed9c17f4f9fc9a6f84c8078b6b7bd46a8265509111bd1cd7168145f590911",
+      "after": "ac762d7dd1e55fe3ce8f7c5e4f02423397b899efa69f28059b1e7bf5f7eed49b",
+      "tokens": 2
+    },
+    "src/ov003/WorldMap_RunAreaMap.c": {
+      "projected_path": "src/ov003/WorldMap_RunAreaMap.c",
+      "before": "43c75a2b31db5507e98f96fbc40baf3c088be730c77f5602ae0a989fbd458e71",
+      "after": "20270f5235a0bfebe98cc0a599d71c4f9f606194521e9d2c486b8a6172962fc4",
+      "tokens": 4
+    },
+    "src/ov003/func_ov003_02136128.c": {
+      "projected_path": "src/ov003/WorldMap_HandleAreaLabelMessage.c",
+      "before": "424929b32ba3f6e96b19e5f66ef5f3ec07518761914aa51c56c18434bed09762",
+      "after": "fdd6ec163edf851b3ae7a8589ae1890f36d0fe3160b5ed787397d84bc450b0c0",
+      "tokens": 1
+    },
+    "src/ov003/func_ov003_0213673c.c": {
+      "projected_path": "src/ov003/WorldMap_HandleAreaViewOverlayMessage.c",
+      "before": "70619ebe08df7889112141a4fc8c7cbe2b86f2870003a15f5395bb0a25b0f414",
+      "after": "775871e04705a56e7bd15ab455eaf5026b0ea254510898d2732c07d180aee9a6",
+      "tokens": 1
+    },
+    "src/ov003/func_ov003_021388c0.c": {
+      "projected_path": "src/ov003/WorldMap_HasPendingNodeStateEffects.c",
+      "before": "eff1f503e00fae3b2399063e4cc98e05ef761e6b943511ca0b4dfe0d783cace1",
+      "after": "509d84606cffdae5871da3860f0b6462b08c8142d42c265e4a6428fa71e8f0b5",
+      "tokens": 1
+    },
+    "src/ov003/func_ov003_02139d40.c": {
+      "projected_path": "src/ov003/WorldMap_PlayFlaggedMusicAndEffect.c",
+      "before": "f15ad6fbaed2784f11994b66661298b73e452442d9cc318b1219c6c0aeb0f3e5",
+      "after": "8a3f35f7e1089760c27a09bc2efdb9803faeb4052bbc738c3536e98e78cb6dd2",
+      "tokens": 1
+    },
+    "src/ov003/func_ov003_02139e78.c": {
+      "projected_path": "src/ov003/func_ov003_02139e78.c",
+      "before": "19a7556e58a669730910fec5c165293b93ab32080981761b4178b51b37796eef",
+      "after": "42c6ebe9e459b7d1ed3f987c8ac735525693f2490ef07a588e23ea1ea0923fc6",
+      "tokens": 2
+    },
+    "src/ov003/func_ov003_0213d348.c": {
+      "projected_path": "src/ov003/WorldMap_HitTestSelectedNode.c",
+      "before": "930357758dc06bc7948ac4056a602c19780401d20b0cb6dd4ca0136b44f2095a",
+      "after": "835751f2e525f9d617056ae2d1b8d6fcb05e55f47b390daef4f46ebc4b601217",
+      "tokens": 1
+    }
+  },
+  "native": [
+    {
+      "owner": "WorldMap_EnterAreaView",
+      "path": "src/ov003/WorldMap_EnterAreaView.c",
+      "sha256": "ba00ace7faaf599082374ec9e6951539cb9d487db7165c29e5221ffce4e80814",
+      "log_sha256": "a11783c76fe2485e253a7c48ddf946a55d9f00e70d22ca41fda8dd5ff0a60388",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_Init",
+      "path": "src/ov003/WorldMap_Init.c",
+      "sha256": "ac762d7dd1e55fe3ce8f7c5e4f02423397b899efa69f28059b1e7bf5f7eed49b",
+      "log_sha256": "210fb73f76368ea4f62dd497e3ecb7e46bce1bed0996ea0eeeab0659dd7130f0",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_RunAreaMap",
+      "path": "src/ov003/WorldMap_RunAreaMap.c",
+      "sha256": "20270f5235a0bfebe98cc0a599d71c4f9f606194521e9d2c486b8a6172962fc4",
+      "log_sha256": "e8df9cad849122f343f4d25a3b66cd4123afa1e32cc72625a238bc120fa77210",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_HandleAreaLabelMessage",
+      "path": "src/ov003/WorldMap_HandleAreaLabelMessage.c",
+      "sha256": "fdd6ec163edf851b3ae7a8589ae1890f36d0fe3160b5ed787397d84bc450b0c0",
+      "log_sha256": "409bc163a889712e475ee38cbcd53564e7625e51275ddaf24184cec5385a5082",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_HandleAreaViewOverlayMessage",
+      "path": "src/ov003/WorldMap_HandleAreaViewOverlayMessage.c",
+      "sha256": "775871e04705a56e7bd15ab455eaf5026b0ea254510898d2732c07d180aee9a6",
+      "log_sha256": "ae85fafb31c58fe872af792909151d16a079b5908a53f54e167de346ddcee4f6",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_HasPendingNodeStateEffects",
+      "path": "src/ov003/WorldMap_HasPendingNodeStateEffects.c",
+      "sha256": "509d84606cffdae5871da3860f0b6462b08c8142d42c265e4a6428fa71e8f0b5",
+      "log_sha256": "f42cf063853cd680c34eb84abbcfc99a82af48238d1d886b865fdc3d2276aae3",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_PlayFlaggedMusicAndEffect",
+      "path": "src/ov003/WorldMap_PlayFlaggedMusicAndEffect.c",
+      "sha256": "8a3f35f7e1089760c27a09bc2efdb9803faeb4052bbc738c3536e98e78cb6dd2",
+      "log_sha256": "a325699de78940e23569268de93dc7195aa41f37bae1dae4cf996842cb61bd2a",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov003_02139e78",
+      "path": "src/ov003/func_ov003_02139e78.c",
+      "sha256": "42c6ebe9e459b7d1ed3f987c8ac735525693f2490ef07a588e23ea1ea0923fc6",
+      "log_sha256": "0074c5c1b1b34d98d69200d944782373d38d7202b54e12392b39cc09f8dc8844",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_HitTestSelectedNode",
+      "path": "src/ov003/WorldMap_HitTestSelectedNode.c",
+      "sha256": "835751f2e525f9d617056ae2d1b8d6fcb05e55f47b390daef4f46ebc4b601217",
+      "log_sha256": "cb74a549ba3ce144a76bfa42b5883d2a3bc17edf1ee71fe6fdd741b02c21a2f3",
+      "exit_code": 0
+    }
+  ],
+  "registry_sha256": "4840f9f934af8c6a1f2dec8f5d3f779d2946a183441725f7e5484b7039ae79e2"
+}
