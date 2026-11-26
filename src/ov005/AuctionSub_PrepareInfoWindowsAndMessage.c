@@ -18,9 +18,9 @@ extern s32 func_ov005_021335f8(void);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void Msg_CopyRecord(u16, void *);
 extern void func_02054034(void *, void *);
-extern s32 func_ov005_0213430c(void);
+extern s32 AuctionSub_HandleChargeAmountWindowMessage(void);
 extern s32 AuctionSub_HandleItemPreviewMessage(void);
-extern s32 func_ov005_021343f4(void);
+extern s32 AuctionSub_HandleAvailableBalanceWindowMessage(void);
 
 void AuctionSub_PrepareInfoWindowsAndMessage(s32 unused, s32 a, s32 b)
 {
@@ -29,13 +29,13 @@ void AuctionSub_PrepareInfoWindowsAndMessage(s32 unused, s32 a, s32 b)
 
     func_020e89a0();
     if (*(u32 *)(gAuctionSub + 0x3c) == 0) {
-        *(void **)(gAuctionSub + 0x3c) = UiObj_Create(0, 0x7c, func_ov005_0213430c, 0);
+        *(void **)(gAuctionSub + 0x3c) = UiObj_Create(0, 0x7c, AuctionSub_HandleChargeAmountWindowMessage, 0);
     }
     if (func_ov005_021335f8() != 0) {
         *(void **)(gAuctionSub + 0x40) = UiObj_Create(0, 0x7c, AuctionSub_HandleItemPreviewMessage, 0);
     }
     if (*(u32 *)(gAuctionSub + 0x44) == 0) {
-        *(void **)(gAuctionSub + 0x44) = UiObj_Create(0, 0x7c, func_ov005_021343f4, 0);
+        *(void **)(gAuctionSub + 0x44) = UiObj_Create(0, 0x7c, AuctionSub_HandleAvailableBalanceWindowMessage, 0);
     }
     MI_CpuFill8(&r, 0, 0x18);
     r.fc = 0;

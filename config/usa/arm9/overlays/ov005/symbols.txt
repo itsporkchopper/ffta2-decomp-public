@@ -18,8 +18,8 @@ AuctionSub_RunActionChoiceList kind:function(arm,size=0x340) addr:0x02133bd8
 AuctionSub_UpdateChoiceHelpState kind:function(arm,size=0x114) addr:0x02133f18
 AuctionSub_CreateThreeChoiceWindow kind:function(arm,size=0x180) addr:0x0213402c
 AuctionSub_HandleItemPreviewMessage kind:function(arm,size=0x160) addr:0x021341ac
-func_ov005_0213430c kind:function(arm,size=0xe8) addr:0x0213430c
-func_ov005_021343f4 kind:function(arm,size=0xf8) addr:0x021343f4
+AuctionSub_HandleChargeAmountWindowMessage kind:function(arm,size=0xe8) addr:0x0213430c
+AuctionSub_HandleAvailableBalanceWindowMessage kind:function(arm,size=0xf8) addr:0x021343f4
 AuctionSub_PrepareInfoWindowsAndMessage kind:function(arm,size=0x12c) addr:0x021344ec
 AuctionSub_CreatePositionedText kind:function(arm,size=0xa4) addr:0x02134618
 AuctionSub_CreateTextWithCentering kind:function(arm,size=0xbc) addr:0x021346bc
@@ -75,8 +75,8 @@ AuctionSub_LoadItemPreviewGraphics kind:function(arm,size=0x1b8) addr:0x02138b14
 gAuctionSubChoiceResultMessageIds kind:data(any) addr:0x02138ccc
 gAuctionSubActionChoiceTransitionStorage kind:data(any) addr:0x02138cd6
 gAuctionSubItemPreviewTransitionStorage kind:data(any) addr:0x02138ce6
-data_ov005_02138cf6 kind:data(any) addr:0x02138cf6
-data_ov005_02138d06 kind:data(any) addr:0x02138d06
+gAuctionSubChargeAmountWindowTransitions kind:data(any) addr:0x02138cf6
+gAuctionSubAvailableBalanceWindowTransitions kind:data(any) addr:0x02138d06
 data_ov005_02138d16 kind:data(any) addr:0x02138d16
 gAuctionSubChoiceHelpMessageIds kind:data(any) addr:0x02138d40
 gAuctionSubBetTimingGaugeBarTexturePath kind:data(any) addr:0x02138d48
