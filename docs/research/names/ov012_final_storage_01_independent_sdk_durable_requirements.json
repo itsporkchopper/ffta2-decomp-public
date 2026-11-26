@@ -1,0 +1,110 @@
+{
+  "status": "PASS",
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/requirements.json",
+    "sha256": "82575809511381b9e56598e77ee1a5b8e3745ba19e6f95dcb23b205a5df98027",
+    "bytes": 2787
+  },
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/metadata.json",
+      "sha256": "650e6bc0cb6585a00801fc3ac29dd2b98c1ec7b6912622232195717c90a69635",
+      "bytes": 143715
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/out.tsv",
+      "sha256": "fa2d551ed3c08cb22bddc767a46d9ca93037bd083ded82836dda45ce3dacf8cd",
+      "bytes": 393
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/held.tsv",
+      "sha256": "3860053a2b82fa312d54a19a9cf296bc6360bda53a0e059cde4c860530144740",
+      "bytes": 2969
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/whole_owner_coverage.json",
+      "sha256": "26ca327642c95fcb811cda810c75d6908b2838702ee709f3d070c7cdec336659",
+      "bytes": 168956
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/source_effects.json",
+      "sha256": "ed83c9f4c2fe04e257875131249e40165729694fdbde6918e16608d797478a9a",
+      "bytes": 1346
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/historical_disposition.json",
+      "sha256": "418c498c932e93eb0f3615295d32828e6952b7f950c42217cef302a0063ee59e",
+      "bytes": 8329
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/future_structural_leads.json",
+      "sha256": "ec787b1092b173f242ae2ac09c68e980e21e3f07c3ce4192e61e7eb0ecc82f56",
+      "bytes": 1723
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/helper_precision.json",
+      "sha256": "f24f6dae4370e8d7cae5aec5d23265ee46c987ff9a3553927f060be6c3824c6f",
+      "bytes": 1769
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/peer_section_precision.json",
+      "sha256": "9df63813cc89f1bfde58a985de6e4f92b618c3ab5c37faf85ca9fa426ef60152",
+      "bytes": 1103
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/final_metadata.json",
+      "sha256": "9b3e06e6c17568d6f9fe2fd858238591de0daf287636dfb6b2660f843fdb5264",
+      "bytes": 3184
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/inventory.tsv",
+      "sha256": "939fe80b239df1d312d1162ff1bf2851d1ea32f370010bac4429a7cfaefdac65",
+      "bytes": 9644
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/proofs.json",
+      "sha256": "14b35c934fa92eafd4132686b1cbf48351a1fc01d61471b8ce9d6c730a81a27e",
+      "bytes": 65399
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/verdict.json",
+      "sha256": "880c02e2874d1dc8d7a3b370f6bda1a0d9d43b6b501e1472dd11e4c11a8a0be0",
+      "bytes": 2147
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/linked_baseline_3dc1a124.json",
+      "sha256": "f925b2b9fb3b97dea9da673916089e4aed58e4235f0219d9d2d227a1d9b8f688",
+      "bytes": 11046
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_frontier04_ov004_auction07_root_apply/receipt.json",
+      "sha256": "ec414f021323e64c3dcc9b24ca22ea18173a26f0edd5100b2bd7497d82ffba3a",
+      "bytes": 18006
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/report.md",
+      "sha256": "b0a00362262ceaf48f1a17515435a0eb2275831095175530209545f7eb51bb69",
+      "bytes": 2095
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/report.md",
+      "sha256": "17514184e037b9481568056ec7ab53183946d650fae9161790c5931167c076ee",
+      "bytes": 1311
+    }
+  ],
+  "retain_projection": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/source_projection.json",
+    "sha256": "9dd05a564a576fc76a4a7207bc04c8ff6c016cace18a28e0c41707836a8d48cd",
+    "bytes": 1990246
+  },
+  "limits": [
+    "1keep14holds; exact64=8*8 descriptor owner; exclude8-byte section gap.",
+    "Descriptor internal+2/+3 bytes unclassified; no subtype/success/lifetime or ownership repair.",
+    "All interleaved/strided owners, composite25,19+unknown3, andBSS4 remain held.",
+    "Two canonical passive-preset drops preserved, no duplicate canonical drop rows for research holds.",
+    "Metadata shared-build path guards were not compiler or source variants."
+  ],
+  "history_and_boundary_policy": "Preserve all14holds/old4history tables/two old canonical rows. Future structural leads are not boundary authority. Keep descriptor internal bytes unclassified and section gap excluded."
+}

@@ -1,0 +1,60 @@
+{
+  "status": "AUTHOR_REQUIREMENTS_PENDING_INDEPENDENT_PEER",
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/metadata.json",
+      "sha256": "650e6bc0cb6585a00801fc3ac29dd2b98c1ec7b6912622232195717c90a69635",
+      "bytes": 143715
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/out.tsv",
+      "sha256": "fa2d551ed3c08cb22bddc767a46d9ca93037bd083ded82836dda45ce3dacf8cd",
+      "bytes": 393
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/held.tsv",
+      "sha256": "3860053a2b82fa312d54a19a9cf296bc6360bda53a0e059cde4c860530144740",
+      "bytes": 2969
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/whole_owner_coverage.json",
+      "sha256": "26ca327642c95fcb811cda810c75d6908b2838702ee709f3d070c7cdec336659",
+      "bytes": 168956
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/source_effects.json",
+      "sha256": "ed83c9f4c2fe04e257875131249e40165729694fdbde6918e16608d797478a9a",
+      "bytes": 1346
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/historical_disposition.json",
+      "sha256": "418c498c932e93eb0f3615295d32828e6952b7f950c42217cef302a0063ee59e",
+      "bytes": 8329
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/future_structural_leads.json",
+      "sha256": "ec787b1092b173f242ae2ac09c68e980e21e3f07c3ce4192e61e7eb0ecc82f56",
+      "bytes": 1723
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/helper_precision.json",
+      "sha256": "f24f6dae4370e8d7cae5aec5d23265ee46c987ff9a3553927f060be6c3824c6f",
+      "bytes": 1769
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/report.md",
+      "sha256": "b0a00362262ceaf48f1a17515435a0eb2275831095175530209545f7eb51bb69",
+      "bytes": 2095
+    }
+  ],
+  "application": "Exact normal rename.py after independent peer. One ordinary alias only; no extents/boundaries/type/prototype changes. Root native/static projection/full gate required.",
+  "preserve": [
+    "1keep14holds; exact64=8*8 descriptor owner; exclude8-byte section gap.",
+    "Descriptor internal+2/+3 bytes unclassified; no subtype/success/lifetime or ownership repair.",
+    "All interleaved/strided owners, composite25,19+unknown3, andBSS4 remain held.",
+    "Two canonical passive-preset drops preserved, no duplicate canonical drop rows for research holds.",
+    "Metadata shared-build path guards were not compiler or source variants."
+  ]
+}

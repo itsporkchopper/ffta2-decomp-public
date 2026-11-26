@@ -1,0 +1,119 @@
+{
+  "archived": {
+    "ov003_frontier04_ov004_auction07_application.json": {
+      "original": "build/research/names/naming-pass1/ov003_frontier04_ov004_auction07_root_apply/receipt.json",
+      "bytes": 18006,
+      "sha256": "ec414f021323e64c3dcc9b24ca22ea18173a26f0edd5100b2bd7497d82ffba3a"
+    },
+    "ov012_final_storage_01_ov009_save_menu_data_01_linked_baseline_3dc1a124.json": {
+      "original": "build/research/names/naming-pass1/ov009_save_menu_data_01/linked_baseline_3dc1a124.json",
+      "bytes": 11046,
+      "sha256": "f925b2b9fb3b97dea9da673916089e4aed58e4235f0219d9d2d227a1d9b8f688"
+    },
+    "ov012_final_storage_01_author_review8_final_metadata.json": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/final_metadata.json",
+      "bytes": 3184,
+      "sha256": "9b3e06e6c17568d6f9fe2fd858238591de0daf287636dfb6b2660f843fdb5264"
+    },
+    "ov012_final_storage_01_author_review8_future_structural_leads.json": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/future_structural_leads.json",
+      "bytes": 1723,
+      "sha256": "ec787b1092b173f242ae2ac09c68e980e21e3f07c3ce4192e61e7eb0ecc82f56"
+    },
+    "ov012_final_storage_01_author_review8_held.tsv": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/held.tsv",
+      "bytes": 2969,
+      "sha256": "3860053a2b82fa312d54a19a9cf296bc6360bda53a0e059cde4c860530144740"
+    },
+    "ov012_final_storage_01_author_review8_helper_precision.json": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/helper_precision.json",
+      "bytes": 1769,
+      "sha256": "f24f6dae4370e8d7cae5aec5d23265ee46c987ff9a3553927f060be6c3824c6f"
+    },
+    "ov012_final_storage_01_author_review8_historical_disposition.json": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/historical_disposition.json",
+      "bytes": 8329,
+      "sha256": "418c498c932e93eb0f3615295d32828e6952b7f950c42217cef302a0063ee59e"
+    },
+    "ov012_final_storage_01_author_review8_inventory.tsv": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/inventory.tsv",
+      "bytes": 9644,
+      "sha256": "939fe80b239df1d312d1162ff1bf2851d1ea32f370010bac4429a7cfaefdac65"
+    },
+    "ov012_final_storage_01_author_review8_metadata.json": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/metadata.json",
+      "bytes": 143715,
+      "sha256": "650e6bc0cb6585a00801fc3ac29dd2b98c1ec7b6912622232195717c90a69635"
+    },
+    "ov012_final_storage_01_author_review8_out.tsv": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/out.tsv",
+      "bytes": 393,
+      "sha256": "fa2d551ed3c08cb22bddc767a46d9ca93037bd083ded82836dda45ce3dacf8cd"
+    },
+    "ov012_final_storage_01_author_review8_report.md": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/report.md",
+      "bytes": 2095,
+      "sha256": "b0a00362262ceaf48f1a17515435a0eb2275831095175530209545f7eb51bb69"
+    },
+    "ov012_final_storage_01_author_review8_requirements.json": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/requirements.json",
+      "bytes": 2787,
+      "sha256": "82575809511381b9e56598e77ee1a5b8e3745ba19e6f95dcb23b205a5df98027"
+    },
+    "ov012_final_storage_01_author_review8_source_effects.json": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/source_effects.json",
+      "bytes": 1346,
+      "sha256": "ed83c9f4c2fe04e257875131249e40165729694fdbde6918e16608d797478a9a"
+    },
+    "ov012_final_storage_01_author_review8_whole_owner_coverage.json": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/whole_owner_coverage.json",
+      "bytes": 168956,
+      "sha256": "26ca327642c95fcb811cda810c75d6908b2838702ee709f3d070c7cdec336659"
+    },
+    "ov012_final_storage_01_independent_sdk_durable_requirements.json": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/durable_requirements.json",
+      "bytes": 5046,
+      "sha256": "b0481134202faec7c9bf8955e9430c1bfbb2736e92655271858ff4f9fd35fa6e"
+    },
+    "ov012_final_storage_01_independent_sdk_inventory.tsv": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/inventory.tsv",
+      "bytes": 1483,
+      "sha256": "d33c754994151bbf961c69e6cde2a5531ef6bcbacaee739cf81ba4a5d4a3ab3c"
+    },
+    "ov012_final_storage_01_independent_sdk_peer_section_precision.json": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/peer_section_precision.json",
+      "bytes": 1103,
+      "sha256": "9df63813cc89f1bfde58a985de6e4f92b618c3ab5c37faf85ca9fa426ef60152"
+    },
+    "ov012_final_storage_01_independent_sdk_proofs.json": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/proofs.json",
+      "bytes": 65399,
+      "sha256": "14b35c934fa92eafd4132686b1cbf48351a1fc01d61471b8ce9d6c730a81a27e"
+    },
+    "ov012_final_storage_01_independent_sdk_report.md": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/report.md",
+      "bytes": 1311,
+      "sha256": "17514184e037b9481568056ec7ab53183946d650fae9161790c5931167c076ee"
+    },
+    "ov012_final_storage_01_independent_sdk_reviewed.tsv": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/reviewed.tsv",
+      "bytes": 393,
+      "sha256": "fa2d551ed3c08cb22bddc767a46d9ca93037bd083ded82836dda45ce3dacf8cd"
+    },
+    "ov012_final_storage_01_independent_sdk_verdict.json": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/verdict.json",
+      "bytes": 2147,
+      "sha256": "880c02e2874d1dc8d7a3b370f6bda1a0d9d43b6b501e1472dd11e4c11a8a0be0"
+    },
+    "ov012_final_storage_01_root_apply_receipt.json": {
+      "original": "build/research/names/naming-pass1/ov012_final_storage_01/root_apply/receipt.json",
+      "bytes": 1540,
+      "sha256": "fcd184810af0b1bdcc261e0559e8c89c7d361a9f6fa2e4abb72e452ae5eed55f"
+    }
+  },
+  "retained_projection": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/source_projection.json",
+    "sha256": "9dd05a564a576fc76a4a7207bc04c8ff6c016cace18a28e0c41707836a8d48cd",
+    "bytes": 1990246
+  }
+}

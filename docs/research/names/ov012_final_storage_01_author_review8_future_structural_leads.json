@@ -1,0 +1,36 @@
+{
+  "status": "INVESTIGATIVE_ONLY_NO_BOUNDARY_OR_PRODUCTION_AUTHORITY",
+  "leads": [
+    {
+      "interval": "[0213745c,0213746c)",
+      "role": "interleaved CharaMake message-ID pairs",
+      "require": "Exact pair count/choice bound and unchanged original labels; do not rename2B/14B anchors as full arrays."
+    },
+    {
+      "interval": "[0213746c,02137494)",
+      "role": "two20-byte action visual records",
+      "require": "A checked parent/field-view representation preserving existing2/2/36 anchors and unknown byte1 per row; no forced ordinary alias."
+    },
+    {
+      "interval": "[02137494,021374c4)",
+      "role": "three16-byte keyboard/layout/visual records",
+      "require": "A checked parent/field-view representation preserving existing2/4/2/40 anchors and unknown byte1; no forced array alias."
+    },
+    {
+      "interval": "[0213752c,02137545)",
+      "role": "16-byte transitions +6-byte action focus mapping +3-byte layout focus mapping",
+      "require": "Distinct-address mechanical boundaries753c/7542 could expose bounded subroles, but existing computed base746c+d0/d6 references must remain truthful; no width/operator edits or current authorization."
+    },
+    {
+      "interval": "[02137545,02137558)",
+      "role": "16-byte text-slot keyboard-column mapping plus3unknown bytes",
+      "require": "Potential exact16+3split only after installed-tool preview/guard and independent role approval; unknown7555..7558 stays anonymous."
+    },
+    {
+      "interval": "[021375c4,021375c8)",
+      "role": "unknown BSS tail",
+      "require": "No new role; retain. Complete original singleton4 plus separate tail remains exact."
+    }
+  ],
+  "no_extent_source_type_or_config_changes": true
+}

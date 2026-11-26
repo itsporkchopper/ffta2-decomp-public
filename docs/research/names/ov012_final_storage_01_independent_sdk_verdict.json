@@ -1,0 +1,51 @@
+{
+  "status": "PASS",
+  "decision": "APPROVED_EXACT_ONE_ORDINARY_ALIAS_RETAIN14_HOLDS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/final_metadata.json",
+    "sha256": "9b3e06e6c17568d6f9fe2fd858238591de0daf287636dfb6b2660f843fdb5264",
+    "bytes": 3184
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/inventory.tsv",
+    "sha256": "939fe80b239df1d312d1162ff1bf2851d1ea32f370010bac4429a7cfaefdac65",
+    "bytes": 9644
+  },
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/out.tsv",
+    "sha256": "fa2d551ed3c08cb22bddc767a46d9ca93037bd083ded82836dda45ce3dacf8cd",
+    "bytes": 393
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/reviewed.tsv",
+    "sha256": "fa2d551ed3c08cb22bddc767a46d9ca93037bd083ded82836dda45ce3dacf8cd",
+    "bytes": 393
+  },
+  "semantic_alias": {
+    "kind": "data",
+    "old": "data_ov012_02137558",
+    "new": "gNameEntryResourceLoadDescriptors",
+    "address": "0x02137558",
+    "linked_bytes": 64
+  },
+  "held": 14,
+  "names_reason_fixes": 0,
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/proofs.json",
+    "sha256": "14b35c934fa92eafd4132686b1cbf48351a1fc01d61471b8ce9d6c730a81a27e",
+    "bytes": 65399
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/report.md",
+    "sha256": "17514184e037b9481568056ec7ab53183946d650fae9161790c5931167c076ee",
+    "bytes": 1311
+  },
+  "root_disjoint_stage": {
+    "path": "build/research/names/naming-pass1/ov003_frontier04_ov004_auction07_root_apply/receipt.json",
+    "sha256": "ec414f021323e64c3dcc9b24ca22ea18173a26f0edd5100b2bd7497d82ffba3a",
+    "bytes": 18006
+  },
+  "required_boundary_changes": [],
+  "canonical_append": "One keep only. Preserve two old canonical drops; do not append14research holds.",
+  "application": "Normal guarded alias workflow only; Root native/projection/full gate remains required."
+}

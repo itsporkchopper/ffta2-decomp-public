@@ -1,0 +1,38 @@
+{
+  "status": "PASS_STATIC_ORDINARY_ALIAS_ONE_C_TWO_TOKENS_ZERO_MOVES",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/out.tsv",
+    "sha256": "fa2d551ed3c08cb22bddc767a46d9ca93037bd083ded82836dda45ce3dacf8cd",
+    "bytes": 393
+  },
+  "files": [
+    {
+      "source": {
+        "original": {
+          "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+          "sha256": "fce7bc0bdabff47cab51b538794be502c4e217cb8eafc63c3c64eb82656c0e81",
+          "bytes": 7122
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/effect_sources/src/ov012/NameEntry_HandleWindowMessage.c",
+          "sha256": "fce7bc0bdabff47cab51b538794be502c4e217cb8eafc63c3c64eb82656c0e81",
+          "bytes": 7122
+        }
+      },
+      "tokens": [
+        617,
+        2732
+      ],
+      "identifier_edits": 2,
+      "after_sha256": "393c996215fb274736b183b7c2998fbd27a86663cf188fbe3849891c6c1afdbd",
+      "inverse_exact": true
+    }
+  ],
+  "C_files": 1,
+  "identifier_edits": 2,
+  "moves": 0,
+  "config_label_only": true,
+  "registry_append_required": true,
+  "extent_attributes_section_or_declarations_changed": false,
+  "actual_apply_native_gate": "Not performed; external Root normal rename.py workflow and final gate required after peer."
+}

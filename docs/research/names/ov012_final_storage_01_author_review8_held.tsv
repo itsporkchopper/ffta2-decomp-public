@@ -1,0 +1,14 @@
+data	data_ov012_02137494		drop	Two-byte owner begins the first of three16-byte layout records. Lowbyte is variant limit, while secondbyte is unclassified; indexing traverses siblings past this owner.
+data	data_ov012_0213746c		drop	Two-byte owner contains count byte and an unclassified byte at the start of two20-byte action visual records. It is also an address anchor for computed+d0/+d6 focus tables outside this owner.
+data	data_ov012_02137496		drop	Four-byte owner contains first-layout message-base words, but actual keyboard consumers address16-byte-strided records through the same anchor. No whole cross-layout array ownership.
+data	data_ov012_0213745c		drop	Two-byte export is first u16 message-ID field at4-byte stride in the CharaMake choice-result pair records. Indexed reads cross the successor at745e; this is not a whole table owner.
+data	data_ov012_0213745e		drop	Fourteen-byte physical owner begins at the second u16 of the interleaved choice-result pairs. It contains that field plus later paired records, not a homogeneous second-message array.
+data	data_ov012_0213746e		drop	Two-byte owner is only first hidden-element ID in the two20-byte action records. A whole strided-array label would exceed its declared physical interval.
+data	data_ov012_02137470		drop	Thirty-six-byte owner starts at+4 of the40-byte action record pair, covering16bytes of record0 and all20 of record1. Visual/count/hidden-ID and hit-input uses are mixed, not a homogeneous hit-ID table.
+data	data_ov012_0213749a		drop	Two-byte owner is only first hidden-element ID at+6 of the layout record group. Three16-byte-stride reads do not make a whole2-byte table.
+data	data_ov012_0213749c		drop	Forty-byte owner starts at+8 into the three16-byte layout records:8bytes of first row and two whole rows. Hit-ID and visual/layout/message data are mixed.
+data	data_ov012_021374c4		drop	Complete16-byte two-slot preset remains the existing canonical passive-layout0 hold. Complete copy and ConfigureTransitions use are exact; no newly proved distinct visual/component purpose.
+data	data_ov012_021374fc		drop	Complete16-byte two-slot preset remains the existing canonical passive-layout10 hold. Full transition role is known, but new evidence does not distinguish actual component purpose without ordinal alias.
+data	data_ov012_0213752c		drop	Whole25-byte owner combines16-byte text-slot transition preset,6-byte action-focus row ranges/defaults and3-byte layout-focus columns. All subroles are now explicit, but no intrinsic single owner/type or homogeneous table role is proved.
+data	data_ov012_02137545		drop	Only first16 of19 linked bytes are copied to the text-slot-to-keyboard column lookup. Last3 remain unclassified; do not call them padding or include them in the lookup.
+data	data_ov012_021375c4		drop	Existing checked split left this separate anonymous4-byte BSS tail before gNameEntryWindow. No current qualified base/interior reference or whole runtime role is established.

@@ -1,0 +1,4389 @@
+{
+  "status": "PASS_ALL15_EXTENTS_AND_ROLES_ONE_WHOLE_DESCRIPTOR_ARRAY14HOLDS",
+  "metadata": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/metadata.json",
+    "sha256": "650e6bc0cb6585a00801fc3ac29dd2b98c1ec7b6912622232195717c90a69635",
+    "bytes": 143715
+  },
+  "rows": [
+    {
+      "owner": "data_ov012_02137494",
+      "module": "ov012",
+      "address": 34829460,
+      "linked_bytes": 2,
+      "linked_end": 34829462,
+      "graph_approximate_bytes": 2,
+      "kind": "data",
+      "nm_type": "N",
+      "linked_row": "02137494 00000002 N data_ov012_02137494",
+      "incoming": [
+        {
+          "owner": "NameEntry_SetKeyboardGridVariant",
+          "module": "ov012",
+          "address": 34817700,
+          "site": 34817764,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        },
+        {
+          "owner": "NameEntry_UpdateLayoutSelectorVisuals",
+          "module": "ov012",
+          "address": 34819892,
+          "site": 34820020,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        },
+        {
+          "owner": "NameEntry_SetKeyboardLayout",
+          "module": "ov012",
+          "address": 34825020,
+          "site": 34825180,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        }
+      ],
+      "outgoing": [],
+      "decision": "hold",
+      "reason": "Two-byte owner begins the first of three16-byte layout records. Lowbyte is variant limit, while secondbyte is unclassified; indexing traverses siblings past this owner.",
+      "access": "7494+16*layout lowu8; selection/active visual pairs at record+8/+12.",
+      "original_storage_sha256": "99be5efb88ca2013bd8e4eb035fd42d5245468fe9afa70d8ba9c1c419a48c4e8"
+    },
+    {
+      "owner": "data_ov012_0213746c",
+      "module": "ov012",
+      "address": 34829420,
+      "linked_bytes": 2,
+      "linked_end": 34829422,
+      "graph_approximate_bytes": 2,
+      "kind": "data",
+      "nm_type": "N",
+      "linked_row": "0213746c 00000002 N data_ov012_0213746c",
+      "incoming": [
+        {
+          "owner": "NameEntry_UpdateActionVisuals",
+          "module": "ov012",
+          "address": 34821152,
+          "site": 34821356,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        },
+        {
+          "owner": "NameEntry_NavigateInputFocus",
+          "module": "ov012",
+          "address": 34826080,
+          "site": 34827084,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        }
+      ],
+      "outgoing": [],
+      "decision": "hold",
+      "reason": "Two-byte owner contains count byte and an unclassified byte at the start of two20-byte action visual records. It is also an address anchor for computed+d0/+d6 focus tables outside this owner.",
+      "access": "746c+20*i,countu8; record+4+8*variant has four visualu16 IDs; +d0/+d6 reach753c/7542.",
+      "original_storage_sha256": "47dc540c94ceb704a23875c11273e16bb0b8a87aed84de911f2133568115f254"
+    },
+    {
+      "owner": "data_ov012_02137496",
+      "module": "ov012",
+      "address": 34829462,
+      "linked_bytes": 4,
+      "linked_end": 34829466,
+      "graph_approximate_bytes": 4,
+      "kind": "data",
+      "nm_type": "N",
+      "linked_row": "02137496 00000004 N data_ov012_02137496",
+      "incoming": [
+        {
+          "owner": "NameEntry_PrepareKeyboardCell",
+          "module": "ov012",
+          "address": 34817388,
+          "site": 34817656,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        },
+        {
+          "owner": "NameEntry_GetKeyboardMessageId",
+          "module": "ov012",
+          "address": 34819380,
+          "site": 34819488,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        }
+      ],
+      "outgoing": [],
+      "decision": "hold",
+      "reason": "Four-byte owner contains first-layout message-base words, but actual keyboard consumers address16-byte-strided records through the same anchor. No whole cross-layout array ownership.",
+      "access": "7496+16*layout+2*variant,readu16,then add row-major cell index with original narrowing.",
+      "original_storage_sha256": "99599c8b16171ba2f134b20091935c2d805d305779793fa6427e56b7e2c8c739"
+    },
+    {
+      "owner": "data_ov012_02137558",
+      "module": "ov012",
+      "address": 34829656,
+      "linked_bytes": 64,
+      "linked_end": 34829720,
+      "graph_approximate_bytes": 72,
+      "kind": "data",
+      "nm_type": "N",
+      "linked_row": "02137558 00000040 N data_ov012_02137558",
+      "incoming": [
+        {
+          "owner": "NameEntry_HandleWindowMessage",
+          "module": "ov012",
+          "address": 34827848,
+          "site": 34829300,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "gNameEntryResourceLoadName",
+          "module": "ov012",
+          "site": 34829660,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ],
+      "decision": "keep",
+      "reason": "Exactly64 linked rodata bytes are eight8-byte resource-load descriptors supplied with count8 by NameEntry_HandleWindowMessage and fully traversed by the complete resource loader. Each record preserves type/option/payload and unclassified internal bytes; no descriptor subtype, successful load, lifetime or new extent/type claim.",
+      "access": "7558+8*i,typeu8+0,optionu8+1,payloadu32+4;i0..7; bytes+2/+3 unclassified internal fields.",
+      "original_storage_sha256": "c8d55ff1783b6623434b097bf7b03ead7e3fefdd8c83f3e07b17012a63dcb7ef"
+    },
+    {
+      "owner": "data_ov012_0213745c",
+      "module": "ov012",
+      "address": 34829404,
+      "linked_bytes": 2,
+      "linked_end": 34829406,
+      "graph_approximate_bytes": 2,
+      "kind": "data",
+      "nm_type": "N",
+      "linked_row": "0213745c 00000002 N data_ov012_0213745c",
+      "incoming": [
+        {
+          "owner": "CharaMake_ApplyChoiceResult",
+          "module": "ov012",
+          "address": 34813496,
+          "site": 34813784,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        }
+      ],
+      "outgoing": [],
+      "decision": "hold",
+      "reason": "Two-byte export is first u16 message-ID field at4-byte stride in the CharaMake choice-result pair records. Indexed reads cross the successor at745e; this is not a whole table owner.",
+      "access": "745c+4*choice,readu16; stored at state+1c.",
+      "original_storage_sha256": "72b2d48e983d726be781fc39765fb58e020ee4a966f154dd77e9cb14fb0c427a"
+    },
+    {
+      "owner": "data_ov012_0213745e",
+      "module": "ov012",
+      "address": 34829406,
+      "linked_bytes": 14,
+      "linked_end": 34829420,
+      "graph_approximate_bytes": 14,
+      "kind": "data",
+      "nm_type": "N",
+      "linked_row": "0213745e 0000000e N data_ov012_0213745e",
+      "incoming": [
+        {
+          "owner": "CharaMake_ApplyChoiceResult",
+          "module": "ov012",
+          "address": 34813496,
+          "site": 34813788,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        }
+      ],
+      "outgoing": [],
+      "decision": "hold",
+      "reason": "Fourteen-byte physical owner begins at the second u16 of the interleaved choice-result pairs. It contains that field plus later paired records, not a homogeneous second-message array.",
+      "access": "745e+4*choice,readu16; stored at state+1e; no choice-range repair.",
+      "original_storage_sha256": "df953017c17a66194f5332ae6919845baca845af07a3e6300973d90bd3a17a6f"
+    },
+    {
+      "owner": "data_ov012_0213746e",
+      "module": "ov012",
+      "address": 34829422,
+      "linked_bytes": 2,
+      "linked_end": 34829424,
+      "graph_approximate_bytes": 2,
+      "kind": "data",
+      "nm_type": "N",
+      "linked_row": "0213746e 00000002 N data_ov012_0213746e",
+      "incoming": [
+        {
+          "owner": "NameEntry_UpdateActionVisuals",
+          "module": "ov012",
+          "address": 34821152,
+          "site": 34821352,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        }
+      ],
+      "outgoing": [],
+      "decision": "hold",
+      "reason": "Two-byte owner is only first hidden-element ID in the two20-byte action records. A whole strided-array label would exceed its declared physical interval.",
+      "access": "746e+20*i,readu16,UiElement_FindById then hide; i0..1.",
+      "original_storage_sha256": "bf60e4349cace6bce0d552e8d783428db66d0d649bd9e430a3627e2ee14ac839"
+    },
+    {
+      "owner": "data_ov012_02137470",
+      "module": "ov012",
+      "address": 34829424,
+      "linked_bytes": 36,
+      "linked_end": 34829460,
+      "graph_approximate_bytes": 36,
+      "kind": "data",
+      "nm_type": "N",
+      "linked_row": "02137470 00000024 N data_ov012_02137470",
+      "incoming": [
+        {
+          "owner": "NameEntry_AddActionHitRects",
+          "module": "ov012",
+          "address": 34822032,
+          "site": 34822180,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        }
+      ],
+      "outgoing": [],
+      "decision": "hold",
+      "reason": "Thirty-six-byte owner starts at+4 of the40-byte action record pair, covering16bytes of record0 and all20 of record1. Visual/count/hidden-ID and hit-input uses are mixed, not a homogeneous hit-ID table.",
+      "access": "7470+20*i hit-elementu16,i0..1; coindexed visual and count accesses rooted746c.",
+      "original_storage_sha256": "04fcb0f92a8fd12c3f96aa99e6054ce683a9be31ecd06eb8d1ed070b7794ca67"
+    },
+    {
+      "owner": "data_ov012_0213749a",
+      "module": "ov012",
+      "address": 34829466,
+      "linked_bytes": 2,
+      "linked_end": 34829468,
+      "graph_approximate_bytes": 2,
+      "kind": "data",
+      "nm_type": "N",
+      "linked_row": "0213749a 00000002 N data_ov012_0213749a",
+      "incoming": [
+        {
+          "owner": "NameEntry_UpdateLayoutSelectorVisuals",
+          "module": "ov012",
+          "address": 34819892,
+          "site": 34820016,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        }
+      ],
+      "outgoing": [],
+      "decision": "hold",
+      "reason": "Two-byte owner is only first hidden-element ID at+6 of the layout record group. Three16-byte-stride reads do not make a whole2-byte table.",
+      "access": "749a+16*i,readu16,hide corresponding element;i0..2.",
+      "original_storage_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7"
+    },
+    {
+      "owner": "data_ov012_0213749c",
+      "module": "ov012",
+      "address": 34829468,
+      "linked_bytes": 40,
+      "linked_end": 34829508,
+      "graph_approximate_bytes": 40,
+      "kind": "data",
+      "nm_type": "N",
+      "linked_row": "0213749c 00000028 N data_ov012_0213749c",
+      "incoming": [
+        {
+          "owner": "NameEntry_AddLayoutSelectorHitRects",
+          "module": "ov012",
+          "address": 34820484,
+          "site": 34820628,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        }
+      ],
+      "outgoing": [],
+      "decision": "hold",
+      "reason": "Forty-byte owner starts at+8 into the three16-byte layout records:8bytes of first row and two whole rows. Hit-ID and visual/layout/message data are mixed.",
+      "access": "749c+16*i,hit-elementu16;i0..2; visual pairs also use this physical span.",
+      "original_storage_sha256": "13abf71f323c5a42e3b887d680f991adbafeb89252107764cf11ffe2dd8400aa"
+    },
+    {
+      "owner": "data_ov012_021374c4",
+      "module": "ov012",
+      "address": 34829508,
+      "linked_bytes": 16,
+      "linked_end": 34829524,
+      "graph_approximate_bytes": 16,
+      "kind": "data",
+      "nm_type": "N",
+      "linked_row": "021374c4 00000010 N data_ov012_021374c4",
+      "incoming": [
+        {
+          "owner": "NameEntry_HandleLayout0WindowMessage",
+          "module": "ov012",
+          "address": 34816472,
+          "site": 34816816,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        }
+      ],
+      "outgoing": [],
+      "decision": "hold",
+      "reason": "Complete16-byte two-slot preset remains the existing canonical passive-layout0 hold. Complete copy and ConfigureTransitions use are exact; no newly proved distinct visual/component purpose.",
+      "access": "Complete16-byte copy to local preset,slots at0/+8; equal bytes at distinct addresses retained.",
+      "original_storage_sha256": "033829a4edb042a29e4d19505b456fb6dba3b9f88c0a46a25bd945585efcade5"
+    },
+    {
+      "owner": "data_ov012_021374fc",
+      "module": "ov012",
+      "address": 34829564,
+      "linked_bytes": 16,
+      "linked_end": 34829580,
+      "graph_approximate_bytes": 16,
+      "kind": "data",
+      "nm_type": "N",
+      "linked_row": "021374fc 00000010 N data_ov012_021374fc",
+      "incoming": [
+        {
+          "owner": "NameEntry_HandleLayout10WindowMessage",
+          "module": "ov012",
+          "address": 34819492,
+          "site": 34819836,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        }
+      ],
+      "outgoing": [],
+      "decision": "hold",
+      "reason": "Complete16-byte two-slot preset remains the existing canonical passive-layout10 hold. Full transition role is known, but new evidence does not distinguish actual component purpose without ordinal alias.",
+      "access": "Complete16-byte copy to local preset,slots at0/+8; no whole-handler taxonomy inferred.",
+      "original_storage_sha256": "033829a4edb042a29e4d19505b456fb6dba3b9f88c0a46a25bd945585efcade5"
+    },
+    {
+      "owner": "data_ov012_0213752c",
+      "module": "ov012",
+      "address": 34829612,
+      "linked_bytes": 25,
+      "linked_end": 34829637,
+      "graph_approximate_bytes": 25,
+      "kind": "data",
+      "nm_type": "N",
+      "linked_row": "0213752c 00000019 N data_ov012_0213752c",
+      "incoming": [
+        {
+          "owner": "NameEntry_HandleTextSlotsMessage",
+          "module": "ov012",
+          "address": 34824044,
+          "site": 34824712,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        }
+      ],
+      "outgoing": [],
+      "decision": "hold",
+      "reason": "Whole25-byte owner combines16-byte text-slot transition preset,6-byte action-focus row ranges/defaults and3-byte layout-focus columns. All subroles are now explicit, but no intrinsic single owner/type or homogeneous table role is proved.",
+      "access": "752c..753c copied16;753c..7542 copied6 from746c+d0;7542..7545 copied3 from746c+d6.",
+      "original_storage_sha256": "e7289e8f7b7b3203fe8098cd739999dd283c9bb742337f4d690dcfa7ffb3628d"
+    },
+    {
+      "owner": "data_ov012_02137545",
+      "module": "ov012",
+      "address": 34829637,
+      "linked_bytes": 19,
+      "linked_end": 34829656,
+      "graph_approximate_bytes": 19,
+      "kind": "data",
+      "nm_type": "N",
+      "linked_row": "02137545 00000013 N data_ov012_02137545",
+      "incoming": [
+        {
+          "owner": "NameEntry_NavigateInputFocus",
+          "module": "ov012",
+          "address": 34826080,
+          "site": 34827088,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false,
+          "is_function": true
+        }
+      ],
+      "outgoing": [],
+      "decision": "hold",
+      "reason": "Only first16 of19 linked bytes are copied to the text-slot-to-keyboard column lookup. Last3 remain unclassified; do not call them padding or include them in the lookup.",
+      "access": "7545..7555 copied16,readtab[sourceFocus] on sourceGroup3;7555..7558 unclassified.",
+      "original_storage_sha256": "b36f5b45485c11206b6ec78011a0db612f3d2f07283178556d4b46bd98f3c518"
+    },
+    {
+      "owner": "data_ov012_021375c4",
+      "module": "ov012",
+      "address": 34829764,
+      "linked_bytes": 4,
+      "linked_end": 34829768,
+      "graph_approximate_bytes": 4,
+      "kind": "bss",
+      "nm_type": "N",
+      "linked_row": "021375c4 00000004 N data_ov012_021375c4",
+      "incoming": [],
+      "outgoing": [],
+      "decision": "hold",
+      "reason": "Existing checked split left this separate anonymous4-byte BSS tail before gNameEntryWindow. No current qualified base/interior reference or whole runtime role is established.",
+      "access": "No direct configured or graph references. Absence does not prove unused or padding.",
+      "original_storage_sha256": null
+    }
+  ],
+  "models": [
+    {
+      "owner": "CharaMake_ApplyChoiceResult",
+      "source": {
+        "path": "src/ov012/CharaMake_ApplyChoiceResult.c",
+        "sha256": "125c9b84a9a9743c32e958e906f90637edb3e2b2221bbe9f0aeacb69136b295d",
+        "bytes": 1778
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/ov012/CharaMake_ApplyChoiceResult.c",
+        "sha256": "125c9b84a9a9743c32e958e906f90637edb3e2b2221bbe9f0aeacb69136b295d",
+        "bytes": 1778
+      },
+      "authority_candidates": [
+        {
+          "owner": "CharaMake_ApplyChoiceResult",
+          "proof": {
+            "path": "build/research/names/naming-pass1/charamake_locals_01_root_apply/receipt.json",
+            "sha256": "61bd3337e87fc3ee3961247ad74a27674e1125dfc6b7330e6d73101b24db7e52",
+            "bytes": 4086
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/charamake_locals_01_root_apply/scratch/ov012/CharaMake_ApplyChoiceResult.c",
+            "sha256": "125c9b84a9a9743c32e958e906f90637edb3e2b2221bbe9f0aeacb69136b295d",
+            "bytes": 1778
+          },
+          "current": {
+            "path": "src/ov012/CharaMake_ApplyChoiceResult.c",
+            "sha256": "125c9b84a9a9743c32e958e906f90637edb3e2b2221bbe9f0aeacb69136b295d",
+            "bytes": 1778
+          },
+          "eligible": true,
+          "basis": "Exact Root applied scoped scratch/native output through accepted global aliases."
+        }
+      ]
+    },
+    {
+      "owner": "HitRects_Add",
+      "source": {
+        "path": "src/main/HitRects_Add.c",
+        "sha256": "d6f0b6e7ed8a1f9dc7e642e4d85dcb0603308c938dadd6b9895396abac1d6da3",
+        "bytes": 454
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/main/HitRects_Add.c",
+        "sha256": "d6f0b6e7ed8a1f9dc7e642e4d85dcb0603308c938dadd6b9895396abac1d6da3",
+        "bytes": 454
+      },
+      "authority_candidates": [
+        {
+          "owner": "HitRects_Add",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/proofs.json",
+            "sha256": "a9435aa989b4e95d5d504ab1b6fa8ffa392bd58627101325f6aecdeefac2fa29",
+            "bytes": 18542
+          },
+          "prior_model": {
+            "owner": "HitRects_Add",
+            "source": {
+              "path": "src/main/HitRects_Add.c",
+              "sha256": "d6f0b6e7ed8a1f9dc7e642e4d85dcb0603308c938dadd6b9895396abac1d6da3",
+              "bytes": 454
+            },
+            "source_copy": {
+              "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/sources/src/main/HitRects_Add.c",
+              "sha256": "d6f0b6e7ed8a1f9dc7e642e4d85dcb0603308c938dadd6b9895396abac1d6da3",
+              "bytes": 454
+            },
+            "brief": {
+              "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/receipts/build/research/names/naming-pass1/ov012_remaining_01_window_support/HitRects_Add.txt",
+              "sha256": "d9967bbca16869119bd8ddac9c8d98b51def06bf7bd019520b91278c8e7fa9f8",
+              "bytes": 520
+            },
+            "authority": {
+              "path": "build/research/names/naming-pass1/ov012_remaining_01_window_support/receipt.json",
+              "sha256": "81cb9ad7d2a4a4c96a73289e926d4cc5579137ee6358b9199217e73bcdccbc7e",
+              "bytes": 2202
+            },
+            "module": "main",
+            "address": "0x20ca730",
+            "size": 132,
+            "ROM": {
+              "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/ROM/main/HitRects_Add.bin",
+              "sha256": "3e419a963df274e6ecd636bafb7b0b59aa0eb2137a346d5f0ed27524a16e913c",
+              "bytes": 132
+            },
+            "outgoing": []
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/sources/src/main/HitRects_Add.c",
+            "sha256": "d6f0b6e7ed8a1f9dc7e642e4d85dcb0603308c938dadd6b9895396abac1d6da3",
+            "bytes": 454
+          },
+          "current": {
+            "path": "src/main/HitRects_Add.c",
+            "sha256": "d6f0b6e7ed8a1f9dc7e642e4d85dcb0603308c938dadd6b9895396abac1d6da3",
+            "bytes": 454
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "NameEntry_AddActionHitRects",
+      "source": {
+        "path": "src/ov012/NameEntry_AddActionHitRects.c",
+        "sha256": "5f0b475cb66cb7f97ea53459c0721f4f9619b4600d91819a39cfcb0dcf601f1a",
+        "bytes": 896
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/ov012/NameEntry_AddActionHitRects.c",
+        "sha256": "5f0b475cb66cb7f97ea53459c0721f4f9619b4600d91819a39cfcb0dcf601f1a",
+        "bytes": 896
+      },
+      "authority_candidates": [
+        {
+          "owner": "NameEntry_AddActionHitRects",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/proofs.json",
+            "sha256": "a9435aa989b4e95d5d504ab1b6fa8ffa392bd58627101325f6aecdeefac2fa29",
+            "bytes": 18542
+          },
+          "prior_model": {
+            "owner": "NameEntry_AddActionHitRects",
+            "source": {
+              "path": "src/ov012/NameEntry_AddActionHitRects.c",
+              "sha256": "5f0b475cb66cb7f97ea53459c0721f4f9619b4600d91819a39cfcb0dcf601f1a",
+              "bytes": 896
+            },
+            "source_copy": {
+              "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/sources/src/ov012/NameEntry_AddActionHitRects.c",
+              "sha256": "5f0b475cb66cb7f97ea53459c0721f4f9619b4600d91819a39cfcb0dcf601f1a",
+              "bytes": 896
+            },
+            "brief": {
+              "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/receipts/build/research/names/naming-pass1/ov012_input_tables_01/current/NameEntry_AddActionHitRects.txt",
+              "sha256": "113a38d41003a8e58e88e9bc313245afe4da2f31268e962ee1c684f1bf3ec0a5",
+              "bytes": 553
+            },
+            "authority": {
+              "path": "build/research/names/naming-pass1/ov012_input_tables_01/current/receipt.json",
+              "sha256": "ebc4c89c800b7b92c3c5719bd2852d4c4020fe20b04a8d1fcd66bba7e286c8b4",
+              "bytes": 948
+            },
+            "module": "ov012",
+            "address": "0x2135790",
+            "size": 152,
+            "ROM": {
+              "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/ROM/ov012/NameEntry_AddActionHitRects.bin",
+              "sha256": "eea5b6c511c168e6caf041e43c756a7ed6d67495ce3b37d1a1c3242a4b701970",
+              "bytes": 152
+            },
+            "outgoing": [
+              {
+                "site": "0x21357c4",
+                "word": "0xebfdf02f",
+                "target": "UiElement_FindById",
+                "module": "main",
+                "address": "0x20b1888",
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "site": "0x213580c",
+                "word": "0xebfe53c7",
+                "target": "HitRects_Add",
+                "module": "main",
+                "address": "0x20ca730",
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "site": "0x2135824",
+                "word": "0x2137470",
+                "target": "data_ov012_02137470",
+                "module": "ov012",
+                "address": "0x2137470",
+                "kind": "load",
+                "ambiguous": false
+              }
+            ]
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/sources/src/ov012/NameEntry_AddActionHitRects.c",
+            "sha256": "5f0b475cb66cb7f97ea53459c0721f4f9619b4600d91819a39cfcb0dcf601f1a",
+            "bytes": 896
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_AddActionHitRects.c",
+            "sha256": "5f0b475cb66cb7f97ea53459c0721f4f9619b4600d91819a39cfcb0dcf601f1a",
+            "bytes": 896
+          },
+          "eligible": true
+        },
+        {
+          "owner": "NameEntry_AddActionHitRects",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models.json",
+            "sha256": "e2d5ce248e20e7c4b3e9794dab8339dffb5c73395b9fa4e12a422b3ea3427691",
+            "bytes": 41821
+          },
+          "prior_model": {
+            "owner": "func_ov012_02135790",
+            "module": "ov012",
+            "start": "0x2135790",
+            "bytes": 152,
+            "raw": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/rom/ov012/func_ov012_02135790.bin",
+              "sha256": "eea5b6c511c168e6caf041e43c756a7ed6d67495ce3b37d1a1c3242a4b701970",
+              "bytes": 152
+            },
+            "source": {
+              "path": "src/ov012/func_ov012_02135790.c",
+              "sha256": "8f7cdb09459c90c176af33e71ebbe540001b4e5fc8150e237c9938d3836e0089",
+              "bytes": 888
+            },
+            "source_capture": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/src/ov012/func_ov012_02135790.c",
+              "sha256": "8f7cdb09459c90c176af33e71ebbe540001b4e5fc8150e237c9938d3836e0089",
+              "bytes": 888
+            },
+            "brief": {
+              "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02135790.txt",
+              "sha256": "2253d5e8f32e610c9974f71273a0d9223844e8404a033954759ec1a0ac9163b3",
+              "bytes": 505
+            },
+            "brief_capture": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02135790.txt",
+              "sha256": "2253d5e8f32e610c9974f71273a0d9223844e8404a033954759ec1a0ac9163b3",
+              "bytes": 505
+            },
+            "receipt": {
+              "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+              "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+              "bytes": 10366
+            },
+            "basis": "Fresh exact current native MATCH"
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/src/ov012/func_ov012_02135790.c",
+            "sha256": "8f7cdb09459c90c176af33e71ebbe540001b4e5fc8150e237c9938d3836e0089",
+            "bytes": 888
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_AddActionHitRects.c",
+            "sha256": "5f0b475cb66cb7f97ea53459c0721f4f9619b4600d91819a39cfcb0dcf601f1a",
+            "bytes": 896
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "NameEntry_AddLayoutSelectorHitRects",
+      "source": {
+        "path": "src/ov012/NameEntry_AddLayoutSelectorHitRects.c",
+        "sha256": "b0d578f76e2c115b6235342412d56efaa340b219ba7819d94da5002d41883923",
+        "bytes": 903
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/ov012/NameEntry_AddLayoutSelectorHitRects.c",
+        "sha256": "b0d578f76e2c115b6235342412d56efaa340b219ba7819d94da5002d41883923",
+        "bytes": 903
+      },
+      "authority_candidates": [
+        {
+          "owner": "NameEntry_AddLayoutSelectorHitRects",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/proofs.json",
+            "sha256": "a9435aa989b4e95d5d504ab1b6fa8ffa392bd58627101325f6aecdeefac2fa29",
+            "bytes": 18542
+          },
+          "prior_model": {
+            "owner": "NameEntry_AddLayoutSelectorHitRects",
+            "source": {
+              "path": "src/ov012/NameEntry_AddLayoutSelectorHitRects.c",
+              "sha256": "b0d578f76e2c115b6235342412d56efaa340b219ba7819d94da5002d41883923",
+              "bytes": 903
+            },
+            "source_copy": {
+              "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/sources/src/ov012/NameEntry_AddLayoutSelectorHitRects.c",
+              "sha256": "b0d578f76e2c115b6235342412d56efaa340b219ba7819d94da5002d41883923",
+              "bytes": 903
+            },
+            "brief": {
+              "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/receipts/build/research/names/naming-pass1/ov012_input_tables_01/current/NameEntry_AddLayoutSelectorHitRects.txt",
+              "sha256": "072a713217ce66f728a7b3e37769752c2224d55854bc675d7d8b0d1aabd3c4e3",
+              "bytes": 553
+            },
+            "authority": {
+              "path": "build/research/names/naming-pass1/ov012_input_tables_01/current/receipt.json",
+              "sha256": "ebc4c89c800b7b92c3c5719bd2852d4c4020fe20b04a8d1fcd66bba7e286c8b4",
+              "bytes": 948
+            },
+            "module": "ov012",
+            "address": "0x2135184",
+            "size": 148,
+            "ROM": {
+              "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/ROM/ov012/NameEntry_AddLayoutSelectorHitRects.bin",
+              "sha256": "b0af5a651520b6622879d455d355224f2aea0e85efe41e98d7e5e1ec26f37f38",
+              "bytes": 148
+            },
+            "outgoing": [
+              {
+                "site": "0x21351b4",
+                "word": "0xebfdf1b3",
+                "target": "UiElement_FindById",
+                "module": "main",
+                "address": "0x20b1888",
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "site": "0x21351fc",
+                "word": "0xebfe554b",
+                "target": "HitRects_Add",
+                "module": "main",
+                "address": "0x20ca730",
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "site": "0x2135214",
+                "word": "0x213749c",
+                "target": "data_ov012_0213749c",
+                "module": "ov012",
+                "address": "0x213749c",
+                "kind": "load",
+                "ambiguous": false
+              }
+            ]
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/sources/src/ov012/NameEntry_AddLayoutSelectorHitRects.c",
+            "sha256": "b0d578f76e2c115b6235342412d56efaa340b219ba7819d94da5002d41883923",
+            "bytes": 903
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_AddLayoutSelectorHitRects.c",
+            "sha256": "b0d578f76e2c115b6235342412d56efaa340b219ba7819d94da5002d41883923",
+            "bytes": 903
+          },
+          "eligible": true
+        },
+        {
+          "owner": "NameEntry_AddLayoutSelectorHitRects",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models.json",
+            "sha256": "e2d5ce248e20e7c4b3e9794dab8339dffb5c73395b9fa4e12a422b3ea3427691",
+            "bytes": 41821
+          },
+          "prior_model": {
+            "owner": "func_ov012_02135184",
+            "module": "ov012",
+            "start": "0x2135184",
+            "bytes": 148,
+            "raw": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/rom/ov012/func_ov012_02135184.bin",
+              "sha256": "b0af5a651520b6622879d455d355224f2aea0e85efe41e98d7e5e1ec26f37f38",
+              "bytes": 148
+            },
+            "source": {
+              "path": "src/ov012/func_ov012_02135184.c",
+              "sha256": "995af77c691f75c0bad33826920bb6b928a8ea7b2a4cad815717dc29b96f6784",
+              "bytes": 887
+            },
+            "source_capture": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/src/ov012/func_ov012_02135184.c",
+              "sha256": "995af77c691f75c0bad33826920bb6b928a8ea7b2a4cad815717dc29b96f6784",
+              "bytes": 887
+            },
+            "brief": {
+              "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02135184.txt",
+              "sha256": "2de2e9e1f797336386ec7f9bd4d96b395184813b229b3a84e642ac43d6c8db1b",
+              "bytes": 505
+            },
+            "brief_capture": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02135184.txt",
+              "sha256": "2de2e9e1f797336386ec7f9bd4d96b395184813b229b3a84e642ac43d6c8db1b",
+              "bytes": 505
+            },
+            "receipt": {
+              "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+              "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+              "bytes": 10366
+            },
+            "basis": "Fresh exact current native MATCH"
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/src/ov012/func_ov012_02135184.c",
+            "sha256": "995af77c691f75c0bad33826920bb6b928a8ea7b2a4cad815717dc29b96f6784",
+            "bytes": 887
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_AddLayoutSelectorHitRects.c",
+            "sha256": "b0d578f76e2c115b6235342412d56efaa340b219ba7819d94da5002d41883923",
+            "bytes": 903
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "NameEntry_GetKeyboardMessageId",
+      "source": {
+        "path": "src/ov012/NameEntry_GetKeyboardMessageId.c",
+        "sha256": "cf37d255f930f8552a51509b4ed9f28fbf18c57f70500936a51a9e305438c79d",
+        "bytes": 423
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/ov012/NameEntry_GetKeyboardMessageId.c",
+        "sha256": "cf37d255f930f8552a51509b4ed9f28fbf18c57f70500936a51a9e305438c79d",
+        "bytes": 423
+      },
+      "authority_candidates": [
+        {
+          "owner": "NameEntry_GetKeyboardMessageId",
+          "proof": {
+            "path": "build/research/names/naming-pass1/name_entry_locals_01_root_apply/receipt.json",
+            "sha256": "dc1ecddb419c87fe5a15822b8a3092bcf8292c171adae4d2b9f673ccae913eb8",
+            "bytes": 7874
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/name_entry_locals_01_root_apply/scratch/ov012/NameEntry_GetKeyboardMessageId.c",
+            "sha256": "cf37d255f930f8552a51509b4ed9f28fbf18c57f70500936a51a9e305438c79d",
+            "bytes": 423
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_GetKeyboardMessageId.c",
+            "sha256": "cf37d255f930f8552a51509b4ed9f28fbf18c57f70500936a51a9e305438c79d",
+            "bytes": 423
+          },
+          "eligible": true,
+          "basis": "Exact Root applied scoped scratch/native output through accepted global aliases."
+        }
+      ]
+    },
+    {
+      "owner": "NameEntry_HandleLayout0WindowMessage",
+      "source": {
+        "path": "src/ov012/NameEntry_HandleLayout0WindowMessage.c",
+        "sha256": "8e5b118f7005ef79a2e9883ba201b3f2cf27d8096ed8af61bd52459231948462",
+        "bytes": 1439
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/ov012/NameEntry_HandleLayout0WindowMessage.c",
+        "sha256": "8e5b118f7005ef79a2e9883ba201b3f2cf27d8096ed8af61bd52459231948462",
+        "bytes": 1439
+      },
+      "authority_candidates": [
+        {
+          "owner": "NameEntry_HandleLayout0WindowMessage",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models.json",
+            "sha256": "e2d5ce248e20e7c4b3e9794dab8339dffb5c73395b9fa4e12a422b3ea3427691",
+            "bytes": 41821
+          },
+          "prior_model": {
+            "owner": "func_ov012_021341d8",
+            "module": "ov012",
+            "start": "0x21341d8",
+            "bytes": 352,
+            "raw": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/rom/ov012/func_ov012_021341d8.bin",
+              "sha256": "adc1b3ffe6f2535104e90a0f32f2bc6909321b62206c13ae6686f5f9329e5690",
+              "bytes": 352
+            },
+            "source": {
+              "path": "src/ov012/func_ov012_021341d8.c",
+              "sha256": "fe739e3d354e9f0f32ceece925621b2376191ff2b74056cd2036c649b07c1beb",
+              "bytes": 1422
+            },
+            "source_capture": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/src/ov012/func_ov012_021341d8.c",
+              "sha256": "fe739e3d354e9f0f32ceece925621b2376191ff2b74056cd2036c649b07c1beb",
+              "bytes": 1422
+            },
+            "brief": {
+              "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_021341d8.txt",
+              "sha256": "25690a2a84edcc1819dbef2218c2d21d61d830f08ee8d5b58d85e878e9096b73",
+              "bytes": 542
+            },
+            "brief_capture": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_021341d8.txt",
+              "sha256": "25690a2a84edcc1819dbef2218c2d21d61d830f08ee8d5b58d85e878e9096b73",
+              "bytes": 542
+            },
+            "receipt": {
+              "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+              "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+              "bytes": 10366
+            },
+            "basis": "Fresh exact current native MATCH"
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/src/ov012/func_ov012_021341d8.c",
+            "sha256": "fe739e3d354e9f0f32ceece925621b2376191ff2b74056cd2036c649b07c1beb",
+            "bytes": 1422
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_HandleLayout0WindowMessage.c",
+            "sha256": "8e5b118f7005ef79a2e9883ba201b3f2cf27d8096ed8af61bd52459231948462",
+            "bytes": 1439
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "NameEntry_HandleLayout10WindowMessage",
+      "source": {
+        "path": "src/ov012/NameEntry_HandleLayout10WindowMessage.c",
+        "sha256": "60353f784137192556677a2304579d0901438c7970fd56e84d5d5ca92d050842",
+        "bytes": 1594
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/ov012/NameEntry_HandleLayout10WindowMessage.c",
+        "sha256": "60353f784137192556677a2304579d0901438c7970fd56e84d5d5ca92d050842",
+        "bytes": 1594
+      },
+      "authority_candidates": [
+        {
+          "owner": "NameEntry_HandleLayout10WindowMessage",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models.json",
+            "sha256": "e2d5ce248e20e7c4b3e9794dab8339dffb5c73395b9fa4e12a422b3ea3427691",
+            "bytes": 41821
+          },
+          "prior_model": {
+            "owner": "func_ov012_02134da4",
+            "module": "ov012",
+            "start": "0x2134da4",
+            "bytes": 352,
+            "raw": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/rom/ov012/func_ov012_02134da4.bin",
+              "sha256": "d0cc66127b2388a67b66daca5d0bb26044ce825061fc3435e63b9c99eaaa952f",
+              "bytes": 352
+            },
+            "source": {
+              "path": "src/ov012/func_ov012_02134da4.c",
+              "sha256": "d2ec1335c1722995ed4b34c4c724bb452d629377b94ea094e0af5a17f306510f",
+              "bytes": 1576
+            },
+            "source_capture": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/src/ov012/func_ov012_02134da4.c",
+              "sha256": "d2ec1335c1722995ed4b34c4c724bb452d629377b94ea094e0af5a17f306510f",
+              "bytes": 1576
+            },
+            "brief": {
+              "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02134da4.txt",
+              "sha256": "274ee3ff62ddeb1bfec97b9d2fe70e4e461e73d6c1555e2e089ad283a3383ed8",
+              "bytes": 542
+            },
+            "brief_capture": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_02134da4.txt",
+              "sha256": "274ee3ff62ddeb1bfec97b9d2fe70e4e461e73d6c1555e2e089ad283a3383ed8",
+              "bytes": 542
+            },
+            "receipt": {
+              "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+              "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+              "bytes": 10366
+            },
+            "basis": "Fresh exact current native MATCH"
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/src/ov012/func_ov012_02134da4.c",
+            "sha256": "d2ec1335c1722995ed4b34c4c724bb452d629377b94ea094e0af5a17f306510f",
+            "bytes": 1576
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_HandleLayout10WindowMessage.c",
+            "sha256": "60353f784137192556677a2304579d0901438c7970fd56e84d5d5ca92d050842",
+            "bytes": 1594
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "NameEntry_HandleTextSlotsMessage",
+      "source": {
+        "path": "src/ov012/NameEntry_HandleTextSlotsMessage.c",
+        "sha256": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+        "bytes": 3535
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/ov012/NameEntry_HandleTextSlotsMessage.c",
+        "sha256": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+        "bytes": 3535
+      },
+      "authority_candidates": [
+        {
+          "owner": "NameEntry_HandleTextSlotsMessage",
+          "proof": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+            "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+            "bytes": 229687
+          },
+          "prior_model": {
+            "owner": "NameEntry_HandleTextSlotsMessage",
+            "path": "src/ov012/NameEntry_HandleTextSlotsMessage.c",
+            "reused_prior_model": {
+              "symbol": "func_ov012_02135f6c",
+              "source": {
+                "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/src/ov012/func_ov012_02135f6c.c",
+                "sha256": "c8301a7913183dd3e0761de5538a109d117412b6b8ce12c0cb61a64d3e080af7",
+                "bytes": 3504
+              },
+              "brief": {
+                "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs/func_ov012_02135f6c.txt",
+                "sha256": "03b3582fa27029c7bda67408dce9b55f95cc74072f86e209e6bf6cdf67e15d18",
+                "bytes": 520
+              },
+              "current_source": {
+                "path": "src/ov012/func_ov012_02135f6c.c",
+                "sha256": "c8301a7913183dd3e0761de5538a109d117412b6b8ce12c0cb61a64d3e080af7",
+                "bytes": 3504
+              },
+              "module": "ov012",
+              "address": "0x2135f6c",
+              "size": 676,
+              "rom_envelope": {
+                "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/rom/ov012/func_ov012_02135f6c.hex",
+                "sha256": "a66282422b7584d0ecf353e2836d34b21360f18dcd576dd3bc71aa021cd00252",
+                "bytes": 1353
+              }
+            },
+            "authority": "prior31 exact current applied24 composition in initial_capture_and_reuse",
+            "module": "ov012",
+            "address": "0x2135f6c",
+            "size": 676,
+            "source": {
+              "path": "src/ov012/NameEntry_HandleTextSlotsMessage.c",
+              "sha256": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+              "bytes": 3535
+            },
+            "source_copy": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/NameEntry_HandleTextSlotsMessage.c",
+              "sha256": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+              "bytes": 3535
+            },
+            "original_envelope": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/NameEntry_HandleTextSlotsMessage.bin",
+              "sha256": "b4ff95d9a48ab4c7444c44ace58f8de231072de9fab9f910ce4d83aeea6112dc",
+              "bytes": 676
+            },
+            "selected": false
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/NameEntry_HandleTextSlotsMessage.c",
+            "sha256": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+            "bytes": 3535
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_HandleTextSlotsMessage.c",
+            "sha256": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+            "bytes": 3535
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "NameEntry_HandleWindowMessage",
+      "source": {
+        "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+        "sha256": "fce7bc0bdabff47cab51b538794be502c4e217cb8eafc63c3c64eb82656c0e81",
+        "bytes": 7122
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/ov012/NameEntry_HandleWindowMessage.c",
+        "sha256": "fce7bc0bdabff47cab51b538794be502c4e217cb8eafc63c3c64eb82656c0e81",
+        "bytes": 7122
+      },
+      "authority_candidates": [
+        {
+          "owner": "NameEntry_HandleWindowMessage",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models.json",
+            "sha256": "e2d5ce248e20e7c4b3e9794dab8339dffb5c73395b9fa4e12a422b3ea3427691",
+            "bytes": 41821
+          },
+          "prior_model": {
+            "owner": "NameEntry_HandleWindowMessage",
+            "module": "ov012",
+            "start": "0x2136e48",
+            "bytes": 1460,
+            "raw": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/rom/ov012/NameEntry_HandleWindowMessage.bin",
+              "sha256": "1b970b4e2fdae10e5812efa88408b5a2228a00522dfec93d3df8cef8ba198b47",
+              "bytes": 1460
+            },
+            "source": {
+              "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+              "sha256": "9e03cd3925a2b21500e8c37557b13a5ef02018b411f112f6e7ab7b6ac8d86a12",
+              "bytes": 6966
+            },
+            "source_capture": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/src/ov012/NameEntry_HandleWindowMessage.c",
+              "sha256": "9e03cd3925a2b21500e8c37557b13a5ef02018b411f112f6e7ab7b6ac8d86a12",
+              "bytes": 6966
+            },
+            "prior_full_source": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/src/ov012/func_ov012_02136e48.c",
+              "sha256": "c37c805264caedc006de40cfa36487caa9a1bc107a6e91c395cea7170b49c881",
+              "bytes": 6796
+            },
+            "basis": "Previously certified full primary body with exact accepted-function-alias composition"
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/src/ov012/NameEntry_HandleWindowMessage.c",
+            "sha256": "9e03cd3925a2b21500e8c37557b13a5ef02018b411f112f6e7ab7b6ac8d86a12",
+            "bytes": 6966
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+            "sha256": "fce7bc0bdabff47cab51b538794be502c4e217cb8eafc63c3c64eb82656c0e81",
+            "bytes": 7122
+          },
+          "eligible": true
+        },
+        {
+          "owner": "NameEntry_HandleWindowMessage",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/complete_models_and_ABI.json",
+            "sha256": "4a92a6eaae3ab6ecf6a591f1b04ac96061a153959e183cad999abcf8372fafb2",
+            "bytes": 71289
+          },
+          "prior_model": {
+            "owner": "NameEntry_HandleWindowMessage",
+            "module": "ov012",
+            "address": "0x2136e48",
+            "size": 1460,
+            "source": {
+              "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+              "sha256": "4029683988dfc44d255c642df11a3e289ab707854aa1a2d05b42d0617b0047f0",
+              "bytes": 7104
+            },
+            "original_envelope": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/ROM/ov012/NameEntry_HandleWindowMessage.bin",
+              "sha256": "1b970b4e2fdae10e5812efa88408b5a2228a00522dfec93d3df8cef8ba198b47",
+              "bytes": 1460
+            },
+            "native_receipt": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_02/current/receipt.json",
+              "sha256": "f8397c5f499f9c28767b612f0125ee092dc4052a75bb3974665cf1d018ff9df0",
+              "bytes": 1595
+            },
+            "outgoing": [
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2136f1c",
+                "word": "0xebfeb83e",
+                "target": "ResourceLoad_Start",
+                "target_module": "main",
+                "target_address": "0x20e501c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2136f24",
+                "word": "0xebfd3624",
+                "target": "func_020847bc",
+                "target_module": "main",
+                "target_address": "0x20847bc",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2136f40",
+                "word": "0xebfdee11",
+                "target": "UiObj_SetRect",
+                "target_module": "main",
+                "target_address": "0x20b278c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2136f48",
+                "word": "0xebfded9e",
+                "target": "UiObj_ShowTree",
+                "target_module": "main",
+                "target_address": "0x20b25c8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2136f60",
+                "word": "0xebfeb8a2",
+                "target": "func_020e51f0",
+                "target_module": "main",
+                "target_address": "0x20e51f0",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2136f6c",
+                "word": "0xebfe4de4",
+                "target": "HitRects_Init",
+                "target_module": "main",
+                "target_address": "0x20ca704",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2136f78",
+                "word": "0xebfff4ee",
+                "target": "NameEntry_CreateLayout0Window",
+                "target_module": "ov012",
+                "target_address": "0x2134338",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2136f88",
+                "word": "0xebfff56b",
+                "target": "NameEntry_CreateModeTextWindow",
+                "target_module": "ov012",
+                "target_address": "0x213453c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2136fa4",
+                "word": "0xebfff745",
+                "target": "NameEntry_CreateKeyboardWindow",
+                "target_module": "ov012",
+                "target_address": "0x2134cc0",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2136fb4",
+                "word": "0xebfff7d2",
+                "target": "NameEntry_CreateLayout10Window",
+                "target_module": "ov012",
+                "target_address": "0x2134f04",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2136fd0",
+                "word": "0xebfff900",
+                "target": "NameEntry_CreateLayoutSelectorWindow",
+                "target_module": "ov012",
+                "target_address": "0x21353d8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2136fec",
+                "word": "0xebfffa75",
+                "target": "NameEntry_CreateActionWindow",
+                "target_module": "ov012",
+                "target_address": "0x21359c8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2137000",
+                "word": "0xebfffc82",
+                "target": "NameEntry_CreateTextSlotsWindow",
+                "target_module": "ov012",
+                "target_address": "0x2136210",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x213701c",
+                "word": "0xebfdaeb1",
+                "target": "Sound_PlayMenuEffect",
+                "target_module": "main",
+                "target_address": "0x20a2ae8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x21370a8",
+                "word": "0xebfe4e43",
+                "target": "HitRects_Register",
+                "target_module": "main",
+                "target_address": "0x20ca9bc",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x21370b4",
+                "word": "0xebfffc64",
+                "target": "NameEntry_SetInputBlocked",
+                "target_module": "ov012",
+                "target_address": "0x213624c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x21370bc",
+                "word": "0xebfffcff",
+                "target": "NameEntry_RefreshActionAvailability",
+                "target_module": "ov012",
+                "target_address": "0x21364c0",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x21370cc",
+                "word": "0xebfffd7b",
+                "target": "NameEntry_SetInputFocus",
+                "target_module": "ov012",
+                "target_address": "0x21366c0",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x21370ec",
+                "word": "0xebfe4e49",
+                "target": "HitRects_Unregister",
+                "target_module": "main",
+                "target_address": "0x20caa18",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x213716c",
+                "word": "0xebfff3ec",
+                "target": "NameEntry_PollChildDestruction",
+                "target_module": "ov012",
+                "target_address": "0x2134124",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x21371a0",
+                "word": "0xebfded2c",
+                "target": "UiObj_HideTree",
+                "target_module": "main",
+                "target_address": "0x20b2658",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x21371ac",
+                "word": "0xebffff0a",
+                "target": "NameEntry_PollPendingWindow",
+                "target_module": "ov012",
+                "target_address": "0x2136ddc",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x21371c4",
+                "word": "0xebfffe62",
+                "target": "NameEntry_ProcessInput",
+                "target_module": "ov012",
+                "target_address": "0x2136b54",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x21371e8",
+                "word": "0xebfffcf9",
+                "target": "NameEntry_DispatchInputCommand",
+                "target_module": "ov012",
+                "target_address": "0x21365d4",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2137304",
+                "word": "0xebfffd15",
+                "target": "NameEntry_NavigateInputFocus",
+                "target_module": "ov012",
+                "target_address": "0x2136760",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2137350",
+                "word": "0xebfdeb21",
+                "target": "UiObj_Destroy",
+                "target_module": "main",
+                "target_address": "0x20b1fdc",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2137374",
+                "word": "0xebfeb74f",
+                "target": "ResourceLoad_RequestDestroy",
+                "target_module": "main",
+                "target_address": "0x20e50b8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x2137394",
+                "word": "0xebfdeb10",
+                "target": "UiObj_Destroy",
+                "target_module": "main",
+                "target_address": "0x20b1fdc",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x21373b4",
+                "word": "0xebfd3508",
+                "target": "func_020847dc",
+                "target_module": "main",
+                "target_address": "0x20847dc",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x21373bc",
+                "word": "0xebfd350e",
+                "target": "func_020847fc",
+                "target_module": "main",
+                "target_address": "0x20847fc",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x21373d8",
+                "word": "0xebfded06",
+                "target": "Stub_ReturnZero",
+                "target_module": "main",
+                "target_address": "0x20b27f8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x21373f0",
+                "word": "0x21375c8",
+                "target": "gNameEntryWindow",
+                "target_module": "ov012",
+                "target_address": "0x21375c8",
+                "offset": 0,
+                "kind": "load",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x21373f4",
+                "word": "0x2137558",
+                "target": "data_ov012_02137558",
+                "target_module": "ov012",
+                "target_address": "0x2137558",
+                "offset": 0,
+                "kind": "load",
+                "ambiguous": false
+              },
+              {
+                "source": "NameEntry_HandleWindowMessage",
+                "module": "ov012",
+                "site": "0x21373f8",
+                "word": "0x21375b4",
+                "target": "data_ov012_021375b4",
+                "target_module": "ov012",
+                "target_address": "0x21375b4",
+                "offset": 0,
+                "kind": "load",
+                "ambiguous": false
+              }
+            ]
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/initial/src/ov012/NameEntry_HandleWindowMessage.c",
+            "sha256": "4029683988dfc44d255c642df11a3e289ab707854aa1a2d05b42d0617b0047f0",
+            "bytes": 7104
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+            "sha256": "fce7bc0bdabff47cab51b538794be502c4e217cb8eafc63c3c64eb82656c0e81",
+            "bytes": 7122
+          },
+          "eligible": true
+        },
+        {
+          "owner": "NameEntry_HandleWindowMessage",
+          "proof": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+            "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+            "bytes": 229687
+          },
+          "prior_model": {
+            "owner": "NameEntry_HandleWindowMessage",
+            "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+            "reused_prior_model": {
+              "symbol": "func_ov012_02136e48",
+              "source": {
+                "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/src/ov012/func_ov012_02136e48.c",
+                "sha256": "c37c805264caedc006de40cfa36487caa9a1bc107a6e91c395cea7170b49c881",
+                "bytes": 6796
+              },
+              "brief": {
+                "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/original/build/research/names/naming-pass1/ov012_recon_01_review8/current_briefs/func_ov012_02136e48.txt",
+                "sha256": "ee2701d9a7d97219056051735c7c5dc6ef1e1aa0b1736aa376a616529279d09d",
+                "bytes": 634
+              },
+              "current_source": {
+                "path": "src/ov012/func_ov012_02136e48.c",
+                "sha256": "c37c805264caedc006de40cfa36487caa9a1bc107a6e91c395cea7170b49c881",
+                "bytes": 6796
+              },
+              "module": "ov012",
+              "address": "0x2136e48",
+              "size": 1460,
+              "rom_envelope": {
+                "path": "build/research/names/naming-pass1/name_entry_recon_01_sdk/rom/ov012/func_ov012_02136e48.hex",
+                "sha256": "5cf4d76c6012a3fd8e4ad41a151ac2d5058629a40397777b2a8a565e5c7eedc6",
+                "bytes": 2921
+              }
+            },
+            "authority": "prior31 exact current applied24 composition in initial_capture_and_reuse",
+            "module": "ov012",
+            "address": "0x2136e48",
+            "size": 1460,
+            "source": {
+              "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+              "sha256": "4197d11815d090ee276c49249948e0452759a2b7bfb10dd4d30e79311d4826f3",
+              "bytes": 6874
+            },
+            "source_copy": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/NameEntry_HandleWindowMessage.c",
+              "sha256": "4197d11815d090ee276c49249948e0452759a2b7bfb10dd4d30e79311d4826f3",
+              "bytes": 6874
+            },
+            "original_envelope": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/NameEntry_HandleWindowMessage.bin",
+              "sha256": "1b970b4e2fdae10e5812efa88408b5a2228a00522dfec93d3df8cef8ba198b47",
+              "bytes": 1460
+            },
+            "selected": false
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/NameEntry_HandleWindowMessage.c",
+            "sha256": "4197d11815d090ee276c49249948e0452759a2b7bfb10dd4d30e79311d4826f3",
+            "bytes": 6874
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+            "sha256": "fce7bc0bdabff47cab51b538794be502c4e217cb8eafc63c3c64eb82656c0e81",
+            "bytes": 7122
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "NameEntry_NavigateInputFocus",
+      "source": {
+        "path": "src/ov012/NameEntry_NavigateInputFocus.c",
+        "sha256": "c3926d9def4717385a65fcb7ff5380164f7eb8a63ff2a82db8bc8607df3adf0d",
+        "bytes": 5292
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/ov012/NameEntry_NavigateInputFocus.c",
+        "sha256": "c3926d9def4717385a65fcb7ff5380164f7eb8a63ff2a82db8bc8607df3adf0d",
+        "bytes": 5292
+      },
+      "authority_candidates": [
+        {
+          "owner": "NameEntry_NavigateInputFocus",
+          "proof": {
+            "path": "build/research/names/naming-pass1/name_entry_locals_01_root_apply/receipt.json",
+            "sha256": "dc1ecddb419c87fe5a15822b8a3092bcf8292c171adae4d2b9f673ccae913eb8",
+            "bytes": 7874
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/name_entry_locals_01_root_apply/scratch/ov012/NameEntry_NavigateInputFocus.c",
+            "sha256": "c3926d9def4717385a65fcb7ff5380164f7eb8a63ff2a82db8bc8607df3adf0d",
+            "bytes": 5292
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_NavigateInputFocus.c",
+            "sha256": "c3926d9def4717385a65fcb7ff5380164f7eb8a63ff2a82db8bc8607df3adf0d",
+            "bytes": 5292
+          },
+          "eligible": true,
+          "basis": "Exact Root applied scoped scratch/native output through accepted global aliases."
+        }
+      ]
+    },
+    {
+      "owner": "NameEntry_PrepareKeyboardCell",
+      "source": {
+        "path": "src/ov012/NameEntry_PrepareKeyboardCell.c",
+        "sha256": "e1d0d75028b06ddf0257e0c8261c4a98c33b40e359233a191d9eccca0644e5da",
+        "bytes": 1056
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/ov012/NameEntry_PrepareKeyboardCell.c",
+        "sha256": "e1d0d75028b06ddf0257e0c8261c4a98c33b40e359233a191d9eccca0644e5da",
+        "bytes": 1056
+      },
+      "authority_candidates": [
+        {
+          "owner": "NameEntry_PrepareKeyboardCell",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models.json",
+            "sha256": "e2d5ce248e20e7c4b3e9794dab8339dffb5c73395b9fa4e12a422b3ea3427691",
+            "bytes": 41821
+          },
+          "prior_model": {
+            "owner": "func_ov012_0213456c",
+            "module": "ov012",
+            "start": "0x213456c",
+            "bytes": 272,
+            "raw": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/rom/ov012/func_ov012_0213456c.bin",
+              "sha256": "e4fcaac1d192271f75a6a0119938b251a4a7de662398df78b6e43cb7ad6d6990",
+              "bytes": 272
+            },
+            "source": {
+              "path": "src/ov012/func_ov012_0213456c.c",
+              "sha256": "4bcba28489e33cf9aa665331a34d85a58f47bcc7241a17280beb492e15c446f3",
+              "bytes": 1046
+            },
+            "source_capture": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/src/ov012/func_ov012_0213456c.c",
+              "sha256": "4bcba28489e33cf9aa665331a34d85a58f47bcc7241a17280beb492e15c446f3",
+              "bytes": 1046
+            },
+            "brief": {
+              "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_0213456c.txt",
+              "sha256": "83405260213d31775df0569a954269bd79eafa3c290ce7408e722e8518d7740c",
+              "bytes": 1122
+            },
+            "brief_capture": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/build/research/names/naming-pass1/ov012_remaining_01_current_briefs/func_ov012_0213456c.txt",
+              "sha256": "83405260213d31775df0569a954269bd79eafa3c290ce7408e722e8518d7740c",
+              "bytes": 1122
+            },
+            "receipt": {
+              "path": "build/research/names/naming-pass1/ov012_remaining_01_current_briefs/receipt.json",
+              "sha256": "06404b43c66bd68adab3a9f87a722b7b032417737caf7666a85c740e369b65f1",
+              "bytes": 10366
+            },
+            "basis": "Fresh exact current native MATCH"
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/src/ov012/func_ov012_0213456c.c",
+            "sha256": "4bcba28489e33cf9aa665331a34d85a58f47bcc7241a17280beb492e15c446f3",
+            "bytes": 1046
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_PrepareKeyboardCell.c",
+            "sha256": "e1d0d75028b06ddf0257e0c8261c4a98c33b40e359233a191d9eccca0644e5da",
+            "bytes": 1056
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "NameEntry_SetKeyboardGridVariant",
+      "source": {
+        "path": "src/ov012/NameEntry_SetKeyboardGridVariant.c",
+        "sha256": "99fd395c7b13674a7f5d32d936b183e92d1d517009e594834903f92e8197f072",
+        "bytes": 393
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/ov012/NameEntry_SetKeyboardGridVariant.c",
+        "sha256": "99fd395c7b13674a7f5d32d936b183e92d1d517009e594834903f92e8197f072",
+        "bytes": 393
+      },
+      "authority_candidates": [
+        {
+          "owner": "NameEntry_SetKeyboardGridVariant",
+          "proof": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+            "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+            "bytes": 229687
+          },
+          "prior_model": {
+            "owner": "func_ov012_021346a4",
+            "path": "src/ov012/func_ov012_021346a4.c",
+            "fresh_receipt": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_02_support/receipt.json",
+              "sha256": "ffced4750756daf83ea11bde318471edcae5ab92688b9375b3b532f26f356cc6",
+              "bytes": 5411
+            },
+            "brief": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_02_support/func_ov012_021346a4.brief.txt",
+              "sha256": "406c4f56d1a976e79d25b0dca17421e347052dac9aa843ddddf133784b36ae26",
+              "bytes": 519
+            },
+            "expected_sha256": "d3007d65f178f62fd2c6f8efdd8032ab53ef70e3f847dfb2744e6e6ea513118b",
+            "module": "ov012",
+            "address": "0x21346a4",
+            "size": 68,
+            "source": {
+              "path": "src/ov012/func_ov012_021346a4.c",
+              "sha256": "d3007d65f178f62fd2c6f8efdd8032ab53ef70e3f847dfb2744e6e6ea513118b",
+              "bytes": 380
+            },
+            "source_copy": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_021346a4.c",
+              "sha256": "d3007d65f178f62fd2c6f8efdd8032ab53ef70e3f847dfb2744e6e6ea513118b",
+              "bytes": 380
+            },
+            "original_envelope": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_021346a4.bin",
+              "sha256": "ab283322d6b67a3439509b842a8718f50034d349f2750d3b0b676f78f07a781d",
+              "bytes": 68
+            },
+            "selected": false
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_021346a4.c",
+            "sha256": "d3007d65f178f62fd2c6f8efdd8032ab53ef70e3f847dfb2744e6e6ea513118b",
+            "bytes": 380
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_SetKeyboardGridVariant.c",
+            "sha256": "99fd395c7b13674a7f5d32d936b183e92d1d517009e594834903f92e8197f072",
+            "bytes": 393
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "NameEntry_SetKeyboardLayout",
+      "source": {
+        "path": "src/ov012/NameEntry_SetKeyboardLayout.c",
+        "sha256": "bda28453a9c0b4d57f45ec4a53e152abfcd2dacd8f32b3fcc2eb7fe11a8fcbe2",
+        "bytes": 1659
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/ov012/NameEntry_SetKeyboardLayout.c",
+        "sha256": "bda28453a9c0b4d57f45ec4a53e152abfcd2dacd8f32b3fcc2eb7fe11a8fcbe2",
+        "bytes": 1659
+      },
+      "authority_candidates": [
+        {
+          "owner": "NameEntry_SetKeyboardLayout",
+          "proof": {
+            "path": "build/research/names/naming-pass1/name_entry_locals_01_root_apply/receipt.json",
+            "sha256": "dc1ecddb419c87fe5a15822b8a3092bcf8292c171adae4d2b9f673ccae913eb8",
+            "bytes": 7874
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/name_entry_locals_01_root_apply/scratch/ov012/NameEntry_SetKeyboardLayout.c",
+            "sha256": "bda28453a9c0b4d57f45ec4a53e152abfcd2dacd8f32b3fcc2eb7fe11a8fcbe2",
+            "bytes": 1659
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_SetKeyboardLayout.c",
+            "sha256": "bda28453a9c0b4d57f45ec4a53e152abfcd2dacd8f32b3fcc2eb7fe11a8fcbe2",
+            "bytes": 1659
+          },
+          "eligible": true,
+          "basis": "Exact Root applied scoped scratch/native output through accepted global aliases."
+        }
+      ]
+    },
+    {
+      "owner": "NameEntry_UpdateActionVisuals",
+      "source": {
+        "path": "src/ov012/NameEntry_UpdateActionVisuals.c",
+        "sha256": "d989b08f037fe0a721a0ac93b14a9b723dffc737f77c1b8ade0f37bd23690c4b",
+        "bytes": 1309
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/ov012/NameEntry_UpdateActionVisuals.c",
+        "sha256": "d989b08f037fe0a721a0ac93b14a9b723dffc737f77c1b8ade0f37bd23690c4b",
+        "bytes": 1309
+      },
+      "authority_candidates": [
+        {
+          "owner": "NameEntry_UpdateActionVisuals",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/proofs.json",
+            "sha256": "a9435aa989b4e95d5d504ab1b6fa8ffa392bd58627101325f6aecdeefac2fa29",
+            "bytes": 18542
+          },
+          "prior_model": {
+            "owner": "NameEntry_UpdateActionVisuals",
+            "source": {
+              "path": "src/ov012/NameEntry_UpdateActionVisuals.c",
+              "sha256": "d989b08f037fe0a721a0ac93b14a9b723dffc737f77c1b8ade0f37bd23690c4b",
+              "bytes": 1309
+            },
+            "source_copy": {
+              "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/sources/src/ov012/NameEntry_UpdateActionVisuals.c",
+              "sha256": "d989b08f037fe0a721a0ac93b14a9b723dffc737f77c1b8ade0f37bd23690c4b",
+              "bytes": 1309
+            },
+            "authority": {
+              "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/support_source_bridge.json",
+              "sha256": "56d627bba0bae069a1ad50fe963d45a42f4f4d2910e59db0fef5c1d2da56fe2f",
+              "bytes": 19249
+            },
+            "prior_native_authority": {},
+            "comparison": "exact complete current bytes equal certified complete58 source after already verified global identifier projection; no fresh compiler or inferred protocol witness",
+            "module": "ov012",
+            "address": "0x2135420",
+            "size": 208,
+            "ROM": {
+              "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/ROM/ov012/NameEntry_UpdateActionVisuals.bin",
+              "sha256": "1ed456bf813e7fcf96c431eabe7e801fbc49e0fd2c62fa09ba3dbf84fd85e1a5",
+              "bytes": 208
+            },
+            "outgoing": [
+              {
+                "site": "0x2135430",
+                "word": "0xebfdf114",
+                "target": "UiElement_FindById",
+                "module": "main",
+                "address": "0x20b1888",
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "site": "0x2135438",
+                "word": "0xebfde9c9",
+                "target": "UiElement_SetVisibleWithChildren",
+                "module": "main",
+                "address": "0x20afb64",
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "site": "0x2135464",
+                "word": "0xebfdf107",
+                "target": "UiElement_FindById",
+                "module": "main",
+                "address": "0x20b1888",
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "site": "0x213546c",
+                "word": "0xebfde9bc",
+                "target": "UiElement_SetVisibleWithChildren",
+                "module": "main",
+                "address": "0x20afb64",
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "site": "0x21354c8",
+                "word": "0xebfdf0ee",
+                "target": "UiElement_FindById",
+                "module": "main",
+                "address": "0x20b1888",
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "site": "0x21354e8",
+                "word": "0x213746e",
+                "target": "data_ov012_0213746e",
+                "module": "ov012",
+                "address": "0x213746e",
+                "kind": "load",
+                "ambiguous": false
+              },
+              {
+                "site": "0x21354ec",
+                "word": "0x213746c",
+                "target": "data_ov012_0213746c",
+                "module": "ov012",
+                "address": "0x213746c",
+                "kind": "load",
+                "ambiguous": false
+              }
+            ]
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/sources/src/ov012/NameEntry_UpdateActionVisuals.c",
+            "sha256": "d989b08f037fe0a721a0ac93b14a9b723dffc737f77c1b8ade0f37bd23690c4b",
+            "bytes": 1309
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_UpdateActionVisuals.c",
+            "sha256": "d989b08f037fe0a721a0ac93b14a9b723dffc737f77c1b8ade0f37bd23690c4b",
+            "bytes": 1309
+          },
+          "eligible": true
+        },
+        {
+          "owner": "NameEntry_UpdateActionVisuals",
+          "proof": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+            "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+            "bytes": 229687
+          },
+          "prior_model": {
+            "owner": "func_ov012_02135420",
+            "path": "src/ov012/func_ov012_02135420.c",
+            "fresh_receipt": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_02_support/receipt.json",
+              "sha256": "ffced4750756daf83ea11bde318471edcae5ab92688b9375b3b532f26f356cc6",
+              "bytes": 5411
+            },
+            "brief": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_02_support/func_ov012_02135420.brief.txt",
+              "sha256": "2a4047c37f3534b38e5671e958bcf7d539cf918b20a1d3c389b8807292b245c7",
+              "bytes": 518
+            },
+            "expected_sha256": "ee35cd83adef0291a6a3b216b598063df4fa51c59b7710c6c711f45ba131eb8d",
+            "module": "ov012",
+            "address": "0x2135420",
+            "size": 208,
+            "source": {
+              "path": "src/ov012/func_ov012_02135420.c",
+              "sha256": "ee35cd83adef0291a6a3b216b598063df4fa51c59b7710c6c711f45ba131eb8d",
+              "bytes": 1299
+            },
+            "source_copy": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02135420.c",
+              "sha256": "ee35cd83adef0291a6a3b216b598063df4fa51c59b7710c6c711f45ba131eb8d",
+              "bytes": 1299
+            },
+            "original_envelope": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_02135420.bin",
+              "sha256": "1ed456bf813e7fcf96c431eabe7e801fbc49e0fd2c62fa09ba3dbf84fd85e1a5",
+              "bytes": 208
+            },
+            "selected": false
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02135420.c",
+            "sha256": "ee35cd83adef0291a6a3b216b598063df4fa51c59b7710c6c711f45ba131eb8d",
+            "bytes": 1299
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_UpdateActionVisuals.c",
+            "sha256": "d989b08f037fe0a721a0ac93b14a9b723dffc737f77c1b8ade0f37bd23690c4b",
+            "bytes": 1309
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "NameEntry_UpdateLayoutSelectorVisuals",
+      "source": {
+        "path": "src/ov012/NameEntry_UpdateLayoutSelectorVisuals.c",
+        "sha256": "f2f1021be758356cd69a15a8c5354a06ae3aef2c1548343281a8c13e388a0762",
+        "bytes": 840
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/ov012/NameEntry_UpdateLayoutSelectorVisuals.c",
+        "sha256": "f2f1021be758356cd69a15a8c5354a06ae3aef2c1548343281a8c13e388a0762",
+        "bytes": 840
+      },
+      "authority_candidates": [
+        {
+          "owner": "NameEntry_UpdateLayoutSelectorVisuals",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/proofs.json",
+            "sha256": "a9435aa989b4e95d5d504ab1b6fa8ffa392bd58627101325f6aecdeefac2fa29",
+            "bytes": 18542
+          },
+          "prior_model": {
+            "owner": "NameEntry_UpdateLayoutSelectorVisuals",
+            "source": {
+              "path": "src/ov012/NameEntry_UpdateLayoutSelectorVisuals.c",
+              "sha256": "f2f1021be758356cd69a15a8c5354a06ae3aef2c1548343281a8c13e388a0762",
+              "bytes": 840
+            },
+            "source_copy": {
+              "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/sources/src/ov012/NameEntry_UpdateLayoutSelectorVisuals.c",
+              "sha256": "f2f1021be758356cd69a15a8c5354a06ae3aef2c1548343281a8c13e388a0762",
+              "bytes": 840
+            },
+            "authority": {
+              "path": "build/research/names/naming-pass1/name_entry_locals_01_author_sdk/support_source_bridge.json",
+              "sha256": "56d627bba0bae069a1ad50fe963d45a42f4f4d2910e59db0fef5c1d2da56fe2f",
+              "bytes": 19249
+            },
+            "prior_native_authority": {},
+            "comparison": "exact complete current bytes equal certified complete58 source after already verified global identifier projection; no fresh compiler or inferred protocol witness",
+            "module": "ov012",
+            "address": "0x2134f34",
+            "size": 132,
+            "ROM": {
+              "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/ROM/ov012/NameEntry_UpdateLayoutSelectorVisuals.bin",
+              "sha256": "b30c0ea601eb5654090903d2f759291e98bed44e09ec402985c957783098ad49",
+              "bytes": 132
+            },
+            "outgoing": [
+              {
+                "site": "0x2134f5c",
+                "word": "0xebfdf249",
+                "target": "UiElement_FindById",
+                "module": "main",
+                "address": "0x20b1888",
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "site": "0x2134f64",
+                "word": "0xebfdeafe",
+                "target": "UiElement_SetVisibleWithChildren",
+                "module": "main",
+                "address": "0x20afb64",
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "site": "0x2134f90",
+                "word": "0xebfdf23c",
+                "target": "UiElement_FindById",
+                "module": "main",
+                "address": "0x20b1888",
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "site": "0x2134fb0",
+                "word": "0x213749a",
+                "target": "data_ov012_0213749a",
+                "module": "ov012",
+                "address": "0x213749a",
+                "kind": "load",
+                "ambiguous": false
+              },
+              {
+                "site": "0x2134fb4",
+                "word": "0x2137494",
+                "target": "data_ov012_02137494",
+                "module": "ov012",
+                "address": "0x2137494",
+                "kind": "load",
+                "ambiguous": false
+              }
+            ]
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_input_tables_01/author/sources/src/ov012/NameEntry_UpdateLayoutSelectorVisuals.c",
+            "sha256": "f2f1021be758356cd69a15a8c5354a06ae3aef2c1548343281a8c13e388a0762",
+            "bytes": 840
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_UpdateLayoutSelectorVisuals.c",
+            "sha256": "f2f1021be758356cd69a15a8c5354a06ae3aef2c1548343281a8c13e388a0762",
+            "bytes": 840
+          },
+          "eligible": true
+        },
+        {
+          "owner": "NameEntry_UpdateLayoutSelectorVisuals",
+          "proof": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_02_author/complete58.json",
+            "sha256": "6d504d1b0b2202c0ae3175a015c2d595099fa7937f1c6ad796759515684db515",
+            "bytes": 229687
+          },
+          "prior_model": {
+            "owner": "func_ov012_02134f34",
+            "path": "src/ov012/func_ov012_02134f34.c",
+            "fresh_receipt": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_02_support/receipt.json",
+              "sha256": "ffced4750756daf83ea11bde318471edcae5ab92688b9375b3b532f26f356cc6",
+              "bytes": 5411
+            },
+            "brief": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_02_support/func_ov012_02134f34.brief.txt",
+              "sha256": "e8835304d62833699cfd37610ced75d517cfffd2d80777c6105e634f2f11424d",
+              "bytes": 518
+            },
+            "expected_sha256": "0b69be98e0079536883afb37dcd2105821c39854db697ab1a8e0dbd033ec8750",
+            "module": "ov012",
+            "address": "0x2134f34",
+            "size": 132,
+            "source": {
+              "path": "src/ov012/func_ov012_02134f34.c",
+              "sha256": "0b69be98e0079536883afb37dcd2105821c39854db697ab1a8e0dbd033ec8750",
+              "bytes": 822
+            },
+            "source_copy": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02134f34.c",
+              "sha256": "0b69be98e0079536883afb37dcd2105821c39854db697ab1a8e0dbd033ec8750",
+              "bytes": 822
+            },
+            "original_envelope": {
+              "path": "build/research/names/naming-pass1/name_entry_recon_02_author/ROM/ov012/func_ov012_02134f34.bin",
+              "sha256": "b30c0ea601eb5654090903d2f759291e98bed44e09ec402985c957783098ad49",
+              "bytes": 132
+            },
+            "selected": false
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/name_entry_recon_02_author/sources/src/ov012/func_ov012_02134f34.c",
+            "sha256": "0b69be98e0079536883afb37dcd2105821c39854db697ab1a8e0dbd033ec8750",
+            "bytes": 822
+          },
+          "current": {
+            "path": "src/ov012/NameEntry_UpdateLayoutSelectorVisuals.c",
+            "sha256": "f2f1021be758356cd69a15a8c5354a06ae3aef2c1548343281a8c13e388a0762",
+            "bytes": 840
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "ResourceLoad_HandleMessage",
+      "source": {
+        "path": "src/main/ResourceLoad_HandleMessage.c",
+        "sha256": "5538146456c019919d1b1707a92854494b82566cd881e8d35d6734255b0508fe",
+        "bytes": 16273
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/main/ResourceLoad_HandleMessage.c",
+        "sha256": "5538146456c019919d1b1707a92854494b82566cd881e8d35d6734255b0508fe",
+        "bytes": 16273
+      },
+      "authority_candidates": [
+        {
+          "owner": "ResourceLoad_HandleMessage",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/complete_models_and_ABI.json",
+            "sha256": "4a92a6eaae3ab6ecf6a591f1b04ac96061a153959e183cad999abcf8372fafb2",
+            "bytes": 71289
+          },
+          "prior_model": {
+            "owner": "ResourceLoad_HandleMessage",
+            "module": "main",
+            "address": "0x20e40bc",
+            "size": 2780,
+            "source": {
+              "path": "src/main/ResourceLoad_HandleMessage.c",
+              "sha256": "5538146456c019919d1b1707a92854494b82566cd881e8d35d6734255b0508fe",
+              "bytes": 16273
+            },
+            "original_envelope": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/ROM/main/ResourceLoad_HandleMessage.bin",
+              "sha256": "ccd93fe8eafe85e5e6e5c06189df54d7c78302a91a7e3c38639c6b951801df14",
+              "bytes": 2780
+            },
+            "native_receipt": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_02/typed_lookup_support/receipt.json",
+              "sha256": "68330f17a85a14c34aa495693f6f4ea98ed2472c6662c305937f81ee5180ba56",
+              "bytes": 899
+            },
+            "outgoing": [
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e418c",
+                "word": "0xebfefd5e",
+                "target": "UiTexture_FindByName",
+                "target_module": "main",
+                "target_address": "0x20a370c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e41a0",
+                "word": "0xebfefe5b",
+                "target": "UiResource_GetTextureNameCount",
+                "target_module": "main",
+                "target_address": "0x20a3b14",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e41ec",
+                "word": "0xebff42d1",
+                "target": "UiResourceBatch_Reserve",
+                "target_module": "main",
+                "target_address": "0x20b4d38",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4224",
+                "word": "0xebfc94da",
+                "target": "MI_CpuFill8",
+                "target_module": "main",
+                "target_address": "0x2009594",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e42a0",
+                "word": "0xebff42d0",
+                "target": "UiResourceBatch_RequestDsl",
+                "target_module": "main",
+                "target_address": "0x20b4de8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e42c4",
+                "word": "0xebfefd10",
+                "target": "UiTexture_FindByName",
+                "target_module": "main",
+                "target_address": "0x20a370c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e42d4",
+                "word": "0xebfeff14",
+                "target": "UiTexture_IsLoadRequestInactive",
+                "target_module": "main",
+                "target_address": "0x20a3f2c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e42fc",
+                "word": "0xebff42ac",
+                "target": "UiResourceBatch_RequestTexture",
+                "target_module": "main",
+                "target_address": "0x20b4db4",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4320",
+                "word": "0xebfe81dc",
+                "target": "MsgGroup_GetLoadState",
+                "target_module": "main",
+                "target_address": "0x2084a98",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e435c",
+                "word": "0xebfe81e5",
+                "target": "Msg_LoadGroup",
+                "target_module": "main",
+                "target_address": "0x2084af8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4390",
+                "word": "0xebff9ace",
+                "target": "SystemData_GetTable",
+                "target_module": "main",
+                "target_address": "0x20caed0",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e43a8",
+                "word": "0xebff9a6f",
+                "target": "SystemData_LoadTable",
+                "target_module": "main",
+                "target_address": "0x20cad6c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4400",
+                "word": "0xebfebf56",
+                "target": "Unit_ResolveSelector",
+                "target_module": "main",
+                "target_address": "0x2094160",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4404",
+                "word": "0xebff0129",
+                "target": "func_020a48b0",
+                "target_module": "main",
+                "target_address": "0x20a48b0",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e440c",
+                "word": "0xebfed68f",
+                "target": "func_02099e50",
+                "target_module": "main",
+                "target_address": "0x2099e50",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4428",
+                "word": "0xebff0120",
+                "target": "func_020a48b0",
+                "target_module": "main",
+                "target_address": "0x20a48b0",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4430",
+                "word": "0xebfed686",
+                "target": "func_02099e50",
+                "target_module": "main",
+                "target_address": "0x2099e50",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4478",
+                "word": "0xebfce46f",
+                "target": "Language_GetResourceIndex",
+                "target_module": "main",
+                "target_address": "0x201d63c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e448c",
+                "word": "0xebfc89d5",
+                "target": "OS_SPrintf",
+                "target_module": "main",
+                "target_address": "0x2006be8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4494",
+                "word": "0xebfcee67",
+                "target": "FileEntry_Open",
+                "target_module": "main",
+                "target_address": "0x201fe38",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e449c",
+                "word": "0xebfcee7f",
+                "target": "FileEntry_GetSize",
+                "target_module": "main",
+                "target_address": "0x201fea0",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e44c8",
+                "word": "0xebfceb19",
+                "target": "Mem_AllocFromHeap",
+                "target_module": "main",
+                "target_address": "0x201f134",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e44e0",
+                "word": "0xebfcee9e",
+                "target": "FileEntry_StartRead",
+                "target_module": "main",
+                "target_address": "0x201ff60",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4558",
+                "word": "0xebfce437",
+                "target": "Language_GetResourceIndex",
+                "target_module": "main",
+                "target_address": "0x201d63c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e456c",
+                "word": "0xebfc899d",
+                "target": "OS_SPrintf",
+                "target_module": "main",
+                "target_address": "0x2006be8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4584",
+                "word": "0xebfce42c",
+                "target": "Language_GetResourceIndex",
+                "target_module": "main",
+                "target_address": "0x201d63c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4598",
+                "word": "0xebfc8992",
+                "target": "OS_SPrintf",
+                "target_module": "main",
+                "target_address": "0x2006be8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e45b0",
+                "word": "0xebfce421",
+                "target": "Language_GetResourceIndex",
+                "target_module": "main",
+                "target_address": "0x201d63c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e45c4",
+                "word": "0xebfc8987",
+                "target": "OS_SPrintf",
+                "target_module": "main",
+                "target_address": "0x2006be8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e45e0",
+                "word": "0xebfcedbf",
+                "target": "FileEntry_OpenPacked",
+                "target_module": "main",
+                "target_address": "0x201fce4",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e45e8",
+                "word": "0xebfcee2c",
+                "target": "FileEntry_GetSize",
+                "target_module": "main",
+                "target_address": "0x201fea0",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4614",
+                "word": "0xebfceac6",
+                "target": "Mem_AllocFromHeap",
+                "target_module": "main",
+                "target_address": "0x201f134",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4628",
+                "word": "0xebfcee4c",
+                "target": "FileEntry_StartRead",
+                "target_module": "main",
+                "target_address": "0x201ff60",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4648",
+                "word": "0xebfce403",
+                "target": "Language_GetResourceCode",
+                "target_module": "main",
+                "target_address": "0x201d65c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4658",
+                "word": "0xebfc8962",
+                "target": "OS_SPrintf",
+                "target_module": "main",
+                "target_address": "0x2006be8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4660",
+                "word": "0xebfcedf4",
+                "target": "FileEntry_Open",
+                "target_module": "main",
+                "target_address": "0x201fe38",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4668",
+                "word": "0xebfcee0c",
+                "target": "FileEntry_GetSize",
+                "target_module": "main",
+                "target_address": "0x201fea0",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4694",
+                "word": "0xebfceaa6",
+                "target": "Mem_AllocFromHeap",
+                "target_module": "main",
+                "target_address": "0x201f134",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e46a8",
+                "word": "0xebfcee2c",
+                "target": "FileEntry_StartRead",
+                "target_module": "main",
+                "target_address": "0x201ff60",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e46c8",
+                "word": "0xebfed1f5",
+                "target": "EventAudio_LoadMidi",
+                "target_module": "main",
+                "target_address": "0x2098ea4",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e46ec",
+                "word": "0xebfef8ee",
+                "target": "Sound_HasCommonBank",
+                "target_module": "main",
+                "target_address": "0x20a2aac",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4744",
+                "word": "0xebfef8d8",
+                "target": "Sound_HasCommonBank",
+                "target_module": "main",
+                "target_address": "0x20a2aac",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4758",
+                "word": "0xebfef8c1",
+                "target": "Sound_UnloadCommonBanks",
+                "target_module": "main",
+                "target_address": "0x20a2a64",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4770",
+                "word": "0xebfef8a4",
+                "target": "Sound_RequestCommonBanks",
+                "target_module": "main",
+                "target_address": "0x20a2a08",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e47d0",
+                "word": "0xebff01bf",
+                "target": "ItemIcon_StartBankLoad",
+                "target_module": "main",
+                "target_address": "0x20a4ed4",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e47e0",
+                "word": "0xebff02a0",
+                "target": "ItemIcon_GetPaletteData",
+                "target_module": "main",
+                "target_address": "0x20a5268",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e47f8",
+                "word": "0xebff024b",
+                "target": "ItemIcon_StartPaletteLoad",
+                "target_module": "main",
+                "target_address": "0x20a512c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e484c",
+                "word": "0xebff0285",
+                "target": "ItemIcon_GetPaletteData",
+                "target_module": "main",
+                "target_address": "0x20a5268",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e485c",
+                "word": "0xebff0232",
+                "target": "ItemIcon_StartPaletteLoad",
+                "target_module": "main",
+                "target_address": "0x20a512c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e48bc",
+                "word": "0xebfe2393",
+                "target": "func_0206d710",
+                "target_module": "main",
+                "target_address": "0x206d710",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e48dc",
+                "word": "0xebfe23aa",
+                "target": "UnitActor_GetRenderInstanceByUnit",
+                "target_module": "main",
+                "target_address": "0x206d78c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e48f8",
+                "word": "0xebfe2396",
+                "target": "func_0206d758",
+                "target_module": "main",
+                "target_address": "0x206d758",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4918",
+                "word": "0xebff9c66",
+                "target": "func_020cbab8",
+                "target_module": "main",
+                "target_address": "0x20cbab8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4948",
+                "word": "0xebff9c06",
+                "target": "func_020cb968",
+                "target_module": "main",
+                "target_address": "0x20cb968",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4958",
+                "word": "0xebff9c02",
+                "target": "func_020cb968",
+                "target_module": "main",
+                "target_address": "0x20cb968",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4988",
+                "word": "0xebfff404",
+                "target": "UiResource_CopyTextureNamePointers",
+                "target_module": "main",
+                "target_address": "0x20e19a0",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e49b4",
+                "word": "0xebfefb54",
+                "target": "UiTexture_FindByName",
+                "target_module": "main",
+                "target_address": "0x20a370c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e49c4",
+                "word": "0xebfefd58",
+                "target": "UiTexture_IsLoadRequestInactive",
+                "target_module": "main",
+                "target_address": "0x20a3f2c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e49ec",
+                "word": "0xebff40f0",
+                "target": "UiResourceBatch_RequestTexture",
+                "target_module": "main",
+                "target_address": "0x20b4db4",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4a8c",
+                "word": "0xebff40bf",
+                "target": "UiResourceBatch_EndSubmission",
+                "target_module": "main",
+                "target_address": "0x20b4d90",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4aa8",
+                "word": "0xebff3737",
+                "target": "UiObj_SetRect",
+                "target_module": "main",
+                "target_address": "0x20b278c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4ab0",
+                "word": "0xebff36c4",
+                "target": "UiObj_ShowTree",
+                "target_module": "main",
+                "target_address": "0x20b25c8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4ab8",
+                "word": "0xebfffbee",
+                "target": "ResourceLoad_Poll",
+                "target_module": "main",
+                "target_address": "0x20e3a78",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4b20",
+                "word": "0xeb000141",
+                "target": "ResourceLoad_StartReferencedTextures",
+                "target_module": "main",
+                "target_address": "0x20e502c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4b60",
+                "word": "0xebfffbc4",
+                "target": "ResourceLoad_Poll",
+                "target_module": "main",
+                "target_address": "0x20e3a78",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4b68",
+                "word": "0xebfffbc2",
+                "target": "ResourceLoad_Poll",
+                "target_module": "main",
+                "target_address": "0x20e3a78",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4b70",
+                "word": "0xebfffcdd",
+                "target": "ResourceLoad_Cleanup",
+                "target_module": "main",
+                "target_address": "0x20e3eec",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4b80",
+                "word": "0x21316c0",
+                "target": "data_021316c0",
+                "target_module": "main",
+                "target_address": "0x21316c0",
+                "offset": 0,
+                "kind": "load",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4b84",
+                "word": "0x211e0f8",
+                "target": "data_0211e0f8",
+                "target_module": "main",
+                "target_address": "0x211e0f8",
+                "offset": 0,
+                "kind": "load",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4b88",
+                "word": "0x21316b4",
+                "target": "data_021316b4",
+                "target_module": "main",
+                "target_address": "0x21316b4",
+                "offset": 0,
+                "kind": "load",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4b8c",
+                "word": "0x211e0f8",
+                "target": "data_0211e0f8",
+                "target_module": "main",
+                "target_address": "0x211e0f8",
+                "offset": 0,
+                "kind": "load",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4b90",
+                "word": "0x211b170",
+                "target": "data_0211b170",
+                "target_module": "main",
+                "target_address": "0x211b170",
+                "offset": 0,
+                "kind": "load",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_HandleMessage",
+                "module": "main",
+                "site": "0x20e4b94",
+                "word": "0x20e3a70",
+                "target": "func_020e3a70",
+                "target_module": "main",
+                "target_address": "0x20e3a70",
+                "offset": 0,
+                "kind": "load",
+                "ambiguous": false
+              }
+            ]
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/supports/src/main/ResourceLoad_HandleMessage.c",
+            "sha256": "5538146456c019919d1b1707a92854494b82566cd881e8d35d6734255b0508fe",
+            "bytes": 16273
+          },
+          "current": {
+            "path": "src/main/ResourceLoad_HandleMessage.c",
+            "sha256": "5538146456c019919d1b1707a92854494b82566cd881e8d35d6734255b0508fe",
+            "bytes": 16273
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "ResourceLoad_Start",
+      "source": {
+        "path": "src/main/ResourceLoad_Start.c",
+        "sha256": "b65af2c3e0bf1386e16867bf611b13e6f305132d080f87b0d782fda514630ab1",
+        "bytes": 193
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/main/ResourceLoad_Start.c",
+        "sha256": "b65af2c3e0bf1386e16867bf611b13e6f305132d080f87b0d782fda514630ab1",
+        "bytes": 193
+      },
+      "authority_candidates": [
+        {
+          "owner": "ResourceLoad_Start",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/complete_models_and_ABI.json",
+            "sha256": "4a92a6eaae3ab6ecf6a591f1b04ac96061a153959e183cad999abcf8372fafb2",
+            "bytes": 71289
+          },
+          "prior_model": {
+            "owner": "ResourceLoad_Start",
+            "module": "main",
+            "address": "0x20e501c",
+            "size": 16,
+            "source": {
+              "path": "src/main/ResourceLoad_Start.c",
+              "sha256": "b65af2c3e0bf1386e16867bf611b13e6f305132d080f87b0d782fda514630ab1",
+              "bytes": 193
+            },
+            "original_envelope": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/ROM/main/ResourceLoad_Start.bin",
+              "sha256": "eb1021787b398ed1f454f0085f64278af06c9eeda119338de9e4756f634f0053",
+              "bytes": 16
+            },
+            "native_receipt": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_02/resource_support/receipt.json",
+              "sha256": "bedf4df60b6edde0f5de1e8c3eb82ef4ce5d462450abdaba2b0f6d243643630f",
+              "bytes": 2178
+            },
+            "outgoing": [
+              {
+                "source": "ResourceLoad_Start",
+                "module": "main",
+                "site": "0x20e5028",
+                "word": "0x20e4b98",
+                "target": "ResourceLoad_StartWithPayload",
+                "target_module": "main",
+                "target_address": "0x20e4b98",
+                "offset": 0,
+                "kind": "load",
+                "ambiguous": false
+              }
+            ]
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/supports/src/main/ResourceLoad_Start.c",
+            "sha256": "b65af2c3e0bf1386e16867bf611b13e6f305132d080f87b0d782fda514630ab1",
+            "bytes": 193
+          },
+          "current": {
+            "path": "src/main/ResourceLoad_Start.c",
+            "sha256": "b65af2c3e0bf1386e16867bf611b13e6f305132d080f87b0d782fda514630ab1",
+            "bytes": 193
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "ResourceLoad_StartWithPayload",
+      "source": {
+        "path": "src/main/ResourceLoad_StartWithPayload.c",
+        "sha256": "c55218bc4fde3b61a47e71541547c54133bad97fce4347134d0a2b968845649d",
+        "bytes": 3367
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/main/ResourceLoad_StartWithPayload.c",
+        "sha256": "c55218bc4fde3b61a47e71541547c54133bad97fce4347134d0a2b968845649d",
+        "bytes": 3367
+      },
+      "authority_candidates": [
+        {
+          "owner": "ResourceLoad_StartWithPayload",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/complete_models_and_ABI.json",
+            "sha256": "4a92a6eaae3ab6ecf6a591f1b04ac96061a153959e183cad999abcf8372fafb2",
+            "bytes": 71289
+          },
+          "prior_model": {
+            "owner": "ResourceLoad_StartWithPayload",
+            "module": "main",
+            "address": "0x20e4b98",
+            "size": 576,
+            "source": {
+              "path": "src/main/ResourceLoad_StartWithPayload.c",
+              "sha256": "c55218bc4fde3b61a47e71541547c54133bad97fce4347134d0a2b968845649d",
+              "bytes": 3367
+            },
+            "original_envelope": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/ROM/main/ResourceLoad_StartWithPayload.bin",
+              "sha256": "49ac20a09c7362383aebe21dabe5fb7f2344245499a4270b6343af65947de771",
+              "bytes": 576
+            },
+            "native_receipt": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_02/payload_support/receipt.json",
+              "sha256": "5cc00481ffd30a5327adb141be71dc4883df609516d65badd847226d00b6e91a",
+              "bytes": 898
+            },
+            "outgoing": [
+              {
+                "source": "ResourceLoad_StartWithPayload",
+                "module": "main",
+                "site": "0x20e4bdc",
+                "word": "0xebff3707",
+                "target": "UiObj_CallHandler",
+                "target_module": "main",
+                "target_address": "0x20b2800",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_StartWithPayload",
+                "module": "main",
+                "site": "0x20e4c10",
+                "word": "0xebfefbbf",
+                "target": "UiResource_GetTextureNameCount",
+                "target_module": "main",
+                "target_address": "0x20a3b14",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_StartWithPayload",
+                "module": "main",
+                "site": "0x20e4c9c",
+                "word": "0xebfefa9a",
+                "target": "UiTexture_FindByName",
+                "target_module": "main",
+                "target_address": "0x20a370c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_StartWithPayload",
+                "module": "main",
+                "site": "0x20e4ca8",
+                "word": "0xebfefc9f",
+                "target": "UiTexture_IsLoadRequestInactive",
+                "target_module": "main",
+                "target_address": "0x20a3f2c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_StartWithPayload",
+                "module": "main",
+                "site": "0x20e4cc0",
+                "word": "0xebfe7f74",
+                "target": "MsgGroup_GetLoadState",
+                "target_module": "main",
+                "target_address": "0x2084a98",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_StartWithPayload",
+                "module": "main",
+                "site": "0x20e4ce4",
+                "word": "0xebfef770",
+                "target": "Sound_HasCommonBank",
+                "target_module": "main",
+                "target_address": "0x20a2aac",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_StartWithPayload",
+                "module": "main",
+                "site": "0x20e4d04",
+                "word": "0xebfff325",
+                "target": "UiResource_CopyTextureNamePointers",
+                "target_module": "main",
+                "target_address": "0x20e19a0",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_StartWithPayload",
+                "module": "main",
+                "site": "0x20e4d1c",
+                "word": "0xebfefa7a",
+                "target": "UiTexture_FindByName",
+                "target_module": "main",
+                "target_address": "0x20a370c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_StartWithPayload",
+                "module": "main",
+                "site": "0x20e4d28",
+                "word": "0xebfefc7f",
+                "target": "UiTexture_IsLoadRequestInactive",
+                "target_module": "main",
+                "target_address": "0x20a3f2c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_StartWithPayload",
+                "module": "main",
+                "site": "0x20e4d7c",
+                "word": "0xebff369f",
+                "target": "UiObj_CallHandler",
+                "target_module": "main",
+                "target_address": "0x20b2800",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_StartWithPayload",
+                "module": "main",
+                "site": "0x20e4dc4",
+                "word": "0xebff33cc",
+                "target": "UiObj_Create",
+                "target_module": "main",
+                "target_address": "0x20b1cfc",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_StartWithPayload",
+                "module": "main",
+                "site": "0x20e4dd0",
+                "word": "0x211b17c",
+                "target": "data_0211b17c",
+                "target_module": "main",
+                "target_address": "0x211b17c",
+                "offset": 0,
+                "kind": "load",
+                "ambiguous": false
+              },
+              {
+                "source": "ResourceLoad_StartWithPayload",
+                "module": "main",
+                "site": "0x20e4dd4",
+                "word": "0x20e40bc",
+                "target": "ResourceLoad_HandleMessage",
+                "target_module": "main",
+                "target_address": "0x20e40bc",
+                "offset": 0,
+                "kind": "load",
+                "ambiguous": false
+              }
+            ]
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/supports/src/main/ResourceLoad_StartWithPayload.c",
+            "sha256": "c55218bc4fde3b61a47e71541547c54133bad97fce4347134d0a2b968845649d",
+            "bytes": 3367
+          },
+          "current": {
+            "path": "src/main/ResourceLoad_StartWithPayload.c",
+            "sha256": "c55218bc4fde3b61a47e71541547c54133bad97fce4347134d0a2b968845649d",
+            "bytes": 3367
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "UiDsl_SubmitLoadDescriptor",
+      "source": {
+        "path": "src/main/UiDsl_SubmitLoadDescriptor.c",
+        "sha256": "1605bf30c03d4446db5eaa2d7e05ea7c98d59e358e9c0dff5ce47291b590276e",
+        "bytes": 1108
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/main/UiDsl_SubmitLoadDescriptor.c",
+        "sha256": "1605bf30c03d4446db5eaa2d7e05ea7c98d59e358e9c0dff5ce47291b590276e",
+        "bytes": 1108
+      },
+      "authority_candidates": [
+        {
+          "owner": "UiDsl_SubmitLoadDescriptor",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/complete_models_and_ABI.json",
+            "sha256": "4a92a6eaae3ab6ecf6a591f1b04ac96061a153959e183cad999abcf8372fafb2",
+            "bytes": 71289
+          },
+          "prior_model": {
+            "owner": "UiDsl_SubmitLoadDescriptor",
+            "module": "main",
+            "address": "0x20a477c",
+            "size": 156,
+            "source": {
+              "path": "src/main/UiDsl_SubmitLoadDescriptor.c",
+              "sha256": "1605bf30c03d4446db5eaa2d7e05ea7c98d59e358e9c0dff5ce47291b590276e",
+              "bytes": 1108
+            },
+            "original_envelope": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/ROM/main/UiDsl_SubmitLoadDescriptor.bin",
+              "sha256": "3d88a2a09f73318c4ca437948893292e9fd03e14d617ca8c18685b67920edcf6",
+              "bytes": 156
+            },
+            "native_receipt": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_02/resource_support/receipt.json",
+              "sha256": "bedf4df60b6edde0f5de1e8c3eb82ef4ce5d462450abdaba2b0f6d243643630f",
+              "bytes": 2178
+            },
+            "outgoing": [
+              {
+                "source": "UiDsl_SubmitLoadDescriptor",
+                "module": "main",
+                "site": "0x20a4788",
+                "word": "0xebfde3b3",
+                "target": "Language_GetResourceCode",
+                "target_module": "main",
+                "target_address": "0x201d65c",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "UiDsl_SubmitLoadDescriptor",
+                "module": "main",
+                "site": "0x20a479c",
+                "word": "0xebfd8911",
+                "target": "OS_SPrintf",
+                "target_module": "main",
+                "target_address": "0x2006be8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "UiDsl_SubmitLoadDescriptor",
+                "module": "main",
+                "site": "0x20a47b4",
+                "word": "0xebfffd4b",
+                "target": "UiResource_BeginFileLoadRequest",
+                "target_module": "main",
+                "target_address": "0x20a3ce8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "UiDsl_SubmitLoadDescriptor",
+                "module": "main",
+                "site": "0x20a4814",
+                "word": "0x211d140",
+                "target": "gMenuDslLocalizedPathFmt",
+                "target_module": "main",
+                "target_address": "0x211d140",
+                "offset": 0,
+                "kind": "load",
+                "ambiguous": false
+              }
+            ]
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/supports/src/main/UiDsl_SubmitLoadDescriptor.c",
+            "sha256": "1605bf30c03d4446db5eaa2d7e05ea7c98d59e358e9c0dff5ce47291b590276e",
+            "bytes": 1108
+          },
+          "current": {
+            "path": "src/main/UiDsl_SubmitLoadDescriptor.c",
+            "sha256": "1605bf30c03d4446db5eaa2d7e05ea7c98d59e358e9c0dff5ce47291b590276e",
+            "bytes": 1108
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "UiObj_ConfigureTransitions",
+      "source": {
+        "path": "src/main/UiObj_ConfigureTransitions.c",
+        "sha256": "6cc9efc9dfc929a09538841dfd3989408add31e4a7dc0a61177928d1507d322f",
+        "bytes": 1246
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/main/UiObj_ConfigureTransitions.c",
+        "sha256": "6cc9efc9dfc929a09538841dfd3989408add31e4a7dc0a61177928d1507d322f",
+        "bytes": 1246
+      },
+      "authority_candidates": [
+        {
+          "owner": "UiObj_ConfigureTransitions",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models.json",
+            "sha256": "e2d5ce248e20e7c4b3e9794dab8339dffb5c73395b9fa4e12a422b3ea3427691",
+            "bytes": 41821
+          },
+          "prior_model": {
+            "owner": "UiObj_ConfigureTransitions",
+            "module": "main",
+            "start": "0x20b2574",
+            "bytes": 84,
+            "raw": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/rom/main/UiObj_ConfigureTransitions.bin",
+              "sha256": "db324f00f097a6e3540256ff90690de8a5f85e773e99f189e6387580f949f286",
+              "bytes": 84
+            },
+            "source": {
+              "path": "src/main/UiObj_ConfigureTransitions.c",
+              "sha256": "6cc9efc9dfc929a09538841dfd3989408add31e4a7dc0a61177928d1507d322f",
+              "bytes": 1246
+            },
+            "source_capture": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/src/main/UiObj_ConfigureTransitions.c",
+              "sha256": "6cc9efc9dfc929a09538841dfd3989408add31e4a7dc0a61177928d1507d322f",
+              "bytes": 1246
+            },
+            "brief": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01_transition_support/UiObj_ConfigureTransitions.txt",
+              "sha256": "46428496b2196ff72743db84375cb24bbb4c1d89712d1a5ba1a4f61dd735119d",
+              "bytes": 546
+            },
+            "brief_capture": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/build/research/names/naming-pass1/ov012_data_recon_01_transition_support/UiObj_ConfigureTransitions.txt",
+              "sha256": "46428496b2196ff72743db84375cb24bbb4c1d89712d1a5ba1a4f61dd735119d",
+              "bytes": 546
+            },
+            "receipt": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_01_transition_support/receipt.json",
+              "sha256": "007b1bc0f6bb05890779a1eb4db6aa966e8f8a5bf48fb42ca082fcbd51f2bcb1",
+              "bytes": 478
+            },
+            "basis": "Fresh exact current native MATCH"
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_01/author/models/src/main/UiObj_ConfigureTransitions.c",
+            "sha256": "6cc9efc9dfc929a09538841dfd3989408add31e4a7dc0a61177928d1507d322f",
+            "bytes": 1246
+          },
+          "current": {
+            "path": "src/main/UiObj_ConfigureTransitions.c",
+            "sha256": "6cc9efc9dfc929a09538841dfd3989408add31e4a7dc0a61177928d1507d322f",
+            "bytes": 1246
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "func_020e4dd8",
+      "source": {
+        "path": "src/main/func_020e4dd8.c",
+        "sha256": "cb18b59ce4918e433882dccdfb1877b0af596fb452403e31f407bb20c5e9534a",
+        "bytes": 1032
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/main/func_020e4dd8.c",
+        "sha256": "cb18b59ce4918e433882dccdfb1877b0af596fb452403e31f407bb20c5e9534a",
+        "bytes": 1032
+      },
+      "authority_candidates": [
+        {
+          "owner": "func_020e4dd8",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/complete_models_and_ABI.json",
+            "sha256": "4a92a6eaae3ab6ecf6a591f1b04ac96061a153959e183cad999abcf8372fafb2",
+            "bytes": 71289
+          },
+          "prior_model": {
+            "owner": "func_020e4dd8",
+            "module": "main",
+            "address": "0x20e4dd8",
+            "size": 252,
+            "source": {
+              "path": "src/main/func_020e4dd8.c",
+              "sha256": "cb18b59ce4918e433882dccdfb1877b0af596fb452403e31f407bb20c5e9534a",
+              "bytes": 1032
+            },
+            "original_envelope": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/ROM/main/func_020e4dd8.bin",
+              "sha256": "9e09d7d72f479da437b5c986b300e96576b214e00d50cf419b3f01fbdbf384eb",
+              "bytes": 252
+            },
+            "native_receipt": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_02/typed_lookup_support/receipt.json",
+              "sha256": "68330f17a85a14c34aa495693f6f4ea98ed2472c6662c305937f81ee5180ba56",
+              "bytes": 899
+            },
+            "outgoing": [
+              {
+                "source": "func_020e4dd8",
+                "module": "main",
+                "site": "0x20e4e68",
+                "word": "0xebfcbcac",
+                "target": "strcmp",
+                "target_module": "main",
+                "target_address": "0x2014120",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              }
+            ]
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/supports/src/main/func_020e4dd8.c",
+            "sha256": "cb18b59ce4918e433882dccdfb1877b0af596fb452403e31f407bb20c5e9534a",
+            "bytes": 1032
+          },
+          "current": {
+            "path": "src/main/func_020e4dd8.c",
+            "sha256": "cb18b59ce4918e433882dccdfb1877b0af596fb452403e31f407bb20c5e9534a",
+            "bytes": 1032
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "func_020e4ed4",
+      "source": {
+        "path": "src/main/func_020e4ed4.c",
+        "sha256": "ced2978e9a874f75b34885255cd1b3309a7b39741e1c362e9a95329d253fb3e3",
+        "bytes": 438
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/main/func_020e4ed4.c",
+        "sha256": "ced2978e9a874f75b34885255cd1b3309a7b39741e1c362e9a95329d253fb3e3",
+        "bytes": 438
+      },
+      "authority_candidates": [
+        {
+          "owner": "func_020e4ed4",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/complete_models_and_ABI.json",
+            "sha256": "4a92a6eaae3ab6ecf6a591f1b04ac96061a153959e183cad999abcf8372fafb2",
+            "bytes": 71289
+          },
+          "prior_model": {
+            "owner": "func_020e4ed4",
+            "module": "main",
+            "address": "0x20e4ed4",
+            "size": 60,
+            "source": {
+              "path": "src/main/func_020e4ed4.c",
+              "sha256": "ced2978e9a874f75b34885255cd1b3309a7b39741e1c362e9a95329d253fb3e3",
+              "bytes": 438
+            },
+            "original_envelope": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/ROM/main/func_020e4ed4.bin",
+              "sha256": "e6ad8119e2335cfea1bfa0e3525fd5672ae08b9d58f6a4931f4e26780a3eacb7",
+              "bytes": 60
+            },
+            "native_receipt": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_02/payload_support/receipt.json",
+              "sha256": "5cc00481ffd30a5327adb141be71dc4883df609516d65badd847226d00b6e91a",
+              "bytes": 898
+            },
+            "outgoing": [
+              {
+                "source": "func_020e4ed4",
+                "module": "main",
+                "site": "0x20e4ef8",
+                "word": "0xebffffb6",
+                "target": "func_020e4dd8",
+                "target_module": "main",
+                "target_address": "0x20e4dd8",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "func_020e4ed4",
+                "module": "main",
+                "site": "0x20e4f0c",
+                "word": "0x21316c0",
+                "target": "data_021316c0",
+                "target_module": "main",
+                "target_address": "0x21316c0",
+                "offset": 0,
+                "kind": "load",
+                "ambiguous": false
+              }
+            ]
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/supports/src/main/func_020e4ed4.c",
+            "sha256": "ced2978e9a874f75b34885255cd1b3309a7b39741e1c362e9a95329d253fb3e3",
+            "bytes": 438
+          },
+          "current": {
+            "path": "src/main/func_020e4ed4.c",
+            "sha256": "ced2978e9a874f75b34885255cd1b3309a7b39741e1c362e9a95329d253fb3e3",
+            "bytes": 438
+          },
+          "eligible": true
+        }
+      ]
+    },
+    {
+      "owner": "func_020e51f0",
+      "source": {
+        "path": "src/main/func_020e51f0.c",
+        "sha256": "697078aee7e5106b38cbe044077d14cb0885451c845526589b8fcc93a39056b3",
+        "bytes": 205
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/certified_sources/src/main/func_020e51f0.c",
+        "sha256": "697078aee7e5106b38cbe044077d14cb0885451c845526589b8fcc93a39056b3",
+        "bytes": 205
+      },
+      "authority_candidates": [
+        {
+          "owner": "func_020e51f0",
+          "proof": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/complete_models_and_ABI.json",
+            "sha256": "4a92a6eaae3ab6ecf6a591f1b04ac96061a153959e183cad999abcf8372fafb2",
+            "bytes": 71289
+          },
+          "prior_model": {
+            "owner": "func_020e51f0",
+            "module": "main",
+            "address": "0x20e51f0",
+            "size": 52,
+            "source": {
+              "path": "src/main/func_020e51f0.c",
+              "sha256": "697078aee7e5106b38cbe044077d14cb0885451c845526589b8fcc93a39056b3",
+              "bytes": 205
+            },
+            "original_envelope": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/ROM/main/func_020e51f0.bin",
+              "sha256": "dddfc33efca86c93f2a695e9fbd5022ac1ebb59f93681f8f0d2ac59069e98aea",
+              "bytes": 52
+            },
+            "native_receipt": {
+              "path": "build/research/names/naming-pass1/ov012_data_recon_02/resource_support/receipt.json",
+              "sha256": "bedf4df60b6edde0f5de1e8c3eb82ef4ce5d462450abdaba2b0f6d243643630f",
+              "bytes": 2178
+            },
+            "outgoing": [
+              {
+                "source": "func_020e51f0",
+                "module": "main",
+                "site": "0x20e5204",
+                "word": "0xebffff32",
+                "target": "func_020e4ed4",
+                "target_module": "main",
+                "target_address": "0x20e4ed4",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              },
+              {
+                "source": "func_020e51f0",
+                "module": "main",
+                "site": "0x20e521c",
+                "word": "0xebffff2c",
+                "target": "func_020e4ed4",
+                "target_module": "main",
+                "target_address": "0x20e4ed4",
+                "offset": 0,
+                "kind": "arm_call",
+                "ambiguous": false
+              }
+            ]
+          },
+          "old_source": {
+            "path": "build/research/names/naming-pass1/ov012_data_recon_02/author/supports/src/main/func_020e51f0.c",
+            "sha256": "697078aee7e5106b38cbe044077d14cb0885451c845526589b8fcc93a39056b3",
+            "bytes": 205
+          },
+          "current": {
+            "path": "src/main/func_020e51f0.c",
+            "sha256": "697078aee7e5106b38cbe044077d14cb0885451c845526589b8fcc93a39056b3",
+            "bytes": 205
+          },
+          "eligible": true
+        }
+      ]
+    }
+  ],
+  "images21": {
+    "main": {
+      "base": 33554432,
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": 33521664,
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": 41811968,
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": 33533216,
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": 34811840,
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": 34811840,
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": 34811840,
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": 34811840,
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": 34811840,
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": 34811840,
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": 34811840,
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": 34811840,
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": 34811840,
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": 34811840,
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": 34811840,
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": 34811840,
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": 34811840,
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": 34811840,
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": 34861248,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "qualified_literals": [
+    {
+      "owner": "data_ov012_02137494",
+      "source": "NameEntry_SetKeyboardGridVariant",
+      "module": "ov012",
+      "site": 34817764,
+      "word": "0x2137494",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_02137494",
+      "source": "NameEntry_UpdateLayoutSelectorVisuals",
+      "module": "ov012",
+      "site": 34820020,
+      "word": "0x2137494",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_02137494",
+      "source": "NameEntry_SetKeyboardLayout",
+      "module": "ov012",
+      "site": 34825180,
+      "word": "0x2137494",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_0213746c",
+      "source": "NameEntry_UpdateActionVisuals",
+      "module": "ov012",
+      "site": 34821356,
+      "word": "0x213746c",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_0213746c",
+      "source": "NameEntry_NavigateInputFocus",
+      "module": "ov012",
+      "site": 34827084,
+      "word": "0x213746c",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_02137496",
+      "source": "NameEntry_PrepareKeyboardCell",
+      "module": "ov012",
+      "site": 34817656,
+      "word": "0x2137496",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_02137496",
+      "source": "NameEntry_GetKeyboardMessageId",
+      "module": "ov012",
+      "site": 34819488,
+      "word": "0x2137496",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_02137558",
+      "source": "NameEntry_HandleWindowMessage",
+      "module": "ov012",
+      "site": 34829300,
+      "word": "0x2137558",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_0213745c",
+      "source": "CharaMake_ApplyChoiceResult",
+      "module": "ov012",
+      "site": 34813784,
+      "word": "0x213745c",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_0213745e",
+      "source": "CharaMake_ApplyChoiceResult",
+      "module": "ov012",
+      "site": 34813788,
+      "word": "0x213745e",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_0213746e",
+      "source": "NameEntry_UpdateActionVisuals",
+      "module": "ov012",
+      "site": 34821352,
+      "word": "0x213746e",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_02137470",
+      "source": "NameEntry_AddActionHitRects",
+      "module": "ov012",
+      "site": 34822180,
+      "word": "0x2137470",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_0213749a",
+      "source": "NameEntry_UpdateLayoutSelectorVisuals",
+      "module": "ov012",
+      "site": 34820016,
+      "word": "0x213749a",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_0213749c",
+      "source": "NameEntry_AddLayoutSelectorHitRects",
+      "module": "ov012",
+      "site": 34820628,
+      "word": "0x213749c",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_021374c4",
+      "source": "NameEntry_HandleLayout0WindowMessage",
+      "module": "ov012",
+      "site": 34816816,
+      "word": "0x21374c4",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_021374fc",
+      "source": "NameEntry_HandleLayout10WindowMessage",
+      "module": "ov012",
+      "site": 34819836,
+      "word": "0x21374fc",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_0213752c",
+      "source": "NameEntry_HandleTextSlotsMessage",
+      "module": "ov012",
+      "site": 34824712,
+      "word": "0x213752c",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_ov012_02137545",
+      "source": "NameEntry_NavigateInputFocus",
+      "module": "ov012",
+      "site": 34827088,
+      "word": "0x2137545",
+      "addend": 0,
+      "ambiguous": false
+    }
+  ],
+  "descriptor_records": [
+    {
+      "index": 0,
+      "address": 34829656,
+      "bytes": 8,
+      "type_byte": 1,
+      "fields": [
+        {
+          "offset": 0,
+          "width": 1,
+          "role": "resource-load type"
+        },
+        {
+          "offset": 1,
+          "width": 1,
+          "role": "type-dependent option copied to entry"
+        },
+        {
+          "offset": 2,
+          "width": 2,
+          "role": "unclassified internal bytes; not claimed padding"
+        },
+        {
+          "offset": 4,
+          "width": 4,
+          "role": "type-dependent resource payload/key"
+        }
+      ]
+    },
+    {
+      "index": 1,
+      "address": 34829664,
+      "bytes": 8,
+      "type_byte": 3,
+      "fields": [
+        {
+          "offset": 0,
+          "width": 1,
+          "role": "resource-load type"
+        },
+        {
+          "offset": 1,
+          "width": 1,
+          "role": "type-dependent option copied to entry"
+        },
+        {
+          "offset": 2,
+          "width": 2,
+          "role": "unclassified internal bytes; not claimed padding"
+        },
+        {
+          "offset": 4,
+          "width": 4,
+          "role": "type-dependent resource payload/key"
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "address": 34829672,
+      "bytes": 8,
+      "type_byte": 3,
+      "fields": [
+        {
+          "offset": 0,
+          "width": 1,
+          "role": "resource-load type"
+        },
+        {
+          "offset": 1,
+          "width": 1,
+          "role": "type-dependent option copied to entry"
+        },
+        {
+          "offset": 2,
+          "width": 2,
+          "role": "unclassified internal bytes; not claimed padding"
+        },
+        {
+          "offset": 4,
+          "width": 4,
+          "role": "type-dependent resource payload/key"
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "address": 34829680,
+      "bytes": 8,
+      "type_byte": 3,
+      "fields": [
+        {
+          "offset": 0,
+          "width": 1,
+          "role": "resource-load type"
+        },
+        {
+          "offset": 1,
+          "width": 1,
+          "role": "type-dependent option copied to entry"
+        },
+        {
+          "offset": 2,
+          "width": 2,
+          "role": "unclassified internal bytes; not claimed padding"
+        },
+        {
+          "offset": 4,
+          "width": 4,
+          "role": "type-dependent resource payload/key"
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "address": 34829688,
+      "bytes": 8,
+      "type_byte": 3,
+      "fields": [
+        {
+          "offset": 0,
+          "width": 1,
+          "role": "resource-load type"
+        },
+        {
+          "offset": 1,
+          "width": 1,
+          "role": "type-dependent option copied to entry"
+        },
+        {
+          "offset": 2,
+          "width": 2,
+          "role": "unclassified internal bytes; not claimed padding"
+        },
+        {
+          "offset": 4,
+          "width": 4,
+          "role": "type-dependent resource payload/key"
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "address": 34829696,
+      "bytes": 8,
+      "type_byte": 3,
+      "fields": [
+        {
+          "offset": 0,
+          "width": 1,
+          "role": "resource-load type"
+        },
+        {
+          "offset": 1,
+          "width": 1,
+          "role": "type-dependent option copied to entry"
+        },
+        {
+          "offset": 2,
+          "width": 2,
+          "role": "unclassified internal bytes; not claimed padding"
+        },
+        {
+          "offset": 4,
+          "width": 4,
+          "role": "type-dependent resource payload/key"
+        }
+      ]
+    },
+    {
+      "index": 6,
+      "address": 34829704,
+      "bytes": 8,
+      "type_byte": 3,
+      "fields": [
+        {
+          "offset": 0,
+          "width": 1,
+          "role": "resource-load type"
+        },
+        {
+          "offset": 1,
+          "width": 1,
+          "role": "type-dependent option copied to entry"
+        },
+        {
+          "offset": 2,
+          "width": 2,
+          "role": "unclassified internal bytes; not claimed padding"
+        },
+        {
+          "offset": 4,
+          "width": 4,
+          "role": "type-dependent resource payload/key"
+        }
+      ]
+    },
+    {
+      "index": 7,
+      "address": 34829712,
+      "bytes": 8,
+      "type_byte": 3,
+      "fields": [
+        {
+          "offset": 0,
+          "width": 1,
+          "role": "resource-load type"
+        },
+        {
+          "offset": 1,
+          "width": 1,
+          "role": "type-dependent option copied to entry"
+        },
+        {
+          "offset": 2,
+          "width": 2,
+          "role": "unclassified internal bytes; not claimed padding"
+        },
+        {
+          "offset": 4,
+          "width": 4,
+          "role": "type-dependent resource payload/key"
+        }
+      ]
+    }
+  ],
+  "descriptor_count": 8,
+  "stride": 8,
+  "original_rodata_end": 34829720,
+  "next_data_start": 34829728,
+  "excluded_section_gap": 8,
+  "descriptor_type_or_source_declaration_changes": false,
+  "game_text_assets_or_payload_copied": false
+}

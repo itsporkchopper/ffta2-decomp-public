@@ -287,3 +287,8 @@ holds and both earlier ledger rows are preserved.
 records thirteen function names and two historical holds. The
 [joint application receipt](ov003_frontier04_ov004_auction07_application.json)
 verifies 23 affected C files and the six sidecar edits expected during landing.
+
+[Name Entry resource descriptors](ov012_final_storage_01_independent_sdk_report.md)
+records the name for eight 8-byte descriptor records. The linked
+symbol ends before the section gap. Fourteen other OV012 data exports
+remain open.

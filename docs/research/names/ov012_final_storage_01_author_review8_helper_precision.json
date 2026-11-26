@@ -1,0 +1,33 @@
+{
+  "status": "METADATA_ONLY_HISTORY_NO_COMPILER",
+  "failed_initial_script": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/diagnostics/01_logical_scratch_path/metadata.py",
+    "sha256": "8159c8b7e090451467a6631b95c03cd3c4ec26f1bd454706e3ee45adc54072f6",
+    "bytes": 6073
+  },
+  "failed_initial_log": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/diagnostics/01_logical_scratch_path/metadata_run.log",
+    "sha256": "02b4ac68f2fe878ea3fc215938262185963f3d226d52d5535db53cf1b7fd1f5f",
+    "bytes": 1313
+  },
+  "failed_second_script": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/diagnostics/02_shared_build_resolution/metadata.py",
+    "sha256": "3a7d168d92ed784fe8fe44c331fdb70604ea0d311709791f570976c212e2381c",
+    "bytes": 6093
+  },
+  "failed_second_log": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/diagnostics/02_shared_build_resolution/metadata_run.log",
+    "sha256": "9a6b2aee6965f52e155dd4487de07ba7957e5b9caf70cabd64032c6d6f4f7c5f",
+    "bytes": 1331
+  },
+  "actual_initial_chunk": "282ab3",
+  "actual_second_chunk": "434b67",
+  "actual_success_chunk": "bb0744",
+  "exits": [
+    1,
+    1,
+    0
+  ],
+  "correction": "Logical Root scratch paths and shared build resolve through main; pin mapping now keeps logical R-relative paths and explicitly remaps physical shared-build paths. Both stops were metadata path checks before body reading/proposal output, no compiler/source variant.",
+  "read_only_discovery": "Earlier schema inspections stopped on missing historical directory and dict-versus-list model container; no output/source effects. Correct actual proofs paths were then read."
+}

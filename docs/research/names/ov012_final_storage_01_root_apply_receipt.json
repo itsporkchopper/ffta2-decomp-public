@@ -1,0 +1,36 @@
+{
+  "base_head": "8f3bcb36fa3b5beeb18a3c17bb8f59d204d1e64a",
+  "input_pins": {
+    "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/reviewed.tsv": {
+      "table": "fa2d551ed3c08cb22bddc767a46d9ca93037bd083ded82836dda45ce3dacf8cd",
+      "verdict": "880c02e2874d1dc8d7a3b370f6bda1a0d9d43b6b501e1472dd11e4c11a8a0be0"
+    }
+  },
+  "accepted_sha256": "fa2d551ed3c08cb22bddc767a46d9ca93037bd083ded82836dda45ce3dacf8cd",
+  "aliases": 1,
+  "moved": {},
+  "rewritten": {
+    "config/usa/arm9/overlays/ov012/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "before": "33d0994a60c17464813b79199836da1127d5211f64697c9d360774964509c5be",
+      "after": "b3ea09d721082e20cb2032c03ebb6431afa40bdf51a2617dbd698301a046adc3",
+      "tokens": 1
+    },
+    "src/ov012/NameEntry_HandleWindowMessage.c": {
+      "projected_path": "src/ov012/NameEntry_HandleWindowMessage.c",
+      "before": "fce7bc0bdabff47cab51b538794be502c4e217cb8eafc63c3c64eb82656c0e81",
+      "after": "393c996215fb274736b183b7c2998fbd27a86663cf188fbe3849891c6c1afdbd",
+      "tokens": 2
+    }
+  },
+  "native": [
+    {
+      "owner": "NameEntry_HandleWindowMessage",
+      "path": "src/ov012/NameEntry_HandleWindowMessage.c",
+      "sha256": "393c996215fb274736b183b7c2998fbd27a86663cf188fbe3849891c6c1afdbd",
+      "log_sha256": "ae03149c7b3451514055c03785e8253e61689280cf94fd1a83962a86857007d6",
+      "exit_code": 0
+    }
+  ],
+  "registry_sha256": "6678bb179784d2494a23635e0df158693a03f443da124be4bebaf7b4a76f6011"
+}

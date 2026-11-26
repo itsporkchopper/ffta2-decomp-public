@@ -1,0 +1,141 @@
+{
+  "status": "PRESERVE_TWO_CANONICAL_DROPS_AND_ALL_RESEARCH_DEFERRALS",
+  "current_canonical": {
+    "original": {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "21d43909afe589f60a2b25f5e61df1b4373d36202000d4ee14e23f8f53335ae5",
+      "bytes": 683073
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "21d43909afe589f60a2b25f5e61df1b4373d36202000d4ee14e23f8f53335ae5",
+      "bytes": 683073
+    }
+  },
+  "canonical_target_drops": [
+    {
+      "line": 3179,
+      "row": "data\tdata_ov012_021374c4\t\tdrop\tProved complete16-byte two-slot transition preset for the passive layout0 child,with its own fixed export and full copy. Visual/component purpose distinct from the other passive layoutA child remains unproved;no backdrop/frame/header or ordinal alias invented.",
+      "row_sha256_without_LF": "cc41a95fed46a06dc19ed89690ba986a379f9165c50c3fe390258866c719bd85"
+    },
+    {
+      "line": 3182,
+      "row": "data\tdata_ov012_021374fc\t\tdrop\tProved complete16-byte two-slot transition preset for passive layoutA child,with its own fixed export and full copy. Its visual purpose remains unproved;do not force a caption/backdrop/separator label merely to distinguish byte-identical records.",
+      "row_sha256_without_LF": "a9b85a5f4a8ac3bc7a5a49976a249eb85d87a0d15d4b661ad4cd96e7203c49fc"
+    }
+  ],
+  "ordinary_one_alias_has_no_prior_canonical_decision": true,
+  "descriptor_stronger_closure": "Old evidence treated7558 as a load anchor with unknown full64. Exact complete caller count8 and8-byte receiver records jointly account the entire linked owner, including two unclassified internal bytes per record. Names do not classify resource subtypes.",
+  "old_tables": [
+    {
+      "table": {
+        "original": {
+          "path": "docs/research/names/name_entry_transition_data_01_author_unresolved.tsv",
+          "sha256": "281cc0620719ad3afd32a1f13f042bff51fffa657da1ca4795a952dcae1313f0",
+          "bytes": 570
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/history/docs/research/names/name_entry_transition_data_01_author_unresolved.tsv",
+          "sha256": "281cc0620719ad3afd32a1f13f042bff51fffa657da1ca4795a952dcae1313f0",
+          "bytes": 570
+        }
+      },
+      "rows": [
+        {
+          "line": 1,
+          "row": "data\tdata_ov012_021374c4\t\tdrop\tProved complete16-byte two-slot transition preset for the passive layout0 child,with its own fixed export and full copy. Visual/component purpose distinct from the other passive layoutA child remains unproved;no backdrop/frame/header or ordinal alias invented.",
+          "row_sha256_without_LF": "cc41a95fed46a06dc19ed89690ba986a379f9165c50c3fe390258866c719bd85"
+        },
+        {
+          "line": 2,
+          "row": "data\tdata_ov012_021374fc\t\tdrop\tProved complete16-byte two-slot transition preset for passive layoutA child,with its own fixed export and full copy. Its visual purpose remains unproved;do not force a caption/backdrop/separator label merely to distinguish byte-identical records.",
+          "row_sha256_without_LF": "a9b85a5f4a8ac3bc7a5a49976a249eb85d87a0d15d4b661ad4cd96e7203c49fc"
+        }
+      ]
+    },
+    {
+      "table": {
+        "original": {
+          "path": "docs/research/names/name_entry_transition_data_01_reviewed.tsv",
+          "sha256": "7e241f38b21df3ff1c165a9809ff88d3c1d4cd78f5754a2e461abeb29506027c",
+          "bytes": 1908
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/history/docs/research/names/name_entry_transition_data_01_reviewed.tsv",
+          "sha256": "7e241f38b21df3ff1c165a9809ff88d3c1d4cd78f5754a2e461abeb29506027c",
+          "bytes": 1908
+        }
+      },
+      "rows": [
+        {
+          "line": 1,
+          "row": "data\tdata_ov012_021374c4\t\tdrop\tProved complete16-byte two-slot transition preset for the passive layout0 child,with its own fixed export and full copy. Visual/component purpose distinct from the other passive layoutA child remains unproved;no backdrop/frame/header or ordinal alias invented.",
+          "row_sha256_without_LF": "cc41a95fed46a06dc19ed89690ba986a379f9165c50c3fe390258866c719bd85"
+        },
+        {
+          "line": 4,
+          "row": "data\tdata_ov012_021374fc\t\tdrop\tProved complete16-byte two-slot transition preset for passive layoutA child,with its own fixed export and full copy. Its visual purpose remains unproved;do not force a caption/backdrop/separator label merely to distinguish byte-identical records.",
+          "row_sha256_without_LF": "a9b85a5f4a8ac3bc7a5a49976a249eb85d87a0d15d4b661ad4cd96e7203c49fc"
+        }
+      ]
+    },
+    {
+      "table": {
+        "original": {
+          "path": "docs/research/names/ov012_input_tables_01_held.tsv",
+          "sha256": "d109c46389b2c3952d070df882cab4b4df91b16fd023c896e1a46f95c2fbd8f7",
+          "bytes": 678
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/history/docs/research/names/ov012_input_tables_01_held.tsv",
+          "sha256": "d109c46389b2c3952d070df882cab4b4df91b16fd023c896e1a46f95c2fbd8f7",
+          "bytes": 678
+        }
+      },
+      "rows": [
+        {
+          "line": 1,
+          "row": "data\tdata_ov012_02137470\tdata_ov012_02137470\tdrop\tHold ordinary36-byte owner: anchor is+4 into two20-byte action records rooted746c, so it contains16 bytes of record0 and all20 bytes of record1. Hit-rect loop reads only u16 at offsets0/20; coindexed visual/count/reset fields and unused zero storage prevent a homogeneous-table alias.",
+          "row_sha256_without_LF": "5fe8f5ecde59a4ed1d87d34b128d16d8071e3bc90d178e5e61a7e4d0e88e60ab"
+        },
+        {
+          "line": 2,
+          "row": "data\tdata_ov012_0213749c\tdata_ov012_0213749c\tdrop\tHold ordinary40-byte owner: anchor is+8 into three16-byte layout records rooted7494, containing8 bytes of record0 plus two whole records. Hit-rect loop reads only u16 at offsets0/16/32; coindexed layout/message/reset/visual fields and unclassified storage are not one proved standalone array.",
+          "row_sha256_without_LF": "a9300c11a03dfc644a70aa39f4e0228734a59e66929ea7feeff38ed115001f92"
+        }
+      ]
+    },
+    {
+      "table": {
+        "original": {
+          "path": "docs/research/names/verified-2026-11-23.tsv",
+          "sha256": "5d9854242efb3e12c0fde829c936b9286e8424a5835aea111858e37cdd832376",
+          "bytes": 678281
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/history/docs/research/names/verified-2026-11-23.tsv",
+          "sha256": "5d9854242efb3e12c0fde829c936b9286e8424a5835aea111858e37cdd832376",
+          "bytes": 678281
+        }
+      },
+      "rows": [
+        {
+          "line": 3179,
+          "row": "data\tdata_ov012_021374c4\t\tdrop\tProved complete16-byte two-slot transition preset for the passive layout0 child,with its own fixed export and full copy. Visual/component purpose distinct from the other passive layoutA child remains unproved;no backdrop/frame/header or ordinal alias invented.",
+          "row_sha256_without_LF": "cc41a95fed46a06dc19ed89690ba986a379f9165c50c3fe390258866c719bd85"
+        },
+        {
+          "line": 3182,
+          "row": "data\tdata_ov012_021374fc\t\tdrop\tProved complete16-byte two-slot transition preset for passive layoutA child,with its own fixed export and full copy. Its visual purpose remains unproved;do not force a caption/backdrop/separator label merely to distinguish byte-identical records.",
+          "row_sha256_without_LF": "a9b85a5f4a8ac3bc7a5a49976a249eb85d87a0d15d4b661ad4cd96e7203c49fc"
+        }
+      ]
+    }
+  ],
+  "held_table": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/author_review8/held.tsv",
+    "sha256": "3860053a2b82fa312d54a19a9cf296bc6360bda53a0e059cde4c860530144740",
+    "bytes": 2969
+  },
+  "canonical_append_policy": "Append only independently approved descriptor keep. Repeated14 research holds are not14new canonical drops; existing2canonical passive-window rows remain exact."
+}

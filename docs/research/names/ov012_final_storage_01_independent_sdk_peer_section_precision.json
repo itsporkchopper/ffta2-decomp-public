@@ -1,0 +1,23 @@
+{
+  "status": "PASS_ADDITIVE_PEER_GUARD_PRECISION",
+  "original_helper": {
+    "path": "build/research/names/naming-pass1/ov012_final_storage_01/independent_sdk/review_initial_section_image_guard.py",
+    "sha256": "d9305c57851daa1ad998498204333422f656b920e72d389c0712de67123370ad",
+    "bytes": 15925
+  },
+  "actual_initial_chunk": "657950",
+  "actual_initial_exit_code": 1,
+  "initial_guard": "Incorrectly equated .rodata end with entire initialized overlay image end; stopped before outputs.",
+  "actual_section_evidence": {
+    "path": "config/usa/arm9/overlays/ov012/delinks.txt",
+    "sha256": "e1ed39ef84d397913e669b307e6bbc4c28055f4de72f89deab682f40aeb7c2e1",
+    "bytes": 8363
+  },
+  "rodata_end": "0x02137598",
+  "next_data_start": "0x021375a0",
+  "initialized_image_end": "0x021375c0",
+  "counted_loop_add8_site": "0x020e4a5c",
+  "correction": "Read actual section boundaries separately; adjacent .data is initialized too. Corrected pre-output expected critical-site transcription from4a58 to4a5c before rerun.",
+  "author_originals_unchanged": true,
+  "compiler_source_native_variants": 0
+}
