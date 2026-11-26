@@ -307,3 +307,7 @@ verifies native matches across 21 affected C files.
 records 76 scoped names for node effects, bidder lists and auction
 state. The [application receipt](ov003_worldmap_helpers03_scope_01_root_apply_receipt.json)
 verifies 408 identifier edits across eleven C files.
+
+The [Auction and World Map ROM gate](ov004_auction_helpers08_ov003_scope76_full_gate.json)
+passed at `ef02c7df`, verifying 32 exact C source hashes, thirteen
+function extents, and 230 linked data exports.
