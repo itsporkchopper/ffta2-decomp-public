@@ -527,3 +527,7 @@ map keeps the unused argument and mixed data views in the source with their
 original identifiers. See the [scope map](main_efx_instance_scope_01_map.tsv),
 [field spans](main_efx_instance_scope_01_numeric_spans.json), and
 [application receipt](main_efx_instance_scope_01_root_apply_receipt.json).
+
+The [combined OV008 and effect instance ROM gate](ov008_efx_full_gate.json)
+passed at `e4269b4a`. It verified 45 source hashes, 20 function extents,
+and 385 linked data exports on the byte-identical rebuilt ROM.
