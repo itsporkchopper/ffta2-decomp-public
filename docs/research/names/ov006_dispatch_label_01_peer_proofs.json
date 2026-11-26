@@ -1,0 +1,76 @@
+{
+  "status": "PASS",
+  "author_physical_proof": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/dispatcher_name_repair_proof.json",
+    "sha256": "7268a3d338a4238462a8079c66ab5f1637412da3efa24d8aead35fb4f5dc38ec",
+    "bytes": 7010
+  },
+  "root_exact_scratch_receipt": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay6_dispatch_label_01/receipt.json",
+    "sha256": "2064d6158d90cede10042bf00864a10e6b6dd512e48853b3f36821b7f564bf72",
+    "bytes": 837
+  },
+  "actual_match_log": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay6_dispatch_label_01/match.log",
+    "sha256": "232aa1a957dbfb0be35e69cb319892ed0e7cd8c880cf98fd86f86994f2c82be9",
+    "bytes": 33
+  },
+  "current_source": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/func_020f64b0.c",
+    "sha256": "fde771eddb80bf2e5d772bde623fc5fd586d8a0ddf0c5dd28bd18e79c7aae951",
+    "bytes": 526
+  },
+  "exact_two_identifier_offsets": [
+    145,
+    370
+  ],
+  "candidate_sha256": "a38b5fec8b63e156be661ce264034e9cb61d533d1f916a9bb142556f3f3e78a0",
+  "inverse_exact": true,
+  "original_envelope_sha256": "0dac8bc11173bc8c20fe838c57940bb28c950fd14de8d215d97ef393e9e21f07",
+  "original_slot6_LDR_and_literal_independently_decoded": true,
+  "original_load_call_unload_branches_independently_decoded": true,
+  "overlay_loader_closure": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov006_overlay_frontier_01/author_review8/runtime_loader_closure.json",
+    "sha256": "7a3039a0155ba9384ee001fccdf419b1e54e86f64fd6626c66df465d4d2af874",
+    "bytes": 2280
+  },
+  "same_numeric_address_different_module_owners_preserved": true,
+  "ambiguous_relocation": "from:0x020f64c4 kind:arm_call to:0x02136048 module:overlays(6,13)",
+  "current_relocation_table": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/config/usa/arm9/relocs.txt",
+    "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+    "bytes": 1805378
+  },
+  "remaining_OV013_source_references": [
+    {
+      "path": "src/main/func_020f64b0.c",
+      "remaining": 0,
+      "sha256": "fde771eddb80bf2e5d772bde623fc5fd586d8a0ddf0c5dd28bd18e79c7aae951"
+    },
+    {
+      "path": "src/ov013/WMi_SendCommand.c",
+      "remaining": 2,
+      "sha256": "c5718c63fdc50af532afdad33d67f2349e87e89b6fc11a719c833600e9c7700d"
+    },
+    {
+      "path": "src/ov013/WMi_SendCommandDirect.c",
+      "remaining": 2,
+      "sha256": "4d333d9f4dd23593754c8b10e51ba037e26113001983c92a4d0f450b46b90f81"
+    },
+    {
+      "path": "src/ov013/func_ov013_02136048.c",
+      "remaining": 1,
+      "sha256": "0cda36a5b24ca4f83b4841ec7a8a2c0cfcacac48048b7f1534ef667d2b7ee7ef"
+    }
+  ],
+  "remaining_count": 5,
+  "old_research_hold_preserved": {
+    "path": "docs/research/names/ov013_wireless_2026-11-25.tsv",
+    "line": 121,
+    "row": "func\tfunc_ov013_02136048\t\tdrop\tTakes a buffer from data_ov013_0213f5c8 without blocking and jams it back unless its 0x8000 free flag is set, which is WmGetCommandBuffer4Arm7 (per reference wm_system.c), but src/main/func_020f64b0.c declares this symbol for its overlays(6,13) call made after loading overlay 6 (func_ov006_02136048), so repoint that extern before naming it.",
+    "row_sha256": "64833277cd3e7372ce1feb1cabb8cd376868b6f78f39729657bc3079961b9561"
+  },
+  "no_load_success_guarantee": true,
+  "no_prototype_ABI_config_or_symbol_change": true,
+  "no_new_native_compiler_cache_Git_production_action": true
+}

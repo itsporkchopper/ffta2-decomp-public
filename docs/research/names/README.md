@@ -593,3 +593,12 @@ linked extents were preserved. Both affected C files matched. See the
 [reviewed aliases](ov013_wireless_data_01_peer_reviewed.tsv),
 [independent review](ov013_wireless_data_01_peer_verdict.json), and
 [application receipt](ov013_wireless_data_01_root_apply_receipt.json).
+
+The main dispatcher now uses `WorldMapMini_Run` for the call it makes
+after requesting overlay 6. The original branch address is shared by
+overlays 6 and 13. The correction changes the declaration and call
+identifiers. The shared relocation and the five wireless references
+retain their original targets. See the
+[original instruction evidence](ov006_dispatch_label_01_author_physical_proof.json),
+[independent review](ov006_dispatch_label_01_peer_verdict.json), and
+[application receipt](ov006_dispatch_label_01_root_apply_receipt.json).

@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "decision": "APPROVED_EXACT_TWO_IDENTIFIER_OV006_DISPATCH_LABEL_CORRECTION",
+  "author_physical_proof": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov013_wireless_remaining_01/packs/002_author_b1/dispatcher_name_repair_proof.json",
+    "sha256": "7268a3d338a4238462a8079c66ab5f1637412da3efa24d8aead35fb4f5dc38ec",
+    "bytes": 7010
+  },
+  "root_exact_scratch_receipt": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay6_dispatch_label_01/receipt.json",
+    "sha256": "2064d6158d90cede10042bf00864a10e6b6dd512e48853b3f36821b7f564bf72",
+    "bytes": 837
+  },
+  "proofs": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay6_dispatch_label_01/independent_sdk/proofs.json",
+    "sha256": "bd0efb9e8f7c025881162f0a3d1ad9157c056b9e80a070f98f3096ecfd562dca",
+    "bytes": 3755
+  },
+  "source_preimage_sha256": "fde771eddb80bf2e5d772bde623fc5fd586d8a0ddf0c5dd28bd18e79c7aae951",
+  "source_postimage_sha256": "a38b5fec8b63e156be661ce264034e9cb61d533d1f916a9bb142556f3f3e78a0",
+  "old_identifier": "func_ov013_02136048",
+  "new_identifier": "WorldMapMini_Run",
+  "exact_offsets": [
+    145,
+    370
+  ],
+  "preserve_config_overlays": [
+    6,
+    13
+  ],
+  "preserve_legitimate_OV013_source_reference_count": 5,
+  "preserve_prior_OV013_helper_hold": true,
+  "scope": "Only the declaration and call in src/main/func_020f64b0.c; no function alias/canonical acceptance for the distinct OV013 helper.",
+  "required_followthrough": "Root applies exact checked two-token correction and verifies original-ROM gate; loading success is not guaranteed by this name."
+}

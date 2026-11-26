@@ -1,0 +1,20 @@
+{
+  "status": "CORRECTED_METADATA_ONLY_PREOUTPUT_GUARD",
+  "actual_failed_chunk": "82c09c",
+  "actual_failed_exit": 1,
+  "failed_helper": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay6_dispatch_label_01/independent_sdk/failed_r4_guard.py",
+    "sha256": "bb3703d570096227667af77b4efe0041be76c70b9e8fcc5013561510b66d1432",
+    "bytes": 6991
+  },
+  "failure": "Peer convenience assertion guessed MOV r0,r4. Original word e1a00005 forwards r5; entry e1a05000 saved incoming object to r5.",
+  "actual_original_words": {
+    "020f64b4": "e1a05000",
+    "020f64c0": "e1a00005",
+    "020f64c8": "e1a04000"
+  },
+  "interpretation": "Incoming object is saved in r5 and forwarded in r0; return r0 is then saved in r4 before unload.",
+  "source_candidate_receipt_and_name_unchanged": true,
+  "compiler_native_replay": 0,
+  "mandatory_companion_to_verdict": true
+}
