@@ -1,0 +1,120 @@
+{
+  "status": "PASS",
+  "decision": "approve_exact_15_pairs_and_retain_one_hold",
+  "blockers": [],
+  "approved_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/out.tsv",
+    "sha256": "3291e3a7789efe8b5844bb5afdfe70efe2645cb1f515827a72776a4ed6d125db",
+    "bytes": 5312
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/reviewed.tsv",
+    "sha256": "3291e3a7789efe8b5844bb5afdfe70efe2645cb1f515827a72776a4ed6d125db",
+    "bytes": 5312
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/final_metadata.json",
+    "sha256": "c4fc54f5c702e2299bdbfb7cb5e2aeb5ffbe380687761224f33fd0a634bddbe9",
+    "bytes": 3202
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/proofs.json",
+    "sha256": "7c04c6975d62085737f68f176ce82d79e542fcc2962082cc6d248084933b9682",
+    "bytes": 84661
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/report.md",
+    "sha256": "cc4eadc29ee78bfc6be8d74a74e7b11dc12e5ed294f2141e6db977a800e813bd",
+    "bytes": 948
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/durable_requirements.json",
+    "sha256": "81c5a30416f4d0d7cab28e4e77d610fe44c9bae5cc3eabd7130b61c618c6e537",
+    "bytes": 3102
+  },
+  "rows": [
+    {
+      "old": "func_ov011_0213f68c",
+      "name": "PartyMenu_PollChoiceTaskState",
+      "decision": "approve"
+    },
+    {
+      "old": "func_ov011_02133f08",
+      "name": "PartyMenu_PreviewStoredEquipmentItem",
+      "decision": "approve"
+    },
+    {
+      "old": "func_ov011_0213ac3c",
+      "name": "PartyMenu_FindBankedListTouchHit",
+      "decision": "approve"
+    },
+    {
+      "old": "func_ov011_02140d90",
+      "name": "PartyMenu_ReconcileEquipmentCounts",
+      "decision": "approve"
+    },
+    {
+      "old": "func_ov011_021345f4",
+      "name": "PartyMenu_ShowWindowAndChildren",
+      "decision": "approve"
+    },
+    {
+      "old": "func_ov011_02141574",
+      "name": "PartyMenu_AreItemInfoTextTransfersComplete",
+      "decision": "approve"
+    },
+    {
+      "old": "func_ov011_02133138",
+      "name": "PartyMenu_SetActionRequestCode",
+      "decision": "approve"
+    },
+    {
+      "old": "func_ov011_02133d0c",
+      "name": "PartyMenu_SetEquipmentWindowParameters",
+      "decision": "approve"
+    },
+    {
+      "old": "func_ov011_02139c00",
+      "name": "",
+      "decision": "retain_hold"
+    },
+    {
+      "old": "func_ov011_0213e7b4",
+      "name": "PartyMenu_FindEntryAtTile",
+      "decision": "approve"
+    },
+    {
+      "old": "func_ov011_021383ac",
+      "name": "PartyMenu_ProcessPreviewListInput",
+      "decision": "approve"
+    },
+    {
+      "old": "func_ov011_021378d8",
+      "name": "PartyMenu_CycleDisplayedAbilityGroup",
+      "decision": "approve"
+    },
+    {
+      "old": "func_ov011_0213dec0",
+      "name": "PartyMenu_UpdateChoiceAvailability",
+      "decision": "approve"
+    },
+    {
+      "old": "func_ov011_0213d3ec",
+      "name": "PartyMenu_UpdateTextPanel",
+      "decision": "approve"
+    },
+    {
+      "old": "func_ov011_02134d94",
+      "name": "PartyMenu_BeginListMessage",
+      "decision": "approve"
+    },
+    {
+      "old": "func_ov011_02140700",
+      "name": "PartyMenu_CopySelectedUnitToRoster",
+      "decision": "approve"
+    }
+  ],
+  "fix": [],
+  "drop": [],
+  "new_compiler_or_native_actions": 0
+}

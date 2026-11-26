@@ -1,0 +1,36 @@
+{
+  "status": "HONEST_PRESERVED_EARLY_AND_NUMERIC_REASON_STAGE",
+  "initial_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/initial_metadata.json",
+    "sha256": "ff12d2532168404336952427e827b707e130a209e392715f30f6b76ff8fde140",
+    "bytes": 71500
+  },
+  "early": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/early_supported.tsv",
+    "sha256": "ef82de8406457062805d1971a54d35cf5555eb5cbb241697576ff55f3c139357",
+    "bytes": 4882
+  },
+  "current": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/early_supported02.tsv",
+    "sha256": "308e2a7698b836c58352941c532ce3451a862de1cfedf52bccac12e7a9bfc508",
+    "bytes": 4981
+  },
+  "numeric_precision": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/numeric_notation_precision.json",
+    "sha256": "b032ef9020d349667354d6d2a34c7720ee8f3b7125b48e1158104251eb9ad8b4",
+    "bytes": 10685
+  },
+  "peer_early": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_independent_b1/early_semantics.json",
+    "sha256": "34d913a783b6713a1c048f2b1971948d56f4fdcbd0fd9bbd6ce6449b8d4fe7b1",
+    "bytes": 9272
+  },
+  "initial_source_stage": "Root b038898a/current32 native receipt",
+  "later_stage": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/charamake_disjoint_stage.json",
+    "sha256": "3513e122f9d840317cf411c07549592c0f67a28237e2a8b3626f44308572d158",
+    "bytes": 10494
+  },
+  "latest_root_notice": "141f6dda is docs-only after actual CharaMake-only gate; all Party sources unchanged. No Party new alias/gate claim.",
+  "body_variant_or_new_compiler": false
+}

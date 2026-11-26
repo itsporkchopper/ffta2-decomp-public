@@ -1,0 +1,79 @@
+{
+  "status": "FROZEN_EARLY_SEMANTIC_COMPONENT_PENDING_INDEPENDENT_SCREEN",
+  "supported": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/early_supported.tsv",
+    "sha256": "ef82de8406457062805d1971a54d35cf5555eb5cbb241697576ff55f3c139357",
+    "bytes": 4882
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/early_held.tsv",
+    "sha256": "73974475c16bf8f3eaa1446c7a04910ae653430be8b497a284c48cded432c757",
+    "bytes": 289
+  },
+  "counts": {
+    "selected": 16,
+    "supported": 15,
+    "held": 1
+  },
+  "target_native": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/current_receipt.json",
+    "sha256": "a7d72f86e06f7ea9a393cafea89cfa4ddc6150fda7a50c12f7c5dfe58954f828",
+    "bytes": 13654
+  },
+  "support_native": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/support_receipt.json",
+    "sha256": "2da6a8106cde7404d57acdc3927f32b650ab9a1c4f09941dac4cf31262ed97fc",
+    "bytes": 14368
+  },
+  "final_support_native": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/final_support_receipt.json",
+    "sha256": "6ea3ab16b8585936fcec73420b45415b5fc3731bcdfcc89d9bc1562fdfd6c9a5",
+    "bytes": 1868
+  },
+  "initial": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/initial_metadata.json",
+    "sha256": "ff12d2532168404336952427e827b707e130a209e392715f30f6b76ff8fde140",
+    "bytes": 71500
+  },
+  "history": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/initial_history_observations.json",
+    "sha256": "ab17683d6bac5cb5d9b189378d2ac5e777659d87a93a24697994b4526b8f1d1f",
+    "bytes": 1385
+  },
+  "prior41014_noncanonical_hold": {
+    "file": {
+      "path": "build/research/names/naming-pass1/ov011_recon_01_unresolved.tsv",
+      "sha256": "22207e2d366e165a80d9d7abffd3d514d6ef8db97c299a7d002b17cb1e0ced17",
+      "bytes": 869
+    },
+    "line": 3,
+    "raw": "func\tfunc_ov011_02141014\t-\tdrop\tTask polls42d54 and kills itself/clears the singleton task slot only when that predicate succeeds. The predicate also drives separate canonical-held2143ca8 state and unmodeled main40580/405dc operations;its transition domain remains unresolved and the old data drop is not reopened.",
+    "row_sha256": "f7c10fd604489782534bc121b4e55b1880f8d77a5aeeb7c5042e847260f4f36d",
+    "stronger_closure": "Fresh40580 stores/restores animation palette override;405dc calls actual Palette_AddTint, and original42d54 decrements raw signed counter then restores/frees override. Proposed neutral palette task does not name the separate context scene or its BSS."
+  },
+  "unresolved_canonical_data_hold": {
+    "file": {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "6197b937cb9a6b4fb5d411982d2340c140213f259c494936d716d4933fa08de7",
+      "bytes": 609353
+    },
+    "line": 346,
+    "raw": "data\tdata_ov011_02143ca8\t\tdrop\tThis is distinct bt_status lifecycle/list context rather than established hensei-menu singleton; trace 02143350/02142ffc to identify scene purpose.",
+    "row_sha256": "0a602445e64d0ee053732950ee69e9bd2606e2138c2ac5bd7f5016435c489a19",
+    "remains_unchanged": true
+  },
+  "six_prior_canonical_function_drops": {
+    "path": "build/research/names/naming-pass1/ov011_recon_01_prior_drops.json",
+    "sha256": "7e97d0fc311347cf6e509280cd89224517ef54c69fd034d8445cf8fd7abc0f87",
+    "bytes": 3082
+  },
+  "original_source_and_ABI_limits": [
+    "No private/type/control/prototype/flag/index/behavior edits.",
+    "Unit_ClearEquipmentAbility one C formal retains caller-suppliedr1 consumed by two-formal Preview.",
+    "42b48 one C formal tail-forwards caller-suppliedr1 to SpriteInstance_SetAlpha.",
+    "Current36d0c ItemIcon call and current receiver both have2formals; older other-TU underdeclared signatures are not generalized.",
+    "Palette copy retains signed v/absolute-allocation/unmodified-copy-size mismatch and unchecked allocation.",
+    "Neither library resource task nor separate palette state is forced into an exclusive PartyMenu scene."
+  ],
+  "compiler_or_proposed_source_invocations": 0
+}

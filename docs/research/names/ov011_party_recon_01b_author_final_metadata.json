@@ -1,0 +1,64 @@
+{
+  "status": "FROZEN_LAST_GROUP_AUTHOR15_PLUS_ONE_HOLD_PENDING_FINAL_PEER",
+  "out": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/out.tsv",
+    "sha256": "308e2a7698b836c58352941c532ce3451a862de1cfedf52bccac12e7a9bfc508",
+    "bytes": 4981
+  },
+  "unresolved": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/unresolved.tsv",
+    "sha256": "73974475c16bf8f3eaa1446c7a04910ae653430be8b497a284c48cded432c757",
+    "bytes": 289
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/evidence.md",
+    "sha256": "9010aec95eafa6d275991d4a8d8e5a7fbd6fd5363339d1908d03a4628d466cf1",
+    "bytes": 5198
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/report.md",
+    "sha256": "43eff1bd4709aa6f7455e39861d2e18f99e1cbde82b41e107764065b7010098b",
+    "bytes": 476
+  },
+  "validation": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/validation.json",
+    "sha256": "7c210fce21206f5ad70ca86b3da99aa2018e111444b792844825d7e5ccc60b3e",
+    "bytes": 751
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/inventory.tsv",
+    "sha256": "66fa535a5a6e6537c98ba40fe252b552df3589c1db754964d9f979d15d8238ed",
+    "bytes": 46959
+  },
+  "inventory_count": 255,
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/durable_requirements.json",
+    "sha256": "6f3a188815df1218a159b2bcfdb1c3b55665e276f2297f2b0376a10dd4e46ca1",
+    "bytes": 4041
+  },
+  "models": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/complete_models_ROM_ABI.json",
+    "sha256": "3d2cdbb04fd19be8347a04f7dfc08356e148b89db3814f342dbf8554a2c6f46f",
+    "bytes": 381853
+  },
+  "source_effects": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/source_effects_namespace.json",
+    "sha256": "639d2ba2b8d8a91f9d3f7bac09087ef53babc386bc0fd2025f06a87134995123",
+    "bytes": 15436
+  },
+  "peer_early": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_independent_b1/early_semantics.json",
+    "sha256": "34d913a783b6713a1c048f2b1971948d56f4fdcbd0fd9bbd6ce6449b8d4fe7b1",
+    "bytes": 9272
+  },
+  "counts": {
+    "selected": 16,
+    "supported": 15,
+    "held": 1,
+    "models": 65,
+    "affected_C": 29,
+    "identifier_tokens": 68,
+    "moves": 15
+  },
+  "no_compiler_or_production_writes": true
+}

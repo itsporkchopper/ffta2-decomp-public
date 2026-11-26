@@ -1,0 +1,29 @@
+{
+  "status": "MANDATORY_REASON_ONLY_PRECISION_TWO_ROWS",
+  "original": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/early_out.tsv",
+    "sha256": "eccef7757c6a535823077e5951021493c5192897df44997e9b472a74a6782975"
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/reviewed_early.tsv",
+    "sha256": "3291e3a7789efe8b5844bb5afdfe70efe2645cb1f515827a72776a4ed6d125db"
+  },
+  "changes": [
+    {
+      "row": 4,
+      "before": "func\tfunc_ov011_02140d90\tPartyMenu_ReconcileEquipmentCounts\tkeep\tFor each nonnull unit entry and marked five-slot change,decrements positive equipped count of the saved old item,adds one owned copy of the current item,increments its equipped count below99,and clears the change mask. Signed counts,range1..411,missing-entry assumptions and conditional behavior remain.",
+      "after": "func\tfunc_ov011_02140d90\tPartyMenu_ReconcileEquipmentCounts\tkeep\tFor each local entry whose stored unit is nonnull and each marked five-slot change, decrements the old valid item equipped count ifpositive; requests owned quantity+1 through Inventory_AdjustQuantity (existing saturation/failure rules), then increments the current valid item equipped count ifbelow99. Clears the dirty mask only in that nonnull-unit branch; original missing-entry dereferences remain."
+    },
+    {
+      "row": 15,
+      "before": "func\tfunc_ov011_02134d94\tPartyMenu_BeginListMessage\tkeep\tIf ready closes help,plays the original effect,suspends map cursor,sets the original wait flag,requests a message window through3f1fc and disables list hit testing. Existing raw modes,request outputs,pending state and NULL behavior remain.",
+      "after": "func\tfunc_ov011_02134d94\tPartyMenu_BeginListMessage\tkeep\tIf help is ready, requests its close and sets wait byte6. Independently of that branch, plays effect0xb, suspends the map cursor, calls raw control4, sets flag0x4000, requests the selected message window through0x0213f1fc, and disables list hit testing. No help-close completion or window-success/NULL guarantee."
+    }
+  ],
+  "all_first_four_tuples_unchanged": true,
+  "why": [
+    "Inventory_AdjustQuantity can saturate/fail; caller ignores result, so +1 is a request rather than guaranteed addition.",
+    "Only help-close/wait is conditional in34d94; the sound/cursor/request/hit-test work always follows."
+  ],
+  "source_or_name_changes": false
+}

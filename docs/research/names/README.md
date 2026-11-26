@@ -144,3 +144,5 @@ The [combined Name Entry, Staff Roll, and OV012 data ROM gate](ov012_ov015_name_
 [Name Entry input table research](ov012_input_tables_01_held.tsv) records two address anchors within mixed records. The [CharaMake BSS preview](ov012_charamake_bss_01_dsd_preview.json) verified the proposed four-byte pointer boundary in isolated DSD fixtures.
 
 [CharaMake state pointer](ov012_charamake_bss_01_evidence.md) records the reviewed four-byte pointer and separate anonymous tail. All three affected functions matched natively.
+
+[Party Menu windows, equipment, roster, and sprites](ov011_party_recon_01_evidence.md) records 30 reviewed function names and two evidence gaps. All 48 affected C files matched natively.

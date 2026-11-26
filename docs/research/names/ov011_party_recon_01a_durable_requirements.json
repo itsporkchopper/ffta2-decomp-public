@@ -1,0 +1,75 @@
+{
+  "status": "MANDATORY_PEER_REQUIREMENTS",
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/out.tsv",
+      "sha256": "3291e3a7789efe8b5844bb5afdfe70efe2645cb1f515827a72776a4ed6d125db",
+      "bytes": 5312
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/held.tsv",
+      "sha256": "cd14d9d3edbde01300b999035a9deaa2c84f3513a98da79a999c5c6be565bd85",
+      "bytes": 288
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/early_out.tsv",
+      "sha256": "eccef7757c6a535823077e5951021493c5192897df44997e9b472a74a6782975",
+      "bytes": 5141
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/reason_precision.json",
+      "sha256": "4a0ad7ddc168f8022fe5385c23743ff0e36388a4c0b7bb72348394a8f85502c2",
+      "bytes": 836
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/stage_and_namespace.json",
+      "sha256": "e3f2b9bb0c2b9c9eb9744c9c694ba5e4f24a228ed6ff3390271818b8b2f4c4f0",
+      "bytes": 10683
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/blind_contracts.json",
+      "sha256": "00a052d3984b0b12388e71dd143292824d78478883fbcd99e83e53df470e6501",
+      "bytes": 10614
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/reason_precision.json",
+      "sha256": "008a61e8d51a998067eb3688036a33f16f271ae594183eb7468793461df4fd54",
+      "bytes": 2466
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/proofs.json",
+      "sha256": "7c04c6975d62085737f68f176ce82d79e542fcc2962082cc6d248084933b9682",
+      "bytes": 84661
+    }
+  ],
+  "full_embed": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/evidence.md",
+      "sha256": "0f0b3217bc5235b1a99e90637fb4070f30fb58155f5dfcacc6a531b03fa05e2d",
+      "bytes": 9268
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/report.md",
+      "sha256": "ce67e984248f21e9c435ee73100cb833026ff8d8d75c0cd25e855c1457d657c4",
+      "bytes": 430
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/report.md",
+      "sha256": "cc4eadc29ee78bfc6be8d74a74e7b11dc12e5ed294f2141e6db977a800e813bd",
+      "bytes": 948
+    }
+  ],
+  "reuse_existing_durable": [
+    {
+      "path": "docs/research/names/ov011_recon_01_prior_drops.json",
+      "sha256": "7e97d0fc311347cf6e509280cd89224517ef54c69fd034d8445cf8fd7abc0f87",
+      "bytes": 3082
+    }
+  ],
+  "preserve": [
+    "Canonical drops untouched; raw bank0 remains a noncanonical research hold.",
+    "Originaleccef and final3291 tables/reason chronology; no silent rewrite.",
+    "Initialb038 and CharaMake/doc-only stage distinctions; actual byte pins authoritative.",
+    "No new allocation, reservation, uniqueness, complete-handle or prototype guarantees."
+  ]
+}

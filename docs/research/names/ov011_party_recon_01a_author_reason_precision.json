@@ -1,0 +1,24 @@
+{
+  "status": "TWO_PEER_REASON_ONLY_PRECISIONS_ADOPTED",
+  "original": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/early_out.tsv",
+    "sha256": "eccef7757c6a535823077e5951021493c5192897df44997e9b472a74a6782975",
+    "bytes": 5141
+  },
+  "final": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/out.tsv",
+    "sha256": "3291e3a7789efe8b5844bb5afdfe70efe2645cb1f515827a72776a4ed6d125db",
+    "bytes": 5312
+  },
+  "peer": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/reason_precision.json",
+    "sha256": "008a61e8d51a998067eb3688036a33f16f271ae594183eb7468793461df4fd54",
+    "bytes": 2466
+  },
+  "all_first_four_tuples_unchanged": true,
+  "changed_rows": [
+    4,
+    15
+  ],
+  "no_variant_or_compiler_run": true
+}

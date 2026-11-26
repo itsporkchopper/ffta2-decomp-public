@@ -1,0 +1,82 @@
+{
+  "ov011_party_recon_01a_author_early_out.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/early_out.tsv",
+    "bytes": 5141,
+    "sha256": "eccef7757c6a535823077e5951021493c5192897df44997e9b472a74a6782975"
+  },
+  "ov011_party_recon_01a_author_evidence.md": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/evidence.md",
+    "bytes": 9268,
+    "sha256": "0f0b3217bc5235b1a99e90637fb4070f30fb58155f5dfcacc6a531b03fa05e2d"
+  },
+  "ov011_party_recon_01a_author_final_metadata.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/final_metadata.json",
+    "bytes": 3202,
+    "sha256": "c4fc54f5c702e2299bdbfb7cb5e2aeb5ffbe380687761224f33fd0a634bddbe9"
+  },
+  "ov011_party_recon_01a_author_held.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/held.tsv",
+    "bytes": 288,
+    "sha256": "cd14d9d3edbde01300b999035a9deaa2c84f3513a98da79a999c5c6be565bd85"
+  },
+  "ov011_party_recon_01a_author_out.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/out.tsv",
+    "bytes": 5312,
+    "sha256": "3291e3a7789efe8b5844bb5afdfe70efe2645cb1f515827a72776a4ed6d125db"
+  },
+  "ov011_party_recon_01a_author_reason_precision.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/reason_precision.json",
+    "bytes": 836,
+    "sha256": "4a0ad7ddc168f8022fe5385c23743ff0e36388a4c0b7bb72348394a8f85502c2"
+  },
+  "ov011_party_recon_01a_author_report.md": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/report.md",
+    "bytes": 430,
+    "sha256": "ce67e984248f21e9c435ee73100cb833026ff8d8d75c0cd25e855c1457d657c4"
+  },
+  "ov011_party_recon_01a_author_stage_and_namespace.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/stage_and_namespace.json",
+    "bytes": 10683,
+    "sha256": "e3f2b9bb0c2b9c9eb9744c9c694ba5e4f24a228ed6ff3390271818b8b2f4c4f0"
+  },
+  "ov011_party_recon_01a_blind_contracts.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/blind_contracts.json",
+    "bytes": 10614,
+    "sha256": "00a052d3984b0b12388e71dd143292824d78478883fbcd99e83e53df470e6501"
+  },
+  "ov011_party_recon_01a_durable_requirements.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/durable_requirements.json",
+    "bytes": 3102,
+    "sha256": "81c5a30416f4d0d7cab28e4e77d610fe44c9bae5cc3eabd7130b61c618c6e537"
+  },
+  "ov011_party_recon_01a_proofs.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/proofs.json",
+    "bytes": 84661,
+    "sha256": "7c04c6975d62085737f68f176ce82d79e542fcc2962082cc6d248084933b9682"
+  },
+  "ov011_party_recon_01a_reason_precision.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/reason_precision.json",
+    "bytes": 2466,
+    "sha256": "008a61e8d51a998067eb3688036a33f16f271ae594183eb7468793461df4fd54"
+  },
+  "ov011_party_recon_01a_report.md": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/report.md",
+    "bytes": 948,
+    "sha256": "cc4eadc29ee78bfc6be8d74a74e7b11dc12e5ed294f2141e6db977a800e813bd"
+  },
+  "ov011_party_recon_01a_reviewed.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/reviewed.tsv",
+    "bytes": 5312,
+    "sha256": "3291e3a7789efe8b5844bb5afdfe70efe2645cb1f515827a72776a4ed6d125db"
+  },
+  "ov011_party_recon_01a_verdict.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/first_independent_sdk/verdict.json",
+    "bytes": 3568,
+    "sha256": "fe4b9077b274148c763384aa6fe3d8beed0f618bbbb0bcbc92c13ac6e2b2528c"
+  },
+  "ov011_party_recon_01a_names_ov011_recon_01_prior_drops.json": {
+    "original": "docs/research/names/ov011_recon_01_prior_drops.json",
+    "bytes": 3082,
+    "sha256": "7e97d0fc311347cf6e509280cd89224517ef54c69fd034d8445cf8fd7abc0f87"
+  }
+}

@@ -1,0 +1,69 @@
+{
+  "status": "FROZEN_AUTHOR_FIRST16_15SUPPORTED1HELD_PENDING_INDEPENDENT_FINAL_REVIEW",
+  "core": {
+    "out.tsv": {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/out.tsv",
+      "sha256": "3291e3a7789efe8b5844bb5afdfe70efe2645cb1f515827a72776a4ed6d125db",
+      "bytes": 5312
+    },
+    "held.tsv": {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/held.tsv",
+      "sha256": "cd14d9d3edbde01300b999035a9deaa2c84f3513a98da79a999c5c6be565bd85",
+      "bytes": 288
+    },
+    "capture.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/capture.json",
+      "sha256": "3626b230f179fec2317824493f034c655fedac7a37d59302fe15509e4f1cb9b3",
+      "bytes": 154126
+    },
+    "proofs.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/proofs.json",
+      "sha256": "855cc82b099e1f1d860eb40b8eb534a53d999b7cfaebab5c599cba3937f6a0c6",
+      "bytes": 99785
+    },
+    "stage_and_namespace.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/stage_and_namespace.json",
+      "sha256": "e3f2b9bb0c2b9c9eb9744c9c694ba5e4f24a228ed6ff3390271818b8b2f4c4f0",
+      "bytes": 10683
+    },
+    "reason_precision.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/reason_precision.json",
+      "sha256": "4a0ad7ddc168f8022fe5385c23743ff0e36388a4c0b7bb72348394a8f85502c2",
+      "bytes": 836
+    },
+    "evidence.md": {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/evidence.md",
+      "sha256": "0f0b3217bc5235b1a99e90637fb4070f30fb58155f5dfcacc6a531b03fa05e2d",
+      "bytes": 9268
+    },
+    "report.md": {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/report.md",
+      "sha256": "ce67e984248f21e9c435ee73100cb833026ff8d8d75c0cd25e855c1457d657c4",
+      "bytes": 430
+    },
+    "validation.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/validation.json",
+      "sha256": "43f34b4febe71641b4f46e59e96cf31c4ba07e28534d0dc2f33a8d946c73737d",
+      "bytes": 1293
+    },
+    "durable_requirements.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/durable_requirements.json",
+      "sha256": "c7fb6dbd625dac994aef71174588ba3882ccb831d1ee0420533a1f9ff0dc0abf",
+      "bytes": 2436
+    }
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_recon_01/first_author/inventory.tsv",
+    "sha256": "885113df167412c9edefaeba733458d789430bf32483daf8b6c808946dfdb7da",
+    "bytes": 34829
+  },
+  "artifacts": 180,
+  "runtime": {
+    "executable": "/Users/jocole/.pyenv/versions/3.14.4/bin/python3",
+    "version": "3.14.4 (main, Apr 15 2026, 13:40:00) [Clang 21.0.0 (clang-2100.0.123.102)]",
+    "executable_sha256": "b6cd0953a416af6412c8a51180a16a8144e284f368bb846aff90c606b66ec61d",
+    "Python39_compatible": true
+  },
+  "source_stage": "Initialb038 plus disjoint CharaMake;Root reported141f6dda docs-only;actual pinned bytes authoritative",
+  "no_proposals_compiler_native_Git_cache_production_writes": true
+}

@@ -1,0 +1,76 @@
+{
+  "status": "MANDATORY_DURABLE_REQUIREMENTS_FOR_EXACT15_APPROVAL",
+  "exact_companions": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/out.tsv",
+      "sha256": "308e2a7698b836c58352941c532ce3451a862de1cfedf52bccac12e7a9bfc508",
+      "bytes": 4981
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/unresolved.tsv",
+      "sha256": "73974475c16bf8f3eaa1446c7a04910ae653430be8b497a284c48cded432c757",
+      "bytes": 289
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/early_component.json",
+      "sha256": "2d02c004b006cd8d46292f67f8d343f6f5e69e849594078ad6d202882bc2145f",
+      "bytes": 4204
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/numeric_notation_precision.json",
+      "sha256": "b032ef9020d349667354d6d2a34c7720ee8f3b7125b48e1158104251eb9ad8b4",
+      "bytes": 10685
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/chronology.json",
+      "sha256": "faef356b2d8850fb6e251cb8c743ed9949eebfcb86b9b022e379ffa7c5e05497",
+      "bytes": 1700
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/evidence.md",
+      "sha256": "9010aec95eafa6d275991d4a8d8e5a7fbd6fd5363339d1908d03a4628d466cf1",
+      "bytes": 5198
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/report.md",
+      "sha256": "43eff1bd4709aa6f7455e39861d2e18f99e1cbde82b41e107764065b7010098b",
+      "bytes": 476
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_independent_b1/report.md",
+      "sha256": "ea9af14f13c33cb48579132b2b31a24cee76adcee535e5614eea84a75e78fb81",
+      "bytes": 4110
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_independent_b1/proofs.json",
+      "sha256": "ddaed0e4a6fd74d8deb2da5513916c091a81a7b070597a7059a17dee61a24277",
+      "bytes": 58248
+    }
+  ],
+  "preserve_exact_external": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_recon_01_prior_drops.json",
+      "sha256": "7e97d0fc311347cf6e509280cd89224517ef54c69fd034d8445cf8fd7abc0f87",
+      "bytes": 3082
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_recon_01_unresolved.tsv",
+      "sha256": "22207e2d366e165a80d9d7abffd3d514d6ef8db97c299a7d002b17cb1e0ced17",
+      "bytes": 869
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_recon_01/charamake_disjoint_stage.json",
+      "sha256": "3513e122f9d840317cf411c07549592c0f67a28237e2a8b3626f44308572d158",
+      "bytes": 10494
+    }
+  ],
+  "requirements": [
+    "Preserve earlyef82 and revised308e reason-only chronology; no first-four tuple changes.",
+    "Retain exact old41014 row/hash and canonical2143ca8 drop; new palette operation is stronger neutral closure, not a scene/data acceptance or canonical exception.",
+    "Keep3384c and all6canonical function drops unchanged.",
+    "Carry hiddenr1/sign/index/capacity/raw-field limits and shared-prefix construction proof into durable composite.",
+    "Root checked application/native/full original-ROM gate still required; no review approval bypass."
+  ]
+}

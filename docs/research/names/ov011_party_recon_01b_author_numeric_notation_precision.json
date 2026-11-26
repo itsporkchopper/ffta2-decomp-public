@@ -1,0 +1,79 @@
+{
+  "status": "ADDITIVE_NUMERIC_NOTATION_PRECISION_ONLY",
+  "original_sha256": "ef82de8406457062805d1971a54d35cf5555eb5cbb241697576ff55f3c139357",
+  "revised_sha256": "308e2a7698b836c58352941c532ce3451a862de1cfedf52bccac12e7a9bfc508",
+  "all_first_four_tuples_unchanged": true,
+  "changes": [
+    {
+      "row": 1,
+      "before": "func\tfunc_ov011_021349b0\tPartyMenu_UpdateAuxiliaryItemPanels\tkeep\tUnder separate signed bits21c.9/.10, requests equipment detail with raw slot-1 and hides text panel20. ShowEquipment(-1) stores slotff; this is NOT a proved blanket equipment-hide operation.",
+      "after": "func\tfunc_ov011_021349b0\tPartyMenu_UpdateAuxiliaryItemPanels\tkeep\tUnder separate signed bits9/10 at0x21c, requests equipment detail with raw slot-1 and hides text panel0x20. ShowEquipment(-1) stores slotff; this is NOT a proved blanket equipment-hide operation."
+    },
+    {
+      "row": 2,
+      "before": "func\tfunc_ov011_0213d3b8\tPartyMenu_ShowMessagePanel\tkeep\tUnless panel26 reports raw state4, calls UiTextPanel_Show(0,26,message23df,raw selector). The self parameter is unused; no panel-success or selector policy guarantee.",
+      "after": "func\tfunc_ov011_0213d3b8\tPartyMenu_ShowMessagePanel\tkeep\tUnless panel0x26 reports raw state4, calls UiTextPanel_Show(0,0x26,message0x23df,raw selector). The self parameter is unused; no panel-success or selector policy guarantee."
+    },
+    {
+      "row": 3,
+      "before": "func\tfunc_ov011_02141014\tMenuSpritePalette_PollTintTask\tkeep\tTask polls42d54 for the current PartyMenu entry; on nonzero kills itself and clears task slot61c. Fresh palette receivers close tint/restore-buffer mechanics, while bt_status scene purpose/canonical data hold and raw counter units remain unresolved.",
+      "after": "func\tfunc_ov011_02141014\tMenuSpritePalette_PollTintTask\tkeep\tTask polls0x02142d54 for the current PartyMenu entry; on nonzero kills itself and clears task slot0x61c. Fresh palette receivers close tint/restore-buffer mechanics, while bt_status scene purpose/canonical data hold and raw counter units remain unresolved."
+    },
+    {
+      "row": 4,
+      "before": "func\tfunc_ov011_02143930\tMenuSprites_UpdateTask\tkeep\tTask payload+8 supplies a shared sprite resource context: purges unused graphics, advances resource loads and updates animation manager at+3dec. Factory43984 installs this update callback separately from drawing; no exclusive PartyMenu scene claim.",
+      "after": "func\tfunc_ov011_02143930\tMenuSprites_UpdateTask\tkeep\tTask payload+8 supplies a shared sprite resource context: purges unused graphics, advances resource loads and updates animation manager at+0x3dec. Factory0x02143984 installs this update callback separately from drawing; no exclusive PartyMenu scene claim."
+    },
+    {
+      "row": 5,
+      "before": "func\tfunc_ov011_0213f408\tPartyMenu_OpenActionMessageWindow\tkeep\tSelects raw message/history and next-state bytes from current action, formats a16-byte message record, creates/opens the modal message window and returns raw state18. Counter/history bounds and unknown action/threshold meanings stay unchanged.",
+      "after": "func\tfunc_ov011_0213f408\tPartyMenu_OpenActionMessageWindow\tkeep\tSelects raw message/history and next-state bytes from current action, formats a16-byte message record, creates/opens the modal message window and returns raw state0x18. Counter/history bounds and unknown action/threshold meanings stay unchanged."
+    },
+    {
+      "row": 6,
+      "before": "func\tfunc_ov011_0213f77c\tPartyMenu_PollCommandSelectionWindow\tkeep\tPolls command-window raw states with help/readiness and pad/touch gates, stores chosen IDs and raw flag46/history/state changes, requests close and returns existing next-state codes. No gameplay command, policy, safe-history or window-success meaning inferred.",
+      "after": "func\tfunc_ov011_0213f77c\tPartyMenu_PollCommandSelectionWindow\tkeep\tPolls command-window raw states with help/readiness and pad/touch gates, stores chosen IDs and raw flag0x46/history/state changes, requests close and returns existing next-state codes. No gameplay command, policy, safe-history or window-success meaning inferred."
+    },
+    {
+      "row": 7,
+      "before": "func\tfunc_ov011_0213b864\tPartyMenu_HandleAbilityGroupListMessage\tkeep\tFactory3ca74 binds ability-group row producer3afcc and ApplyAbilityGroupSelection. Handles configured list lifecycle/input/control, category/equipment-view requests and item-detail transition gates; raw events/conditional callbacks and close helper remain exact.",
+      "after": "func\tfunc_ov011_0213b864\tPartyMenu_HandleAbilityGroupListMessage\tkeep\tFactory0x0213ca74 binds ability-group row producer0x0213afcc and ApplyAbilityGroupSelection. Handles configured list lifecycle/input/control, category/equipment-view requests and item-detail transition gates; raw events/conditional callbacks and close helper remain exact."
+    },
+    {
+      "row": 8,
+      "before": "func\tfunc_ov011_02142c84\tMenuSpritePalette_CopyBuffer\tkeep\tUses raw signed index145+1 in the separate sprite context; if its animation is absent returns1, else waits for nonzero palette size, frees/replaces buffer18, copies original signed size and binds it through40580, setting counter148=-2. No allocation/copy safety or scene ownership promise.",
+      "after": "func\tfunc_ov011_02142c84\tMenuSpritePalette_CopyBuffer\tkeep\tUses raw signed index0x145+1 in the separate sprite context; if its animation is absent returns1, else waits for nonzero palette size, frees/replaces buffer0x18, copies original signed size and binds it through0x02040580, setting counter0x148=-2. No allocation/copy safety or scene ownership promise."
+    },
+    {
+      "row": 10,
+      "before": "func\tfunc_ov011_02134744\tPartyMenu_InitConfiguredWindow\tkeep\tCopies caller config/callback slots into an existing window, builds layout/rect, optionally binds a list and hit rectangles/draw callback, then configures transitions. List IDffff skips that portion; this does not allocate the window or validate config indexes/null results.",
+      "after": "func\tfunc_ov011_02134744\tPartyMenu_InitConfiguredWindow\tkeep\tCopies caller config/callback slots into an existing window, builds layout/rect, optionally binds a list and hit rectangles/draw callback, then configures transitions. List ID0xffff skips that portion; this does not allocate the window or validate config indexes/null results."
+    },
+    {
+      "row": 11,
+      "before": "func\tfunc_ov011_02140ab4\tPartyMenu_ProcessUnitGridReorderInput\tkeep\tHandles pad and valid-touch arrangement of local unit-entry sprites against the map cursor: cancel resets grid, confirm rebuilds local pointer/grid order through40904, otherwise follows cursor while packing others. Does not itself place underlying battle units; surplusr1 alpha wrapper operands remain exact.",
+      "after": "func\tfunc_ov011_02140ab4\tPartyMenu_ProcessUnitGridReorderInput\tkeep\tHandles pad and valid-touch arrangement of local unit-entry sprites against the map cursor: cancel resets grid, confirm rebuilds local pointer/grid order through0x02140904, otherwise follows cursor while packing others. Does not itself place underlying battle units; surplusr1 alpha wrapper operands remain exact."
+    },
+    {
+      "row": 12,
+      "before": "func\tfunc_ov011_02137e28\tPartyMenu_ApplyAbilitySlotSelection\tkeep\tFor raw selector63 stores selected ability at unit4e; for64 invokes equipment-ability clear then stores at50. Updates selected ability text/item refresh/sound and invokes existing close helper. Hiddenr1 reaches two-formal Preview through one-formal Clear; no slot-subtype policy inferred.",
+      "after": "func\tfunc_ov011_02137e28\tPartyMenu_ApplyAbilitySlotSelection\tkeep\tFor raw selector0x63 stores selected ability at unit+0x4e; for0x64 invokes equipment-ability clear then stores at+0x50. Updates selected ability text/item refresh/sound and invokes existing close helper. Hiddenr1 reaches two-formal Preview through one-formal Clear; no slot-subtype policy inferred."
+    },
+    {
+      "row": 13,
+      "before": "func\tfunc_ov011_0213ec38\tPartyMenu_BuildGroupedUnitEntries\tkeep\tCollects up to24 mode5 unit pointers, allocates/zeros0x70-byte local entries, partitions by raw property8 masks1/4/20, sorts each with still-held comparator3d448 and concatenates by current raw masks. Copies battle-slot properties2e/2f into entry bytes6e/6f; no faction/roster-creation or capacity-safety claim.",
+      "after": "func\tfunc_ov011_0213ec38\tPartyMenu_BuildGroupedUnitEntries\tkeep\tCollects up to24 mode5 unit pointers, allocates/zeros0x70-byte local entries, partitions by raw property8 masks0x1/0x4/0x20, sorts each with still-held comparator0x0213d448 and concatenates by current raw masks. Copies battle-slot properties0x2e/0x2f into entry bytes0x6e/0x6f; no faction/roster-creation or capacity-safety claim."
+    },
+    {
+      "row": 14,
+      "before": "func\tfunc_ov011_021355d4\tPartyMenu_UpdateComparisonItemAndHelp\tkeep\tSets comparison item from selected0x94-stride row, conditionally changes panel22 brightness, computes exact event/help gate and returns dcd8 help-state result. Preserve ignored selected-unit getter, mixed same-base620 cast and raw row fields.",
+      "after": "func\tfunc_ov011_021355d4\tPartyMenu_UpdateComparisonItemAndHelp\tkeep\tSets comparison item from selected0x94-stride row, conditionally changes panel0x22 brightness, computes exact event/help gate and returns 0x0213dcd8 help-state result. Preserve ignored selected-unit getter, mixed same-base+0x620 cast and raw row fields."
+    },
+    {
+      "row": 15,
+      "before": "func\tfunc_ov011_0213a9d4\tPartyMenu_LayoutBankTabs\tkeep\tRepositions paired bank-tab elements using layout-relativeX and empty-bank counts, optionally adds hit rectangles (offscreen for empty banks), chooses raw display bits and message4656+i for selected bank. Existing8-entry storage, signed counts, optional rect insertion and surplus text operand remain unchanged.",
+      "after": "func\tfunc_ov011_0213a9d4\tPartyMenu_LayoutBankTabs\tkeep\tRepositions paired bank-tab elements using layout-relativeX and empty-bank counts, optionally adds hit rectangles (offscreen for empty banks), chooses raw display bits and message0x4656+i for selected bank. Existing8-entry storage, signed counts, optional rect insertion and surplus text operand remain unchanged."
+    }
+  ],
+  "explanation": "Make hexadecimal addresses/IDs/field offsets explicit; preserve existing decimal counts/bits/states and initial table exactly. No source, name or semantic contract change."
+}

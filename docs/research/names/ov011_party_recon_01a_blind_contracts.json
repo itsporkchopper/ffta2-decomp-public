@@ -1,0 +1,141 @@
+{
+  "status": "FROZEN_INDEPENDENT_BLIND_16_CONTRACTS_BEFORE_TABLE_READ",
+  "target_receipt_sha256": "a7d72f86e06f7ea9a393cafea89cfa4ddc6150fda7a50c12f7c5dfe58954f828",
+  "rows": [
+    {
+      "owner": "func_ov011_0213f68c",
+      "source_path": "src/ov011/func_ov011_0213f68c.c",
+      "source_sha256": "e73eac3be788965e9f550fb8c3d1c06b6444927fbe19ad595587e6189bf99e57",
+      "native_log": "build/research/names/naming-pass1/ov011_party_recon_01/current/func_ov011_0213f68c.txt",
+      "log_sha256": "c0bcc9f4e57c88c17c6efe5a0f52960a9816e67613dafee30a51eeed3399ac22",
+      "blind_contract": "Poll modal message handle atd0; selected choice index/state7, cancellation choiceff or0 under bit620.9/state9; requestclose; state5 destroy handle; state6 dispatches one of three stored raw next-state bytes by selected index0/2/other. Cursor unsuspension is conditional; no confirmation/error semantics assumed."
+    },
+    {
+      "owner": "func_ov011_02133f08",
+      "source_path": "src/ov011/func_ov011_02133f08.c",
+      "source_sha256": "d2a418ae0425c41c99ec105722278c61df2a69ada0aed3f677d24973e02485bc",
+      "native_log": "build/research/names/naming-pass1/ov011_party_recon_01/current/func_ov011_02133f08.txt",
+      "log_sha256": "87f7983fb3bc5c606fbbe054f5b3dfafff890d5122fdf37a384015cf592e69ae",
+      "blind_contract": "Copy exactly five current equipped-item halfwords into stack buffer, replace only the loop index equal to raw slot selector90 with low16 bits at8c; forward buffer to ItemInfo_PreviewEquipmentStats. Existing equipment/unit pointers are not validated."
+    },
+    {
+      "owner": "func_ov011_0213ac3c",
+      "source_path": "src/ov011/func_ov011_0213ac3c.c",
+      "source_sha256": "9e5ebb76da9e20b33cd9625795a655c0d93618a336acbad56bb55bd0fea14bef",
+      "native_log": "build/research/names/naming-pass1/ov011_party_recon_01/current/func_ov011_0213ac3c.txt",
+      "log_sha256": "dd53b972aac8ded16cd99e8413244a2929c419221697a3d094f0c1ec51ecc117",
+      "blind_contract": "With raw flags&5 and valid Touch_GetPos, search hit rectangles at private storage+40 with raw flags4; return signed hit index, otherwise-1. No press/drag gesture meaning assigned."
+    },
+    {
+      "owner": "func_ov011_02140d90",
+      "source_path": "src/ov011/func_ov011_02140d90.c",
+      "source_sha256": "edb0bcacd9c454fa2faca303c3dc77e77fc0f199273f258ebfa5ed9b864cb2e6",
+      "native_log": "build/research/names/naming-pass1/ov011_party_recon_01/current/func_ov011_02140d90.txt",
+      "log_sha256": "a40b3f5c9dcd26ebd7459a14c8703ac394001c6b64882cbffe7f34d4348b4f01",
+      "blind_contract": "For each nonnull local entry unit and each dirty bit in66, decrement old valid equipment inventory entry byte2 ifpositive; increment inventory quantity of new valid item and its byte2 if<99; finally clears dirty mask. Byte2 total/equipped interpretation must come from inventory model; no pure/in-memory-only claim."
+    },
+    {
+      "owner": "func_ov011_021345f4",
+      "source_path": "src/ov011/func_ov011_021345f4.c",
+      "source_sha256": "e60a4ef730146a56481e1fb9d7a2541913dd03dbd6535f5836df829ac5237d91",
+      "native_log": "build/research/names/naming-pass1/ov011_party_recon_01/current/func_ov011_021345f4.txt",
+      "log_sha256": "0171a569c2cc83d772a315267404aafdb4528133030a4c1b5787bc2183ad28f0",
+      "blind_contract": "OR600 into existing window flags then ShowTree on self and two nonnull linked windows at1cc/1d0. These are companion references, not assumed parent-tree ownership or allocation."
+    },
+    {
+      "owner": "func_ov011_02141574",
+      "source_path": "src/ov011/func_ov011_02141574.c",
+      "source_sha256": "2c33c7543c14130aee2e256bd756a58ec7553380dc20cd05189235f771ad4209",
+      "native_log": "build/research/names/naming-pass1/ov011_party_recon_01/current/func_ov011_02141574.txt",
+      "log_sha256": "0f168298795404909f283bc381ef9236384d58af17578c3c4b9e9b8075d2cc59",
+      "blind_contract": "Return normalized nonzero ItemInfo text-transfer predicate. No new all-text/all-window correctness or homogeneous-handle-array guarantee."
+    },
+    {
+      "owner": "func_ov011_02133138",
+      "source_path": "src/ov011/func_ov011_02133138.c",
+      "source_sha256": "6b8538ceaa7a9279d737ed0c5a3d9415e23bf6c369cf0eef280bdd434b15c690",
+      "native_log": "build/research/names/naming-pass1/ov011_party_recon_01/current/func_ov011_02133138.txt",
+      "log_sha256": "50d3b8c6d0de607f17ba74307493114a96f0f49a39f1f5a5d7235924ab5584fc",
+      "blind_contract": "Store raw u16 request at self8c only; domain must be closed by dispatcher/reader before a meaningful operation label."
+    },
+    {
+      "owner": "func_ov011_02133d0c",
+      "source_path": "src/ov011/func_ov011_02133d0c.c",
+      "source_sha256": "b15a260a6f9f06fa36fc631dfc71b08aaa5dd48c191eee6ff3abe2dae719f276",
+      "native_log": "build/research/names/naming-pass1/ov011_party_recon_01/current/func_ov011_02133d0c.txt",
+      "log_sha256": "68b32c49c8295e011c529cd5c9c3c4841e243456806e0371ca1232b5b60d8f2a",
+      "blind_contract": "Store raw two words at90/94 only; first is equipment-slot candidate through named equipment callback; second stays opaque. No total operation or stronger enum semantics inferred."
+    },
+    {
+      "owner": "func_ov011_02139c00",
+      "source_path": "src/ov011/func_ov011_02139c00.c",
+      "source_sha256": "8a1c444ad4fb50f4fb81948bf2b2f02690d04b11f922fef8ad7e4e5d4c51e174",
+      "native_log": "build/research/names/naming-pass1/ov011_party_recon_01/current/func_ov011_02139c00.txt",
+      "log_sha256": "6d517c378f997ad73e6bf14e847cc2fe9ce1222e167894e3083094943b929ac8",
+      "blind_contract": "Exact bank byte==0 predicate only. Bank category meaning not established, so raw-bank0 label should remain held."
+    },
+    {
+      "owner": "func_ov011_0213e7b4",
+      "source_path": "src/ov011/func_ov011_0213e7b4.c",
+      "source_sha256": "b40f598d68604fc8e0636c881f83bd5a17f85a8603973859970da10e8aaf59ff",
+      "native_log": "build/research/names/naming-pass1/ov011_party_recon_01/current/func_ov011_0213e7b4.txt",
+      "log_sha256": "f873a3bddf6b9e277e82c76fd4f20751eec5f1946c6a494363268f2698b048fe",
+      "blind_contract": "Find first local entry whose cached bytes6e/6f equal supplied u32 coordinates, loop over signed volatile count608, return entry or0. Current producers/cursor roundtrip support tile-coordinate role; not allocation/reservation."
+    },
+    {
+      "owner": "func_ov011_021383ac",
+      "source_path": "src/ov011/func_ov011_021383ac.c",
+      "source_sha256": "20d13c06461440030353f15daf5d87394d00bbe0ffc3e4d734a5088edabebf04",
+      "native_log": "build/research/names/naming-pass1/ov011_party_recon_01/current/func_ov011_021383ac.txt",
+      "log_sha256": "6d72161ea2a407557d8ee8e83438069490562191829c62e2562228b6567950ec",
+      "blind_contract": "Collect pad/repeat/held/touch, replace masks for specific touched panels, call list input then conditionally dispatch control8003/8004/8002/8005 with raw mode/selection predicates. Preserve differing overwrite versus add semantics and no-op branches."
+    },
+    {
+      "owner": "func_ov011_021378d8",
+      "source_path": "src/ov011/func_ov011_021378d8.c",
+      "source_sha256": "0af2ff3f1bfa22e03d03936d23d7fb23ff823b25ed3ff26b1a58f4e4d55fc73f",
+      "native_log": "build/research/names/naming-pass1/ov011_party_recon_01/current/func_ov011_021378d8.txt",
+      "log_sha256": "fcb409a19c0b5d41ec9380655a07a824b6c53a590490bebba776edfaac64f019",
+      "blind_contract": "If page count<=1 playerror sound and return. Otherwise raw repeat flags100/200 wrap signed page index, rebuild ability rows for page-unit pointer, replace title text/grid/selection andplaysound8; no automatic validation of count/index."
+    },
+    {
+      "owner": "func_ov011_0213dec0",
+      "source_path": "src/ov011/func_ov011_0213dec0.c",
+      "source_sha256": "aba1dfb22e21afc13a5ad934bc90e2b0871e509000b9462bdf80e28c7b7c2ad9",
+      "native_log": "build/research/names/naming-pass1/ov011_party_recon_01/current/func_ov011_0213dec0.txt",
+      "log_sha256": "e423af6d1ac7003847db380035e41f953dd8269a192429e633eed69cb8016df7",
+      "blind_contract": "Update choice enable/disable for current raw mode and selected-unit property8/4 plus identity with alternate entry; IDs3/5/6/8/b/c stay raw. Selected unit dereference occurs before invalid handle-1 check."
+    },
+    {
+      "owner": "func_ov011_0213d3ec",
+      "source_path": "src/ov011/func_ov011_0213d3ec.c",
+      "source_sha256": "21f2c483a9995a45716546cfb6d64c569250e57abb9fcc1b740df6b0b6c69688",
+      "native_log": "build/research/names/naming-pass1/ov011_party_recon_01/current/func_ov011_0213d3ec.txt",
+      "log_sha256": "0bae894c24573736771ad17b737ac8dd51305e4287760d81ea0b619c61339af0",
+      "blind_contract": "Conditionally show panel23/message23bf unless raw state4, then set brightness according to actual bit8 of word620 (despite f9 spelling). No gameplay condition/bit9 conflation."
+    },
+    {
+      "owner": "func_ov011_02134d94",
+      "source_path": "src/ov011/func_ov011_02134d94.c",
+      "source_sha256": "25b026cc7bf95a5d9b96de51545c00b18ea5d7161d1547504cf8041266c26f23",
+      "native_log": "build/research/names/naming-pass1/ov011_party_recon_01/current/func_ov011_02134d94.txt",
+      "log_sha256": "e837c20c15b695fc6e734ebc810f1c8200e441e5044131b8cb9d50aaab578977",
+      "blind_contract": "If helpready requestclose/setwait6; always soundb/cursor-suspend/rawcontrol4/flag4000, open raw selected message throughf1fc and disable list hit testing. No close completion/modal success guarantee."
+    },
+    {
+      "owner": "func_ov011_02140700",
+      "source_path": "src/ov011/func_ov011_02140700.c",
+      "source_sha256": "a38b2e436fa063ff15607f150f892d8ea3b2cc8091895f961cb16310775a951e",
+      "native_log": "build/research/names/naming-pass1/ov011_party_recon_01/current/func_ov011_02140700.txt",
+      "log_sha256": "bc236eb4548de192ee599c4f640d1754dd3c5b9706216778663f32cd8c057e6b",
+      "blind_contract": "Fixed roster cap depends flag36, count guard returns raw1/2; otherwise find free fixed-pool record, copy exactly11c bytes from selected unit, register equipment, assign number andcallraw91ae4(1). No heap allocation, reservation, deep-copy, unique-ID or null-target safety promise."
+    }
+  ],
+  "table_read": false,
+  "new_compiler_or_native_invocations": 0,
+  "python": {
+    "executable": "/Users/jocole/.pyenv/versions/3.14.4/bin/python3",
+    "resolved": "/Users/jocole/.pyenv/versions/3.14.4/bin/python3.14",
+    "version": "3.14.4 (main, Apr 15 2026, 13:40:00) [Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

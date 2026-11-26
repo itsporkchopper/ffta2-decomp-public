@@ -1,0 +1,92 @@
+{
+  "ov011_party_recon_01b_ov011_party_recon_01_charamake_disjoint_stage.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/charamake_disjoint_stage.json",
+    "bytes": 10494,
+    "sha256": "3513e122f9d840317cf411c07549592c0f67a28237e2a8b3626f44308572d158"
+  },
+  "ov011_party_recon_01b_author_chronology.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/chronology.json",
+    "bytes": 1700,
+    "sha256": "faef356b2d8850fb6e251cb8c743ed9949eebfcb86b9b022e379ffa7c5e05497"
+  },
+  "ov011_party_recon_01b_author_early_component.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/early_component.json",
+    "bytes": 4204,
+    "sha256": "2d02c004b006cd8d46292f67f8d343f6f5e69e849594078ad6d202882bc2145f"
+  },
+  "ov011_party_recon_01b_author_evidence.md": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/evidence.md",
+    "bytes": 5198,
+    "sha256": "9010aec95eafa6d275991d4a8d8e5a7fbd6fd5363339d1908d03a4628d466cf1"
+  },
+  "ov011_party_recon_01b_author_final_metadata.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/final_metadata.json",
+    "bytes": 2544,
+    "sha256": "be44e65e79f08fd8257648282e7197d87c53db011b420f0b0460885385eb0b54"
+  },
+  "ov011_party_recon_01b_author_inventory.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/inventory.tsv",
+    "bytes": 46959,
+    "sha256": "66fa535a5a6e6537c98ba40fe252b552df3589c1db754964d9f979d15d8238ed"
+  },
+  "ov011_party_recon_01b_author_numeric_notation_precision.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/numeric_notation_precision.json",
+    "bytes": 10685,
+    "sha256": "b032ef9020d349667354d6d2a34c7720ee8f3b7125b48e1158104251eb9ad8b4"
+  },
+  "ov011_party_recon_01b_author_out.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/out.tsv",
+    "bytes": 4981,
+    "sha256": "308e2a7698b836c58352941c532ce3451a862de1cfedf52bccac12e7a9bfc508"
+  },
+  "ov011_party_recon_01b_author_report.md": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/report.md",
+    "bytes": 476,
+    "sha256": "43eff1bd4709aa6f7455e39861d2e18f99e1cbde82b41e107764065b7010098b"
+  },
+  "ov011_party_recon_01b_author_unresolved.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/last_author/unresolved.tsv",
+    "bytes": 289,
+    "sha256": "73974475c16bf8f3eaa1446c7a04910ae653430be8b497a284c48cded432c757"
+  },
+  "ov011_party_recon_01b_core_proofs.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/last_independent_b1/core_proofs.json",
+    "bytes": 121702,
+    "sha256": "c2ce7428e8f25a5d80c36b69cc6831a7363432f74ba4a04f9b01a062ce8177dd"
+  },
+  "ov011_party_recon_01b_durable_requirements.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/last_independent_b1/durable_requirements.json",
+    "bytes": 3306,
+    "sha256": "eb60c90054bf4e66acabe6db6093ed8037c49a06b5d6b30a9e70b2fa922a6f47"
+  },
+  "ov011_party_recon_01b_proofs.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/last_independent_b1/proofs.json",
+    "bytes": 58248,
+    "sha256": "ddaed0e4a6fd74d8deb2da5513916c091a81a7b070597a7059a17dee61a24277"
+  },
+  "ov011_party_recon_01b_report.md": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/last_independent_b1/report.md",
+    "bytes": 4110,
+    "sha256": "ea9af14f13c33cb48579132b2b31a24cee76adcee535e5614eea84a75e78fb81"
+  },
+  "ov011_party_recon_01b_reviewed.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/last_independent_b1/reviewed.tsv",
+    "bytes": 4981,
+    "sha256": "308e2a7698b836c58352941c532ce3451a862de1cfedf52bccac12e7a9bfc508"
+  },
+  "ov011_party_recon_01b_verdict.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_recon_01/last_independent_b1/verdict.json",
+    "bytes": 1767,
+    "sha256": "92b91aebf99ca5a4502eed3f6e846c37497d2767b71f31fbe17a42f680024403"
+  },
+  "ov011_party_recon_01b_naming-pass1_ov011_recon_01_prior_drops.json": {
+    "original": "build/research/names/naming-pass1/ov011_recon_01_prior_drops.json",
+    "bytes": 3082,
+    "sha256": "7e97d0fc311347cf6e509280cd89224517ef54c69fd034d8445cf8fd7abc0f87"
+  },
+  "ov011_party_recon_01b_naming-pass1_ov011_recon_01_unresolved.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_recon_01_unresolved.tsv",
+    "bytes": 869,
+    "sha256": "22207e2d366e165a80d9d7abffd3d514d6ef8db97c299a7d002b17cb1e0ced17"
+  }
+}

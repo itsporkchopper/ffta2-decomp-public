@@ -1,0 +1,1 @@
+func	func_ov011_02139c00		drop	Hold: tests only whether the private signed bank byte equals0. Existing producer/consumer contracts establish bank indexing but not a meaningful equipment/ability/category distinction for bank0;do not replace it with an ordinal or guessed bank-policy name.
