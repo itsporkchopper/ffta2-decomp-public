@@ -581,3 +581,7 @@ later cleanup. Two candidates remain held. All 19 affected C files
 matched. See the [reviewed names](ov004_auction_functions_04_reviewed.tsv),
 [review precisions](ov004_auction_functions_04_reason_precision.json), and
 [application receipt](ov004_auction_functions_04_root_apply_receipt.json).
+
+The [fourth Auction function ROM gate](ov004_auction_functions_04_full_gate.json)
+passed at `b0d80840`. The rebuilt ROM was byte-identical, with 19 source
+hashes, 13 function extents, and 389 data exports verified.

@@ -3,7 +3,11 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main dc84129b. Auction UI landed 115 scoped bindings in four
+Latest main b0d80840. Auction landed 13 more function names with 19
+exact C sources, 13 function extents and 389 data exports (0b51db51).
+OV004 has 148 named functions and nine anonymous functions.
+
+At dc84129b, Auction UI landed 115 scoped bindings in four
 matched files. The ROM gate verified four source hashes and 385 linked
 data exports (66dbec12). The final map is map02, 837 identifier edits.
 
@@ -17,14 +21,15 @@ At 9325e7d5, Auction landed 22 data names and 12 append-only resolutions
 At e4269b4a, OV008 landed its last 20 functions and 14 data names, and
 EFX landed 81 scoped bindings (a436718b). All 70 OV008 functions are named.
 
-Landed coverage is 4257/9961 named symbols, 4232 registry entries,
-3847 canonical rows (3752 accepts and 95 drops), and 10400 scoped
+Landed coverage is 4270/9961 named symbols, 4245 registry entries,
+3860 canonical rows (3765 accepts and 95 drops), and 10400 scoped
 bindings across 64 maps.
 
-OV004 Pack004 has 13 proposals and two holds in independent review.
-OV013 wireless has four packs. The first data pack has exact linked
-bounds, four certified supporting C sources and an active author.
-Wireless Pack002 has 13 native-checked function owners ready.
+OV004 Pack004 resolved the count-transfer reset hold and kept two holds.
+OV013 wireless has four packs. Its first four data names passed peer
+review. The overlay-6 dispatcher label correction matched and awaits
+peer review. Wireless Pack002 has 13 checked function proposals.
+The OV008 Shop UI scope is in evidence review.
 
 All ITCM functions are named. Eleven DTCM and three OV006 extents remain
 held. The nine OV003 holds were rechecked (3f81dcf4).
