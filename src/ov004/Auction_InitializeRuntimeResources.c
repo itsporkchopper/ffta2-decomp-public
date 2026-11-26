@@ -6,12 +6,12 @@ extern G gAuction;
 extern u8 data_021318a4;
 extern u32 data_0212f280;
 
-extern u8 data_ov004_0213df74[], data_ov004_0213df80[], data_ov004_0213df8c[], data_ov004_0213df98[];
-extern u8 data_ov004_0213dfa4[], data_ov004_0213dfb0[], data_ov004_0213dfbc[], data_ov004_0213dfc8[];
-extern u8 gAuctionMiniWorldBackTextureName[], data_ov004_0213dfe8[], gAuctionFoundation4BitTextureName[], data_ov004_0213e00c[];
-extern u8 gAuctionLayoutName[], data_ov004_0213e024[], gAuctionSysResourceName[], data_ov004_0213e038[];
+extern u8 gAuctionWinSys1TextureNameStorage[], gAuctionWinSys3TextureNameStorage[], gAuctionWinSys2TextureNameStorage[], gAuctionWinMiskTextureNameStorage[];
+extern u8 gAuctionWinTitleTextureNameStorage[], gAuctionComSignalTextureNameStorage[], gAuctionComFigureTextureNameStorage[], gAuctionFoundationTextureNameStorage[];
+extern u8 gAuctionMiniWorldBackTextureName[], gAuctionMiniWorldGraTextureNameStorage[], gAuctionFoundation4BitTextureName[], gAuctionIconTextureNameStorage[];
+extern u8 gAuctionLayoutName[], gAuctionMiniMapLayoutNameStorage[], gAuctionSysResourceName[], gAuctionHelpLayoutNameStorage[];
 extern u8 gAuctionSsNotRulePalettePath[], gAuctionSsNotRuleSelPalettePath[], gAuctionSsRulePalettePath[], gAuctionSsRuleSelPalettePath[];
-extern u8 gAuctionGaugePalettePath[], data_ov004_0213e0b8[];
+extern u8 gAuctionGaugePalettePath[], gAuctionScriptEntryEmptyArgFormatStorage[];
 
 extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32 a);
@@ -179,20 +179,20 @@ ld:
     Mem_Free(v5);
     Mem_Free(v6);
     Mem_Free(v7);
-    UiTexture_GetOrLoad(0, data_ov004_0213df74, 2, 0);
-    UiTexture_GetOrLoad(0, data_ov004_0213df80, 2, 0);
-    UiTexture_GetOrLoad(0, data_ov004_0213df8c, 2, 0);
-    UiTexture_GetOrLoad(0, data_ov004_0213df98, 2, 0);
-    UiTexture_GetOrLoad(0, data_ov004_0213dfa4, 2, 0);
-    UiTexture_GetOrLoad(0, data_ov004_0213dfb0, 1, 0);
-    UiTexture_GetOrLoad(0, data_ov004_0213dfbc, 1, 0);
-    UiTexture_GetOrLoad(0, data_ov004_0213dfc8, 2, 0);
+    UiTexture_GetOrLoad(0, gAuctionWinSys1TextureNameStorage, 2, 0);
+    UiTexture_GetOrLoad(0, gAuctionWinSys3TextureNameStorage, 2, 0);
+    UiTexture_GetOrLoad(0, gAuctionWinSys2TextureNameStorage, 2, 0);
+    UiTexture_GetOrLoad(0, gAuctionWinMiskTextureNameStorage, 2, 0);
+    UiTexture_GetOrLoad(0, gAuctionWinTitleTextureNameStorage, 2, 0);
+    UiTexture_GetOrLoad(0, gAuctionComSignalTextureNameStorage, 1, 0);
+    UiTexture_GetOrLoad(0, gAuctionComFigureTextureNameStorage, 1, 0);
+    UiTexture_GetOrLoad(0, gAuctionFoundationTextureNameStorage, 2, 0);
     UiTexture_GetOrLoad(0, gAuctionMiniWorldBackTextureName, 2, 0);
-    v5 = UiTexture_GetOrLoad(0, data_ov004_0213dfe8, 1, 0);
+    v5 = UiTexture_GetOrLoad(0, gAuctionMiniWorldGraTextureNameStorage, 1, 0);
     W32(0x30) = UiTexture_GetOrLoad(0, gAuctionFoundation4BitTextureName, 1, 0);
-    UiTexture_GetOrLoad(0, data_ov004_0213e00c, 3, 0);
+    UiTexture_GetOrLoad(0, gAuctionIconTextureNameStorage, 3, 0);
     W32(0x24) = UiLayout_Load(gAuctionLayoutName, 1);
-    W32(0x28) = UiLayout_Load(data_ov004_0213e024, 1);
+    W32(0x28) = UiLayout_Load(gAuctionMiniMapLayoutNameStorage, 1);
     UiDsl_InitLoadDescriptor(&sp);
     sp.c = 1;
     sp.d = 1;
@@ -200,7 +200,7 @@ ld:
     sp.f = 2;
     sp.b = (u32)gAuctionSysResourceName;
     W32(0x2c) = UiDsl_SubmitLoadDescriptor(&sp);
-    data_0212f280 = UiLayout_Load(data_ov004_0213e038, 2);
+    data_0212f280 = UiLayout_Load(gAuctionHelpLayoutNameStorage, 2);
     WAIT(UiResource_AreLoadsComplete());
     s0 = FileEntry_OpenAndRead(gAuctionSsNotRulePalettePath, 6);
     r11 = FileEntry_OpenAndRead(gAuctionSsNotRuleSelPalettePath, 6);
@@ -237,7 +237,7 @@ ld:
     { s32 neg, a; a = sg; neg = sg < 0 ? 0 : (a = sg, 1); if (a < 0) a = -a; W32(0x5c) = (s32)Mem_AllocFromHeap(6, a, 3, neg); }
     MI_CpuFill8((void *)W32(0x5c), 0, sg);
     ScriptVm_BindProgram(W32(0x5c), v2, 0x400, Auction_HandleScriptCommand);
-    ScriptVm_PrepareEntryCall(W32(0x5c), data_ov004_0213e0b8);
+    ScriptVm_PrepareEntryCall(W32(0x5c), gAuctionScriptEntryEmptyArgFormatStorage);
     Task_SetPostCallback(self, Auction_UpdateScriptAndBlinkSprites);
     func_020e0f28();
     WAIT(FileEntry_AreAllDone());

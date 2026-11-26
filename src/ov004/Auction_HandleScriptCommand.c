@@ -5,8 +5,8 @@
 
 typedef struct { u32 a; u8 *p; u8 *q; } G;
 extern G gAuction;
-extern const char data_ov004_0213de00[];
-extern const char data_ov004_0213de0c[];
+extern const char gAuctionCommand11ArgumentFormatStorage[];
+extern const char gAuctionCommand12ArgumentFormatStorage[];
 extern s8 data_021318a6;
 extern u8 data_021318e4[];
 
@@ -49,7 +49,7 @@ s32 Auction_HandleScriptCommand(u8 *self, s32 id)
     switch (id) {
     case 0x11:
     {
-        ScriptVm_ReadArguments(self, data_ov004_0213de00, &e, &op, &a3, &a2, &a1);
+        ScriptVm_ReadArguments(self, gAuctionCommand11ArgumentFormatStorage, &e, &op, &a3, &a2, &a1);
         if (e != 0) goto fail;
         switch (op) {
         case 0:
@@ -267,7 +267,7 @@ consume_cond:
     }
     case 0x12:
     {
-        ScriptVm_ReadArguments(self, data_ov004_0213de0c, &e2, &op2, &b1, &b2);
+        ScriptVm_ReadArguments(self, gAuctionCommand12ArgumentFormatStorage, &e2, &op2, &b1, &b2);
         if (e2 != 0) goto fail;
         switch (op2) {
         case 0:
