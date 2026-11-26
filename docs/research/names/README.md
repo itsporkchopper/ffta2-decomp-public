@@ -223,3 +223,7 @@ and all 20 OV011 data exports.
 [OV011 sprite and unit-list scoped naming](ov011_menu_sprite_scope_01_evidence.md)
 records 58 bindings across twelve files. Independent reconstruction
 reproduced all 187 identifier edits and verified 25 field spans.
+
+The [sprite and unit-list scoped ROM gate](ov011_menu_sprite_scope_01_full_gate.json)
+passed at `0715f630`. It verified twelve exact source hashes and all
+20 OV011 data exports.

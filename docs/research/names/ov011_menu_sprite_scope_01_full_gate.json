@@ -1,0 +1,134 @@
+{
+  "main": "0715f6309fa426e25dff95260821bfbacad3bed6",
+  "baseline": "2e4b81559ccefff78b42b22c54d61361741fbdd3",
+  "land_session": 25311,
+  "land_exit": 0,
+  "byte_cmp_exit": 0,
+  "rom_sha1": "7ec7646c527be6af87e3c7ab0ed454f952842001",
+  "link_seconds": 39,
+  "functions_matched": 7626,
+  "matched_code_bytes": 1508502,
+  "source_pins": {
+    "src/ov011/MenuSprites_AllocFromHeap.c": "48754f9f44caf90544f7135e1d2a250180fe42eb66c5e4e43c899cd023ca9ea9",
+    "src/ov011/MenuSprites_DestroyContextTask.c": "72a293e70328a18491624e9a15e59aab22ed3a3d14d64b4f38b2f3f7d150500c",
+    "src/ov011/MenuSprites_IsResourceLoadQueueEmpty.c": "8a58b2b28f5f42abca5d1ebcac23837fcc1bbfef4e96547fbc0338eb17b6cdd1",
+    "src/ov011/MenuSprites_StartContextCreationTask.c": "adc88002e6aff959542e5e9bd9e057b64354f9417dba297f7145408f0baa3c79",
+    "src/ov011/MenuUnitList_GetCount.c": "c9233236536a8e32985f8b25d95d1beb229e187275288b6ba22f40c4d37607c7",
+    "src/ov011/MenuUnitList_GetEntries.c": "0de0fadc8febae1e5312eeb7793397eb8b61a7b6964e6211b4528713bc41b1b9",
+    "src/ov011/MenuUnitList_GetExtraEntry.c": "2604790deb4fafeb931c5d42569f7f36beb2d0931897b093700bad323e0f43aa",
+    "src/ov011/MenuUnitList_GetSelectedIndex.c": "ea7aa5e2554b2be4dbb9669a542f00d8684ff9b0d7baffd1ecc970971b560007",
+    "src/ov011/MenuUnitList_InitializeRuntime.c": "aa052e8221a9391bf4901e095bbafd986841355adea96e51639f1e0abeb04ac6",
+    "src/ov011/MenuUnitList_InitializeTemplateUnit.c": "466a3e67df872bac1c4f18a34497fdbbaac4bd2287ddcef0898a7664946ae40e",
+    "src/ov011/MenuUnitList_ProcessSpriteCreationBatch.c": "d07b8341f11a9a2c91ee03107711fc2634692c9f6a910028f16c67d90f0579e7",
+    "src/ov011/MenuUnitSprite_CreateProjectedAnimation.c": "f64726ea851ec49ee5d1d0b40259abf8440e1162adde762269972ec4e3249bda"
+  },
+  "function_exports": {},
+  "data_exports": {
+    "data_ov011_02143de8": [
+      "02143de8",
+      "00000010",
+      "N"
+    ],
+    "data_ov011_02143e00": [
+      "02143e00",
+      "00000020",
+      "N"
+    ],
+    "gBtStatusDslResourceName": [
+      "02143c84",
+      "0000000c",
+      "N"
+    ],
+    "gHelpDslResourceName": [
+      "02143c90",
+      "00000010",
+      "N"
+    ],
+    "gMenuConstructedUnit": [
+      "02143ccc",
+      "0000011c",
+      "N"
+    ],
+    "gMenuItemIconTextureCacheName": [
+      "02143c68",
+      "00000010",
+      "N"
+    ],
+    "gMenuSpritesContext": [
+      "02143df8",
+      "00000004",
+      "N"
+    ],
+    "gMenuSpritesDslName": [
+      "02143c60",
+      "00000008",
+      "N"
+    ],
+    "gMenuSpritesHeapId": [
+      "02143dfc",
+      "00000004",
+      "N"
+    ],
+    "gMenuSpritesSupplementalDslName": [
+      "02143c78",
+      "0000000c",
+      "N"
+    ],
+    "gMenuUnitListRuntimeHeader": [
+      "02143ca8",
+      "00000024",
+      "N"
+    ],
+    "gPartyMenu": [
+      "02143ca0",
+      "00000008",
+      "N"
+    ],
+    "gPartyMenuBankedListTransitionPreset": [
+      "02143be0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuBankedPanelPositiveYTransitionPreset": [
+      "02143bf0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuEntryTextureName": [
+      "02143c40",
+      "0000000c",
+      "N"
+    ],
+    "gPartyMenuNegativeXTransitionPreset": [
+      "02143bc0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuNegativeYTransitionPreset": [
+      "02143bd0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuPositiveXTransitionPreset": [
+      "02143bb0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuWindowTransitionPresets": [
+      "02143c4c",
+      "00000014",
+      "N"
+    ],
+    "gUnitSortComparators": [
+      "02143c00",
+      "0000003c",
+      "N"
+    ]
+  },
+  "input_pins": {
+    "build/research/names/naming-pass1/ov011_menu_sprite_scope_01/root_apply/receipt.json": "81aae900083ecae6c9e9bb5ad8cf101660dbdcd8660da14f8e7c2e16a194faf3",
+    "build/research/names/naming-pass1/ov011_party_helpers_04/linked_baseline_2e4b8155.json": "71b3e1d8a0cd5a6835f6bc006136dc9d0ee5a407e2c9cc96186ba6b6ae87a0cd"
+  },
+  "log": "/Users/jocole/misc-repos/ffta2-decomp-land-20261125-225716.log",
+  "log_sha256": "de044f19cfae49562af2dcb7a329d41a1e1854633f99285ecfa2583a9707a56b"
+}
