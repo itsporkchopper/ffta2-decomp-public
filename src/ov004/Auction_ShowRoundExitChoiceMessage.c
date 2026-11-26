@@ -2,7 +2,7 @@
 
 typedef struct {
     u32 a, b, c, d;
-} U;
+} AuctionExitChoiceMessageRecord;
 
 typedef struct {
     u32 a;
@@ -21,15 +21,15 @@ typedef struct {
     u32 f4 : 1;
     u32 f5 : 1;
     u32 f6 : 1;
-} T;
+} AuctionExitChoiceWindowConfig;
 
-typedef struct { u8 pad0[0xa1]; u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; } G;
-typedef struct { u8 pad[0xc]; void (*cb)(s32); } C;
+typedef struct { u8 pad0[0xa1]; u8 b0 : 1; u8 b1 : 1; u8 b2 : 1; u8 b3 : 1; u8 b4 : 1; } AuctionExitChoiceFlagAccess;
+typedef struct { u8 pad[0xc]; void (*yieldCallback)(s32); } AuctionExitChoiceTaskAccess;
 
-extern void Msg_CopyRecord(u16 a, U *u);
+extern void Msg_CopyRecord(u16 a, AuctionExitChoiceMessageRecord *u);
 extern u8 *func_020e89a0(void);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
-extern u32 Obj_CreateMessageWindow(T *t, U *u);
+extern u32 Obj_CreateMessageWindow(AuctionExitChoiceWindowConfig *t, AuctionExitChoiceMessageRecord *u);
 extern s32 func_02053d0c(u32 h);
 extern void func_02053e70(u32 h, s32 a, s32 b);
 extern void func_02053cdc(u32 h, s32 v);
@@ -46,62 +46,62 @@ static inline void set_en(void)
     *(volatile u16 *)0x4000304 |= 0x8000;
 }
 
-s32 Auction_ShowRoundExitChoiceMessage(C *self, s32 id, s32 unused)
+s32 Auction_ShowRoundExitChoiceMessage(AuctionExitChoiceTaskAccess *task, s32 messageId, s32 unused)
 {
-    s32 r = 0;
+    s32 referenceChoiceMatched = 0;
     s32 k;
-    G *g;
-    U u;
-    T t;
-    u32 h;
+    AuctionExitChoiceFlagAccess *choiceFlags;
+    AuctionExitChoiceMessageRecord messageRecord;
+    AuctionExitChoiceWindowConfig windowConfig;
+    u32 windowId;
 
-    g = (G *)func_020e89a0();
-    Msg_CopyRecord((u16)id, &u);
-    MI_CpuFill8(&t, 0, 0x24);
-    t.c = 0;
-    t.f3 = 1;
-    t.f0 = 0;
-    t.f1 = 0;
-    t.f6 = 1;
-    t.d = 0;
-    t.b = 0;
-    t.h = 0;
-    t.i = 1;
-    t.a = 1;
-    t.e = 0x7fff;
-    t.f = 0x7fff;
-    h = Obj_CreateMessageWindow(&t, &u);
-    if (!g->b4) {
-        func_02053e70(h, func_02053d0c(h), 1);
+    choiceFlags = (AuctionExitChoiceFlagAccess *)func_020e89a0();
+    Msg_CopyRecord((u16)messageId, &messageRecord);
+    MI_CpuFill8(&windowConfig, 0, 0x24);
+    windowConfig.c = 0;
+    windowConfig.f3 = 1;
+    windowConfig.f0 = 0;
+    windowConfig.f1 = 0;
+    windowConfig.f6 = 1;
+    windowConfig.d = 0;
+    windowConfig.b = 0;
+    windowConfig.h = 0;
+    windowConfig.i = 1;
+    windowConfig.a = 1;
+    windowConfig.e = 0x7fff;
+    windowConfig.f = 0x7fff;
+    windowId = Obj_CreateMessageWindow(&windowConfig, &messageRecord);
+    if (!choiceFlags->b4) {
+        func_02053e70(windowId, func_02053d0c(windowId), 1);
     }
-    func_02053cdc(h, 0x1f);
+    func_02053cdc(windowId, 0x1f);
     func_020880d8(2, 0);
-    Obj_RequestOpenById(h);
+    Obj_RequestOpenById(windowId);
     k = 1;
 w1:
-    if (Obj_GetStateById(h) != 2) {
-        self->cb(k);
+    if (Obj_GetStateById(windowId) != 2) {
+        task->yieldCallback(k);
         goto w1;
     }
     *(volatile u16 *)0x4000304 &= ~0x8000;
     k = 1;
 w2:
-    if (Obj_GetStateById(h) == 7) {
-        k = Obj_GetChoiceIndexById(h);
-        if (k == func_02053d0c(h)) r = 1;
-    } else if (Obj_GetStateById(h) != 9) {
-        self->cb(k);
+    if (Obj_GetStateById(windowId) == 7) {
+        k = Obj_GetChoiceIndexById(windowId);
+        if (k == func_02053d0c(windowId)) referenceChoiceMatched = 1;
+    } else if (Obj_GetStateById(windowId) != 9) {
+        task->yieldCallback(k);
         goto w2;
     }
     k = 0;
-    if (r != 0) {
+    if (referenceChoiceMatched != 0) {
         func_0208a55c(1, 0, 0);
-        self->cb(1);
+        task->yieldCallback(1);
     } else {
         set_en();
         func_020880bc(2, 0);
-        func_02053cdc(h, 0);
+        func_02053cdc(windowId, 0);
     }
-    Obj_CloseAndDestroy(self, &h, 0);
-    return r;
+    Obj_CloseAndDestroy(task, &windowId, 0);
+    return referenceChoiceMatched;
 }

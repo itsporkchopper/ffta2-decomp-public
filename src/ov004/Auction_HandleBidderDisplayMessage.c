@@ -1,9 +1,9 @@
 #include "types.h"
 
-typedef struct { u32 a; u8 *p; u8 *q; } G;
-typedef struct { s8 active; u8 pad[3]; s32 x, velocity, delay; } N;
-typedef struct { u32 heads[4]; s8 active; u8 pad11; s8 count; u8 pad13[5]; N nodes[16]; } E;
-extern G (gAuction);
+typedef struct { u32 a; u8 *p; u8 *runtime; } AuctionBidderDisplayGlobalAccess;
+typedef struct { s8 active; u8 pad[3]; s32 xFixed, velocityFixed, delay; } AuctionBidderMotionNodeAccess;
+typedef struct { u32 heads[4]; s8 active; u8 pad11; s8 settledCount; u8 pad13[5]; AuctionBidderMotionNodeAccess motionNodes[16]; } AuctionBidderDisplayEntryAccess;
+extern AuctionBidderDisplayGlobalAccess (gAuction);
 extern s8 (data_ov004_0213dd80[]);
 extern s8 (data_021318a6[]);
 extern u8 *UiElements_BuildFromLayout(void *a, u32 b, s32 c, void *d);
@@ -22,215 +22,215 @@ extern void Auction_DrawProgressGauge(u8 *self);
 extern void func_ov004_02138430(int a, int b, u8 *c, int d, int e, int f, int g);
 extern void func_020a4600(u32 a, s32 b, s32 c, s32 d, s32 e, s32 f, s32 g, u32 h);
 
-#define Q (gAuction.q)
+#define Q (gAuction.runtime)
 #define W32(o) (*(s32 *)(Q + (o)))
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_propagation off
 #pragma opt_loop_invariants off
-s32 Auction_HandleBidderDisplayMessage(u8 *self, s32 *msg)
+s32 Auction_HandleBidderDisplayMessage(u8 *window, s32 *message)
 {
-    s32 k;
-    s32 base;
-    s32 flag18;
-    s32 v14;
-    s32 v10;
-    s32 r4;
-    s32 y;
+    s32 displayIndex;
+    s32 rowYFixed;
+    s32 extraSlotCount;
+    s32 extraSlotEndX;
+    s32 extraSlotRowY;
+    s32 slotInfoX;
+    s32 rowY;
     s32 z; /* matching aid: always 0 where read (the ROM passes 1000); its
               def only adds one live value to the first schedule. Not
               set on every path in C; a second def breaks the match. */
-    switch (*msg) {
+    switch (*message) {
     case 1: {
-        u8 *r;
-        u32 arg = *(u32 *)(Q + 0x24);
-        u8 *t;
-        if (self == 0) {
-            r = 0;
+        u8 *layoutRecord;
+        u32 layoutHandle = *(u32 *)(Q + 0x24);
+        u8 *anchorElement;
+        if (window == 0) {
+            layoutRecord = 0;
         } else {
-            r = UiElements_BuildFromLayout(self + 0x24, arg, 0, self);
+            layoutRecord = UiElements_BuildFromLayout(window + 0x24, layoutHandle, 0, window);
         }
-        t = UiElement_FindById(self + 0x24, 0x1e);
-        *(s32 *)(Q + 0x9a4) = *(s16 *)(t + 0xc);
-        UiObj_SetRect(self, *(s16 *)(r + 4), *(s16 *)(r + 6), *(u16 *)(r + 8), *(u16 *)(r + 0xa));
-        if (self != 0) self[0x6b] = 1;
-        UiObj_ShowTree(self);
+        anchorElement = UiElement_FindById(window + 0x24, 0x1e);
+        *(s32 *)(Q + 0x9a4) = *(s16 *)(anchorElement + 0xc);
+        UiObj_SetRect(window, *(s16 *)(layoutRecord + 4), *(s16 *)(layoutRecord + 6), *(u16 *)(layoutRecord + 8), *(u16 *)(layoutRecord + 0xa));
+        if (window != 0) window[0x6b] = 1;
+        UiObj_ShowTree(window);
         break;
     }
     case 0xb: {
         if (*(u32 *)(Q + 0x40) != 0 && *(u32 *)(Q + 0x44) != 0) {
-            k = 0;
+            displayIndex = 0;
             goto kc;
         kb:
             {
-                N *e2;
-                E *ent = (E *)(Q + 0x114) + k;
-                N *q;
-                s32 i;
-                s32 x;
-                s32 j;
-                flag18 = 0;
-                if (ent->active == 0) goto kn;
-                UiObj_SaveRenderCounters(self);
-                j = 0;
-                i = 0;
-                base = (k * 0x1a + 0xe) << 12;
-                x = 0x24000;
+                AuctionBidderMotionNodeAccess *motionNodes;
+                AuctionBidderDisplayEntryAccess *bidderEntry = (AuctionBidderDisplayEntryAccess *)(Q + 0x114) + displayIndex;
+                AuctionBidderMotionNodeAccess *motionNode;
+                s32 displayElementIndex;
+                s32 xFixed;
+                s32 renderItemCount;
+                extraSlotCount = 0;
+                if (bidderEntry->active == 0) goto kn;
+                UiObj_SaveRenderCounters(window);
+                renderItemCount = 0;
+                displayElementIndex = 0;
+                rowYFixed = (displayIndex * 0x1a + 0xe) << 12;
+                xFixed = 0x24000;
                 goto ac;
             ab:
-                *(s32 *)(Q + j * 8 + 0x7a4) = x;
-                x += 0x6000;
-                *(s8 *)(Q + j * 8 + 0x7a8) = 0;
-                j++;
-                i++;
+                *(s32 *)(Q + renderItemCount * 8 + 0x7a4) = xFixed;
+                xFixed += 0x6000;
+                *(s8 *)(Q + renderItemCount * 8 + 0x7a8) = 0;
+                renderItemCount++;
+                displayElementIndex++;
             ac:
-                if (i < ent->count) goto ab;
-                if (k == 0) {
-                    s32 f = 0;
-                    i = 0;
+                if (displayElementIndex < bidderEntry->settledCount) goto ab;
+                if (displayIndex == 0) {
+                    s32 hasActiveNodes = 0;
+                    displayElementIndex = 0;
                     goto fc;
                 fb:
-                    if (ent->nodes[i].active != 0) f = 1;
-                    i++;
+                    if (bidderEntry->motionNodes[displayElementIndex].active != 0) hasActiveNodes = 1;
+                    displayElementIndex++;
                 fc:
-                    if (i < 0x10) goto fb;
-                    if (f == 0) {
-                        s32 t = x;
-                        s8 n;
-                        n = data_ov004_0213dd80[W32(0x68)];
-                        if (n != 0) {
-                            i = 0;
+                    if (displayElementIndex < 0x10) goto fb;
+                    if (hasActiveNodes == 0) {
+                        s32 nextExtraXFixed = xFixed;
+                        s8 extraCountFromTable;
+                        extraCountFromTable = data_ov004_0213dd80[W32(0x68)];
+                        if (extraCountFromTable != 0) {
+                            displayElementIndex = 0;
                             goto bc;
                         bb:
-                            i++;
-                            *(s32 *)(Q + j * 8 + 0x7a4) = t;
-                            t += 0x6000;
-                            *(s8 *)(Q + j * 8 + 0x7a8) = 1;
-                            j++;
+                            displayElementIndex++;
+                            *(s32 *)(Q + renderItemCount * 8 + 0x7a4) = nextExtraXFixed;
+                            nextExtraXFixed += 0x6000;
+                            *(s8 *)(Q + renderItemCount * 8 + 0x7a8) = 1;
+                            renderItemCount++;
                         bc:
-                            if (i < n) goto bb;
-                            flag18 = n;
-                            v14 = t / 4096;
-                            v10 = base / 4096;
+                            if (displayElementIndex < extraCountFromTable) goto bb;
+                            extraSlotCount = extraCountFromTable;
+                            extraSlotEndX = nextExtraXFixed / 4096;
+                            extraSlotRowY = rowYFixed / 4096;
                         }
                     }
                 }
                 if (W32(0x9a0) == 0) {
-                    i = 0;
+                    displayElementIndex = 0;
                     goto ic;
                 ib:
                     {
-                        e2 = ent->nodes;
-                        q = e2 + i;
-                        if (e2[i].active == 0) goto in;
-                        if (q->delay != 0) {
-                            q->delay = (s32)((u32)q->delay - 1);
+                        motionNodes = bidderEntry->motionNodes;
+                        motionNode = motionNodes + displayElementIndex;
+                        if (motionNodes[displayElementIndex].active == 0) goto in;
+                        if (motionNode->delay != 0) {
+                            motionNode->delay = (s32)((u32)motionNode->delay - 1);
                             goto in;
                         }
-                        if (x < q->x) {
-                            s32 t = (s32)((u32)q->velocity + 0x200);
-                            q->velocity = t;
-                            q->x = (s32)((u32)q->x - (u32)t);
+                        if (xFixed < motionNode->xFixed) {
+                            s32 acceleratedVelocityFixed = (s32)((u32)motionNode->velocityFixed + 0x200);
+                            motionNode->velocityFixed = acceleratedVelocityFixed;
+                            motionNode->xFixed = (s32)((u32)motionNode->xFixed - (u32)acceleratedVelocityFixed);
                         }
-                        if (x >= q->x) {
-                            q->x = x;
-                            q->active = 0;
-                            ent->count = ent->count + 1;
+                        if (xFixed >= motionNode->xFixed) {
+                            motionNode->xFixed = xFixed;
+                            motionNode->active = 0;
+                            bidderEntry->settledCount = bidderEntry->settledCount + 1;
                             if (W32(0x9f0) == 0) {
-                                if (i == 0) Auction_PlaySound(0x8007);
+                                if (displayElementIndex == 0) Auction_PlaySound(0x8007);
                                 else Auction_PlaySound(0x8008);
                             }
                         }
-                        *(s32 *)(Q + j * 8 + 0x7a4) = q->x;
-                        *(s8 *)(Q + j * 8 + 0x7a8) = 0;
-                        j++;
+                        *(s32 *)(Q + renderItemCount * 8 + 0x7a4) = motionNode->xFixed;
+                        *(s8 *)(Q + renderItemCount * 8 + 0x7a8) = 0;
+                        renderItemCount++;
                     }
                 in:
-                    i++;
+                    displayElementIndex++;
                 ic:
-                    if (i < 0x10) goto ib;
+                    if (displayElementIndex < 0x10) goto ib;
                 }
-                y = base / 4096;
-                Auction_DrawDecimalDigits(self, 0x1a, (s16)(y + 0xd), (s16)(k * 0xc8 + 0x64), ent->count, 0);
+                rowY = rowYFixed / 4096;
+                Auction_DrawDecimalDigits(window, 0x1a, (s16)(rowY + 0xd), (s16)(displayIndex * 0xc8 + 0x64), bidderEntry->settledCount, 0);
                 z = 0;
-                if (k == 0 && flag18 != 0 && W32(0x68) != 4) {
-                    r4 = v14;
-                    if (r4 >= 0xc0) {
-                        r4 -= 0x36;
-                        func_ov004_02135a2c(self, (s16)r4, (s16)v10, 0xfa0);
+                if (displayIndex == 0 && extraSlotCount != 0 && W32(0x68) != 4) {
+                    slotInfoX = extraSlotEndX;
+                    if (slotInfoX >= 0xc0) {
+                        slotInfoX -= 0x36;
+                        func_ov004_02135a2c(window, (s16)slotInfoX, (s16)extraSlotRowY, 0xfa0);
                     } else {
-                        func_ov004_021359d8(self, (s16)r4, (s16)v10, 0xfa0);
+                        func_ov004_021359d8(window, (s16)slotInfoX, (s16)extraSlotRowY, 0xfa0);
                     }
-                    Auction_DrawSlotAtlasCell(self, (s16)(r4 + 0x10), (s16)(v10 + 0x1d), 0xfa0, W32(0x68));
-                    Auction_DrawDecimalDigits(self, (s16)(r4 + 0x2c), (s16)(v10 + 0x2c), 0x1388,
-                                        **(u8 **)((u8 *)ent + W32(0x68) * 4), 0);
+                    Auction_DrawSlotAtlasCell(window, (s16)(slotInfoX + 0x10), (s16)(extraSlotRowY + 0x1d), 0xfa0, W32(0x68));
+                    Auction_DrawDecimalDigits(window, (s16)(slotInfoX + 0x2c), (s16)(extraSlotRowY + 0x2c), 0x1388,
+                                        **(u8 **)((u8 *)bidderEntry + W32(0x68) * 4), 0);
                 }
                 {
-                    s32 c1 = 1;
-                    i = 0;
+                    s32 nextExtraRenderSelector = 1;
+                    displayElementIndex = 0;
                     goto mc;
                 mb:
                     {
-                        s32 pl;
-                        u8 *e = Q + i * 8;
-                        s32 fl;
-                        u32 tex;
-                        x = *(s32 *)(e + 0x7a4);
-                        fl = *(s8 *)(e + 0x7a8);
-                        if (fl == 0) {
-                            tex = *(u32 *)(Q + 0x40);
-                            pl = 0;
+                        s32 renderSelector;
+                        u8 *renderItemBase = Q + displayElementIndex * 8;
+                        s32 extraSlotFlag;
+                        u32 texture;
+                        xFixed = *(s32 *)(renderItemBase + 0x7a4);
+                        extraSlotFlag = *(s8 *)(renderItemBase + 0x7a8);
+                        if (extraSlotFlag == 0) {
+                            texture = *(u32 *)(Q + 0x40);
+                            renderSelector = 0;
                         } else {
-                            tex = *(u32 *)(Q + 0x44);
-                            pl = c1;
-                            c1++;
+                            texture = *(u32 *)(Q + 0x44);
+                            renderSelector = nextExtraRenderSelector;
+                            nextExtraRenderSelector++;
                         }
-                        func_020a4600(tex, (s16)(x / 4096), (s16)y, 0, 0, (pl + 1) & 0xff, 0x1f, *(u32 *)(self + 0x44));
+                        func_020a4600(texture, (s16)(xFixed / 4096), (s16)rowY, 0, 0, (renderSelector + 1) & 0xff, 0x1f, *(u32 *)(window + 0x44));
                     }
-                    i++;
+                    displayElementIndex++;
                 mc:
-                    if (i < j) goto mb;
+                    if (displayElementIndex < renderItemCount) goto mb;
                 }
-                UiObj_RestoreRenderCounters(self);
+                UiObj_RestoreRenderCounters(window);
             }
         kn:
-            k++;
+            displayIndex++;
         kc:
-            if (k < 6) goto kb;
+            if (displayIndex < 6) goto kb;
         }
         if (*(u32 *)(Q + 0x48) != 0) {
-            k = 0;
+            displayIndex = 0;
             goto k2c;
         k2b:
             {
-                u8 *g = Q;
-                s32 v = *(s32 *)(g + k * 4 + 0xd0);
-                if (v >= 0) {
-                    s32 d = *(s32 *)(g + 0x9a4) - 8 + (s32)((u32)v * 0xd1) / *(s32 *)(g + 0x64);
-                    func_020a4600(*(u32 *)(g + 0x48), (s16)d, 0xa9, (s16)(z + 1000), 0, 1, 0x1f, *(u32 *)(self + 0x44));
+                u8 *runtimeBase = Q;
+                s32 scheduledCounter = *(s32 *)(runtimeBase + displayIndex * 4 + 0xd0);
+                if (scheduledCounter >= 0) {
+                    s32 markerX = *(s32 *)(runtimeBase + 0x9a4) - 8 + (s32)((u32)scheduledCounter * 0xd1) / *(s32 *)(runtimeBase + 0x64);
+                    func_020a4600(*(u32 *)(runtimeBase + 0x48), (s16)markerX, 0xa9, (s16)(z + 1000), 0, 1, 0x1f, *(u32 *)(window + 0x44));
                 }
             }
-            k++;
+            displayIndex++;
         k2c:
-            if (k < 8) goto k2b;
+            if (displayIndex < 8) goto k2b;
         }
-        Auction_DrawProgressGauge(self);
+        Auction_DrawProgressGauge(window);
         {
-            u8 *e4 = *(u8 **)(Q + 0x954) + data_021318a6[0] * 0x1c;
-            func_ov004_02138430(e4[0xa], e4[0x12], self, 0xb2, 0xd1, 0xd, 0x1388);
-            func_ov004_02138430(e4[0xb], e4[0x13], self, 0xb2, 0xd1, 0xd, 0x1388);
-            func_ov004_02138430(e4[0xc], e4[0x14], self, 0xb2, 0xd1, 0xd, 0x1388);
-            func_ov004_02138430(e4[0xd], e4[0x15], self, 0xb2, 0xd1, 0xd, 0x1388);
-            func_ov004_02138430(e4[0xe], e4[0x16], self, 0xb2, 0xd1, 0xd, 0x1388);
-            func_ov004_02138430(e4[0xf], e4[0x17], self, 0xb2, 0xd1, 0xd, 0x1388);
-            func_ov004_02138430(e4[0x10], e4[0x18], self, 0xb2, 0xd1, 0xd, 0x1388);
-            func_ov004_02138430(e4[0x11], e4[0x19], self, 0xb2, 0xd1, 0xd, 0x1388);
+            u8 *progressRecord = *(u8 **)(Q + 0x954) + data_021318a6[0] * 0x1c;
+            func_ov004_02138430(progressRecord[0xa], progressRecord[0x12], window, 0xb2, 0xd1, 0xd, 0x1388);
+            func_ov004_02138430(progressRecord[0xb], progressRecord[0x13], window, 0xb2, 0xd1, 0xd, 0x1388);
+            func_ov004_02138430(progressRecord[0xc], progressRecord[0x14], window, 0xb2, 0xd1, 0xd, 0x1388);
+            func_ov004_02138430(progressRecord[0xd], progressRecord[0x15], window, 0xb2, 0xd1, 0xd, 0x1388);
+            func_ov004_02138430(progressRecord[0xe], progressRecord[0x16], window, 0xb2, 0xd1, 0xd, 0x1388);
+            func_ov004_02138430(progressRecord[0xf], progressRecord[0x17], window, 0xb2, 0xd1, 0xd, 0x1388);
+            func_ov004_02138430(progressRecord[0x10], progressRecord[0x18], window, 0xb2, 0xd1, 0xd, 0x1388);
+            func_ov004_02138430(progressRecord[0x11], progressRecord[0x19], window, 0xb2, 0xd1, 0xd, 0x1388);
         }
         break;
     }
     default:
-        return Stub_ReturnZero(self, 0);
+        return Stub_ReturnZero(window, 0);
     }
     return 0;
 }
