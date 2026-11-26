@@ -1,0 +1,565 @@
+{
+  "base_head": "1b078a91301b33eb459ec1c18d43244f9137ca9d",
+  "input_pins": {
+    "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/reviewed.tsv": {
+      "table": "736d75d2d5b9479242fc5641e68fb5749b8fb4ae7a046af16d3f5684309fb062",
+      "verdict": "7925a5451ae90ccb32d8f36c4be0a1f11baf17883ae09c24fddca1f4372a95d4"
+    }
+  },
+  "accepted_sha256": "736d75d2d5b9479242fc5641e68fb5749b8fb4ae7a046af16d3f5684309fb062",
+  "aliases": 24,
+  "moved": {
+    "src/ov008/func_ov008_02133234.c": "src/ov008/Shop_RunMainChoiceMenu.c",
+    "src/ov008/func_ov008_02133634.c": "src/ov008/Shop_GetRecipeSlotIndicatorGroup.c",
+    "src/ov008/func_ov008_021336c0.c": "src/ov008/Shop_RequestRecipeGroupHelpRefresh.c",
+    "src/ov008/func_ov008_02134284.c": "src/ov008/Shop_CompareRecipeGroupsForDisplay.c",
+    "src/ov008/func_ov008_021348c4.c": "src/ov008/Shop_UpdateRecipeSelectionTextBrightness.c",
+    "src/ov008/func_ov008_02134b10.c": "src/ov008/Shop_BuildRecipeIngredientChoices.c",
+    "src/ov008/func_ov008_02134c9c.c": "src/ov008/Shop_WaitForChoiceConfirmation.c",
+    "src/ov008/func_ov008_02134ec0.c": "src/ov008/Shop_RunRecipeMenuExitSequence.c",
+    "src/ov008/func_ov008_02134fe0.c": "src/ov008/Shop_RunRecipeSelectionMenu.c",
+    "src/ov008/func_ov008_02136230.c": "src/ov008/Shop_RequestSellItemHelpRefresh.c",
+    "src/ov008/func_ov008_02136318.c": "src/ov008/Shop_HandleSellItemHelpMessage.c",
+    "src/ov008/func_ov008_02136d20.c": "src/ov008/Shop_SetSellCategory.c",
+    "src/ov008/func_ov008_02136df0.c": "src/ov008/Shop_MarkSellConfirmationItems.c",
+    "src/ov008/func_ov008_0213763c.c": "src/ov008/Shop_ResetSubDisplayPreviewState.c",
+    "src/ov008/func_ov008_021376d0.c": "src/ov008/Shop_AllocateSubBgIconSlots.c",
+    "src/ov008/func_ov008_02137778.c": "src/ov008/Shop_QueueSubBgItemIcon.c",
+    "src/ov008/func_ov008_021378d0.c": "src/ov008/Shop_QueueSubObjItemIcon.c",
+    "src/ov008/func_ov008_02138168.c": "src/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+    "src/ov008/func_ov008_021388b0.c": "src/ov008/Shop_UpdateSubDisplayPreviewScroll.c",
+    "src/ov008/func_ov008_02138cc0.c": "src/ov008/Shop_StopSubDisplayPreview.c",
+    "src/ov008/func_ov008_02138e8c.c": "src/ov008/ItemMenu_StartAbilityPreviewTask.c",
+    "src/ov008/func_ov008_02138f08.c": "src/ov008/ItemMenu_SetAbilityPreviewInputEnabled.c",
+    "src/ov008/func_ov008_02139128.c": "src/ov008/ItemMenu_InitializeAbilityPreview.c",
+    "src/ov008/func_ov008_02139618.c": "src/ov008/ItemMenu_HandleAbilityPreviewControlEvent.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/overlays/ov008/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov008/delinks.txt",
+      "before": "d5c505d0687eb72a084c0cadc934d9146e92fca591ba19f87336fbc17a1e61e7",
+      "after": "ab5769ed2a2026d3d7f918b34182b58023e57482f94c69a7e49f3ef655bf6e17",
+      "tokens": 24
+    },
+    "config/usa/arm9/overlays/ov008/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov008/symbols.txt",
+      "before": "34a418702f23af9ac87858000140925d6eea0543ab74de4e9323ff8d41a7711e",
+      "after": "9bbec65bd197556f9b37d129213866b4368f59459fd083a77ae1ddf59ca6bcec",
+      "tokens": 24
+    },
+    "src/main/ItemMenu_RunItemList.c": {
+      "projected_path": "src/main/ItemMenu_RunItemList.c",
+      "before": "d64bc678b5e502c9b0dbd28980682d8c898b855ad2fa704b74c3546e80388405",
+      "after": "b7a34f61338456c7a08d8ece1381e30c247bd08650c1aa30260e9934f0833fa1",
+      "tokens": 7
+    },
+    "src/main/func_0210148c.c": {
+      "projected_path": "src/main/func_0210148c.c",
+      "before": "4b122c096c76a59d2b359a19eb585ff9f166a404073cafac39c5cc2183e107ab",
+      "after": "7041cce7aa087f94f44b4a9c9c138ea3613a1b57ede0c96c949e49e9184369e4",
+      "tokens": 3
+    },
+    "src/main/func_02106c94.c": {
+      "projected_path": "src/main/func_02106c94.c",
+      "before": "1eeccaecc1fea19c5136da3ef9ae5ac530d52b553e0008ab9b71ab419f50cdc4",
+      "after": "97779b3fc864478588fb0c2a2e3bda610691f496de6402cd5cedfb27ce5e7520",
+      "tokens": 3
+    },
+    "src/ov008/ItemMenu_HandleAbilityPreviewMessage.c": {
+      "projected_path": "src/ov008/ItemMenu_HandleAbilityPreviewMessage.c",
+      "before": "9baaa941119857e23f56d8096f5accbe2e8083e36e2a6d0f479f2653eb800819",
+      "after": "59998dcb73d6fd07cdd8b5d9a59dbc2fff275ab6af2fd1d96ed383067e57aaed",
+      "tokens": 4
+    },
+    "src/ov008/Shop_BuildRecipeGroupList.c": {
+      "projected_path": "src/ov008/Shop_BuildRecipeGroupList.c",
+      "before": "30c127a406d3fdd53179d3aef5fa8720faa3a2abf3ccd5c119ccd54bb90a266c",
+      "after": "09f4bbbd16f770d5ff3dff36828da9f191a63891cd72542506431b6b8599a8b1",
+      "tokens": 4
+    },
+    "src/ov008/Shop_BuildRecipeGroupList.s": {
+      "projected_path": "src/ov008/Shop_BuildRecipeGroupList.s",
+      "before": "eb08327a182c45cb2808ce3a61fd16b2dd0a1d8f1f426a47b05de9e04aed29bc",
+      "after": "a42b4b69d7e7b9d1e4bf8112f44faabf3c2498416133434190d9fedb21c4e549",
+      "tokens": 4
+    },
+    "src/ov008/Shop_DrawRecipeGroupRow.c": {
+      "projected_path": "src/ov008/Shop_DrawRecipeGroupRow.c",
+      "before": "e552bd6ffe2fa93d3809a1e9f5a5a02205a26c22ba08bde17e3486489b951101",
+      "after": "9ab85b9dfe417307044c32fbeec9398666b3c581724911d676d778c518f6ba66",
+      "tokens": 4
+    },
+    "src/ov008/Shop_HandleRecipeGroupListMessage.c": {
+      "projected_path": "src/ov008/Shop_HandleRecipeGroupListMessage.c",
+      "before": "6658e91fe3cc1816ac09c4626ab37befb38a255cc670cb3c2b26f32b5cc60f7d",
+      "after": "8fecd51c1f0e089d50f60ce0579201a84c6c72be2a4c2206e2b3ebe8226997dd",
+      "tokens": 2
+    },
+    "src/ov008/Shop_HandleRecipeSelectionTextMessage.c": {
+      "projected_path": "src/ov008/Shop_HandleRecipeSelectionTextMessage.c",
+      "before": "37bc85279ae9baffa2c204187ecac1677f4abe0d4a04e09a9ec195fb79c987a2",
+      "after": "b9c18846b1384af2caf359be8ffa97508102eda25e8f38d941f3e19b37fd4dad",
+      "tokens": 2
+    },
+    "src/ov008/Shop_HandleSellItemListMessage.c": {
+      "projected_path": "src/ov008/Shop_HandleSellItemListMessage.c",
+      "before": "4567f48aea02a5727c8fab5035e9ec0acfd39591b5bce71d1f76ad2a0bdecb88",
+      "after": "57a4304564175478674a8512a1bb963412a765cb835c1a2c6ab354ccfb317fd8",
+      "tokens": 2
+    },
+    "src/ov008/Shop_OpenSelectedPreview.c": {
+      "projected_path": "src/ov008/Shop_OpenSelectedPreview.c",
+      "before": "7d3a814bf105c7e3b506c602cb12608062bd692609a0580a52f68810832ad433",
+      "after": "7de645ec761f510b1cb58932ee2c4c2eb4e6453469692cb491e77fbd7432084e",
+      "tokens": 2
+    },
+    "src/ov008/Shop_RunSellItemList.c": {
+      "projected_path": "src/ov008/Shop_RunSellItemList.c",
+      "before": "60a4c8bb48fe9b6dba52580803d964cb6e78410558c12ab1f66bfcc14170fe0b",
+      "after": "4d69eea20c69dbb19e9d2b7c215ef1282d1a3038d3b9e950adbd7e53988a5176",
+      "tokens": 12
+    },
+    "src/ov008/Shop_RunSubDisplayPreviewTask.c": {
+      "projected_path": "src/ov008/Shop_RunSubDisplayPreviewTask.c",
+      "before": "5481fe27de9314d335e6406cce829f2b8850a05e7cecf8a35651ad43421cd045",
+      "after": "ccad7b6f49da10011f11a3d052c419f5e2072b6d106a9b3eb5ad4daa7e692cf3",
+      "tokens": 6
+    },
+    "src/ov008/func_ov008_02133234.c": {
+      "projected_path": "src/ov008/Shop_RunMainChoiceMenu.c",
+      "before": "5e392966b59912e7371c96c6bcb59f43839fce7c088b30abe60a05154b48e455",
+      "after": "2353869366bfc926afec1306c5aaab4d3f7d01acd010d878109f164e999d47d6",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_02133634.c": {
+      "projected_path": "src/ov008/Shop_GetRecipeSlotIndicatorGroup.c",
+      "before": "3a5280bf44feeec4b963e925756d54e87353c9ce672a1979b806aa59b1f70a18",
+      "after": "4d5b7bf6f4fdb7b50ab7a9e05241efd141c3ef2a8c79755c1a4ab68aca1949cf",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_021336c0.c": {
+      "projected_path": "src/ov008/Shop_RequestRecipeGroupHelpRefresh.c",
+      "before": "b22832c6f4df8c1f4a22d61f63a82d31946e0fcf31c5711e7b2d44913815fbc9",
+      "after": "1eb81dca953897a5fa9d140ae90b07f66a67d0a6012ffd5f592a5ba138e22ef6",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_02134284.c": {
+      "projected_path": "src/ov008/Shop_CompareRecipeGroupsForDisplay.c",
+      "before": "eb62e247ee0538ef261c334fc43791af4e5beece2ed70daafcc2d40d18329ce2",
+      "after": "eca8e0fb1dd64c94812fe2124120417cda27a31c3a8a42a2927bd7a5bb1bbbda",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_021348c4.c": {
+      "projected_path": "src/ov008/Shop_UpdateRecipeSelectionTextBrightness.c",
+      "before": "39e552ab88c17f6e4e2945cfc60faf4d7f6a0dd28411ec292ac82b5b9b78ebfe",
+      "after": "dac765bbfe5ff866562d1ca015eb727c9c357e876a5ed95601be535620c66cbb",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_02134b10.c": {
+      "projected_path": "src/ov008/Shop_BuildRecipeIngredientChoices.c",
+      "before": "c295bb283d0de9aa979a0fa2470b8faaf09d3158755663e11b75d21665ad04b4",
+      "after": "b67def5704a6b0282fffa7b6456006e91951f4d2760322a9ba51abdc75ca3c68",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_02134c9c.c": {
+      "projected_path": "src/ov008/Shop_WaitForChoiceConfirmation.c",
+      "before": "bab534d8c480079355deec0a657117e52b25728aebaef18209008d8622ff7dde",
+      "after": "cd11bab407e9d52d756f390c81633fb29f88578045bb1d991c0067f021c4fa99",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_02134ec0.c": {
+      "projected_path": "src/ov008/Shop_RunRecipeMenuExitSequence.c",
+      "before": "6b870e800869b5df7d41df33515ef67aa79ad977d82f7779cb423921bad4d5dc",
+      "after": "ce98d79d614e022ccbf90f8b0a5c9c94c34d9f4de78c21e58efcc0396fa8bc6a",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_02134fe0.c": {
+      "projected_path": "src/ov008/Shop_RunRecipeSelectionMenu.c",
+      "before": "4efb15022c80fb0a866e03e6cbb06f72f0fef44807d3bfb18eb361e80427b2fa",
+      "after": "65c79dabfc60d018a73b032e73b41ca43ae4fa8c3d393e07b6f824ba4ba6476d",
+      "tokens": 11
+    },
+    "src/ov008/func_ov008_02136230.c": {
+      "projected_path": "src/ov008/Shop_RequestSellItemHelpRefresh.c",
+      "before": "b3be230b17da2a163ba9cb6cc11e3652ea3bf1a200761212a8009ff544471466",
+      "after": "af6277b7cfcb9095024f54d6ce99751b72c0ae8390f2972a55420caff31dcb7c",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_02136318.c": {
+      "projected_path": "src/ov008/Shop_HandleSellItemHelpMessage.c",
+      "before": "471af9f5183e7a0836a907035d689fb6ac626fb80aad90afd63e4c5316af86c4",
+      "after": "7d1632b1ea432948ecde9d6280931fd7c706f360f6635d28272db7c7e16559ed",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_02136d20.c": {
+      "projected_path": "src/ov008/Shop_SetSellCategory.c",
+      "before": "45751393ce50307759967f42898dee6df6d7123e5772dcb895495c4d93b2c875",
+      "after": "2195854a89cf19263d2629c874d8acadd386749738b8ee329d44e72ca66433f5",
+      "tokens": 3
+    },
+    "src/ov008/func_ov008_02136df0.c": {
+      "projected_path": "src/ov008/Shop_MarkSellConfirmationItems.c",
+      "before": "4b36cc104546494123f9778435746489a4f1334f40978ae479d050067c8706da",
+      "after": "7976bb247842a622b4ba5eab6bc930f8ee431456e10228aeca8de9bd5b6b1110",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_0213763c.c": {
+      "projected_path": "src/ov008/Shop_ResetSubDisplayPreviewState.c",
+      "before": "6d95977b4ddcb620380faf28b446b954cf77f9d74b35436f3d08527961d142f6",
+      "after": "d90cd8e925205a58358b0cade66ca9dabcbabc66dc06af6e767694c4822baa35",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_021376d0.c": {
+      "projected_path": "src/ov008/Shop_AllocateSubBgIconSlots.c",
+      "before": "491eec32bc3ab8aa40b66606bbd4df1d993fb08196271f17dc1b3c6d6a30484f",
+      "after": "e8c51a937bda8d016562f0f515829f17e75db65b956865cabc7aec4629b610b8",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_02137778.c": {
+      "projected_path": "src/ov008/Shop_QueueSubBgItemIcon.c",
+      "before": "bb9db89c9f1d85c08b909cfdd958c7d80adef61b27fa5cc4c0ac622794a82c86",
+      "after": "46a75997427c5aaa2bd49acca93322e480c9cf0b97ff5316935e890ce3e5d1fb",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_021378d0.c": {
+      "projected_path": "src/ov008/Shop_QueueSubObjItemIcon.c",
+      "before": "75ead4932fc9545dd72db8de990c98749b939db42ce916afa2e9ce5cabb69a7f",
+      "after": "275c33208f713ce55c44a31f330a8582a0c991cc0570f4bfcda49f3976dba1d3",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_02137980.c": {
+      "projected_path": "src/ov008/func_ov008_02137980.c",
+      "before": "76c61aa4e245dfaa3491d728e3c0e9dac88dc4197c0952f0cd43bd414eab4f02",
+      "after": "085de521604463c3954ae7286167bed20e6974296a5c8002442853abbebe38e1",
+      "tokens": 2
+    },
+    "src/ov008/func_ov008_02137bdc.c": {
+      "projected_path": "src/ov008/func_ov008_02137bdc.c",
+      "before": "7a4372e5386dab9bf8d69accb2777aefe455f47dd6bb77e83ceaab661e98c038",
+      "after": "52e61645f045c8b33f7d8114f18351d5bf3211f57bb6ba53fe4ae07700edf2c3",
+      "tokens": 4
+    },
+    "src/ov008/func_ov008_02138168.c": {
+      "projected_path": "src/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+      "before": "0516bab7ca749e72cb9b9dc1e35b0dc12ae3ac9a55827244fa8c999605ab29d0",
+      "after": "6695050edca9300d2ed34ece5d52249b72a47edba4a42b1dc51fda31a0c27b78",
+      "tokens": 5
+    },
+    "src/ov008/func_ov008_021388b0.c": {
+      "projected_path": "src/ov008/Shop_UpdateSubDisplayPreviewScroll.c",
+      "before": "10fd21b8feeed35028964c78fdbed57f2959f3ef2237afdb870ce5b3a25fad93",
+      "after": "6f93c184a456df3a62e7c2b5448b603d2b4f5e2175e49c875c773229795d244b",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_02138cc0.c": {
+      "projected_path": "src/ov008/Shop_StopSubDisplayPreview.c",
+      "before": "20b3d7fb9d73fc1ded4b2a385548191900742cc0ced177e5f849f80326c1b027",
+      "after": "77c6666a17f142ea1a7bc2555776948586b865ee90a243f9d51007cd54f0e12d",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_02138e8c.c": {
+      "projected_path": "src/ov008/ItemMenu_StartAbilityPreviewTask.c",
+      "before": "9689e90e9b9e202aa8ee68cef80e86b66558c028f28a00d00b85268d11ab5d19",
+      "after": "049407ddfc3e79bb13c990e164bf8608e20d28dcb8d5cfe5cefe27896c7b9165",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_02138f08.c": {
+      "projected_path": "src/ov008/ItemMenu_SetAbilityPreviewInputEnabled.c",
+      "before": "ccba7523a69b6ba5e215ebf4958dacab95b2a34e73876f5a998a43cf8b2916d1",
+      "after": "b1feed26e9a4fc54a5e39816add9b8001bd753997cc5304571a1e9a0bdf63aba",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_02139128.c": {
+      "projected_path": "src/ov008/ItemMenu_InitializeAbilityPreview.c",
+      "before": "b7fc404fbec82aea30811d98788295af28ab9df8a2c0a80a9e31e1dba5e00ee2",
+      "after": "d6c0cdd0fb8b9278760916b2974431403808d2d9e2e3603e4541a82c02254c43",
+      "tokens": 1
+    },
+    "src/ov008/func_ov008_02139618.c": {
+      "projected_path": "src/ov008/ItemMenu_HandleAbilityPreviewControlEvent.c",
+      "before": "19b402005b2ce31e53a99abe44dde0b10a8e2f8c41020d45835a8561105dfc85",
+      "after": "52fbddb3c0733257a48dcbad97de2d1710ea28c6e3ca3cb65e87a9fb4476b39d",
+      "tokens": 1
+    }
+  },
+  "native": [
+    {
+      "owner": "ItemMenu_RunItemList",
+      "path": "src/main/ItemMenu_RunItemList.c",
+      "sha256": "b7a34f61338456c7a08d8ece1381e30c247bd08650c1aa30260e9934f0833fa1",
+      "log_sha256": "baa2ed7e6158ad8c33f83c07bd6a4324943319b8590193d86f4a5a2d6ffa3769",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_0210148c",
+      "path": "src/main/func_0210148c.c",
+      "sha256": "7041cce7aa087f94f44b4a9c9c138ea3613a1b57ede0c96c949e49e9184369e4",
+      "log_sha256": "a37ab7e4b343311d31ea278b5e670702ff7963f7b458a249102721d1d0b3acea",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_02106c94",
+      "path": "src/main/func_02106c94.c",
+      "sha256": "97779b3fc864478588fb0c2a2e3bda610691f496de6402cd5cedfb27ce5e7520",
+      "log_sha256": "a2bf4b298468efcec7dcc50512aec531118ed9741be0b9852372b99f2791ac20",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemMenu_HandleAbilityPreviewControlEvent",
+      "path": "src/ov008/ItemMenu_HandleAbilityPreviewControlEvent.c",
+      "sha256": "52fbddb3c0733257a48dcbad97de2d1710ea28c6e3ca3cb65e87a9fb4476b39d",
+      "log_sha256": "e211ffaeb3af68b69e0cd8b442ebdbbc4e93072cd40c1d077fbf8bc2b7a4037c",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemMenu_HandleAbilityPreviewMessage",
+      "path": "src/ov008/ItemMenu_HandleAbilityPreviewMessage.c",
+      "sha256": "59998dcb73d6fd07cdd8b5d9a59dbc2fff275ab6af2fd1d96ed383067e57aaed",
+      "log_sha256": "d27b847d346e80313b457f03fb520352d9a3db27ecc20ff1e2d0d828be4d222b",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemMenu_InitializeAbilityPreview",
+      "path": "src/ov008/ItemMenu_InitializeAbilityPreview.c",
+      "sha256": "d6c0cdd0fb8b9278760916b2974431403808d2d9e2e3603e4541a82c02254c43",
+      "log_sha256": "4ae4f08ba92939ac325d3f206c6e751aa94192d3e9365aff0ce55ebd3616ac3c",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemMenu_SetAbilityPreviewInputEnabled",
+      "path": "src/ov008/ItemMenu_SetAbilityPreviewInputEnabled.c",
+      "sha256": "b1feed26e9a4fc54a5e39816add9b8001bd753997cc5304571a1e9a0bdf63aba",
+      "log_sha256": "f70bb894626d120da896a4d70c628d9c86f94a5a7bf5039f5831bd938eb0c6c1",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemMenu_StartAbilityPreviewTask",
+      "path": "src/ov008/ItemMenu_StartAbilityPreviewTask.c",
+      "sha256": "049407ddfc3e79bb13c990e164bf8608e20d28dcb8d5cfe5cefe27896c7b9165",
+      "log_sha256": "b502d02cb2e25d0e0dce6049592a3df6a3303a0ebbe5ed0cbde708012702881b",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_AllocateSubBgIconSlots",
+      "path": "src/ov008/Shop_AllocateSubBgIconSlots.c",
+      "sha256": "e8c51a937bda8d016562f0f515829f17e75db65b956865cabc7aec4629b610b8",
+      "log_sha256": "13892895471cf39962a96f0bf469c5527782aee1be8133446d6f6e8ec30168a7",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_BuildRecipeGroupList",
+      "path": "src/ov008/Shop_BuildRecipeGroupList.s",
+      "sha256": "a42b4b69d7e7b9d1e4bf8112f44faabf3c2498416133434190d9fedb21c4e549",
+      "log_sha256": "bc4a96655340f155cc0b269505653ebc2ad43b6877082127d9818236828172bc",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_BuildRecipeIngredientChoices",
+      "path": "src/ov008/Shop_BuildRecipeIngredientChoices.c",
+      "sha256": "b67def5704a6b0282fffa7b6456006e91951f4d2760322a9ba51abdc75ca3c68",
+      "log_sha256": "d5de6ac8a1d7ba8341621a2fc1c99c632314f724f7cd25fb50709a3d43ff3253",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_CompareRecipeGroupsForDisplay",
+      "path": "src/ov008/Shop_CompareRecipeGroupsForDisplay.c",
+      "sha256": "eca8e0fb1dd64c94812fe2124120417cda27a31c3a8a42a2927bd7a5bb1bbbda",
+      "log_sha256": "c6ba702a8142f48663b4007d00685f094b1710062ac95d8fe4b127392eb2c9e8",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_DrawRecipeGroupRow",
+      "path": "src/ov008/Shop_DrawRecipeGroupRow.c",
+      "sha256": "9ab85b9dfe417307044c32fbeec9398666b3c581724911d676d778c518f6ba66",
+      "log_sha256": "73284836789be9b521fb434e5cc5e1a7c5de46e6a3c9150b323d6243012a809a",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "path": "src/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+      "sha256": "6695050edca9300d2ed34ece5d52249b72a47edba4a42b1dc51fda31a0c27b78",
+      "log_sha256": "28000f6c8d3a9abd130628f2b461598e3d72472fc6cfa0e29520ab1094bf81ee",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_GetRecipeSlotIndicatorGroup",
+      "path": "src/ov008/Shop_GetRecipeSlotIndicatorGroup.c",
+      "sha256": "4d5b7bf6f4fdb7b50ab7a9e05241efd141c3ef2a8c79755c1a4ab68aca1949cf",
+      "log_sha256": "618aa14593bb1d8a05a6fc8831e8ed5cd88d72178e04db1d1d05d2cb2d32f638",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "path": "src/ov008/Shop_HandleRecipeGroupListMessage.c",
+      "sha256": "8fecd51c1f0e089d50f60ce0579201a84c6c72be2a4c2206e2b3ebe8226997dd",
+      "log_sha256": "c7eaf1e87fe019a3b53d75d5c3442210de040b7950288d6e94ba73d53dfb9717",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_HandleRecipeSelectionTextMessage",
+      "path": "src/ov008/Shop_HandleRecipeSelectionTextMessage.c",
+      "sha256": "b9c18846b1384af2caf359be8ffa97508102eda25e8f38d941f3e19b37fd4dad",
+      "log_sha256": "4d0d4a2bf27a4f397258ab099683b9790b9b06741f76c4fc4d85d0176e9fbc09",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_HandleSellItemHelpMessage",
+      "path": "src/ov008/Shop_HandleSellItemHelpMessage.c",
+      "sha256": "7d1632b1ea432948ecde9d6280931fd7c706f360f6635d28272db7c7e16559ed",
+      "log_sha256": "0355c6e7242cd897bbaf18dcd4f292992971f20f82bddb78978b93d315933c37",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "path": "src/ov008/Shop_HandleSellItemListMessage.c",
+      "sha256": "57a4304564175478674a8512a1bb963412a765cb835c1a2c6ab354ccfb317fd8",
+      "log_sha256": "4a12bf0ae7acb98906bf690cde6beaa15a6e8ed4fff460664a07ad9e4e536f02",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_MarkSellConfirmationItems",
+      "path": "src/ov008/Shop_MarkSellConfirmationItems.c",
+      "sha256": "7976bb247842a622b4ba5eab6bc930f8ee431456e10228aeca8de9bd5b6b1110",
+      "log_sha256": "6cf3e156d38ee8d6977e3fcf85f6e77a2e812476ab284ab2e1748a28bff1d54d",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_OpenSelectedPreview",
+      "path": "src/ov008/Shop_OpenSelectedPreview.c",
+      "sha256": "7de645ec761f510b1cb58932ee2c4c2eb4e6453469692cb491e77fbd7432084e",
+      "log_sha256": "5e0e6b38d9f48ebbeccaf15e016381a7c0a3921d2f925a0131d4099281c73fc2",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_QueueSubBgItemIcon",
+      "path": "src/ov008/Shop_QueueSubBgItemIcon.c",
+      "sha256": "46a75997427c5aaa2bd49acca93322e480c9cf0b97ff5316935e890ce3e5d1fb",
+      "log_sha256": "454ee24a69b8db50571a26d2251e20be38ae1b96585fc77a3ae1180fdaba4234",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_QueueSubObjItemIcon",
+      "path": "src/ov008/Shop_QueueSubObjItemIcon.c",
+      "sha256": "275c33208f713ce55c44a31f330a8582a0c991cc0570f4bfcda49f3976dba1d3",
+      "log_sha256": "ebe3e20137d35a3d6560708a563c6844284a82ff02652460a72b305236e5885f",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_RequestRecipeGroupHelpRefresh",
+      "path": "src/ov008/Shop_RequestRecipeGroupHelpRefresh.c",
+      "sha256": "1eb81dca953897a5fa9d140ae90b07f66a67d0a6012ffd5f592a5ba138e22ef6",
+      "log_sha256": "1603f15a8befcd40bc88290dccf8e5257531c310105bee9d72ab09d0901ec9b6",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_RequestSellItemHelpRefresh",
+      "path": "src/ov008/Shop_RequestSellItemHelpRefresh.c",
+      "sha256": "af6277b7cfcb9095024f54d6ce99751b72c0ae8390f2972a55420caff31dcb7c",
+      "log_sha256": "ac30ca0e17d62afda3294f69b214187959b4630787b3a97c0627568c5cad1051",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_ResetSubDisplayPreviewState",
+      "path": "src/ov008/Shop_ResetSubDisplayPreviewState.c",
+      "sha256": "d90cd8e925205a58358b0cade66ca9dabcbabc66dc06af6e767694c4822baa35",
+      "log_sha256": "ad696a2633c656ecadad4a671bf6dfdee1aeb8336a6e3b8b41ed1945feeb0a93",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_RunMainChoiceMenu",
+      "path": "src/ov008/Shop_RunMainChoiceMenu.c",
+      "sha256": "2353869366bfc926afec1306c5aaab4d3f7d01acd010d878109f164e999d47d6",
+      "log_sha256": "6ad483399776f62ddbc7cf2df46fde3da4ea2258192adb4eacd37c638d9fb8c8",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_RunRecipeMenuExitSequence",
+      "path": "src/ov008/Shop_RunRecipeMenuExitSequence.c",
+      "sha256": "ce98d79d614e022ccbf90f8b0a5c9c94c34d9f4de78c21e58efcc0396fa8bc6a",
+      "log_sha256": "5b84c6a4af6725913c6146a4b3d298ae7cf82055cc0db867020b73b93e8f0a40",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "path": "src/ov008/Shop_RunRecipeSelectionMenu.c",
+      "sha256": "65c79dabfc60d018a73b032e73b41ca43ae4fa8c3d393e07b6f824ba4ba6476d",
+      "log_sha256": "1d79a1e1284bfac933a752df5a132f1e00125f69a1531a14cbe6b55e96556a15",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_RunSellItemList",
+      "path": "src/ov008/Shop_RunSellItemList.c",
+      "sha256": "4d69eea20c69dbb19e9d2b7c215ef1282d1a3038d3b9e950adbd7e53988a5176",
+      "log_sha256": "00187f3827fe829c47ad18259bbff36cff09c790570c269295a8d51d16bbd1c5",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_RunSubDisplayPreviewTask",
+      "path": "src/ov008/Shop_RunSubDisplayPreviewTask.c",
+      "sha256": "ccad7b6f49da10011f11a3d052c419f5e2072b6d106a9b3eb5ad4daa7e692cf3",
+      "log_sha256": "f3c52e8c3f508a0a2c9d65d93e758d1ea6c6f3ab7d5810123ffe4204395b93e3",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_SetSellCategory",
+      "path": "src/ov008/Shop_SetSellCategory.c",
+      "sha256": "2195854a89cf19263d2629c874d8acadd386749738b8ee329d44e72ca66433f5",
+      "log_sha256": "6a1a66cc645dbe6efc6499754867cb58de5fecf39da87ce57ccd2399475cab80",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_StopSubDisplayPreview",
+      "path": "src/ov008/Shop_StopSubDisplayPreview.c",
+      "sha256": "77c6666a17f142ea1a7bc2555776948586b865ee90a243f9d51007cd54f0e12d",
+      "log_sha256": "0c1c9cf84f1c7fe7cba5db0827dd63787dab64bfb8214371034d3bb479bf21e9",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_UpdateRecipeSelectionTextBrightness",
+      "path": "src/ov008/Shop_UpdateRecipeSelectionTextBrightness.c",
+      "sha256": "dac765bbfe5ff866562d1ca015eb727c9c357e876a5ed95601be535620c66cbb",
+      "log_sha256": "e1e11d183314a424e5b912bf9b6f41e8b4a720c7787f5ea1c20f38f52ecfdf1f",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_UpdateSubDisplayPreviewScroll",
+      "path": "src/ov008/Shop_UpdateSubDisplayPreviewScroll.c",
+      "sha256": "6f93c184a456df3a62e7c2b5448b603d2b4f5e2175e49c875c773229795d244b",
+      "log_sha256": "c26218320cfd750be6e88ab453d45e8d02e9086cd58c6e01586230df18669ade",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_WaitForChoiceConfirmation",
+      "path": "src/ov008/Shop_WaitForChoiceConfirmation.c",
+      "sha256": "cd11bab407e9d52d756f390c81633fb29f88578045bb1d991c0067f021c4fa99",
+      "log_sha256": "e269db45f86d610653ee03169e3547378cec5085ce697683d6d0ac680d5e2e06",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov008_02137980",
+      "path": "src/ov008/func_ov008_02137980.c",
+      "sha256": "085de521604463c3954ae7286167bed20e6974296a5c8002442853abbebe38e1",
+      "log_sha256": "891aa76b8c920ddce74bd6adedba645ff342c0b0865ac31e73350066cdef24fb",
+      "exit_code": 0
+    },
+    {
+      "owner": "func_ov008_02137bdc",
+      "path": "src/ov008/func_ov008_02137bdc.c",
+      "sha256": "52e61645f045c8b33f7d8114f18351d5bf3211f57bb6ba53fe4ae07700edf2c3",
+      "log_sha256": "05aed8ee23aa2f85d31c4b6f4d7a666e075046b5a8ff0d524eb480eb43980f62",
+      "exit_code": 0
+    }
+  ],
+  "projected_only": [
+    {
+      "original_path": "src/ov008/Shop_BuildRecipeGroupList.c",
+      "path": "src/ov008/Shop_BuildRecipeGroupList.c",
+      "before": "30c127a406d3fdd53179d3aef5fa8720faa3a2abf3ccd5c119ccd54bb90a266c",
+      "after": "09f4bbbd16f770d5ff3dff36828da9f191a63891cd72542506431b6b8599a8b1",
+      "native_checked": false,
+      "registered_source": "src/ov008/Shop_BuildRecipeGroupList.s",
+      "registered_source_sha256": "a42b4b69d7e7b9d1e4bf8112f44faabf3c2498416133434190d9fedb21c4e549"
+    }
+  ],
+  "registry_sha256": "981614d6ad321666e95f90369d1386802e5dee86b544e979d3431d1421982952"
+}

@@ -1,0 +1,151 @@
+{
+  "status": "PASS_EXACT_MACRO_BLOCKS_AND_ADDITIVE_SCOPE_PIN",
+  "actual_full_checker_session": 60470,
+  "actual_full_checker_exit": 0,
+  "actual_full_checker_chunk": "dd2018",
+  "full_checker_completion": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/completed_full_check_proofs.json",
+    "sha256": "74b84b56e7d91b5cda3a090a355e9a3e58af1b222b3acba5fa79ada9cd425942",
+    "bytes": 3276
+  },
+  "later_scope": {
+    "path": "build/research/names/naming-pass1/ov006_world_map_overview_scope_01/root_apply/receipt.json",
+    "sha256": "9f26f76faf45b75ab5690577e2c08ee7020c7a17fee598e9689ea3fc6b838f18",
+    "bytes": 2263
+  },
+  "macros": [
+    {
+      "path": "src/ov008/func_ov008_02134b10.c",
+      "start_line": 16,
+      "bytes": 16,
+      "sha256": "4ea126c9efd098a4fa3dd1316ca34423be40de9dbacb5350a15decbec8f09fdd"
+    },
+    {
+      "path": "src/ov008/Shop_BuildRecipeGroupList.c",
+      "start_line": 38,
+      "bytes": 16,
+      "sha256": "4ea126c9efd098a4fa3dd1316ca34423be40de9dbacb5350a15decbec8f09fdd"
+    },
+    {
+      "path": "src/ov008/Shop_BuildRecipeGroupList.c",
+      "start_line": 39,
+      "bytes": 39,
+      "sha256": "154b346167eb60349078fbf4729566f1c7e4baca199b35f2f3d9a61af645d0eb"
+    },
+    {
+      "path": "src/ov008/func_ov008_02137bdc.c",
+      "start_line": 53,
+      "bytes": 162,
+      "sha256": "055a6c44d35200e0b212d66414b2254d2d12bba4dcdeca2ab944978cdb2759ec"
+    },
+    {
+      "path": "src/ov008/func_ov008_02138168.c",
+      "start_line": 49,
+      "bytes": 43,
+      "sha256": "2380fe5686382e3c9c676d1eb9a4526902009c904fc40ee94e1db82549e1f620"
+    },
+    {
+      "path": "src/ov008/func_ov008_02138168.c",
+      "start_line": 50,
+      "bytes": 30,
+      "sha256": "95ac0b03f2fb390139979c65835a986c6bab32b37c0eaf02b6c74cb1177049a1"
+    },
+    {
+      "path": "src/ov008/func_ov008_02138168.c",
+      "start_line": 51,
+      "bytes": 30,
+      "sha256": "58603da0aabb360383ef5c8a576d748553e483e8aa129f77c551a88687139b85"
+    },
+    {
+      "path": "src/ov008/func_ov008_02138168.c",
+      "start_line": 52,
+      "bytes": 18,
+      "sha256": "68deced5bf9a74d1f3aaee342340e9357690cc1eff30dac78b1b0d13d15f34a2"
+    },
+    {
+      "path": "src/ov008/Shop_DrawRecipeGroupRow.c",
+      "start_line": 42,
+      "bytes": 16,
+      "sha256": "4ea126c9efd098a4fa3dd1316ca34423be40de9dbacb5350a15decbec8f09fdd"
+    },
+    {
+      "path": "src/ov008/Shop_HandleRecipeGroupListMessage.c",
+      "start_line": 64,
+      "bytes": 16,
+      "sha256": "4ea126c9efd098a4fa3dd1316ca34423be40de9dbacb5350a15decbec8f09fdd"
+    },
+    {
+      "path": "src/ov008/func_ov008_02137980.c",
+      "start_line": 32,
+      "bytes": 33,
+      "sha256": "ff4541cf9e51ea124ae646a83cc3892383d4152ca6f14c1435cc78a1f8b1d624"
+    },
+    {
+      "path": "src/ov008/func_ov008_02134fe0.c",
+      "start_line": 58,
+      "bytes": 24,
+      "sha256": "1b0892283870fcd7da60423c7750c0cd312daecb041d8f6a0bca025ed33c7b8b"
+    },
+    {
+      "path": "src/ov008/func_ov008_02134fe0.c",
+      "start_line": 59,
+      "bytes": 39,
+      "sha256": "154b346167eb60349078fbf4729566f1c7e4baca199b35f2f3d9a61af645d0eb"
+    },
+    {
+      "path": "src/main/func_0210148c.c",
+      "start_line": 12,
+      "bytes": 23,
+      "sha256": "0abfaeb931e04f9fbbc10a9903e77f86fd643a799f25082f5cfb32df00a02203"
+    },
+    {
+      "path": "src/main/func_0210148c.c",
+      "start_line": 13,
+      "bytes": 27,
+      "sha256": "63342b93e5c0faac649729dc6a939cd96dc230a3a6d8ff9b6d79b66ecb63d4d2"
+    },
+    {
+      "path": "src/main/func_0210148c.c",
+      "start_line": 14,
+      "bytes": 119,
+      "sha256": "dc18484f73c8318f498135d9f3939f3c38ecdff4d4301f12826ce1e473e1ee45"
+    },
+    {
+      "path": "src/main/func_0210148c.c",
+      "start_line": 15,
+      "bytes": 120,
+      "sha256": "b84eafc7a02614487218dae631f6c8bde8007497ca4073bad258cbb5dd200970"
+    },
+    {
+      "path": "src/main/ItemMenu_RunItemList.c",
+      "start_line": 6,
+      "bytes": 25,
+      "sha256": "b874a77e818f6aac42a24f441f2a05096ccebeb23ac9665e48af9183aebf6aff"
+    },
+    {
+      "path": "src/main/ItemMenu_RunItemList.c",
+      "start_line": 7,
+      "bytes": 31,
+      "sha256": "7c0358cde55fd68a2134e0bdff2519abeb996e9ccd51003715ae8e6fae75188e"
+    },
+    {
+      "path": "src/main/ItemMenu_RunItemList.c",
+      "start_line": 8,
+      "bytes": 171,
+      "sha256": "cfd027812b5ea5b2ab2e63a01abb0a0d899fadab7b00a4f7005bb5ff2332e1d7"
+    }
+  ],
+  "macro_definition_identifier_edits": 0,
+  "checker_only_pin_precision": "After successful full retained-source/ROM/projection run, replaced a redundant conditional placeholder by the exact separately verified scope receipt SHA; no corpus, source, proposal or compiler rerun. This receipt verifies that exact SHA and complete continuation blocks independently.",
+  "checker": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/final_check.py",
+    "sha256": "743b1373481b7a6360b983f32f43e06388f727f569fc3a1b2c32126d7a4ba4aa",
+    "bytes": 10809
+  },
+  "compiler_native_actions": 0,
+  "exact_successful_full_checker": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/completed_checker_before_receipt_pin.py",
+    "sha256": "38282d3f602f1209af4e58bc74871151633485c9bd3e35e993b3be09c57ca072",
+    "bytes": 10820
+  }
+}

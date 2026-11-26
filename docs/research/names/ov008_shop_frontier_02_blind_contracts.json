@@ -1,0 +1,22 @@
+{
+  "status": "BLIND_COMPLETE_60_BEFORE_PROPOSED_TABLE",
+  "basis": "60 current complete sources, 28 exact previously independently read alias-composed sources, 32 newly read complete bodies; no proposed names read yet",
+  "constraints": [
+    "34c9c polls states7/9; no destroy or timeout",
+    "388b0 signed velocity and scroll clamp0..0x30; raw phase flags remain opaque",
+    "376d0 allocates three0x80 blocks unchecked;3770c releases three blocks",
+    "349f8 strict permutations do not initialize duplicate three-input cases",
+    "37690 unchecked signed selection index including-1",
+    "38f08 writes low input bit to child bit5 but nonzero test to parent byte; not identical normalized behavior for arbitrary inputs",
+    "38cc0 sets stopword and clears readiness then frees/releases; no termination wait",
+    "378d0 queues icon buffer via kind0x23; second transfer operand is destination, third source; no unrelated asset taxonomy",
+    "37778 converted16x16 icon, raw converter operands0/3, three tile slots and invalid-index default offsets retained",
+    "34b10 includes nonzero signed inventory quantities, unchecked selected group index, u8 counts",
+    "34ec0 flag0x30 gate, conditional object close, raw event3 queue, physicalr0 selector/getter forwarding; no story policy claim",
+    "38168 recipe subdisplay draw uses raw flags/classes/palette and context counter; no inferred class taxonomy",
+    "TransferQueue submit source is fourth submit parameter; free is source even on full queue; synchronous path ignores queued flag initialization",
+    "UiList input retains raw flags, signed current index and no lower-bound guard",
+    "registered assembly is semantic authority; dormant C only textual projection"
+  ],
+  "remaining_final_models": "Additional final models will be independently read after exact receipt validation; this blind freeze precedes final-table comparison."
+}

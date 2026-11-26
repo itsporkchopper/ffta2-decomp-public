@@ -1,0 +1,130 @@
+{
+  "status": "FULL_AUTHOR_FREEZE24_PENDING_FINAL_INDEPENDENT_REVIEW",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/out.tsv",
+    "sha256": "736d75d2d5b9479242fc5641e68fb5749b8fb4ae7a046af16d3f5684309fb062",
+    "bytes": 7651
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/inventory.tsv",
+    "sha256": "0f5a2a4528ac73c22e0d8752010ee59620bfef0b7f93f922a9270a1f9d2ce474",
+    "bytes": 36756
+  },
+  "artifact_count": 188,
+  "core": {
+    "out.tsv": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/out.tsv",
+      "sha256": "736d75d2d5b9479242fc5641e68fb5749b8fb4ae7a046af16d3f5684309fb062",
+      "bytes": 7651
+    },
+    "held.tsv": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/held.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    "early_out.tsv": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/early_out.tsv",
+      "sha256": "23ec8eddf9cebf9179ec43c12a7ea9fe68814fbfadfd61d93e7ec0635386386a",
+      "bytes": 7560
+    },
+    "early_component.json": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/early_component.json",
+      "sha256": "989531ed825d452f7a21c3779ea5308cbf9b70f9326c22d9edb304d746744093",
+      "bytes": 1791
+    },
+    "semantic_plan.json": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/semantic_plan.json",
+      "sha256": "9730655e236dc00d50569158d9120c3429adc60ba3d1cef690a0e06d1eccbb0f",
+      "bytes": 10352
+    },
+    "reason_precision.json": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reason_precision.json",
+      "sha256": "029ea978e24d62c3fc48c54841d2a1d7577792fa3b2d236c18b4074b3a95baa0",
+      "bytes": 3330
+    },
+    "history.json": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/history.json",
+      "sha256": "293829e40e21cd1fea2250d8ef04fdf6607345b15365d96a9c0f08c65dd17b8f",
+      "bytes": 369
+    },
+    "complete_models_ROM.json": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/complete_models_ROM.json",
+      "sha256": "b4aef014c3b133c3ef87405d2f6118b86549f70fc63713c22280d4a0035dc36a",
+      "bytes": 288288
+    },
+    "final_models_ROM.json": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/final_models_ROM.json",
+      "sha256": "3e6826b373466fbb4619c75940c4a88b61f9f8efca2de62efd5a024c96c373b4",
+      "bytes": 332309
+    },
+    "source_projection.json": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/source_projection.json",
+      "sha256": "a42946908e14003b58adceaa17f73ac14ae55d0581d6088a1837f3f8b4bc2746",
+      "bytes": 1307546
+    },
+    "ABI_and_role_closure.json": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/ABI_and_role_closure.json",
+      "sha256": "4f27259952aaea24ccfdb623a68d6f7f8a78604790d084c8ba6fe5ebd607df36",
+      "bytes": 3905
+    },
+    "current_stage_precision.json": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/current_stage_precision.json",
+      "sha256": "aadf2e3b0a3a92efb7cfbccf88b3696e1cd308410a6d837253c22db1319afd93",
+      "bytes": 1785
+    },
+    "prior_selected_body_bridge.json": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/prior_selected_body_bridge.json",
+      "sha256": "6463a7ec270ac6dc7fe51beb228d243cdcc04ec56a3db630e388773c61a6b34c",
+      "bytes": 8042
+    },
+    "reused_models.json": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused_models.json",
+      "sha256": "4b8f1a26d3a7d6210c16dc85056c0264225787880087296f8db9c91503e61cc2",
+      "bytes": 23031
+    },
+    "chronology.json": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/chronology.json",
+      "sha256": "60d71900e9eb271f8be94c8284990ff3622f8e942eae1491a7abb54dd1ce7448",
+      "bytes": 3759
+    },
+    "lint_observation.json": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/lint_observation.json",
+      "sha256": "58c1d9286d54d1095cb9ec0df824e94b102df52fbb51c4a4c05dd670a87b3bb0",
+      "bytes": 754
+    },
+    "evidence.md": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/evidence.md",
+      "sha256": "298517ce1c3fa912e50929cf1a717ca55ed533469bfa3be7c3f5d8e9127f6750",
+      "bytes": 2286
+    },
+    "durable_requirements.json": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/durable_requirements.json",
+      "sha256": "8a66995b9d9779e9492f37bbf5e32488eaab1a173099245844e14e85670ea6c7",
+      "bytes": 4582
+    }
+  },
+  "counts": {
+    "selected": 24,
+    "keeps": 24,
+    "holds": 0,
+    "all_selected_C": true,
+    "early_models": 60,
+    "final_models": 64,
+    "C_models": 62,
+    "support_ASM": 2,
+    "qualified_outgoing": 1052,
+    "physical_outgoing_sites": 1051,
+    "incoming": 45,
+    "incoming_physical": 45,
+    "images": 21,
+    "registered_affected_C": 37,
+    "registered_affected_ASM": 1,
+    "dormant_C_rewrite": 1,
+    "moves": 24,
+    "word_edits_all_surfaces": 149,
+    "registered_C_words": 93,
+    "all_C_words": 97,
+    "ASM_text_words": 4
+  },
+  "no_author_compiler_native_rebind_Git_cache_production_actions": true
+}

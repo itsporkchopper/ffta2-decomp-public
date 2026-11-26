@@ -1,0 +1,77 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT24_ORDINARY_FUNCTION_ALIASES",
+  "exact_table_sha256": "736d75d2d5b9479242fc5641e68fb5749b8fb4ae7a046af16d3f5684309fb062",
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/reviewed.tsv",
+    "sha256": "736d75d2d5b9479242fc5641e68fb5749b8fb4ae7a046af16d3f5684309fb062",
+    "bytes": 7651
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/accepted.tsv",
+    "sha256": "736d75d2d5b9479242fc5641e68fb5749b8fb4ae7a046af16d3f5684309fb062",
+    "bytes": 7651
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/held.tsv",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/final_metadata.json",
+    "sha256": "92c8fdfb95bc3dedf133e5e4b6d2fdb01fd2c6daf9d6a57d15941dcfdb19eec4",
+    "bytes": 5576
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/inventory.tsv",
+    "sha256": "0f5a2a4528ac73c22e0d8752010ee59620bfef0b7f93f922a9270a1f9d2ce474",
+    "bytes": 36756
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/final_proofs.json",
+    "sha256": "082298483f4df3658a15b03458c2c906df5b88179cb469ecd01de48eae586a73",
+    "bytes": 7072
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/report.md",
+    "sha256": "365d320a1aa31a928e446e24cd491c6cf3afdb1901aa77f7a08e8d4067bcfd57",
+    "bytes": 1577
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/durable_requirements.json",
+    "sha256": "73a094c6e1bdadcef03a3b0e0f0c07f9c25054cb79e7db2d5dcbc2647d0346c9",
+    "bytes": 5335
+  },
+  "counts": {
+    "author_artifacts": 188,
+    "aliases": 24,
+    "models": 64,
+    "initial_blind_models": 60,
+    "additional_callers": 4,
+    "images": 21,
+    "qualified_outgoing": 1052,
+    "physical_outgoing_words": 1051,
+    "incoming_records": 45,
+    "incoming_sites": 45,
+    "keeps": 24,
+    "holds": 0,
+    "Shop": 20,
+    "ItemMenu": 4,
+    "registered_affected_C": 37,
+    "registered_affected_ASM": 1,
+    "dormant_C": 1,
+    "all_C_words": 97,
+    "registered_C_words": 93,
+    "ASM_text_words": 4,
+    "config_words": 48,
+    "total_words": 149,
+    "moves": 24,
+    "full_tree_paths": 7711
+  },
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "actual_full_checker_session": 60470,
+  "actual_full_checker_exit": 0,
+  "application_native_ROM_gate_authority": "Root only; not claimed applied by review",
+  "compiler_native_Git_cache_production_actions": 0
+}

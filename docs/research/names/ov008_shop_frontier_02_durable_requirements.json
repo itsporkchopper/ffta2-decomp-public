@@ -1,0 +1,90 @@
+{
+  "status": "MANDATORY_DURABLE_REQUIREMENTS",
+  "inherit_author_requirements": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/durable_requirements.json",
+    "sha256": "8a66995b9d9779e9492f37bbf5e32488eaab1a173099245844e14e85670ea6c7",
+    "bytes": 4582
+  },
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/reviewed.tsv",
+      "sha256": "736d75d2d5b9479242fc5641e68fb5749b8fb4ae7a046af16d3f5684309fb062",
+      "bytes": 7651
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/held.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "full_reports": [
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/final_proofs.json",
+      "sha256": "082298483f4df3658a15b03458c2c906df5b88179cb469ecd01de48eae586a73",
+      "bytes": 7072
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/report.md",
+      "sha256": "365d320a1aa31a928e446e24cd491c6cf3afdb1901aa77f7a08e8d4067bcfd57",
+      "bytes": 1577
+    }
+  ],
+  "retain": [
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/blind_contracts.json",
+      "sha256": "b77274de8221b53cd46ec234d5b91e284860980a3f50e0f84e1790cac1550ca9",
+      "bytes": 1903
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/source_projection.json",
+      "sha256": "bf63f13da4a015698de28c32b8d9992227c2bfa60242d88e8f3a2982b8406900",
+      "bytes": 1646725
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/completion_precision.json",
+      "sha256": "7c4536c8b1657f78f2059e2efac90ada94e8d66cf02915f96289a5f343db3e22",
+      "bytes": 5336
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/completed_checker_before_receipt_pin.py",
+      "sha256": "38282d3f602f1209af4e58bc74871151633485c9bd3e35e993b3be09c57ca072",
+      "bytes": 10820
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/final_check.py",
+      "sha256": "743b1373481b7a6360b983f32f43e06388f727f569fc3a1b2c32126d7a4ba4aa",
+      "bytes": 10809
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reason_precision.json",
+      "sha256": "029ea978e24d62c3fc48c54841d2a1d7577792fa3b2d236c18b4074b3a95baa0",
+      "bytes": 3330
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/chronology.json",
+      "sha256": "60d71900e9eb271f8be94c8284990ff3622f8e942eae1491a7abb54dd1ce7448",
+      "bytes": 3759
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/current_stage_precision.json",
+      "sha256": "aadf2e3b0a3a92efb7cfbccf88b3696e1cd308410a6d837253c22db1319afd93",
+      "bytes": 1785
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/completed_full_check_proofs.json",
+      "sha256": "74b84b56e7d91b5cda3a090a355e9a3e58af1b222b3acba5fa79ada9cd425942",
+      "bytes": 3276
+    }
+  ],
+  "limits": [
+    "Registered Shop_BuildRecipeGroupList.s alone is semantic/native authority. Its dormant C receives four ordinary identifier substitutions, remains unregistered and does not move. All24 selected owners are registered C.",
+    "Keep original23ec early table/plan and effective736d final table, with029e reason overrides governing repeated evidence. Exit sequence rawselector/getter/mode1 does not establish restoration policy; input calls include three literals plus one local dominated zero.",
+    "1052 qualified outgoing observations represent1051 physical words. Retain both ambiguous ov008/ov011 destinations at main02109b60;45 selected incoming rows are45sites.",
+    "20 Shop operations versus4 shared ItemMenu ability-preview operations derive from complete actual callers and fixed context, not overlay address coincidence or exclusive runtime dispatch.",
+    "Preserve unchecked recipe/helper duplicate-equality output, signed inventory!=0, empty-count underflow, raw flags/status/selector classes, scroll invocation cadence, one-bit assignment versus nonzero persistence, stale pointers and ignored queue/allocator outcomes.",
+    "Stop cleanup does not wait for task termination. Queue request does not prove transfer success; ID0 fallback is not asserted blank.",
+    "All original type/layout/extent/order/ABI/control expressions remain exact. Global ordinary identifier projection includes four registered ASM symbol references and the same four dormant C references; source macros and strings stay byte exact.",
+    "Retain60-model blind review before table comparison and four later certified caller models as additive64. Preserve author pre-output guards and exact failed helpers; no compiled or production variant was made.",
+    "Current five-file OV006 Scope138 application9f26 is disjoint and exactly bridges the original author7711 manifest. Earlier DTCM20 application d575 and first24 application/gate remain distinct stages. Root owns native checks, application and full ROM gate."
+  ]
+}

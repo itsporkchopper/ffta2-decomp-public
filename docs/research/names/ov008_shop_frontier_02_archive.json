@@ -1,0 +1,186 @@
+{
+  "archived_files": {
+    "ov008_shop_frontier_02_dtcm_data_frontier_01_root_joint_ov008_projection.json": {
+      "original": "build/research/names/naming-pass1/dtcm_data_frontier_01/root_joint_ov008_projection.json",
+      "bytes": 30049,
+      "sha256": "10257e568aa1d7c470a12f638e792d1f22645bb6ab2c161433607946803e07db"
+    },
+    "ov008_shop_frontier_02_author_sdk_ABI_and_role_closure.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/ABI_and_role_closure.json",
+      "bytes": 3905,
+      "sha256": "4f27259952aaea24ccfdb623a68d6f7f8a78604790d084c8ba6fe5ebd607df36"
+    },
+    "ov008_shop_frontier_02_author_sdk_chronology.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/chronology.json",
+      "bytes": 3759,
+      "sha256": "60d71900e9eb271f8be94c8284990ff3622f8e942eae1491a7abb54dd1ce7448"
+    },
+    "ov008_shop_frontier_02_author_sdk_complete_models_ROM.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/complete_models_ROM.json",
+      "bytes": 288288,
+      "sha256": "b4aef014c3b133c3ef87405d2f6118b86549f70fc63713c22280d4a0035dc36a"
+    },
+    "ov008_shop_frontier_02_author_sdk_current_stage_precision.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/current_stage_precision.json",
+      "bytes": 1785,
+      "sha256": "aadf2e3b0a3a92efb7cfbccf88b3696e1cd308410a6d837253c22db1319afd93"
+    },
+    "ov008_shop_frontier_02_author_sdk_durable_requirements.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/durable_requirements.json",
+      "bytes": 4582,
+      "sha256": "8a66995b9d9779e9492f37bbf5e32488eaab1a173099245844e14e85670ea6c7"
+    },
+    "ov008_shop_frontier_02_author_sdk_early_component.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/early_component.json",
+      "bytes": 1791,
+      "sha256": "989531ed825d452f7a21c3779ea5308cbf9b70f9326c22d9edb304d746744093"
+    },
+    "ov008_shop_frontier_02_author_sdk_early_out.tsv": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/early_out.tsv",
+      "bytes": 7560,
+      "sha256": "23ec8eddf9cebf9179ec43c12a7ea9fe68814fbfadfd61d93e7ec0635386386a"
+    },
+    "ov008_shop_frontier_02_author_sdk_evidence.md": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/evidence.md",
+      "bytes": 2286,
+      "sha256": "298517ce1c3fa912e50929cf1a717ca55ed533469bfa3be7c3f5d8e9127f6750"
+    },
+    "ov008_shop_frontier_02_author_sdk_final_metadata.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/final_metadata.json",
+      "bytes": 5576,
+      "sha256": "92c8fdfb95bc3dedf133e5e4b6d2fdb01fd2c6daf9d6a57d15941dcfdb19eec4"
+    },
+    "ov008_shop_frontier_02_author_sdk_final_models_ROM.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/final_models_ROM.json",
+      "bytes": 332309,
+      "sha256": "3e6826b373466fbb4619c75940c4a88b61f9f8efca2de62efd5a024c96c373b4"
+    },
+    "ov008_shop_frontier_02_author_sdk_held.tsv": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/held.tsv",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ov008_shop_frontier_02_author_sdk_history.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/history.json",
+      "bytes": 369,
+      "sha256": "293829e40e21cd1fea2250d8ef04fdf6607345b15365d96a9c0f08c65dd17b8f"
+    },
+    "ov008_shop_frontier_02_author_sdk_inventory.tsv": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/inventory.tsv",
+      "bytes": 36756,
+      "sha256": "0f5a2a4528ac73c22e0d8752010ee59620bfef0b7f93f922a9270a1f9d2ce474"
+    },
+    "ov008_shop_frontier_02_author_sdk_lint_observation.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/lint_observation.json",
+      "bytes": 754,
+      "sha256": "58c1d9286d54d1095cb9ec0df824e94b102df52fbb51c4a4c05dd670a87b3bb0"
+    },
+    "ov008_shop_frontier_02_author_sdk_out.tsv": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/out.tsv",
+      "bytes": 7651,
+      "sha256": "736d75d2d5b9479242fc5641e68fb5749b8fb4ae7a046af16d3f5684309fb062"
+    },
+    "ov008_shop_frontier_02_author_sdk_prior_selected_body_bridge.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/prior_selected_body_bridge.json",
+      "bytes": 8042,
+      "sha256": "6463a7ec270ac6dc7fe51beb228d243cdcc04ec56a3db630e388773c61a6b34c"
+    },
+    "ov008_shop_frontier_02_author_sdk_reason_precision.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reason_precision.json",
+      "bytes": 3330,
+      "sha256": "029ea978e24d62c3fc48c54841d2a1d7577792fa3b2d236c18b4074b3a95baa0"
+    },
+    "ov008_shop_frontier_02_author_sdk_reused_models.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused_models.json",
+      "bytes": 23031,
+      "sha256": "4b8f1a26d3a7d6210c16dc85056c0264225787880087296f8db9c91503e61cc2"
+    },
+    "ov008_shop_frontier_02_author_sdk_semantic_plan.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/semantic_plan.json",
+      "bytes": 10352,
+      "sha256": "9730655e236dc00d50569158d9120c3429adc60ba3d1cef690a0e06d1eccbb0f"
+    },
+    "ov008_shop_frontier_02_accepted.tsv": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/accepted.tsv",
+      "bytes": 7651,
+      "sha256": "736d75d2d5b9479242fc5641e68fb5749b8fb4ae7a046af16d3f5684309fb062"
+    },
+    "ov008_shop_frontier_02_blind_contracts.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/blind_contracts.json",
+      "bytes": 1903,
+      "sha256": "b77274de8221b53cd46ec234d5b91e284860980a3f50e0f84e1790cac1550ca9"
+    },
+    "ov008_shop_frontier_02_completed_full_check_proofs.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/completed_full_check_proofs.json",
+      "bytes": 3276,
+      "sha256": "74b84b56e7d91b5cda3a090a355e9a3e58af1b222b3acba5fa79ada9cd425942"
+    },
+    "ov008_shop_frontier_02_completion_precision.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/completion_precision.json",
+      "bytes": 5336,
+      "sha256": "7c4536c8b1657f78f2059e2efac90ada94e8d66cf02915f96289a5f343db3e22"
+    },
+    "ov008_shop_frontier_02_durable_requirements.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/durable_requirements.json",
+      "bytes": 5335,
+      "sha256": "73a094c6e1bdadcef03a3b0e0f0c07f9c25054cb79e7db2d5dcbc2647d0346c9"
+    },
+    "ov008_shop_frontier_02_final_proofs.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/final_proofs.json",
+      "bytes": 7072,
+      "sha256": "082298483f4df3658a15b03458c2c906df5b88179cb469ecd01de48eae586a73"
+    },
+    "ov008_shop_frontier_02_held.tsv": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/held.tsv",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "ov008_shop_frontier_02_report.md": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/report.md",
+      "bytes": 1577,
+      "sha256": "365d320a1aa31a928e446e24cd491c6cf3afdb1901aa77f7a08e8d4067bcfd57"
+    },
+    "ov008_shop_frontier_02_reviewed.tsv": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/reviewed.tsv",
+      "bytes": 7651,
+      "sha256": "736d75d2d5b9479242fc5641e68fb5749b8fb4ae7a046af16d3f5684309fb062"
+    },
+    "ov008_shop_frontier_02_verdict.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/verdict.json",
+      "bytes": 2836,
+      "sha256": "7925a5451ae90ccb32d8f36c4be0a1f11baf17883ae09c24fddca1f4372a95d4"
+    },
+    "ov008_shop_frontier_02_root_apply_receipt.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/root_apply/receipt.json",
+      "bytes": 27481,
+      "sha256": "f1be30f13f8fa6b4b6932b420146b7a788c7bdbd6d49d27281d41add14d2cdcf"
+    },
+    "ov008_shop_frontier_02_root_assembly_check_receipt.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/root_assembly_check/receipt.json",
+      "bytes": 1001,
+      "sha256": "216bc10705143e6da4267bfc521eaafdaffbdb79639afdd52974ade10413e823"
+    }
+  },
+  "full_projection_and_checker_pins": {
+    "ov008_shop_frontier_02_author_sdk_source_projection.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/source_projection.json",
+      "bytes": 1307546,
+      "sha256": "a42946908e14003b58adceaa17f73ac14ae55d0581d6088a1837f3f8b4bc2746"
+    },
+    "ov008_shop_frontier_02_completed_checker_before_receipt_pin.py": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/completed_checker_before_receipt_pin.py",
+      "bytes": 10820,
+      "sha256": "38282d3f602f1209af4e58bc74871151633485c9bd3e35e993b3be09c57ca072"
+    },
+    "ov008_shop_frontier_02_final_check.py": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/final_check.py",
+      "bytes": 10809,
+      "sha256": "743b1373481b7a6360b983f32f43e06388f727f569fc3a1b2c32126d7a4ba4aa"
+    },
+    "ov008_shop_frontier_02_source_projection.json": {
+      "original": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/source_projection.json",
+      "bytes": 1646725,
+      "sha256": "bf63f13da4a015698de28c32b8d9992227c2bfa60242d88e8f3a2982b8406900"
+    }
+  }
+}

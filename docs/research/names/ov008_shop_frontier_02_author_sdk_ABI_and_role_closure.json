@@ -1,0 +1,91 @@
+{
+  "status": "EXACT_SOURCE_AND_ORIGINAL_REGISTER_ABI_LIMITS",
+  "exit_hidden_operands": {
+    "sequence": [
+      {
+        "module": "ov008",
+        "site": 34819924,
+        "word": "0xe3a0001a",
+        "instruction": "mov r0, #0x1a"
+      },
+      {
+        "module": "ov008",
+        "site": 34819928,
+        "word": "0xebfd7c80",
+        "instruction": "bl 0x2094160"
+      },
+      {
+        "module": "ov008",
+        "site": 34819932,
+        "word": "0xebfdbe53",
+        "instruction": "bl 0x20a48b0"
+      },
+      {
+        "module": "ov008",
+        "site": 34819936,
+        "word": "0xe3a01001",
+        "instruction": "mov r1, #0x1"
+      },
+      {
+        "module": "ov008",
+        "site": 34819940,
+        "word": "0xebfd93b9",
+        "instruction": "bl 0x2099e50"
+      }
+    ],
+    "meaning": "Raw selector0x1a result remains physicalr0 into the getter with no C arguments; its result is operand0 of the raw mode1 call. No prototype/result or actor-policy repair."
+  },
+  "ability_preview_input": {
+    "caller": {
+      "path": "src/main/ItemMenu_RunItemList.c",
+      "sha256": "d64bc678b5e502c9b0dbd28980682d8c898b855ad2fa704b74c3546e80388405",
+      "bytes": 28114
+    },
+    "actual_call_expressions": [
+      {
+        "line": 493,
+        "argument": "0"
+      },
+      {
+        "line": 505,
+        "argument": "1"
+      },
+      {
+        "line": 526,
+        "argument": "r11"
+      },
+      {
+        "line": 538,
+        "argument": "1"
+      }
+    ],
+    "literal_calls": 3,
+    "local_zero_carry_calls": 1,
+    "zero_init_line": 519,
+    "zero_preserved_through_preview_loop": true,
+    "consumer": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/main/UiList_HandleInput.c",
+      "sha256": "2f6f6f1c46df876421f4556962afdb8ac08541da8b44db54a650a5764685f18a",
+      "bytes": 1954
+    },
+    "offset": 196,
+    "input_bit": 5,
+    "other_required_bit": 4,
+    "proof": "UiList_HandleInput rejects while either bit4 or bit5 is clear. Setter writes direct one-bit v and separately v!=0 persistence byte; current values0/1 (three literals and one dominated local zero) do not license arbitrary-value normalization."
+  },
+  "recipe_three_ID_helper": {
+    "source": {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/receivers/src/ov008/func_ov008_021349f8.c",
+      "sha256": "10d0aa23122b95e7679b21dc4db363f3cd3435a1fc2087bac811d0f4bb8e8351",
+      "bytes": 909
+    },
+    "limit": "When third input is nonzero and a pair compares equal, none of its strict permutations writes outputs. Caller stack output is not initialized by this helper on that path; do not fix or assume three valid IDs."
+  },
+  "signed_inventory_test": "Ingredient-choice gather uses signed-count!=0, while earlier recipe-group admission uses>0. Preserve distinction; negative raw values are not silently filtered.",
+  "raw_sort_key": "Comparator is UI-list contextual left source byte43 minus right byte43, ascending and zero tie. No gameplay/priority identity for the byte.",
+  "raw_indicator_key": "The ten byte selectors return raw values used by both UI indicator renderers; invalid ranges remain unchecked, no game-class names.",
+  "scroll_units": "Signed16 scroll changes per invocation and clamps only strict out-of-range values. The animation byte increments per call; no frame-count unit.",
+  "stop_cleanup": "Stop writes loop/readiness flags then invokes release/free/handle cleanup without waiting or killing a task. Stale scratch pointer, ignored release outcomes and missing guards stay unchanged.",
+  "sprite_and_queue": "Sub BG1 character/screen and sub OBJ routes are proved by exact queue wrappers/dispatch words. ID0 fallback bytes are not asserted blank; submit/free success and allocation success are not guaranteed.",
+  "all_field_type_layout_order_ABI_masks_and_expressions_fixed": true
+}

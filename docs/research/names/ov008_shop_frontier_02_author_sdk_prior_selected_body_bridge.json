@@ -1,0 +1,147 @@
+{
+  "status": "EXACT_PREVIOUS_COMPLETE_BODY_SEMANTICS_TO_FRESH_CURRENT_TARGETS",
+  "actual_first24_apply": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/root_apply/receipt.json",
+    "sha256": "2981fc78fae3101fa3929c6124ebbeba5510425bce6a02aca2cd6d239b45833d"
+  },
+  "prior_independent_verdict_sha256": "d39b3530ff96ba4d559ea063610da0dd0fe256fbbc822fe94f358f3c2f141d77",
+  "records": [
+    {
+      "owner": "func_ov008_02139618",
+      "prior_source": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/first_receivers/src/ov008/func_ov008_02139618.c",
+      "prior_sha256": "dc2e7840ba5105c1c1b5d0af0f794856ffc20663dfb69580679592c0022cb4fa",
+      "current_source_path": "src/ov008/func_ov008_02139618.c",
+      "current_sha256": "19b402005b2ce31e53a99abe44dde0b10a8e2f8c41020d45835a8561105dfc85",
+      "exact24_alias_forward_projection": true,
+      "changed_identifier_tokens": 2,
+      "byte_exact": false
+    },
+    {
+      "owner": "func_ov008_021336c0",
+      "prior_source": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/first_receivers/src/ov008/func_ov008_021336c0.c",
+      "prior_sha256": "b22832c6f4df8c1f4a22d61f63a82d31946e0fcf31c5711e7b2d44913815fbc9",
+      "current_source_path": "src/ov008/func_ov008_021336c0.c",
+      "current_sha256": "b22832c6f4df8c1f4a22d61f63a82d31946e0fcf31c5711e7b2d44913815fbc9",
+      "exact24_alias_forward_projection": true,
+      "changed_identifier_tokens": 0,
+      "byte_exact": true
+    },
+    {
+      "owner": "func_ov008_02134284",
+      "prior_source": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/first_receivers/src/ov008/func_ov008_02134284.c",
+      "prior_sha256": "eb62e247ee0538ef261c334fc43791af4e5beece2ed70daafcc2d40d18329ce2",
+      "current_source_path": "src/ov008/func_ov008_02134284.c",
+      "current_sha256": "eb62e247ee0538ef261c334fc43791af4e5beece2ed70daafcc2d40d18329ce2",
+      "exact24_alias_forward_projection": true,
+      "changed_identifier_tokens": 0,
+      "byte_exact": true
+    },
+    {
+      "owner": "func_ov008_02136df0",
+      "prior_source": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/first_receivers/src/ov008/func_ov008_02136df0.c",
+      "prior_sha256": "4b36cc104546494123f9778435746489a4f1334f40978ae479d050067c8706da",
+      "current_source_path": "src/ov008/func_ov008_02136df0.c",
+      "current_sha256": "4b36cc104546494123f9778435746489a4f1334f40978ae479d050067c8706da",
+      "exact24_alias_forward_projection": true,
+      "changed_identifier_tokens": 0,
+      "byte_exact": true
+    },
+    {
+      "owner": "func_ov008_02138e8c",
+      "prior_source": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/second_receivers/src/ov008/func_ov008_02138e8c.c",
+      "prior_sha256": "bb41339c49437d48667e767001b7652cd94fe44a332a74ee93bb50101bc32561",
+      "current_source_path": "src/ov008/func_ov008_02138e8c.c",
+      "current_sha256": "9689e90e9b9e202aa8ee68cef80e86b66558c028f28a00d00b85268d11ab5d19",
+      "exact24_alias_forward_projection": true,
+      "changed_identifier_tokens": 2,
+      "byte_exact": false
+    },
+    {
+      "owner": "func_ov008_02136318",
+      "prior_source": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/first_receivers/src/ov008/func_ov008_02136318.c",
+      "prior_sha256": "c2e98f822a5b70c44afdf8ba01e53be30465f36aea06a1de749d008a4fc77985",
+      "current_source_path": "src/ov008/func_ov008_02136318.c",
+      "current_sha256": "471af9f5183e7a0836a907035d689fb6ac626fb80aad90afd63e4c5316af86c4",
+      "exact24_alias_forward_projection": true,
+      "changed_identifier_tokens": 2,
+      "byte_exact": false
+    },
+    {
+      "owner": "func_ov008_02139128",
+      "prior_source": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/first_receivers/src/ov008/func_ov008_02139128.c",
+      "prior_sha256": "96db5f77932f0631930a99d73ef623dd40b5cb1a51ccd2532876141ad2db7518",
+      "current_source_path": "src/ov008/func_ov008_02139128.c",
+      "current_sha256": "b7fc404fbec82aea30811d98788295af28ab9df8a2c0a80a9e31e1dba5e00ee2",
+      "exact24_alias_forward_projection": true,
+      "changed_identifier_tokens": 2,
+      "byte_exact": false
+    },
+    {
+      "owner": "func_ov008_02134fe0",
+      "prior_source": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/second_receivers/src/ov008/func_ov008_02134fe0.c",
+      "prior_sha256": "ecbc808c4cec217d14f9c9b3588a4f9e67353538b5786263750ce39dddb30302",
+      "current_source_path": "src/ov008/func_ov008_02134fe0.c",
+      "current_sha256": "4efb15022c80fb0a866e03e6cbb06f72f0fef44807d3bfb18eb361e80427b2fa",
+      "exact24_alias_forward_projection": true,
+      "changed_identifier_tokens": 14,
+      "byte_exact": false
+    },
+    {
+      "owner": "func_ov008_02133234",
+      "prior_source": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/second_receivers/src/ov008/func_ov008_02133234.c",
+      "prior_sha256": "2a514f5f953b7e57e7657cf30fb92a6970364d2769d63eac8ab995485af81f34",
+      "current_source_path": "src/ov008/func_ov008_02133234.c",
+      "current_sha256": "5e392966b59912e7371c96c6bcb59f43839fce7c088b30abe60a05154b48e455",
+      "exact24_alias_forward_projection": true,
+      "changed_identifier_tokens": 3,
+      "byte_exact": false
+    },
+    {
+      "owner": "func_ov008_021348c4",
+      "prior_source": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/first_receivers/src/ov008/func_ov008_021348c4.c",
+      "prior_sha256": "39e552ab88c17f6e4e2945cfc60faf4d7f6a0dd28411ec292ac82b5b9b78ebfe",
+      "current_source_path": "src/ov008/func_ov008_021348c4.c",
+      "current_sha256": "39e552ab88c17f6e4e2945cfc60faf4d7f6a0dd28411ec292ac82b5b9b78ebfe",
+      "exact24_alias_forward_projection": true,
+      "changed_identifier_tokens": 0,
+      "byte_exact": true
+    },
+    {
+      "owner": "func_ov008_02133634",
+      "prior_source": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/first_receivers/src/ov008/func_ov008_02133634.c",
+      "prior_sha256": "3a5280bf44feeec4b963e925756d54e87353c9ce672a1979b806aa59b1f70a18",
+      "current_source_path": "src/ov008/func_ov008_02133634.c",
+      "current_sha256": "3a5280bf44feeec4b963e925756d54e87353c9ce672a1979b806aa59b1f70a18",
+      "exact24_alias_forward_projection": true,
+      "changed_identifier_tokens": 0,
+      "byte_exact": true
+    },
+    {
+      "owner": "func_ov008_02136230",
+      "prior_source": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/first_receivers/src/ov008/func_ov008_02136230.c",
+      "prior_sha256": "b3be230b17da2a163ba9cb6cc11e3652ea3bf1a200761212a8009ff544471466",
+      "current_source_path": "src/ov008/func_ov008_02136230.c",
+      "current_sha256": "b3be230b17da2a163ba9cb6cc11e3652ea3bf1a200761212a8009ff544471466",
+      "exact24_alias_forward_projection": true,
+      "changed_identifier_tokens": 0,
+      "byte_exact": true
+    },
+    {
+      "owner": "func_ov008_02136d20",
+      "prior_source": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/first_receivers/src/ov008/func_ov008_02136d20.c",
+      "prior_sha256": "45751393ce50307759967f42898dee6df6d7123e5772dcb895495c4d93b2c875",
+      "current_source_path": "src/ov008/func_ov008_02136d20.c",
+      "current_sha256": "45751393ce50307759967f42898dee6df6d7123e5772dcb895495c4d93b2c875",
+      "exact24_alias_forward_projection": true,
+      "changed_identifier_tokens": 0,
+      "byte_exact": true
+    }
+  ],
+  "actual_reused_selected": 13,
+  "changed": 6,
+  "fresh_current24_authority": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/current/receipt.json",
+    "sha256": "36c4b2b98fc2e087be79ce872b5a53a73ee24ba757da3df37b7313844d8e0ba7"
+  },
+  "limits": "Old complete sources are projected only through the exact reviewed24 global names. Every current selected body separately has a fresh native authority; no old current-hash assertion or prototype repair."
+}

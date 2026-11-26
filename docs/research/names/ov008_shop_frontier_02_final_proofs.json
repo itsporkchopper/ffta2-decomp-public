@@ -1,0 +1,147 @@
+{
+  "status": "INDEPENDENT_FINAL_SEMANTIC_ROM_PROJECTION_PASS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/final_metadata.json",
+    "sha256": "92c8fdfb95bc3dedf133e5e4b6d2fdb01fd2c6daf9d6a57d15941dcfdb19eec4",
+    "bytes": 5576
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/inventory.tsv",
+    "sha256": "0f5a2a4528ac73c22e0d8752010ee59620bfef0b7f93f922a9270a1f9d2ce474",
+    "bytes": 36756
+  },
+  "exact_table": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/out.tsv",
+    "sha256": "736d75d2d5b9479242fc5641e68fb5749b8fb4ae7a046af16d3f5684309fb062",
+    "bytes": 7651
+  },
+  "blind": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/blind_contracts.json",
+    "sha256": "b77274de8221b53cd46ec234d5b91e284860980a3f50e0f84e1790cac1550ca9",
+    "bytes": 1903
+  },
+  "prior_input_receipt": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/input_receipt.json",
+    "sha256": "5e2deefc16ac17d3f8b769c7b2fa2e766ca4bd87081782b59311ba3423ed0dff",
+    "bytes": 20705
+  },
+  "fresh_authorities": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/fresh_authorities.json",
+    "sha256": "00c85ceda9dc9e18992c1a0d4dfe80e57cb8d048f7f478990200e049501ab714",
+    "bytes": 23742
+  },
+  "models": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/final_models_ROM.json",
+    "sha256": "3e6826b373466fbb4619c75940c4a88b61f9f8efca2de62efd5a024c96c373b4",
+    "bytes": 332309
+  },
+  "raw_ABI": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/ABI_and_role_closure.json",
+    "sha256": "4f27259952aaea24ccfdb623a68d6f7f8a78604790d084c8ba6fe5ebd607df36",
+    "bytes": 3905
+  },
+  "actual_first24_and_later_stages": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/current_stage_precision.json",
+    "sha256": "aadf2e3b0a3a92efb7cfbccf88b3696e1cd308410a6d837253c22db1319afd93",
+    "bytes": 1785
+  },
+  "projection": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/source_projection.json",
+    "sha256": "bf63f13da4a015698de28c32b8d9992227c2bfa60242d88e8f3a2982b8406900",
+    "bytes": 1646725
+  },
+  "author_chronology": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/chronology.json",
+    "sha256": "60d71900e9eb271f8be94c8284990ff3622f8e942eae1491a7abb54dd1ce7448",
+    "bytes": 3759
+  },
+  "effective_reason_precision": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reason_precision.json",
+    "sha256": "029ea978e24d62c3fc48c54841d2a1d7577792fa3b2d236c18b4074b3a95baa0",
+    "bytes": 3330
+  },
+  "counts": {
+    "author_artifacts": 188,
+    "aliases": 24,
+    "models": 64,
+    "initial_blind_models": 60,
+    "additional_callers": 4,
+    "images": 21,
+    "qualified_outgoing": 1052,
+    "physical_outgoing_words": 1051,
+    "incoming_records": 45,
+    "incoming_sites": 45,
+    "keeps": 24,
+    "holds": 0,
+    "Shop": 20,
+    "ItemMenu": 4,
+    "registered_affected_C": 37,
+    "registered_affected_ASM": 1,
+    "dormant_C": 1,
+    "all_C_words": 97,
+    "registered_C_words": 93,
+    "ASM_text_words": 4,
+    "config_words": 48,
+    "total_words": 149,
+    "moves": 24,
+    "full_tree_paths": 7711
+  },
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "compiler_native_Git_cache_production_actions": 0,
+  "completion_precision": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/completion_precision.json",
+    "sha256": "7c4536c8b1657f78f2059e2efac90ada94e8d66cf02915f96289a5f343db3e22",
+    "bytes": 5336
+  },
+  "duplicate_qualified_outgoing": [
+    {
+      "owner": "ItemMenu_RunItemList",
+      "module": "main",
+      "site": 34642784,
+      "word": "0xeb00bcc9",
+      "kind": "arm_call",
+      "target": "func_ov008_02138e8c",
+      "target_module": "ov008",
+      "offset": 0,
+      "ambiguous": true
+    },
+    {
+      "owner": "ItemMenu_RunItemList",
+      "module": "main",
+      "site": 34642784,
+      "word": "0xeb00bcc9",
+      "kind": "arm_call",
+      "target": "func_ov011_02138e8c",
+      "target_module": "ov011",
+      "offset": 0,
+      "ambiguous": true
+    }
+  ],
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/reviewed.tsv",
+    "sha256": "736d75d2d5b9479242fc5641e68fb5749b8fb4ae7a046af16d3f5684309fb062",
+    "bytes": 7651
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/accepted.tsv",
+    "sha256": "736d75d2d5b9479242fc5641e68fb5749b8fb4ae7a046af16d3f5684309fb062",
+    "bytes": 7651
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/independent_b1/held.tsv",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "limits": [
+    "Registered Shop_BuildRecipeGroupList.s alone is semantic/native authority. Its dormant C receives four ordinary identifier substitutions, remains unregistered and does not move. All24 selected owners are registered C.",
+    "Keep original23ec early table/plan and effective736d final table, with029e reason overrides governing repeated evidence. Exit sequence rawselector/getter/mode1 does not establish restoration policy; input calls include three literals plus one local dominated zero.",
+    "1052 qualified outgoing observations represent1051 physical words. Retain both ambiguous ov008/ov011 destinations at main02109b60;45 selected incoming rows are45sites.",
+    "20 Shop operations versus4 shared ItemMenu ability-preview operations derive from complete actual callers and fixed context, not overlay address coincidence or exclusive runtime dispatch.",
+    "Preserve unchecked recipe/helper duplicate-equality output, signed inventory!=0, empty-count underflow, raw flags/status/selector classes, scroll invocation cadence, one-bit assignment versus nonzero persistence, stale pointers and ignored queue/allocator outcomes.",
+    "Stop cleanup does not wait for task termination. Queue request does not prove transfer success; ID0 fallback is not asserted blank.",
+    "All original type/layout/extent/order/ABI/control expressions remain exact. Global ordinary identifier projection includes four registered ASM symbol references and the same four dormant C references; source macros and strings stay byte exact.",
+    "Retain60-model blind review before table comparison and four later certified caller models as additive64. Preserve author pre-output guards and exact failed helpers; no compiled or production variant was made.",
+    "Current five-file OV006 Scope138 application9f26 is disjoint and exactly bridges the original author7711 manifest. Earlier DTCM20 application d575 and first24 application/gate remain distinct stages. Root owns native checks, application and full ROM gate."
+  ]
+}

@@ -1,0 +1,432 @@
+{
+  "status": "PASS_ACTUAL_NEEDED_PRIOR_SOURCES_ONLY",
+  "first_cohort_current_named_receivers": [
+    {
+      "owner": "ItemMenu_RunItemList",
+      "source_path": "src/main/ItemMenu_RunItemList.c",
+      "source_sha256": "d64bc678b5e502c9b0dbd28980682d8c898b855ad2fa704b74c3546e80388405",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/main/ItemMenu_RunItemList.c",
+        "sha256": "d64bc678b5e502c9b0dbd28980682d8c898b855ad2fa704b74c3546e80388405",
+        "bytes": 28114
+      },
+      "prior_complete_source": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/projection_preimages/src/main/ItemMenu_RunItemList.c",
+        "sha256": "a08f6fe8fdb44869c431cedb2b1f506b539742b68b955e50a8827a65d6bec084",
+        "bytes": 28024
+      },
+      "exact24_alias_projection": true,
+      "changed_global_identifiers": 6,
+      "authority": "Actual first24 Root apply2981fc78 and native records; old author58 source role proof/d39 final independent verdict."
+    },
+    {
+      "owner": "ItemMenu_HandleAbilityPreviewMessage",
+      "source_path": "src/ov008/ItemMenu_HandleAbilityPreviewMessage.c",
+      "source_sha256": "9baaa941119857e23f56d8096f5accbe2e8083e36e2a6d0f479f2653eb800819",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/ov008/ItemMenu_HandleAbilityPreviewMessage.c",
+        "sha256": "9baaa941119857e23f56d8096f5accbe2e8083e36e2a6d0f479f2653eb800819",
+        "bytes": 3445
+      },
+      "prior_complete_source": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/projection_preimages/src/ov008/func_ov008_02139680.c",
+        "sha256": "dded9e663b05dc129c3da849b154ea1e765f6fd0c8cf85604fd5c5aeca24c255",
+        "bytes": 3406
+      },
+      "exact24_alias_projection": true,
+      "changed_global_identifiers": 3,
+      "authority": "Actual first24 Root apply2981fc78 and native records; old author58 source role proof/d39 final independent verdict."
+    },
+    {
+      "owner": "ItemMenu_UpdateAbilityPreviewHelp",
+      "source_path": "src/ov008/ItemMenu_UpdateAbilityPreviewHelp.c",
+      "source_sha256": "429bc43225130cab0aed174060869dfbab3cdb4aa6f2235b54c788a9b16da2d0",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/ov008/ItemMenu_UpdateAbilityPreviewHelp.c",
+        "sha256": "429bc43225130cab0aed174060869dfbab3cdb4aa6f2235b54c788a9b16da2d0",
+        "bytes": 1277
+      },
+      "prior_complete_source": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/projection_preimages/src/ov008/func_ov008_021394c4.c",
+        "sha256": "bac7bc7953aa0d23aa1fb98a4a8fd529367422e7b4b2402994beecb55d5afdab",
+        "bytes": 1263
+      },
+      "exact24_alias_projection": true,
+      "changed_global_identifiers": 1,
+      "authority": "Actual first24 Root apply2981fc78 and native records; old author58 source role proof/d39 final independent verdict."
+    },
+    {
+      "owner": "ItemMenu_RunAbilityPreviewTask",
+      "source_path": "src/ov008/ItemMenu_RunAbilityPreviewTask.c",
+      "source_sha256": "33fcdf12abe377e294dd3a1483c5c00f3af06e929ee1ee32624023009905c45f",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/ov008/ItemMenu_RunAbilityPreviewTask.c",
+        "sha256": "33fcdf12abe377e294dd3a1483c5c00f3af06e929ee1ee32624023009905c45f",
+        "bytes": 1411
+      },
+      "prior_complete_source": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/projection_preimages/src/ov008/func_ov008_02139948.c",
+        "sha256": "a8efef23d55f5b89851c4ce315798f0ec926ae37fde926b9a0b4a0b1303ddd25",
+        "bytes": 1366
+      },
+      "exact24_alias_projection": true,
+      "changed_global_identifiers": 3,
+      "authority": "Actual first24 Root apply2981fc78 and native records; old author58 source role proof/d39 final independent verdict."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "source_path": "src/ov008/Shop_HandleRecipeGroupListMessage.c",
+      "source_sha256": "6658e91fe3cc1816ac09c4626ab37befb38a255cc670cb3c2b26f32b5cc60f7d",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/ov008/Shop_HandleRecipeGroupListMessage.c",
+        "sha256": "6658e91fe3cc1816ac09c4626ab37befb38a255cc670cb3c2b26f32b5cc60f7d",
+        "bytes": 6883
+      },
+      "prior_complete_source": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/projection_preimages/src/ov008/func_ov008_02133c58.c",
+        "sha256": "b8dd61b86a5e4dde20cadaed885582ddbf65927a6e509b09c24775f52a93c55c",
+        "bytes": 6861
+      },
+      "exact24_alias_projection": true,
+      "changed_global_identifiers": 3,
+      "authority": "Actual first24 Root apply2981fc78 and native records; old author58 source role proof/d39 final independent verdict."
+    },
+    {
+      "owner": "Shop_UpdateRecipeGroupHelpText",
+      "source_path": "src/ov008/Shop_UpdateRecipeGroupHelpText.c",
+      "source_sha256": "30aaec9d185fee91fea98cc8c44aeb439b974dd5404c72e3b844eb53ce8c5aa7",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/ov008/Shop_UpdateRecipeGroupHelpText.c",
+        "sha256": "30aaec9d185fee91fea98cc8c44aeb439b974dd5404c72e3b844eb53ce8c5aa7",
+        "bytes": 722
+      },
+      "prior_complete_source": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/projection_preimages/src/ov008/func_ov008_021336d4.c",
+        "sha256": "e33adedb9f2275e50296207565371184715071992c39a5feea5d410c86c32ff8",
+        "bytes": 711
+      },
+      "exact24_alias_projection": true,
+      "changed_global_identifiers": 1,
+      "authority": "Actual first24 Root apply2981fc78 and native records; old author58 source role proof/d39 final independent verdict."
+    },
+    {
+      "owner": "Shop_BuildRecipeGroupList",
+      "source_path": "src/ov008/Shop_BuildRecipeGroupList.s",
+      "source_sha256": "eb08327a182c45cb2808ce3a61fd16b2dd0a1d8f1f426a47b05de9e04aed29bc",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/ov008/Shop_BuildRecipeGroupList.s",
+        "sha256": "eb08327a182c45cb2808ce3a61fd16b2dd0a1d8f1f426a47b05de9e04aed29bc",
+        "bytes": 9700
+      },
+      "prior_complete_source": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/projection_preimages/src/ov008/func_ov008_0213429c.s",
+        "sha256": "d0023a8deb7432554d68ecece6d3886445fd5840e49af27ccd8301442ec0c334",
+        "bytes": 9664
+      },
+      "exact24_alias_projection": true,
+      "changed_global_identifiers": 6,
+      "authority": "Actual first24 Root apply2981fc78 and native records; old author58 source role proof/d39 final independent verdict."
+    },
+    {
+      "owner": "Shop_DrawRecipeGroupRow",
+      "source_path": "src/ov008/Shop_DrawRecipeGroupRow.c",
+      "source_sha256": "e552bd6ffe2fa93d3809a1e9f5a5a02205a26c22ba08bde17e3486489b951101",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/ov008/Shop_DrawRecipeGroupRow.c",
+        "sha256": "e552bd6ffe2fa93d3809a1e9f5a5a02205a26c22ba08bde17e3486489b951101",
+        "bytes": 3108
+      },
+      "prior_complete_source": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/projection_preimages/src/ov008/func_ov008_02133898.c",
+        "sha256": "5b38334e2bc11d8f31d9f0fea205fa802b3bec824beffc6b949520dec4604fe9",
+        "bytes": 3104
+      },
+      "exact24_alias_projection": true,
+      "changed_global_identifiers": 1,
+      "authority": "Actual first24 Root apply2981fc78 and native records; old author58 source role proof/d39 final independent verdict."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "source_path": "src/ov008/Shop_HandleSellItemListMessage.c",
+      "source_sha256": "4567f48aea02a5727c8fab5035e9ec0acfd39591b5bce71d1f76ad2a0bdecb88",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/ov008/Shop_HandleSellItemListMessage.c",
+        "sha256": "4567f48aea02a5727c8fab5035e9ec0acfd39591b5bce71d1f76ad2a0bdecb88",
+        "bytes": 6485
+      },
+      "prior_complete_source": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/projection_preimages/src/ov008/func_ov008_0213671c.c",
+        "sha256": "82ac6967e7ef24828e20ccb56c7cca446bc8317cd02f84c5e237d10c630f7e67",
+        "bytes": 6472
+      },
+      "exact24_alias_projection": true,
+      "changed_global_identifiers": 3,
+      "authority": "Actual first24 Root apply2981fc78 and native records; old author58 source role proof/d39 final independent verdict."
+    },
+    {
+      "owner": "Shop_RunSellItemList",
+      "source_path": "src/ov008/Shop_RunSellItemList.c",
+      "source_sha256": "60a4c8bb48fe9b6dba52580803d964cb6e78410558c12ab1f66bfcc14170fe0b",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/ov008/Shop_RunSellItemList.c",
+        "sha256": "60a4c8bb48fe9b6dba52580803d964cb6e78410558c12ab1f66bfcc14170fe0b",
+        "bytes": 10646
+      },
+      "prior_complete_source": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/projection_preimages/src/ov008/func_ov008_02136ec0.c",
+        "sha256": "9de8dd185db1b38b71150e7791765261500883510edf59b08434995d9f500ba8",
+        "bytes": 10575
+      },
+      "exact24_alias_projection": true,
+      "changed_global_identifiers": 9,
+      "authority": "Actual first24 Root apply2981fc78 and native records; old author58 source role proof/d39 final independent verdict."
+    },
+    {
+      "owner": "Shop_UpdateSellItemHelpText",
+      "source_path": "src/ov008/Shop_UpdateSellItemHelpText.c",
+      "source_sha256": "1e08e0101756ef81dfd588d4df6bbb46d257863b2859562bbf5c160036059405",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/ov008/Shop_UpdateSellItemHelpText.c",
+        "sha256": "1e08e0101756ef81dfd588d4df6bbb46d257863b2859562bbf5c160036059405",
+        "bytes": 1002
+      },
+      "prior_complete_source": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/projection_preimages/src/ov008/func_ov008_02136244.c",
+        "sha256": "c49f4d468a4eeb062838720c1764542018b02eeeabfff809b34ddc7aeff39757",
+        "bytes": 994
+      },
+      "exact24_alias_projection": true,
+      "changed_global_identifiers": 1,
+      "authority": "Actual first24 Root apply2981fc78 and native records; old author58 source role proof/d39 final independent verdict."
+    },
+    {
+      "owner": "Shop_HandleSellCategoryPanelMessage",
+      "source_path": "src/ov008/Shop_HandleSellCategoryPanelMessage.c",
+      "source_sha256": "c17c7b67d28cdbdcd78757dc0ecf5fe2e90a8b36f5f8294edbb072bbebe53435",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/ov008/Shop_HandleSellCategoryPanelMessage.c",
+        "sha256": "c17c7b67d28cdbdcd78757dc0ecf5fe2e90a8b36f5f8294edbb072bbebe53435",
+        "bytes": 4801
+      },
+      "prior_complete_source": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/projection_preimages/src/ov008/func_ov008_02135ca8.c",
+        "sha256": "1ca3f552dad20df302801677d6b460025a3ff5cb18e77c5947f146c4452805eb",
+        "bytes": 4785
+      },
+      "exact24_alias_projection": true,
+      "changed_global_identifiers": 1,
+      "authority": "Actual first24 Root apply2981fc78 and native records; old author58 source role proof/d39 final independent verdict."
+    },
+    {
+      "owner": "Shop_HandleRecipeSelectionTextMessage",
+      "source_path": "src/ov008/Shop_HandleRecipeSelectionTextMessage.c",
+      "source_sha256": "37bc85279ae9baffa2c204187ecac1677f4abe0d4a04e09a9ec195fb79c987a2",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/ov008/Shop_HandleRecipeSelectionTextMessage.c",
+        "sha256": "37bc85279ae9baffa2c204187ecac1677f4abe0d4a04e09a9ec195fb79c987a2",
+        "bytes": 850
+      },
+      "prior_complete_source": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/projection_preimages/src/ov008/func_ov008_021348f0.c",
+        "sha256": "831bf362c7edd26822c593ab28a3a526873ca02e9a95ef5a6d7f843df66fd3f4",
+        "bytes": 832
+      },
+      "exact24_alias_projection": true,
+      "changed_global_identifiers": 1,
+      "authority": "Actual first24 Root apply2981fc78 and native records; old author58 source role proof/d39 final independent verdict."
+    },
+    {
+      "owner": "Shop_RunSubDisplayPreviewTask",
+      "source_path": "src/ov008/Shop_RunSubDisplayPreviewTask.c",
+      "source_sha256": "5481fe27de9314d335e6406cce829f2b8850a05e7cecf8a35651ad43421cd045",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/ov008/Shop_RunSubDisplayPreviewTask.c",
+        "sha256": "5481fe27de9314d335e6406cce829f2b8850a05e7cecf8a35651ad43421cd045",
+        "bytes": 3702
+      },
+      "prior_complete_source": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/projection_preimages/src/ov008/func_ov008_021389e8.c",
+        "sha256": "47c7eb6dd8178a3e95d9b2c6d9797e205a4659fa200b239fd03cd0a350dd35b3",
+        "bytes": 3692
+      },
+      "exact24_alias_projection": true,
+      "changed_global_identifiers": 1,
+      "authority": "Actual first24 Root apply2981fc78 and native records; old author58 source role proof/d39 final independent verdict."
+    },
+    {
+      "owner": "Shop_OpenSelectedPreview",
+      "source_path": "src/ov008/Shop_OpenSelectedPreview.c",
+      "source_sha256": "7d3a814bf105c7e3b506c602cb12608062bd692609a0580a52f68810832ad433",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/ov008/Shop_OpenSelectedPreview.c",
+        "sha256": "7d3a814bf105c7e3b506c602cb12608062bd692609a0580a52f68810832ad433",
+        "bytes": 476
+      },
+      "prior_complete_source": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/author_sdk/projection_preimages/src/ov008/Shop_OpenSelectedPreview.c",
+        "sha256": "ff68ad512cac2c8226a59edde356085a4380a5fe893e509629472931ce4be900",
+        "bytes": 456
+      },
+      "exact24_alias_projection": true,
+      "changed_global_identifiers": 2,
+      "authority": "Actual first24 Root apply2981fc78 and native records; old author58 source role proof/d39 final independent verdict."
+    }
+  ],
+  "actual_alias_composed_receivers": 15,
+  "exact_prior_API_receivers": [
+    {
+      "owner": "UiList_HandleInput",
+      "source_path": "src/main/UiList_HandleInput.c",
+      "source_sha256": "2f6f6f1c46df876421f4556962afdb8ac08541da8b44db54a650a5764685f18a",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/main/UiList_HandleInput.c",
+        "sha256": "2f6f6f1c46df876421f4556962afdb8ac08541da8b44db54a650a5764685f18a",
+        "bytes": 1954
+      },
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/reused/src/main/UiList_HandleInput.c",
+        "sha256": "2f6f6f1c46df876421f4556962afdb8ac08541da8b44db54a650a5764685f18a",
+        "bytes": 1954
+      },
+      "provider": {
+        "path": "build/research/names/naming-pass1/main_item_menu_list_scope_01/author_sdk/complete_models_ROM.json",
+        "sha256": "814727c8343607ef29e9ad08c49442dd904c97e05ea04f0aaca549c60f2c7316",
+        "bytes": 145628
+      },
+      "authority_kind": "Exact accepted current source/recent native reuse already sealed in ItemMenu234, not new native."
+    },
+    {
+      "owner": "MenuGraphics_DrawSubSprites",
+      "source_path": "src/main/MenuGraphics_DrawSubSprites.c",
+      "source_sha256": "8f27c21fc26f463df33738b5349148d8f6732ac288aba9118c18c266fab782ec",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/main/MenuGraphics_DrawSubSprites.c",
+        "sha256": "8f27c21fc26f463df33738b5349148d8f6732ac288aba9118c18c266fab782ec",
+        "bytes": 2416
+      },
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/support_sources/src/main/MenuGraphics_DrawSubSprites.c",
+        "sha256": "8f27c21fc26f463df33738b5349148d8f6732ac288aba9118c18c266fab782ec",
+        "bytes": 2416
+      },
+      "provider": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/complete_models_and_ROM.json",
+        "sha256": "3356cd3836a6af0417aac6c11cf1238e324310e074cbc6568dcc302ec7af8adc",
+        "bytes": 206254
+      },
+      "authority_kind": "Exact prior accepted receiver/native source."
+    },
+    {
+      "owner": "SubBgChar_QueueTransfer",
+      "source_path": "src/main/SubBgChar_QueueTransfer.c",
+      "source_sha256": "debf4bd86a436361929f3e40a746951eef65d77aea6f393a3b60dbabed6087aa",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/main/SubBgChar_QueueTransfer.c",
+        "sha256": "debf4bd86a436361929f3e40a746951eef65d77aea6f393a3b60dbabed6087aa",
+        "bytes": 848
+      },
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/models/src/main/SubBgChar_QueueTransfer.c",
+        "sha256": "debf4bd86a436361929f3e40a746951eef65d77aea6f393a3b60dbabed6087aa",
+        "bytes": 848
+      },
+      "provider": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/transfer_models.json",
+        "sha256": "68460bfa58df3fea15a177829adf48527402c9b73c33efb01a82709bc747ef26",
+        "bytes": 6385
+      },
+      "authority_kind": "Exact prior accepted receiver/native source."
+    },
+    {
+      "owner": "TransferQueue_Push",
+      "source_path": "src/main/TransferQueue_Push.c",
+      "source_sha256": "1768faea7556fde7027e7211c91827f4c3d416223ac79aea7dae207f7fe53755",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/main/TransferQueue_Push.c",
+        "sha256": "1768faea7556fde7027e7211c91827f4c3d416223ac79aea7dae207f7fe53755",
+        "bytes": 307
+      },
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/ui_extra_03_models/src/main/TransferQueue_Push.c",
+        "sha256": "1768faea7556fde7027e7211c91827f4c3d416223ac79aea7dae207f7fe53755",
+        "bytes": 307
+      },
+      "provider": {
+        "path": "build/research/names/naming-pass1/ui_extra_04_actual_models.json",
+        "sha256": "9728c92f9d2e0c89c41cf215ba357f04b9d5347bce76b9bdd9bba912a4dce001",
+        "bytes": 193714
+      },
+      "authority_kind": "Exact whole accepted primary source captured by UI03/04; no new brief or AST claim."
+    },
+    {
+      "owner": "TransferQueue_PushAndFree",
+      "source_path": "src/main/TransferQueue_PushAndFree.c",
+      "source_sha256": "392ff9e8d65ac967bf6b0abcc7adb921d82941231e2add0a0b631c7da741a368",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/main/TransferQueue_PushAndFree.c",
+        "sha256": "392ff9e8d65ac967bf6b0abcc7adb921d82941231e2add0a0b631c7da741a368",
+        "bytes": 314
+      },
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/ui_extra_03_models/src/main/TransferQueue_PushAndFree.c",
+        "sha256": "392ff9e8d65ac967bf6b0abcc7adb921d82941231e2add0a0b631c7da741a368",
+        "bytes": 314
+      },
+      "provider": {
+        "path": "build/research/names/naming-pass1/ui_extra_04_actual_models.json",
+        "sha256": "9728c92f9d2e0c89c41cf215ba357f04b9d5347bce76b9bdd9bba912a4dce001",
+        "bytes": 193714
+      },
+      "authority_kind": "Exact whole accepted primary source captured by UI03/04; no new brief or AST claim."
+    },
+    {
+      "owner": "GraphicsTransferQueue_Submit",
+      "source_path": "src/main/GraphicsTransferQueue_Submit.c",
+      "source_sha256": "f3da9918980f380bd07ede8bb1cd5c9145f3522228b99d37b82b60b26b7f5e92",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/main/GraphicsTransferQueue_Submit.c",
+        "sha256": "f3da9918980f380bd07ede8bb1cd5c9145f3522228b99d37b82b60b26b7f5e92",
+        "bytes": 1217
+      },
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/receivers/src/main/GraphicsTransferQueue_Submit.c",
+        "sha256": "f3da9918980f380bd07ede8bb1cd5c9145f3522228b99d37b82b60b26b7f5e92",
+        "bytes": 1217
+      },
+      "provider": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/first_receiver_capture.json",
+        "sha256": "97d59dc93050b33c755ab1b887253c573e6b3fc73e208812f511ef3ae75d4b9d",
+        "bytes": 4861
+      },
+      "authority_kind": "Exact current receiver/native source independently approved with ITCM21."
+    },
+    {
+      "owner": "GraphicsTransfer_ExecuteEntry",
+      "source_path": "src/itcm/GraphicsTransfer_ExecuteEntry.c",
+      "source_sha256": "11d45a00e172272987b6e7f0977bf99954ce8ac67327eb86f7f4978b3a51a59e",
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused/src/itcm/GraphicsTransfer_ExecuteEntry.c",
+        "sha256": "11d45a00e172272987b6e7f0977bf99954ce8ac67327eb86f7f4978b3a51a59e",
+        "bytes": 361
+      },
+      "prior_source": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/receivers/src/itcm/GraphicsTransfer_ExecuteEntry.c",
+        "sha256": "11d45a00e172272987b6e7f0977bf99954ce8ac67327eb86f7f4978b3a51a59e",
+        "bytes": 361
+      },
+      "provider": {
+        "path": "build/research/names/naming-pass1/itcm_remaining_symbols_01/author_sdk/first_receiver_capture.json",
+        "sha256": "97d59dc93050b33c755ab1b887253c573e6b3fc73e208812f511ef3ae75d4b9d",
+        "bytes": 4861
+      },
+      "authority_kind": "Exact current receiver/native source independently approved with ITCM21."
+    }
+  ],
+  "actual_API_reuses": 7,
+  "pre_output_guard_precision": {
+    "actual_chunk": "768ba1",
+    "exit_code": 1,
+    "cause": "Initial helper assumed main module for GraphicsTransfer_ExecuteEntry; actual pinned native record places it in itcm. Existing source copies stayed exact; corrected source_path is read from the receipt."
+  },
+  "no_compiler_native_replay": true
+}

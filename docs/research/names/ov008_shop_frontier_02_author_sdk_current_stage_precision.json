@@ -1,0 +1,35 @@
+{
+  "initial_current_authority": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/current/receipt.json",
+    "sha256": "36c4b2b98fc2e087be79ce872b5a53a73ee24ba757da3df37b7313844d8e0ba7",
+    "bytes": 10844
+  },
+  "initial_root_reported_head": "26626fd4",
+  "original_first24_actual_apply": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/root_apply/receipt.json",
+    "sha256": "2981fc78fae3101fa3929c6124ebbeba5510425bce6a02aca2cd6d239b45833d",
+    "bytes": 24000
+  },
+  "actual_landed_first24_gate": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/full_gate.json",
+    "sha256": "01c502015d0d3c37228b2a839784decf6f518cebaa2a9fe9334029232bc1ff06",
+    "bytes": 39934
+  },
+  "later_actual_DTCM20_apply": {
+    "path": "build/research/names/naming-pass1/dtcm_data_frontier_01/root_apply/receipt.json",
+    "sha256": "d57521d4ca55e1564d8b50040bc0857173d18531e9cf4b215a68eeb72ccde32a",
+    "bytes": 17264
+  },
+  "all64_model_paths_current_hash_exact": true,
+  "current_full_manifest": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/source_projection.json",
+    "sha256": "a42946908e14003b58adceaa17f73ac14ae55d0581d6088a1837f3f8b4bc2746",
+    "bytes": 1307546
+  },
+  "prior_selected13_bridge": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/prior_selected_body_bridge.json",
+    "sha256": "6463a7ec270ac6dc7fe51beb228d243cdcc04ec56a3db630e388773c61a6b34c",
+    "bytes": 8042
+  },
+  "limits": "Initial26626fd4 sources and earlier1f1c67d4 documentation origin remain separately identified. Current manifest observes later DTCM20 labels, with no effects in these64 model files or OV008 symbol table. Pending combined gate is not claimed passed."
+}

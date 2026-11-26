@@ -456,3 +456,10 @@ and preserve the record layouts and existing ABI. See the
 [scope map](ov006_world_map_overview_scope_01_map.tsv),
 [independent review](ov006_world_map_overview_scope_01_final_report.md),
 and [application receipt](ov006_world_map_overview_scope_01_root_apply_receipt.json).
+
+The second OV008 review approved 20 shop and four shared Item Menu
+function names. All 38 affected production sources matched. The dormant
+C draft's reference edits were verified by exact inverse. See the
+[review](ov008_shop_frontier_02_report.md),
+[application receipt](ov008_shop_frontier_02_root_apply_receipt.json),
+and [registered assembly check](ov008_shop_frontier_02_root_assembly_check_receipt.json).

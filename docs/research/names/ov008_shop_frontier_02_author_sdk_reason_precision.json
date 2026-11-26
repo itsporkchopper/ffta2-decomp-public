@@ -1,0 +1,41 @@
+{
+  "status": "TWO_EVIDENCE_ONLY_AUTHOR_PRECISIONS_BEFORE_FINAL_SEAL",
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/early_out.tsv",
+    "sha256": "23ec8eddf9cebf9179ec43c12a7ea9fe68814fbfadfd61d93e7ec0635386386a",
+    "bytes": 7560
+  },
+  "effective_table": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/out.tsv",
+    "sha256": "736d75d2d5b9479242fc5641e68fb5749b8fb4ae7a046af16d3f5684309fb062",
+    "bytes": 7651
+  },
+  "changes": [
+    {
+      "owner": "func_ov008_02134ec0",
+      "before": "Recipe-menu exit invokes this flag0x30-gated sequence: mark flag, close shared message window, clear existing object hook, enqueue raw event-selector6 path, wait for script queue and restore selected-unit/UI readiness. Preserve zero-C-operand physical-r0 getter chain and unknown event/flag policy.",
+      "after": "Recipe-menu exit invokes this flag0x30-gated sequence: mark flag, close shared message window, clear existing object hook, enqueue raw event-selector6 path and wait for script queue, then execute the exact selector0x1a/getter/mode1 call chain and global UI-load wait. Preserve zero-C-operand physical-r0 forwarding and unknown event/flag policy."
+    },
+    {
+      "owner": "func_ov008_02138f08",
+      "before": "Controls the generic preview child list input bit5 at+0xc4 and stores the persistent nonzero gate used by its window handler. Full UiList_HandleInput consumes bit5 alongside separate bit4. Preserve direct one-bit truncation versus v!=0 distinction; current caller uses literal0/1, no new normalization.",
+      "after": "Controls the generic preview child list input bit5 at+0xc4 and stores the persistent nonzero gate used by its window handler. Full UiList_HandleInput consumes bit5 alongside separate bit4. Preserve direct one-bit truncation versus v!=0 distinction; current caller values are0/1, including one zero carried by local r11, with no new normalization."
+    }
+  ],
+  "first_four_columns_and_order_unchanged": true,
+  "repeated_original_plan_overrides": [
+    {
+      "path": "semantic_plan.json",
+      "owner": "func_ov008_02134ec0",
+      "field": "rows[].reason",
+      "effective": "Recipe-menu exit invokes this flag0x30-gated sequence: mark flag, close shared message window, clear existing object hook, enqueue raw event-selector6 path and wait for script queue, then execute the exact selector0x1a/getter/mode1 call chain and global UI-load wait. Preserve zero-C-operand physical-r0 forwarding and unknown event/flag policy."
+    },
+    {
+      "path": "semantic_plan.json",
+      "owner": "func_ov008_02138f08",
+      "field": "rows[].reason",
+      "effective": "Controls the generic preview child list input bit5 at+0xc4 and stores the persistent nonzero gate used by its window handler. Full UiList_HandleInput consumes bit5 alongside separate bit4. Preserve direct one-bit truncation versus v!=0 distinction; current caller values are0/1, including one zero carried by local r11, with no new normalization."
+    }
+  ],
+  "limits": "Describe the unresolved selector/getter/mode1 chain without guaranteed restoration, and distinguish three literal call arguments from one local zero carried by r11. Original early table and plan stay frozen; names, types and code do not change."
+}

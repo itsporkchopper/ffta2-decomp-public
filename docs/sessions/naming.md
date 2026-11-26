@@ -30,7 +30,7 @@ bindings across 60 maps.
 Pack001 retains 31 physical boundary questions and 73 raw trailing bytes.
 Three OV006 data extents remain held. All ITCM functions are named.
 The nine remaining OV003 holds were rechecked (3f81dcf4).
-OV008 has a second batch of 24 native-matched functions in review.
+OV008 applied 24 names in 38 native-matched sources and one dormant C draft.
 DTCM applied 20 data names in 28 native-matched sources. ROM gate pending.
 World Map overview applied 138 bindings in five native-matched sources.
 

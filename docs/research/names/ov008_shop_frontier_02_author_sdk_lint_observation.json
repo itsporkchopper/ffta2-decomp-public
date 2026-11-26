@@ -1,0 +1,19 @@
+{
+  "actual_command": "/usr/bin/python3 -B tools/names.py lint build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/early_out.tsv",
+  "actual_chunk": "b91037",
+  "exit_code": 0,
+  "rows": 24,
+  "errors": 0,
+  "warnings": 0,
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/early_out.tsv",
+    "sha256": "23ec8eddf9cebf9179ec43c12a7ea9fe68814fbfadfd61d93e7ec0635386386a",
+    "bytes": 7560
+  },
+  "final_pair_columns_identical": true,
+  "effective_reason_only_difference": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reason_precision.json",
+    "sha256": "029ea978e24d62c3fc48c54841d2a1d7577792fa3b2d236c18b4074b3a95baa0",
+    "bytes": 3330
+  }
+}

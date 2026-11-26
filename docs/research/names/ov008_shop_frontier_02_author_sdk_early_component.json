@@ -1,0 +1,46 @@
+{
+  "status": "EXACT_EARLY24_REVIEW_INPUT_NOT_APPROVAL",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/early_out.tsv",
+    "sha256": "23ec8eddf9cebf9179ec43c12a7ea9fe68814fbfadfd61d93e7ec0635386386a",
+    "bytes": 7560
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/semantic_plan.json",
+    "sha256": "9730655e236dc00d50569158d9120c3429adc60ba3d1cef690a0e06d1eccbb0f",
+    "bytes": 10352
+  },
+  "models": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/complete_models_ROM.json",
+    "sha256": "b4aef014c3b133c3ef87405d2f6118b86549f70fc63713c22280d4a0035dc36a",
+    "bytes": 288288
+  },
+  "history": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/history.json",
+    "sha256": "293829e40e21cd1fea2250d8ef04fdf6607345b15365d96a9c0f08c65dd17b8f",
+    "bytes": 369
+  },
+  "initial": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/initial_capture.json",
+    "sha256": "6a5f7573352a522b9fc165d07db501c8b6c9423350492e7cdfa13ed754f7633d",
+    "bytes": 11004
+  },
+  "prior_selected_body_bridge": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/prior_selected_body_bridge.json",
+    "sha256": "6463a7ec270ac6dc7fe51beb228d243cdcc04ec56a3db630e388773c61a6b34c",
+    "bytes": 8042
+  },
+  "reuses": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused_models.json",
+    "sha256": "4b8f1a26d3a7d6210c16dc85056c0264225787880087296f8db9c91503e61cc2",
+    "bytes": 23031
+  },
+  "counts": {
+    "supported": 24,
+    "held": 0,
+    "models": 60,
+    "qualified_outgoing": 892,
+    "physical_outgoing": 891,
+    "incoming": 45
+  }
+}

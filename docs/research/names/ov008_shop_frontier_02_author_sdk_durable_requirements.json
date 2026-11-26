@@ -1,0 +1,99 @@
+{
+  "status": "AUTHOR_ESSENTIAL_COPIES_PENDING_INDEPENDENT_APPROVAL",
+  "copies": [
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/out.tsv",
+      "sha256": "736d75d2d5b9479242fc5641e68fb5749b8fb4ae7a046af16d3f5684309fb062",
+      "bytes": 7651
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/held.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/early_out.tsv",
+      "sha256": "23ec8eddf9cebf9179ec43c12a7ea9fe68814fbfadfd61d93e7ec0635386386a",
+      "bytes": 7560
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/early_component.json",
+      "sha256": "989531ed825d452f7a21c3779ea5308cbf9b70f9326c22d9edb304d746744093",
+      "bytes": 1791
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/semantic_plan.json",
+      "sha256": "9730655e236dc00d50569158d9120c3429adc60ba3d1cef690a0e06d1eccbb0f",
+      "bytes": 10352
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reason_precision.json",
+      "sha256": "029ea978e24d62c3fc48c54841d2a1d7577792fa3b2d236c18b4074b3a95baa0",
+      "bytes": 3330
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/history.json",
+      "sha256": "293829e40e21cd1fea2250d8ef04fdf6607345b15365d96a9c0f08c65dd17b8f",
+      "bytes": 369
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/complete_models_ROM.json",
+      "sha256": "b4aef014c3b133c3ef87405d2f6118b86549f70fc63713c22280d4a0035dc36a",
+      "bytes": 288288
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/final_models_ROM.json",
+      "sha256": "3e6826b373466fbb4619c75940c4a88b61f9f8efca2de62efd5a024c96c373b4",
+      "bytes": 332309
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/source_projection.json",
+      "sha256": "a42946908e14003b58adceaa17f73ac14ae55d0581d6088a1837f3f8b4bc2746",
+      "bytes": 1307546
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/ABI_and_role_closure.json",
+      "sha256": "4f27259952aaea24ccfdb623a68d6f7f8a78604790d084c8ba6fe5ebd607df36",
+      "bytes": 3905
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/current_stage_precision.json",
+      "sha256": "aadf2e3b0a3a92efb7cfbccf88b3696e1cd308410a6d837253c22db1319afd93",
+      "bytes": 1785
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/prior_selected_body_bridge.json",
+      "sha256": "6463a7ec270ac6dc7fe51beb228d243cdcc04ec56a3db630e388773c61a6b34c",
+      "bytes": 8042
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused_models.json",
+      "sha256": "4b8f1a26d3a7d6210c16dc85056c0264225787880087296f8db9c91503e61cc2",
+      "bytes": 23031
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/chronology.json",
+      "sha256": "60d71900e9eb271f8be94c8284990ff3622f8e942eae1491a7abb54dd1ce7448",
+      "bytes": 3759
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/lint_observation.json",
+      "sha256": "58c1d9286d54d1095cb9ec0df824e94b102df52fbb51c4a4c05dd670a87b3bb0",
+      "bytes": 754
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/evidence.md",
+      "sha256": "298517ce1c3fa912e50929cf1a717ca55ed533469bfa3be7c3f5d8e9127f6750",
+      "bytes": 2286
+    }
+  ],
+  "mandatory_limits": [
+    "Two narrow final reason precisions govern repeated early exit-chain and literal/local-input evidence; all24 names/dispositions/order are unchanged.",
+    "Initial60 and additive64 are separate actual model stages.",
+    "37registeredC/1registeredASM and the separate dormant C rewrite are distinct. Only24 target C moves.",
+    "No gameplay identity for raw comparator/indicator/recipe/save flags. No frame-unit, always-filled three-ID output or positive-count guarantee.",
+    "Input-enable and physical-r0 proof preserve original C types/signatures; no repairs.",
+    "No resource/queue/task success or backing-data ownership guarantees."
+  ],
+  "no_apply_before_independent_approval": true
+}

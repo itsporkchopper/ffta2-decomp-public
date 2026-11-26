@@ -1,0 +1,97 @@
+{
+  "initial": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/initial_capture.json",
+    "sha256": "6a5f7573352a522b9fc165d07db501c8b6c9423350492e7cdfa13ed754f7633d",
+    "bytes": 11004
+  },
+  "initial_exact_early_table": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/early_out.tsv",
+    "sha256": "23ec8eddf9cebf9179ec43c12a7ea9fe68814fbfadfd61d93e7ec0635386386a",
+    "bytes": 7560
+  },
+  "early_component": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/early_component.json",
+    "sha256": "989531ed825d452f7a21c3779ea5308cbf9b70f9326c22d9edb304d746744093",
+    "bytes": 1791
+  },
+  "early60_model_snapshot": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/complete_models_ROM.json",
+    "sha256": "b4aef014c3b133c3ef87405d2f6118b86549f70fc63713c22280d4a0035dc36a",
+    "bytes": 288288
+  },
+  "final64_additive": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/final_models_ROM.json",
+    "sha256": "3e6826b373466fbb4619c75940c4a88b61f9f8efca2de62efd5a024c96c373b4",
+    "bytes": 332309
+  },
+  "support_and_reuse": [
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/first_receivers_capture.json",
+      "sha256": "bc9031bee57c095d9987c4dcd59d0b21323ddd2d8f78352163d0ac3beb741e62",
+      "bytes": 6047
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/first_assembly_receiver_capture.json",
+      "sha256": "fdbab8d524a5ac30bf125cd008dfc3c67484fd392a0a93194ea8a74412388d0b",
+      "bytes": 632
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/affected_caller_capture.json",
+      "sha256": "0458e6b1ae82ff296457cd523b58d97d9f8d14bc9fac19d5974563af58d087c6",
+      "bytes": 2025
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reused_models.json",
+      "sha256": "4b8f1a26d3a7d6210c16dc85056c0264225787880087296f8db9c91503e61cc2",
+      "bytes": 23031
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/prior_selected_body_bridge.json",
+      "sha256": "6463a7ec270ac6dc7fe51beb228d243cdcc04ec56a3db630e388773c61a6b34c",
+      "bytes": 8042
+    }
+  ],
+  "two_reason_precisions": {
+    "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/author_sdk/reason_precision.json",
+    "sha256": "029ea978e24d62c3fc48c54841d2a1d7577792fa3b2d236c18b4074b3a95baa0",
+    "bytes": 3330
+  },
+  "actual_runs": [
+    {
+      "chunk": "0c86fc",
+      "exit_code": 0,
+      "work": "24 original captures/new full body reads"
+    },
+    {
+      "chunk": "1a03bd",
+      "exit_code": 0,
+      "work": "13 prior selected body bridges"
+    },
+    {
+      "chunk": "768ba1",
+      "exit_code": 1,
+      "work": "pre-output reuse helper assumed wrong source module for ExecuteEntry; no proof output"
+    },
+    {
+      "chunk": "2a9437",
+      "exit_code": 0,
+      "work": "typed current source path from actual native provider; exact15+7 reuse"
+    },
+    {
+      "chunk": "b91037",
+      "exit_code": 0,
+      "work": "early24/60 original words and read-only lint0errors0warnings"
+    },
+    {
+      "chunk": "75906d",
+      "exit_code": 0,
+      "work": "four certified full caller captures/read"
+    }
+  ],
+  "final_preoutput_guard_precision": {
+    "actual_chunk": "044e49",
+    "exit_code": 1,
+    "cause": "Count guard found only three literal calls; fourth actual argument is r11 dominated by zero in the preview loop. Corrected typed source evidence, no code/compiler/source variant."
+  },
+  "no_author_native_compiler_rebind_cache_Git_action": true
+}

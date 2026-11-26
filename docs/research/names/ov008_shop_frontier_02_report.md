@@ -1,0 +1,7 @@
+Independent final PASS for unchanged24 function aliases:20 Shop operations and4 shared ItemMenu ability-preview operations. All64 complete current models were read or measured through exact previously independently read source projections. Blind60 contracts were frozen before proposed-table comparison; four separately certified callers close the final64. No name or reason correction requested.
+
+All188 author artifacts,21 original images and module-qualified envelopes/references verify.1052 outgoing observations represent1051 physical words, preserving both ambiguous overlay8/11 edges atmain02109b60;45 incoming observations are45sites. Effective reason precision029e preserves raw exit-chain meaning and the three literal/one dominated-zero input operands.
+
+Independent full7,711-path projection and inverse exactly match author and Root:37 registered C plus1 registered ASM and1 dormant C;97C words(93registered+4dormant),4ASM references,48config words,24C moves. Registered assembly is the implementation authority; dormant C stays unregistered and does not move.20 complete macro definition blocks and all affected string literals remain exact. The later five-file Scope138 stage is exactly bridged and disjoint.
+
+The actual full checker session60470 exited0. Its successful source is retained separately from a later exact-receipt-pin guard clarification; continuation blocks and that exact receipt were checked narrowly without repeating the full corpus or any compiler/native work. Review generated only ignored evidence, no source variants or production changes.
