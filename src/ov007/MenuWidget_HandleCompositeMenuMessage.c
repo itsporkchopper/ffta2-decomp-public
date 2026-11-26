@@ -1,28 +1,28 @@
 #include "types.h"
 
-typedef struct Ev { u32 f0; u32 f4; u32 f8; } Ev;
-typedef struct In {
+typedef struct MenuWidgetCompositeEvent { u32 type; u32 argument; u32 auxArgument; } MenuWidgetCompositeEvent;
+typedef struct MenuWidgetCompositeInitPrefix {
     u8 f0;
     u8 pad1;
     u16 f2;
     s32 f4_0 : 1;
     s32 f4_1 : 1;
     s32 f4_rest : 30;
-} In;
+} MenuWidgetCompositeInitPrefix;
 
-typedef struct Msg {
+typedef struct MenuWidgetContentUpdateStorage {
     u8 f0, f1, f2, pad3;
     u16 f4, pad6;
-    u32 f8, fc;
-    u32 f10, f14, f18, f1c;
-} Msg;
+    u32 stringTable, fc;
+    u32 f10, iconSourceData, secondaryIconSourceData, previewResourceLoadGroup;
+} MenuWidgetContentUpdateStorage;
 
-typedef struct O {
+typedef struct MenuWidgetCompositeAccess {
     u8 pad0[0x78];
     u32 f78;
     u8 f7c;
     u8 pad7d[3];
-    s32 f80_0 : 1;
+    s32 childrenReady : 1;
     s32 f80_1 : 1;
     s32 f80_2 : 1;
     s32 f80_3 : 1;
@@ -31,18 +31,18 @@ typedef struct O {
     u8 f84;
     u8 f85;
     u16 f86;
-    u8 f88;
-    u8 f89;
+    u8 pageIndex;
+    u8 pageCount;
     u8 pad8a[0xd0 - 0x8a];
     u8 fd0;
-    u8 fd1;
+    u8 deferredAction;
     s16 fd2;
-    u16 fd4;
+    u16 actionDelayCounter;
     u8 padd6[0xe8 - 0xd6];
-    void *fe8;
-    void *fec;
-    void *ff0;
-    void *ff4;
+    void *contentPanel;
+    void *contentLists;
+    void *numberRow;
+    void *hitRegion;
     void *ff8;
     s32 fc_0 : 1;
     s32 fc_1 : 1;
@@ -52,8 +52,8 @@ typedef struct O {
     s32 fc_5 : 1;
     s32 fc_6 : 1;
     u32 fc_rest : 25;
-    void *f100;
-} O;
+    void *resourceLoadGroup;
+} MenuWidgetCompositeAccess;
 
 extern struct { u8 f0; u8 f1; u8 pad[10]; void *fc; } data_ov007_02142970;
 
@@ -83,187 +83,187 @@ extern void UiObj_Destroy(void *o);
 extern void ResourceLoad_RequestDestroy(void *a);
 extern u32 Stub_ReturnZero(void *o, u32 a);
 
-u32 MenuWidget_HandleCompositeMenuMessage(O *o, Ev *ev)
+u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, MenuWidgetCompositeEvent *message)
 {
-    switch (ev->f0) {
+    switch (message->type) {
     case 1: {
-        In *in = (In *)ev->f4;
-        data_ov007_02142970.fc = o;
-        o->f7c = 4;
-        *(u32 *)((u8 *)o + 0x80) = 0;
-        o->f85 = 0;
-        o->fe8 = 0;
-        o->fec = 0;
-        o->ff0 = 0;
-        o->ff4 = 0;
-        o->ff8 = 0;
-        o->f100 = 0;
-        o->fc_0 = 0;
-        o->fc_1 = 0;
-        o->fc_2 = 1;
-        o->fc_3 = in->f4_0;
-        o->fc_4 = in->f4_1;
-        o->fd4 = 0;
-        o->fc_5 = 0;
-        o->fc_6 = 0;
-        UiObj_SetRect(o, 0, 0, 0x100, 0xc0);
-        if (func_ov007_0213ca5c(o, in->f0, in->f2, ev->f8) == 0) {
-            UiObj_ShowTree(o);
+        MenuWidgetCompositeInitPrefix *initArgs = (MenuWidgetCompositeInitPrefix *)message->argument;
+        data_ov007_02142970.fc = window;
+        window->f7c = 4;
+        *(u32 *)((u8 *)window + 0x80) = 0;
+        window->f85 = 0;
+        window->contentPanel = 0;
+        window->contentLists = 0;
+        window->numberRow = 0;
+        window->hitRegion = 0;
+        window->ff8 = 0;
+        window->resourceLoadGroup = 0;
+        window->fc_0 = 0;
+        window->fc_1 = 0;
+        window->fc_2 = 1;
+        window->fc_3 = initArgs->f4_0;
+        window->fc_4 = initArgs->f4_1;
+        window->actionDelayCounter = 0;
+        window->fc_5 = 0;
+        window->fc_6 = 0;
+        UiObj_SetRect(window, 0, 0, 0x100, 0xc0);
+        if (func_ov007_0213ca5c(window, initArgs->f0, initArgs->f2, message->auxArgument) == 0) {
+            UiObj_ShowTree(window);
         }
         break;
     }
     case 7: {
-        Msg m;
-        if (o->fc_1) {
-        MI_CpuFill8(&m, 0, 0x20);
-        if (o->f88 >= o->f89) {
-            o->f88 = o->f89 - 1;
+        MenuWidgetContentUpdateStorage contentUpdate;
+        if (window->fc_1) {
+        MI_CpuFill8(&contentUpdate, 0, 0x20);
+        if (window->pageIndex >= window->pageCount) {
+            window->pageIndex = window->pageCount - 1;
         }
-        m.f0 = 0;
-        m.f1 = o->f84;
-        m.f2 = func_ov007_021362d0(o->f84, o->f88);
-        m.f4 = o->f86;
-        func_ov007_0213cbf0(o, &m.f8, &m.fc);
-        m.f18 = 0;
-        if (o->fd0 != 9) {
-            m.f18 = (u32)o + 0xb0;
+        contentUpdate.f0 = 0;
+        contentUpdate.f1 = window->f84;
+        contentUpdate.f2 = func_ov007_021362d0(window->f84, window->pageIndex);
+        contentUpdate.f4 = window->f86;
+        func_ov007_0213cbf0(window, &contentUpdate.stringTable, &contentUpdate.fc);
+        contentUpdate.secondaryIconSourceData = 0;
+        if (window->fd0 != 9) {
+            contentUpdate.secondaryIconSourceData = (u32)window + 0xb0;
         }
-        m.f14 = (u32)o + 0x92;
-        m.f1c = (u32)o->f100;
-        func_ov007_0213b2e4(o->fec, &m);
-        MenuWidget_RefreshContentLists(o->fec);
-        if (o->ff0 != 0) {
-            MenuWidget_SetNumberRowValue(o->ff0, o->f89);
-            MenuWidget_UpdateNumberRowImage(o->ff0, o->f88);
+        contentUpdate.iconSourceData = (u32)window + 0x92;
+        contentUpdate.previewResourceLoadGroup = (u32)window->resourceLoadGroup;
+        func_ov007_0213b2e4(window->contentLists, &contentUpdate);
+        MenuWidget_RefreshContentLists(window->contentLists);
+        if (window->numberRow != 0) {
+            MenuWidget_SetNumberRowValue(window->numberRow, window->pageCount);
+            MenuWidget_UpdateNumberRowImage(window->numberRow, window->pageIndex);
         }
-        o->fc_1 = 0;
+        window->fc_1 = 0;
         } else {
-            UiObj_ShowTree(o);
+            UiObj_ShowTree(window);
         }
         break;
     }
     case 3: {
         u8 r4;
-        u32 h;
+        u32 secondarySourceData;
         u32 d, e;
-        r4 = func_ov007_021362d0(o->f84, o->f88);
-        h = 0;
-        o->f85 = h;
-        if (o->fe8 != 0) {
-            MenuWidget_Dismiss(o->fe8);
+        r4 = func_ov007_021362d0(window->f84, window->pageIndex);
+        secondarySourceData = 0;
+        window->f85 = secondarySourceData;
+        if (window->contentPanel != 0) {
+            MenuWidget_Dismiss(window->contentPanel);
         }
-        o->fe8 = func_ov007_02139504(o->f84, o->f86);
-        if (!o->fc_4) {
-            if (o->fec != 0) {
-                MenuWidget_Dismiss(o->fec);
+        window->contentPanel = func_ov007_02139504(window->f84, window->f86);
+        if (!window->fc_4) {
+            if (window->contentLists != 0) {
+                MenuWidget_Dismiss(window->contentLists);
             }
-            func_ov007_0213cbf0(o, &d, &e);
-            if (o->fd0 != 9) {
-                h = (u32)o + 0xb0;
+            func_ov007_0213cbf0(window, &d, &e);
+            if (window->fd0 != 9) {
+                secondarySourceData = (u32)window + 0xb0;
             }
-            o->fec = func_ov007_0213bb5c(o->f84, r4, o->f86, d, e, *((u8 *)o + 0x91), (u32)o + 0x92, h, (u32)o->f100);
-            if (o->f89 > 1) {
-                if (o->ff0 != 0) {
-                    MenuWidget_Dismiss(o->ff0);
+            window->contentLists = func_ov007_0213bb5c(window->f84, r4, window->f86, d, e, *((u8 *)window + 0x91), (u32)window + 0x92, secondarySourceData, (u32)window->resourceLoadGroup);
+            if (window->pageCount > 1) {
+                if (window->numberRow != 0) {
+                    MenuWidget_Dismiss(window->numberRow);
                 }
-                o->ff0 = MenuWidget_CreateNumberRow(o->f89, o->f88);
+                window->numberRow = MenuWidget_CreateNumberRow(window->pageCount, window->pageIndex);
             }
-            if (o->fc_3) {
-                if (o->ff4 != 0) {
-                    MenuWidget_Dismiss(o->ff4);
+            if (window->fc_3) {
+                if (window->hitRegion != 0) {
+                    MenuWidget_Dismiss(window->hitRegion);
                 }
-                o->ff4 = MenuWidget_CreateHitRegion();
+                window->hitRegion = MenuWidget_CreateHitRegion();
             }
         }
-        if (o != 0) {
-            o->f78 &= ~0x80;
+        if (window != 0) {
+            window->f78 &= ~0x80;
         }
         break;
     }
     case 8:
-        if (!o->fc_1) {
-            if (!o->f80_0) {
-                u32 v = 1;
-                if (o->fe8 != 0 && MenuWidget_IsReady(o->fe8) == 0) v = 0;
-                if (o->fec != 0 && MenuWidget_IsReady(o->fec) == 0) v = 0;
-                if (o->ff0 != 0 && MenuWidget_IsReady(o->ff0) == 0) v = 0;
-                if (o->ff4 != 0 && MenuWidget_IsReady(o->ff4) == 0) v = 0;
-                o->f80_0 = v;
+        if (!window->fc_1) {
+            if (!window->childrenReady) {
+                u32 allReady = 1;
+                if (window->contentPanel != 0 && MenuWidget_IsReady(window->contentPanel) == 0) allReady = 0;
+                if (window->contentLists != 0 && MenuWidget_IsReady(window->contentLists) == 0) allReady = 0;
+                if (window->numberRow != 0 && MenuWidget_IsReady(window->numberRow) == 0) allReady = 0;
+                if (window->hitRegion != 0 && MenuWidget_IsReady(window->hitRegion) == 0) allReady = 0;
+                window->childrenReady = allReady;
             }
-            if (o->fd4 != 0) {
-                o->fd4--;
-                if (o->fd4 == 0) {
-                    func_ov007_0213c4f0(o, o->fd1);
+            if (window->actionDelayCounter != 0) {
+                window->actionDelayCounter--;
+                if (window->actionDelayCounter == 0) {
+                    func_ov007_0213c4f0(window, window->deferredAction);
                 }
-            } else if (o->ff8 != 0) {
-                func_ov007_0213c610(o);
-            } else if (o->f80_1) {
-                if (o->fe8 != 0) MenuWidget_CloseTree(o->fe8);
-                if (o->fec != 0) MenuWidget_CloseTree(o->fec);
-                if (o->ff0 != 0) MenuWidget_CloseTree(o->ff0);
-                if (o->ff4 != 0) MenuWidget_CloseTree(o->ff4);
-                o->f80_1 = 0;
-                o->fc_0 = 1;
-            } else if (o->fc_0) {
-                if (o->fe8 != 0) o->fe8 = MenuWidget_PollClosedObject(o->fe8);
-                if (o->fec != 0) o->fec = MenuWidget_PollClosedObject(o->fec);
-                if (o->ff0 != 0) o->ff0 = MenuWidget_PollClosedObject(o->ff0);
-                if (o->ff4 != 0) o->ff4 = MenuWidget_PollClosedObject(o->ff4);
-                if (o->fe8 == 0 && o->fec == 0 && o->ff0 == 0 && o->ff4 == 0) {
-                    o->fc_0 = 0;
-                    UiObj_HideTree(o);
+            } else if (window->ff8 != 0) {
+                func_ov007_0213c610(window);
+            } else if (window->f80_1) {
+                if (window->contentPanel != 0) MenuWidget_CloseTree(window->contentPanel);
+                if (window->contentLists != 0) MenuWidget_CloseTree(window->contentLists);
+                if (window->numberRow != 0) MenuWidget_CloseTree(window->numberRow);
+                if (window->hitRegion != 0) MenuWidget_CloseTree(window->hitRegion);
+                window->f80_1 = 0;
+                window->fc_0 = 1;
+            } else if (window->fc_0) {
+                if (window->contentPanel != 0) window->contentPanel = MenuWidget_PollClosedObject(window->contentPanel);
+                if (window->contentLists != 0) window->contentLists = MenuWidget_PollClosedObject(window->contentLists);
+                if (window->numberRow != 0) window->numberRow = MenuWidget_PollClosedObject(window->numberRow);
+                if (window->hitRegion != 0) window->hitRegion = MenuWidget_PollClosedObject(window->hitRegion);
+                if (window->contentPanel == 0 && window->contentLists == 0 && window->numberRow == 0 && window->hitRegion == 0) {
+                    window->fc_0 = 0;
+                    UiObj_HideTree(window);
                 }
             }
         }
         break;
     case 12:
-        if (o->fc_2 && !o->fc_1 && !o->fc_4 && o->fd4 == 0) {
-            MenuWidget_HandleCompositeMenuInput(o);
+        if (window->fc_2 && !window->fc_1 && !window->fc_4 && window->actionDelayCounter == 0) {
+            MenuWidget_HandleCompositeMenuInput(window);
         }
         break;
     case 16:
-        o->fd2 = ev->f4;
+        window->fd2 = message->argument;
         break;
     case 17:
-        o->fd2 = -1;
+        window->fd2 = -1;
         break;
     case 4:
-        if (o != 0) {
-            o->f78 |= 0x80;
+        if (window != 0) {
+            window->f78 |= 0x80;
         }
         break;
     case 6:
-        o->f80_3 = 1;
-        if (o->f80_4) {
-            UiObj_Destroy(o);
-            o->f80_4 = 0;
+        window->f80_3 = 1;
+        if (window->f80_4) {
+            UiObj_Destroy(window);
+            window->f80_4 = 0;
         }
         break;
     case 2:
         data_ov007_02142970.fc = 0;
-        if (o->fe8 != 0) {
-            UiObj_Destroy(o->fe8);
-            o->fe8 = 0;
+        if (window->contentPanel != 0) {
+            UiObj_Destroy(window->contentPanel);
+            window->contentPanel = 0;
         }
-        if (o->fec != 0) {
-            UiObj_Destroy(o->fec);
-            o->fec = 0;
+        if (window->contentLists != 0) {
+            UiObj_Destroy(window->contentLists);
+            window->contentLists = 0;
         }
-        if (o->ff0 != 0) {
-            UiObj_Destroy(o->ff0);
-            o->ff0 = 0;
+        if (window->numberRow != 0) {
+            UiObj_Destroy(window->numberRow);
+            window->numberRow = 0;
         }
-        if (o->ff4 != 0) {
-            UiObj_Destroy(o->ff4);
-            o->ff4 = 0;
+        if (window->hitRegion != 0) {
+            UiObj_Destroy(window->hitRegion);
+            window->hitRegion = 0;
         }
-        if (o->f100 != 0) {
-            ResourceLoad_RequestDestroy(o->f100);
-            o->f100 = 0;
+        if (window->resourceLoadGroup != 0) {
+            ResourceLoad_RequestDestroy(window->resourceLoadGroup);
+            window->resourceLoadGroup = 0;
         }
         break;
     default:
-        return Stub_ReturnZero(o, 0);
+        return Stub_ReturnZero(window, 0);
     }
     return 0;
 }

@@ -1,33 +1,33 @@
 #pragma opt_strength_reduction off
 #include "types.h"
 
-typedef struct { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } B;
+typedef struct { u32 pad[2]; u32 pad2 : 22; u32 visible : 1; } MenuWidgetVisibilityElementAccess;
 
-extern B *UiElement_FindById(void *p, u32 i);
-extern void UiImage_SetTextureRectIndex(B *b);
+extern MenuWidgetVisibilityElementAccess *UiElement_FindById(void *p, u32 i);
+extern void UiImage_SetTextureRectIndex(MenuWidgetVisibilityElementAccess *b);
 extern u8 gMenuWidgetListImagePresets[][4];
 extern u8 gMenuWidgetListImageElementIds[];
 
-void MenuWidget_ApplyListImagePreset(u8 *p, u32 idx)
+void MenuWidget_ApplyListImagePreset(u8 *window, u32 presetIndex)
 {
-    s32 i;
-    i = 0;
+    s32 elementIndex;
+    elementIndex = 0;
     goto cond;
 body: {
-        B *b = UiElement_FindById(p + 0x24, gMenuWidgetListImageElementIds[i]);
-        switch (gMenuWidgetListImagePresets[idx][i]) {
+        MenuWidgetVisibilityElementAccess *element = UiElement_FindById(window + 0x24, gMenuWidgetListImageElementIds[elementIndex]);
+        switch (gMenuWidgetListImagePresets[presetIndex][elementIndex]) {
         case 0xfe:
-            b->f = 1;
+            element->visible = 1;
             break;
         case 0xff:
-            b->f = 0;
+            element->visible = 0;
             break;
         default:
-            UiImage_SetTextureRectIndex(b);
+            UiImage_SetTextureRectIndex(element);
             break;
         }
-        i++;
+        elementIndex++;
     }
 cond:
-    if (i < 4) goto body;
+    if (elementIndex < 4) goto body;
 }

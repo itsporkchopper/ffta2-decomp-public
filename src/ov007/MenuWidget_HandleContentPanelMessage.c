@@ -1,12 +1,12 @@
 #include "types.h"
 
-typedef struct O {
+typedef struct MenuWidgetVisibilityElementAccess {
     u32 pad[2];
     u32 lo : 22;
-    u32 f : 1;
+    u32 visible : 1;
     u32 hi : 9;
-} O;
-typedef struct A {
+} MenuWidgetVisibilityElementAccess;
+typedef struct MenuWidgetContentPanelAccess {
     u8 pad0[0x7c];
     u8 f7c;
     u8 pad1[3];
@@ -16,137 +16,137 @@ typedef struct A {
     s32 b3 : 1;
     s32 b4 : 1;
     s32 b5 : 1;
-} A;
-typedef struct T {
+} MenuWidgetContentPanelAccess;
+typedef struct MenuWidgetLayoutRectAccess {
     u8 pad[4];
-    s16 s4;
-    s16 s6;
-    u16 u8;
-    u16 ua;
-} T;
-typedef struct B {
+    s16 x;
+    s16 y;
+    u16 width;
+    u16 height;
+} MenuWidgetLayoutRectAccess;
+typedef struct MenuWidgetTransitionWords {
     u16 a[8];
-} B;
+} MenuWidgetTransitionWords;
 
 extern u32 func_020f86fc(void);
 extern u32 func_0210649c(void);
 extern u32 ClanPub_GetResource(void);
-extern T *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
-extern O *UiElement_FindById(void *a, u32 b);
-extern void UiElement_SetVisibleWithChildren(O *o, u8 a);
+extern MenuWidgetLayoutRectAccess *UiElements_BuildFromLayout(void *a, u32 b, u32 c, void *d);
+extern MenuWidgetVisibilityElementAccess *UiElement_FindById(void *a, u32 b);
+extern void UiElement_SetVisibleWithChildren(MenuWidgetVisibilityElementAccess *o, u8 a);
 extern u32 Graphics_AdvancePolygonId(void);
-extern void func_020e6550(O *o, u32 a, u32 b);
-extern void func_ov007_0213916c(A *a, u32 b, u32 c);
-extern void func_ov007_021391fc(A *a);
-extern void UiObj_SetRect(A *a, s32 b, s32 c, u32 d, u32 e);
-extern void UiObj_ConfigureTransitions(A *a, B *b);
-extern void UiObj_SetDrawPriority(A *a, u32 b);
-extern void UiObj_ShowTree(A *a);
-extern void UiObj_HideTree(A *a);
-extern void UiElement_UpdateImagePolygonIds(O *o);
-extern void UiObj_SaveRenderCounters(A *a);
-extern void UiObj_RestoreRenderCounters(A *a);
-extern void UiObj_Destroy(A *a);
-extern u32 Stub_ReturnZero(A *a, u32 b);
+extern void func_020e6550(MenuWidgetVisibilityElementAccess *o, u32 a, u32 b);
+extern void func_ov007_0213916c(MenuWidgetContentPanelAccess *a, u32 b, u32 c);
+extern void func_ov007_021391fc(MenuWidgetContentPanelAccess *a);
+extern void UiObj_SetRect(MenuWidgetContentPanelAccess *a, s32 b, s32 c, u32 d, u32 e);
+extern void UiObj_ConfigureTransitions(MenuWidgetContentPanelAccess *a, MenuWidgetTransitionWords *b);
+extern void UiObj_SetDrawPriority(MenuWidgetContentPanelAccess *a, u32 b);
+extern void UiObj_ShowTree(MenuWidgetContentPanelAccess *a);
+extern void UiObj_HideTree(MenuWidgetContentPanelAccess *a);
+extern void UiElement_UpdateImagePolygonIds(MenuWidgetVisibilityElementAccess *o);
+extern void UiObj_SaveRenderCounters(MenuWidgetContentPanelAccess *a);
+extern void UiObj_RestoreRenderCounters(MenuWidgetContentPanelAccess *a);
+extern void UiObj_Destroy(MenuWidgetContentPanelAccess *a);
+extern u32 Stub_ReturnZero(MenuWidgetContentPanelAccess *a, u32 b);
 extern u8 data_ov007_02142970[];
 extern u16 data_ov007_0214260e[];
 extern u8 data_ov007_02142784[];
-extern B data_ov007_02142612;
+extern MenuWidgetTransitionWords data_ov007_02142612;
 
-#define G(id) UiElement_FindById((u8 *)a + 0x24, id)
+#define PANEL_ELEMENT(id) UiElement_FindById((u8 *)window + 0x24, id)
 
 #pragma opt_strength_reduction off
-u32 MenuWidget_HandleContentPanelMessage(A *a, u32 *m)
+u32 MenuWidget_HandleContentPanelMessage(MenuWidgetContentPanelAccess *window, u32 *message)
 {
-    switch (m[0]) {
+    switch (message[0]) {
     case 1: {
-        u8 *d = (u8 *)m[1];
-        T *t;
-        u32 r1;
-        u32 i;
-        B buf;
-        a->f7c = 5;
+        u8 *initArgs = (u8 *)message[1];
+        MenuWidgetLayoutRectAccess *layoutRect;
+        u32 layoutResource;
+        u32 elementIndex;
+        MenuWidgetTransitionWords transitionWords;
+        window->f7c = 5;
         switch (data_ov007_02142970[0]) {
         case 0:
-            r1 = func_020f86fc();
+            layoutResource = func_020f86fc();
             break;
         case 1:
-            r1 = func_0210649c();
+            layoutResource = func_0210649c();
             break;
         case 2:
-            r1 = ClanPub_GetResource();
+            layoutResource = ClanPub_GetResource();
             break;
         default:
-            r1 = 0;
+            layoutResource = 0;
             break;
         }
-        if (a == 0) {
-            t = 0;
+        if (window == 0) {
+            layoutRect = 0;
         } else {
-            t = UiElements_BuildFromLayout((u8 *)a + 0x24, r1, 10, a);
+            layoutRect = UiElements_BuildFromLayout((u8 *)window + 0x24, layoutResource, 10, window);
         }
-        i = 0;
+        elementIndex = 0;
         goto cnd;
 bdy:
         {
-            u32 fl;
-            O *o = G(data_ov007_0214260e[i]);
-            fl = 0;
-            if (data_ov007_02142784[i] == data_ov007_02142970[1]) {
-                fl = 1;
+            u32 visible;
+            MenuWidgetVisibilityElementAccess *element = PANEL_ELEMENT(data_ov007_0214260e[elementIndex]);
+            visible = 0;
+            if (data_ov007_02142784[elementIndex] == data_ov007_02142970[1]) {
+                visible = 1;
             }
-            UiElement_SetVisibleWithChildren(o, fl);
-            if (fl != 0 && data_ov007_02142970[0] != 2) {
-                func_020e6550(o, 2, Graphics_AdvancePolygonId());
+            UiElement_SetVisibleWithChildren(element, visible);
+            if (visible != 0 && data_ov007_02142970[0] != 2) {
+                func_020e6550(element, 2, Graphics_AdvancePolygonId());
             }
         }
-        i++;
+        elementIndex++;
 cnd:
-        if (i < 2) goto bdy;
-        G(0x52)->f = 0;
-        *(u32 *)((u8 *)a + 0x80) = 0;
-        func_ov007_0213916c(a, d[0], *(u16 *)(d + 2));
-        func_ov007_021391fc(a);
-        UiObj_SetRect(a, t->s4, t->s6, t->u8, t->ua);
-        buf = data_ov007_02142612;
-        UiObj_ConfigureTransitions(a, &buf);
+        if (elementIndex < 2) goto bdy;
+        PANEL_ELEMENT(0x52)->visible = 0;
+        *(u32 *)((u8 *)window + 0x80) = 0;
+        func_ov007_0213916c(window, initArgs[0], *(u16 *)(initArgs + 2));
+        func_ov007_021391fc(window);
+        UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
+        transitionWords = data_ov007_02142612;
+        UiObj_ConfigureTransitions(window, &transitionWords);
         if (data_ov007_02142970[0] != 2) {
-            UiObj_SetDrawPriority(a, 0x63);
+            UiObj_SetDrawPriority(window, 0x63);
         } else {
-            UiObj_SetDrawPriority(a, 0x65);
+            UiObj_SetDrawPriority(window, 0x65);
         }
-        UiObj_ShowTree(a);
+        UiObj_ShowTree(window);
         break;
     }
     case 5:
-        a->b0 = 1;
+        window->b0 = 1;
         break;
     case 8:
-        if (a->b1) {
-            UiObj_HideTree(a);
-            a->b1 = 0;
+        if (window->b1) {
+            UiObj_HideTree(window);
+            window->b1 = 0;
         }
         break;
     case 10:
         if (data_ov007_02142970[0] == 2) {
-            UiElement_UpdateImagePolygonIds(G(0x40));
+            UiElement_UpdateImagePolygonIds(PANEL_ELEMENT(0x40));
         } else {
-            UiObj_SaveRenderCounters(a);
+            UiObj_SaveRenderCounters(window);
         }
         break;
     case 11:
         if (data_ov007_02142970[0] != 2) {
-            UiObj_RestoreRenderCounters(a);
+            UiObj_RestoreRenderCounters(window);
         }
         break;
     case 6:
-        a->b3 = 1;
-        if (a->b4) {
-            UiObj_Destroy(a);
+        window->b3 = 1;
+        if (window->b4) {
+            UiObj_Destroy(window);
         }
         break;
     default:
-        return Stub_ReturnZero(a, 0);
+        return Stub_ReturnZero(window, 0);
     }
     return 0;
 }
