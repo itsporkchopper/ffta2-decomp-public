@@ -1,0 +1,2122 @@
+{
+  "status": "PASS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/final_metadata.json",
+    "sha256": "882beb4523ad3712e6cc8ab3af3b64391472c56e500503ff37812d94e5bc21a8",
+    "bytes": 5003
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/inventory.tsv",
+    "sha256": "26d2103bcdf7a3d8dd40cd4dfd184f0056286b6d4f353a2200ede66c54b6c68e",
+    "bytes": 45828
+  },
+  "author_artifacts_verified": 240,
+  "independent_reconstruction": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/independent_review8/reconstruction_proof.json",
+    "sha256": "e7ad4d2a0e66bf2aa0f9813473364f582784f0a5cd7eee2863b5e36257394fc4",
+    "bytes": 154081
+  },
+  "map": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/map.tsv",
+    "sha256": "0b55b28dc27005aeadb306bb653cb2d2c4fe4f2d62e09a5ba1702a86313035fa",
+    "bytes": 17950
+  },
+  "root_check_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/root_check/receipt.json",
+    "sha256": "f7ebe90e66e259b3e383b8e5dfa1d9fdafd20284b801a93705c150009ca76ad1",
+    "bytes": 4186
+  },
+  "complete_current_sources": 18,
+  "owner_sources": 12,
+  "certified_receivers": 6,
+  "original_images": 21,
+  "envelopes": 18,
+  "qualified_outgoing_words": 138,
+  "qualified_incoming_records": 29,
+  "checked_qualified_words": [
+    {
+      "owner": "PartyMenu_SetEntrySpriteAlpha",
+      "module": "ov011",
+      "site": 34876244,
+      "word": "0x204067c",
+      "kind": "load",
+      "target_module": "main",
+      "target_address": 33818236,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "module": "ov011",
+      "site": 34844296,
+      "word": "0xebffe62d",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34817860,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "module": "ov011",
+      "site": 34844308,
+      "word": "0xebfdde4a",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34285508,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "module": "ov011",
+      "site": 34844364,
+      "word": "0xebfe3e14",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34383652,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "module": "ov011",
+      "site": 34844372,
+      "word": "0xebfe3eb8",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34384316,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "module": "ov011",
+      "site": 34844408,
+      "word": "0xebfe3e09",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34383652,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "module": "ov011",
+      "site": 34844416,
+      "word": "0xebfe3ec4",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34384408,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "module": "ov011",
+      "site": 34844444,
+      "word": "0xebffe5fe",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34817820,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "module": "ov011",
+      "site": 34844460,
+      "word": "0xebfdde31",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34285560,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34850804,
+      "word": "0xebffdfd2",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34817860,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34850812,
+      "word": "0xebffe031",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34818248,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34850836,
+      "word": "0xebfe3868",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34384316,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34850860,
+      "word": "0xebfe3879",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34384408,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34850868,
+      "word": "0xebffe05d",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34818480,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34850876,
+      "word": "0xebffe06a",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34818540,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34850884,
+      "word": "0xebfb88a3",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33680088,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34850892,
+      "word": "0xebfb88a5",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33680104,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34850900,
+      "word": "0xebfb889b",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33680072,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34850908,
+      "word": "0xebfe36fb",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34382928,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34850928,
+      "word": "0xebfe9112",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34475200,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34850960,
+      "word": "0xebfddfa5",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34293548,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34850984,
+      "word": "0xebfd988e",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220776,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34850996,
+      "word": "0xebfddb5d",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34289200,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34851024,
+      "word": "0xebfddb56",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34289200,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34851032,
+      "word": "0xebff5695",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34677556,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34851096,
+      "word": "0xebfe921c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34476432,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34851108,
+      "word": "0xebfe920c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34476380,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34851152,
+      "word": "0xebfddfe7",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34294004,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34851200,
+      "word": "0xebffe039",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34818668,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34851240,
+      "word": "0xebff5376",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34674568,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34851248,
+      "word": "0xebffdf20",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34817592,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34851268,
+      "word": "0xeb000833",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34859672,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34851332,
+      "word": "0xebffe018",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34818668,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34851368,
+      "word": "0xebfddfb1",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34294004,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34851396,
+      "word": "0xebffdf34",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34817820,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34851412,
+      "word": "0xebfdd767",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34285560,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832316,
+      "word": "0xebfff186",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34817500,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832516,
+      "word": "0xebfdf363",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832536,
+      "word": "0xebfdaaad",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220884,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832544,
+      "word": "0xebfff164",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34817592,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832564,
+      "word": "0xebfe01bd",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34310064,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832620,
+      "word": "0xebffff4d",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34831912,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34861600,
+      "word": "0xebfb28db",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33592724,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34861612,
+      "word": "0xebfd1710",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34098804,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34861628,
+      "word": "0xebfd194c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34101108,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34861660,
+      "word": "0xebfb28cc",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33592724,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34861840,
+      "word": "0xebfc56a4",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33901992,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34861848,
+      "word": "0xebfc50fb",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33896204,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "module": "ov011",
+      "site": 34870116,
+      "word": "0xebfb208a",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33592724,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "module": "ov011",
+      "site": 34870132,
+      "word": "0xebfb2086",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33592724,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "module": "ov011",
+      "site": 34870144,
+      "word": "0xebfdcea4",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "module": "ov011",
+      "site": 34870168,
+      "word": "0xebfde6b6",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34319992,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "module": "ov011",
+      "site": 34870204,
+      "word": "0xebffff2e",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34869372,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "module": "ov011",
+      "site": 34870248,
+      "word": "0xebffff23",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34869372,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "module": "ov011",
+      "site": 34870292,
+      "word": "0xebffff18",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34869372,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "module": "ov011",
+      "site": 34870324,
+      "word": "0xebffff10",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34869372,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "module": "ov011",
+      "site": 34870356,
+      "word": "0xebffff08",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34869372,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "module": "ov011",
+      "site": 34870428,
+      "word": "0xebfdce5d",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "module": "ov011",
+      "site": 34870440,
+      "word": "0xebfb2068",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33592912,
+      "addend": 0
+    },
+    {
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "module": "ov011",
+      "site": 34876308,
+      "word": "0xebfdc89f",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "module": "ov011",
+      "site": 34876324,
+      "word": "0xebfdcb7f",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34298280,
+      "addend": 0
+    },
+    {
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "module": "ov011",
+      "site": 34876352,
+      "word": "0xebfbec2b",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33807476,
+      "addend": 0
+    },
+    {
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "module": "ov011",
+      "site": 34876368,
+      "word": "0xebfbed42",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33808608,
+      "addend": 0
+    },
+    {
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "module": "ov011",
+      "site": 34876428,
+      "word": "0x2143ca8",
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880680,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_TryResumeListHitTesting",
+      "module": "ov011",
+      "site": 34817716,
+      "word": "0xebfe008e",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34294004,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ShowAbilityGroupMessagePanel",
+      "module": "ov011",
+      "site": 34819012,
+      "word": "0xebfeb049",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34475248,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ShowAbilityGroupMessagePanel",
+      "module": "ov011",
+      "site": 34819040,
+      "word": "0xebfeafb6",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34474688,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "module": "ov011",
+      "site": 34855016,
+      "word": "0xebfddd6a",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "module": "ov011",
+      "site": 34855068,
+      "word": "0xebfddd5d",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "module": "ov011",
+      "site": 34855152,
+      "word": "0xebfddd48",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "module": "ov011",
+      "site": 34855192,
+      "word": "0xebfddd3e",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "module": "ov011",
+      "site": 34855240,
+      "word": "0xebfddd32",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "module": "ov011",
+      "site": 34855308,
+      "word": "0xebfddd21",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "module": "ov011",
+      "site": 34855508,
+      "word": "0xebfddcef",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "module": "ov011",
+      "site": 34855528,
+      "word": "0xebfddfce",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34298280,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_SetEntrySpriteWhiteColor",
+      "module": "ov011",
+      "site": 34876096,
+      "word": "0xebfdc8d4",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_SetEntrySpriteWhiteColor",
+      "module": "ov011",
+      "site": 34876128,
+      "word": "0xebfbf6ed",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33818268,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "module": "ov011",
+      "site": 34824184,
+      "word": "0xebff6d8d",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34674228,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "module": "ov011",
+      "site": 34824240,
+      "word": "0xebfeaaf1",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34475004,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "module": "ov011",
+      "site": 34824280,
+      "word": "0xebfeac3f",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34476380,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "module": "ov011",
+      "site": 34824312,
+      "word": "0xeb001f16",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34856152,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_InitConfiguredWindow",
+      "module": "ov011",
+      "site": 34817972,
+      "word": "0xebfdf448",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34281692,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_InitConfiguredWindow",
+      "module": "ov011",
+      "site": 34818012,
+      "word": "0xebfdf228",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34279556,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_InitConfiguredWindow",
+      "module": "ov011",
+      "site": 34818048,
+      "word": "0xebfdf7e1",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34285452,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_InitConfiguredWindow",
+      "module": "ov011",
+      "site": 34818072,
+      "word": "0xebfdf41a",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34281608,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_InitConfiguredWindow",
+      "module": "ov011",
+      "site": 34818144,
+      "word": "0xebfe00ef",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34294820,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_InitConfiguredWindow",
+      "module": "ov011",
+      "site": 34818184,
+      "word": "0xebfe0019",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34294004,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_InitConfiguredWindow",
+      "module": "ov011",
+      "site": 34818212,
+      "word": "0xebfdfbb9",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34289552,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_InitConfiguredWindow",
+      "module": "ov011",
+      "site": 34818232,
+      "word": "0xebfdf72d",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34284916,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_InitConfiguredWindow",
+      "module": "ov011",
+      "site": 34818244,
+      "word": "0x2143c4c",
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34880588,
+      "addend": 0
+    },
+    {
+      "owner": "Obj_CreateMessageWindow",
+      "module": "main",
+      "site": 33902020,
+      "word": "0xebfffdba",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33899700,
+      "addend": 0
+    },
+    {
+      "owner": "Obj_CreateMessageWindow",
+      "module": "main",
+      "site": 33902036,
+      "word": "0xebfffdb6",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33899700,
+      "addend": 0
+    },
+    {
+      "owner": "Obj_CreateMessageWindow",
+      "module": "main",
+      "site": 33902168,
+      "word": "0xebffed18",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33882816,
+      "addend": 0
+    },
+    {
+      "owner": "func_02085774",
+      "module": "main",
+      "site": 34101120,
+      "word": "0xebfffeb4",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34099800,
+      "addend": 0
+    },
+    {
+      "owner": "func_02085774",
+      "module": "main",
+      "site": 34101140,
+      "word": "0xebfffe57",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34099448,
+      "addend": 0
+    },
+    {
+      "owner": "func_02085774",
+      "module": "main",
+      "site": 34101168,
+      "word": "0xebff146c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33859944,
+      "addend": 0
+    },
+    {
+      "owner": "func_02085774",
+      "module": "main",
+      "site": 34101196,
+      "word": "0xebff1460",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33859924,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34831924,
+      "word": "0xebfff1e8",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34817500,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34831992,
+      "word": "0xebfdf3e6",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832012,
+      "word": "0xebfe02a3",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34310432,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832032,
+      "word": "0xebfdf3dc",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832044,
+      "word": "0xebfd4b57",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832056,
+      "word": "0xebfd4b54",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832068,
+      "word": "0xebfd4b51",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832080,
+      "word": "0xebfd4b4e",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832100,
+      "word": "0xebfde667",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34281608,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832120,
+      "word": "0xebfde662",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34281608,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832152,
+      "word": "0xebfd3476",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34099448,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832168,
+      "word": "0xebfde0eb",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34276060,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832172,
+      "word": "0xebff690b",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34677600,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832180,
+      "word": "0xebfdab06",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220884,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34832188,
+      "word": "0xebfff1bd",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34817592,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0214107c",
+      "module": "ov011",
+      "site": 34869400,
+      "word": "0xebfec283",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34544300,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0214107c",
+      "module": "ov011",
+      "site": 34869424,
+      "word": "0xebfdcf58",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0214107c",
+      "module": "ov011",
+      "site": 34869444,
+      "word": "0xebfdcf53",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0214107c",
+      "module": "ov011",
+      "site": 34869460,
+      "word": "0xebfdd03e",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34296276,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0214107c",
+      "module": "ov011",
+      "site": 34869476,
+      "word": "0xebfdcf4b",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34295320,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0214107c",
+      "module": "ov011",
+      "site": 34869500,
+      "word": "0xebfdd40f",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34300224,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0214107c",
+      "module": "ov011",
+      "site": 34869540,
+      "word": "0xebfec274",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34544380,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0214107c",
+      "module": "ov011",
+      "site": 34869552,
+      "word": "0xebff24a6",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34644944,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0214107c",
+      "module": "ov011",
+      "site": 34869588,
+      "word": "0xebffffbc",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34869324,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0214107c",
+      "module": "ov011",
+      "site": 34869708,
+      "word": "0xebfeb91a",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34534972,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0214107c",
+      "module": "ov011",
+      "site": 34869724,
+      "word": "0xebfe2876",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34386876,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0214107c",
+      "module": "ov011",
+      "site": 34869816,
+      "word": "0xebfe3e84",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0214107c",
+      "module": "ov011",
+      "site": 34869960,
+      "word": "0xebfe3e60",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0213dcd8",
+      "module": "ov011",
+      "site": 34856176,
+      "word": "0xebfe8d19",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34476380,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0213dcd8",
+      "module": "ov011",
+      "site": 34856216,
+      "word": "0xebfffeb1",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34854884,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0213dcd8",
+      "module": "ov011",
+      "site": 34856240,
+      "word": "0xebfd936c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34220776,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0213dcd8",
+      "module": "ov011",
+      "site": 34856260,
+      "word": "0xebfb2e12",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33592724,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0213dcd8",
+      "module": "ov011",
+      "site": 34856344,
+      "word": "0xebfd339c",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34122768,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0213dcd8",
+      "module": "ov011",
+      "site": 34856360,
+      "word": "0xebfe8e33",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34477692,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0213dcd8",
+      "module": "ov011",
+      "site": 34856372,
+      "word": "0xebfe8e30",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34477692,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0213dcd8",
+      "module": "ov011",
+      "site": 34856380,
+      "word": "0xebfe8db4",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34477204,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0213dcd8",
+      "module": "ov011",
+      "site": 34856404,
+      "word": "0xebfe8ced",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34476432,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0213dcd8",
+      "module": "ov011",
+      "site": 34856436,
+      "word": "0xebfe8cb3",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34476232,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0213dcd8",
+      "module": "ov011",
+      "site": 34856464,
+      "word": "0xebfffe73",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34854884,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0213dcd8",
+      "module": "ov011",
+      "site": 34856508,
+      "word": "0xebfb2dd4",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 33592724,
+      "addend": 0
+    },
+    {
+      "owner": "func_ov011_0213dcd8",
+      "module": "ov011",
+      "site": 34856596,
+      "word": "0xebfe8e1b",
+      "kind": "arm_call",
+      "target_module": "main",
+      "target_address": 34477832,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_SetEntrySpriteAlpha",
+      "module": "ov011",
+      "site": 34868136,
+      "word": "0xeb0007e6",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876232,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_SetEntrySpriteAlpha",
+      "module": "ov011",
+      "site": 34868280,
+      "word": "0xeb0007c2",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876232,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_SetEntrySpriteAlpha",
+      "module": "ov011",
+      "site": 34868360,
+      "word": "0xeb0007ae",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876232,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "module": "ov011",
+      "site": 34853280,
+      "word": "0x213ae54",
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34844244,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "module": "ov011",
+      "site": 34853408,
+      "word": "0x213c79c",
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34850716,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "module": "ov011",
+      "site": 34853336,
+      "word": "0x2137fb0",
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34832304,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34813180,
+      "word": "0xeb002f3e",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34813476,
+      "word": "0xeb002ef4",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34815100,
+      "word": "0xeb002d5e",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34816572,
+      "word": "0xeb002bee",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34816648,
+      "word": "0xeb002bdb",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34819572,
+      "word": "0xeb002900",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34819708,
+      "word": "0xeb0028de",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34834848,
+      "word": "0xeb001a15",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34840164,
+      "word": "0xeb0014e4",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34841608,
+      "word": "0xeb00137b",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34841900,
+      "word": "0xeb001332",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34871920,
+      "word": "0xebfff5e1",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34872076,
+      "word": "0xebfff5ba",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "module": "ov011",
+      "site": 34874388,
+      "word": "0xebfff378",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34861564,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "module": "ov011",
+      "site": 34870536,
+      "word": "0xebffff8c",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34870080,
+      "addend": 0
+    },
+    {
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "module": "ov011",
+      "site": 34874708,
+      "word": "0xeb00017f",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876248,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_TryResumeListHitTesting",
+      "module": "ov011",
+      "site": 34865976,
+      "word": "0xebffd0d2",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34817672,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_TryResumeListHitTesting",
+      "module": "ov011",
+      "site": 34871228,
+      "word": "0xebffcbb1",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34817672,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ShowAbilityGroupMessagePanel",
+      "module": "ov011",
+      "site": 34830076,
+      "word": "0xebfff52e",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34819004,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "module": "ov011",
+      "site": 34856216,
+      "word": "0xebfffeb1",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34854884,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "module": "ov011",
+      "site": 34856464,
+      "word": "0xebfffe73",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34854884,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_SetEntrySpriteWhiteColor",
+      "module": "ov011",
+      "site": 34868544,
+      "word": "0xeb000757",
+      "kind": "arm_call",
+      "target_module": "ov011",
+      "target_address": 34876068,
+      "addend": 0
+    },
+    {
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "module": "ov011",
+      "site": 34853296,
+      "word": "0x2135fa0",
+      "kind": "load",
+      "target_module": "ov011",
+      "target_address": 34824096,
+      "addend": 0
+    }
+  ],
+  "field_parent_count": 18,
+  "all38whole_selected_fields": true,
+  "tag_split": {
+    "forward": 1,
+    "definition": 1,
+    "primary_typedef": 1
+  },
+  "semantic_reviews": [
+    {
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "supported": "message3 update callback;2/6 cleanup callback;5/4 pointer+40 hit-rectangle registration",
+      "limits": "p218 pointee whole extent/lifetime and f19 raw bit held; default bare return retained in s32 C."
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "supported": "configured pointer+7c,context+84,callback+1dc/1e4/1e8; task first word pointer and sourceWindow atcontext+c8; actual input API bits",
+      "limits": "signed cached results,Help readiness gate, literal6 and mask300/800,one-bit Obj7.f5 remain raw; self->h200 narrows Pad repeat to16bits."
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "supported": "event word+8 indexes12byte entries atstorage+84; fullu16+4 enters ability preview/apply; context+5ec view selector",
+      "limits": "mode63/64/65,feedback-1/10/11,flag17,unchecked signed index and prefix/tail stayraw."
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "supported": "36byte request and16byte message record; optional control7 scanner output;signed object ID returned/requestedopen",
+      "limits": "raw f6 onebit narrowing,unclassified requestwords/flags,perTUtypes preserved; no allocation/success policy claim."
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "supported": "fiveu16 candidates then current-equipment scratch;compact out five slots;ability property29 mirror+50 save/conditionalclear/restore",
+      "limits": "same storage two phases retained; no commit/deepcopy/learned/success guarantee beyond actualbranch."
+    },
+    {
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "supported": "unit/animation entry pointers; context entrybase and manager forwarded factory; extra at signedcount+1",
+      "limits": "ca8canonicalhold unchanged; contextfullspan/countbounds/lifetime not inferred;self+6c andrawanimationflags unchanged."
+    },
+    {
+      "owner": "PartyMenu_TryResumeListHitTesting",
+      "supported": "s8 cached event result copied to resume gate; zero+nonnull child enableshit",
+      "limits": "no positive success or boolean semantics; original signedvalues unchanged."
+    },
+    {
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "supported": "selected unit carrier,viewcode,mixed signedselection code,u16 result/ability locals and view6 fallbackkey",
+      "limits": "c stays rawu32 numeric-or-pointer;flags9/10/14/15/16 held; sentinelffff/narrowing uncheckedindexes preserved."
+    },
+    {
+      "owner": "PartyMenu_SetEntrySpriteWhiteColor",
+      "supported": "inline unit and flagMask property8 test;unit pointer andanimation nullguard; actualsprite atself+4",
+      "limits": "0x200policy opaque; animation pointer not asserted tobe actualwritten sprite; wrappertypes retained."
+    },
+    {
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "supported": "raw gridposition buildsrow index;u16entry+8e toItemInfo_SetAbilityCategory/help;raw message/closedhelp gate andbrightness0/1",
+      "limits": "h8c/values60/62/gridcomponents/flag0 remainraw;help operands/perTUprototypes unchanged;contextview+5ec fullu16."
+    }
+  ],
+  "ABI_limits": [
+    "BankedPanel default path has bare return in s32 C function; no return/prototype fix.",
+    "SetEntrySpriteAlpha remains a no-op scope owner; original omitted operands/literal-tail physical registers untouched.",
+    "Message request f6 stores rawu32 f into a one-bit field; other request word/flag meanings held, no enum/policy guesses.",
+    "UnitType handler optional callbacks retain each exact void/s32 and message-pointer prototype, early returns and list/parent task ordering.",
+    "Help c stays rawu32 numeric-or-pointer payload across view codes; no uniform ability ID or pointer repair.",
+    "Signed s8/one-bit declarations remain signed; negative/all-bits-set values and truncation are not booleans.",
+    "BuildEquipmentSet temporarily clears/restores unit+50 and overwrites samefive-u16 scratch before diff; no allocation/commit/deep copy guarantee.",
+    "Shared ca8 wider context remains canonically held; entries index signedcount+1 and all pointers/flags retain original unchecked behavior.",
+    "Partial hitrect byte arrays, padding-named gaps, raw list components and opaque flags remain unrenamed."
+  ],
+  "raw_holds_and_noops_preserved": true,
+  "own_macro_definitions": 0,
+  "header_macros_byte_exact_via_full_source_identity": true,
+  "scope_history": {
+    "observation_files": 52,
+    "observation_rows": 8694,
+    "primary_maps": 50,
+    "primary_rows": 8475,
+    "owner_alias_normalized_hits": [],
+    "maps": [
+      {
+        "path": "docs/research/names/actor_locals_01_map.tsv",
+        "sha256": "04650a16db88edea3ef8839071c7148d6bb56445adc0c977a267e03bc2198555",
+        "rows": 214,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/actor_locals_02_map.tsv",
+        "sha256": "f6bfe1111300bc44b0d59d8949bcba5c8ca7951d240286b5453a192089bfd90f",
+        "rows": 120,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/auction_locals_01_map.tsv",
+        "sha256": "6b477a0c203720b0b877af2ae6813cd990ad63bf2200df0a3d73cf3a903b97d5",
+        "rows": 119,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/auction_locals_02_map.tsv",
+        "sha256": "a5209ffdc535f7ef8f08e531de429dd254a69778fea3bbf0997014704e2692fd",
+        "rows": 145,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/charamake_locals_01_map.tsv",
+        "sha256": "01c8e184ee52b0e7e7684133a5d898e8a1df144bf0cf005be8eff139ec641c95",
+        "rows": 56,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/clan_pub_locals_01_map.tsv",
+        "sha256": "2034035aa08facd9a177e90eff36b586abda46602224fe040b36678f2920536f",
+        "rows": 68,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/efx_curve_locals_02_map.tsv",
+        "sha256": "03b5b93c5321c8b6130fa57bc5b695c9f586df26d13abe5c39d90b3b9e2a7647",
+        "rows": 92,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/efx_element_locals_01_map.tsv",
+        "sha256": "91b8ae0cf4a6aa915a1a6e64d51f6579b4c7ee63b0584f6521483d37f72a23c2",
+        "rows": 34,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/efx_locals_01_map.tsv",
+        "sha256": "0899ba05e3247ebbfba6e217110652391dc7d7cf0f4559979ee4ecf56e582b25",
+        "rows": 133,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/efx_locals_02_map.tsv",
+        "sha256": "5825c7ec2be5d88c4c8ba14a4ab07a9f73c4af4f380f3dd4b3282c3e121fd658",
+        "rows": 191,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/efx_locals_03_map.tsv",
+        "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+        "rows": 125,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/efx_node_locals_03_map.tsv",
+        "sha256": "31dd05ced10b4043c5cb9dd61b80b77ff83ec64a6ecfcc3dd83a3cf7d138718b",
+        "rows": 96,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/heap_locals_02_map.tsv",
+        "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+        "rows": 149,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "rows": 61,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "rows": 84,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/item_selector_locals_01_map.tsv",
+        "sha256": "99a18ebf6a80bc144e65610d74c518a19baefff868ee9306dc296aa59fc2c961",
+        "rows": 261,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/locals_heap_map.tsv",
+        "sha256": "0b31a55423c130e912c98b0a6cc82ddbd8ba1a39a728e67c5acf5ececf09ce2a",
+        "rows": 43,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/map_locals_01_map.tsv",
+        "sha256": "0056de91cb7154f273937cc68a2aadce0e3e8f3decd97604c7013ace0a674357",
+        "rows": 223,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/math_locals_01_map.tsv",
+        "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+        "rows": 264,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/menu_locals_01_map.tsv",
+        "sha256": "9dd0fc9cc3b40996b295e0f3f99002603d7fad9ffdbc15f9055ce9450e74a8cd",
+        "rows": 217,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/name_entry_locals_01_map.tsv",
+        "sha256": "4837ef8129275a1acf018cc1474917297c8c2efa0ee762a32443f6b24d35abc3",
+        "rows": 104,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/ov011_party_scope_01_map.tsv",
+        "sha256": "ec59d1bec3b4aafb4d4b95b89f0510673abc3a1804999560a87172ac86b19aaa",
+        "rows": 229,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/overlay_locals_01_map.tsv",
+        "sha256": "b4538d4374924eec6ec636892f4aa724ff984e718a436fd094d5bc5fc28eeb38",
+        "rows": 115,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/render_locals_01_map.tsv",
+        "sha256": "ae726d4d012a828bcf1700cf41464cd8a068e3869bf8c77552524291a9cbcb50",
+        "rows": 230,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/render_locals_02_map.tsv",
+        "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+        "rows": 228,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/runtime_locals_01_map.tsv",
+        "sha256": "e055cf39010c9bc75a8379c4d01b7addfc3f803a4943b14d7b203d576e5cc3a5",
+        "rows": 1,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/save_menu_locals_01_map.tsv",
+        "sha256": "9673f1a865456d3da3dbfb90019c456af7dac95872b2dc96b2650db9c1291b04",
+        "rows": 66,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/save_menu_locals_01_map_proposed.tsv",
+        "sha256": "ce42ced57ba401b2f042f247c833635c1af7ef812a30a6251cf40e21cedc58a2",
+        "rows": 66,
+        "is_primary": false
+      },
+      {
+        "path": "docs/research/names/script_locals_02_map.tsv",
+        "sha256": "e59b3aeb4b68c4819d2da873f5a9c280814d3b4a145fdd93a985a25a16ad0f27",
+        "rows": 149,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/sdk_locals_01_map.tsv",
+        "sha256": "fb5dc68bf1e912542b5ee231a8dd69d0365d85a32bda1cb8152397ad84927dd8",
+        "rows": 166,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/sdk_locals_02_map.tsv",
+        "sha256": "b3bf2167c3dd688770ca4cf697cc77ff84db4aa630e0d47f4814fcd5c4f8af10",
+        "rows": 181,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/sdk_locals_03_map.tsv",
+        "sha256": "bde714847bb559061c6f6371d951c86fab9e74efe3edb1ab3cab501d37319578",
+        "rows": 196,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/sound_locals_01_map.tsv",
+        "sha256": "c71399f5b307e1345b98b9fd234a66c8bf6a8ac4e3afe36db49570b1feb13598",
+        "rows": 263,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/sound_locals_02_map.tsv",
+        "sha256": "ea35cf47e94eeaa8f37e76dc590dffcca84b4ca8a1cbbb5f86a224c2449cda2f",
+        "rows": 153,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/title_staff_scope_01_map.tsv",
+        "sha256": "97c1efc28475e62a21aa59b42c81dc0ddd201d3436759f90eee0f29dfb03fcc4",
+        "rows": 176,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/transform_locals_01_map.tsv",
+        "sha256": "4ebb67d8ac4092b4f1971a4368eadb4886440d1257834a23109445dff8645977",
+        "rows": 168,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/ui_locals_01_map.tsv",
+        "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+        "rows": 310,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/ui_locals_02_map.tsv",
+        "sha256": "11cfd3c681942cc2908c097e3711203c10f44cc6488d1309ab8dd3498dcf265d",
+        "rows": 146,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/ui_locals_03_map.tsv",
+        "sha256": "ee1db51ccb296d6096a28f9b6457f38c8a4af150ae566b6292f4104458e330fe",
+        "rows": 444,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/ui_locals_04_map.tsv",
+        "sha256": "110b8eb19c951cc545ce19fcc06f2691091adbe95409c40994d08231e0204ec7",
+        "rows": 275,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/ui_locals_05_map.tsv",
+        "sha256": "dbe901650e697a7c7a13d11ee6ebea6be8aa094db8fd03310724069fc3b45eb5",
+        "rows": 135,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/unit_locals_02_map.tsv",
+        "sha256": "41abb5e2a1655c70626b50c1f8f61399f62adb54d0739e590ea0e207462dccaa",
+        "rows": 154,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/unit_locals_03_map.tsv",
+        "sha256": "5111227a790ced1a7fa064b0404af7fd6b87224dc9575ebf9203c5b257d02e6c",
+        "rows": 67,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/unit_locals_04_map.tsv",
+        "sha256": "db0ced0bdd81cf4aabddc982f1868e3139171e16955aef65e64d7cd5c38a1f57",
+        "rows": 161,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/unit_locals_05_map.tsv",
+        "sha256": "e4a4194290d0c59ab1dbc691e554b389667455fcde8ae64e6df3ea4f4ccadce8",
+        "rows": 200,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/unit_locals_06_map.tsv",
+        "sha256": "5dc2e3c424bbb6d088631044acfd9faa8529c5e5794c2634d66cf67ecd4568b9",
+        "rows": 151,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/unit_locals_07_map.tsv",
+        "sha256": "3c9f7548c28874d3f78bb33078f9f78cc50405474aff2393d06813bc36de0df2",
+        "rows": 242,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/unit_locals_08_map.tsv",
+        "sha256": "bf3207dee780d72e547a4d745b56c1a75bf85916e80277d9cb7c9314898ab71c",
+        "rows": 378,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/unit_locals_09_map.tsv",
+        "sha256": "fea6597493c99cfd75da659b5f87e1b255736d2eaaefc4eac7aab37b8c1b2819",
+        "rows": 359,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/vm_locals_01_map.tsv",
+        "sha256": "067ab5e7f7de3dc29414cc449b28ae7dd247ca75bf2fae7d269dd1cf4ed62502",
+        "rows": 180,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/worldmap_locals_01_map.tsv",
+        "sha256": "72e50e86b9318ce870622f8130938a0da5d9dc1642235c1843ed6ed4979950b8",
+        "rows": 153,
+        "is_primary": true
+      },
+      {
+        "path": "docs/research/names/worldmap_locals_01_semantic_plan.tsv",
+        "sha256": "3c18d241ec9ad23c144cb94860c32e6764099c2b20d8abfbac9c80d1a5197725",
+        "rows": 153,
+        "is_primary": false
+      }
+    ],
+    "author_precision": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/prior_scope_precision.json",
+      "sha256": "bcc3d2c967658cb2226e1ffa5658910dad9dc0a2ea10c99e729a14eb83419f90",
+      "bytes": 528
+    }
+  },
+  "stage": "All18 actual sources and frozen Root originals remain exact during disjoint global/CCC application. Frozen config63 observed snapshots preserved,not falsely relabeled cleanHEAD/current whole namespace.",
+  "root_receipt_verdict_field_is_author_early_component_not_peer": true,
+  "reviewer_process": {
+    "reconstruction_chunk": "3dfa05",
+    "exit_code": 0,
+    "compiler_native_invocations": 0,
+    "earlier_guards": [
+      "23ff02:uppercase MATCH expectation against actual score0/diffmatch brief",
+      "6ceef6:private layout reader struct keyword",
+      "146f05:support logs also use brief score0/diffmatch format",
+      "c48c04:module tag overlay(11) normalization"
+    ],
+    "metadata_chunk_id_precision": "Corrected peer-only swapped failure-chunk descriptions; old serialized proof and verdict preserved under before_process_chunk_precision; no graph/source/compiler rerun."
+  },
+  "production_application_or_gate_claimed": false
+}

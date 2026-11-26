@@ -1,0 +1,58 @@
+{
+  "records": [
+    {
+      "owner": "PartyMenu_InitConfiguredWindow",
+      "source_path": "src/ov011/PartyMenu_InitConfiguredWindow.c",
+      "sha256": "3d576d4229327f1076753a17fcc10a8ab2da8307ad4818b1d263753c93559f26",
+      "log": "build/research/names/naming-pass1/ov011_party_scope_02/support/PartyMenu_InitConfiguredWindow.txt",
+      "log_sha256": "5682bc2f482fd954302f02b6617d28cda63773bc14f25062e4e1a8b3869787ab",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "Obj_CreateMessageWindow",
+      "source_path": "src/main/Obj_CreateMessageWindow.c",
+      "sha256": "43277ae031db6f64a79613035c5f9c8bde4a566a3d88d19e90781cd4bb9497f5",
+      "log": "build/research/names/naming-pass1/ov011_party_scope_02/support/Obj_CreateMessageWindow.txt",
+      "log_sha256": "76ab7fc4d5a9996d7ffde6ba72f70c0d388dc983f13c24d39667750ebd2a2fe2",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_02085774",
+      "source_path": "src/main/func_02085774.c",
+      "sha256": "e0ff0e543bea6146e27f010136bec84ae569e6ef1ac4878f0cb8ac557cce462e",
+      "log": "build/research/names/naming-pass1/ov011_party_scope_02/support/func_02085774.txt",
+      "log_sha256": "9bcbd5f07433adf82fc05116e7377ffe6ed39e7a14b50782babae97a78b81734",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "PartyMenu_ApplyAbilitySlotSelection",
+      "source_path": "src/ov011/PartyMenu_ApplyAbilitySlotSelection.c",
+      "sha256": "3b365dfde4339f635aa50c84a7c27bcfbab7e15551a63246a63ed1ab67d8dcca",
+      "log": "build/research/names/naming-pass1/ov011_party_scope_02/support/PartyMenu_ApplyAbilitySlotSelection.txt",
+      "log_sha256": "b648813cdbd60b4a3c337149122383d0263ba10475ca29e85641e41a74d89532",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_ov011_0214107c",
+      "source_path": "src/ov011/func_ov011_0214107c.c",
+      "sha256": "8fe26896b517624a7272cd84c34d5c72de5ea25078196099f375c00117ed3926",
+      "log": "build/research/names/naming-pass1/ov011_party_scope_02/support/func_ov011_0214107c.txt",
+      "log_sha256": "4265d772c7bdd9f724dd84f39e47bd6f2f75077621c0410e94a5d8b0c18ef501",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "func_ov011_0213dcd8",
+      "source_path": "src/ov011/func_ov011_0213dcd8.c",
+      "sha256": "4f7cf381fcc2f501a91d5cc87ce4645805ea60f376c73cd52bc2b1ee5a0e71b7",
+      "log": "build/research/names/naming-pass1/ov011_party_scope_02/support/func_ov011_0213dcd8.txt",
+      "log_sha256": "1ec75b7b0fa4f69223d36936edfb7da191ddb27a61325a819a90ca30da65d6ff",
+      "exit_code": 0,
+      "matched": true
+    }
+  ]
+}

@@ -1,0 +1,131 @@
+{
+  "status": "FINAL_ESSENTIAL_SCOPE97_DURABLE_REQUIREMENTS",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/independent_review8/reviewed.tsv",
+    "sha256": "0b55b28dc27005aeadb306bb653cb2d2c4fe4f2d62e09a5ba1702a86313035fa",
+    "bytes": 17950
+  },
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/map.tsv",
+      "sha256": "0b55b28dc27005aeadb306bb653cb2d2c4fe4f2d62e09a5ba1702a86313035fa",
+      "bytes": 17950
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/semantic_plan.json",
+      "sha256": "58c64d0a6694f524e271cf9e2719278fb66db495c82025c4ca64b1518a990887",
+      "bytes": 40730
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/coverage.json",
+      "sha256": "01f9e02dcf63c35786498cccf917435a542973392b0b6a82e02fccdb94a78533",
+      "bytes": 71762
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/field_spans.json",
+      "sha256": "9eb87787cc8fd57d2287bd2c62b5f9ccb3b81d50242719a43fc24f6a429d6d5d",
+      "bytes": 61379
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/source_and_ROM_evidence.json",
+      "sha256": "4115463803b37cce6070b850b91c3f67d13a2e7db24369b0eb2d1f8f7d44d4a9",
+      "bytes": 112473
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/ABI_and_retained_limits.json",
+      "sha256": "b1118a08a5e788a0c6a9e8ce97da6da0fe3fce3e8823c307c86864db62c375a6",
+      "bytes": 1191
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/prior_scope_precision.json",
+      "sha256": "bcc3d2c967658cb2226e1ffa5658910dad9dc0a2ea10c99e729a14eb83419f90",
+      "bytes": 528
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/root_scratch_projection.json",
+      "sha256": "b24c93c6897330815976fc787d04f90111fe2830ec0f5349bf17d68b8b6ae4fd",
+      "bytes": 69202
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/provenance.json",
+      "sha256": "bc06dc558133095cb2a82ce9b920bdd8a547ddfd2a229f38aac7baf146a79f63",
+      "bytes": 1563
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/independent_review8/reconstruction_proof.json",
+      "sha256": "e7ad4d2a0e66bf2aa0f9813473364f582784f0a5cd7eee2863b5e36257394fc4",
+      "bytes": 154081
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/independent_review8/semantic_enclosing_proof.json",
+      "sha256": "be8260f8f49288a9bde0b8228199e5094a96bd55a32d3d7e557cc2eaa4572cca",
+      "bytes": 60095
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/independent_review8/reviewer_precision.json",
+      "sha256": "a07b85c9468c31f02d63bf466c9e154be217fc96dcc87e1105b680cc86752c01",
+      "bytes": 1220
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/evidence.md",
+      "sha256": "7c6b31d447a1d6d24e13b52ac1200ee0df2f807199bee7284e33ce88b7fb08c6",
+      "bytes": 3080
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/report.md",
+      "sha256": "c03872e389d436f51e3bb5665105341c09163cd6c0ad7dc955d9b04f6ade4aaa",
+      "bytes": 446
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/independent_review8/report.md",
+      "sha256": "dc19ca41185bc1cd9b8545d5993f8d4d3d09fbc067197b90e68b54641540f837",
+      "bytes": 3466
+    }
+  ],
+  "external_receipts": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/root_check/receipt.json",
+      "sha256": "f7ebe90e66e259b3e383b8e5dfa1d9fdafd20284b801a93705c150009ca76ad1",
+      "bytes": 4186
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/receipt.json",
+      "sha256": "994e2e5dcaabbbca07ad138f8e11dbea9c4fc06adcd2433ced9e283306296492",
+      "bytes": 8880
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/support/receipt.json",
+      "sha256": "ca71a026e768f37596e52b6617d8bc457fb3fe1b5940f0caf4aa9235151a98f7",
+      "bytes": 2651
+    }
+  ],
+  "pins": {
+    "author_metadata": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/final_metadata.json",
+      "sha256": "882beb4523ad3712e6cc8ab3af3b64391472c56e500503ff37812d94e5bc21a8",
+      "bytes": 5003
+    },
+    "author_inventory": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/inventory.tsv",
+      "sha256": "26d2103bcdf7a3d8dd40cd4dfd184f0056286b6d4f353a2200ede66c54b6c68e",
+      "bytes": 45828
+    },
+    "root_scratch": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_02/root_check/receipt.json",
+      "sha256": "f7ebe90e66e259b3e383b8e5dfa1d9fdafd20284b801a93705c150009ca76ad1",
+      "bytes": 4186
+    }
+  },
+  "preserve": [
+    "97primary/2associatedtags(1forward+1definition)/10productive/2noops/212observations/113retained/405edits.",
+    "38whole fields/18parents, exact selected declaration/reference/member scopes and inverse;source/header macro bytes remain.",
+    "All ABI_and_retained_limits, raw helpu32mixed payload, signedstates/bitfields, bare return and unknown arrays/tails;ca8canonicalhold unchanged.",
+    "50durable primary maps8475rows versus52historical observations8694rows; no selected-owner recount.",
+    "Exact Root operational receipt is separate from independent semantic approval; historical verdict_sha field remains author early component.",
+    "Reviewer-only guard failures and corrections are retained without source/compiler variants."
+  ],
+  "canonical_policy": "Scoped bindings belong in the durable map only; append no global keep/drop/resolution rows.",
+  "application": "Root may apply exactly this map through rebind using the10 exact reviewed scratch hashes; any source-stage drift requires measured bridge first."
+}

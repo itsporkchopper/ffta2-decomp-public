@@ -1,0 +1,36 @@
+{
+  "status": "ACTUAL_IGNORED_READONLY_AUTHOR_RUNS",
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "successful_chunks": [
+    "f376b6",
+    "85437c",
+    "db712d",
+    "4fab8f"
+  ],
+  "current_owner_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/receipt.json",
+    "sha256": "994e2e5dcaabbbca07ad138f8e11dbea9c4fc06adcd2433ced9e283306296492",
+    "bytes": 8880
+  },
+  "support_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/support/receipt.json",
+    "sha256": "ca71a026e768f37596e52b6617d8bc457fb3fe1b5940f0caf4aa9235151a98f7",
+    "bytes": 2651
+  },
+  "Root_scratch_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/root_check/receipt.json",
+    "sha256": "f7ebe90e66e259b3e383b8e5dfa1d9fdafd20284b801a93705c150009ca76ad1",
+    "bytes": 4186
+  },
+  "source_stage_authority": "Exact current receipt/source/config hashes, not assumed cleanHEAD; pending global/root changes require additive bridge if these files change.",
+  "metadata_initial": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/initial_metadata.json",
+    "sha256": "d72887fecfe957474c8c725bd7012803fa4420c0323655686a6ea60f2ff947f8",
+    "bytes": 2919
+  },
+  "no_author_compiler_or_rebind": true
+}

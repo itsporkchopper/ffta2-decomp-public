@@ -1,0 +1,2640 @@
+{
+  "status": "PASS_EXTERNAL_ROOT_SCRATCH_STATIC_RECONSTRUCTION",
+  "receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/root_check/receipt.json",
+    "sha256": "f7ebe90e66e259b3e383b8e5dfa1d9fdafd20284b801a93705c150009ca76ad1",
+    "bytes": 4186
+  },
+  "receipt_copy": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/inputs/build/research/names/naming-pass1/ov011_party_scope_02/root_check/receipt.json",
+    "sha256": "f7ebe90e66e259b3e383b8e5dfa1d9fdafd20284b801a93705c150009ca76ad1",
+    "bytes": 4186
+  },
+  "log": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/root_check/rebind.log",
+    "sha256": "d36dab8a1101684ce8672621e4a35f05e7f414be00fc25b96989c02ba713a7e9",
+    "bytes": 78
+  },
+  "log_copy": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/inputs/build/research/names/naming-pass1/ov011_party_scope_02/root_check/rebind.log",
+    "sha256": "d36dab8a1101684ce8672621e4a35f05e7f414be00fc25b96989c02ba713a7e9",
+    "bytes": 78
+  },
+  "files": [
+    {
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "source": {
+        "path": "src/ov011/PartyMenu_HandleBankedPanelMessage.c",
+        "sha256": "b4c20d5074d6c74af90e1ef2c30ec7b047101c11339e7d1bf57c9727158d2433",
+        "bytes": 1457
+      },
+      "Root_scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_HandleBankedPanelMessage.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/root_scratch/ov011/PartyMenu_HandleBankedPanelMessage.c",
+        "sha256": "6dded30da5fc96ab0139ad8338d6658a104593b3b3de4a76f93c960563e2069c",
+        "bytes": 1620
+      },
+      "identifier_edits": 12,
+      "changes": [
+        {
+          "original_offset": 93,
+          "scratch_offset": 93,
+          "old": "f1d8",
+          "new": "updateCallback"
+        },
+        {
+          "original_offset": 119,
+          "scratch_offset": 129,
+          "old": "f1dc",
+          "new": "cleanupCallback"
+        },
+        {
+          "original_offset": 217,
+          "scratch_offset": 238,
+          "old": "Self",
+          "new": "PartyMenuBankedPanelAccess"
+        },
+        {
+          "original_offset": 588,
+          "scratch_offset": 631,
+          "old": "Self",
+          "new": "PartyMenuBankedPanelAccess"
+        },
+        {
+          "original_offset": 785,
+          "scratch_offset": 850,
+          "old": "f1d8",
+          "new": "updateCallback"
+        },
+        {
+          "original_offset": 816,
+          "scratch_offset": 891,
+          "old": "f1d8",
+          "new": "updateCallback"
+        },
+        {
+          "original_offset": 906,
+          "scratch_offset": 991,
+          "old": "p",
+          "new": "bankHitRectBase"
+        },
+        {
+          "original_offset": 999,
+          "scratch_offset": 1098,
+          "old": "p",
+          "new": "bankHitRectBase"
+        },
+        {
+          "original_offset": 1088,
+          "scratch_offset": 1201,
+          "old": "p",
+          "new": "bankHitRectBase"
+        },
+        {
+          "original_offset": 1183,
+          "scratch_offset": 1310,
+          "old": "p",
+          "new": "bankHitRectBase"
+        },
+        {
+          "original_offset": 1261,
+          "scratch_offset": 1402,
+          "old": "f1dc",
+          "new": "cleanupCallback"
+        },
+        {
+          "original_offset": 1292,
+          "scratch_offset": 1444,
+          "old": "f1dc",
+          "new": "cleanupCallback"
+        }
+      ],
+      "byteexact_identifier_inverse": true
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "source": {
+        "path": "src/ov011/PartyMenu_HandleUnitTypeListMessage.c",
+        "sha256": "51d6d99920b6d3198f5dab9c440c1968f97fa87756f19e247b95509acaeeaef7",
+        "bytes": 4540
+      },
+      "Root_scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_HandleUnitTypeListMessage.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/root_scratch/ov011/PartyMenu_HandleUnitTypeListMessage.c",
+        "sha256": "5a409b2198ab5365be25a839bf96fe18272b0e0a096837081f3eba8bc029533d",
+        "bytes": 5715
+      },
+      "identifier_edits": 78,
+      "changes": [
+        {
+          "original_offset": 55,
+          "scratch_offset": 55,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess"
+        },
+        {
+          "original_offset": 133,
+          "scratch_offset": 158,
+          "old": "Obj7",
+          "new": "PartyMenuUnitTypeListAccess"
+        },
+        {
+          "original_offset": 195,
+          "scratch_offset": 243,
+          "old": "Inner",
+          "new": "PartyMenuTaskControlAccess"
+        },
+        {
+          "original_offset": 224,
+          "scratch_offset": 293,
+          "old": "Inner",
+          "new": "PartyMenuTaskControlAccess"
+        },
+        {
+          "original_offset": 231,
+          "scratch_offset": 321,
+          "old": "p0",
+          "new": "task"
+        },
+        {
+          "original_offset": 269,
+          "scratch_offset": 361,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess"
+        },
+        {
+          "original_offset": 275,
+          "scratch_offset": 392,
+          "old": "wc8",
+          "new": "sourceWindow"
+        },
+        {
+          "original_offset": 282,
+          "scratch_offset": 408,
+          "old": "Wrap",
+          "new": "PartyMenuUnitTypeContextAccess"
+        },
+        {
+          "original_offset": 304,
+          "scratch_offset": 456,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess"
+        },
+        {
+          "original_offset": 334,
+          "scratch_offset": 511,
+          "old": "Obj7",
+          "new": "PartyMenuUnitTypeListAccess"
+        },
+        {
+          "original_offset": 340,
+          "scratch_offset": 540,
+          "old": "o7c",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 362,
+          "scratch_offset": 568,
+          "old": "Wrap",
+          "new": "PartyMenuUnitTypeContextAccess"
+        },
+        {
+          "original_offset": 368,
+          "scratch_offset": 600,
+          "old": "w84",
+          "new": "context"
+        },
+        {
+          "original_offset": 410,
+          "scratch_offset": 646,
+          "old": "f1dc",
+          "new": "destroyMessageCallback"
+        },
+        {
+          "original_offset": 423,
+          "scratch_offset": 677,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess"
+        },
+        {
+          "original_offset": 456,
+          "scratch_offset": 735,
+          "old": "f1e4",
+          "new": "indexedEventCallback"
+        },
+        {
+          "original_offset": 469,
+          "scratch_offset": 764,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess"
+        },
+        {
+          "original_offset": 496,
+          "scratch_offset": 816,
+          "old": "f1e8",
+          "new": "beforeActionCallback"
+        },
+        {
+          "original_offset": 509,
+          "scratch_offset": 845,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess"
+        },
+        {
+          "original_offset": 555,
+          "scratch_offset": 916,
+          "old": "b1fc",
+          "new": "hitTestResumeGate"
+        },
+        {
+          "original_offset": 568,
+          "scratch_offset": 942,
+          "old": "b1fd",
+          "new": "selectionEventResult"
+        },
+        {
+          "original_offset": 600,
+          "scratch_offset": 990,
+          "old": "h200",
+          "new": "repeatInputBits"
+        },
+        {
+          "original_offset": 608,
+          "scratch_offset": 1009,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess"
+        },
+        {
+          "original_offset": 658,
+          "scratch_offset": 1084,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess"
+        },
+        {
+          "original_offset": 706,
+          "scratch_offset": 1157,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess"
+        },
+        {
+          "original_offset": 770,
+          "scratch_offset": 1246,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess"
+        },
+        {
+          "original_offset": 825,
+          "scratch_offset": 1326,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess"
+        },
+        {
+          "original_offset": 872,
+          "scratch_offset": 1398,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess"
+        },
+        {
+          "original_offset": 920,
+          "scratch_offset": 1471,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess"
+        },
+        {
+          "original_offset": 969,
+          "scratch_offset": 1545,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess"
+        },
+        {
+          "original_offset": 1009,
+          "scratch_offset": 1610,
+          "old": "Wrap",
+          "new": "PartyMenuUnitTypeContextAccess"
+        },
+        {
+          "original_offset": 1682,
+          "scratch_offset": 2309,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess"
+        },
+        {
+          "original_offset": 1737,
+          "scratch_offset": 2389,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess"
+        },
+        {
+          "original_offset": 1958,
+          "scratch_offset": 2635,
+          "old": "o7c",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 2067,
+          "scratch_offset": 2750,
+          "old": "o7c",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 2307,
+          "scratch_offset": 2996,
+          "old": "a",
+          "new": "pressedInputBits"
+        },
+        {
+          "original_offset": 2341,
+          "scratch_offset": 3045,
+          "old": "b",
+          "new": "repeatInputBits"
+        },
+        {
+          "original_offset": 2374,
+          "scratch_offset": 3092,
+          "old": "c",
+          "new": "heldInputBits"
+        },
+        {
+          "original_offset": 2405,
+          "scratch_offset": 3135,
+          "old": "d",
+          "new": "touchFlags"
+        },
+        {
+          "original_offset": 2439,
+          "scratch_offset": 3178,
+          "old": "d",
+          "new": "touchFlags"
+        },
+        {
+          "original_offset": 2524,
+          "scratch_offset": 3272,
+          "old": "a",
+          "new": "pressedInputBits"
+        },
+        {
+          "original_offset": 2596,
+          "scratch_offset": 3359,
+          "old": "o7c",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 2601,
+          "scratch_offset": 3370,
+          "old": "a",
+          "new": "pressedInputBits"
+        },
+        {
+          "original_offset": 2604,
+          "scratch_offset": 3388,
+          "old": "b",
+          "new": "repeatInputBits"
+        },
+        {
+          "original_offset": 2607,
+          "scratch_offset": 3405,
+          "old": "c",
+          "new": "heldInputBits"
+        },
+        {
+          "original_offset": 2610,
+          "scratch_offset": 3420,
+          "old": "d",
+          "new": "touchFlags"
+        },
+        {
+          "original_offset": 2637,
+          "scratch_offset": 3456,
+          "old": "a",
+          "new": "pressedInputBits"
+        },
+        {
+          "original_offset": 2744,
+          "scratch_offset": 3578,
+          "old": "o7c",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 2788,
+          "scratch_offset": 3628,
+          "old": "b",
+          "new": "repeatInputBits"
+        },
+        {
+          "original_offset": 2823,
+          "scratch_offset": 3677,
+          "old": "h200",
+          "new": "repeatInputBits"
+        },
+        {
+          "original_offset": 2830,
+          "scratch_offset": 3695,
+          "old": "b",
+          "new": "repeatInputBits"
+        },
+        {
+          "original_offset": 2886,
+          "scratch_offset": 3765,
+          "old": "o7c",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 2971,
+          "scratch_offset": 3856,
+          "old": "v",
+          "new": "listInputGate"
+        },
+        {
+          "original_offset": 2982,
+          "scratch_offset": 3879,
+          "old": "v",
+          "new": "listInputGate"
+        },
+        {
+          "original_offset": 3031,
+          "scratch_offset": 3940,
+          "old": "v",
+          "new": "listInputGate"
+        },
+        {
+          "original_offset": 3060,
+          "scratch_offset": 3981,
+          "old": "o7c",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 3090,
+          "scratch_offset": 4017,
+          "old": "o7c",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 3100,
+          "scratch_offset": 4033,
+          "old": "v",
+          "new": "listInputGate"
+        },
+        {
+          "original_offset": 3131,
+          "scratch_offset": 4076,
+          "old": "b1fc",
+          "new": "hitTestResumeGate"
+        },
+        {
+          "original_offset": 3241,
+          "scratch_offset": 4199,
+          "old": "b1fc",
+          "new": "hitTestResumeGate"
+        },
+        {
+          "original_offset": 3287,
+          "scratch_offset": 4258,
+          "old": "b1fc",
+          "new": "hitTestResumeGate"
+        },
+        {
+          "original_offset": 3346,
+          "scratch_offset": 4330,
+          "old": "o7c",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 3581,
+          "scratch_offset": 4571,
+          "old": "f1e4",
+          "new": "indexedEventCallback"
+        },
+        {
+          "original_offset": 3659,
+          "scratch_offset": 4665,
+          "old": "f1e4",
+          "new": "indexedEventCallback"
+        },
+        {
+          "original_offset": 3852,
+          "scratch_offset": 4874,
+          "old": "w84",
+          "new": "context"
+        },
+        {
+          "original_offset": 3863,
+          "scratch_offset": 4889,
+          "old": "h200",
+          "new": "repeatInputBits"
+        },
+        {
+          "original_offset": 3902,
+          "scratch_offset": 4939,
+          "old": "w84",
+          "new": "context"
+        },
+        {
+          "original_offset": 3907,
+          "scratch_offset": 4948,
+          "old": "p0",
+          "new": "task"
+        },
+        {
+          "original_offset": 3944,
+          "scratch_offset": 4987,
+          "old": "w84",
+          "new": "context"
+        },
+        {
+          "original_offset": 3949,
+          "scratch_offset": 4996,
+          "old": "wc8",
+          "new": "sourceWindow"
+        },
+        {
+          "original_offset": 3987,
+          "scratch_offset": 5043,
+          "old": "f1e8",
+          "new": "beforeActionCallback"
+        },
+        {
+          "original_offset": 4026,
+          "scratch_offset": 5098,
+          "old": "f1e8",
+          "new": "beforeActionCallback"
+        },
+        {
+          "original_offset": 4078,
+          "scratch_offset": 5166,
+          "old": "b1fd",
+          "new": "selectionEventResult"
+        },
+        {
+          "original_offset": 4139,
+          "scratch_offset": 5243,
+          "old": "b1fc",
+          "new": "hitTestResumeGate"
+        },
+        {
+          "original_offset": 4175,
+          "scratch_offset": 5292,
+          "old": "b1fd",
+          "new": "selectionEventResult"
+        },
+        {
+          "original_offset": 4238,
+          "scratch_offset": 5371,
+          "old": "o7c",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 4353,
+          "scratch_offset": 5492,
+          "old": "f1dc",
+          "new": "destroyMessageCallback"
+        },
+        {
+          "original_offset": 4384,
+          "scratch_offset": 5541,
+          "old": "f1dc",
+          "new": "destroyMessageCallback"
+        }
+      ],
+      "byteexact_identifier_inverse": true
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "source": {
+        "path": "src/ov011/PartyMenu_ProcessAbilitySlotSelection.c",
+        "sha256": "c124d59e8a7cf6c504a3300142b0b2b895cdd92d32238c15cfc7ca0a68b6d07e",
+        "bytes": 1981
+      },
+      "Root_scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_ProcessAbilitySlotSelection.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/root_scratch/ov011/PartyMenu_ProcessAbilitySlotSelection.c",
+        "sha256": "fc3b9af3b063a515313ae2f59cdf4948c0a5a70a4a1ebf67ac03548e4dbab5a7",
+        "bytes": 2634
+      },
+      "identifier_edits": 54,
+      "changes": [
+        {
+          "original_offset": 80,
+          "scratch_offset": 80,
+          "old": "Map",
+          "new": "PartyMenuAbilityListGateAccess"
+        },
+        {
+          "original_offset": 131,
+          "scratch_offset": 158,
+          "old": "h5ec",
+          "new": "viewCode"
+        },
+        {
+          "original_offset": 139,
+          "scratch_offset": 170,
+          "old": "Rec",
+          "new": "PartyMenuAbilityContextAccess"
+        },
+        {
+          "original_offset": 182,
+          "scratch_offset": 239,
+          "old": "h4",
+          "new": "abilityId"
+        },
+        {
+          "original_offset": 236,
+          "scratch_offset": 300,
+          "old": "Ent",
+          "new": "PartyMenuAbilityEntryAccess"
+        },
+        {
+          "original_offset": 282,
+          "scratch_offset": 370,
+          "old": "Map",
+          "new": "PartyMenuAbilityListGateAccess"
+        },
+        {
+          "original_offset": 287,
+          "scratch_offset": 402,
+          "old": "map",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 313,
+          "scratch_offset": 434,
+          "old": "Rec",
+          "new": "PartyMenuAbilityContextAccess"
+        },
+        {
+          "original_offset": 318,
+          "scratch_offset": 465,
+          "old": "rec",
+          "new": "context"
+        },
+        {
+          "original_offset": 359,
+          "scratch_offset": 510,
+          "old": "w208",
+          "new": "abilityListMode"
+        },
+        {
+          "original_offset": 435,
+          "scratch_offset": 597,
+          "old": "tab",
+          "new": "rowStorage"
+        },
+        {
+          "original_offset": 442,
+          "scratch_offset": 611,
+          "old": "Self",
+          "new": "PartyMenuAbilityWindowAccess"
+        },
+        {
+          "original_offset": 498,
+          "scratch_offset": 691,
+          "old": "w8",
+          "new": "rowIndex"
+        },
+        {
+          "original_offset": 504,
+          "scratch_offset": 703,
+          "old": "Arg",
+          "new": "PartyMenuAbilitySelectionEvent"
+        },
+        {
+          "original_offset": 550,
+          "scratch_offset": 776,
+          "old": "Self",
+          "new": "PartyMenuAbilityWindowAccess"
+        },
+        {
+          "original_offset": 738,
+          "scratch_offset": 988,
+          "old": "Self",
+          "new": "PartyMenuAbilityWindowAccess"
+        },
+        {
+          "original_offset": 795,
+          "scratch_offset": 1069,
+          "old": "Self",
+          "new": "PartyMenuAbilityWindowAccess"
+        },
+        {
+          "original_offset": 803,
+          "scratch_offset": 1101,
+          "old": "Arg",
+          "new": "PartyMenuAbilitySelectionEvent"
+        },
+        {
+          "original_offset": 854,
+          "scratch_offset": 1179,
+          "old": "Self",
+          "new": "PartyMenuAbilityWindowAccess"
+        },
+        {
+          "original_offset": 866,
+          "scratch_offset": 1215,
+          "old": "Arg",
+          "new": "PartyMenuAbilitySelectionEvent"
+        },
+        {
+          "original_offset": 871,
+          "scratch_offset": 1247,
+          "old": "arg",
+          "new": "selectionEvent"
+        },
+        {
+          "original_offset": 888,
+          "scratch_offset": 1275,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 930,
+          "scratch_offset": 1320,
+          "old": "Ent",
+          "new": "PartyMenuAbilityEntryAccess"
+        },
+        {
+          "original_offset": 935,
+          "scratch_offset": 1349,
+          "old": "e",
+          "new": "abilityEntry"
+        },
+        {
+          "original_offset": 940,
+          "scratch_offset": 1365,
+          "old": "Ent",
+          "new": "PartyMenuAbilityEntryAccess"
+        },
+        {
+          "original_offset": 953,
+          "scratch_offset": 1402,
+          "old": "tab",
+          "new": "rowStorage"
+        },
+        {
+          "original_offset": 966,
+          "scratch_offset": 1422,
+          "old": "arg",
+          "new": "selectionEvent"
+        },
+        {
+          "original_offset": 971,
+          "scratch_offset": 1438,
+          "old": "w8",
+          "new": "rowIndex"
+        },
+        {
+          "original_offset": 989,
+          "scratch_offset": 1462,
+          "old": "v",
+          "new": "abilityId"
+        },
+        {
+          "original_offset": 1006,
+          "scratch_offset": 1487,
+          "old": "map",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 1032,
+          "scratch_offset": 1519,
+          "old": "map",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 1066,
+          "scratch_offset": 1559,
+          "old": "map",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 1092,
+          "scratch_offset": 1591,
+          "old": "map",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 1126,
+          "scratch_offset": 1631,
+          "old": "w208",
+          "new": "abilityListMode"
+        },
+        {
+          "original_offset": 1160,
+          "scratch_offset": 1676,
+          "old": "map",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 1190,
+          "scratch_offset": 1712,
+          "old": "map",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 1252,
+          "scratch_offset": 1780,
+          "old": "rec",
+          "new": "context"
+        },
+        {
+          "original_offset": 1257,
+          "scratch_offset": 1789,
+          "old": "h5ec",
+          "new": "viewCode"
+        },
+        {
+          "original_offset": 1291,
+          "scratch_offset": 1827,
+          "old": "map",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 1321,
+          "scratch_offset": 1863,
+          "old": "map",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 1377,
+          "scratch_offset": 1925,
+          "old": "e",
+          "new": "abilityEntry"
+        },
+        {
+          "original_offset": 1405,
+          "scratch_offset": 1964,
+          "old": "map",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 1435,
+          "scratch_offset": 2000,
+          "old": "map",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 1497,
+          "scratch_offset": 2068,
+          "old": "w208",
+          "new": "abilityListMode"
+        },
+        {
+          "original_offset": 1521,
+          "scratch_offset": 2103,
+          "old": "v",
+          "new": "abilityId"
+        },
+        {
+          "original_offset": 1525,
+          "scratch_offset": 2115,
+          "old": "e",
+          "new": "abilityEntry"
+        },
+        {
+          "original_offset": 1528,
+          "scratch_offset": 2129,
+          "old": "h4",
+          "new": "abilityId"
+        },
+        {
+          "original_offset": 1544,
+          "scratch_offset": 2152,
+          "old": "v",
+          "new": "abilityId"
+        },
+        {
+          "original_offset": 1571,
+          "scratch_offset": 2187,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 1744,
+          "scratch_offset": 2363,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 1747,
+          "scratch_offset": 2369,
+          "old": "v",
+          "new": "abilityId"
+        },
+        {
+          "original_offset": 1780,
+          "scratch_offset": 2410,
+          "old": "map",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 1814,
+          "scratch_offset": 2450,
+          "old": "map",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 1959,
+          "scratch_offset": 2601,
+          "old": "arg",
+          "new": "selectionEvent"
+        }
+      ],
+      "byteexact_identifier_inverse": true
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "source": {
+        "path": "src/ov011/PartyMenu_CreateMessageWindow.c",
+        "sha256": "615b5cd39a6df5dfb33ee5dcf5327f573c7753c166828671207c4e02b584aa8e",
+        "bytes": 1212
+      },
+      "Root_scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_CreateMessageWindow.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/root_scratch/ov011/PartyMenu_CreateMessageWindow.c",
+        "sha256": "9550951944813cb5bcfd449c39a51c2e3984b5780e111db3203f434b7c7450dc",
+        "bytes": 1520
+      },
+      "identifier_edits": 37,
+      "changes": [
+        {
+          "original_offset": 264,
+          "scratch_offset": 264,
+          "old": "Req",
+          "new": "PartyMenuMessageWindowRequest"
+        },
+        {
+          "original_offset": 514,
+          "scratch_offset": 540,
+          "old": "a",
+          "new": "messageId"
+        },
+        {
+          "original_offset": 522,
+          "scratch_offset": 556,
+          "old": "out",
+          "new": "hasControl7Out"
+        },
+        {
+          "original_offset": 558,
+          "scratch_offset": 603,
+          "old": "Req",
+          "new": "PartyMenuMessageWindowRequest"
+        },
+        {
+          "original_offset": 562,
+          "scratch_offset": 633,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 573,
+          "scratch_offset": 650,
+          "old": "buf",
+          "new": "messageRecord"
+        },
+        {
+          "original_offset": 589,
+          "scratch_offset": 676,
+          "old": "r",
+          "new": "windowId"
+        },
+        {
+          "original_offset": 608,
+          "scratch_offset": 702,
+          "old": "buf",
+          "new": "messageRecord"
+        },
+        {
+          "original_offset": 642,
+          "scratch_offset": 746,
+          "old": "a",
+          "new": "messageId"
+        },
+        {
+          "original_offset": 645,
+          "scratch_offset": 757,
+          "old": "buf",
+          "new": "messageRecord"
+        },
+        {
+          "original_offset": 659,
+          "scratch_offset": 781,
+          "old": "out",
+          "new": "hasControl7Out"
+        },
+        {
+          "original_offset": 680,
+          "scratch_offset": 813,
+          "old": "out",
+          "new": "hasControl7Out"
+        },
+        {
+          "original_offset": 700,
+          "scratch_offset": 844,
+          "old": "a",
+          "new": "messageId"
+        },
+        {
+          "original_offset": 732,
+          "scratch_offset": 884,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 749,
+          "scratch_offset": 907,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 764,
+          "scratch_offset": 928,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 778,
+          "scratch_offset": 948,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 792,
+          "scratch_offset": 968,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 812,
+          "scratch_offset": 994,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 826,
+          "scratch_offset": 1014,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 840,
+          "scratch_offset": 1034,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 854,
+          "scratch_offset": 1054,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 868,
+          "scratch_offset": 1074,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 886,
+          "scratch_offset": 1098,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 926,
+          "scratch_offset": 1144,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 944,
+          "scratch_offset": 1168,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 968,
+          "scratch_offset": 1198,
+          "old": "out",
+          "new": "hasControl7Out"
+        },
+        {
+          "original_offset": 988,
+          "scratch_offset": 1229,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 1006,
+          "scratch_offset": 1253,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 1051,
+          "scratch_offset": 1304,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 1096,
+          "scratch_offset": 1355,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 1116,
+          "scratch_offset": 1381,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 1130,
+          "scratch_offset": 1401,
+          "old": "r",
+          "new": "windowId"
+        },
+        {
+          "original_offset": 1159,
+          "scratch_offset": 1437,
+          "old": "s",
+          "new": "request"
+        },
+        {
+          "original_offset": 1162,
+          "scratch_offset": 1446,
+          "old": "buf",
+          "new": "messageRecord"
+        },
+        {
+          "original_offset": 1192,
+          "scratch_offset": 1486,
+          "old": "r",
+          "new": "windowId"
+        },
+        {
+          "original_offset": 1207,
+          "scratch_offset": 1508,
+          "old": "r",
+          "new": "windowId"
+        }
+      ],
+      "byteexact_identifier_inverse": true
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "source": {
+        "path": "src/ov011/PartyMenu_BuildEquipmentSet.c",
+        "sha256": "2dcff3edb0703763204be53c01aecbc1e56e30d6349577ce0b0bebb14c86c979",
+        "bytes": 1356
+      },
+      "Root_scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_BuildEquipmentSet.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/root_scratch/ov011/PartyMenu_BuildEquipmentSet.c",
+        "sha256": "7c340d91b45bd6d015fd5cc0ef32e11eda1041a0ab4e0be24133ea4f3c925b0d",
+        "bytes": 2045
+      },
+      "identifier_edits": 55,
+      "changes": [
+        {
+          "original_offset": 67,
+          "scratch_offset": 67,
+          "old": "p",
+          "new": "selectedEntryRecord"
+        },
+        {
+          "original_offset": 72,
+          "scratch_offset": 90,
+          "old": "Self",
+          "new": "PartyMenuEquipmentContextAccess"
+        },
+        {
+          "original_offset": 123,
+          "scratch_offset": 168,
+          "old": "h50",
+          "new": "equipmentAbilityId"
+        },
+        {
+          "original_offset": 130,
+          "scratch_offset": 190,
+          "old": "Obj",
+          "new": "PartyMenuEquipmentAbilityAccess"
+        },
+        {
+          "original_offset": 436,
+          "scratch_offset": 524,
+          "old": "Self",
+          "new": "PartyMenuEquipmentContextAccess"
+        },
+        {
+          "original_offset": 453,
+          "scratch_offset": 568,
+          "old": "out",
+          "new": "outEquipment"
+        },
+        {
+          "original_offset": 464,
+          "scratch_offset": 588,
+          "old": "Obj",
+          "new": "PartyMenuEquipmentAbilityAccess"
+        },
+        {
+          "original_offset": 469,
+          "scratch_offset": 621,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 480,
+          "scratch_offset": 635,
+          "old": "r",
+          "new": "equipmentChanged"
+        },
+        {
+          "original_offset": 491,
+          "scratch_offset": 661,
+          "old": "v",
+          "new": "savedEquipmentAbilityId"
+        },
+        {
+          "original_offset": 502,
+          "scratch_offset": 694,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 529,
+          "scratch_offset": 732,
+          "old": "r",
+          "new": "equipmentChanged"
+        },
+        {
+          "original_offset": 540,
+          "scratch_offset": 758,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 545,
+          "scratch_offset": 766,
+          "old": "Obj",
+          "new": "PartyMenuEquipmentAbilityAccess"
+        },
+        {
+          "original_offset": 558,
+          "scratch_offset": 807,
+          "old": "p",
+          "new": "selectedEntryRecord"
+        },
+        {
+          "original_offset": 577,
+          "scratch_offset": 844,
+          "old": "out",
+          "new": "outEquipment"
+        },
+        {
+          "original_offset": 582,
+          "scratch_offset": 858,
+          "old": "r",
+          "new": "equipmentChanged"
+        },
+        {
+          "original_offset": 606,
+          "scratch_offset": 897,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 611,
+          "scratch_offset": 913,
+          "old": "r",
+          "new": "equipmentChanged"
+        },
+        {
+          "original_offset": 623,
+          "scratch_offset": 940,
+          "old": "v",
+          "new": "savedEquipmentAbilityId"
+        },
+        {
+          "original_offset": 644,
+          "scratch_offset": 983,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 662,
+          "scratch_offset": 1004,
+          "old": "v",
+          "new": "savedEquipmentAbilityId"
+        },
+        {
+          "original_offset": 707,
+          "scratch_offset": 1071,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 710,
+          "scratch_offset": 1077,
+          "old": "v",
+          "new": "savedEquipmentAbilityId"
+        },
+        {
+          "original_offset": 719,
+          "scratch_offset": 1108,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 722,
+          "scratch_offset": 1114,
+          "old": "h50",
+          "new": "equipmentAbilityId"
+        },
+        {
+          "original_offset": 741,
+          "scratch_offset": 1148,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 770,
+          "scratch_offset": 1188,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 773,
+          "scratch_offset": 1194,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 796,
+          "scratch_offset": 1228,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 809,
+          "scratch_offset": 1252,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 838,
+          "scratch_offset": 1292,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 841,
+          "scratch_offset": 1298,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 864,
+          "scratch_offset": 1332,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 877,
+          "scratch_offset": 1356,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 906,
+          "scratch_offset": 1396,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 909,
+          "scratch_offset": 1402,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 928,
+          "scratch_offset": 1432,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 957,
+          "scratch_offset": 1472,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 960,
+          "scratch_offset": 1478,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 979,
+          "scratch_offset": 1508,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 1008,
+          "scratch_offset": 1548,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 1011,
+          "scratch_offset": 1554,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 1069,
+          "scratch_offset": 1623,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 1092,
+          "scratch_offset": 1657,
+          "old": "out",
+          "new": "outEquipment"
+        },
+        {
+          "original_offset": 1101,
+          "scratch_offset": 1675,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 1169,
+          "scratch_offset": 1754,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 1172,
+          "scratch_offset": 1760,
+          "old": "h50",
+          "new": "equipmentAbilityId"
+        },
+        {
+          "original_offset": 1178,
+          "scratch_offset": 1781,
+          "old": "v",
+          "new": "savedEquipmentAbilityId"
+        },
+        {
+          "original_offset": 1222,
+          "scratch_offset": 1847,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 1232,
+          "scratch_offset": 1860,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 1278,
+          "scratch_offset": 1917,
+          "old": "buf",
+          "new": "equipmentItems"
+        },
+        {
+          "original_offset": 1288,
+          "scratch_offset": 1938,
+          "old": "out",
+          "new": "outEquipment"
+        },
+        {
+          "original_offset": 1296,
+          "scratch_offset": 1955,
+          "old": "r",
+          "new": "equipmentChanged"
+        },
+        {
+          "original_offset": 1351,
+          "scratch_offset": 2025,
+          "old": "r",
+          "new": "equipmentChanged"
+        }
+      ],
+      "byteexact_identifier_inverse": true
+    },
+    {
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "source": {
+        "path": "src/ov011/MenuUnitSprite_CreateAnimationFromEntry.c",
+        "sha256": "b51f192ee0a63c74c8710f760516e08312448edbf467d4ee0847e480a83f8d07",
+        "bytes": 1050
+      },
+      "Root_scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/MenuUnitSprite_CreateAnimationFromEntry.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/root_scratch/ov011/MenuUnitSprite_CreateAnimationFromEntry.c",
+        "sha256": "211804ecfe45b5ecea35559f0cf120394207df4420048aa9b9c714ec422677b6",
+        "bytes": 1457
+      },
+      "identifier_edits": 36,
+      "changes": [
+        {
+          "original_offset": 73,
+          "scratch_offset": 73,
+          "old": "Prim",
+          "new": "MenuSpriteAnimationFlagsAccess"
+        },
+        {
+          "original_offset": 107,
+          "scratch_offset": 133,
+          "old": "p0",
+          "new": "unit"
+        },
+        {
+          "original_offset": 138,
+          "scratch_offset": 166,
+          "old": "Prim",
+          "new": "MenuSpriteAnimationFlagsAccess"
+        },
+        {
+          "original_offset": 144,
+          "scratch_offset": 198,
+          "old": "p58",
+          "new": "animation"
+        },
+        {
+          "original_offset": 218,
+          "scratch_offset": 278,
+          "old": "Ent",
+          "new": "MenuSpriteEntryAccess"
+        },
+        {
+          "original_offset": 261,
+          "scratch_offset": 339,
+          "old": "Ent",
+          "new": "MenuSpriteEntryAccess"
+        },
+        {
+          "original_offset": 266,
+          "scratch_offset": 362,
+          "old": "e8",
+          "new": "entries"
+        },
+        {
+          "original_offset": 297,
+          "scratch_offset": 398,
+          "old": "p10",
+          "new": "animationManager"
+        },
+        {
+          "original_offset": 332,
+          "scratch_offset": 446,
+          "old": "G",
+          "new": "MenuSpriteContextAccess"
+        },
+        {
+          "original_offset": 343,
+          "scratch_offset": 479,
+          "old": "G",
+          "new": "MenuSpriteContextAccess"
+        },
+        {
+          "original_offset": 463,
+          "scratch_offset": 621,
+          "old": "Prim",
+          "new": "MenuSpriteAnimationFlagsAccess"
+        },
+        {
+          "original_offset": 605,
+          "scratch_offset": 789,
+          "old": "Ent",
+          "new": "MenuSpriteEntryAccess"
+        },
+        {
+          "original_offset": 629,
+          "scratch_offset": 831,
+          "old": "G",
+          "new": "MenuSpriteContextAccess"
+        },
+        {
+          "original_offset": 632,
+          "scratch_offset": 856,
+          "old": "g",
+          "new": "context"
+        },
+        {
+          "original_offset": 662,
+          "scratch_offset": 892,
+          "old": "Ent",
+          "new": "MenuSpriteEntryAccess"
+        },
+        {
+          "original_offset": 667,
+          "scratch_offset": 915,
+          "old": "e",
+          "new": "extraEntry"
+        },
+        {
+          "original_offset": 672,
+          "scratch_offset": 929,
+          "old": "g",
+          "new": "context"
+        },
+        {
+          "original_offset": 675,
+          "scratch_offset": 938,
+          "old": "e8",
+          "new": "entries"
+        },
+        {
+          "original_offset": 685,
+          "scratch_offset": 953,
+          "old": "g",
+          "new": "context"
+        },
+        {
+          "original_offset": 720,
+          "scratch_offset": 994,
+          "old": "e",
+          "new": "extraEntry"
+        },
+        {
+          "original_offset": 723,
+          "scratch_offset": 1006,
+          "old": "p58",
+          "new": "animation"
+        },
+        {
+          "original_offset": 772,
+          "scratch_offset": 1061,
+          "old": "p0",
+          "new": "unit"
+        },
+        {
+          "original_offset": 833,
+          "scratch_offset": 1124,
+          "old": "e",
+          "new": "extraEntry"
+        },
+        {
+          "original_offset": 836,
+          "scratch_offset": 1136,
+          "old": "p58",
+          "new": "animation"
+        },
+        {
+          "original_offset": 860,
+          "scratch_offset": 1166,
+          "old": "g",
+          "new": "context"
+        },
+        {
+          "original_offset": 863,
+          "scratch_offset": 1175,
+          "old": "p10",
+          "new": "animationManager"
+        },
+        {
+          "original_offset": 907,
+          "scratch_offset": 1232,
+          "old": "g",
+          "new": "context"
+        },
+        {
+          "original_offset": 910,
+          "scratch_offset": 1241,
+          "old": "p10",
+          "new": "animationManager"
+        },
+        {
+          "original_offset": 915,
+          "scratch_offset": 1259,
+          "old": "e",
+          "new": "extraEntry"
+        },
+        {
+          "original_offset": 918,
+          "scratch_offset": 1271,
+          "old": "p58",
+          "new": "animation"
+        },
+        {
+          "original_offset": 933,
+          "scratch_offset": 1292,
+          "old": "e",
+          "new": "extraEntry"
+        },
+        {
+          "original_offset": 964,
+          "scratch_offset": 1332,
+          "old": "e",
+          "new": "extraEntry"
+        },
+        {
+          "original_offset": 987,
+          "scratch_offset": 1364,
+          "old": "e",
+          "new": "extraEntry"
+        },
+        {
+          "original_offset": 990,
+          "scratch_offset": 1376,
+          "old": "p58",
+          "new": "animation"
+        },
+        {
+          "original_offset": 1018,
+          "scratch_offset": 1410,
+          "old": "e",
+          "new": "extraEntry"
+        },
+        {
+          "original_offset": 1021,
+          "scratch_offset": 1422,
+          "old": "p58",
+          "new": "animation"
+        }
+      ],
+      "byteexact_identifier_inverse": true
+    },
+    {
+      "owner": "PartyMenu_TryResumeListHitTesting",
+      "source": {
+        "path": "src/ov011/PartyMenu_TryResumeListHitTesting.c",
+        "sha256": "26c2325716d8521e30ae4032b3c9e4ac2e3386a96a3bdbac5df0112eaaa063f0",
+        "bytes": 403
+      },
+      "Root_scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_TryResumeListHitTesting.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/root_scratch/ov011/PartyMenu_TryResumeListHitTesting.c",
+        "sha256": "d870cc76360b1a2506540846961f21576c20c76ac16875fc512199aebceca587",
+        "bytes": 540
+      },
+      "identifier_edits": 10,
+      "changes": [
+        {
+          "original_offset": 66,
+          "scratch_offset": 66,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 104,
+          "scratch_offset": 112,
+          "old": "b1fc",
+          "new": "hitTestResumeGate"
+        },
+        {
+          "original_offset": 117,
+          "scratch_offset": 138,
+          "old": "b1fd",
+          "new": "selectionEventResult"
+        },
+        {
+          "original_offset": 125,
+          "scratch_offset": 162,
+          "old": "Self",
+          "new": "PartyMenuListResumeAccess"
+        },
+        {
+          "original_offset": 222,
+          "scratch_offset": 280,
+          "old": "Self",
+          "new": "PartyMenuListResumeAccess"
+        },
+        {
+          "original_offset": 246,
+          "scratch_offset": 325,
+          "old": "b1fc",
+          "new": "hitTestResumeGate"
+        },
+        {
+          "original_offset": 259,
+          "scratch_offset": 351,
+          "old": "b1fd",
+          "new": "selectionEventResult"
+        },
+        {
+          "original_offset": 279,
+          "scratch_offset": 387,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 325,
+          "scratch_offset": 441,
+          "old": "b1fc",
+          "new": "hitTestResumeGate"
+        },
+        {
+          "original_offset": 394,
+          "scratch_offset": 523,
+          "old": "o",
+          "new": "listChild"
+        }
+      ],
+      "byteexact_identifier_inverse": true
+    },
+    {
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "source": {
+        "path": "src/ov011/PartyMenu_ResolveHelpContentKey.c",
+        "sha256": "95d9baf3622b3f9db8c04c15a2680caf44f885aa66b8c5e123ee9842d8f71615",
+        "bytes": 2475
+      },
+      "Root_scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_ResolveHelpContentKey.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/root_scratch/ov011/PartyMenu_ResolveHelpContentKey.c",
+        "sha256": "3edb5bac67b5db0d216d7d1377cd6c03f0c41130e921f95a3f93b0d2bcee05fb",
+        "bytes": 3246
+      },
+      "identifier_edits": 63,
+      "changes": [
+        {
+          "original_offset": 69,
+          "scratch_offset": 69,
+          "old": "h6",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 206,
+          "scratch_offset": 218,
+          "old": "Arg",
+          "new": "PartyMenuHelpEntryAccess"
+        },
+        {
+          "original_offset": 257,
+          "scratch_offset": 290,
+          "old": "p6c",
+          "new": "selectedEntryRecord"
+        },
+        {
+          "original_offset": 298,
+          "scratch_offset": 347,
+          "old": "h5ec",
+          "new": "viewCode"
+        },
+        {
+          "original_offset": 306,
+          "scratch_offset": 359,
+          "old": "Self",
+          "new": "PartyMenuHelpContextAccess"
+        },
+        {
+          "original_offset": 437,
+          "scratch_offset": 512,
+          "old": "Self",
+          "new": "PartyMenuHelpContextAccess"
+        },
+        {
+          "original_offset": 453,
+          "scratch_offset": 550,
+          "old": "b",
+          "new": "selectionCode"
+        },
+        {
+          "original_offset": 473,
+          "scratch_offset": 582,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 503,
+          "scratch_offset": 625,
+          "old": "h5ec",
+          "new": "viewCode"
+        },
+        {
+          "original_offset": 531,
+          "scratch_offset": 657,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 559,
+          "scratch_offset": 698,
+          "old": "p6c",
+          "new": "selectedEntryRecord"
+        },
+        {
+          "original_offset": 634,
+          "scratch_offset": 789,
+          "old": "b",
+          "new": "selectionCode"
+        },
+        {
+          "original_offset": 669,
+          "scratch_offset": 836,
+          "old": "h5ec",
+          "new": "viewCode"
+        },
+        {
+          "original_offset": 698,
+          "scratch_offset": 869,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 747,
+          "scratch_offset": 931,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 802,
+          "scratch_offset": 999,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 838,
+          "scratch_offset": 1048,
+          "old": "p6c",
+          "new": "selectedEntryRecord"
+        },
+        {
+          "original_offset": 850,
+          "scratch_offset": 1076,
+          "old": "b",
+          "new": "selectionCode"
+        },
+        {
+          "original_offset": 935,
+          "scratch_offset": 1173,
+          "old": "b",
+          "new": "selectionCode"
+        },
+        {
+          "original_offset": 975,
+          "scratch_offset": 1225,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 1007,
+          "scratch_offset": 1270,
+          "old": "p6c",
+          "new": "selectedEntryRecord"
+        },
+        {
+          "original_offset": 1074,
+          "scratch_offset": 1353,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 1106,
+          "scratch_offset": 1398,
+          "old": "p6c",
+          "new": "selectedEntryRecord"
+        },
+        {
+          "original_offset": 1173,
+          "scratch_offset": 1481,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 1238,
+          "scratch_offset": 1559,
+          "old": "v",
+          "new": "abilityId"
+        },
+        {
+          "original_offset": 1266,
+          "scratch_offset": 1595,
+          "old": "p6c",
+          "new": "selectedEntryRecord"
+        },
+        {
+          "original_offset": 1294,
+          "scratch_offset": 1639,
+          "old": "v",
+          "new": "abilityId"
+        },
+        {
+          "original_offset": 1320,
+          "scratch_offset": 1673,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 1324,
+          "scratch_offset": 1690,
+          "old": "v",
+          "new": "abilityId"
+        },
+        {
+          "original_offset": 1373,
+          "scratch_offset": 1747,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 1377,
+          "scratch_offset": 1764,
+          "old": "v",
+          "new": "abilityId"
+        },
+        {
+          "original_offset": 1466,
+          "scratch_offset": 1861,
+          "old": "v",
+          "new": "abilityId"
+        },
+        {
+          "original_offset": 1494,
+          "scratch_offset": 1897,
+          "old": "p6c",
+          "new": "selectedEntryRecord"
+        },
+        {
+          "original_offset": 1522,
+          "scratch_offset": 1941,
+          "old": "v",
+          "new": "abilityId"
+        },
+        {
+          "original_offset": 1548,
+          "scratch_offset": 1975,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 1552,
+          "scratch_offset": 1992,
+          "old": "v",
+          "new": "abilityId"
+        },
+        {
+          "original_offset": 1601,
+          "scratch_offset": 2049,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 1605,
+          "scratch_offset": 2066,
+          "old": "v",
+          "new": "abilityId"
+        },
+        {
+          "original_offset": 1732,
+          "scratch_offset": 2201,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 1773,
+          "scratch_offset": 2255,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 1848,
+          "scratch_offset": 2343,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 1926,
+          "scratch_offset": 2434,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 1967,
+          "scratch_offset": 2488,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 2028,
+          "scratch_offset": 2562,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 2032,
+          "scratch_offset": 2579,
+          "old": "b",
+          "new": "selectionCode"
+        },
+        {
+          "original_offset": 2081,
+          "scratch_offset": 2640,
+          "old": "Arg",
+          "new": "PartyMenuHelpEntryAccess"
+        },
+        {
+          "original_offset": 2086,
+          "scratch_offset": 2666,
+          "old": "a",
+          "new": "helpEntry"
+        },
+        {
+          "original_offset": 2091,
+          "scratch_offset": 2679,
+          "old": "Arg",
+          "new": "PartyMenuHelpEntryAccess"
+        },
+        {
+          "original_offset": 2112,
+          "scratch_offset": 2721,
+          "old": "a",
+          "new": "helpEntry"
+        },
+        {
+          "original_offset": 2121,
+          "scratch_offset": 2738,
+          "old": "a",
+          "new": "helpEntry"
+        },
+        {
+          "original_offset": 2143,
+          "scratch_offset": 2768,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 2196,
+          "scratch_offset": 2834,
+          "old": "p6c",
+          "new": "selectedEntryRecord"
+        },
+        {
+          "original_offset": 2209,
+          "scratch_offset": 2863,
+          "old": "a",
+          "new": "helpEntry"
+        },
+        {
+          "original_offset": 2242,
+          "scratch_offset": 2904,
+          "old": "a",
+          "new": "helpEntry"
+        },
+        {
+          "original_offset": 2264,
+          "scratch_offset": 2934,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 2295,
+          "scratch_offset": 2978,
+          "old": "a",
+          "new": "helpEntry"
+        },
+        {
+          "original_offset": 2317,
+          "scratch_offset": 3008,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 2348,
+          "scratch_offset": 3052,
+          "old": "a",
+          "new": "helpEntry"
+        },
+        {
+          "original_offset": 2370,
+          "scratch_offset": 3082,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 2411,
+          "scratch_offset": 3136,
+          "old": "r",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 2415,
+          "scratch_offset": 3153,
+          "old": "a",
+          "new": "helpEntry"
+        },
+        {
+          "original_offset": 2418,
+          "scratch_offset": 3164,
+          "old": "h6",
+          "new": "helpContentKey"
+        },
+        {
+          "original_offset": 2470,
+          "scratch_offset": 3228,
+          "old": "r",
+          "new": "helpContentKey"
+        }
+      ],
+      "byteexact_identifier_inverse": true
+    },
+    {
+      "owner": "PartyMenu_SetEntrySpriteWhiteColor",
+      "source": {
+        "path": "src/ov011/PartyMenu_SetEntrySpriteWhiteColor.c",
+        "sha256": "d7ce593290534bbcf71733f45f108e0d887e3e9197cec5f44862fcc156a86cb3",
+        "bytes": 458
+      },
+      "Root_scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_SetEntrySpriteWhiteColor.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/root_scratch/ov011/PartyMenu_SetEntrySpriteWhiteColor.c",
+        "sha256": "479f489f20d60780021b22e13a97724d8f0ff0c08e76999b074040984793283d",
+        "bytes": 548
+      },
+      "identifier_edits": 10,
+      "changes": [
+        {
+          "original_offset": 47,
+          "scratch_offset": 47,
+          "old": "p0",
+          "new": "unit"
+        },
+        {
+          "original_offset": 84,
+          "scratch_offset": 86,
+          "old": "p58",
+          "new": "animation"
+        },
+        {
+          "original_offset": 91,
+          "scratch_offset": 99,
+          "old": "Self",
+          "new": "MenuSpriteWhiteColorEntryAccess"
+        },
+        {
+          "original_offset": 219,
+          "scratch_offset": 254,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 226,
+          "scratch_offset": 264,
+          "old": "m",
+          "new": "flagMask"
+        },
+        {
+          "original_offset": 260,
+          "scratch_offset": 305,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "original_offset": 268,
+          "scratch_offset": 316,
+          "old": "m",
+          "new": "flagMask"
+        },
+        {
+          "original_offset": 320,
+          "scratch_offset": 375,
+          "old": "Self",
+          "new": "MenuSpriteWhiteColorEntryAccess"
+        },
+        {
+          "original_offset": 348,
+          "scratch_offset": 430,
+          "old": "p58",
+          "new": "animation"
+        },
+        {
+          "original_offset": 383,
+          "scratch_offset": 471,
+          "old": "p0",
+          "new": "unit"
+        }
+      ],
+      "byteexact_identifier_inverse": true
+    },
+    {
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "source": {
+        "path": "src/ov011/PartyMenu_UpdateAbilityCategoryAndHelp.c",
+        "sha256": "f8f66330e0e3b030f94a12e804b7cb8195a8ca204461cda81f959bfe502ea8b4",
+        "bytes": 1458
+      },
+      "Root_scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_UpdateAbilityCategoryAndHelp.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/root_scratch/ov011/PartyMenu_UpdateAbilityCategoryAndHelp.c",
+        "sha256": "3ce3a6d1b87b1a2be8763a23b18c575e917c96d372eeb5d5185842d8e3ab8cb9",
+        "bytes": 2166
+      },
+      "identifier_edits": 50,
+      "changes": [
+        {
+          "original_offset": 65,
+          "scratch_offset": 65,
+          "old": "hec",
+          "new": "viewCode"
+        },
+        {
+          "original_offset": 118,
+          "scratch_offset": 123,
+          "old": "Q",
+          "new": "PartyMenuAbilityHelpContextAccess"
+        },
+        {
+          "original_offset": 179,
+          "scratch_offset": 216,
+          "old": "h8e",
+          "new": "abilityCategory"
+        },
+        {
+          "original_offset": 186,
+          "scratch_offset": 235,
+          "old": "E",
+          "new": "PartyMenuAbilityCategoryEntryAccess"
+        },
+        {
+          "original_offset": 306,
+          "scratch_offset": 389,
+          "old": "O",
+          "new": "PartyMenuAbilityCategoryListAccess"
+        },
+        {
+          "original_offset": 350,
+          "scratch_offset": 466,
+          "old": "O",
+          "new": "PartyMenuAbilityCategoryListAccess"
+        },
+        {
+          "original_offset": 353,
+          "scratch_offset": 502,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 387,
+          "scratch_offset": 544,
+          "old": "Q",
+          "new": "PartyMenuAbilityHelpContextAccess"
+        },
+        {
+          "original_offset": 390,
+          "scratch_offset": 579,
+          "old": "q",
+          "new": "context"
+        },
+        {
+          "original_offset": 429,
+          "scratch_offset": 624,
+          "old": "e218",
+          "new": "rowStorage"
+        },
+        {
+          "original_offset": 437,
+          "scratch_offset": 638,
+          "old": "Self",
+          "new": "PartyMenuAbilityCategoryWindowAccess"
+        },
+        {
+          "original_offset": 691,
+          "scratch_offset": 924,
+          "old": "Self",
+          "new": "PartyMenuAbilityCategoryWindowAccess"
+        },
+        {
+          "original_offset": 723,
+          "scratch_offset": 988,
+          "old": "t",
+          "new": "rowIndex"
+        },
+        {
+          "original_offset": 730,
+          "scratch_offset": 1002,
+          "old": "E",
+          "new": "PartyMenuAbilityCategoryEntryAccess"
+        },
+        {
+          "original_offset": 733,
+          "scratch_offset": 1039,
+          "old": "e",
+          "new": "categoryEntry"
+        },
+        {
+          "original_offset": 744,
+          "scratch_offset": 1062,
+          "old": "h",
+          "new": "abilityCategory"
+        },
+        {
+          "original_offset": 755,
+          "scratch_offset": 1087,
+          "old": "flag",
+          "new": "helpRequestGate"
+        },
+        {
+          "original_offset": 775,
+          "scratch_offset": 1118,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 793,
+          "scratch_offset": 1144,
+          "old": "t",
+          "new": "rowIndex"
+        },
+        {
+          "original_offset": 821,
+          "scratch_offset": 1179,
+          "old": "t",
+          "new": "rowIndex"
+        },
+        {
+          "original_offset": 831,
+          "scratch_offset": 1196,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 846,
+          "scratch_offset": 1219,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 861,
+          "scratch_offset": 1242,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 877,
+          "scratch_offset": 1266,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 892,
+          "scratch_offset": 1289,
+          "old": "o",
+          "new": "listChild"
+        },
+        {
+          "original_offset": 911,
+          "scratch_offset": 1316,
+          "old": "e",
+          "new": "categoryEntry"
+        },
+        {
+          "original_offset": 916,
+          "scratch_offset": 1333,
+          "old": "E",
+          "new": "PartyMenuAbilityCategoryEntryAccess"
+        },
+        {
+          "original_offset": 927,
+          "scratch_offset": 1378,
+          "old": "e218",
+          "new": "rowStorage"
+        },
+        {
+          "original_offset": 934,
+          "scratch_offset": 1391,
+          "old": "t",
+          "new": "rowIndex"
+        },
+        {
+          "original_offset": 949,
+          "scratch_offset": 1413,
+          "old": "h",
+          "new": "abilityCategory"
+        },
+        {
+          "original_offset": 953,
+          "scratch_offset": 1431,
+          "old": "e",
+          "new": "categoryEntry"
+        },
+        {
+          "original_offset": 956,
+          "scratch_offset": 1446,
+          "old": "h8e",
+          "new": "abilityCategory"
+        },
+        {
+          "original_offset": 965,
+          "scratch_offset": 1467,
+          "old": "flag",
+          "new": "helpRequestGate"
+        },
+        {
+          "original_offset": 1007,
+          "scratch_offset": 1520,
+          "old": "h",
+          "new": "abilityCategory"
+        },
+        {
+          "original_offset": 1025,
+          "scratch_offset": 1552,
+          "old": "q",
+          "new": "context"
+        },
+        {
+          "original_offset": 1028,
+          "scratch_offset": 1561,
+          "old": "hec",
+          "new": "viewCode"
+        },
+        {
+          "original_offset": 1052,
+          "scratch_offset": 1590,
+          "old": "b",
+          "new": "normalBrightness"
+        },
+        {
+          "original_offset": 1056,
+          "scratch_offset": 1609,
+          "old": "flag",
+          "new": "helpRequestGate"
+        },
+        {
+          "original_offset": 1074,
+          "scratch_offset": 1638,
+          "old": "e",
+          "new": "categoryEntry"
+        },
+        {
+          "original_offset": 1101,
+          "scratch_offset": 1677,
+          "old": "b",
+          "new": "normalBrightness"
+        },
+        {
+          "original_offset": 1130,
+          "scratch_offset": 1721,
+          "old": "h",
+          "new": "abilityCategory"
+        },
+        {
+          "original_offset": 1143,
+          "scratch_offset": 1748,
+          "old": "h",
+          "new": "abilityCategory"
+        },
+        {
+          "original_offset": 1168,
+          "scratch_offset": 1787,
+          "old": "b",
+          "new": "normalBrightness"
+        },
+        {
+          "original_offset": 1235,
+          "scratch_offset": 1869,
+          "old": "b",
+          "new": "normalBrightness"
+        },
+        {
+          "original_offset": 1281,
+          "scratch_offset": 1930,
+          "old": "flag",
+          "new": "helpRequestGate"
+        },
+        {
+          "original_offset": 1311,
+          "scratch_offset": 1971,
+          "old": "q",
+          "new": "context"
+        },
+        {
+          "original_offset": 1374,
+          "scratch_offset": 2040,
+          "old": "flag",
+          "new": "helpRequestGate"
+        },
+        {
+          "original_offset": 1437,
+          "scratch_offset": 2114,
+          "old": "q",
+          "new": "context"
+        },
+        {
+          "original_offset": 1440,
+          "scratch_offset": 2123,
+          "old": "h",
+          "new": "abilityCategory"
+        },
+        {
+          "original_offset": 1446,
+          "scratch_offset": 2143,
+          "old": "flag",
+          "new": "helpRequestGate"
+        }
+      ],
+      "byteexact_identifier_inverse": true
+    }
+  ],
+  "files_count": 10,
+  "identifier_edits": 405,
+  "Root_reports_tokens_AST_native_MATCH": true,
+  "receipt_verdict_sha256_field_is_author_early_component_not_peer_verdict": true,
+  "author_compiler_rebind_native_actions": 0
+}

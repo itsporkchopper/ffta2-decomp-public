@@ -1,0 +1,14 @@
+{
+  "status": "PRESERVED_NO_SOURCE_REPAIRS",
+  "limits": [
+    "BankedPanel default path has bare return in s32 C function; no return/prototype fix.",
+    "SetEntrySpriteAlpha remains a no-op scope owner; original omitted operands/literal-tail physical registers untouched.",
+    "Message request f6 stores rawu32 f into a one-bit field; other request word/flag meanings held, no enum/policy guesses.",
+    "UnitType handler optional callbacks retain each exact void/s32 and message-pointer prototype, early returns and list/parent task ordering.",
+    "Help c stays rawu32 numeric-or-pointer payload across view codes; no uniform ability ID or pointer repair.",
+    "Signed s8/one-bit declarations remain signed; negative/all-bits-set values and truncation are not booleans.",
+    "BuildEquipmentSet temporarily clears/restores unit+50 and overwrites samefive-u16 scratch before diff; no allocation/commit/deep copy guarantee.",
+    "Shared ca8 wider context remains canonically held; entries index signedcount+1 and all pointers/flags retain original unchecked behavior.",
+    "Partial hitrect byte arrays, padding-named gaps, raw list components and opaque flags remain unrenamed."
+  ]
+}

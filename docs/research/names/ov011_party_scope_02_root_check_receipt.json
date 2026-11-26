@@ -1,0 +1,44 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "0b55b28dc27005aeadb306bb653cb2d2c4fe4f2d62e09a5ba1702a86313035fa",
+  "verdict_sha256": "78ab0da625fec8ba1ae449df697b6abb3074081d6326236bfa0f2436144399f4",
+  "preceding_receipt_sha256": "759495069645238d61d54eab95d0510270e0377d6fe84848082af739cd38ed10",
+  "originals": {
+    "src/ov011/PartyMenu_HandleBankedPanelMessage.c": "b4c20d5074d6c74af90e1ef2c30ec7b047101c11339e7d1bf57c9727158d2433",
+    "src/ov011/PartyMenu_HandleUnitTypeListMessage.c": "51d6d99920b6d3198f5dab9c440c1968f97fa87756f19e247b95509acaeeaef7",
+    "src/ov011/PartyMenu_ProcessAbilitySlotSelection.c": "c124d59e8a7cf6c504a3300142b0b2b895cdd92d32238c15cfc7ca0a68b6d07e",
+    "src/ov011/PartyMenu_CreateMessageWindow.c": "615b5cd39a6df5dfb33ee5dcf5327f573c7753c166828671207c4e02b584aa8e",
+    "src/ov011/PartyMenu_BuildEquipmentSet.c": "2dcff3edb0703763204be53c01aecbc1e56e30d6349577ce0b0bebb14c86c979",
+    "src/ov011/MenuUnitSprite_CreateAnimationFromEntry.c": "b51f192ee0a63c74c8710f760516e08312448edbf467d4ee0847e480a83f8d07",
+    "src/ov011/PartyMenu_TryResumeListHitTesting.c": "26c2325716d8521e30ae4032b3c9e4ac2e3386a96a3bdbac5df0112eaaa063f0",
+    "src/ov011/PartyMenu_ResolveHelpContentKey.c": "95d9baf3622b3f9db8c04c15a2680caf44f885aa66b8c5e123ee9842d8f71615",
+    "src/ov011/PartyMenu_SetEntrySpriteWhiteColor.c": "d7ce593290534bbcf71733f45f108e0d887e3e9197cec5f44862fcc156a86cb3",
+    "src/ov011/PartyMenu_UpdateAbilityCategoryAndHelp.c": "f8f66330e0e3b030f94a12e804b7cb8195a8ca204461cda81f959bfe502ea8b4"
+  },
+  "scratch": {
+    "ov011/MenuUnitSprite_CreateAnimationFromEntry.c": "211804ecfe45b5ecea35559f0cf120394207df4420048aa9b9c714ec422677b6",
+    "ov011/PartyMenu_BuildEquipmentSet.c": "7c340d91b45bd6d015fd5cc0ef32e11eda1041a0ab4e0be24133ea4f3c925b0d",
+    "ov011/PartyMenu_CreateMessageWindow.c": "9550951944813cb5bcfd449c39a51c2e3984b5780e111db3203f434b7c7450dc",
+    "ov011/PartyMenu_HandleBankedPanelMessage.c": "6dded30da5fc96ab0139ad8338d6658a104593b3b3de4a76f93c960563e2069c",
+    "ov011/PartyMenu_HandleUnitTypeListMessage.c": "5a409b2198ab5365be25a839bf96fe18272b0e0a096837081f3eba8bc029533d",
+    "ov011/PartyMenu_ProcessAbilitySlotSelection.c": "fc3b9af3b063a515313ae2f59cdf4948c0a5a70a4a1ebf67ac03548e4dbab5a7",
+    "ov011/PartyMenu_ResolveHelpContentKey.c": "3edb5bac67b5db0d216d7d1377cd6c03f0c41130e921f95a3f93b0d2bcee05fb",
+    "ov011/PartyMenu_SetEntrySpriteWhiteColor.c": "479f489f20d60780021b22e13a97724d8f0ff0c08e76999b074040984793283d",
+    "ov011/PartyMenu_TryResumeListHitTesting.c": "d870cc76360b1a2506540846961f21576c20c76ac16875fc512199aebceca587",
+    "ov011/PartyMenu_UpdateAbilityCategoryAndHelp.c": "3ce3a6d1b87b1a2be8763a23b18c575e917c96d372eeb5d5185842d8e3ab8cb9"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch",
+  "sources": {
+    "src/ov011/MenuUnitSprite_CreateAnimationFromEntry.c": "211804ecfe45b5ecea35559f0cf120394207df4420048aa9b9c714ec422677b6",
+    "src/ov011/PartyMenu_BuildEquipmentSet.c": "7c340d91b45bd6d015fd5cc0ef32e11eda1041a0ab4e0be24133ea4f3c925b0d",
+    "src/ov011/PartyMenu_CreateMessageWindow.c": "9550951944813cb5bcfd449c39a51c2e3984b5780e111db3203f434b7c7450dc",
+    "src/ov011/PartyMenu_HandleBankedPanelMessage.c": "6dded30da5fc96ab0139ad8338d6658a104593b3b3de4a76f93c960563e2069c",
+    "src/ov011/PartyMenu_HandleUnitTypeListMessage.c": "5a409b2198ab5365be25a839bf96fe18272b0e0a096837081f3eba8bc029533d",
+    "src/ov011/PartyMenu_ProcessAbilitySlotSelection.c": "fc3b9af3b063a515313ae2f59cdf4948c0a5a70a4a1ebf67ac03548e4dbab5a7",
+    "src/ov011/PartyMenu_ResolveHelpContentKey.c": "3edb5bac67b5db0d216d7d1377cd6c03f0c41130e921f95a3f93b0d2bcee05fb",
+    "src/ov011/PartyMenu_SetEntrySpriteWhiteColor.c": "479f489f20d60780021b22e13a97724d8f0ff0c08e76999b074040984793283d",
+    "src/ov011/PartyMenu_TryResumeListHitTesting.c": "d870cc76360b1a2506540846961f21576c20c76ac16875fc512199aebceca587",
+    "src/ov011/PartyMenu_UpdateAbilityCategoryAndHelp.c": "3ce3a6d1b87b1a2be8763a23b18c575e917c96d372eeb5d5185842d8e3ab8cb9"
+  },
+  "log_sha256": "d36dab8a1101684ce8672621e4a35f05e7f414be00fc25b96989c02ba713a7e9"
+}

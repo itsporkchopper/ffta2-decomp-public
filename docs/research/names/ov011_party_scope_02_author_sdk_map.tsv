@@ -1,0 +1,98 @@
+function_symbol	scope	old	new	evidence
+PartyMenu_HandleBankedPanelMessage	type	Self	PartyMenuBankedPanelAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_HandleBankedPanelMessage	field:Self.f1d8	f1d8	updateCallback	Whole callback invoked for message3; exact void(void*) declaration and null gate retained.
+PartyMenu_HandleBankedPanelMessage	field:Self.f1dc	f1dc	cleanupCallback	Whole callback invoked before storage release for messages2/6; no full resource destruction guarantee.
+PartyMenu_HandleBankedPanelMessage	local:PartyMenu_HandleBankedPanelMessage:line35	p	bankHitRectBase	Pointer read fromp218; only base+0x40 is forwarded to HitRects register/unregister. No pointee extent or allocation/lifetime asserted.
+PartyMenu_HandleBankedPanelMessage	local:PartyMenu_HandleBankedPanelMessage:line42	p	bankHitRectBase	Pointer read fromp218; only base+0x40 is forwarded to HitRects register/unregister. No pointee extent or allocation/lifetime asserted.
+PartyMenu_HandleUnitTypeListMessage	type	Self	PartyMenuUnitTypeWindowAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_HandleUnitTypeListMessage	type	Obj7	PartyMenuUnitTypeListAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_HandleUnitTypeListMessage	type	Inner	PartyMenuTaskControlAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_HandleUnitTypeListMessage	type	Wrap	PartyMenuUnitTypeContextAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_HandleUnitTypeListMessage	field:Self.o7c	o7c	listChild	Whole pointer at7c used by UiList input/control and hit-test APIs.
+PartyMenu_HandleUnitTypeListMessage	field:Self.w84	w84	context	Whole common context pointer at84 supplied by certified InitConfiguredWindow; raw pointed-to gaps preserved.
+PartyMenu_HandleUnitTypeListMessage	field:Self.f1dc	f1dc	destroyMessageCallback	Whole callback invoked for message2 before storage free.
+PartyMenu_HandleUnitTypeListMessage	field:Self.f1e4	f1e4	indexedEventCallback	Whole callback takes self/message and returns directly for indexed control event1; no acceptance/selection policy inferred.
+PartyMenu_HandleUnitTypeListMessage	field:Self.f1e8	f1e8	beforeActionCallback	Whole void callback invoked after raw classification0x11 and before existing action helper; ordering and callback type unchanged.
+PartyMenu_HandleUnitTypeListMessage	field:Self.b1fc	b1fc	hitTestResumeGate	Whole s8 gate: reset when Help ready/closed and zero allows hit testing; literal6 initialization and signed values retained.
+PartyMenu_HandleUnitTypeListMessage	field:Self.b1fd	b1fd	selectionEventResult	Whole s8 cached return from existing event helper, shared with TryResumeListHitTesting; truncation/zero checks unchanged.
+PartyMenu_HandleUnitTypeListMessage	field:Self.h200	h200	repeatInputBits	Whole u16 receives raw Pad_GetRepeat value only on mask0x300 path; narrowing retained.
+PartyMenu_HandleUnitTypeListMessage	field:Wrap.p0	p0	task	Whole context-first pointer matches previously reviewed context task linkage; only task word8 is accessed here.
+PartyMenu_HandleUnitTypeListMessage	field:Wrap.wc8	wc8	sourceWindow	Whole pointer receives the exact self window on the existing control-action path; no new lifetime promise.
+PartyMenu_HandleUnitTypeListMessage	local:PartyMenu_HandleUnitTypeListMessage:line89	a	pressedInputBits	Pad_GetPressed result; touch panel test may overwrite with0x800, no raw key meanings assigned.
+PartyMenu_HandleUnitTypeListMessage	local:PartyMenu_HandleUnitTypeListMessage:line90	b	repeatInputBits	Raw Pad_GetRepeat result.
+PartyMenu_HandleUnitTypeListMessage	local:PartyMenu_HandleUnitTypeListMessage:line91	c	heldInputBits	Raw Pad_GetHeld result.
+PartyMenu_HandleUnitTypeListMessage	local:PartyMenu_HandleUnitTypeListMessage:line92	d	touchFlags	Raw Touch_GetFlags result; masks retained.
+PartyMenu_HandleUnitTypeListMessage	local:PartyMenu_HandleUnitTypeListMessage:line111	v	listInputGate	Exact result of ItemInfo_IsDetailTransitioning()==1 inversion copied to existing one-bit field; no broader bit policy asserted.
+PartyMenu_ProcessAbilitySlotSelection	type	Map	PartyMenuAbilityListGateAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_ProcessAbilitySlotSelection	type	Rec	PartyMenuAbilityContextAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_ProcessAbilitySlotSelection	type	Ent	PartyMenuAbilityEntryAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_ProcessAbilitySlotSelection	type	Self	PartyMenuAbilityWindowAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_ProcessAbilitySlotSelection	type	Arg	PartyMenuAbilitySelectionEvent	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_ProcessAbilitySlotSelection	field:Self.map	map	listChild	Whole pointer at7c; raw signed feedback bytes remain unnamed.
+PartyMenu_ProcessAbilitySlotSelection	field:Self.rec	rec	context	Whole pointer at84 shared with certified configured-window context.
+PartyMenu_ProcessAbilitySlotSelection	field:Self.w208	w208	abilityListMode	Whole signed32 raw ability-list branch selector;0x63/64/65 values and policies remain unclassified.
+PartyMenu_ProcessAbilitySlotSelection	field:Self.tab	tab	rowStorage	Whole byte pointer used for existing+0x84+signedIndex*12 row addressing; no header/array/tail ownership or bounds guarantee.
+PartyMenu_ProcessAbilitySlotSelection	field:Rec.h5ec	h5ec	viewCode	Whole u16 context dispatch selector, consistent with independently reviewed ProcessViewRequest; raw codes unchanged.
+PartyMenu_ProcessAbilitySlotSelection	field:Ent.h4	h4	abilityId	Whole u16 passed to Unit_PreviewEquipmentAbilityChange and same-row ApplyAbilitySlotSelection unit ability setters.
+PartyMenu_ProcessAbilitySlotSelection	field:Arg.w8	w8	rowIndex	Whole signed32 third event word used identically by certified ApplyAbilitySlotSelection; unchecked address arithmetic retained.
+PartyMenu_ProcessAbilitySlotSelection	param:PartyMenu_ProcessAbilitySlotSelection	arg	selectionEvent	Same existing event pointer forwarded to ApplyAbilitySlotSelection; no newly initialized or validated operands.
+PartyMenu_ProcessAbilitySlotSelection	local:PartyMenu_ProcessAbilitySlotSelection:line49	o	unit	Exact selected-entry pointer from PartyMenu_GetSelectedEntry, used by Unit property/preview APIs.
+PartyMenu_ProcessAbilitySlotSelection	local:PartyMenu_ProcessAbilitySlotSelection:line50	e	abilityEntry	Existing12-byte row access at raw storage+0x84+index*12; unnamed fields/tails unchanged.
+PartyMenu_ProcessAbilitySlotSelection	local:PartyMenu_ProcessAbilitySlotSelection:line51	v	abilityId	Value read from fullu16 entry ability field on mode0x64 path; no new enum or success guarantee.
+PartyMenu_CreateMessageWindow	type	Req	PartyMenuMessageWindowRequest	Private36-byte request passed intact to Obj_CreateMessageWindow; unknown request words/flags retained.
+PartyMenu_CreateMessageWindow	param:PartyMenu_CreateMessageWindow	a	messageId	Exact message ID passed to Msg_CopyRecord and certified control-code scanner.
+PartyMenu_CreateMessageWindow	param:PartyMenu_CreateMessageWindow	out	hasControl7Out	Optional output receives certified scanner result testing encoded control code7; not a gameplay/result classification.
+PartyMenu_CreateMessageWindow	local:PartyMenu_CreateMessageWindow:line29	s	request	Existing cleared36-byte message-window request; only identifiers change.
+PartyMenu_CreateMessageWindow	local:PartyMenu_CreateMessageWindow:line30	buf	messageRecord	Existing cleared16-byte record populated by Msg_CopyRecord and passed intact to Obj_CreateMessageWindow.
+PartyMenu_CreateMessageWindow	local:PartyMenu_CreateMessageWindow:line31	r	windowId	Exact signed32 object ID returned by Obj_CreateMessageWindow and passed to Obj_RequestOpenById.
+PartyMenu_BuildEquipmentSet	type	Self	PartyMenuEquipmentContextAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_BuildEquipmentSet	type	Obj	PartyMenuEquipmentAbilityAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_BuildEquipmentSet	field:Self.p	p	selectedEntryRecord	Whole pointer atcontext+6c supplies first unit entry; no array ownership/length guarantee.
+PartyMenu_BuildEquipmentSet	field:Obj.h50	h50	equipmentAbilityId	Whole u16 mirrors property0x29, temporarily cleared for equipment evaluation then restored; certified ApplyAbilitySlotSelection writes this ability ID after Unit_ClearEquipmentAbility.
+PartyMenu_BuildEquipmentSet	param:PartyMenu_BuildEquipmentSet	out	outEquipment	Existing fiveu16 compacted equipment destination, cleared10 bytes; no allocation/commit claim.
+PartyMenu_BuildEquipmentSet	local:PartyMenu_BuildEquipmentSet:line21	o	unit	Unit pointer is first selected-entry record pointer.
+PartyMenu_BuildEquipmentSet	local:PartyMenu_BuildEquipmentSet:line22	r	equipmentChanged	Set to1 when any of five current equipment IDs differs from the produced output; initialized0 and otherwise retained.
+PartyMenu_BuildEquipmentSet	local:PartyMenu_BuildEquipmentSet:line23	v	savedEquipmentAbilityId	Raw property0x29 narrowed tou16, used for temporary guard and restored to unit+0x50 unchanged.
+PartyMenu_BuildEquipmentSet	local:PartyMenu_BuildEquipmentSet:line24	buf	equipmentItems	Same fiveu16 scratch is first proposed equipment candidates, then overwritten by current10-byte equipment copy before comparison; both phases preserved.
+MenuUnitSprite_CreateAnimationFromEntry	type	Prim	MenuSpriteAnimationFlagsAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+MenuUnitSprite_CreateAnimationFromEntry	type	Ent	MenuSpriteEntryAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+MenuUnitSprite_CreateAnimationFromEntry	type	G	MenuSpriteContextAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+MenuUnitSprite_CreateAnimationFromEntry	field:Ent.p0	p0	unit	Whole entry pointer queried through Unit_GetProperty; no pointee lifetime/extent asserted.
+MenuUnitSprite_CreateAnimationFromEntry	field:Ent.p58	p58	animation	Whole animation handle from SpriteAnim_Create, with null gate and raw flags updates unchanged.
+MenuUnitSprite_CreateAnimationFromEntry	field:G.e8	e8	entries	Whole existing entry-base pointer, with signed bytecount+1 index unchanged; no count validation.
+MenuUnitSprite_CreateAnimationFromEntry	field:G.p10	p10	animationManager	Whole pointer forwarded to SpriteAnim_Create and registration helper, with existing factory/accessor provenance retained.
+MenuUnitSprite_CreateAnimationFromEntry	local:MenuUnitSprite_CreateAnimationFromEntry:line32	g	context	Existing address of canonical-heldca8 access context; private type alias does not approve whole-global ownership.
+MenuUnitSprite_CreateAnimationFromEntry	local:MenuUnitSprite_CreateAnimationFromEntry:line33	e	extraEntry	Existing element selected at raw signedcount+1; preserves original indexing without asserting a valid/in-bounds extra row.
+PartyMenu_TryResumeListHitTesting	type	Self	PartyMenuListResumeAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_TryResumeListHitTesting	field:Self.o	o	listChild	Whole child pointer forwarded to hit-test API after existing null/zero gates.
+PartyMenu_TryResumeListHitTesting	field:Self.b1fc	b1fc	hitTestResumeGate	Whole s8 copied from cached event result; exactly zero permits hit-test enable.
+PartyMenu_TryResumeListHitTesting	field:Self.b1fd	b1fd	selectionEventResult	Whole s8 cached event result copied to resume gate; consistent with handler+1fd store, no boolean or success meaning.
+PartyMenu_ResolveHelpContentKey	type	Arg	PartyMenuHelpEntryAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_ResolveHelpContentKey	type	Self	PartyMenuHelpContextAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_ResolveHelpContentKey	field:Self.p6c	p6c	selectedEntryRecord	Whole existing signed32 pointer carrier atcontext+6c supplies unit pointer; integer/pointer ABI retained.
+PartyMenu_ResolveHelpContentKey	field:Self.h5ec	h5ec	viewCode	Whole u16 branch selector matches established context view dispatcher; raw policies unchanged.
+PartyMenu_ResolveHelpContentKey	field:Arg.h6	h6	helpContentKey	Whole u16 is fallback returned help key in view6 after existing flag branches; no category/policy for flags or other fields.
+PartyMenu_ResolveHelpContentKey	param:PartyMenu_ResolveHelpContentKey	b	selectionCode	Raw signed32 selection/control code used by view-specific offset/index branches; no named enum or bounds validation.
+PartyMenu_ResolveHelpContentKey	local:PartyMenu_ResolveHelpContentKey:line28	r	helpContentKey	Returned u16 key initialized0xffff and conditionally assigned by existing branches; overflow/sentinel unchanged.
+PartyMenu_ResolveHelpContentKey	local:PartyMenu_ResolveHelpContentKey:line59	v	abilityId	Exact u16 from unit property0x28/29 used for existing zero-vs-key-offset mapping; no new enum.
+PartyMenu_ResolveHelpContentKey	local:PartyMenu_ResolveHelpContentKey:line68	v	abilityId	Exact u16 from unit property0x28/29 used for existing zero-vs-key-offset mapping; no new enum.
+PartyMenu_ResolveHelpContentKey	local:PartyMenu_ResolveHelpContentKey:line100	a	helpEntry	Existing view6 casts the rawu32 content operand to this record; all other payload modes/type quirks unchanged.
+PartyMenu_SetEntrySpriteWhiteColor	type	Self	MenuSpriteWhiteColorEntryAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_SetEntrySpriteWhiteColor	field:Self.p0	p0	unit	Whole pointer passed to Unit_GetProperty8 flag test;0x200 meaning remains raw.
+PartyMenu_SetEntrySpriteWhiteColor	field:Self.p58	p58	animation	Whole existing animation pointer used only as null guard before writing embedded sprite instance color.
+PartyMenu_SetEntrySpriteWhiteColor	param:fl	o	unit	Unit pointer forwarded to Unit_GetProperty8.
+PartyMenu_SetEntrySpriteWhiteColor	param:fl	m	flagMask	Whole raw mask ANDed with property8; no enum/flag policy assigned.
+PartyMenu_UpdateAbilityCategoryAndHelp	type	Q	PartyMenuAbilityHelpContextAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_UpdateAbilityCategoryAndHelp	type	E	PartyMenuAbilityCategoryEntryAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_UpdateAbilityCategoryAndHelp	type	O	PartyMenuAbilityCategoryListAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_UpdateAbilityCategoryAndHelp	type	Self	PartyMenuAbilityCategoryWindowAccess	Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.
+PartyMenu_UpdateAbilityCategoryAndHelp	field:Self.o	o	listChild	Whole optional list pointer used to compute row index; exact raw grid components remain unchanged.
+PartyMenu_UpdateAbilityCategoryAndHelp	field:Self.q	q	context	Whole common context pointer forwarded to help receiver; no whole object extent claim.
+PartyMenu_UpdateAbilityCategoryAndHelp	field:Self.e218	e218	rowStorage	Whole byte pointer base for unchanged index*0x94 entry addressing; full array/header ownership not assumed.
+PartyMenu_UpdateAbilityCategoryAndHelp	field:Q.hec	hec	viewCode	Whole u16 context selector compares rawcode5; dispatcher relation preserved.
+PartyMenu_UpdateAbilityCategoryAndHelp	field:E.h8e	h8e	abilityCategory	Whole u16 forwarded to ItemInfo_SetAbilityCategory and help selection operand; raw values0x60/62 remain unclassified.
+PartyMenu_UpdateAbilityCategoryAndHelp	local:PartyMenu_UpdateAbilityCategoryAndHelp:line41	t	rowIndex	Exact list-position expression, or0 for null child, selects unchanged0x94-byte entry view; no in-bounds guarantee.
+PartyMenu_UpdateAbilityCategoryAndHelp	local:PartyMenu_UpdateAbilityCategoryAndHelp:line42	e	categoryEntry	Existing record access for selected row; raw h8c and gaps remain unnamed.
+PartyMenu_UpdateAbilityCategoryAndHelp	local:PartyMenu_UpdateAbilityCategoryAndHelp:line43	h	abilityCategory	Exact u16 supplied to ItemInfo_SetAbilityCategory and help receiver.
+PartyMenu_UpdateAbilityCategoryAndHelp	local:PartyMenu_UpdateAbilityCategoryAndHelp:line44	flag	helpRequestGate	Raw0/1 fourth operand of certified help receiver; message8003 and closed-help policy paths retained.
+PartyMenu_UpdateAbilityCategoryAndHelp	local:PartyMenu_UpdateAbilityCategoryAndHelp:line55	b	normalBrightness	Raw0/1 forwarded to UiTextPanel_SetNormalBrightnessById after existing h8c/category checks.

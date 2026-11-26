@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "original_screen": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/prior_scope_screen.json",
+    "sha256": "85c3c1e00bb6fbb34689115aa1a8e73af405ad4c1d8b761c1621f62af51ba989",
+    "bytes": 9588
+  },
+  "all_observation_files": 52,
+  "observation_rows": 8694,
+  "durable_primary_maps": 50,
+  "durable_primary_rows": 8475,
+  "duplicate_observations": [
+    "save_menu_locals_01_map_proposed.tsv",
+    "worldmap_locals_01_semantic_plan.tsv"
+  ],
+  "selected_owner_hits": []
+}

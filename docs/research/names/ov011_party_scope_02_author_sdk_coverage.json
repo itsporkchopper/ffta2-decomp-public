@@ -1,0 +1,1765 @@
+{
+  "status": "ACCOUNTED_ALL212",
+  "primary_selected": 97,
+  "associated_tag_observations": 2,
+  "retained": [
+    {
+      "observation_index": 0,
+      "owner": "PartyMenu_SetEntrySpriteAlpha",
+      "scope": "param:PartyMenu_SetEntrySpriteAlpha",
+      "old": "self",
+      "type": "u8 *",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_SetEntrySpriteAlpha.decls.tsv",
+        "sha256": "a041a1af3e3b8913c6a14e48c64aa3e44b41b515456a420160aceb20a1e50ba9",
+        "bytes": 155
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 1,
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "field:Self.pad0",
+      "old": "pad0",
+      "type": "u8[136]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleBankedPanelMessage.decls.tsv",
+        "sha256": "4ced36f8f06760b3e1b757d5fd3ff72f8d6247f86797548c80ab4e885095c816",
+        "bytes": 1015
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 2,
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "field:Self.x88",
+      "old": "x88",
+      "type": "u8[336]",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleBankedPanelMessage.decls.tsv",
+        "sha256": "4ced36f8f06760b3e1b757d5fd3ff72f8d6247f86797548c80ab4e885095c816",
+        "bytes": 1015
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 5,
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "field:Self.pad1e0",
+      "old": "pad1e0",
+      "type": "u8[56]",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleBankedPanelMessage.decls.tsv",
+        "sha256": "4ced36f8f06760b3e1b757d5fd3ff72f8d6247f86797548c80ab4e885095c816",
+        "bytes": 1015
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 6,
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "field:Self.p218",
+      "old": "p218",
+      "type": "u8 *",
+      "cli_line": 7,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleBankedPanelMessage.decls.tsv",
+        "sha256": "4ced36f8f06760b3e1b757d5fd3ff72f8d6247f86797548c80ab4e885095c816",
+        "bytes": 1015
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 7,
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "field:Self.pad0f",
+      "old": "pad0f",
+      "type": "s32",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleBankedPanelMessage.decls.tsv",
+        "sha256": "4ced36f8f06760b3e1b757d5fd3ff72f8d6247f86797548c80ab4e885095c816",
+        "bytes": 1015
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 8,
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "field:Self.f19",
+      "old": "f19",
+      "type": "s32",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleBankedPanelMessage.decls.tsv",
+        "sha256": "4ced36f8f06760b3e1b757d5fd3ff72f8d6247f86797548c80ab4e885095c816",
+        "bytes": 1015
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 10,
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "param:PartyMenu_HandleBankedPanelMessage",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 11,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleBankedPanelMessage.decls.tsv",
+        "sha256": "4ced36f8f06760b3e1b757d5fd3ff72f8d6247f86797548c80ab4e885095c816",
+        "bytes": 1015
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 11,
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "param:PartyMenu_HandleBankedPanelMessage",
+      "old": "msg",
+      "type": "s32 *",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleBankedPanelMessage.decls.tsv",
+        "sha256": "4ced36f8f06760b3e1b757d5fd3ff72f8d6247f86797548c80ab4e885095c816",
+        "bytes": 1015
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 15,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Obj7.pad0",
+      "old": "pad0",
+      "type": "u8[196]",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 16,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Obj7.pad",
+      "old": "pad",
+      "type": "u32",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 17,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Obj7.f5",
+      "old": "f5",
+      "type": "u32",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 19,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Inner.w0",
+      "old": "w0",
+      "type": "u32",
+      "cli_line": 7,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 20,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Inner.w4",
+      "old": "w4",
+      "type": "u32",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 21,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Inner.w8",
+      "old": "w8",
+      "type": "u32",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 24,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Wrap.pad4",
+      "old": "pad4",
+      "type": "u8[196]",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 28,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.pad0",
+      "old": "pad0",
+      "type": "u8[124]",
+      "cli_line": 16,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 30,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.w80",
+      "old": "w80",
+      "type": "u32",
+      "cli_line": 18,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 32,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.x88",
+      "old": "x88",
+      "type": "u8[340]",
+      "cli_line": 20,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 34,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.w1e0",
+      "old": "w1e0",
+      "type": "u32",
+      "cli_line": 22,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 37,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.pad1ec",
+      "old": "pad1ec",
+      "type": "u8[16]",
+      "cli_line": 25,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 40,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.pad1fe",
+      "old": "pad1fe",
+      "type": "u8[2]",
+      "cli_line": 28,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 43,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "param:PartyMenu_HandleUnitTypeListMessage",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 31,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 44,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "param:PartyMenu_HandleUnitTypeListMessage",
+      "old": "msg",
+      "type": "u32 *",
+      "cli_line": 32,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 50,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Map.pad0",
+      "old": "pad0",
+      "type": "u8[185]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 51,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Map.b9",
+      "old": "b9",
+      "type": "s8",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 52,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Map.ba",
+      "old": "ba",
+      "type": "s8",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 54,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Rec.pad0",
+      "old": "pad0",
+      "type": "u8[1516]",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 57,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Ent.w0",
+      "old": "w0",
+      "type": "u32",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 59,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Ent.h6",
+      "old": "h6",
+      "type": "u16",
+      "cli_line": 11,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 60,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Ent.pad8",
+      "old": "pad8",
+      "type": "s32",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 61,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Ent.f17",
+      "old": "f17",
+      "type": "s32",
+      "cli_line": 13,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 63,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Self.pad0",
+      "old": "pad0",
+      "type": "u8[124]",
+      "cli_line": 15,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 65,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Self.pad80",
+      "old": "pad80",
+      "type": "u8[4]",
+      "cli_line": 17,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 67,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Self.pad88",
+      "old": "pad88",
+      "type": "u8[384]",
+      "cli_line": 19,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 69,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Self.pad20c",
+      "old": "pad20c",
+      "type": "u8[6]",
+      "cli_line": 21,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 70,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Self.h212",
+      "old": "h212",
+      "type": "u16",
+      "cli_line": 22,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 71,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Self.pad214",
+      "old": "pad214",
+      "type": "u8[4]",
+      "cli_line": 23,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 74,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Arg.w0",
+      "old": "w0",
+      "type": "u32",
+      "cli_line": 26,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 75,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Arg.w4",
+      "old": "w4",
+      "type": "u32",
+      "cli_line": 27,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 78,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "param:PartyMenu_ProcessAbilitySlotSelection",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 30,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 83,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.w0",
+      "old": "w0",
+      "type": "u32",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 84,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.w4",
+      "old": "w4",
+      "type": "u32",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 85,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.w8",
+      "old": "w8",
+      "type": "u32",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 86,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.wc",
+      "old": "wc",
+      "type": "u32",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 87,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.h10",
+      "old": "h10",
+      "type": "s16",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 88,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.h12",
+      "old": "h12",
+      "type": "s16",
+      "cli_line": 7,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 89,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.w14",
+      "old": "w14",
+      "type": "u32",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 90,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.w18",
+      "old": "w18",
+      "type": "u32",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 91,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.w1c",
+      "old": "w1c",
+      "type": "u32",
+      "cli_line": 10,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 92,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.f0",
+      "old": "f0",
+      "type": "u32",
+      "cli_line": 11,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 93,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.f1",
+      "old": "f1",
+      "type": "u32",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 94,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.f2",
+      "old": "f2",
+      "type": "u32",
+      "cli_line": 13,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 95,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.f3",
+      "old": "f3",
+      "type": "u32",
+      "cli_line": 14,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 96,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.f4",
+      "old": "f4",
+      "type": "u32",
+      "cli_line": 15,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 97,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.f5",
+      "old": "f5",
+      "type": "u32",
+      "cli_line": 16,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 98,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.f6",
+      "old": "f6",
+      "type": "u32",
+      "cli_line": 17,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 102,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "param:PartyMenu_CreateMessageWindow",
+      "old": "f",
+      "type": "u32",
+      "cli_line": 21,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Raw selector/flag or mixed numeric/pointer payload lacks a uniform proved role; retain exact ABI and spelling."
+    },
+    {
+      "observation_index": 103,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "param:PartyMenu_CreateMessageWindow",
+      "old": "flags",
+      "type": "u32",
+      "cli_line": 22,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 104,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "param:PartyMenu_CreateMessageWindow",
+      "old": "e",
+      "type": "u32",
+      "cli_line": 23,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Raw selector/flag or mixed numeric/pointer payload lacks a uniform proved role; retain exact ABI and spelling."
+    },
+    {
+      "observation_index": 108,
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "scope": "field:Self.pad0",
+      "old": "pad0",
+      "type": "u8[108]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_BuildEquipmentSet.decls.tsv",
+        "sha256": "55cc2d6a10b0a6839c911e4469d6e6f8a92a21e56897e3fc239928a209a6347f",
+        "bytes": 991
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 111,
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "scope": "field:Obj.pad0",
+      "old": "pad0",
+      "type": "u8[80]",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_BuildEquipmentSet.decls.tsv",
+        "sha256": "55cc2d6a10b0a6839c911e4469d6e6f8a92a21e56897e3fc239928a209a6347f",
+        "bytes": 991
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 114,
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "scope": "param:PartyMenu_BuildEquipmentSet",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_BuildEquipmentSet.decls.tsv",
+        "sha256": "55cc2d6a10b0a6839c911e4469d6e6f8a92a21e56897e3fc239928a209a6347f",
+        "bytes": 991
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 120,
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "scope": "local:PartyMenu_BuildEquipmentSet:line25",
+      "old": "i",
+      "type": "s32",
+      "cli_line": 14,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_BuildEquipmentSet.decls.tsv",
+        "sha256": "55cc2d6a10b0a6839c911e4469d6e6f8a92a21e56897e3fc239928a209a6347f",
+        "bytes": 991
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 121,
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "scope": "local:PartyMenu_BuildEquipmentSet:line25",
+      "old": "k",
+      "type": "s32",
+      "cli_line": 15,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_BuildEquipmentSet.decls.tsv",
+        "sha256": "55cc2d6a10b0a6839c911e4469d6e6f8a92a21e56897e3fc239928a209a6347f",
+        "bytes": 991
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 122,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:Prim.pad0",
+      "old": "pad0",
+      "type": "u8[324]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 123,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:Prim.w144",
+      "old": "w144",
+      "type": "u32",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 126,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:Ent.pad4",
+      "old": "pad4",
+      "type": "u8[84]",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 128,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:Ent.pad5c",
+      "old": "pad5c",
+      "type": "u8[16]",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 129,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:Ent.h6c",
+      "old": "h6c",
+      "type": "u16",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 130,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:Ent.pad6e",
+      "old": "pad6e",
+      "type": "u8[2]",
+      "cli_line": 10,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 132,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[8]",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 134,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:G.pad0c",
+      "old": "pad0c",
+      "type": "u8[4]",
+      "cli_line": 14,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 136,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:G.pad14",
+      "old": "pad14",
+      "type": "u8[305]",
+      "cli_line": 16,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 138,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "param:MenuUnitSprite_CreateAnimationFromEntry",
+      "old": "self",
+      "type": "Ent *",
+      "cli_line": 18,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 139,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "param:MenuUnitSprite_CreateAnimationFromEntry",
+      "old": "a",
+      "type": "u32",
+      "cli_line": 19,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Raw selector/flag or mixed numeric/pointer payload lacks a uniform proved role; retain exact ABI and spelling."
+    },
+    {
+      "observation_index": 142,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line34",
+      "old": "r",
+      "type": "u32",
+      "cli_line": 22,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Local reused across unit-property selector and resource-result phases; no uniform narrower role claimed."
+    },
+    {
+      "observation_index": 143,
+      "owner": "PartyMenu_TryResumeListHitTesting",
+      "scope": "field:Self.pad0",
+      "old": "pad0",
+      "type": "u8[124]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_TryResumeListHitTesting.decls.tsv",
+        "sha256": "3b193b44da4bc332d2b56f8016636376a5c83c21809030351ac7f71e9c2156b3",
+        "bytes": 525
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 145,
+      "owner": "PartyMenu_TryResumeListHitTesting",
+      "scope": "field:Self.pad80",
+      "old": "pad80",
+      "type": "u8[380]",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_TryResumeListHitTesting.decls.tsv",
+        "sha256": "3b193b44da4bc332d2b56f8016636376a5c83c21809030351ac7f71e9c2156b3",
+        "bytes": 525
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 149,
+      "owner": "PartyMenu_TryResumeListHitTesting",
+      "scope": "param:PartyMenu_TryResumeListHitTesting",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_TryResumeListHitTesting.decls.tsv",
+        "sha256": "3b193b44da4bc332d2b56f8016636376a5c83c21809030351ac7f71e9c2156b3",
+        "bytes": 525
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 150,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.w0",
+      "old": "w0",
+      "type": "u32",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 151,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.h4",
+      "old": "h4",
+      "type": "u16",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 153,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.w8",
+      "old": "w8",
+      "type": "u32",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 154,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.pad",
+      "old": "pad",
+      "type": "s32",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 155,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.f9",
+      "old": "f9",
+      "type": "s32",
+      "cli_line": 7,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 156,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.f10",
+      "old": "f10",
+      "type": "s32",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 157,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.pad2",
+      "old": "pad2",
+      "type": "s32",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 158,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.f14",
+      "old": "f14",
+      "type": "s32",
+      "cli_line": 10,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 159,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.f15",
+      "old": "f15",
+      "type": "s32",
+      "cli_line": 11,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 160,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.f16",
+      "old": "f16",
+      "type": "s32",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 162,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Self.pad0",
+      "old": "pad0",
+      "type": "u8[108]",
+      "cli_line": 14,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 164,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Self.pad70",
+      "old": "pad70",
+      "type": "u8[1404]",
+      "cli_line": 16,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 167,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "param:PartyMenu_ResolveHelpContentKey",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 19,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 169,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "param:PartyMenu_ResolveHelpContentKey",
+      "old": "c",
+      "type": "u32",
+      "cli_line": 21,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Raw selector/flag or mixed numeric/pointer payload lacks a uniform proved role; retain exact ABI and spelling."
+    },
+    {
+      "observation_index": 175,
+      "owner": "PartyMenu_SetEntrySpriteWhiteColor",
+      "scope": "field:Self.pad4",
+      "old": "pad4",
+      "type": "u8[84]",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_SetEntrySpriteWhiteColor.decls.tsv",
+        "sha256": "40bf25fca1825cb2f15f2f775d2f4eda617341e1f47652c060d53fd1fdb8daab",
+        "bytes": 515
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 180,
+      "owner": "PartyMenu_SetEntrySpriteWhiteColor",
+      "scope": "param:PartyMenu_SetEntrySpriteWhiteColor",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_SetEntrySpriteWhiteColor.decls.tsv",
+        "sha256": "40bf25fca1825cb2f15f2f775d2f4eda617341e1f47652c060d53fd1fdb8daab",
+        "bytes": 515
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 181,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:Q.pad0",
+      "old": "pad0",
+      "type": "u8[1516]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 183,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:Q.pad5ee",
+      "old": "pad5ee",
+      "type": "u8[50]",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 184,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:Q.f0",
+      "old": "f0",
+      "type": "s32",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 186,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:E.pad0",
+      "old": "pad0",
+      "type": "u8[140]",
+      "cli_line": 7,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 187,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:E.h8c",
+      "old": "h8c",
+      "type": "u16",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 190,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:O.pad0",
+      "old": "pad0",
+      "type": "u8[158]",
+      "cli_line": 11,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 191,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:O.h9e",
+      "old": "h9e",
+      "type": "s16",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 192,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:O.ha0",
+      "old": "ha0",
+      "type": "s16",
+      "cli_line": 13,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 193,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:O.ha2",
+      "old": "ha2",
+      "type": "s16",
+      "cli_line": 14,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 194,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:O.ha4",
+      "old": "ha4",
+      "type": "s16",
+      "cli_line": 15,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 195,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:O.ha6",
+      "old": "ha6",
+      "type": "s16",
+      "cli_line": 16,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 196,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:O.ha8",
+      "old": "ha8",
+      "type": "s16",
+      "cli_line": 17,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 198,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:Self.pad0",
+      "old": "pad0",
+      "type": "u8[124]",
+      "cli_line": 19,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 200,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:Self.pad80",
+      "old": "pad80",
+      "type": "u8[4]",
+      "cli_line": 21,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 202,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:Self.pad88",
+      "old": "pad88",
+      "type": "u8[400]",
+      "cli_line": 23,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 205,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "param:PartyMenu_UpdateAbilityCategoryAndHelp",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 26,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 206,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "param:PartyMenu_UpdateAbilityCategoryAndHelp",
+      "old": "msg",
+      "type": "u32 *",
+      "cli_line": 27,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    }
+  ],
+  "source_owners": [
+    {
+      "path": "src/ov011/PartyMenu_SetEntrySpriteAlpha.c",
+      "sha256": "abfa4445dcda1cfca440eeb8ad496a1c3deb7badbab0425e88e8fde00c0ad6df",
+      "bytes": 154
+    },
+    {
+      "path": "src/ov011/PartyMenu_HandleBankedPanelMessage.c",
+      "sha256": "b4c20d5074d6c74af90e1ef2c30ec7b047101c11339e7d1bf57c9727158d2433",
+      "bytes": 1457
+    },
+    {
+      "path": "src/ov011/PartyMenu_HandleUnitTypeListMessage.c",
+      "sha256": "51d6d99920b6d3198f5dab9c440c1968f97fa87756f19e247b95509acaeeaef7",
+      "bytes": 4540
+    },
+    {
+      "path": "src/ov011/PartyMenu_ProcessAbilitySlotSelection.c",
+      "sha256": "c124d59e8a7cf6c504a3300142b0b2b895cdd92d32238c15cfc7ca0a68b6d07e",
+      "bytes": 1981
+    },
+    {
+      "path": "src/ov011/PartyMenu_CreateMessageWindow.c",
+      "sha256": "615b5cd39a6df5dfb33ee5dcf5327f573c7753c166828671207c4e02b584aa8e",
+      "bytes": 1212
+    },
+    {
+      "path": "src/ov011/PartyMenu_BuildEquipmentSet.c",
+      "sha256": "2dcff3edb0703763204be53c01aecbc1e56e30d6349577ce0b0bebb14c86c979",
+      "bytes": 1356
+    },
+    {
+      "path": "src/ov011/MenuUnitSprite_CreateAnimationFromEntry.c",
+      "sha256": "b51f192ee0a63c74c8710f760516e08312448edbf467d4ee0847e480a83f8d07",
+      "bytes": 1050
+    },
+    {
+      "path": "src/ov011/PartyMenu_TryResumeListHitTesting.c",
+      "sha256": "26c2325716d8521e30ae4032b3c9e4ac2e3386a96a3bdbac5df0112eaaa063f0",
+      "bytes": 403
+    },
+    {
+      "path": "src/ov011/PartyMenu_ShowAbilityGroupMessagePanel.c",
+      "sha256": "d76a859b9b33b0837d42c435ea8131f4c4347c5af5f318c912d3c078efc375d1",
+      "bytes": 278
+    },
+    {
+      "path": "src/ov011/PartyMenu_ResolveHelpContentKey.c",
+      "sha256": "95d9baf3622b3f9db8c04c15a2680caf44f885aa66b8c5e123ee9842d8f71615",
+      "bytes": 2475
+    },
+    {
+      "path": "src/ov011/PartyMenu_SetEntrySpriteWhiteColor.c",
+      "sha256": "d7ce593290534bbcf71733f45f108e0d887e3e9197cec5f44862fcc156a86cb3",
+      "bytes": 458
+    },
+    {
+      "path": "src/ov011/PartyMenu_UpdateAbilityCategoryAndHelp.c",
+      "sha256": "f8f66330e0e3b030f94a12e804b7cb8195a8ca204461cda81f959bfe502ea8b4",
+      "bytes": 1458
+    }
+  ],
+  "selected_count": 99
+}

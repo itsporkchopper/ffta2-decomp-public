@@ -1,0 +1,4909 @@
+{
+  "status": "PASS",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/map.tsv",
+    "sha256": "0b55b28dc27005aeadb306bb653cb2d2c4fe4f2d62e09a5ba1702a86313035fa",
+    "bytes": 17950
+  },
+  "root_check_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/root_check/receipt.json",
+    "sha256": "f7ebe90e66e259b3e383b8e5dfa1d9fdafd20284b801a93705c150009ca76ad1",
+    "bytes": 4186
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/final_metadata.json",
+    "sha256": "882beb4523ad3712e6cc8ab3af3b64391472c56e500503ff37812d94e5bc21a8",
+    "bytes": 5003
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/inventory.tsv",
+    "sha256": "26d2103bcdf7a3d8dd40cd4dfd184f0056286b6d4f353a2200ede66c54b6c68e",
+    "bytes": 45828
+  },
+  "inventory_artifacts": 240,
+  "primary": 97,
+  "total_cli_observations": 212,
+  "selected_cli_observations": 99,
+  "retained": [
+    {
+      "observation_index": 0,
+      "owner": "PartyMenu_SetEntrySpriteAlpha",
+      "scope": "param:PartyMenu_SetEntrySpriteAlpha",
+      "old": "self",
+      "type": "u8 *",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_SetEntrySpriteAlpha.decls.tsv",
+        "sha256": "a041a1af3e3b8913c6a14e48c64aa3e44b41b515456a420160aceb20a1e50ba9",
+        "bytes": 155
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 1,
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "field:Self.pad0",
+      "old": "pad0",
+      "type": "u8[136]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleBankedPanelMessage.decls.tsv",
+        "sha256": "4ced36f8f06760b3e1b757d5fd3ff72f8d6247f86797548c80ab4e885095c816",
+        "bytes": 1015
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 2,
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "field:Self.x88",
+      "old": "x88",
+      "type": "u8[336]",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleBankedPanelMessage.decls.tsv",
+        "sha256": "4ced36f8f06760b3e1b757d5fd3ff72f8d6247f86797548c80ab4e885095c816",
+        "bytes": 1015
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 5,
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "field:Self.pad1e0",
+      "old": "pad1e0",
+      "type": "u8[56]",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleBankedPanelMessage.decls.tsv",
+        "sha256": "4ced36f8f06760b3e1b757d5fd3ff72f8d6247f86797548c80ab4e885095c816",
+        "bytes": 1015
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 6,
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "field:Self.p218",
+      "old": "p218",
+      "type": "u8 *",
+      "cli_line": 7,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleBankedPanelMessage.decls.tsv",
+        "sha256": "4ced36f8f06760b3e1b757d5fd3ff72f8d6247f86797548c80ab4e885095c816",
+        "bytes": 1015
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 7,
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "field:Self.pad0f",
+      "old": "pad0f",
+      "type": "s32",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleBankedPanelMessage.decls.tsv",
+        "sha256": "4ced36f8f06760b3e1b757d5fd3ff72f8d6247f86797548c80ab4e885095c816",
+        "bytes": 1015
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 8,
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "field:Self.f19",
+      "old": "f19",
+      "type": "s32",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleBankedPanelMessage.decls.tsv",
+        "sha256": "4ced36f8f06760b3e1b757d5fd3ff72f8d6247f86797548c80ab4e885095c816",
+        "bytes": 1015
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 10,
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "param:PartyMenu_HandleBankedPanelMessage",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 11,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleBankedPanelMessage.decls.tsv",
+        "sha256": "4ced36f8f06760b3e1b757d5fd3ff72f8d6247f86797548c80ab4e885095c816",
+        "bytes": 1015
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 11,
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "param:PartyMenu_HandleBankedPanelMessage",
+      "old": "msg",
+      "type": "s32 *",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleBankedPanelMessage.decls.tsv",
+        "sha256": "4ced36f8f06760b3e1b757d5fd3ff72f8d6247f86797548c80ab4e885095c816",
+        "bytes": 1015
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 15,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Obj7.pad0",
+      "old": "pad0",
+      "type": "u8[196]",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 16,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Obj7.pad",
+      "old": "pad",
+      "type": "u32",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 17,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Obj7.f5",
+      "old": "f5",
+      "type": "u32",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 19,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Inner.w0",
+      "old": "w0",
+      "type": "u32",
+      "cli_line": 7,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 20,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Inner.w4",
+      "old": "w4",
+      "type": "u32",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 21,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Inner.w8",
+      "old": "w8",
+      "type": "u32",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 24,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Wrap.pad4",
+      "old": "pad4",
+      "type": "u8[196]",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 28,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.pad0",
+      "old": "pad0",
+      "type": "u8[124]",
+      "cli_line": 16,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 30,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.w80",
+      "old": "w80",
+      "type": "u32",
+      "cli_line": 18,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 32,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.x88",
+      "old": "x88",
+      "type": "u8[340]",
+      "cli_line": 20,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 34,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.w1e0",
+      "old": "w1e0",
+      "type": "u32",
+      "cli_line": 22,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 37,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.pad1ec",
+      "old": "pad1ec",
+      "type": "u8[16]",
+      "cli_line": 25,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 40,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.pad1fe",
+      "old": "pad1fe",
+      "type": "u8[2]",
+      "cli_line": 28,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 43,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "param:PartyMenu_HandleUnitTypeListMessage",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 31,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 44,
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "param:PartyMenu_HandleUnitTypeListMessage",
+      "old": "msg",
+      "type": "u32 *",
+      "cli_line": 32,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_HandleUnitTypeListMessage.decls.tsv",
+        "sha256": "912809d12c43c3d64a249fb151702629e2791dfffa6a99347de7a3c97cea610c",
+        "bytes": 2534
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 50,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Map.pad0",
+      "old": "pad0",
+      "type": "u8[185]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 51,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Map.b9",
+      "old": "b9",
+      "type": "s8",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 52,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Map.ba",
+      "old": "ba",
+      "type": "s8",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 54,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Rec.pad0",
+      "old": "pad0",
+      "type": "u8[1516]",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 57,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Ent.w0",
+      "old": "w0",
+      "type": "u32",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 59,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Ent.h6",
+      "old": "h6",
+      "type": "u16",
+      "cli_line": 11,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 60,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Ent.pad8",
+      "old": "pad8",
+      "type": "s32",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 61,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Ent.f17",
+      "old": "f17",
+      "type": "s32",
+      "cli_line": 13,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 63,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Self.pad0",
+      "old": "pad0",
+      "type": "u8[124]",
+      "cli_line": 15,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 65,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Self.pad80",
+      "old": "pad80",
+      "type": "u8[4]",
+      "cli_line": 17,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 67,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Self.pad88",
+      "old": "pad88",
+      "type": "u8[384]",
+      "cli_line": 19,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 69,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Self.pad20c",
+      "old": "pad20c",
+      "type": "u8[6]",
+      "cli_line": 21,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 70,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Self.h212",
+      "old": "h212",
+      "type": "u16",
+      "cli_line": 22,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 71,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Self.pad214",
+      "old": "pad214",
+      "type": "u8[4]",
+      "cli_line": 23,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 74,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Arg.w0",
+      "old": "w0",
+      "type": "u32",
+      "cli_line": 26,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 75,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Arg.w4",
+      "old": "w4",
+      "type": "u32",
+      "cli_line": 27,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 78,
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "param:PartyMenu_ProcessAbilitySlotSelection",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 30,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ProcessAbilitySlotSelection.decls.tsv",
+        "sha256": "e629fcb5743798a74239ba38acc59d0086e6fe127663c92a7e36997be1e6f836",
+        "bytes": 2289
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 83,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.w0",
+      "old": "w0",
+      "type": "u32",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 84,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.w4",
+      "old": "w4",
+      "type": "u32",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 85,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.w8",
+      "old": "w8",
+      "type": "u32",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 86,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.wc",
+      "old": "wc",
+      "type": "u32",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 87,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.h10",
+      "old": "h10",
+      "type": "s16",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 88,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.h12",
+      "old": "h12",
+      "type": "s16",
+      "cli_line": 7,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 89,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.w14",
+      "old": "w14",
+      "type": "u32",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 90,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.w18",
+      "old": "w18",
+      "type": "u32",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 91,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.w1c",
+      "old": "w1c",
+      "type": "u32",
+      "cli_line": 10,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 92,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.f0",
+      "old": "f0",
+      "type": "u32",
+      "cli_line": 11,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 93,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.f1",
+      "old": "f1",
+      "type": "u32",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 94,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.f2",
+      "old": "f2",
+      "type": "u32",
+      "cli_line": 13,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 95,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.f3",
+      "old": "f3",
+      "type": "u32",
+      "cli_line": 14,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 96,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.f4",
+      "old": "f4",
+      "type": "u32",
+      "cli_line": 15,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 97,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.f5",
+      "old": "f5",
+      "type": "u32",
+      "cli_line": 16,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 98,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "field:Req.f6",
+      "old": "f6",
+      "type": "u32",
+      "cli_line": 17,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 102,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "param:PartyMenu_CreateMessageWindow",
+      "old": "f",
+      "type": "u32",
+      "cli_line": 21,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Raw selector/flag or mixed numeric/pointer payload lacks a uniform proved role; retain exact ABI and spelling."
+    },
+    {
+      "observation_index": 103,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "param:PartyMenu_CreateMessageWindow",
+      "old": "flags",
+      "type": "u32",
+      "cli_line": 22,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 104,
+      "owner": "PartyMenu_CreateMessageWindow",
+      "scope": "param:PartyMenu_CreateMessageWindow",
+      "old": "e",
+      "type": "u32",
+      "cli_line": 23,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_CreateMessageWindow.decls.tsv",
+        "sha256": "ef310b1b563195a6d48ed72e7906345dc3213a0e4aa3c1a11ed335096928c175",
+        "bytes": 1549
+      },
+      "decision": "retain",
+      "reason": "Raw selector/flag or mixed numeric/pointer payload lacks a uniform proved role; retain exact ABI and spelling."
+    },
+    {
+      "observation_index": 108,
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "scope": "field:Self.pad0",
+      "old": "pad0",
+      "type": "u8[108]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_BuildEquipmentSet.decls.tsv",
+        "sha256": "55cc2d6a10b0a6839c911e4469d6e6f8a92a21e56897e3fc239928a209a6347f",
+        "bytes": 991
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 111,
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "scope": "field:Obj.pad0",
+      "old": "pad0",
+      "type": "u8[80]",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_BuildEquipmentSet.decls.tsv",
+        "sha256": "55cc2d6a10b0a6839c911e4469d6e6f8a92a21e56897e3fc239928a209a6347f",
+        "bytes": 991
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 114,
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "scope": "param:PartyMenu_BuildEquipmentSet",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_BuildEquipmentSet.decls.tsv",
+        "sha256": "55cc2d6a10b0a6839c911e4469d6e6f8a92a21e56897e3fc239928a209a6347f",
+        "bytes": 991
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 120,
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "scope": "local:PartyMenu_BuildEquipmentSet:line25",
+      "old": "i",
+      "type": "s32",
+      "cli_line": 14,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_BuildEquipmentSet.decls.tsv",
+        "sha256": "55cc2d6a10b0a6839c911e4469d6e6f8a92a21e56897e3fc239928a209a6347f",
+        "bytes": 991
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 121,
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "scope": "local:PartyMenu_BuildEquipmentSet:line25",
+      "old": "k",
+      "type": "s32",
+      "cli_line": 15,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_BuildEquipmentSet.decls.tsv",
+        "sha256": "55cc2d6a10b0a6839c911e4469d6e6f8a92a21e56897e3fc239928a209a6347f",
+        "bytes": 991
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 122,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:Prim.pad0",
+      "old": "pad0",
+      "type": "u8[324]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 123,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:Prim.w144",
+      "old": "w144",
+      "type": "u32",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 126,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:Ent.pad4",
+      "old": "pad4",
+      "type": "u8[84]",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 128,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:Ent.pad5c",
+      "old": "pad5c",
+      "type": "u8[16]",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 129,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:Ent.h6c",
+      "old": "h6c",
+      "type": "u16",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 130,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:Ent.pad6e",
+      "old": "pad6e",
+      "type": "u8[2]",
+      "cli_line": 10,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 132,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:G.pad0",
+      "old": "pad0",
+      "type": "u8[8]",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 134,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:G.pad0c",
+      "old": "pad0c",
+      "type": "u8[4]",
+      "cli_line": 14,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 136,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:G.pad14",
+      "old": "pad14",
+      "type": "u8[305]",
+      "cli_line": 16,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 138,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "param:MenuUnitSprite_CreateAnimationFromEntry",
+      "old": "self",
+      "type": "Ent *",
+      "cli_line": 18,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 139,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "param:MenuUnitSprite_CreateAnimationFromEntry",
+      "old": "a",
+      "type": "u32",
+      "cli_line": 19,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Raw selector/flag or mixed numeric/pointer payload lacks a uniform proved role; retain exact ABI and spelling."
+    },
+    {
+      "observation_index": 142,
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line34",
+      "old": "r",
+      "type": "u32",
+      "cli_line": 22,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/MenuUnitSprite_CreateAnimationFromEntry.decls.tsv",
+        "sha256": "52b741c218db8ce49836db0bbe938402ebe2022eec9fae71252cd06929ef0626",
+        "bytes": 1604
+      },
+      "decision": "retain",
+      "reason": "Local reused across unit-property selector and resource-result phases; no uniform narrower role claimed."
+    },
+    {
+      "observation_index": 143,
+      "owner": "PartyMenu_TryResumeListHitTesting",
+      "scope": "field:Self.pad0",
+      "old": "pad0",
+      "type": "u8[124]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_TryResumeListHitTesting.decls.tsv",
+        "sha256": "3b193b44da4bc332d2b56f8016636376a5c83c21809030351ac7f71e9c2156b3",
+        "bytes": 525
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 145,
+      "owner": "PartyMenu_TryResumeListHitTesting",
+      "scope": "field:Self.pad80",
+      "old": "pad80",
+      "type": "u8[380]",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_TryResumeListHitTesting.decls.tsv",
+        "sha256": "3b193b44da4bc332d2b56f8016636376a5c83c21809030351ac7f71e9c2156b3",
+        "bytes": 525
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 149,
+      "owner": "PartyMenu_TryResumeListHitTesting",
+      "scope": "param:PartyMenu_TryResumeListHitTesting",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_TryResumeListHitTesting.decls.tsv",
+        "sha256": "3b193b44da4bc332d2b56f8016636376a5c83c21809030351ac7f71e9c2156b3",
+        "bytes": 525
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 150,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.w0",
+      "old": "w0",
+      "type": "u32",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 151,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.h4",
+      "old": "h4",
+      "type": "u16",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 153,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.w8",
+      "old": "w8",
+      "type": "u32",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 154,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.pad",
+      "old": "pad",
+      "type": "s32",
+      "cli_line": 6,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 155,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.f9",
+      "old": "f9",
+      "type": "s32",
+      "cli_line": 7,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 156,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.f10",
+      "old": "f10",
+      "type": "s32",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 157,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.pad2",
+      "old": "pad2",
+      "type": "s32",
+      "cli_line": 9,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 158,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.f14",
+      "old": "f14",
+      "type": "s32",
+      "cli_line": 10,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 159,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.f15",
+      "old": "f15",
+      "type": "s32",
+      "cli_line": 11,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 160,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.f16",
+      "old": "f16",
+      "type": "s32",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 162,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Self.pad0",
+      "old": "pad0",
+      "type": "u8[108]",
+      "cli_line": 14,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 164,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Self.pad70",
+      "old": "pad70",
+      "type": "u8[1404]",
+      "cli_line": 16,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 167,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "param:PartyMenu_ResolveHelpContentKey",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 19,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 169,
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "scope": "param:PartyMenu_ResolveHelpContentKey",
+      "old": "c",
+      "type": "u32",
+      "cli_line": 21,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_ResolveHelpContentKey.decls.tsv",
+        "sha256": "3b792b6d586e9adf6d450a929324eaa7401dcac66757165b08993fb9ef66ea87",
+        "bytes": 1581
+      },
+      "decision": "retain",
+      "reason": "Raw selector/flag or mixed numeric/pointer payload lacks a uniform proved role; retain exact ABI and spelling."
+    },
+    {
+      "observation_index": 175,
+      "owner": "PartyMenu_SetEntrySpriteWhiteColor",
+      "scope": "field:Self.pad4",
+      "old": "pad4",
+      "type": "u8[84]",
+      "cli_line": 3,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_SetEntrySpriteWhiteColor.decls.tsv",
+        "sha256": "40bf25fca1825cb2f15f2f775d2f4eda617341e1f47652c060d53fd1fdb8daab",
+        "bytes": 515
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 180,
+      "owner": "PartyMenu_SetEntrySpriteWhiteColor",
+      "scope": "param:PartyMenu_SetEntrySpriteWhiteColor",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_SetEntrySpriteWhiteColor.decls.tsv",
+        "sha256": "40bf25fca1825cb2f15f2f775d2f4eda617341e1f47652c060d53fd1fdb8daab",
+        "bytes": 515
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 181,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:Q.pad0",
+      "old": "pad0",
+      "type": "u8[1516]",
+      "cli_line": 2,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 183,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:Q.pad5ee",
+      "old": "pad5ee",
+      "type": "u8[50]",
+      "cli_line": 4,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 184,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:Q.f0",
+      "old": "f0",
+      "type": "s32",
+      "cli_line": 5,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 186,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:E.pad0",
+      "old": "pad0",
+      "type": "u8[140]",
+      "cli_line": 7,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 187,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:E.h8c",
+      "old": "h8c",
+      "type": "u16",
+      "cli_line": 8,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 190,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:O.pad0",
+      "old": "pad0",
+      "type": "u8[158]",
+      "cli_line": 11,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 191,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:O.h9e",
+      "old": "h9e",
+      "type": "s16",
+      "cli_line": 12,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 192,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:O.ha0",
+      "old": "ha0",
+      "type": "s16",
+      "cli_line": 13,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 193,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:O.ha2",
+      "old": "ha2",
+      "type": "s16",
+      "cli_line": 14,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 194,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:O.ha4",
+      "old": "ha4",
+      "type": "s16",
+      "cli_line": 15,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 195,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:O.ha6",
+      "old": "ha6",
+      "type": "s16",
+      "cli_line": 16,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 196,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:O.ha8",
+      "old": "ha8",
+      "type": "s16",
+      "cli_line": 17,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 198,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:Self.pad0",
+      "old": "pad0",
+      "type": "u8[124]",
+      "cli_line": 19,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 200,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:Self.pad80",
+      "old": "pad80",
+      "type": "u8[4]",
+      "cli_line": 21,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 202,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:Self.pad88",
+      "old": "pad88",
+      "type": "u8[400]",
+      "cli_line": 23,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Opaque, padding-named, unused/mixed or partial span; exact bytes and raw name retained. No padding/unuse claim."
+    },
+    {
+      "observation_index": 205,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "param:PartyMenu_UpdateAbilityCategoryAndHelp",
+      "old": "self",
+      "type": "Self *",
+      "cli_line": 26,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    },
+    {
+      "observation_index": 206,
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "param:PartyMenu_UpdateAbilityCategoryAndHelp",
+      "old": "msg",
+      "type": "u32 *",
+      "cli_line": 27,
+      "authority": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/PartyMenu_UpdateAbilityCategoryAndHelp.decls.tsv",
+        "sha256": "7969392efb7bd4090315c9af87733f36671c09c27aff0724dcd13e4fbaa5dd2b",
+        "bytes": 2231
+      },
+      "decision": "retain",
+      "reason": "Already useful binding; retain without cosmetic recount."
+    }
+  ],
+  "associated_tags": [
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "spelling_offset": 55,
+      "kind": "forward_RecordDecl",
+      "associated_primary": "type:Self",
+      "same_translation_unit_record": true
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "spelling_offset": 304,
+      "kind": "definition_RecordDecl",
+      "associated_primary": "type:Self",
+      "same_translation_unit_record": true
+    }
+  ],
+  "noops": [
+    "PartyMenu_SetEntrySpriteAlpha",
+    "PartyMenu_ShowAbilityGroupMessagePanel"
+  ],
+  "source_pairs": [
+    {
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "original": {
+        "path": "src/ov011/PartyMenu_HandleBankedPanelMessage.c",
+        "sha256": "b4c20d5074d6c74af90e1ef2c30ec7b047101c11339e7d1bf57c9727158d2433",
+        "bytes": 1457
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_HandleBankedPanelMessage.c",
+      "scratch_sha256": "6dded30da5fc96ab0139ad8338d6658a104593b3b3de4a76f93c960563e2069c",
+      "edits": [
+        {
+          "offset": 93,
+          "old": "f1d8",
+          "new": "updateCallback",
+          "scope": "field:Self.f1d8"
+        },
+        {
+          "offset": 119,
+          "old": "f1dc",
+          "new": "cleanupCallback",
+          "scope": "field:Self.f1dc"
+        },
+        {
+          "offset": 217,
+          "old": "Self",
+          "new": "PartyMenuBankedPanelAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 588,
+          "old": "Self",
+          "new": "PartyMenuBankedPanelAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 785,
+          "old": "f1d8",
+          "new": "updateCallback",
+          "scope": "field:Self.f1d8"
+        },
+        {
+          "offset": 816,
+          "old": "f1d8",
+          "new": "updateCallback",
+          "scope": "field:Self.f1d8"
+        },
+        {
+          "offset": 906,
+          "old": "p",
+          "new": "bankHitRectBase",
+          "scope": "local:PartyMenu_HandleBankedPanelMessage:line35"
+        },
+        {
+          "offset": 999,
+          "old": "p",
+          "new": "bankHitRectBase",
+          "scope": "local:PartyMenu_HandleBankedPanelMessage:line35"
+        },
+        {
+          "offset": 1088,
+          "old": "p",
+          "new": "bankHitRectBase",
+          "scope": "local:PartyMenu_HandleBankedPanelMessage:line42"
+        },
+        {
+          "offset": 1183,
+          "old": "p",
+          "new": "bankHitRectBase",
+          "scope": "local:PartyMenu_HandleBankedPanelMessage:line42"
+        },
+        {
+          "offset": 1261,
+          "old": "f1dc",
+          "new": "cleanupCallback",
+          "scope": "field:Self.f1dc"
+        },
+        {
+          "offset": 1292,
+          "old": "f1dc",
+          "new": "cleanupCallback",
+          "scope": "field:Self.f1dc"
+        }
+      ],
+      "identifier_edits": 12,
+      "inverse_exact": true,
+      "source_macro_definitions": 0,
+      "layout_sizes": {
+        "Self": 544
+      }
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "original": {
+        "path": "src/ov011/PartyMenu_HandleUnitTypeListMessage.c",
+        "sha256": "51d6d99920b6d3198f5dab9c440c1968f97fa87756f19e247b95509acaeeaef7",
+        "bytes": 4540
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_HandleUnitTypeListMessage.c",
+      "scratch_sha256": "5a409b2198ab5365be25a839bf96fe18272b0e0a096837081f3eba8bc029533d",
+      "edits": [
+        {
+          "offset": 55,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 133,
+          "old": "Obj7",
+          "new": "PartyMenuUnitTypeListAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 195,
+          "old": "Inner",
+          "new": "PartyMenuTaskControlAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 224,
+          "old": "Inner",
+          "new": "PartyMenuTaskControlAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 231,
+          "old": "p0",
+          "new": "task",
+          "scope": "field:Wrap.p0"
+        },
+        {
+          "offset": 269,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 275,
+          "old": "wc8",
+          "new": "sourceWindow",
+          "scope": "field:Wrap.wc8"
+        },
+        {
+          "offset": 282,
+          "old": "Wrap",
+          "new": "PartyMenuUnitTypeContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 304,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 334,
+          "old": "Obj7",
+          "new": "PartyMenuUnitTypeListAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 340,
+          "old": "o7c",
+          "new": "listChild",
+          "scope": "field:Self.o7c"
+        },
+        {
+          "offset": 362,
+          "old": "Wrap",
+          "new": "PartyMenuUnitTypeContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 368,
+          "old": "w84",
+          "new": "context",
+          "scope": "field:Self.w84"
+        },
+        {
+          "offset": 410,
+          "old": "f1dc",
+          "new": "destroyMessageCallback",
+          "scope": "field:Self.f1dc"
+        },
+        {
+          "offset": 423,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 456,
+          "old": "f1e4",
+          "new": "indexedEventCallback",
+          "scope": "field:Self.f1e4"
+        },
+        {
+          "offset": 469,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 496,
+          "old": "f1e8",
+          "new": "beforeActionCallback",
+          "scope": "field:Self.f1e8"
+        },
+        {
+          "offset": 509,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 555,
+          "old": "b1fc",
+          "new": "hitTestResumeGate",
+          "scope": "field:Self.b1fc"
+        },
+        {
+          "offset": 568,
+          "old": "b1fd",
+          "new": "selectionEventResult",
+          "scope": "field:Self.b1fd"
+        },
+        {
+          "offset": 600,
+          "old": "h200",
+          "new": "repeatInputBits",
+          "scope": "field:Self.h200"
+        },
+        {
+          "offset": 608,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 658,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 706,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 770,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 825,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 872,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 920,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 969,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1009,
+          "old": "Wrap",
+          "new": "PartyMenuUnitTypeContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1682,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1737,
+          "old": "Self",
+          "new": "PartyMenuUnitTypeWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1958,
+          "old": "o7c",
+          "new": "listChild",
+          "scope": "field:Self.o7c"
+        },
+        {
+          "offset": 2067,
+          "old": "o7c",
+          "new": "listChild",
+          "scope": "field:Self.o7c"
+        },
+        {
+          "offset": 2307,
+          "old": "a",
+          "new": "pressedInputBits",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line89"
+        },
+        {
+          "offset": 2341,
+          "old": "b",
+          "new": "repeatInputBits",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line90"
+        },
+        {
+          "offset": 2374,
+          "old": "c",
+          "new": "heldInputBits",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line91"
+        },
+        {
+          "offset": 2405,
+          "old": "d",
+          "new": "touchFlags",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line92"
+        },
+        {
+          "offset": 2439,
+          "old": "d",
+          "new": "touchFlags",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line92"
+        },
+        {
+          "offset": 2524,
+          "old": "a",
+          "new": "pressedInputBits",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line89"
+        },
+        {
+          "offset": 2596,
+          "old": "o7c",
+          "new": "listChild",
+          "scope": "field:Self.o7c"
+        },
+        {
+          "offset": 2601,
+          "old": "a",
+          "new": "pressedInputBits",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line89"
+        },
+        {
+          "offset": 2604,
+          "old": "b",
+          "new": "repeatInputBits",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line90"
+        },
+        {
+          "offset": 2607,
+          "old": "c",
+          "new": "heldInputBits",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line91"
+        },
+        {
+          "offset": 2610,
+          "old": "d",
+          "new": "touchFlags",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line92"
+        },
+        {
+          "offset": 2637,
+          "old": "a",
+          "new": "pressedInputBits",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line89"
+        },
+        {
+          "offset": 2744,
+          "old": "o7c",
+          "new": "listChild",
+          "scope": "field:Self.o7c"
+        },
+        {
+          "offset": 2788,
+          "old": "b",
+          "new": "repeatInputBits",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line90"
+        },
+        {
+          "offset": 2823,
+          "old": "h200",
+          "new": "repeatInputBits",
+          "scope": "field:Self.h200"
+        },
+        {
+          "offset": 2830,
+          "old": "b",
+          "new": "repeatInputBits",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line90"
+        },
+        {
+          "offset": 2886,
+          "old": "o7c",
+          "new": "listChild",
+          "scope": "field:Self.o7c"
+        },
+        {
+          "offset": 2971,
+          "old": "v",
+          "new": "listInputGate",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line111"
+        },
+        {
+          "offset": 2982,
+          "old": "v",
+          "new": "listInputGate",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line111"
+        },
+        {
+          "offset": 3031,
+          "old": "v",
+          "new": "listInputGate",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line111"
+        },
+        {
+          "offset": 3060,
+          "old": "o7c",
+          "new": "listChild",
+          "scope": "field:Self.o7c"
+        },
+        {
+          "offset": 3090,
+          "old": "o7c",
+          "new": "listChild",
+          "scope": "field:Self.o7c"
+        },
+        {
+          "offset": 3100,
+          "old": "v",
+          "new": "listInputGate",
+          "scope": "local:PartyMenu_HandleUnitTypeListMessage:line111"
+        },
+        {
+          "offset": 3131,
+          "old": "b1fc",
+          "new": "hitTestResumeGate",
+          "scope": "field:Self.b1fc"
+        },
+        {
+          "offset": 3241,
+          "old": "b1fc",
+          "new": "hitTestResumeGate",
+          "scope": "field:Self.b1fc"
+        },
+        {
+          "offset": 3287,
+          "old": "b1fc",
+          "new": "hitTestResumeGate",
+          "scope": "field:Self.b1fc"
+        },
+        {
+          "offset": 3346,
+          "old": "o7c",
+          "new": "listChild",
+          "scope": "field:Self.o7c"
+        },
+        {
+          "offset": 3581,
+          "old": "f1e4",
+          "new": "indexedEventCallback",
+          "scope": "field:Self.f1e4"
+        },
+        {
+          "offset": 3659,
+          "old": "f1e4",
+          "new": "indexedEventCallback",
+          "scope": "field:Self.f1e4"
+        },
+        {
+          "offset": 3852,
+          "old": "w84",
+          "new": "context",
+          "scope": "field:Self.w84"
+        },
+        {
+          "offset": 3863,
+          "old": "h200",
+          "new": "repeatInputBits",
+          "scope": "field:Self.h200"
+        },
+        {
+          "offset": 3902,
+          "old": "w84",
+          "new": "context",
+          "scope": "field:Self.w84"
+        },
+        {
+          "offset": 3907,
+          "old": "p0",
+          "new": "task",
+          "scope": "field:Wrap.p0"
+        },
+        {
+          "offset": 3944,
+          "old": "w84",
+          "new": "context",
+          "scope": "field:Self.w84"
+        },
+        {
+          "offset": 3949,
+          "old": "wc8",
+          "new": "sourceWindow",
+          "scope": "field:Wrap.wc8"
+        },
+        {
+          "offset": 3987,
+          "old": "f1e8",
+          "new": "beforeActionCallback",
+          "scope": "field:Self.f1e8"
+        },
+        {
+          "offset": 4026,
+          "old": "f1e8",
+          "new": "beforeActionCallback",
+          "scope": "field:Self.f1e8"
+        },
+        {
+          "offset": 4078,
+          "old": "b1fd",
+          "new": "selectionEventResult",
+          "scope": "field:Self.b1fd"
+        },
+        {
+          "offset": 4139,
+          "old": "b1fc",
+          "new": "hitTestResumeGate",
+          "scope": "field:Self.b1fc"
+        },
+        {
+          "offset": 4175,
+          "old": "b1fd",
+          "new": "selectionEventResult",
+          "scope": "field:Self.b1fd"
+        },
+        {
+          "offset": 4238,
+          "old": "o7c",
+          "new": "listChild",
+          "scope": "field:Self.o7c"
+        },
+        {
+          "offset": 4353,
+          "old": "f1dc",
+          "new": "destroyMessageCallback",
+          "scope": "field:Self.f1dc"
+        },
+        {
+          "offset": 4384,
+          "old": "f1dc",
+          "new": "destroyMessageCallback",
+          "scope": "field:Self.f1dc"
+        }
+      ],
+      "identifier_edits": 78,
+      "inverse_exact": true,
+      "source_macro_definitions": 0,
+      "layout_sizes": {
+        "Obj7": 200,
+        "Inner": 12,
+        "Wrap": 204,
+        "Self": 516
+      }
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "original": {
+        "path": "src/ov011/PartyMenu_ProcessAbilitySlotSelection.c",
+        "sha256": "c124d59e8a7cf6c504a3300142b0b2b895cdd92d32238c15cfc7ca0a68b6d07e",
+        "bytes": 1981
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_ProcessAbilitySlotSelection.c",
+      "scratch_sha256": "fc3b9af3b063a515313ae2f59cdf4948c0a5a70a4a1ebf67ac03548e4dbab5a7",
+      "edits": [
+        {
+          "offset": 80,
+          "old": "Map",
+          "new": "PartyMenuAbilityListGateAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 131,
+          "old": "h5ec",
+          "new": "viewCode",
+          "scope": "field:Rec.h5ec"
+        },
+        {
+          "offset": 139,
+          "old": "Rec",
+          "new": "PartyMenuAbilityContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 182,
+          "old": "h4",
+          "new": "abilityId",
+          "scope": "field:Ent.h4"
+        },
+        {
+          "offset": 236,
+          "old": "Ent",
+          "new": "PartyMenuAbilityEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 282,
+          "old": "Map",
+          "new": "PartyMenuAbilityListGateAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 287,
+          "old": "map",
+          "new": "listChild",
+          "scope": "field:Self.map"
+        },
+        {
+          "offset": 313,
+          "old": "Rec",
+          "new": "PartyMenuAbilityContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 318,
+          "old": "rec",
+          "new": "context",
+          "scope": "field:Self.rec"
+        },
+        {
+          "offset": 359,
+          "old": "w208",
+          "new": "abilityListMode",
+          "scope": "field:Self.w208"
+        },
+        {
+          "offset": 435,
+          "old": "tab",
+          "new": "rowStorage",
+          "scope": "field:Self.tab"
+        },
+        {
+          "offset": 442,
+          "old": "Self",
+          "new": "PartyMenuAbilityWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 498,
+          "old": "w8",
+          "new": "rowIndex",
+          "scope": "field:Arg.w8"
+        },
+        {
+          "offset": 504,
+          "old": "Arg",
+          "new": "PartyMenuAbilitySelectionEvent",
+          "scope": "type"
+        },
+        {
+          "offset": 550,
+          "old": "Self",
+          "new": "PartyMenuAbilityWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 738,
+          "old": "Self",
+          "new": "PartyMenuAbilityWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 795,
+          "old": "Self",
+          "new": "PartyMenuAbilityWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 803,
+          "old": "Arg",
+          "new": "PartyMenuAbilitySelectionEvent",
+          "scope": "type"
+        },
+        {
+          "offset": 854,
+          "old": "Self",
+          "new": "PartyMenuAbilityWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 866,
+          "old": "Arg",
+          "new": "PartyMenuAbilitySelectionEvent",
+          "scope": "type"
+        },
+        {
+          "offset": 871,
+          "old": "arg",
+          "new": "selectionEvent",
+          "scope": "param:PartyMenu_ProcessAbilitySlotSelection"
+        },
+        {
+          "offset": 888,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_ProcessAbilitySlotSelection:line49"
+        },
+        {
+          "offset": 930,
+          "old": "Ent",
+          "new": "PartyMenuAbilityEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 935,
+          "old": "e",
+          "new": "abilityEntry",
+          "scope": "local:PartyMenu_ProcessAbilitySlotSelection:line50"
+        },
+        {
+          "offset": 940,
+          "old": "Ent",
+          "new": "PartyMenuAbilityEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 953,
+          "old": "tab",
+          "new": "rowStorage",
+          "scope": "field:Self.tab"
+        },
+        {
+          "offset": 966,
+          "old": "arg",
+          "new": "selectionEvent",
+          "scope": "param:PartyMenu_ProcessAbilitySlotSelection"
+        },
+        {
+          "offset": 971,
+          "old": "w8",
+          "new": "rowIndex",
+          "scope": "field:Arg.w8"
+        },
+        {
+          "offset": 989,
+          "old": "v",
+          "new": "abilityId",
+          "scope": "local:PartyMenu_ProcessAbilitySlotSelection:line51"
+        },
+        {
+          "offset": 1006,
+          "old": "map",
+          "new": "listChild",
+          "scope": "field:Self.map"
+        },
+        {
+          "offset": 1032,
+          "old": "map",
+          "new": "listChild",
+          "scope": "field:Self.map"
+        },
+        {
+          "offset": 1066,
+          "old": "map",
+          "new": "listChild",
+          "scope": "field:Self.map"
+        },
+        {
+          "offset": 1092,
+          "old": "map",
+          "new": "listChild",
+          "scope": "field:Self.map"
+        },
+        {
+          "offset": 1126,
+          "old": "w208",
+          "new": "abilityListMode",
+          "scope": "field:Self.w208"
+        },
+        {
+          "offset": 1160,
+          "old": "map",
+          "new": "listChild",
+          "scope": "field:Self.map"
+        },
+        {
+          "offset": 1190,
+          "old": "map",
+          "new": "listChild",
+          "scope": "field:Self.map"
+        },
+        {
+          "offset": 1252,
+          "old": "rec",
+          "new": "context",
+          "scope": "field:Self.rec"
+        },
+        {
+          "offset": 1257,
+          "old": "h5ec",
+          "new": "viewCode",
+          "scope": "field:Rec.h5ec"
+        },
+        {
+          "offset": 1291,
+          "old": "map",
+          "new": "listChild",
+          "scope": "field:Self.map"
+        },
+        {
+          "offset": 1321,
+          "old": "map",
+          "new": "listChild",
+          "scope": "field:Self.map"
+        },
+        {
+          "offset": 1377,
+          "old": "e",
+          "new": "abilityEntry",
+          "scope": "local:PartyMenu_ProcessAbilitySlotSelection:line50"
+        },
+        {
+          "offset": 1405,
+          "old": "map",
+          "new": "listChild",
+          "scope": "field:Self.map"
+        },
+        {
+          "offset": 1435,
+          "old": "map",
+          "new": "listChild",
+          "scope": "field:Self.map"
+        },
+        {
+          "offset": 1497,
+          "old": "w208",
+          "new": "abilityListMode",
+          "scope": "field:Self.w208"
+        },
+        {
+          "offset": 1521,
+          "old": "v",
+          "new": "abilityId",
+          "scope": "local:PartyMenu_ProcessAbilitySlotSelection:line51"
+        },
+        {
+          "offset": 1525,
+          "old": "e",
+          "new": "abilityEntry",
+          "scope": "local:PartyMenu_ProcessAbilitySlotSelection:line50"
+        },
+        {
+          "offset": 1528,
+          "old": "h4",
+          "new": "abilityId",
+          "scope": "field:Ent.h4"
+        },
+        {
+          "offset": 1544,
+          "old": "v",
+          "new": "abilityId",
+          "scope": "local:PartyMenu_ProcessAbilitySlotSelection:line51"
+        },
+        {
+          "offset": 1571,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_ProcessAbilitySlotSelection:line49"
+        },
+        {
+          "offset": 1744,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_ProcessAbilitySlotSelection:line49"
+        },
+        {
+          "offset": 1747,
+          "old": "v",
+          "new": "abilityId",
+          "scope": "local:PartyMenu_ProcessAbilitySlotSelection:line51"
+        },
+        {
+          "offset": 1780,
+          "old": "map",
+          "new": "listChild",
+          "scope": "field:Self.map"
+        },
+        {
+          "offset": 1814,
+          "old": "map",
+          "new": "listChild",
+          "scope": "field:Self.map"
+        },
+        {
+          "offset": 1959,
+          "old": "arg",
+          "new": "selectionEvent",
+          "scope": "param:PartyMenu_ProcessAbilitySlotSelection"
+        }
+      ],
+      "identifier_edits": 54,
+      "inverse_exact": true,
+      "source_macro_definitions": 0,
+      "layout_sizes": {
+        "Map": 187,
+        "Rec": 1518,
+        "Ent": 12,
+        "Self": 540,
+        "Arg": 12
+      }
+    },
+    {
+      "owner": "PartyMenu_CreateMessageWindow",
+      "original": {
+        "path": "src/ov011/PartyMenu_CreateMessageWindow.c",
+        "sha256": "615b5cd39a6df5dfb33ee5dcf5327f573c7753c166828671207c4e02b584aa8e",
+        "bytes": 1212
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_CreateMessageWindow.c",
+      "scratch_sha256": "9550951944813cb5bcfd449c39a51c2e3984b5780e111db3203f434b7c7450dc",
+      "edits": [
+        {
+          "offset": 264,
+          "old": "Req",
+          "new": "PartyMenuMessageWindowRequest",
+          "scope": "type"
+        },
+        {
+          "offset": 514,
+          "old": "a",
+          "new": "messageId",
+          "scope": "param:PartyMenu_CreateMessageWindow"
+        },
+        {
+          "offset": 522,
+          "old": "out",
+          "new": "hasControl7Out",
+          "scope": "param:PartyMenu_CreateMessageWindow"
+        },
+        {
+          "offset": 558,
+          "old": "Req",
+          "new": "PartyMenuMessageWindowRequest",
+          "scope": "type"
+        },
+        {
+          "offset": 562,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 573,
+          "old": "buf",
+          "new": "messageRecord",
+          "scope": "local:PartyMenu_CreateMessageWindow:line30"
+        },
+        {
+          "offset": 589,
+          "old": "r",
+          "new": "windowId",
+          "scope": "local:PartyMenu_CreateMessageWindow:line31"
+        },
+        {
+          "offset": 608,
+          "old": "buf",
+          "new": "messageRecord",
+          "scope": "local:PartyMenu_CreateMessageWindow:line30"
+        },
+        {
+          "offset": 642,
+          "old": "a",
+          "new": "messageId",
+          "scope": "param:PartyMenu_CreateMessageWindow"
+        },
+        {
+          "offset": 645,
+          "old": "buf",
+          "new": "messageRecord",
+          "scope": "local:PartyMenu_CreateMessageWindow:line30"
+        },
+        {
+          "offset": 659,
+          "old": "out",
+          "new": "hasControl7Out",
+          "scope": "param:PartyMenu_CreateMessageWindow"
+        },
+        {
+          "offset": 680,
+          "old": "out",
+          "new": "hasControl7Out",
+          "scope": "param:PartyMenu_CreateMessageWindow"
+        },
+        {
+          "offset": 700,
+          "old": "a",
+          "new": "messageId",
+          "scope": "param:PartyMenu_CreateMessageWindow"
+        },
+        {
+          "offset": 732,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 749,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 764,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 778,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 792,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 812,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 826,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 840,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 854,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 868,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 886,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 926,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 944,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 968,
+          "old": "out",
+          "new": "hasControl7Out",
+          "scope": "param:PartyMenu_CreateMessageWindow"
+        },
+        {
+          "offset": 988,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 1006,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 1051,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 1096,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 1116,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 1130,
+          "old": "r",
+          "new": "windowId",
+          "scope": "local:PartyMenu_CreateMessageWindow:line31"
+        },
+        {
+          "offset": 1159,
+          "old": "s",
+          "new": "request",
+          "scope": "local:PartyMenu_CreateMessageWindow:line29"
+        },
+        {
+          "offset": 1162,
+          "old": "buf",
+          "new": "messageRecord",
+          "scope": "local:PartyMenu_CreateMessageWindow:line30"
+        },
+        {
+          "offset": 1192,
+          "old": "r",
+          "new": "windowId",
+          "scope": "local:PartyMenu_CreateMessageWindow:line31"
+        },
+        {
+          "offset": 1207,
+          "old": "r",
+          "new": "windowId",
+          "scope": "local:PartyMenu_CreateMessageWindow:line31"
+        }
+      ],
+      "identifier_edits": 37,
+      "inverse_exact": true,
+      "source_macro_definitions": 0,
+      "layout_sizes": {
+        "Req": 36
+      }
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "original": {
+        "path": "src/ov011/PartyMenu_BuildEquipmentSet.c",
+        "sha256": "2dcff3edb0703763204be53c01aecbc1e56e30d6349577ce0b0bebb14c86c979",
+        "bytes": 1356
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_BuildEquipmentSet.c",
+      "scratch_sha256": "7c340d91b45bd6d015fd5cc0ef32e11eda1041a0ab4e0be24133ea4f3c925b0d",
+      "edits": [
+        {
+          "offset": 67,
+          "old": "p",
+          "new": "selectedEntryRecord",
+          "scope": "field:Self.p"
+        },
+        {
+          "offset": 72,
+          "old": "Self",
+          "new": "PartyMenuEquipmentContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 123,
+          "old": "h50",
+          "new": "equipmentAbilityId",
+          "scope": "field:Obj.h50"
+        },
+        {
+          "offset": 130,
+          "old": "Obj",
+          "new": "PartyMenuEquipmentAbilityAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 436,
+          "old": "Self",
+          "new": "PartyMenuEquipmentContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 453,
+          "old": "out",
+          "new": "outEquipment",
+          "scope": "param:PartyMenu_BuildEquipmentSet"
+        },
+        {
+          "offset": 464,
+          "old": "Obj",
+          "new": "PartyMenuEquipmentAbilityAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 469,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line21"
+        },
+        {
+          "offset": 480,
+          "old": "r",
+          "new": "equipmentChanged",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line22"
+        },
+        {
+          "offset": 491,
+          "old": "v",
+          "new": "savedEquipmentAbilityId",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line23"
+        },
+        {
+          "offset": 502,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 529,
+          "old": "r",
+          "new": "equipmentChanged",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line22"
+        },
+        {
+          "offset": 540,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line21"
+        },
+        {
+          "offset": 545,
+          "old": "Obj",
+          "new": "PartyMenuEquipmentAbilityAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 558,
+          "old": "p",
+          "new": "selectedEntryRecord",
+          "scope": "field:Self.p"
+        },
+        {
+          "offset": 577,
+          "old": "out",
+          "new": "outEquipment",
+          "scope": "param:PartyMenu_BuildEquipmentSet"
+        },
+        {
+          "offset": 582,
+          "old": "r",
+          "new": "equipmentChanged",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line22"
+        },
+        {
+          "offset": 606,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 611,
+          "old": "r",
+          "new": "equipmentChanged",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line22"
+        },
+        {
+          "offset": 623,
+          "old": "v",
+          "new": "savedEquipmentAbilityId",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line23"
+        },
+        {
+          "offset": 644,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line21"
+        },
+        {
+          "offset": 662,
+          "old": "v",
+          "new": "savedEquipmentAbilityId",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line23"
+        },
+        {
+          "offset": 707,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line21"
+        },
+        {
+          "offset": 710,
+          "old": "v",
+          "new": "savedEquipmentAbilityId",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line23"
+        },
+        {
+          "offset": 719,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line21"
+        },
+        {
+          "offset": 722,
+          "old": "h50",
+          "new": "equipmentAbilityId",
+          "scope": "field:Obj.h50"
+        },
+        {
+          "offset": 741,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 770,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line21"
+        },
+        {
+          "offset": 773,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 796,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 809,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 838,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line21"
+        },
+        {
+          "offset": 841,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 864,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 877,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 906,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line21"
+        },
+        {
+          "offset": 909,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 928,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 957,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line21"
+        },
+        {
+          "offset": 960,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 979,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 1008,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line21"
+        },
+        {
+          "offset": 1011,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 1069,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 1092,
+          "old": "out",
+          "new": "outEquipment",
+          "scope": "param:PartyMenu_BuildEquipmentSet"
+        },
+        {
+          "offset": 1101,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 1169,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line21"
+        },
+        {
+          "offset": 1172,
+          "old": "h50",
+          "new": "equipmentAbilityId",
+          "scope": "field:Obj.h50"
+        },
+        {
+          "offset": 1178,
+          "old": "v",
+          "new": "savedEquipmentAbilityId",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line23"
+        },
+        {
+          "offset": 1222,
+          "old": "o",
+          "new": "unit",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line21"
+        },
+        {
+          "offset": 1232,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 1278,
+          "old": "buf",
+          "new": "equipmentItems",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line24"
+        },
+        {
+          "offset": 1288,
+          "old": "out",
+          "new": "outEquipment",
+          "scope": "param:PartyMenu_BuildEquipmentSet"
+        },
+        {
+          "offset": 1296,
+          "old": "r",
+          "new": "equipmentChanged",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line22"
+        },
+        {
+          "offset": 1351,
+          "old": "r",
+          "new": "equipmentChanged",
+          "scope": "local:PartyMenu_BuildEquipmentSet:line22"
+        }
+      ],
+      "identifier_edits": 55,
+      "inverse_exact": true,
+      "source_macro_definitions": 0,
+      "layout_sizes": {
+        "Self": 112,
+        "Obj": 82
+      }
+    },
+    {
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "original": {
+        "path": "src/ov011/MenuUnitSprite_CreateAnimationFromEntry.c",
+        "sha256": "b51f192ee0a63c74c8710f760516e08312448edbf467d4ee0847e480a83f8d07",
+        "bytes": 1050
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/MenuUnitSprite_CreateAnimationFromEntry.c",
+      "scratch_sha256": "211804ecfe45b5ecea35559f0cf120394207df4420048aa9b9c714ec422677b6",
+      "edits": [
+        {
+          "offset": 73,
+          "old": "Prim",
+          "new": "MenuSpriteAnimationFlagsAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 107,
+          "old": "p0",
+          "new": "unit",
+          "scope": "field:Ent.p0"
+        },
+        {
+          "offset": 138,
+          "old": "Prim",
+          "new": "MenuSpriteAnimationFlagsAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 144,
+          "old": "p58",
+          "new": "animation",
+          "scope": "field:Ent.p58"
+        },
+        {
+          "offset": 218,
+          "old": "Ent",
+          "new": "MenuSpriteEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 261,
+          "old": "Ent",
+          "new": "MenuSpriteEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 266,
+          "old": "e8",
+          "new": "entries",
+          "scope": "field:G.e8"
+        },
+        {
+          "offset": 297,
+          "old": "p10",
+          "new": "animationManager",
+          "scope": "field:G.p10"
+        },
+        {
+          "offset": 332,
+          "old": "G",
+          "new": "MenuSpriteContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 343,
+          "old": "G",
+          "new": "MenuSpriteContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 463,
+          "old": "Prim",
+          "new": "MenuSpriteAnimationFlagsAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 605,
+          "old": "Ent",
+          "new": "MenuSpriteEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 629,
+          "old": "G",
+          "new": "MenuSpriteContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 632,
+          "old": "g",
+          "new": "context",
+          "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line32"
+        },
+        {
+          "offset": 662,
+          "old": "Ent",
+          "new": "MenuSpriteEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 667,
+          "old": "e",
+          "new": "extraEntry",
+          "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line33"
+        },
+        {
+          "offset": 672,
+          "old": "g",
+          "new": "context",
+          "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line32"
+        },
+        {
+          "offset": 675,
+          "old": "e8",
+          "new": "entries",
+          "scope": "field:G.e8"
+        },
+        {
+          "offset": 685,
+          "old": "g",
+          "new": "context",
+          "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line32"
+        },
+        {
+          "offset": 720,
+          "old": "e",
+          "new": "extraEntry",
+          "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line33"
+        },
+        {
+          "offset": 723,
+          "old": "p58",
+          "new": "animation",
+          "scope": "field:Ent.p58"
+        },
+        {
+          "offset": 772,
+          "old": "p0",
+          "new": "unit",
+          "scope": "field:Ent.p0"
+        },
+        {
+          "offset": 833,
+          "old": "e",
+          "new": "extraEntry",
+          "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line33"
+        },
+        {
+          "offset": 836,
+          "old": "p58",
+          "new": "animation",
+          "scope": "field:Ent.p58"
+        },
+        {
+          "offset": 860,
+          "old": "g",
+          "new": "context",
+          "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line32"
+        },
+        {
+          "offset": 863,
+          "old": "p10",
+          "new": "animationManager",
+          "scope": "field:G.p10"
+        },
+        {
+          "offset": 907,
+          "old": "g",
+          "new": "context",
+          "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line32"
+        },
+        {
+          "offset": 910,
+          "old": "p10",
+          "new": "animationManager",
+          "scope": "field:G.p10"
+        },
+        {
+          "offset": 915,
+          "old": "e",
+          "new": "extraEntry",
+          "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line33"
+        },
+        {
+          "offset": 918,
+          "old": "p58",
+          "new": "animation",
+          "scope": "field:Ent.p58"
+        },
+        {
+          "offset": 933,
+          "old": "e",
+          "new": "extraEntry",
+          "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line33"
+        },
+        {
+          "offset": 964,
+          "old": "e",
+          "new": "extraEntry",
+          "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line33"
+        },
+        {
+          "offset": 987,
+          "old": "e",
+          "new": "extraEntry",
+          "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line33"
+        },
+        {
+          "offset": 990,
+          "old": "p58",
+          "new": "animation",
+          "scope": "field:Ent.p58"
+        },
+        {
+          "offset": 1018,
+          "old": "e",
+          "new": "extraEntry",
+          "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line33"
+        },
+        {
+          "offset": 1021,
+          "old": "p58",
+          "new": "animation",
+          "scope": "field:Ent.p58"
+        }
+      ],
+      "identifier_edits": 36,
+      "inverse_exact": true,
+      "source_macro_definitions": 0,
+      "layout_sizes": {
+        "Prim": 328,
+        "Ent": 112,
+        "G": 328
+      }
+    },
+    {
+      "owner": "PartyMenu_TryResumeListHitTesting",
+      "original": {
+        "path": "src/ov011/PartyMenu_TryResumeListHitTesting.c",
+        "sha256": "26c2325716d8521e30ae4032b3c9e4ac2e3386a96a3bdbac5df0112eaaa063f0",
+        "bytes": 403
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_TryResumeListHitTesting.c",
+      "scratch_sha256": "d870cc76360b1a2506540846961f21576c20c76ac16875fc512199aebceca587",
+      "edits": [
+        {
+          "offset": 66,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 104,
+          "old": "b1fc",
+          "new": "hitTestResumeGate",
+          "scope": "field:Self.b1fc"
+        },
+        {
+          "offset": 117,
+          "old": "b1fd",
+          "new": "selectionEventResult",
+          "scope": "field:Self.b1fd"
+        },
+        {
+          "offset": 125,
+          "old": "Self",
+          "new": "PartyMenuListResumeAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 222,
+          "old": "Self",
+          "new": "PartyMenuListResumeAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 246,
+          "old": "b1fc",
+          "new": "hitTestResumeGate",
+          "scope": "field:Self.b1fc"
+        },
+        {
+          "offset": 259,
+          "old": "b1fd",
+          "new": "selectionEventResult",
+          "scope": "field:Self.b1fd"
+        },
+        {
+          "offset": 279,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 325,
+          "old": "b1fc",
+          "new": "hitTestResumeGate",
+          "scope": "field:Self.b1fc"
+        },
+        {
+          "offset": 394,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        }
+      ],
+      "identifier_edits": 10,
+      "inverse_exact": true,
+      "source_macro_definitions": 0,
+      "layout_sizes": {
+        "Self": 512
+      }
+    },
+    {
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "original": {
+        "path": "src/ov011/PartyMenu_ResolveHelpContentKey.c",
+        "sha256": "95d9baf3622b3f9db8c04c15a2680caf44f885aa66b8c5e123ee9842d8f71615",
+        "bytes": 2475
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_ResolveHelpContentKey.c",
+      "scratch_sha256": "3edb5bac67b5db0d216d7d1377cd6c03f0c41130e921f95a3f93b0d2bcee05fb",
+      "edits": [
+        {
+          "offset": 69,
+          "old": "h6",
+          "new": "helpContentKey",
+          "scope": "field:Arg.h6"
+        },
+        {
+          "offset": 206,
+          "old": "Arg",
+          "new": "PartyMenuHelpEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 257,
+          "old": "p6c",
+          "new": "selectedEntryRecord",
+          "scope": "field:Self.p6c"
+        },
+        {
+          "offset": 298,
+          "old": "h5ec",
+          "new": "viewCode",
+          "scope": "field:Self.h5ec"
+        },
+        {
+          "offset": 306,
+          "old": "Self",
+          "new": "PartyMenuHelpContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 437,
+          "old": "Self",
+          "new": "PartyMenuHelpContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 453,
+          "old": "b",
+          "new": "selectionCode",
+          "scope": "param:PartyMenu_ResolveHelpContentKey"
+        },
+        {
+          "offset": 473,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 503,
+          "old": "h5ec",
+          "new": "viewCode",
+          "scope": "field:Self.h5ec"
+        },
+        {
+          "offset": 531,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 559,
+          "old": "p6c",
+          "new": "selectedEntryRecord",
+          "scope": "field:Self.p6c"
+        },
+        {
+          "offset": 634,
+          "old": "b",
+          "new": "selectionCode",
+          "scope": "param:PartyMenu_ResolveHelpContentKey"
+        },
+        {
+          "offset": 669,
+          "old": "h5ec",
+          "new": "viewCode",
+          "scope": "field:Self.h5ec"
+        },
+        {
+          "offset": 698,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 747,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 802,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 838,
+          "old": "p6c",
+          "new": "selectedEntryRecord",
+          "scope": "field:Self.p6c"
+        },
+        {
+          "offset": 850,
+          "old": "b",
+          "new": "selectionCode",
+          "scope": "param:PartyMenu_ResolveHelpContentKey"
+        },
+        {
+          "offset": 935,
+          "old": "b",
+          "new": "selectionCode",
+          "scope": "param:PartyMenu_ResolveHelpContentKey"
+        },
+        {
+          "offset": 975,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 1007,
+          "old": "p6c",
+          "new": "selectedEntryRecord",
+          "scope": "field:Self.p6c"
+        },
+        {
+          "offset": 1074,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 1106,
+          "old": "p6c",
+          "new": "selectedEntryRecord",
+          "scope": "field:Self.p6c"
+        },
+        {
+          "offset": 1173,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 1238,
+          "old": "v",
+          "new": "abilityId",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line59"
+        },
+        {
+          "offset": 1266,
+          "old": "p6c",
+          "new": "selectedEntryRecord",
+          "scope": "field:Self.p6c"
+        },
+        {
+          "offset": 1294,
+          "old": "v",
+          "new": "abilityId",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line59"
+        },
+        {
+          "offset": 1320,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 1324,
+          "old": "v",
+          "new": "abilityId",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line59"
+        },
+        {
+          "offset": 1373,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 1377,
+          "old": "v",
+          "new": "abilityId",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line59"
+        },
+        {
+          "offset": 1466,
+          "old": "v",
+          "new": "abilityId",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line68"
+        },
+        {
+          "offset": 1494,
+          "old": "p6c",
+          "new": "selectedEntryRecord",
+          "scope": "field:Self.p6c"
+        },
+        {
+          "offset": 1522,
+          "old": "v",
+          "new": "abilityId",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line68"
+        },
+        {
+          "offset": 1548,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 1552,
+          "old": "v",
+          "new": "abilityId",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line68"
+        },
+        {
+          "offset": 1601,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 1605,
+          "old": "v",
+          "new": "abilityId",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line68"
+        },
+        {
+          "offset": 1732,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 1773,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 1848,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 1926,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 1967,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 2028,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 2032,
+          "old": "b",
+          "new": "selectionCode",
+          "scope": "param:PartyMenu_ResolveHelpContentKey"
+        },
+        {
+          "offset": 2081,
+          "old": "Arg",
+          "new": "PartyMenuHelpEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 2086,
+          "old": "a",
+          "new": "helpEntry",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line100"
+        },
+        {
+          "offset": 2091,
+          "old": "Arg",
+          "new": "PartyMenuHelpEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 2112,
+          "old": "a",
+          "new": "helpEntry",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line100"
+        },
+        {
+          "offset": 2121,
+          "old": "a",
+          "new": "helpEntry",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line100"
+        },
+        {
+          "offset": 2143,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 2196,
+          "old": "p6c",
+          "new": "selectedEntryRecord",
+          "scope": "field:Self.p6c"
+        },
+        {
+          "offset": 2209,
+          "old": "a",
+          "new": "helpEntry",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line100"
+        },
+        {
+          "offset": 2242,
+          "old": "a",
+          "new": "helpEntry",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line100"
+        },
+        {
+          "offset": 2264,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 2295,
+          "old": "a",
+          "new": "helpEntry",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line100"
+        },
+        {
+          "offset": 2317,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 2348,
+          "old": "a",
+          "new": "helpEntry",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line100"
+        },
+        {
+          "offset": 2370,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 2411,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        },
+        {
+          "offset": 2415,
+          "old": "a",
+          "new": "helpEntry",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line100"
+        },
+        {
+          "offset": 2418,
+          "old": "h6",
+          "new": "helpContentKey",
+          "scope": "field:Arg.h6"
+        },
+        {
+          "offset": 2470,
+          "old": "r",
+          "new": "helpContentKey",
+          "scope": "local:PartyMenu_ResolveHelpContentKey:line28"
+        }
+      ],
+      "identifier_edits": 63,
+      "inverse_exact": true,
+      "source_macro_definitions": 0,
+      "layout_sizes": {
+        "Arg": 16,
+        "Self": 1520
+      }
+    },
+    {
+      "owner": "PartyMenu_SetEntrySpriteWhiteColor",
+      "original": {
+        "path": "src/ov011/PartyMenu_SetEntrySpriteWhiteColor.c",
+        "sha256": "d7ce593290534bbcf71733f45f108e0d887e3e9197cec5f44862fcc156a86cb3",
+        "bytes": 458
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_SetEntrySpriteWhiteColor.c",
+      "scratch_sha256": "479f489f20d60780021b22e13a97724d8f0ff0c08e76999b074040984793283d",
+      "edits": [
+        {
+          "offset": 47,
+          "old": "p0",
+          "new": "unit",
+          "scope": "field:Self.p0"
+        },
+        {
+          "offset": 84,
+          "old": "p58",
+          "new": "animation",
+          "scope": "field:Self.p58"
+        },
+        {
+          "offset": 91,
+          "old": "Self",
+          "new": "MenuSpriteWhiteColorEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 219,
+          "old": "o",
+          "new": "unit",
+          "scope": "param:fl"
+        },
+        {
+          "offset": 226,
+          "old": "m",
+          "new": "flagMask",
+          "scope": "param:fl"
+        },
+        {
+          "offset": 260,
+          "old": "o",
+          "new": "unit",
+          "scope": "param:fl"
+        },
+        {
+          "offset": 268,
+          "old": "m",
+          "new": "flagMask",
+          "scope": "param:fl"
+        },
+        {
+          "offset": 320,
+          "old": "Self",
+          "new": "MenuSpriteWhiteColorEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 348,
+          "old": "p58",
+          "new": "animation",
+          "scope": "field:Self.p58"
+        },
+        {
+          "offset": 383,
+          "old": "p0",
+          "new": "unit",
+          "scope": "field:Self.p0"
+        }
+      ],
+      "identifier_edits": 10,
+      "inverse_exact": true,
+      "source_macro_definitions": 0,
+      "layout_sizes": {
+        "Self": 92
+      }
+    },
+    {
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "original": {
+        "path": "src/ov011/PartyMenu_UpdateAbilityCategoryAndHelp.c",
+        "sha256": "f8f66330e0e3b030f94a12e804b7cb8195a8ca204461cda81f959bfe502ea8b4",
+        "bytes": 1458
+      },
+      "scratch_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov011_party_scope_02/root_check/scratch/ov011/PartyMenu_UpdateAbilityCategoryAndHelp.c",
+      "scratch_sha256": "3ce3a6d1b87b1a2be8763a23b18c575e917c96d372eeb5d5185842d8e3ab8cb9",
+      "edits": [
+        {
+          "offset": 65,
+          "old": "hec",
+          "new": "viewCode",
+          "scope": "field:Q.hec"
+        },
+        {
+          "offset": 118,
+          "old": "Q",
+          "new": "PartyMenuAbilityHelpContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 179,
+          "old": "h8e",
+          "new": "abilityCategory",
+          "scope": "field:E.h8e"
+        },
+        {
+          "offset": 186,
+          "old": "E",
+          "new": "PartyMenuAbilityCategoryEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 306,
+          "old": "O",
+          "new": "PartyMenuAbilityCategoryListAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 350,
+          "old": "O",
+          "new": "PartyMenuAbilityCategoryListAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 353,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 387,
+          "old": "Q",
+          "new": "PartyMenuAbilityHelpContextAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 390,
+          "old": "q",
+          "new": "context",
+          "scope": "field:Self.q"
+        },
+        {
+          "offset": 429,
+          "old": "e218",
+          "new": "rowStorage",
+          "scope": "field:Self.e218"
+        },
+        {
+          "offset": 437,
+          "old": "Self",
+          "new": "PartyMenuAbilityCategoryWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 691,
+          "old": "Self",
+          "new": "PartyMenuAbilityCategoryWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 723,
+          "old": "t",
+          "new": "rowIndex",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line41"
+        },
+        {
+          "offset": 730,
+          "old": "E",
+          "new": "PartyMenuAbilityCategoryEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 733,
+          "old": "e",
+          "new": "categoryEntry",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line42"
+        },
+        {
+          "offset": 744,
+          "old": "h",
+          "new": "abilityCategory",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line43"
+        },
+        {
+          "offset": 755,
+          "old": "flag",
+          "new": "helpRequestGate",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line44"
+        },
+        {
+          "offset": 775,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 793,
+          "old": "t",
+          "new": "rowIndex",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line41"
+        },
+        {
+          "offset": 821,
+          "old": "t",
+          "new": "rowIndex",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line41"
+        },
+        {
+          "offset": 831,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 846,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 861,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 877,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 892,
+          "old": "o",
+          "new": "listChild",
+          "scope": "field:Self.o"
+        },
+        {
+          "offset": 911,
+          "old": "e",
+          "new": "categoryEntry",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line42"
+        },
+        {
+          "offset": 916,
+          "old": "E",
+          "new": "PartyMenuAbilityCategoryEntryAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 927,
+          "old": "e218",
+          "new": "rowStorage",
+          "scope": "field:Self.e218"
+        },
+        {
+          "offset": 934,
+          "old": "t",
+          "new": "rowIndex",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line41"
+        },
+        {
+          "offset": 949,
+          "old": "h",
+          "new": "abilityCategory",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line43"
+        },
+        {
+          "offset": 953,
+          "old": "e",
+          "new": "categoryEntry",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line42"
+        },
+        {
+          "offset": 956,
+          "old": "h8e",
+          "new": "abilityCategory",
+          "scope": "field:E.h8e"
+        },
+        {
+          "offset": 965,
+          "old": "flag",
+          "new": "helpRequestGate",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line44"
+        },
+        {
+          "offset": 1007,
+          "old": "h",
+          "new": "abilityCategory",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line43"
+        },
+        {
+          "offset": 1025,
+          "old": "q",
+          "new": "context",
+          "scope": "field:Self.q"
+        },
+        {
+          "offset": 1028,
+          "old": "hec",
+          "new": "viewCode",
+          "scope": "field:Q.hec"
+        },
+        {
+          "offset": 1052,
+          "old": "b",
+          "new": "normalBrightness",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line55"
+        },
+        {
+          "offset": 1056,
+          "old": "flag",
+          "new": "helpRequestGate",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line44"
+        },
+        {
+          "offset": 1074,
+          "old": "e",
+          "new": "categoryEntry",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line42"
+        },
+        {
+          "offset": 1101,
+          "old": "b",
+          "new": "normalBrightness",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line55"
+        },
+        {
+          "offset": 1130,
+          "old": "h",
+          "new": "abilityCategory",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line43"
+        },
+        {
+          "offset": 1143,
+          "old": "h",
+          "new": "abilityCategory",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line43"
+        },
+        {
+          "offset": 1168,
+          "old": "b",
+          "new": "normalBrightness",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line55"
+        },
+        {
+          "offset": 1235,
+          "old": "b",
+          "new": "normalBrightness",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line55"
+        },
+        {
+          "offset": 1281,
+          "old": "flag",
+          "new": "helpRequestGate",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line44"
+        },
+        {
+          "offset": 1311,
+          "old": "q",
+          "new": "context",
+          "scope": "field:Self.q"
+        },
+        {
+          "offset": 1374,
+          "old": "flag",
+          "new": "helpRequestGate",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line44"
+        },
+        {
+          "offset": 1437,
+          "old": "q",
+          "new": "context",
+          "scope": "field:Self.q"
+        },
+        {
+          "offset": 1440,
+          "old": "h",
+          "new": "abilityCategory",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line43"
+        },
+        {
+          "offset": 1446,
+          "old": "flag",
+          "new": "helpRequestGate",
+          "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line44"
+        }
+      ],
+      "identifier_edits": 50,
+      "inverse_exact": true,
+      "source_macro_definitions": 0,
+      "layout_sizes": {
+        "Q": 1572,
+        "E": 144,
+        "O": 170,
+        "Self": 540
+      }
+    }
+  ],
+  "identifier_edits": 405,
+  "fields": [
+    {
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "record": "Self",
+      "old": "f1d8",
+      "new": "updateCallback",
+      "name": "f1d8",
+      "offset": 472,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 93,
+      "declared_type": "function pointer",
+      "array_count": null,
+      "path": "f1d8"
+    },
+    {
+      "owner": "PartyMenu_HandleBankedPanelMessage",
+      "record": "Self",
+      "old": "f1dc",
+      "new": "cleanupCallback",
+      "name": "f1dc",
+      "offset": 476,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 119,
+      "declared_type": "function pointer",
+      "array_count": null,
+      "path": "f1dc"
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "record": "Self",
+      "old": "o7c",
+      "new": "listChild",
+      "name": "o7c",
+      "offset": 124,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 340,
+      "declared_type": "Obj7*",
+      "array_count": null,
+      "path": "o7c"
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "record": "Self",
+      "old": "w84",
+      "new": "context",
+      "name": "w84",
+      "offset": 132,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 368,
+      "declared_type": "Wrap*",
+      "array_count": null,
+      "path": "w84"
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "record": "Self",
+      "old": "f1dc",
+      "new": "destroyMessageCallback",
+      "name": "f1dc",
+      "offset": 476,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 410,
+      "declared_type": "function pointer",
+      "array_count": null,
+      "path": "f1dc"
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "record": "Self",
+      "old": "f1e4",
+      "new": "indexedEventCallback",
+      "name": "f1e4",
+      "offset": 484,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 456,
+      "declared_type": "function pointer",
+      "array_count": null,
+      "path": "f1e4"
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "record": "Self",
+      "old": "f1e8",
+      "new": "beforeActionCallback",
+      "name": "f1e8",
+      "offset": 488,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 496,
+      "declared_type": "function pointer",
+      "array_count": null,
+      "path": "f1e8"
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "record": "Self",
+      "old": "b1fc",
+      "new": "hitTestResumeGate",
+      "name": "b1fc",
+      "offset": 508,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declaration_offset": 555,
+      "declared_type": "s8",
+      "array_count": null,
+      "path": "b1fc"
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "record": "Self",
+      "old": "b1fd",
+      "new": "selectionEventResult",
+      "name": "b1fd",
+      "offset": 509,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declaration_offset": 568,
+      "declared_type": "s8",
+      "array_count": null,
+      "path": "b1fd"
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "record": "Self",
+      "old": "h200",
+      "new": "repeatInputBits",
+      "name": "h200",
+      "offset": 512,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "declaration_offset": 600,
+      "declared_type": "u16",
+      "array_count": null,
+      "path": "h200"
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "record": "Wrap",
+      "old": "p0",
+      "new": "task",
+      "name": "p0",
+      "offset": 0,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 231,
+      "declared_type": "Inner*",
+      "array_count": null,
+      "path": "p0"
+    },
+    {
+      "owner": "PartyMenu_HandleUnitTypeListMessage",
+      "record": "Wrap",
+      "old": "wc8",
+      "new": "sourceWindow",
+      "name": "wc8",
+      "offset": 200,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 275,
+      "declared_type": "Self*",
+      "array_count": null,
+      "path": "wc8"
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "record": "Self",
+      "old": "map",
+      "new": "listChild",
+      "name": "map",
+      "offset": 124,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 287,
+      "declared_type": "Map*",
+      "array_count": null,
+      "path": "map"
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "record": "Self",
+      "old": "rec",
+      "new": "context",
+      "name": "rec",
+      "offset": 132,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 318,
+      "declared_type": "Rec*",
+      "array_count": null,
+      "path": "rec"
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "record": "Self",
+      "old": "w208",
+      "new": "abilityListMode",
+      "name": "w208",
+      "offset": 520,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 359,
+      "declared_type": "s32",
+      "array_count": null,
+      "path": "w208"
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "record": "Self",
+      "old": "tab",
+      "new": "rowStorage",
+      "name": "tab",
+      "offset": 536,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 435,
+      "declared_type": "u8*",
+      "array_count": null,
+      "path": "tab"
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "record": "Rec",
+      "old": "h5ec",
+      "new": "viewCode",
+      "name": "h5ec",
+      "offset": 1516,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "declaration_offset": 131,
+      "declared_type": "u16",
+      "array_count": null,
+      "path": "h5ec"
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "record": "Ent",
+      "old": "h4",
+      "new": "abilityId",
+      "name": "h4",
+      "offset": 4,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "declaration_offset": 182,
+      "declared_type": "u16",
+      "array_count": null,
+      "path": "h4"
+    },
+    {
+      "owner": "PartyMenu_ProcessAbilitySlotSelection",
+      "record": "Arg",
+      "old": "w8",
+      "new": "rowIndex",
+      "name": "w8",
+      "offset": 8,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 498,
+      "declared_type": "s32",
+      "array_count": null,
+      "path": "w8"
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "record": "Self",
+      "old": "p",
+      "new": "selectedEntryRecord",
+      "name": "p",
+      "offset": 108,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 67,
+      "declared_type": "void**",
+      "array_count": null,
+      "path": "p"
+    },
+    {
+      "owner": "PartyMenu_BuildEquipmentSet",
+      "record": "Obj",
+      "old": "h50",
+      "new": "equipmentAbilityId",
+      "name": "h50",
+      "offset": 80,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "declaration_offset": 123,
+      "declared_type": "u16",
+      "array_count": null,
+      "path": "h50"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "record": "Ent",
+      "old": "p0",
+      "new": "unit",
+      "name": "p0",
+      "offset": 0,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 107,
+      "declared_type": "void*",
+      "array_count": null,
+      "path": "p0"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "record": "Ent",
+      "old": "p58",
+      "new": "animation",
+      "name": "p58",
+      "offset": 88,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 144,
+      "declared_type": "Prim*",
+      "array_count": null,
+      "path": "p58"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "record": "G",
+      "old": "e8",
+      "new": "entries",
+      "name": "e8",
+      "offset": 8,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 266,
+      "declared_type": "Ent*",
+      "array_count": null,
+      "path": "e8"
+    },
+    {
+      "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "record": "G",
+      "old": "p10",
+      "new": "animationManager",
+      "name": "p10",
+      "offset": 16,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 297,
+      "declared_type": "void*",
+      "array_count": null,
+      "path": "p10"
+    },
+    {
+      "owner": "PartyMenu_TryResumeListHitTesting",
+      "record": "Self",
+      "old": "o",
+      "new": "listChild",
+      "name": "o",
+      "offset": 124,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 66,
+      "declared_type": "void*",
+      "array_count": null,
+      "path": "o"
+    },
+    {
+      "owner": "PartyMenu_TryResumeListHitTesting",
+      "record": "Self",
+      "old": "b1fc",
+      "new": "hitTestResumeGate",
+      "name": "b1fc",
+      "offset": 508,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declaration_offset": 104,
+      "declared_type": "s8",
+      "array_count": null,
+      "path": "b1fc"
+    },
+    {
+      "owner": "PartyMenu_TryResumeListHitTesting",
+      "record": "Self",
+      "old": "b1fd",
+      "new": "selectionEventResult",
+      "name": "b1fd",
+      "offset": 509,
+      "bit_offset": 0,
+      "width_bits": 8,
+      "declaration_offset": 117,
+      "declared_type": "s8",
+      "array_count": null,
+      "path": "b1fd"
+    },
+    {
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "record": "Self",
+      "old": "p6c",
+      "new": "selectedEntryRecord",
+      "name": "p6c",
+      "offset": 108,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 257,
+      "declared_type": "s32*",
+      "array_count": null,
+      "path": "p6c"
+    },
+    {
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "record": "Self",
+      "old": "h5ec",
+      "new": "viewCode",
+      "name": "h5ec",
+      "offset": 1516,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "declaration_offset": 298,
+      "declared_type": "u16",
+      "array_count": null,
+      "path": "h5ec"
+    },
+    {
+      "owner": "PartyMenu_ResolveHelpContentKey",
+      "record": "Arg",
+      "old": "h6",
+      "new": "helpContentKey",
+      "name": "h6",
+      "offset": 6,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "declaration_offset": 69,
+      "declared_type": "u16",
+      "array_count": null,
+      "path": "h6"
+    },
+    {
+      "owner": "PartyMenu_SetEntrySpriteWhiteColor",
+      "record": "Self",
+      "old": "p0",
+      "new": "unit",
+      "name": "p0",
+      "offset": 0,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 47,
+      "declared_type": "void*",
+      "array_count": null,
+      "path": "p0"
+    },
+    {
+      "owner": "PartyMenu_SetEntrySpriteWhiteColor",
+      "record": "Self",
+      "old": "p58",
+      "new": "animation",
+      "name": "p58",
+      "offset": 88,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 84,
+      "declared_type": "void*",
+      "array_count": null,
+      "path": "p58"
+    },
+    {
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "record": "Self",
+      "old": "o",
+      "new": "listChild",
+      "name": "o",
+      "offset": 124,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 353,
+      "declared_type": "O*",
+      "array_count": null,
+      "path": "o"
+    },
+    {
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "record": "Self",
+      "old": "q",
+      "new": "context",
+      "name": "q",
+      "offset": 132,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 390,
+      "declared_type": "Q*",
+      "array_count": null,
+      "path": "q"
+    },
+    {
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "record": "Self",
+      "old": "e218",
+      "new": "rowStorage",
+      "name": "e218",
+      "offset": 536,
+      "bit_offset": 0,
+      "width_bits": 32,
+      "declaration_offset": 429,
+      "declared_type": "u8*",
+      "array_count": null,
+      "path": "e218"
+    },
+    {
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "record": "Q",
+      "old": "hec",
+      "new": "viewCode",
+      "name": "hec",
+      "offset": 1516,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "declaration_offset": 65,
+      "declared_type": "u16",
+      "array_count": null,
+      "path": "hec"
+    },
+    {
+      "owner": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "record": "E",
+      "old": "h8e",
+      "new": "abilityCategory",
+      "name": "h8e",
+      "offset": 142,
+      "bit_offset": 0,
+      "width_bits": 16,
+      "declaration_offset": 179,
+      "declared_type": "u16",
+      "array_count": null,
+      "path": "h8e"
+    }
+  ],
+  "whole_field_parents": 18,
+  "all18_current_sources_exact": true,
+  "root_native": "external Root scratch tokens/AST/native MATCH, actual exit0; reviewer ran no compiler/native",
+  "reviewer_author_validator_imports": 0
+}

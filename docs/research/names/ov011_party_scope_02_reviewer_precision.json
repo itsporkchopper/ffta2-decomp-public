@@ -1,0 +1,36 @@
+{
+  "status": "REVIEWER_ONLY_FORMAT_GUARD_CORRECTIONS_NO_INPUT_VARIANTS",
+  "guards": [
+    {
+      "chunk": "23ff02",
+      "exit_code": 1,
+      "stage": "Before selected reconstruction: uppercase MATCH expectation rejected actual score0/diffmatch brief; original helper/log preserved."
+    },
+    {
+      "chunk": "6ceef6",
+      "exit_code": 1,
+      "stage": "After first selected file: own layout reader did not accept struct keyword in existing pointer declaration; reader/log preserved."
+    },
+    {
+      "chunk": "146f05",
+      "exit_code": 1,
+      "stage": "Support logs are complete brief format too; unconditional uppercase MATCH assumption corrected; original helper/log preserved."
+    },
+    {
+      "chunk": "c48c04",
+      "exit_code": 1,
+      "stage": "ROM relation module parser initially expected ov011 instead of actual overlay(11); original enclosing helper/log preserved."
+    }
+  ],
+  "successful_reconstruction": {
+    "chunk": "3dfa05",
+    "exit_code": 0
+  },
+  "successful_enclosing": {
+    "chunk": "40b37b",
+    "exit_code": 0
+  },
+  "all_frozen_map_original_scratch_raw_ROM_inputs_unchanged": true,
+  "reviewer_compiler_native_DSD_graph_replays": 0,
+  "author_validator_imports": 0
+}

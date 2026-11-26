@@ -182,3 +182,7 @@ historical assigned-number hold is preserved in the append-only ledger.
 The [OV011 menu unit list and record ROM gate](ov011_unit_list_and_record_full_gate.json)
 passed at `8ae84214`. It verified 12 source hashes, nine function
 bounds, and all 20 OV011 data exports.
+
+[OV011 Party Menu scoped naming](ov011_party_scope_02_evidence.md)
+records 97 bindings in ten files. Independent reconstruction reproduced
+all 405 identifier edits and verified 38 field spans.

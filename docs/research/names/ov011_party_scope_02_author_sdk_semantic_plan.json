@@ -1,0 +1,1314 @@
+{
+  "status": "FROZEN_EARLY_SEMANTIC_REVIEW_INPUT_NO_PROPOSALS",
+  "current_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/current/receipt.json",
+    "sha256": "994e2e5dcaabbbca07ad138f8e11dbea9c4fc06adcd2433ced9e283306296492",
+    "bytes": 8880
+  },
+  "support_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/support/receipt.json",
+    "sha256": "ca71a026e768f37596e52b6617d8bc457fb3fe1b5940f0caf4aa9235151a98f7",
+    "bytes": 2651
+  },
+  "rows": [
+    {
+      "function_symbol": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuBankedPanelAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        9
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "field:Self.f1d8",
+      "old": "f1d8",
+      "new": "updateCallback",
+      "evidence": "Whole callback invoked for message3; exact void(void*) declaration and null gate retained.",
+      "observation_indices": [
+        3
+      ],
+      "declared_types": [
+        "void (*)(void *)"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "field:Self.f1dc",
+      "old": "f1dc",
+      "new": "cleanupCallback",
+      "evidence": "Whole callback invoked before storage release for messages2/6; no full resource destruction guarantee.",
+      "observation_indices": [
+        4
+      ],
+      "declared_types": [
+        "void (*)(void *)"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "local:PartyMenu_HandleBankedPanelMessage:line35",
+      "old": "p",
+      "new": "bankHitRectBase",
+      "evidence": "Pointer read fromp218; only base+0x40 is forwarded to HitRects register/unregister. No pointee extent or allocation/lifetime asserted.",
+      "observation_indices": [
+        12
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleBankedPanelMessage",
+      "scope": "local:PartyMenu_HandleBankedPanelMessage:line42",
+      "old": "p",
+      "new": "bankHitRectBase",
+      "evidence": "Pointer read fromp218; only base+0x40 is forwarded to HitRects register/unregister. No pointee extent or allocation/lifetime asserted.",
+      "observation_indices": [
+        13
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuUnitTypeWindowAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        14,
+        27,
+        42
+      ],
+      "declared_types": [
+        "",
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "type",
+      "old": "Obj7",
+      "new": "PartyMenuUnitTypeListAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        18
+      ],
+      "declared_types": [
+        "struct Obj7"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "type",
+      "old": "Inner",
+      "new": "PartyMenuTaskControlAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        22
+      ],
+      "declared_types": [
+        "struct Inner"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "type",
+      "old": "Wrap",
+      "new": "PartyMenuUnitTypeContextAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        26
+      ],
+      "declared_types": [
+        "struct Wrap"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.o7c",
+      "old": "o7c",
+      "new": "listChild",
+      "evidence": "Whole pointer at7c used by UiList input/control and hit-test APIs.",
+      "observation_indices": [
+        29
+      ],
+      "declared_types": [
+        "Obj7 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.w84",
+      "old": "w84",
+      "new": "context",
+      "evidence": "Whole common context pointer at84 supplied by certified InitConfiguredWindow; raw pointed-to gaps preserved.",
+      "observation_indices": [
+        31
+      ],
+      "declared_types": [
+        "Wrap *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.f1dc",
+      "old": "f1dc",
+      "new": "destroyMessageCallback",
+      "evidence": "Whole callback invoked for message2 before storage free.",
+      "observation_indices": [
+        33
+      ],
+      "declared_types": [
+        "void (*)(struct Self *)"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.f1e4",
+      "old": "f1e4",
+      "new": "indexedEventCallback",
+      "evidence": "Whole callback takes self/message and returns directly for indexed control event1; no acceptance/selection policy inferred.",
+      "observation_indices": [
+        35
+      ],
+      "declared_types": [
+        "s32 (*)(struct Self *, u32 *)"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.f1e8",
+      "old": "f1e8",
+      "new": "beforeActionCallback",
+      "evidence": "Whole void callback invoked after raw classification0x11 and before existing action helper; ordering and callback type unchanged.",
+      "observation_indices": [
+        36
+      ],
+      "declared_types": [
+        "void (*)(struct Self *)"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.b1fc",
+      "old": "b1fc",
+      "new": "hitTestResumeGate",
+      "evidence": "Whole s8 gate: reset when Help ready/closed and zero allows hit testing; literal6 initialization and signed values retained.",
+      "observation_indices": [
+        38
+      ],
+      "declared_types": [
+        "s8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.b1fd",
+      "old": "b1fd",
+      "new": "selectionEventResult",
+      "evidence": "Whole s8 cached return from existing event helper, shared with TryResumeListHitTesting; truncation/zero checks unchanged.",
+      "observation_indices": [
+        39
+      ],
+      "declared_types": [
+        "s8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Self.h200",
+      "old": "h200",
+      "new": "repeatInputBits",
+      "evidence": "Whole u16 receives raw Pad_GetRepeat value only on mask0x300 path; narrowing retained.",
+      "observation_indices": [
+        41
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Wrap.p0",
+      "old": "p0",
+      "new": "task",
+      "evidence": "Whole context-first pointer matches previously reviewed context task linkage; only task word8 is accessed here.",
+      "observation_indices": [
+        23
+      ],
+      "declared_types": [
+        "Inner *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "field:Wrap.wc8",
+      "old": "wc8",
+      "new": "sourceWindow",
+      "evidence": "Whole pointer receives the exact self window on the existing control-action path; no new lifetime promise.",
+      "observation_indices": [
+        25
+      ],
+      "declared_types": [
+        "struct Self *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "local:PartyMenu_HandleUnitTypeListMessage:line89",
+      "old": "a",
+      "new": "pressedInputBits",
+      "evidence": "Pad_GetPressed result; touch panel test may overwrite with0x800, no raw key meanings assigned.",
+      "observation_indices": [
+        45
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "local:PartyMenu_HandleUnitTypeListMessage:line90",
+      "old": "b",
+      "new": "repeatInputBits",
+      "evidence": "Raw Pad_GetRepeat result.",
+      "observation_indices": [
+        46
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "local:PartyMenu_HandleUnitTypeListMessage:line91",
+      "old": "c",
+      "new": "heldInputBits",
+      "evidence": "Raw Pad_GetHeld result.",
+      "observation_indices": [
+        47
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "local:PartyMenu_HandleUnitTypeListMessage:line92",
+      "old": "d",
+      "new": "touchFlags",
+      "evidence": "Raw Touch_GetFlags result; masks retained.",
+      "observation_indices": [
+        48
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_HandleUnitTypeListMessage",
+      "scope": "local:PartyMenu_HandleUnitTypeListMessage:line111",
+      "old": "v",
+      "new": "listInputGate",
+      "evidence": "Exact result of ItemInfo_IsDetailTransitioning()==1 inversion copied to existing one-bit field; no broader bit policy asserted.",
+      "observation_indices": [
+        49
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "type",
+      "old": "Map",
+      "new": "PartyMenuAbilityListGateAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        53
+      ],
+      "declared_types": [
+        "struct Map"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "type",
+      "old": "Rec",
+      "new": "PartyMenuAbilityContextAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        56
+      ],
+      "declared_types": [
+        "struct Rec"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "type",
+      "old": "Ent",
+      "new": "PartyMenuAbilityEntryAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        62
+      ],
+      "declared_types": [
+        "struct Ent"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuAbilityWindowAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        73
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "type",
+      "old": "Arg",
+      "new": "PartyMenuAbilitySelectionEvent",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        77
+      ],
+      "declared_types": [
+        "struct Arg"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Self.map",
+      "old": "map",
+      "new": "listChild",
+      "evidence": "Whole pointer at7c; raw signed feedback bytes remain unnamed.",
+      "observation_indices": [
+        64
+      ],
+      "declared_types": [
+        "Map *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Self.rec",
+      "old": "rec",
+      "new": "context",
+      "evidence": "Whole pointer at84 shared with certified configured-window context.",
+      "observation_indices": [
+        66
+      ],
+      "declared_types": [
+        "Rec *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Self.w208",
+      "old": "w208",
+      "new": "abilityListMode",
+      "evidence": "Whole signed32 raw ability-list branch selector;0x63/64/65 values and policies remain unclassified.",
+      "observation_indices": [
+        68
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Self.tab",
+      "old": "tab",
+      "new": "rowStorage",
+      "evidence": "Whole byte pointer used for existing+0x84+signedIndex*12 row addressing; no header/array/tail ownership or bounds guarantee.",
+      "observation_indices": [
+        72
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Rec.h5ec",
+      "old": "h5ec",
+      "new": "viewCode",
+      "evidence": "Whole u16 context dispatch selector, consistent with independently reviewed ProcessViewRequest; raw codes unchanged.",
+      "observation_indices": [
+        55
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Ent.h4",
+      "old": "h4",
+      "new": "abilityId",
+      "evidence": "Whole u16 passed to Unit_PreviewEquipmentAbilityChange and same-row ApplyAbilitySlotSelection unit ability setters.",
+      "observation_indices": [
+        58
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "field:Arg.w8",
+      "old": "w8",
+      "new": "rowIndex",
+      "evidence": "Whole signed32 third event word used identically by certified ApplyAbilitySlotSelection; unchecked address arithmetic retained.",
+      "observation_indices": [
+        76
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "param:PartyMenu_ProcessAbilitySlotSelection",
+      "old": "arg",
+      "new": "selectionEvent",
+      "evidence": "Same existing event pointer forwarded to ApplyAbilitySlotSelection; no newly initialized or validated operands.",
+      "observation_indices": [
+        79
+      ],
+      "declared_types": [
+        "Arg *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "local:PartyMenu_ProcessAbilitySlotSelection:line49",
+      "old": "o",
+      "new": "unit",
+      "evidence": "Exact selected-entry pointer from PartyMenu_GetSelectedEntry, used by Unit property/preview APIs.",
+      "observation_indices": [
+        80
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "local:PartyMenu_ProcessAbilitySlotSelection:line50",
+      "old": "e",
+      "new": "abilityEntry",
+      "evidence": "Existing12-byte row access at raw storage+0x84+index*12; unnamed fields/tails unchanged.",
+      "observation_indices": [
+        81
+      ],
+      "declared_types": [
+        "Ent *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ProcessAbilitySlotSelection",
+      "scope": "local:PartyMenu_ProcessAbilitySlotSelection:line51",
+      "old": "v",
+      "new": "abilityId",
+      "evidence": "Value read from fullu16 entry ability field on mode0x64 path; no new enum or success guarantee.",
+      "observation_indices": [
+        82
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CreateMessageWindow",
+      "scope": "type",
+      "old": "Req",
+      "new": "PartyMenuMessageWindowRequest",
+      "evidence": "Private36-byte request passed intact to Obj_CreateMessageWindow; unknown request words/flags retained.",
+      "observation_indices": [
+        99
+      ],
+      "declared_types": [
+        "struct Req"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CreateMessageWindow",
+      "scope": "param:PartyMenu_CreateMessageWindow",
+      "old": "a",
+      "new": "messageId",
+      "evidence": "Exact message ID passed to Msg_CopyRecord and certified control-code scanner.",
+      "observation_indices": [
+        100
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CreateMessageWindow",
+      "scope": "param:PartyMenu_CreateMessageWindow",
+      "old": "out",
+      "new": "hasControl7Out",
+      "evidence": "Optional output receives certified scanner result testing encoded control code7; not a gameplay/result classification.",
+      "observation_indices": [
+        101
+      ],
+      "declared_types": [
+        "s32 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CreateMessageWindow",
+      "scope": "local:PartyMenu_CreateMessageWindow:line29",
+      "old": "s",
+      "new": "request",
+      "evidence": "Existing cleared36-byte message-window request; only identifiers change.",
+      "observation_indices": [
+        105
+      ],
+      "declared_types": [
+        "Req"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CreateMessageWindow",
+      "scope": "local:PartyMenu_CreateMessageWindow:line30",
+      "old": "buf",
+      "new": "messageRecord",
+      "evidence": "Existing cleared16-byte record populated by Msg_CopyRecord and passed intact to Obj_CreateMessageWindow.",
+      "observation_indices": [
+        106
+      ],
+      "declared_types": [
+        "u32[4]"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_CreateMessageWindow",
+      "scope": "local:PartyMenu_CreateMessageWindow:line31",
+      "old": "r",
+      "new": "windowId",
+      "evidence": "Exact signed32 object ID returned by Obj_CreateMessageWindow and passed to Obj_RequestOpenById.",
+      "observation_indices": [
+        107
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildEquipmentSet",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuEquipmentContextAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        110
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildEquipmentSet",
+      "scope": "type",
+      "old": "Obj",
+      "new": "PartyMenuEquipmentAbilityAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        113
+      ],
+      "declared_types": [
+        "struct Obj"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildEquipmentSet",
+      "scope": "field:Self.p",
+      "old": "p",
+      "new": "selectedEntryRecord",
+      "evidence": "Whole pointer atcontext+6c supplies first unit entry; no array ownership/length guarantee.",
+      "observation_indices": [
+        109
+      ],
+      "declared_types": [
+        "void **"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildEquipmentSet",
+      "scope": "field:Obj.h50",
+      "old": "h50",
+      "new": "equipmentAbilityId",
+      "evidence": "Whole u16 mirrors property0x29, temporarily cleared for equipment evaluation then restored; certified ApplyAbilitySlotSelection writes this ability ID after Unit_ClearEquipmentAbility.",
+      "observation_indices": [
+        112
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildEquipmentSet",
+      "scope": "param:PartyMenu_BuildEquipmentSet",
+      "old": "out",
+      "new": "outEquipment",
+      "evidence": "Existing fiveu16 compacted equipment destination, cleared10 bytes; no allocation/commit claim.",
+      "observation_indices": [
+        115
+      ],
+      "declared_types": [
+        "u16 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildEquipmentSet",
+      "scope": "local:PartyMenu_BuildEquipmentSet:line21",
+      "old": "o",
+      "new": "unit",
+      "evidence": "Unit pointer is first selected-entry record pointer.",
+      "observation_indices": [
+        116
+      ],
+      "declared_types": [
+        "Obj *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildEquipmentSet",
+      "scope": "local:PartyMenu_BuildEquipmentSet:line22",
+      "old": "r",
+      "new": "equipmentChanged",
+      "evidence": "Set to1 when any of five current equipment IDs differs from the produced output; initialized0 and otherwise retained.",
+      "observation_indices": [
+        117
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildEquipmentSet",
+      "scope": "local:PartyMenu_BuildEquipmentSet:line23",
+      "old": "v",
+      "new": "savedEquipmentAbilityId",
+      "evidence": "Raw property0x29 narrowed tou16, used for temporary guard and restored to unit+0x50 unchanged.",
+      "observation_indices": [
+        118
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_BuildEquipmentSet",
+      "scope": "local:PartyMenu_BuildEquipmentSet:line24",
+      "old": "buf",
+      "new": "equipmentItems",
+      "evidence": "Same fiveu16 scratch is first proposed equipment candidates, then overwritten by current10-byte equipment copy before comparison; both phases preserved.",
+      "observation_indices": [
+        119
+      ],
+      "declared_types": [
+        "u16[5]"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "type",
+      "old": "Prim",
+      "new": "MenuSpriteAnimationFlagsAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        124
+      ],
+      "declared_types": [
+        "struct Prim"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "type",
+      "old": "Ent",
+      "new": "MenuSpriteEntryAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        131
+      ],
+      "declared_types": [
+        "struct Ent"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "type",
+      "old": "G",
+      "new": "MenuSpriteContextAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        137
+      ],
+      "declared_types": [
+        "struct G"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:Ent.p0",
+      "old": "p0",
+      "new": "unit",
+      "evidence": "Whole entry pointer queried through Unit_GetProperty; no pointee lifetime/extent asserted.",
+      "observation_indices": [
+        125
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:Ent.p58",
+      "old": "p58",
+      "new": "animation",
+      "evidence": "Whole animation handle from SpriteAnim_Create, with null gate and raw flags updates unchanged.",
+      "observation_indices": [
+        127
+      ],
+      "declared_types": [
+        "Prim *"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:G.e8",
+      "old": "e8",
+      "new": "entries",
+      "evidence": "Whole existing entry-base pointer, with signed bytecount+1 index unchanged; no count validation.",
+      "observation_indices": [
+        133
+      ],
+      "declared_types": [
+        "Ent *"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "field:G.p10",
+      "old": "p10",
+      "new": "animationManager",
+      "evidence": "Whole pointer forwarded to SpriteAnim_Create and registration helper, with existing factory/accessor provenance retained.",
+      "observation_indices": [
+        135
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line32",
+      "old": "g",
+      "new": "context",
+      "evidence": "Existing address of canonical-heldca8 access context; private type alias does not approve whole-global ownership.",
+      "observation_indices": [
+        140
+      ],
+      "declared_types": [
+        "G *"
+      ]
+    },
+    {
+      "function_symbol": "MenuUnitSprite_CreateAnimationFromEntry",
+      "scope": "local:MenuUnitSprite_CreateAnimationFromEntry:line33",
+      "old": "e",
+      "new": "extraEntry",
+      "evidence": "Existing element selected at raw signedcount+1; preserves original indexing without asserting a valid/in-bounds extra row.",
+      "observation_indices": [
+        141
+      ],
+      "declared_types": [
+        "Ent *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_TryResumeListHitTesting",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuListResumeAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        148
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_TryResumeListHitTesting",
+      "scope": "field:Self.o",
+      "old": "o",
+      "new": "listChild",
+      "evidence": "Whole child pointer forwarded to hit-test API after existing null/zero gates.",
+      "observation_indices": [
+        144
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_TryResumeListHitTesting",
+      "scope": "field:Self.b1fc",
+      "old": "b1fc",
+      "new": "hitTestResumeGate",
+      "evidence": "Whole s8 copied from cached event result; exactly zero permits hit-test enable.",
+      "observation_indices": [
+        146
+      ],
+      "declared_types": [
+        "s8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_TryResumeListHitTesting",
+      "scope": "field:Self.b1fd",
+      "old": "b1fd",
+      "new": "selectionEventResult",
+      "evidence": "Whole s8 cached event result copied to resume gate; consistent with handler+1fd store, no boolean or success meaning.",
+      "observation_indices": [
+        147
+      ],
+      "declared_types": [
+        "s8"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ResolveHelpContentKey",
+      "scope": "type",
+      "old": "Arg",
+      "new": "PartyMenuHelpEntryAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        161
+      ],
+      "declared_types": [
+        "struct Arg"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ResolveHelpContentKey",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuHelpContextAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        166
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Self.p6c",
+      "old": "p6c",
+      "new": "selectedEntryRecord",
+      "evidence": "Whole existing signed32 pointer carrier atcontext+6c supplies unit pointer; integer/pointer ABI retained.",
+      "observation_indices": [
+        163
+      ],
+      "declared_types": [
+        "s32 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Self.h5ec",
+      "old": "h5ec",
+      "new": "viewCode",
+      "evidence": "Whole u16 branch selector matches established context view dispatcher; raw policies unchanged.",
+      "observation_indices": [
+        165
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ResolveHelpContentKey",
+      "scope": "field:Arg.h6",
+      "old": "h6",
+      "new": "helpContentKey",
+      "evidence": "Whole u16 is fallback returned help key in view6 after existing flag branches; no category/policy for flags or other fields.",
+      "observation_indices": [
+        152
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ResolveHelpContentKey",
+      "scope": "param:PartyMenu_ResolveHelpContentKey",
+      "old": "b",
+      "new": "selectionCode",
+      "evidence": "Raw signed32 selection/control code used by view-specific offset/index branches; no named enum or bounds validation.",
+      "observation_indices": [
+        168
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ResolveHelpContentKey",
+      "scope": "local:PartyMenu_ResolveHelpContentKey:line28",
+      "old": "r",
+      "new": "helpContentKey",
+      "evidence": "Returned u16 key initialized0xffff and conditionally assigned by existing branches; overflow/sentinel unchanged.",
+      "observation_indices": [
+        170
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ResolveHelpContentKey",
+      "scope": "local:PartyMenu_ResolveHelpContentKey:line59",
+      "old": "v",
+      "new": "abilityId",
+      "evidence": "Exact u16 from unit property0x28/29 used for existing zero-vs-key-offset mapping; no new enum.",
+      "observation_indices": [
+        171
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ResolveHelpContentKey",
+      "scope": "local:PartyMenu_ResolveHelpContentKey:line68",
+      "old": "v",
+      "new": "abilityId",
+      "evidence": "Exact u16 from unit property0x28/29 used for existing zero-vs-key-offset mapping; no new enum.",
+      "observation_indices": [
+        172
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_ResolveHelpContentKey",
+      "scope": "local:PartyMenu_ResolveHelpContentKey:line100",
+      "old": "a",
+      "new": "helpEntry",
+      "evidence": "Existing view6 casts the rawu32 content operand to this record; all other payload modes/type quirks unchanged.",
+      "observation_indices": [
+        173
+      ],
+      "declared_types": [
+        "Arg *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SetEntrySpriteWhiteColor",
+      "scope": "type",
+      "old": "Self",
+      "new": "MenuSpriteWhiteColorEntryAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        177
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SetEntrySpriteWhiteColor",
+      "scope": "field:Self.p0",
+      "old": "p0",
+      "new": "unit",
+      "evidence": "Whole pointer passed to Unit_GetProperty8 flag test;0x200 meaning remains raw.",
+      "observation_indices": [
+        174
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SetEntrySpriteWhiteColor",
+      "scope": "field:Self.p58",
+      "old": "p58",
+      "new": "animation",
+      "evidence": "Whole existing animation pointer used only as null guard before writing embedded sprite instance color.",
+      "observation_indices": [
+        176
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SetEntrySpriteWhiteColor",
+      "scope": "param:fl",
+      "old": "o",
+      "new": "unit",
+      "evidence": "Unit pointer forwarded to Unit_GetProperty8.",
+      "observation_indices": [
+        178
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_SetEntrySpriteWhiteColor",
+      "scope": "param:fl",
+      "old": "m",
+      "new": "flagMask",
+      "evidence": "Whole raw mask ANDed with property8; no enum/flag policy assigned.",
+      "observation_indices": [
+        179
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "type",
+      "old": "Q",
+      "new": "PartyMenuAbilityHelpContextAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        185
+      ],
+      "declared_types": [
+        "struct Q"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "type",
+      "old": "E",
+      "new": "PartyMenuAbilityCategoryEntryAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        189
+      ],
+      "declared_types": [
+        "struct E"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "type",
+      "old": "O",
+      "new": "PartyMenuAbilityCategoryListAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        197
+      ],
+      "declared_types": [
+        "struct O"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "type",
+      "old": "Self",
+      "new": "PartyMenuAbilityCategoryWindowAccess",
+      "evidence": "Private per-file access type for the complete observed operation; all raw gaps, types, field order, widths and ABI remain exact.",
+      "observation_indices": [
+        204
+      ],
+      "declared_types": [
+        "struct Self"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:Self.o",
+      "old": "o",
+      "new": "listChild",
+      "evidence": "Whole optional list pointer used to compute row index; exact raw grid components remain unchanged.",
+      "observation_indices": [
+        199
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:Self.q",
+      "old": "q",
+      "new": "context",
+      "evidence": "Whole common context pointer forwarded to help receiver; no whole object extent claim.",
+      "observation_indices": [
+        201
+      ],
+      "declared_types": [
+        "Q *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:Self.e218",
+      "old": "e218",
+      "new": "rowStorage",
+      "evidence": "Whole byte pointer base for unchanged index*0x94 entry addressing; full array/header ownership not assumed.",
+      "observation_indices": [
+        203
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:Q.hec",
+      "old": "hec",
+      "new": "viewCode",
+      "evidence": "Whole u16 context selector compares rawcode5; dispatcher relation preserved.",
+      "observation_indices": [
+        182
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "field:E.h8e",
+      "old": "h8e",
+      "new": "abilityCategory",
+      "evidence": "Whole u16 forwarded to ItemInfo_SetAbilityCategory and help selection operand; raw values0x60/62 remain unclassified.",
+      "observation_indices": [
+        188
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line41",
+      "old": "t",
+      "new": "rowIndex",
+      "evidence": "Exact list-position expression, or0 for null child, selects unchanged0x94-byte entry view; no in-bounds guarantee.",
+      "observation_indices": [
+        207
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line42",
+      "old": "e",
+      "new": "categoryEntry",
+      "evidence": "Existing record access for selected row; raw h8c and gaps remain unnamed.",
+      "observation_indices": [
+        208
+      ],
+      "declared_types": [
+        "E *"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line43",
+      "old": "h",
+      "new": "abilityCategory",
+      "evidence": "Exact u16 supplied to ItemInfo_SetAbilityCategory and help receiver.",
+      "observation_indices": [
+        209
+      ],
+      "declared_types": [
+        "u16"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line44",
+      "old": "flag",
+      "new": "helpRequestGate",
+      "evidence": "Raw0/1 fourth operand of certified help receiver; message8003 and closed-help policy paths retained.",
+      "observation_indices": [
+        210
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "PartyMenu_UpdateAbilityCategoryAndHelp",
+      "scope": "local:PartyMenu_UpdateAbilityCategoryAndHelp:line55",
+      "old": "b",
+      "new": "normalBrightness",
+      "evidence": "Raw0/1 forwarded to UiTextPanel_SetNormalBrightnessById after existing h8c/category checks.",
+      "observation_indices": [
+        211
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    }
+  ],
+  "primary_bindings": 97,
+  "related_RecordDecl_tag_observations": 2,
+  "total_CLI_observations": 212,
+  "selected_CLI_observations": 99,
+  "retained_CLI_observations": 113,
+  "categories": {
+    "param": 7,
+    "local": 28,
+    "type": 24,
+    "field": 38
+  },
+  "productive_owners": [
+    "MenuUnitSprite_CreateAnimationFromEntry",
+    "PartyMenu_BuildEquipmentSet",
+    "PartyMenu_CreateMessageWindow",
+    "PartyMenu_HandleBankedPanelMessage",
+    "PartyMenu_HandleUnitTypeListMessage",
+    "PartyMenu_ProcessAbilitySlotSelection",
+    "PartyMenu_ResolveHelpContentKey",
+    "PartyMenu_SetEntrySpriteWhiteColor",
+    "PartyMenu_TryResumeListHitTesting",
+    "PartyMenu_UpdateAbilityCategoryAndHelp"
+  ],
+  "noops": [
+    "PartyMenu_SetEntrySpriteAlpha",
+    "PartyMenu_ShowAbilityGroupMessagePanel"
+  ],
+  "preserved": [
+    "All original types/prototypes/offsets/signedbitfields and raw masks remain unchanged.",
+    "Unknown request operands/f6bit and partial hitrect arrays/mixed context headers kept raw.",
+    "ca8canonicalhold/global ownership remains separate; access-type labels license no whole-span alias.",
+    "Equipment scratch changes phase, explicit restoration of u16 ability stays; no equipment commit promise.",
+    "Help payload c remains raw mixedu32; view6 pointer cast and u16 overflow retained.",
+    "Alpha wrapper and parameterless ability-message wrapper are noops."
+  ]
+}

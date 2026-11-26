@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT_SCOPE97_MAP_AND10_ROOT_SCRATCH_OUTPUTS",
+  "reviewed_map_sha256": "0b55b28dc27005aeadb306bb653cb2d2c4fe4f2d62e09a5ba1702a86313035fa",
+  "root_check_receipt_sha256": "f7ebe90e66e259b3e383b8e5dfa1d9fdafd20284b801a93705c150009ca76ad1",
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/independent_review8/reviewed.tsv",
+    "sha256": "0b55b28dc27005aeadb306bb653cb2d2c4fe4f2d62e09a5ba1702a86313035fa",
+    "bytes": 17950
+  },
+  "root_check_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/root_check/receipt.json",
+    "sha256": "f7ebe90e66e259b3e383b8e5dfa1d9fdafd20284b801a93705c150009ca76ad1",
+    "bytes": 4186
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/final_metadata.json",
+    "sha256": "882beb4523ad3712e6cc8ab3af3b64391472c56e500503ff37812d94e5bc21a8",
+    "bytes": 5003
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/author_sdk/inventory.tsv",
+    "sha256": "26d2103bcdf7a3d8dd40cd4dfd184f0056286b6d4f353a2200ede66c54b6c68e",
+    "bytes": 45828
+  },
+  "primary_bindings": 97,
+  "categories": {
+    "param": 7,
+    "local": 28,
+    "type": 24,
+    "field": 38
+  },
+  "associated_physical_tags": 2,
+  "tag_split": {
+    "forward": 1,
+    "definition": 1
+  },
+  "owners": 10,
+  "noops": 2,
+  "observations": 212,
+  "retained": 113,
+  "identifier_edits": 405,
+  "whole_field_spans": 38,
+  "field_parents": 18,
+  "blockers": [],
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "reconstruction": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/independent_review8/reconstruction_proof.json",
+    "sha256": "e7ad4d2a0e66bf2aa0f9813473364f582784f0a5cd7eee2863b5e36257394fc4",
+    "bytes": 154081
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/independent_review8/semantic_enclosing_proof.json",
+    "sha256": "be8260f8f49288a9bde0b8228199e5094a96bd55a32d3d7e557cc2eaa4572cca",
+    "bytes": 60095
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/independent_review8/report.md",
+    "sha256": "dc19ca41185bc1cd9b8545d5993f8d4d3d09fbc067197b90e68b54641540f837",
+    "bytes": 3466
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/independent_review8/requirements.json",
+    "sha256": "00889a42e58fa6a2e3a9986a9df86fe5cc960eb1dfd28057f6615074204f35f1",
+    "bytes": 6100
+  },
+  "reviewer_precision": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/independent_review8/reviewer_precision.json",
+    "sha256": "a07b85c9468c31f02d63bf466c9e154be217fc96dcc87e1105b680cc86752c01",
+    "bytes": 1220
+  },
+  "compiler_native_DSD_Git_cache_production_actions": 0,
+  "production_application_or_ROM_gate_claimed": false
+}
