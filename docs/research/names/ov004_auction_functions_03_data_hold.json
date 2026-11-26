@@ -1,0 +1,41 @@
+{
+  "status": "SEPARATE_DATA_RESEARCH_HOLD_NOT_A_PROPOSAL",
+  "symbol": "data_ov004_0213dd80",
+  "module": "ov004",
+  "linked_extent_bytes": 8,
+  "linked_authority": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/third_pack_data_label.json",
+    "sha256": "38f4859d6c1689d66fe5d7ac8155e4133d2416107b42868275eab7039fbbfa43",
+    "bytes": 713
+  },
+  "known_role": "Signed-byte indexed count-transfer amount lookup in both selected slot-transfer helpers and the certified bidder display callback.",
+  "all_configured_references": [
+    {
+      "source": "Auction_HandleBidderDisplayMessage",
+      "site": 34825232,
+      "kind": "load",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov004_02137980",
+      "site": 34830964,
+      "kind": "load",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov004_02137b98",
+      "site": 34831408,
+      "kind": "load",
+      "offset": 0,
+      "ambiguous": false
+    }
+  ],
+  "limits": [
+    "No data alias in the18-function table. No copied payload or game data.",
+    "These unchecked index expressions do not themselves prove an exact valid element domain or that any of the8 bytes is unused/alignment.",
+    "Full8-byte ownership/element semantics remain unproved. No first4/tail4 split is authorized or requested.",
+    "Future narrow storage-view alias would need exact all-reference domain/producer evidence and independent approval; absence of an indexed use for a byte is not an allocation or padding proof."
+  ]
+}

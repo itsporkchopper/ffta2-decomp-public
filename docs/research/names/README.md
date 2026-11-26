@@ -544,3 +544,13 @@ The [Auction storage ROM gate](ov004_auction_data_01_02_full_gate.json)
 passed at `9325e7d5`. Both changed C sources and 385 linked data exports
 were verified on the byte-identical rebuilt ROM. OV004 has 47 named data
 symbols and two anonymous data symbols.
+
+The third OV004 Auction packet names eleven functions for projected
+sprite position, polygon ID, packed color blending, progress thresholds,
+texture creation, and bidder slot count transfers. Three names resolve
+old research holds using the verified draw and texture paths. Seven
+function candidates and the eight-byte `data_ov004_0213dd80` owner stay
+held. All 21 affected C files matched after composing the earlier data
+renames. See the [reviewed names](ov004_auction_functions_03_reviewed.tsv),
+[research hold resolutions](ov004_auction_functions_03_research_hold_resolutions.json),
+and [application receipt](ov004_auction_functions_03_root_apply_receipt.json).

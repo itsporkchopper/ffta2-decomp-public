@@ -1,0 +1,160 @@
+{
+  "status": "PASS_INITIAL_THEN_OV00834_THEN_AUCTION_DATA22_PREFIXES",
+  "initial_prefix": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_author_b1/initial/docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "e6978610f3b37ad6c66a527c17c34afd2f76c8e0668577cc051842ddf7983c8c",
+    "bytes": 847908
+  },
+  "later_author_history_copy": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_author_b1/history/docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "8812fab597073140ff5955525a4db9f441d0acb9035627af0401d6fdbe3327a0",
+    "bytes": 858799
+  },
+  "current": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "0cc42763efd559f4d68000bca19f1177362731e6603df46a37175723e0018441",
+    "bytes": 870081
+  },
+  "exact22_new_data_accept_first4": [
+    [
+      "data",
+      "data_ov004_0213de00",
+      "gAuctionCommand11ArgumentFormatStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213de0c",
+      "gAuctionCommand12ArgumentFormatStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213df1c",
+      "gAuctionChipTextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213df28",
+      "gAuctionChip2TextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213df34",
+      "gAuctionPointSignTextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213df44",
+      "gAuctionFigureTextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213df50",
+      "gAuctionBarTextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213df58",
+      "gAuctionFukiTextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213df64",
+      "gAuctionFukiFlipTextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213df74",
+      "gAuctionWinSys1TextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213df80",
+      "gAuctionWinSys3TextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213df8c",
+      "gAuctionWinSys2TextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213df98",
+      "gAuctionWinMiskTextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213dfa4",
+      "gAuctionWinTitleTextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213dfb0",
+      "gAuctionComSignalTextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213dfbc",
+      "gAuctionComFigureTextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213dfc8",
+      "gAuctionFoundationTextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213dfe8",
+      "gAuctionMiniWorldGraTextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213e00c",
+      "gAuctionIconTextureNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213e024",
+      "gAuctionMiniMapLayoutNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213e038",
+      "gAuctionHelpLayoutNameStorage",
+      "keep"
+    ],
+    [
+      "data",
+      "data_ov004_0213e0b8",
+      "gAuctionScriptEntryEmptyArgFormatStorage",
+      "keep"
+    ]
+  ],
+  "all_old_rows_retained": true,
+  "new_function_acceptances_for_this_pack": 0,
+  "peer_guard": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_independent_review8/diagnostics/03_canonical_stage_precision.json",
+    "sha256": "d4d873e667009b77d98f4fcd814299c26d802002b94a2cefee3a2e0d493bc17c",
+    "bytes": 954
+  },
+  "supplementary_query_precision": "An exploratory metadata query chunk1faab1 exited1 because Pack001 peer has reviewed.tsv but no accepted.tsv. Correct query above filters keep from both actual reviewed.tsv files; no file/model/projection/compiler changes."
+}

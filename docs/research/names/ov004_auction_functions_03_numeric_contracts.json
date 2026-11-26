@@ -1,0 +1,77 @@
+{
+  "intrusive_base": {
+    "context_offset": 60,
+    "identity_return": "List_Prepend returns the exact supplied node in both head-null/non-null cases; original next/prev writes and omissions remain.",
+    "animation_list_head_offset": 336
+  },
+  "projected_components": {
+    "context": [
+      92,
+      94,
+      96
+    ],
+    "instance": [
+      32,
+      34,
+      36
+    ],
+    "stored_type": "u16",
+    "draw_position_view": "s16 x/y/z through existing V copy",
+    "whole_field_sizes": [
+      2,
+      2,
+      2
+    ]
+  },
+  "polygon_id": {
+    "context": 132,
+    "instance": 72,
+    "storage_bytes": 4,
+    "range_guarantee": false
+  },
+  "empty_callback_slot": {
+    "spriteSystem": 40352,
+    "manager_base": 15852,
+    "manager_slot": 24500,
+    "zero_formal_void_retained": true
+  },
+  "progress": {
+    "record_stride": 28,
+    "maximum_u16": 8,
+    "percentage_bytes": [
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17
+    ],
+    "runtime_maximum": 100,
+    "scaled_array": 208,
+    "present_count": 204,
+    "compact_scaled_array": 240,
+    "current_signed_step": 2413,
+    "five_signed_record_selectors": 3468
+  },
+  "count_transfer": {
+    "entry_base": 276,
+    "entry_stride": 280,
+    "selection": 17,
+    "signed_count": 18,
+    "disabled_bytes": 20,
+    "animated_entries": 24,
+    "animated_entry_size": 16,
+    "animated_entry_count": 16,
+    "maximum_test_literal": 34
+  },
+  "texture": {
+    "input_metadata_local_bytes": 8,
+    "image_data_offset": 16,
+    "auxiliary_data_offset": "input+0x10+signed input word+0x8",
+    "unused_size_parameter": true,
+    "output_index_truncated_to_u8": true,
+    "no_palette_format_taxonomy": true
+  }
+}

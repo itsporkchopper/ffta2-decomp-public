@@ -1,0 +1,351 @@
+{
+  "status": "PASS_THREE_EXPLICIT_OPERATION_CLOSURES_PRESERVING_ALL_RESEARCH_HISTORY",
+  "author_request": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_author_b1/old_hold_closure_requests.json",
+    "sha256": "a3f54335ab65d2372753e4e2c182bf9ca5245e0d672192fc503840f7cd675178",
+    "bytes": 2859
+  },
+  "approvals": [
+    {
+      "owner": "func_ov004_0213398c",
+      "proposed": "Auction_SetSpriteProjectedPosition",
+      "decision": "APPROVE_NEW_OPERATION_KEEP_PRESERVE_PRIOR_RESEARCH_HOLD_ROWS",
+      "old_rows": [
+        {
+          "file": "docs/research/names/ov004_auction_helpers_08_history_89dd45b7_overlay_extra_01_unresolved.tsv",
+          "line": 1,
+          "row": "func\tfunc_ov004_0213398c\t\tdrop\tStores three u16 values at sprite-context+5c/+5e/+60; full transform/channel contract not independently established. No offset-based or guessed coordinate setter name.",
+          "row_sha256": "87d01b60cd8986cd9724b1ed1df11e3ff035eafd03afee944ec204d28abc391c",
+          "row_with_LF_sha256": "b084434f07ae854e756ef8b4a2790c63bb023e8ec1751f8a814e586deb3b7c60"
+        }
+      ],
+      "closure": "Exact context+3c node identity and complete SpriteAnim_Draw position/polygon propagation.",
+      "prior_rows_preserved": true,
+      "canonical_drop_revival": false
+    },
+    {
+      "owner": "func_ov004_0213399c",
+      "proposed": "Auction_SetSpritePolygonId",
+      "decision": "APPROVE_NEW_OPERATION_KEEP_PRESERVE_PRIOR_RESEARCH_HOLD_ROWS",
+      "old_rows": [
+        {
+          "file": "docs/research/names/ov004_auction_helpers_08_history_89dd45b7_overlay_extra_01_unresolved.tsv",
+          "line": 2,
+          "row": "func\tfunc_ov004_0213399c\t\tdrop\tStores word+84; meaning of the wider draw/state field is not proved.",
+          "row_sha256": "022a4e7ddb0da0b0c3d567e9e4e61ea0e9a44987e5b4d22d495f0e90da47e3a4",
+          "row_with_LF_sha256": "7686239bc0fd9d115a2d55dff72c2480d665184239fc0a8ae6032120526144a7"
+        }
+      ],
+      "closure": "Exact context+3c node identity and complete SpriteAnim_Draw position/polygon propagation.",
+      "prior_rows_preserved": true,
+      "canonical_drop_revival": false
+    },
+    {
+      "owner": "func_ov004_02136a60",
+      "proposed": "Auction_CreateTextureFromMemory",
+      "decision": "APPROVE_NEW_OPERATION_KEEP_PRESERVE_PRIOR_RESEARCH_HOLD_ROWS",
+      "old_rows": [
+        {
+          "file": "docs/research/names/ov004_auction_helpers_09_author_b1_history_ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131_overlay_extra_02_unresolved.tsv",
+          "line": 4,
+          "row": "func\tfunc_ov004_02136a60\t\tdrop\tBuilds a texture descriptor and binds additional data through020a4120/020a3828,but exact serialized header/field contracts and palette-mode input are not established in this pass.",
+          "row_sha256": "1eb4bd74181ba5c9436e6650e937d6c5fd7c3913249102fd6103c36e17bb3ae9",
+          "row_with_LF_sha256": "facc1f3d69e2cb6b11f5df93d7b83f5d6091286a9295721abc89e37a83365d59"
+        }
+      ],
+      "closure": "Complete memory-descriptor/cache-or-reserve request and auxiliary-entry receivers support a neutral texture creation operation, without serialized-header or palette-mode taxonomy.",
+      "prior_rows_preserved": true,
+      "canonical_drop_revival": false
+    }
+  ],
+  "old_table_copies": [
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_author_b1/history/docs/research/names/ov004_auction_helpers_09_author_b1_history_ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131_overlay_extra_02_unresolved.tsv",
+      "sha256": "ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131",
+      "bytes": 1603
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_author_b1/history/docs/research/names/ov004_auction_helpers_09_author_b1_out.tsv",
+      "sha256": "7eaa4c74131a11f8c83fba50d626114cd4581a88d5e003337d87abbe76efda2c",
+      "bytes": 6594
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_author_b1/history/docs/research/names/ov004_auction_helpers_09_independent_review8_reviewed.tsv",
+      "sha256": "dd933ad2b8655225eaf3df52b11816bdee52e0b284daa7334884d2a074a84a24",
+      "bytes": 6645
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_author_b1/history/docs/research/names/D_overlays.tsv",
+      "sha256": "ee46b05c94af8bba8d459db6ec6a5e49ff2af895940ecaf587097ad6f35455c9",
+      "bytes": 21290
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_author_b1/history/docs/research/names/ov004_auction_helpers_08_author_b1_out.tsv",
+      "sha256": "6d8be802413da985bd2485d5aa996795730779e2577377376c929f2c93936822",
+      "bytes": 7283
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_author_b1/initial/docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "e6978610f3b37ad6c66a527c17c34afd2f76c8e0668577cc051842ddf7983c8c",
+      "bytes": 847908
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_author_b1/history/docs/research/names/ov004_auction_helpers_08_history_89dd45b7_overlay_extra_01_unresolved.tsv",
+      "sha256": "89dd45b740f4f17a2142bcb52ec6ea6bdc1e0fba5440af84f41edc4a8deb8a42",
+      "bytes": 877
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_author_b1/history/docs/research/names/ov004_auction_helpers_08_independent_sdk_reviewed.tsv",
+      "sha256": "94f6b3fd2ffaedcd1ddae93a22cbafd078667ea89b38fd7ad93d4479f604c931",
+      "bytes": 7287
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_author_b1/history/docs/research/names/ov004_auction_helpers_07_independent_review8_reviewed.tsv",
+      "sha256": "970b7b440280b19c51082fa514f4a0686b7a823b610d4a7cfcab8049520e9782",
+      "bytes": 6980
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_author_b1/history/docs/research/names/ov004_auction_helpers_07_independent_review8_held.tsv",
+      "sha256": "b0f64a30bfdf9ae1699662d216b7772dbf9632c372d7dfc4897b22fb6ec56146",
+      "bytes": 604
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_author_b1/history/docs/research/names/ov004_auction_helpers_09_independent_review8_held.tsv",
+      "sha256": "af91698249159ebb0433ec7edbb41283cc0ebf8305f7bce1d7900aad60b505c4",
+      "bytes": 372
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_author_b1/history/docs/research/names/ov004_auction_helpers_07_author_b1_out.tsv",
+      "sha256": "33e70345e632f806d903941ed2beef6f4607db16255cd136f2f31a8354c16535",
+      "bytes": 6881
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/003_author_b1/history/docs/research/names/ov004_auction_helpers_08_author_b1_held.tsv",
+      "sha256": "27d4ed77a7e6a21456027ab369991ab7308630f2594371dfd64fd6265a0f69da",
+      "bytes": 888
+    }
+  ],
+  "all18_old_row_observations": [
+    {
+      "file": "docs/research/names/ov004_auction_helpers_09_author_b1_history_ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131_overlay_extra_02_unresolved.tsv",
+      "line": 1,
+      "row": "func\tfunc_ov004_021381f0\t\tdrop\tCallback initializes layout0 and rectangle/priority/show state on event1,but actual widget role is unproved. Do not assign title/background/category solely from layout number.",
+      "row_sha256": "1f772d2dc5c289b8a9417a335cf2f8b6de8ba6bc0b82c1dc535fa9dc30451669",
+      "row_with_LF_sha256": "310c416900aade975856fc2fbe2ee3ad5ec7b0aa426cb9551bd7de9d33b256f3"
+    },
+    {
+      "file": "docs/research/names/ov004_auction_helpers_09_author_b1_history_ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131_overlay_extra_02_unresolved.tsv",
+      "line": 2,
+      "row": "func\tfunc_ov004_02138288\t\tdrop\tLayout1 callback updates list entries from opaque predicates and membership-dependent palette selectors. Preserve actual operations as leads;no clan/eligibility/category label without primary model proof.",
+      "row_sha256": "07f0f3dc7d6fcde633c9f7b7ed8f0889e0f0351e59e5a21014a7c4e794b58e30",
+      "row_with_LF_sha256": "312b90865aa08eec889169c145f85db8eafcb5b1b75fc83024321a72b076e90e"
+    },
+    {
+      "file": "docs/research/names/ov004_auction_helpers_09_author_b1_history_ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131_overlay_extra_02_unresolved.tsv",
+      "line": 4,
+      "row": "func\tfunc_ov004_02136a60\t\tdrop\tBuilds a texture descriptor and binds additional data through020a4120/020a3828,but exact serialized header/field contracts and palette-mode input are not established in this pass.",
+      "row_sha256": "1eb4bd74181ba5c9436e6650e937d6c5fd7c3913249102fd6103c36e17bb3ae9",
+      "row_with_LF_sha256": "facc1f3d69e2cb6b11f5df93d7b83f5d6091286a9295721abc89e37a83365d59"
+    },
+    {
+      "file": "docs/research/names/ov004_auction_helpers_09_author_b1_out.tsv",
+      "line": 11,
+      "row": "func\tfunc_ov004_02138288\t-\tdrop\tRetain the exact prior research hold: layout1 callback updates list children from opaque predicates and membership-dependent palette selectors. Current caller/initializer context does not prove the whole widget role or a clan/eligibility/category name. Preserve all original operations as leads; no layout-number alias or semantic revival.",
+      "row_sha256": "a053a79e3049e465520fe1a8652d23a7ff988742c75b539dfdd5806b653a3899",
+      "row_with_LF_sha256": "af91698249159ebb0433ec7edbb41283cc0ebf8305f7bce1d7900aad60b505c4"
+    },
+    {
+      "file": "docs/research/names/ov004_auction_helpers_09_independent_review8_reviewed.tsv",
+      "line": 11,
+      "row": "func\tfunc_ov004_02138288\t-\tdrop\tRetain the exact prior research hold: layout1 callback updates list children from opaque predicates and membership-dependent palette selectors. Current caller/initializer context does not prove the whole widget role or a clan/eligibility/category name. Preserve all original operations as leads; no layout-number alias or semantic revival.",
+      "row_sha256": "a053a79e3049e465520fe1a8652d23a7ff988742c75b539dfdd5806b653a3899",
+      "row_with_LF_sha256": "af91698249159ebb0433ec7edbb41283cc0ebf8305f7bce1d7900aad60b505c4"
+    },
+    {
+      "file": "docs/research/names/D_overlays.tsv",
+      "line": 100,
+      "row": "func\tfunc_ov004_02138430\tAuction_DrawGaugePair\tlow\treturns if a or b is 0; computes x = state.p[0x9a4] - 13 + a*e/100 and calls func_020a4698 twice on handle p+0x30 at (x-3, d-0x15) and (x+1, d-0xe); percent-scaled position suggests a gauge marker; 8 callers",
+      "row_sha256": "e61ca16c886b520c366142a87042d324428838ee0022784731528ad560717e9c",
+      "row_with_LF_sha256": "129c3e3a5692199a2381d859504244957e9dc62807f3cb64409c9e03a61e2725"
+    },
+    {
+      "file": "docs/research/names/ov004_auction_helpers_08_author_b1_out.tsv",
+      "line": 14,
+      "row": "func\tfunc_ov004_02133d98\t-\tdrop\tRetain exact prior research hold: input-dependent persistent text-object replacement uses either an indexed message or existing record-derived message with different constructor operand. Current complete callers prove when it refreshes but not a distinct widget/content role. No title/header/category or stale-zero-input repair; original hold stays separate from supported primitive helpers.",
+      "row_sha256": "d52962c8eca315c46a0a16c7a204d17a7c14794da4f3b5ed6306f3e2d01d46e7",
+      "row_with_LF_sha256": "aaa3b83d8ef26525f99ae1e558b7e5337d5c896e4f07cdc18c8d997f6c92c822"
+    },
+    {
+      "file": "docs/research/names/verified-2026-11-23.tsv",
+      "line": 335,
+      "row": "func\tfunc_ov004_02138430\t\tdrop\tDraws two images at percent-scaled X but marker purpose is unknown; trace texture handle +0x30 creation and event record +0x954 before GaugePair.",
+      "row_sha256": "20974605b1305b4f7f26c4294786e0515185f88e72881ca9c236e51b4bd02c41",
+      "row_with_LF_sha256": "9f4c394fb4baf1451bdeb35dafbf414352d6366c3464d51f4798b472e76be649"
+    },
+    {
+      "file": "docs/research/names/ov004_auction_helpers_08_history_89dd45b7_overlay_extra_01_unresolved.tsv",
+      "line": 1,
+      "row": "func\tfunc_ov004_0213398c\t\tdrop\tStores three u16 values at sprite-context+5c/+5e/+60; full transform/channel contract not independently established. No offset-based or guessed coordinate setter name.",
+      "row_sha256": "87d01b60cd8986cd9724b1ed1df11e3ff035eafd03afee944ec204d28abc391c",
+      "row_with_LF_sha256": "b084434f07ae854e756ef8b4a2790c63bb023e8ec1751f8a814e586deb3b7c60"
+    },
+    {
+      "file": "docs/research/names/ov004_auction_helpers_08_history_89dd45b7_overlay_extra_01_unresolved.tsv",
+      "line": 2,
+      "row": "func\tfunc_ov004_0213399c\t\tdrop\tStores word+84; meaning of the wider draw/state field is not proved.",
+      "row_sha256": "022a4e7ddb0da0b0c3d567e9e4e61ea0e9a44987e5b4d22d495f0e90da47e3a4",
+      "row_with_LF_sha256": "7686239bc0fd9d115a2d55dff72c2480d665184239fc0a8ae6032120526144a7"
+    },
+    {
+      "file": "docs/research/names/ov004_auction_helpers_08_history_89dd45b7_overlay_extra_01_unresolved.tsv",
+      "line": 3,
+      "row": "func\tfunc_ov004_02133d98\t\tdrop\tCreates selection-dependent text at stored text ID, but exact widget/content role requires additional actual selector/resource evidence. No title/header category inferred solely from screen position.",
+      "row_sha256": "1d360e35fa520cd3766370c0424a17856175d7facb1309aa0d16949302dac1c7",
+      "row_with_LF_sha256": "785bd75cd7b85fca7915046d2e3fc274ab3d905ceb49d77dad38a751a581aeea"
+    },
+    {
+      "file": "docs/research/names/ov004_auction_helpers_08_history_89dd45b7_overlay_extra_01_unresolved.tsv",
+      "line": 4,
+      "row": "func\tfunc_ov004_02133fb8\t\tdrop\tWrites/restores a6-by2 tilemap region under Boolean input; full widget/mode contract remains unknown.",
+      "row_sha256": "53c01e603d8462f85dbc9902b635b1c82b62b81745633629b4a0e702efc9b78e",
+      "row_with_LF_sha256": "300a753f46f2c7f3c7a0a58d5081ae2841d6dd3bf78fb193aa40d4c077e454f9"
+    },
+    {
+      "file": "docs/research/names/ov004_auction_helpers_08_independent_sdk_reviewed.tsv",
+      "line": 14,
+      "row": "func\tfunc_ov004_02133d98\t-\tdrop\tRetain exact prior research hold: input-dependent persistent text-object replacement uses either an indexed message or existing record-derived message with different constructor operand. Current complete callers prove when it refreshes but not a distinct widget/content role. No title/header/category or stale-zero-input repair; original hold stays separate from supported primitive helpers.",
+      "row_sha256": "d52962c8eca315c46a0a16c7a204d17a7c14794da4f3b5ed6306f3e2d01d46e7",
+      "row_with_LF_sha256": "aaa3b83d8ef26525f99ae1e558b7e5337d5c896e4f07cdc18c8d997f6c92c822"
+    },
+    {
+      "file": "docs/research/names/ov004_auction_helpers_07_independent_review8_reviewed.tsv",
+      "line": 3,
+      "row": "func\tfunc_ov004_021381f0\t-\tdrop\tRetain exact prior research hold: layout0 creation sets rectangle, priority and visibility, but whole widget role remains unproved. Incoming3932c creates it beside other selection UI; that alone does not establish title/background/category meaning. No revival or layout-number alias.",
+      "row_sha256": "cab6eeaeb3dafcb8acf3f6e080d9fabed20cbc41f3e97ab2ae61d44862d89156",
+      "row_with_LF_sha256": "6db39c210822f837b775c27ce6c7ca92bcaf87d80a8ea9f4f69c7d68e30a6e7b"
+    },
+    {
+      "file": "docs/research/names/ov004_auction_helpers_07_independent_review8_held.tsv",
+      "line": 1,
+      "row": "func\tfunc_ov004_021381f0\t-\tdrop\tRetain exact prior research hold: layout0 creation sets rectangle, priority and visibility, but whole widget role remains unproved. Incoming3932c creates it beside other selection UI; that alone does not establish title/background/category meaning. No revival or layout-number alias.",
+      "row_sha256": "cab6eeaeb3dafcb8acf3f6e080d9fabed20cbc41f3e97ab2ae61d44862d89156",
+      "row_with_LF_sha256": "6db39c210822f837b775c27ce6c7ca92bcaf87d80a8ea9f4f69c7d68e30a6e7b"
+    },
+    {
+      "file": "docs/research/names/ov004_auction_helpers_09_independent_review8_held.tsv",
+      "line": 1,
+      "row": "func\tfunc_ov004_02138288\t-\tdrop\tRetain the exact prior research hold: layout1 callback updates list children from opaque predicates and membership-dependent palette selectors. Current caller/initializer context does not prove the whole widget role or a clan/eligibility/category name. Preserve all original operations as leads; no layout-number alias or semantic revival.",
+      "row_sha256": "a053a79e3049e465520fe1a8652d23a7ff988742c75b539dfdd5806b653a3899",
+      "row_with_LF_sha256": "af91698249159ebb0433ec7edbb41283cc0ebf8305f7bce1d7900aad60b505c4"
+    },
+    {
+      "file": "docs/research/names/ov004_auction_helpers_07_author_b1_out.tsv",
+      "line": 3,
+      "row": "func\tfunc_ov004_021381f0\t-\tdrop\tRetain exact prior research hold: layout0 creation sets rectangle, priority and visibility, but whole widget role remains unproved. Incoming3932c creates it beside other selection UI; that alone does not establish title/background/category meaning. No revival or layout-number alias.",
+      "row_sha256": "cab6eeaeb3dafcb8acf3f6e080d9fabed20cbc41f3e97ab2ae61d44862d89156",
+      "row_with_LF_sha256": "6db39c210822f837b775c27ce6c7ca92bcaf87d80a8ea9f4f69c7d68e30a6e7b"
+    },
+    {
+      "file": "docs/research/names/ov004_auction_helpers_08_author_b1_held.tsv",
+      "line": 2,
+      "row": "func\tfunc_ov004_02133d98\t-\tdrop\tRetain exact prior research hold: input-dependent persistent text-object replacement uses either an indexed message or existing record-derived message with different constructor operand. Current complete callers prove when it refreshes but not a distinct widget/content role. No title/header/category or stale-zero-input repair; original hold stays separate from supported primitive helpers.",
+      "row_sha256": "d52962c8eca315c46a0a16c7a204d17a7c14794da4f3b5ed6306f3e2d01d46e7",
+      "row_with_LF_sha256": "aaa3b83d8ef26525f99ae1e558b7e5337d5c896e4f07cdc18c8d997f6c92c822"
+    }
+  ],
+  "canonical38430_unchanged": {
+    "file": "docs/research/names/verified-2026-11-23.tsv",
+    "line": 335,
+    "row": "func\tfunc_ov004_02138430\t\tdrop\tDraws two images at percent-scaled X but marker purpose is unknown; trace texture handle +0x30 creation and event record +0x954 before GaugePair.",
+    "row_sha256": "20974605b1305b4f7f26c4294786e0515185f88e72881ca9c236e51b4bd02c41",
+    "row_with_LF_sha256": "9f4c394fb4baf1451bdeb35dafbf414352d6366c3464d51f4798b472e76be649"
+  },
+  "canonical_revivals": 0,
+  "new_canonical_drop_decisions": 0,
+  "remaining_function_holds7": [
+    [
+      "func",
+      "func_ov004_02133d98",
+      "-",
+      "drop"
+    ],
+    [
+      "func",
+      "func_ov004_02133fb8",
+      "-",
+      "drop"
+    ],
+    [
+      "func",
+      "func_ov004_021359d8",
+      "-",
+      "drop"
+    ],
+    [
+      "func",
+      "func_ov004_02135a2c",
+      "-",
+      "drop"
+    ],
+    [
+      "func",
+      "func_ov004_021381f0",
+      "-",
+      "drop"
+    ],
+    [
+      "func",
+      "func_ov004_02138288",
+      "-",
+      "drop"
+    ],
+    [
+      "func",
+      "func_ov004_02138430",
+      "-",
+      "drop"
+    ]
+  ],
+  "separate_data_hold": {
+    "status": "SEPARATE_DATA_RESEARCH_HOLD_NOT_A_PROPOSAL",
+    "symbol": "data_ov004_0213dd80",
+    "module": "ov004",
+    "linked_extent_bytes": 8,
+    "linked_authority": {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/third_pack_data_label.json",
+      "sha256": "38f4859d6c1689d66fe5d7ac8155e4133d2416107b42868275eab7039fbbfa43",
+      "bytes": 713
+    },
+    "known_role": "Signed-byte indexed count-transfer amount lookup in both selected slot-transfer helpers and the certified bidder display callback.",
+    "all_configured_references": [
+      {
+        "source": "Auction_HandleBidderDisplayMessage",
+        "site": 34825232,
+        "kind": "load",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source": "func_ov004_02137980",
+        "site": 34830964,
+        "kind": "load",
+        "offset": 0,
+        "ambiguous": false
+      },
+      {
+        "source": "func_ov004_02137b98",
+        "site": 34831408,
+        "kind": "load",
+        "offset": 0,
+        "ambiguous": false
+      }
+    ],
+    "limits": [
+      "No data alias in the18-function table. No copied payload or game data.",
+      "These unchecked index expressions do not themselves prove an exact valid element domain or that any of the8 bytes is unused/alignment.",
+      "Full8-byte ownership/element semantics remain unproved. No first4/tail4 split is authorized or requested.",
+      "Future narrow storage-view alias would need exact all-reference domain/producer evidence and independent approval; absence of an indexed use for a byte is not an allocation or padding proof."
+    ]
+  },
+  "limits": "New neutral operation accepts do not reinterpret the old unproved channel/serialized-format/palette-taxonomy claims as proved. Preserve old tables and exact rows. No data rename/split for dd80 and no marker-purpose revival for38430."
+}
