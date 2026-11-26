@@ -44,7 +44,7 @@ src/ov007/ClanPub_UpdateEntries.c:
     complete
     .text       start:0x02134a24 end:0x02134a88
 
-src/ov007/func_ov007_021334e8.c:
+src/ov007/ClanPub_CalculateAdjustedGrowthStage.c:
     complete
     .text       start:0x021334e8 end:0x02133530
 
@@ -96,7 +96,7 @@ src/ov007/func_ov007_02139e80.c:
     complete
     .text       start:0x02139e80 end:0x02139e98
 
-src/ov007/func_ov007_0213a268.c:
+src/ov007/MenuWidget_SetContentListView.c:
     complete
     .text       start:0x0213a268 end:0x0213a280
 
@@ -116,7 +116,7 @@ src/ov007/func_ov007_0213b2bc.c:
     complete
     .text       start:0x0213b2bc end:0x0213b2e4
 
-src/ov007/func_ov007_0213b2e4.c:
+src/ov007/MenuWidget_CopyContentListsParameters.c:
     complete
     .text       start:0x0213b2e4 end:0x0213b340
 
@@ -212,7 +212,7 @@ src/ov007/MenuWidget_CreateIndexedTextPanel.c:
     complete
     .text       start:0x02136f9c end:0x02136fd0
 
-src/ov007/func_ov007_02136df4.c:
+src/ov007/MenuWidget_UpdateIndexedTextPanel.c:
     complete
     .text       start:0x02136df4 end:0x02136e9c
 
@@ -312,7 +312,7 @@ src/ov007/func_ov007_0213e9b8.c:
     complete
     .text       start:0x0213e9b8 end:0x0213eb1c
 
-src/ov007/func_ov007_0213bbec.c:
+src/ov007/MenuWidget_CreatePresetContentLists.c:
     complete
     .text       start:0x0213bbec end:0x0213bc58
 
@@ -344,7 +344,7 @@ src/ov007/func_ov007_0213ecf0.c:
     complete
     .text       start:0x0213ecf0 end:0x0213ee20
 
-src/ov007/func_ov007_02139504.c:
+src/ov007/MenuWidget_CreateContentPanel.c:
     complete
     .text       start:0x02139504 end:0x0213953c
 
@@ -352,7 +352,7 @@ src/ov007/MenuWidget_CreateTextRow.c:
     complete
     .text       start:0x021397cc end:0x02139808
 
-src/ov007/func_ov007_021371d0.c:
+src/ov007/MenuWidget_ApplyListRecord.c:
     complete
     .text       start:0x021371d0 end:0x0213721c
 
@@ -572,7 +572,7 @@ src/ov007/func_ov007_0213daf0.c:
     complete
     .text       start:0x0213daf0 end:0x0213db68
 
-src/ov007/func_ov007_021341d4.c:
+src/ov007/ClanPub_UpdateEntryEvaluation.c:
     complete
     .text       start:0x021341d4 end:0x021342a4
 
@@ -608,7 +608,7 @@ src/ov007/func_ov007_021364c0.c:
     complete
     .text       start:0x021364c0 end:0x021364f8
 
-src/ov007/func_ov007_02137c24.c:
+src/ov007/MenuWidget_GetListVisibleColumnBaseIndex.c:
     complete
     .text       start:0x02137c24 end:0x02137c60
 
@@ -800,7 +800,7 @@ src/ov007/func_ov007_021400ac.c:
     complete
     .text       start:0x021400ac end:0x02140104
 
-src/ov007/func_ov007_02140004.c:
+src/ov007/MenuWidget_CreateMaskedIconList.c:
     complete
     .text       start:0x02140004 end:0x021400ac
 
@@ -1000,7 +1000,7 @@ src/ov007/MenuWidget_HandleCompositeMenuMessage.c:
     complete
     .text       start:0x0213cc28 end:0x0213d28c
 
-src/ov007/func_ov007_0213bb5c.c:
+src/ov007/MenuWidget_CreateContentLists.c:
     complete
     .text       start:0x0213bb5c end:0x0213bbec
 
@@ -1008,7 +1008,7 @@ src/ov007/func_ov007_021366f0.c:
     complete
     .text       start:0x021366f0 end:0x021367d8
 
-src/ov007/func_ov007_0213dd40.c:
+src/ov007/MenuWidget_SetInteractionEnabled.c:
     complete
     .text       start:0x0213dd40 end:0x0213dd6c
 
@@ -1040,7 +1040,7 @@ src/ov007/func_ov007_02140bd0.c:
     complete
     .text       start:0x02140bd0 end:0x02140e14
 
-src/ov007/func_ov007_0213f8f0.c:
+src/ov007/MenuWidget_DrawMaskedIconListItem.c:
     complete
     .text       start:0x0213f8f0 end:0x0213fb80
 
@@ -1060,7 +1060,7 @@ src/ov007/MenuWidget_DrawIndexedMessageImageRow.c:
     complete
     .text       start:0x02137468 end:0x0213751c
 
-src/ov007/func_ov007_02136a64.c:
+src/ov007/MenuWidget_SetTextChoiceSelection.c:
     complete
     .text       start:0x02136a64 end:0x02136af8
 
@@ -1088,7 +1088,7 @@ src/ov007/func_ov007_02141b2c.c:
     complete
     .text       start:0x02141b2c end:0x02141c14
 
-src/ov007/func_ov007_02136964.c:
+src/ov007/MenuWidget_ApplyImageStyle.c:
     complete
     .text       start:0x02136964 end:0x021369cc
 
@@ -1124,7 +1124,7 @@ src/ov007/func_ov007_021380c8.c:
     complete
     .text       start:0x021380c8 end:0x02138278
 
-src/ov007/func_ov007_02138278.c:
+src/ov007/MenuWidget_ApplyListSelectionState.c:
     complete
     .text       start:0x02138278 end:0x021383fc
 
@@ -1144,7 +1144,7 @@ src/ov007/func_ov007_02140fd0.c:
     complete
     .text       start:0x02140fd0 end:0x02141138
 
-src/ov007/func_ov007_0213f250.c:
+src/ov007/MenuWidget_PopulateItemIconTextList.c:
     complete
     .text       start:0x0213f250 end:0x0213f478
 
