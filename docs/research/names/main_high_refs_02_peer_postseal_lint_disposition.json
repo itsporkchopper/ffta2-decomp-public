@@ -1,0 +1,15 @@
+{
+  "status": "ADDITIVE_POSTSEAL_LINT_PREFIX_DISPOSITION_NO_NAME_OR_SOURCE_CHANGE",
+  "frozen_author_metadata_sha256": "8e03b0eadaaf2b8ec81a004039665d1fe2bbed96a91c1a5653079e1ce5e553fb",
+  "frozen_inventory_sha256": "a85f2c8a8ae628c96b8b9843d8b2164a758eabc1d1f211e5df18ac271549ab51",
+  "exact_accepted6_sha256": "b39baff849bf626ed65982fda9bf3e5086fef87ad6577c5ebb1dd0d60003639c",
+  "Root_report": "Root individually verified main6 lint zero errors/one new Timing_ module-prefix warning. Actual standalone lint log was not present at root_lint.log during author check; this file does not invent a tool receipt or exit status.",
+  "warning_owner": "func_0204925c",
+  "proposed_name": "Timing_GetFrameCounter",
+  "disposition": "Keep: actual whole getter returns the already accepted canonical gFrameCounter with no conversion. Timing_ is a new local grouping for this timing query,not an official SDK API or inferred content domain. Its absent existing prefix explains the heuristic warning. Exact meaning is frame-counter value only; no time units,frequency,wall-clock or reset semantics.",
+  "history": "Old noncanonical ownership-exclusion row and whole table stay exact; additive resolution binds canonical data identity and current Root ownership. Matching queue intersection is only supporting coordination metadata,not a complete naming-agent registry.",
+  "required_with_frozen_author": true,
+  "map_first4tuples_and_all_reasons_unchanged": true,
+  "original_freeze_unchanged": true,
+  "read_only_path_guard_history": "Attempted read of nonexistent root_lint.log returned missing file. No lint or native tool was executed by author."
+}

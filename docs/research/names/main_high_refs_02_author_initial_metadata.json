@@ -1,0 +1,420 @@
+{
+  "status": "METADATA_ONLY8_NO_TARGET_BODY_READS",
+  "stated_stage": "a86c2fb8 gate pending",
+  "target_input_sha256": "3bde8e26184706f4021b9b6f3826a1ce4bea97a9fb39e36ca15503f2697acba6",
+  "previous12_disjoint": true,
+  "candidates": [
+    {
+      "owner": "func_02031d30",
+      "module": "main",
+      "address": "0x2031d30",
+      "code_bytes": 36,
+      "registered_source": "src/main/func_02031d30.c",
+      "source_sha256": "6164abc5da897193b4807cf2a8c35c07012144beb9b1d7e33fad19792fe7c22d",
+      "source_bytes": 291,
+      "registration": [
+        {
+          "line": 4391,
+          "row": "src/main/func_02031d30.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "EfxElement_UpdateByKind",
+          "module": "main",
+          "at": "0x2031914",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "EfxElement_UpdateCommonState",
+          "module": "main",
+          "at": "0x2031d38",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "target": "EfxElement_RefreshTransformedPosition",
+          "module": "main",
+          "at": "0x2031d48",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_02048a3c",
+      "module": "main",
+      "address": "0x2048a3c",
+      "code_bytes": 44,
+      "registered_source": "src/main/func_02048a3c.c",
+      "source_sha256": "d49d4c66a8fadad99b1677e73ef2450b5d5491e761493df234ab251385e990e8",
+      "source_bytes": 171,
+      "registration": [
+        {
+          "line": 6455,
+          "row": "src/main/func_02048a3c.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "BattleScript_DispatchActionVisualNative",
+          "module": "main",
+          "at": "0x207ef60",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "module": "main",
+          "at": "0x2080144",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "ItemData_GetRecord",
+          "module": "main",
+          "at": "0x2048a48",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0204925c",
+      "module": "main",
+      "address": "0x204925c",
+      "code_bytes": 16,
+      "registered_source": "src/main/func_0204925c.c",
+      "source_sha256": "b78bb10003d401d04765b95723ec4f96f351bbe4f9e9a0c278d474b58d777719",
+      "source_bytes": 99,
+      "registration": [
+        {
+          "line": 6123,
+          "row": "src/main/func_0204925c.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "Color_PulseTint",
+          "module": "main",
+          "at": "0x20483b0",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "UnitActorManager_UpdateActorVisualStates",
+          "module": "main",
+          "at": "0x205e2fc",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "UnitActorManager_UpdateActorVisualStates",
+          "module": "main",
+          "at": "0x205e340",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "gFrameCounter",
+          "module": "main",
+          "at": "0x2049268",
+          "kind": "load",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0204b47c",
+      "module": "main",
+      "address": "0x204b47c",
+      "code_bytes": 16,
+      "registered_source": "src/main/func_0204b47c.c",
+      "source_sha256": "72f2e81a179b332c913db9296a2956d8ab6512c9b2f00947a6a4654c691c0206",
+      "source_bytes": 68,
+      "registration": [
+        {
+          "line": 6271,
+          "row": "src/main/func_0204b47c.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "NameEntry_DeleteCharacter",
+          "module": "ov012",
+          "at": "0x2135be8",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "NameEntry_HasNonBlankSlot",
+          "module": "ov012",
+          "at": "0x2135cc0",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "NameEntry_CommitText",
+          "module": "ov012",
+          "at": "0x2135d38",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "NameEntry_CommitText",
+          "module": "ov012",
+          "at": "0x2135d68",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": []
+    },
+    {
+      "owner": "func_0204d720",
+      "module": "main",
+      "address": "0x204d720",
+      "code_bytes": 68,
+      "registered_source": "src/main/func_0204d720.c",
+      "source_sha256": "3e70ee080c807967a9a4a2a360a0dc97b2a8189eec35eaa7eefd522652b31521",
+      "source_bytes": 382,
+      "registration": [
+        {
+          "line": 21521,
+          "row": "src/main/func_0204d720.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+          "module": "ov003",
+          "at": "0x21374dc",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "Text_GetLineWidth",
+          "module": "main",
+          "at": "0x204d744",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "target": "gTextObjectLists",
+          "module": "main",
+          "at": "0x204d760",
+          "kind": "load",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_02057354",
+      "module": "main",
+      "address": "0x2057354",
+      "code_bytes": 92,
+      "registered_source": "src/main/func_02057354.c",
+      "source_sha256": "5ef70cceb4be07d5ef62a50dc069880482ce636340ccc8d448e9f0f827c76d6b",
+      "source_bytes": 486,
+      "registration": [
+        {
+          "line": 6875,
+          "row": "src/main/func_02057354.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "ItemInfo_AreTextTransfersComplete",
+          "module": "main",
+          "at": "0x21119a4",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "ItemInfo_AreTextTransfersComplete",
+          "module": "main",
+          "at": "0x21119c8",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "ItemInfo_AreTextTransfersComplete",
+          "module": "main",
+          "at": "0x21119f4",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "Obj_FindById",
+          "module": "main",
+          "at": "0x2057358",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "target": "GraphicsTransferQueue_ContainsTransfer",
+          "module": "main",
+          "at": "0x2057388",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_02062d84",
+      "module": "main",
+      "address": "0x2062d84",
+      "code_bytes": 116,
+      "registered_source": "src/main/func_02062d84.c",
+      "source_sha256": "3d75ee1a345e2ca588e4225ac3f3228df4377ec3175fb36d6c27bbb8cf8e90f5",
+      "source_bytes": 612,
+      "registration": [
+        {
+          "line": 7607,
+          "row": "src/main/func_02062d84.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "module": "main",
+          "at": "0x2080ad0",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "ItemData_GetRecord",
+          "module": "main",
+          "at": "0x2062d98",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "target": "ItemData_GetRecord",
+          "module": "main",
+          "at": "0x2062da4",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "target": "UnitActor_SetAnimationLayerVisible",
+          "module": "main",
+          "at": "0x2062ddc",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "target": "UnitActor_SetAnimationLayerVisible",
+          "module": "main",
+          "at": "0x2062df0",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0206da64",
+      "module": "main",
+      "address": "0x206da64",
+      "code_bytes": 60,
+      "registered_source": "src/main/func_0206da64.c",
+      "source_sha256": "054e4c31ac8dc140d514616f3f0cb421bed6c4cf389d3d7d20cab3c792078b2d",
+      "source_bytes": 263,
+      "registration": [
+        {
+          "line": 8939,
+          "row": "src/main/func_0206da64.c:"
+        }
+      ],
+      "incoming": [
+        {
+          "source": "EventScript_UpdateTask",
+          "module": "main",
+          "at": "0x209981c",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ],
+      "outgoing": [
+        {
+          "target": "Battle_GetContext",
+          "module": "main",
+          "at": "0x206da6c",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "target": "UnitActor_FindByUnit",
+          "module": "main",
+          "at": "0x206da7c",
+          "kind": "arm_call",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    }
+  ],
+  "direct_history": {
+    "func_02031d30": [],
+    "func_02048a3c": [],
+    "func_0204925c": [
+      {
+        "file": "docs/research/names/main_data_frontier_05_naming-pass1_sound_extra_02_unresolved.tsv",
+        "sha256": "9fd512be9276718f2027dfa5a083441327452d073c53cfbb93a43d0a2dc3f4bc",
+        "line": 9,
+        "row": "func\tfunc_0204925c\tTiming_GetFrameCounter\tdrop\tDirect getter for standalone frame counter already queued by game_state01; excluded to avoid cross-agent domain ownership. Next: Let game-state owner name accessor with same timing module used by its other clock APIs.",
+        "row_sha256": "6b1eb6025b957782cf8d3064c933755de2077238e0976520631aa555b9c3662a",
+        "canonical": false
+      }
+    ],
+    "func_0204b47c": [],
+    "func_0204d720": [],
+    "func_02057354": [],
+    "func_02062d84": [],
+    "func_0206da64": []
+  },
+  "history_unique_table_payloads": 397,
+  "native_receipt_pending": true
+}

@@ -1,0 +1,69 @@
+{
+  "status": "MANDATORY_INDEPENDENT_REQUIREMENTS",
+  "required_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/reviewed.tsv",
+      "sha256": "1f767d2b5d4f4b1fe322e82af78d431decdd5a37f68f44f1c3d10b4cb59d875e",
+      "bytes": 3586
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/accepted.tsv",
+      "sha256": "8739e9bf540e40c4454a4d79e0ff8a4975b990b330c9b0b4e89769023dc0c040",
+      "bytes": 3216
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/held.tsv",
+      "sha256": "c74400cab6141c1cab1354fa5f864cb47f645777470e7ef74a81e40217a67825",
+      "bytes": 370
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/reason_precision.json",
+      "sha256": "bbbe17426b286a6f51144f42b732a2e7169d47c47123957d085b92918f3d190f",
+      "bytes": 3407
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/blind_contracts.json",
+      "sha256": "d0d54d7e370f3a5b42653f2be1a261b1bef72b1b1e94c38dd8dfd7a3734d3d6d",
+      "bytes": 2943
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/current_authority.json",
+      "sha256": "c2db7095341d2c11a039aa8897483cca9aa3cd2324812d2dd85d6d4e6256303c",
+      "bytes": 25846
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/proofs.json",
+      "sha256": "6e9e8479d0c6c9065a2a7d8975bdf67133e0f073ae33e5ed5b149a7ae80bd212",
+      "bytes": 14994
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/enclosing.json",
+      "sha256": "5ce362850eee1f9832dc9cac40f027610967a5807e3bd4bae93784f16d99abf3",
+      "bytes": 26037
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/report.md",
+      "sha256": "dda6dd2b511020cc4703326bec439ef5033106d0dcaa9989c89142a3cfe93ab0",
+      "bytes": 856
+    }
+  ],
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/final_metadata.json",
+    "sha256": "6738febbb8d776c1f014f7f6697ff902b3887cef9a394c1255ac4f35182b5fda",
+    "bytes": 2670
+  },
+  "author_requirements": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/requirements.json",
+    "sha256": "24c661bdf266c2e94e708d2ead04502cca1e246d7a8b68e9bf018ea5f830d4c9",
+    "bytes": 3191
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/inventory.tsv",
+    "sha256": "b61379b25a473671d3613698d9e67dcfafc652af3a93491458c94cbe48a8d202",
+    "bytes": 18020
+  },
+  "preserve_original_author_all81": true,
+  "preserve_374c0_hold": true,
+  "no_old_drop_revival_authorized": true,
+  "Root_actions": "Apply only six reviewed existing-symbol aliases after current preimage/namespace checks,compose separately approved Pack002 identifier changes using exact actual receipts,then native/full original-ROM gate."
+}

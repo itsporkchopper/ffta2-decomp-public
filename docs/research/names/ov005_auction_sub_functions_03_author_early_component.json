@@ -1,0 +1,51 @@
+{
+  "status": "FROZEN_EARLY6_OPERATION_ALIASES_ONE_PRECISE_HOLD",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/early_out.tsv",
+    "sha256": "b91e21e5d05de1b8f2a054f9b1b9bad4dbdabcba4bc98d6a9e6b6df0ac3bfc89",
+    "bytes": 3518
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/early_accepted.tsv",
+    "sha256": "05ddcfdd5819b3271791da79a4b87d460cbfca075fe5698252896d3af078196d",
+    "bytes": 3148
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/early_held.tsv",
+    "sha256": "c74400cab6141c1cab1354fa5f864cb47f645777470e7ef74a81e40217a67825",
+    "bytes": 370
+  },
+  "counts": {
+    "targets": 7,
+    "keep": 6,
+    "hold": 1
+  },
+  "initial_native_authority": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/initial_capture.json",
+    "sha256": "6473a6d1392fc38138fdab7b0e6a35f6af05792f4b7e2739eae1d8f1f2718724",
+    "bytes": 5641
+  },
+  "existing_support_authority": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/existing_support_authorities.json",
+    "sha256": "d2203a3751839eb95f1b484d2923db2a95c55f20794030394e7e0e86100ff1f2",
+    "bytes": 3907
+  },
+  "fresh_support": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/fresh_support_authority.json",
+    "sha256": "4c2710d04033257a0cf84df5e3c0e204a1da93271c3f0dd7d224ba9a3b177915",
+    "bytes": 3539
+  },
+  "last_support": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/last_support_authority.json",
+    "sha256": "3e6234f17946dc2da590870fed21f9168a58a4070daa8cafb385470d482ec12a",
+    "bytes": 2297
+  },
+  "mandatory_chronology": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/initial_brief_display_precision.json",
+    "sha256": "65b466c5ef9ab61d9cf863a53ecf0f95b0e646320e3c867b7aed3970bc153d8c",
+    "bytes": 746
+  },
+  "all_stat_type_and_flag_policy_meanings_unresolved": true,
+  "source_types_extents_or_private_names_not_proposed": true,
+  "author_compiler_native_Git_cache_production_actions": 0
+}

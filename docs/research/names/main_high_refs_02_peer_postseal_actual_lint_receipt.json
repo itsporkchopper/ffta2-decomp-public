@@ -1,0 +1,15 @@
+{
+  "status": "ADDITIVE_ACTUAL_ROOT_LINT_RECEIPT_BOUND",
+  "author_frozen_metadata": "8e03b0eadaaf2b8ec81a004039665d1fe2bbed96a91c1a5653079e1ce5e553fb",
+  "prior_postseal_reason_sha256": "1788625bb67e51d788d15a49e606625b161209cff445a38bb0b71ee831887ba4",
+  "actual_root_log": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/root_lint.log",
+    "sha256": "fa8b616d90a838c841598e565951be8bad9b9238356a8853e512b7245e2908f7",
+    "bytes": 139
+  },
+  "actual_root_terminal": "c449aa",
+  "actual_root_exit_code": 0,
+  "exact_accepted6": "b39baff849bf626ed65982fda9bf3e5086fef87ad6577c5ebb1dd0d60003639c",
+  "reason": "The earlier postseal reason records the log as not yet present at its measurement. Root subsequently published this exact actual witness. This additive receipt supersedes only that availability state; prior reason/file and full author freeze remain immutable.",
+  "requirements": "Archive both postseal files and exact Root lint log alongside frozen author. No name/source/semantic map change or author tool replay."
+}

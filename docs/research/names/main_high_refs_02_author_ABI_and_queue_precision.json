@@ -1,0 +1,55 @@
+{
+  "status": "MANDATORY_EXACT_ABI_AND_QUEUE_QUERY_PRECISION",
+  "map_identifiers_unchanged": true,
+  "Efx_one_formal_three_physical_operands": {
+    "original_words": [
+      "0xe92d4038",
+      "0xe1a05000",
+      "0xebfffda4",
+      "0xe1b04000",
+      "0x8bd8038",
+      "0xe1a00005",
+      "0xeb000001",
+      "0xe1a00004",
+      "0xe8bd8038"
+    ],
+    "meaning": "Dispatcher providesr0element,r1node-context,r2increment; wrapper has only oneCformal and calls common updater before any operation that overwrites incomingr1/r2. Keep actual declarations,original preserved register result and common nonzero refresh gate."
+  },
+  "Obj_zero_formal_physical_ID": {
+    "original_words": [
+      "0xe92d4010",
+      "0xebffef7c",
+      "0xe1b04000",
+      "0xa000010",
+      "0xe5940380",
+      "0xe3500000",
+      "0xa000009",
+      "0xe5d41371",
+      "0xe2411001",
+      "0xe0841081",
+      "0xe2811c03",
+      "0xe1d117bc",
+      "0xe1a01281",
+      "0xeb00b0d6",
+      "0xe3500000",
+      "0x13a00000",
+      "0x18bd8010",
+      "0xe3a00000",
+      "0xe5840380",
+      "0xe3a00001",
+      "0xe8bd8010",
+      "0xe3a00001",
+      "0xe8bd8010"
+    ],
+    "meaning": "Obj_FindById is declared zero-formal in this wrapper but receives incomingr0 ID unchanged physically; no prototype fix. Byte371-1 index is unchecked,including underflow; u16 size shifted5."
+  },
+  "queue_query_override": {
+    "original_table": "early_out.tsv unchanged",
+    "exact_precision": "The queue receiver returns1 when gGraphicsTransferState isNULL. Obj_PollGraphicsTransfer therefore returns0 for this unavailable-state path as well as actual matching-pair paths. This is a raw query result,not proof that the transfer pair was found or that upload completed. Clear+380 occurs only after a nonblocking query or zero carrier; absent object returns1.",
+    "applies_to": "All shorthand reports/row wording saying queue contains/reports the pair; actual nonzero API result governs."
+  },
+  "line_width": "Matched object ID iss16 vs supplieds32. Text_GetLineWidth actual returnu8 truncates sum; wrapper per-TU externs32/extra raw argument0 stayunchanged. Stops at existing encoded boundaries,not full multiline bounding width.",
+  "item_visual": "No interpretation of raw ItemDatau16+8 or byte7/actor-linked9f beyond exact compare/copy. Mismatch only layer1off/layer2on for supplied animationID; no equipment commitment/wholeactor/type or missing-resource repair.",
+  "blank_code": "Full input must equal1; callers use lowbyte of two-byte slots. No masking,Unicode-space promise or fullslot glyph classification.",
+  "frame": "Exact canonical globalgetter only, no rate/reset/SDKname claim. Old noncanonical exclusion remains exact; current Root cohort authorizes investigation,append-only resolution requested."
+}

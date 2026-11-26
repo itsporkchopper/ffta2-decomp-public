@@ -1,0 +1,428 @@
+{
+  "status": "PASS_INDEPENDENT_COMPLETE_OPERATION_ORIGINAL_ROM_AND_EXACT_PROJECTION",
+  "blind": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/blind_contracts.json",
+    "sha256": "d0d54d7e370f3a5b42653f2be1a261b1bef72b1b1e94c38dd8dfd7a3734d3d6d",
+    "bytes": 2943
+  },
+  "native_authority": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/current_authority.json",
+    "sha256": "c2db7095341d2c11a039aa8897483cca9aa3cd2324812d2dd85d6d4e6256303c",
+    "bytes": 25846
+  },
+  "models": [
+    {
+      "owner": "func_ov005_02136afc",
+      "source": {
+        "path": "src/ov005/func_ov005_02136afc.c",
+        "sha256": "ce5ada6d494d086a11c6722a3111c7937edfff634ebd32bf8f72371ab9bccc56",
+        "bytes": 787
+      },
+      "code_sha256": "edce945725e62477fd0db4005ed1958cf7c2246915d13b65c29602718503af0c",
+      "refs": 8
+    },
+    {
+      "owner": "func_ov005_02136c38",
+      "source": {
+        "path": "src/ov005/func_ov005_02136c38.c",
+        "sha256": "97ca7ffef8294524d2a64aa19f3084cb01cb57a9f20d72ae3fb8f35c4f8467cd",
+        "bytes": 1179
+      },
+      "code_sha256": "7ca291891f1e38860b58ca22fbe06493046bd3217a072332f37ab203fd20d614",
+      "refs": 8
+    },
+    {
+      "owner": "func_ov005_02136e74",
+      "source": {
+        "path": "src/ov005/func_ov005_02136e74.c",
+        "sha256": "a8394f11efd3f654768bb88f3a67ec7d977c0bce2cde63a5f1daf4f905206796",
+        "bytes": 1388
+      },
+      "code_sha256": "f6a9b9b908b99ba0fc431cc01beb98a1f1cc341f80ae790a3fed8b6511b608be",
+      "refs": 10
+    },
+    {
+      "owner": "func_ov005_021374c0",
+      "source": {
+        "path": "src/ov005/func_ov005_021374c0.c",
+        "sha256": "ac56a19e552ff06b5358c1130934b8cce8229cf8d020bd0057fa7643da164e0f",
+        "bytes": 286
+      },
+      "code_sha256": "ab698cdffed459895fa060639040f535bc27a973c30c6e49f3f3baa6d8932927",
+      "refs": 1
+    },
+    {
+      "owner": "func_ov005_02137b14",
+      "source": {
+        "path": "src/ov005/func_ov005_02137b14.c",
+        "sha256": "403d827e8773ddc286391e2f83086fb2c33b99511accfa6c11d69c7bcfadac26",
+        "bytes": 595
+      },
+      "code_sha256": "948c070f89222d047c3c3586a988c99ad901b57f288f870a1bb8327b79318c4c",
+      "refs": 3
+    },
+    {
+      "owner": "func_ov005_02137b9c",
+      "source": {
+        "path": "src/ov005/func_ov005_02137b9c.c",
+        "sha256": "7d01431503829d6bf182a937e290092735283b686fcfc2d2bb46e76893921909",
+        "bytes": 347
+      },
+      "code_sha256": "c322df50dfc7709ef972226521bbdfe897873bd07fe7d1eda3948f218219c5f4",
+      "refs": 3
+    },
+    {
+      "owner": "func_ov005_02137bdc",
+      "source": {
+        "path": "src/ov005/func_ov005_02137bdc.c",
+        "sha256": "68894fec257344abe851ca57bc3c64fff9300da941d94d39c1a7dcb347971eea",
+        "bytes": 11715
+      },
+      "code_sha256": "23ee6958fac2b7592c4b330102341d6c8757b98517a68a174e3c4cd2137ab893",
+      "refs": 134
+    },
+    {
+      "owner": "AuctionSub_Main",
+      "source": {
+        "path": "src/ov005/AuctionSub_Main.c",
+        "sha256": "97d147e5da3416a62b516e7d63ac80f795c37e9e614c2d4af67227fbd3aee0f0",
+        "bytes": 3301
+      },
+      "code_sha256": "00f2c106bb5e65aa5ed1ccba772f9a36da9a4c7c1d5af13486caf1a5daf64094",
+      "refs": 31
+    },
+    {
+      "owner": "func_020cb688",
+      "source": {
+        "path": "src/main/func_020cb688.c",
+        "sha256": "9c0377857fb3709b48630a6ac0dbb8bf28181b1a9894210895c9e764ef14ed8d",
+        "bytes": 285
+      },
+      "code_sha256": "d47ed273dc54d05d39291b7b965d5da26293369cb2f0f286d282f9730de65fe4",
+      "refs": 1
+    },
+    {
+      "owner": "func_020cb7a8",
+      "source": {
+        "path": "src/main/func_020cb7a8.c",
+        "sha256": "8052a8ef2faf51e6ebc35e7ec89fbb032bdad6fdc4906ee9d77fb8d513400a95",
+        "bytes": 283
+      },
+      "code_sha256": "334a51ebef1e1103cef3b07fd2e6c31d783f5d1a0a0fe6d74b197fd5a5054b38",
+      "refs": 1
+    },
+    {
+      "owner": "func_020d3a5c",
+      "source": {
+        "path": "src/main/func_020d3a5c.c",
+        "sha256": "6de964bf9521c56d0904197297def0d4995e393e8151640b1989914c7e0338ae",
+        "bytes": 127
+      },
+      "code_sha256": "afbcc1f625ba222454afe97eee70414b283eb60c666d9d8c1ef936112949b2fd",
+      "refs": 1
+    },
+    {
+      "owner": "func_020cad30",
+      "source": {
+        "path": "src/main/func_020cad30.c",
+        "sha256": "b58488c19d6f0434c22423845294769ae3d61944ce3ef5edfab2ec0c35f936d9",
+        "bytes": 130
+      },
+      "code_sha256": "62cc05fb175b59759e875c22223ed1a247e230d4f065b92082b64c34fe410a46",
+      "refs": 1
+    },
+    {
+      "owner": "func_020e89a0",
+      "source": {
+        "path": "src/main/func_020e89a0.c",
+        "sha256": "bdf1b2085ede3957d7627d78785c0b10d98ab72992cb472d64ee4343eb7df022",
+        "bytes": 140
+      },
+      "code_sha256": "dc438764681892b5acdcd9ea1006ae729f66a20dcedb10d9f00490b03f3af2ff",
+      "refs": 1
+    },
+    {
+      "owner": "func_02101dd8",
+      "source": {
+        "path": "src/main/func_02101dd8.c",
+        "sha256": "dcf8d022de34314f2d981e7bb28cbb50759ff11e14b99259efc409e7f61f43bc",
+        "bytes": 260
+      },
+      "code_sha256": "84e9c2524719e13e688211ab7116f74b1540dcd80dc02e99bf6b4670422b9250",
+      "refs": 1
+    },
+    {
+      "owner": "func_ov005_021364c8",
+      "source": {
+        "path": "src/ov005/func_ov005_021364c8.c",
+        "sha256": "a5e84fe6b9e7e546536a7b18740e5e70c980b4886f7cd0be1c42dcd2ce3569ad",
+        "bytes": 4691
+      },
+      "code_sha256": "97133db21a50c09237051d2a582816183c858b39f4303c49e10f86d57066c014",
+      "refs": 47
+    },
+    {
+      "owner": "AuctionSub_RunCounterAndFlagLists",
+      "source": {
+        "path": "src/ov005/AuctionSub_RunCounterAndFlagLists.c",
+        "sha256": "61a5b1596b954f1e909246270a728f39fe7d3a8565b9d7eae2fcb3ce2e8215fe",
+        "bytes": 3289
+      },
+      "code_sha256": "365f734e8c88a9f815f4784e07bc2880c9fdeb1cf24334be74cb093e891bff5b",
+      "refs": 35
+    },
+    {
+      "owner": "AuctionSub_DrawCounterRow",
+      "source": {
+        "path": "src/ov005/AuctionSub_DrawCounterRow.c",
+        "sha256": "a58118bcab63b8d4b17690799506251d4417882734e6644d9f65e2eb6f010c78",
+        "bytes": 1719
+      },
+      "code_sha256": "16c00f09c8e7aa8b13ea9114074b8b9e2e813fcb61e8fac077d4947614674fcd",
+      "refs": 12
+    },
+    {
+      "owner": "AuctionSub_LoadItemPreviewGraphics",
+      "source": {
+        "path": "src/ov005/AuctionSub_LoadItemPreviewGraphics.c",
+        "sha256": "603797e7ccad68fbaae8182c4455b5f27053e5ec99ce97f8be5e618f3cd9c9a8",
+        "bytes": 1953
+      },
+      "code_sha256": "3ef475b74ec1702a2cbba219200d5677dd3c5edfdee9042e3f3879ef11cd4eb5",
+      "refs": 16
+    },
+    {
+      "owner": "func_ov005_0213307c",
+      "source": {
+        "path": "src/ov005/func_ov005_0213307c.c",
+        "sha256": "9adb1726f185b75111fac869865b615e927e0366ebff1816b0d6825de471dc63",
+        "bytes": 68
+      },
+      "code_sha256": "91fd14396b1b9a8e10475b37c045301a0be6e0e94a476822797211025164e3d4",
+      "refs": 0
+    },
+    {
+      "owner": "func_ov005_021335f8",
+      "source": {
+        "path": "src/ov005/func_ov005_021335f8.c",
+        "sha256": "8bbde4abbc809651118847abef8f946754433d8437a71b3a1a0a6ec54360874a",
+        "bytes": 162
+      },
+      "code_sha256": "d9be7d6861bc841a3467eca7162103ac91f5e5fb04c3f1da858e7a4ce9236627",
+      "refs": 2
+    },
+    {
+      "owner": "func_ov005_0213402c",
+      "source": {
+        "path": "src/ov005/func_ov005_0213402c.c",
+        "sha256": "0a79436c98cb290d29fc336588046c380c24af8dc98d32e3d9f45c17a60557bd",
+        "bytes": 1660
+      },
+      "code_sha256": "c3553cf6ad7ebabafca6ddd5b929102b48fcfff55a4221cf01f10688bbe14785",
+      "refs": 14
+    },
+    {
+      "owner": "func_ov005_021344ec",
+      "source": {
+        "path": "src/ov005/func_ov005_021344ec.c",
+        "sha256": "8dee54a631e8e39e09e1496bf169262f322acd86f1c0401e406d3c2e93ba88d4",
+        "bytes": 1287
+      },
+      "code_sha256": "3743cbc78fd88c6db473148448372d277ed5a4ed4f6de123dbec56d3b96532d6",
+      "refs": 12
+    },
+    {
+      "owner": "AuctionSub_QueueSprite",
+      "source": {
+        "path": "src/ov005/AuctionSub_QueueSprite.c",
+        "sha256": "424cfc3ff932603b220b0fe9d1c7b5056ed7a5ef9aec144665a87d284b4bb2ad",
+        "bytes": 290
+      },
+      "code_sha256": "e6fee50b40b6dec8839d4346cb881d5956ca81b3ffab944256b72ab59fa40c23",
+      "refs": 1
+    },
+    {
+      "owner": "AuctionSub_Initialize",
+      "source": {
+        "path": "src/ov005/AuctionSub_Initialize.c",
+        "sha256": "6c930bd2639b603f5fa3b52f314ada7253c60564499633f632cd00a13378ef40",
+        "bytes": 5033
+      },
+      "code_sha256": "1bd36028ff32e9ae375f584813f946ff02f9ff3b2184cc94d9230dbe53d52743",
+      "refs": 50
+    }
+  ],
+  "model_count": 24,
+  "images": 21,
+  "outgoing_qualified": 393,
+  "outgoing_physical": 393,
+  "incoming": [
+    {
+      "source": "AuctionSub_Main",
+      "module": "ov005",
+      "site": 34834956,
+      "word": "0xebfff83a",
+      "kind": "arm_call",
+      "target_module": "ov005",
+      "target": "func_ov005_02136afc",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov005_02136e74",
+      "module": "ov005",
+      "site": 34827984,
+      "word": "0xebffff58",
+      "kind": "arm_call",
+      "target_module": "ov005",
+      "target": "func_ov005_02136c38",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "AuctionSub_Main",
+      "module": "ov005",
+      "site": 34834668,
+      "word": "0xebfff960",
+      "kind": "arm_call",
+      "target_module": "ov005",
+      "target": "func_ov005_02136e74",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "AuctionSub_RunCounterAndFlagLists",
+      "module": "ov005",
+      "site": 34830556,
+      "word": "0xebfffef7",
+      "kind": "arm_call",
+      "target_module": "ov005",
+      "target": "func_ov005_021374c0",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov005_02137bdc",
+      "module": "ov005",
+      "site": 34834520,
+      "word": "0x2137b14",
+      "kind": "load",
+      "target_module": "ov005",
+      "target": "func_ov005_02137b14",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov005_02137bdc",
+      "module": "ov005",
+      "site": 34831704,
+      "word": "0xebffff8f",
+      "kind": "arm_call",
+      "target_module": "ov005",
+      "target": "func_ov005_02137b9c",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "func_ov005_02136afc",
+      "module": "ov005",
+      "site": 34827016,
+      "word": "0xeb000433",
+      "kind": "arm_call",
+      "target_module": "ov005",
+      "target": "func_ov005_02137bdc",
+      "addend": 0,
+      "ambiguous": false
+    }
+  ],
+  "ABI": {
+    "followup_saves_r0_r1_before_no_formal_call": true,
+    "pending_saves_incoming_r0_to_r9_r1_to_stack0c": true,
+    "held_query_loads_saved_bytes_9f_a0": true,
+    "original_source_prototypes_and_callbacks_unchanged": true
+  },
+  "paths_examined": 7711,
+  "effects": [
+    {
+      "path": "config/usa/arm9/overlays/ov005/delinks.txt",
+      "before": "b52449267231f89a2257bfbe3fdb3cbf4886b163d391d40f178e0d27638b6699",
+      "after": "53073c8be830d6f9ca2a81183f3dea33f4b4936979643bf26844fc9ef4ad7994",
+      "tokens": 6,
+      "projected_path": "config/usa/arm9/overlays/ov005/delinks.txt",
+      "inverse_exact": true
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "before": "390654ca099589d71ae465e2e3af2a9b50ae181eb8b97a6e76af8ad9a08b7bc5",
+      "after": "11660d25c27db2008e6d206d61ca7a5701218c5b5721d6b3c5da01e2eb1fc24d",
+      "tokens": 6,
+      "projected_path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov005/AuctionSub_Main.c",
+      "before": "97d147e5da3416a62b516e7d63ac80f795c37e9e614c2d4af67227fbd3aee0f0",
+      "after": "f72f869beee2c347237b30d8a37b946a0d433cca5bc9d2a25dfe9e0cbb1a4da8",
+      "tokens": 4,
+      "projected_path": "src/ov005/AuctionSub_Main.c",
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov005/func_ov005_02136afc.c",
+      "before": "ce5ada6d494d086a11c6722a3111c7937edfff634ebd32bf8f72371ab9bccc56",
+      "after": "187dac1122607b189b5456c3220b88ea77d4ab16339e8c82f8da921058675351",
+      "tokens": 3,
+      "projected_path": "src/ov005/AuctionSub_RunFollowupChoiceSequence.c",
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov005/func_ov005_02136c38.c",
+      "before": "97ca7ffef8294524d2a64aa19f3084cb01cb57a9f20d72ae3fb8f35c4f8467cd",
+      "after": "e51ac3f7dc50f44d0f2efd5ca626899527221ef5e884de35e1eedd4659df448e",
+      "tokens": 1,
+      "projected_path": "src/ov005/AuctionSub_ComputeTypeByteTotals.c",
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov005/func_ov005_02136e74.c",
+      "before": "a8394f11efd3f654768bb88f3a67ec7d977c0bce2cde63a5f1daf4f905206796",
+      "after": "00bd78f19a41fc2f2716ee8a0017b4fb8388ea914c36af02e77de8e6b9f1962f",
+      "tokens": 3,
+      "projected_path": "src/ov005/AuctionSub_InitializeTypeValueRows.c",
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov005/func_ov005_02137b14.c",
+      "before": "403d827e8773ddc286391e2f83086fb2c33b99511accfa6c11d69c7bcfadac26",
+      "after": "c0f848515ccefd07cbb5fe325db2ddc17c48c9546c3fbce6322e1bd59d1bde89",
+      "tokens": 1,
+      "projected_path": "src/ov005/AuctionSub_RunRowSpriteSequenceTask.c",
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov005/func_ov005_02137b9c.c",
+      "before": "7d01431503829d6bf182a937e290092735283b686fcfc2d2bb46e76893921909",
+      "after": "62948be61e812da1b1926ed667bed19b733349a4433ddac5fec62bedd6493382",
+      "tokens": 1,
+      "projected_path": "src/ov005/AuctionSub_CopyIndexedTransferBlock.c",
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov005/func_ov005_02137bdc.c",
+      "before": "68894fec257344abe851ca57bc3c64fff9300da941d94d39c1a7dcb347971eea",
+      "after": "0f6f059b3fc3f1ed9194c9cddeba2bf89edeb8756586978d6602adc786552f9c",
+      "tokens": 5,
+      "projected_path": "src/ov005/AuctionSub_RunPendingOutcomeSequence.c",
+      "inverse_exact": true
+    }
+  ],
+  "source_paths": 7,
+  "config_paths": 2,
+  "all_identifier_edits": 30,
+  "moves": 6,
+  "all_macro_blocks_and_nonselected_identifier_bytes_exact": true,
+  "query_hold_and_prior_history_unchanged": true,
+  "original_author_pins": 81,
+  "author_native_compiler_Git_cache_or_source_actions": 0,
+  "metadata_inspection_chronology": "Inline images21 preview assumed list,stopped with KeyError slice(None,2,None),corrected to actual dict. First full peer helper completed81pins/24models/393qualifiedwords/ABI and reason outputs,then count guard measured7707 src/config paths instead of standard7711 including types.h and three tool text lists. Failed helper preserved; exact four additional standard paths added,without changing source/raw/compiler inputs."
+}

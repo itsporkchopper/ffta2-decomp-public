@@ -713,3 +713,19 @@ token, Clang AST, and native checks. See the
 The [combined Auction Sub, main, and UiList ROM gate](auction_sub_main_and_uilist_01_full_gate.json)
 passed at `a86c2fb8`. It verified 29 source hashes, five function extents,
 and 424 linked data exports. The rebuilt ROM was byte-identical.
+
+Sixteen more Auction Sub names describe sprite entry handling, choice
+windows and help messages, type-counter operations, and scripted
+outcomes. The reviews record the original `r0` return convention, the
+width of a table member, and the conditional inventory requests. Six
+proposals remain held. See the [choice and sprite review](ov005_auction_sub_functions_02_peer_reviewed.tsv)
+and [counter and outcome review](ov005_auction_sub_functions_03_peer_reviewed.tsv).
+
+The second main pass names six helpers for effect position refresh,
+frame counting, blank-slot checks, line widths, transfer polling, and
+item visuals. `Timing_GetFrameCounter` reads the existing canonical
+frame counter. Its earlier coordination exclusion remains recorded.
+The graphics-transfer review retains the unavailable-state behavior.
+See the [reviewed functions](main_high_refs_02_peer_reviewed.tsv),
+[prefix decision](main_high_refs_02_peer_frame_prefix_and_exclusion_resolution.json),
+and [combined application receipt](auction_sub_and_main_global_02_apply_receipt.json).

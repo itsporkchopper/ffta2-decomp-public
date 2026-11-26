@@ -1,0 +1,71 @@
+{
+  "status": "CURRENT_A86_NAMESPACE_PINNED_OLD_HOLDS_RETAINED",
+  "snapshots": [
+    {
+      "current": {
+        "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+        "sha256": "390654ca099589d71ae465e2e3af2a9b50ae181eb8b97a6e76af8ad9a08b7bc5",
+        "bytes": 6096
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/namespace/config/usa/arm9/overlays/ov005/symbols.txt",
+        "sha256": "390654ca099589d71ae465e2e3af2a9b50ae181eb8b97a6e76af8ad9a08b7bc5",
+        "bytes": 6096
+      }
+    },
+    {
+      "current": {
+        "path": "config/usa/arm9/overlays/ov005/delinks.txt",
+        "sha256": "b52449267231f89a2257bfbe3fdb3cbf4886b163d391d40f178e0d27638b6699",
+        "bytes": 7707
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/namespace/config/usa/arm9/overlays/ov005/delinks.txt",
+        "sha256": "b52449267231f89a2257bfbe3fdb3cbf4886b163d391d40f178e0d27638b6699",
+        "bytes": 7707
+      }
+    },
+    {
+      "current": {
+        "path": "tools/renames.txt",
+        "sha256": "02908710db9b5fe740a91a67a72af05fe2c3c63260385f6ec91c0a32a339604a",
+        "bytes": 176616
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/namespace/tools/renames.txt",
+        "sha256": "02908710db9b5fe740a91a67a72af05fe2c3c63260385f6ec91c0a32a339604a",
+        "bytes": 176616
+      }
+    },
+    {
+      "current": {
+        "path": "docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "5176050e43e4d4380d5dcd0dba95e152d9af73ec9f607be1dd3321767f23723f",
+        "bytes": 904209
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/namespace/docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "5176050e43e4d4380d5dcd0dba95e152d9af73ec9f607be1dd3321767f23723f",
+        "bytes": 904209
+      }
+    }
+  ],
+  "history": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/history_exact.json",
+    "sha256": "6dfff3ce81982b2f818fe2a286a179bfa6f51e0e02a8ce8c4fc7aaf8d311bf2a",
+    "bytes": 3466
+  },
+  "ordinary_keeps_direct_prior_canonical_rows": [],
+  "no_canonical_revival_requested": true,
+  "old335f8_and_numeric_window_holds_unchanged": true,
+  "preceding_actual_apply": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/root_combined_aliases_01/receipt.json",
+    "sha256": "ce52900f64da1893354007962faaddb617f53e9a2f2df8127c0c6aab6c6c72a5",
+    "bytes": 18494
+  },
+  "preceding_actual_gate": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/auction_main_uilist_full_gate_01.json",
+    "sha256": "8a312910699066a4a7af51e27fb1f482ec325ab2952a1c32e31865584f0d9bef",
+    "bytes": 43429
+  }
+}

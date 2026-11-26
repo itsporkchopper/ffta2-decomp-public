@@ -1,0 +1,35 @@
+{
+  "status": "PASS",
+  "scope": "EXACT_MAIN_HIGH_REFS02_SIX_ALIASES_TWO_HOLDS",
+  "author_table_sha256": "133faccd0ad3a1b7777259fb2fd6acc1eb71dfbb5b4c9a7c80ec98216090f160",
+  "reviewed_table_sha256": "133faccd0ad3a1b7777259fb2fd6acc1eb71dfbb5b4c9a7c80ec98216090f160",
+  "accepted_table_sha256": "b39baff849bf626ed65982fda9bf3e5086fef87ad6577c5ebb1dd0d60003639c",
+  "accepted": 6,
+  "held": 2,
+  "names_changed": 0,
+  "reasons_changed": 0,
+  "author_metadata_sha256": "8e03b0eadaaf2b8ec81a004039665d1fe2bbed96a91c1a5653079e1ce5e553fb",
+  "author_inventory_sha256": "a85f2c8a8ae628c96b8b9843d8b2164a758eabc1d1f211e5df18ac271549ab51",
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/independent_review8/proofs.json",
+    "sha256": "b6360a16948326d72d754061d271d1c0b61ab03dfef759901c634ff93e480db2",
+    "bytes": 18036
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/independent_review8/requirements.json",
+    "sha256": "9779759df30ba3465c928f7b44c6d26595a6bee36a6d970e54940047f29daec0",
+    "bytes": 3604
+  },
+  "frame_exclusion_resolution": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/independent_review8/frame_prefix_and_exclusion_resolution.json",
+    "sha256": "0653594a60104f1c1032b0d477e14566baabb2129e07c3550d0d8ae097d459c3",
+    "bytes": 4069
+  },
+  "lint_warning_disposition": "Timing_ supported by exact canonical frame-counter identity; weighted nearby-prefix hint is not ownership.",
+  "report": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/independent_review8/report.md",
+    "sha256": "7807edb87e4e3cd67599b29d4554016601a3b6e504d78cb861b141eed085591d",
+    "bytes": 1445
+  },
+  "no_production_application_or_ROM_result_claim": true
+}

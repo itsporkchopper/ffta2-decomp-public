@@ -1,0 +1,17 @@
+{
+  "status": "REQUEST_ADDITIVE_NONCANONICAL_OWNERSHIP_EXCLUSION_RESOLUTION",
+  "old_row": {
+    "file": "docs/research/names/main_data_frontier_05_naming-pass1_sound_extra_02_unresolved.tsv",
+    "sha256": "9fd512be9276718f2027dfa5a083441327452d073c53cfbb93a43d0a2dc3f4bc",
+    "line": 9,
+    "row": "func\tfunc_0204925c\tTiming_GetFrameCounter\tdrop\tDirect getter for standalone frame counter already queued by game_state01; excluded to avoid cross-agent domain ownership. Next: Let game-state owner name accessor with same timing module used by its other clock APIs.",
+    "row_sha256": "6b1eb6025b957782cf8d3064c933755de2077238e0976520631aa555b9c3662a",
+    "canonical": false
+  },
+  "new_row": "func\tfunc_0204925c\tTiming_GetFrameCounter\tkeep\tReturns the entire existing canonical gFrameCounter u32 unchanged. Established canonical data decision and completed game_state_01 output identify the once-per-main-loop counter used for UI frame interpolation. Old noncanonical getter exclusion was cross-agent coordination only and is retained separately; this current Root-assigned acceptance is additive. No clock rate, elapsed-time conversion, reset, thread/atomic or official SDK identity claim.",
+  "old_row_and_whole_table_retained": true,
+  "canonical_target_prior_rows": 0,
+  "current_claim_context": "frame_getter_ownership_context.json and matching_claim_target_intersection.json; old game_state_01 named global only,current canonical/global matches,Root explicitly owns this new cohort",
+  "semantic_evidence": "Fresh exact getter returns canonical gFrameCounter; no guessed units,rate or reset; no officialSDK spelling claim",
+  "root_instruction": "Proceed with exact supported6/2 and retain old frame-counter exclusion separately"
+}

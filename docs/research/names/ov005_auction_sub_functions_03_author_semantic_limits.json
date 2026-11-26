@@ -1,0 +1,109 @@
+{
+  "status": "SIX_BOUNDED_OPERATION_ROLES_ONE_POLICY_HOLD",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/out.tsv",
+    "sha256": "b91e21e5d05de1b8f2a054f9b1b9bad4dbdabcba4bc98d6a9e6b6df0ac3bfc89",
+    "bytes": 3518
+  },
+  "byte_totals": {
+    "type_table": 32,
+    "record_stride": 16,
+    "rows_scanned": 8,
+    "parameter_table": 27,
+    "parameter_stride": 28,
+    "member_offsets": [
+      8,
+      9,
+      10,
+      11
+    ],
+    "sum_source_offsets": [
+      5,
+      4,
+      3,
+      2
+    ],
+    "wrap_bits": 8,
+    "eligibility": "first matching type only; nonzero event-state threshold reached OR SaveFlag(index+0x50)",
+    "first_blocked_match_returns": true,
+    "stat_domains_unknown": true
+  },
+  "value_rows": {
+    "base": 34805932,
+    "component_starts": [
+      34805932,
+      34805933,
+      34805934,
+      34805935
+    ],
+    "row_stride": 8,
+    "rows": 6,
+    "no_independent_array_or_data_extent_claim": true,
+    "first_row_saved_bits_unknown": true,
+    "additional_control_word": "table32+4,u16 copied to existing word"
+  },
+  "held_query": {
+    "owner": "func_ov005_021374c0",
+    "actual_boolean_result": true,
+    "bits": [
+      "saved+0x9f:3..7",
+      "saved+0xa0:0"
+    ],
+    "certified_caller_discards_result": true,
+    "no_intrinsic_policy_inferred": true
+  },
+  "row_task": {
+    "argument_words": [
+      "completion",
+      "row index"
+    ],
+    "sprite_selector_start": 8,
+    "selector_end": 31,
+    "x": 128,
+    "y": "(row<<5)+0x60",
+    "raw_yield_operand": 2,
+    "entry_active_cleared_before_completion": true,
+    "no_frame_units_or_task_destruction_claim": true
+  },
+  "transfer_copy": {
+    "bytes": 32,
+    "index_stride": 32,
+    "source_pointer_slot": 128,
+    "destination_pointer_slot": 92,
+    "destination_addend": 352,
+    "refresh_descriptor_addend": 72,
+    "raw_transfer_kind": 31,
+    "no_asset_kind_palette_or_complete_descriptor_claim": true
+  },
+  "outcome_sequence": {
+    "pending_byte": 34805924,
+    "pending_cleared_on_entry": true,
+    "slot_loop": 5,
+    "member_count_and_reward_flag_loop": 4,
+    "Inventory_AdjustQuantity_delta": 1,
+    "adjustment_return_ignored_no_grant_success_guarantee": true,
+    "raw_status_test": 32,
+    "all_progress_flags_policy_unassigned": true,
+    "returns_zero_or_existing_choice_handle": true,
+    "no_winner_unit_or_stat_role_names": true
+  },
+  "macro_definition": {
+    "name": "APPLY",
+    "private_captures": [
+      "e",
+      "tb",
+      "o1",
+      "o2",
+      "o3",
+      "o4"
+    ],
+    "all_existing_captures_unchanged": true,
+    "selected_global_names_in_definition": 0,
+    "new_capture_permissions": 0
+  },
+  "chronology": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/initial_brief_display_precision.json",
+    "sha256": "65b466c5ef9ab61d9cf863a53ecf0f95b0e646320e3c867b7aed3970bc153d8c",
+    "bytes": 746
+  }
+}

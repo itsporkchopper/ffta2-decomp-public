@@ -1,0 +1,64 @@
+{
+  "status": "ONE_REASON_ONLY_ABI_PRECISION_AGREED_WITH_AUTHOR",
+  "original_table": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/early_out.tsv",
+    "sha256": "45c376bed0e79cc09aebe8f31a84bec238422bcf69a61e70ece73486f2baea99",
+    "bytes": 5692
+  },
+  "reviewed_table": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_independent_sdk/reviewed.tsv",
+    "sha256": "31dabdb28fa8289c2e03543d935b5b8ef46deb3c69d1f570ee0ccd5597602223",
+    "bytes": 5810
+  },
+  "owner": "func_ov005_021344ec",
+  "original_row": [
+    "func",
+    "func_ov005_021344ec",
+    "AuctionSub_PrepareInfoWindowsAndMessage",
+    "keep",
+    "Conditionally creates/reuses the two existing numeric information windows and conditionally creates the named item-preview window,then builds the exact request and copied message record for the certified message-object constructor. Preserve repeated preview creation,raw b-to-request flag,unknown displayed quantities,unchecked pointers and ignored returned message ID; no synchronous display or idempotence guarantee."
+  ],
+  "reviewed_row": [
+    "func",
+    "func_ov005_021344ec",
+    "AuctionSub_PrepareInfoWindowsAndMessage",
+    "keep",
+    "Conditionally creates/reuses the two existing numeric information windows and conditionally creates the named item-preview window,then builds the exact request and copied message record for the certified message-object constructor. Preserve repeated preview creation,raw b-to-request flag,unknown displayed quantities,unchecked pointers and syntactic discard of the constructor ID in its void-C definition while original physicalr0 is forwarded into context+0x34 by the certified caller; no synchronous display or idempotence guarantee."
+  ],
+  "all_first4tuples_unchanged": true,
+  "reason_changes": 1,
+  "repeated_evidence_override": "Any unqualified statement that344ec discards/ignores the constructor ID is limited to its syntactic void-C definition. Physicalr0 from54034 survives the original epilogue and is stored by certified RunInitialChoiceSequence into gAuctionSub+34. No C declaration/return/prototype repair.",
+  "original_344ec_BL_and_epilogue_at": "0x021345fc",
+  "original_words": [
+    "0xebfc7e8c",
+    "0xe28dd028",
+    "0xe8bd8038"
+  ],
+  "caller_site": "0x21369f4",
+  "caller_following_words": [
+    "0xebfff6bc",
+    "0xe59f40f8",
+    "0xe3a05001",
+    "0xe5941000",
+    "0xe5810034"
+  ],
+  "QueueSprite_void_physical_pointer_words": [
+    "0xe92d40f8",
+    "0xe1a07000",
+    "0xe1a06001",
+    "0xe1a05002",
+    "0xe1a04003",
+    "0xebffffc7",
+    "0xe3a01001",
+    "0xe5c01000",
+    "0xe1c060b2",
+    "0xe1c050b4",
+    "0xe1c070b6",
+    "0xe59d1018",
+    "0xe5c04001",
+    "0xe1c010b8",
+    "0xe8bd80f8"
+  ],
+  "author_originals_unchanged": true,
+  "author_agreement": "B1 agreed the precise syntactic-discard versus physicalr0 ID distinction; exact pair/source/type unchanged."
+}

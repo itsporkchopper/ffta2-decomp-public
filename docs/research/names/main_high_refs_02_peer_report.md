@@ -1,0 +1,7 @@
+PASS for all six exact proposed names,unchanged; both predicates stay held. EFX updates transformed position only after a nonzero common result and retains hiddenr1/r2. NameEntry blank testing is full-input==1 applied by those callers to slot byte0. Text width retains signed-ID comparison,u8/first-line behavior and prototype mismatch. Item visual naming covers only the proved byte copy or two layer visibility calls.
+
+Timing_GetFrameCounter reads the exact canonical gFrameCounter u32. The Timing_ warning is supported despite the weighted FileLoadQueue6/16 hint,which includes neighboring functions. Old noncanonical coordination exclusion/table remain exact; the separate append-only one-function resolution is explicit. No rate,reset or official SDK identity follows.
+
+Obj_PollGraphicsTransfer retains the mandatory NULL-state case: unavailable graphics state makes the queue query return1 and therefore poll0,without an actual queued-pair guarantee. Missing object returns1; conditional carrier clearing and unchecked size arithmetic remain. No completion/upload/free guarantee is added.
+
+All42 author artifacts and both postseal companions,22 complete native-backed models,269 outgoing/16 incoming original words and full7711-path projection pass. Exact effects are15 C sources/two config files,40 words,six moves. No compiler,native,Git,cache or production action was performed; Root owns subsequent application and the full-ROM proof.

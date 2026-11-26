@@ -1,0 +1,14 @@
+{
+  "status": "BLIND22_COMPLETE_BODIES_READ_BEFORE_TABLE_COMPARISON",
+  "authority_sha256": "c2db7095341d2c11a039aa8897483cca9aa3cd2324812d2dd85d6d4e6256303c",
+  "contracts": {
+    "func_ov005_02136afc": "Invokes pending-sequence helper first; if returned handle is null, creates the three-choice window and info/message object; waits both original object states equal3 then delegates existing choice loop and returns its result. Keep zero-formal call views and callback wait behavior; no raw choice policy named.",
+    "func_ov005_02136c38": "Initializes four u8 outputs to0; scans at most8 table32 records via16-byte-stride getter,stops at first type match even if its eligibility fails. Eligibility is nonzero u16 threshold <=saved event u16 or nonzero byte flag through +0x50 flag getter. For each of4 nonzero qualifying IDs,uses raw ID into table27 base at28-byte stride and accumulates bytes5,4,3,2 in that reversed output order,modulo256. No domain/stat meanings,uniqueness or NULL/alias safety.",
+    "func_ov005_02136e74": "Clears and repeats four byte lanes across6 eight-byte groups in shared main data,then populates them from the prior four-output accumulator selected by saved byte0x16. Four raw saved bits can increment only group0 byte lanes; stores selected table32 record u16+4 into shared scalar. Hold gameplay meaning and physical bit domains; preserve wrap and uncleared record bytes.",
+    "func_ov005_021374c0": "OR of six saved bitfield expressions spanning original +0x9f and +0xa0; returns only0/1 but no domain established. Existing caller ignores its C result. Keep held.",
+    "func_ov005_02137b14": "Sound0x8019; QueueSprite frame8,x0x80,y=argword1*32+0x60,key2; every callback2 advances signed16 frame+6 until31,then yields2,clears only activebyte and writes argword0=1. No capacity checks,taskfree or parameter ABI repair.",
+    "func_ov005_02137b9c": "Copies32 bytes from context pointer+0x80 plus raw signed index*32 to context pointer+0x5c plus0x160; resets descriptor+0x48 word+0x18 and queues its existing +0x14 pointer/+0x10 length through TransferQueue kind0x1f. Original index unclamped; context-specific palette/frame role needs initializer/caller evidence.",
+    "func_ov005_02137bdc": "Gate on shared signed byte,returns0 when clear; otherwise clears it,updates/redraws UI,consumes up to5 selected saved record IDs,records pending task completion in stack2words,updates per-entry state and cached32-byte frame,branches on raw classifier0x20 count vs record ID count,drives audio/message waits and conditional item quantity requests and saved flag updates,finally creates/waits three-choice window and returns handle. No result-category/currency/reward-guarantee or arbitrary stat mapping; preserve signed IDs,unchecked stack-task lifetime assumptions and caller zero-formal view."
+  },
+  "source_scope": "7targets+4exactexisting+7fresh+4last=22 unique certified current bodies; no compiler/native"
+}

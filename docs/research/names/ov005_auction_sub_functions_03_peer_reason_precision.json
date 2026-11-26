@@ -1,0 +1,49 @@
+{
+  "status": "TWO_AGREED_REASON_ONLY_PRECISIONS",
+  "original": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/out.tsv",
+    "sha256": "b91e21e5d05de1b8f2a054f9b1b9bad4dbdabcba4bc98d6a9e6b6df0ac3bfc89",
+    "bytes": 3518
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/reviewed.tsv",
+    "sha256": "1f767d2b5d4f4b1fe322e82af78d431decdd5a37f68f44f1c3d10b4cb59d875e",
+    "bytes": 3586
+  },
+  "changes": [
+    {
+      "old": [
+        "func",
+        "func_ov005_02136e74",
+        "AuctionSub_InitializeTypeValueRows",
+        "keep",
+        "From AuctionSub_Main initialization,clears and fills six coindexed rows of four bytes using the type-byte totals selected by raw SaveData byte variable0x16. Four original saved bits increment the first row components,and table32 word+4 is copied to the existing control word. Preserves overlapping aliases,stride8,byte wrap,raw type/bit meanings and unknown stat domains; no independent arrays,whole data owner or layout claim."
+      ],
+      "new": [
+        "func",
+        "func_ov005_02136e74",
+        "AuctionSub_InitializeTypeValueRows",
+        "keep",
+        "From AuctionSub_Main initialization,clears and fills six coindexed rows of four bytes using the type-byte totals selected by raw SaveData byte variable0x16. Four original saved bits increment the first row components,and the u16 at table32+4 is copied to the existing32-bit scalar. Preserves overlapping aliases,stride8,byte wrap,raw type/bit meanings and unknown stat domains; no independent arrays,whole data owner or layout claim."
+      ]
+    },
+    {
+      "old": [
+        "func",
+        "func_ov005_02137bdc",
+        "AuctionSub_RunPendingOutcomeSequence",
+        "keep",
+        "Nonzero pending byte gates the complete sequence and is cleared on entry. It processes the original five lineup slots with a child sprite task,raw saved status updates and transfer-block cycling,then original audio/message branches,conditional inventory grants and raw progress/flag writes. Finally creates the existing choice window,waits for state3 and returns its handle;zero pending returns0. Preserve all selector/status/flag policy,guard ordering,four-versus-five loop distinctions,callback waits,hidden r0/r1 inputs and overwritten incoming p8/k slots; no winner/stat/unit/domain inference or completion guarantee."
+      ],
+      "new": [
+        "func",
+        "func_ov005_02137bdc",
+        "AuctionSub_RunPendingOutcomeSequence",
+        "keep",
+        "Nonzero pending byte gates the complete sequence and is cleared on entry. It processes the original five lineup slots with a child sprite task,raw saved status updates and transfer-block cycling,then original audio/message branches,conditional inventory increment requests with ignored results and unproved success/capping and raw progress/flag writes. Finally creates the existing choice window,waits for state3 and returns its handle;zero pending returns0. Preserve all selector/status/flag policy,guard ordering,four-versus-five loop distinctions,callback waits,hidden r0/r1 inputs and overwritten incoming p8/k slots; no winner/stat/unit/domain inference or completion guarantee."
+      ]
+    }
+  ],
+  "governs_repeated_evidence": true,
+  "names_actions_order_source_types_and_ABI_unchanged": true
+}

@@ -1,0 +1,55 @@
+{
+  "status": "READ_ONLY_OLD_OWNERSHIP_EXCLUSION_CONTEXT",
+  "current_Root_assignment": "8 MAIN owners explicitly includes4925c",
+  "old_game_state_output": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/game_state_01_out.tsv",
+    "sha256": "b1ceea95436de26ab02e13234ee8445f82c180f150275673b29f051ad1314587",
+    "relevant_rows": [
+      {
+        "line": 1,
+        "row": "data\tdata_02126000\tgFrameCounter\tkeep\tStandalone u32 at 02126000, incremented once per main loop; UI opening/closing interpolation subtracts saved start frame in 020b2148/020b2380; getter0204925c returns it."
+      }
+    ]
+  },
+  "current_registry": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/tools/renames.txt",
+    "sha256": "02908710db9b5fe740a91a67a72af05fe2c3c63260385f6ec91c0a32a339604a",
+    "relevant_rows": [
+      "data_02126000 gFrameCounter"
+    ]
+  },
+  "current_canonical": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "5176050e43e4d4380d5dcd0dba95e152d9af73ec9f607be1dd3321767f23723f",
+    "relevant_rows": [
+      {
+        "line": 1135,
+        "row": "data\tdata_02126000\tgFrameCounter\tkeep\tStandalone u32 at 02126000, incremented once per main loop; UI opening/closing interpolation subtracts saved start frame in 020b2148/020b2380; getter0204925c returns it."
+      }
+    ]
+  },
+  "matching_queue_claims": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/batches/claims.tsv",
+    "sha256": "a5b0b3490fbdfe9580bb6143fb0b08b2e8866271f8637a1cfec779159bcd4a41",
+    "currently_claimed": {
+      "1033": [
+        "claimed",
+        "codex-b",
+        "2026-10-29 11:21"
+      ],
+      "1034": [
+        "claimed",
+        "codex-a",
+        "2026-10-29 14:38"
+      ],
+      "1147": [
+        "claimed",
+        "codex-version-a",
+        "2026-11-17 13:57"
+      ]
+    },
+    "interpretation": "Matching queue ownership only, not a complete independent naming-agent claim registry"
+  },
+  "existing_clock_prefixed_apis": [],
+  "unknown": "No separate active naming-agent claim registry was identified; Root current assignment controls this bounded investigation. Old ownership exclusion is retained, not silently deleted."
+}

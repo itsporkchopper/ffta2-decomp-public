@@ -1,0 +1,49 @@
+{
+  "status": "PASS_ACTUAL_PEER_COMPLETION",
+  "actual_success": "0f8c49 exit0",
+  "actual_failed_count_guard": "25e878 exit1 after complete24model/native/ROM checks; corrected exact four-file scan scope only",
+  "required_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/verdict.json",
+      "sha256": "6d648efba7a0615078977735cabe2f92285ab906eeabab4014982b9d8250396f",
+      "bytes": 2626
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/proofs.json",
+      "sha256": "6e9e8479d0c6c9065a2a7d8975bdf67133e0f073ae33e5ed5b149a7ae80bd212",
+      "bytes": 14994
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/requirements.json",
+      "sha256": "90bc463d769c911f1b17bca3e13ea6ba34ac6be3a1f66f0375466e8002da7e56",
+      "bytes": 3310
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/reason_precision.json",
+      "sha256": "bbbe17426b286a6f51144f42b732a2e7169d47c47123957d085b92918f3d190f",
+      "bytes": 3407
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/check.py",
+      "sha256": "1eec0f7abecd89859a09c094f3c5c979c5bca5b9c71b2aebfacbdbf1a77e1417",
+      "bytes": 11127
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/check_failed_count_scope.py",
+      "sha256": "d6714fac21304ed274f1cb8662d9dd5bd3021d90f5ecc42deec234b15fb42072",
+      "bytes": 10720
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/peer_check_scope_precision.json",
+      "sha256": "b21f913a3d648dc7221f75610501092421b8d27ddaf86d968c7d4c4ffcf18593",
+      "bytes": 644
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/capture.py",
+      "sha256": "3702af44343d212dbecee50d052079fc20877bb21c82ecbf812084844d84f715",
+      "bytes": 1538
+    }
+  ],
+  "original_author_all81_unchanged": true,
+  "no_compiler_native_replay": true
+}

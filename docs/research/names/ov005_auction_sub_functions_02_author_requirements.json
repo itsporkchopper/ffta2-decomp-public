@@ -1,0 +1,77 @@
+{
+  "status": "AUTHOR_REQUIREMENTS_PENDING_INDEPENDENT_APPROVAL",
+  "required_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/early_out.tsv",
+      "sha256": "45c376bed0e79cc09aebe8f31a84bec238422bcf69a61e70ece73486f2baea99",
+      "bytes": 5692
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/early_accepted.tsv",
+      "sha256": "d02bd5858d58440b8e2d8af8ac34cac8630059da7c50572249f193f69f3074ee",
+      "bytes": 4204
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/early_held.tsv",
+      "sha256": "8844178c1678fd7209d13ec39e69eb0f349a53a80441bf51c36034be518998ba",
+      "bytes": 1488
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/early_component.json",
+      "sha256": "7c5172e94663a8ec2cab1f68c45e5be4866f7570b557b76c5940cfb5352454cd",
+      "bytes": 2115
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/initial_metadata.json",
+      "sha256": "b4bcf505a4d09630acedbc00c37a00c224518ff3edc32f93e3856156b38c1dbc",
+      "bytes": 35386
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/history_exact.json",
+      "sha256": "6dfff3ce81982b2f818fe2a286a179bfa6f51e0e02a8ce8c4fc7aaf8d311bf2a",
+      "bytes": 3466
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/current_model_authority.json",
+      "sha256": "fae5cb285eda7447194134ba2b1e9caecc5b35f010da3a13d7fdff0ab8e2f44d",
+      "bytes": 36821
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/original_models_ROM_refs.json",
+      "sha256": "0e575c6111741aeedc7cf7154b11f486086523445254ad7cb18f2a3a39ebe999",
+      "bytes": 135398
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/data_bounds.json",
+      "sha256": "d1a65a1ab66875b266f47d63d6268aa875ce294264d8b9e06d23675cb0ab664d",
+      "bytes": 1826
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/source_effects.json",
+      "sha256": "b87069e13a92a38cded0d4681977bc440384d68e7b5d0229a6b29b14550cea01",
+      "bytes": 20641
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/namespace_and_history.json",
+      "sha256": "fec9da422fb18a25f4e4187af2c8ba630ce0739d6d25391852d76bef6e6d1407",
+      "bytes": 2932
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/report.md",
+      "sha256": "3e4af2c1ff9b8638ea76ed7c501781e962cd1b51fd5a27279be473581de2669a",
+      "bytes": 2172
+    }
+  ],
+  "scope": "Only the exact9 function+1 data keep rows; retain all5 holds and exact earlier historical rows. Ordinary aliases only; no geometry,type,ABI,expression or source-body changes.",
+  "Root_projection": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_root_projection.json",
+    "sha256": "b9eb518a8873b1ca075489bcd5bef497b345a6a1333caa6c2f231c6199d8fe3e",
+    "bytes": 7466
+  },
+  "Root_actual_gate": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/auction_main_uilist_full_gate_01.json",
+    "sha256": "8a312910699066a4a7af51e27fb1f482ec325ab2952a1c32e31865584f0d9bef",
+    "bytes": 43429
+  },
+  "next_possible_changes": "Any later Pack003 alias application may alter overlapping OV005 support/caller identifiers and the common symbol table; preserve these original models and add exact actual pre/post bridges before application. No main cross-overlay label repair is part of this component."
+}

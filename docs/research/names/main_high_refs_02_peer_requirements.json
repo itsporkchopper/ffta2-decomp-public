@@ -1,0 +1,78 @@
+{
+  "status": "MANDATORY_EXACT6_ACCEPTED2_HELD_PEER_EVIDENCE",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/author_sdk/final_metadata.json",
+    "sha256": "8e03b0eadaaf2b8ec81a004039665d1fe2bbed96a91c1a5653079e1ce5e553fb",
+    "bytes": 4093
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/author_sdk/inventory.tsv",
+    "sha256": "a85f2c8a8ae628c96b8b9843d8b2164a758eabc1d1f211e5df18ac271549ab51",
+    "bytes": 4374
+  },
+  "author_requirements": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/requirements.json",
+    "sha256": "c00910b6414bd26925eb53f066fb16e2782aeff82808e134f4ad4b13912b9b44",
+    "bytes": 5005
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/independent_review8/reviewed.tsv",
+    "sha256": "133faccd0ad3a1b7777259fb2fd6acc1eb71dfbb5b4c9a7c80ec98216090f160",
+    "bytes": 3779
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/independent_review8/accepted.tsv",
+    "sha256": "b39baff849bf626ed65982fda9bf3e5086fef87ad6577c5ebb1dd0d60003639c",
+    "bytes": 3000
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/independent_review8/held.tsv",
+    "sha256": "6c36de48aa5fc12800e68e68908cc745e4d33e72bed4809efce33d2781e1d1f6",
+    "bytes": 779
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/independent_review8/proofs.json",
+    "sha256": "b6360a16948326d72d754061d271d1c0b61ab03dfef759901c634ff93e480db2",
+    "bytes": 18036
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/independent_review8/report.md",
+    "sha256": "7807edb87e4e3cd67599b29d4554016601a3b6e504d78cb861b141eed085591d",
+    "bytes": 1445
+  },
+  "frame_append_only_resolution": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/independent_review8/frame_prefix_and_exclusion_resolution.json",
+    "sha256": "0653594a60104f1c1032b0d477e14566baabb2129e07c3550d0d8ae097d459c3",
+    "bytes": 4069
+  },
+  "mandatory_ABI_queue_precision": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/author_sdk/ABI_and_queue_precision.json",
+    "sha256": "afedf1f8e0aceff9eb0a74f08330ad90eb807d26efefe764d7f8761ae0e5a979",
+    "bytes": 2793
+  },
+  "mandatory_postseal_and_actual_lint": [
+    {
+      "path": "build/research/names/naming-pass1/main_high_refs_02/author_sdk/postseal_lint_disposition.json",
+      "sha256": "1788625bb67e51d788d15a49e606625b161209cff445a38bb0b71ee831887ba4",
+      "bytes": 1642
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_high_refs_02/author_sdk/postseal_actual_lint_receipt.json",
+      "sha256": "caaeee772fb81bfb2a44b46af6ec14675e8318e8208d50c4a4a59066df9cccea",
+      "bytes": 1113
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_high_refs_02/root_lint.log",
+      "sha256": "fa8b616d90a838c841598e565951be8bad9b9238356a8853e512b7245e2908f7",
+      "bytes": 139
+    }
+  ],
+  "preserve_all_author_originals": true,
+  "both_predicate_holds_not_authorized_to_name": true,
+  "old_noncanonical_frame_exclusion_not_deleted": true,
+  "Root_obligations": [
+    "Check exact current preimages and apply only six accepted pairs with original ABI/types/raw policy retained.",
+    "Archive the explicit one-owner append-only noncanonical exclusion resolution and exact warning/queue precision.",
+    "Perform native/source projection and full byte-identical ROM gate."
+  ]
+}

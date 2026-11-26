@@ -1,0 +1,74 @@
+{
+  "status": "PASS_EXACT9_FUNCTIONS_ONE_DATA_WITH_MANDATORY_REASON_PRECISION_FIVE_HOLDS",
+  "author_final_metadata": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/final_metadata.json",
+    "sha256": "d7578a0566af3168ae5aae788a72255e520aaa5196bb7e350ed28f08ec7a83a7",
+    "bytes": 2430
+  },
+  "author_inventory": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/inventory.tsv",
+    "sha256": "f728de976d0ca3a49e61a0638d9cb9cbccd994731511d254625c4e164f0c6bba",
+    "bytes": 15079
+  },
+  "author_original_table": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/early_out.tsv",
+    "sha256": "45c376bed0e79cc09aebe8f31a84bec238422bcf69a61e70ece73486f2baea99",
+    "bytes": 5692
+  },
+  "reviewed_full15": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_independent_sdk/reviewed.tsv",
+    "sha256": "31dabdb28fa8289c2e03543d935b5b8ef46deb3c69d1f570ee0ccd5597602223",
+    "bytes": 5810
+  },
+  "accepted10": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_independent_sdk/accepted.tsv",
+    "sha256": "6e2b5a9ab505abc709fbce9ed989b774eb5affc67f447f0aa6209ab49023b6f2",
+    "bytes": 4322
+  },
+  "held5": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_independent_sdk/held.tsv",
+    "sha256": "8844178c1678fd7209d13ec39e69eb0f349a53a80441bf51c36034be518998ba",
+    "bytes": 1488
+  },
+  "mandatory_reason_erratum": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_independent_sdk/reason_erratum.json",
+    "sha256": "64c94c830ae539ebe3d81aa5c556f76800a8f8825e3904b63f3dbb6d6153a202",
+    "bytes": 3085
+  },
+  "proofs": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_independent_sdk/proofs.json",
+    "sha256": "071eb95761513d22a2c3d3c5bb7ea8ca4da7fa20070e48aa29b2ba7643827de8",
+    "bytes": 149906
+  },
+  "requirements": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_independent_sdk/requirements.json",
+    "sha256": "722ad818596a1b0f494e6f710d16fd219155f14bf2935cd7b570903fc8c3c186",
+    "bytes": 4810
+  },
+  "inventory": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_independent_sdk/inventory.tsv",
+    "sha256": "7d2bfc64daa023e6fa6e018b5eda532a4d7f72f69502cf2c0a7b93e08f1e4541",
+    "bytes": 3515
+  },
+  "models": 23,
+  "outgoing_original_words": 316,
+  "incoming_all15": 37,
+  "incoming_selected10": 19,
+  "three_data_linked_bounds": [
+    16,
+    16,
+    8
+  ],
+  "source_paths": 19,
+  "total_paths": 21,
+  "identifier_edits": 69,
+  "moves": 9,
+  "name_fixes": 0,
+  "reason_fixes": 1,
+  "source_type_ABI_fixes": 0,
+  "canonical335f8_hold_preserved": true,
+  "numeric_hold_preserved": true,
+  "all_first4tuples_unchanged": true,
+  "compiler_native_cache_Git_production_actions": 0,
+  "full_ROM_gate": "Root must run after actual application"
+}

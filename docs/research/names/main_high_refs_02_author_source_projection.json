@@ -1,0 +1,144 @@
+{
+  "status": "PASS_READ_ONLY_ORDINARY6_IDENTIFIER_PROJECTION_AND_INVERSE",
+  "accepted6": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/early_accepted.tsv",
+    "sha256": "b39baff849bf626ed65982fda9bf3e5086fef87ad6577c5ebb1dd0d60003639c",
+    "bytes": 3000
+  },
+  "files_scanned": 7705,
+  "effects": {
+    "config/usa/arm9/delinks.txt": {
+      "before": "4be8bffc808b929ec1ee6a162a30a9aea786db4c97c3958afafc0a5fe369f4f2",
+      "after": "8f5e259be1dd6b6c2d99fcb30d5495cf2dcb37b7a1b3cfc0d29151fcea731933",
+      "tokens": 6,
+      "projected_path": "config/usa/arm9/delinks.txt",
+      "inverse_exact": true
+    },
+    "config/usa/arm9/symbols.txt": {
+      "before": "810d5f80d6a202c0f97e28f07a757721112c9f1aea9d0f3b595942f963699364",
+      "after": "ff290a36fb02f9bf7b270feb73d5088e9a5d0b80f6b57af29216a282212a4a81",
+      "tokens": 6,
+      "projected_path": "config/usa/arm9/symbols.txt",
+      "inverse_exact": true
+    },
+    "src/main/BattleVisual_RunActionAnimationEffects.c": {
+      "before": "923ef2b6aea47615a926eff4aff193fdf1a9b3a3c7bb3ccdf0d0a11379a3736b",
+      "after": "683497a69d775d75d3785a25598e4b8b3d3a88da0143532614a89b48821063f1",
+      "tokens": 2,
+      "projected_path": "src/main/BattleVisual_RunActionAnimationEffects.c",
+      "inverse_exact": true
+    },
+    "src/main/Color_PulseTint.c": {
+      "before": "be052d2a06794e615d950c3fa98ed901c8b6d8dc582f8f61f75ae3201c9041a9",
+      "after": "ba4d25c2cc8f6f043c7f3333b3dc914e9fc0fcaae352bf426fca712f8229e563",
+      "tokens": 2,
+      "projected_path": "src/main/Color_PulseTint.c",
+      "inverse_exact": true
+    },
+    "src/main/EfxElement_UpdateByKind.c": {
+      "before": "fdaf307b8cdd59603864af37fc983fb977daeff4f68f5cc0a828e514926ad48d",
+      "after": "43d069f08187ca3c1e7b54bc3fe7de9606a0b69a97476e124ddff48c8baefcea",
+      "tokens": 2,
+      "projected_path": "src/main/EfxElement_UpdateByKind.c",
+      "inverse_exact": true
+    },
+    "src/main/ItemInfo_AreTextTransfersComplete.c": {
+      "before": "a3c70de2849b49f0aa6d81def41fe1ca8010f4ab87e70af06060f19c89c035eb",
+      "after": "5183955f9e3a90ddd64848964341fe249f66fb4035dca300873866260f3534ac",
+      "tokens": 4,
+      "projected_path": "src/main/ItemInfo_AreTextTransfersComplete.c",
+      "inverse_exact": true
+    },
+    "src/main/UnitActorManager_UpdateActorVisualStates.c": {
+      "before": "9b2ada0aa28cd6586999f1a25c8645c018fac125457609c5a1caae2ec4b4b416",
+      "after": "3eb593d7f23fee1fa175bfdd3191eb636460edc15c8b796d1c657f01ccc7427b",
+      "tokens": 3,
+      "projected_path": "src/main/UnitActorManager_UpdateActorVisualStates.c",
+      "inverse_exact": true
+    },
+    "src/main/func_02031d30.c": {
+      "before": "6164abc5da897193b4807cf2a8c35c07012144beb9b1d7e33fad19792fe7c22d",
+      "after": "0611b98f4f10e39019607280ae331a642d4f3417434dc8297dfbe64a01d38fdd",
+      "tokens": 1,
+      "projected_path": "src/main/EfxElement_UpdateWithTransformedPosition.c",
+      "inverse_exact": true
+    },
+    "src/main/func_0204925c.c": {
+      "before": "b78bb10003d401d04765b95723ec4f96f351bbe4f9e9a0c278d474b58d777719",
+      "after": "f802afe9ade92389dbadece3b66ae0c102702d53440a5b74e21a15ca1a97466e",
+      "tokens": 1,
+      "projected_path": "src/main/Timing_GetFrameCounter.c",
+      "inverse_exact": true
+    },
+    "src/main/func_0204b47c.c": {
+      "before": "72f2e81a179b332c913db9296a2956d8ab6512c9b2f00947a6a4654c691c0206",
+      "after": "ca5582b1cc941682bcd5b34d052a63ad84fb85377b0c159d2cf9839e0b8ef1b2",
+      "tokens": 1,
+      "projected_path": "src/main/NameEntry_IsBlankSlotCode.c",
+      "inverse_exact": true
+    },
+    "src/main/func_0204d720.c": {
+      "before": "3e70ee080c807967a9a4a2a360a0dc97b2a8189eec35eaa7eefd522652b31521",
+      "after": "9a796341ccb3475170e6f83d3812af8c3be0ab7bc2a9867d605d795f63f31561",
+      "tokens": 1,
+      "projected_path": "src/main/TextObject_GetLineWidth.c",
+      "inverse_exact": true
+    },
+    "src/main/func_02057354.c": {
+      "before": "5ef70cceb4be07d5ef62a50dc069880482ce636340ccc8d448e9f0f827c76d6b",
+      "after": "625e576048ea537b61e4af8c84ec9de55dd33a38cd66b4b9163e3260aafa221c",
+      "tokens": 1,
+      "projected_path": "src/main/Obj_PollGraphicsTransfer.c",
+      "inverse_exact": true
+    },
+    "src/main/func_02062d84.c": {
+      "before": "3d75ee1a345e2ca588e4225ac3f3228df4377ec3175fb36d6c27bbb8cf8e90f5",
+      "after": "debfcfe678fc681be2528424a5c9ab5f04e51c3936c9f55bf88aa7ad4172951f",
+      "tokens": 1,
+      "projected_path": "src/main/UnitActor_UpdateItemVisual.c",
+      "inverse_exact": true
+    },
+    "src/ov003/WorldMap_UpdateEffectTransformsAndTextPosition.c": {
+      "before": "2b4857d52db9608074d66233555fe043789954fae57356cfca30e50d5dcca6a5",
+      "after": "f4fb59045268b28e5219bf25b0004e927907531f93307aef2a360f09918f75bc",
+      "tokens": 2,
+      "projected_path": "src/ov003/WorldMap_UpdateEffectTransformsAndTextPosition.c",
+      "inverse_exact": true
+    },
+    "src/ov012/NameEntry_CommitText.c": {
+      "before": "45a0cc367ab5545cf2e97391b6cca5c13e3ba79409078f33b10886346bca04bd",
+      "after": "00510ba8fd6df15249dde192223d463e676f6b7db91d4743fea880408107f176",
+      "tokens": 3,
+      "projected_path": "src/ov012/NameEntry_CommitText.c",
+      "inverse_exact": true
+    },
+    "src/ov012/NameEntry_DeleteCharacter.c": {
+      "before": "b11e2cf55d316e0b250e624ff2b6ca8a305fe36f89aec6066fe92bc51da5551d",
+      "after": "b4cd799eb26f7c14138438ef9502d497627c12499b939d0555ff3a0a4149b8dd",
+      "tokens": 2,
+      "projected_path": "src/ov012/NameEntry_DeleteCharacter.c",
+      "inverse_exact": true
+    },
+    "src/ov012/NameEntry_HasNonBlankSlot.c": {
+      "before": "ee7051da95f03a52fc46d98604edef2607f6d3d1b48baea156006cabdb22aa58",
+      "after": "2faf935ea93d58b8cdcaae3f68c6a7492e01522c9a0e4ac2c32ecc6e12fbc3ab",
+      "tokens": 2,
+      "projected_path": "src/ov012/NameEntry_HasNonBlankSlot.c",
+      "inverse_exact": true
+    }
+  },
+  "affected_C": 15,
+  "C_identifier_edits": 28,
+  "all_identifier_edits": 40,
+  "moves": 6,
+  "sidecar_occurrences": [],
+  "new_spellings_absent": true,
+  "canonical": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "5176050e43e4d4380d5dcd0dba95e152d9af73ec9f607be1dd3321767f23723f",
+    "bytes": 904209
+  },
+  "canonical_target_rows": [],
+  "Root_lint_native_apply_and_gate": "future Root responsibility",
+  "no_proposed_sources_written": true
+}

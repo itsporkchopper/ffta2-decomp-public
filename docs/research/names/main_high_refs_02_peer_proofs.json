@@ -1,0 +1,506 @@
+{
+  "status": "PASS_EXACT6_ROLES2_HOLDS22_NATIVE_MODELS_AND_FULL_NAMESPACE_PROJECTION",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/author_sdk/final_metadata.json",
+    "sha256": "8e03b0eadaaf2b8ec81a004039665d1fe2bbed96a91c1a5653079e1ce5e553fb",
+    "bytes": 4093
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/author_sdk/inventory.tsv",
+    "sha256": "a85f2c8a8ae628c96b8b9843d8b2164a758eabc1d1f211e5df18ac271549ab51",
+    "bytes": 4374
+  },
+  "all42_author_artifacts_exact": true,
+  "initial_authority": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/independent_review8/initial_authority.json",
+    "sha256": "e2cb76e73cb14449fc5456476040d7dd83545c07b1c6ae4998ae9ba9065f507f",
+    "bytes": 11041
+  },
+  "original_models": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/author_sdk/complete_models_ROM.json",
+    "sha256": "769362ce2bd55c77b087361acb46a4e55f3816b0ecc17a72ff230558bb950394",
+    "bytes": 139889
+  },
+  "model_count": 22,
+  "independent_original_outgoing": 269,
+  "incoming8": [
+    {
+      "source": "EfxElement_UpdateByKind",
+      "source_module": "main",
+      "site": "0x2031914",
+      "word": "0xeb000105",
+      "kind": "arm_call",
+      "target": "func_02031d30",
+      "target_module": "main",
+      "target_address": "0x2031d30",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "BattleScript_DispatchActionVisualNative",
+      "source_module": "main",
+      "site": "0x207ef60",
+      "word": "0xebff26b5",
+      "kind": "arm_call",
+      "target": "func_02048a3c",
+      "target_module": "main",
+      "target_address": "0x2048a3c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "BattleVisual_RunActionAnimationEffects",
+      "source_module": "main",
+      "site": "0x2080144",
+      "word": "0xebff223c",
+      "kind": "arm_call",
+      "target": "func_02048a3c",
+      "target_module": "main",
+      "target_address": "0x2048a3c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Color_PulseTint",
+      "source_module": "main",
+      "site": "0x20483b0",
+      "word": "0xeb0003a9",
+      "kind": "arm_call",
+      "target": "func_0204925c",
+      "target_module": "main",
+      "target_address": "0x204925c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UnitActorManager_UpdateActorVisualStates",
+      "source_module": "main",
+      "site": "0x205e2fc",
+      "word": "0xebffabd6",
+      "kind": "arm_call",
+      "target": "func_0204925c",
+      "target_module": "main",
+      "target_address": "0x204925c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UnitActorManager_UpdateActorVisualStates",
+      "source_module": "main",
+      "site": "0x205e340",
+      "word": "0xebffabc5",
+      "kind": "arm_call",
+      "target": "func_0204925c",
+      "target_module": "main",
+      "target_address": "0x204925c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_DeleteCharacter",
+      "source_module": "ov012",
+      "site": "0x2135be8",
+      "word": "0xebfc5623",
+      "kind": "arm_call",
+      "target": "func_0204b47c",
+      "target_module": "main",
+      "target_address": "0x204b47c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HasNonBlankSlot",
+      "source_module": "ov012",
+      "site": "0x2135cc0",
+      "word": "0xebfc55ed",
+      "kind": "arm_call",
+      "target": "func_0204b47c",
+      "target_module": "main",
+      "target_address": "0x204b47c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_CommitText",
+      "source_module": "ov012",
+      "site": "0x2135d38",
+      "word": "0xebfc55cf",
+      "kind": "arm_call",
+      "target": "func_0204b47c",
+      "target_module": "main",
+      "target_address": "0x204b47c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_CommitText",
+      "source_module": "ov012",
+      "site": "0x2135d68",
+      "word": "0xebfc55c3",
+      "kind": "arm_call",
+      "target": "func_0204b47c",
+      "target_module": "main",
+      "target_address": "0x204b47c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+      "source_module": "ov003",
+      "site": "0x21374dc",
+      "word": "0xebfc588f",
+      "kind": "arm_call",
+      "target": "func_0204d720",
+      "target_module": "main",
+      "target_address": "0x204d720",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ItemInfo_AreTextTransfersComplete",
+      "source_module": "main",
+      "site": "0x21119a4",
+      "word": "0xebfd166a",
+      "kind": "arm_call",
+      "target": "func_02057354",
+      "target_module": "main",
+      "target_address": "0x2057354",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ItemInfo_AreTextTransfersComplete",
+      "source_module": "main",
+      "site": "0x21119c8",
+      "word": "0xebfd1661",
+      "kind": "arm_call",
+      "target": "func_02057354",
+      "target_module": "main",
+      "target_address": "0x2057354",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ItemInfo_AreTextTransfersComplete",
+      "source_module": "main",
+      "site": "0x21119f4",
+      "word": "0xebfd1656",
+      "kind": "arm_call",
+      "target": "func_02057354",
+      "target_module": "main",
+      "target_address": "0x2057354",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "BattleVisual_RunActionAnimationEffects",
+      "source_module": "main",
+      "site": "0x2080ad0",
+      "word": "0xebff88ab",
+      "kind": "arm_call",
+      "target": "func_02062d84",
+      "target_module": "main",
+      "target_address": "0x2062d84",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EventScript_UpdateTask",
+      "source_module": "main",
+      "site": "0x209981c",
+      "word": "0xebff5090",
+      "kind": "arm_call",
+      "target": "func_0206da64",
+      "target_module": "main",
+      "target_address": "0x206da64",
+      "offset": 0,
+      "ambiguous": false
+    }
+  ],
+  "all21_peer_image_pins": {
+    "main": {
+      "base": 33554432,
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": 33521664,
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": 41811968,
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": 33533216,
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": 34811840,
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": 34811840,
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": 34811840,
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": 34811840,
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": 34811840,
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": 34811840,
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": 34811840,
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": 34811840,
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": 34811840,
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": 34811840,
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": 34811840,
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": 34811840,
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": 34811840,
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": 34811840,
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": 34861248,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "frame_resolution": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/independent_review8/frame_prefix_and_exclusion_resolution.json",
+    "sha256": "0653594a60104f1c1032b0d477e14566baabb2129e07c3550d0d8ae097d459c3",
+    "bytes": 4069
+  },
+  "mandatory_ABI_queue_precision": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/author_sdk/ABI_and_queue_precision.json",
+    "sha256": "afedf1f8e0aceff9eb0a74f08330ad90eb807d26efefe764d7f8761ae0e5a979",
+    "bytes": 2793
+  },
+  "queue_behavior": "Missing object returns1. Nonzero+380 with unavailable graphics state causes ContainsTransfer1 and hence poll0,without actual pair presence. Otherwise original query gates clearing. No successful upload/free or index-validity guarantee.",
+  "blank_convention": "Exactly full input==1; all three callers read first byte of two-byte slots; no masking/fullglyph/Unicode claim.",
+  "line_width": "Signed16 object ID versus s32 input; pointer carrier+11c forwarded with surplus0,actual u8 line sum result retained; not multiline width.",
+  "ItemVisual_scope": "Only exact raw ItemDatau16+8 comparison,byte+7 copy through actor74/pointer10/byte9f,or layer1off/layer2on. No item taxonomy,equipment commit,wholeanimation or missing-data repair.",
+  "source_projection": {
+    "paths_examined": 7711,
+    "effects": [
+      {
+        "path": "config/usa/arm9/delinks.txt",
+        "projected_path": "config/usa/arm9/delinks.txt",
+        "before": "4be8bffc808b929ec1ee6a162a30a9aea786db4c97c3958afafc0a5fe369f4f2",
+        "after": "8f5e259be1dd6b6c2d99fcb30d5495cf2dcb37b7a1b3cfc0d29151fcea731933",
+        "tokens": 6,
+        "registered_native_source": false
+      },
+      {
+        "path": "config/usa/arm9/symbols.txt",
+        "projected_path": "config/usa/arm9/symbols.txt",
+        "before": "810d5f80d6a202c0f97e28f07a757721112c9f1aea9d0f3b595942f963699364",
+        "after": "ff290a36fb02f9bf7b270feb73d5088e9a5d0b80f6b57af29216a282212a4a81",
+        "tokens": 6,
+        "registered_native_source": false
+      },
+      {
+        "path": "src/main/BattleVisual_RunActionAnimationEffects.c",
+        "projected_path": "src/main/BattleVisual_RunActionAnimationEffects.c",
+        "before": "923ef2b6aea47615a926eff4aff193fdf1a9b3a3c7bb3ccdf0d0a11379a3736b",
+        "after": "683497a69d775d75d3785a25598e4b8b3d3a88da0143532614a89b48821063f1",
+        "tokens": 2,
+        "registered_native_source": true
+      },
+      {
+        "path": "src/main/Color_PulseTint.c",
+        "projected_path": "src/main/Color_PulseTint.c",
+        "before": "be052d2a06794e615d950c3fa98ed901c8b6d8dc582f8f61f75ae3201c9041a9",
+        "after": "ba4d25c2cc8f6f043c7f3333b3dc914e9fc0fcaae352bf426fca712f8229e563",
+        "tokens": 2,
+        "registered_native_source": true
+      },
+      {
+        "path": "src/main/EfxElement_UpdateByKind.c",
+        "projected_path": "src/main/EfxElement_UpdateByKind.c",
+        "before": "fdaf307b8cdd59603864af37fc983fb977daeff4f68f5cc0a828e514926ad48d",
+        "after": "43d069f08187ca3c1e7b54bc3fe7de9606a0b69a97476e124ddff48c8baefcea",
+        "tokens": 2,
+        "registered_native_source": true
+      },
+      {
+        "path": "src/main/ItemInfo_AreTextTransfersComplete.c",
+        "projected_path": "src/main/ItemInfo_AreTextTransfersComplete.c",
+        "before": "a3c70de2849b49f0aa6d81def41fe1ca8010f4ab87e70af06060f19c89c035eb",
+        "after": "5183955f9e3a90ddd64848964341fe249f66fb4035dca300873866260f3534ac",
+        "tokens": 4,
+        "registered_native_source": true
+      },
+      {
+        "path": "src/main/UnitActorManager_UpdateActorVisualStates.c",
+        "projected_path": "src/main/UnitActorManager_UpdateActorVisualStates.c",
+        "before": "9b2ada0aa28cd6586999f1a25c8645c018fac125457609c5a1caae2ec4b4b416",
+        "after": "3eb593d7f23fee1fa175bfdd3191eb636460edc15c8b796d1c657f01ccc7427b",
+        "tokens": 3,
+        "registered_native_source": true
+      },
+      {
+        "path": "src/main/func_02031d30.c",
+        "projected_path": "src/main/EfxElement_UpdateWithTransformedPosition.c",
+        "before": "6164abc5da897193b4807cf2a8c35c07012144beb9b1d7e33fad19792fe7c22d",
+        "after": "0611b98f4f10e39019607280ae331a642d4f3417434dc8297dfbe64a01d38fdd",
+        "tokens": 1,
+        "registered_native_source": true
+      },
+      {
+        "path": "src/main/func_0204925c.c",
+        "projected_path": "src/main/Timing_GetFrameCounter.c",
+        "before": "b78bb10003d401d04765b95723ec4f96f351bbe4f9e9a0c278d474b58d777719",
+        "after": "f802afe9ade92389dbadece3b66ae0c102702d53440a5b74e21a15ca1a97466e",
+        "tokens": 1,
+        "registered_native_source": true
+      },
+      {
+        "path": "src/main/func_0204b47c.c",
+        "projected_path": "src/main/NameEntry_IsBlankSlotCode.c",
+        "before": "72f2e81a179b332c913db9296a2956d8ab6512c9b2f00947a6a4654c691c0206",
+        "after": "ca5582b1cc941682bcd5b34d052a63ad84fb85377b0c159d2cf9839e0b8ef1b2",
+        "tokens": 1,
+        "registered_native_source": true
+      },
+      {
+        "path": "src/main/func_0204d720.c",
+        "projected_path": "src/main/TextObject_GetLineWidth.c",
+        "before": "3e70ee080c807967a9a4a2a360a0dc97b2a8189eec35eaa7eefd522652b31521",
+        "after": "9a796341ccb3475170e6f83d3812af8c3be0ab7bc2a9867d605d795f63f31561",
+        "tokens": 1,
+        "registered_native_source": true
+      },
+      {
+        "path": "src/main/func_02057354.c",
+        "projected_path": "src/main/Obj_PollGraphicsTransfer.c",
+        "before": "5ef70cceb4be07d5ef62a50dc069880482ce636340ccc8d448e9f0f827c76d6b",
+        "after": "625e576048ea537b61e4af8c84ec9de55dd33a38cd66b4b9163e3260aafa221c",
+        "tokens": 1,
+        "registered_native_source": true
+      },
+      {
+        "path": "src/main/func_02062d84.c",
+        "projected_path": "src/main/UnitActor_UpdateItemVisual.c",
+        "before": "3d75ee1a345e2ca588e4225ac3f3228df4377ec3175fb36d6c27bbb8cf8e90f5",
+        "after": "debfcfe678fc681be2528424a5c9ab5f04e51c3936c9f55bf88aa7ad4172951f",
+        "tokens": 1,
+        "registered_native_source": true
+      },
+      {
+        "path": "src/ov003/WorldMap_UpdateEffectTransformsAndTextPosition.c",
+        "projected_path": "src/ov003/WorldMap_UpdateEffectTransformsAndTextPosition.c",
+        "before": "2b4857d52db9608074d66233555fe043789954fae57356cfca30e50d5dcca6a5",
+        "after": "f4fb59045268b28e5219bf25b0004e927907531f93307aef2a360f09918f75bc",
+        "tokens": 2,
+        "registered_native_source": true
+      },
+      {
+        "path": "src/ov012/NameEntry_CommitText.c",
+        "projected_path": "src/ov012/NameEntry_CommitText.c",
+        "before": "45a0cc367ab5545cf2e97391b6cca5c13e3ba79409078f33b10886346bca04bd",
+        "after": "00510ba8fd6df15249dde192223d463e676f6b7db91d4743fea880408107f176",
+        "tokens": 3,
+        "registered_native_source": true
+      },
+      {
+        "path": "src/ov012/NameEntry_DeleteCharacter.c",
+        "projected_path": "src/ov012/NameEntry_DeleteCharacter.c",
+        "before": "b11e2cf55d316e0b250e624ff2b6ca8a305fe36f89aec6066fe92bc51da5551d",
+        "after": "b4cd799eb26f7c14138438ef9502d497627c12499b939d0555ff3a0a4149b8dd",
+        "tokens": 2,
+        "registered_native_source": true
+      },
+      {
+        "path": "src/ov012/NameEntry_HasNonBlankSlot.c",
+        "projected_path": "src/ov012/NameEntry_HasNonBlankSlot.c",
+        "before": "ee7051da95f03a52fc46d98604edef2607f6d3d1b48baea156006cabdb22aa58",
+        "after": "2faf935ea93d58b8cdcaae3f68c6a7492e01522c9a0e4ac2c32ecc6e12fbc3ab",
+        "tokens": 2,
+        "registered_native_source": true
+      }
+    ],
+    "source_C": 15,
+    "config_files": 2,
+    "whole_words": 40,
+    "moves": 6,
+    "all_inverse_exact": true,
+    "Root_preflight": {
+      "path": "build/research/names/naming-pass1/main_high_refs_02/root_initial_projection.json",
+      "sha256": "2255a74fbe685c3c825b7b55aa9653d7b8070fbf9aa79adc7099340e32b7d0d5",
+      "bytes": 5766
+    }
+  },
+  "postseal_companions": [
+    {
+      "path": "build/research/names/naming-pass1/main_high_refs_02/author_sdk/postseal_lint_disposition.json",
+      "sha256": "1788625bb67e51d788d15a49e606625b161209cff445a38bb0b71ee831887ba4",
+      "bytes": 1642
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_high_refs_02/author_sdk/postseal_actual_lint_receipt.json",
+      "sha256": "caaeee772fb81bfb2a44b46af6ec14675e8318e8208d50c4a4a59066df9cccea",
+      "bytes": 1113
+    }
+  ],
+  "held_rows_unchanged": true,
+  "new_native_compiler_Git_source_cache_actions": 0
+}

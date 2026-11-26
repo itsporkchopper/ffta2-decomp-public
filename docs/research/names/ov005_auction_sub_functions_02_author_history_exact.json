@@ -1,0 +1,68 @@
+{
+  "status": "ALL_OLD_ROWS_RETAINED_NO_REVIVAL",
+  "rows": [
+    {
+      "file": {
+        "path": "docs/research/names/D_overlays.tsv",
+        "sha256": "ee46b05c94af8bba8d459db6ec6a5e49ff2af895940ecaf587097ad6f35455c9",
+        "bytes": 21290
+      },
+      "line": 105,
+      "row": "func\tfunc_ov005_021335f8\tAuctionSub_Call3e8\tlow\tone-liner func_020e8a70(state->f3e8); 14 callers; callee not identified",
+      "row_sha256": "47f02597b4edd8599ec898917927e4805ea3f73061dcbc116b0eda255409b60f"
+    },
+    {
+      "file": {
+        "path": "docs/research/names/ov005_auction_sub_frontier_01_held.tsv",
+        "sha256": "c832cac6a193b2804f9bd121d93a47056a2e17aaba2a3a3dc5ea3e4c346bbec0",
+        "bytes": 471
+      },
+      "line": 1,
+      "row": "func\tfunc_ov005_021343f4\t\tdrop\tHold: layout2 displays the saved u16 value copied from main-block+25e0 into context+158. Affordability-style comparisons alone do not prove its gameplay identity or a distinct meaningful numeric-window label.",
+      "row_sha256": "71e49bf1981aa4339cdd483adaae36765bcae13b9c3a33bf346672f61fe6164e"
+    },
+    {
+      "file": {
+        "path": "docs/research/names/ov005_auction_sub_frontier_01_held.tsv",
+        "sha256": "c832cac6a193b2804f9bd121d93a47056a2e17aaba2a3a3dc5ea3e4c346bbec0",
+        "bytes": 471
+      },
+      "line": 2,
+      "row": "func\tfunc_ov005_0213430c\t\tdrop\tHold: layout3 displays shared data02131cd8. Its numeric use in threshold/choice comparisons is insufficient to name the entire window by an established gameplay quantity; keep the original raw owner.",
+      "row_sha256": "07c6b0ab8c29006ef4db1b709ef540de96ace8057357edad0a3164790005f4ee"
+    },
+    {
+      "file": {
+        "path": "docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "e9092b3ec76f99efd117b9036d986e3dc57d41e789a4b03dee6bf9cdb4458926",
+        "bytes": 898780
+      },
+      "line": 340,
+      "row": "func\tfunc_ov005_021335f8\t\tdrop\tWrapper tests save-block byte +0x6c[area] bit 0 via 020e8a70; actual flag meaning is unproved, so Call3e8 is rejected.",
+      "row_sha256": "214b950bbf34601b6b2b30831d0c57a1227330f0f7ade70b54bda83f3878c3ff"
+    },
+    {
+      "file": {
+        "path": "docs/research/names/ov005_auction_sub_frontier_01_reviewed.tsv",
+        "sha256": "fe1ec240a48faa5772a439f70c7db28d386b59a9e52d3bdea56bdd161bd5b55d",
+        "bytes": 8031
+      },
+      "line": 8,
+      "row": "func\tfunc_ov005_021343f4\t\tdrop\tHold: layout2 displays the saved u16 value copied from main-block+25e0 into context+158. Affordability-style comparisons alone do not prove its gameplay identity or a distinct meaningful numeric-window label.",
+      "row_sha256": "71e49bf1981aa4339cdd483adaae36765bcae13b9c3a33bf346672f61fe6164e"
+    },
+    {
+      "file": {
+        "path": "docs/research/names/ov005_auction_sub_frontier_01_reviewed.tsv",
+        "sha256": "fe1ec240a48faa5772a439f70c7db28d386b59a9e52d3bdea56bdd161bd5b55d",
+        "bytes": 8031
+      },
+      "line": 14,
+      "row": "func\tfunc_ov005_0213430c\t\tdrop\tHold: layout3 displays shared data02131cd8. Its numeric use in threshold/choice comparisons is insufficient to name the entire window by an established gameplay quantity; keep the original raw owner.",
+      "row_sha256": "07c6b0ab8c29006ef4db1b709ef540de96ace8057357edad0a3164790005f4ee"
+    }
+  ],
+  "canonical335f8_drop_retained": true,
+  "previous_two_numeric_window_holds_retained": true,
+  "new_two_data_holds": true
+}

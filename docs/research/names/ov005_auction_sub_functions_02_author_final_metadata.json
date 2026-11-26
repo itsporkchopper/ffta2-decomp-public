@@ -1,0 +1,57 @@
+{
+  "status": "FULL_AUTHOR_FREEZE_PACK00210_KEEP5_HOLD_PENDING_PEER",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/early_out.tsv",
+    "sha256": "45c376bed0e79cc09aebe8f31a84bec238422bcf69a61e70ece73486f2baea99",
+    "bytes": 5692
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/early_accepted.tsv",
+    "sha256": "d02bd5858d58440b8e2d8af8ac34cac8630059da7c50572249f193f69f3074ee",
+    "bytes": 4204
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/early_held.tsv",
+    "sha256": "8844178c1678fd7209d13ec39e69eb0f349a53a80441bf51c36034be518998ba",
+    "bytes": 1488
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/inventory.tsv",
+    "sha256": "f728de976d0ca3a49e61a0638d9cb9cbccd994731511d254625c4e164f0c6bba",
+    "bytes": 15079
+  },
+  "inventory_entries": 84,
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/requirements.json",
+    "sha256": "4bbefe0798943754585135873d0ca59df7a16dc0155ebc8ef5844d8e4bb75840",
+    "bytes": 3920
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/report.md",
+    "sha256": "3e4af2c1ff9b8638ea76ed7c501781e962cd1b51fd5a27279be473581de2669a",
+    "bytes": 2172
+  },
+  "model_proof": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/original_models_ROM_refs.json",
+    "sha256": "0e575c6111741aeedc7cf7154b11f486086523445254ad7cb18f2a3a39ebe999",
+    "bytes": 135398
+  },
+  "source_effects": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/source_effects.json",
+    "sha256": "b87069e13a92a38cded0d4681977bc440384d68e7b5d0229a6b29b14550cea01",
+    "bytes": 20641
+  },
+  "counts": {
+    "targets": 15,
+    "function_keeps": 9,
+    "data_keeps": 1,
+    "function_holds": 3,
+    "data_holds": 2,
+    "models": 23,
+    "source_paths": 19,
+    "config_paths": 2,
+    "moves": 9
+  },
+  "stage": "Landed a86c2fb8;12 original target sources exact. Earlier data-first identifiers bridged through actual combined apply and full original-ROM gate.",
+  "author_compiler_native_production_Git_cache_actions": 0
+}

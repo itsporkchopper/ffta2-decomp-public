@@ -1,0 +1,286 @@
+{
+  "alias_pairs": {
+    "data_ov005_02138d40": "gAuctionSubChoiceHelpMessageIds",
+    "func_02031d30": "EfxElement_UpdateWithTransformedPosition",
+    "func_0204925c": "Timing_GetFrameCounter",
+    "func_0204b47c": "NameEntry_IsBlankSlotCode",
+    "func_0204d720": "TextObject_GetLineWidth",
+    "func_02057354": "Obj_PollGraphicsTransfer",
+    "func_02062d84": "UnitActor_UpdateItemVisual",
+    "func_ov005_02132fc0": "AuctionSub_FindInactiveSpriteEntry",
+    "func_ov005_02133038": "AuctionSub_DeactivateMatchingSprites",
+    "func_ov005_0213307c": "AuctionSub_DeactivateSpriteEntry",
+    "func_ov005_02133614": "AuctionSub_DrawActionChoiceRow",
+    "func_ov005_02133bd8": "AuctionSub_RunActionChoiceList",
+    "func_ov005_02133f18": "AuctionSub_UpdateChoiceHelpState",
+    "func_ov005_0213402c": "AuctionSub_CreateThreeChoiceWindow",
+    "func_ov005_021344ec": "AuctionSub_PrepareInfoWindowsAndMessage",
+    "func_ov005_02134778": "AuctionSub_DestroyRecordedTextObjects",
+    "func_ov005_02136afc": "AuctionSub_RunFollowupChoiceSequence",
+    "func_ov005_02136c38": "AuctionSub_ComputeTypeByteTotals",
+    "func_ov005_02136e74": "AuctionSub_InitializeTypeValueRows",
+    "func_ov005_02137b14": "AuctionSub_RunRowSpriteSequenceTask",
+    "func_ov005_02137b9c": "AuctionSub_CopyIndexedTransferBlock",
+    "func_ov005_02137bdc": "AuctionSub_RunPendingOutcomeSequence"
+  },
+  "canonical_prior_rows": [],
+  "effects": {
+    "config/usa/arm9/delinks.txt": {
+      "after": "8f5e259be1dd6b6c2d99fcb30d5495cf2dcb37b7a1b3cfc0d29151fcea731933",
+      "before": "4be8bffc808b929ec1ee6a162a30a9aea786db4c97c3958afafc0a5fe369f4f2",
+      "projected_path": "config/usa/arm9/delinks.txt",
+      "tokens": 6
+    },
+    "config/usa/arm9/overlays/ov005/delinks.txt": {
+      "after": "f36ac7804c61af8113257d3e4b81f12c2174f4c9a93cc6555fa37ca043aa57ab",
+      "before": "b52449267231f89a2257bfbe3fdb3cbf4886b163d391d40f178e0d27638b6699",
+      "projected_path": "config/usa/arm9/overlays/ov005/delinks.txt",
+      "tokens": 15
+    },
+    "config/usa/arm9/overlays/ov005/symbols.txt": {
+      "after": "ac8da11c3c3b12139a84450ef1abf65b46ae72279d5064f148ffaa9ece0d0fc3",
+      "before": "390654ca099589d71ae465e2e3af2a9b50ae181eb8b97a6e76af8ad9a08b7bc5",
+      "projected_path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "tokens": 16
+    },
+    "config/usa/arm9/symbols.txt": {
+      "after": "ff290a36fb02f9bf7b270feb73d5088e9a5d0b80f6b57af29216a282212a4a81",
+      "before": "810d5f80d6a202c0f97e28f07a757721112c9f1aea9d0f3b595942f963699364",
+      "projected_path": "config/usa/arm9/symbols.txt",
+      "tokens": 6
+    },
+    "src/main/BattleVisual_RunActionAnimationEffects.c": {
+      "after": "683497a69d775d75d3785a25598e4b8b3d3a88da0143532614a89b48821063f1",
+      "before": "923ef2b6aea47615a926eff4aff193fdf1a9b3a3c7bb3ccdf0d0a11379a3736b",
+      "projected_path": "src/main/BattleVisual_RunActionAnimationEffects.c",
+      "tokens": 2
+    },
+    "src/main/Color_PulseTint.c": {
+      "after": "ba4d25c2cc8f6f043c7f3333b3dc914e9fc0fcaae352bf426fca712f8229e563",
+      "before": "be052d2a06794e615d950c3fa98ed901c8b6d8dc582f8f61f75ae3201c9041a9",
+      "projected_path": "src/main/Color_PulseTint.c",
+      "tokens": 2
+    },
+    "src/main/EfxElement_UpdateByKind.c": {
+      "after": "43d069f08187ca3c1e7b54bc3fe7de9606a0b69a97476e124ddff48c8baefcea",
+      "before": "fdaf307b8cdd59603864af37fc983fb977daeff4f68f5cc0a828e514926ad48d",
+      "projected_path": "src/main/EfxElement_UpdateByKind.c",
+      "tokens": 2
+    },
+    "src/main/ItemInfo_AreTextTransfersComplete.c": {
+      "after": "5183955f9e3a90ddd64848964341fe249f66fb4035dca300873866260f3534ac",
+      "before": "a3c70de2849b49f0aa6d81def41fe1ca8010f4ab87e70af06060f19c89c035eb",
+      "projected_path": "src/main/ItemInfo_AreTextTransfersComplete.c",
+      "tokens": 4
+    },
+    "src/main/UnitActorManager_UpdateActorVisualStates.c": {
+      "after": "3eb593d7f23fee1fa175bfdd3191eb636460edc15c8b796d1c657f01ccc7427b",
+      "before": "9b2ada0aa28cd6586999f1a25c8645c018fac125457609c5a1caae2ec4b4b416",
+      "projected_path": "src/main/UnitActorManager_UpdateActorVisualStates.c",
+      "tokens": 3
+    },
+    "src/main/func_02031d30.c": {
+      "after": "0611b98f4f10e39019607280ae331a642d4f3417434dc8297dfbe64a01d38fdd",
+      "before": "6164abc5da897193b4807cf2a8c35c07012144beb9b1d7e33fad19792fe7c22d",
+      "projected_path": "src/main/EfxElement_UpdateWithTransformedPosition.c",
+      "tokens": 1
+    },
+    "src/main/func_0204925c.c": {
+      "after": "f802afe9ade92389dbadece3b66ae0c102702d53440a5b74e21a15ca1a97466e",
+      "before": "b78bb10003d401d04765b95723ec4f96f351bbe4f9e9a0c278d474b58d777719",
+      "projected_path": "src/main/Timing_GetFrameCounter.c",
+      "tokens": 1
+    },
+    "src/main/func_0204b47c.c": {
+      "after": "ca5582b1cc941682bcd5b34d052a63ad84fb85377b0c159d2cf9839e0b8ef1b2",
+      "before": "72f2e81a179b332c913db9296a2956d8ab6512c9b2f00947a6a4654c691c0206",
+      "projected_path": "src/main/NameEntry_IsBlankSlotCode.c",
+      "tokens": 1
+    },
+    "src/main/func_0204d720.c": {
+      "after": "9a796341ccb3475170e6f83d3812af8c3be0ab7bc2a9867d605d795f63f31561",
+      "before": "3e70ee080c807967a9a4a2a360a0dc97b2a8189eec35eaa7eefd522652b31521",
+      "projected_path": "src/main/TextObject_GetLineWidth.c",
+      "tokens": 1
+    },
+    "src/main/func_02057354.c": {
+      "after": "625e576048ea537b61e4af8c84ec9de55dd33a38cd66b4b9163e3260aafa221c",
+      "before": "5ef70cceb4be07d5ef62a50dc069880482ce636340ccc8d448e9f0f827c76d6b",
+      "projected_path": "src/main/Obj_PollGraphicsTransfer.c",
+      "tokens": 1
+    },
+    "src/main/func_02062d84.c": {
+      "after": "debfcfe678fc681be2528424a5c9ab5f04e51c3936c9f55bf88aa7ad4172951f",
+      "before": "3d75ee1a345e2ca588e4225ac3f3228df4377ec3175fb36d6c27bbb8cf8e90f5",
+      "projected_path": "src/main/UnitActor_UpdateItemVisual.c",
+      "tokens": 1
+    },
+    "src/ov003/WorldMap_UpdateEffectTransformsAndTextPosition.c": {
+      "after": "f4fb59045268b28e5219bf25b0004e927907531f93307aef2a360f09918f75bc",
+      "before": "2b4857d52db9608074d66233555fe043789954fae57356cfca30e50d5dcca6a5",
+      "projected_path": "src/ov003/WorldMap_UpdateEffectTransformsAndTextPosition.c",
+      "tokens": 2
+    },
+    "src/ov005/AuctionSub_HandleActionChoiceListMessage.c": {
+      "after": "02a2a32570c2457d1a0e6ae0acc3685d55f700542470c1f09a55d6429ab6edf7",
+      "before": "63616ba02ff8e41f4d822fdfb863244b479c08743a3a6238d682806ce8f8e70e",
+      "projected_path": "src/ov005/AuctionSub_HandleActionChoiceListMessage.c",
+      "tokens": 2
+    },
+    "src/ov005/AuctionSub_Main.c": {
+      "after": "1dd3b27f3c75170c40b48e3d17e1eb3a83c5c5bc35855d25bd7eea79f54d7723",
+      "before": "97d147e5da3416a62b516e7d63ac80f795c37e9e614c2d4af67227fbd3aee0f0",
+      "projected_path": "src/ov005/AuctionSub_Main.c",
+      "tokens": 6
+    },
+    "src/ov005/AuctionSub_QueueSprite.c": {
+      "after": "d7888b22a201ceff303acc7046a358843c05d2c9091b74a7263bb667ba3ae408",
+      "before": "424cfc3ff932603b220b0fe9d1c7b5056ed7a5ef9aec144665a87d284b4bb2ad",
+      "projected_path": "src/ov005/AuctionSub_QueueSprite.c",
+      "tokens": 2
+    },
+    "src/ov005/AuctionSub_RunInitialChoiceSequence.c": {
+      "after": "447c28fe57e83d2ddd0e8a730fb614949e316fb201fc058b5095db65d9d5a94b",
+      "before": "6eb5b37998d7ce22d308eb36a2d75c88da46d8d62b3092afa952236a739243ec",
+      "projected_path": "src/ov005/AuctionSub_RunInitialChoiceSequence.c",
+      "tokens": 4
+    },
+    "src/ov005/AuctionSub_Shutdown.c": {
+      "after": "4e9ffdc49d4d5440e180df764d38b9c1d2ef86f93dbcbcdf134fe134bf29f737",
+      "before": "e706fef916b9fedf0d38cf69f42cf6648720afcce2c18af55143499449939d54",
+      "projected_path": "src/ov005/AuctionSub_Shutdown.c",
+      "tokens": 2
+    },
+    "src/ov005/func_ov005_02132fc0.c": {
+      "after": "d87ce18c815a8cd45725ed3c76e351afcd83099d6230a9f7997d2ec4309a6db9",
+      "before": "34e9a85c5f66187abc18a832c63ae80b4574a63b342cd1ef5f83443348c898da",
+      "projected_path": "src/ov005/AuctionSub_FindInactiveSpriteEntry.c",
+      "tokens": 1
+    },
+    "src/ov005/func_ov005_02133038.c": {
+      "after": "fe4ce4ebcbf8c5dba219d90cbe8f204936e123946e36e4775430a15a0c958fe8",
+      "before": "0c7df01f512034fd421c4919dab93183ed0cc543d0dba0d30b19ee16cc6ba47f",
+      "projected_path": "src/ov005/AuctionSub_DeactivateMatchingSprites.c",
+      "tokens": 1
+    },
+    "src/ov005/func_ov005_0213307c.c": {
+      "after": "8cae3b834b1084aaa0d38044937e410e1b368ed64009ec3d35c08b4732c2f0ea",
+      "before": "9adb1726f185b75111fac869865b615e927e0366ebff1816b0d6825de471dc63",
+      "projected_path": "src/ov005/AuctionSub_DeactivateSpriteEntry.c",
+      "tokens": 1
+    },
+    "src/ov005/func_ov005_02133614.c": {
+      "after": "9aebefd7f5a41b954532cdf0028f9e572d76ce961024e68381b47c60236fb1b2",
+      "before": "4e2959854c6fd4a1e03f2ab6440854c67935bac6d87d36d24f0ffe6f4be90899",
+      "projected_path": "src/ov005/AuctionSub_DrawActionChoiceRow.c",
+      "tokens": 1
+    },
+    "src/ov005/func_ov005_02133bd8.c": {
+      "after": "34d3b1902a2a71a5dde7ce1b3ca48f606d616d17a89cd57c6421632c3e2c1260",
+      "before": "170c79c6359b7594a3161a38fbf285104e2f0d500fbc4bc19242f9ee37126ec9",
+      "projected_path": "src/ov005/AuctionSub_RunActionChoiceList.c",
+      "tokens": 1
+    },
+    "src/ov005/func_ov005_02133f18.c": {
+      "after": "2a8090d812f52cd7fc308b02abd93766c7ec6a6f816ea9a69bd4df9704711061",
+      "before": "846c100c080640d0a231efcc2f3da686ad74e5a4e23eea99dac8d013dad12422",
+      "projected_path": "src/ov005/AuctionSub_UpdateChoiceHelpState.c",
+      "tokens": 10
+    },
+    "src/ov005/func_ov005_0213402c.c": {
+      "after": "8bfec2dff4c352ac13ae277afc1b1d9977036dad0d0077cba97c378532647aec",
+      "before": "0a79436c98cb290d29fc336588046c380c24af8dc98d32e3d9f45c17a60557bd",
+      "projected_path": "src/ov005/AuctionSub_CreateThreeChoiceWindow.c",
+      "tokens": 3
+    },
+    "src/ov005/func_ov005_021344ec.c": {
+      "after": "337f3fe149cf4849e66e949068f94e3bef31b15801178dade55a5b125ec9a4ad",
+      "before": "8dee54a631e8e39e09e1496bf169262f322acd86f1c0401e406d3c2e93ba88d4",
+      "projected_path": "src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c",
+      "tokens": 1
+    },
+    "src/ov005/func_ov005_02134778.c": {
+      "after": "9645cdc7aa953b3bdeecd078685a3475b187bf27766b7064e14892d239e1cf88",
+      "before": "6aaa04729a2969f796b2ac1e51a431eac21cea65b439717082b02fd71ff8270d",
+      "projected_path": "src/ov005/AuctionSub_DestroyRecordedTextObjects.c",
+      "tokens": 1
+    },
+    "src/ov005/func_ov005_02135004.c": {
+      "after": "499cd7ce8e625a6ee556f45d7de61f9eeb9515ab3412564a6349652433ac7364",
+      "before": "21528c8729ed01195ebdd334370573cff5c741a451e0fbb33d005fe00b5c195f",
+      "projected_path": "src/ov005/func_ov005_02135004.c",
+      "tokens": 4
+    },
+    "src/ov005/func_ov005_021364c8.c": {
+      "after": "5904f96beec424a811081847b1fb98074b8ad50a66484b25d414095c917c3ddb",
+      "before": "a5e84fe6b9e7e546536a7b18740e5e70c980b4886f7cd0be1c42dcd2ce3569ad",
+      "projected_path": "src/ov005/func_ov005_021364c8.c",
+      "tokens": 4
+    },
+    "src/ov005/func_ov005_02136afc.c": {
+      "after": "37c6298ee398a4d9283fe89469b01f1ac32a5794a67d868f172da5e306144841",
+      "before": "ce5ada6d494d086a11c6722a3111c7937edfff634ebd32bf8f72371ab9bccc56",
+      "projected_path": "src/ov005/AuctionSub_RunFollowupChoiceSequence.c",
+      "tokens": 7
+    },
+    "src/ov005/func_ov005_02136c38.c": {
+      "after": "e51ac3f7dc50f44d0f2efd5ca626899527221ef5e884de35e1eedd4659df448e",
+      "before": "97ca7ffef8294524d2a64aa19f3084cb01cb57a9f20d72ae3fb8f35c4f8467cd",
+      "projected_path": "src/ov005/AuctionSub_ComputeTypeByteTotals.c",
+      "tokens": 1
+    },
+    "src/ov005/func_ov005_02136e74.c": {
+      "after": "00bd78f19a41fc2f2716ee8a0017b4fb8388ea914c36af02e77de8e6b9f1962f",
+      "before": "a8394f11efd3f654768bb88f3a67ec7d977c0bce2cde63a5f1daf4f905206796",
+      "projected_path": "src/ov005/AuctionSub_InitializeTypeValueRows.c",
+      "tokens": 3
+    },
+    "src/ov005/func_ov005_02137b14.c": {
+      "after": "967b2b2bbfa8b09fc7a7ff7622971389e98ba3092251d0cf9acb8fc8ea32b40c",
+      "before": "403d827e8773ddc286391e2f83086fb2c33b99511accfa6c11d69c7bcfadac26",
+      "projected_path": "src/ov005/AuctionSub_RunRowSpriteSequenceTask.c",
+      "tokens": 3
+    },
+    "src/ov005/func_ov005_02137b9c.c": {
+      "after": "62948be61e812da1b1926ed667bed19b733349a4433ddac5fec62bedd6493382",
+      "before": "7d01431503829d6bf182a937e290092735283b686fcfc2d2bb46e76893921909",
+      "projected_path": "src/ov005/AuctionSub_CopyIndexedTransferBlock.c",
+      "tokens": 1
+    },
+    "src/ov005/func_ov005_02137bdc.c": {
+      "after": "077e0ad595cb2edc2574d446a6c410ba04d2e4c69d451857f4d26a8dc9bf4ca6",
+      "before": "68894fec257344abe851ca57bc3c64fff9300da941d94d39c1a7dcb347971eea",
+      "projected_path": "src/ov005/AuctionSub_RunPendingOutcomeSequence.c",
+      "tokens": 9
+    },
+    "src/ov012/NameEntry_CommitText.c": {
+      "after": "00510ba8fd6df15249dde192223d463e676f6b7db91d4743fea880408107f176",
+      "before": "45a0cc367ab5545cf2e97391b6cca5c13e3ba79409078f33b10886346bca04bd",
+      "projected_path": "src/ov012/NameEntry_CommitText.c",
+      "tokens": 3
+    },
+    "src/ov012/NameEntry_DeleteCharacter.c": {
+      "after": "b4cd799eb26f7c14138438ef9502d497627c12499b939d0555ff3a0a4149b8dd",
+      "before": "b11e2cf55d316e0b250e624ff2b6ca8a305fe36f89aec6066fe92bc51da5551d",
+      "projected_path": "src/ov012/NameEntry_DeleteCharacter.c",
+      "tokens": 2
+    },
+    "src/ov012/NameEntry_HasNonBlankSlot.c": {
+      "after": "2faf935ea93d58b8cdcaae3f68c6a7492e01522c9a0e4ac2c32ecc6e12fbc3ab",
+      "before": "ee7051da95f03a52fc46d98604edef2607f6d3d1b48baea156006cabdb22aa58",
+      "projected_path": "src/ov012/NameEntry_HasNonBlankSlot.c",
+      "tokens": 2
+    }
+  },
+  "head": "a86c2fb827003ea636e91d68b0e4bf01c1d20420",
+  "linked_data": {
+    "data_ov005_02138d40": [
+      "02138d40 00000008 N data_ov005_02138d40"
+    ]
+  },
+  "pinned_tables": {
+    "build/research/names/naming-pass1/main_high_refs_02/independent_review8/accepted.tsv": "b39baff849bf626ed65982fda9bf3e5086fef87ad6577c5ebb1dd0d60003639c",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_independent_sdk/accepted.tsv": "6e2b5a9ab505abc709fbce9ed989b774eb5affc67f447f0aa6209ab49023b6f2",
+    "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/accepted.tsv": "8739e9bf540e40c4454a4d79e0ff8a4975b990b330c9b0b4e89769023dc0c040"
+  }
+}

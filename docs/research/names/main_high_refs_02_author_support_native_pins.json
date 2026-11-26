@@ -1,0 +1,132 @@
+{
+  "status": "PASS14_CURRENT_NATIVE_SOURCE_LOG_PINS_BEFORE_COMPLETE_READ",
+  "receipt_sha256": "015055b48828b20b3de833ae1347c9120556fa6773b8410282abfd99e8446ce2",
+  "records": [
+    {
+      "owner": "EfxElement_UpdateByKind",
+      "source_path": "src/main/EfxElement_UpdateByKind.c",
+      "source_sha256": "fdaf307b8cdd59603864af37fc983fb977daeff4f68f5cc0a828e514926ad48d",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_02/decisive_receivers/EfxElement_UpdateByKind.brief.txt",
+      "brief_sha256": "4f8b3cc96ee410e976bd3e2d02d5a7efcdd9668287b8113b515b8eced9b4f0b3",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "EfxElement_UpdateCommonState",
+      "source_path": "src/main/EfxElement_UpdateCommonState.c",
+      "source_sha256": "e91af073e58bc66c7ee845b1feef2c2e25108ff398c203236777abe9ed35219a",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_02/decisive_receivers/EfxElement_UpdateCommonState.brief.txt",
+      "brief_sha256": "ba0e0252911617418760e4bc7eb11f7386d4b7794159dd74b9597b5250d57fa5",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "EfxElement_RefreshTransformedPosition",
+      "source_path": "src/main/EfxElement_RefreshTransformedPosition.c",
+      "source_sha256": "d426b65c96fd364ad61f8464edfab43d2b14d09c39b0256f9e459ad0e3976b6c",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_02/decisive_receivers/EfxElement_RefreshTransformedPosition.brief.txt",
+      "brief_sha256": "93fee8b4b1c5a9c77801835b071e8b311e169e4660c4051a431331668849070f",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "NameEntry_DeleteCharacter",
+      "source_path": "src/ov012/NameEntry_DeleteCharacter.c",
+      "source_sha256": "b11e2cf55d316e0b250e624ff2b6ca8a305fe36f89aec6066fe92bc51da5551d",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_02/decisive_receivers/NameEntry_DeleteCharacter.brief.txt",
+      "brief_sha256": "c09c3c81db9e7e0c6f4b7958ef9cc26a1670ff4739b685806289dc87cb0c77f7",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "NameEntry_HasNonBlankSlot",
+      "source_path": "src/ov012/NameEntry_HasNonBlankSlot.c",
+      "source_sha256": "ee7051da95f03a52fc46d98604edef2607f6d3d1b48baea156006cabdb22aa58",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_02/decisive_receivers/NameEntry_HasNonBlankSlot.brief.txt",
+      "brief_sha256": "59e0d6f3e183a55b0544f143c2b6c1ee040c977e1256905731e13bf9b1a20451",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "NameEntry_CommitText",
+      "source_path": "src/ov012/NameEntry_CommitText.c",
+      "source_sha256": "45a0cc367ab5545cf2e97391b6cca5c13e3ba79409078f33b10886346bca04bd",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_02/decisive_receivers/NameEntry_CommitText.brief.txt",
+      "brief_sha256": "216d7eb9ece56e7fb6b4b7113baf1858941067eefd934ec848c47f2d057710e4",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "Text_GetLineWidth",
+      "source_path": "src/main/Text_GetLineWidth.c",
+      "source_sha256": "5e1f0916b937e52404fd8bd79881470c7c1c097f7cd1465041122d80484d2290",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_02/decisive_receivers/Text_GetLineWidth.brief.txt",
+      "brief_sha256": "ce723c6c599c3e0b5c01bf7fb8b0b48953d1f72230ecb1be2ab22b5d0d3da9be",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "WorldMap_UpdateEffectTransformsAndTextPosition",
+      "source_path": "src/ov003/WorldMap_UpdateEffectTransformsAndTextPosition.c",
+      "source_sha256": "2b4857d52db9608074d66233555fe043789954fae57356cfca30e50d5dcca6a5",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_02/decisive_receivers/WorldMap_UpdateEffectTransformsAndTextPosition.brief.txt",
+      "brief_sha256": "1154dc19654a753dcd3cde8b408d53e63623c9ff41c763dd290fd637de5be2ae",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "Obj_FindById",
+      "source_path": "src/main/Obj_FindById.c",
+      "source_sha256": "434512065f21caf1cbf4033cd638efa36f356e5547974ea526fb49559a683098",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_02/decisive_receivers/Obj_FindById.brief.txt",
+      "brief_sha256": "56ad4b3e2076ead809a9fcf4edb6f0ab3c318eeb3323fd26fbddfe9582cc9193",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "GraphicsTransferQueue_ContainsTransfer",
+      "source_path": "src/main/GraphicsTransferQueue_ContainsTransfer.c",
+      "source_sha256": "f9549bdcfee958ee767b462d5737528eda91ff7bbfcf9728c3c4207623167e8f",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_02/decisive_receivers/GraphicsTransferQueue_ContainsTransfer.brief.txt",
+      "brief_sha256": "e0188611eeeb2b626179332fa40e3aa6776b27267afb9746d8e5dfee6e5fe1f8",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "ItemInfo_AreTextTransfersComplete",
+      "source_path": "src/main/ItemInfo_AreTextTransfersComplete.c",
+      "source_sha256": "a3c70de2849b49f0aa6d81def41fe1ca8010f4ab87e70af06060f19c89c035eb",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_02/decisive_receivers/ItemInfo_AreTextTransfersComplete.brief.txt",
+      "brief_sha256": "e45a8de2bd1be23f1a29c50198dbb7773cc9495be16ef33c37fa038f4c3c7973",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "source_path": "src/main/BattleVisual_RunActionAnimationEffects.c",
+      "source_sha256": "923ef2b6aea47615a926eff4aff193fdf1a9b3a3c7bb3ccdf0d0a11379a3736b",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_02/decisive_receivers/BattleVisual_RunActionAnimationEffects.brief.txt",
+      "brief_sha256": "bb14e2b7b8f9928b940b03d6e8864d9ae5df3a3e868a186fca483a5a883df44e",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "ItemData_GetRecord",
+      "source_path": "src/main/ItemData_GetRecord.c",
+      "source_sha256": "fb5b5d9003b78a4df51d986e39c24e4e4fdea5ddeacffa704cff2030afcaf32e",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_02/decisive_receivers/ItemData_GetRecord.brief.txt",
+      "brief_sha256": "7319e345202b7bfec2defbadad2f39955b7d48822f9c5aa5eb1ddcd65a06ca95",
+      "exit_code": 0,
+      "matched": true
+    },
+    {
+      "owner": "UnitActor_SetAnimationLayerVisible",
+      "source_path": "src/main/UnitActor_SetAnimationLayerVisible.c",
+      "source_sha256": "d91f18af7d183ea417be83ced6ff21e236330b57798bd9fa02f7de23aa604e79",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_high_refs_02/decisive_receivers/UnitActor_SetAnimationLayerVisible.brief.txt",
+      "brief_sha256": "25bcd11eb8a951f8fae41acba75786542dcdab6e9f53a0c223ddbc531ae618bd",
+      "exit_code": 0,
+      "matched": true
+    }
+  ]
+}

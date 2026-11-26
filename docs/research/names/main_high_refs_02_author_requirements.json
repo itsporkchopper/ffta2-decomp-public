@@ -1,0 +1,80 @@
+{
+  "status": "AUTHOR_DURABLE_REQUIREMENTS_EXACT6_KEEP2_HOLD",
+  "required_exact": [
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/early_out.tsv",
+      "sha256": "133faccd0ad3a1b7777259fb2fd6acc1eb71dfbb5b4c9a7c80ec98216090f160",
+      "bytes": 3779
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/early_accepted.tsv",
+      "sha256": "b39baff849bf626ed65982fda9bf3e5086fef87ad6577c5ebb1dd0d60003639c",
+      "bytes": 3000
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/early_held.tsv",
+      "sha256": "6c36de48aa5fc12800e68e68908cc745e4d33e72bed4809efce33d2781e1d1f6",
+      "bytes": 779
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/early_component.json",
+      "sha256": "eb92f01ddaa1b81faef5d28962b3aa8627364707262533ed98ba661d9c757128",
+      "bytes": 857
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/initial_metadata.json",
+      "sha256": "fe51212fc8bb1273a4a1c29d1bf9f8b4b247ceedd0c3e00b4bdea46cf01e0d63",
+      "bytes": 11282
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/initial_native_pins.json",
+      "sha256": "e70d659199abba158c32cf2084287e16dfe9a9f26f42a68162a381c8563aa85b",
+      "bytes": 3911
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/support_native_pins.json",
+      "sha256": "937ec54504e128fafe9e0bc905aef89b5f5b0a31c37465aeb0a3dd56caf399a1",
+      "bytes": 7404
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/complete_models_ROM.json",
+      "sha256": "769362ce2bd55c77b087361acb46a4e55f3816b0ecc17a72ff230558bb950394",
+      "bytes": 139889
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/source_projection.json",
+      "sha256": "5e3f6c680a106465b5cffa1fc2b231901ba27e9b992bc31d94609f83071f7a99",
+      "bytes": 6556
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/ABI_and_queue_precision.json",
+      "sha256": "afedf1f8e0aceff9eb0a74f08330ad90eb807d26efefe764d7f8761ae0e5a979",
+      "bytes": 2793
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frame_getter_ownership_context.json",
+      "sha256": "ea6257724a60ebc355204f78544ea2611beadf4148fa65f355558320c9917528",
+      "bytes": 2353
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/matching_claim_target_intersection.json",
+      "sha256": "2824a3852bb335c1a37b63b87cc11e6284fea7000c16abc953ffb397b5f0f2a1",
+      "bytes": 980
+    },
+    {
+      "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frame_getter_additive_resolution.json",
+      "sha256": "881d71a1a1df5cc023d293fd416ec5717bc147e28c26a29dc305d0ac519b754e",
+      "bytes": 1750
+    }
+  ],
+  "requirements": [
+    "Independent exact six-name semantic approval before Root ordinary alias apply",
+    "Retain both raw policy predicates as research holds; no no-item/type14 interpretation or actor-da mask2 policy inferred",
+    "Preserve every formal/type/private layout and hidden physical operand/return: one-formal Efx wrapper gets actual node/increment inr1/r2,zero-formal Obj lookup gets incomingIDr0; no ABI repairs",
+    "Mandatory queue-query precision applies to original unchanged row: NULL graphics state returns1 in receiver and conservatively blocks poll",
+    "ItemVisual alias is bounded to raw compare/copy and two layer-visibility calls; no equipment or raw-field taxonomy",
+    "Timing getter resolves only old noncanonical coordination exclusion additively; retain exact old row/fulltable and current claim/canonical provenance; zero canonical target revivals",
+    "Apply only source_projection wholeidentifier postimages and six moves; all affected registered sources natively checked byRoot,then full original-ROM gate",
+    "Archive full/accepted/held tables separately with exact source/native/ROM pins, oldhistory and precision; no extra data/type/field decisions"
+  ]
+}

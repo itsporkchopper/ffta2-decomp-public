@@ -1,0 +1,417 @@
+{
+  "status": "PASS22_CURRENT_SOURCES_AND_NATIVE_LOGS_BEFORE_COMPLETE_READ",
+  "records": [
+    {
+      "owner": "func_ov005_02136afc",
+      "path": "src/ov005/func_ov005_02136afc.c",
+      "sha256": "ce5ada6d494d086a11c6722a3111c7937edfff634ebd32bf8f72371ab9bccc56",
+      "bytes": 787,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/ov005/func_ov005_02136afc.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_native/func_ov005_02136afc.brief.txt",
+      "log_sha256": "2b6bdf8705aedd0d7d4e8a7ad665d39858f8e6c13756824e37b1338a9df41e64",
+      "native_record": {
+        "owner": "func_ov005_02136afc",
+        "source_path": "src/ov005/func_ov005_02136afc.c",
+        "source_sha256": "ce5ada6d494d086a11c6722a3111c7937edfff634ebd32bf8f72371ab9bccc56",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_native/func_ov005_02136afc.brief.txt",
+        "brief_sha256": "2b6bdf8705aedd0d7d4e8a7ad665d39858f8e6c13756824e37b1338a9df41e64",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "func_ov005_02136c38",
+      "path": "src/ov005/func_ov005_02136c38.c",
+      "sha256": "97ca7ffef8294524d2a64aa19f3084cb01cb57a9f20d72ae3fb8f35c4f8467cd",
+      "bytes": 1179,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/ov005/func_ov005_02136c38.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_native/func_ov005_02136c38.brief.txt",
+      "log_sha256": "cde9d39bb4d234c95605e4afcf5c0778d9c2e74b9a5e0d549ce9eecc3bd8d1fb",
+      "native_record": {
+        "owner": "func_ov005_02136c38",
+        "source_path": "src/ov005/func_ov005_02136c38.c",
+        "source_sha256": "97ca7ffef8294524d2a64aa19f3084cb01cb57a9f20d72ae3fb8f35c4f8467cd",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_native/func_ov005_02136c38.brief.txt",
+        "brief_sha256": "cde9d39bb4d234c95605e4afcf5c0778d9c2e74b9a5e0d549ce9eecc3bd8d1fb",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "func_ov005_02136e74",
+      "path": "src/ov005/func_ov005_02136e74.c",
+      "sha256": "a8394f11efd3f654768bb88f3a67ec7d977c0bce2cde63a5f1daf4f905206796",
+      "bytes": 1388,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/ov005/func_ov005_02136e74.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_native/func_ov005_02136e74.brief.txt",
+      "log_sha256": "59be794b36223f4b4c5e675c131c115908ce0b70d74f4f62a40dd629c2a9fabb",
+      "native_record": {
+        "owner": "func_ov005_02136e74",
+        "source_path": "src/ov005/func_ov005_02136e74.c",
+        "source_sha256": "a8394f11efd3f654768bb88f3a67ec7d977c0bce2cde63a5f1daf4f905206796",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_native/func_ov005_02136e74.brief.txt",
+        "brief_sha256": "59be794b36223f4b4c5e675c131c115908ce0b70d74f4f62a40dd629c2a9fabb",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "func_ov005_021374c0",
+      "path": "src/ov005/func_ov005_021374c0.c",
+      "sha256": "ac56a19e552ff06b5358c1130934b8cce8229cf8d020bd0057fa7643da164e0f",
+      "bytes": 286,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/ov005/func_ov005_021374c0.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_native/func_ov005_021374c0.brief.txt",
+      "log_sha256": "50ec67c04d57e4e5444ae5257f007ff372c461ba49748e352006b095e93d0c42",
+      "native_record": {
+        "owner": "func_ov005_021374c0",
+        "source_path": "src/ov005/func_ov005_021374c0.c",
+        "source_sha256": "ac56a19e552ff06b5358c1130934b8cce8229cf8d020bd0057fa7643da164e0f",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_native/func_ov005_021374c0.brief.txt",
+        "brief_sha256": "50ec67c04d57e4e5444ae5257f007ff372c461ba49748e352006b095e93d0c42",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "func_ov005_02137b14",
+      "path": "src/ov005/func_ov005_02137b14.c",
+      "sha256": "403d827e8773ddc286391e2f83086fb2c33b99511accfa6c11d69c7bcfadac26",
+      "bytes": 595,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/ov005/func_ov005_02137b14.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_native/func_ov005_02137b14.brief.txt",
+      "log_sha256": "8ccdc331a6a6ef9331bbc50bae22330835ef41f06a0aa2813b58d0ed330b5d55",
+      "native_record": {
+        "owner": "func_ov005_02137b14",
+        "source_path": "src/ov005/func_ov005_02137b14.c",
+        "source_sha256": "403d827e8773ddc286391e2f83086fb2c33b99511accfa6c11d69c7bcfadac26",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_native/func_ov005_02137b14.brief.txt",
+        "brief_sha256": "8ccdc331a6a6ef9331bbc50bae22330835ef41f06a0aa2813b58d0ed330b5d55",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "func_ov005_02137b9c",
+      "path": "src/ov005/func_ov005_02137b9c.c",
+      "sha256": "7d01431503829d6bf182a937e290092735283b686fcfc2d2bb46e76893921909",
+      "bytes": 347,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/ov005/func_ov005_02137b9c.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_native/func_ov005_02137b9c.brief.txt",
+      "log_sha256": "457d095a1dc510b2b00abaf892221a321016edb4cca8714d98402f97943b6283",
+      "native_record": {
+        "owner": "func_ov005_02137b9c",
+        "source_path": "src/ov005/func_ov005_02137b9c.c",
+        "source_sha256": "7d01431503829d6bf182a937e290092735283b686fcfc2d2bb46e76893921909",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_native/func_ov005_02137b9c.brief.txt",
+        "brief_sha256": "457d095a1dc510b2b00abaf892221a321016edb4cca8714d98402f97943b6283",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "func_ov005_02137bdc",
+      "path": "src/ov005/func_ov005_02137bdc.c",
+      "sha256": "68894fec257344abe851ca57bc3c64fff9300da941d94d39c1a7dcb347971eea",
+      "bytes": 11715,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/ov005/func_ov005_02137bdc.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_native/func_ov005_02137bdc.brief.txt",
+      "log_sha256": "94ddde7fba5c36f74a09fd313066190b48ae5a3ee5c41e0e3097a8f79788e823",
+      "native_record": {
+        "owner": "func_ov005_02137bdc",
+        "source_path": "src/ov005/func_ov005_02137bdc.c",
+        "source_sha256": "68894fec257344abe851ca57bc3c64fff9300da941d94d39c1a7dcb347971eea",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_native/func_ov005_02137bdc.brief.txt",
+        "brief_sha256": "94ddde7fba5c36f74a09fd313066190b48ae5a3ee5c41e0e3097a8f79788e823",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "AuctionSub_Initialize",
+      "path": "src/ov005/AuctionSub_Initialize.c",
+      "sha256": "6c930bd2639b603f5fa3b52f314ada7253c60564499633f632cd00a13378ef40",
+      "bytes": 5033,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/ov005/AuctionSub_Initialize.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp-naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/root_combined_aliases_01/AuctionSub_Initialize.match.txt",
+      "log_sha256": "5897ec19e815680ce243bc60647a8c3602f89dfdfe734b37d21f7cd43aefb9b2",
+      "native_record": {
+        "owner": "AuctionSub_Initialize",
+        "path": "src/ov005/AuctionSub_Initialize.c",
+        "sha256": "6c930bd2639b603f5fa3b52f314ada7253c60564499633f632cd00a13378ef40",
+        "log_sha256": "5897ec19e815680ce243bc60647a8c3602f89dfdfe734b37d21f7cd43aefb9b2",
+        "exit_code": 0
+      }
+    },
+    {
+      "owner": "func_ov005_0213307c",
+      "path": "src/ov005/func_ov005_0213307c.c",
+      "sha256": "9adb1726f185b75111fac869865b615e927e0366ebff1816b0d6825de471dc63",
+      "bytes": 68,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/ov005/func_ov005_0213307c.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/initial_native/func_ov005_0213307c.brief.txt",
+      "log_sha256": "504afbe6a32d7216e9a67b78c7f6095dd9c501a761453bc36e56c7761b2f92eb",
+      "native_record": {
+        "owner": "func_ov005_0213307c",
+        "source_path": "src/ov005/func_ov005_0213307c.c",
+        "source_sha256": "9adb1726f185b75111fac869865b615e927e0366ebff1816b0d6825de471dc63",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/initial_native/func_ov005_0213307c.brief.txt",
+        "brief_sha256": "504afbe6a32d7216e9a67b78c7f6095dd9c501a761453bc36e56c7761b2f92eb",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "func_ov005_021335f8",
+      "path": "src/ov005/func_ov005_021335f8.c",
+      "sha256": "8bbde4abbc809651118847abef8f946754433d8437a71b3a1a0a6ec54360874a",
+      "bytes": 162,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/ov005/func_ov005_021335f8.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/initial_native/func_ov005_021335f8.brief.txt",
+      "log_sha256": "89a2ae5d001e6b34ba26195796f85fdc736e63edf09d9634423559c37cbe2f3f",
+      "native_record": {
+        "owner": "func_ov005_021335f8",
+        "source_path": "src/ov005/func_ov005_021335f8.c",
+        "source_sha256": "8bbde4abbc809651118847abef8f946754433d8437a71b3a1a0a6ec54360874a",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/initial_native/func_ov005_021335f8.brief.txt",
+        "brief_sha256": "89a2ae5d001e6b34ba26195796f85fdc736e63edf09d9634423559c37cbe2f3f",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "AuctionSub_QueueSprite",
+      "path": "src/ov005/AuctionSub_QueueSprite.c",
+      "sha256": "424cfc3ff932603b220b0fe9d1c7b5056ed7a5ef9aec144665a87d284b4bb2ad",
+      "bytes": 290,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/ov005/AuctionSub_QueueSprite.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_sprite_producer/AuctionSub_QueueSprite.brief.txt",
+      "log_sha256": "bd2e8a6c4328e607f1b9f9bdb6e5b419d10dfab3c258406d32cc86d1a73935a4",
+      "native_record": {
+        "owner": "AuctionSub_QueueSprite",
+        "source_path": "src/ov005/AuctionSub_QueueSprite.c",
+        "source_sha256": "424cfc3ff932603b220b0fe9d1c7b5056ed7a5ef9aec144665a87d284b4bb2ad",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_sprite_producer/AuctionSub_QueueSprite.brief.txt",
+        "brief_sha256": "bd2e8a6c4328e607f1b9f9bdb6e5b419d10dfab3c258406d32cc86d1a73935a4",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "AuctionSub_Main",
+      "path": "src/ov005/AuctionSub_Main.c",
+      "sha256": "97d147e5da3416a62b516e7d63ac80f795c37e9e614c2d4af67227fbd3aee0f0",
+      "bytes": 3301,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/ov005/AuctionSub_Main.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/AuctionSub_Main.brief.txt",
+      "log_sha256": "2e09c2b01480a6567827c9015ddef0a1aa8bbe4b3843ebac146640911a3fae42",
+      "native_record": {
+        "owner": "AuctionSub_Main",
+        "source_path": "src/ov005/AuctionSub_Main.c",
+        "source_sha256": "97d147e5da3416a62b516e7d63ac80f795c37e9e614c2d4af67227fbd3aee0f0",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/AuctionSub_Main.brief.txt",
+        "brief_sha256": "2e09c2b01480a6567827c9015ddef0a1aa8bbe4b3843ebac146640911a3fae42",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "func_020cb688",
+      "path": "src/main/func_020cb688.c",
+      "sha256": "9c0377857fb3709b48630a6ac0dbb8bf28181b1a9894210895c9e764ef14ed8d",
+      "bytes": 285,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/main/func_020cb688.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/func_020cb688.brief.txt",
+      "log_sha256": "875eb846502e24cf60b866c302837c2f29b6b938ee3f8c55a4326ee5e027d255",
+      "native_record": {
+        "owner": "func_020cb688",
+        "source_path": "src/main/func_020cb688.c",
+        "source_sha256": "9c0377857fb3709b48630a6ac0dbb8bf28181b1a9894210895c9e764ef14ed8d",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/func_020cb688.brief.txt",
+        "brief_sha256": "875eb846502e24cf60b866c302837c2f29b6b938ee3f8c55a4326ee5e027d255",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "func_020cb7a8",
+      "path": "src/main/func_020cb7a8.c",
+      "sha256": "8052a8ef2faf51e6ebc35e7ec89fbb032bdad6fdc4906ee9d77fb8d513400a95",
+      "bytes": 283,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/main/func_020cb7a8.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/func_020cb7a8.brief.txt",
+      "log_sha256": "85adeac282bf3d144dba0c35dbf16434ba9343529730b963d12366fde79eee8e",
+      "native_record": {
+        "owner": "func_020cb7a8",
+        "source_path": "src/main/func_020cb7a8.c",
+        "source_sha256": "8052a8ef2faf51e6ebc35e7ec89fbb032bdad6fdc4906ee9d77fb8d513400a95",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/func_020cb7a8.brief.txt",
+        "brief_sha256": "85adeac282bf3d144dba0c35dbf16434ba9343529730b963d12366fde79eee8e",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "func_020d3a5c",
+      "path": "src/main/func_020d3a5c.c",
+      "sha256": "6de964bf9521c56d0904197297def0d4995e393e8151640b1989914c7e0338ae",
+      "bytes": 127,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/main/func_020d3a5c.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/func_020d3a5c.brief.txt",
+      "log_sha256": "b722799cdcc78b3984c5198f9ffbf6222ebfd280495ae51fd7ef16fe156c65dc",
+      "native_record": {
+        "owner": "func_020d3a5c",
+        "source_path": "src/main/func_020d3a5c.c",
+        "source_sha256": "6de964bf9521c56d0904197297def0d4995e393e8151640b1989914c7e0338ae",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/func_020d3a5c.brief.txt",
+        "brief_sha256": "b722799cdcc78b3984c5198f9ffbf6222ebfd280495ae51fd7ef16fe156c65dc",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "func_020cad30",
+      "path": "src/main/func_020cad30.c",
+      "sha256": "b58488c19d6f0434c22423845294769ae3d61944ce3ef5edfab2ec0c35f936d9",
+      "bytes": 130,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/main/func_020cad30.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/func_020cad30.brief.txt",
+      "log_sha256": "3448758b1f9468374798e14a9bda1f01f97d706314e1bef09dcea3766a4a25f7",
+      "native_record": {
+        "owner": "func_020cad30",
+        "source_path": "src/main/func_020cad30.c",
+        "source_sha256": "b58488c19d6f0434c22423845294769ae3d61944ce3ef5edfab2ec0c35f936d9",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/func_020cad30.brief.txt",
+        "brief_sha256": "3448758b1f9468374798e14a9bda1f01f97d706314e1bef09dcea3766a4a25f7",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "func_020e89a0",
+      "path": "src/main/func_020e89a0.c",
+      "sha256": "bdf1b2085ede3957d7627d78785c0b10d98ab72992cb472d64ee4343eb7df022",
+      "bytes": 140,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/main/func_020e89a0.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/func_020e89a0.brief.txt",
+      "log_sha256": "8e3a493b3bb217049ce8b2f90b5f7077fa7ec75540b4acf09cc2f99c5642af23",
+      "native_record": {
+        "owner": "func_020e89a0",
+        "source_path": "src/main/func_020e89a0.c",
+        "source_sha256": "bdf1b2085ede3957d7627d78785c0b10d98ab72992cb472d64ee4343eb7df022",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/func_020e89a0.brief.txt",
+        "brief_sha256": "8e3a493b3bb217049ce8b2f90b5f7077fa7ec75540b4acf09cc2f99c5642af23",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "func_02101dd8",
+      "path": "src/main/func_02101dd8.c",
+      "sha256": "dcf8d022de34314f2d981e7bb28cbb50759ff11e14b99259efc409e7f61f43bc",
+      "bytes": 260,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/main/func_02101dd8.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/func_02101dd8.brief.txt",
+      "log_sha256": "ebe70b416f92ec1458f2acf6fd1d5450fc468ee5e95c7eea931bc8033a318f1f",
+      "native_record": {
+        "owner": "func_02101dd8",
+        "source_path": "src/main/func_02101dd8.c",
+        "source_sha256": "dcf8d022de34314f2d981e7bb28cbb50759ff11e14b99259efc409e7f61f43bc",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support/func_02101dd8.brief.txt",
+        "brief_sha256": "ebe70b416f92ec1458f2acf6fd1d5450fc468ee5e95c7eea931bc8033a318f1f",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "func_ov005_021364c8",
+      "path": "src/ov005/func_ov005_021364c8.c",
+      "sha256": "a5e84fe6b9e7e546536a7b18740e5e70c980b4886f7cd0be1c42dcd2ce3569ad",
+      "bytes": 4691,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/ov005/func_ov005_021364c8.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support_last/func_ov005_021364c8.brief.txt",
+      "log_sha256": "378ee9f8c4041b19dde8c96c8f1fe65eff3e5b2389d347a014c28d212b5acf1e",
+      "native_record": {
+        "owner": "func_ov005_021364c8",
+        "source_path": "src/ov005/func_ov005_021364c8.c",
+        "source_sha256": "a5e84fe6b9e7e546536a7b18740e5e70c980b4886f7cd0be1c42dcd2ce3569ad",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support_last/func_ov005_021364c8.brief.txt",
+        "brief_sha256": "378ee9f8c4041b19dde8c96c8f1fe65eff3e5b2389d347a014c28d212b5acf1e",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "AuctionSub_RunCounterAndFlagLists",
+      "path": "src/ov005/AuctionSub_RunCounterAndFlagLists.c",
+      "sha256": "61a5b1596b954f1e909246270a728f39fe7d3a8565b9d7eae2fcb3ce2e8215fe",
+      "bytes": 3289,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/ov005/AuctionSub_RunCounterAndFlagLists.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support_last/AuctionSub_RunCounterAndFlagLists.brief.txt",
+      "log_sha256": "a5ec803bb6fce0853b07d346a7a0b5745fa90e00e9e36dbdfc2b123441f518f3",
+      "native_record": {
+        "owner": "AuctionSub_RunCounterAndFlagLists",
+        "source_path": "src/ov005/AuctionSub_RunCounterAndFlagLists.c",
+        "source_sha256": "61a5b1596b954f1e909246270a728f39fe7d3a8565b9d7eae2fcb3ce2e8215fe",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support_last/AuctionSub_RunCounterAndFlagLists.brief.txt",
+        "brief_sha256": "a5ec803bb6fce0853b07d346a7a0b5745fa90e00e9e36dbdfc2b123441f518f3",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "AuctionSub_DrawCounterRow",
+      "path": "src/ov005/AuctionSub_DrawCounterRow.c",
+      "sha256": "a58118bcab63b8d4b17690799506251d4417882734e6644d9f65e2eb6f010c78",
+      "bytes": 1719,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/ov005/AuctionSub_DrawCounterRow.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support_last/AuctionSub_DrawCounterRow.brief.txt",
+      "log_sha256": "8bca7a6709cb153f7d05a113c641302eeba4f749c227e2e3d89583b203c6c5fc",
+      "native_record": {
+        "owner": "AuctionSub_DrawCounterRow",
+        "source_path": "src/ov005/AuctionSub_DrawCounterRow.c",
+        "source_sha256": "a58118bcab63b8d4b17690799506251d4417882734e6644d9f65e2eb6f010c78",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support_last/AuctionSub_DrawCounterRow.brief.txt",
+        "brief_sha256": "8bca7a6709cb153f7d05a113c641302eeba4f749c227e2e3d89583b203c6c5fc",
+        "exit_code": 0,
+        "matched": true
+      }
+    },
+    {
+      "owner": "AuctionSub_LoadItemPreviewGraphics",
+      "path": "src/ov005/AuctionSub_LoadItemPreviewGraphics.c",
+      "sha256": "603797e7ccad68fbaae8182c4455b5f27053e5ec99ce97f8be5e618f3cd9c9a8",
+      "bytes": 1953,
+      "copy": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_independent_b1/sources/src/ov005/AuctionSub_LoadItemPreviewGraphics.c",
+      "log": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support_last/AuctionSub_LoadItemPreviewGraphics.brief.txt",
+      "log_sha256": "f3b028363d84dd1a2ad06c9ece0728f3fde4b471c612936e7e8dee1ee142a50f",
+      "native_record": {
+        "owner": "AuctionSub_LoadItemPreviewGraphics",
+        "source_path": "src/ov005/AuctionSub_LoadItemPreviewGraphics.c",
+        "source_sha256": "603797e7ccad68fbaae8182c4455b5f27053e5ec99ce97f8be5e618f3cd9c9a8",
+        "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_support_last/AuctionSub_LoadItemPreviewGraphics.brief.txt",
+        "brief_sha256": "f3b028363d84dd1a2ad06c9ece0728f3fde4b471c612936e7e8dee1ee142a50f",
+        "exit_code": 0,
+        "matched": true
+      }
+    }
+  ],
+  "author_authorities": [
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/initial_capture.json",
+      "sha256": "6473a6d1392fc38138fdab7b0e6a35f6af05792f4b7e2739eae1d8f1f2718724"
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/existing_support_authorities.json",
+      "sha256": "d2203a3751839eb95f1b484d2923db2a95c55f20794030394e7e0e86100ff1f2"
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/fresh_support_authority.json",
+      "sha256": "4c2710d04033257a0cf84df5e3c0e204a1da93271c3f0dd7d224ba9a3b177915"
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/last_support_authority.json",
+      "sha256": "3e6234f17946dc2da590870fed21f9168a58a4070daa8cafb385470d482ec12a"
+    }
+  ]
+}

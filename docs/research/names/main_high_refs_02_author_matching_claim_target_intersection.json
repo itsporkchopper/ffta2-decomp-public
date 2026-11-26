@@ -1,0 +1,24 @@
+{
+  "status": "READ_ONLY_MATCHING_QUEUE_INTERSECTION",
+  "records": [
+    {
+      "batch": "1033",
+      "file": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/batches/1033.txt",
+      "sha256": "d4db660ad1211d06f2c27ea2a08ab2d59ef86f1662ebd91de052b5c57e92d04c",
+      "contains4925c": false
+    },
+    {
+      "batch": "1034",
+      "file": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/batches/1034.txt",
+      "sha256": "9f529dcae1a63c530cd8ffed1008cd5ec2e39afb8216fb3d5ec77fea6886fa96",
+      "contains4925c": false
+    },
+    {
+      "batch": "1147",
+      "file": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/batches/1147.txt",
+      "sha256": "c198f50f49c6df96fa39e04854014f260901845774eb8e0eec6eb40d3623a518",
+      "contains4925c": false
+    }
+  ],
+  "note": "None of these historical matching claims is a separate naming claim. Root current author assignment remains source of naming ownership."
+}

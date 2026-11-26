@@ -1,0 +1,132 @@
+{
+  "status": "PASS_EXACT6_GLOBAL_ALIASES_FULL7711_SCAN_AND_INVERSE",
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/accepted.tsv",
+    "sha256": "05ddcfdd5819b3271791da79a4b87d460cbfca075fe5698252896d3af078196d",
+    "bytes": 3148
+  },
+  "paths_examined": 7711,
+  "effects": [
+    {
+      "path": "config/usa/arm9/overlays/ov005/delinks.txt",
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/frozen/config/usa/arm9/overlays/ov005/delinks.txt",
+        "sha256": "b52449267231f89a2257bfbe3fdb3cbf4886b163d391d40f178e0d27638b6699",
+        "bytes": 7707
+      },
+      "projected_path": "config/usa/arm9/overlays/ov005/delinks.txt",
+      "before": "b52449267231f89a2257bfbe3fdb3cbf4886b163d391d40f178e0d27638b6699",
+      "after": "53073c8be830d6f9ca2a81183f3dea33f4b4936979643bf26844fc9ef4ad7994",
+      "tokens": 6
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/frozen/config/usa/arm9/overlays/ov005/symbols.txt",
+        "sha256": "390654ca099589d71ae465e2e3af2a9b50ae181eb8b97a6e76af8ad9a08b7bc5",
+        "bytes": 6096
+      },
+      "projected_path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "before": "390654ca099589d71ae465e2e3af2a9b50ae181eb8b97a6e76af8ad9a08b7bc5",
+      "after": "11660d25c27db2008e6d206d61ca7a5701218c5b5721d6b3c5da01e2eb1fc24d",
+      "tokens": 6
+    },
+    {
+      "path": "src/ov005/AuctionSub_Main.c",
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/frozen/src/ov005/AuctionSub_Main.c",
+        "sha256": "97d147e5da3416a62b516e7d63ac80f795c37e9e614c2d4af67227fbd3aee0f0",
+        "bytes": 3301
+      },
+      "projected_path": "src/ov005/AuctionSub_Main.c",
+      "before": "97d147e5da3416a62b516e7d63ac80f795c37e9e614c2d4af67227fbd3aee0f0",
+      "after": "f72f869beee2c347237b30d8a37b946a0d433cca5bc9d2a25dfe9e0cbb1a4da8",
+      "tokens": 4
+    },
+    {
+      "path": "src/ov005/func_ov005_02136afc.c",
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/frozen/src/ov005/func_ov005_02136afc.c",
+        "sha256": "ce5ada6d494d086a11c6722a3111c7937edfff634ebd32bf8f72371ab9bccc56",
+        "bytes": 787
+      },
+      "projected_path": "src/ov005/AuctionSub_RunFollowupChoiceSequence.c",
+      "before": "ce5ada6d494d086a11c6722a3111c7937edfff634ebd32bf8f72371ab9bccc56",
+      "after": "187dac1122607b189b5456c3220b88ea77d4ab16339e8c82f8da921058675351",
+      "tokens": 3
+    },
+    {
+      "path": "src/ov005/func_ov005_02136c38.c",
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/frozen/src/ov005/func_ov005_02136c38.c",
+        "sha256": "97ca7ffef8294524d2a64aa19f3084cb01cb57a9f20d72ae3fb8f35c4f8467cd",
+        "bytes": 1179
+      },
+      "projected_path": "src/ov005/AuctionSub_ComputeTypeByteTotals.c",
+      "before": "97ca7ffef8294524d2a64aa19f3084cb01cb57a9f20d72ae3fb8f35c4f8467cd",
+      "after": "e51ac3f7dc50f44d0f2efd5ca626899527221ef5e884de35e1eedd4659df448e",
+      "tokens": 1
+    },
+    {
+      "path": "src/ov005/func_ov005_02136e74.c",
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/frozen/src/ov005/func_ov005_02136e74.c",
+        "sha256": "a8394f11efd3f654768bb88f3a67ec7d977c0bce2cde63a5f1daf4f905206796",
+        "bytes": 1388
+      },
+      "projected_path": "src/ov005/AuctionSub_InitializeTypeValueRows.c",
+      "before": "a8394f11efd3f654768bb88f3a67ec7d977c0bce2cde63a5f1daf4f905206796",
+      "after": "00bd78f19a41fc2f2716ee8a0017b4fb8388ea914c36af02e77de8e6b9f1962f",
+      "tokens": 3
+    },
+    {
+      "path": "src/ov005/func_ov005_02137b14.c",
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/frozen/src/ov005/func_ov005_02137b14.c",
+        "sha256": "403d827e8773ddc286391e2f83086fb2c33b99511accfa6c11d69c7bcfadac26",
+        "bytes": 595
+      },
+      "projected_path": "src/ov005/AuctionSub_RunRowSpriteSequenceTask.c",
+      "before": "403d827e8773ddc286391e2f83086fb2c33b99511accfa6c11d69c7bcfadac26",
+      "after": "c0f848515ccefd07cbb5fe325db2ddc17c48c9546c3fbce6322e1bd59d1bde89",
+      "tokens": 1
+    },
+    {
+      "path": "src/ov005/func_ov005_02137b9c.c",
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/frozen/src/ov005/func_ov005_02137b9c.c",
+        "sha256": "7d01431503829d6bf182a937e290092735283b686fcfc2d2bb46e76893921909",
+        "bytes": 347
+      },
+      "projected_path": "src/ov005/AuctionSub_CopyIndexedTransferBlock.c",
+      "before": "7d01431503829d6bf182a937e290092735283b686fcfc2d2bb46e76893921909",
+      "after": "62948be61e812da1b1926ed667bed19b733349a4433ddac5fec62bedd6493382",
+      "tokens": 1
+    },
+    {
+      "path": "src/ov005/func_ov005_02137bdc.c",
+      "source_copy": {
+        "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/frozen/src/ov005/func_ov005_02137bdc.c",
+        "sha256": "68894fec257344abe851ca57bc3c64fff9300da941d94d39c1a7dcb347971eea",
+        "bytes": 11715
+      },
+      "projected_path": "src/ov005/AuctionSub_RunPendingOutcomeSequence.c",
+      "before": "68894fec257344abe851ca57bc3c64fff9300da941d94d39c1a7dcb347971eea",
+      "after": "0f6f059b3fc3f1ed9194c9cddeba2bf89edeb8756586978d6602adc786552f9c",
+      "tokens": 5
+    }
+  ],
+  "C_sources": 7,
+  "config_files": 2,
+  "whole_words": 30,
+  "moves": 6,
+  "Root_preflight": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_root_projection.json",
+    "sha256": "61ae652c3efa0d2bd1965cd7985ecf2e4c759b5bb0f5557311d1659f7412615b",
+    "bytes": 3509
+  },
+  "direct_historical_primary_rows": [],
+  "all_existing_history_and_raw_query_unchanged": true,
+  "source_macro_blocks_unchanged": true,
+  "private_scope_names_or_type_extent_changes": 0
+}

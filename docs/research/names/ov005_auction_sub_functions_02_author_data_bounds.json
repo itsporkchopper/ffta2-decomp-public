@@ -1,0 +1,41 @@
+{
+  "status": "PASS_EXACT_THREE_LINKED_OWNER_BOUNDS",
+  "linked": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/linked_data.json",
+    "sha256": "336aeff8f0d1fbd807071514b03cab32c43e501d66403b5917193c0c1df26969",
+    "bytes": 1168
+  },
+  "records": [
+    {
+      "symbol": "data_ov005_02138cf6",
+      "linked_line": "02138cf6 00000010 N data_ov005_02138cf6",
+      "address": 34835702,
+      "size": 16,
+      "original_owner_sha256": "e785019666e0903ad9c1cd75b2eafa02c383bcdf317aa701bcdf7318d6be1834",
+      "role": "held complete16-byte transition storage for still-unknown numeric-window role",
+      "whole_span_proof": "complete wrapper copies16 bytes to two transition descriptors; no numeric-domain closure",
+      "physical_boundary_change": false
+    },
+    {
+      "symbol": "data_ov005_02138d06",
+      "linked_line": "02138d06 00000010 N data_ov005_02138d06",
+      "address": 34835718,
+      "size": 16,
+      "original_owner_sha256": "e785019666e0903ad9c1cd75b2eafa02c383bcdf317aa701bcdf7318d6be1834",
+      "role": "held complete16-byte transition storage for still-unknown numeric-window role",
+      "whole_span_proof": "complete wrapper copies16 bytes to two transition descriptors; no numeric-domain closure",
+      "physical_boundary_change": false
+    },
+    {
+      "symbol": "data_ov005_02138d40",
+      "linked_line": "02138d40 00000008 N data_ov005_02138d40",
+      "address": 34835776,
+      "size": 8,
+      "original_owner_sha256": "591b6f33d1f36b62b118e3585ceec8a7f1e4e6a12eea6131ae5341f129f5cef8",
+      "role": "four mutable u16 message-ID slots",
+      "whole_span_proof": "producer writes slots0/3; complete364c8 consumer selects existing u16 slot for SetWindowText",
+      "physical_boundary_change": false
+    }
+  ],
+  "sizing_or_split_requested": false
+}

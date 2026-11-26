@@ -1,0 +1,84 @@
+{
+  "status": "FULL_AUTHOR_FREEZE_SUPPORTED6_HOLD2_PENDING_INDEPENDENT_REVIEW",
+  "table": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/early_out.tsv",
+    "sha256": "133faccd0ad3a1b7777259fb2fd6acc1eb71dfbb5b4c9a7c80ec98216090f160",
+    "bytes": 3779
+  },
+  "accepted": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/early_accepted.tsv",
+    "sha256": "b39baff849bf626ed65982fda9bf3e5086fef87ad6577c5ebb1dd0d60003639c",
+    "bytes": 3000
+  },
+  "held": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/early_held.tsv",
+    "sha256": "6c36de48aa5fc12800e68e68908cc745e4d33e72bed4809efce33d2781e1d1f6",
+    "bytes": 779
+  },
+  "requirements": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/requirements.json",
+    "sha256": "c00910b6414bd26925eb53f066fb16e2782aeff82808e134f4ad4b13912b9b44",
+    "bytes": 5005
+  },
+  "inventory": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/inventory.tsv",
+    "sha256": "a85f2c8a8ae628c96b8b9843d8b2164a758eabc1d1f211e5df18ac271549ab51",
+    "bytes": 4374
+  },
+  "inventory_entries": 42,
+  "source_and_ROM": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/complete_models_ROM.json",
+    "sha256": "769362ce2bd55c77b087361acb46a4e55f3816b0ecc17a72ff230558bb950394",
+    "bytes": 139889
+  },
+  "source_projection": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/source_projection.json",
+    "sha256": "5e3f6c680a106465b5cffa1fc2b231901ba27e9b992bc31d94609f83071f7a99",
+    "bytes": 6556
+  },
+  "mandatory_queue_ABI_precision": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/ABI_and_queue_precision.json",
+    "sha256": "afedf1f8e0aceff9eb0a74f08330ad90eb807d26efefe764d7f8761ae0e5a979",
+    "bytes": 2793
+  },
+  "frame_old_exclusion_resolution": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frame_getter_additive_resolution.json",
+    "sha256": "881d71a1a1df5cc023d293fd416ec5717bc147e28c26a29dc305d0ac519b754e",
+    "bytes": 1750
+  },
+  "validation": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/validation.json",
+    "sha256": "30aa16d94cb74eccfbd06e8a4ba24e157f9187d83da2cc57265e6418e575a902",
+    "bytes": 963
+  },
+  "counts": {
+    "status": "PASS_AUTHOR_ROLE_ROM_PROJECTION_ENCLOSURE_READY_FOR_PEER",
+    "models": 22,
+    "supported": 6,
+    "held": 2,
+    "outgoing": 269,
+    "incoming8": 16,
+    "effects": 17,
+    "C": 15,
+    "C_words": 28,
+    "all_words": 40,
+    "moves": 6,
+    "sidecars": [],
+    "compiler_native_rebind_Git_source_actions": 0,
+    "source_inputs_current": true,
+    "table_unchanged_since_early": true,
+    "native_receipts": [
+      {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/initial_native/receipt.json",
+        "sha256": "ad210662831e75d0c5649dfddbd762b7840db7fc7c4de770605426387a3b4e20",
+        "bytes": 3892
+      },
+      {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/decisive_receivers/receipt.json",
+        "sha256": "015055b48828b20b3de833ae1347c9120556fa6773b8410282abfd99e8446ce2",
+        "bytes": 7384
+      }
+    ]
+  },
+  "no_proposed_source_compiler_native_Git_cache_actions": true
+}

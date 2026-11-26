@@ -1,0 +1,69 @@
+{
+  "status": "AUTHOR6_KEEP_ONE_HOLD_PENDING_PEER",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/out.tsv",
+    "sha256": "b91e21e5d05de1b8f2a054f9b1b9bad4dbdabcba4bc98d6a9e6b6df0ac3bfc89",
+    "bytes": 3518
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/accepted.tsv",
+    "sha256": "05ddcfdd5819b3271791da79a4b87d460cbfca075fe5698252896d3af078196d",
+    "bytes": 3148
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/held.tsv",
+    "sha256": "c74400cab6141c1cab1354fa5f864cb47f645777470e7ef74a81e40217a67825",
+    "bytes": 370
+  },
+  "mandatory": [
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/early_out.tsv",
+      "sha256": "b91e21e5d05de1b8f2a054f9b1b9bad4dbdabcba4bc98d6a9e6b6df0ac3bfc89",
+      "bytes": 3518
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/early_component.json",
+      "sha256": "e55f46be0e0825acc18d97dba8599b0df821793fda3c5201d30a59b92e6fa99d",
+      "bytes": 2351
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/initial_capture.json",
+      "sha256": "6473a6d1392fc38138fdab7b0e6a35f6af05792f4b7e2739eae1d8f1f2718724",
+      "bytes": 5641
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/initial_brief_display_precision.json",
+      "sha256": "65b466c5ef9ab61d9cf863a53ecf0f95b0e646320e3c867b7aed3970bc153d8c",
+      "bytes": 746
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/complete_models_ROM_and_ABI.json",
+      "sha256": "9bcb0341716a1267158d64bca3634b87769ac18fcbc1a03551b47209237c697a",
+      "bytes": 178333
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/semantic_limits.json",
+      "sha256": "40ee9966f189bc4bed2b35980388bfb9e184fd81442dd29ae463da9ea984573b",
+      "bytes": 2971
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/source_projection_and_history.json",
+      "sha256": "875665cf55d0f7e330d6cb4da738f22e165cfc39db226d7103c4b145b4c82986",
+      "bytes": 6325
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack003_author_review8/evidence.md",
+      "sha256": "394cc005985ad11b37f5a4ac05b295a0011366cbb0d23152aaded27a84ccbbfb",
+      "bytes": 1596
+    }
+  ],
+  "source_snapshots_and_native_authorities_required": true,
+  "stat_and_policy_limits_mandatory": true,
+  "query_hold_unchanged": true,
+  "no_old_drop_resolution_requested": true,
+  "next": [
+    "Independent exact operation/ABI/ROM/projection review.",
+    "Root checks current preimages and composes any separately approved Pack002 aliases from actual receipts.",
+    "Root normal alias application,native and complete byte-identical ROM gate."
+  ]
+}

@@ -1,0 +1,99 @@
+{
+  "status": "PASS_APPEND_ONLY_NONCANONICAL_OWNERSHIP_EXCLUSION_RESOLUTION",
+  "exact_candidate": "func_0204925c -> Timing_GetFrameCounter",
+  "old_exclusion_file": {
+    "path": "docs/research/names/main_data_frontier_05_naming-pass1_sound_extra_02_unresolved.tsv",
+    "sha256": "9fd512be9276718f2027dfa5a083441327452d073c53cfbb93a43d0a2dc3f4bc",
+    "bytes": 2602
+  },
+  "old_row": {
+    "file": "docs/research/names/main_data_frontier_05_naming-pass1_sound_extra_02_unresolved.tsv",
+    "sha256": "9fd512be9276718f2027dfa5a083441327452d073c53cfbb93a43d0a2dc3f4bc",
+    "line": 9,
+    "row": "func\tfunc_0204925c\tTiming_GetFrameCounter\tdrop\tDirect getter for standalone frame counter already queued by game_state01; excluded to avoid cross-agent domain ownership. Next: Let game-state owner name accessor with same timing module used by its other clock APIs.",
+    "row_sha256": "6b1eb6025b957782cf8d3064c933755de2077238e0976520631aa555b9c3662a",
+    "canonical": false
+  },
+  "old_table_and_row_preserved": true,
+  "old_canonical_function_drop": false,
+  "current_explicit_Root_assignment": true,
+  "completed_game_state_data_output": {
+    "path": "build/research/names/naming-pass1/game_state_01_out.tsv",
+    "sha256": "b1ceea95436de26ab02e13234ee8445f82c180f150275673b29f051ad1314587",
+    "bytes": 10647
+  },
+  "current_canonical_data_row": {
+    "line": 1135,
+    "row": "data\tdata_02126000\tgFrameCounter\tkeep\tStandalone u32 at 02126000, incremented once per main loop; UI opening/closing interpolation subtracts saved start frame in 020b2148/020b2380; getter0204925c returns it."
+  },
+  "canonical_before_application": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "5176050e43e4d4380d5dcd0dba95e152d9af73ec9f607be1dd3321767f23723f",
+    "bytes": 904209
+  },
+  "getter_returns_entire_existing_u32_unchanged": true,
+  "body_and_canonical_identity_not_uncertified_loop_reanalysis": true,
+  "raw_getter_incoming": [
+    {
+      "source": "Color_PulseTint",
+      "site": 33850288,
+      "kind": "arm_call"
+    },
+    {
+      "source": "UnitActorManager_UpdateActorVisualStates",
+      "site": 33940220,
+      "kind": "arm_call"
+    },
+    {
+      "source": "UnitActorManager_UpdateActorVisualStates",
+      "site": 33940288,
+      "kind": "arm_call"
+    }
+  ],
+  "lint_log": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/root_lint.log",
+    "sha256": "fa8b616d90a838c841598e565951be8bad9b9238356a8853e512b7245e2908f7",
+    "bytes": 139
+  },
+  "actual_Root_lint": {
+    "terminal": "c449aa",
+    "exit_code": 0,
+    "errors": 0,
+    "warnings": 1
+  },
+  "warning_disposition": "Keep Timing_ for exact frame-counter query. FileLoadQueue6/16 is a weighted prefix hint including nearby functions,not semantic ownership or a sole-caller fact. No official SDK grouping,frequency,wall-clock,reset,atomicity or broader timing behavior is claimed.",
+  "neighbor_votes": [
+    {
+      "name": "FileLoadQueue_Enqueue",
+      "address": 33853800,
+      "weight": 3
+    },
+    {
+      "name": "FileLoadQueue_Wait",
+      "address": 33853924,
+      "weight": 3
+    },
+    {
+      "name": "RangePool_FindFreeEntry",
+      "address": 33854060,
+      "weight": 3
+    },
+    {
+      "name": "RangePool_Create",
+      "address": 33854124,
+      "weight": 3
+    }
+  ],
+  "prefix_vote_tool": {
+    "path": "tools/names.py",
+    "sha256": "c8d92e5dbca5eac825c45c5870c5bfe70491cfb40991c4d6fe11aab8659915ff",
+    "bytes": 26008
+  },
+  "initial_peer_message_shorthand_corrected": "Earlier FileLoadQueue-only/caller wording was too narrow; exact tool/source metadata above governs.",
+  "author_requested_resolution": {
+    "path": "build/research/names/naming-pass1/main_high_refs_02/author_sdk/frame_getter_additive_resolution.json",
+    "sha256": "881d71a1a1df5cc023d293fd416ec5717bc147e28c26a29dc305d0ac519b754e",
+    "bytes": 1750
+  },
+  "authorization_scope": "Root may append this one accepted function decision after exact independent review; do not delete/rewrite old noncanonical exclusion or canonical data identity."
+}

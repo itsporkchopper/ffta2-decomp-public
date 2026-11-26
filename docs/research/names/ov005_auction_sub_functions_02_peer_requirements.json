@@ -1,0 +1,68 @@
+{
+  "status": "REQUIRED_FOR_EXACT10_ORDINARY_ALIASES_WITH_ONE_REASON_ERRATUM",
+  "author_frozen": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/final_metadata.json",
+    "sha256": "d7578a0566af3168ae5aae788a72255e520aaa5196bb7e350ed28f08ec7a83a7",
+    "bytes": 2430
+  },
+  "author_inventory84": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/inventory.tsv",
+    "sha256": "f728de976d0ca3a49e61a0638d9cb9cbccd994731511d254625c4e164f0c6bba",
+    "bytes": 15079
+  },
+  "author_requirements": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/requirements.json",
+    "sha256": "4bbefe0798943754585135873d0ca59df7a16dc0155ebc8ef5844d8e4bb75840",
+    "bytes": 3920
+  },
+  "original_table": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/early_out.tsv",
+    "sha256": "45c376bed0e79cc09aebe8f31a84bec238422bcf69a61e70ece73486f2baea99",
+    "bytes": 5692
+  },
+  "reviewed_full15": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_independent_sdk/reviewed.tsv",
+    "sha256": "31dabdb28fa8289c2e03543d935b5b8ef46deb3c69d1f570ee0ccd5597602223",
+    "bytes": 5810
+  },
+  "accepted10": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_independent_sdk/accepted.tsv",
+    "sha256": "6e2b5a9ab505abc709fbce9ed989b774eb5affc67f447f0aa6209ab49023b6f2",
+    "bytes": 4322
+  },
+  "held5": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_independent_sdk/held.tsv",
+    "sha256": "8844178c1678fd7209d13ec39e69eb0f349a53a80441bf51c36034be518998ba",
+    "bytes": 1488
+  },
+  "proofs": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_independent_sdk/proofs.json",
+    "sha256": "071eb95761513d22a2c3d3c5bb7ea8ca4da7fa20070e48aa29b2ba7643827de8",
+    "bytes": 149906
+  },
+  "reason_erratum": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_independent_sdk/reason_erratum.json",
+    "sha256": "64c94c830ae539ebe3d81aa5c556f76800a8f8825e3904b63f3dbb6d6153a202",
+    "bytes": 3085
+  },
+  "native_source_authorities": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_independent_sdk/native_model_pins.json",
+    "sha256": "b149db9180793907c4fdfd9f33f0220028db8a4efdbc903fc9582d9e8bc2c66c",
+    "bytes": 27917
+  },
+  "root_projection": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_root_projection.json",
+    "sha256": "b9eb518a8873b1ca075489bcd5bef497b345a6a1333caa6c2f231c6199d8fe3e",
+    "bytes": 7466
+  },
+  "requirements": [
+    "Only9 function aliases and one exact8-byte message-ID storage alias; no types/signatures/fields/sizes/sections/boundaries changed",
+    "All first4tuple/order/action values equal original45c376; sole fifthcolumn344ec reason precision and repeatedevidence override64c94c83 are mandatory",
+    "Preserve void-C physicalr0 constructor-ID forwarding from344ec to callercontext+34,void QueueSprite physicalentrypointerr0,all unprototyped/variadic/hiddenoperands and unchecked indices",
+    "Retain exact canonical row340 for335f8 and wholeoldhistory tables; numeric-window twofunction/twodata holds stayresearch-only,not revived or accepted",
+    "32fc0 alias applies only actualOV005 symbol/identifier owners; shared14overlay main metadata has no runtime qualification and no main oldOV005 tokens are rewritten",
+    "Exact19 source+2config projection69 identifiers9moves must compose with any separately approved Pack003 aliases through Rootjoint projection,not replay either old preimage over the other",
+    "Root owns actual application,all affected registered native checks and full original-ROM gate; reviewer ran none",
+    "Archive author84, original/reviewed/accepted/held tables, mandatoryreasonerratum/nativebodypins/proofs/currentRoot sourcebridge and peerguardchronology; no copiedassets or enum/policy speculation"
+  ]
+}

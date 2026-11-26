@@ -1,0 +1,690 @@
+{
+  "status": "PASS_EXACT_IN_MEMORY_SIMULTANEOUS_IDENTIFIER_PROJECTION_AND_INVERSE",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/early_out.tsv",
+    "sha256": "45c376bed0e79cc09aebe8f31a84bec238422bcf69a61e70ece73486f2baea99",
+    "bytes": 5692
+  },
+  "effects": [
+    {
+      "before": {
+        "path": "config/usa/arm9/overlays/ov005/delinks.txt",
+        "sha256": "b52449267231f89a2257bfbe3fdb3cbf4886b163d391d40f178e0d27638b6699",
+        "bytes": 7707
+      },
+      "after_sha256": "ef721a284ceb925786522992fc516505123d45e3b27f79ff47adfb742a7f5129",
+      "projected_path": "config/usa/arm9/overlays/ov005/delinks.txt",
+      "edits": [
+        {
+          "offset": 456,
+          "line": 11,
+          "old": "func_ov005_0213307c",
+          "new": "AuctionSub_DeactivateSpriteEntry"
+        },
+        {
+          "offset": 1502,
+          "line": 51,
+          "old": "func_ov005_02133614",
+          "new": "AuctionSub_DrawActionChoiceRow"
+        },
+        {
+          "offset": 1803,
+          "line": 63,
+          "old": "func_ov005_02134778",
+          "new": "AuctionSub_DestroyRecordedTextObjects"
+        },
+        {
+          "offset": 1993,
+          "line": 71,
+          "old": "func_ov005_021344ec",
+          "new": "AuctionSub_PrepareInfoWindowsAndMessage"
+        },
+        {
+          "offset": 2468,
+          "line": 91,
+          "old": "func_ov005_0213402c",
+          "new": "AuctionSub_CreateThreeChoiceWindow"
+        },
+        {
+          "offset": 4723,
+          "line": 183,
+          "old": "func_ov005_02133038",
+          "new": "AuctionSub_DeactivateMatchingSprites"
+        },
+        {
+          "offset": 5516,
+          "line": 215,
+          "old": "func_ov005_02133f18",
+          "new": "AuctionSub_UpdateChoiceHelpState"
+        },
+        {
+          "offset": 6230,
+          "line": 243,
+          "old": "func_ov005_02132fc0",
+          "new": "AuctionSub_FindInactiveSpriteEntry"
+        },
+        {
+          "offset": 6521,
+          "line": 255,
+          "old": "func_ov005_02133bd8",
+          "new": "AuctionSub_RunActionChoiceList"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+        "sha256": "390654ca099589d71ae465e2e3af2a9b50ae181eb8b97a6e76af8ad9a08b7bc5",
+        "bytes": 6096
+      },
+      "after_sha256": "21382bae1fc84ceeda266bc87987cad983c0a14d96747f39a263b9715db751ed",
+      "projected_path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "edits": [
+        {
+          "offset": 0,
+          "line": 1,
+          "old": "func_ov005_02132fc0",
+          "new": "AuctionSub_FindInactiveSpriteEntry"
+        },
+        {
+          "offset": 144,
+          "line": 3,
+          "old": "func_ov005_02133038",
+          "new": "AuctionSub_DeactivateMatchingSprites"
+        },
+        {
+          "offset": 209,
+          "line": 4,
+          "old": "func_ov005_0213307c",
+          "new": "AuctionSub_DeactivateSpriteEntry"
+        },
+        {
+          "offset": 1032,
+          "line": 15,
+          "old": "func_ov005_02133614",
+          "new": "AuctionSub_DrawActionChoiceRow"
+        },
+        {
+          "offset": 1185,
+          "line": 17,
+          "old": "func_ov005_02133bd8",
+          "new": "AuctionSub_RunActionChoiceList"
+        },
+        {
+          "offset": 1251,
+          "line": 18,
+          "old": "func_ov005_02133f18",
+          "new": "AuctionSub_UpdateChoiceHelpState"
+        },
+        {
+          "offset": 1317,
+          "line": 19,
+          "old": "func_ov005_0213402c",
+          "new": "AuctionSub_CreateThreeChoiceWindow"
+        },
+        {
+          "offset": 1595,
+          "line": 23,
+          "old": "func_ov005_021344ec",
+          "new": "AuctionSub_PrepareInfoWindowsAndMessage"
+        },
+        {
+          "offset": 1818,
+          "line": 26,
+          "old": "func_ov005_02134778",
+          "new": "AuctionSub_DestroyRecordedTextObjects"
+        },
+        {
+          "offset": 5526,
+          "line": 81,
+          "old": "data_ov005_02138d40",
+          "new": "gAuctionSubChoiceHelpMessageIds"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/AuctionSub_HandleActionChoiceListMessage.c",
+        "sha256": "63616ba02ff8e41f4d822fdfb863244b479c08743a3a6238d682806ce8f8e70e",
+        "bytes": 4493
+      },
+      "after_sha256": "02a2a32570c2457d1a0e6ae0acc3685d55f700542470c1f09a55d6429ab6edf7",
+      "projected_path": "src/ov005/AuctionSub_HandleActionChoiceListMessage.c",
+      "edits": [
+        {
+          "offset": 1378,
+          "line": 35,
+          "old": "func_ov005_02133614",
+          "new": "AuctionSub_DrawActionChoiceRow"
+        },
+        {
+          "offset": 2313,
+          "line": 69,
+          "old": "func_ov005_02133614",
+          "new": "AuctionSub_DrawActionChoiceRow"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/AuctionSub_Main.c",
+        "sha256": "97d147e5da3416a62b516e7d63ac80f795c37e9e614c2d4af67227fbd3aee0f0",
+        "bytes": 3301
+      },
+      "after_sha256": "ef5c0d48d5985664c393fca89678f2b9c21d79a5d4604a8f1b28f96f7b75cdb8",
+      "projected_path": "src/ov005/AuctionSub_Main.c",
+      "edits": [
+        {
+          "offset": 1053,
+          "line": 27,
+          "old": "func_ov005_02133bd8",
+          "new": "AuctionSub_RunActionChoiceList"
+        },
+        {
+          "offset": 2572,
+          "line": 69,
+          "old": "func_ov005_02133bd8",
+          "new": "AuctionSub_RunActionChoiceList"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/AuctionSub_QueueSprite.c",
+        "sha256": "424cfc3ff932603b220b0fe9d1c7b5056ed7a5ef9aec144665a87d284b4bb2ad",
+        "bytes": 290
+      },
+      "after_sha256": "d7888b22a201ceff303acc7046a358843c05d2c9091b74a7263bb667ba3ae408",
+      "projected_path": "src/ov005/AuctionSub_QueueSprite.c",
+      "edits": [
+        {
+          "offset": 31,
+          "line": 3,
+          "old": "func_ov005_02132fc0",
+          "new": "AuctionSub_FindInactiveSpriteEntry"
+        },
+        {
+          "offset": 135,
+          "line": 7,
+          "old": "func_ov005_02132fc0",
+          "new": "AuctionSub_FindInactiveSpriteEntry"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/AuctionSub_RunInitialChoiceSequence.c",
+        "sha256": "6eb5b37998d7ce22d308eb36a2d75c88da46d8d62b3092afa952236a739243ec",
+        "bytes": 1414
+      },
+      "after_sha256": "447c28fe57e83d2ddd0e8a730fb614949e316fb201fc058b5095db65d9d5a94b",
+      "projected_path": "src/ov005/AuctionSub_RunInitialChoiceSequence.c",
+      "edits": [
+        {
+          "offset": 195,
+          "line": 7,
+          "old": "func_ov005_021344ec",
+          "new": "AuctionSub_PrepareInfoWindowsAndMessage"
+        },
+        {
+          "offset": 501,
+          "line": 15,
+          "old": "func_ov005_0213402c",
+          "new": "AuctionSub_CreateThreeChoiceWindow"
+        },
+        {
+          "offset": 706,
+          "line": 24,
+          "old": "func_ov005_021344ec",
+          "new": "AuctionSub_PrepareInfoWindowsAndMessage"
+        },
+        {
+          "offset": 1266,
+          "line": 45,
+          "old": "func_ov005_0213402c",
+          "new": "AuctionSub_CreateThreeChoiceWindow"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/AuctionSub_Shutdown.c",
+        "sha256": "e706fef916b9fedf0d38cf69f42cf6648720afcce2c18af55143499449939d54",
+        "bytes": 2777
+      },
+      "after_sha256": "4e9ffdc49d4d5440e180df764d38b9c1d2ef86f93dbcbcdf134fe134bf29f737",
+      "projected_path": "src/ov005/AuctionSub_Shutdown.c",
+      "edits": [
+        {
+          "offset": 457,
+          "line": 15,
+          "old": "func_ov005_02134778",
+          "new": "AuctionSub_DestroyRecordedTextObjects"
+        },
+        {
+          "offset": 2140,
+          "line": 70,
+          "old": "func_ov005_02134778",
+          "new": "AuctionSub_DestroyRecordedTextObjects"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/func_ov005_02132fc0.c",
+        "sha256": "34e9a85c5f66187abc18a832c63ae80b4574a63b342cd1ef5f83443348c898da",
+        "bytes": 380
+      },
+      "after_sha256": "d87ce18c815a8cd45725ed3c76e351afcd83099d6230a9f7997d2ec4309a6db9",
+      "projected_path": "src/ov005/AuctionSub_FindInactiveSpriteEntry.c",
+      "edits": [
+        {
+          "offset": 144,
+          "line": 8,
+          "old": "func_ov005_02132fc0",
+          "new": "AuctionSub_FindInactiveSpriteEntry"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/func_ov005_02133038.c",
+        "sha256": "0c7df01f512034fd421c4919dab93183ed0cc543d0dba0d30b19ee16cc6ba47f",
+        "bytes": 394
+      },
+      "after_sha256": "fe4ce4ebcbf8c5dba219d90cbe8f204936e123946e36e4775430a15a0c958fe8",
+      "projected_path": "src/ov005/AuctionSub_DeactivateMatchingSprites.c",
+      "edits": [
+        {
+          "offset": 85,
+          "line": 6,
+          "old": "func_ov005_02133038",
+          "new": "AuctionSub_DeactivateMatchingSprites"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/func_ov005_0213307c.c",
+        "sha256": "9adb1726f185b75111fac869865b615e927e0366ebff1816b0d6825de471dc63",
+        "bytes": 68
+      },
+      "after_sha256": "8cae3b834b1084aaa0d38044937e410e1b368ed64009ec3d35c08b4732c2f0ea",
+      "projected_path": "src/ov005/AuctionSub_DeactivateSpriteEntry.c",
+      "edits": [
+        {
+          "offset": 25,
+          "line": 3,
+          "old": "func_ov005_0213307c",
+          "new": "AuctionSub_DeactivateSpriteEntry"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/func_ov005_02133614.c",
+        "sha256": "4e2959854c6fd4a1e03f2ab6440854c67935bac6d87d36d24f0ffe6f4be90899",
+        "bytes": 2664
+      },
+      "after_sha256": "9aebefd7f5a41b954532cdf0028f9e572d76ce961024e68381b47c60236fb1b2",
+      "projected_path": "src/ov005/AuctionSub_DrawActionChoiceRow.c",
+      "edits": [
+        {
+          "offset": 811,
+          "line": 29,
+          "old": "func_ov005_02133614",
+          "new": "AuctionSub_DrawActionChoiceRow"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/func_ov005_02133bd8.c",
+        "sha256": "170c79c6359b7594a3161a38fbf285104e2f0d500fbc4bc19242f9ee37126ec9",
+        "bytes": 3854
+      },
+      "after_sha256": "34d3b1902a2a71a5dde7ce1b3ca48f606d616d17a89cd57c6421632c3e2c1260",
+      "projected_path": "src/ov005/AuctionSub_RunActionChoiceList.c",
+      "edits": [
+        {
+          "offset": 766,
+          "line": 23,
+          "old": "func_ov005_02133bd8",
+          "new": "AuctionSub_RunActionChoiceList"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/func_ov005_02133f18.c",
+        "sha256": "846c100c080640d0a231efcc2f3da686ad74e5a4e23eea99dac8d013dad12422",
+        "bytes": 1392
+      },
+      "after_sha256": "2a8090d812f52cd7fc308b02abd93766c7ec6a6f816ea9a69bd4df9704711061",
+      "projected_path": "src/ov005/AuctionSub_UpdateChoiceHelpState.c",
+      "edits": [
+        {
+          "offset": 154,
+          "line": 7,
+          "old": "data_ov005_02138d40",
+          "new": "gAuctionSubChoiceHelpMessageIds"
+        },
+        {
+          "offset": 380,
+          "line": 16,
+          "old": "func_ov005_02133f18",
+          "new": "AuctionSub_UpdateChoiceHelpState"
+        },
+        {
+          "offset": 445,
+          "line": 22,
+          "old": "data_ov005_02138d40",
+          "new": "gAuctionSubChoiceHelpMessageIds"
+        },
+        {
+          "offset": 482,
+          "line": 23,
+          "old": "data_ov005_02138d40",
+          "new": "gAuctionSubChoiceHelpMessageIds"
+        },
+        {
+          "offset": 874,
+          "line": 40,
+          "old": "data_ov005_02138d40",
+          "new": "gAuctionSubChoiceHelpMessageIds"
+        },
+        {
+          "offset": 965,
+          "line": 44,
+          "old": "data_ov005_02138d40",
+          "new": "gAuctionSubChoiceHelpMessageIds"
+        },
+        {
+          "offset": 1060,
+          "line": 48,
+          "old": "data_ov005_02138d40",
+          "new": "gAuctionSubChoiceHelpMessageIds"
+        },
+        {
+          "offset": 1130,
+          "line": 51,
+          "old": "data_ov005_02138d40",
+          "new": "gAuctionSubChoiceHelpMessageIds"
+        },
+        {
+          "offset": 1274,
+          "line": 57,
+          "old": "data_ov005_02138d40",
+          "new": "gAuctionSubChoiceHelpMessageIds"
+        },
+        {
+          "offset": 1315,
+          "line": 58,
+          "old": "data_ov005_02138d40",
+          "new": "gAuctionSubChoiceHelpMessageIds"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/func_ov005_0213402c.c",
+        "sha256": "0a79436c98cb290d29fc336588046c380c24af8dc98d32e3d9f45c17a60557bd",
+        "bytes": 1660
+      },
+      "after_sha256": "8bfec2dff4c352ac13ae277afc1b1d9977036dad0d0077cba97c378532647aec",
+      "projected_path": "src/ov005/AuctionSub_CreateThreeChoiceWindow.c",
+      "edits": [
+        {
+          "offset": 554,
+          "line": 30,
+          "old": "func_ov005_02133f18",
+          "new": "AuctionSub_UpdateChoiceHelpState"
+        },
+        {
+          "offset": 711,
+          "line": 35,
+          "old": "func_ov005_0213402c",
+          "new": "AuctionSub_CreateThreeChoiceWindow"
+        },
+        {
+          "offset": 1413,
+          "line": 69,
+          "old": "func_ov005_02133f18",
+          "new": "AuctionSub_UpdateChoiceHelpState"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/func_ov005_021344ec.c",
+        "sha256": "8dee54a631e8e39e09e1496bf169262f322acd86f1c0401e406d3c2e93ba88d4",
+        "bytes": 1287
+      },
+      "after_sha256": "337f3fe149cf4849e66e949068f94e3bef31b15801178dade55a5b125ec9a4ad",
+      "projected_path": "src/ov005/AuctionSub_PrepareInfoWindowsAndMessage.c",
+      "edits": [
+        {
+          "offset": 560,
+          "line": 25,
+          "old": "func_ov005_021344ec",
+          "new": "AuctionSub_PrepareInfoWindowsAndMessage"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/func_ov005_02134778.c",
+        "sha256": "6aaa04729a2969f796b2ac1e51a431eac21cea65b439717082b02fd71ff8270d",
+        "bytes": 666
+      },
+      "after_sha256": "9645cdc7aa953b3bdeecd078685a3475b187bf27766b7064e14892d239e1cf88",
+      "projected_path": "src/ov005/AuctionSub_DestroyRecordedTextObjects.c",
+      "edits": [
+        {
+          "offset": 122,
+          "line": 7,
+          "old": "func_ov005_02134778",
+          "new": "AuctionSub_DestroyRecordedTextObjects"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/func_ov005_02135004.c",
+        "sha256": "21528c8729ed01195ebdd334370573cff5c741a451e0fbb33d005fe00b5c195f",
+        "bytes": 5966
+      },
+      "after_sha256": "499cd7ce8e625a6ee556f45d7de61f9eeb9515ab3412564a6349652433ac7364",
+      "projected_path": "src/ov005/func_ov005_02135004.c",
+      "edits": [
+        {
+          "offset": 272,
+          "line": 11,
+          "old": "func_ov005_02133038",
+          "new": "AuctionSub_DeactivateMatchingSprites"
+        },
+        {
+          "offset": 310,
+          "line": 12,
+          "old": "func_ov005_02134778",
+          "new": "AuctionSub_DestroyRecordedTextObjects"
+        },
+        {
+          "offset": 1484,
+          "line": 53,
+          "old": "func_ov005_02133038",
+          "new": "AuctionSub_DeactivateMatchingSprites"
+        },
+        {
+          "offset": 1512,
+          "line": 54,
+          "old": "func_ov005_02134778",
+          "new": "AuctionSub_DestroyRecordedTextObjects"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/func_ov005_021364c8.c",
+        "sha256": "a5e84fe6b9e7e546536a7b18740e5e70c980b4886f7cd0be1c42dcd2ce3569ad",
+        "bytes": 4691
+      },
+      "after_sha256": "5904f96beec424a811081847b1fb98074b8ad50a66484b25d414095c917c3ddb",
+      "projected_path": "src/ov005/func_ov005_021364c8.c",
+      "edits": [
+        {
+          "offset": 324,
+          "line": 16,
+          "old": "data_ov005_02138d40",
+          "new": "gAuctionSubChoiceHelpMessageIds"
+        },
+        {
+          "offset": 1018,
+          "line": 34,
+          "old": "func_ov005_0213402c",
+          "new": "AuctionSub_CreateThreeChoiceWindow"
+        },
+        {
+          "offset": 1817,
+          "line": 63,
+          "old": "data_ov005_02138d40",
+          "new": "gAuctionSubChoiceHelpMessageIds"
+        },
+        {
+          "offset": 3452,
+          "line": 117,
+          "old": "func_ov005_0213402c",
+          "new": "AuctionSub_CreateThreeChoiceWindow"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/func_ov005_02136afc.c",
+        "sha256": "ce5ada6d494d086a11c6722a3111c7937edfff634ebd32bf8f72371ab9bccc56",
+        "bytes": 787
+      },
+      "after_sha256": "120a32c77c8fe32f6b3209a973010279f493547f317152f949c10d0097084e5b",
+      "projected_path": "src/ov005/func_ov005_02136afc.c",
+      "edits": [
+        {
+          "offset": 197,
+          "line": 7,
+          "old": "func_ov005_0213402c",
+          "new": "AuctionSub_CreateThreeChoiceWindow"
+        },
+        {
+          "offset": 274,
+          "line": 9,
+          "old": "func_ov005_021344ec",
+          "new": "AuctionSub_PrepareInfoWindowsAndMessage"
+        },
+        {
+          "offset": 504,
+          "line": 17,
+          "old": "func_ov005_0213402c",
+          "new": "AuctionSub_CreateThreeChoiceWindow"
+        },
+        {
+          "offset": 553,
+          "line": 18,
+          "old": "func_ov005_021344ec",
+          "new": "AuctionSub_PrepareInfoWindowsAndMessage"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/func_ov005_02137b14.c",
+        "sha256": "403d827e8773ddc286391e2f83086fb2c33b99511accfa6c11d69c7bcfadac26",
+        "bytes": 595
+      },
+      "after_sha256": "51c8bc46c6d246c942094456a9f5aa23144f270ba3ec63e58701d470478bd8c5",
+      "projected_path": "src/ov005/func_ov005_02137b14.c",
+      "edits": [
+        {
+          "offset": 135,
+          "line": 5,
+          "old": "func_ov005_0213307c",
+          "new": "AuctionSub_DeactivateSpriteEntry"
+        },
+        {
+          "offset": 555,
+          "line": 22,
+          "old": "func_ov005_0213307c",
+          "new": "AuctionSub_DeactivateSpriteEntry"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "before": {
+        "path": "src/ov005/func_ov005_02137bdc.c",
+        "sha256": "68894fec257344abe851ca57bc3c64fff9300da941d94d39c1a7dcb347971eea",
+        "bytes": 11715
+      },
+      "after_sha256": "86d76df6c5404b3b839b6efca5a162ec8b9824f4b07d09348b8d23d7a728bfb9",
+      "projected_path": "src/ov005/func_ov005_02137bdc.c",
+      "edits": [
+        {
+          "offset": 461,
+          "line": 14,
+          "old": "func_ov005_021344ec",
+          "new": "AuctionSub_PrepareInfoWindowsAndMessage"
+        },
+        {
+          "offset": 1711,
+          "line": 45,
+          "old": "func_ov005_0213402c",
+          "new": "AuctionSub_CreateThreeChoiceWindow"
+        },
+        {
+          "offset": 2281,
+          "line": 66,
+          "old": "func_ov005_021344ec",
+          "new": "AuctionSub_PrepareInfoWindowsAndMessage"
+        },
+        {
+          "offset": 11609,
+          "line": 341,
+          "old": "func_ov005_0213402c",
+          "new": "AuctionSub_CreateThreeChoiceWindow"
+        }
+      ],
+      "inverse_exact": true
+    }
+  ],
+  "Root_independent_projection": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_root_projection.json",
+    "sha256": "b9eb518a8873b1ca075489bcd5bef497b345a6a1333caa6c2f231c6199d8fe3e",
+    "bytes": 7466
+  },
+  "counts": {
+    "paths": 21,
+    "source_paths": 19,
+    "source_identifier_edits": 50,
+    "all_identifier_edits": 69,
+    "moves": 9
+  },
+  "no_proposed_sources_written": true,
+  "all_other_bytes_exact": true
+}

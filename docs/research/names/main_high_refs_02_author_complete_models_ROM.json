@@ -1,0 +1,4456 @@
+{
+  "status": "PASS22_COMPLETE_CURRENT_NATIVE_MODELS_AND_ORIGINAL_QUALIFIED_REFS",
+  "models": [
+    {
+      "owner": "func_02031d30",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/func_02031d30.c",
+        "sha256": "6164abc5da897193b4807cf2a8c35c07012144beb9b1d7e33fad19792fe7c22d",
+        "bytes": 291
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/func_02031d30.c",
+        "sha256": "6164abc5da897193b4807cf2a8c35c07012144beb9b1d7e33fad19792fe7c22d",
+        "bytes": 291
+      },
+      "module": "main",
+      "address": "0x2031d30",
+      "code_bytes": 36,
+      "original_code_sha256": "5eeba782d3adc431f3bbb519da2cd56866b278308b7a17f9283c8c8c6100fe13",
+      "qualified_outgoing": [
+        {
+          "source": "func_02031d30",
+          "source_module": "main",
+          "site": "0x2031d38",
+          "word": "0xebfffda4",
+          "kind": "arm_call",
+          "target": "EfxElement_UpdateCommonState",
+          "target_module": "main",
+          "target_address": "0x20313d0",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_02031d30",
+          "source_module": "main",
+          "site": "0x2031d48",
+          "word": "0xeb000001",
+          "kind": "arm_call",
+          "target": "EfxElement_RefreshTransformedPosition",
+          "target_module": "main",
+          "target_address": "0x2031d54",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_02048a3c",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/func_02048a3c.c",
+        "sha256": "d49d4c66a8fadad99b1677e73ef2450b5d5491e761493df234ab251385e990e8",
+        "bytes": 171
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/func_02048a3c.c",
+        "sha256": "d49d4c66a8fadad99b1677e73ef2450b5d5491e761493df234ab251385e990e8",
+        "bytes": 171
+      },
+      "module": "main",
+      "address": "0x2048a3c",
+      "code_bytes": 44,
+      "original_code_sha256": "8c9b917030229a1934122db59ccef7ecfed2b757c355ab200fe105c285b189c9",
+      "qualified_outgoing": [
+        {
+          "source": "func_02048a3c",
+          "source_module": "main",
+          "site": "0x2048a48",
+          "word": "0xeb020a5b",
+          "kind": "arm_call",
+          "target": "ItemData_GetRecord",
+          "target_module": "main",
+          "target_address": "0x20cb3bc",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0204925c",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/func_0204925c.c",
+        "sha256": "b78bb10003d401d04765b95723ec4f96f351bbe4f9e9a0c278d474b58d777719",
+        "bytes": 99
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/func_0204925c.c",
+        "sha256": "b78bb10003d401d04765b95723ec4f96f351bbe4f9e9a0c278d474b58d777719",
+        "bytes": 99
+      },
+      "module": "main",
+      "address": "0x204925c",
+      "code_bytes": 16,
+      "original_code_sha256": "a6c2e267451ea1797971a490fe07d66af107b7e08961a6b8c23a61201959a98e",
+      "qualified_outgoing": [
+        {
+          "source": "func_0204925c",
+          "source_module": "main",
+          "site": "0x2049268",
+          "word": "0x2126000",
+          "kind": "load",
+          "target": "gFrameCounter",
+          "target_module": "main",
+          "target_address": "0x2126000",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0204b47c",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/func_0204b47c.c",
+        "sha256": "72f2e81a179b332c913db9296a2956d8ab6512c9b2f00947a6a4654c691c0206",
+        "bytes": 68
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/func_0204b47c.c",
+        "sha256": "72f2e81a179b332c913db9296a2956d8ab6512c9b2f00947a6a4654c691c0206",
+        "bytes": 68
+      },
+      "module": "main",
+      "address": "0x204b47c",
+      "code_bytes": 16,
+      "original_code_sha256": "cea8313ed53b0576d922130eff78998086c8e827ac41d995e57d0571689a18b4",
+      "qualified_outgoing": []
+    },
+    {
+      "owner": "func_0204d720",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/func_0204d720.c",
+        "sha256": "3e70ee080c807967a9a4a2a360a0dc97b2a8189eec35eaa7eefd522652b31521",
+        "bytes": 382
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/func_0204d720.c",
+        "sha256": "3e70ee080c807967a9a4a2a360a0dc97b2a8189eec35eaa7eefd522652b31521",
+        "bytes": 382
+      },
+      "module": "main",
+      "address": "0x204d720",
+      "code_bytes": 68,
+      "original_code_sha256": "b9ee0b0a56a64307847f35bf1d824ea9684f0689f620e26b6440dc7c40ec3bc1",
+      "qualified_outgoing": [
+        {
+          "source": "func_0204d720",
+          "source_module": "main",
+          "site": "0x204d744",
+          "word": "0xeb00df32",
+          "kind": "arm_call",
+          "target": "Text_GetLineWidth",
+          "target_module": "main",
+          "target_address": "0x2085414",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_0204d720",
+          "source_module": "main",
+          "site": "0x204d760",
+          "word": "0x21299d0",
+          "kind": "load",
+          "target": "gTextObjectLists",
+          "target_module": "main",
+          "target_address": "0x21299d0",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_02057354",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/func_02057354.c",
+        "sha256": "5ef70cceb4be07d5ef62a50dc069880482ce636340ccc8d448e9f0f827c76d6b",
+        "bytes": 486
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/func_02057354.c",
+        "sha256": "5ef70cceb4be07d5ef62a50dc069880482ce636340ccc8d448e9f0f827c76d6b",
+        "bytes": 486
+      },
+      "module": "main",
+      "address": "0x2057354",
+      "code_bytes": 92,
+      "original_code_sha256": "c02f1428e3bfa559b880a9b7f34d653a41460e932ec32bbb2ae9ea9cba1c2020",
+      "qualified_outgoing": [
+        {
+          "source": "func_02057354",
+          "source_module": "main",
+          "site": "0x2057358",
+          "word": "0xebffef7c",
+          "kind": "arm_call",
+          "target": "Obj_FindById",
+          "target_module": "main",
+          "target_address": "0x2053150",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_02057354",
+          "source_module": "main",
+          "site": "0x2057388",
+          "word": "0xeb00b0d6",
+          "kind": "arm_call",
+          "target": "GraphicsTransferQueue_ContainsTransfer",
+          "target_module": "main",
+          "target_address": "0x20836e8",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_02062d84",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/func_02062d84.c",
+        "sha256": "3d75ee1a345e2ca588e4225ac3f3228df4377ec3175fb36d6c27bbb8cf8e90f5",
+        "bytes": 612
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/func_02062d84.c",
+        "sha256": "3d75ee1a345e2ca588e4225ac3f3228df4377ec3175fb36d6c27bbb8cf8e90f5",
+        "bytes": 612
+      },
+      "module": "main",
+      "address": "0x2062d84",
+      "code_bytes": 116,
+      "original_code_sha256": "1c0195672d13a8a23e22d790689e63765e9ea6a0405365a81e7d14ab339e6cba",
+      "qualified_outgoing": [
+        {
+          "source": "func_02062d84",
+          "source_module": "main",
+          "site": "0x2062d98",
+          "word": "0xeb01a187",
+          "kind": "arm_call",
+          "target": "ItemData_GetRecord",
+          "target_module": "main",
+          "target_address": "0x20cb3bc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_02062d84",
+          "source_module": "main",
+          "site": "0x2062da4",
+          "word": "0xeb01a184",
+          "kind": "arm_call",
+          "target": "ItemData_GetRecord",
+          "target_module": "main",
+          "target_address": "0x20cb3bc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_02062d84",
+          "source_module": "main",
+          "site": "0x2062ddc",
+          "word": "0xebffee5c",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationLayerVisible",
+          "target_module": "main",
+          "target_address": "0x205e754",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_02062d84",
+          "source_module": "main",
+          "site": "0x2062df0",
+          "word": "0xebffee57",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationLayerVisible",
+          "target_module": "main",
+          "target_address": "0x205e754",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0206da64",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/func_0206da64.c",
+        "sha256": "054e4c31ac8dc140d514616f3f0cb421bed6c4cf389d3d7d20cab3c792078b2d",
+        "bytes": 263
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/func_0206da64.c",
+        "sha256": "054e4c31ac8dc140d514616f3f0cb421bed6c4cf389d3d7d20cab3c792078b2d",
+        "bytes": 263
+      },
+      "module": "main",
+      "address": "0x206da64",
+      "code_bytes": 60,
+      "original_code_sha256": "c89999dd3ab3c22ff36ffaac076b70b9e26767e3f45e3f7fcbf8294ad985f7d4",
+      "qualified_outgoing": [
+        {
+          "source": "func_0206da64",
+          "source_module": "main",
+          "site": "0x206da6c",
+          "word": "0xebffe61e",
+          "kind": "arm_call",
+          "target": "Battle_GetContext",
+          "target_module": "main",
+          "target_address": "0x20672ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_0206da64",
+          "source_module": "main",
+          "site": "0x206da7c",
+          "word": "0xebffbf69",
+          "kind": "arm_call",
+          "target": "UnitActor_FindByUnit",
+          "target_module": "main",
+          "target_address": "0x205d828",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "EfxElement_UpdateByKind",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/EfxElement_UpdateByKind.c",
+        "sha256": "fdaf307b8cdd59603864af37fc983fb977daeff4f68f5cc0a828e514926ad48d",
+        "bytes": 1656
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/EfxElement_UpdateByKind.c",
+        "sha256": "fdaf307b8cdd59603864af37fc983fb977daeff4f68f5cc0a828e514926ad48d",
+        "bytes": 1656
+      },
+      "module": "main",
+      "address": "0x2031860",
+      "code_bytes": 260,
+      "original_code_sha256": "a45395cf0cc5d463f224d3ff93bacc36de0a2defa80f4f71da6bfb9112f6acab",
+      "qualified_outgoing": [
+        {
+          "source": "EfxElement_UpdateByKind",
+          "source_module": "main",
+          "site": "0x20318fc",
+          "word": "0xebfffeb3",
+          "kind": "arm_call",
+          "target": "EfxElement_UpdateCommonState",
+          "target_module": "main",
+          "target_address": "0x20313d0",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateByKind",
+          "source_module": "main",
+          "site": "0x2031904",
+          "word": "0xeb0007a5",
+          "kind": "arm_call",
+          "target": "func_020337a0",
+          "target_module": "main",
+          "target_address": "0x20337a0",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateByKind",
+          "source_module": "main",
+          "site": "0x203190c",
+          "word": "0xeb0004eb",
+          "kind": "arm_call",
+          "target": "func_02032cc0",
+          "target_module": "main",
+          "target_address": "0x2032cc0",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateByKind",
+          "source_module": "main",
+          "site": "0x2031914",
+          "word": "0xeb000105",
+          "kind": "arm_call",
+          "target": "func_02031d30",
+          "target_module": "main",
+          "target_address": "0x2031d30",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateByKind",
+          "source_module": "main",
+          "site": "0x203191c",
+          "word": "0xeb003d8d",
+          "kind": "arm_call",
+          "target": "func_02040f58",
+          "target_module": "main",
+          "target_address": "0x2040f58",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateByKind",
+          "source_module": "main",
+          "site": "0x2031924",
+          "word": "0xeb02d9ae",
+          "kind": "arm_call",
+          "target": "func_020e7fe4",
+          "target_module": "main",
+          "target_address": "0x20e7fe4",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateByKind",
+          "source_module": "main",
+          "site": "0x203192c",
+          "word": "0xeb0063a1",
+          "kind": "arm_call",
+          "target": "func_0204a7b8",
+          "target_module": "main",
+          "target_address": "0x204a7b8",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateByKind",
+          "source_module": "main",
+          "site": "0x2031934",
+          "word": "0xeb028148",
+          "kind": "arm_call",
+          "target": "func_020d1e5c",
+          "target_module": "main",
+          "target_address": "0x20d1e5c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateByKind",
+          "source_module": "main",
+          "site": "0x203193c",
+          "word": "0xeb02935d",
+          "kind": "arm_call",
+          "target": "func_020d66b8",
+          "target_module": "main",
+          "target_address": "0x20d66b8",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateByKind",
+          "source_module": "main",
+          "site": "0x2031944",
+          "word": "0xeb0294f7",
+          "kind": "arm_call",
+          "target": "func_020d6d28",
+          "target_module": "main",
+          "target_address": "0x20d6d28",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateByKind",
+          "source_module": "main",
+          "site": "0x203194c",
+          "word": "0xeb02fa70",
+          "kind": "arm_call",
+          "target": "func_020f0314",
+          "target_module": "main",
+          "target_address": "0x20f0314",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateByKind",
+          "source_module": "main",
+          "site": "0x2031954",
+          "word": "0xeb0320e6",
+          "kind": "arm_call",
+          "target": "func_020f9cf4",
+          "target_module": "main",
+          "target_address": "0x20f9cf4",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "EfxElement_UpdateCommonState",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/EfxElement_UpdateCommonState.c",
+        "sha256": "e91af073e58bc66c7ee845b1feef2c2e25108ff398c203236777abe9ed35219a",
+        "bytes": 4722
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/EfxElement_UpdateCommonState.c",
+        "sha256": "e91af073e58bc66c7ee845b1feef2c2e25108ff398c203236777abe9ed35219a",
+        "bytes": 4722
+      },
+      "module": "main",
+      "address": "0x20313d0",
+      "code_bytes": 764,
+      "original_code_sha256": "465c800ff53ff3e3430fa1f93a2a267fc90809adb6d1a2978314e83a0cc576ff",
+      "qualified_outgoing": [
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x203143c",
+          "word": "0xebfff9f4",
+          "kind": "arm_call",
+          "target": "EfxNode_ProcessActivationSlots",
+          "target_module": "main",
+          "target_address": "0x202fc14",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x2031448",
+          "word": "0xeb00019b",
+          "kind": "arm_call",
+          "target": "EfxElement_Release",
+          "target_module": "main",
+          "target_address": "0x2031abc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x20314b0",
+          "word": "0xebff4602",
+          "kind": "arm_call",
+          "target": "FX_ModS32",
+          "target_module": "main",
+          "target_address": "0x2002cc0",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x20314d4",
+          "word": "0xebff36c6",
+          "kind": "arm_call",
+          "target": "Curve_EvaluateChannel",
+          "target_module": "ov000",
+          "target_address": "0x1ffeff4",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x20314f0",
+          "word": "0xebff36bf",
+          "kind": "arm_call",
+          "target": "Curve_EvaluateChannel",
+          "target_module": "ov000",
+          "target_address": "0x1ffeff4",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x2031508",
+          "word": "0xebff36b9",
+          "kind": "arm_call",
+          "target": "Curve_EvaluateChannel",
+          "target_module": "ov000",
+          "target_address": "0x1ffeff4",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x2031530",
+          "word": "0xebff458a",
+          "kind": "arm_call",
+          "target": "FX_Div",
+          "target_module": "main",
+          "target_address": "0x2002b60",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x2031558",
+          "word": "0xebff34fb",
+          "kind": "arm_call",
+          "target": "Vec3_AddTo",
+          "target_module": "ov000",
+          "target_address": "0x1ffe94c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x2031568",
+          "word": "0xebff33b5",
+          "kind": "arm_call",
+          "target": "func_ov000_01ffe444",
+          "target_module": "ov000",
+          "target_address": "0x1ffe444",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x2031574",
+          "word": "0xebff34f4",
+          "kind": "arm_call",
+          "target": "Vec3_AddTo",
+          "target_module": "ov000",
+          "target_address": "0x1ffe94c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x2031580",
+          "word": "0xebff33c5",
+          "kind": "arm_call",
+          "target": "func_ov000_01ffe49c",
+          "target_module": "ov000",
+          "target_address": "0x1ffe49c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x203158c",
+          "word": "0xebff34ee",
+          "kind": "arm_call",
+          "target": "Vec3_AddTo",
+          "target_module": "ov000",
+          "target_address": "0x1ffe94c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x2031598",
+          "word": "0xebff34eb",
+          "kind": "arm_call",
+          "target": "Vec3_AddTo",
+          "target_module": "ov000",
+          "target_address": "0x1ffe94c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x20315a4",
+          "word": "0xebff34e8",
+          "kind": "arm_call",
+          "target": "Vec3_AddTo",
+          "target_module": "ov000",
+          "target_address": "0x1ffe94c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x20315b0",
+          "word": "0xebff34e5",
+          "kind": "arm_call",
+          "target": "Vec3_AddTo",
+          "target_module": "ov000",
+          "target_address": "0x1ffe94c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x203160c",
+          "word": "0xebffdea8",
+          "kind": "arm_call",
+          "target": "EfxTransform_Find",
+          "target_module": "main",
+          "target_address": "0x20290b4",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x2031620",
+          "word": "0xebff600a",
+          "kind": "arm_call",
+          "target": "MI_CpuCopy8",
+          "target_module": "main",
+          "target_address": "0x2009650",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x2031630",
+          "word": "0xebff6006",
+          "kind": "arm_call",
+          "target": "MI_CpuCopy8",
+          "target_module": "main",
+          "target_address": "0x2009650",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x2031654",
+          "word": "0xebfffa33",
+          "kind": "arm_call",
+          "target": "EfxNode_Find",
+          "target_module": "main",
+          "target_address": "0x202ff28",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x2031664",
+          "word": "0xebfff747",
+          "kind": "arm_call",
+          "target": "EfxNode_ContainsElement",
+          "target_module": "main",
+          "target_address": "0x202f388",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x20316ac",
+          "word": "0xeb000006",
+          "kind": "arm_call",
+          "target": "EfxElement_UpdatePositionHistory",
+          "target_module": "main",
+          "target_address": "0x20316cc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x20316b8",
+          "word": "0xebfff955",
+          "kind": "arm_call",
+          "target": "EfxNode_ProcessActivationSlots",
+          "target_module": "main",
+          "target_address": "0x202fc14",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_UpdateCommonState",
+          "source_module": "main",
+          "site": "0x20316c8",
+          "word": "0x2128b80",
+          "kind": "load",
+          "target": "data_02128b80",
+          "target_module": "main",
+          "target_address": "0x2128b80",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "EfxElement_RefreshTransformedPosition",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/EfxElement_RefreshTransformedPosition.c",
+        "sha256": "d426b65c96fd364ad61f8464edfab43d2b14d09c39b0256f9e459ad0e3976b6c",
+        "bytes": 705
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/EfxElement_RefreshTransformedPosition.c",
+        "sha256": "d426b65c96fd364ad61f8464edfab43d2b14d09c39b0256f9e459ad0e3976b6c",
+        "bytes": 705
+      },
+      "module": "main",
+      "address": "0x2031d54",
+      "code_bytes": 104,
+      "original_code_sha256": "e798a4daa8ad03fe5868d91112d419762355066ada340a53fb285f83e0378f3d",
+      "qualified_outgoing": [
+        {
+          "source": "EfxElement_RefreshTransformedPosition",
+          "source_module": "main",
+          "site": "0x2031d7c",
+          "word": "0xebff32f2",
+          "kind": "arm_call",
+          "target": "Vec3_AddTo",
+          "target_module": "ov000",
+          "target_address": "0x1ffe94c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_RefreshTransformedPosition",
+          "source_module": "main",
+          "site": "0x2031d8c",
+          "word": "0xebff2d24",
+          "kind": "arm_call",
+          "target": "Mtx_SetCurrent",
+          "target_module": "ov000",
+          "target_address": "0x1ffd224",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "EfxElement_RefreshTransformedPosition",
+          "source_module": "main",
+          "site": "0x2031d98",
+          "word": "0xebff2d3f",
+          "kind": "arm_call",
+          "target": "Mtx_TransformPoint",
+          "target_module": "ov000",
+          "target_address": "0x1ffd29c",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "NameEntry_DeleteCharacter",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/ov012/NameEntry_DeleteCharacter.c",
+        "sha256": "b11e2cf55d316e0b250e624ff2b6ca8a305fe36f89aec6066fe92bc51da5551d",
+        "bytes": 952
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/ov012/NameEntry_DeleteCharacter.c",
+        "sha256": "b11e2cf55d316e0b250e624ff2b6ca8a305fe36f89aec6066fe92bc51da5551d",
+        "bytes": 952
+      },
+      "module": "ov012",
+      "address": "0x2135bb4",
+      "code_bytes": 228,
+      "original_code_sha256": "0378d5e8d0db853b4340ae7000d3d0d1d17e099cfdb964a2fb02931b7b23c16f",
+      "qualified_outgoing": [
+        {
+          "source": "NameEntry_DeleteCharacter",
+          "source_module": "ov012",
+          "site": "0x2135be8",
+          "word": "0xebfc5623",
+          "kind": "arm_call",
+          "target": "func_0204b47c",
+          "target_module": "main",
+          "target_address": "0x204b47c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "NameEntry_DeleteCharacter",
+          "source_module": "ov012",
+          "site": "0x2135c28",
+          "word": "0xebfc53e6",
+          "kind": "arm_call",
+          "target": "Text_Copy",
+          "target_module": "main",
+          "target_address": "0x204abc8",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "NameEntry_DeleteCharacter",
+          "source_module": "ov012",
+          "site": "0x2135c44",
+          "word": "0xebfc53df",
+          "kind": "arm_call",
+          "target": "Text_Copy",
+          "target_module": "main",
+          "target_address": "0x204abc8",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "NameEntry_DeleteCharacter",
+          "source_module": "ov012",
+          "site": "0x2135c68",
+          "word": "0xebfc53d6",
+          "kind": "arm_call",
+          "target": "Text_Copy",
+          "target_module": "main",
+          "target_address": "0x204abc8",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "NameEntry_DeleteCharacter",
+          "source_module": "ov012",
+          "site": "0x2135c90",
+          "word": "0xebfdeee7",
+          "kind": "arm_call",
+          "target": "func_020b1834",
+          "target_module": "main",
+          "target_address": "0x20b1834",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "NameEntry_HasNonBlankSlot",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/ov012/NameEntry_HasNonBlankSlot.c",
+        "sha256": "ee7051da95f03a52fc46d98604edef2607f6d3d1b48baea156006cabdb22aa58",
+        "bytes": 314
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/ov012/NameEntry_HasNonBlankSlot.c",
+        "sha256": "ee7051da95f03a52fc46d98604edef2607f6d3d1b48baea156006cabdb22aa58",
+        "bytes": 314
+      },
+      "module": "ov012",
+      "address": "0x2135ca8",
+      "code_bytes": 64,
+      "original_code_sha256": "c60baf38a106c9a6d780aaf8f4bfa01f388ee5c152e0f70e36d0fb17a97a487b",
+      "qualified_outgoing": [
+        {
+          "source": "NameEntry_HasNonBlankSlot",
+          "source_module": "ov012",
+          "site": "0x2135cc0",
+          "word": "0xebfc55ed",
+          "kind": "arm_call",
+          "target": "func_0204b47c",
+          "target_module": "main",
+          "target_address": "0x204b47c",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "NameEntry_CommitText",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/ov012/NameEntry_CommitText.c",
+        "sha256": "45a0cc367ab5545cf2e97391b6cca5c13e3ba79409078f33b10886346bca04bd",
+        "bytes": 852
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/ov012/NameEntry_CommitText.c",
+        "sha256": "45a0cc367ab5545cf2e97391b6cca5c13e3ba79409078f33b10886346bca04bd",
+        "bytes": 852
+      },
+      "module": "ov012",
+      "address": "0x2135ce8",
+      "code_bytes": 208,
+      "original_code_sha256": "6f2af3b11fe875c7648fcecb43b6c64d75a3a6805656f98064d474718bebbabf",
+      "qualified_outgoing": [
+        {
+          "source": "NameEntry_CommitText",
+          "source_module": "ov012",
+          "site": "0x2135d14",
+          "word": "0xebfd358b",
+          "kind": "arm_call",
+          "target": "SaveData_GetMetadata",
+          "target_module": "main",
+          "target_address": "0x2083348",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "NameEntry_CommitText",
+          "source_module": "ov012",
+          "site": "0x2135d20",
+          "word": "0xebfd3588",
+          "kind": "arm_call",
+          "target": "SaveData_GetMetadata",
+          "target_module": "main",
+          "target_address": "0x2083348",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "NameEntry_CommitText",
+          "source_module": "ov012",
+          "site": "0x2135d38",
+          "word": "0xebfc55cf",
+          "kind": "arm_call",
+          "target": "func_0204b47c",
+          "target_module": "main",
+          "target_address": "0x204b47c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "NameEntry_CommitText",
+          "source_module": "ov012",
+          "site": "0x2135d68",
+          "word": "0xebfc55c3",
+          "kind": "arm_call",
+          "target": "func_0204b47c",
+          "target_module": "main",
+          "target_address": "0x204b47c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "NameEntry_CommitText",
+          "source_module": "ov012",
+          "site": "0x2135da4",
+          "word": "0xebfc53ad",
+          "kind": "arm_call",
+          "target": "Text_Concat",
+          "target_module": "main",
+          "target_address": "0x204ac60",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "Text_GetLineWidth",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/Text_GetLineWidth.c",
+        "sha256": "5e1f0916b937e52404fd8bd79881470c7c1c097f7cd1465041122d80484d2290",
+        "bytes": 524
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/Text_GetLineWidth.c",
+        "sha256": "5e1f0916b937e52404fd8bd79881470c7c1c097f7cd1465041122d80484d2290",
+        "bytes": 524
+      },
+      "module": "main",
+      "address": "0x2085414",
+      "code_bytes": 132,
+      "original_code_sha256": "4d1ff823da801b312d540fdb6f8eeebf8a672d3bf37f25265c2def81f4f819bc",
+      "qualified_outgoing": [
+        {
+          "source": "Text_GetLineWidth",
+          "source_module": "main",
+          "site": "0x2085444",
+          "word": "0xebffffb3",
+          "kind": "arm_call",
+          "target": "EventMessage_GetTokenAdvance",
+          "target_module": "main",
+          "target_address": "0x2085318",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Text_GetLineWidth",
+          "source_module": "main",
+          "site": "0x2085450",
+          "word": "0xebff153f",
+          "kind": "arm_call",
+          "target": "Text_IsControlCode",
+          "target_module": "main",
+          "target_address": "0x204a954",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Text_GetLineWidth",
+          "source_module": "main",
+          "site": "0x2085470",
+          "word": "0xebff153c",
+          "kind": "arm_call",
+          "target": "Text_ControlCodeEquals",
+          "target_module": "main",
+          "target_address": "0x204a968",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "Text_GetLineWidth",
+          "source_module": "main",
+          "site": "0x2085484",
+          "word": "0xebff1537",
+          "kind": "arm_call",
+          "target": "Text_ControlCodeEquals",
+          "target_module": "main",
+          "target_address": "0x204a968",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "WorldMap_UpdateEffectTransformsAndTextPosition",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/ov003/WorldMap_UpdateEffectTransformsAndTextPosition.c",
+        "sha256": "2b4857d52db9608074d66233555fe043789954fae57356cfca30e50d5dcca6a5",
+        "bytes": 3752
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/ov003/WorldMap_UpdateEffectTransformsAndTextPosition.c",
+        "sha256": "2b4857d52db9608074d66233555fe043789954fae57356cfca30e50d5dcca6a5",
+        "bytes": 3752
+      },
+      "module": "ov003",
+      "address": "0x21372b8",
+      "code_bytes": 640,
+      "original_code_sha256": "ac858e56b43188016c6ade46931b2be691208a97476d4e0375fe1c58eda69612",
+      "qualified_outgoing": [
+        {
+          "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+          "source_module": "ov003",
+          "site": "0x21372f8",
+          "word": "0xebfe6703",
+          "kind": "arm_call",
+          "target": "func_020d0f0c",
+          "target_module": "main",
+          "target_address": "0x20d0f0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+          "source_module": "ov003",
+          "site": "0x2137330",
+          "word": "0xebfe66f9",
+          "kind": "arm_call",
+          "target": "func_020d0f1c",
+          "target_module": "main",
+          "target_address": "0x20d0f1c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+          "source_module": "ov003",
+          "site": "0x2137338",
+          "word": "0xebfb288f",
+          "kind": "arm_call",
+          "target": "MTX_Identity43_",
+          "target_module": "main",
+          "target_address": "0x200157c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+          "source_module": "ov003",
+          "site": "0x2137384",
+          "word": "0xebfb8874",
+          "kind": "arm_call",
+          "target": "_fflt",
+          "target_module": "main",
+          "target_address": "0x201955c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+          "source_module": "ov003",
+          "site": "0x213738c",
+          "word": "0xebfb8896",
+          "kind": "arm_call",
+          "target": "_fmul",
+          "target_module": "main",
+          "target_address": "0x20195ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+          "source_module": "ov003",
+          "site": "0x2137390",
+          "word": "0xebfb8854",
+          "kind": "arm_call",
+          "target": "_ffix",
+          "target_module": "main",
+          "target_address": "0x20194e8",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+          "source_module": "ov003",
+          "site": "0x213739c",
+          "word": "0xebfb886e",
+          "kind": "arm_call",
+          "target": "_fflt",
+          "target_module": "main",
+          "target_address": "0x201955c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+          "source_module": "ov003",
+          "site": "0x21373a4",
+          "word": "0xebfb8890",
+          "kind": "arm_call",
+          "target": "_fmul",
+          "target_module": "main",
+          "target_address": "0x20195ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+          "source_module": "ov003",
+          "site": "0x21373a8",
+          "word": "0xebfb884e",
+          "kind": "arm_call",
+          "target": "_ffix",
+          "target_module": "main",
+          "target_address": "0x20194e8",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+          "source_module": "ov003",
+          "site": "0x2137460",
+          "word": "0xebfb284f",
+          "kind": "arm_call",
+          "target": "MTX_TransApply43",
+          "target_module": "main",
+          "target_address": "0x20015a4",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+          "source_module": "ov003",
+          "site": "0x2137480",
+          "word": "0xebfb2878",
+          "kind": "arm_call",
+          "target": "MTX_ScaleApply43",
+          "target_module": "main",
+          "target_address": "0x2001668",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+          "source_module": "ov003",
+          "site": "0x21374dc",
+          "word": "0xebfc588f",
+          "kind": "arm_call",
+          "target": "func_0204d720",
+          "target_module": "main",
+          "target_address": "0x204d720",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+          "source_module": "ov003",
+          "site": "0x2137524",
+          "word": "0xebfc5527",
+          "kind": "arm_call",
+          "target": "func_0204c9c8",
+          "target_module": "main",
+          "target_address": "0x204c9c8",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+          "source_module": "ov003",
+          "site": "0x2137530",
+          "word": "0x213f0a0",
+          "kind": "load",
+          "target": "gWorldMap",
+          "target_module": "ov003",
+          "target_address": "0x213f0a0",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "Obj_FindById",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/Obj_FindById.c",
+        "sha256": "434512065f21caf1cbf4033cd638efa36f356e5547974ea526fb49559a683098",
+        "bytes": 389
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/Obj_FindById.c",
+        "sha256": "434512065f21caf1cbf4033cd638efa36f356e5547974ea526fb49559a683098",
+        "bytes": 389
+      },
+      "module": "main",
+      "address": "0x2053150",
+      "code_bytes": 56,
+      "original_code_sha256": "e10c2b7cb4ffbf9bbeddf8dea06ab35a627cdaaa524718e8be3a6649c094a100",
+      "qualified_outgoing": [
+        {
+          "source": "Obj_FindById",
+          "source_module": "main",
+          "site": "0x2053184",
+          "word": "0x21299e8",
+          "kind": "load",
+          "target": "gObjManager",
+          "target_module": "main",
+          "target_address": "0x21299e8",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "GraphicsTransferQueue_ContainsTransfer",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/GraphicsTransferQueue_ContainsTransfer.c",
+        "sha256": "f9549bdcfee958ee767b462d5737528eda91ff7bbfcf9728c3c4207623167e8f",
+        "bytes": 831
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/GraphicsTransferQueue_ContainsTransfer.c",
+        "sha256": "f9549bdcfee958ee767b462d5737528eda91ff7bbfcf9728c3c4207623167e8f",
+        "bytes": 831
+      },
+      "module": "main",
+      "address": "0x20836e8",
+      "code_bytes": 208,
+      "original_code_sha256": "ccef9a4a154a6ebd3f4f15220dd6b416de4f6bf43625e3bc51ead8d7cf1a42bb",
+      "qualified_outgoing": [
+        {
+          "source": "GraphicsTransferQueue_ContainsTransfer",
+          "source_module": "main",
+          "site": "0x2083744",
+          "word": "0xebfe597c",
+          "kind": "arm_call",
+          "target": "_s32_div_f",
+          "target_module": "main",
+          "target_address": "0x2019d3c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "GraphicsTransferQueue_ContainsTransfer",
+          "source_module": "main",
+          "site": "0x2083794",
+          "word": "0xebfe5968",
+          "kind": "arm_call",
+          "target": "_s32_div_f",
+          "target_module": "main",
+          "target_address": "0x2019d3c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "GraphicsTransferQueue_ContainsTransfer",
+          "source_module": "main",
+          "site": "0x20837b4",
+          "word": "0x212e4a4",
+          "kind": "load",
+          "target": "gGraphicsTransferState",
+          "target_module": "main",
+          "target_address": "0x212e4a4",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "ItemInfo_AreTextTransfersComplete",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/ItemInfo_AreTextTransfersComplete.c",
+        "sha256": "a3c70de2849b49f0aa6d81def41fe1ca8010f4ab87e70af06060f19c89c035eb",
+        "bytes": 1057
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/ItemInfo_AreTextTransfersComplete.c",
+        "sha256": "a3c70de2849b49f0aa6d81def41fe1ca8010f4ab87e70af06060f19c89c035eb",
+        "bytes": 1057
+      },
+      "module": "main",
+      "address": "0x211198c",
+      "code_bytes": 152,
+      "original_code_sha256": "a5a5676fbc40165af52375a6ade9f6763429e92d481351323aff7709605c76e4",
+      "qualified_outgoing": [
+        {
+          "source": "ItemInfo_AreTextTransfersComplete",
+          "source_module": "main",
+          "site": "0x21119a4",
+          "word": "0xebfd166a",
+          "kind": "arm_call",
+          "target": "func_02057354",
+          "target_module": "main",
+          "target_address": "0x2057354",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "ItemInfo_AreTextTransfersComplete",
+          "source_module": "main",
+          "site": "0x21119c8",
+          "word": "0xebfd1661",
+          "kind": "arm_call",
+          "target": "func_02057354",
+          "target_module": "main",
+          "target_address": "0x2057354",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "ItemInfo_AreTextTransfersComplete",
+          "source_module": "main",
+          "site": "0x21119f4",
+          "word": "0xebfd1656",
+          "kind": "arm_call",
+          "target": "func_02057354",
+          "target_module": "main",
+          "target_address": "0x2057354",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "ItemInfo_AreTextTransfersComplete",
+          "source_module": "main",
+          "site": "0x2111a18",
+          "word": "0x211e87c",
+          "kind": "load",
+          "target": "data_0211e87c",
+          "target_module": "main",
+          "target_address": "0x211e87c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "ItemInfo_AreTextTransfersComplete",
+          "source_module": "main",
+          "site": "0x2111a1c",
+          "word": "0x2132634",
+          "kind": "load",
+          "target": "gItemInfoState",
+          "target_module": "main",
+          "target_address": "0x2132634",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "ItemInfo_AreTextTransfersComplete",
+          "source_module": "main",
+          "site": "0x2111a20",
+          "word": "0x2132bd8",
+          "kind": "load",
+          "target": "gItemInfoDetailTextHandles",
+          "target_module": "main",
+          "target_address": "0x2132bd8",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "BattleVisual_RunActionAnimationEffects",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/BattleVisual_RunActionAnimationEffects.c",
+        "sha256": "923ef2b6aea47615a926eff4aff193fdf1a9b3a3c7bb3ccdf0d0a11379a3736b",
+        "bytes": 24571
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/BattleVisual_RunActionAnimationEffects.c",
+        "sha256": "923ef2b6aea47615a926eff4aff193fdf1a9b3a3c7bb3ccdf0d0a11379a3736b",
+        "bytes": 24571
+      },
+      "module": "main",
+      "address": "0x207f324",
+      "code_bytes": 6944,
+      "original_code_sha256": "c2e16371f3ae9abdae83431cc9b0a8a63c55e93f5c7dc6f21bd0c187f84a20a7",
+      "qualified_outgoing": [
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f34c",
+          "word": "0xeb012f8f",
+          "kind": "arm_call",
+          "target": "func_020cb190",
+          "target_module": "main",
+          "target_address": "0x20cb190",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f358",
+          "word": "0xeb015e4f",
+          "kind": "arm_call",
+          "target": "func_020d6c9c",
+          "target_module": "main",
+          "target_address": "0x20d6c9c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f368",
+          "word": "0xebfe2889",
+          "kind": "arm_call",
+          "target": "MI_CpuFill8",
+          "target_module": "main",
+          "target_address": "0x2009594",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f378",
+          "word": "0xebfe2885",
+          "kind": "arm_call",
+          "target": "MI_CpuFill8",
+          "target_module": "main",
+          "target_address": "0x2009594",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f388",
+          "word": "0xebfe2881",
+          "kind": "arm_call",
+          "target": "MI_CpuFill8",
+          "target_module": "main",
+          "target_address": "0x2009594",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f3cc",
+          "word": "0xebfff338",
+          "kind": "arm_call",
+          "target": "BattleVisual_GetEffectiveAbilityId",
+          "target_module": "main",
+          "target_address": "0x207c0b4",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f3ec",
+          "word": "0xebfff7ac",
+          "kind": "arm_call",
+          "target": "BattleVisual_CreateActorRenderCopies",
+          "target_module": "main",
+          "target_address": "0x207d2a4",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f400",
+          "word": "0xebff085f",
+          "kind": "arm_call",
+          "target": "func_02041584",
+          "target_module": "main",
+          "target_address": "0x2041584",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f408",
+          "word": "0xeb015187",
+          "kind": "arm_call",
+          "target": "func_020d3a2c",
+          "target_module": "main",
+          "target_address": "0x20d3a2c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f460",
+          "word": "0xebfe79b2",
+          "kind": "arm_call",
+          "target": "Task_Create",
+          "target_module": "main",
+          "target_address": "0x201db30",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f474",
+          "word": "0xebfe7a1e",
+          "kind": "arm_call",
+          "target": "Task_Pause",
+          "target_module": "main",
+          "target_address": "0x201dcf4",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f49c",
+          "word": "0xeb012f2a",
+          "kind": "arm_call",
+          "target": "func_020cb14c",
+          "target_module": "main",
+          "target_address": "0x20cb14c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f4c0",
+          "word": "0xebff9a86",
+          "kind": "arm_call",
+          "target": "func_02065ee0",
+          "target_module": "main",
+          "target_address": "0x2065ee0",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f4d4",
+          "word": "0xebfe96f3",
+          "kind": "arm_call",
+          "target": "func_020250a8",
+          "target_module": "main",
+          "target_address": "0x20250a8",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f4e0",
+          "word": "0xebfe96f0",
+          "kind": "arm_call",
+          "target": "func_020250a8",
+          "target_module": "main",
+          "target_address": "0x20250a8",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f518",
+          "word": "0xeb00d63e",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "target_address": "0x20b4e18",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f534",
+          "word": "0xebfff117",
+          "kind": "arm_call",
+          "target": "func_0207b998",
+          "target_module": "main",
+          "target_address": "0x207b998",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f558",
+          "word": "0xeb00d62e",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "target_address": "0x20b4e18",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f58c",
+          "word": "0xebfff103",
+          "kind": "arm_call",
+          "target": "func_0207b9a0",
+          "target_module": "main",
+          "target_address": "0x207b9a0",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f5bc",
+          "word": "0xebfff972",
+          "kind": "arm_call",
+          "target": "BattleVisual_PresentUnitActionStep",
+          "target_module": "main",
+          "target_address": "0x207db8c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f61c",
+          "word": "0xebfff95a",
+          "kind": "arm_call",
+          "target": "BattleVisual_PresentUnitActionStep",
+          "target_module": "main",
+          "target_address": "0x207db8c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f754",
+          "word": "0xebfff90c",
+          "kind": "arm_call",
+          "target": "BattleVisual_PresentUnitActionStep",
+          "target_module": "main",
+          "target_address": "0x207db8c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f75c",
+          "word": "0xebfff08d",
+          "kind": "arm_call",
+          "target": "func_0207b998",
+          "target_module": "main",
+          "target_address": "0x207b998",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f78c",
+          "word": "0xebff9ed6",
+          "kind": "arm_call",
+          "target": "Battle_GetContext",
+          "target_module": "main",
+          "target_address": "0x20672ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f79c",
+          "word": "0xebff930a",
+          "kind": "arm_call",
+          "target": "UnitActor_IsQueueEmptyByUnit",
+          "target_module": "main",
+          "target_address": "0x20643cc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f7c0",
+          "word": "0xebff7818",
+          "kind": "arm_call",
+          "target": "UnitActor_FindByUnit",
+          "target_module": "main",
+          "target_address": "0x205d828",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f830",
+          "word": "0xebff7bc7",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationLayerVisible",
+          "target_module": "main",
+          "target_address": "0x205e754",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f844",
+          "word": "0xebff7bc2",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationLayerVisible",
+          "target_module": "main",
+          "target_address": "0x205e754",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f88c",
+          "word": "0xebff9e96",
+          "kind": "arm_call",
+          "target": "Battle_GetContext",
+          "target_module": "main",
+          "target_address": "0x20672ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f89c",
+          "word": "0xebff92ca",
+          "kind": "arm_call",
+          "target": "UnitActor_IsQueueEmptyByUnit",
+          "target_module": "main",
+          "target_address": "0x20643cc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f8e4",
+          "word": "0xebffbb70",
+          "kind": "arm_call",
+          "target": "UnitActor_QueueAnimationByUnit",
+          "target_module": "main",
+          "target_address": "0x206e6ac",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f910",
+          "word": "0xebff249c",
+          "kind": "arm_call",
+          "target": "func_02048b88",
+          "target_module": "main",
+          "target_address": "0x2048b88",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f934",
+          "word": "0xeb008c74",
+          "kind": "arm_call",
+          "target": "Sound_PlayBattleEffect",
+          "target_module": "main",
+          "target_address": "0x20a2b0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f954",
+          "word": "0xebff9e64",
+          "kind": "arm_call",
+          "target": "Battle_GetContext",
+          "target_module": "main",
+          "target_address": "0x20672ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f964",
+          "word": "0xebff9298",
+          "kind": "arm_call",
+          "target": "UnitActor_IsQueueEmptyByUnit",
+          "target_module": "main",
+          "target_address": "0x20643cc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207f978",
+          "word": "0xebff6639",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x2059264",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fa20",
+          "word": "0xebff7b4b",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationLayerVisible",
+          "target_module": "main",
+          "target_address": "0x205e754",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fa34",
+          "word": "0xebff7b46",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationLayerVisible",
+          "target_module": "main",
+          "target_address": "0x205e754",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fa7c",
+          "word": "0xebff9e1a",
+          "kind": "arm_call",
+          "target": "Battle_GetContext",
+          "target_module": "main",
+          "target_address": "0x20672ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fa8c",
+          "word": "0xebff924e",
+          "kind": "arm_call",
+          "target": "UnitActor_IsQueueEmptyByUnit",
+          "target_module": "main",
+          "target_address": "0x20643cc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fad4",
+          "word": "0xebffbaf4",
+          "kind": "arm_call",
+          "target": "UnitActor_QueueAnimationByUnit",
+          "target_module": "main",
+          "target_address": "0x206e6ac",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fb00",
+          "word": "0xebff2420",
+          "kind": "arm_call",
+          "target": "func_02048b88",
+          "target_module": "main",
+          "target_address": "0x2048b88",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fb24",
+          "word": "0xeb008bf8",
+          "kind": "arm_call",
+          "target": "Sound_PlayBattleEffect",
+          "target_module": "main",
+          "target_address": "0x20a2b0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fb44",
+          "word": "0xebff9de8",
+          "kind": "arm_call",
+          "target": "Battle_GetContext",
+          "target_module": "main",
+          "target_address": "0x20672ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fb54",
+          "word": "0xebff921c",
+          "kind": "arm_call",
+          "target": "UnitActor_IsQueueEmptyByUnit",
+          "target_module": "main",
+          "target_address": "0x20643cc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fb68",
+          "word": "0xebff65bd",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x2059264",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fb9c",
+          "word": "0xebfe267c",
+          "kind": "arm_call",
+          "target": "MI_CpuFill8",
+          "target_module": "main",
+          "target_address": "0x2009594",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fbf4",
+          "word": "0xebfffd89",
+          "kind": "arm_call",
+          "target": "func_0207f220",
+          "target_module": "main",
+          "target_address": "0x207f220",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fc00",
+          "word": "0xebfe920d",
+          "kind": "arm_call",
+          "target": "EfxPool_CreateInstance",
+          "target_module": "main",
+          "target_address": "0x202443c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fc84",
+          "word": "0xebff7ab2",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationLayerVisible",
+          "target_module": "main",
+          "target_address": "0x205e754",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fc98",
+          "word": "0xebff7aad",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationLayerVisible",
+          "target_module": "main",
+          "target_address": "0x205e754",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fce0",
+          "word": "0xebff9d81",
+          "kind": "arm_call",
+          "target": "Battle_GetContext",
+          "target_module": "main",
+          "target_address": "0x20672ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fcf0",
+          "word": "0xebff91b5",
+          "kind": "arm_call",
+          "target": "UnitActor_IsQueueEmptyByUnit",
+          "target_module": "main",
+          "target_address": "0x20643cc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fd38",
+          "word": "0xebffba5b",
+          "kind": "arm_call",
+          "target": "UnitActor_QueueAnimationByUnit",
+          "target_module": "main",
+          "target_address": "0x206e6ac",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fd64",
+          "word": "0xebff2387",
+          "kind": "arm_call",
+          "target": "func_02048b88",
+          "target_module": "main",
+          "target_address": "0x2048b88",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fd88",
+          "word": "0xeb008b5f",
+          "kind": "arm_call",
+          "target": "Sound_PlayBattleEffect",
+          "target_module": "main",
+          "target_address": "0x20a2b0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fda8",
+          "word": "0xebff9d4f",
+          "kind": "arm_call",
+          "target": "Battle_GetContext",
+          "target_module": "main",
+          "target_address": "0x20672ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fdb8",
+          "word": "0xebff9183",
+          "kind": "arm_call",
+          "target": "UnitActor_IsQueueEmptyByUnit",
+          "target_module": "main",
+          "target_address": "0x20643cc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fdcc",
+          "word": "0xebff6524",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x2059264",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fe14",
+          "word": "0xebff6512",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x2059264",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fe3c",
+          "word": "0xebff6508",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x2059264",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fe54",
+          "word": "0xebff7673",
+          "kind": "arm_call",
+          "target": "UnitActor_FindByUnit",
+          "target_module": "main",
+          "target_address": "0x205d828",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207fe60",
+          "word": "0xebffeecc",
+          "kind": "arm_call",
+          "target": "func_0207b998",
+          "target_module": "main",
+          "target_address": "0x207b998",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x207ffe8",
+          "word": "0xebff6453",
+          "kind": "arm_call",
+          "target": "func_0205913c",
+          "target_module": "main",
+          "target_address": "0x205913c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080008",
+          "word": "0xebfff191",
+          "kind": "arm_call",
+          "target": "Array_ContainsS16",
+          "target_module": "main",
+          "target_address": "0x207c654",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080030",
+          "word": "0xebfff187",
+          "kind": "arm_call",
+          "target": "Array_ContainsS16",
+          "target_module": "main",
+          "target_address": "0x207c654",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x208005c",
+          "word": "0xebfff03b",
+          "kind": "arm_call",
+          "target": "BattleVisual_FindItemEffectResourceEntry",
+          "target_module": "main",
+          "target_address": "0x207c150",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x208007c",
+          "word": "0xebff22a8",
+          "kind": "arm_call",
+          "target": "func_02048b24",
+          "target_module": "main",
+          "target_address": "0x2048b24",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x208008c",
+          "word": "0xeb008a9e",
+          "kind": "arm_call",
+          "target": "Sound_PlayBattleEffect",
+          "target_module": "main",
+          "target_address": "0x20a2b0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20800a4",
+          "word": "0xebff22b7",
+          "kind": "arm_call",
+          "target": "func_02048b88",
+          "target_module": "main",
+          "target_address": "0x2048b88",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20800c8",
+          "word": "0xeb012cbb",
+          "kind": "arm_call",
+          "target": "ItemData_GetRecord",
+          "target_module": "main",
+          "target_address": "0x20cb3bc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20800d0",
+          "word": "0xeb008a8d",
+          "kind": "arm_call",
+          "target": "Sound_PlayBattleEffect",
+          "target_module": "main",
+          "target_address": "0x20a2b0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080108",
+          "word": "0xebff2297",
+          "kind": "arm_call",
+          "target": "func_02048b6c",
+          "target_module": "main",
+          "target_address": "0x2048b6c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x208012c",
+          "word": "0xeb008a76",
+          "kind": "arm_call",
+          "target": "Sound_PlayBattleEffect",
+          "target_module": "main",
+          "target_address": "0x20a2b0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080144",
+          "word": "0xebff223c",
+          "kind": "arm_call",
+          "target": "func_02048a3c",
+          "target_module": "main",
+          "target_address": "0x2048a3c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080188",
+          "word": "0xeb012c8b",
+          "kind": "arm_call",
+          "target": "ItemData_GetRecord",
+          "target_module": "main",
+          "target_address": "0x20cb3bc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20801b0",
+          "word": "0xebfff057",
+          "kind": "arm_call",
+          "target": "func_0207c314",
+          "target_module": "main",
+          "target_address": "0x207c314",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20801d0",
+          "word": "0xebfe915e",
+          "kind": "arm_call",
+          "target": "func_02024750",
+          "target_module": "main",
+          "target_address": "0x2024750",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20801e0",
+          "word": "0xebff229f",
+          "kind": "arm_call",
+          "target": "func_02048c64",
+          "target_module": "main",
+          "target_address": "0x2048c64",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080204",
+          "word": "0xeb008a40",
+          "kind": "arm_call",
+          "target": "Sound_PlayBattleEffect",
+          "target_module": "main",
+          "target_address": "0x20a2b0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x208022c",
+          "word": "0xebff228c",
+          "kind": "arm_call",
+          "target": "func_02048c64",
+          "target_module": "main",
+          "target_address": "0x2048c64",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080250",
+          "word": "0xebfff0ff",
+          "kind": "arm_call",
+          "target": "Array_ContainsS16",
+          "target_module": "main",
+          "target_address": "0x207c654",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x208027c",
+          "word": "0xebfe24c4",
+          "kind": "arm_call",
+          "target": "MI_CpuFill8",
+          "target_module": "main",
+          "target_address": "0x2009594",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20802d4",
+          "word": "0xebfffbd1",
+          "kind": "arm_call",
+          "target": "func_0207f220",
+          "target_module": "main",
+          "target_address": "0x207f220",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20802e0",
+          "word": "0xebfe9055",
+          "kind": "arm_call",
+          "target": "EfxPool_CreateInstance",
+          "target_module": "main",
+          "target_address": "0x202443c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080364",
+          "word": "0xebff78fa",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationLayerVisible",
+          "target_module": "main",
+          "target_address": "0x205e754",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080378",
+          "word": "0xebff78f5",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationLayerVisible",
+          "target_module": "main",
+          "target_address": "0x205e754",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20803ac",
+          "word": "0x207ec14",
+          "kind": "load",
+          "target": "BattleScript_DispatchActionVisualNative",
+          "target_module": "main",
+          "target_address": "0x207ec14",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20803b0",
+          "word": "0x207f1e0",
+          "kind": "load",
+          "target": "BattleVisual_RunActionScriptTask",
+          "target_module": "main",
+          "target_address": "0x207f1e0",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20803bc",
+          "word": "0x207db8c",
+          "kind": "load",
+          "target": "BattleVisual_PresentUnitActionStep",
+          "target_module": "main",
+          "target_address": "0x207db8c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20803d4",
+          "word": "0xebff9bc4",
+          "kind": "arm_call",
+          "target": "Battle_GetContext",
+          "target_module": "main",
+          "target_address": "0x20672ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20803e4",
+          "word": "0xebff8ff8",
+          "kind": "arm_call",
+          "target": "UnitActor_IsQueueEmptyByUnit",
+          "target_module": "main",
+          "target_address": "0x20643cc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x208042c",
+          "word": "0xebffb89e",
+          "kind": "arm_call",
+          "target": "UnitActor_QueueAnimationByUnit",
+          "target_module": "main",
+          "target_address": "0x206e6ac",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080458",
+          "word": "0xebff21ca",
+          "kind": "arm_call",
+          "target": "func_02048b88",
+          "target_module": "main",
+          "target_address": "0x2048b88",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x208047c",
+          "word": "0xeb0089a2",
+          "kind": "arm_call",
+          "target": "Sound_PlayBattleEffect",
+          "target_module": "main",
+          "target_address": "0x20a2b0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080498",
+          "word": "0xebff9b93",
+          "kind": "arm_call",
+          "target": "Battle_GetContext",
+          "target_module": "main",
+          "target_address": "0x20672ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20804a8",
+          "word": "0xebff8fc7",
+          "kind": "arm_call",
+          "target": "UnitActor_IsQueueEmptyByUnit",
+          "target_module": "main",
+          "target_address": "0x20643cc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20804bc",
+          "word": "0xebff6368",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x2059264",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20804fc",
+          "word": "0xebff6358",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x2059264",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080524",
+          "word": "0xebff634e",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x2059264",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080540",
+          "word": "0xebfff043",
+          "kind": "arm_call",
+          "target": "Array_ContainsS16",
+          "target_module": "main",
+          "target_address": "0x207c654",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080550",
+          "word": "0xeb00896d",
+          "kind": "arm_call",
+          "target": "Sound_PlayBattleEffect",
+          "target_module": "main",
+          "target_address": "0x20a2b0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080574",
+          "word": "0xebfff036",
+          "kind": "arm_call",
+          "target": "Array_ContainsS16",
+          "target_module": "main",
+          "target_address": "0x207c654",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x208058c",
+          "word": "0xeb00895e",
+          "kind": "arm_call",
+          "target": "Sound_PlayBattleEffect",
+          "target_module": "main",
+          "target_address": "0x20a2b0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x208059c",
+          "word": "0xebfff02c",
+          "kind": "arm_call",
+          "target": "Array_ContainsS16",
+          "target_module": "main",
+          "target_address": "0x207c654",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20805cc",
+          "word": "0xeb00894e",
+          "kind": "arm_call",
+          "target": "Sound_PlayBattleEffect",
+          "target_module": "main",
+          "target_address": "0x20a2b0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20805d8",
+          "word": "0xeb00894b",
+          "kind": "arm_call",
+          "target": "Sound_PlayBattleEffect",
+          "target_module": "main",
+          "target_address": "0x20a2b0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20805e4",
+          "word": "0xeb008948",
+          "kind": "arm_call",
+          "target": "Sound_PlayBattleEffect",
+          "target_module": "main",
+          "target_address": "0x20a2b0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080610",
+          "word": "0xebfff00f",
+          "kind": "arm_call",
+          "target": "Array_ContainsS16",
+          "target_module": "main",
+          "target_address": "0x207c654",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080640",
+          "word": "0xebff6307",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x2059264",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080668",
+          "word": "0xebff62fd",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x2059264",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080684",
+          "word": "0xebffeff2",
+          "kind": "arm_call",
+          "target": "Array_ContainsS16",
+          "target_module": "main",
+          "target_address": "0x207c654",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20806b4",
+          "word": "0xebff62ea",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x2059264",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20806dc",
+          "word": "0xebff62e0",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x2059264",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20806f8",
+          "word": "0xebffefd5",
+          "kind": "arm_call",
+          "target": "Array_ContainsS16",
+          "target_module": "main",
+          "target_address": "0x207c654",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080728",
+          "word": "0xebff62cd",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x2059264",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080750",
+          "word": "0xebff62c3",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x2059264",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x208076c",
+          "word": "0xebffefb8",
+          "kind": "arm_call",
+          "target": "Array_ContainsS16",
+          "target_module": "main",
+          "target_address": "0x207c654",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080784",
+          "word": "0xeb0088e0",
+          "kind": "arm_call",
+          "target": "Sound_PlayBattleEffect",
+          "target_module": "main",
+          "target_address": "0x20a2b0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20807a0",
+          "word": "0xebffefab",
+          "kind": "arm_call",
+          "target": "Array_ContainsS16",
+          "target_module": "main",
+          "target_address": "0x207c654",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20807b8",
+          "word": "0xebffb927",
+          "kind": "arm_call",
+          "target": "func_0206ec5c",
+          "target_module": "main",
+          "target_address": "0x206ec5c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20807d0",
+          "word": "0xebffb610",
+          "kind": "arm_call",
+          "target": "Unit_GetTilePosition",
+          "target_module": "main",
+          "target_address": "0x206e018",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20807d8",
+          "word": "0xebff9568",
+          "kind": "arm_call",
+          "target": "func_02065d80",
+          "target_module": "main",
+          "target_address": "0x2065d80",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080800",
+          "word": "0xebff96a9",
+          "kind": "arm_call",
+          "target": "func_020662ac",
+          "target_module": "main",
+          "target_address": "0x20662ac",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x208081c",
+          "word": "0xebffef8c",
+          "kind": "arm_call",
+          "target": "Array_ContainsS16",
+          "target_module": "main",
+          "target_address": "0x207c654",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080834",
+          "word": "0xebffb908",
+          "kind": "arm_call",
+          "target": "func_0206ec5c",
+          "target_module": "main",
+          "target_address": "0x206ec5c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x208084c",
+          "word": "0xebffb5f1",
+          "kind": "arm_call",
+          "target": "Unit_GetTilePosition",
+          "target_module": "main",
+          "target_address": "0x206e018",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080854",
+          "word": "0xebff9549",
+          "kind": "arm_call",
+          "target": "func_02065d80",
+          "target_module": "main",
+          "target_address": "0x2065d80",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x208087c",
+          "word": "0xebff968a",
+          "kind": "arm_call",
+          "target": "func_020662ac",
+          "target_module": "main",
+          "target_address": "0x20662ac",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080898",
+          "word": "0xebffef6d",
+          "kind": "arm_call",
+          "target": "Array_ContainsS16",
+          "target_module": "main",
+          "target_address": "0x207c654",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20808d0",
+          "word": "0xebffef5f",
+          "kind": "arm_call",
+          "target": "Array_ContainsS16",
+          "target_module": "main",
+          "target_address": "0x207c654",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20808e0",
+          "word": "0xebfff3e6",
+          "kind": "arm_call",
+          "target": "func_0207d880",
+          "target_module": "main",
+          "target_address": "0x207d880",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080920",
+          "word": "0xebff207f",
+          "kind": "arm_call",
+          "target": "func_02048b24",
+          "target_module": "main",
+          "target_address": "0x2048b24",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080934",
+          "word": "0xebff208c",
+          "kind": "arm_call",
+          "target": "func_02048b6c",
+          "target_module": "main",
+          "target_address": "0x2048b6c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080948",
+          "word": "0xeb012a9b",
+          "kind": "arm_call",
+          "target": "ItemData_GetRecord",
+          "target_module": "main",
+          "target_address": "0x20cb3bc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080950",
+          "word": "0xeb00886d",
+          "kind": "arm_call",
+          "target": "Sound_PlayBattleEffect",
+          "target_module": "main",
+          "target_address": "0x20a2b0c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080998",
+          "word": "0xebfe7464",
+          "kind": "arm_call",
+          "target": "Task_Create",
+          "target_module": "main",
+          "target_address": "0x201db30",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20809b8",
+          "word": "0xebff20a9",
+          "kind": "arm_call",
+          "target": "func_02048c64",
+          "target_module": "main",
+          "target_address": "0x2048c64",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x20809e8",
+          "word": "0xebfe7450",
+          "kind": "arm_call",
+          "target": "Task_Create",
+          "target_module": "main",
+          "target_address": "0x201db30",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080a18",
+          "word": "0xebfe7444",
+          "kind": "arm_call",
+          "target": "Task_Create",
+          "target_module": "main",
+          "target_address": "0x201db30",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080a40",
+          "word": "0xebffef03",
+          "kind": "arm_call",
+          "target": "Array_ContainsS16",
+          "target_module": "main",
+          "target_address": "0x207c654",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080a64",
+          "word": "0xebff61fe",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x2059264",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080a74",
+          "word": "0xebffee31",
+          "kind": "arm_call",
+          "target": "BattleVisual_IsItemEffectSequenceWaitComplete",
+          "target_module": "main",
+          "target_address": "0x207c340",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080aac",
+          "word": "0xebff61ec",
+          "kind": "arm_call",
+          "target": "UnitActor_SetAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x2059264",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080ad0",
+          "word": "0xebff88ab",
+          "kind": "arm_call",
+          "target": "func_02062d84",
+          "target_module": "main",
+          "target_address": "0x2062d84",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080ae4",
+          "word": "0xebfff365",
+          "kind": "arm_call",
+          "target": "func_0207d880",
+          "target_module": "main",
+          "target_address": "0x207d880",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080af4",
+          "word": "0xebff99fc",
+          "kind": "arm_call",
+          "target": "Battle_GetContext",
+          "target_module": "main",
+          "target_address": "0x20672ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080b04",
+          "word": "0xebff8e30",
+          "kind": "arm_call",
+          "target": "UnitActor_IsQueueEmptyByUnit",
+          "target_module": "main",
+          "target_address": "0x20643cc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080b14",
+          "word": "0xebff61b4",
+          "kind": "arm_call",
+          "target": "UnitActor_IsAnimationFinished",
+          "target_module": "main",
+          "target_address": "0x20591ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080b24",
+          "word": "0xebff61a8",
+          "kind": "arm_call",
+          "target": "UnitActor_IsAnimationPaused",
+          "target_module": "main",
+          "target_address": "0x20591cc",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080b44",
+          "word": "0xebff61a8",
+          "kind": "arm_call",
+          "target": "UnitActor_IsAnimationFinished",
+          "target_module": "main",
+          "target_address": "0x20591ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080b98",
+          "word": "0xebfe227d",
+          "kind": "arm_call",
+          "target": "MI_CpuFill8",
+          "target_module": "main",
+          "target_address": "0x2009594",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080bf0",
+          "word": "0xebfff98a",
+          "kind": "arm_call",
+          "target": "func_0207f220",
+          "target_module": "main",
+          "target_address": "0x207f220",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080bfc",
+          "word": "0xebfe8e0e",
+          "kind": "arm_call",
+          "target": "EfxPool_CreateInstance",
+          "target_module": "main",
+          "target_address": "0x202443c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080c18",
+          "word": "0xebff2295",
+          "kind": "arm_call",
+          "target": "Efx_WaitForHandleFinishedOrAbsent",
+          "target_module": "main",
+          "target_address": "0x2049674",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080c40",
+          "word": "0xebff8de8",
+          "kind": "arm_call",
+          "target": "UnitActor_AreAllQueuesEmpty",
+          "target_module": "main",
+          "target_address": "0x20643e8",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080c94",
+          "word": "0xeb015800",
+          "kind": "arm_call",
+          "target": "func_020d6c9c",
+          "target_module": "main",
+          "target_address": "0x20d6c9c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080ccc",
+          "word": "0xebfe9c06",
+          "kind": "arm_call",
+          "target": "Efx_IsHandleSequenceActive",
+          "target_module": "main",
+          "target_address": "0x2027cec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080cdc",
+          "word": "0xebfe9c58",
+          "kind": "arm_call",
+          "target": "Efx_RequestHandleRelease",
+          "target_module": "main",
+          "target_address": "0x2027e44",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080d50",
+          "word": "0xebffed7a",
+          "kind": "arm_call",
+          "target": "BattleVisual_IsItemEffectSequenceWaitComplete",
+          "target_module": "main",
+          "target_address": "0x207c340",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080d60",
+          "word": "0xeb014b31",
+          "kind": "arm_call",
+          "target": "func_020d3a2c",
+          "target_module": "main",
+          "target_address": "0x20d3a2c",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080d68",
+          "word": "0xebff0205",
+          "kind": "arm_call",
+          "target": "func_02041584",
+          "target_module": "main",
+          "target_address": "0x2041584",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080da0",
+          "word": "0xebff6360",
+          "kind": "arm_call",
+          "target": "UnitActor_QueueAllAnimationWaits",
+          "target_module": "main",
+          "target_address": "0x2059b28",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080dc4",
+          "word": "0xebff9948",
+          "kind": "arm_call",
+          "target": "Battle_GetContext",
+          "target_module": "main",
+          "target_address": "0x20672ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080dd4",
+          "word": "0xebff9944",
+          "kind": "arm_call",
+          "target": "Battle_GetContext",
+          "target_module": "main",
+          "target_address": "0x20672ec",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080de0",
+          "word": "0xebff8d80",
+          "kind": "arm_call",
+          "target": "UnitActor_AreAllQueuesEmpty",
+          "target_module": "main",
+          "target_address": "0x20643e8",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080df0",
+          "word": "0xebfff10e",
+          "kind": "arm_call",
+          "target": "BattleVisual_ClearActorRenderCopies",
+          "target_module": "main",
+          "target_address": "0x207d230",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080e18",
+          "word": "0xebfff0d6",
+          "kind": "arm_call",
+          "target": "BattleVisual_AreTrackedUnitEffectsFinishedOrAbsent",
+          "target_module": "main",
+          "target_address": "0x207d178",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080e28",
+          "word": "0xebfff0c5",
+          "kind": "arm_call",
+          "target": "BattleVisual_ClearTrackedUnitEffects",
+          "target_module": "main",
+          "target_address": "0x207d144",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080e34",
+          "word": "0x207e270",
+          "kind": "load",
+          "target": "BattleVisual_RunArrowCurveTask",
+          "target_module": "main",
+          "target_address": "0x207e270",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080e38",
+          "word": "0x207ea24",
+          "kind": "load",
+          "target": "BattleVisual_RunUnitArrowCurveTask",
+          "target_module": "main",
+          "target_address": "0x207ea24",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080e3c",
+          "word": "0x207f270",
+          "kind": "load",
+          "target": "BattleVisual_RunUnitActionStepsTask",
+          "target_module": "main",
+          "target_address": "0x207f270",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "BattleVisual_RunActionAnimationEffects",
+          "source_module": "main",
+          "site": "0x2080e40",
+          "word": "0x2128340",
+          "kind": "load",
+          "target": "data_02128340",
+          "target_module": "main",
+          "target_address": "0x2128340",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "ItemData_GetRecord",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/ItemData_GetRecord.c",
+        "sha256": "fb5b5d9003b78a4df51d986e39c24e4e4fdea5ddeacffa704cff2030afcaf32e",
+        "bytes": 292
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/ItemData_GetRecord.c",
+        "sha256": "fb5b5d9003b78a4df51d986e39c24e4e4fdea5ddeacffa704cff2030afcaf32e",
+        "bytes": 292
+      },
+      "module": "main",
+      "address": "0x20cb3bc",
+      "code_bytes": 68,
+      "original_code_sha256": "a9a6d86dfdbbfca9bf4c4a92bb9c7d942f8b204a69fa7c40b624ba36e3319c71",
+      "qualified_outgoing": [
+        {
+          "source": "ItemData_GetRecord",
+          "source_module": "main",
+          "site": "0x20cb3c8",
+          "word": "0xebfffec0",
+          "kind": "arm_call",
+          "target": "SystemData_GetTable",
+          "target_module": "main",
+          "target_address": "0x20caed0",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "UnitActor_SetAnimationLayerVisible",
+      "source": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/main/UnitActor_SetAnimationLayerVisible.c",
+        "sha256": "d91f18af7d183ea417be83ced6ff21e236330b57798bd9fa02f7de23aa604e79",
+        "bytes": 462
+      },
+      "copy": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/frozen/src/main/UnitActor_SetAnimationLayerVisible.c",
+        "sha256": "d91f18af7d183ea417be83ced6ff21e236330b57798bd9fa02f7de23aa604e79",
+        "bytes": 462
+      },
+      "module": "main",
+      "address": "0x205e754",
+      "code_bytes": 96,
+      "original_code_sha256": "d02984658acdfcc864a1091c4f628c31a062e718478055df7a992c69e49ca3f7",
+      "qualified_outgoing": [
+        {
+          "source": "UnitActor_SetAnimationLayerVisible",
+          "source_module": "main",
+          "site": "0x205e76c",
+          "word": "0xeb000f01",
+          "kind": "arm_call",
+          "target": "UnitActor_ResolveAnimationResource",
+          "target_module": "main",
+          "target_address": "0x2062378",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "UnitActor_SetAnimationLayerVisible",
+          "source_module": "main",
+          "site": "0x205e784",
+          "word": "0xebffffc3",
+          "kind": "arm_call",
+          "target": "UnitActor_SetCachedAnimationLayerVisible",
+          "target_module": "main",
+          "target_address": "0x205e698",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "UnitActor_SetAnimationLayerVisible",
+          "source_module": "main",
+          "site": "0x205e794",
+          "word": "0xeb000ef7",
+          "kind": "arm_call",
+          "target": "UnitActor_ResolveAnimationResource",
+          "target_module": "main",
+          "target_address": "0x2062378",
+          "offset": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "UnitActor_SetAnimationLayerVisible",
+          "source_module": "main",
+          "site": "0x205e7ac",
+          "word": "0xebffffb9",
+          "kind": "arm_call",
+          "target": "UnitActor_SetCachedAnimationLayerVisible",
+          "target_module": "main",
+          "target_address": "0x205e698",
+          "offset": 0,
+          "ambiguous": false
+        }
+      ]
+    }
+  ],
+  "images": [
+    {
+      "module": "main",
+      "base": "0x2000000",
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    {
+      "module": "ov012",
+      "base": "0x2132fc0",
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    {
+      "module": "ov003",
+      "base": "0x2132fc0",
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    }
+  ],
+  "qualified_outgoing": 269,
+  "physical_outgoing": 269,
+  "target8_incoming": [
+    {
+      "source": "EfxElement_UpdateByKind",
+      "source_module": "main",
+      "site": "0x2031914",
+      "word": "0xeb000105",
+      "kind": "arm_call",
+      "target": "func_02031d30",
+      "target_module": "main",
+      "target_address": "0x2031d30",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "BattleScript_DispatchActionVisualNative",
+      "source_module": "main",
+      "site": "0x207ef60",
+      "word": "0xebff26b5",
+      "kind": "arm_call",
+      "target": "func_02048a3c",
+      "target_module": "main",
+      "target_address": "0x2048a3c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "BattleVisual_RunActionAnimationEffects",
+      "source_module": "main",
+      "site": "0x2080144",
+      "word": "0xebff223c",
+      "kind": "arm_call",
+      "target": "func_02048a3c",
+      "target_module": "main",
+      "target_address": "0x2048a3c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Color_PulseTint",
+      "source_module": "main",
+      "site": "0x20483b0",
+      "word": "0xeb0003a9",
+      "kind": "arm_call",
+      "target": "func_0204925c",
+      "target_module": "main",
+      "target_address": "0x204925c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UnitActorManager_UpdateActorVisualStates",
+      "source_module": "main",
+      "site": "0x205e2fc",
+      "word": "0xebffabd6",
+      "kind": "arm_call",
+      "target": "func_0204925c",
+      "target_module": "main",
+      "target_address": "0x204925c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "UnitActorManager_UpdateActorVisualStates",
+      "source_module": "main",
+      "site": "0x205e340",
+      "word": "0xebffabc5",
+      "kind": "arm_call",
+      "target": "func_0204925c",
+      "target_module": "main",
+      "target_address": "0x204925c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_DeleteCharacter",
+      "source_module": "ov012",
+      "site": "0x2135be8",
+      "word": "0xebfc5623",
+      "kind": "arm_call",
+      "target": "func_0204b47c",
+      "target_module": "main",
+      "target_address": "0x204b47c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_HasNonBlankSlot",
+      "source_module": "ov012",
+      "site": "0x2135cc0",
+      "word": "0xebfc55ed",
+      "kind": "arm_call",
+      "target": "func_0204b47c",
+      "target_module": "main",
+      "target_address": "0x204b47c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_CommitText",
+      "source_module": "ov012",
+      "site": "0x2135d38",
+      "word": "0xebfc55cf",
+      "kind": "arm_call",
+      "target": "func_0204b47c",
+      "target_module": "main",
+      "target_address": "0x204b47c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "NameEntry_CommitText",
+      "source_module": "ov012",
+      "site": "0x2135d68",
+      "word": "0xebfc55c3",
+      "kind": "arm_call",
+      "target": "func_0204b47c",
+      "target_module": "main",
+      "target_address": "0x204b47c",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "WorldMap_UpdateEffectTransformsAndTextPosition",
+      "source_module": "ov003",
+      "site": "0x21374dc",
+      "word": "0xebfc588f",
+      "kind": "arm_call",
+      "target": "func_0204d720",
+      "target_module": "main",
+      "target_address": "0x204d720",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ItemInfo_AreTextTransfersComplete",
+      "source_module": "main",
+      "site": "0x21119a4",
+      "word": "0xebfd166a",
+      "kind": "arm_call",
+      "target": "func_02057354",
+      "target_module": "main",
+      "target_address": "0x2057354",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ItemInfo_AreTextTransfersComplete",
+      "source_module": "main",
+      "site": "0x21119c8",
+      "word": "0xebfd1661",
+      "kind": "arm_call",
+      "target": "func_02057354",
+      "target_module": "main",
+      "target_address": "0x2057354",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ItemInfo_AreTextTransfersComplete",
+      "source_module": "main",
+      "site": "0x21119f4",
+      "word": "0xebfd1656",
+      "kind": "arm_call",
+      "target": "func_02057354",
+      "target_module": "main",
+      "target_address": "0x2057354",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "BattleVisual_RunActionAnimationEffects",
+      "source_module": "main",
+      "site": "0x2080ad0",
+      "word": "0xebff88ab",
+      "kind": "arm_call",
+      "target": "func_02062d84",
+      "target_module": "main",
+      "target_address": "0x2062d84",
+      "offset": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EventScript_UpdateTask",
+      "source_module": "main",
+      "site": "0x209981c",
+      "word": "0xebff5090",
+      "kind": "arm_call",
+      "target": "func_0206da64",
+      "target_module": "main",
+      "target_address": "0x206da64",
+      "offset": 0,
+      "ambiguous": false
+    }
+  ],
+  "target8_incoming_count": 16,
+  "selected8_original_code": {
+    "func_02031d30": [
+      {
+        "at": "0x2031d30",
+        "word": "0xe92d4038",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2031d34",
+        "word": "0xe1a05000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2031d38",
+        "word": "0xebfffda4",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2031d3c",
+        "word": "0xe1b04000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2031d40",
+        "word": "0x8bd8038",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2031d44",
+        "word": "0xe1a00005",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2031d48",
+        "word": "0xeb000001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2031d4c",
+        "word": "0xe1a00004",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2031d50",
+        "word": "0xe8bd8038",
+        "classification": "instruction"
+      }
+    ],
+    "func_02048a3c": [
+      {
+        "at": "0x2048a3c",
+        "word": "0xe92d4008",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2048a40",
+        "word": "0xe3500000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2048a44",
+        "word": "0xa000003",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2048a48",
+        "word": "0xeb020a5b",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2048a4c",
+        "word": "0xe1d000b0",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2048a50",
+        "word": "0xe350000e",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2048a54",
+        "word": "0x1a000001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2048a58",
+        "word": "0xe3a00001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2048a5c",
+        "word": "0xe8bd8008",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2048a60",
+        "word": "0xe3a00000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2048a64",
+        "word": "0xe8bd8008",
+        "classification": "instruction"
+      }
+    ],
+    "func_0204925c": [
+      {
+        "at": "0x204925c",
+        "word": "0xe59f0004",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2049260",
+        "word": "0xe5900000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2049264",
+        "word": "0xe12fff1e",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2049268",
+        "word": "0x2126000",
+        "classification": "literal_pool"
+      }
+    ],
+    "func_0204b47c": [
+      {
+        "at": "0x204b47c",
+        "word": "0xe3500001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204b480",
+        "word": "0x3a00001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204b484",
+        "word": "0x13a00000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204b488",
+        "word": "0xe12fff1e",
+        "classification": "instruction"
+      }
+    ],
+    "func_0204d720": [
+      {
+        "at": "0x204d720",
+        "word": "0xe92d4008",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d724",
+        "word": "0xe59f1034",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d728",
+        "word": "0xe5912000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d72c",
+        "word": "0xea000007",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d730",
+        "word": "0xe1d210f8",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d734",
+        "word": "0xe1500001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d738",
+        "word": "0x1a000003",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d73c",
+        "word": "0xe592011c",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d740",
+        "word": "0xe3a01000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d744",
+        "word": "0xeb00df32",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d748",
+        "word": "0xe8bd8008",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d74c",
+        "word": "0xe5922004",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d750",
+        "word": "0xe3520000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d754",
+        "word": "0x1afffff5",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d758",
+        "word": "0xe3a00000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d75c",
+        "word": "0xe8bd8008",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x204d760",
+        "word": "0x21299d0",
+        "classification": "literal_pool"
+      }
+    ],
+    "func_02057354": [
+      {
+        "at": "0x2057354",
+        "word": "0xe92d4010",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2057358",
+        "word": "0xebffef7c",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x205735c",
+        "word": "0xe1b04000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2057360",
+        "word": "0xa000010",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2057364",
+        "word": "0xe5940380",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2057368",
+        "word": "0xe3500000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x205736c",
+        "word": "0xa000009",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2057370",
+        "word": "0xe5d41371",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2057374",
+        "word": "0xe2411001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2057378",
+        "word": "0xe0841081",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x205737c",
+        "word": "0xe2811c03",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2057380",
+        "word": "0xe1d117bc",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2057384",
+        "word": "0xe1a01281",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2057388",
+        "word": "0xeb00b0d6",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x205738c",
+        "word": "0xe3500000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2057390",
+        "word": "0x13a00000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2057394",
+        "word": "0x18bd8010",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2057398",
+        "word": "0xe3a00000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x205739c",
+        "word": "0xe5840380",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20573a0",
+        "word": "0xe3a00001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20573a4",
+        "word": "0xe8bd8010",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20573a8",
+        "word": "0xe3a00001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x20573ac",
+        "word": "0xe8bd8010",
+        "classification": "instruction"
+      }
+    ],
+    "func_02062d84": [
+      {
+        "at": "0x2062d84",
+        "word": "0xe92d40f8",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062d88",
+        "word": "0xe1a07000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062d8c",
+        "word": "0xe1a05003",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062d90",
+        "word": "0xe1a00002",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062d94",
+        "word": "0xe1a06001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062d98",
+        "word": "0xeb01a187",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062d9c",
+        "word": "0xe1a04000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062da0",
+        "word": "0xe1a00005",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062da4",
+        "word": "0xeb01a184",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062da8",
+        "word": "0xe1d420b8",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062dac",
+        "word": "0xe1d010b8",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062db0",
+        "word": "0xe1520001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062db4",
+        "word": "0x1a000004",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062db8",
+        "word": "0xe5971074",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062dbc",
+        "word": "0xe5d02007",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062dc0",
+        "word": "0xe5910010",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062dc4",
+        "word": "0xe5c0209f",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062dc8",
+        "word": "0xe8bd80f8",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062dcc",
+        "word": "0xe1a00007",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062dd0",
+        "word": "0xe1a01006",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062dd4",
+        "word": "0xe3a02001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062dd8",
+        "word": "0xe3a03000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062ddc",
+        "word": "0xebffee5c",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062de0",
+        "word": "0xe1a00007",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062de4",
+        "word": "0xe1a01006",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062de8",
+        "word": "0xe3a02002",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062dec",
+        "word": "0xe3a03001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062df0",
+        "word": "0xebffee57",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x2062df4",
+        "word": "0xe8bd80f8",
+        "classification": "instruction"
+      }
+    ],
+    "func_0206da64": [
+      {
+        "at": "0x206da64",
+        "word": "0xe92d4010",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x206da68",
+        "word": "0xe1a04000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x206da6c",
+        "word": "0xebffe61e",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x206da70",
+        "word": "0xe2800f6e",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x206da74",
+        "word": "0xe1a01004",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x206da78",
+        "word": "0xe2800b27",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x206da7c",
+        "word": "0xebffbf69",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x206da80",
+        "word": "0xe3500000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x206da84",
+        "word": "0x3a00001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x206da88",
+        "word": "0x8bd8010",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x206da8c",
+        "word": "0xe1d00dba",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x206da90",
+        "word": "0xe3100002",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x206da94",
+        "word": "0x3a00001",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x206da98",
+        "word": "0x13a00000",
+        "classification": "instruction"
+      },
+      {
+        "at": "0x206da9c",
+        "word": "0xe8bd8010",
+        "classification": "instruction"
+      }
+    ]
+  },
+  "ABI_precision": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/main_high_refs_02/author_sdk/ABI_and_queue_precision.json",
+    "sha256": "afedf1f8e0aceff9eb0a74f08330ad90eb807d26efefe764d7f8761ae0e5a979",
+    "bytes": 2793
+  },
+  "limits": [
+    "Incoming metadata/word checks do not imply complete reads of every incoming owner",
+    "All22 actual source/log native witnesses were verified before complete reads",
+    "No copied game text/assets,padding or extra field/type interpretation",
+    "No author compiler/native/rebind/source/Git operations"
+  ]
+}

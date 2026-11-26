@@ -1,0 +1,13 @@
+{
+  "status": "FROZEN_EARLY_SUPPORTED6_HOLD2_FOR_INDEPENDENT_REVIEW",
+  "native8": "ad210662831e75d0c5649dfddbd762b7840db7fc7c4de770605426387a3b4e20",
+  "native14": "015055b48828b20b3de833ae1347c9120556fa6773b8410282abfd99e8446ce2",
+  "table_sha256": "133faccd0ad3a1b7777259fb2fd6acc1eb71dfbb5b4c9a7c80ec98216090f160",
+  "accepted_sha256": "b39baff849bf626ed65982fda9bf3e5086fef87ad6577c5ebb1dd0d60003639c",
+  "held_sha256": "6c36de48aa5fc12800e68e68908cc745e4d33e72bed4809efce33d2781e1d1f6",
+  "complete_models": 22,
+  "stage": "landed a86c2fb8, native documentation e62edbb2 only beyond",
+  "gate_sha256": "8a312910699066a4a7af51e27fb1f482ec325ab2952a1c32e31865584f0d9bef",
+  "frame_exclusion_resolution_sha256": "881d71a1a1df5cc023d293fd416ec5717bc147e28c26a29dc305d0ac519b754e",
+  "read_only_author_no_source_compiler_native_rebind_git_actions": true
+}

@@ -1,0 +1,47 @@
+{
+  "status": "FROZEN_EARLY10_SUPPORTED5_HOLDS_PENDING_INDEPENDENT_REVIEW",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/early_out.tsv",
+    "sha256": "45c376bed0e79cc09aebe8f31a84bec238422bcf69a61e70ece73486f2baea99",
+    "bytes": 5692
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/early_accepted.tsv",
+    "sha256": "d02bd5858d58440b8e2d8af8ac34cac8630059da7c50572249f193f69f3074ee",
+    "bytes": 4204
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/early_held.tsv",
+    "sha256": "8844178c1678fd7209d13ec39e69eb0f349a53a80441bf51c36034be518998ba",
+    "bytes": 1488
+  },
+  "counts": {
+    "targets": 15,
+    "function_keeps": 9,
+    "function_holds": 3,
+    "data_keeps": 1,
+    "data_holds": 2,
+    "complete_native_backed_models": 22
+  },
+  "initial": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/initial_metadata.json",
+    "sha256": "b4bcf505a4d09630acedbc00c37a00c224518ff3edc32f93e3856156b38c1dbc",
+    "bytes": 35386
+  },
+  "history": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/pack002_author_b1/history_exact.json",
+    "sha256": "6dfff3ce81982b2f818fe2a286a179bfa6f51e0e02a8ce8c4fc7aaf8d311bf2a",
+    "bytes": 3466
+  },
+  "linked": {
+    "path": "build/research/names/naming-pass1/ov005_auction_sub_remaining_01/linked_data.json",
+    "sha256": "336aeff8f0d1fbd807071514b03cab32c43e501d66403b5917193c0c1df26969",
+    "bytes": 1168
+  },
+  "important_limits": [
+    "Only OV005 label32fc0 lookup is proposed; raw main shared-address records across14 overlays retain ambiguity,and current main sources have no old OV00532fc0 identifier tokens.",
+    "No old335f8 or numeric-window role closure is claimed.",
+    "Unchecked saved-policy,constructor/pointer assumptions,void-C physical-return carriers and original text/object cleanup edge behavior remain exact."
+  ],
+  "compiler_native_source_Git_cache_writes": 0
+}
