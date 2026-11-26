@@ -8,7 +8,7 @@ typedef struct {
     u16 mode : 4;
     u16 rest : 8;
 } Obj;
-extern s32 func_ov000_01ffedb4(Obj *, s32, s32);
+extern s32 Curve_EvaluateLinearTrack(Obj *, s32, s32);
 extern s32 func_ov000_01ffebbc(Obj *, s32, s32);
 
 s32 func_ov000_01ffed38(Obj *o, s32 x)
@@ -20,7 +20,7 @@ s32 func_ov000_01ffed38(Obj *o, s32 x)
     } else if (o->cnt[0] == 1) {
         a = o->tab[0][0].val;
     } else {
-        a = func_ov000_01ffedb4(o, x, 0);
+        a = Curve_EvaluateLinearTrack(o, x, 0);
     }
     if (o->cnt[1] == 0) {
         return a;
@@ -28,7 +28,7 @@ s32 func_ov000_01ffed38(Obj *o, s32 x)
     if (o->cnt[1] == 1) {
         b = o->tab[1][0].val;
     } else {
-        b = func_ov000_01ffedb4(o, x, 1);
+        b = Curve_EvaluateLinearTrack(o, x, 1);
     }
     return func_ov000_01ffebbc(o, a, b);
 }

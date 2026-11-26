@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 data_ov008_02139b54[];
+extern u32 gShopSubBgIconSlotAddresses[];
 extern u32 ItemIcon_CopyTextureAndGetPaletteIndex(void *buf, u32 a);
 extern void *Mem_AllocByCategory(u32 a, u32 b);
 extern void func_02085c0c(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
@@ -24,7 +24,7 @@ void Shop_QueueSubBgItemIcon(u32 idx, u32 a1)
     q = ItemIcon_CopyTextureAndGetPaletteIndex(buf, a1);
     p = Mem_AllocByCategory(0x80, 0);
     func_02085c0c(p, buf, 0, 3, 16, 16, 0);
-    SubBgChar_QueueTransfer(1, p, data_ov008_02139b54[idx], 0x80, 1);
+    SubBgChar_QueueTransfer(1, p, gShopSubBgIconSlotAddresses[idx], 0x80, 1);
     switch (idx) {
     case 0:
         r6 = 0xd2;
@@ -44,7 +44,7 @@ void Shop_QueueSubBgItemIcon(u32 idx, u32 a1)
     }
     h1 = Mem_AllocByCategory(4, 0);
     h2 = Mem_AllocByCategory(4, 0);
-    h1[0] = (data_ov008_02139b54[idx] >> 5) | ((q + 13) << 12);
+    h1[0] = (gShopSubBgIconSlotAddresses[idx] >> 5) | ((q + 13) << 12);
     h1[1] = h1[0] + 1;
     h2[0] = h1[0] + 2;
     h2[1] = h1[0] + 3;

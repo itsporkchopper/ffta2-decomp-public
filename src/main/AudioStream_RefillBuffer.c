@@ -40,7 +40,7 @@ extern s32 gAudioStreamLoopRemainingBytes;
 extern s32 gAudioStreamCarrySampleCount;
 extern s32 gAudioStreamCarrySampleOffset;
 extern s32 gAudioStreamLoopEndSample;
-extern s32 data_02127798;
+extern s32 gAudioStreamDeferredLoopStartSampleOffset;
 
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern s32 FS_SeekFile(void *p, u32 a, u32 b);
@@ -169,12 +169,12 @@ void AudioStream_RefillBuffer(s32 bufferHalf)
             gAudioStreamCarrySampleCount = 0x400 - j;
         } else {
             gAudioStreamCarrySampleCount = t - j;
-            data_02127798 = k;
+            gAudioStreamDeferredLoopStartSampleOffset = k;
         }
         gAudioStreamCarrySampleOffset = j & 0x3ff;
         return;
     }
-        j = data_02127798;
+        j = gAudioStreamDeferredLoopStartSampleOffset;
         if (j < writtenSamples) {
             k = 0x400 - writtenSamples;
         } else {
@@ -188,7 +188,7 @@ void AudioStream_RefillBuffer(s32 bufferHalf)
         k = u & 0x3ff;
         gAudioStreamCarrySampleOffset = k;
         gAudioStreamCarrySampleCount = 0x400 - u;
-        data_02127798 = 0;
+        gAudioStreamDeferredLoopStartSampleOffset = 0;
         if (writtenSamples >= 0x400) {
             return;
         }

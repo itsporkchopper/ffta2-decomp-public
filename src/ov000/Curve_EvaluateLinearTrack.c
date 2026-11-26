@@ -11,7 +11,7 @@ typedef struct {
 extern s32 FX_ModS32(s32, s32);
 extern s32 FX_DivS32(s32, s32);
 
-s32 func_ov000_01ffedb4(Curve *c, s32 x, s32 sel) {
+s32 Curve_EvaluateLinearTrack(Curve *c, s32 x, s32 sel) {
     Pt *p;
     s32 px, py, i, cx, cy;
     s32 lim;

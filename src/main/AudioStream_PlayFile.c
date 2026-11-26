@@ -8,7 +8,7 @@ extern s32 gAudioStreamFadeStepsRemaining;
 extern s32 gAudioStreamAppliedVolume;
 extern s32 gAudioStreamVolume;
 extern s32 gAudioStreamCarrySampleOffset;
-extern s32 data_02127798;
+extern s32 gAudioStreamDeferredLoopStartSampleOffset;
 extern s32 gAudioStreamCarrySampleCount;
 extern s32 gAudioStreamLoopFileOffset;
 extern s32 gAudioStreamDecodedSamplePosition;
@@ -68,7 +68,7 @@ void AudioStream_PlayFile(u32 a)
     gAudioStreamFadeStepsRemaining = 0;
     gAudioStreamAppliedVolume = 0;
     gAudioStreamCarrySampleOffset = 0;
-    data_02127798 = 0;
+    gAudioStreamDeferredLoopStartSampleOffset = 0;
     gAudioStreamCarrySampleCount = 0;
     gAudioStreamLoopFileOffset = 0;
     gAudioStreamDecodedSamplePosition = 0;

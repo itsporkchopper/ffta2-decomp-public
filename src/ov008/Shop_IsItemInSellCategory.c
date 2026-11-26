@@ -1,7 +1,7 @@
 #include "types.h"
 
 typedef struct { s32 a[9]; } T;
-extern T data_ov008_02139aac;
+extern T gShopSellCategoryItemBounds;
 
 static inline u32 inr(u32 v)
 {
@@ -13,7 +13,7 @@ static inline u32 inr(u32 v)
 
 u32 Shop_IsItemInSellCategory(u32 v, s32 sel)
 {
-    T t = data_ov008_02139aac;
+    T t = gShopSellCategoryItemBounds;
     if (inr(v) == 0) {
         return 0;
     }

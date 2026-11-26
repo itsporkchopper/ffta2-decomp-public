@@ -18,7 +18,7 @@ extern s32 Curve_EvaluateChannel(void *a, s32 b);
 extern s32 FX_Div(s32 a, s32 b);
 extern void Vec3_AddTo(V4 *a, V4 *b);
 extern void func_ov000_01ffe444(V4 *a, s32 b);
-extern void func_ov000_01ffe49c(V4 *a, s32 b);
+extern void Vec3_DivideFx32InPlace(V4 *a, s32 b);
 extern void EfxElement_UpdatePositionHistory(void *o);
 extern u8 *EfxTransform_Find(void *h, u32 i);
 extern void MI_CpuCopy8(void *a, void *b, u32 n);
@@ -72,7 +72,7 @@ body:
         } else {
             func_ov000_01ffe444(&element->positionDelta, r10);
             Vec3_AddTo(&element->positionDelta, &element->va0);
-            func_ov000_01ffe49c(&element->positionDelta, r4);
+            Vec3_DivideFx32InPlace(&element->positionDelta, r4);
             Vec3_AddTo(&element->positionDelta, &s);
         }
         Vec3_AddTo(&element->localPosition, &element->positionDelta);

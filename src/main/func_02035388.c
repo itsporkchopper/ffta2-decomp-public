@@ -31,8 +31,8 @@ extern V16 data_02128d4c;
 extern u8 *RenderScratch_GetBuffer(u32);
 extern void Mtx_SetCurrent(void *);
 extern void Mtx_TransformPoint(void *, void *);
-extern void func_ov000_01ffd284(void *);
-extern void func_ov000_01ffe980(void *, void *);
+extern void Graphics_SetCurrentTransformMatrix(void *);
+extern void Vec3_SubtractInPlace(void *, void *);
 extern void func_ov000_01ffe528(void *, void *, void *);
 extern void Mtx_RotateY(void *, u32);
 extern void func_ov000_01ffea44(void *, void *, void *, s32, s32, s32);
@@ -68,7 +68,7 @@ s32 func_02035388(O *o, I *in) {
         l.v70 = in->v30;
         Mtx_TransformPoint(&l.v70, &l.v70);
         l.v60 = data_02128d4c;
-        func_ov000_01ffe980(&l.v60, &l.v70);
+        Vec3_SubtractInPlace(&l.v60, &l.v70);
         func_ov000_01ffe528(&l.m90, &l.v60, &l.v80);
         break;
     case 5:
@@ -76,7 +76,7 @@ s32 func_02035388(O *o, I *in) {
         l.v10 = in->v30;
         Mtx_TransformPoint(&l.v10, &l.v10);
         l.v0 = data_02128d4c;
-        func_ov000_01ffe980(&l.v0, &l.v10);
+        Vec3_SubtractInPlace(&l.v0, &l.v10);
         l.v0.w[1] = FX_Atan2Idx(l.v0.w[0], l.v0.w[2]);
         MTX_Identity44_(&l.m20);
         Mtx_RotateY(&l.m20, l.v0.w[1]);
@@ -86,7 +86,7 @@ s32 func_02035388(O *o, I *in) {
     }
     MTX_Concat44(in, &data_02128e9c, &data_02128e9c);
     func_ov000_01ffea44(b, (void *)o->f20, (void *)p->f20, iw, w, o->h14);
-    func_ov000_01ffd284(&data_02128e9c);
+    Graphics_SetCurrentTransformMatrix(&data_02128e9c);
     data_02128e9c = l.sv;
     if (in->b4) {
         func_020363b0((void *)o->f28, in->v40, c, o->h18);

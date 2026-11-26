@@ -18,11 +18,11 @@ typedef struct O {
 } O;
 typedef struct S { u8 pad0[0x24]; s32 wholeAccumulator; u8 pad1[0x50 - 0x28]; V4 currentPosition; u8 previousPosition[0x10]; } S;
 
-extern void func_ov000_01ffe980(V4 *a, u8 *b);
+extern void Vec3_SubtractInPlace(V4 *a, u8 *b);
 extern s32 func_ov000_01ffe35c(s32 a);
 extern s32 Curve_EvaluateChannel(u8 *a, s32 b);
 extern void Curve_EvaluateVector(V4 *o, u8 *a, s32 b);
-extern void func_ov000_01ffe41c(V4 *a, s32 b);
+extern void Vec3_MultiplyIntegerInPlace(V4 *a, s32 b);
 extern void Vec3_AddTo(V4 *a, V4 *b);
 extern s32 func_ov000_01fff668(u8 *a, s32 b);
 extern void EfxNode_EvaluateEmissionState(O *o, s32 a, S *s);
@@ -43,7 +43,7 @@ void EfxNode_EmitElement(O *node, s32 emissionInput, S *sourceElement)
         if (sourceElement != 0) {
             if (sourceElement->wholeAccumulator == 0) return;
             node->v11c = sourceElement->currentPosition;
-            func_ov000_01ffe980(&node->v11c, sourceElement->previousPosition);
+            Vec3_SubtractInPlace(&node->v11c, sourceElement->previousPosition);
         } else {
             if (node->wholeAccumulator == 0) return;
         }
@@ -81,7 +81,7 @@ void EfxNode_EmitElement(O *node, s32 emissionInput, S *sourceElement)
     node->vac = a24;
     if (nodeResource->f276) {
         Curve_EvaluateVector(&a54, nodeResource->p174, wholeEmissionInput);
-        func_ov000_01ffe41c(&a54, node->cnt - 1);
+        Vec3_MultiplyIntegerInPlace(&a54, node->cnt - 1);
         Vec3_AddTo(&node->vac, &a54);
         node->vbc.a = 0;
         node->vbc.b = 0;

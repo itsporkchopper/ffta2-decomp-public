@@ -14,8 +14,8 @@ typedef struct {
 } L;
 
 extern G *data_ov008_02139d10;
-extern u8 data_ov008_02139b24[];
-extern u8 data_ov008_02139b2c[];
+extern u8 gItemMenuAbilityPreviewDslNameStorage[];
+extern u8 gItemMenuAbilityPreviewTextureKeyStorage[];
 extern void UiDsl_InitLoadDescriptor(void *p);
 extern u32 UiDsl_SubmitLoadDescriptor(void *p);
 extern u32 func_020a5354(u32 a);
@@ -29,10 +29,10 @@ void ItemMenu_LoadAbilityPreviewResources(void)
         return;
     }
     UiDsl_InitLoadDescriptor(&l);
-    l.f4 = (u32)data_ov008_02139b24;
+    l.f4 = (u32)gItemMenuAbilityPreviewDslNameStorage;
     l.f8 = 2;
     l.f9 = 3;
     g->f0 = UiDsl_SubmitLoadDescriptor(&l);
     g->f4 = func_020a5354(3);
-    g->f8 = func_020a5278(data_ov008_02139b2c, 1, 3);
+    g->f8 = func_020a5278(gItemMenuAbilityPreviewTextureKeyStorage, 1, 3);
 }

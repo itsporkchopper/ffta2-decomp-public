@@ -74,15 +74,15 @@ gShopRecipeSelectionTextTransitions kind:data(any) addr:0x02139a6c
 gShopSellCategoryPanelTransitions kind:data(any) addr:0x02139a7c
 gShopSellItemHelpTransitions kind:data(any) addr:0x02139a8c
 gShopSellItemListTransitions kind:data(any) addr:0x02139a9c
-data_ov008_02139aac kind:data(any) addr:0x02139aac
+gShopSellCategoryItemBounds kind:data(any) addr:0x02139aac
 gItemMenuAbilityPreviewTransitions kind:data(any) addr:0x02139ad0
 gShopMainMessageWindowId kind:data(any) addr:0x02139b00
-data_ov008_02139b04 kind:data(any) addr:0x02139b04
+gShopMainChoiceMessageStorage kind:data(any) addr:0x02139b04
 gShopMainChoiceCallbacks kind:data(any) addr:0x02139b10
-data_ov008_02139b24 kind:data(any) addr:0x02139b24
-data_ov008_02139b2c kind:data(any) addr:0x02139b2c
+gItemMenuAbilityPreviewDslNameStorage kind:data(any) addr:0x02139b24
+gItemMenuAbilityPreviewTextureKeyStorage kind:data(any) addr:0x02139b2c
 gShop kind:bss addr:0x02139b40
-data_ov008_02139b54 kind:bss addr:0x02139b54
+gShopSubBgIconSlotAddresses kind:bss addr:0x02139b54
 data_ov008_02139b60 kind:bss addr:0x02139b60
 data_ov008_02139b6a kind:bss addr:0x02139b6a
 data_ov008_02139b6d kind:bss addr:0x02139b6d
@@ -101,5 +101,5 @@ gShopSubDisplayBgPaletteLoad kind:bss addr:0x02139c48
 data_ov008_02139c6c kind:bss addr:0x02139c6c
 data_ov008_02139c6e kind:bss addr:0x02139c6e
 data_ov008_02139c7c kind:bss addr:0x02139c7c
-data_ov008_02139c90 kind:bss addr:0x02139c90
+gShopSubBgIconFallbackBuffer kind:bss addr:0x02139c90
 data_ov008_02139d10 kind:bss addr:0x02139d10

@@ -32,7 +32,7 @@ extern void func_ov000_01ffeb28(void *o, void *a, void *b);
 extern void func_0203412c(void *o, void *e, void *r);
 extern s16 *func_ov000_01ffb4cc(void);
 extern s16 *func_ov000_01ffb4d8(void);
-extern s32 *func_ov000_01ffb4e4(void);
+extern s32 *Graphics_GetNormalizedThirdColumn(void);
 extern void MTX_RotAxis33(void *m, void *v, s32 sn, s32 cs);
 extern void MTX_MultVec33(void *v, void *m, void *o);
 extern void MTX_Scale44_(void *m, s32 x, s32 y, s32 z);
@@ -115,7 +115,7 @@ top:
     if (((Flags *)&s->flags)->b0) {
         s16 *r7 = func_ov000_01ffb4cc();
         s16 *r8 = func_ov000_01ffb4d8();
-        s32 *axis = func_ov000_01ffb4e4();
+        s32 *axis = Graphics_GetNormalizedThirdColumn();
         s64 sx, sy;
         s32 ang, a, b, sa, sb;
         s32 cs;

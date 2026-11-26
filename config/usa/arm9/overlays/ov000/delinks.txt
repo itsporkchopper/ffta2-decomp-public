@@ -39,11 +39,11 @@ src/ov000/func_ov000_01ffe318.c:
     complete
     .text       start:0x01ffe318 end:0x01ffe35c
 
-src/ov000/func_ov000_01ffe41c.c:
+src/ov000/Vec3_MultiplyIntegerInPlace.c:
     complete
     .text       start:0x01ffe41c end:0x01ffe444
 
-src/ov000/func_ov000_01ffd23c.c:
+src/ov000/Graphics_SetCurrentTransformWithPostMatrix.c:
     complete
     .text       start:0x01ffd23c end:0x01ffd268
 
@@ -51,15 +51,15 @@ src/ov000/Mtx_SetCurrent.c:
     complete
     .text       start:0x01ffd224 end:0x01ffd23c
 
-src/ov000/func_ov000_01ffd284.c:
+src/ov000/Graphics_SetCurrentTransformMatrix.c:
     complete
     .text       start:0x01ffd284 end:0x01ffd29c
 
-src/ov000/func_ov000_01ffd268.c:
+src/ov000/Graphics_CopyCurrentTransformMatrix.c:
     complete
     .text       start:0x01ffd268 end:0x01ffd284
 
-src/ov000/func_ov000_01ffcf98.c:
+src/ov000/Graphics_GetProjectionMatrix.c:
     complete
     .text       start:0x01ffcf98 end:0x01ffd03c
 
@@ -75,11 +75,11 @@ src/ov000/func_ov000_01ffaf1c.c:
     complete
     .text       start:0x01ffaf1c end:0x01ffaf78
 
-src/ov000/func_ov000_01ffb324.c:
+src/ov000/Graphics_ReleaseCommandContext.c:
     complete
     .text       start:0x01ffb324 end:0x01ffb390
 
-src/ov000/func_ov000_01ffb390.c:
+src/ov000/Graphics_SubmitAndResetCommands.c:
     complete
     .text       start:0x01ffb390 end:0x01ffb3ec
 
@@ -91,7 +91,7 @@ src/ov000/Vec3_AddTo.c:
     complete
     .text       start:0x01ffe94c end:0x01ffe980
 
-src/ov000/func_ov000_01ffe980.c:
+src/ov000/Vec3_SubtractInPlace.c:
     complete
     .text       start:0x01ffe980 end:0x01ffe9b4
 
@@ -123,7 +123,7 @@ src/ov000/func_ov000_01ffb4d8.c:
     complete
     .text       start:0x01ffb4d8 end:0x01ffb4e4
 
-src/ov000/func_ov000_01ffb4e4.c:
+src/ov000/Graphics_GetNormalizedThirdColumn.c:
     complete
     .text       start:0x01ffb4e4 end:0x01ffb4f0
 
@@ -167,7 +167,7 @@ src/ov000/Curve_ApplyRandomVariation.c:
     complete
     .text       start:0x01ffee74 end:0x01ffef44
 
-src/ov000/func_ov000_01ffef44.c:
+src/ov000/Curve_ApplySampledVariation.c:
     complete
     .text       start:0x01ffef44 end:0x01ffeff4
 
@@ -187,7 +187,7 @@ src/ov000/func_ov000_01ffe444.c:
     complete
     .text       start:0x01ffe444 end:0x01ffe49c
 
-src/ov000/func_ov000_01ffe49c.c:
+src/ov000/Vec3_DivideFx32InPlace.c:
     complete
     .text       start:0x01ffe49c end:0x01ffe4d8
 
@@ -231,7 +231,7 @@ src/ov000/func_ov000_01ffe8e8.c:
     complete
     .text       start:0x01ffe8e8 end:0x01ffe910
 
-src/ov000/func_ov000_01ffe910.c:
+src/ov000/Vec3_CalculateDistance.c:
     complete
     .text       start:0x01ffe910 end:0x01ffe94c
 
@@ -259,7 +259,7 @@ src/ov000/func_ov000_01ffe0d8.c:
     complete
     .text       start:0x01ffe0d8 end:0x01ffe198
 
-src/ov000/func_ov000_01ffedb4.c:
+src/ov000/Curve_EvaluateLinearTrack.c:
     complete
     .text       start:0x01ffedb4 end:0x01ffee54
 
@@ -311,7 +311,7 @@ src/ov000/func_ov000_01ffbbf8.c:
     complete
     .text       start:0x01ffbbf8 end:0x01ffbfac
 
-src/ov000/func_ov000_01ffe198.c:
+src/ov000/Vec3_EvaluateQuadraticBSplineFx32.c:
     complete
     .text       start:0x01ffe198 end:0x01ffe318
 

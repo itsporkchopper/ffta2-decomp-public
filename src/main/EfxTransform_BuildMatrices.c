@@ -19,7 +19,7 @@ typedef struct {
 
 extern void Mtx_BuildFromRotation(void *a, void *b, s32 c);
 extern void Vec3_AddTo(void *a, void *b);
-extern void func_ov000_01ffe980(void *a, void *b);
+extern void Vec3_SubtractInPlace(void *a, void *b);
 extern void func_ov000_01ffe7a4(void *a, void *b, void *c);
 extern void func_ov000_01ffe528(void *a, void *b, void *c);
 extern void Mtx_SetCurrent(void *a);
@@ -57,8 +57,8 @@ void EfxTransform_BuildMatrices(S *transform, void *pathPosition)
     case 1:
         v = transform->previousPosition;
     again:
-        if (transform->resource->a1 != 0) func_ov000_01ffe980(&v, pathPosition);
-        else func_ov000_01ffe980(&v, &transform->position);
+        if (transform->resource->a1 != 0) Vec3_SubtractInPlace(&v, pathPosition);
+        else Vec3_SubtractInPlace(&v, &transform->position);
         switch (transform->resource->a0) {
         case 3:
         case 5:

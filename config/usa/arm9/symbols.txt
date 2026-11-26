@@ -7669,7 +7669,7 @@ gAudioStreamLoopBlockStartSample kind:bss addr:0x02127788
 gAudioStreamDecodedSamplePosition kind:bss addr:0x0212778c
 gAudioStreamBuffer kind:bss addr:0x02127790
 gAudioStreamCarrySampleCount kind:bss addr:0x02127794
-data_02127798 kind:bss addr:0x02127798
+gAudioStreamDeferredLoopStartSampleOffset kind:bss addr:0x02127798
 gAudioStreamCarrySampleOffset kind:bss addr:0x0212779c
 gAudioStreamFadeStepCount kind:bss addr:0x021277a0
 gAudioStreamFadeTargetVolume kind:bss addr:0x021277a4

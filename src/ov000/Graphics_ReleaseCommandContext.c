@@ -17,7 +17,7 @@ extern Ctx *gGraphicsCommandContext;
 extern void Mem_FreeThunk(void *);
 extern void func_02041884(void);
 
-void func_ov000_01ffb324(void) {
+void Graphics_ReleaseCommandContext(void) {
     if (gGraphicsCommandContext != NULL) {
         if (gGraphicsCommandContext->f0 != 0) {
             Mem_FreeThunk((void *)gGraphicsCommandContext->f0);

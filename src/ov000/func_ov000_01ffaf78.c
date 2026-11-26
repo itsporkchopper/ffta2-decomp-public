@@ -36,7 +36,7 @@ extern V12 data_ov000_01fffd04;
 extern V12 data_ov000_01fffd10;
 extern V12 data_ov000_01fffd1c;
 extern V12 data_ov000_01fffd28;
-extern void func_ov000_01ffb324(void);
+extern void Graphics_ReleaseCommandContext(void);
 extern void *Mem_AllocSigned(s32, s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void func_02041798(s32, s32);
@@ -56,7 +56,7 @@ void func_ov000_01ffaf78(void)
     V12 z2;
     V12 b2;
     if (gGraphicsCommandContext != 0) return;
-    func_ov000_01ffb324();
+    Graphics_ReleaseCommandContext();
     gGraphicsCommandContext = Mem_AllocSigned(4, 0x24);
     gGraphicsCommandContext->f4 = 0x6400;
     gGraphicsCommandContext->f0 = (u32)Mem_AllocSigned(4, gGraphicsCommandContext->f4);

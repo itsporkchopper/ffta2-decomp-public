@@ -58,7 +58,7 @@ extern u32 EfxNode_GetSourceTransformId(void *);
 extern void *EfxTransform_Find(u32, u32);
 extern void Mtx_SetCurrent(void *);
 extern void Mtx_TransformPoint(void *, void *);
-extern void func_ov000_01ffe980(void *, void *);
+extern void Vec3_SubtractInPlace(void *, void *);
 extern float _fflt(s32);
 extern s32 func_ov000_01ffed38(void *, s32);
 extern void EfxNode_EmitElement(void *, s32, s32);
@@ -120,7 +120,7 @@ after:
         }
         if (node->wholeAccumulator != 0) {
             *(s64 *)&vectorDifference = *(s64 *)&evaluatedVector;
-            func_ov000_01ffe980(&vectorDifference, &node->f10c);
+            Vec3_SubtractInPlace(&vectorDifference, &node->f10c);
             if (0.0f != _fflt(vectorDifference.x) || 0.0f != _fflt(vectorDifference.y) || 0.0f != _fflt(vectorDifference.z)) {
                 *(s64 *)&node->f11c = *(s64 *)&vectorDifference;
                 *(s64 *)&node->f10c = *(s64 *)&evaluatedVector;
@@ -129,7 +129,7 @@ after:
             sourceElement = node->sourceElement;
             if (sourceElement != 0) {
                 *(s64 *)&vectorDifference = *(s64 *)(sourceElement + 0x50);
-                func_ov000_01ffe980(&vectorDifference, node->sourceElement + 0x60);
+                Vec3_SubtractInPlace(&vectorDifference, node->sourceElement + 0x60);
                 *(s64 *)&node->f11c = *(s64 *)&vectorDifference;
             } else {
                 node->f11c.a = 0;

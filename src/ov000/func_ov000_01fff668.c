@@ -18,7 +18,7 @@ typedef struct {
 } Grp;
 typedef struct { u8 a, b, c, d; } Out;
 
-extern s32 func_ov000_01ffedb4(Obj *, s32, s32);
+extern s32 Curve_EvaluateLinearTrack(Obj *, s32, s32);
 extern s32 func_ov000_01ffebbc(Obj *, s32, s32);
 extern s32 func_ov000_01ffec88(Obj *, s32, s32, s32);
 extern s32 func_ov000_01ffed38(Obj *, s32);
@@ -30,7 +30,7 @@ extern s32 func_ov000_01ffe35c(s32);
     } else if ((o)->cnt[0] == 1) { \
         v = (o)->tab[0][0].val; \
     } else { \
-        v = func_ov000_01ffedb4((o), x, 0); \
+        v = Curve_EvaluateLinearTrack((o), x, 0); \
     }
 #define G1(o, v) \
     if ((o)->cnt[1] == 0) { \
@@ -38,7 +38,7 @@ extern s32 func_ov000_01ffe35c(s32);
     } else if ((o)->cnt[1] == 1) { \
         v = (o)->tab[1][0].val; \
     } else { \
-        v = func_ov000_01ffedb4((o), x, 1); \
+        v = Curve_EvaluateLinearTrack((o), x, 1); \
     }
 
 u32 func_ov000_01fff668(Grp *g, s32 x)

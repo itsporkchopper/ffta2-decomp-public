@@ -19,7 +19,7 @@ extern void G3X_SetToonTable(void *);
 extern void func_02041890(void);
 extern u8 gGraphicsToonTable[];
 
-void func_ov000_01ffb390(s32 x) {
+void Graphics_SubmitAndResetCommands(s32 x) {
     func_ov000_01ffada4();
     G3X_SetToonTable(gGraphicsToonTable);
     if (x != 0) {

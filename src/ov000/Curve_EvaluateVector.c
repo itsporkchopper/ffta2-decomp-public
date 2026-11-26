@@ -20,7 +20,7 @@ typedef struct {
 
 extern s32 Curve_EvaluateTrack(void *, s32, s32);
 extern s32 Curve_ApplyRandomVariation(void *, s32, s32);
-extern s32 func_ov000_01ffef44(void *, s32, s32, s32);
+extern s32 Curve_ApplySampledVariation(void *, s32, s32, s32);
 extern s32 Curve_EvaluateChannel(void *, s32);
 extern s32 Rand_NextBelow(s32);
 
@@ -72,15 +72,15 @@ V4 Curve_EvaluateVector(O *o, s32 arg)
             case 0:
                 a = Curve_EvaluateTrack(o, arg, 1);
                 if (a == 0) arg = 0; else arg = Rand_NextBelow(a);
-                r.v[0] = func_ov000_01ffef44(o, r.v[0], a, arg);
-                r.v[1] = func_ov000_01ffef44(o, r.v[1], a, arg);
-                r.v[2] = func_ov000_01ffef44(o, r.v[2], a, arg);
+                r.v[0] = Curve_ApplySampledVariation(o, r.v[0], a, arg);
+                r.v[1] = Curve_ApplySampledVariation(o, r.v[1], a, arg);
+                r.v[2] = Curve_ApplySampledVariation(o, r.v[2], a, arg);
                 break;
             case 1:
                 a = Curve_EvaluateTrack(o, arg, 1);
                 if (a == 0) k = 0; else k = Rand_NextBelow(a);
-                r.v[0] = func_ov000_01ffef44(o, r.v[0], a, k);
-                r.v[1] = func_ov000_01ffef44(o, r.v[1], a, k);
+                r.v[0] = Curve_ApplySampledVariation(o, r.v[0], a, k);
+                r.v[1] = Curve_ApplySampledVariation(o, r.v[1], a, k);
                 a = Curve_EvaluateTrack(&o->c[2], arg, 1);
                 if (a != 0) a = Rand_NextBelow(a);
                 r.v[2] = Curve_ApplyRandomVariation(&o->c[2], r.v[2], a);
@@ -88,8 +88,8 @@ V4 Curve_EvaluateVector(O *o, s32 arg)
             case 2:
                 a = Curve_EvaluateTrack(o, arg, 1);
                 if (a == 0) k = 0; else k = Rand_NextBelow(a);
-                r.v[0] = func_ov000_01ffef44(o, r.v[0], a, k);
-                r.v[2] = func_ov000_01ffef44(o, r.v[2], a, k);
+                r.v[0] = Curve_ApplySampledVariation(o, r.v[0], a, k);
+                r.v[2] = Curve_ApplySampledVariation(o, r.v[2], a, k);
                 a = Curve_EvaluateTrack(&o->c[1], arg, 1);
                 if (a != 0) a = Rand_NextBelow(a);
                 r.v[1] = Curve_ApplyRandomVariation(&o->c[1], r.v[1], a);
@@ -97,8 +97,8 @@ V4 Curve_EvaluateVector(O *o, s32 arg)
             case 3:
                 a = Curve_EvaluateTrack(&o->c[1], arg, 1);
                 if (a == 0) k = 0; else k = Rand_NextBelow(a);
-                r.v[1] = func_ov000_01ffef44(&o->c[1], r.v[1], a, k);
-                r.v[2] = func_ov000_01ffef44(&o->c[1], r.v[2], a, k);
+                r.v[1] = Curve_ApplySampledVariation(&o->c[1], r.v[1], a, k);
+                r.v[2] = Curve_ApplySampledVariation(&o->c[1], r.v[2], a, k);
                 a = Curve_EvaluateTrack(o, arg, 1);
                 if (a != 0) a = Rand_NextBelow(a);
                 r.v[0] = Curve_ApplyRandomVariation(o, r.v[0], a);

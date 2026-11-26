@@ -3,7 +3,7 @@ static inline s32 fxm(s32 a, s32 b) { return (s32)(((s64)a * b + 0x800) >> 12); 
 #define FM(a, b) ((s32)(((s64)(a) * (b) + 0x800) >> 12))
 extern s32 FX_Div(s32, s32);
 #pragma opt_propagation off
-void func_ov000_01ffe198(s32 c, s32 *m, s32 *o)
+void Vec3_EvaluateQuadraticBSplineFx32(s32 c, s32 *m, s32 *o)
 {
     s32 q = 0x1000 - c;
     s32 A, B;

@@ -7,7 +7,7 @@ typedef struct {
 } Obj;
 extern s32 Rand_NextBelow(s32);
 
-s32 func_ov000_01ffef44(Obj *o, s32 base, s32 limit, s32 k)
+s32 Curve_ApplySampledVariation(Obj *o, s32 base, s32 limit, s32 k)
 {
     s32 d;
     if (limit != 0) {

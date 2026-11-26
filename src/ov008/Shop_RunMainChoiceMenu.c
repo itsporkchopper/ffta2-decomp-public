@@ -8,7 +8,7 @@ typedef struct {
 } S;
 
 extern u32 gShopMainMessageWindowId;
-extern u16 data_ov008_02139b04[];
+extern u16 gShopMainChoiceMessageStorage[];
 extern void (*gShopMainChoiceCallbacks[])(S *s);
 
 extern void *Unit_ResolveSelector(u32 a);
@@ -56,7 +56,7 @@ w0:
     gShopMainMessageWindowId = -1;
     if (func_0210a5a8() == 0) {
         if (SaveData_GetFlag(0x4c) == 1) {
-            Shop_CreateMessageWindow((u32 *)(data_ov008_02139b04 - 2), 0xc351);
+            Shop_CreateMessageWindow((u32 *)(gShopMainChoiceMessageStorage - 2), 0xc351);
             cn1 = 0;
             for (;;) {
                 pd1 = Pad_GetPressed();
@@ -106,7 +106,7 @@ w0:
                     return 1;
                 }
                 gShopMainChoiceCallbacks[idx](s);
-                Shop_CreateMessageWindow((u32 *)(data_ov008_02139b04 - 2), data_ov008_02139b04[idx]);
+                Shop_CreateMessageWindow((u32 *)(gShopMainChoiceMessageStorage - 2), gShopMainChoiceMessageStorage[idx]);
                 Shop_CreateMainChoiceWindow(&h, idx);
             }
             break;
@@ -115,7 +115,7 @@ w0:
                 Sound_PlayMenuEffect(10);
             } else {
                 Obj_RequestCloseById(h);
-                Shop_SetMessageWindowText((u32 *)(data_ov008_02139b04 - 2), 0xc352);
+                Shop_SetMessageWindowText((u32 *)(gShopMainChoiceMessageStorage - 2), 0xc352);
             }
             break;
         case 5:
@@ -127,9 +127,9 @@ w0:
             if (prev != idx) {
                 if (Obj_GetStateById(h) == 3) {
                     if (gShopMainMessageWindowId == -1) {
-                        Shop_CreateMessageWindow((u32 *)(data_ov008_02139b04 - 2), data_ov008_02139b04[idx]);
+                        Shop_CreateMessageWindow((u32 *)(gShopMainChoiceMessageStorage - 2), gShopMainChoiceMessageStorage[idx]);
                     } else {
-                        Shop_SetMessageWindowText((u32 *)(data_ov008_02139b04 - 2), data_ov008_02139b04[idx]);
+                        Shop_SetMessageWindowText((u32 *)(gShopMainChoiceMessageStorage - 2), gShopMainChoiceMessageStorage[idx]);
                     }
                     prev = idx;
                 }

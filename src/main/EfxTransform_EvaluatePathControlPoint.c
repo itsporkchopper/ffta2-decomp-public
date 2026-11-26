@@ -3,7 +3,7 @@
 typedef struct V { s32 x, y, z, w; } V;
 typedef struct M { s32 m[16]; } M;
 extern s16 data_02114774[];
-extern void func_ov000_01ffe980(void *a, void *b);
+extern void Vec3_SubtractInPlace(void *a, void *b);
 extern void func_ov000_01ffe7a4(void *a, void *b, void *c);
 extern s32 Curve_EvaluateChannel(void *a, void *b);
 extern void func_ov000_01ffe444(void *a, s32 b);
@@ -21,7 +21,7 @@ void EfxTransform_EvaluatePathControlPoint(u8 *controlPointCurves, void *curvePo
     s32 angle;
     u32 trigIndex;
     v40 = *endPoint;
-    func_ov000_01ffe980(&v40, startPoint);
+    Vec3_SubtractInPlace(&v40, startPoint);
     v50.x = 0;
     v50.z = 0;
     v50.y = 0x1000;

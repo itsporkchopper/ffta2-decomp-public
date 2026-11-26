@@ -3,7 +3,7 @@
 typedef struct { s32 x, y, z; } V3;
 extern void VEC_Distance(V3 *, V3 *);
 
-void func_ov000_01ffe910(V3 *a, V3 *b)
+void Vec3_CalculateDistance(V3 *a, V3 *b)
 {
     V3 x;
     V3 y;
