@@ -2,13 +2,13 @@
 
 typedef struct {
     u8 pad[0x6c];
-    void **p6c;
-} Obj;
+    void **selectedEntryRecord;
+} PartyMenuSelectionContextAccess;
 
 void *PartyMenu_GetSelectedEntry(u8 *self) {
-    Obj *o = *(Obj **)(self + 0x84);
-    if (o->p6c != 0) {
-        return *o->p6c;
+    PartyMenuSelectionContextAccess *context = *(PartyMenuSelectionContextAccess **)(self + 0x84);
+    if (context->selectedEntryRecord != 0) {
+        return *context->selectedEntryRecord;
     }
     return 0;
 }

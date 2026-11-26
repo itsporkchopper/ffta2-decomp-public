@@ -13,81 +13,81 @@ typedef struct {
     s32 b9 : 1;
     s32 b10 : 1;
     s32 rest : 21;
-} Fl;
+} PartyMenuContextFlags;
 
 typedef struct {
     void *o;
     u8 pad4[0x6a];
-    u8 b6e;
-    u8 b6f;
-} Sub;
+    u8 tileX;
+    u8 tileY;
+} PartyMenuEntryAccess;
 
 typedef struct {
     u8 pad0[8];
     void *tab[25];
-    Sub *p6c;
+    PartyMenuEntryAccess *selectedEntryRecord;
     u8 pad70[0xc8 - 0x70];
     s32 fc8;
-    s32 fcc;
-    s32 fd0;
+    s32 menuObjectId;
+    s32 messageWindowId;
     u8 padd4[0x5ec - 0xd4];
-    u16 h5ec;
-    u16 h5ee;
-    u16 h5f0;
+    u16 viewCode;
+    u16 requestedViewCode;
+    u16 messageId;
     u8 pad5f2[2];
-    s32 f5f4;
-    s32 f5f8;
-    s32 f5fc;
+    s32 viewArgument0;
+    s32 viewArgument1;
+    s32 viewArgument2;
     u16 h600;
-    u8 b602;
-    u8 b603;
+    u8 resumeTaskState;
+    u8 savedTaskState;
     u8 b604;
     u8 pad605[4];
     s8 b609;
     u8 pad60a[3];
     u8 b60d;
-    s8 b60e;
+    s8 transitionDelayCounter;
     u8 pad60f[3];
     u8 b612;
     u8 pad613[9];
-    s32 f61c;
-    Fl fl;
-} G;
+    s32 auxiliaryTask;
+    PartyMenuContextFlags fl;
+} PartyMenuTaskContextAccess;
 
 typedef struct {
     u8 pad0[8];
-    s32 st;
-} Task;
+    s32 state;
+} PartyMenuTaskStateAccess;
 
-extern G *gPartyMenu;
+extern PartyMenuTaskContextAccess *gPartyMenu;
 
 extern s32 func_0211196c(void);
 extern s32 ItemInfo_GetSharedGraphicsData(void);
 extern void MapCursor_SetMoveCallback(void *);
-extern G *PartyMenu_CreateContext(Task *);
+extern PartyMenuTaskContextAccess *PartyMenu_CreateContext(PartyMenuTaskStateAccess *);
 extern void func_ov011_0213eb70(void);
-extern void func_ov011_0213eaa8(G *);
-extern void func_ov011_0213fc90(G *);
+extern void func_ov011_0213eaa8(PartyMenuTaskContextAccess *);
+extern void func_ov011_0213fc90(PartyMenuTaskContextAccess *);
 extern s32 UiResource_AreLoadsComplete(void);
 extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32);
-extern void func_ov011_0213ca74(G *);
-extern void func_ov011_0213fd48(G *, s32);
+extern void func_ov011_0213ca74(PartyMenuTaskContextAccess *);
+extern void func_ov011_0213fd48(PartyMenuTaskContextAccess *, s32);
 extern s32 EventScript_IsMapViewMoveDone(void);
 extern void Obj_SetCurrentById(s32);
-extern void PartyMenu_UpdateChoiceAvailability(G *);
+extern void PartyMenu_UpdateChoiceAvailability(PartyMenuTaskContextAccess *);
 extern void func_ov011_02134688(s32);
 extern void MapCursor_SetSuspended(s32);
 extern void func_020a0798(s32);
 extern s32 func_0208ac10(void);
 extern s32 func_ov011_0214281c(void);
-extern void func_ov011_0213dc54(G *);
-extern void func_ov011_0213dad0(G *);
-extern s32 func_ov011_0213dc90(G *);
-extern s32 PartyMenu_ProcessViewRequest(G *);
+extern void func_ov011_0213dc54(PartyMenuTaskContextAccess *);
+extern void func_ov011_0213dad0(PartyMenuTaskContextAccess *);
+extern s32 func_ov011_0213dc90(PartyMenuTaskContextAccess *);
+extern s32 PartyMenu_ProcessViewRequest(PartyMenuTaskContextAccess *);
 extern s32 func_ov011_0213ff04(void *);
-extern void PartyMenu_UpdateTextPanel(G *);
-extern void PartyMenu_ShowMessagePanel(G *, s32);
+extern void PartyMenu_UpdateTextPanel(PartyMenuTaskContextAccess *);
+extern void PartyMenu_ShowMessagePanel(PartyMenuTaskContextAccess *, s32);
 extern void func_0210a9d0(s32);
 extern void func_0210a9e0(s32, s32);
 extern void func_020e6328(s32);
@@ -96,31 +96,31 @@ extern void func_0208a55c(s32, s32, s32);
 extern void func_020e02b8(s32);
 extern s32 func_0208a5bc(void);
 extern s32 func_0208a5d4(void);
-extern s32 PartyMenu_PollCommandSelectionWindow(G *);
-extern s32 PartyMenu_OpenActionMessageWindow(G *);
-extern s32 PartyMenu_PollChoiceTaskState(G *);
+extern s32 PartyMenu_PollCommandSelectionWindow(PartyMenuTaskContextAccess *);
+extern s32 PartyMenu_OpenActionMessageWindow(PartyMenuTaskContextAccess *);
+extern s32 PartyMenu_PollChoiceTaskState(PartyMenuTaskContextAccess *);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, s32, s32, s32);
 extern void UiTextPanel_HideById(s32);
 extern void Obj_RequestCloseById(s32);
 extern s32 HelpWindow_IsClosed(void);
 extern void Sound_PlayMenuEffect(s32);
-extern void func_ov011_0213dcd8(G *, s32, s32, s32, s32);
+extern void func_ov011_0213dcd8(PartyMenuTaskContextAccess *, s32, s32, s32, s32);
 extern s32 HelpWindow_IsReady(void);
-extern void func_ov011_0213e7fc(G *, void *);
+extern void func_ov011_0213e7fc(PartyMenuTaskContextAccess *, void *);
 extern void MapCursor_SetTilePosition(s32, s32);
 extern void Obj_DestroyById(void *);
 extern void HelpWindow_RequestClose(void);
 extern s32 func_02101b84(void);
 extern s32 ItemInfo_IsDetailTransitioning(void);
 extern void func_0208ac20(s32);
-extern s32 func_ov011_0213fe90(G *, s32, s32, s32);
+extern s32 func_ov011_0213fe90(PartyMenuTaskContextAccess *, s32, s32, s32);
 extern s32 UiTextPanel_GetStateById(s32);
 extern s32 HelpWindow_IsCreated(void);
-extern void func_ov011_0213d2fc(G *);
-extern s32 func_ov011_0213d340(G *);
-extern void func_ov011_0213ead8(G *);
-extern void func_ov011_0213f154(G *);
+extern void func_ov011_0213d2fc(PartyMenuTaskContextAccess *);
+extern s32 func_ov011_0213d340(PartyMenuTaskContextAccess *);
+extern void func_ov011_0213ead8(PartyMenuTaskContextAccess *);
+extern void func_ov011_0213f154(PartyMenuTaskContextAccess *);
 extern void PartyMenu_FreeContext(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
@@ -134,22 +134,22 @@ extern s32 UiTextPanel_GetTouchStateById(s32);
 extern s32 func_0210aa84(void);
 extern void func_020e639c(void);
 extern void func_0210aa58(void);
-extern void func_ov011_02140ee4(G *);
+extern void func_ov011_02140ee4(PartyMenuTaskContextAccess *);
 extern s32 func_020e02d4(s32);
-extern s32 func_ov011_0213e984(G *, u32, s32);
-extern void func_ov011_021429cc(Sub *);
+extern s32 func_ov011_0213e984(PartyMenuTaskContextAccess *, u32, s32);
+extern void func_ov011_021429cc(PartyMenuEntryAccess *);
 extern void MapCursor_GetTilePosition(s16 *, s32, s16 *);
-extern void *PartyMenu_FindEntryAtTile(G *, s32, s32);
+extern void *PartyMenu_FindEntryAtTile(PartyMenuTaskContextAccess *, s32, s32);
 extern s32 Unit_GetProperty(void *, s32);
 extern void func_02024cac(void);
-extern void func_ov011_02142b58(Sub *, s32);
+extern void func_ov011_02142b58(PartyMenuEntryAccess *, s32);
 extern s32 func_02024ccc(void);
 extern s32 func_ov011_02142aec(void);
 extern s32 MenuSpritePalette_CopyBuffer(void);
 extern s32 Task_Create(s32, void *, s32, s32);
 extern void MenuSpritePalette_PollTintTask(void);
 extern void func_ov011_02140fc4(void);
-extern void func_02024cf0(s32, s32, void *, G *);
+extern void func_02024cf0(s32, s32, void *, PartyMenuTaskContextAccess *);
 extern void Sound_PlayMenuHenseiEffect(s32);
 extern s32 func_02024d5c(void);
 extern void ItemInfo_RequestRefresh(void);
@@ -157,7 +157,7 @@ extern s32 func_020a2840(s32);
 extern void func_020a2824(void);
 extern void func_020e63cc(s32);
 extern void func_0210aac8(s32);
-extern void PartyMenu_ReconcileEquipmentCounts(G *);
+extern void PartyMenu_ReconcileEquipmentCounts(PartyMenuTaskContextAccess *);
 extern s32 func_020e6448(void);
 extern s32 func_0210aaf0(void);
 
@@ -176,503 +176,503 @@ static inline s32 flag_set(s32 v, s32 m) {
     }
 }
 
-void PartyMenu_ProcessTask(Task *task) {
-    G *g = gPartyMenu;
-    u16 b;
-    u32 a;
-    u32 c;
-    s16 sC, sA, s8_, s6;
-    u8 x5, x4;
-    void *q;
+void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
+    PartyMenuTaskContextAccess *context = gPartyMenu;
+    u16 repeatInputBits;
+    u32 pressedInputBits;
+    u32 touchFlags;
+    s16 cursorTileX, cursorTileY, cursorScreenX, cursorScreenY;
+    u8 touchX, touchY;
+    void *tileEntry;
     s32 x;
 
-    switch (task->st) {
+    switch (task->state) {
     case 3:
         if (func_0211196c() == 0) return;
         if (ItemInfo_GetSharedGraphicsData() == 0) return;
         MapCursor_SetMoveCallback(PartyMenu_AreItemInfoTextTransfersComplete);
-        g = PartyMenu_CreateContext(task);
+        context = PartyMenu_CreateContext(task);
         func_ov011_0213eb70();
-        func_ov011_0213eaa8(g);
-        func_ov011_0213fc90(g);
-        task->st = 6;
+        func_ov011_0213eaa8(context);
+        func_ov011_0213fc90(context);
+        task->state = 6;
         return;
     case 6:
         if (UiResource_AreLoadsComplete() == 0) return;
         if (FileEntry_AreAllDone() == 0) return;
         func_02020070(0x800);
-        func_ov011_0213ca74(g);
-        g->b604 = 2;
-        g->fl.b10 = 1;
-        g->b602 = 0x20;
-        task->st = 7;
+        func_ov011_0213ca74(context);
+        context->b604 = 2;
+        context->fl.b10 = 1;
+        context->resumeTaskState = 0x20;
+        task->state = 7;
         return;
     case 7:
-        func_ov011_0213fd48(g, g->b604);
-        task->st = 8;
+        func_ov011_0213fd48(context, context->b604);
+        task->state = 8;
         return;
     case 8:
         if (EventScript_IsMapViewMoveDone() == 0) {
-            if (g->fl.b7 == 0) return;
+            if (context->fl.b7 == 0) return;
         }
-        g->fl.b7 = 0;
-        if (g->fcc != -1) {
-            Obj_SetCurrentById(g->fcc);
-            PartyMenu_UpdateChoiceAvailability(g);
+        context->fl.b7 = 0;
+        if (context->menuObjectId != -1) {
+            Obj_SetCurrentById(context->menuObjectId);
+            PartyMenu_UpdateChoiceAvailability(context);
         }
-        if (g->fc8 != 0) {
-            func_ov011_02134688(g->fc8);
-            g->fc8 = 0;
+        if (context->fc8 != 0) {
+            func_ov011_02134688(context->fc8);
+            context->fc8 = 0;
         }
-        task->st = g->b602;
+        task->state = context->resumeTaskState;
         return;
     case 32:
         MapCursor_SetSuspended(1);
         func_020a0798(4);
         if (func_0208ac10() == 5) {
-            g->b612 = 4;
-            g->h5f0 = 0xc35b;
-            g->b602 = 0x22;
+            context->b612 = 4;
+            context->messageId = 0xc35b;
+            context->resumeTaskState = 0x22;
         } else if (func_0208ac10() == 1) {
-            g->b612 = 4;
-            g->h5f0 = 0xcb93;
-            g->b602 = 0x21;
+            context->b612 = 4;
+            context->messageId = 0xcb93;
+            context->resumeTaskState = 0x21;
         } else if (func_ov011_0214281c() != 0) {
-            g->b612 = 4;
-            g->h5f0 = 0xcb9e;
-            g->b602 = 0x22;
+            context->b612 = 4;
+            context->messageId = 0xcb9e;
+            context->resumeTaskState = 0x22;
         } else {
-            g->b602 = 0x35;
+            context->resumeTaskState = 0x35;
         }
-        task->st = 0x1c;
+        task->state = 0x1c;
         return;
     case 9:
-        func_ov011_0213dc54(g);
-        func_ov011_0213dad0(g);
-        task->st = 10;
+        func_ov011_0213dc54(context);
+        func_ov011_0213dad0(context);
+        task->state = 10;
         return;
     case 10:
-        if (func_ov011_0213dc90(g) == 0) return;
-        task->st = PartyMenu_ProcessViewRequest(g);
+        if (func_ov011_0213dc90(context) == 0) return;
+        task->state = PartyMenu_ProcessViewRequest(context);
         return;
     case 28:
-        if (func_ov011_0213ff04(g->p6c->o) == 0) return;
+        if (func_ov011_0213ff04(context->selectedEntryRecord->o) == 0) return;
         if (func_0208ac10() == 0 || func_0208ac10() == 4) {
-            PartyMenu_UpdateTextPanel(g);
-            PartyMenu_ShowMessagePanel(g, 1);
+            PartyMenu_UpdateTextPanel(context);
+            PartyMenu_ShowMessagePanel(context, 1);
         }
         if (func_0208ac10() == 5) {
             func_0210a9d0(0);
             func_0210a9e0(0, -14);
             func_020e6328(0);
             UiTextPanel_SetGroupOffset(0, 0, -32);
-            PartyMenu_ShowMessagePanel(g, 0);
+            PartyMenu_ShowMessagePanel(context, 0);
         }
         func_0208a55c(0x30, 0x10, 0);
-        task->st = 0x1e;
+        task->state = 0x1e;
         return;
     case 29:
         func_020e02b8(0);
         func_0208a55c(0x31, 0x10, 0);
-        task->st = 0x1e;
+        task->state = 0x1e;
         return;
     case 30:
         if (func_0208a5bc() == 0) return;
-        if (func_0208a5d4() == 0 && g->fcc != -1) Obj_SetCurrentById(g->fcc);
-        task->st = g->b602;
+        if (func_0208a5d4() == 0 && context->menuObjectId != -1) Obj_SetCurrentById(context->menuObjectId);
+        task->state = context->resumeTaskState;
         return;
     case 31:
         MapCursor_SetSuspended(1);
         func_020a0798(4);
-        g->b602 = 0x12;
-        task->st = 0x1d;
+        context->resumeTaskState = 0x12;
+        task->state = 0x1d;
         return;
     case 11:
-        task->st = PartyMenu_PollCommandSelectionWindow(g);
+        task->state = PartyMenu_PollCommandSelectionWindow(context);
         return;
     case 22:
-        if (func_ov011_0213dc90(g) != 0) task->st = 0x17;
+        if (func_ov011_0213dc90(context) != 0) task->state = 0x17;
         return;
     case 23:
-        task->st = PartyMenu_OpenActionMessageWindow(g);
+        task->state = PartyMenu_OpenActionMessageWindow(context);
         return;
     case 24:
-        task->st = PartyMenu_PollChoiceTaskState(g);
+        task->state = PartyMenu_PollChoiceTaskState(context);
         return;
     case 25:
-        g->fd0 = func_ov011_0213f1fc(g->h5f0, 0, 0, g->b612, 0);
-        task->st = 0x1a;
+        context->messageWindowId = func_ov011_0213f1fc(context->messageId, 0, 0, context->b612, 0);
+        task->state = 0x1a;
         return;
     case 26:
-        if (PartyMenu_PollWindowInput(&g->fd0, 0, g->b612, 0) != 0) task->st = g->b602;
+        if (PartyMenu_PollWindowInput(&context->messageWindowId, 0, context->b612, 0) != 0) task->state = context->resumeTaskState;
         return;
     case 27:
         UiTextPanel_HideById(0x26);
         UiTextPanel_HideById(0x23);
         func_020a0798(4);
-        Obj_RequestCloseById(g->fcc);
-        task->st = 0xb;
+        Obj_RequestCloseById(context->menuObjectId);
+        task->state = 0xb;
         return;
     case 12:
         if (HelpWindow_IsClosed() == 0) return;
         Sound_PlayMenuEffect(0xb);
-        g->fd0 = func_ov011_0213f1fc(0xcb75, 0, 0, 1, 0);
-        task->st = 0xd;
+        context->messageWindowId = func_ov011_0213f1fc(0xcb75, 0, 0, 1, 0);
+        task->state = 0xd;
         return;
     case 13:
-        if (PartyMenu_PollWindowInput(&g->fd0, 0, 1, 0) == 0) return;
-        func_ov011_0213dcd8(g, 1, 0, 1, 1);
-        task->st = 0xe;
+        if (PartyMenu_PollWindowInput(&context->messageWindowId, 0, 1, 0) == 0) return;
+        func_ov011_0213dcd8(context, 1, 0, 1, 1);
+        task->state = 0xe;
         return;
     case 14:
         if (HelpWindow_IsReady() == 0) return;
-        if (g->fcc != -1) Obj_SetCurrentById(g->fcc);
-        task->st = 0xb;
+        if (context->menuObjectId != -1) Obj_SetCurrentById(context->menuObjectId);
+        task->state = 0xb;
         return;
     case 15:
-        g->h5ec = g->h5ee;
-        g->fl.b1 = 1;
-        g->h600 = 1;
-        g->b603 = task->st;
-        task->st = 9;
+        context->viewCode = context->requestedViewCode;
+        context->fl.b1 = 1;
+        context->h600 = 1;
+        context->savedTaskState = task->state;
+        task->state = 9;
         return;
     case 16:
-        if (g->fl.b1 != 0) return;
-        PartyMenu_UpdateChoiceAvailability(g);
-        switch (g->h5ee) {
+        if (context->fl.b1 != 0) return;
+        PartyMenu_UpdateChoiceAvailability(context);
+        switch (context->requestedViewCode) {
         case 0xa:
-            task->st = 0x1f;
+            task->state = 0x1f;
             return;
         case 0xc:
-            func_ov011_0213e7fc(g, g->tab[0]);
-            MapCursor_SetTilePosition(g->p6c->b6e, g->p6c->b6f);
-            Obj_DestroyById(&g->fcc);
-            task->st = 0x24;
+            func_ov011_0213e7fc(context, context->tab[0]);
+            MapCursor_SetTilePosition(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY);
+            Obj_DestroyById(&context->menuObjectId);
+            task->state = 0x24;
             return;
         case 0x14:
-            if (g->h600 != 1) {
-                g->h5ee = g->h600;
-                g->b602 = g->b603;
-                task->st = 0x32;
+            if (context->h600 != 1) {
+                context->requestedViewCode = context->h600;
+                context->resumeTaskState = context->savedTaskState;
+                task->state = 0x32;
                 return;
             }
             HelpWindow_RequestClose();
-            g->fl.b0 = 0;
-            task->st = 0x33;
+            context->fl.b0 = 0;
+            task->state = 0x33;
             return;
         case 0x15:
-            g->h5ee = g->h600;
-            g->b602 = g->b603;
-            task->st = 0x34;
+            context->requestedViewCode = context->h600;
+            context->resumeTaskState = context->savedTaskState;
+            task->state = 0x34;
             return;
         default:
-            if (g->h600 != 1) {
-                g->h5ee = g->h600;
-                g->b602 = g->b603;
+            if (context->h600 != 1) {
+                context->requestedViewCode = context->h600;
+                context->resumeTaskState = context->savedTaskState;
             } else {
-                g->h5ec = 1;
-                g->b602 = 9;
+                context->viewCode = 1;
+                context->resumeTaskState = 9;
             }
-            task->st = 0x32;
+            task->state = 0x32;
             return;
         }
     case 50:
         if (func_02101b84() == 0) return;
-        if (ItemInfo_IsDetailTransitioning() == 0) task->st = g->b602;
+        if (ItemInfo_IsDetailTransitioning() == 0) task->state = context->resumeTaskState;
         return;
     case 51:
         if (func_02101b84() == 0) return;
         if (ItemInfo_IsDetailTransitioning() != 0) return;
         if (HelpWindow_IsClosed() == 0) return;
-        g->h5ee = 0;
+        context->requestedViewCode = 0;
         UiTextPanel_SetGroupOffset(0, 0, -32);
-        PartyMenu_ShowMessagePanel(g, 0);
-        g->b602 = 0x35;
-        g->b604 = 2;
-        task->st = 7;
+        PartyMenu_ShowMessagePanel(context, 0);
+        context->resumeTaskState = 0x35;
+        context->b604 = 2;
+        task->state = 7;
         return;
     case 52:
         if (func_02101b84() == 0) return;
-        if (ItemInfo_IsDetailTransitioning() == 0) task->st = g->b602;
+        if (ItemInfo_IsDetailTransitioning() == 0) task->state = context->resumeTaskState;
         return;
     case 33:
-        g->b602 = 0x23;
-        task->st = 0x19;
+        context->resumeTaskState = 0x23;
+        task->state = 0x19;
         return;
     case 34:
-        g->b602 = 0x35;
-        task->st = 0x19;
+        context->resumeTaskState = 0x35;
+        task->state = 0x19;
         return;
     case 35:
-        g->b604 = 3;
-        g->b602 = 9;
-        task->st = 7;
+        context->b604 = 3;
+        context->resumeTaskState = 9;
+        task->state = 7;
         return;
     case 36:
-        if (g->fcc != -1) return;
-        if (func_ov011_0213ff04(g->p6c->o) == 0) return;
+        if (context->menuObjectId != -1) return;
+        if (func_ov011_0213ff04(context->selectedEntryRecord->o) == 0) return;
         func_0208ac20(2);
-        *(u32 *)&g->fl |= 0x60;
-        g->b602 = 0x35;
-        g->b604 = 2;
-        g->h5ec = 1;
-        task->st = 7;
+        *(u32 *)&context->fl |= 0x60;
+        context->resumeTaskState = 0x35;
+        context->b604 = 2;
+        context->viewCode = 1;
+        task->state = 7;
         return;
     case 17:
-        task->st = func_ov011_0213fe90(g, task->st, 0xb, 1);
+        task->state = func_ov011_0213fe90(context, task->state, 0xb, 1);
         return;
     case 21:
-        task->st = func_ov011_0213fe90(g, task->st, 0x10, 0);
+        task->state = func_ov011_0213fe90(context, task->state, 0x10, 0);
         return;
     case 18:
         x = UiTextPanel_GetStateById(0x20);
         if (x != 0 && x < 5) return;
-        task->st = 0x14;
+        task->state = 0x14;
         return;
     case 20:
         if (HelpWindow_IsCreated() != 0) return;
-        func_ov011_0213dc54(g);
-        func_ov011_0213d2fc(g);
-        task->st = 0x39;
+        func_ov011_0213dc54(context);
+        func_ov011_0213d2fc(context);
+        task->state = 0x39;
         return;
     case 57:
-        if (func_ov011_0213d340(g) == 0) return;
-        func_ov011_0213ead8(g);
-        Obj_DestroyById(&g->fcc);
-        func_ov011_0213f154(g);
+        if (func_ov011_0213d340(context) == 0) return;
+        func_ov011_0213ead8(context);
+        Obj_DestroyById(&context->menuObjectId);
+        func_ov011_0213f154(context);
         PartyMenu_FreeContext();
         MapCursor_SetMoveCallback(0);
-        task->st = 2;
+        task->state = 2;
         return;
     case 55:
         if (func_0208ac10() == 0 || func_0208ac10() == 4) {
-            g->fl.b2 = 1;
-            PartyMenu_UpdateTextPanel(g);
-            PartyMenu_ShowMessagePanel(g, 1);
+            context->fl.b2 = 1;
+            PartyMenu_UpdateTextPanel(context);
+            PartyMenu_ShowMessagePanel(context, 1);
         }
-        task->st = 0x35;
+        task->state = 0x35;
         return;
     case 53:
-        a = Pad_GetPressed();
-        b = Pad_GetRepeat() & 0x300;
-        c = Touch_GetFlags();
+        pressedInputBits = Pad_GetPressed();
+        repeatInputBits = Pad_GetRepeat() & 0x300;
+        touchFlags = Touch_GetFlags();
         if (MapCursor_GetMode() != 5) {
             func_020a0798(5);
             MapCursor_SetSuspended(0);
         }
         if (PartyMenu_AreItemInfoTextTransfersComplete() == 0) return;
-        if (c & 2) {
-            if (Touch_GetPos(&x5, &x4) != 0) {
-                if (HitRects_HasOtherHitAt(0, x5, x4) == 0) {
-                    MapCursor_GetScreenPosition(&s8_, &s6);
+        if (touchFlags & 2) {
+            if (Touch_GetPos(&touchX, &touchY) != 0) {
+                if (HitRects_HasOtherHitAt(0, touchX, touchY) == 0) {
+                    MapCursor_GetScreenPosition(&cursorScreenX, &cursorScreenY);
                     {
                         s32 px, py, l, t, r, bb;
-                        s32 in;
-                        l = s8_ - 16;
-                        t = s6 - 8;
+                        s32 insideCursorRect;
+                        l = cursorScreenX - 16;
+                        t = cursorScreenY - 8;
                         r = l + 32;
                         bb = t + 16;
-                        py = x4;
-                        px = x5;
-                        if (px < l || px > r) in = 0;
-                        else if (py < t || py > bb) in = 0;
-                        else in = 1;
-                        if (in) a = 1;
+                        py = touchY;
+                        px = touchX;
+                        if (px < l || px > r) insideCursorRect = 0;
+                        else if (py < t || py > bb) insideCursorRect = 0;
+                        else insideCursorRect = 1;
+                        if (insideCursorRect) pressedInputBits = 1;
                     }
                 } else if (UiTextPanel_GetTouchStateById(0x23) == 3) {
-                    a = 0x400;
+                    pressedInputBits = 0x400;
                 } else if (UiTextPanel_GetTouchStateById(0x26) == 3) {
-                    a = 2;
+                    pressedInputBits = 2;
                 }
             }
         }
-        if (a & 0x400) {
+        if (pressedInputBits & 0x400) {
             if (func_0208ac10() == 0 || func_0208ac10() == 4) {
-                if (g->fl.b8 != 0) {
+                if (context->fl.b8 != 0) {
                     Sound_PlayMenuEffect(0xa);
                     return;
                 }
                 Sound_PlayMenuEffect(1);
-                g->h5ee = 0x13;
-                g->f5f4 = -1;
-                g->f5f8 = -1;
-                g->f5fc = -1;
+                context->requestedViewCode = 0x13;
+                context->viewArgument0 = -1;
+                context->viewArgument1 = -1;
+                context->viewArgument2 = -1;
                 func_020e02b8(0);
                 UiTextPanel_HideById(0x23);
                 UiTextPanel_HideById(0x26);
                 func_020a0798(4);
                 MapCursor_SetSuspended(1);
-                task->st = 0xf;
+                task->state = 0xf;
                 return;
             }
         }
-        if (a & 2) {
-            if (g->fl.b4 == 0) {
+        if (pressedInputBits & 2) {
+            if (context->fl.b4 == 0) {
                 Sound_PlayMenuEffect(0xa);
                 return;
             }
             Sound_PlayMenuEffect(4);
             if (func_0208ac10() == 5) {
                 if (func_0210aa84() != 0) {
-                    g->h5ee = 0x14;
-                    task->st = 0x17;
+                    context->requestedViewCode = 0x14;
+                    task->state = 0x17;
                     return;
                 }
                 UiTextPanel_HideById(0x26);
                 func_020e639c();
                 func_0210aa58();
-                func_ov011_02140ee4(g);
-                task->st = 0x1f;
+                func_ov011_02140ee4(context);
+                task->state = 0x1f;
                 return;
             }
-            task->st = 0x1f;
+            task->state = 0x1f;
             return;
         }
-        if (a & 1) {
+        if (pressedInputBits & 1) {
             x = func_020e02d4(0);
             if (x == 0 || (u32)(x - 3) <= 1) {
-                g->fl.b2 = 0;
-                if (x == 0) g->fl.b2 = 1;
+                context->fl.b2 = 0;
+                if (x == 0) context->fl.b2 = 1;
                 func_020a0798(4);
-                func_ov011_0213e7fc(g, g->tab[g->b609]);
-                func_ov011_021429cc(g->p6c);
-                task->st = 0x36;
+                func_ov011_0213e7fc(context, context->tab[context->b609]);
+                func_ov011_021429cc(context->selectedEntryRecord);
+                task->state = 0x36;
                 return;
             }
         } else {
-            if (func_ov011_0213e984(g, b, 0) == 0x11) {
-                MapCursor_SetTilePosition(g->p6c->b6e, g->p6c->b6f);
-                g->fl.b2 = 1;
+            if (func_ov011_0213e984(context, repeatInputBits, 0) == 0x11) {
+                MapCursor_SetTilePosition(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY);
+                context->fl.b2 = 1;
             }
         }
-        MapCursor_GetTilePosition(&sC, 0, &sA);
-        q = PartyMenu_FindEntryAtTile(g, (u8)sC, (u8)sA);
-        if (q != g->p6c) g->fl.b2 = 1;
-        if (q != 0 && g->fl.b2 != 0) {
-            if (func_ov011_0213ff04(*(void **)q) != 0) {
-                func_ov011_0213e7fc(g, q);
-                g->fl.b2 = 0;
+        MapCursor_GetTilePosition(&cursorTileX, 0, &cursorTileY);
+        tileEntry = PartyMenu_FindEntryAtTile(context, (u8)cursorTileX, (u8)cursorTileY);
+        if (tileEntry != context->selectedEntryRecord) context->fl.b2 = 1;
+        if (tileEntry != 0 && context->fl.b2 != 0) {
+            if (func_ov011_0213ff04(*(void **)tileEntry) != 0) {
+                func_ov011_0213e7fc(context, tileEntry);
+                context->fl.b2 = 0;
             }
         }
-        if (q != 0) return;
+        if (tileEntry != 0) return;
         func_020e02b8(0);
         return;
     case 54:
-        if (g->fl.b2 != 0) {
-            if (func_ov011_0213ff04(g->p6c->o) != 0) g->fl.b2 = 0;
+        if (context->fl.b2 != 0) {
+            if (func_ov011_0213ff04(context->selectedEntryRecord->o) != 0) context->fl.b2 = 0;
         }
-        if (g->fl.b2 != 0) return;
-        MapCursor_SetTilePosition(g->p6c->b6e, g->p6c->b6f);
-        if (func_0208ac10() == 5 && flag_set(Unit_GetProperty(g->p6c->o, 8), 0x200)) {
+        if (context->fl.b2 != 0) return;
+        MapCursor_SetTilePosition(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY);
+        if (func_0208ac10() == 5 && flag_set(Unit_GetProperty(context->selectedEntryRecord->o, 8), 0x200)) {
             Sound_PlayMenuEffect(0xb);
-            g->b612 = 1;
-            g->fd0 = func_ov011_0213f1fc(0xcb75, 0, 0, g->b612, 0);
-            g->b602 = 0x35;
-            task->st = 0x1a;
+            context->b612 = 1;
+            context->messageWindowId = func_ov011_0213f1fc(0xcb75, 0, 0, context->b612, 0);
+            context->resumeTaskState = 0x35;
+            task->state = 0x1a;
             return;
         }
-        g->h5ec = 1;
-        g->b604 = 1;
-        g->fl.b7 = 1;
-        task->st = 0x38;
+        context->viewCode = 1;
+        context->b604 = 1;
+        context->fl.b7 = 1;
+        task->state = 0x38;
         UiTextPanel_HideById(0x26);
         return;
     case 56:
         if (UiTextPanel_GetStateById(0x26) != 0) return;
-        g->b602 = 9;
-        task->st = 7;
+        context->resumeTaskState = 9;
+        task->state = 7;
         return;
     case 37:
         MapCursor_SetSuspended(1);
-        g->b604 = 0;
-        func_ov011_0213fd48(g, 0);
+        context->b604 = 0;
+        func_ov011_0213fd48(context, 0);
         func_020e02b8(0);
-        task->st = 0x26;
+        task->state = 0x26;
         return;
     case 38:
         if (EventScript_IsMapViewMoveDone() == 0) return;
         if (func_020e02d4(0) != 0) return;
-        Obj_DestroyById(&g->fcc);
-        func_ov011_0213d2fc(g);
-        task->st = 0x27;
+        Obj_DestroyById(&context->menuObjectId);
+        func_ov011_0213d2fc(context);
+        task->state = 0x27;
         return;
     case 39:
-        if (func_ov011_0213d340(g) == 0) return;
+        if (func_ov011_0213d340(context) == 0) return;
         func_020a2840(0);
-        func_ov011_0213ead8(g);
-        func_ov011_0213f154(g);
+        func_ov011_0213ead8(context);
+        func_ov011_0213f154(context);
         func_020a2824();
-        task->st = 0x28;
+        task->state = 0x28;
         return;
     case 40:
         func_02024cac();
-        func_ov011_02142b58(g->p6c, g->b60d);
-        task->st = 0x29;
+        func_ov011_02142b58(context->selectedEntryRecord, context->b60d);
+        task->state = 0x29;
         return;
     case 41:
         if (func_02024ccc() == 0) return;
         if (func_ov011_02142aec() == 0) return;
         if (MenuSpritePalette_CopyBuffer() == 0) return;
-        g->f61c = Task_Create(5, MenuSpritePalette_PollTintTask, 0, 0xa9);
-        func_02024cf0(g->p6c->b6e, g->p6c->b6f, func_ov011_02140fc4, g);
+        context->auxiliaryTask = Task_Create(5, MenuSpritePalette_PollTintTask, 0, 0xa9);
+        func_02024cf0(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY, func_ov011_02140fc4, context);
         Sound_PlayMenuHenseiEffect(4);
-        task->st = 0x2a;
+        task->state = 0x2a;
         return;
     case 42:
         if (func_02024d5c() == 0) return;
-        if (g->f61c == 0) task->st = 0x2b;
+        if (context->auxiliaryTask == 0) task->state = 0x2b;
         return;
     case 43:
         ItemInfo_RequestRefresh();
-        task->st = 0x2c;
+        task->state = 0x2c;
         return;
     case 44:
         if (func_020a2840(1) == 0) return;
-        func_ov011_0213fc90(g);
-        task->st = 0x2d;
+        func_ov011_0213fc90(context);
+        task->state = 0x2d;
         return;
     case 45:
         if (UiResource_AreLoadsComplete() == 0) return;
-        func_ov011_0213eaa8(g);
-        func_ov011_0213ca74(g);
-        task->st = 0x2e;
+        func_ov011_0213eaa8(context);
+        func_ov011_0213ca74(context);
+        task->state = 0x2e;
         return;
     case 46:
-        if (func_ov011_0213ff04(g->p6c->o) == 0) return;
-        g->h5ee = 6;
+        if (func_ov011_0213ff04(context->selectedEntryRecord->o) == 0) return;
+        context->requestedViewCode = 6;
         MapCursor_SetSuspended(0);
         func_020a0798(4);
-        g->b604 = 1;
-        g->b602 = 0xf;
-        task->st = 7;
+        context->b604 = 1;
+        context->resumeTaskState = 0xf;
+        task->state = 7;
         return;
     case 47:
         func_020e63cc(-func_0210aa84());
         func_0210aac8(-func_0210aa84());
-        PartyMenu_ReconcileEquipmentCounts(g);
-        g->b60e = 0x20;
-        task->st = 0x31;
+        PartyMenu_ReconcileEquipmentCounts(context);
+        context->transitionDelayCounter = 0x20;
+        task->state = 0x31;
         return;
     case 49: {
         s32 u = func_020e6448();
         s32 w = func_0210aaf0();
         if (u == 0 || w == 0) return;
-        if (g->b60e > 0) {
-            g->b60e = g->b60e - 1;
+        if (context->transitionDelayCounter > 0) {
+            context->transitionDelayCounter = context->transitionDelayCounter - 1;
             return;
         }
         UiTextPanel_HideById(0x26);
         func_020e639c();
         func_0210aa58();
-        task->st = 0x1f;
+        task->state = 0x1f;
         return;
     }
     case 48:
-        func_ov011_02140ee4(g);
+        func_ov011_02140ee4(context);
         UiTextPanel_HideById(0x26);
         func_020e639c();
         func_0210aa58();
-        task->st = 0x1f;
+        task->state = 0x1f;
         break;
     }
 }

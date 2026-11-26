@@ -5,56 +5,56 @@ typedef struct {
     u32 w4;
     u32 w8;
     u32 wc;
-} Item;
+} PartyMenuBankedSlotAccess;
 
 typedef struct {
-    Item item[0x90];
+    PartyMenuBankedSlotAccess item[0x90];
     u8 idx[0x90];
     s16 cnt;
     s16 h992;
     s16 h994;
     s16 h996;
-} Ent;
+} PartyMenuEquipmentBankAccess;
 
 typedef struct {
-    s8 cur;
+    s8 activeBankIndex;
     s8 n;
-    u8 b2;
+    u8 equipmentSlot;
     u8 b3;
     u16 h4;
     s16 h6;
-    Ent e[8];
-} Tab;
+    PartyMenuEquipmentBankAccess e[8];
+} PartyMenuBankedSelectionAccess;
 
 typedef struct {
     u8 pad0[0x218];
-    Tab *tab;
-} Self;
+    PartyMenuBankedSelectionAccess *listState;
+} PartyMenuEquipmentSelectionAccess;
 
-extern u8 *PartyMenu_GetSelectedEntry(Self *);
+extern u8 *PartyMenu_GetSelectedEntry(PartyMenuEquipmentSelectionAccess *);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void ItemInfo_PreviewEquipmentStats(void *);
 
-void PartyMenu_PreviewEquipmentSelection(Self *self, u16 v) {
-    Tab *t = self->tab;
-    u8 *o = PartyMenu_GetSelectedEntry(self);
-    Ent *e = &self->tab->e[self->tab->cur];
-    u16 buf[5];
+void PartyMenu_PreviewEquipmentSelection(PartyMenuEquipmentSelectionAccess *self, u16 previewItemId) {
+    PartyMenuBankedSelectionAccess *listState = self->listState;
+    u8 *unit = PartyMenu_GetSelectedEntry(self);
+    PartyMenuEquipmentBankAccess *bank = &self->listState->e[self->listState->activeBankIndex];
+    u16 equipmentIds[5];
     s32 i;
-    if (t->b3 != 0) {
+    if (listState->b3 != 0) {
         return;
     }
-    MI_CpuCopy8(o + 0x44, buf, 10);
+    MI_CpuCopy8(unit + 0x44, equipmentIds, 10);
     i = 0;
     goto cond;
 body:
-    if (i == t->b2) {
-        if (e->cnt > 0) {
-            buf[i] = v;
+    if (i == listState->equipmentSlot) {
+        if (bank->cnt > 0) {
+            equipmentIds[i] = previewItemId;
         }
     }
     i++;
 cond:
     if (i < 5) goto body;
-    ItemInfo_PreviewEquipmentStats(buf);
+    ItemInfo_PreviewEquipmentStats(equipmentIds);
 }

@@ -2,17 +2,17 @@
 
 typedef struct {
     u8 pad0[0x88];
-    void *p88[16];
-} Self;
+    void *slotObjects[16];
+} PartyMenuSlotContextAccess;
 
-void *PartyMenu_GetSlotObject(Self *self, s32 i) {
+void *PartyMenu_GetSlotObject(PartyMenuSlotContextAccess *self, s32 i) {
     if (i < 0) {
         i = 0;
     } else if (i > 15) {
         i = 15;
     }
-    if (self->p88[i] == 0) {
+    if (self->slotObjects[i] == 0) {
         return 0;
     }
-    return self->p88[i];
+    return self->slotObjects[i];
 }

@@ -3,9 +3,9 @@
 typedef struct {
     u8 pad0[4];
     void *w4;
-} G;
+} PartyMenuContextReleaseAccess;
 
-extern G *gPartyMenu;
+extern PartyMenuContextReleaseAccess *gPartyMenu;
 extern s32 func_0208ac10(void);
 extern void Mem_Free(void *);
 

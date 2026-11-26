@@ -6,10 +6,10 @@ typedef struct {
     u32 c;
     s32 f0 : 1;
     s32 f1 : 1;
-} Slot;
+} PartyMenuBankedRowAccess;
 
 typedef struct {
-    Slot s[0x90];
+    PartyMenuBankedRowAccess s[0x90];
     u8 order[0x90];
     s16 h990;
     s16 cur;
@@ -21,10 +21,10 @@ typedef struct {
     u32 lo : 8;
     u32 mid : 8;
     s32 f16 : 1;
-} Fl;
+} PartyMenuBankedSelectionBits;
 
 typedef struct {
-    s8 bank;
+    s8 activeBankIndex;
     s8 n;
     s8 b2;
     u8 b3;
@@ -32,8 +32,8 @@ typedef struct {
     s16 h6;
     Bank banks[8];
     u8 pad[0x440];
-    Fl fl;
-} St;
+    PartyMenuBankedSelectionBits fl;
+} PartyMenuBankedListStateAccess;
 
 typedef struct {
     u8 pad[0x7c];
@@ -41,47 +41,47 @@ typedef struct {
     u8 pad2[0xc4 - 0x80];
     u32 w_c4_0 : 5;
     u32 f5 : 1;
-} Sub;
+} PartyMenuBankedListChildAccess;
 
 typedef struct {
     u8 pad[0x5ec];
-    u16 h5ec;
+    u16 viewCode;
     u8 pad2[0x5f8 - 0x5ee];
-    u32 w5f8;
-    u32 w5fc;
-    u16 h600;
+    u32 viewArgument1;
+    u32 viewArgument2;
+    u16 requestedViewCode;
     u8 pad3[1];
-    u8 b603;
+    u8 savedTaskState;
     u8 pad4[0x620 - 0x604];
     u32 w620_0 : 11;
     s32 f11 : 1;
-} F84;
+} PartyMenuBankedContextAccess;
 
-typedef struct Obj Obj;
-struct Obj {
+typedef struct PartyMenuBankedWindowAccess PartyMenuBankedWindowAccess;
+struct PartyMenuBankedWindowAccess {
     u8 pad[0x7c];
-    Sub *sub;
+    PartyMenuBankedListChildAccess *listChild;
     u8 pad2[4];
-    F84 *f84;
+    PartyMenuBankedContextAccess *context;
     u8 f88[0x1d0 - 0x88];
     void *f1d0;
     u8 pad3[0x1dc - 0x1d4];
-    void (*f1dc)(Obj *);
-    void (*f1e0)(Obj *, void *);
-    s32 (*f1e4)(Obj *, void *);
+    void (*destroyMessageCallback)(PartyMenuBankedWindowAccess *);
+    void (*f1e0)(PartyMenuBankedWindowAccess *, void *);
+    s32 (*f1e4)(PartyMenuBankedWindowAccess *, void *);
     u8 pad4[8];
-    s32 (*f1f0)(Obj *, u32);
-    u8 f1f4[4];
-    u32 f1f8;
+    s32 (*windowResultCallback)(PartyMenuBankedWindowAccess *, u32);
+    u8 messageWindowIdBytes[4];
+    u32 choiceMode;
     s8 b1fc;
     u8 pad5[3];
-    u16 h200;
-    u16 h202;
+    u16 repeatInputBits;
+    u16 pressedInputBits;
     u8 pad6[0x211 - 0x204];
-    u8 b211;
-    u16 h212;
+    u8 windowResult;
+    u16 messageId;
     u8 pad7[0x218 - 0x214];
-    St *st;
+    PartyMenuBankedListStateAccess *listState;
     u32 lo : 8;
     s32 f8 : 1;
     s32 f9 : 1;
@@ -97,11 +97,11 @@ struct Obj {
 
 typedef struct { s32 type; s32 sub; s32 idx; } Msg;
 
-extern void PartyMenu_InitConfiguredWindow(Obj *, void *);
-extern void func_ov011_021348c8(Obj *, void *);
+extern void PartyMenu_InitConfiguredWindow(PartyMenuBankedWindowAccess *, void *);
+extern void func_ov011_021348c8(PartyMenuBankedWindowAccess *, void *);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
-extern void *PartyMenu_GetSelectedEntry(Obj *);
+extern void *PartyMenu_GetSelectedEntry(PartyMenuBankedWindowAccess *);
 extern void func_021121a0(void);
 extern void func_021116a0(void *, u32);
 extern void func_02111714(void *);
@@ -110,7 +110,7 @@ extern void func_0211218c(void);
 extern void ItemInfo_ClearStatComparison(void);
 extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
 extern void UiTextPanel_HideById(u32);
-extern void func_ov011_021349ec(Obj *, void *);
+extern void func_ov011_021349ec(PartyMenuBankedWindowAccess *, void *);
 extern s32 Pad_GetPressed(void);
 extern s32 Pad_GetRepeat(void);
 extern s32 Pad_GetHeld(void);
@@ -125,193 +125,193 @@ extern s32 PartyMenu_PollWindowInput(void *, void *, u32, void *);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
 extern s32 func_02101b84(void);
 extern void ItemInfo_RequestRefresh(void);
-extern void PartyMenu_PreviewEquipmentSelection(Obj *, s32);
+extern void PartyMenu_PreviewEquipmentSelection(PartyMenuBankedWindowAccess *, s32);
 extern s32 HelpWindow_IsClosed(void);
 extern void func_020e0c38(u32, u32);
 extern void func_020e0c78(u32, u32);
 extern void Sound_PlayMenuEffect(u32);
 extern void Sound_PlayMenuHenseiEffect(u32);
-extern void func_ov011_02138abc(Obj *);
-extern void func_ov011_02138ecc(Obj *);
+extern void func_ov011_02138abc(PartyMenuBankedWindowAccess *);
+extern void func_ov011_02138ecc(PartyMenuBankedWindowAccess *);
 extern void func_020b3be0(void *, u32, u32, u32);
 extern void func_020b1834(void *);
-extern void func_ov011_02134638(Obj *);
-extern s32 func_ov011_02139be0(Obj *);
-extern s32 func_ov011_02139cd0(Obj *);
-extern s32 func_ov011_02139c00(Obj *);
-extern s32 func_ov011_02139d20(Obj *);
-extern s32 func_ov011_02139c18(Obj *, s32);
-extern void func_ov011_021392a8(Obj *);
+extern void func_ov011_02134638(PartyMenuBankedWindowAccess *);
+extern s32 func_ov011_02139be0(PartyMenuBankedWindowAccess *);
+extern s32 func_ov011_02139cd0(PartyMenuBankedWindowAccess *);
+extern s32 func_ov011_02139c00(PartyMenuBankedWindowAccess *);
+extern s32 func_ov011_02139d20(PartyMenuBankedWindowAccess *);
+extern s32 func_ov011_02139c18(PartyMenuBankedWindowAccess *, s32);
+extern void func_ov011_021392a8(PartyMenuBankedWindowAccess *);
 extern void ItemInfo_ShowEquipment(s32);
 extern s32 func_02111664(void *);
 extern s32 func_02112928(u32, u32, u32);
-extern void func_ov011_0213471c(Obj *);
-extern s32 Stub_ReturnZero(Obj *, u32);
+extern void func_ov011_0213471c(PartyMenuBankedWindowAccess *);
+extern s32 Stub_ReturnZero(PartyMenuBankedWindowAccess *, u32);
 
 #pragma opt_propagation off
-s32 PartyMenu_HandleBankedListMessage(Obj *o, Msg *m)
+s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *msg)
 {
-    St *st = o->st;
+    PartyMenuBankedListStateAccess *listState = window->listState;
     s32 z = 0;
 
-    switch (m->type) {
+    switch (msg->type) {
     case 1:
-        PartyMenu_InitConfiguredWindow(o, m);
+        PartyMenu_InitConfiguredWindow(window, msg);
         break;
     case 3:
-        func_ov011_021348c8(o, m);
-        o->f12 = o->f84->f11;
+        func_ov011_021348c8(window, msg);
+        window->f12 = window->context->f11;
         break;
     case 5:
-        if (o->sub != 0) {
-            HitRects_Register(o->f88);
+        if (window->listChild != 0) {
+            HitRects_Register(window->f88);
         }
-        if (o->f16) {
-            o->f15 = 1;
-            o->h212 = 0xcba4;
-            o->lo = 4;
-            *(u32 *)o->f1f4 = func_ov011_0213f1fc(o->h212, 0, 1, (u8)o->lo, 0);
-            UiObj_SetHitTestEnabled(o->sub, 0);
+        if (window->f16) {
+            window->f15 = 1;
+            window->messageId = 0xcba4;
+            window->lo = 4;
+            *(u32 *)window->messageWindowIdBytes = func_ov011_0213f1fc(window->messageId, 0, 1, (u8)window->lo, 0);
+            UiObj_SetHitTestEnabled(window->listChild, 0);
             func_020e0c38(0x49, 0);
             func_020e0c38(0x24, 0);
         }
         break;
     case 4:
-        if (o->sub != 0) {
-            HitRects_Unregister(o->f88);
+        if (window->listChild != 0) {
+            HitRects_Unregister(window->f88);
         }
-        if (o->f12 && !o->f17) {
-            if (st->b3 == 2) {
+        if (window->f12 && !window->f17) {
+            if (listState->b3 == 2) {
                 func_021121a0();
             } else {
-                func_021116a0(PartyMenu_GetSelectedEntry(o), 0);
+                func_021116a0(PartyMenu_GetSelectedEntry(window), 0);
             }
-            o->f12 = 0;
+            window->f12 = 0;
         }
-        if (st->b3 == 1) {
-            if (!o->f12 && !o->f17) {
-                func_02111714(PartyMenu_GetSelectedEntry(o));
+        if (listState->b3 == 1) {
+            if (!window->f12 && !window->f17) {
+                func_02111714(PartyMenu_GetSelectedEntry(window));
             }
-        } else if (st->b3 == 2) {
+        } else if (listState->b3 == 2) {
             func_020e639c();
-            if (!o->f12 && !o->f17) {
-                if (o->f84->h600 != 0xd) {
+            if (!window->f12 && !window->f17) {
+                if (window->context->requestedViewCode != 0xd) {
                     func_0211218c();
                 }
             }
         } else {
-            if (!o->f12 && !o->f17) {
+            if (!window->f12 && !window->f17) {
                 ItemInfo_ClearStatComparison();
             }
         }
-        o->f84->f11 = o->f12;
+        window->context->f11 = window->f12;
         UiTextPanel_SetGroupOffset(2, 0, 0);
         UiTextPanel_HideById(0x24);
-        if (!o->f17) {
+        if (!window->f17) {
             UiTextPanel_HideById(0x49);
         }
         break;
     case 6:
-        func_ov011_021349ec(o, m);
+        func_ov011_021349ec(window, msg);
         break;
     case 12: {
-        s32 a = Pad_GetPressed();
-        s32 b = Pad_GetRepeat();
-        s32 c = Pad_GetHeld();
-        u32 d = Touch_GetFlags();
-        s32 e = -1;
-        if (d & 2) {
+        s32 pressedInputBits = Pad_GetPressed();
+        s32 repeatInputBits = Pad_GetRepeat();
+        s32 heldInputBits = Pad_GetHeld();
+        u32 touchFlags = Touch_GetFlags();
+        s32 touchHitIndex = -1;
+        if (touchFlags & 2) {
             if (UiTextPanel_GetTouchStateById(0x24) == 3) {
-                a = 2;
+                pressedInputBits = 2;
             } else if (UiTextPanel_GetTouchStateById(0x49) == 3) {
-                a = 0x100;
+                pressedInputBits = 0x100;
             }
-        } else if (d & 5) {
-            e = PartyMenu_FindBankedListTouchHit(o->f1d0, d);
-            if (e != -1 && st->h6 != e) {
-                b = 0x10;
-                if (d & 4) {
-                    a = b;
+        } else if (touchFlags & 5) {
+            touchHitIndex = PartyMenu_FindBankedListTouchHit(window->f1d0, touchFlags);
+            if (touchHitIndex != -1 && listState->h6 != touchHitIndex) {
+                repeatInputBits = 0x10;
+                if (touchFlags & 4) {
+                    pressedInputBits = repeatInputBits;
                 }
             }
         }
-        if (UiList_HandleInput(o->sub, a, b, c, d) != 0) {
+        if (UiList_HandleInput(window->listChild, pressedInputBits, repeatInputBits, heldInputBits, touchFlags) != 0) {
             break;
         }
-        if ((st->n > 1 && (b & 0x30)) || (a & 0x30)) {
-            o->h200 = b;
-            o->h202 = a;
-            if (!st->fl.f16) {
-                st->h6 = e;
+        if ((listState->n > 1 && (repeatInputBits & 0x30)) || (pressedInputBits & 0x30)) {
+            window->repeatInputBits = repeatInputBits;
+            window->pressedInputBits = pressedInputBits;
+            if (!listState->fl.f16) {
+                listState->h6 = touchHitIndex;
             }
-            UiList_SendIndexedControlEvent(o->sub, 0x8004);
-        } else if (a & 0x100) {
-            UiList_SendIndexedControlEvent(o->sub, 0x8007);
-        } else if (a & 0x200) {
-            UiList_SendIndexedControlEvent(o->sub, 0x8006);
-        } else if (a & 0x800) {
-            if (st->b3 == 1 && !st->fl.f16) {
-                UiList_SendIndexedControlEvent(o->sub, 0x8003);
+            UiList_SendIndexedControlEvent(window->listChild, 0x8004);
+        } else if (pressedInputBits & 0x100) {
+            UiList_SendIndexedControlEvent(window->listChild, 0x8007);
+        } else if (pressedInputBits & 0x200) {
+            UiList_SendIndexedControlEvent(window->listChild, 0x8006);
+        } else if (pressedInputBits & 0x800) {
+            if (listState->b3 == 1 && !listState->fl.f16) {
+                UiList_SendIndexedControlEvent(window->listChild, 0x8003);
             }
         }
         break;
     }
     case 8: {
         s32 r = (ItemInfo_IsDetailTransitioning() == 1) ? z : 1;
-        if (o->sub != 0) {
-            o->sub->f5 = r;
+        if (window->listChild != 0) {
+            window->listChild->f5 = r;
         }
-        if (o->f14) {
-            UiObj_SetHitTestEnabled(o->sub, 0);
-            if (PartyMenu_PollWindowInput(o->f1f4, &o->b211, 0, o->f1f8) != 0) {
-                s32 q = 0;
-                if (o->f1f0 != 0) {
-                    q = o->f1f0(o, o->b211);
+        if (window->f14) {
+            UiObj_SetHitTestEnabled(window->listChild, 0);
+            if (PartyMenu_PollWindowInput(window->messageWindowIdBytes, &window->windowResult, 0, window->choiceMode) != 0) {
+                s32 callbackResult = 0;
+                if (window->windowResultCallback != 0) {
+                    callbackResult = window->windowResultCallback(window, window->windowResult);
                 }
-                o->f14 = 0;
-                if (q == 0 && !o->f15 && !o->f16) {
-                    UiObj_SetHitTestEnabled(o->sub, 1);
+                window->f14 = 0;
+                if (callbackResult == 0 && !window->f15 && !window->f16) {
+                    UiObj_SetHitTestEnabled(window->listChild, 1);
                 }
             }
             break;
         }
-        if (o->f13) {
+        if (window->f13) {
             if (func_02101b84() == 0) {
                 break;
             }
-            if (!o->f12 && st->b3 == 0) {
-                St *s2 = o->st;
-                Bank *bank = &s2->banks[s2->bank];
-                u8 *sb = (u8 *)o->sub;
-                s32 v;
-                u16 *p;
-                if (sb == 0) {
-                    v = 0;
+            if (!window->f12 && listState->b3 == 0) {
+                PartyMenuBankedListStateAccess *currentListState = window->listState;
+                Bank *bank = &currentListState->banks[currentListState->activeBankIndex];
+                u8 *listBytes = (u8 *)window->listChild;
+                s32 selectedRowIndex;
+                u16 *itemIdPointer;
+                if (listBytes == 0) {
+                    selectedRowIndex = 0;
                 } else {
-                    v = *(s16 *)(sb + 0x9e) * (*(s16 *)(sb + 0xa6) + *(s16 *)(sb + 0xa4))
-                        + (*(s16 *)(sb + 0xa8) + *(s16 *)(sb + 0xa2));
+                    selectedRowIndex = *(s16 *)(listBytes + 0x9e) * (*(s16 *)(listBytes + 0xa6) + *(s16 *)(listBytes + 0xa4))
+                        + (*(s16 *)(listBytes + 0xa8) + *(s16 *)(listBytes + 0xa2));
                 }
-                p = bank->s[bank->order[v]].a;
-                if (p != 0) {
-                    z = *p;
+                itemIdPointer = bank->s[bank->order[selectedRowIndex]].a;
+                if (itemIdPointer != 0) {
+                    z = *itemIdPointer;
                 }
                 ItemInfo_RequestRefresh();
-                PartyMenu_PreviewEquipmentSelection(o, z);
+                PartyMenu_PreviewEquipmentSelection(window, z);
             }
-            o->f13 = 0;
+            window->f13 = 0;
         }
-        if (o->b1fc != 0) {
+        if (window->b1fc != 0) {
             if (HelpWindow_IsClosed() != 0) {
-                o->b1fc = 0;
+                window->b1fc = 0;
             }
-            if (o->b1fc == 0 && !o->f15 && !o->f16) {
-                UiObj_SetHitTestEnabled(o->sub, 1);
+            if (window->b1fc == 0 && !window->f15 && !window->f16) {
+                UiObj_SetHitTestEnabled(window->listChild, 1);
             }
-        } else if (o->f15) {
-            if (PartyMenu_PollWindowInput(o->f1f4, 0, (u8)o->lo, 0) != 0) {
-                o->f15 = 0;
-                o->f16 = 0;
-                o->b1fc = 6;
+        } else if (window->f15) {
+            if (PartyMenu_PollWindowInput(window->messageWindowIdBytes, 0, (u8)window->lo, 0) != 0) {
+                window->f15 = 0;
+                window->f16 = 0;
+                window->b1fc = 6;
                 func_020e0c38(0x49, 1);
                 func_020e0c38(0x24, 1);
             }
@@ -319,75 +319,75 @@ s32 PartyMenu_HandleBankedListMessage(Obj *o, Msg *m)
         break;
     }
     case 13:
-        switch (m->sub - 0x8000) {
+        switch (msg->sub - 0x8000) {
         case 0:
-            if (o->f1e0 != 0) {
-                o->f1e0(o, m);
+            if (window->f1e0 != 0) {
+                window->f1e0(window, msg);
             }
             break;
         case 1:
-            if (o->f1e4 != 0) {
-                s32 r = o->f1e4(o, m);
-                if (r == 2) {
-                    o->f14 = 1;
-                    *(u32 *)o->f1f4 = func_ov011_0213f1fc(o->h212, &o->f1f8, 1, 0, 0);
-                    UiObj_SetHitTestEnabled(o->sub, z);
+            if (window->f1e4 != 0) {
+                s32 callbackResult = window->f1e4(window, msg);
+                if (callbackResult == 2) {
+                    window->f14 = 1;
+                    *(u32 *)window->messageWindowIdBytes = func_ov011_0213f1fc(window->messageId, &window->choiceMode, 1, 0, 0);
+                    UiObj_SetHitTestEnabled(window->listChild, z);
                 }
-                return r;
+                return callbackResult;
             }
             return 1;
         case 2: {
-            Bank *bank = &st->banks[st->bank];
-            Slot *e = &bank->s[bank->order[m->idx]];
+            Bank *bank = &listState->banks[listState->activeBankIndex];
+            PartyMenuBankedRowAccess *selectedRow = &bank->s[bank->order[msg->idx]];
             func_020e0c78(0x24, 1);
-            if (st->fl.f16) {
-                e->f1 = 0;
-                st->fl.f16 = 0;
-                func_ov011_02138abc(o);
-                func_020b3be0(o->sub, st->fl.lo, st->fl.mid, 0);
-                func_ov011_02138ecc(o);
-                if (o->sub != 0 && o->sub->f7c != 0) {
-                    func_020b1834(o->sub->f7c + 0x24);
+            if (listState->fl.f16) {
+                selectedRow->f1 = 0;
+                listState->fl.f16 = 0;
+                func_ov011_02138abc(window);
+                func_020b3be0(window->listChild, listState->fl.lo, listState->fl.mid, 0);
+                func_ov011_02138ecc(window);
+                if (window->listChild != 0 && window->listChild->f7c != 0) {
+                    func_020b1834(window->listChild->f7c + 0x24);
                 }
             } else {
-                o->f17 = 0;
-                func_ov011_02134638(o);
+                window->f17 = 0;
+                func_ov011_02134638(window);
             }
             break;
         }
         case 3:
             Sound_PlayMenuEffect(0xb);
-            o->h212 = 0xcb92;
-            o->f14 = 1;
-            *(u32 *)o->f1f4 = func_ov011_0213f1fc(o->h212, &o->f1f8, 1, 0, 0);
-            UiObj_SetHitTestEnabled(o->sub, z);
+            window->messageId = 0xcb92;
+            window->f14 = 1;
+            *(u32 *)window->messageWindowIdBytes = func_ov011_0213f1fc(window->messageId, &window->choiceMode, 1, 0, 0);
+            UiObj_SetHitTestEnabled(window->listChild, z);
             break;
         case 4:
-            if (st->fl.f16) {
-                if (o->h202 != 0) {
+            if (listState->fl.f16) {
+                if (window->pressedInputBits != 0) {
                     Sound_PlayMenuEffect(0xa);
                 }
             } else {
-                if (st->h6 == z - 1) {
-                    if (o->h200 & 0x10) {
-                        if (func_ov011_02139be0(o) == 0) {
-                            z = func_ov011_02139cd0(o);
-                        } else if (o->h202 & 0x10) {
-                            z = func_ov011_02139cd0(o);
+                if (listState->h6 == z - 1) {
+                    if (window->repeatInputBits & 0x10) {
+                        if (func_ov011_02139be0(window) == 0) {
+                            z = func_ov011_02139cd0(window);
+                        } else if (window->pressedInputBits & 0x10) {
+                            z = func_ov011_02139cd0(window);
                         }
-                    } else if (o->h200 & 0x20) {
-                        if (func_ov011_02139c00(o) == 0) {
-                            z = func_ov011_02139d20(o);
-                        } else if (o->h202 & 0x20) {
-                            z = func_ov011_02139d20(o);
+                    } else if (window->repeatInputBits & 0x20) {
+                        if (func_ov011_02139c00(window) == 0) {
+                            z = func_ov011_02139d20(window);
+                        } else if (window->pressedInputBits & 0x20) {
+                            z = func_ov011_02139d20(window);
                         }
                     }
                 } else {
-                    z = func_ov011_02139c18(o, st->h6);
+                    z = func_ov011_02139c18(window, listState->h6);
                 }
                 if (z != 0) {
                     Sound_PlayMenuEffect(8);
-                    func_ov011_021392a8(o);
+                    func_ov011_021392a8(window);
                 }
             }
             break;
@@ -396,56 +396,56 @@ s32 PartyMenu_HandleBankedListMessage(Obj *o, Msg *m)
         case 7: {
             Bank *bank;
             func_020e0c78(0x49, 1);
-            if (st->b3 == 0) {
-                ItemInfo_ShowEquipment(st->b2);
+            if (listState->b3 == 0) {
+                ItemInfo_ShowEquipment(listState->b2);
             }
-            o->f17 = 1;
-            bank = &o->st->banks[o->st->bank];
+            window->f17 = 1;
+            bank = &window->listState->banks[window->listState->activeBankIndex];
             Sound_PlayMenuEffect(8);
-            o->f84->b603 = 0xf;
-            o->f84->w5f8 = *bank->s[bank->order[m->idx]].a;
-            o->f84->w5fc = o->f84->h5ec;
-            o->f84->h600 = 0xd;
-            o->f10 = 0;
-            func_ov011_02134638(o);
+            window->context->savedTaskState = 0xf;
+            window->context->viewArgument1 = *bank->s[bank->order[msg->idx]].a;
+            window->context->viewArgument2 = window->context->viewCode;
+            window->context->requestedViewCode = 0xd;
+            window->f10 = 0;
+            func_ov011_02134638(window);
             break;
         }
         case 6: {
             func_020e0c78(0x49, z);
-            if (o->f12) {
-                if (func_02111664(PartyMenu_GetSelectedEntry(o)) != 0) {
-                    o->f12 = 0;
-                    o->f13 = 1;
+            if (window->f12) {
+                if (func_02111664(PartyMenu_GetSelectedEntry(window)) != 0) {
+                    window->f12 = 0;
+                    window->f13 = 1;
                 }
             } else {
-                St *s2 = o->st;
-                Bank *bank = &s2->banks[s2->bank];
-                u16 *p = bank->s[bank->order[m->idx]].a;
-                if (p != 0) {
-                    z = *p;
+                PartyMenuBankedListStateAccess *currentListState = window->listState;
+                Bank *bank = &currentListState->banks[currentListState->activeBankIndex];
+                u16 *rowValuePointer = bank->s[bank->order[msg->idx]].a;
+                if (rowValuePointer != 0) {
+                    z = *rowValuePointer;
                 }
                 if (func_02112928(z, 0, 0) != 0) {
-                    o->f12 = 1;
-                    o->f13 = 1;
+                    window->f12 = 1;
+                    window->f13 = 1;
                 }
             }
-            if (o->f13) {
+            if (window->f13) {
                 Sound_PlayMenuEffect(0x10);
-                o->b1fc = 6;
-                UiObj_SetHitTestEnabled(o->sub, 0);
+                window->b1fc = 6;
+                UiObj_SetHitTestEnabled(window->listChild, 0);
             }
             break;
         }
         }
         break;
     case 2:
-        if (o->f1dc != 0) {
-            o->f1dc(o);
+        if (window->destroyMessageCallback != 0) {
+            window->destroyMessageCallback(window);
         }
-        func_ov011_0213471c(o);
+        func_ov011_0213471c(window);
         break;
     default:
-        return Stub_ReturnZero(o, 0);
+        return Stub_ReturnZero(window, 0);
     }
     return 0;
 }

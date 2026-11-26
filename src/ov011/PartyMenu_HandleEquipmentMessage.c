@@ -1,19 +1,19 @@
 #include "types.h"
 
 typedef struct {
-    void *o;
-} P6;
+    void *unit;
+} PartyMenuUnitEntryAccess;
 
 typedef struct {
     u8 pad0[0x6c];
-    P6 *p6c;
+    PartyMenuUnitEntryAccess *selectedEntryRecord;
     u8 pad70[0x5ec - 0x70];
-    u16 h5ec;
+    u16 viewCode;
     u16 pad5ee;
     u8 pad5f0[8];
-    u32 w5f8;
-    u32 w5fc;
-    u16 h600;
+    u32 viewArgument1;
+    u32 viewArgument2;
+    u16 requestedViewCode;
     u8 pad602[0x620 - 0x602];
     s32 b0 : 1;
     s32 b1 : 1;
@@ -21,26 +21,26 @@ typedef struct {
     s32 b11 : 1;
     s32 pad12 : 1;
     s32 b13 : 1;
-} Ctx;
+} PartyMenuEquipmentContextAccess;
 
 typedef struct {
     u8 pad[0x7c];
-    Ctx *ctx;
-    s32 h;
-    u32 h84;
+    PartyMenuEquipmentContextAccess *context;
+    s32 messageWindowId;
+    u32 choiceMode;
     u32 w88;
-    u32 lo : 16;
+    u32 selectedItemId : 16;
     u32 hi : 16;
     u32 w90;
     u8 pad94[4];
-    u8 b98;
-    u8 st;
-    s8 b9a;
+    u8 windowResult;
+    u8 phase;
+    s8 phaseDelayCounter;
     u8 pad9b;
     s32 f0 : 1;
     s32 f1 : 1;
     s32 f2 : 1;
-} Self;
+} PartyMenuEquipmentWindowAccess;
 
 extern s32 ItemInfo_GetDetailView(void);
 extern void func_0210a748(s32);
@@ -58,9 +58,9 @@ extern s32 func_020efb70(void *, u8);
 extern s32 func_ov011_0213f1fc(s32, void *, s32, s32, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, s32, u32);
 extern void Sound_PlayMenuEffect(s32);
-extern s32 func_ov011_02133d18(Self *);
-extern void func_ov011_02133d98(Self *);
-extern void PartyMenu_PreviewStoredEquipmentItem(Self *);
+extern s32 func_ov011_02133d18(PartyMenuEquipmentWindowAccess *);
+extern void func_ov011_02133d98(PartyMenuEquipmentWindowAccess *);
+extern void PartyMenu_PreviewStoredEquipmentItem(PartyMenuEquipmentWindowAccess *);
 extern void func_0210a6e4(s32);
 extern void ItemInfo_ClearStatComparison(void);
 extern void ItemInfo_RequestRefresh(void);
@@ -73,49 +73,49 @@ extern void ItemInfo_ShowEquipment(s32);
 extern s32 func_02112928(u16, s32, s32);
 extern s32 Stub_ReturnZero(void *, s32);
 
-s32 PartyMenu_HandleEquipmentMessage(Self *self, u32 *msg) {
+s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *msg) {
     switch (msg[0]) {
     case 1:
-        self->ctx = **(Ctx ***)(msg + 1);
-        self->st = 0;
+        self->context = **(PartyMenuEquipmentContextAccess ***)(msg + 1);
+        self->phase = 0;
         break;
     case 3: {
-        void *o;
-        s32 r4;
-        r4 = ItemInfo_GetDetailView();
-        o = self->ctx->p6c->o;
-        self->ctx->h600 = 0x14;
-        self->st = 1;
-        self->lo = 0;
+        void *unit;
+        s32 detailView;
+        detailView = ItemInfo_GetDetailView();
+        unit = self->context->selectedEntryRecord->unit;
+        self->context->requestedViewCode = 0x14;
+        self->phase = 1;
+        self->selectedItemId = 0;
         self->w88 = 9;
         self->f0 = 0;
         self->f2 = 0;
-        self->h = -1;
+        self->messageWindowId = -1;
         func_0210a748(0);
-        ItemMenu_RequestEquipmentList(o, self->w90);
-        self->f1 = self->ctx->b11;
+        ItemMenu_RequestEquipmentList(unit, self->w90);
+        self->f1 = self->context->b11;
         func_0210a5f8(&self->w88);
-        if (r4 != 2) {
-            ItemInfo_ShowItemComparison(self->lo);
+        if (detailView != 2) {
+            ItemInfo_ShowItemComparison(self->selectedItemId);
         }
         break;
     }
     case 12:
         if (func_0210a758() != 0) {
-            if (self->st == 1) {
+            if (self->phase == 1) {
                 if (func_0210a5f8(0) == 3) {
                     if (func_0210ac14() == 0) {
-                        u32 r4 = Pad_GetPressed();
+                        u32 pressedInputBits = Pad_GetPressed();
                         if (Touch_GetFlags() & 2) {
                             if (UiTextPanel_GetTouchStateById(0x49) == 3) {
-                                r4 = 0x100;
+                                pressedInputBits = 0x100;
                             }
                         }
-                        if ((r4 & 0x100) && self->lo != 0) {
+                        if ((pressedInputBits & 0x100) && self->selectedItemId != 0) {
                             if (ItemInfo_GetDetailTransitionState() == 2 || self->f1) {
                                 UiObj_SendControlEvent(self, 0x8005, 0);
                             }
-                        } else if (r4 & 0x200) {
+                        } else if (pressedInputBits & 0x200) {
                             if (func_0210ac14() == 0) {
                                 UiObj_SendControlEvent(self, 0x8004, 0);
                             }
@@ -126,7 +126,7 @@ s32 PartyMenu_HandleEquipmentMessage(Self *self, u32 *msg) {
         }
         break;
     case 8:
-        switch (self->st) {
+        switch (self->phase) {
         case 1:
             switch (func_0210a5f8(&self->w88)) {
             case 2:
@@ -134,24 +134,24 @@ s32 PartyMenu_HandleEquipmentMessage(Self *self, u32 *msg) {
                 break;
             case 6:
                 func_0210a748(0);
-                self->st = 2;
+                self->phase = 2;
                 self->f2 = 1;
                 break;
             case 7:
-                if (func_020efb70(self->ctx->p6c->o, self->w90) != 0) {
-                    self->h = func_ov011_0213f1fc(0xcb2a, &self->h84, 1, 1, 0);
+                if (func_020efb70(self->context->selectedEntryRecord->unit, self->w90) != 0) {
+                    self->messageWindowId = func_ov011_0213f1fc(0xcb2a, &self->choiceMode, 1, 1, 0);
                     Sound_PlayMenuEffect(0xb);
                     func_0210a748(0);
-                    self->st = 4;
+                    self->phase = 4;
                 } else {
                     func_ov011_02133d98(self);
                 }
                 break;
             case 8:
-                self->h = func_ov011_0213f1fc(func_ov011_02133d18(self), &self->h84, 1, 1, 0);
+                self->messageWindowId = func_ov011_0213f1fc(func_ov011_02133d18(self), &self->choiceMode, 1, 1, 0);
                 Sound_PlayMenuEffect(0xb);
                 func_0210a748(0);
-                self->st = 3;
+                self->phase = 3;
                 break;
             case 9:
                 func_0210a748(0);
@@ -159,12 +159,12 @@ s32 PartyMenu_HandleEquipmentMessage(Self *self, u32 *msg) {
                 ItemInfo_ClearStatComparison();
                 ItemInfo_RequestRefresh();
                 if (self->f1) {
-                    func_021116a0(self->ctx->p6c->o, 0);
+                    func_021116a0(self->context->selectedEntryRecord->unit, 0);
                     self->f1 = 0;
                 }
                 break;
             case 10:
-                ItemInfo_SetComparisonItem(self->lo);
+                ItemInfo_SetComparisonItem(self->selectedItemId);
                 PartyMenu_PreviewStoredEquipmentItem(self);
                 break;
             }
@@ -172,7 +172,7 @@ s32 PartyMenu_HandleEquipmentMessage(Self *self, u32 *msg) {
         case 2:
             if (func_02101b84() != 0) {
                 if (self->f2) {
-                    self->st = 0;
+                    self->phase = 0;
                     UiObj_HideTree(self);
                 } else {
                     if (!self->f1) {
@@ -180,35 +180,35 @@ s32 PartyMenu_HandleEquipmentMessage(Self *self, u32 *msg) {
                         PartyMenu_PreviewStoredEquipmentItem(self);
                     }
                     func_0210a748(1);
-                    self->st = 1;
+                    self->phase = 1;
                 }
             }
             break;
         case 3:
-            if (PartyMenu_PollWindowInput(&self->h, &self->b98, 0, self->h84) != 0) {
+            if (PartyMenu_PollWindowInput(&self->messageWindowId, &self->windowResult, 0, self->choiceMode) != 0) {
                 func_0210a748(1);
-                self->st = 1;
+                self->phase = 1;
             }
             break;
         case 4:
-            if (PartyMenu_PollWindowInput(&self->h, &self->b98, 0, self->h84) != 0) {
-                if (self->b98 == 0) {
+            if (PartyMenu_PollWindowInput(&self->messageWindowId, &self->windowResult, 0, self->choiceMode) != 0) {
+                if (self->windowResult == 0) {
                     func_ov011_02133d98(self);
                 } else {
                     func_0210a748(1);
-                    self->st = 1;
+                    self->phase = 1;
                 }
             }
             break;
         case 5:
             if (func_0210aaf0() != 0) {
-                if (self->b9a > 0) {
-                    self->b9a--;
+                if (self->phaseDelayCounter > 0) {
+                    self->phaseDelayCounter--;
                 } else {
                     func_0210a6e4(0);
                     ItemInfo_ClearStatComparison();
                     ItemInfo_RequestRefresh();
-                    self->st = 1;
+                    self->phase = 1;
                 }
             }
             break;
@@ -219,38 +219,38 @@ s32 PartyMenu_HandleEquipmentMessage(Self *self, u32 *msg) {
         case 0x8005:
             ItemInfo_ShowEquipment((s8)(u8)self->w90);
             Sound_PlayMenuEffect(8);
-            self->ctx->w5f8 = self->lo;
-            self->ctx->w5fc = self->ctx->h5ec;
-            self->ctx->h600 = 0xd;
+            self->context->viewArgument1 = self->selectedItemId;
+            self->context->viewArgument2 = self->context->viewCode;
+            self->context->requestedViewCode = 0xd;
             func_0210a748(0);
             func_0210a6e4(1);
-            self->ctx->b13 = 1;
+            self->context->b13 = 1;
             break;
         case 0x8004:
             if (self->f1) {
-                if (func_021116a0(self->ctx->p6c->o, 0) != 0) {
+                if (func_021116a0(self->context->selectedEntryRecord->unit, 0) != 0) {
                     self->f1 = 0;
                     self->f0 = 1;
                 }
             } else {
                 func_0210a5f8(&self->w88);
-                if (func_02112928(self->lo, 0, 0) != 0) {
+                if (func_02112928(self->selectedItemId, 0, 0) != 0) {
                     self->f1 = 1;
                     self->f0 = 1;
                 }
             }
             if (self->f0) {
                 Sound_PlayMenuEffect(0x10);
-                self->st = 2;
+                self->phase = 2;
                 func_0210a748(0);
             }
             break;
         }
         break;
     case 6:
-        self->ctx->b11 = self->f1;
-        self->st = 0;
-        self->ctx->b1 = 0;
+        self->context->b11 = self->f1;
+        self->phase = 0;
+        self->context->b1 = 0;
         break;
     default:
         return Stub_ReturnZero(self, 0);
