@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "decision": "APPROVE_EXACT_SCANNER_AND_TEMP_PROGRAM_PATCH",
+  "script": {
+    "path": "tools/integrate.sh",
+    "sha256": "eb3d94fefff7a39e3cbc984e738d67076f6e15cc5e4b6857ab2edaad7ec7fc71",
+    "bytes": 1706
+  },
+  "tests": {
+    "path": "tools/tests/test_rename.py",
+    "sha256": "a3f0d58946779ad5c10930a5c0c1f8b75d17f85aad78042d34379a42e5a01621",
+    "bytes": 12407
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/integrate_registry_scan_01/independent_b1/final_checks.json",
+    "sha256": "8128293904adaf5e372c206bbe71f83003088cc37ad4d0b35c561ce3f3b6768f",
+    "bytes": 2833
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/integrate_registry_scan_01/independent_b1/report.md",
+    "sha256": "ffc99ff36c15b70644c50e369bf698b2030a2748eedbbc0f809bfa22c5a2c3ad",
+    "bytes": 1696
+  },
+  "baseline": {
+    "path": "build/research/names/naming-pass1/integrate_registry_scan_01/baseline.json",
+    "sha256": "ac6479a510c21d336a8c5a927d9149b097c9b04df376cf5ee23209e56819ed70",
+    "bytes": 629
+  },
+  "actual_own_fixture_session": 66931,
+  "actual_own_fixture_exit": 0,
+  "Root_reported_full_selftest": {
+    "session": 94116,
+    "exit_code": 0
+  },
+  "Root_reported_commit": "330bf38d",
+  "Root_large_fixture_history": {
+    "old": "18d452 exit1 xargs argument too long",
+    "new": [
+      "96d480 ripgrep pass",
+      "833d41 forced grep pass"
+    ]
+  },
+  "findings_fixed": [
+    "LC_ALL=C aligns fallback with ASCII/Perl boundaries",
+    "Temporary program and pattern files remove large shell arguments"
+  ],
+  "remaining_concrete_blockers": [],
+  "scope_limits": [
+    "GNU/BSD target commands; not a claim for every minimal POSIX grep implementation.",
+    "No tracked writes, compiler/native/cache/Git or production actions by reviewer.",
+    "Root ROM gate is outside this review."
+  ]
+}

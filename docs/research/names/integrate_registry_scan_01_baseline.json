@@ -1,0 +1,26 @@
+{
+  "head": "020accc7ecece0b18548ea18cff149a7f6b633fc",
+  "names": 4149,
+  "paths": 7707,
+  "word_match_seconds": 0.883664041,
+  "paths_with_exact_words": [],
+  "pattern_sha256": "ef9a52a496d66eae740bfb64a6d08da0940f148f0bcb7898d45e39ce562dc2bc",
+  "rg_command": [
+    "rg",
+    "--no-config",
+    "--hidden",
+    "--no-ignore",
+    "--text",
+    "--no-unicode",
+    "--word-regexp",
+    "--fixed-strings",
+    "--files-with-matches",
+    "--null",
+    "--file",
+    "build/research/names/naming-pass1/integrate_registry_scan_01/old_symbols.txt",
+    "src",
+    "config"
+  ],
+  "rg_exit": 1,
+  "rg_seconds": 0.1335005829999999
+}

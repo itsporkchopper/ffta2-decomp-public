@@ -499,3 +499,13 @@ affected C files matched after the renames. See the
 [reviewed names](main_script_twins_frontier_01_reviewed.tsv),
 [dispatch and ABI evidence](main_script_twins_frontier_01_abi_and_dispatch.json),
 and [application receipt](main_script_twins_frontier_01_root_apply_receipt.json).
+
+The [main script ROM gate](main_script_twins_frontier_01_full_gate.json)
+passed at `330bf38d`. It verified 18 source hashes, 16 function extents,
+and 385 linked data exports on the byte-identical rebuilt ROM.
+
+Integration scans registered old names as fixed strings and replays the
+ordered Perl rules from a file. The gate took 48 seconds after the change.
+The preceding gate took 431 seconds. Each link took 41 seconds. The
+[scanner review](integrate_registry_scan_01_verdict.json) covers both
+ripgrep and the grep fallback.
