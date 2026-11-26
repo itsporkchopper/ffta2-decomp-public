@@ -1,0 +1,13 @@
+{
+  "status": "NEGATIVE_PROBE_EXCLUDED_FROM_KEY_ROLE_EVIDENCE",
+  "receipt": {
+    "path": "build/research/names/naming-pass1/ov011_unit_sort_keys_02/writer/receipt.json",
+    "sha256": "620c8d6591691bab53934d2c42fd22fdf5ff4ffc33c74b2f2d57791b7ba23cc7",
+    "bytes": 431
+  },
+  "owner": "func_02096b14",
+  "actual_contract": "Unrelated ff-terminator scanner over bytes4,6,..26 from020cbab8; no Unit+14 store and no keydomainclosure.",
+  "initial_metadata_error": "Lexical writer regex allowed assignmentpattern=tomatchthefirstbyteof==; reportedproducerwasincorrect. Nativecert/bodyreadcorrectsit; no source or name applied.",
+  "genuine_writer": "The alreadycertifiedVMcase0x639 storesrawu8toUnit+0x14.",
+  "research_use": "Excludednegativecontrol, not added to neededkeymodels or namingquota."
+}

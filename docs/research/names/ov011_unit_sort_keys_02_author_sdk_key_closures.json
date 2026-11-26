@@ -1,0 +1,55 @@
+{
+  "status": "EARLY_ONE_NEUTRAL_RENDER_ROLE_PROPOSAL_TEN_DOMAIN_HOLDS",
+  "proposal": {
+    "owner": "func_ov011_0213d540",
+    "name": "UnitSort_CompareStatTilemapIndicesDescending",
+    "role": "Sorts the actual scalar used as a stat-tilemap pointer-table index, without naming its underlying gameplay meaning.",
+    "chain": [
+      "ExactcallbackUnit_GetProperty(right,0x10)-Unit_GetProperty(left,0x10); equalitycallsUnitSort_CompareAssignedNumbers(left,right).",
+      "Unit_GetProperty0x10 reads wholeu8R.f14 at+0x14 forordinaryrecords; NULL/compact records return0beforethatread.",
+      "FreshItemInfo_DrawUnitStats passesproperty0x10 directly toItemInfo_UploadStatTilemap.",
+      "FreshItemInfo_UploadStatTilemap directly indexescertifiedgItemInfoStatTilemapPointers withsameu32 and transfers13rows*8bytes to BG2screen. No arraybounds validation or interpretation of graphic contents.",
+      "FreshVMfunc020cceb0 case0x609 readsgetter16; case0x639 writes rawoperand asu8atUnit+0x14, preserving rawVMguard/fatal/null/unchecked semantics."
+    ],
+    "gaps_still_open": [
+      "Underlyinggameplay/stat label remains unproved.",
+      "No range validity, rendered-success or pointertable ownership extent claimed."
+    ]
+  },
+  "prior_target_hold": {
+    "file": {
+      "path": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/independent_sdk/reviewed.tsv",
+      "sha256": "62b05d39bb2390d7963fc84664889ef2f3d6c2afb40fcd70919b149edbb755d4",
+      "bytes": 3715
+    },
+    "raw": "func\tfunc_ov011_0213d540\t\tdrop\tHeld: signed descending direct key0x10 is exact, with ascending assigned-number fallback, but its meaningful gameplay/stat label is unproved. Unit_AddGrowthProgress uses property0x0f/byte0x1b, not this key; no progress/experience label is proved.",
+    "sha256_without_LF": "e3e15289c7a630796ceed4edd6b0e694ecafd77cc4fa9cf015f8443130480ceb",
+    "preserved": true,
+    "closure_scope": "New actual getter/writer/renderer role; no canonicaldrop exception or claim of a gameplay name."
+  },
+  "paired_direct_keys": [
+    {
+      "owner": "func_ov011_0213d4b8",
+      "key": "0x1e",
+      "unit_field": "u16+0x36",
+      "current_pair": "0x1d/u16+0x34",
+      "new_facts": "Growth writescapacity/copiescurrent; DrawSprites displayscurrent/maxandratio; AI candidate code clamps gains againstthismax.",
+      "remaining_gap": "Need primary semantic label linkingthisspecificpair to health or another namedresource, rather than genre assumption."
+    },
+    {
+      "owner": "func_ov011_0213d4fc",
+      "key": "0x20",
+      "unit_field": "u16+0x3a",
+      "current_pair": "0x1f/u16+0x38",
+      "new_facts": "Growth writescapacity/zeroscurrent; DrawSprites displayssecondcurrent/maxandratio; AI candidate code separatelyclamps gains.",
+      "remaining_gap": "Need primary semantic label forsecondresourceanditsactualcost/mutationdomain; no MP guess."
+    }
+  ],
+  "derived_hold_facts": {
+    "keys21_24": "EquipmentStats outputs0..3, ItemInfo drawsfourorderedrows matchingitembytes13..16. Formulas/growth/capsknown, attack/defense/magic labelsnotproved.",
+    "keys5d_5e": "Mapped toBattleSlot+0xf and+0x46/+0x47; second+1 relation known, move/jumpdomainsnotproved.",
+    "key75": "100-minusdata+items/cap99, displayrowknown; no evasion/probability meaningproved.",
+    "key11": "Basebyte1c plusitem17/cap149, battleu16+0x10anddisplayrowknown; no speed/turn-rate labelproved."
+  },
+  "observed_aliases_pending_independent_review": true
+}

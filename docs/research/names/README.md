@@ -199,3 +199,8 @@ function moves and the existing 36-byte header extent.
 The [OV011 sprite lifecycle and runtime header ROM gate](ov011_lifecycle_and_header_full_gate.json)
 passed at `e7aa17a3`. It verified 26 source hashes, nine function
 bounds, the 36-byte header, and all 20 OV011 data exports.
+
+The [follow-up unit sort key review](ov011_unit_sort_keys_02_report.md)
+records the exact property, comparator and consumer behavior for the
+eleven unresolved keys. The [reviewed holds](ov011_unit_sort_keys_02_reviewed.tsv)
+remain research records.

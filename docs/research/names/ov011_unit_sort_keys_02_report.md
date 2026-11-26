@@ -1,0 +1,11 @@
+# Independent Unit sort keys02 disposition
+
+Hold all11 helpers; accepted aliases0. Reject the proposed UnitSort_CompareStatTilemapIndicesDescending name for func_ov011_0213d540. The original proposal/envelope remains immutable, and the author's additive identity-limit withdrawal agrees with this independent finding.
+
+The comparator unconditionally dereferences its two pointer-record operands, then returns property16(right)-property16(left), falling back on ascending assigned numbers when equal. The Unit getter returns0 for a null Unit and for the existing compact-record gate; ordinary records return the wholeu8 at+14. These behaviors do not imply an explicit null-last/null-first order, stable ties or all-equal-zero semantics; the exact fallback still runs. No prototype, width, signed subtraction or ABI behavior changes.
+
+The ItemInfo path does consume this same scalar as an unchecked stat-tilemap pointer-table index. That is a precise use-site correspondence. It does not establish that tilemap-selector is the key's intrinsic/global identity or sorting purpose. The comparator has no graphics dependency, and VM639 writes the byte directly from a raw script operand while609 reads the generic property. No producer provenance constrains this to the graphics domain, and no underlying gameplay name or range has been proved. The graphics evidence is retained; its promotion into the global operation name is withheld.
+
+All179frozen author artifacts,43current source models,43original function envelopes,21original image hashes and1213qualified physical reference words verify. This is metadata/physical corroboration, not a repeated compiler/native cohort. Semantic review focused on the candidate/getter/tie/renderer/raw VM cases; no full VM naming review is claimed. The unrelated ff-scanner probe remains excluded, and all other10domain holds remain unchanged.
+
+reviewed.tsv and reviewed_hold.tsv preserve the exact eleven prior research-hold rows. reviewed_keep.tsv is empty. These are research decisions, not new canonicaldrops: append no global keep/drop/resolution row and apply no rename from this packet. Original table2104ce70 and finalmetadata3ef0fe88 remain untouched; additive disposition9ca3757b is mandatory history. No alternative spelling, additional body expansion, compiler/native/cache/Git or production action was performed.

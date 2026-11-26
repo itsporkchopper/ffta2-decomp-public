@@ -1,0 +1,48 @@
+{
+  "status": "FINAL_AUTHOR_WITHDRAWAL_ZERO_ACCEPTED_ELEVEN_HELD_PENDING_PEER_CONFIRMATION",
+  "frozen_original_author": {
+    "path": "build/research/names/naming-pass1/ov011_unit_sort_keys_02/author_sdk/final_metadata.json",
+    "sha256": "3ef0fe88c90b77d721bc403b4a625a5ea22b02ae2d9a0f1043d0b9c5143d73ea",
+    "bytes": 4754
+  },
+  "frozen_original_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_unit_sort_keys_02/author_sdk/inventory.tsv",
+    "sha256": "357498df8663f319ff0c2adadea18e77cbfc8dedba0c42c3bf296def862a2395",
+    "bytes": 32884
+  },
+  "original_proposed_table": {
+    "path": "build/research/names/naming-pass1/ov011_unit_sort_keys_02/author_sdk/out.tsv",
+    "sha256": "2104ce7055719dd759320b1478c92e17a780c5238150c7f5c177017e61596fcd",
+    "bytes": 575
+  },
+  "effective_accepted_table": {
+    "path": "build/research/names/naming-pass1/ov011_unit_sort_keys_02/author_identity_limit_addendum/accepted.tsv",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "effective_holds": {
+    "path": "build/research/names/naming-pass1/ov011_unit_sort_keys_02/author_identity_limit_addendum/held.tsv",
+    "sha256": "439819c6ed9f3b75f2ca1e2da402ffddc9215cfdf53b5de934c0f4a374fe4a85",
+    "bytes": 2984
+  },
+  "accepted": 0,
+  "held": 11,
+  "withdrawn_proposal": {
+    "owner": "func_ov011_0213d540",
+    "proposed_name": "UnitSort_CompareStatTilemapIndicesDescending",
+    "reason": "A proved ItemInfo render use is not a stable key identity for the comparator; rawscript writing does not establish that intrinsic domain. Preserve key as held without alternate spelling."
+  },
+  "new_primary_facts_retained": true,
+  "original_files_rewritten": false,
+  "source_compiler_native_production_changes": 0,
+  "focused_next_actions": {
+    "path": "build/research/names/naming-pass1/ov011_unit_sort_keys_02/author_sdk/focused_next_actions.json",
+    "sha256": "6a5124aa8310d5b1a36fcbd6ac9314c3fb4e3f20a567c76a125d8e2c09b828d4",
+    "bytes": 1109
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov011_unit_sort_keys_02/author_identity_limit_addendum/report.md",
+    "sha256": "8e263a0358ac548808573de267df411d2d0adc064da0f01a0954dc66989c4c3d",
+    "bytes": 750
+  }
+}
