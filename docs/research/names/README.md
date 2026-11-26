@@ -602,3 +602,7 @@ retain their original targets. See the
 [original instruction evidence](ov006_dispatch_label_01_author_physical_proof.json),
 [independent review](ov006_dispatch_label_01_peer_verdict.json), and
 [application receipt](ov006_dispatch_label_01_root_apply_receipt.json).
+
+The [wireless data and dispatcher ROM gate](ov013_wireless_data_01_dispatch_full_gate.json)
+passed at `7da5c421`. The rebuilt ROM was byte-identical, with all three
+changed source hashes and 411 linked data exports verified.
