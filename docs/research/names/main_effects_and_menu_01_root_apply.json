@@ -1,0 +1,657 @@
+{
+  "base_head": "92833d97830e58c6e910235d94b38c65c07db036",
+  "input_pins": {
+    "build/research/names/naming-pass1/main_ui_effects_round_01/efx_independent_sdk/accepted.tsv": {
+      "table": "bda5f389d4500af3bca9c1b69db5360a7316e968e3a947b9c07e05bfe998d45f",
+      "verdict": "b67dd562ea4e6cb4353e1512970b2f961a69dfb0ab5c9e5cd98556b5a8c62de6"
+    },
+    "build/research/names/naming-pass1/main_ui_effects_round_01/menu_independent_review8/accepted.tsv": {
+      "table": "94c229861044cd52ce38e4c62df992be4d2473830cbcc53a0ac358c75fbfde16",
+      "verdict": "feed20ef4c0375c66497ae759a80b36447ab7ae6841f37814c6ddaaa1356f2db"
+    }
+  },
+  "accepted_sha256": "39c1545a0bf365e91a2520e93907ee95ce3ff1a701c5f5bf1932df9e5f11b490",
+  "aliases": 24,
+  "moved": {
+    "src/main/func_02029060.c": "src/main/Efx_ReleaseCurrentTransforms.c",
+    "src/main/func_0202f69c.c": "src/main/Efx_ReleaseCurrentNodes.c",
+    "src/main/func_020300a8.c": "src/main/EfxNodeResource_RelocateKind1Tables.c",
+    "src/main/func_02038bd0.c": "src/main/EfxSequenceResource_ProcessReleaseCommand.c",
+    "src/main/func_02038c8c.c": "src/main/EfxSequenceResource_ProcessCommandRelease.c",
+    "src/main/func_02038dc4.c": "src/main/Efx_ClearCurrentSequenceContexts.c",
+    "src/main/func_0203cba8.c": "src/main/SpriteResource_GetAnimationTableStride.c",
+    "src/main/func_0203ee80.c": "src/main/SpriteAnim_ResolveDirectionBank.c",
+    "src/main/func_0203eeb8.c": "src/main/SpriteAnim_HasDirectionBankLayers.c",
+    "src/main/func_02053574.c": "src/main/Obj_GetMessageTextStateById.c",
+    "src/main/func_02053cdc.c": "src/main/Obj_SetScreenOverlayAlphaById.c",
+    "src/main/func_02053dd4.c": "src/main/Obj_GetRectById.c",
+    "src/main/func_02053fdc.c": "src/main/Obj_ExchangeMessageTextModeById.c",
+    "src/main/func_020836a4.c": "src/main/GraphicsTransferQueue_HasNoPendingTransfersOrFrees.c",
+    "src/main/func_020b0bec.c": "src/main/UiElement_SetColor.c",
+    "src/main/func_020cb7e0.c": "src/main/Auction_GetAreaRewardData.c",
+    "src/main/func_020cb818.c": "src/main/Auction_GetRewardData.c",
+    "src/main/func_020cb8f8.c": "src/main/CharaMake_GetChoiceResultData.c",
+    "src/main/func_020d6d28.c": "src/main/EfxElement_UpdateFog.c",
+    "src/main/func_020e8494.c": "src/main/EfxElement_QueueMainBg3TilemapClear.c",
+    "src/main/func_020f9bdc.c": "src/main/DualScreen3D_GetAudioPlayer.c",
+    "src/main/func_020fa1f8.c": "src/main/EfxElement_Reset3DRenderState.c",
+    "src/main/func_02101ba0.c": "src/main/MenuTransition_SetCompletionHold.c",
+    "src/main/func_02101dd8.c": "src/main/MenuGraphics_QueueSubBgPaletteUpdate.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/delinks.txt": {
+      "projected_path": "config/usa/arm9/delinks.txt",
+      "before": "7a6ab20f5393c2e1d2c8cfbc842643ec876e6998f49e38bf869b929318462b67",
+      "after": "50403c195266cb76a1c81f0f3f1b8d29198c39d3972f8b44b4c89661552e67a5",
+      "tokens": 24
+    },
+    "config/usa/arm9/symbols.txt": {
+      "projected_path": "config/usa/arm9/symbols.txt",
+      "before": "ae64e2a06607959f1eaccecfb97b9afbb6abf3fbff58556078e9617e060abe7f",
+      "after": "cdbec389d7faf8099aa1e79385597a6247ddb76c610ef56bb7302cfe338c069b",
+      "tokens": 24
+    },
+    "src/main/EfxAudio_PlaySoundEvent.c": {
+      "projected_path": "src/main/EfxAudio_PlaySoundEvent.c",
+      "before": "38cb774d8d889f3f17f5384bb49966f11ad4410539a4717073275897573c0537",
+      "after": "7f28dceee2cc2b5c78045b46e9ef28c9d3f488d85033bf2b6cfb7516d57e49a7",
+      "tokens": 3
+    },
+    "src/main/EfxElement_Release.c": {
+      "projected_path": "src/main/EfxElement_Release.c",
+      "before": "e68c4181bb35528374dbdce148e3d82586fc1fdbf2dc8e151dd4fc22f1fc517a",
+      "after": "0cf4bcf8c3d662bfd54acb389a10e55fdd81c5b4e161f557c878dbd982e57010",
+      "tokens": 4
+    },
+    "src/main/EfxElement_UpdateByKind.c": {
+      "projected_path": "src/main/EfxElement_UpdateByKind.c",
+      "before": "43d069f08187ca3c1e7b54bc3fe7de9606a0b69a97476e124ddff48c8baefcea",
+      "after": "a83c762be57910012a0e642fc38f8966ba4a7055f642c86dfc95a02501e06ec0",
+      "tokens": 2
+    },
+    "src/main/EfxNodeResource_RelocateByKind.c": {
+      "projected_path": "src/main/EfxNodeResource_RelocateByKind.c",
+      "before": "dd5ffd3cf112b222db8efb1095d776535d1d198c018189c5159b15ef359883d4",
+      "after": "20917a2b0ba99ab590fed475c9dcff89c94d08f84fc9a0590ccc153594dd1b84",
+      "tokens": 2
+    },
+    "src/main/EfxPool_UpdateLoads.c": {
+      "projected_path": "src/main/EfxPool_UpdateLoads.c",
+      "before": "b03d5f5990329f35a939210743dba1db2295ea41c59b2904a02780ea8d679f07",
+      "after": "871442dd5fc43e2010f12a7cd3823fbc6b74325ed6386b93440406bd73528b1c",
+      "tokens": 2
+    },
+    "src/main/Efx_DestroyInstance.c": {
+      "projected_path": "src/main/Efx_DestroyInstance.c",
+      "before": "66aa2a079f961f904423878e0f1aec9d8c36861a7c455a2c83cebd5351b6b273",
+      "after": "3ad14ecb04c191d83abb975444e7b926075f0ca8580dee80b6f3d250fef04956",
+      "tokens": 6
+    },
+    "src/main/Efx_ParseResourceCommand.c": {
+      "projected_path": "src/main/Efx_ParseResourceCommand.c",
+      "before": "9f7e5921ef6673c7ed6eac84d5c5533064a5faac2797ed91f1038f8d73f601d7",
+      "after": "10711c266aeca1fe341db8fd8800f61bf45165304b949ea0cab1cadfe8b1d9d2",
+      "tokens": 4
+    },
+    "src/main/SpriteAnim_Create.c": {
+      "projected_path": "src/main/SpriteAnim_Create.c",
+      "before": "ee64fa87e49159861cc580352d2286a77f23b19d773c00539981ea504075b54a",
+      "after": "36af3c5ad42c66840d0999aef7b265600fd67a8348ebd886286e34be1300c482",
+      "tokens": 2
+    },
+    "src/main/SpriteAnim_Update.c": {
+      "projected_path": "src/main/SpriteAnim_Update.c",
+      "before": "b8678672b343b9e880dd96b342a99edc22ae783972a5aa2938b3284c525148dc",
+      "after": "441b235d01859995dfd81e50d4b1963ada34226ca44ce93a9506ac58df66360e",
+      "tokens": 2
+    },
+    "src/main/SpriteResource_HasAnimationLayer.c": {
+      "projected_path": "src/main/SpriteResource_HasAnimationLayer.c",
+      "before": "aecc78c8f7070adda1e36689dc55f4e5f11ee496a5bb1cf6f174447228f62c26",
+      "after": "e150f173c8e33ad20110fcaeef67a049b713a02b5050851bd02fbc6088e9cad7",
+      "tokens": 2
+    },
+    "src/main/UnitActor_LoadAnimationCacheEntry.c": {
+      "projected_path": "src/main/UnitActor_LoadAnimationCacheEntry.c",
+      "before": "c6369c023f60f73ab45c5780c58100aa8e5a5d4d1bebd82c123fae43733a91cb",
+      "after": "773f8edb1dfaf269158b02d7544e7756417932ff2c8a65f05ea2cb3ef6e8531e",
+      "tokens": 3
+    },
+    "src/main/UnitActor_SwitchAnimation.c": {
+      "projected_path": "src/main/UnitActor_SwitchAnimation.c",
+      "before": "e45501f37fa97c6de33067794e7ea2d38753d005a0714cefab9109b97a264abb",
+      "after": "7d1a0650764aa2cdfb046d21f3568fe9eef2e3d6b1785e83153817be77a9c2dd",
+      "tokens": 3
+    },
+    "src/main/func_02029060.c": {
+      "projected_path": "src/main/Efx_ReleaseCurrentTransforms.c",
+      "before": "4c13360d54dc5395c032edc13512d03526c58169abc071a9cac6a23f3119ffdf",
+      "after": "358f96efd5908b069a9e857cba611e52a19ccc3aeb0b9cb3047fe3872d1b6b4a",
+      "tokens": 1
+    },
+    "src/main/func_0202f69c.c": {
+      "projected_path": "src/main/Efx_ReleaseCurrentNodes.c",
+      "before": "748b3e35d658868e85ecec1300cd6a7f8f89d462370aaeb6702a79738790fcb4",
+      "after": "962feb38501eb07d10f04d7a204102d995271b74a108ad67af8876a80b731ff2",
+      "tokens": 1
+    },
+    "src/main/func_020300a8.c": {
+      "projected_path": "src/main/EfxNodeResource_RelocateKind1Tables.c",
+      "before": "d9fcef3758fe3f7341741ef31fb70ef56a8418231cde61fbbc48a6fe98493e60",
+      "after": "017b882a2dd4644643799dc26e74dec7ee994f9d5a0f475ce4c600677434691c",
+      "tokens": 1
+    },
+    "src/main/func_02038bd0.c": {
+      "projected_path": "src/main/EfxSequenceResource_ProcessReleaseCommand.c",
+      "before": "bb03a5ca60ed810c4d3417ed6472d07e4970beabf26c9abceea2c38dd353afa2",
+      "after": "66ba4d87483777c4c1b912f879c7d5335fa11a76edc6a6111e7afbdd766743c2",
+      "tokens": 1
+    },
+    "src/main/func_02038c8c.c": {
+      "projected_path": "src/main/EfxSequenceResource_ProcessCommandRelease.c",
+      "before": "4f0215558e568f5956588e943e97005805a8c14e3083ad69c413ab43df718186",
+      "after": "da8b84a97c736f9a6776c90a02faf654242d22f8918a00315be4d8d12369e174",
+      "tokens": 1
+    },
+    "src/main/func_02038dc4.c": {
+      "projected_path": "src/main/Efx_ClearCurrentSequenceContexts.c",
+      "before": "eb94409e62e8721595e507ba4779c80190a3ce445a81a3f997a867c9ec739def",
+      "after": "be814fc7a06f5e4156ce5c653517b77786483aeb6459872339145ce02161c6cf",
+      "tokens": 1
+    },
+    "src/main/func_0203cba8.c": {
+      "projected_path": "src/main/SpriteResource_GetAnimationTableStride.c",
+      "before": "8ef70b6b2a9cba251a229ba1ddddcad9f99fb3d95e36c36cc08587febd3e6ab9",
+      "after": "e6bcf3e16573dc033b05afba2a708087f410313586210651c1d14a03a2e07f37",
+      "tokens": 1
+    },
+    "src/main/func_0203ee80.c": {
+      "projected_path": "src/main/SpriteAnim_ResolveDirectionBank.c",
+      "before": "488eb86acd0267fa7daae4bf29a28817a75747dbe8e5d0be41d3f413f4985dd7",
+      "after": "051d69b343f67134cec1f33663176b470b561dd61a4bdab695ffd17c4a81dc94",
+      "tokens": 1
+    },
+    "src/main/func_0203eeb8.c": {
+      "projected_path": "src/main/SpriteAnim_HasDirectionBankLayers.c",
+      "before": "936a4b3b9a7011b91c1f773c00dbd72e1735d05599c669c1bc32f87ace93eec7",
+      "after": "2f0df0e5ffa29925359a1f0990d0bd5a47c25b129e26504be1faf6c3be5bd6fc",
+      "tokens": 1
+    },
+    "src/main/func_02053574.c": {
+      "projected_path": "src/main/Obj_GetMessageTextStateById.c",
+      "before": "8d58a5dafa31ae4a597165616360116a7e3a3f232d08be9e40f80047bd8d706c",
+      "after": "811a467bdb02254146d10bfc024338027ccf87f30d371d04cbbe9345cb71dca7",
+      "tokens": 1
+    },
+    "src/main/func_02053cdc.c": {
+      "projected_path": "src/main/Obj_SetScreenOverlayAlphaById.c",
+      "before": "604fb3f8fed8804282b68604da06363d016947e65f19b91e1591dd50f1b78895",
+      "after": "fe4c2d75f86b182d6c985787de2cef83596862952380685cf112bb64f14e93f3",
+      "tokens": 1
+    },
+    "src/main/func_02053dd4.c": {
+      "projected_path": "src/main/Obj_GetRectById.c",
+      "before": "34bd8c81876f83918a855f0231c387ac6261b08d8d5064046386572e31990964",
+      "after": "34ef57d7f2216254b93bfddcb60261c563b2af82a5c757c861490194d2579da5",
+      "tokens": 1
+    },
+    "src/main/func_02053fdc.c": {
+      "projected_path": "src/main/Obj_ExchangeMessageTextModeById.c",
+      "before": "3b125509a7e2a49b62a3b14256c09b2cc8e43da0149f092ff1603c7724d1d813",
+      "after": "e43a38a371e41ec6d061952ebdb11f361dee14ffbc825a957a10cd12b2f25e2b",
+      "tokens": 1
+    },
+    "src/main/func_020836a4.c": {
+      "projected_path": "src/main/GraphicsTransferQueue_HasNoPendingTransfersOrFrees.c",
+      "before": "7fc0abc901a63bbf295ac8f1924ec8ee31ecf3873243d27534a5ab58c686e18e",
+      "after": "5e71637fa78d64487b78ce72a383c569b5f7da85d7efb62cf8b0013a51425082",
+      "tokens": 1
+    },
+    "src/main/func_020b0bec.c": {
+      "projected_path": "src/main/UiElement_SetColor.c",
+      "before": "f35e81cf708f9fb3134f808546fe8b5b906e7be3cc6b5b800869b0a19c264f56",
+      "after": "269f2eaa84e878ce91dbc7b31537efcbdda5c1c810ab3c2c4a37c9fba3727300",
+      "tokens": 1
+    },
+    "src/main/func_020cb7e0.c": {
+      "projected_path": "src/main/Auction_GetAreaRewardData.c",
+      "before": "73ffd770dd61d776245cf2e1fbf33e52754ab40a1ea9f0f21989b1b876682789",
+      "after": "fd840cbe1cea24d5c33f6b01a31099ca9507bd0390cbd293f7d2262aadb68f79",
+      "tokens": 1
+    },
+    "src/main/func_020cb818.c": {
+      "projected_path": "src/main/Auction_GetRewardData.c",
+      "before": "ae03f637f3cc7f4aeedced4ec7e03e0c332023c49e469201fda4d5ed4baa35e4",
+      "after": "38cc375827eec31a5d6e93ebebf4031d716ef9a606cf492f73cbcaf640c49946",
+      "tokens": 1
+    },
+    "src/main/func_020cb8f8.c": {
+      "projected_path": "src/main/CharaMake_GetChoiceResultData.c",
+      "before": "dbd714d32b49a300c69b90a27d5d3218af2340a1f76850224ff26f389bc4f02b",
+      "after": "25b128c2c31922e6542dff389dbd1905b3ad6571485c5700e21921fb5f0fb571",
+      "tokens": 1
+    },
+    "src/main/func_020d6d28.c": {
+      "projected_path": "src/main/EfxElement_UpdateFog.c",
+      "before": "4d494edfbe2ee390332b30cac6ad5c8cc6b7c0a28a573de60d95bc7382d023a9",
+      "after": "a1e92bed771829d68fe1f04a056f8ebb44a5cc15ec468fd7bc6ac35d2670e39e",
+      "tokens": 1
+    },
+    "src/main/func_020e8494.c": {
+      "projected_path": "src/main/EfxElement_QueueMainBg3TilemapClear.c",
+      "before": "4a1648830ea793a7f71beaa5373b7a14061291204e6bc86446ddc50747996685",
+      "after": "3e8852f684aa963f3fb626c1e07faa6ef44b9f9588808f144be62c82f49c2c77",
+      "tokens": 1
+    },
+    "src/main/func_020f9bdc.c": {
+      "projected_path": "src/main/DualScreen3D_GetAudioPlayer.c",
+      "before": "d9f7f70f5f3bbe2f52732aeb4d1bf6d45f3276cf204397345c94ed5a7d9788a9",
+      "after": "88052624c3aee4a648b1c4e041358b585b73c9d9f267d7dd55f5bfd4599a2d5f",
+      "tokens": 1
+    },
+    "src/main/func_020fa1f8.c": {
+      "projected_path": "src/main/EfxElement_Reset3DRenderState.c",
+      "before": "49561aba7f8c805bbda33500599c97e90bb1cf339bca03e7983c941fa3693613",
+      "after": "1480c44b2dd45055c86f24afd5cce6351e13d98f1b5021c67cc69d6a2110bf2c",
+      "tokens": 1
+    },
+    "src/main/func_02101ba0.c": {
+      "projected_path": "src/main/MenuTransition_SetCompletionHold.c",
+      "before": "cd847cc5ca7cbd9670537b52412537026dabe0e9e4f7e07c108fe564349781dd",
+      "after": "5fa9fcc0a844408b2ef811a13bcee9de7e42b9a0b2b7dc2f5ece1d27f1a8b650",
+      "tokens": 1
+    },
+    "src/main/func_02101dd8.c": {
+      "projected_path": "src/main/MenuGraphics_QueueSubBgPaletteUpdate.c",
+      "before": "dcf8d022de34314f2d981e7bb28cbb50759ff11e14b99259efc409e7f61f43bc",
+      "after": "ecb121cd5a6f097de70ed0a2f7e5b94eb584cccb0d07d8d3452336b8b9387e28",
+      "tokens": 1
+    },
+    "src/ov003/WorldMap_RollAuctionAreaReward.c": {
+      "projected_path": "src/ov003/WorldMap_RollAuctionAreaReward.c",
+      "before": "949e33fd005f1b150468100667747d891d862ce90a5c2b8953225c5d627b6be3",
+      "after": "1fb6c127b537e000cd7eda7be25ba115c8d7c25b6ef0e09801c91df07cd3c149",
+      "tokens": 2
+    },
+    "src/ov003/WorldMap_RollAuctionReward.c": {
+      "projected_path": "src/ov003/WorldMap_RollAuctionReward.c",
+      "before": "7624a1c933add13e854a2ee01464dbc1de4d5125497f11125f9b8fd2c9128b05",
+      "after": "4ea854c314067bf54357fa4e26266630a1b865cbcf720007e0ce304104ab21ec",
+      "tokens": 2
+    },
+    "src/ov003/WorldMap_RunNodeMenu.c": {
+      "projected_path": "src/ov003/WorldMap_RunNodeMenu.c",
+      "before": "5dc27ca819ba8ce247b7bd10f930a0765041d73d8589900d8baf138795e9ca07",
+      "after": "a16f2a6f9e1f14c73ff5e0187050df2c51e9260feecab01e5c26f219d14e39cf",
+      "tokens": 2
+    },
+    "src/ov004/Auction_ShowRoundExitChoiceMessage.c": {
+      "projected_path": "src/ov004/Auction_ShowRoundExitChoiceMessage.c",
+      "before": "b037a7d316c34d70dbc19ee7083cce8e67f61c018f7ca0b5997ae53fc8ffc529",
+      "after": "17676a8de9f6a20389f50774ab27f3932f6da6c90473a4eece378fb28e51433b",
+      "tokens": 3
+    },
+    "src/ov005/AuctionSub_CopyIndexedTransferBlock.c": {
+      "projected_path": "src/ov005/AuctionSub_CopyIndexedTransferBlock.c",
+      "before": "62948be61e812da1b1926ed667bed19b733349a4433ddac5fec62bedd6493382",
+      "after": "c5b94c30a64ff93ee6cc020003792e84e16177e900fe909e9405686df2d02b47",
+      "tokens": 2
+    },
+    "src/ov005/AuctionSub_SetWindowText.c": {
+      "projected_path": "src/ov005/AuctionSub_SetWindowText.c",
+      "before": "f41f2f841e04f3e4b56a815db7a60a7314e09ae687368e7204abdf86c42f2024",
+      "after": "53770ac2720a699181d916615d4b89a2630ea8254f2099e34e5cc836240e011e",
+      "tokens": 2
+    },
+    "src/ov005/AuctionSub_WaitWindowText.c": {
+      "projected_path": "src/ov005/AuctionSub_WaitWindowText.c",
+      "before": "83e381905f9ab0194e54999b11cdfd3916165b6ad960ddd4f3f405aa3703bcc5",
+      "after": "2a1c8488c0a4e8de837c27cc5f554c00225b11ca0ad67dd8cd6dbcfbb5247f99",
+      "tokens": 2
+    },
+    "src/ov006/WorldMapMini_UpdateAreaElementVisuals.c": {
+      "projected_path": "src/ov006/WorldMapMini_UpdateAreaElementVisuals.c",
+      "before": "32894d76a405f373acae78b6557b6449f789df91604ea4668259a2db1ce32ec6",
+      "after": "adcd667d355d81f3738d5fe05b125dd24880eff48e65faf474b450ae7f0a346f",
+      "tokens": 2
+    },
+    "src/ov008/Shop_RunRecipeSelectionMenu.c": {
+      "projected_path": "src/ov008/Shop_RunRecipeSelectionMenu.c",
+      "before": "f46ad62691b33e32fc326bfb94c4676fc79f39c51465f4c3809c9f9920b9c410",
+      "after": "a366f8f3084d9f65db49cbd05cd4931f3893bfdd82b19ff06bd910082c68ae6d",
+      "tokens": 3
+    },
+    "src/ov012/CharaMake_ApplyChoiceResult.c": {
+      "projected_path": "src/ov012/CharaMake_ApplyChoiceResult.c",
+      "before": "125c9b84a9a9743c32e958e906f90637edb3e2b2221bbe9f0aeacb69136b295d",
+      "after": "b1969d560c671a686e0197d1fe954a24b2e481065e513fae6ff9771f5e8f114d",
+      "tokens": 2
+    }
+  },
+  "native": [
+    {
+      "owner": "Auction_GetAreaRewardData",
+      "path": "src/main/Auction_GetAreaRewardData.c",
+      "sha256": "fd840cbe1cea24d5c33f6b01a31099ca9507bd0390cbd293f7d2262aadb68f79",
+      "log_sha256": "23da3225509620e6012bd163decf371e1f86b0cb59e23ddf5f66e168c36ac655",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_GetRewardData",
+      "path": "src/main/Auction_GetRewardData.c",
+      "sha256": "38cc375827eec31a5d6e93ebebf4031d716ef9a606cf492f73cbcaf640c49946",
+      "log_sha256": "315508de46c621eedca1f1a86de11c165e3de7e416dbc5db627a5f99efc9efe6",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_GetChoiceResultData",
+      "path": "src/main/CharaMake_GetChoiceResultData.c",
+      "sha256": "25b128c2c31922e6542dff389dbd1905b3ad6571485c5700e21921fb5f0fb571",
+      "log_sha256": "8699e3d0130de034a4a7f92a2f27f2672595b02ab092a0e37b027a3c7f3c2474",
+      "exit_code": 0
+    },
+    {
+      "owner": "DualScreen3D_GetAudioPlayer",
+      "path": "src/main/DualScreen3D_GetAudioPlayer.c",
+      "sha256": "88052624c3aee4a648b1c4e041358b585b73c9d9f267d7dd55f5bfd4599a2d5f",
+      "log_sha256": "8f9206338f157b74c10148fea51c3f7c5ff8759c360f7e95c9aada996b37b48e",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxAudio_PlaySoundEvent",
+      "path": "src/main/EfxAudio_PlaySoundEvent.c",
+      "sha256": "7f28dceee2cc2b5c78045b46e9ef28c9d3f488d85033bf2b6cfb7516d57e49a7",
+      "log_sha256": "eaf3c94d7874b58a149d6f76b1d0c73266df455801e7e148d2faab85a5b55153",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxElement_QueueMainBg3TilemapClear",
+      "path": "src/main/EfxElement_QueueMainBg3TilemapClear.c",
+      "sha256": "3e8852f684aa963f3fb626c1e07faa6ef44b9f9588808f144be62c82f49c2c77",
+      "log_sha256": "54fb6831766dbaae60dc266f3e79b7e9266b5aa1befc951c93c0b047fab64667",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxElement_Release",
+      "path": "src/main/EfxElement_Release.c",
+      "sha256": "0cf4bcf8c3d662bfd54acb389a10e55fdd81c5b4e161f557c878dbd982e57010",
+      "log_sha256": "4ebc1df38d944b847c9a3a34b24d87f24e804e67922bfeb8e5754af134a07a94",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxElement_Reset3DRenderState",
+      "path": "src/main/EfxElement_Reset3DRenderState.c",
+      "sha256": "1480c44b2dd45055c86f24afd5cce6351e13d98f1b5021c67cc69d6a2110bf2c",
+      "log_sha256": "44556c56ab1d7e1304ec48a0e7ac0c1d0c13540ed83da4d8c1894ba5abd9a8d2",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxElement_UpdateByKind",
+      "path": "src/main/EfxElement_UpdateByKind.c",
+      "sha256": "a83c762be57910012a0e642fc38f8966ba4a7055f642c86dfc95a02501e06ec0",
+      "log_sha256": "4e745d26cce7789308761a28461ddf7c4efc352374062ad4655469727c794715",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxElement_UpdateFog",
+      "path": "src/main/EfxElement_UpdateFog.c",
+      "sha256": "a1e92bed771829d68fe1f04a056f8ebb44a5cc15ec468fd7bc6ac35d2670e39e",
+      "log_sha256": "ec4c853356026178fbddde4f8eb0c8f0e15f23a64bc5760a15219361089ed12d",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxNodeResource_RelocateByKind",
+      "path": "src/main/EfxNodeResource_RelocateByKind.c",
+      "sha256": "20917a2b0ba99ab590fed475c9dcff89c94d08f84fc9a0590ccc153594dd1b84",
+      "log_sha256": "31584c7439bdd0961cf9e3c7ce66cb93bcf0757f5a6ef7ffb7df9a7a56d77dd7",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxNodeResource_RelocateKind1Tables",
+      "path": "src/main/EfxNodeResource_RelocateKind1Tables.c",
+      "sha256": "017b882a2dd4644643799dc26e74dec7ee994f9d5a0f475ce4c600677434691c",
+      "log_sha256": "944b39fd3135e5161f753341557d0c3af48904d507b6901c5db4bc891a24ed17",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxPool_UpdateLoads",
+      "path": "src/main/EfxPool_UpdateLoads.c",
+      "sha256": "871442dd5fc43e2010f12a7cd3823fbc6b74325ed6386b93440406bd73528b1c",
+      "log_sha256": "fb949feaa34aa6ab4ea6d1ff2f7ea739947df76a9487c3ce0ccf7a96c0b6e87b",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxSequenceResource_ProcessCommandRelease",
+      "path": "src/main/EfxSequenceResource_ProcessCommandRelease.c",
+      "sha256": "da8b84a97c736f9a6776c90a02faf654242d22f8918a00315be4d8d12369e174",
+      "log_sha256": "5ad5c27716e80f1f21f7efcacc66fe44406198834bc06d044e31ca471ba38a4e",
+      "exit_code": 0
+    },
+    {
+      "owner": "EfxSequenceResource_ProcessReleaseCommand",
+      "path": "src/main/EfxSequenceResource_ProcessReleaseCommand.c",
+      "sha256": "66ba4d87483777c4c1b912f879c7d5335fa11a76edc6a6111e7afbdd766743c2",
+      "log_sha256": "92fde32c7746a5f4b2f1fc09b6e13be7cf009c9fa2a571e1dcd7001475cc5950",
+      "exit_code": 0
+    },
+    {
+      "owner": "Efx_ClearCurrentSequenceContexts",
+      "path": "src/main/Efx_ClearCurrentSequenceContexts.c",
+      "sha256": "be814fc7a06f5e4156ce5c653517b77786483aeb6459872339145ce02161c6cf",
+      "log_sha256": "05bcfcce16c49b0fdf98868d5e6f08029a134461740d28b2575f42f5af6bec8f",
+      "exit_code": 0
+    },
+    {
+      "owner": "Efx_DestroyInstance",
+      "path": "src/main/Efx_DestroyInstance.c",
+      "sha256": "3ad14ecb04c191d83abb975444e7b926075f0ca8580dee80b6f3d250fef04956",
+      "log_sha256": "ca61f007f89c180f4c72e4de723b6981b6207242a00fd206a0446f4f288f9192",
+      "exit_code": 0
+    },
+    {
+      "owner": "Efx_ParseResourceCommand",
+      "path": "src/main/Efx_ParseResourceCommand.c",
+      "sha256": "10711c266aeca1fe341db8fd8800f61bf45165304b949ea0cab1cadfe8b1d9d2",
+      "log_sha256": "9a148132da93c7d4c4602745d9ba9ec9eb937d3cda591dbdb9a8edd3a359f992",
+      "exit_code": 0
+    },
+    {
+      "owner": "Efx_ReleaseCurrentNodes",
+      "path": "src/main/Efx_ReleaseCurrentNodes.c",
+      "sha256": "962feb38501eb07d10f04d7a204102d995271b74a108ad67af8876a80b731ff2",
+      "log_sha256": "b204c7d59a43c36588f98fc6fd23b46e6c7462fc3d6ae0ca0e77eaa542bf71bd",
+      "exit_code": 0
+    },
+    {
+      "owner": "Efx_ReleaseCurrentTransforms",
+      "path": "src/main/Efx_ReleaseCurrentTransforms.c",
+      "sha256": "358f96efd5908b069a9e857cba611e52a19ccc3aeb0b9cb3047fe3872d1b6b4a",
+      "log_sha256": "38b23ff7a01da3d8ac602767c3d7f6821dee610c41d0b0279376ae5abb7e5c3a",
+      "exit_code": 0
+    },
+    {
+      "owner": "GraphicsTransferQueue_HasNoPendingTransfersOrFrees",
+      "path": "src/main/GraphicsTransferQueue_HasNoPendingTransfersOrFrees.c",
+      "sha256": "5e71637fa78d64487b78ce72a383c569b5f7da85d7efb62cf8b0013a51425082",
+      "log_sha256": "ea72846cc58114445446f0cecf1942f626d6b18544a35348c0797248d75372a0",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuGraphics_QueueSubBgPaletteUpdate",
+      "path": "src/main/MenuGraphics_QueueSubBgPaletteUpdate.c",
+      "sha256": "ecb121cd5a6f097de70ed0a2f7e5b94eb584cccb0d07d8d3452336b8b9387e28",
+      "log_sha256": "5bc3232a6201c24ae04f8fb26a327e89c9555b175c2309c0bbac9ff5d7ae66d1",
+      "exit_code": 0
+    },
+    {
+      "owner": "MenuTransition_SetCompletionHold",
+      "path": "src/main/MenuTransition_SetCompletionHold.c",
+      "sha256": "5fa9fcc0a844408b2ef811a13bcee9de7e42b9a0b2b7dc2f5ece1d27f1a8b650",
+      "log_sha256": "654add2e85c2820301fb155566c05f4a8f6b84369c128e87f24f1f902c40c292",
+      "exit_code": 0
+    },
+    {
+      "owner": "Obj_ExchangeMessageTextModeById",
+      "path": "src/main/Obj_ExchangeMessageTextModeById.c",
+      "sha256": "e43a38a371e41ec6d061952ebdb11f361dee14ffbc825a957a10cd12b2f25e2b",
+      "log_sha256": "7e998f2fd8ce804b84a0d8a95560117ccc3e370ab55d8f84efa524a9ea4284c4",
+      "exit_code": 0
+    },
+    {
+      "owner": "Obj_GetMessageTextStateById",
+      "path": "src/main/Obj_GetMessageTextStateById.c",
+      "sha256": "811a467bdb02254146d10bfc024338027ccf87f30d371d04cbbe9345cb71dca7",
+      "log_sha256": "059c20b544d00427af60059f86b1ab1b7e4dc799b59e54aded20636cca6231eb",
+      "exit_code": 0
+    },
+    {
+      "owner": "Obj_GetRectById",
+      "path": "src/main/Obj_GetRectById.c",
+      "sha256": "34ef57d7f2216254b93bfddcb60261c563b2af82a5c757c861490194d2579da5",
+      "log_sha256": "25e44e918deeb0791563f73cd6bbf7514b7d5be10ac2547962fbcef060efb413",
+      "exit_code": 0
+    },
+    {
+      "owner": "Obj_SetScreenOverlayAlphaById",
+      "path": "src/main/Obj_SetScreenOverlayAlphaById.c",
+      "sha256": "fe4c2d75f86b182d6c985787de2cef83596862952380685cf112bb64f14e93f3",
+      "log_sha256": "150b42f1d136779d516594833526febc2571339709c3f3bdc6652b68f2d6a3ad",
+      "exit_code": 0
+    },
+    {
+      "owner": "SpriteAnim_Create",
+      "path": "src/main/SpriteAnim_Create.c",
+      "sha256": "36af3c5ad42c66840d0999aef7b265600fd67a8348ebd886286e34be1300c482",
+      "log_sha256": "5d2ff32f7735ddef9654aec885fb9a9f83830910b366541cc2ab84e9e3f6badc",
+      "exit_code": 0
+    },
+    {
+      "owner": "SpriteAnim_HasDirectionBankLayers",
+      "path": "src/main/SpriteAnim_HasDirectionBankLayers.c",
+      "sha256": "2f0df0e5ffa29925359a1f0990d0bd5a47c25b129e26504be1faf6c3be5bd6fc",
+      "log_sha256": "c23a25454d9c28c02b4ffdb3a93243c2ede9bab56f84c65122d90bd497500894",
+      "exit_code": 0
+    },
+    {
+      "owner": "SpriteAnim_ResolveDirectionBank",
+      "path": "src/main/SpriteAnim_ResolveDirectionBank.c",
+      "sha256": "051d69b343f67134cec1f33663176b470b561dd61a4bdab695ffd17c4a81dc94",
+      "log_sha256": "5628b73be0e4e68b787624418f537aff621f81c17b6d3bb5b7f755be32076c80",
+      "exit_code": 0
+    },
+    {
+      "owner": "SpriteAnim_Update",
+      "path": "src/main/SpriteAnim_Update.c",
+      "sha256": "441b235d01859995dfd81e50d4b1963ada34226ca44ce93a9506ac58df66360e",
+      "log_sha256": "7afb3ce91aa7ffd159db10873f9f7ef909d3c8c2595bd1db0c961de7e1fe309f",
+      "exit_code": 0
+    },
+    {
+      "owner": "SpriteResource_GetAnimationTableStride",
+      "path": "src/main/SpriteResource_GetAnimationTableStride.c",
+      "sha256": "e6bcf3e16573dc033b05afba2a708087f410313586210651c1d14a03a2e07f37",
+      "log_sha256": "2102d5dd55681a43455856a38decfd200e0904d6d3e3711780a732dc84e0f6d6",
+      "exit_code": 0
+    },
+    {
+      "owner": "SpriteResource_HasAnimationLayer",
+      "path": "src/main/SpriteResource_HasAnimationLayer.c",
+      "sha256": "e150f173c8e33ad20110fcaeef67a049b713a02b5050851bd02fbc6088e9cad7",
+      "log_sha256": "717ba099fc60d057df7e469d24eff0708dc9b35bffc141cb7e56252e5ee76836",
+      "exit_code": 0
+    },
+    {
+      "owner": "UiElement_SetColor",
+      "path": "src/main/UiElement_SetColor.c",
+      "sha256": "269f2eaa84e878ce91dbc7b31537efcbdda5c1c810ab3c2c4a37c9fba3727300",
+      "log_sha256": "991c7513a94372d2fc400c2ddd15e450f53a7b7008abf43996c5eef5acd310af",
+      "exit_code": 0
+    },
+    {
+      "owner": "UnitActor_LoadAnimationCacheEntry",
+      "path": "src/main/UnitActor_LoadAnimationCacheEntry.c",
+      "sha256": "773f8edb1dfaf269158b02d7544e7756417932ff2c8a65f05ea2cb3ef6e8531e",
+      "log_sha256": "b785864f44a7b813155934c047a6b1cf101890380e52d86961b05032ecd19f91",
+      "exit_code": 0
+    },
+    {
+      "owner": "UnitActor_SwitchAnimation",
+      "path": "src/main/UnitActor_SwitchAnimation.c",
+      "sha256": "7d1a0650764aa2cdfb046d21f3568fe9eef2e3d6b1785e83153817be77a9c2dd",
+      "log_sha256": "326247064c4dc21fc35ee88e13c520138ff22322bcc473934d078307789f76fb",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_RollAuctionAreaReward",
+      "path": "src/ov003/WorldMap_RollAuctionAreaReward.c",
+      "sha256": "1fb6c127b537e000cd7eda7be25ba115c8d7c25b6ef0e09801c91df07cd3c149",
+      "log_sha256": "73427352d581d256d88603eb34b0d849ec9b3528ec1b1ec47f56ddf104418ed4",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_RollAuctionReward",
+      "path": "src/ov003/WorldMap_RollAuctionReward.c",
+      "sha256": "4ea854c314067bf54357fa4e26266630a1b865cbcf720007e0ce304104ab21ec",
+      "log_sha256": "57f1a983b39e63aa1b8f67c77d5c6cf2c73d0a1a27340bd43a9e949da43ca06b",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_RunNodeMenu",
+      "path": "src/ov003/WorldMap_RunNodeMenu.c",
+      "sha256": "a16f2a6f9e1f14c73ff5e0187050df2c51e9260feecab01e5c26f219d14e39cf",
+      "log_sha256": "b838a77d9dd13bd745bef3dec537ffcc5bb78cdce70916e012a619b0938b3d98",
+      "exit_code": 0
+    },
+    {
+      "owner": "Auction_ShowRoundExitChoiceMessage",
+      "path": "src/ov004/Auction_ShowRoundExitChoiceMessage.c",
+      "sha256": "17676a8de9f6a20389f50774ab27f3932f6da6c90473a4eece378fb28e51433b",
+      "log_sha256": "c208815038d5e1a44188ed9a27cf9e31f7aba8294d2ccc86038539f2bbc5603b",
+      "exit_code": 0
+    },
+    {
+      "owner": "AuctionSub_CopyIndexedTransferBlock",
+      "path": "src/ov005/AuctionSub_CopyIndexedTransferBlock.c",
+      "sha256": "c5b94c30a64ff93ee6cc020003792e84e16177e900fe909e9405686df2d02b47",
+      "log_sha256": "3e4eee2c425603db35a9c8e3f35e7302bbb69098b83ef58cf3ead6b24ffd633e",
+      "exit_code": 0
+    },
+    {
+      "owner": "AuctionSub_SetWindowText",
+      "path": "src/ov005/AuctionSub_SetWindowText.c",
+      "sha256": "53770ac2720a699181d916615d4b89a2630ea8254f2099e34e5cc836240e011e",
+      "log_sha256": "0e497e86c5b72f2eb6557694f0a32b1f4937b46ec5eca2b0a951d43eaba4b701",
+      "exit_code": 0
+    },
+    {
+      "owner": "AuctionSub_WaitWindowText",
+      "path": "src/ov005/AuctionSub_WaitWindowText.c",
+      "sha256": "2a1c8488c0a4e8de837c27cc5f554c00225b11ca0ad67dd8cd6dbcfbb5247f99",
+      "log_sha256": "9a55c2a3f693143fca871e6561cb523635a24a9bfedcb1c9dd34451ad1488d79",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMapMini_UpdateAreaElementVisuals",
+      "path": "src/ov006/WorldMapMini_UpdateAreaElementVisuals.c",
+      "sha256": "adcd667d355d81f3738d5fe05b125dd24880eff48e65faf474b450ae7f0a346f",
+      "log_sha256": "9c7ee090ed3a2e87353eba5f8a113f755dee1a5a70e43c707d23d2384000d484",
+      "exit_code": 0
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "path": "src/ov008/Shop_RunRecipeSelectionMenu.c",
+      "sha256": "a366f8f3084d9f65db49cbd05cd4931f3893bfdd82b19ff06bd910082c68ae6d",
+      "log_sha256": "1d79a1e1284bfac933a752df5a132f1e00125f69a1531a14cbe6b55e96556a15",
+      "exit_code": 0
+    },
+    {
+      "owner": "CharaMake_ApplyChoiceResult",
+      "path": "src/ov012/CharaMake_ApplyChoiceResult.c",
+      "sha256": "b1969d560c671a686e0197d1fe954a24b2e481065e513fae6ff9771f5e8f114d",
+      "log_sha256": "dbf4a52b570d1d8c6426742c75c4883f26665356fb59bd5a4562304279d83d4c",
+      "exit_code": 0
+    }
+  ],
+  "projected_only": [],
+  "registry_sha256": "a7d8e55419b5bc1e4fb0316e5a3230d0d0756a1784362f1d57f9cfe620f89182"
+}

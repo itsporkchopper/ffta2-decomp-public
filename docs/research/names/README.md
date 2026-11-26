@@ -825,3 +825,16 @@ layout indices. The two passive layout handlers identify their rectangles
 and transition storage. The scope check reproduced all 442 identifier
 edits and matched all four functions. [Scope map](name_entry_windows_scope_01_map.tsv)
 [Application receipt](name_entry_windows_scope_01_root_apply.json)
+
+Fourteen effects and sprite helpers now describe resource release,
+relocation, fog updates, direction banks and graphics transfer work. The
+queue predicate covers both transfer queues and deferred source frees.
+The BG3 clear hook goes through the matched transfer dispatcher.
+[Effects aliases](main_effects_helpers_01_accepted.tsv)
+
+Ten menu helpers now describe object rectangle and message operations,
+color, completion holds, data lookup and palette updates. Four menu
+labels remain open pending stronger evidence for their behavior.
+[Menu aliases](main_menu_helpers_01_accepted.tsv)
+[Open menu labels](main_menu_helpers_01_held.tsv)
+[Combined application receipt](main_effects_and_menu_01_root_apply.json)
