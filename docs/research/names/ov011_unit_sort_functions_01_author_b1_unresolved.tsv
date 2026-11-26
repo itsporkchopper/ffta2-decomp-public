@@ -1,0 +1,12 @@
+table_index	owner	key	proved_contract	remaining_gap
+3	func_ov011_0213d4b8	0x1e	direct right-minus-left,assigned-number ascending tie	Growth receiver writes it and copies it to+0x34; no resource/gameplay label is proved.
+4	func_ov011_0213d4fc	0x20	direct right-minus-left,assigned-number ascending tie	Growth receiver writes it and zeros+0x38; no resource/gameplay label is proved.
+5	func_ov011_0213d584	0x21	derived right-minus-left,assigned-number ascending tie	Base Unit property0x21 scaled25/100 plus item+0x13 and originalspecial cases; gameplay label unproved.
+6	func_ov011_0213d5d0	0x22	derived right-minus-left,assigned-number ascending tie	Base Unit property0x22 scaled25/100 plus item+0x14 and originalspecial case; gameplay label unproved.
+7	func_ov011_0213d61c	0x23	derived right-minus-left,assigned-number ascending tie	Base Unit property0x23 scaled25/100 plus item+0x15; gameplay label unproved.
+8	func_ov011_0213d668	0x24	derived right-minus-left,assigned-number ascending tie	Base Unit property0x24 scaled25/100 plus item+0x16; gameplay label unproved.
+9	func_ov011_0213d6b4	0x5d	derived right-minus-left,assigned-number ascending tie	Item+0x19 and Unit data property0x5d capped0x61; battle modifiers/byte storage do not alone prove movement label.
+10	func_ov011_0213d700	0x5e	derived right-minus-left,assigned-number ascending tie	Item+0x1a and Unit data property0x5e capped0x61; result and result+1 stored into battle bytes do not alone prove jump label.
+11	func_ov011_0213d74c	0x75	derived right-minus-left,assigned-number ascending tie	Item+0x18 plus100 minus Unit data property0x75 capped99; no evasion/percentage label inferred.
+12	func_ov011_0213d798	0x11	derived right-minus-left,assigned-number ascending tie	Unit property0x11/byte0x1c plus item+0x17 capped0x95; growth and battle use do not alone prove speed label.
+13	func_ov011_0213d540	0x10	direct right-minus-left,assigned-number ascending tie	Unit_AddGrowthProgress uses property0x0f/byte0x1b, not this key; no progress/experience label is proved.

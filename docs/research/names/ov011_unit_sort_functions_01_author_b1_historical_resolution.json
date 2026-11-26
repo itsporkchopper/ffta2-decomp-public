@@ -1,0 +1,37 @@
+{
+  "status": "NEW_AUTHOR_PROPOSAL_REQUIRES_SEPARATE_INDEPENDENT_REVIVAL_APPROVAL",
+  "old_canonical_file": {
+    "original": {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "c58f89f4be0ac9abc6a020fcb39df1b2d7db95d28e846077679ee5e0bc9423ad",
+      "bytes": 632356
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/author_b1/history/docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "c58f89f4be0ac9abc6a020fcb39df1b2d7db95d28e846077679ee5e0bc9423ad",
+      "bytes": 632356
+    }
+  },
+  "exact_old_row": "func\tfunc_ov011_0213d448\t\tdrop\tComparator sorts on record byte +9 via field 7 but meaning is unproved; trace record writers before replacing numeric Field7.",
+  "old_row_sha256_without_LF": "8c7a63c573a3d7feb7d7a5b12ea4d8e34457805cea74fd3a33622290d57a0a8f",
+  "old_row_sha256_with_LF": "157aa43f8bf5ae1bac3a5a0238aa5db7162819f941d1e14723c2164a872ffc48",
+  "prior_frozen_C00_hold": {
+    "original": {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/unresolved.json",
+      "sha256": "59025a2df0ab4e60b39973a8b3ea735e513ace4375f586e03cdc54d26ab9dbfa",
+      "bytes": 1185
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/author_b1/history/build/research/names/naming-pass1/ov011_party_data_recon_01/c00_author_b1/unresolved.json",
+      "sha256": "59025a2df0ab4e60b39973a8b3ea735e513ace4375f586e03cdc54d26ab9dbfa",
+      "bytes": 1185
+    }
+  },
+  "new_primary_closure": {
+    "getter": "Unit_GetProperty7 returnsactualu8+9",
+    "writer": "Fresh Unit_AssignNumber scans battle/roster assignednumbersandwritesbyte9;zero/duplicatefallback12/capacity/policy limits preserved",
+    "independent_main_comparator": "Fresh Unit_CompareAssignedNumbers operates samepointerrecords/sameproperty7/difference;existingrosterconsumer establishes practicalsortdomain"
+  },
+  "decision_requested": "Append a separately independently approved neutral assigned-number acceptance;neverrewrite oldcanonicaldrop or C00evidence.",
+  "no_ledger_edit_performed": true
+}

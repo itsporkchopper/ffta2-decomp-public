@@ -1,0 +1,138 @@
+{
+  "status": "PASS",
+  "decision": "approve_exact_two_function_aliases_and_explicit_historical_resolution",
+  "blockers": [],
+  "author": {
+    "path": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/author_b1/final_metadata.json",
+    "sha256": "ed2e740d3314d8d9cd9dd27cebc12de1da89d007e2fc0dabc5caeb217a8500f4",
+    "bytes": 3316
+  },
+  "table": {
+    "path": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/independent_sdk/reviewed.tsv",
+    "sha256": "62b05d39bb2390d7963fc84664889ef2f3d6c2afb40fcd70919b149edbb755d4",
+    "bytes": 3715
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/independent_sdk/accepted.tsv",
+    "sha256": "941fcc7fbbe7eb20635c39dc686c840f6cc848d0143c55f61ef3076a88ce83f4",
+    "bytes": 731
+  },
+  "supported": [
+    [
+      "func",
+      "func_ov011_0213d448",
+      "UnitSort_CompareAssignedNumbers",
+      "keep",
+      "New separately reviewed resolution of the historical key-meaning hold: compares two unit-pointer records by assigned-number byte9/property7 as left-minus-right. Complete AssignNumber writer and existing main comparator establish the neutral key; preserve0/duplicate fallback numbers,NULL behavior and exact olddrop row."
+    ],
+    [
+      "func",
+      "func_ov011_0213d474",
+      "UnitSort_CompareGrowthStageDescending",
+      "keep",
+      "Compares two unit-pointer records by property0x0e/byte0x1a as right-minus-left, then uses ascending assigned numbers on equality. Complete AdvanceGrowthStage writer establishes this neutral progression-stage key; no gameplaylevel/faction label or stable-sort/uniqueness guarantee."
+    ]
+  ],
+  "held": [
+    [
+      "func",
+      "func_ov011_0213d4b8",
+      "",
+      "drop",
+      "Held: signed descending direct key0x1e is exact, with ascending assigned-number fallback, but its meaningful gameplay/stat label is unproved. Growth receiver writes it and copies it to+0x34; no resource/gameplay label is proved."
+    ],
+    [
+      "func",
+      "func_ov011_0213d4fc",
+      "",
+      "drop",
+      "Held: signed descending direct key0x20 is exact, with ascending assigned-number fallback, but its meaningful gameplay/stat label is unproved. Growth receiver writes it and zeros+0x38; no resource/gameplay label is proved."
+    ],
+    [
+      "func",
+      "func_ov011_0213d584",
+      "",
+      "drop",
+      "Held: signed descending derived key0x21 is exact, with ascending assigned-number fallback, but its meaningful gameplay/stat label is unproved. Base Unit property0x21 scaled25/100 plus item+0x13 and originalspecial cases; gameplay label unproved."
+    ],
+    [
+      "func",
+      "func_ov011_0213d5d0",
+      "",
+      "drop",
+      "Held: signed descending derived key0x22 is exact, with ascending assigned-number fallback, but its meaningful gameplay/stat label is unproved. Base Unit property0x22 scaled25/100 plus item+0x14 and originalspecial case; gameplay label unproved."
+    ],
+    [
+      "func",
+      "func_ov011_0213d61c",
+      "",
+      "drop",
+      "Held: signed descending derived key0x23 is exact, with ascending assigned-number fallback, but its meaningful gameplay/stat label is unproved. Base Unit property0x23 scaled25/100 plus item+0x15; gameplay label unproved."
+    ],
+    [
+      "func",
+      "func_ov011_0213d668",
+      "",
+      "drop",
+      "Held: signed descending derived key0x24 is exact, with ascending assigned-number fallback, but its meaningful gameplay/stat label is unproved. Base Unit property0x24 scaled25/100 plus item+0x16; gameplay label unproved."
+    ],
+    [
+      "func",
+      "func_ov011_0213d6b4",
+      "",
+      "drop",
+      "Held: signed descending derived key0x5d is exact, with ascending assigned-number fallback, but its meaningful gameplay/stat label is unproved. Item+0x19 and Unit data property0x5d capped0x61; battle modifiers/byte storage do not alone prove movement label."
+    ],
+    [
+      "func",
+      "func_ov011_0213d700",
+      "",
+      "drop",
+      "Held: signed descending derived key0x5e is exact, with ascending assigned-number fallback, but its meaningful gameplay/stat label is unproved. Item+0x1a and Unit data property0x5e capped0x61; result and result+1 stored into battle bytes do not alone prove jump label."
+    ],
+    [
+      "func",
+      "func_ov011_0213d74c",
+      "",
+      "drop",
+      "Held: signed descending derived key0x75 is exact, with ascending assigned-number fallback, but its meaningful gameplay/stat label is unproved. Item+0x18 plus100 minus Unit data property0x75 capped99; no evasion/percentage label inferred."
+    ],
+    [
+      "func",
+      "func_ov011_0213d798",
+      "",
+      "drop",
+      "Held: signed descending derived key0x11 is exact, with ascending assigned-number fallback, but its meaningful gameplay/stat label is unproved. Unit property0x11/byte0x1c plus item+0x17 capped0x95; growth and battle use do not alone prove speed label."
+    ],
+    [
+      "func",
+      "func_ov011_0213d540",
+      "",
+      "drop",
+      "Held: signed descending direct key0x10 is exact, with ascending assigned-number fallback, but its meaningful gameplay/stat label is unproved. Unit_AddGrowthProgress uses property0x0f/byte0x1b, not this key; no progress/experience label is proved."
+    ]
+  ],
+  "fix": [],
+  "drop": [],
+  "historical_resolution": {
+    "path": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/independent_sdk/historical_resolution_verdict.json",
+    "sha256": "f888081dc23eb4e8581f9e049dee9f163bd2e67a1c2b075014e46f353ad34f95",
+    "bytes": 1515
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/independent_sdk/proofs.json",
+    "sha256": "e00da0249dd8999c1b4e0a9888405899e003b8537e01a2b97697c7eeb2c138d7",
+    "bytes": 1624817
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/independent_sdk/report.md",
+    "sha256": "4fa5cdad805ab743cbc3620131f3ff43646e5bd44c669c59465e4b399607f1fa",
+    "bytes": 1363
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/independent_sdk/durable_requirements.json",
+    "sha256": "fc6b60acead0029b1691f9c52bb35d6841517c6fa1b6e70f0aaf15815562c2c0",
+    "bytes": 3141
+  },
+  "production_application_performed": false
+}

@@ -1,0 +1,12 @@
+{
+  "status": "ADDITIVE_METADATA_HASH_ENCODING_PRECISION",
+  "failed_helper_sha256": "f780d2c102bf8235c106662c0bd833b8fd80e6d6463ca7c93fb6acf770fa4113",
+  "actual_exit_code": 1,
+  "phase": "Firstauthorfreeze stopped atcanonicaloldrowSHAguard;allrowbytescorrect,nooriginalROM/projection/enclosingproofcompleteyet.",
+  "cause": "Historical157aa43f digestincludesoneLF;initialguardhashedsplitlinesrowwithoutLF.",
+  "exact_bare_row_sha256": "8c7a63c573a3d7feb7d7a5b12ea4d8e34457805cea74fd3a33622290d57a0a8f",
+  "exact_row_with_LF_sha256": "157aa43f8bf5ae1bac3a5a0238aa5db7162819f941d1e14723c2164a872ffc48",
+  "correction": "GuardthehistoricalLFdigestandlabelbothencodingsintheadditivehistoryproof.",
+  "target_sources_or_names_or_counts_changed": false,
+  "compiler_native_production_actions": 0
+}

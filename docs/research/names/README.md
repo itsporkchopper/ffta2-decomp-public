@@ -174,3 +174,7 @@ passed at `a14bc547`, with ten exact source hashes and 19 linked exports.
 cover nine functions. The [constructed menu unit](ov011_party_ccc_prefix_01_evidence.md)
 covers the 284-byte Unit record and keeps the 16-byte adjacent span anonymous.
 All twelve affected C sources matched natively.
+
+[OV011 unit sort comparators](ov011_unit_sort_functions_01_evidence.md)
+cover the assigned-number and descending growth-stage callbacks. The
+historical assigned-number hold is preserved in the append-only ledger.

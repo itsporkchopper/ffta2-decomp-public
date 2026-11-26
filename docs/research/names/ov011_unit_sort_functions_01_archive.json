@@ -1,0 +1,72 @@
+{
+  "ov011_unit_sort_functions_01_author_b1_ABI_and_order.json": {
+    "original": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/author_b1/ABI_and_order.json",
+    "bytes": 8390,
+    "sha256": "2193bb563f6981bf7c9b342af1e9d3e4170f9248fcc4750049bacab85694d988"
+  },
+  "ov011_unit_sort_functions_01_author_b1_evidence.md": {
+    "original": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/author_b1/evidence.md",
+    "bytes": 4588,
+    "sha256": "637b33f227b2869a8955516a03171452032b0da3d2be05056201df2ce2619c36"
+  },
+  "ov011_unit_sort_functions_01_author_b1_final_metadata.json": {
+    "original": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/author_b1/final_metadata.json",
+    "bytes": 3316,
+    "sha256": "ed2e740d3314d8d9cd9dd27cebc12de1da89d007e2fc0dabc5caeb217a8500f4"
+  },
+  "ov011_unit_sort_functions_01_author_b1_historical_resolution.json": {
+    "original": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/author_b1/historical_resolution.json",
+    "bytes": 2136,
+    "sha256": "0e4c1a8f2485e5f5044b531185a416f19499280cf2c8d973a336c9481fa73eb4"
+  },
+  "ov011_unit_sort_functions_01_author_b1_report.md": {
+    "original": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/author_b1/report.md",
+    "bytes": 404,
+    "sha256": "5b63c18029f133486a7e39f46237187fe82aa7d46542f410eb0b8254230d2b6f"
+  },
+  "ov011_unit_sort_functions_01_author_b1_row_hash_precision.json": {
+    "original": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/author_b1/row_hash_precision.json",
+    "bytes": 794,
+    "sha256": "c5a53741f856ced6849532ba70e99e7c96937c380cc9d10eaf50e29e17acaaf3"
+  },
+  "ov011_unit_sort_functions_01_author_b1_unresolved.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/author_b1/unresolved.tsv",
+    "bytes": 2028,
+    "sha256": "8d54884ba685da07a96d359686df2d2f780562066306fde32bab8a1eed363ccd"
+  },
+  "ov011_unit_sort_functions_01_accepted.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/independent_sdk/accepted.tsv",
+    "bytes": 731,
+    "sha256": "941fcc7fbbe7eb20635c39dc686c840f6cc848d0143c55f61ef3076a88ce83f4"
+  },
+  "ov011_unit_sort_functions_01_durable_requirements.json": {
+    "original": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/independent_sdk/durable_requirements.json",
+    "bytes": 3141,
+    "sha256": "fc6b60acead0029b1691f9c52bb35d6841517c6fa1b6e70f0aaf15815562c2c0"
+  },
+  "ov011_unit_sort_functions_01_historical_resolution_verdict.json": {
+    "original": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/independent_sdk/historical_resolution_verdict.json",
+    "bytes": 1515,
+    "sha256": "f888081dc23eb4e8581f9e049dee9f163bd2e67a1c2b075014e46f353ad34f95"
+  },
+  "ov011_unit_sort_functions_01_proofs.json": {
+    "original": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/independent_sdk/proofs.json",
+    "bytes": 1624817,
+    "sha256": "e00da0249dd8999c1b4e0a9888405899e003b8537e01a2b97697c7eeb2c138d7"
+  },
+  "ov011_unit_sort_functions_01_report.md": {
+    "original": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/independent_sdk/report.md",
+    "bytes": 1363,
+    "sha256": "4fa5cdad805ab743cbc3620131f3ff43646e5bd44c669c59465e4b399607f1fa"
+  },
+  "ov011_unit_sort_functions_01_reviewed.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/independent_sdk/reviewed.tsv",
+    "bytes": 3715,
+    "sha256": "62b05d39bb2390d7963fc84664889ef2f3d6c2afb40fcd70919b149edbb755d4"
+  },
+  "ov011_unit_sort_functions_01_verdict.json": {
+    "original": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/independent_sdk/verdict.json",
+    "bytes": 6337,
+    "sha256": "2e6982bf347c4faa167a7936c4f61f2c0b14254044a1d33f78d064740e97f51b"
+  }
+}

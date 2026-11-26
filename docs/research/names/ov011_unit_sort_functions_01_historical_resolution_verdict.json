@@ -1,0 +1,25 @@
+{
+  "status": "APPROVE_NEW_EXACT_ASSIGNED_NUMBER_RESOLUTION",
+  "old_canonical_file": {
+    "original": {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "c58f89f4be0ac9abc6a020fcb39df1b2d7db95d28e846077679ee5e0bc9423ad",
+      "bytes": 632356
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov011_unit_sort_functions_01/author_b1/history/docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "c58f89f4be0ac9abc6a020fcb39df1b2d7db95d28e846077679ee5e0bc9423ad",
+      "bytes": 632356
+    }
+  },
+  "old_drop_raw": "func\tfunc_ov011_0213d448\t\tdrop\tComparator sorts on record byte +9 via field 7 but meaning is unproved; trace record writers before replacing numeric Field7.",
+  "old_drop_sha256_without_LF": "8c7a63c573a3d7feb7d7a5b12ea4d8e34457805cea74fd3a33622290d57a0a8f",
+  "old_drop_sha256_with_LF": "157aa43f8bf5ae1bac3a5a0238aa5db7162819f941d1e14723c2164a872ffc48",
+  "old_drop_still_present": true,
+  "current_accepted_old_rows": 0,
+  "accepted_old": "func_ov011_0213d448",
+  "accepted_new": "UnitSort_CompareAssignedNumbers",
+  "new_acceptance_rows_permitted": 1,
+  "closure": "Getter7\u2192u8+9; complete AssignNumber writer plus independent main comparator and real roster/sorter consumers. Neutral number only, no uniqueness/roster-index/category.",
+  "required_action": "Append exact reviewed keep row once; preserve exact old drop and C00 research hold. Do not rewrite old canonical rows or append11 research holds as new canonical drops."
+}
