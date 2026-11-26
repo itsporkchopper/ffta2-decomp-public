@@ -1,0 +1,94 @@
+{
+  "status": "EXACT_APPLIED_WORLDMAP5_STAGE_SEPARATE_FROM_DATA03_INITIAL_MODELS",
+  "root_receipt": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/root_apply/receipt.json",
+    "sha256": "b38b2829f5bbd7e74e06896a0866e07d412a6f8553bf6035529c3e99422b2ef3"
+  },
+  "copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/inputs/worldmap5_actual_apply_receipt.json",
+  "approved_table": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/independent_review8/reviewed.tsv",
+    "sha256": "03f94ce4ae55b528fb522dbe78c774c0959c8be4c06e379b60d2b23bd60311e4"
+  },
+  "models": [
+    {
+      "path": "src/main/func_020a4120.c",
+      "initial_copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/sources_and_receipts/src/main/func_020a4120.c",
+      "initial_sha256": "ca462ab4bdc7109612ca338aa794d6a6b333be1794f190d8b3b2cea80d65e5ff",
+      "current_sha256": "ca462ab4bdc7109612ca338aa794d6a6b333be1794f190d8b3b2cea80d65e5ff",
+      "current_copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/current_sources/src/main/func_020a4120.c",
+      "identifier_edits": []
+    },
+    {
+      "path": "src/main/UiLayout_Load.c",
+      "initial_copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/sources_and_receipts/src/main/UiLayout_Load.c",
+      "initial_sha256": "78fad71098dd678ff896d7ed9d1fe3aab45f3f7ebbb91e0c498ccc4d9f773b90",
+      "current_sha256": "78fad71098dd678ff896d7ed9d1fe3aab45f3f7ebbb91e0c498ccc4d9f773b90",
+      "current_copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/current_sources/src/main/UiLayout_Load.c",
+      "identifier_edits": []
+    },
+    {
+      "path": "src/main/UiTexture_ReserveCacheEntry.c",
+      "initial_copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/sources_and_receipts/src/main/UiTexture_ReserveCacheEntry.c",
+      "initial_sha256": "ed93f8e0e569caa10ed140a37cbe1e7edec7e870f876733688939692cf5e42e0",
+      "current_sha256": "ed93f8e0e569caa10ed140a37cbe1e7edec7e870f876733688939692cf5e42e0",
+      "current_copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/current_sources/src/main/UiTexture_ReserveCacheEntry.c",
+      "identifier_edits": []
+    },
+    {
+      "path": "src/main/UiTexture_GetOrLoad.c",
+      "initial_copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/sources_and_receipts/src/main/UiTexture_GetOrLoad.c",
+      "initial_sha256": "76012ab1492d6eca5fa41768303ae2dc5e0e4421a04ba250ff8a59264cf45d87",
+      "current_sha256": "76012ab1492d6eca5fa41768303ae2dc5e0e4421a04ba250ff8a59264cf45d87",
+      "current_copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/current_sources/src/main/UiTexture_GetOrLoad.c",
+      "identifier_edits": []
+    },
+    {
+      "path": "src/main/UiTexture_FindByName.c",
+      "initial_copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/sources_and_receipts/src/main/UiTexture_FindByName.c",
+      "initial_sha256": "043e06d23d56cc50c3dbc32eb857718baac5a98a629b6b21f200f165cb06b4b1",
+      "current_sha256": "043e06d23d56cc50c3dbc32eb857718baac5a98a629b6b21f200f165cb06b4b1",
+      "current_copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/current_sources/src/main/UiTexture_FindByName.c",
+      "identifier_edits": []
+    },
+    {
+      "path": "src/ov003/WorldMap_LoadAreaMap.c",
+      "initial_copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/sources_and_receipts/src/ov003/WorldMap_LoadAreaMap.c",
+      "initial_sha256": "8143b2c457e492f477726a22669b71406846a6e204334182ef7b9f91ca66de51",
+      "current_sha256": "8143b2c457e492f477726a22669b71406846a6e204334182ef7b9f91ca66de51",
+      "current_copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/current_sources/src/ov003/WorldMap_LoadAreaMap.c",
+      "identifier_edits": []
+    },
+    {
+      "path": "src/ov003/WorldMap_Init.c",
+      "initial_copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/sources_and_receipts/src/ov003/WorldMap_Init.c",
+      "initial_sha256": "5e8ed9c17f4f9fc9a6f84c8078b6b7bd46a8265509111bd1cd7168145f590911",
+      "current_sha256": "ac762d7dd1e55fe3ce8f7c5e4f02423397b899efa69f28059b1e7bf5f7eed49b",
+      "current_copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/current_sources/src/ov003/WorldMap_Init.c",
+      "identifier_edits": [
+        {
+          "offset": 4591,
+          "old": "func_ov003_0213673c",
+          "new": "WorldMap_HandleAreaViewOverlayMessage"
+        },
+        {
+          "offset": 10902,
+          "old": "func_ov003_0213673c",
+          "new": "WorldMap_HandleAreaViewOverlayMessage"
+        }
+      ]
+    },
+    {
+      "path": "src/ov003/WorldMap_LoadNodeGraTexture.c",
+      "initial_copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/sources_and_receipts/src/ov003/WorldMap_LoadNodeGraTexture.c",
+      "initial_sha256": "e495229ad601460a1ab2582891feccc992bd86b10781efd3eb91a50c03c395d7",
+      "current_sha256": "e495229ad601460a1ab2582891feccc992bd86b10781efd3eb91a50c03c395d7",
+      "current_copy": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/current_sources/src/ov003/WorldMap_LoadNodeGraTexture.c",
+      "identifier_edits": []
+    }
+  ],
+  "changed_models": 1,
+  "total_global_token_edits": 2,
+  "Root_reports_current_main": "0715f630",
+  "Root_reports_current_naming": "53497664",
+  "no_new_native_or_source_variants": true
+}

@@ -1,0 +1,35 @@
+{
+  "status": "ADDITIVE_PEER_PRE_OUTPUT_HELPER_PATH_PRECISION",
+  "initial_script": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/review_initial_path_guard.py",
+    "sha256": "d30185105ec934f57e3aa96d867c5ff6c5584ab698df6c041bd1de75fd9f32c8",
+    "bytes": 18996
+  },
+  "observed_tool_chunk": "f67f74",
+  "observed_exit_code": 1,
+  "output_before_failure": "No final proof/verdict/reviewed table/requirements/inventory emitted.",
+  "failure": "FileNotFoundError for config/usa/arm9/main/relocs.txt. The pure peer helper guessed a main subdirectory; actual main relocs are config/usa/arm9/relocs.txt.",
+  "correction": "Only path selection for main reloc table changed to actual root config directory; all frozen author/table/ROM/source inputs unchanged.",
+  "corrected_script": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/review.py",
+    "sha256": "c2d3d6fc9a786cc5c340b3451d82d5385069f476c1f6dfd0dc45d74098d42121",
+    "bytes": 19016
+  },
+  "corrected_tool_start_chunk": "3c2e26",
+  "corrected_session": 66676,
+  "corrected_terminal_chunk": "08f355",
+  "corrected_exit_code": 0,
+  "final_verdict": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/verdict.json",
+    "sha256": "a2c1b3e612f60e49052b0035a28dd96e47eb90875356333eba73c149a7eac83a",
+    "bytes": 2291
+  },
+  "original_peer_inventory": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/inventory.tsv",
+    "sha256": "e4681e72727d3222baf67d0bdced0156a272d12b74673ae457dd872dc8b92928",
+    "bytes": 3260
+  },
+  "original_inventory_immutable": true,
+  "no_compiler_native_cache_Git_production_actions": true,
+  "required_exact_additive_copy": true
+}

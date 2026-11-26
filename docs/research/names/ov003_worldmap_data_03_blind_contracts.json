@@ -1,0 +1,1993 @@
+{
+  "status": "BLIND37_OWNER_AND_KEY_CONTRACTS_FROZEN_BEFORE_PROPOSED_ALIAS_READ",
+  "linked_baseline": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/linked_baseline_0715f630.json",
+    "sha256": "3a7edf771bdd1afe685acc48a00a3fa873647c714d64a16bdb04d155b6609d6c",
+    "bytes": 5248
+  },
+  "all59_exports": {
+    "data_ov003_0213ec60": {
+      "address": 34860128,
+      "bytes": 152,
+      "linked_row": "0213ec60 00000098 N data_ov003_0213ec60"
+    },
+    "data_ov003_0213ed00": {
+      "address": 34860288,
+      "bytes": 8,
+      "linked_row": "0213ed00 00000008 N data_ov003_0213ed00"
+    },
+    "data_ov003_0213ed08": {
+      "address": 34860296,
+      "bytes": 8,
+      "linked_row": "0213ed08 00000008 N data_ov003_0213ed08"
+    },
+    "data_ov003_0213ed10": {
+      "address": 34860304,
+      "bytes": 8,
+      "linked_row": "0213ed10 00000008 N data_ov003_0213ed10"
+    },
+    "data_ov003_0213ed18": {
+      "address": 34860312,
+      "bytes": 8,
+      "linked_row": "0213ed18 00000008 N data_ov003_0213ed18"
+    },
+    "data_ov003_0213ed20": {
+      "address": 34860320,
+      "bytes": 8,
+      "linked_row": "0213ed20 00000008 N data_ov003_0213ed20"
+    },
+    "data_ov003_0213ed28": {
+      "address": 34860328,
+      "bytes": 8,
+      "linked_row": "0213ed28 00000008 N data_ov003_0213ed28"
+    },
+    "data_ov003_0213ed30": {
+      "address": 34860336,
+      "bytes": 8,
+      "linked_row": "0213ed30 00000008 N data_ov003_0213ed30"
+    },
+    "data_ov003_0213ed38": {
+      "address": 34860344,
+      "bytes": 8,
+      "linked_row": "0213ed38 00000008 N data_ov003_0213ed38"
+    },
+    "data_ov003_0213ed40": {
+      "address": 34860352,
+      "bytes": 8,
+      "linked_row": "0213ed40 00000008 N data_ov003_0213ed40"
+    },
+    "data_ov003_0213ed48": {
+      "address": 34860360,
+      "bytes": 8,
+      "linked_row": "0213ed48 00000008 N data_ov003_0213ed48"
+    },
+    "data_ov003_0213ed50": {
+      "address": 34860368,
+      "bytes": 8,
+      "linked_row": "0213ed50 00000008 N data_ov003_0213ed50"
+    },
+    "data_ov003_0213ed58": {
+      "address": 34860376,
+      "bytes": 8,
+      "linked_row": "0213ed58 00000008 N data_ov003_0213ed58"
+    },
+    "data_ov003_0213ed60": {
+      "address": 34860384,
+      "bytes": 8,
+      "linked_row": "0213ed60 00000008 N data_ov003_0213ed60"
+    },
+    "data_ov003_0213ed68": {
+      "address": 34860392,
+      "bytes": 8,
+      "linked_row": "0213ed68 00000008 N data_ov003_0213ed68"
+    },
+    "data_ov003_0213ed70": {
+      "address": 34860400,
+      "bytes": 8,
+      "linked_row": "0213ed70 00000008 N data_ov003_0213ed70"
+    },
+    "data_ov003_0213ed88": {
+      "address": 34860424,
+      "bytes": 12,
+      "linked_row": "0213ed88 0000000c N data_ov003_0213ed88"
+    },
+    "data_ov003_0213ed94": {
+      "address": 34860436,
+      "bytes": 12,
+      "linked_row": "0213ed94 0000000c N data_ov003_0213ed94"
+    },
+    "data_ov003_0213eda0": {
+      "address": 34860448,
+      "bytes": 12,
+      "linked_row": "0213eda0 0000000c N data_ov003_0213eda0"
+    },
+    "data_ov003_0213edac": {
+      "address": 34860460,
+      "bytes": 12,
+      "linked_row": "0213edac 0000000c N data_ov003_0213edac"
+    },
+    "data_ov003_0213ee5c": {
+      "address": 34860636,
+      "bytes": 16,
+      "linked_row": "0213ee5c 00000010 N data_ov003_0213ee5c"
+    },
+    "data_ov003_0213ee6c": {
+      "address": 34860652,
+      "bytes": 12,
+      "linked_row": "0213ee6c 0000000c N data_ov003_0213ee6c"
+    },
+    "data_ov003_0213ee78": {
+      "address": 34860664,
+      "bytes": 12,
+      "linked_row": "0213ee78 0000000c N data_ov003_0213ee78"
+    },
+    "data_ov003_0213ee84": {
+      "address": 34860676,
+      "bytes": 12,
+      "linked_row": "0213ee84 0000000c N data_ov003_0213ee84"
+    },
+    "data_ov003_0213ee90": {
+      "address": 34860688,
+      "bytes": 12,
+      "linked_row": "0213ee90 0000000c N data_ov003_0213ee90"
+    },
+    "data_ov003_0213ee9c": {
+      "address": 34860700,
+      "bytes": 12,
+      "linked_row": "0213ee9c 0000000c N data_ov003_0213ee9c"
+    },
+    "data_ov003_0213eea8": {
+      "address": 34860712,
+      "bytes": 12,
+      "linked_row": "0213eea8 0000000c N data_ov003_0213eea8"
+    },
+    "data_ov003_0213eeb4": {
+      "address": 34860724,
+      "bytes": 12,
+      "linked_row": "0213eeb4 0000000c N data_ov003_0213eeb4"
+    },
+    "data_ov003_0213eec0": {
+      "address": 34860736,
+      "bytes": 12,
+      "linked_row": "0213eec0 0000000c N data_ov003_0213eec0"
+    },
+    "data_ov003_0213eecc": {
+      "address": 34860748,
+      "bytes": 12,
+      "linked_row": "0213eecc 0000000c N data_ov003_0213eecc"
+    },
+    "data_ov003_0213eed8": {
+      "address": 34860760,
+      "bytes": 12,
+      "linked_row": "0213eed8 0000000c N data_ov003_0213eed8"
+    },
+    "data_ov003_0213eee4": {
+      "address": 34860772,
+      "bytes": 12,
+      "linked_row": "0213eee4 0000000c N data_ov003_0213eee4"
+    },
+    "data_ov003_0213eefc": {
+      "address": 34860796,
+      "bytes": 16,
+      "linked_row": "0213eefc 00000010 N data_ov003_0213eefc"
+    },
+    "data_ov003_0213ef0c": {
+      "address": 34860812,
+      "bytes": 12,
+      "linked_row": "0213ef0c 0000000c N data_ov003_0213ef0c"
+    },
+    "data_ov003_0213ef18": {
+      "address": 34860824,
+      "bytes": 8,
+      "linked_row": "0213ef18 00000008 N data_ov003_0213ef18"
+    },
+    "data_ov003_0213f008": {
+      "address": 34861064,
+      "bytes": 12,
+      "linked_row": "0213f008 0000000c N data_ov003_0213f008"
+    },
+    "data_ov003_0213f07c": {
+      "address": 34861180,
+      "bytes": 36,
+      "linked_row": "0213f07c 00000024 N data_ov003_0213f07c"
+    },
+    "gWorldMap": {
+      "address": 34861216,
+      "bytes": 32,
+      "linked_row": "0213f0a0 00000020 N gWorldMap"
+    },
+    "gWorldMapAirLine1TexturePath": {
+      "address": 34861040,
+      "bytes": 24,
+      "linked_row": "0213eff0 00000018 N gWorldMapAirLine1TexturePath"
+    },
+    "gWorldMapAirLine2TexturePath": {
+      "address": 34861016,
+      "bytes": 24,
+      "linked_row": "0213efd8 00000018 N gWorldMapAirLine2TexturePath"
+    },
+    "gWorldMapArea03FileSuffix": {
+      "address": 34860416,
+      "bytes": 8,
+      "linked_row": "0213ed80 00000008 N gWorldMapArea03FileSuffix"
+    },
+    "gWorldMapArea08FileSuffix": {
+      "address": 34860408,
+      "bytes": 8,
+      "linked_row": "0213ed78 00000008 N gWorldMapArea08FileSuffix"
+    },
+    "gWorldMapAreaElementIds": {
+      "address": 34860612,
+      "bytes": 24,
+      "linked_row": "0213ee44 00000018 N gWorldMapAreaElementIds"
+    },
+    "gWorldMapAreaFileNames": {
+      "address": 34860472,
+      "bytes": 84,
+      "linked_row": "0213edb8 00000054 N gWorldMapAreaFileNames"
+    },
+    "gWorldMapAreaPathFmt": {
+      "address": 34861128,
+      "bytes": 28,
+      "linked_row": "0213f048 0000001c N gWorldMapAreaPathFmt"
+    },
+    "gWorldMapAreaPointIndices": {
+      "address": 34860588,
+      "bytes": 24,
+      "linked_row": "0213ee2c 00000018 N gWorldMapAreaPointIndices"
+    },
+    "gWorldMapDirectionSequences": {
+      "address": 34860556,
+      "bytes": 32,
+      "linked_row": "0213ee0c 00000020 N gWorldMapDirectionSequences"
+    },
+    "gWorldMapKakusiNodePathFmt": {
+      "address": 34861076,
+      "bytes": 32,
+      "linked_row": "0213f014 00000020 N gWorldMapKakusiNodePathFmt"
+    },
+    "gWorldMapNodeGraPath": {
+      "address": 34861156,
+      "bytes": 24,
+      "linked_row": "0213f064 00000018 N gWorldMapNodeGraPath"
+    },
+    "gWorldMapS01PalettePath": {
+      "address": 34860856,
+      "bytes": 20,
+      "linked_row": "0213ef38 00000014 N gWorldMapS01PalettePath"
+    },
+    "gWorldMapSLocaPalettePath": {
+      "address": 34860876,
+      "bytes": 20,
+      "linked_row": "0213ef4c 00000014 N gWorldMapSLocaPalettePath"
+    },
+    "gWorldMapSSelectPalettePath": {
+      "address": 34860832,
+      "bytes": 24,
+      "linked_row": "0213ef20 00000018 N gWorldMapSSelectPalettePath"
+    },
+    "gWorldMapShipLinePath": {
+      "address": 34860992,
+      "bytes": 24,
+      "linked_row": "0213efc0 00000018 N gWorldMapShipLinePath"
+    },
+    "gWorldMapTexturePathFmt": {
+      "address": 34861108,
+      "bytes": 20,
+      "linked_row": "0213f034 00000014 N gWorldMapTexturePathFmt"
+    },
+    "gWorldMapWeatherWinTextureName": {
+      "address": 34860784,
+      "bytes": 12,
+      "linked_row": "0213eef0 0000000c N gWorldMapWeatherWinTextureName"
+    },
+    "gWorldMapWolrdBack2PalettePath": {
+      "address": 34860920,
+      "bytes": 28,
+      "linked_row": "0213ef78 0000001c N gWorldMapWolrdBack2PalettePath"
+    },
+    "gWorldMapWolrdBackPalettePath": {
+      "address": 34860896,
+      "bytes": 24,
+      "linked_row": "0213ef60 00000018 N gWorldMapWolrdBackPalettePath"
+    },
+    "gWorldMapWorldMiniPath": {
+      "address": 34860948,
+      "bytes": 24,
+      "linked_row": "0213ef94 00000018 N gWorldMapWorldMiniPath"
+    },
+    "gWorldMapWorldPath": {
+      "address": 34860972,
+      "bytes": 20,
+      "linked_row": "0213efac 00000014 N gWorldMapWorldPath"
+    }
+  },
+  "targets": [
+    {
+      "name": "data_ov003_0213ec60",
+      "module": "ov003",
+      "address": 34860128,
+      "kind": "data",
+      "linked_bytes": 152,
+      "graph_next_anchor_estimate": 160,
+      "linked_row": "0213ec60 00000098 N data_ov003_0213ec60",
+      "same_address_names": [
+        "data_ov003_0213ec60"
+      ],
+      "interior_names": [],
+      "storage_sha256": "ae5998bf9e3f6ed33d570d2369131a565b0dd72aa7da937cf12aed2f87e140f1",
+      "first_NUL": null,
+      "key_prefix_sha256": null,
+      "remainder_after_NUL_bytes": null,
+      "remainder_after_NUL_sha256": null,
+      "references": [
+        {
+          "source": "WorldMap_LoadAreaMap",
+          "source_module": "ov003",
+          "site": 34838816,
+          "word": "0x213ec60",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "hold_unknown_coefficient_storage"
+    },
+    {
+      "name": "data_ov003_0213ed00",
+      "module": "ov003",
+      "address": 34860288,
+      "kind": "data",
+      "linked_bytes": 8,
+      "graph_next_anchor_estimate": 8,
+      "linked_row": "0213ed00 00000008 N data_ov003_0213ed00",
+      "same_address_names": [
+        "data_ov003_0213ed00"
+      ],
+      "interior_names": [],
+      "storage_sha256": "c35b24b5bdfc7275a335f6bd0e8b70bbbb57abc6ba3326181bba8ed9401cfe4b",
+      "first_NUL": 4,
+      "key_prefix_sha256": "d2b2c3bf7774d14adcef938f9fde442eaae49a08a3eff4b18e69568678f34850",
+      "remainder_after_NUL_bytes": 3,
+      "remainder_after_NUL_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860532,
+          "word": "0x213ed00",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        15
+      ]
+    },
+    {
+      "name": "data_ov003_0213ed08",
+      "module": "ov003",
+      "address": 34860296,
+      "kind": "data",
+      "linked_bytes": 8,
+      "graph_next_anchor_estimate": 8,
+      "linked_row": "0213ed08 00000008 N data_ov003_0213ed08",
+      "same_address_names": [
+        "data_ov003_0213ed08"
+      ],
+      "interior_names": [],
+      "storage_sha256": "fc75decf35c041bbd0ef1ecdfec10d7678d57f1ea6f2290323c06dd08b20a875",
+      "first_NUL": 4,
+      "key_prefix_sha256": "c627c09c14e58e44bc51622dac392958ec88244e414b508020634f53cfcd1e69",
+      "remainder_after_NUL_bytes": 3,
+      "remainder_after_NUL_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860472,
+          "word": "0x213ed08",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        0
+      ]
+    },
+    {
+      "name": "data_ov003_0213ed10",
+      "module": "ov003",
+      "address": 34860304,
+      "kind": "data",
+      "linked_bytes": 8,
+      "graph_next_anchor_estimate": 8,
+      "linked_row": "0213ed10 00000008 N data_ov003_0213ed10",
+      "same_address_names": [
+        "data_ov003_0213ed10"
+      ],
+      "interior_names": [],
+      "storage_sha256": "5b7bd72fae302f0a1be8ef948ec06f517f89a3f8b85eb89c12c36dbe95320d64",
+      "first_NUL": 5,
+      "key_prefix_sha256": "3dd8ffd19aacdea0b6197a9e4f810567bcb4c26156aa143287186cac27988c1c",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860548,
+          "word": "0x213ed10",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        19
+      ]
+    },
+    {
+      "name": "data_ov003_0213ed18",
+      "module": "ov003",
+      "address": 34860312,
+      "kind": "data",
+      "linked_bytes": 8,
+      "graph_next_anchor_estimate": 8,
+      "linked_row": "0213ed18 00000008 N data_ov003_0213ed18",
+      "same_address_names": [
+        "data_ov003_0213ed18"
+      ],
+      "interior_names": [],
+      "storage_sha256": "dc9be7172169b40cecef72033b8eafe6425f85003f0b5e22128bca6b062f152f",
+      "first_NUL": 5,
+      "key_prefix_sha256": "d483b98b196c901ed327aca1db26f73c3e056092b722b55506a2196b6d206f2d",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860480,
+          "word": "0x213ed18",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        2
+      ]
+    },
+    {
+      "name": "data_ov003_0213ed20",
+      "module": "ov003",
+      "address": 34860320,
+      "kind": "data",
+      "linked_bytes": 8,
+      "graph_next_anchor_estimate": 8,
+      "linked_row": "0213ed20 00000008 N data_ov003_0213ed20",
+      "same_address_names": [
+        "data_ov003_0213ed20"
+      ],
+      "interior_names": [],
+      "storage_sha256": "398f58df5e0898c22d54ffad2935212ae1840dbd1a8d78917e39410bc35ff95e",
+      "first_NUL": 5,
+      "key_prefix_sha256": "6614537c95ca13e3235977dc5aea639d4869ba25e7d4859e361324a4742d6ba8",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860476,
+          "word": "0x213ed20",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        1
+      ]
+    },
+    {
+      "name": "data_ov003_0213ed28",
+      "module": "ov003",
+      "address": 34860328,
+      "kind": "data",
+      "linked_bytes": 8,
+      "graph_next_anchor_estimate": 8,
+      "linked_row": "0213ed28 00000008 N data_ov003_0213ed28",
+      "same_address_names": [
+        "data_ov003_0213ed28"
+      ],
+      "interior_names": [],
+      "storage_sha256": "0aa85ddf7eea3e495ef29456e367f76b70bb322b19bc6f12b9ec1628e69e546f",
+      "first_NUL": 5,
+      "key_prefix_sha256": "fb00c994698dd675edbf5622024da0a5d9d924930c20bf184e2e039bc9f9870a",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860488,
+          "word": "0x213ed28",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        4
+      ]
+    },
+    {
+      "name": "data_ov003_0213ed30",
+      "module": "ov003",
+      "address": 34860336,
+      "kind": "data",
+      "linked_bytes": 8,
+      "graph_next_anchor_estimate": 8,
+      "linked_row": "0213ed30 00000008 N data_ov003_0213ed30",
+      "same_address_names": [
+        "data_ov003_0213ed30"
+      ],
+      "interior_names": [],
+      "storage_sha256": "107d250ae27f18d1f3fee1d216cac0e5c0df50f415ecffc4586455e3ca054c6c",
+      "first_NUL": 5,
+      "key_prefix_sha256": "39d216e849ec9871648b09e536e93f7684d0ca8ee53f2fb3dab2018edd6569da",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860524,
+          "word": "0x213ed30",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        13
+      ]
+    },
+    {
+      "name": "data_ov003_0213ed38",
+      "module": "ov003",
+      "address": 34860344,
+      "kind": "data",
+      "linked_bytes": 8,
+      "graph_next_anchor_estimate": 8,
+      "linked_row": "0213ed38 00000008 N data_ov003_0213ed38",
+      "same_address_names": [
+        "data_ov003_0213ed38"
+      ],
+      "interior_names": [],
+      "storage_sha256": "af5bfa6f77b1d7fa9444ab55067b0caa6d19e329ae8c8efd45e18e058577c0a5",
+      "first_NUL": 5,
+      "key_prefix_sha256": "0d6367c8411de3ca5cee140d3f507dc9e3ce3c30c40fdd699c518c243a8b9ec6",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860520,
+          "word": "0x213ed38",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        12
+      ]
+    },
+    {
+      "name": "data_ov003_0213ed40",
+      "module": "ov003",
+      "address": 34860352,
+      "kind": "data",
+      "linked_bytes": 8,
+      "graph_next_anchor_estimate": 8,
+      "linked_row": "0213ed40 00000008 N data_ov003_0213ed40",
+      "same_address_names": [
+        "data_ov003_0213ed40"
+      ],
+      "interior_names": [],
+      "storage_sha256": "5f5adb0d63e06da083a2cf52509391517914eb2a457bcaefd405f313ee9d0e87",
+      "first_NUL": 5,
+      "key_prefix_sha256": "4fef2d9f4fb7d305d2e28fe4c606e8c381f59d5fb269e0999c5e06c747b39817",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860540,
+          "word": "0x213ed40",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        17
+      ]
+    },
+    {
+      "name": "data_ov003_0213ed48",
+      "module": "ov003",
+      "address": 34860360,
+      "kind": "data",
+      "linked_bytes": 8,
+      "graph_next_anchor_estimate": 8,
+      "linked_row": "0213ed48 00000008 N data_ov003_0213ed48",
+      "same_address_names": [
+        "data_ov003_0213ed48"
+      ],
+      "interior_names": [],
+      "storage_sha256": "bd87b296b599825e8ec53dce4cdbd238db84745a3325cafefeb5ea4a8494aa77",
+      "first_NUL": 5,
+      "key_prefix_sha256": "b6b50a317c6e700e3d703c60b163e1440abd8bb84915a73bc45b2f8dcd237a8c",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860492,
+          "word": "0x213ed48",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        5
+      ]
+    },
+    {
+      "name": "data_ov003_0213ed50",
+      "module": "ov003",
+      "address": 34860368,
+      "kind": "data",
+      "linked_bytes": 8,
+      "graph_next_anchor_estimate": 8,
+      "linked_row": "0213ed50 00000008 N data_ov003_0213ed50",
+      "same_address_names": [
+        "data_ov003_0213ed50"
+      ],
+      "interior_names": [],
+      "storage_sha256": "724170ab31275e75962686210ad49f37dd4deeea3418d6dde03b934bf08e6998",
+      "first_NUL": 5,
+      "key_prefix_sha256": "45c44e8350aad3ecf1b259e33ba741a3847111d0288411d4f05271737cc742ce",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860500,
+          "word": "0x213ed50",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        7
+      ]
+    },
+    {
+      "name": "data_ov003_0213ed58",
+      "module": "ov003",
+      "address": 34860376,
+      "kind": "data",
+      "linked_bytes": 8,
+      "graph_next_anchor_estimate": 8,
+      "linked_row": "0213ed58 00000008 N data_ov003_0213ed58",
+      "same_address_names": [
+        "data_ov003_0213ed58"
+      ],
+      "interior_names": [],
+      "storage_sha256": "15af41e895a00e536fa80763917bacad2c9982e54e9511b422810b435671df60",
+      "first_NUL": 6,
+      "key_prefix_sha256": "458d53c1be13a1b711240ab9f4c9f28d02e69926a51b36d30333eba0cb6681d1",
+      "remainder_after_NUL_bytes": 1,
+      "remainder_after_NUL_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860512,
+          "word": "0x213ed58",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        10
+      ]
+    },
+    {
+      "name": "data_ov003_0213ed60",
+      "module": "ov003",
+      "address": 34860384,
+      "kind": "data",
+      "linked_bytes": 8,
+      "graph_next_anchor_estimate": 8,
+      "linked_row": "0213ed60 00000008 N data_ov003_0213ed60",
+      "same_address_names": [
+        "data_ov003_0213ed60"
+      ],
+      "interior_names": [],
+      "storage_sha256": "fb060a06b1d79c95995608a341dbfba2f022bebd943db8051b0f6833801bceeb",
+      "first_NUL": 6,
+      "key_prefix_sha256": "c083c4568dfc003227f205b4c18fcff3d96416fa65af8f565be7faf5a1af814b",
+      "remainder_after_NUL_bytes": 1,
+      "remainder_after_NUL_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860552,
+          "word": "0x213ed60",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        20
+      ]
+    },
+    {
+      "name": "data_ov003_0213ed68",
+      "module": "ov003",
+      "address": 34860392,
+      "kind": "data",
+      "linked_bytes": 8,
+      "graph_next_anchor_estimate": 8,
+      "linked_row": "0213ed68 00000008 N data_ov003_0213ed68",
+      "same_address_names": [
+        "data_ov003_0213ed68"
+      ],
+      "interior_names": [],
+      "storage_sha256": "e45565f7e4d89070dc59686bcd533b9a4d77783c349eaff0e88760ea1fb19b8c",
+      "first_NUL": 6,
+      "key_prefix_sha256": "6db4c26bc9fe803281f4f5a2eff167a78671f4d43ef7c172c7f9a2c61497dcc8",
+      "remainder_after_NUL_bytes": 1,
+      "remainder_after_NUL_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860496,
+          "word": "0x213ed68",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        6
+      ]
+    },
+    {
+      "name": "data_ov003_0213ed70",
+      "module": "ov003",
+      "address": 34860400,
+      "kind": "data",
+      "linked_bytes": 8,
+      "graph_next_anchor_estimate": 8,
+      "linked_row": "0213ed70 00000008 N data_ov003_0213ed70",
+      "same_address_names": [
+        "data_ov003_0213ed70"
+      ],
+      "interior_names": [],
+      "storage_sha256": "075c7ea49c1d6a6c1908dcbc8ee028d103ba3a935552db1ff9e4a17cd5d50910",
+      "first_NUL": 6,
+      "key_prefix_sha256": "c1ba47383cc8cf32f54f37cf13bce9d3cf7de1ca3956785571901d62d53b2a38",
+      "remainder_after_NUL_bytes": 1,
+      "remainder_after_NUL_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860544,
+          "word": "0x213ed70",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        18
+      ]
+    },
+    {
+      "name": "data_ov003_0213ed88",
+      "module": "ov003",
+      "address": 34860424,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213ed88 0000000c N data_ov003_0213ed88",
+      "same_address_names": [
+        "data_ov003_0213ed88"
+      ],
+      "interior_names": [],
+      "storage_sha256": "3368bea828a6973a2b0a2cd39292cba92ac788443b5ed7fb1eaa9b1f4efe272f",
+      "first_NUL": 8,
+      "key_prefix_sha256": "05f186310ba2d3d05edfea54d9346b1790d3ea38cc276f78a06028eec0db20c3",
+      "remainder_after_NUL_bytes": 3,
+      "remainder_after_NUL_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860528,
+          "word": "0x213ed88",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        14
+      ]
+    },
+    {
+      "name": "data_ov003_0213ed94",
+      "module": "ov003",
+      "address": 34860436,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213ed94 0000000c N data_ov003_0213ed94",
+      "same_address_names": [
+        "data_ov003_0213ed94"
+      ],
+      "interior_names": [],
+      "storage_sha256": "c3d899fc4a0921f12320d4c3524e722d3840cfbc7045b083bf6d00f5f6028904",
+      "first_NUL": 9,
+      "key_prefix_sha256": "6a542ac269ce7f7cde4d61415739a26f035df56491f91975093bd8fdbd926545",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860536,
+          "word": "0x213ed94",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        16
+      ]
+    },
+    {
+      "name": "data_ov003_0213eda0",
+      "module": "ov003",
+      "address": 34860448,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213eda0 0000000c N data_ov003_0213eda0",
+      "same_address_names": [
+        "data_ov003_0213eda0"
+      ],
+      "interior_names": [],
+      "storage_sha256": "e0c86aa11cc4b8964b287aab82fff9955b4b93295547da139884448a49ea5462",
+      "first_NUL": 9,
+      "key_prefix_sha256": "6398b5f8884fa4f0bc00b365ec9a73e2cbebc03eb81444836a7c67da0c7aedd1",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860516,
+          "word": "0x213eda0",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        11
+      ]
+    },
+    {
+      "name": "data_ov003_0213edac",
+      "module": "ov003",
+      "address": 34860460,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213edac 0000000c N data_ov003_0213edac",
+      "same_address_names": [
+        "data_ov003_0213edac"
+      ],
+      "interior_names": [],
+      "storage_sha256": "dc4ea7cfe600c75a048980fab01fdfea83edfa9a31b1dad0bde79a8ee131967d",
+      "first_NUL": 10,
+      "key_prefix_sha256": "66cf8665ccae67e9ad50c2d17cc49ab100f34a53bd40553980cf69b1e3449e89",
+      "remainder_after_NUL_bytes": 1,
+      "remainder_after_NUL_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "references": [
+        {
+          "source": "gWorldMapAreaFileNames",
+          "source_module": "ov003",
+          "site": 34860508,
+          "word": "0x213edac",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "area_file_component_key_storage",
+      "affected_table_indices": [
+        9
+      ]
+    },
+    {
+      "name": "data_ov003_0213ee5c",
+      "module": "ov003",
+      "address": 34860636,
+      "kind": "data",
+      "linked_bytes": 16,
+      "graph_next_anchor_estimate": 16,
+      "linked_row": "0213ee5c 00000010 N data_ov003_0213ee5c",
+      "same_address_names": [
+        "data_ov003_0213ee5c"
+      ],
+      "interior_names": [],
+      "storage_sha256": "8629acabad393492d1f2d90b0e621ecab0e70aeddcc61bf7c511ed0c0d1a955f",
+      "first_NUL": 12,
+      "key_prefix_sha256": "e80eece36852925d8a19262e46769895b5d377267a8b0818a3da2b5868bec04e",
+      "remainder_after_NUL_bytes": 3,
+      "remainder_after_NUL_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "references": [
+        {
+          "source": "WorldMap_LoadNodeGraTexture",
+          "source_module": "ov003",
+          "site": 34830036,
+          "word": "0x213ee5c",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    },
+    {
+      "name": "data_ov003_0213ee6c",
+      "module": "ov003",
+      "address": 34860652,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213ee6c 0000000c N data_ov003_0213ee6c",
+      "same_address_names": [
+        "data_ov003_0213ee6c"
+      ],
+      "interior_names": [],
+      "storage_sha256": "4c49542ca63db2ecc687d63fa10b04c48014725c2cb77f77ab27fc4585e99547",
+      "first_NUL": 9,
+      "key_prefix_sha256": "97d64f690e115842fde229d924c199bcfec772bef44ddd10ca6f6fac4252e724",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "WorldMap_Init",
+          "source_module": "ov003",
+          "site": 34833528,
+          "word": "0x213ee6c",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    },
+    {
+      "name": "data_ov003_0213ee78",
+      "module": "ov003",
+      "address": 34860664,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213ee78 0000000c N data_ov003_0213ee78",
+      "same_address_names": [
+        "data_ov003_0213ee78"
+      ],
+      "interior_names": [],
+      "storage_sha256": "70848731e2d0ce8d564fe044fe8292d9ae28abc00773c37e3ba6bffeb7c63660",
+      "first_NUL": 9,
+      "key_prefix_sha256": "1360b533e8605f1b7a5c2c6aa34552596cd700d6a35c19e93253ff94879f8584",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "WorldMap_Init",
+          "source_module": "ov003",
+          "site": 34833532,
+          "word": "0x213ee78",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    },
+    {
+      "name": "data_ov003_0213ee84",
+      "module": "ov003",
+      "address": 34860676,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213ee84 0000000c N data_ov003_0213ee84",
+      "same_address_names": [
+        "data_ov003_0213ee84"
+      ],
+      "interior_names": [],
+      "storage_sha256": "40fd4b4a66a01054f5e3fefa5f6bb9c326878fa8f07f24773606e76c753d9a44",
+      "first_NUL": 9,
+      "key_prefix_sha256": "d4f6f463570ac2e18b3c047df087e87824604fc081cae9cb6cf4ea64dc9b53b6",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "WorldMap_Init",
+          "source_module": "ov003",
+          "site": 34833536,
+          "word": "0x213ee84",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    },
+    {
+      "name": "data_ov003_0213ee90",
+      "module": "ov003",
+      "address": 34860688,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213ee90 0000000c N data_ov003_0213ee90",
+      "same_address_names": [
+        "data_ov003_0213ee90"
+      ],
+      "interior_names": [],
+      "storage_sha256": "950ba3039fcbea1a1c6112429cbb8203372dcba4c37a0f4bedf5adcbb8924528",
+      "first_NUL": 8,
+      "key_prefix_sha256": "cd0d018137372909319f32ac237defe4f6c5851a64541305dfe3c61fc217e388",
+      "remainder_after_NUL_bytes": 3,
+      "remainder_after_NUL_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "references": [
+        {
+          "source": "WorldMap_Init",
+          "source_module": "ov003",
+          "site": 34833540,
+          "word": "0x213ee90",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    },
+    {
+      "name": "data_ov003_0213ee9c",
+      "module": "ov003",
+      "address": 34860700,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213ee9c 0000000c N data_ov003_0213ee9c",
+      "same_address_names": [
+        "data_ov003_0213ee9c"
+      ],
+      "interior_names": [],
+      "storage_sha256": "e50fac3915f75a541fab918f1a2630faf2d6a33c73760710b7ba440fe2fc4317",
+      "first_NUL": 9,
+      "key_prefix_sha256": "67539ad15adf8e820b8dbda6bc8f06409cad8a8fb9a859f66b30cd32bb6cec88",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "WorldMap_Init",
+          "source_module": "ov003",
+          "site": 34833544,
+          "word": "0x213ee9c",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    },
+    {
+      "name": "data_ov003_0213eea8",
+      "module": "ov003",
+      "address": 34860712,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213eea8 0000000c N data_ov003_0213eea8",
+      "same_address_names": [
+        "data_ov003_0213eea8"
+      ],
+      "interior_names": [],
+      "storage_sha256": "e6e5fa55df81eac6debc371d93468fc69b0d2dcd48edf928211e370f47fab89b",
+      "first_NUL": 10,
+      "key_prefix_sha256": "c43732393fd137eeaa0ad658412d52e5742f402bbe79ef721049fd9166722dd5",
+      "remainder_after_NUL_bytes": 1,
+      "remainder_after_NUL_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "references": [
+        {
+          "source": "WorldMap_Init",
+          "source_module": "ov003",
+          "site": 34833548,
+          "word": "0x213eea8",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    },
+    {
+      "name": "data_ov003_0213eeb4",
+      "module": "ov003",
+      "address": 34860724,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213eeb4 0000000c N data_ov003_0213eeb4",
+      "same_address_names": [
+        "data_ov003_0213eeb4"
+      ],
+      "interior_names": [],
+      "storage_sha256": "069f0af4c4eb5a363325893292fc83cdeab6003cab0317a70f949353a028e8d7",
+      "first_NUL": 10,
+      "key_prefix_sha256": "40ac63b475404a8a73ec0d9d46851c28f0fd249fe0bb5fb6b97c16bef70cf2a3",
+      "remainder_after_NUL_bytes": 1,
+      "remainder_after_NUL_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "references": [
+        {
+          "source": "WorldMap_Init",
+          "source_module": "ov003",
+          "site": 34833552,
+          "word": "0x213eeb4",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    },
+    {
+      "name": "data_ov003_0213eec0",
+      "module": "ov003",
+      "address": 34860736,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213eec0 0000000c N data_ov003_0213eec0",
+      "same_address_names": [
+        "data_ov003_0213eec0"
+      ],
+      "interior_names": [],
+      "storage_sha256": "23ac554af2c46e5c09340729833e5979bcfc9fef6e6b418b24b5e9d56627b8b2",
+      "first_NUL": 9,
+      "key_prefix_sha256": "5db8e5f6b97fc9a9387d2f5a6a6e27ccea00f9240da96e9720f8ffcfdce152c2",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "WorldMap_Init",
+          "source_module": "ov003",
+          "site": 34833556,
+          "word": "0x213eec0",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    },
+    {
+      "name": "data_ov003_0213eecc",
+      "module": "ov003",
+      "address": 34860748,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213eecc 0000000c N data_ov003_0213eecc",
+      "same_address_names": [
+        "data_ov003_0213eecc"
+      ],
+      "interior_names": [],
+      "storage_sha256": "76445ab2d9edd24725bb46ef8dec5760504393a47a435b38f2a9d5a8e32c9f97",
+      "first_NUL": 9,
+      "key_prefix_sha256": "4e1b2cdbc96c8b87707757423b6b271634341e02fe2b73f0eece7bc50200973d",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "WorldMap_Init",
+          "source_module": "ov003",
+          "site": 34833560,
+          "word": "0x213eecc",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    },
+    {
+      "name": "data_ov003_0213eed8",
+      "module": "ov003",
+      "address": 34860760,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213eed8 0000000c N data_ov003_0213eed8",
+      "same_address_names": [
+        "data_ov003_0213eed8"
+      ],
+      "interior_names": [],
+      "storage_sha256": "ae2c1bb0e9419187d24c8671f2931f76cba5e123dc7ce1943603635a0b0730f2",
+      "first_NUL": 9,
+      "key_prefix_sha256": "6428ee74a20cea782f3eafa4c15f814950e778509f78def9084814244f9a7ea4",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "WorldMap_Init",
+          "source_module": "ov003",
+          "site": 34833564,
+          "word": "0x213eed8",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    },
+    {
+      "name": "data_ov003_0213eee4",
+      "module": "ov003",
+      "address": 34860772,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213eee4 0000000c N data_ov003_0213eee4",
+      "same_address_names": [
+        "data_ov003_0213eee4"
+      ],
+      "interior_names": [],
+      "storage_sha256": "a239f6f054382a25d05f0d3cd892638b9bf8448e3b4b556c6a85c389abb95374",
+      "first_NUL": 9,
+      "key_prefix_sha256": "b9308cb54f24497c4677bc5b047b54dd46ca35b0b1726a5a9e9f4460e3e97d73",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "WorldMap_Init",
+          "source_module": "ov003",
+          "site": 34833568,
+          "word": "0x213eee4",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    },
+    {
+      "name": "data_ov003_0213eefc",
+      "module": "ov003",
+      "address": 34860796,
+      "kind": "data",
+      "linked_bytes": 16,
+      "graph_next_anchor_estimate": 16,
+      "linked_row": "0213eefc 00000010 N data_ov003_0213eefc",
+      "same_address_names": [
+        "data_ov003_0213eefc"
+      ],
+      "interior_names": [],
+      "storage_sha256": "61cdbff26de0a13222d7996bd3f0ff60c4754a9cf0a6f3591c525bde5eb567a0",
+      "first_NUL": 12,
+      "key_prefix_sha256": "ab9938ed7ec2007a48425f69b0d38c1fa3d644037a0adcb03c68eaea2b8ae118",
+      "remainder_after_NUL_bytes": 3,
+      "remainder_after_NUL_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "references": [
+        {
+          "source": "WorldMap_Init",
+          "source_module": "ov003",
+          "site": 34833576,
+          "word": "0x213eefc",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    },
+    {
+      "name": "data_ov003_0213ef0c",
+      "module": "ov003",
+      "address": 34860812,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213ef0c 0000000c N data_ov003_0213ef0c",
+      "same_address_names": [
+        "data_ov003_0213ef0c"
+      ],
+      "interior_names": [],
+      "storage_sha256": "ae2c1bb0e9419187d24c8671f2931f76cba5e123dc7ce1943603635a0b0730f2",
+      "first_NUL": 9,
+      "key_prefix_sha256": "6428ee74a20cea782f3eafa4c15f814950e778509f78def9084814244f9a7ea4",
+      "remainder_after_NUL_bytes": 2,
+      "remainder_after_NUL_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "references": [
+        {
+          "source": "WorldMap_Init",
+          "source_module": "ov003",
+          "site": 34833580,
+          "word": "0x213ef0c",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    },
+    {
+      "name": "data_ov003_0213ef18",
+      "module": "ov003",
+      "address": 34860824,
+      "kind": "data",
+      "linked_bytes": 8,
+      "graph_next_anchor_estimate": 8,
+      "linked_row": "0213ef18 00000008 N data_ov003_0213ef18",
+      "same_address_names": [
+        "data_ov003_0213ef18"
+      ],
+      "interior_names": [],
+      "storage_sha256": "9676acae18bdf3a8a4157b581ed62516c927984d853180c5aea8d48fbc477d83",
+      "first_NUL": 4,
+      "key_prefix_sha256": "106a5842fc5fce6f663176285ed1516dbb1e3d15c05abab12fdca46d60b539b7",
+      "remainder_after_NUL_bytes": 3,
+      "remainder_after_NUL_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "references": [
+        {
+          "source": "WorldMap_Init",
+          "source_module": "ov003",
+          "site": 34833584,
+          "word": "0x213ef18",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    },
+    {
+      "name": "data_ov003_0213f008",
+      "module": "ov003",
+      "address": 34861064,
+      "kind": "data",
+      "linked_bytes": 12,
+      "graph_next_anchor_estimate": 12,
+      "linked_row": "0213f008 0000000c N data_ov003_0213f008",
+      "same_address_names": [
+        "data_ov003_0213f008"
+      ],
+      "interior_names": [],
+      "storage_sha256": "847ec6b7c401398becaf0ceb2cd3614bba57f173064dca12dde4d33be837f009",
+      "first_NUL": 8,
+      "key_prefix_sha256": "0373173592de2ba53ee0ac1ae16fd42d3804dc11edb3c9ab369d1866099b03db",
+      "remainder_after_NUL_bytes": 3,
+      "remainder_after_NUL_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "references": [
+        {
+          "source": "WorldMap_Init",
+          "source_module": "ov003",
+          "site": 34833632,
+          "word": "0x213f008",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    },
+    {
+      "name": "data_ov003_0213f07c",
+      "module": "ov003",
+      "address": 34861180,
+      "kind": "data",
+      "linked_bytes": 36,
+      "graph_next_anchor_estimate": 36,
+      "linked_row": "0213f07c 00000024 N data_ov003_0213f07c",
+      "same_address_names": [
+        "data_ov003_0213f07c"
+      ],
+      "interior_names": [],
+      "storage_sha256": "1f31ea60011514d7d957a0d51e89c6c8817f39a274fa80e72693c6752fbf4d8d",
+      "first_NUL": 8,
+      "key_prefix_sha256": "910e2f7eac7db5bcfc86fbee678d7b04bafe2bb9c25bbfed474e6de21cafa0d6",
+      "remainder_after_NUL_bytes": 27,
+      "remainder_after_NUL_sha256": "ea49aa9f6f6cf2d53d454e628ba5a339cc000230c4651655d0237711d747f50b",
+      "references": [
+        {
+          "source": "WorldMap_LoadAreaMap",
+          "source_module": "ov003",
+          "site": 34838804,
+          "word": "0x213f07c",
+          "offset": 0,
+          "kind": "load",
+          "ambiguous": false
+        }
+      ],
+      "blind_role": "direct_UI_texture_or_DSL_key_storage"
+    }
+  ],
+  "anonymous_targets": 37,
+  "viable_key_storage36": 36,
+  "held_ec60": true,
+  "source_models8": [
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/sources_and_receipts/src/ov003/WorldMap_LoadAreaMap.c",
+        "sha256": "8143b2c457e492f477726a22669b71406846a6e204334182ef7b9f91ca66de51",
+        "bytes": 9808
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/sources/src/ov003/WorldMap_LoadAreaMap.c",
+        "sha256": "8143b2c457e492f477726a22669b71406846a6e204334182ef7b9f91ca66de51",
+        "bytes": 9808
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/current/receipt.json",
+        "sha256": "238b3f6ee6d1af88cbc3383f589972766fb18882fa5d839657a6ed514c8dde5f",
+        "bytes": 1315
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/current/WorldMap_LoadAreaMap.txt",
+        "sha256": "013c1cd36a40bdf2934174f3e2f7110144ba6b8c068d585666c7f27c23c02f2e",
+        "bytes": 510
+      }
+    },
+    {
+      "owner": "WorldMap_LoadNodeGraTexture",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/sources_and_receipts/src/ov003/WorldMap_LoadNodeGraTexture.c",
+        "sha256": "e495229ad601460a1ab2582891feccc992bd86b10781efd3eb91a50c03c395d7",
+        "bytes": 2041
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/sources/src/ov003/WorldMap_LoadNodeGraTexture.c",
+        "sha256": "e495229ad601460a1ab2582891feccc992bd86b10781efd3eb91a50c03c395d7",
+        "bytes": 2041
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/current/receipt.json",
+        "sha256": "238b3f6ee6d1af88cbc3383f589972766fb18882fa5d839657a6ed514c8dde5f",
+        "bytes": 1315
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/current/WorldMap_LoadNodeGraTexture.txt",
+        "sha256": "5f68af842bc72cf45ae53db650d1fc5afd9bd32c2e829af846bc6ff999653601",
+        "bytes": 541
+      }
+    },
+    {
+      "owner": "WorldMap_Init",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/sources_and_receipts/src/ov003/WorldMap_Init.c",
+        "sha256": "5e8ed9c17f4f9fc9a6f84c8078b6b7bd46a8265509111bd1cd7168145f590911",
+        "bytes": 13437
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/sources/src/ov003/WorldMap_Init.c",
+        "sha256": "5e8ed9c17f4f9fc9a6f84c8078b6b7bd46a8265509111bd1cd7168145f590911",
+        "bytes": 13437
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/current/receipt.json",
+        "sha256": "238b3f6ee6d1af88cbc3383f589972766fb18882fa5d839657a6ed514c8dde5f",
+        "bytes": 1315
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/current/WorldMap_Init.txt",
+        "sha256": "1e8237819dc17f4b8e815b2ffe55110eb5861a5fbc0e993c319f046b9d7533bc",
+        "bytes": 503
+      }
+    },
+    {
+      "owner": "func_020a4120",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/sources_and_receipts/src/main/func_020a4120.c",
+        "sha256": "ca462ab4bdc7109612ca338aa794d6a6b333be1794f190d8b3b2cea80d65e5ff",
+        "bytes": 947
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/sources/src/main/func_020a4120.c",
+        "sha256": "ca462ab4bdc7109612ca338aa794d6a6b333be1794f190d8b3b2cea80d65e5ff",
+        "bytes": 947
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/apis/receipt.json",
+        "sha256": "1b7699c8602106b4ee5250f37c3d8da796f1aef49493ddfc5f7343c3bebb377c",
+        "bytes": 1258
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/apis/func_020a4120.txt",
+        "sha256": "bc89794cef44f1bb98fc2e170fb8777b099294eee16b7efc425b472926e0bc22",
+        "bytes": 543
+      }
+    },
+    {
+      "owner": "UiTexture_GetOrLoad",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/sources_and_receipts/src/main/UiTexture_GetOrLoad.c",
+        "sha256": "76012ab1492d6eca5fa41768303ae2dc5e0e4421a04ba250ff8a59264cf45d87",
+        "bytes": 1463
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/sources/src/main/UiTexture_GetOrLoad.c",
+        "sha256": "76012ab1492d6eca5fa41768303ae2dc5e0e4421a04ba250ff8a59264cf45d87",
+        "bytes": 1463
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/apis/receipt.json",
+        "sha256": "1b7699c8602106b4ee5250f37c3d8da796f1aef49493ddfc5f7343c3bebb377c",
+        "bytes": 1258
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/apis/UiTexture_GetOrLoad.txt",
+        "sha256": "0cf202854875183ddf65893b34d398d7313971d3ec22844575f182d04c602cf4",
+        "bytes": 529
+      }
+    },
+    {
+      "owner": "UiLayout_Load",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/sources_and_receipts/src/main/UiLayout_Load.c",
+        "sha256": "78fad71098dd678ff896d7ed9d1fe3aab45f3f7ebbb91e0c498ccc4d9f773b90",
+        "bytes": 140
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/sources/src/main/UiLayout_Load.c",
+        "sha256": "78fad71098dd678ff896d7ed9d1fe3aab45f3f7ebbb91e0c498ccc4d9f773b90",
+        "bytes": 140
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/apis/receipt.json",
+        "sha256": "1b7699c8602106b4ee5250f37c3d8da796f1aef49493ddfc5f7343c3bebb377c",
+        "bytes": 1258
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/apis/UiLayout_Load.txt",
+        "sha256": "d301764c690011cdb352caf17966755cc409a161fc44866656e415c1cc2eeef5",
+        "bytes": 465
+      }
+    },
+    {
+      "owner": "UiTexture_FindByName",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/sources_and_receipts/src/main/UiTexture_FindByName.c",
+        "sha256": "043e06d23d56cc50c3dbc32eb857718baac5a98a629b6b21f200f165cb06b4b1",
+        "bytes": 369
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/sources/src/main/UiTexture_FindByName.c",
+        "sha256": "043e06d23d56cc50c3dbc32eb857718baac5a98a629b6b21f200f165cb06b4b1",
+        "bytes": 369
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/final_apis/receipt.json",
+        "sha256": "89f0feb4c3e9def4175b10647adcb84bb0ae718c72ac535aea30eed41a67f280",
+        "bytes": 909
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/final_apis/UiTexture_FindByName.txt",
+        "sha256": "2a47f700ad8b27bd7c6e96bdd1c54d38bc36600b3482ef2d5544112cde890274",
+        "bytes": 535
+      }
+    },
+    {
+      "owner": "UiTexture_ReserveCacheEntry",
+      "source": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/sources_and_receipts/src/main/UiTexture_ReserveCacheEntry.c",
+        "sha256": "ed93f8e0e569caa10ed140a37cbe1e7edec7e870f876733688939692cf5e42e0",
+        "bytes": 845
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/sources/src/main/UiTexture_ReserveCacheEntry.c",
+        "sha256": "ed93f8e0e569caa10ed140a37cbe1e7edec7e870f876733688939692cf5e42e0",
+        "bytes": 845
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/final_apis/receipt.json",
+        "sha256": "89f0feb4c3e9def4175b10647adcb84bb0ae718c72ac535aea30eed41a67f280",
+        "bytes": 909
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/final_apis/UiTexture_ReserveCacheEntry.txt",
+        "sha256": "780b33bb4c0cc904a9e50fcc40aab6d665a7a730986ab3a235e7fb0cd69c05fd",
+        "bytes": 535
+      }
+    }
+  ],
+  "source_current_Init_bridge": {
+    "root_apply": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/root_apply/receipt.json",
+      "sha256": "b38b2829f5bbd7e74e06896a0866e07d412a6f8553bf6035529c3e99422b2ef3",
+      "bytes": 7141
+    },
+    "current": {
+      "path": "src/ov003/WorldMap_Init.c",
+      "sha256": "ac762d7dd1e55fe3ce8f7c5e4f02423397b899efa69f28059b1e7bf5f7eed49b",
+      "bytes": 13473
+    },
+    "native": {
+      "owner": "WorldMap_Init",
+      "path": "src/ov003/WorldMap_Init.c",
+      "sha256": "ac762d7dd1e55fe3ce8f7c5e4f02423397b899efa69f28059b1e7bf5f7eed49b",
+      "log_sha256": "210fb73f76368ea4f62dd497e3ecb7e46bce1bed0996ea0eeeab0659dd7130f0",
+      "exit_code": 0
+    },
+    "log": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_02/root_apply/WorldMap_Init.match.txt",
+      "sha256": "210fb73f76368ea4f62dd497e3ecb7e46bce1bed0996ea0eeeab0659dd7130f0",
+      "bytes": 34
+    },
+    "ordinary_identifiers": 2
+  },
+  "area_table": {
+    "owner": "gWorldMapAreaFileNames",
+    "linked_bytes": 84,
+    "physical_words": 21,
+    "affected_indices19": 19,
+    "slots": [
+      {
+        "index": 0,
+        "site": 34860472,
+        "word": "0x213ed08",
+        "target": "data_ov003_0213ed08",
+        "anonymous_affected": true
+      },
+      {
+        "index": 1,
+        "site": 34860476,
+        "word": "0x213ed20",
+        "target": "data_ov003_0213ed20",
+        "anonymous_affected": true
+      },
+      {
+        "index": 2,
+        "site": 34860480,
+        "word": "0x213ed18",
+        "target": "data_ov003_0213ed18",
+        "anonymous_affected": true
+      },
+      {
+        "index": 3,
+        "site": 34860484,
+        "word": "0x213ed80",
+        "target": "gWorldMapArea03FileSuffix",
+        "anonymous_affected": false
+      },
+      {
+        "index": 4,
+        "site": 34860488,
+        "word": "0x213ed28",
+        "target": "data_ov003_0213ed28",
+        "anonymous_affected": true
+      },
+      {
+        "index": 5,
+        "site": 34860492,
+        "word": "0x213ed48",
+        "target": "data_ov003_0213ed48",
+        "anonymous_affected": true
+      },
+      {
+        "index": 6,
+        "site": 34860496,
+        "word": "0x213ed68",
+        "target": "data_ov003_0213ed68",
+        "anonymous_affected": true
+      },
+      {
+        "index": 7,
+        "site": 34860500,
+        "word": "0x213ed50",
+        "target": "data_ov003_0213ed50",
+        "anonymous_affected": true
+      },
+      {
+        "index": 8,
+        "site": 34860504,
+        "word": "0x213ed78",
+        "target": "gWorldMapArea08FileSuffix",
+        "anonymous_affected": false
+      },
+      {
+        "index": 9,
+        "site": 34860508,
+        "word": "0x213edac",
+        "target": "data_ov003_0213edac",
+        "anonymous_affected": true
+      },
+      {
+        "index": 10,
+        "site": 34860512,
+        "word": "0x213ed58",
+        "target": "data_ov003_0213ed58",
+        "anonymous_affected": true
+      },
+      {
+        "index": 11,
+        "site": 34860516,
+        "word": "0x213eda0",
+        "target": "data_ov003_0213eda0",
+        "anonymous_affected": true
+      },
+      {
+        "index": 12,
+        "site": 34860520,
+        "word": "0x213ed38",
+        "target": "data_ov003_0213ed38",
+        "anonymous_affected": true
+      },
+      {
+        "index": 13,
+        "site": 34860524,
+        "word": "0x213ed30",
+        "target": "data_ov003_0213ed30",
+        "anonymous_affected": true
+      },
+      {
+        "index": 14,
+        "site": 34860528,
+        "word": "0x213ed88",
+        "target": "data_ov003_0213ed88",
+        "anonymous_affected": true
+      },
+      {
+        "index": 15,
+        "site": 34860532,
+        "word": "0x213ed00",
+        "target": "data_ov003_0213ed00",
+        "anonymous_affected": true
+      },
+      {
+        "index": 16,
+        "site": 34860536,
+        "word": "0x213ed94",
+        "target": "data_ov003_0213ed94",
+        "anonymous_affected": true
+      },
+      {
+        "index": 17,
+        "site": 34860540,
+        "word": "0x213ed40",
+        "target": "data_ov003_0213ed40",
+        "anonymous_affected": true
+      },
+      {
+        "index": 18,
+        "site": 34860544,
+        "word": "0x213ed70",
+        "target": "data_ov003_0213ed70",
+        "anonymous_affected": true
+      },
+      {
+        "index": 19,
+        "site": 34860548,
+        "word": "0x213ed10",
+        "target": "data_ov003_0213ed10",
+        "anonymous_affected": true
+      },
+      {
+        "index": 20,
+        "site": 34860552,
+        "word": "0x213ed60",
+        "target": "data_ov003_0213ed60",
+        "anonymous_affected": true
+      }
+    ],
+    "no_new_C_table_type_claim": true
+  },
+  "historical16": [
+    {
+      "line": 2224,
+      "row": "data\tdata_ov003_0213ee5c\t\tdrop\tLogical resource string 'node_gra_tex' spans13 bytes including NUL, but configured interval spans16 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "sha256_without_LF": "0ca7586f224f9c54da77ee7e497112ec3601b34dccc5a0cc26bced5203879757",
+      "sha256_with_LF": "f9347e633c261b6950b9c043e3e503d3737778a7b0b0e1a254a2296f77308ed6",
+      "owner": "data_ov003_0213ee5c"
+    },
+    {
+      "line": 2225,
+      "row": "data\tdata_ov003_0213ee6c\t\tdrop\tLogical resource string 'win_sys_1' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "sha256_without_LF": "8fdacaab82f470c7e560e8a4f7939bc57a756884df03ae604c397a4975adfc73",
+      "sha256_with_LF": "ddd8a36f6beb0262f53bef26aa5aa35c8990d38144d44266071c3c9a7fb23533",
+      "owner": "data_ov003_0213ee6c"
+    },
+    {
+      "line": 2226,
+      "row": "data\tdata_ov003_0213ee78\t\tdrop\tLogical resource string 'win_sys_2' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "sha256_without_LF": "1f22e7ed3f71efffcfc8f15577640aaba114c6cd328745d85223271e09c973f4",
+      "sha256_with_LF": "76254cd1acafc8ae6b481481c1f9ceb9d536926cbde5307824868d3885feba55",
+      "owner": "data_ov003_0213ee78"
+    },
+    {
+      "line": 2227,
+      "row": "data\tdata_ov003_0213ee84\t\tdrop\tLogical resource string 'win_sys_3' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "sha256_without_LF": "9c7a07b5d347b7cf3be39f3d005d35dee92a7ad603645a18b5698c004a88f0d4",
+      "sha256_with_LF": "66e184c47c9a6fdf55ad9b2bba417ce5f0f89ca227b77cea5d4644e5ad77edc1",
+      "owner": "data_ov003_0213ee84"
+    },
+    {
+      "line": 2228,
+      "row": "data\tdata_ov003_0213ee90\t\tdrop\tLogical resource string 'win_misk' spans9 bytes including NUL, but configured interval spans12 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "sha256_without_LF": "ddd6693508d63887aea55a4c17d7ec2da57de2a071f30851febc3b4ec6b004c4",
+      "sha256_with_LF": "691e9c011bf199ee507c564763137998dd0530b3a3f74cbd7f78bf5a8d782836",
+      "owner": "data_ov003_0213ee90"
+    },
+    {
+      "line": 2229,
+      "row": "data\tdata_ov003_0213ee9c\t\tdrop\tLogical resource string 'win_event' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "sha256_without_LF": "f9bd8b2dd3579c0d17b2411efc5b1f7ea5221e55c3d322163fcf5715021ed1fe",
+      "sha256_with_LF": "1938f048fc226b84a7f6ddbbbaae7abdb324abb293bb1f3b3eb602396e497eac",
+      "owner": "data_ov003_0213ee9c"
+    },
+    {
+      "line": 2230,
+      "row": "data\tdata_ov003_0213eea8\t\tdrop\tLogical resource string 'com_figure' spans11 bytes including NUL, but configured interval spans12 bytes; trailing1 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "sha256_without_LF": "a7c6592a93ba6eb7b0d1524480180e4d51a29fd019f1cf58d4320d0b78c4e960",
+      "sha256_with_LF": "9e5c53c5637c46f1c172cb49bbf7aa820bbb245669a65fc7a395aa2f512a1019",
+      "owner": "data_ov003_0213eea8"
+    },
+    {
+      "line": 2231,
+      "row": "data\tdata_ov003_0213eeb4\t\tdrop\tLogical resource string 'com_signal' spans11 bytes including NUL, but configured interval spans12 bytes; trailing1 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "sha256_without_LF": "b123bfd60afa0d6ef329da7582f7bb90c6e4a4fb9fa8707b6e0239645759aad0",
+      "sha256_with_LF": "244672c09afe4ea37fb29f1f54b8c2731bdee91db05769e2feb5858ce0d7f991",
+      "owner": "data_ov003_0213eeb4"
+    },
+    {
+      "line": 2232,
+      "row": "data\tdata_ov003_0213eec0\t\tdrop\tLogical resource string 'win_title' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "sha256_without_LF": "464d5a23ec91b7735397030ef01c57ec37b6b12c69ccb6e62bc64b0ce1d6f56d",
+      "sha256_with_LF": "7a7b3fb9d3e6a091bbf713d337de182493545594127e91fe12b049c4761cd9b9",
+      "owner": "data_ov003_0213eec0"
+    },
+    {
+      "line": 2233,
+      "row": "data\tdata_ov003_0213eecc\t\tdrop\tLogical resource string 'Map_under' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "sha256_without_LF": "7fd116c49944fe2f450068caba85a9cccc3fc4640d392065a87c564b60b63920",
+      "sha256_with_LF": "6004f55e9d231f44f9c1857788acee817b5b6445dbcacde77bd96023d36c7bbe",
+      "owner": "data_ov003_0213eecc"
+    },
+    {
+      "line": 2234,
+      "row": "data\tdata_ov003_0213eed8\t\tdrop\tLogical resource string 'World_gra' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "sha256_without_LF": "fe78db4a260d9016dfd052d561cea96ea7464d041bad2cf357fa6fae9aa21d68",
+      "sha256_with_LF": "f169d1b2aae6922c55fa3903654d17547a1a688c0de8cf3176f2f1f77281d55b",
+      "owner": "data_ov003_0213eed8"
+    },
+    {
+      "line": 2235,
+      "row": "data\tdata_ov003_0213eee4\t\tdrop\tLogical resource string 'World_win' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "sha256_without_LF": "0d8dd759dafccc1f8243484c17756edec4ed875dcd07e0dca14f2444e4716eb1",
+      "sha256_with_LF": "a8a7ae9e0e61797a5e33c45f672d1c768ee0c2d3a58cc2606b2817b1f249b0c9",
+      "owner": "data_ov003_0213eee4"
+    },
+    {
+      "line": 2237,
+      "row": "data\tdata_ov003_0213eefc\t\tdrop\tLogical resource string 'Eria_Weather' spans13 bytes including NUL, but configured interval spans16 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "sha256_without_LF": "4c50361b8d5d3adac6edd60eb20c46dbbd44d06e34f3395cdf060641f77857b0",
+      "sha256_with_LF": "b03bd3fcaa930c2eb665ba184e153f6df0682c0c8ac981bb573190cc7e3ff1eb",
+      "owner": "data_ov003_0213eefc"
+    },
+    {
+      "line": 2238,
+      "row": "data\tdata_ov003_0213ef0c\t\tdrop\tLogical resource string 'World_gra' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "sha256_without_LF": "a01f1ed005f2e11d69368caec0a794e55d76897f8fdcd2f3ccd3c99d925634dd",
+      "sha256_with_LF": "1e3b1892469fd0a533d17736161c2abd7a2cd10bca970b3e383361e2bbaf906d",
+      "owner": "data_ov003_0213ef0c"
+    },
+    {
+      "line": 2239,
+      "row": "data\tdata_ov003_0213ef18\t\tdrop\tLogical resource string 'help' spans5 bytes including NUL, but configured interval spans8 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "sha256_without_LF": "963dcb9bce9ec976649fcbe6a2965f89a4f349e27ee13bef52c3e4b19dbb3c8e",
+      "sha256_with_LF": "d35423dc61462b5cba4009d66f8cd19af8721b41d8f33cbdc7c8755633ac8804",
+      "owner": "data_ov003_0213ef18"
+    },
+    {
+      "line": 2240,
+      "row": "data\tdata_ov003_0213f008\t\tdrop\tLogical resource string 'line_tex' spans9 bytes including NUL, but configured interval spans12 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "sha256_without_LF": "a74d12eda2cadde2d9f3e7581d98044f1a8291ea1264349bd775fb44e84b5e2c",
+      "sha256_with_LF": "7121f133f703df9d2a54c453cad83be784f777c42c55ca29cb0172b6c36bdc17",
+      "owner": "data_ov003_0213f008"
+    }
+  ],
+  "canonical_snapshot": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "7070c9f94e57ebf9fe78f7edf0c3146fabfafddfb4ed574e078de20610f03f70",
+    "bytes": 655307
+  },
+  "contracts": {
+    "area_components": "Raw19 anonymous owners are exact existing address-table targets. WorldMap_LoadAreaMap selects one through existing gWorldMapAreaFileNames[index] as a sprintf component before FileEntry_Open. Physical named table has21words;this does not impose a new C type or valid-runtime-index guarantee.",
+    "texture_keys": "Direct UiTexture_GetOrLoad names reach strcmp cache search,reservation bounded name copy and file-request formatting. Cache hit can bypass load; no asset kind,successful load,rendering or lifetime promise from key storage.",
+    "cache_only_keys": "func020a4120 passes its third argument to exact same cache FindByName/ReserveCacheEntry. These are cache keys,not guaranteed file paths or persistent retained resource objects.",
+    "dsl_keys": "UiLayout_Load tail forwards mode0/name/heap operands to UiDsl_RequestLoad; use established independently verified Title key-storage precedent and preserve void-C/physicalr0 return contract. No text/layout contents inferred.",
+    "extent": "Use each exact linked owner8/12/16 bytes,not graph next-anchor sizes. Bytes after firstNUL remain raw storage,never labelledpadding/extra fields. Ordinary aliases only;equalprefix storage objects stay separate.",
+    "ec60": "Hold exact linked152 bytes; graph estimates160 before successor. Actual LoadAreaMap indexes triples without proved fullbound/stride/remaining-tail ownership. No alias or boundary approval."
+  },
+  "equal_prefix_distinct_owners": [
+    {
+      "key_prefix_sha256": "6428ee74a20cea782f3eafa4c15f814950e778509f78def9084814244f9a7ea4",
+      "owners": [
+        "data_ov003_0213eed8",
+        "data_ov003_0213ef0c"
+      ]
+    }
+  ],
+  "original_ov003_image": {
+    "base": 34811840,
+    "bytes": 49376,
+    "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+  },
+  "no_raw_key_or_asset_bytes_emitted": true,
+  "proposed_alias_table_read": false,
+  "no_compiler_native_Git_cache_production_actions": 0,
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

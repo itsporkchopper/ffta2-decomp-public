@@ -1,0 +1,62 @@
+{
+  "base_head": "5eb41d00498013a146d681188b556390852a522c",
+  "input_pins": {
+    "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/reviewed.tsv": {
+      "table": "6c5b840132abfd82ab012fe983c370ac3e5d011158010c138017fd42a9cc742b",
+      "verdict": "a2c1b3e612f60e49052b0035a28dd96e47eb90875356333eba73c149a7eac83a"
+    }
+  },
+  "accepted_sha256": "2ecf24333f8e46ad742202c32ccf329c49db317d7106e90f990813cae4a8e320",
+  "aliases": 36,
+  "moved": {},
+  "rewritten": {
+    "config/usa/arm9/overlays/ov003/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "before": "2f2bb47a2f73734de22e04a3e2142965c8e777ee4c8ee1c173ece9fde4135a00",
+      "after": "3723604c8d1c6ddef95a1265ae90df4b719a2caea250d56c4e217bb8a4be9961",
+      "tokens": 36
+    },
+    "src/ov003/WorldMap_Init.c": {
+      "projected_path": "src/ov003/WorldMap_Init.c",
+      "before": "ac762d7dd1e55fe3ce8f7c5e4f02423397b899efa69f28059b1e7bf5f7eed49b",
+      "after": "d92903d7c8e2db6e75dad363ec46413ff0620642efbbc547ce74ce8b70fc5b3b",
+      "tokens": 30
+    },
+    "src/ov003/WorldMap_LoadAreaMap.c": {
+      "projected_path": "src/ov003/WorldMap_LoadAreaMap.c",
+      "before": "8143b2c457e492f477726a22669b71406846a6e204334182ef7b9f91ca66de51",
+      "after": "d2f59573f3e3d72c366633304057bf5faa20869c68d97fc66d52236fe9fb0d3b",
+      "tokens": 2
+    },
+    "src/ov003/WorldMap_LoadNodeGraTexture.c": {
+      "projected_path": "src/ov003/WorldMap_LoadNodeGraTexture.c",
+      "before": "e495229ad601460a1ab2582891feccc992bd86b10781efd3eb91a50c03c395d7",
+      "after": "16121957f9520b16a2f95ae17e67a4b6256fc783416f649117e355d76031b341",
+      "tokens": 2
+    }
+  },
+  "native": [
+    {
+      "owner": "WorldMap_Init",
+      "path": "src/ov003/WorldMap_Init.c",
+      "sha256": "d92903d7c8e2db6e75dad363ec46413ff0620642efbbc547ce74ce8b70fc5b3b",
+      "log_sha256": "210fb73f76368ea4f62dd497e3ecb7e46bce1bed0996ea0eeeab0659dd7130f0",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_LoadAreaMap",
+      "path": "src/ov003/WorldMap_LoadAreaMap.c",
+      "sha256": "d2f59573f3e3d72c366633304057bf5faa20869c68d97fc66d52236fe9fb0d3b",
+      "log_sha256": "13213fa8f3f0bb57763d10b425a777334be7cb7e3774c495a94b4f4d1e7267f0",
+      "exit_code": 0
+    },
+    {
+      "owner": "WorldMap_LoadNodeGraTexture",
+      "path": "src/ov003/WorldMap_LoadNodeGraTexture.c",
+      "sha256": "16121957f9520b16a2f95ae17e67a4b6256fc783416f649117e355d76031b341",
+      "log_sha256": "09abbba1f2803c556acc97b67c40851e47f21203d5bc8260ada09ed823781b64",
+      "exit_code": 0
+    }
+  ],
+  "registry_sha256": "34c20cd121f6cb6a4e22c49a1646461dbb6028a68166bc19c29a1fae1d8fa980"
+}

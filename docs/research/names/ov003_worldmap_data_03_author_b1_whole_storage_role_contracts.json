@@ -1,0 +1,1881 @@
+{
+  "status": "37WHOLE_EXISTING_LINKED_OBJECTS_NO_BYTE_REINTERPRETATION",
+  "objects": [
+    {
+      "symbol": "data_ov003_0213ec60",
+      "role": "PARTIAL_DEPTH_TABLE_ROLE_HELD",
+      "physical": {
+        "symbol": "data_ov003_0213ec60",
+        "address": 34860128,
+        "linked_bytes": 152,
+        "automatic_interval": 160,
+        "sha256": "ae5998bf9e3f6ed33d570d2369131a565b0dd72aa7da937cf12aed2f87e140f1",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34838816,
+            "target": 34860128,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x02139920 kind:load to:0x0213ec60 module:overlay(3)",
+            "owner": "WorldMap_LoadAreaMap"
+          }
+        ],
+        "canonical_rows": [],
+        "printable_key": false,
+        "word_count": 38,
+        "whole_s32s": true,
+        "word_min": 2,
+        "word_max": 2147483647
+      },
+      "limit": "Do not infer a whole13-record array from graph0xa0 interval or claim last2words/gap ownership from indexing."
+    },
+    {
+      "symbol": "data_ov003_0213ed00",
+      "new_name": "gWorldMapArea15FileSuffix",
+      "role": "Existing filename-suffix storage at exact index15 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed00",
+        "address": 34860288,
+        "linked_bytes": 8,
+        "automatic_interval": 8,
+        "sha256": "c35b24b5bdfc7275a335f6bd0e8b70bbbb57abc6ba3326181bba8ed9401cfe4b",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860532,
+            "target": 34860288,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213edf4 kind:load to:0x0213ed00 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 4,
+        "tail_after_nul_bytes": 3,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "LUPI",
+        "key_sha256": "d2b2c3bf7774d14adcef938f9fde442eaae49a08a3eff4b18e69568678f34850",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed00",
+        "start": 34860288,
+        "end": 34860296,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860532,
+            "target": 34860288,
+            "kind": "load",
+            "row": "from:0x0213edf4 kind:load to:0x0213ed00 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ed08",
+      "new_name": "gWorldMapArea00FileSuffix",
+      "role": "Existing filename-suffix storage at exact index0 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed08",
+        "address": 34860296,
+        "linked_bytes": 8,
+        "automatic_interval": 8,
+        "sha256": "fc75decf35c041bbd0ef1ecdfec10d7678d57f1ea6f2290323c06dd08b20a875",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860472,
+            "target": 34860296,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213edb8 kind:load to:0x0213ed08 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 4,
+        "tail_after_nul_bytes": 3,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "NONE",
+        "key_sha256": "c627c09c14e58e44bc51622dac392958ec88244e414b508020634f53cfcd1e69",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed08",
+        "start": 34860296,
+        "end": 34860304,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860472,
+            "target": 34860296,
+            "kind": "load",
+            "row": "from:0x0213edb8 kind:load to:0x0213ed08 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ed10",
+      "new_name": "gWorldMapArea19FileSuffix",
+      "role": "Existing filename-suffix storage at exact index19 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed10",
+        "address": 34860304,
+        "linked_bytes": 8,
+        "automatic_interval": 8,
+        "sha256": "5b7bd72fae302f0a1be8ef948ec06f517f89a3f8b85eb89c12c36dbe95320d64",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860548,
+            "target": 34860304,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213ee04 kind:load to:0x0213ed10 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 5,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "NEZLO",
+        "key_sha256": "3dd8ffd19aacdea0b6197a9e4f810567bcb4c26156aa143287186cac27988c1c",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed10",
+        "start": 34860304,
+        "end": 34860312,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860548,
+            "target": 34860304,
+            "kind": "load",
+            "row": "from:0x0213ee04 kind:load to:0x0213ed10 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ed18",
+      "new_name": "gWorldMapArea02FileSuffix",
+      "role": "Existing filename-suffix storage at exact index2 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed18",
+        "address": 34860312,
+        "linked_bytes": 8,
+        "automatic_interval": 8,
+        "sha256": "dc9be7172169b40cecef72033b8eafe6425f85003f0b5e22128bca6b062f152f",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860480,
+            "target": 34860312,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213edc0 kind:load to:0x0213ed18 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 5,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "KAMOA",
+        "key_sha256": "d483b98b196c901ed327aca1db26f73c3e056092b722b55506a2196b6d206f2d",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed18",
+        "start": 34860312,
+        "end": 34860320,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860480,
+            "target": 34860312,
+            "kind": "load",
+            "row": "from:0x0213edc0 kind:load to:0x0213ed18 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ed20",
+      "new_name": "gWorldMapArea01FileSuffix",
+      "role": "Existing filename-suffix storage at exact index1 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed20",
+        "address": 34860320,
+        "linked_bytes": 8,
+        "automatic_interval": 8,
+        "sha256": "398f58df5e0898c22d54ffad2935212ae1840dbd1a8d78917e39410bc35ff95e",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860476,
+            "target": 34860320,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213edbc kind:load to:0x0213ed20 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 5,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "TARGO",
+        "key_sha256": "6614537c95ca13e3235977dc5aea639d4869ba25e7d4859e361324a4742d6ba8",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed20",
+        "start": 34860320,
+        "end": 34860328,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860476,
+            "target": 34860320,
+            "kind": "load",
+            "row": "from:0x0213edbc kind:load to:0x0213ed20 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ed28",
+      "new_name": "gWorldMapArea04FileSuffix",
+      "role": "Existing filename-suffix storage at exact index4 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed28",
+        "address": 34860328,
+        "linked_bytes": 8,
+        "automatic_interval": 8,
+        "sha256": "0aa85ddf7eea3e495ef29456e367f76b70bb322b19bc6f12b9ec1628e69e546f",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860488,
+            "target": 34860328,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213edc8 kind:load to:0x0213ed28 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 5,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "BISGA",
+        "key_sha256": "fb00c994698dd675edbf5622024da0a5d9d924930c20bf184e2e039bc9f9870a",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed28",
+        "start": 34860328,
+        "end": 34860336,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860488,
+            "target": 34860328,
+            "kind": "load",
+            "row": "from:0x0213edc8 kind:load to:0x0213ed28 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ed30",
+      "new_name": "gWorldMapArea13FileSuffix",
+      "role": "Existing filename-suffix storage at exact index13 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed30",
+        "address": 34860336,
+        "linked_bytes": 8,
+        "automatic_interval": 8,
+        "sha256": "107d250ae27f18d1f3fee1d216cac0e5c0df50f415ecffc4586455e3ca054c6c",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860524,
+            "target": 34860336,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213edec kind:load to:0x0213ed30 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 5,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "AISEN",
+        "key_sha256": "39d216e849ec9871648b09e536e93f7684d0ca8ee53f2fb3dab2018edd6569da",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed30",
+        "start": 34860336,
+        "end": 34860344,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860524,
+            "target": 34860336,
+            "kind": "load",
+            "row": "from:0x0213edec kind:load to:0x0213ed30 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ed38",
+      "new_name": "gWorldMapArea12FileSuffix",
+      "role": "Existing filename-suffix storage at exact index12 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed38",
+        "address": 34860344,
+        "linked_bytes": 8,
+        "automatic_interval": 8,
+        "sha256": "af5bfa6f77b1d7fa9444ab55067b0caa6d19e329ae8c8efd45e18e058577c0a5",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860520,
+            "target": 34860344,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213ede8 kind:load to:0x0213ed38 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 5,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "NAZAN",
+        "key_sha256": "0d6367c8411de3ca5cee140d3f507dc9e3ce3c30c40fdd699c518c243a8b9ec6",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed38",
+        "start": 34860344,
+        "end": 34860352,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860520,
+            "target": 34860344,
+            "kind": "load",
+            "row": "from:0x0213ede8 kind:load to:0x0213ed38 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ed40",
+      "new_name": "gWorldMapArea17FileSuffix",
+      "role": "Existing filename-suffix storage at exact index17 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed40",
+        "address": 34860352,
+        "linked_bytes": 8,
+        "automatic_interval": 8,
+        "sha256": "5f5adb0d63e06da083a2cf52509391517914eb2a457bcaefd405f313ee9d0e87",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860540,
+            "target": 34860352,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213edfc kind:load to:0x0213ed40 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 5,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "GOGUE",
+        "key_sha256": "4fef2d9f4fb7d305d2e28fe4c606e8c381f59d5fb269e0999c5e06c747b39817",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed40",
+        "start": 34860352,
+        "end": 34860360,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860540,
+            "target": 34860352,
+            "kind": "load",
+            "row": "from:0x0213edfc kind:load to:0x0213ed40 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ed48",
+      "new_name": "gWorldMapArea05FileSuffix",
+      "role": "Existing filename-suffix storage at exact index5 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed48",
+        "address": 34860360,
+        "linked_bytes": 8,
+        "automatic_interval": 8,
+        "sha256": "bd87b296b599825e8ec53dce4cdbd238db84745a3325cafefeb5ea4a8494aa77",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860492,
+            "target": 34860360,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213edcc kind:load to:0x0213ed48 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 5,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "GRASS",
+        "key_sha256": "b6b50a317c6e700e3d703c60b163e1440abd8bb84915a73bc45b2f8dcd237a8c",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed48",
+        "start": 34860360,
+        "end": 34860368,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860492,
+            "target": 34860360,
+            "kind": "load",
+            "row": "from:0x0213edcc kind:load to:0x0213ed48 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ed50",
+      "new_name": "gWorldMapArea07FileSuffix",
+      "role": "Existing filename-suffix storage at exact index7 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed50",
+        "address": 34860368,
+        "linked_bytes": 8,
+        "automatic_interval": 8,
+        "sha256": "724170ab31275e75962686210ad49f37dd4deeea3418d6dde03b934bf08e6998",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860500,
+            "target": 34860368,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213edd4 kind:load to:0x0213ed50 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 5,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "SEDRY",
+        "key_sha256": "45c44e8350aad3ecf1b259e33ba741a3847111d0288411d4f05271737cc742ce",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed50",
+        "start": 34860368,
+        "end": 34860376,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860500,
+            "target": 34860368,
+            "kind": "load",
+            "row": "from:0x0213edd4 kind:load to:0x0213ed50 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ed58",
+      "new_name": "gWorldMapArea10FileSuffix",
+      "role": "Existing filename-suffix storage at exact index10 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed58",
+        "address": 34860376,
+        "linked_bytes": 8,
+        "automatic_interval": 8,
+        "sha256": "15af41e895a00e536fa80763917bacad2c9982e54e9511b422810b435671df60",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860512,
+            "target": 34860376,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213ede0 kind:load to:0x0213ed58 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 6,
+        "tail_after_nul_bytes": 1,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "FROGIS",
+        "key_sha256": "458d53c1be13a1b711240ab9f4c9f28d02e69926a51b36d30333eba0cb6681d1",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed58",
+        "start": 34860376,
+        "end": 34860384,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860512,
+            "target": 34860376,
+            "kind": "load",
+            "row": "from:0x0213ede0 kind:load to:0x0213ed58 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ed60",
+      "new_name": "gWorldMapArea20FileSuffix",
+      "role": "Existing filename-suffix storage at exact index20 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed60",
+        "address": 34860384,
+        "linked_bytes": 8,
+        "automatic_interval": 8,
+        "sha256": "fb060a06b1d79c95995608a341dbfba2f022bebd943db8051b0f6833801bceeb",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860552,
+            "target": 34860384,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213ee08 kind:load to:0x0213ed60 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 6,
+        "tail_after_nul_bytes": 1,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "ZELEIA",
+        "key_sha256": "c083c4568dfc003227f205b4c18fcff3d96416fa65af8f565be7faf5a1af814b",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed60",
+        "start": 34860384,
+        "end": 34860392,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860552,
+            "target": 34860384,
+            "kind": "load",
+            "row": "from:0x0213ee08 kind:load to:0x0213ed60 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ed68",
+      "new_name": "gWorldMapArea06FileSuffix",
+      "role": "Existing filename-suffix storage at exact index6 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed68",
+        "address": 34860392,
+        "linked_bytes": 8,
+        "automatic_interval": 8,
+        "sha256": "e45565f7e4d89070dc59686bcd533b9a4d77783c349eaff0e88760ea1fb19b8c",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860496,
+            "target": 34860392,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213edd0 kind:load to:0x0213ed68 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 6,
+        "tail_after_nul_bytes": 1,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "ALDANA",
+        "key_sha256": "6db4c26bc9fe803281f4f5a2eff167a78671f4d43ef7c172c7f9a2c61497dcc8",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed68",
+        "start": 34860392,
+        "end": 34860400,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860496,
+            "target": 34860392,
+            "kind": "load",
+            "row": "from:0x0213edd0 kind:load to:0x0213ed68 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ed70",
+      "new_name": "gWorldMapArea18FileSuffix",
+      "role": "Existing filename-suffix storage at exact index18 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed70",
+        "address": 34860400,
+        "linked_bytes": 8,
+        "automatic_interval": 8,
+        "sha256": "075c7ea49c1d6a6c1908dcbc8ee028d103ba3a935552db1ff9e4a17cd5d50910",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860544,
+            "target": 34860400,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213ee00 kind:load to:0x0213ed70 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 6,
+        "tail_after_nul_bytes": 1,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "CUSILI",
+        "key_sha256": "c1ba47383cc8cf32f54f37cf13bce9d3cf7de1ca3956785571901d62d53b2a38",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed70",
+        "start": 34860400,
+        "end": 34860408,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860544,
+            "target": 34860400,
+            "kind": "load",
+            "row": "from:0x0213ee00 kind:load to:0x0213ed70 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ed88",
+      "new_name": "gWorldMapArea14FileSuffix",
+      "role": "Existing filename-suffix storage at exact index14 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed88",
+        "address": 34860424,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "3368bea828a6973a2b0a2cd39292cba92ac788443b5ed7fb1eaa9b1f4efe272f",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860528,
+            "target": 34860424,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213edf0 kind:load to:0x0213ed88 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 8,
+        "tail_after_nul_bytes": 3,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "SANDALSA",
+        "key_sha256": "05f186310ba2d3d05edfea54d9346b1790d3ea38cc276f78a06028eec0db20c3",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed88",
+        "start": 34860424,
+        "end": 34860436,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860528,
+            "target": 34860424,
+            "kind": "load",
+            "row": "from:0x0213edf0 kind:load to:0x0213ed88 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ed94",
+      "new_name": "gWorldMapArea16FileSuffix",
+      "role": "Existing filename-suffix storage at exact index16 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213ed94",
+        "address": 34860436,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "c3d899fc4a0921f12320d4c3524e722d3840cfbc7045b083bf6d00f5f6028904",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860536,
+            "target": 34860436,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213edf8 kind:load to:0x0213ed94 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 9,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "DELGANTUA",
+        "key_sha256": "6a542ac269ce7f7cde4d61415739a26f035df56491f91975093bd8fdbd926545",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ed94",
+        "start": 34860436,
+        "end": 34860448,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860536,
+            "target": 34860436,
+            "kind": "load",
+            "row": "from:0x0213edf8 kind:load to:0x0213ed94 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213eda0",
+      "new_name": "gWorldMapArea11FileSuffix",
+      "role": "Existing filename-suffix storage at exact index11 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213eda0",
+        "address": 34860448,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "e0c86aa11cc4b8964b287aab82fff9955b4b93295547da139884448a49ea5462",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860516,
+            "target": 34860448,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213ede4 kind:load to:0x0213eda0 module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 9,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "TRAMEDINO",
+        "key_sha256": "6398b5f8884fa4f0bc00b365ec9a73e2cbebc03eb81444836a7c67da0c7aedd1",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213eda0",
+        "start": 34860448,
+        "end": 34860460,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860516,
+            "target": 34860448,
+            "kind": "load",
+            "row": "from:0x0213ede4 kind:load to:0x0213eda0 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213edac",
+      "new_name": "gWorldMapArea09FileSuffix",
+      "role": "Existing filename-suffix storage at exact index9 of named21-pointer gWorldMapAreaFileNames, consumed by the current area-path formatter and FileEntry_Open. Identity is proven table selector plus key digest, not an inferred place/gameplay name.",
+      "physical": {
+        "symbol": "data_ov003_0213edac",
+        "address": 34860460,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "dc4ea7cfe600c75a048980fab01fdfea83edfa9a31b1dad0bde79a8ee131967d",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860508,
+            "target": 34860460,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213eddc kind:load to:0x0213edac module:overlay(3)",
+            "owner": null
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 10,
+        "tail_after_nul_bytes": 1,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "MORLABELLA",
+        "key_sha256": "66cf8665ccae67e9ad50c2d17cc49ab100f34a53bd40553980cf69b1e3449e89",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213edac",
+        "start": 34860460,
+        "end": 34860472,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34860508,
+            "target": 34860460,
+            "kind": "load",
+            "row": "from:0x0213eddc kind:load to:0x0213edac module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ee5c",
+      "new_name": "gWorldMapNodeGraTextureKey",
+      "role": "Existing NUL-terminated in-memory texture-cache key passed to the constructor; FindByName uses strcmp and ReserveCacheEntry invokes bounded name copy. Not a filename, pixel/descriptor table or decoded asset label.",
+      "physical": {
+        "symbol": "data_ov003_0213ee5c",
+        "address": 34860636,
+        "linked_bytes": 16,
+        "automatic_interval": 16,
+        "sha256": "8629acabad393492d1f2d90b0e621ecab0e70aeddcc61bf7c511ed0c0d1a955f",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34830036,
+            "target": 34860636,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x021376d4 kind:load to:0x0213ee5c module:overlay(3)",
+            "owner": "WorldMap_LoadNodeGraTexture"
+          }
+        ],
+        "canonical_rows": [
+          {
+            "line": 2224,
+            "row": "data\tdata_ov003_0213ee5c\t\tdrop\tLogical resource string 'node_gra_tex' spans13 bytes including NUL, but configured interval spans16 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+          }
+        ],
+        "first_nul": 12,
+        "tail_after_nul_bytes": 3,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "NodeGraTex",
+        "key_sha256": "e80eece36852925d8a19262e46769895b5d377267a8b0818a3da2b5868bec04e",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ee5c",
+        "start": 34860636,
+        "end": 34860652,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34830036,
+            "target": 34860636,
+            "kind": "load",
+            "row": "from:0x021376d4 kind:load to:0x0213ee5c module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ee6c",
+      "new_name": "gWorldMapWinSys1TextureName",
+      "role": "Existing texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning.",
+      "physical": {
+        "symbol": "data_ov003_0213ee6c",
+        "address": 34860652,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "4c49542ca63db2ecc687d63fa10b04c48014725c2cb77f77ab27fc4585e99547",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833528,
+            "target": 34860652,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x02138478 kind:load to:0x0213ee6c module:overlay(3)",
+            "owner": "WorldMap_Init"
+          }
+        ],
+        "canonical_rows": [
+          {
+            "line": 2225,
+            "row": "data\tdata_ov003_0213ee6c\t\tdrop\tLogical resource string 'win_sys_1' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+          }
+        ],
+        "first_nul": 9,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "WinSys1",
+        "key_sha256": "97d64f690e115842fde229d924c199bcfec772bef44ddd10ca6f6fac4252e724",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ee6c",
+        "start": 34860652,
+        "end": 34860664,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833528,
+            "target": 34860652,
+            "kind": "load",
+            "row": "from:0x02138478 kind:load to:0x0213ee6c module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ee78",
+      "new_name": "gWorldMapWinSys2TextureName",
+      "role": "Existing texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning.",
+      "physical": {
+        "symbol": "data_ov003_0213ee78",
+        "address": 34860664,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "70848731e2d0ce8d564fe044fe8292d9ae28abc00773c37e3ba6bffeb7c63660",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833532,
+            "target": 34860664,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213847c kind:load to:0x0213ee78 module:overlay(3)",
+            "owner": "WorldMap_Init"
+          }
+        ],
+        "canonical_rows": [
+          {
+            "line": 2226,
+            "row": "data\tdata_ov003_0213ee78\t\tdrop\tLogical resource string 'win_sys_2' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+          }
+        ],
+        "first_nul": 9,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "WinSys2",
+        "key_sha256": "1360b533e8605f1b7a5c2c6aa34552596cd700d6a35c19e93253ff94879f8584",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ee78",
+        "start": 34860664,
+        "end": 34860676,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833532,
+            "target": 34860664,
+            "kind": "load",
+            "row": "from:0x0213847c kind:load to:0x0213ee78 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ee84",
+      "new_name": "gWorldMapWinSys3TextureName",
+      "role": "Existing texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning.",
+      "physical": {
+        "symbol": "data_ov003_0213ee84",
+        "address": 34860676,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "40fd4b4a66a01054f5e3fefa5f6bb9c326878fa8f07f24773606e76c753d9a44",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833536,
+            "target": 34860676,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x02138480 kind:load to:0x0213ee84 module:overlay(3)",
+            "owner": "WorldMap_Init"
+          }
+        ],
+        "canonical_rows": [
+          {
+            "line": 2227,
+            "row": "data\tdata_ov003_0213ee84\t\tdrop\tLogical resource string 'win_sys_3' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+          }
+        ],
+        "first_nul": 9,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "WinSys3",
+        "key_sha256": "d4f6f463570ac2e18b3c047df087e87824604fc081cae9cb6cf4ea64dc9b53b6",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ee84",
+        "start": 34860676,
+        "end": 34860688,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833536,
+            "target": 34860676,
+            "kind": "load",
+            "row": "from:0x02138480 kind:load to:0x0213ee84 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ee90",
+      "new_name": "gWorldMapWinMiskTextureName",
+      "role": "Existing texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning.",
+      "physical": {
+        "symbol": "data_ov003_0213ee90",
+        "address": 34860688,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "950ba3039fcbea1a1c6112429cbb8203372dcba4c37a0f4bedf5adcbb8924528",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833540,
+            "target": 34860688,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x02138484 kind:load to:0x0213ee90 module:overlay(3)",
+            "owner": "WorldMap_Init"
+          }
+        ],
+        "canonical_rows": [
+          {
+            "line": 2228,
+            "row": "data\tdata_ov003_0213ee90\t\tdrop\tLogical resource string 'win_misk' spans9 bytes including NUL, but configured interval spans12 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+          }
+        ],
+        "first_nul": 8,
+        "tail_after_nul_bytes": 3,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "WinMisk",
+        "key_sha256": "cd0d018137372909319f32ac237defe4f6c5851a64541305dfe3c61fc217e388",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ee90",
+        "start": 34860688,
+        "end": 34860700,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833540,
+            "target": 34860688,
+            "kind": "load",
+            "row": "from:0x02138484 kind:load to:0x0213ee90 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ee9c",
+      "new_name": "gWorldMapWinEventTextureName",
+      "role": "Existing texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning.",
+      "physical": {
+        "symbol": "data_ov003_0213ee9c",
+        "address": 34860700,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "e50fac3915f75a541fab918f1a2630faf2d6a33c73760710b7ba440fe2fc4317",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833544,
+            "target": 34860700,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x02138488 kind:load to:0x0213ee9c module:overlay(3)",
+            "owner": "WorldMap_Init"
+          }
+        ],
+        "canonical_rows": [
+          {
+            "line": 2229,
+            "row": "data\tdata_ov003_0213ee9c\t\tdrop\tLogical resource string 'win_event' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+          }
+        ],
+        "first_nul": 9,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "WinEvent",
+        "key_sha256": "67539ad15adf8e820b8dbda6bc8f06409cad8a8fb9a859f66b30cd32bb6cec88",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ee9c",
+        "start": 34860700,
+        "end": 34860712,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833544,
+            "target": 34860700,
+            "kind": "load",
+            "row": "from:0x02138488 kind:load to:0x0213ee9c module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213eea8",
+      "new_name": "gWorldMapComFigureTextureName",
+      "role": "Existing texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning.",
+      "physical": {
+        "symbol": "data_ov003_0213eea8",
+        "address": 34860712,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "e6e5fa55df81eac6debc371d93468fc69b0d2dcd48edf928211e370f47fab89b",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833548,
+            "target": 34860712,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213848c kind:load to:0x0213eea8 module:overlay(3)",
+            "owner": "WorldMap_Init"
+          }
+        ],
+        "canonical_rows": [
+          {
+            "line": 2230,
+            "row": "data\tdata_ov003_0213eea8\t\tdrop\tLogical resource string 'com_figure' spans11 bytes including NUL, but configured interval spans12 bytes; trailing1 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+          }
+        ],
+        "first_nul": 10,
+        "tail_after_nul_bytes": 1,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "ComFigure",
+        "key_sha256": "c43732393fd137eeaa0ad658412d52e5742f402bbe79ef721049fd9166722dd5",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213eea8",
+        "start": 34860712,
+        "end": 34860724,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833548,
+            "target": 34860712,
+            "kind": "load",
+            "row": "from:0x0213848c kind:load to:0x0213eea8 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213eeb4",
+      "new_name": "gWorldMapComSignalTextureName",
+      "role": "Existing texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning.",
+      "physical": {
+        "symbol": "data_ov003_0213eeb4",
+        "address": 34860724,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "069f0af4c4eb5a363325893292fc83cdeab6003cab0317a70f949353a028e8d7",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833552,
+            "target": 34860724,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x02138490 kind:load to:0x0213eeb4 module:overlay(3)",
+            "owner": "WorldMap_Init"
+          }
+        ],
+        "canonical_rows": [
+          {
+            "line": 2231,
+            "row": "data\tdata_ov003_0213eeb4\t\tdrop\tLogical resource string 'com_signal' spans11 bytes including NUL, but configured interval spans12 bytes; trailing1 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+          }
+        ],
+        "first_nul": 10,
+        "tail_after_nul_bytes": 1,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "ComSignal",
+        "key_sha256": "40ac63b475404a8a73ec0d9d46851c28f0fd249fe0bb5fb6b97c16bef70cf2a3",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213eeb4",
+        "start": 34860724,
+        "end": 34860736,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833552,
+            "target": 34860724,
+            "kind": "load",
+            "row": "from:0x02138490 kind:load to:0x0213eeb4 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213eec0",
+      "new_name": "gWorldMapWinTitleTextureName",
+      "role": "Existing texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning.",
+      "physical": {
+        "symbol": "data_ov003_0213eec0",
+        "address": 34860736,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "23ac554af2c46e5c09340729833e5979bcfc9fef6e6b418b24b5e9d56627b8b2",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833556,
+            "target": 34860736,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x02138494 kind:load to:0x0213eec0 module:overlay(3)",
+            "owner": "WorldMap_Init"
+          }
+        ],
+        "canonical_rows": [
+          {
+            "line": 2232,
+            "row": "data\tdata_ov003_0213eec0\t\tdrop\tLogical resource string 'win_title' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+          }
+        ],
+        "first_nul": 9,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "WinTitle",
+        "key_sha256": "5db8e5f6b97fc9a9387d2f5a6a6e27ccea00f9240da96e9720f8ffcfdce152c2",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213eec0",
+        "start": 34860736,
+        "end": 34860748,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833556,
+            "target": 34860736,
+            "kind": "load",
+            "row": "from:0x02138494 kind:load to:0x0213eec0 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213eecc",
+      "new_name": "gWorldMapMapUnderTextureName",
+      "role": "Existing texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning.",
+      "physical": {
+        "symbol": "data_ov003_0213eecc",
+        "address": 34860748,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "76445ab2d9edd24725bb46ef8dec5760504393a47a435b38f2a9d5a8e32c9f97",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833560,
+            "target": 34860748,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x02138498 kind:load to:0x0213eecc module:overlay(3)",
+            "owner": "WorldMap_Init"
+          }
+        ],
+        "canonical_rows": [
+          {
+            "line": 2233,
+            "row": "data\tdata_ov003_0213eecc\t\tdrop\tLogical resource string 'Map_under' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+          }
+        ],
+        "first_nul": 9,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "MapUnder",
+        "key_sha256": "4e1b2cdbc96c8b87707757423b6b271634341e02fe2b73f0eece7bc50200973d",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213eecc",
+        "start": 34860748,
+        "end": 34860760,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833560,
+            "target": 34860748,
+            "kind": "load",
+            "row": "from:0x02138498 kind:load to:0x0213eecc module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213eed8",
+      "new_name": "gWorldMapWorldGraTextureName",
+      "role": "Existing texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning.",
+      "physical": {
+        "symbol": "data_ov003_0213eed8",
+        "address": 34860760,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "ae2c1bb0e9419187d24c8671f2931f76cba5e123dc7ce1943603635a0b0730f2",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833564,
+            "target": 34860760,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x0213849c kind:load to:0x0213eed8 module:overlay(3)",
+            "owner": "WorldMap_Init"
+          }
+        ],
+        "canonical_rows": [
+          {
+            "line": 2234,
+            "row": "data\tdata_ov003_0213eed8\t\tdrop\tLogical resource string 'World_gra' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+          }
+        ],
+        "first_nul": 9,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "WorldGra",
+        "key_sha256": "6428ee74a20cea782f3eafa4c15f814950e778509f78def9084814244f9a7ea4",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213eed8",
+        "start": 34860760,
+        "end": 34860772,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833564,
+            "target": 34860760,
+            "kind": "load",
+            "row": "from:0x0213849c kind:load to:0x0213eed8 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213eee4",
+      "new_name": "gWorldMapWorldWinTextureName",
+      "role": "Existing texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning.",
+      "physical": {
+        "symbol": "data_ov003_0213eee4",
+        "address": 34860772,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "a239f6f054382a25d05f0d3cd892638b9bf8448e3b4b556c6a85c389abb95374",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833568,
+            "target": 34860772,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x021384a0 kind:load to:0x0213eee4 module:overlay(3)",
+            "owner": "WorldMap_Init"
+          }
+        ],
+        "canonical_rows": [
+          {
+            "line": 2235,
+            "row": "data\tdata_ov003_0213eee4\t\tdrop\tLogical resource string 'World_win' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+          }
+        ],
+        "first_nul": 9,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "WorldWin",
+        "key_sha256": "b9308cb54f24497c4677bc5b047b54dd46ca35b0b1726a5a9e9f4460e3e97d73",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213eee4",
+        "start": 34860772,
+        "end": 34860784,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833568,
+            "target": 34860772,
+            "kind": "load",
+            "row": "from:0x021384a0 kind:load to:0x0213eee4 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213eefc",
+      "new_name": "gWorldMapEriaWeatherTextureName",
+      "role": "Existing texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning.",
+      "physical": {
+        "symbol": "data_ov003_0213eefc",
+        "address": 34860796,
+        "linked_bytes": 16,
+        "automatic_interval": 16,
+        "sha256": "61cdbff26de0a13222d7996bd3f0ff60c4754a9cf0a6f3591c525bde5eb567a0",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833576,
+            "target": 34860796,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x021384a8 kind:load to:0x0213eefc module:overlay(3)",
+            "owner": "WorldMap_Init"
+          }
+        ],
+        "canonical_rows": [
+          {
+            "line": 2237,
+            "row": "data\tdata_ov003_0213eefc\t\tdrop\tLogical resource string 'Eria_Weather' spans13 bytes including NUL, but configured interval spans16 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+          }
+        ],
+        "first_nul": 12,
+        "tail_after_nul_bytes": 3,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "EriaWeather",
+        "key_sha256": "ab9938ed7ec2007a48425f69b0d38c1fa3d644037a0adcb03c68eaea2b8ae118",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213eefc",
+        "start": 34860796,
+        "end": 34860812,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833576,
+            "target": 34860796,
+            "kind": "load",
+            "row": "from:0x021384a8 kind:load to:0x0213eefc module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ef0c",
+      "new_name": "gWorldMapWorldGraLayoutName",
+      "role": "Existing layout resource-name storage passed to UiLayout_Load then UiDsl_RequestLoad; same-spelled texture/layout keys remain distinct addresses and API roles.",
+      "physical": {
+        "symbol": "data_ov003_0213ef0c",
+        "address": 34860812,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "ae2c1bb0e9419187d24c8671f2931f76cba5e123dc7ce1943603635a0b0730f2",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833580,
+            "target": 34860812,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x021384ac kind:load to:0x0213ef0c module:overlay(3)",
+            "owner": "WorldMap_Init"
+          }
+        ],
+        "canonical_rows": [
+          {
+            "line": 2238,
+            "row": "data\tdata_ov003_0213ef0c\t\tdrop\tLogical resource string 'World_gra' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+          }
+        ],
+        "first_nul": 9,
+        "tail_after_nul_bytes": 2,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "WorldGra",
+        "key_sha256": "6428ee74a20cea782f3eafa4c15f814950e778509f78def9084814244f9a7ea4",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ef0c",
+        "start": 34860812,
+        "end": 34860824,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833580,
+            "target": 34860812,
+            "kind": "load",
+            "row": "from:0x021384ac kind:load to:0x0213ef0c module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213ef18",
+      "new_name": "gWorldMapHelpLayoutName",
+      "role": "Existing layout resource-name storage passed to UiLayout_Load then UiDsl_RequestLoad; same-spelled texture/layout keys remain distinct addresses and API roles.",
+      "physical": {
+        "symbol": "data_ov003_0213ef18",
+        "address": 34860824,
+        "linked_bytes": 8,
+        "automatic_interval": 8,
+        "sha256": "9676acae18bdf3a8a4157b581ed62516c927984d853180c5aea8d48fbc477d83",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833584,
+            "target": 34860824,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x021384b0 kind:load to:0x0213ef18 module:overlay(3)",
+            "owner": "WorldMap_Init"
+          }
+        ],
+        "canonical_rows": [
+          {
+            "line": 2239,
+            "row": "data\tdata_ov003_0213ef18\t\tdrop\tLogical resource string 'help' spans5 bytes including NUL, but configured interval spans8 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+          }
+        ],
+        "first_nul": 4,
+        "tail_after_nul_bytes": 3,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "Help",
+        "key_sha256": "106a5842fc5fce6f663176285ed1516dbb1e3d15c05abab12fdca46d60b539b7",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213ef18",
+        "start": 34860824,
+        "end": 34860832,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833584,
+            "target": 34860824,
+            "kind": "load",
+            "row": "from:0x021384b0 kind:load to:0x0213ef18 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213f008",
+      "new_name": "gWorldMapAirLineTextureKey",
+      "role": "Existing NUL-terminated in-memory texture-cache key passed to the constructor; FindByName uses strcmp and ReserveCacheEntry invokes bounded name copy. Not a filename, pixel/descriptor table or decoded asset label.",
+      "physical": {
+        "symbol": "data_ov003_0213f008",
+        "address": 34861064,
+        "linked_bytes": 12,
+        "automatic_interval": 12,
+        "sha256": "847ec6b7c401398becaf0ceb2cd3614bba57f173064dca12dde4d33be837f009",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833632,
+            "target": 34861064,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x021384e0 kind:load to:0x0213f008 module:overlay(3)",
+            "owner": "WorldMap_Init"
+          }
+        ],
+        "canonical_rows": [
+          {
+            "line": 2240,
+            "row": "data\tdata_ov003_0213f008\t\tdrop\tLogical resource string 'line_tex' spans9 bytes including NUL, but configured interval spans12 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient."
+          }
+        ],
+        "first_nul": 8,
+        "tail_after_nul_bytes": 3,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "LineTex",
+        "key_sha256": "0373173592de2ba53ee0ac1ae16fd42d3804dc11edb3c9ab369d1866099b03db",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213f008",
+        "start": 34861064,
+        "end": 34861076,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34833632,
+            "target": 34861064,
+            "kind": "load",
+            "row": "from:0x021384e0 kind:load to:0x0213f008 module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    },
+    {
+      "symbol": "data_ov003_0213f07c",
+      "new_name": "gWorldMapAreaTextureKey",
+      "role": "Existing NUL-terminated in-memory texture-cache key passed to the constructor; FindByName uses strcmp and ReserveCacheEntry invokes bounded name copy. Not a filename, pixel/descriptor table or decoded asset label.",
+      "physical": {
+        "symbol": "data_ov003_0213f07c",
+        "address": 34861180,
+        "linked_bytes": 36,
+        "automatic_interval": 36,
+        "sha256": "1f31ea60011514d7d957a0d51e89c6c8817f39a274fa80e72693c6752fbf4d8d",
+        "qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34838804,
+            "target": 34861180,
+            "kind": "load",
+            "qualifier": "overlay(3)",
+            "row": "from:0x02139914 kind:load to:0x0213f07c module:overlay(3)",
+            "owner": "WorldMap_LoadAreaMap"
+          }
+        ],
+        "canonical_rows": [],
+        "first_nul": 8,
+        "tail_after_nul_bytes": 27,
+        "tail_all_zero": true,
+        "key_identifier_tokens": "AreaTex",
+        "key_sha256": "910e2f7eac7db5bcfc86fbee678d7b04bafe2bb9c25bbfed474e6de21cafa0d6",
+        "contains_format_percent": false,
+        "has_path_separator": false,
+        "has_extension": false
+      },
+      "qualified_contract": {
+        "symbol": "data_ov003_0213f07c",
+        "start": 34861180,
+        "end": 34861216,
+        "all_qualified_refs": [
+          {
+            "source_module": "ov003",
+            "site": 34838804,
+            "target": 34861180,
+            "kind": "load",
+            "row": "from:0x02139914 kind:load to:0x0213f07c module:overlay(3)"
+          }
+        ],
+        "interior_refs": [],
+        "other_labels_in_object": []
+      },
+      "post_NUL_zero_storage_unclassified": true
+    }
+  ],
+  "logical_name_storage_not_original_array_extent": true,
+  "no_payload_or_game_text_copies": true,
+  "initial_printable_prefix_precision": "physical_structure key_identifier_tokens denotes only normalized first-NUL prefix identity, never a decoded whole descriptor or field taxonomy."
+}

@@ -15,10 +15,12 @@ World Map cursor scope has 127 reviewed and applied bindings in
 twelve files. All 470 edits matched token, AST, and native checks
 (1c415051). The map awaits the next ROM gate.
 
-The World Map data cohort has 36 proposed key-storage names and
-one held depth-table owner. Exact linked storage and the sixteen
-old canonical drops are under independent review. OV011 Helpers05
-scope investigation is underway.
+World Map data has 36 reviewed and applied key-storage names
+in three native-matching C files (0b57c8b7). The sixteen earlier
+drop rows remain byte-exact. The depth-table owner stays held.
+Expected coverage after the pending gates is 3774/9961 symbols
+and 8856 scoped bindings. Remaining helper and local-scope
+investigations are underway.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

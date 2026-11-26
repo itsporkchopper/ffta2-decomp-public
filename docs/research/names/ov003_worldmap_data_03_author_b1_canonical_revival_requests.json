@@ -1,0 +1,183 @@
+{
+  "status": "REQUESTED16_EXPLICIT_APPEND_ONLY_OLD_DROP_CLOSURES_PENDING_PEER",
+  "canonical_original_copy": {
+    "original": {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "c2bb4c5a48ea3b629d4c71adc810880e8c2f293eae0e6ca9f88e7b7fe363fd2e",
+      "bytes": 648040
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/initial_namespace/docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "c2bb4c5a48ea3b629d4c71adc810880e8c2f293eae0e6ca9f88e7b7fe363fd2e",
+      "bytes": 648040
+    }
+  },
+  "requests": [
+    {
+      "symbol": "data_ov003_0213ee5c",
+      "prior_line": 2224,
+      "prior_row": "data\tdata_ov003_0213ee5c\t\tdrop\tLogical resource string 'node_gra_tex' spans13 bytes including NUL, but configured interval spans16 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "row_sha256_no_LF": "0ca7586f224f9c54da77ee7e497112ec3601b34dccc5a0cc26bced5203879757",
+      "row_sha256_LF": "f9347e633c261b6950b9c043e3e503d3737778a7b0b0e1a254a2296f77308ed6",
+      "requested_acceptance_row": "data\tdata_ov003_0213ee5c\tgWorldMapNodeGraTextureKey\tkeep\tExisting NUL-terminated in-memory texture-cache key passed to the constructor; FindByName uses strcmp and ReserveCacheEntry invokes bounded name copy. Not a filename, pixel/descriptor table or decoded asset label. Whole linked object16 bytes; first NUL ends logical key at13 bytes; remaining3 zero bytes stay unclassified and byte-exact, with no padding/original-declaration-length or extra-object claim. No bounds, labels, types or size change.",
+      "stronger": "Exact original module sections + independently Root-linked whole symbol export and all qualified no-interior/ref/alias bounds; actual complete loader and strcmp/bounded-copy cache consumers prove existing key-storage role. The name does not call trailingzero bytes logicalpayload or padding; same explicit whole-storage convention as landed Title resources.",
+      "permission": "Separate independent explicit append-only acceptance required; exact olddrop remains, no automatic exception or drop rewrite."
+    },
+    {
+      "symbol": "data_ov003_0213ee6c",
+      "prior_line": 2225,
+      "prior_row": "data\tdata_ov003_0213ee6c\t\tdrop\tLogical resource string 'win_sys_1' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "row_sha256_no_LF": "8fdacaab82f470c7e560e8a4f7939bc57a756884df03ae604c397a4975adfc73",
+      "row_sha256_LF": "ddd8a36f6beb0262f53bef26aa5aa35c8990d38144d44266071c3c9a7fb23533",
+      "requested_acceptance_row": "data\tdata_ov003_0213ee6c\tgWorldMapWinSys1TextureName\tkeep\tExisting texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning. Whole linked object12 bytes; first NUL ends logical key at10 bytes; remaining2 zero bytes stay unclassified and byte-exact, with no padding/original-declaration-length or extra-object claim. No bounds, labels, types or size change.",
+      "stronger": "Exact original module sections + independently Root-linked whole symbol export and all qualified no-interior/ref/alias bounds; actual complete loader and strcmp/bounded-copy cache consumers prove existing key-storage role. The name does not call trailingzero bytes logicalpayload or padding; same explicit whole-storage convention as landed Title resources.",
+      "permission": "Separate independent explicit append-only acceptance required; exact olddrop remains, no automatic exception or drop rewrite."
+    },
+    {
+      "symbol": "data_ov003_0213ee78",
+      "prior_line": 2226,
+      "prior_row": "data\tdata_ov003_0213ee78\t\tdrop\tLogical resource string 'win_sys_2' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "row_sha256_no_LF": "1f22e7ed3f71efffcfc8f15577640aaba114c6cd328745d85223271e09c973f4",
+      "row_sha256_LF": "76254cd1acafc8ae6b481481c1f9ceb9d536926cbde5307824868d3885feba55",
+      "requested_acceptance_row": "data\tdata_ov003_0213ee78\tgWorldMapWinSys2TextureName\tkeep\tExisting texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning. Whole linked object12 bytes; first NUL ends logical key at10 bytes; remaining2 zero bytes stay unclassified and byte-exact, with no padding/original-declaration-length or extra-object claim. No bounds, labels, types or size change.",
+      "stronger": "Exact original module sections + independently Root-linked whole symbol export and all qualified no-interior/ref/alias bounds; actual complete loader and strcmp/bounded-copy cache consumers prove existing key-storage role. The name does not call trailingzero bytes logicalpayload or padding; same explicit whole-storage convention as landed Title resources.",
+      "permission": "Separate independent explicit append-only acceptance required; exact olddrop remains, no automatic exception or drop rewrite."
+    },
+    {
+      "symbol": "data_ov003_0213ee84",
+      "prior_line": 2227,
+      "prior_row": "data\tdata_ov003_0213ee84\t\tdrop\tLogical resource string 'win_sys_3' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "row_sha256_no_LF": "9c7a07b5d347b7cf3be39f3d005d35dee92a7ad603645a18b5698c004a88f0d4",
+      "row_sha256_LF": "66e184c47c9a6fdf55ad9b2bba417ce5f0f89ca227b77cea5d4644e5ad77edc1",
+      "requested_acceptance_row": "data\tdata_ov003_0213ee84\tgWorldMapWinSys3TextureName\tkeep\tExisting texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning. Whole linked object12 bytes; first NUL ends logical key at10 bytes; remaining2 zero bytes stay unclassified and byte-exact, with no padding/original-declaration-length or extra-object claim. No bounds, labels, types or size change.",
+      "stronger": "Exact original module sections + independently Root-linked whole symbol export and all qualified no-interior/ref/alias bounds; actual complete loader and strcmp/bounded-copy cache consumers prove existing key-storage role. The name does not call trailingzero bytes logicalpayload or padding; same explicit whole-storage convention as landed Title resources.",
+      "permission": "Separate independent explicit append-only acceptance required; exact olddrop remains, no automatic exception or drop rewrite."
+    },
+    {
+      "symbol": "data_ov003_0213ee90",
+      "prior_line": 2228,
+      "prior_row": "data\tdata_ov003_0213ee90\t\tdrop\tLogical resource string 'win_misk' spans9 bytes including NUL, but configured interval spans12 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "row_sha256_no_LF": "ddd6693508d63887aea55a4c17d7ec2da57de2a071f30851febc3b4ec6b004c4",
+      "row_sha256_LF": "691e9c011bf199ee507c564763137998dd0530b3a3f74cbd7f78bf5a8d782836",
+      "requested_acceptance_row": "data\tdata_ov003_0213ee90\tgWorldMapWinMiskTextureName\tkeep\tExisting texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning. Whole linked object12 bytes; first NUL ends logical key at9 bytes; remaining3 zero bytes stay unclassified and byte-exact, with no padding/original-declaration-length or extra-object claim. No bounds, labels, types or size change.",
+      "stronger": "Exact original module sections + independently Root-linked whole symbol export and all qualified no-interior/ref/alias bounds; actual complete loader and strcmp/bounded-copy cache consumers prove existing key-storage role. The name does not call trailingzero bytes logicalpayload or padding; same explicit whole-storage convention as landed Title resources.",
+      "permission": "Separate independent explicit append-only acceptance required; exact olddrop remains, no automatic exception or drop rewrite."
+    },
+    {
+      "symbol": "data_ov003_0213ee9c",
+      "prior_line": 2229,
+      "prior_row": "data\tdata_ov003_0213ee9c\t\tdrop\tLogical resource string 'win_event' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "row_sha256_no_LF": "f9bd8b2dd3579c0d17b2411efc5b1f7ea5221e55c3d322163fcf5715021ed1fe",
+      "row_sha256_LF": "1938f048fc226b84a7f6ddbbbaae7abdb324abb293bb1f3b3eb602396e497eac",
+      "requested_acceptance_row": "data\tdata_ov003_0213ee9c\tgWorldMapWinEventTextureName\tkeep\tExisting texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning. Whole linked object12 bytes; first NUL ends logical key at10 bytes; remaining2 zero bytes stay unclassified and byte-exact, with no padding/original-declaration-length or extra-object claim. No bounds, labels, types or size change.",
+      "stronger": "Exact original module sections + independently Root-linked whole symbol export and all qualified no-interior/ref/alias bounds; actual complete loader and strcmp/bounded-copy cache consumers prove existing key-storage role. The name does not call trailingzero bytes logicalpayload or padding; same explicit whole-storage convention as landed Title resources.",
+      "permission": "Separate independent explicit append-only acceptance required; exact olddrop remains, no automatic exception or drop rewrite."
+    },
+    {
+      "symbol": "data_ov003_0213eea8",
+      "prior_line": 2230,
+      "prior_row": "data\tdata_ov003_0213eea8\t\tdrop\tLogical resource string 'com_figure' spans11 bytes including NUL, but configured interval spans12 bytes; trailing1 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "row_sha256_no_LF": "a7c6592a93ba6eb7b0d1524480180e4d51a29fd019f1cf58d4320d0b78c4e960",
+      "row_sha256_LF": "9e5c53c5637c46f1c172cb49bbf7aa820bbb245669a65fc7a395aa2f512a1019",
+      "requested_acceptance_row": "data\tdata_ov003_0213eea8\tgWorldMapComFigureTextureName\tkeep\tExisting texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning. Whole linked object12 bytes; first NUL ends logical key at11 bytes; remaining1 zero bytes stay unclassified and byte-exact, with no padding/original-declaration-length or extra-object claim. No bounds, labels, types or size change.",
+      "stronger": "Exact original module sections + independently Root-linked whole symbol export and all qualified no-interior/ref/alias bounds; actual complete loader and strcmp/bounded-copy cache consumers prove existing key-storage role. The name does not call trailingzero bytes logicalpayload or padding; same explicit whole-storage convention as landed Title resources.",
+      "permission": "Separate independent explicit append-only acceptance required; exact olddrop remains, no automatic exception or drop rewrite."
+    },
+    {
+      "symbol": "data_ov003_0213eeb4",
+      "prior_line": 2231,
+      "prior_row": "data\tdata_ov003_0213eeb4\t\tdrop\tLogical resource string 'com_signal' spans11 bytes including NUL, but configured interval spans12 bytes; trailing1 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "row_sha256_no_LF": "b123bfd60afa0d6ef329da7582f7bb90c6e4a4fb9fa8707b6e0239645759aad0",
+      "row_sha256_LF": "244672c09afe4ea37fb29f1f54b8c2731bdee91db05769e2feb5858ce0d7f991",
+      "requested_acceptance_row": "data\tdata_ov003_0213eeb4\tgWorldMapComSignalTextureName\tkeep\tExisting texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning. Whole linked object12 bytes; first NUL ends logical key at11 bytes; remaining1 zero bytes stay unclassified and byte-exact, with no padding/original-declaration-length or extra-object claim. No bounds, labels, types or size change.",
+      "stronger": "Exact original module sections + independently Root-linked whole symbol export and all qualified no-interior/ref/alias bounds; actual complete loader and strcmp/bounded-copy cache consumers prove existing key-storage role. The name does not call trailingzero bytes logicalpayload or padding; same explicit whole-storage convention as landed Title resources.",
+      "permission": "Separate independent explicit append-only acceptance required; exact olddrop remains, no automatic exception or drop rewrite."
+    },
+    {
+      "symbol": "data_ov003_0213eec0",
+      "prior_line": 2232,
+      "prior_row": "data\tdata_ov003_0213eec0\t\tdrop\tLogical resource string 'win_title' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "row_sha256_no_LF": "464d5a23ec91b7735397030ef01c57ec37b6b12c69ccb6e62bc64b0ce1d6f56d",
+      "row_sha256_LF": "7a7b3fb9d3e6a091bbf713d337de182493545594127e91fe12b049c4761cd9b9",
+      "requested_acceptance_row": "data\tdata_ov003_0213eec0\tgWorldMapWinTitleTextureName\tkeep\tExisting texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning. Whole linked object12 bytes; first NUL ends logical key at10 bytes; remaining2 zero bytes stay unclassified and byte-exact, with no padding/original-declaration-length or extra-object claim. No bounds, labels, types or size change.",
+      "stronger": "Exact original module sections + independently Root-linked whole symbol export and all qualified no-interior/ref/alias bounds; actual complete loader and strcmp/bounded-copy cache consumers prove existing key-storage role. The name does not call trailingzero bytes logicalpayload or padding; same explicit whole-storage convention as landed Title resources.",
+      "permission": "Separate independent explicit append-only acceptance required; exact olddrop remains, no automatic exception or drop rewrite."
+    },
+    {
+      "symbol": "data_ov003_0213eecc",
+      "prior_line": 2233,
+      "prior_row": "data\tdata_ov003_0213eecc\t\tdrop\tLogical resource string 'Map_under' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "row_sha256_no_LF": "7fd116c49944fe2f450068caba85a9cccc3fc4640d392065a87c564b60b63920",
+      "row_sha256_LF": "6004f55e9d231f44f9c1857788acee817b5b6445dbcacde77bd96023d36c7bbe",
+      "requested_acceptance_row": "data\tdata_ov003_0213eecc\tgWorldMapMapUnderTextureName\tkeep\tExisting texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning. Whole linked object12 bytes; first NUL ends logical key at10 bytes; remaining2 zero bytes stay unclassified and byte-exact, with no padding/original-declaration-length or extra-object claim. No bounds, labels, types or size change.",
+      "stronger": "Exact original module sections + independently Root-linked whole symbol export and all qualified no-interior/ref/alias bounds; actual complete loader and strcmp/bounded-copy cache consumers prove existing key-storage role. The name does not call trailingzero bytes logicalpayload or padding; same explicit whole-storage convention as landed Title resources.",
+      "permission": "Separate independent explicit append-only acceptance required; exact olddrop remains, no automatic exception or drop rewrite."
+    },
+    {
+      "symbol": "data_ov003_0213eed8",
+      "prior_line": 2234,
+      "prior_row": "data\tdata_ov003_0213eed8\t\tdrop\tLogical resource string 'World_gra' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "row_sha256_no_LF": "fe78db4a260d9016dfd052d561cea96ea7464d041bad2cf357fa6fae9aa21d68",
+      "row_sha256_LF": "f169d1b2aae6922c55fa3903654d17547a1a688c0de8cf3176f2f1f77281d55b",
+      "requested_acceptance_row": "data\tdata_ov003_0213eed8\tgWorldMapWorldGraTextureName\tkeep\tExisting texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning. Whole linked object12 bytes; first NUL ends logical key at10 bytes; remaining2 zero bytes stay unclassified and byte-exact, with no padding/original-declaration-length or extra-object claim. No bounds, labels, types or size change.",
+      "stronger": "Exact original module sections + independently Root-linked whole symbol export and all qualified no-interior/ref/alias bounds; actual complete loader and strcmp/bounded-copy cache consumers prove existing key-storage role. The name does not call trailingzero bytes logicalpayload or padding; same explicit whole-storage convention as landed Title resources.",
+      "permission": "Separate independent explicit append-only acceptance required; exact olddrop remains, no automatic exception or drop rewrite."
+    },
+    {
+      "symbol": "data_ov003_0213eee4",
+      "prior_line": 2235,
+      "prior_row": "data\tdata_ov003_0213eee4\t\tdrop\tLogical resource string 'World_win' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "row_sha256_no_LF": "0d8dd759dafccc1f8243484c17756edec4ed875dcd07e0dca14f2444e4716eb1",
+      "row_sha256_LF": "a8a7ae9e0e61797a5e33c45f672d1c768ee0c2d3a58cc2606b2817b1f249b0c9",
+      "requested_acceptance_row": "data\tdata_ov003_0213eee4\tgWorldMapWorldWinTextureName\tkeep\tExisting texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning. Whole linked object12 bytes; first NUL ends logical key at10 bytes; remaining2 zero bytes stay unclassified and byte-exact, with no padding/original-declaration-length or extra-object claim. No bounds, labels, types or size change.",
+      "stronger": "Exact original module sections + independently Root-linked whole symbol export and all qualified no-interior/ref/alias bounds; actual complete loader and strcmp/bounded-copy cache consumers prove existing key-storage role. The name does not call trailingzero bytes logicalpayload or padding; same explicit whole-storage convention as landed Title resources.",
+      "permission": "Separate independent explicit append-only acceptance required; exact olddrop remains, no automatic exception or drop rewrite."
+    },
+    {
+      "symbol": "data_ov003_0213eefc",
+      "prior_line": 2237,
+      "prior_row": "data\tdata_ov003_0213eefc\t\tdrop\tLogical resource string 'Eria_Weather' spans13 bytes including NUL, but configured interval spans16 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "row_sha256_no_LF": "4c50361b8d5d3adac6edd60eb20c46dbbd44d06e34f3395cdf060641f77857b0",
+      "row_sha256_LF": "b03bd3fcaa930c2eb665ba184e153f6df0682c0c8ac981bb573190cc7e3ff1eb",
+      "requested_acceptance_row": "data\tdata_ov003_0213eefc\tgWorldMapEriaWeatherTextureName\tkeep\tExisting texture resource-name storage passed to UiTexture_GetOrLoad for cache lookup and resource-path formatting; spelling follows key identity, not decoded asset contents or gameplay meaning. Whole linked object16 bytes; first NUL ends logical key at13 bytes; remaining3 zero bytes stay unclassified and byte-exact, with no padding/original-declaration-length or extra-object claim. No bounds, labels, types or size change.",
+      "stronger": "Exact original module sections + independently Root-linked whole symbol export and all qualified no-interior/ref/alias bounds; actual complete loader and strcmp/bounded-copy cache consumers prove existing key-storage role. The name does not call trailingzero bytes logicalpayload or padding; same explicit whole-storage convention as landed Title resources.",
+      "permission": "Separate independent explicit append-only acceptance required; exact olddrop remains, no automatic exception or drop rewrite."
+    },
+    {
+      "symbol": "data_ov003_0213ef0c",
+      "prior_line": 2238,
+      "prior_row": "data\tdata_ov003_0213ef0c\t\tdrop\tLogical resource string 'World_gra' spans10 bytes including NUL, but configured interval spans12 bytes; trailing2 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "row_sha256_no_LF": "a01f1ed005f2e11d69368caec0a794e55d76897f8fdcd2f3ccd3c99d925634dd",
+      "row_sha256_LF": "1e3b1892469fd0a533d17736161c2abd7a2cd10bca970b3e383361e2bbaf906d",
+      "requested_acceptance_row": "data\tdata_ov003_0213ef0c\tgWorldMapWorldGraLayoutName\tkeep\tExisting layout resource-name storage passed to UiLayout_Load then UiDsl_RequestLoad; same-spelled texture/layout keys remain distinct addresses and API roles. Whole linked object12 bytes; first NUL ends logical key at10 bytes; remaining2 zero bytes stay unclassified and byte-exact, with no padding/original-declaration-length or extra-object claim. No bounds, labels, types or size change.",
+      "stronger": "Exact original module sections + independently Root-linked whole symbol export and all qualified no-interior/ref/alias bounds; actual complete loader and strcmp/bounded-copy cache consumers prove existing key-storage role. The name does not call trailingzero bytes logicalpayload or padding; same explicit whole-storage convention as landed Title resources.",
+      "permission": "Separate independent explicit append-only acceptance required; exact olddrop remains, no automatic exception or drop rewrite."
+    },
+    {
+      "symbol": "data_ov003_0213ef18",
+      "prior_line": 2239,
+      "prior_row": "data\tdata_ov003_0213ef18\t\tdrop\tLogical resource string 'help' spans5 bytes including NUL, but configured interval spans8 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "row_sha256_no_LF": "963dcb9bce9ec976649fcbe6a2965f89a4f349e27ee13bef52c3e4b19dbb3c8e",
+      "row_sha256_LF": "d35423dc61462b5cba4009d66f8cd19af8721b41d8f33cbdc7c8755633ac8804",
+      "requested_acceptance_row": "data\tdata_ov003_0213ef18\tgWorldMapHelpLayoutName\tkeep\tExisting layout resource-name storage passed to UiLayout_Load then UiDsl_RequestLoad; same-spelled texture/layout keys remain distinct addresses and API roles. Whole linked object8 bytes; first NUL ends logical key at5 bytes; remaining3 zero bytes stay unclassified and byte-exact, with no padding/original-declaration-length or extra-object claim. No bounds, labels, types or size change.",
+      "stronger": "Exact original module sections + independently Root-linked whole symbol export and all qualified no-interior/ref/alias bounds; actual complete loader and strcmp/bounded-copy cache consumers prove existing key-storage role. The name does not call trailingzero bytes logicalpayload or padding; same explicit whole-storage convention as landed Title resources.",
+      "permission": "Separate independent explicit append-only acceptance required; exact olddrop remains, no automatic exception or drop rewrite."
+    },
+    {
+      "symbol": "data_ov003_0213f008",
+      "prior_line": 2240,
+      "prior_row": "data\tdata_ov003_0213f008\t\tdrop\tLogical resource string 'line_tex' spans9 bytes including NUL, but configured interval spans12 bytes; trailing3 zero bytes have unproved ownership. Defer full-symbol rename; alignment/absence of interior refs is insufficient.",
+      "row_sha256_no_LF": "a74d12eda2cadde2d9f3e7581d98044f1a8291ea1264349bd775fb44e84b5e2c",
+      "row_sha256_LF": "7121f133f703df9d2a54c453cad83be784f777c42c55ca29cb0172b6c36bdc17",
+      "requested_acceptance_row": "data\tdata_ov003_0213f008\tgWorldMapAirLineTextureKey\tkeep\tExisting NUL-terminated in-memory texture-cache key passed to the constructor; FindByName uses strcmp and ReserveCacheEntry invokes bounded name copy. Not a filename, pixel/descriptor table or decoded asset label. Whole linked object12 bytes; first NUL ends logical key at9 bytes; remaining3 zero bytes stay unclassified and byte-exact, with no padding/original-declaration-length or extra-object claim. No bounds, labels, types or size change.",
+      "stronger": "Exact original module sections + independently Root-linked whole symbol export and all qualified no-interior/ref/alias bounds; actual complete loader and strcmp/bounded-copy cache consumers prove existing key-storage role. The name does not call trailingzero bytes logicalpayload or padding; same explicit whole-storage convention as landed Title resources.",
+      "permission": "Separate independent explicit append-only acceptance required; exact olddrop remains, no automatic exception or drop rewrite."
+    }
+  ],
+  "precedent": {
+    "path": "build/research/names/naming-pass1/title_data_recon_01/author/evidence.md",
+    "sha256": "84a9e08c9397126076e79044e5b572f3e1cda195d48152bab1f650625edbf8c2",
+    "bytes": 5625
+  },
+  "do_not_erase_prior_rows": true
+}

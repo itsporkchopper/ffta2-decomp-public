@@ -1,0 +1,1 @@
+data	data_ov003_0213ec60	-	drop	Hold: exact linked read-only owner is0x98 bytes (38 signed words), followed by8 bytes outside its section before nextdata. Loader indexes3*k/+1/+2 into node depth fields; no fixed complete-record count or meaning for the final incomplete pair is established. Preserve whole owner and gap, no record/size/padding reinterpretation.

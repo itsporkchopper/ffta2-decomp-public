@@ -1,0 +1,10 @@
+{
+  "status": "ADDITIVE_PREOUTPUT_OLD_DROP_COUNT_PRECISION",
+  "actual_initial_tool_chunk": "2f3f1d",
+  "exit_code": 1,
+  "guard": "Expected17 olddrop targets but measured16 among exact37 anonymous targets; already named WeatherWin is outside current target set.",
+  "actual_old_drop_targets": 16,
+  "broader_resource_key_set_included_already_named_weatherwin": true,
+  "failed_helper_sha256": "110ac268c241784e98fef7d6b4e335f4ad3f9d99701936e5a9fef977c61db26b",
+  "table_or_source_or_compiler_outputs_before_guard": 0
+}

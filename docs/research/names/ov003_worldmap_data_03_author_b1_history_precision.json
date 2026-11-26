@@ -1,0 +1,110 @@
+{
+  "status": "ADDITIVE_HISTORY_SELF_COPY_AND_F07C_OLD_LEADS",
+  "history": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/history_screen.json",
+    "sha256": "84d73c79425d1cc04d4c32a6b9a47d764713607f39eb69008fdd10ae05c4a57d",
+    "bytes": 461574
+  },
+  "root_unaccepted_author_self_copy": {
+    "original": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/root_candidate_lint.tsv",
+      "sha256": "2ecf24333f8e46ad742202c32ccf329c49db317d7106e90f990813cae4a8e320",
+      "bytes": 18319
+    },
+    "immutable_observation": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/inputs/root_candidate_lint_observed.tsv",
+      "sha256": "2ecf24333f8e46ad742202c32ccf329c49db317d7106e90f990813cae4a8e320",
+      "bytes": 18319
+    },
+    "rows": 36,
+    "byte_equal_author_keep_only": true,
+    "not_prior_accepted_decisions": true
+  },
+  "old_f07c_research_rows": [
+    {
+      "row": {
+        "line": 2,
+        "row": "data\tdata_ov003_0213f07c\t\tdrop\tROM starts area_tex string but interval36 bytes extends to gWorldMap at0x0213f0a0; minimal aligned string12 bytes leaves24 bytes unexplained. No whole-interval label.",
+        "sha256_no_LF": "6027b9c8a76b1516b573ff5c2f39236e64df158d071e4d0dddfc9a58f8663961",
+        "sha256_LF": "1a6ed28d1b54a05774909cbd59b936417ed1aefbcb98b5cf9b26a00618d72558"
+      },
+      "source_sha256": "7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a",
+      "source_paths": [
+        "build/research/names/naming-pass1/bounded_bss_remaining_01_prior/observed_7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_current_observations/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_original/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/current_observations/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/frozen_observations/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_observations/global/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_original/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_observations/global/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_original/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_original/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_extra_02_original/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_original/build/research/names/naming-pass1/script_extra_12_review17_base_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/7f05ec2a09c481f55bb038065b500878f5b65dde7d46d1da9f3514269160fc2a.tsv"
+      ]
+    },
+    {
+      "row": {
+        "line": 2,
+        "row": "data\tdata_ov003_0213f07c\t\tdrop\tROM logical area_tex string is9 bytes including NUL; configured36-byte interval to gWorldMap at0x0213f0a0 leaves27 trailing zero bytes with unproved ownership. Alignment rounding does not prove those bytes belong to the literal.",
+        "sha256_no_LF": "41d15389efcc2d58b77fd096986326fe809c79bf9ff53a4167f8997b707966bd",
+        "sha256_LF": "8f093542d1228de1c3919d25dd79cbdfc9e6398227ee8e5247f2ff912bfbe9ae"
+      },
+      "source_sha256": "e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa",
+      "source_paths": [
+        "build/research/names/naming-pass1/bounded_bss_remaining_01_prior/observed_e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/landing31_shared_history/content/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_current_observations/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/sdk_extra_15_original/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/current_observations/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_independent_namespace_inputs/frozen_observations/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_observations/global/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_01_original/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_observations/global/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_extra_02_original/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_namespace/content/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/ui_locals_01_original/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_namespace/content/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/ui_locals_02_original/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_extra_02_original/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_final_namespace/tables/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/unit_extra_03_tables/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_final_namespace/tables/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/unit_extra_04_tables/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_final_namespace_inputs/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_history_observations/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/unit_extra_05_original/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_namespace/content/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv",
+        "build/research/names/naming-pass1/unit_locals_04_original/build/research/names/naming-pass1/script_extra_12_unresolved.tsv",
+        "build/research/names/naming-pass1/unit_locals_05_namespace/contents/e8f033b6528a8823cbe24fa87ca55dd36416f5a5537dc76ce48432cd8999d5fa.tsv"
+      ]
+    }
+  ],
+  "stronger_f07c": "Actual constructor uses third operand only as cache-name key; exact strcmp and bounded cache copy receivers close role. Existing36-byte linked storage named as key storage, logical9-byte string and27zeros retained separately/unclassified. No array-length/padding/descriptor interpretation; peer must explicitly accept this neutral storage role, otherwise retain hold. Original two rows stay byte-exact.",
+  "canonical_16_request": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/canonical_revival_requests.json",
+    "sha256": "0ab9df9e8344136afa69bdcf4f0b4089c8d19555f5529bfcc4b9976a7cdf72cf",
+    "bytes": 26431
+  },
+  "all_current_canonical_rows_remain_unchanged": true
+}

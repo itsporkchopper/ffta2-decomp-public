@@ -1,0 +1,432 @@
+{
+  "status": "PASS_EXACT_DATA36_CURRENT_ALIAS_PROJECTION_AND_INVERSE",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/out.tsv",
+    "sha256": "6c5b840132abfd82ab012fe983c370ac3e5d011158010c138017fd42a9cc742b",
+    "bytes": 18681
+  },
+  "effects": [
+    {
+      "original": {
+        "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+        "sha256": "2f2bb47a2f73734de22e04a3e2142965c8e777ee4c8ee1c173ece9fde4135a00",
+        "bytes": 11467
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/affected_current/config/usa/arm9/overlays/ov003/symbols.txt",
+        "sha256": "2f2bb47a2f73734de22e04a3e2142965c8e777ee4c8ee1c173ece9fde4135a00",
+        "bytes": 11467
+      },
+      "after_sha256": "3723604c8d1c6ddef95a1265ae90df4b719a2caea250d56c4e217bb8a4be9961",
+      "identifier_edits": [
+        {
+          "offset": 8407,
+          "old": "data_ov003_0213ed00",
+          "new": "gWorldMapArea15FileSuffix"
+        },
+        {
+          "offset": 8458,
+          "old": "data_ov003_0213ed08",
+          "new": "gWorldMapArea00FileSuffix"
+        },
+        {
+          "offset": 8509,
+          "old": "data_ov003_0213ed10",
+          "new": "gWorldMapArea19FileSuffix"
+        },
+        {
+          "offset": 8560,
+          "old": "data_ov003_0213ed18",
+          "new": "gWorldMapArea02FileSuffix"
+        },
+        {
+          "offset": 8611,
+          "old": "data_ov003_0213ed20",
+          "new": "gWorldMapArea01FileSuffix"
+        },
+        {
+          "offset": 8662,
+          "old": "data_ov003_0213ed28",
+          "new": "gWorldMapArea04FileSuffix"
+        },
+        {
+          "offset": 8713,
+          "old": "data_ov003_0213ed30",
+          "new": "gWorldMapArea13FileSuffix"
+        },
+        {
+          "offset": 8764,
+          "old": "data_ov003_0213ed38",
+          "new": "gWorldMapArea12FileSuffix"
+        },
+        {
+          "offset": 8815,
+          "old": "data_ov003_0213ed40",
+          "new": "gWorldMapArea17FileSuffix"
+        },
+        {
+          "offset": 8866,
+          "old": "data_ov003_0213ed48",
+          "new": "gWorldMapArea05FileSuffix"
+        },
+        {
+          "offset": 8917,
+          "old": "data_ov003_0213ed50",
+          "new": "gWorldMapArea07FileSuffix"
+        },
+        {
+          "offset": 8968,
+          "old": "data_ov003_0213ed58",
+          "new": "gWorldMapArea10FileSuffix"
+        },
+        {
+          "offset": 9019,
+          "old": "data_ov003_0213ed60",
+          "new": "gWorldMapArea20FileSuffix"
+        },
+        {
+          "offset": 9070,
+          "old": "data_ov003_0213ed68",
+          "new": "gWorldMapArea06FileSuffix"
+        },
+        {
+          "offset": 9121,
+          "old": "data_ov003_0213ed70",
+          "new": "gWorldMapArea18FileSuffix"
+        },
+        {
+          "offset": 9286,
+          "old": "data_ov003_0213ed88",
+          "new": "gWorldMapArea14FileSuffix"
+        },
+        {
+          "offset": 9337,
+          "old": "data_ov003_0213ed94",
+          "new": "gWorldMapArea16FileSuffix"
+        },
+        {
+          "offset": 9388,
+          "old": "data_ov003_0213eda0",
+          "new": "gWorldMapArea11FileSuffix"
+        },
+        {
+          "offset": 9439,
+          "old": "data_ov003_0213edac",
+          "new": "gWorldMapArea09FileSuffix"
+        },
+        {
+          "offset": 9715,
+          "old": "data_ov003_0213ee5c",
+          "new": "gWorldMapNodeGraTextureKey"
+        },
+        {
+          "offset": 9766,
+          "old": "data_ov003_0213ee6c",
+          "new": "gWorldMapWinSys1TextureName"
+        },
+        {
+          "offset": 9817,
+          "old": "data_ov003_0213ee78",
+          "new": "gWorldMapWinSys2TextureName"
+        },
+        {
+          "offset": 9868,
+          "old": "data_ov003_0213ee84",
+          "new": "gWorldMapWinSys3TextureName"
+        },
+        {
+          "offset": 9919,
+          "old": "data_ov003_0213ee90",
+          "new": "gWorldMapWinMiskTextureName"
+        },
+        {
+          "offset": 9970,
+          "old": "data_ov003_0213ee9c",
+          "new": "gWorldMapWinEventTextureName"
+        },
+        {
+          "offset": 10021,
+          "old": "data_ov003_0213eea8",
+          "new": "gWorldMapComFigureTextureName"
+        },
+        {
+          "offset": 10072,
+          "old": "data_ov003_0213eeb4",
+          "new": "gWorldMapComSignalTextureName"
+        },
+        {
+          "offset": 10123,
+          "old": "data_ov003_0213eec0",
+          "new": "gWorldMapWinTitleTextureName"
+        },
+        {
+          "offset": 10174,
+          "old": "data_ov003_0213eecc",
+          "new": "gWorldMapMapUnderTextureName"
+        },
+        {
+          "offset": 10225,
+          "old": "data_ov003_0213eed8",
+          "new": "gWorldMapWorldGraTextureName"
+        },
+        {
+          "offset": 10276,
+          "old": "data_ov003_0213eee4",
+          "new": "gWorldMapWorldWinTextureName"
+        },
+        {
+          "offset": 10389,
+          "old": "data_ov003_0213eefc",
+          "new": "gWorldMapEriaWeatherTextureName"
+        },
+        {
+          "offset": 10440,
+          "old": "data_ov003_0213ef0c",
+          "new": "gWorldMapWorldGraLayoutName"
+        },
+        {
+          "offset": 10491,
+          "old": "data_ov003_0213ef18",
+          "new": "gWorldMapHelpLayoutName"
+        },
+        {
+          "offset": 11113,
+          "old": "data_ov003_0213f008",
+          "new": "gWorldMapAirLineTextureKey"
+        },
+        {
+          "offset": 11381,
+          "old": "data_ov003_0213f07c",
+          "new": "gWorldMapAreaTextureKey"
+        }
+      ],
+      "strict_inverse": true
+    },
+    {
+      "original": {
+        "path": "src/ov003/WorldMap_LoadAreaMap.c",
+        "sha256": "8143b2c457e492f477726a22669b71406846a6e204334182ef7b9f91ca66de51",
+        "bytes": 9808
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/affected_current/src/ov003/WorldMap_LoadAreaMap.c",
+        "sha256": "8143b2c457e492f477726a22669b71406846a6e204334182ef7b9f91ca66de51",
+        "bytes": 9808
+      },
+      "after_sha256": "d2f59573f3e3d72c366633304057bf5faa20869c68d97fc66d52236fe9fb0d3b",
+      "identifier_edits": [
+        {
+          "offset": 1467,
+          "old": "data_ov003_0213f07c",
+          "new": "gWorldMapAreaTextureKey"
+        },
+        {
+          "offset": 4593,
+          "old": "data_ov003_0213f07c",
+          "new": "gWorldMapAreaTextureKey"
+        }
+      ],
+      "strict_inverse": true
+    },
+    {
+      "original": {
+        "path": "src/ov003/WorldMap_Init.c",
+        "sha256": "ac762d7dd1e55fe3ce8f7c5e4f02423397b899efa69f28059b1e7bf5f7eed49b",
+        "bytes": 13473
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/affected_current/src/ov003/WorldMap_Init.c",
+        "sha256": "ac762d7dd1e55fe3ce8f7c5e4f02423397b899efa69f28059b1e7bf5f7eed49b",
+        "bytes": 13473
+      },
+      "after_sha256": "d92903d7c8e2db6e75dad363ec46413ff0620642efbbc547ce74ce8b70fc5b3b",
+      "identifier_edits": [
+        {
+          "offset": 1613,
+          "old": "data_ov003_0213ee6c",
+          "new": "gWorldMapWinSys1TextureName"
+        },
+        {
+          "offset": 1636,
+          "old": "data_ov003_0213ee78",
+          "new": "gWorldMapWinSys2TextureName"
+        },
+        {
+          "offset": 1659,
+          "old": "data_ov003_0213ee84",
+          "new": "gWorldMapWinSys3TextureName"
+        },
+        {
+          "offset": 1682,
+          "old": "data_ov003_0213ee90",
+          "new": "gWorldMapWinMiskTextureName"
+        },
+        {
+          "offset": 1715,
+          "old": "data_ov003_0213ee9c",
+          "new": "gWorldMapWinEventTextureName"
+        },
+        {
+          "offset": 1738,
+          "old": "data_ov003_0213eea8",
+          "new": "gWorldMapComFigureTextureName"
+        },
+        {
+          "offset": 1761,
+          "old": "data_ov003_0213eeb4",
+          "new": "gWorldMapComSignalTextureName"
+        },
+        {
+          "offset": 1784,
+          "old": "data_ov003_0213eec0",
+          "new": "gWorldMapWinTitleTextureName"
+        },
+        {
+          "offset": 1817,
+          "old": "data_ov003_0213eecc",
+          "new": "gWorldMapMapUnderTextureName"
+        },
+        {
+          "offset": 1840,
+          "old": "data_ov003_0213eed8",
+          "new": "gWorldMapWorldGraTextureName"
+        },
+        {
+          "offset": 1863,
+          "old": "data_ov003_0213eee4",
+          "new": "gWorldMapWorldWinTextureName"
+        },
+        {
+          "offset": 1930,
+          "old": "data_ov003_0213eefc",
+          "new": "gWorldMapEriaWeatherTextureName"
+        },
+        {
+          "offset": 1953,
+          "old": "data_ov003_0213ef0c",
+          "new": "gWorldMapWorldGraLayoutName"
+        },
+        {
+          "offset": 1976,
+          "old": "data_ov003_0213ef18",
+          "new": "gWorldMapHelpLayoutName"
+        },
+        {
+          "offset": 2320,
+          "old": "data_ov003_0213f008",
+          "new": "gWorldMapAirLineTextureKey"
+        },
+        {
+          "offset": 6235,
+          "old": "data_ov003_0213ee6c",
+          "new": "gWorldMapWinSys1TextureName"
+        },
+        {
+          "offset": 6301,
+          "old": "data_ov003_0213ee78",
+          "new": "gWorldMapWinSys2TextureName"
+        },
+        {
+          "offset": 6367,
+          "old": "data_ov003_0213ee84",
+          "new": "gWorldMapWinSys3TextureName"
+        },
+        {
+          "offset": 6433,
+          "old": "data_ov003_0213ee90",
+          "new": "gWorldMapWinMiskTextureName"
+        },
+        {
+          "offset": 6499,
+          "old": "data_ov003_0213ee9c",
+          "new": "gWorldMapWinEventTextureName"
+        },
+        {
+          "offset": 6565,
+          "old": "data_ov003_0213eea8",
+          "new": "gWorldMapComFigureTextureName"
+        },
+        {
+          "offset": 6631,
+          "old": "data_ov003_0213eeb4",
+          "new": "gWorldMapComSignalTextureName"
+        },
+        {
+          "offset": 6697,
+          "old": "data_ov003_0213eec0",
+          "new": "gWorldMapWinTitleTextureName"
+        },
+        {
+          "offset": 6800,
+          "old": "data_ov003_0213eecc",
+          "new": "gWorldMapMapUnderTextureName"
+        },
+        {
+          "offset": 6873,
+          "old": "data_ov003_0213eed8",
+          "new": "gWorldMapWorldGraTextureName"
+        },
+        {
+          "offset": 6946,
+          "old": "data_ov003_0213eee4",
+          "new": "gWorldMapWorldWinTextureName"
+        },
+        {
+          "offset": 7103,
+          "old": "data_ov003_0213eefc",
+          "new": "gWorldMapEriaWeatherTextureName"
+        },
+        {
+          "offset": 7167,
+          "old": "data_ov003_0213ef0c",
+          "new": "gWorldMapWorldGraLayoutName"
+        },
+        {
+          "offset": 7226,
+          "old": "data_ov003_0213ef18",
+          "new": "gWorldMapHelpLayoutName"
+        },
+        {
+          "offset": 9753,
+          "old": "data_ov003_0213f008",
+          "new": "gWorldMapAirLineTextureKey"
+        }
+      ],
+      "strict_inverse": true
+    },
+    {
+      "original": {
+        "path": "src/ov003/WorldMap_LoadNodeGraTexture.c",
+        "sha256": "e495229ad601460a1ab2582891feccc992bd86b10781efd3eb91a50c03c395d7",
+        "bytes": 2041
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/affected_current/src/ov003/WorldMap_LoadNodeGraTexture.c",
+        "sha256": "e495229ad601460a1ab2582891feccc992bd86b10781efd3eb91a50c03c395d7",
+        "bytes": 2041
+      },
+      "after_sha256": "16121957f9520b16a2f95ae17e67a4b6256fc783416f649117e355d76031b341",
+      "identifier_edits": [
+        {
+          "offset": 460,
+          "old": "data_ov003_0213ee5c",
+          "new": "gWorldMapNodeGraTextureKey"
+        },
+        {
+          "offset": 1475,
+          "old": "data_ov003_0213ee5c",
+          "new": "gWorldMapNodeGraTextureKey"
+        }
+      ],
+      "strict_inverse": true
+    }
+  ],
+  "C_files": 3,
+  "C_identifier_edits": 34,
+  "macros_changed": 0,
+  "moves": 0,
+  "sidecars": 0,
+  "byte_bounds_types_nonname_fields_unchanged": true,
+  "exact_global5_then_data36_commutativity": true,
+  "namespace_names_unique_and_portable": true
+}

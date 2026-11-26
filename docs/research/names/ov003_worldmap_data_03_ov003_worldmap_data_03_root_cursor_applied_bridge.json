@@ -1,0 +1,9 @@
+{
+  "status": "PASS_APPLIED_SCOPE_WITH_DISJOINT_DATA_PROJECTION",
+  "base": "53497664037b188d22763e8cc777cc874b91845f",
+  "head": "5eb41d00498013a146d681188b556390852a522c",
+  "cursor_scope_apply_sha256": "1c415051ed2d546d5e94924a9640725ed9b0ddfcc691721b78be2336a6d60a5d",
+  "data_projection_sha256": "cfa896b83f084ef7aec70b65f5e5d69f6b2b2bea34575ecb98a1db067f3dca3b",
+  "ledger_sha256": "7070c9f94e57ebf9fe78f7edf0c3146fabfafddfb4ed574e078de20610f03f70",
+  "old_canonical_rows_verified": 16
+}

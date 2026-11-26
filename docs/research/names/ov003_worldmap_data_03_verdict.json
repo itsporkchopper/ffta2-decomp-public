@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "decision": "APPROVED_EXACT_36_ORDINARY_DATA_ALIASES_AND_16_APPEND_ONLY_HISTORICAL_RESOLUTIONS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/final_metadata.json",
+    "sha256": "4f68a150e0ca5f2de3253600418604468d632b6787005e27d031f3dc272f6a99",
+    "bytes": 5363
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/inventory.tsv",
+    "sha256": "cbb74d5a9df2af8843c3e29d0df4b7a5f129ae16f05b331ccd6bc0ea45ccf73a",
+    "bytes": 15785
+  },
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/out.tsv",
+    "sha256": "6c5b840132abfd82ab012fe983c370ac3e5d011158010c138017fd42a9cc742b",
+    "bytes": 18681
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/reviewed.tsv",
+    "sha256": "6c5b840132abfd82ab012fe983c370ac3e5d011158010c138017fd42a9cc742b",
+    "bytes": 18681
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/proofs.json",
+    "sha256": "ec36f4bc9b67242bfae81d79b21f0924e83beb335239d7ebbac7609422282115",
+    "bytes": 47544
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/report.md",
+    "sha256": "485f4c79f10b17bed05df1b5ea0374f4a1d7c4cba2eb25a8662db876bdd96896",
+    "bytes": 1344
+  },
+  "historical_resolutions": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/historical_resolutions.json",
+    "sha256": "ec4b6178983e975f5207a070752dbdd794990e7e337f7fe14f7e78034ae18295",
+    "bytes": 27815
+  },
+  "accepted": 36,
+  "held": 1,
+  "names_reasons_fixes": 0,
+  "boundaries_or_types_or_behavior_changes": 0,
+  "ec60_canonical_append_authorized": false,
+  "current_stage_bridge": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/root_cursor_applied_bridge.json",
+    "sha256": "27c8f0d97e4039f3df6f297414c02cd2c8aa4512cc63aa8aed33b8be521fa7a3",
+    "bytes": 494
+  },
+  "integration": "Apply only exact36 keep aliases, append36 acceptance rows while preserving all16 original drops. No ec60 new drop/alias/boundary. Root owns normal native/fullROM gates."
+}
