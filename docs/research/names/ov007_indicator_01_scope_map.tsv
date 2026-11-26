@@ -1,0 +1,94 @@
+function_symbol	scope	old	new	evidence
+ClanPub_BuildEntrySlotEvaluations	param:ClanPub_BuildEntrySlotEvaluations	r	evaluation	Original84-byte evaluation output, including fixed six slots and footer; all raw byte meanings remain
+ClanPub_BuildEntrySlotEvaluations	param:ClanPub_BuildEntrySlotEvaluations	id	entryId	Original metadata lookup/adjustment entry operand, unchangedu32
+ClanPub_BuildEntrySlotEvaluations	param:ClanPub_BuildEntrySlotEvaluations	ptrs	slotUnits	Original array of unit words read by fixed slot indices0..5; no ownership/capacity guarantee
+ClanPub_BuildEntrySlotEvaluations	param:ClanPub_BuildEntrySlotEvaluations	cnt	countInput	Only the original zero-versus-nonzero gate; the later loop still processes six fixed slots
+ClanPub_BuildEntrySlotEvaluations	local:ClanPub_BuildEntrySlotEvaluations:line27	p	entryMetadata	Original lookup result; raw metadata fields and failure assumptions remain
+ClanPub_BuildEntrySlotEvaluations	local:ClanPub_BuildEntrySlotEvaluations:line28	sum	weightedSumBits	Originalu32 soft-float bit carrier accumulated by_fmul/_fadd; no retyping
+ClanPub_BuildEntrySlotEvaluations	local:ClanPub_BuildEntrySlotEvaluations:line29	n	contributorCount	Counts only entries that reach the weighted contribution path, preserving first-slot dependency
+ClanPub_BuildEntrySlotEvaluations	local:ClanPub_BuildEntrySlotEvaluations:line30	e	slotEvaluation	Original12-byte-stride current slot pointer
+ClanPub_BuildEntrySlotEvaluations	local:ClanPub_BuildEntrySlotEvaluations:line31	row	thresholdRowAddress	Originalu32 pointer-as-word into the selected four-byte threshold row
+ClanPub_BuildEntrySlotEvaluations	local:ClanPub_BuildEntrySlotEvaluations:line32	i	slotIndex	Original fixed six-slot loop index
+ClanPub_BuildEntrySlotEvaluations	local:ClanPub_BuildEntrySlotEvaluations:line33	t	thresholdRowIndex	Original absolute/adjusted/clamped difference selects a threshold row or raw result3; no intrinsic metric identity
+ClanPub_BuildEntrySlotEvaluations	local:ClanPub_BuildEntrySlotEvaluations:line33	idx	thresholdIndex	Descending3..0 comparison index, retaining negative exit and clamp
+MenuWidget_RefreshContentListView	type	Q	MenuWidgetElementRectAccess	Only the original signed-origin/unsigned-size element prefix; declared access size 0x14, no allocation/capacity inference
+MenuWidget_RefreshContentListView	type	S	MenuWidgetContentViewAccess	Private content-view access, raw signed gate bit and other gaps retained; declared access size 0x3f4, no allocation/capacity inference
+MenuWidget_RefreshContentListView	field:Q.f0c	f0c	x	Original element rectangle component used to construct the registered hit rectangle; entire declared member 0xc+0x2
+MenuWidget_RefreshContentListView	field:Q.f0e	f0e	y	Original element rectangle component used to construct the registered hit rectangle; entire declared member 0xe+0x2
+MenuWidget_RefreshContentListView	field:Q.f10	f10	width	Original element rectangle component used to construct the registered hit rectangle; entire declared member 0x10+0x2
+MenuWidget_RefreshContentListView	field:Q.f12	f12	height	Original element rectangle component used to construct the registered hit rectangle; entire declared member 0x12+0x2
+MenuWidget_RefreshContentListView	field:S.f1c	f1c	originX	Original signed owner origin added to element x; entire declared member 0x1c+0x2
+MenuWidget_RefreshContentListView	field:S.f1e	f1e	originY	Original signed owner origin added to element y; entire declared member 0x1e+0x2
+MenuWidget_RefreshContentListView	field:S.f87	f87	viewIndex	Raw switch/index selecting the four view-list pointers, with original unchecked cases; entire declared member 0x87+0x1
+MenuWidget_RefreshContentListView	field:S.p3e4	p3e4	viewLists	Complete declared four-pointer array used by list hit-region setup, not a runtime capacity repair; entire declared member 0x3e4+0x10
+MenuWidget_RefreshContentListView	param:MenuWidget_RefreshContentListView	a	window	Original private content-view owner
+MenuWidget_RefreshContentListView	local:MenuWidget_RefreshContentListView:line44	r	hitRect	Whole four-s32 rectangle output passed to HitRects_Add
+MenuWidget_RefreshContentListView	local:MenuWidget_RefreshContentListView:line45	q	elementRect	Original element-prefix pointer used for hit rectangle geometry
+MenuWidget_RefreshContentListView	local:MenuWidget_RefreshContentListView:line84	p	viewList	Original chosen list pointer, null test and raw byte+bf write retained
+MenuWidget_HandleIndexedMessageHostMessage	type	S	MenuWidgetIndexedMessageHostAccess	Private host state, all signed lifecycle/control bits and raw action byte retained; declared access size 0xe0, no allocation/capacity inference
+MenuWidget_HandleIndexedMessageHostMessage	type	M	MenuWidgetIndexedMessageHostEvent	Original three-word phase-dependent event carrier; declared access size 0xc, no allocation/capacity inference
+MenuWidget_HandleIndexedMessageHostMessage	field:S.b84	b84	variant	Original raw0/1 routing selector; no scene/group enum and no new default path; entire declared member 0x84+0x1
+MenuWidget_HandleIndexedMessageHostMessage	field:S.b86	b86	selectedIndex	Original byte index into offsets, including unguarded message-driven narrowing; entire declared member 0x86+0x1
+MenuWidget_HandleIndexedMessageHostMessage	field:S.arr	arr	indexOffsets	Whole declared72-byte offset storage; no all-initialized/capacity guarantee, mode0 ABI stays raw; entire declared member 0x88+0x48
+MenuWidget_HandleIndexedMessageHostMessage	field:S.d0	d0	indexWindow	Original first index-child result and close/poll/destroy operand; no allocation or success claim; entire declared member 0xd0+0x4
+MenuWidget_HandleIndexedMessageHostMessage	field:S.d4	d4	messageWindow	Original message-child result/update/close operand; no ownership or success claim; entire declared member 0xd4+0x4
+MenuWidget_HandleIndexedMessageHostMessage	field:S.d8	d8	closePending	Originalu32 flag1 while child-close polling is outstanding, then0; entire declared member 0xd8+0x4
+MenuWidget_HandleIndexedMessageHostMessage	field:S.dc	dc	resourceLoadGroup	Original ResourceLoad_Start result and request-destroy operand; entire declared member 0xdc+0x4
+MenuWidget_HandleIndexedMessageHostMessage	field:M.f4	f4	argument	Original word used as init pointer or index/value according to event kind; entire declared member 0x4+0x4
+MenuWidget_HandleIndexedMessageHostMessage	field:M.f8	f8	outputAddress	Originalu32 carrier cast tou16* only in kind14; no universal pointer/validity guarantee; entire declared member 0x8+0x4
+MenuWidget_HandleIndexedMessageHostMessage	param:MenuWidget_HandleIndexedMessageHostMessage	a	window	Original indexed-message host owner
+MenuWidget_HandleIndexedMessageHostMessage	param:MenuWidget_HandleIndexedMessageHostMessage	m	message	Original callback event carrier
+MenuWidget_HandleIndexedMessageHostMessage	local:MenuWidget_HandleIndexedMessageHostMessage:line56	g	initArgs	Original kind1 raw-byte init prefix
+MenuWidget_HandleIndexedMessageHostMessage	local:MenuWidget_HandleIndexedMessageHostMessage:line57	tbl	loadDescriptors	Original two-record resource-load input selected by raw variant
+MenuWidget_HandleIndexedMessageHostMessage	local:MenuWidget_HandleIndexedMessageHostMessage:line59	cnt	descriptorCount	Original count2 passed to ResourceLoad_Start for both defined variants
+MenuWidget_HandleIndexedMessageHostMessage	local:MenuWidget_HandleIndexedMessageHostMessage:line154	o	result	Original kind14u16 output pointer with original base/offset/narrowing
+MenuWidget_HandleIndexedMessageHostMessage	local:MenuWidget_HandleIndexedMessageHostMessage:line91	v	messageId	Original offset plus variant-specific message base; preserve raw variant/default andu16 narrowing
+MenuWidget_HandleIndexedMessageHostMessage	local:MenuWidget_HandleIndexedMessageHostMessage:line169	v	messageId	Original offset plus variant-specific message base; preserve raw variant/default andu16 narrowing
+MenuWidget_InitializeEntryPreview	type	R	MenuWidgetEntryPreviewAccess	Declared prefix only: source clears32 bytes and requests six units, but units[1] remains one declared word; declared access size 0xc, no allocation/capacity inference
+MenuWidget_InitializeEntryPreview	field:R.b2	b2	messageOffset	Same preview byte+2 is consumed as the named row message offset; raw producer helper unchanged; entire declared member 0x2+0x1
+MenuWidget_InitializeEntryPreview	field:R.b3	b3	indicatorCount	Same preview byte+3 bounds visible indicators in the exact row consumer; raw metadata source unchanged; entire declared member 0x3+0x1
+MenuWidget_InitializeEntryPreview	field:R.cnt	cnt	unitCount	Originalu8 UnitList_CollectUnits result, also reused as a raw threshold by another view; entire declared member 0x4+0x1
+MenuWidget_InitializeEntryPreview	field:R.e	e	units	Entire declared single-u32 prefix, not a six-element declaration or proved allocation capacity; entire declared member 0x8+0x4
+MenuWidget_InitializeEntryPreview	param:MenuWidget_InitializeEntryPreview	r	preview	Original preview prefix; zero-ID return and32-byte clear remain
+MenuWidget_InitializeEntryPreview	param:MenuWidget_InitializeEntryPreview	id	entryId	Originalu16 entry lookup operand
+MenuWidget_InitializeEntryPreview	local:MenuWidget_InitializeEntryPreview:line20	i	unitIndex	Original loop over returned unitCount
+MenuWidget_InitializeEntryPreview	local:MenuWidget_InitializeEntryPreview:line19	fl	propertyBitSet	Exact property8 mask0x2 boolean only; no flag policy or gameplay class
+MenuWidget_InitializeEntryPreview	local:MenuWidget_InitializeEntryPreview:line35	t	swapUnit	Original unit word swapped with index0 at first match
+MenuWidget_ConfigureListRecordGrid	type	T	MenuWidgetListRecordPositionAccess	Original eight-byte position prefix of the12-byte list record; declared access size 0x8, no allocation/capacity inference
+MenuWidget_ConfigureListRecordGrid	type	W	MenuWidgetListColumnCountAccess	Only the signed column-count access at+9e; declared access size 0xa0, no allocation/capacity inference
+MenuWidget_ConfigureListRecordGrid	type	O	MenuWidgetListOwnerAccess	Original owner prefix, raw preset byte and all gaps retained; declared access size 0x1dc, no allocation/capacity inference
+MenuWidget_ConfigureListRecordGrid	field:T.b1	b1	selectionOffset	Original byte offset orff sentinel; no row-unit claim; entire declared member 0x1+0x1
+MenuWidget_ConfigureListRecordGrid	field:T.n	n	valueCount	Originalu16 item/value count; signed conversion and zero-count underflow remain; entire declared member 0x2+0x2
+MenuWidget_ConfigureListRecordGrid	field:T.a	a	visibleColumnBaseIndex	Same record+4 base established by the current getter/selection host; arithmetic is not repaired; entire declared member 0x4+0x2
+MenuWidget_ConfigureListRecordGrid	field:T.b	b	selectedValueIndex	Same record+6 selected value index; original reconstruction/clamp/narrowing; entire declared member 0x6+0x2
+MenuWidget_ConfigureListRecordGrid	field:W.h9e	h9e	columnCount	Exact grid receiver writes the signed column count here; entire declared member 0x9e+0x2
+MenuWidget_ConfigureListRecordGrid	field:O.w	w	listState	Original list pointer passed to grid/visible-row/position helpers; entire declared member 0x1d8+0x4
+MenuWidget_ConfigureListRecordGrid	param:MenuWidget_ConfigureListRecordGrid	o	window	Original list owner access
+MenuWidget_ConfigureListRecordGrid	param:MenuWidget_ConfigureListRecordGrid	t	record	Original position-record prefix; copy-before-mutation relation retained
+MenuWidget_ConfigureListRecordGrid	local:MenuWidget_ConfigureListRecordGrid:line29	v	visibleRowCount	Raw table byte clamped to count and sent to visible-row setter; original mixed signedness
+MenuWidget_ConfigureListRecordGrid	local:MenuWidget_ConfigureListRecordGrid:line30	p	selectedIndex	Originalu32 candidate reconstructed from offset or sentinel path
+MenuWidget_ConfigureListRecordGrid	local:MenuWidget_ConfigureListRecordGrid:line31	k	tableIndex	Originals16 view of the raw owner index used with ten-byte stride
+MenuWidget_GetCompositePageView	type	E	MenuWidgetCompositePageStrideAccess	Declared five-byte stride view only; raw f includes cross-record/coindexed bytes and is deliberately retained; declared access size 0x5, no allocation/capacity inference
+MenuWidget_GetCompositePageView	param:MenuWidget_GetCompositePageView	i	tableIndex	Original table selector; exact count helper performs its own ten-row gate
+MenuWidget_GetCompositePageView	param:MenuWidget_GetCompositePageView	j	pageIndex	Original logical page checked against the count helper, returning raw5 on failure
+MenuWidget_BuildPreviewUnitLoadDescriptors	type	E	MenuWidgetEntryPreviewUnitAccess	Original32-byte preview view with raw flags/gaps retained; declared access size 0x20, no allocation/capacity inference
+MenuWidget_BuildPreviewUnitLoadDescriptors	type	O	MenuWidgetPreviewUnitLoadPayload	Original eight-byte unit-load payload, unknown selector/flag fields stay raw; declared access size 0x8, no allocation/capacity inference
+MenuWidget_BuildPreviewUnitLoadDescriptors	type	Q	MenuWidgetPreviewUnitLoadDescriptor	Original eight-byte outer descriptor; fixed0xc/ff fields retain raw format; declared access size 0x8, no allocation/capacity inference
+MenuWidget_BuildPreviewUnitLoadDescriptors	field:E.w8	w8	firstUnit	Preview+8 is the first collected unit word in the exact initializer/collector chain; entire declared member 0x8+0x4
+MenuWidget_BuildPreviewUnitLoadDescriptors	field:O.w0	w0	unit	Original nonzero first-unit word copied to payload; entire declared member 0x0+0x4
+MenuWidget_BuildPreviewUnitLoadDescriptors	field:Q.p	p	payload	Original typed pointer to the selected eight-byte payload; no ownership change; entire declared member 0x4+0x4
+MenuWidget_BuildPreviewUnitLoadDescriptors	param:MenuWidget_BuildPreviewUnitLoadDescriptors	a	entrySourceKey	Original raw entry-source operand passed to the collector
+MenuWidget_BuildPreviewUnitLoadDescriptors	param:MenuWidget_BuildPreviewUnitLoadDescriptors	q	descriptors	Original optional descriptor output; null output still counts candidates
+MenuWidget_BuildPreviewUnitLoadDescriptors	param:MenuWidget_BuildPreviewUnitLoadDescriptors	o	payloads	Original separate payload output; no new null check
+MenuWidget_BuildPreviewUnitLoadDescriptors	param:MenuWidget_BuildPreviewUnitLoadDescriptors	max	descriptorLimit	Original n<max write guard only; returned count can exceed written count
+MenuWidget_BuildPreviewUnitLoadDescriptors	local:MenuWidget_BuildPreviewUnitLoadDescriptors:line30	buf	previews	Whole original four32-byte local records; third collector operand4 remains despite actual two-formal receiver
+MenuWidget_BuildPreviewUnitLoadDescriptors	local:MenuWidget_BuildPreviewUnitLoadDescriptors:line31	wp	firstUnitBase	Byte pointer to first-unit word+8 with original32-byte stride
+MenuWidget_BuildPreviewUnitLoadDescriptors	local:MenuWidget_BuildPreviewUnitLoadDescriptors:line32	cnt	previewCount	Original signed collector return used as loop bound
+MenuWidget_BuildPreviewUnitLoadDescriptors	local:MenuWidget_BuildPreviewUnitLoadDescriptors:line33	n	nonzeroUnitCount	Counts every nonzero first-unit word, including duplicates and rows not written past limit
+MenuWidget_BuildPreviewUnitLoadDescriptors	local:MenuWidget_BuildPreviewUnitLoadDescriptors:line34	i	previewIndex	Original preview loop index
+MenuWidget_BuildPreviewUnitLoadDescriptors	local:MenuWidget_BuildPreviewUnitLoadDescriptors:line46	t	payload	Original current payload pointer within guarded output path
+MenuWidget_SetUnitPreviewVisibility	param:MenuWidget_SetUnitPreviewVisibility	a	window	Original owner containing preview-unit words and byte count
+MenuWidget_SetUnitPreviewVisibility	param:MenuWidget_SetUnitPreviewVisibility	b	visible	Original signed truth-tested input; exact0/1 actor operand retained
+MenuWidget_SetUnitPreviewVisibility	local:MenuWidget_SetUnitPreviewVisibility:line7	i	previewIndex	Original loop over byte+309
+MenuWidget_SetUnitPreviewVisibility	local:MenuWidget_SetUnitPreviewVisibility:line8	m	maskValue	Exact raw0/0xfc0 operand to opaque external helper; no global mask policy
+MenuWidget_SetUnitPreviewVisibility	local:MenuWidget_SetUnitPreviewVisibility:line13	p	unit	Original nonzero word passed to UnitActor_SetVisibleByUnit

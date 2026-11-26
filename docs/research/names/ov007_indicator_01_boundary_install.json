@@ -1,0 +1,15 @@
+{
+  "status": "APPLIED",
+  "before_head": "d25a56a672e94f772dacf73468590f0ca8b66666",
+  "main": "06f3f1d8f54320530dfebc9f0a28c881e98a3198",
+  "symbols_path": "config/usa/arm9/overlays/ov007/symbols.txt",
+  "before_sha256": "502d33c6e54175a77f229af12069b1916a60d17381db0b087492bcd2716eb397",
+  "expected_after_sha256": "9214bb4ba36ec6a665d4dffd08541cbf3f78a76acd5a62e404256651eebe0f4e",
+  "fixture_sha256": "c4533366dcedf0a535581c4c460de8bb858b1c446726a48d110a9b9e054bc41e",
+  "original_linked_baseline_sha256": "e99f82e4c3cf8788c94167b5e567b4099f23cee0e5974da4d30c3970506c67b5",
+  "review_sha256": "c3f45a6c2806cfff5faffb91da813491813e4fe6fd41252545c89be5c483acb8",
+  "accepted_table_sha256": "038f0b127c7993b170b0a07bc5b71f6b90a13530a708196ab5aec743ed266c33",
+  "inserted": [
+    "data_ov007_021426d6 kind:data(any) addr:0x021426d6"
+  ]
+}

@@ -1,0 +1,54 @@
+{
+  "status": "PASS",
+  "stage": "daf2444569eb84e01bbfce38aab3296cbdd36e44",
+  "symbols_sha256": "9214bb4ba36ec6a665d4dffd08541cbf3f78a76acd5a62e404256651eebe0f4e",
+  "fixture_sha256": "c4533366dcedf0a535581c4c460de8bb858b1c446726a48d110a9b9e054bc41e",
+  "objects_byte_equal_to_verified_after_fixture": 296,
+  "normalized_relocations_equal_to_baseline": 1731,
+  "before_byte_lookups": {
+    "data_ov007_021426ca": [
+      "data_ov007_021426ca",
+      "data_ov007_021426ca + 0x1",
+      "data_ov007_021426ca + 0x2",
+      "data_ov007_021426ca + 0x3",
+      "data_ov007_021426ca + 0x4",
+      "data_ov007_021426ca + 0x5",
+      "data_ov007_021426ca + 0x6",
+      "data_ov007_021426ca + 0x7",
+      "data_ov007_021426ca + 0x8",
+      "data_ov007_021426ca + 0x9",
+      "data_ov007_021426ca + 0xa",
+      "data_ov007_021426ca + 0xb",
+      "data_ov007_021426ca + 0xc",
+      "data_ov007_021426ca + 0xd",
+      "data_ov007_021426ca + 0xe",
+      "data_ov007_021426ca + 0xf",
+      "data_ov007_021426ca + 0x10",
+      "data_ov007_021426ca + 0x11",
+      "gMenuWidgetContentListsTransitions"
+    ]
+  },
+  "after_byte_lookups": {
+    "data_ov007_021426ca": [
+      "data_ov007_021426ca",
+      "data_ov007_021426ca + 0x1",
+      "data_ov007_021426ca + 0x2",
+      "data_ov007_021426ca + 0x3",
+      "data_ov007_021426ca + 0x4",
+      "data_ov007_021426ca + 0x5",
+      "data_ov007_021426ca + 0x6",
+      "data_ov007_021426ca + 0x7",
+      "data_ov007_021426ca + 0x8",
+      "data_ov007_021426ca + 0x9",
+      "data_ov007_021426ca + 0xa",
+      "data_ov007_021426ca + 0xb",
+      "data_ov007_021426d6",
+      "data_ov007_021426d6 + 0x1",
+      "data_ov007_021426d6 + 0x2",
+      "data_ov007_021426d6 + 0x3",
+      "data_ov007_021426d6 + 0x4",
+      "data_ov007_021426d6 + 0x5",
+      "gMenuWidgetContentListsTransitions"
+    ]
+  }
+}

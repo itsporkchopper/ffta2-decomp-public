@@ -1,0 +1,62 @@
+{
+  "status": "PASS",
+  "conditional": true,
+  "reviewed_production_stage": "06f3f1d8f54320530dfebc9f0a28c881e98a3198",
+  "reviewed_fixture_stage": "89349160aeb5204ee11f184170eb491dfccb5117",
+  "accepted_sha256": "038f0b127c7993b170b0a07bc5b71f6b90a13530a708196ab5aec743ed266c33",
+  "prior_conditional_verdict_sha256": "54e9025e7cfc299b67b65e7788780e76d9564e845e3dd884d32aefa71ecb1a09",
+  "prior_contract_sha256": "42ff9a79076c8981e9d22de3358e30379ceafb481d5ba18bf30e8faa85ecb5cd",
+  "source_bridge_sha256": "7515e7df1e78b880aadf8e90d1fff590d64578a386ea461f8811dee00034da72",
+  "current_native_receipt_sha256": "d24e77a93169ca040ef70b443e673096b8b0d45e36c2566fdb79aa87e118bc88",
+  "fixture_sha256": "c4533366dcedf0a535581c4c460de8bb858b1c446726a48d110a9b9e054bc41e",
+  "dry_plan_sha256": "87b83faca067bbc48accfa90a393a37e808a4e5a707e3788a57c03c13f1d63e7",
+  "linked_baseline_sha256": "e99f82e4c3cf8788c94167b5e567b4099f23cee0e5974da4d30c3970506c67b5",
+  "required_exact_boundaries": [
+    {
+      "old": "data_ov007_021426ca",
+      "tail": "data_ov007_021426d6",
+      "head_bytes": 12,
+      "tail_bytes": 6,
+      "section": ".rodata"
+    }
+  ],
+  "supported_names": {
+    "data_ov007_021426ca": "gMenuWidgetUnitPreviewIndicatorElementIds",
+    "data_ov007_021426d6": "gMenuWidgetContentListsVisibilityPreset"
+  },
+  "current_authorized_ordinary_aliases": 0,
+  "whole18_hold_preserved": {
+    "path": "build/research/names/naming-pass1/ov007_resources_round_01/data_author/reviewed_held.tsv",
+    "file_sha256": "37758496ab69673eda1c8619edc08064160da7fbd4b12fa0ebfd607f098b664f",
+    "row_content_sha256": "f2e89805d1f7479cfafb0adbe15fd423bba3f205483d0c8e18a69bac23658fcc"
+  },
+  "fixture_replay": {
+    "objects": 296,
+    "normalized_relocations": 1731,
+    "storage_equal": true,
+    "only_symbol_delta": "18 to12+6"
+  },
+  "expected_final_exports": 504,
+  "script_pins": {
+    "root_install_split.py": "77a0ff6cd51a9569f7ac8cc07a6f52f89cbfdc4b101eb57ebaa49e4296cf93f4",
+    "root_installed_dsd_proof.py": "21ac0305f0d0b2c62df2ede1824e1436db1d7b4ce24bfce4c4d19b408ca55c71",
+    "root_intermediate_rom.sh": "20d61e37f983577e99d05c6079d6e42f86e18a703841241a68c9b13ad137e1d7",
+    "root_intermediate_rom_proof.py": "e520be3aaaf45a6d0a66400b1ef55aa4ec42e56c4ca63773966c61768d661848",
+    "root_split_link_gate.py": "1e40a5026e9131dc1dc0c6b9c62b5fd66e78e32a320d1ddcc0bc82dc5c5efb6c"
+  },
+  "script_completion_condition": "Only replace final gate REVIEW_PIN_TO_BE_SEALED with this verdict SHA and pin that literal-only change before pre-alias execution; all other mutations require renewed review",
+  "requirements": [
+    "Guarded exact current anonymous12+6 installation; revalidate current native sources and fixture/config/baseline preimages",
+    "Actual installed DSD proof with exact all-byte lookups/sections/normalized relocations",
+    "Anonymous intermediate linked504-export/bounds/section/direct-ROM proof before aliases",
+    "Then exact accepted2 aliases, native and full-ROM gate with504 exports; preserve biased source expressions/types/ABI and historical whole18 hold"
+  ],
+  "artifacts": {
+    "scan.json": "395a1bec69ed084a59a3e4f436d0bbeb9f181451b65a52262df1f33a76df8ca3",
+    "current_proofs.json": "ba51bb958e5e6359c7291be746e1c8707c0d4fefe10eef300958847f179afd8b",
+    "fixture_replay.json": "e7d3cac32edcde2af8fe4fe2a71b028a1418768760b15f90a913a03355e9c303",
+    "evidence.md": "1a0c7c93f4c54fa4d4babfd89f63f986554023e6aaf83c2dbdbb6aabadf915d1",
+    "accepted.tsv": "038f0b127c7993b170b0a07bc5b71f6b90a13530a708196ab5aec743ed266c33"
+  },
+  "reviewer_actions": "Read/hash/source comparison and pure parsing of existing ELF only; no compiler/native/DSD/Git/cache/production actions"
+}

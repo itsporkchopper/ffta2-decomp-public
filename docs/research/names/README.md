@@ -1080,3 +1080,33 @@ exports. The scope inventory counted 11,327 primary bindings in 76 maps.
 The source bridge pins both split consumers after the resource aliases.
 [ROM verification](ov007_resources_01_full_gate.json)
 [Split consumer source bridge](ov007_resources_01_boundary_source_bridge.json)
+
+## OV007 unit preview indicators and cell callbacks
+
+Twelve function names cover the cell-overlay callbacks and position
+updates, indexed message requests, list refresh, and slot threshold
+checks. Two earlier callback holds now have exact caller and periodic
+offset evidence. Seven function labels remain open, including an
+auxiliary cell callback and raw evaluation formulas.
+[Function names](ov007_indicator_01_functions_accepted.tsv)
+[Open functions](ov007_indicator_01_functions_held.tsv)
+[Function review](ov007_indicator_01_functions_verdict.json)
+
+The 18-byte mixed object now has six unit-preview indicator element IDs
+in a 12-byte segment and a 6-byte list visibility preset. The latter
+holds two element IDs and two route bytes. The anonymous split linked
+before the aliases, preserving the original ROM, allocated storage and
+1,731 relocations across 296 DSD objects. The existing biased reads
+still resolve to the same bytes.
+[Data names](ov007_indicator_01_boundary_accepted.tsv)
+[Boundary installation](ov007_indicator_01_boundary_install.json)
+[Installed DSD verification](ov007_indicator_01_boundary_installed_dsd.json)
+[Intermediate ROM verification](ov007_indicator_01_boundary_intermediate_rom.json)
+
+Eight OV007 sources gained 93 scoped names, including 30 fields.
+Independent reconstruction reproduced all 601 edits and accounted for
+195 retained declarations. The review narrowed one evidence note to
+describe a gate bit. Four files matched after both edit groups.
+[Scope map](ov007_indicator_01_scope_map.tsv)
+[Scope review](ov007_indicator_01_scope_verdict.json)
+[Alias application receipt](ov007_indicator_01_alias_apply.json)

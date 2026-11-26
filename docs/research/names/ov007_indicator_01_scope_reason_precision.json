@@ -1,0 +1,16 @@
+{
+  "author_map_sha256": "19643ed67c2fa10d5167a5f6697d99812be305eaf6f4271f23ff7dab8712738b",
+  "reviewed_map_sha256": "306f627164615cea13182989145bd2d29ea151fa61e684f79319d17d54848f79",
+  "changes": [
+    {
+      "function_symbol": "MenuWidget_RefreshContentListView",
+      "scope": "type",
+      "old": "S",
+      "new": "MenuWidgetContentViewAccess",
+      "author_evidence": "Private content-view access, raw signed ready bit and other gaps retained; declared access size 0x3f4, no allocation/capacity inference",
+      "reviewed_evidence": "Private content-view access, raw signed gate bit and other gaps retained; declared access size 0x3f4, no allocation/capacity inference"
+    }
+  ],
+  "executable_tuples_unchanged": true,
+  "governing_limit": "Raw f1 at owner+0x2ec is only a signed gate in this receiver; no readiness policy is assigned by the peer. The author originals remain immutable."
+}

@@ -1,0 +1,50 @@
+{
+  "status": "PASS",
+  "accepted_sha256": "81c549c44796342a33684c0f43ccae31ab92d6e22f5c7b34e97a9d8f6fe42af0",
+  "held_sha256": "d91bbb98375d87ba3e6ce8799d8417d53c4efca23bb5890a67a246e2583a2570",
+  "author_final_metadata_sha256": "ab9d59b5a80875482be1a18e32903a0db2784c63aacb279e738c5eb040e5b69f",
+  "author_inventory_sha256": "bb2e0239b7cecfa28264edcd4728eb31e7168dcd86c6c3dfe276af81de339c81",
+  "author_proofs_sha256": "0864cb86844e26d4dab649329ea51f509165a7aae0b2965b639989bca9655eec",
+  "mandatory_ABI_precision_sha256": "5bc781d025c4deaf410e1062e8cd80ce4e439ccbb86a76df4ec566749c3728ce",
+  "accepted": 12,
+  "held": 7,
+  "fixes": 0,
+  "reason_changes": 0,
+  "all19_dispositions_reviewed": true,
+  "model_source_pins_verified": 46,
+  "original_envelopes_and_registered_extents": 19,
+  "qualified_original_outgoing": 133,
+  "qualified_original_incoming": 35,
+  "projection": {
+    "paths": 31,
+    "source_paths": 29,
+    "whole_words": 78,
+    "moves": 12,
+    "inverse": "exact"
+  },
+  "history_precision": {
+    "author_enumerated_prior_rows": 11,
+    "independent_durable_five_column_row_observations": 19,
+    "all_original_rows_preserved": true,
+    "explicit_append_only_research_hold_resolutions": [
+      "func_ov007_0213e9b8",
+      "func_ov007_0213ecf0"
+    ],
+    "remaining_holds_preserved": true
+  },
+  "requirements": [
+    "Apply exact accepted12 only; retain all7 current holds and all old rows",
+    "Append-only positive operation resolutions for E9B8/ECF0 only; preserve original historical exclusions verbatim",
+    "Mandatory E298 tail physical input/result and6058 void-C/physical result ABI precision; no source/prototype/type repair",
+    "Root must compose exact scope/boundary/global stage effects, recheck current preimages, native and full ROM outcomes"
+  ],
+  "artifacts": {
+    "scan.json": "eefc6543cae348b27b3591c0b1335d86988132e6ced9285409d91897fd01a315",
+    "mechanical_history_review.json": "8e16f9dbaaf0320414eb5fd2e8eb2352459ed360eedfb79a4ed1a2d5b1a22a11",
+    "accepted.tsv": "81c549c44796342a33684c0f43ccae31ab92d6e22f5c7b34e97a9d8f6fe42af0",
+    "held.tsv": "d91bbb98375d87ba3e6ce8799d8417d53c4efca23bb5890a67a246e2583a2570",
+    "evidence.md": "5a144e134e0a64e29daaf765efc24a7bb1a19583a786fde50b4eec9383905ab3"
+  },
+  "author_inventory_entries_verified": 17,
+  "verification_limits": "Read/hash/source/registration checks, pure original instruction/literal decoding and static projection only; no compiler/native/Clang/rebind/Git/cache/production writes"
+}

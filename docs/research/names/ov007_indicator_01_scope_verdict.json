@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "accepted_map_sha256": "306f627164615cea13182989145bd2d29ea151fa61e684f79319d17d54848f79",
+  "root_check_receipt_sha256": "c23c3daf8661a559daf09a8cbd3afd1f1f9b446681e77433227c4cb9b9379e2f",
+  "reviewed_map": {
+    "path": "build/research/names/naming-pass1/ov007_indicator_round_01/scope_independent_b1/reviewed_map.tsv",
+    "sha256": "306f627164615cea13182989145bd2d29ea151fa61e684f79319d17d54848f79",
+    "bytes": 16179
+  },
+  "author_map": {
+    "path": "build/research/names/naming-pass1/ov007_indicator_round_01/scope_author/proposed_map.tsv",
+    "sha256": "19643ed67c2fa10d5167a5f6697d99812be305eaf6f4271f23ff7dab8712738b",
+    "bytes": 16180
+  },
+  "author_finish": {
+    "path": "build/research/names/naming-pass1/ov007_indicator_round_01/scope_author/finish.json",
+    "sha256": "0aba1b7435f2b738268cd442b2279c31b6bb494f503d3d4280d0e6920f774135",
+    "bytes": 7417
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov007_indicator_round_01/scope_author/inventory.tsv",
+    "sha256": "b2bc77ef27a129a80a4a7521b9ebce21e5a6f950567cf9e4a1e6df7c244acd87",
+    "bytes": 3925
+  },
+  "root_check_receipt": {
+    "path": "build/research/names/naming-pass1/ov007_indicator_round_01/scope_root_revised_check/receipt.json",
+    "sha256": "c23c3daf8661a559daf09a8cbd3afd1f1f9b446681e77433227c4cb9b9379e2f",
+    "bytes": 3522
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov007_indicator_round_01/scope_independent_b1/final_proofs.json",
+    "sha256": "b460f8ea343c9742f652d5c1301c12438230821a3c8aecc17c05034e17b3add8",
+    "bytes": 9070
+  },
+  "field_width_semantics": {
+    "path": "build/research/names/naming-pass1/ov007_indicator_round_01/scope_independent_b1/field_width_semantics.json",
+    "sha256": "cf4a68c5ebbf513f0021c50338b1f40888ddb1b33898ef240726885749a71e4a",
+    "bytes": 7262
+  },
+  "mandatory_reason_precision": {
+    "path": "build/research/names/naming-pass1/ov007_indicator_round_01/scope_independent_b1/reason_precision.json",
+    "sha256": "fe4d3a55602e04d331000ca4b2d6e9e29fb0e38f542dec445e38031f63eae6bb",
+    "bytes": 903
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/ov007_indicator_round_01/scope_independent_b1/evidence.md",
+    "sha256": "3df9d8fa4f5af9248e2095b82da8321d763b14b415230f58eed8874d75ddf58d",
+    "bytes": 6556
+  },
+  "counts": {
+    "primary": 93,
+    "types": 12,
+    "fields": 30,
+    "parameters": 19,
+    "locals": 32,
+    "owners": 8,
+    "associated_tags": 0,
+    "declarations": 288,
+    "selected": 93,
+    "retained": 195,
+    "identifier_edits": 601
+  },
+  "decision": "All executable map rows approved; sole evidence correction raw signed ready bit\u2192raw signed gate bit. Original author map/evidence retained.",
+  "requirements": [
+    "Apply exact reviewed map only to current original preimages, then compose separately reviewed global aliases with actual stage/native/full-ROM proof.",
+    "Preserve all195 retained identities, raw bits/fields/policy, whole declared spans, signedness, pointer/array sizes and all noted ABI/capacity limits.",
+    "No compiler/native/AST replay or production write performed by this reviewer."
+  ]
+}
