@@ -18,12 +18,12 @@ typedef struct {
 
 extern s32 WMi_CheckStateEx(s32 a, s32 b, s32 c);
 extern s32 WM_GetAID(void);
-extern s32 func_ov013_021366ec(void);
+extern s32 WMi_GetMPReadyAIDs(void);
 extern s32 WM_SetMPDataToPortEx(void *cb, void *p, void *q, u32 d, u32 e, u32 f, u32 g);
 extern void MIi_CpuCopy16(void *src, void *dst, u32 n);
-extern void func_ov013_02137e80(B *p, s32 v);
-extern void func_ov013_02137db4(B *p, s32 v, void *q);
-extern void func_ov013_02137abc(void);
+extern void WmDataSharingSendDataSet(B *p, s32 v);
+extern void WmDataSharingReceiveData(B *p, s32 v, void *q);
+extern void WmDataSharingSetDataCallback(void);
 
 #pragma opt_lifetimes off
 s32 WM_StepDataSharing(B *p, void *a, void *b)
@@ -53,7 +53,7 @@ s32 WM_StepDataSharing(B *p, void *a, void *b)
     }
     slot = WM_GetAID();
     if (slot == 0) {
-        ok = func_ov013_021366ec();
+        ok = WMi_GetMPReadyAIDs();
     }
     st = p->f1c;
     if (st == 5) {
@@ -68,7 +68,7 @@ s32 WM_StepDataSharing(B *p, void *a, void *b)
         if (st == 4) {
             p->f1c = 1;
             idx = (p->f8 + 3) & 3;
-            r = WM_SetMPDataToPortEx(func_ov013_02137abc, p, (u8 *)p + (idx << 9), p->f14, (u16)(p->fe & ok), p->f16, 1);
+            r = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, p, (u8 *)p + (idx << 9), p->f14, (u16)(p->fe & ok), p->f16, 1);
             if (r == 7) {
                 *(u16 *)((u8 *)p + idx * 2 + 0x800) = 0xffff;
                 p->fa = (p->fa + 1) & 3;
@@ -91,11 +91,11 @@ s32 WM_StepDataSharing(B *p, void *a, void *b)
                 fl = 0;
             }
         }
-        func_ov013_02137e80(p, 0);
+        WmDataSharingSendDataSet(p, 0);
         if (slot != 0) {
-            func_ov013_02137db4(p, 0, a);
+            WmDataSharingReceiveData(p, 0, a);
             if (p->f18 == 0) {
-                func_ov013_02137e80(p, fl);
+                WmDataSharingSendDataSet(p, fl);
             }
         }
     } else {
@@ -119,7 +119,7 @@ s32 WM_StepDataSharing(B *p, void *a, void *b)
         if (t != 0) {
             q = (u8 *)p + (p->fa << 9);
             MIi_CpuCopy16(a, q + 0x20, p->f10);
-            r = WM_SetMPDataToPortEx(func_ov013_02137abc, p, q + 0x20, p->f10, p->fe, p->f16, 1);
+            r = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, p, q + 0x20, p->f10, p->fe, p->f16, 1);
             p->fa = (p->fa + 1) & 3;
             if (r != 2 && r != 0) {
                 p->f1c = 5;

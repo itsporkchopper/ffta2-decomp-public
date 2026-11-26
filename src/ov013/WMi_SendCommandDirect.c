@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u16 *func_ov013_02136048(void);
+extern u16 *WmGetCommandBuffer4Arm7(void);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void DC_StoreRange(void *p, u32 n);
 extern s32 PXI_SendWordByFifo(s32 a, void *b, s32 c);
@@ -11,7 +11,7 @@ s32 WMi_SendCommandDirect(void *src, u32 n)
 {
     u16 *p;
     s32 r;
-    p = func_ov013_02136048();
+    p = WmGetCommandBuffer4Arm7();
     if (p == 0) return 8;
     MI_CpuCopy8(src, p, n);
     DC_StoreRange(p, n);

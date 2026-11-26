@@ -21,13 +21,13 @@ typedef struct {
     B *f1c;
 } M;
 
-extern void func_ov013_02137db4(B *b, u32 v, u32 q);
-extern void func_ov013_02137e80(B *b, s32 v);
+extern void WmDataSharingReceiveData(B *b, u32 v, u32 q);
+extern void WmDataSharingSendDataSet(B *b, s32 v);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 v);
 
 #pragma opt_propagation off
-void func_ov013_02137b94(M *m)
+void WmDataSharingReceiveCallback_Parent(M *m)
 {
     B *b;
     u32 s;
@@ -44,11 +44,11 @@ void func_ov013_02137b94(M *m)
     if (m->f2 == 0) {
     switch (m->f4) {
     case 0x15:
-        func_ov013_02137db4(b, m->f12, m->fc);
-        func_ov013_02137e80(b, 0);
+        WmDataSharingReceiveData(b, m->f12, m->fc);
+        WmDataSharingSendDataSet(b, 0);
         return;
     case 7:
-        func_ov013_02137e80(b, 0);
+        WmDataSharingSendDataSet(b, 0);
         return;
     case 9:
     case 0x1a:
@@ -63,9 +63,9 @@ void func_ov013_02137b94(M *m)
             *(u16 *)((u8 *)b + (j << 9)) &= bit;
         }
         OS_RestoreInterrupts(old);
-        func_ov013_02137e80(b, 0);
+        WmDataSharingSendDataSet(b, 0);
         if (b->f18 == 1) {
-            func_ov013_02137e80(b, 0);
+            WmDataSharingSendDataSet(b, 0);
         }
         return;
     case 0x19:

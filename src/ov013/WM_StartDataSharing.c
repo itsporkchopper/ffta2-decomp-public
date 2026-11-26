@@ -18,14 +18,14 @@ typedef struct {
 
 extern s32 WMi_CheckStateEx(s32 a, s32 b, s32 c);
 extern s32 WM_GetAID(void);
-extern s32 func_ov013_021366ec(void);
+extern s32 WMi_GetMPReadyAIDs(void);
 extern void MIi_CpuClearFast(s32 v, void *dst, u32 n);
 extern u32 MATH_CountPopulation(u16 a);
 extern void WM_SetPortCallback(u32 a, void *cb, void *p);
 extern s32 WM_SetMPDataToPortEx(void *cb, void *p, void *q, u32 d, u32 e, u32 f, u32 g);
-extern void func_ov013_02137abc(void);
-extern void func_ov013_02137b94(void);
-extern void func_ov013_02137cc0(void);
+extern void WmDataSharingSetDataCallback(void);
+extern void WmDataSharingReceiveCallback_Parent(void);
+extern void WmDataSharingReceiveCallback_Child(void);
 
 #pragma opt_strength_reduction off
 s32 WM_StartDataSharing(B *p, u32 b, u32 c, u32 d, s32 e)
@@ -54,7 +54,7 @@ s32 WM_StartDataSharing(B *p, u32 b, u32 c, u32 d, s32 e)
     }
     slot = WM_GetAID();
     if (slot == 0) {
-        ok = func_ov013_021366ec();
+        ok = WMi_GetMPReadyAIDs();
     }
     MIi_CpuClearFast(0, p, 0x820);
     p->f8 = 0;
@@ -79,12 +79,12 @@ s32 WM_StartDataSharing(B *p, u32 b, u32 c, u32 d, s32 e)
         for (i = 0; i < 4; i++) {
             *(u16 *)((u8 *)p + i * 0x200) = p->fe & slot;
         }
-        WM_SetPortCallback(b, func_ov013_02137b94, p);
+        WM_SetPortCallback(b, WmDataSharingReceiveCallback_Parent, p);
         q = (u8 *)p;
         s = p;
         for (i = 0; i < (s->f18 == 1 ? 2 : 1); i++) {
             s->f8 = (s->f8 + 1) & 3;
-            r = WM_SetMPDataToPortEx(func_ov013_02137abc, p, q, s->f14, (u16)(s->fe & ok), s->f16, 1);
+            r = WM_SetMPDataToPortEx(WmDataSharingSetDataCallback, p, q, s->f14, (u16)(s->fe & ok), s->f16, 1);
             if (r == 7) {
                 *(u16 *)((u8 *)p + i * 2 + 0x800) = 0xffff;
                 s->fa = (s->fa + 1) & 3;
@@ -96,7 +96,7 @@ s32 WM_StartDataSharing(B *p, u32 b, u32 c, u32 d, s32 e)
         }
     } else {
         p->fa = 3;
-        WM_SetPortCallback(b, func_ov013_02137cc0, p);
+        WM_SetPortCallback(b, WmDataSharingReceiveCallback_Child, p);
     }
     return 0;
 }

@@ -24,7 +24,7 @@ typedef struct {
 extern s32 WM_GetAID(void);
 extern void MIi_CpuCopy16(void *src, void *dst, u32 n);
 
-void func_ov013_02137cc0(M *m)
+void WmDataSharingReceiveCallback_Child(M *m)
 {
     B *b;
     u32 n;

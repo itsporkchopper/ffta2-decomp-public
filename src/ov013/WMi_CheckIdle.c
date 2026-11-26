@@ -15,7 +15,7 @@ extern s32 WMi_CheckInitialized(void);
 extern void DC_InvalidateRange(void *p, u32 n);
 extern G gWirelessDriverState;
 
-s32 func_ov013_021361e8(void)
+s32 WMi_CheckIdle(void)
 {
     s32 r = WMi_CheckInitialized();
     if (r != 0) return r;

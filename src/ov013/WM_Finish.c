@@ -10,7 +10,7 @@ extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 v);
 extern s32 WMi_CheckInitialized(void);
 extern s32 WMi_CheckStateEx(s32 a, s32 b);
-extern void func_ov013_02136670(void);
+extern void WmClearFifoRecvFlag(void);
 extern void PXI_SetFifoRecvCallback(s32 a, s32 b);
 extern G gWirelessDriverState;
 
@@ -24,7 +24,7 @@ s32 WM_Finish(void)
     }
     r = WMi_CheckStateEx(1, 0);
     if (r != 0) return r;
-    func_ov013_02136670();
+    WmClearFifoRecvFlag();
     PXI_SetFifoRecvCallback(10, 0);
     gWirelessDriverState.p = 0;
     gWirelessDriverState.flag = 0;

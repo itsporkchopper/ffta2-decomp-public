@@ -10,14 +10,14 @@ typedef struct {
     u16 f18;
 } B;
 
-extern u32 func_ov013_02138028(B *b, u32 v, u32 base, u32 n);
+extern u32 WmGetSharedDataAddress(B *b, u32 v, u32 base, u32 n);
 extern void MIi_CpuCopy16(void *src, void *dst, u32 n);
 extern void MIi_CpuClear16(s32 v, void *dst, u32 n);
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32 v);
 
 #pragma opt_common_subs off
-void func_ov013_02137db4(B *b, u32 s, void *q)
+void WmDataSharingReceiveData(B *b, u32 s, void *q)
 {
     u16 bit;
     u32 fe;
@@ -40,7 +40,7 @@ void func_ov013_02137db4(B *b, u32 s, void *q)
             return;
         }
     }
-    r = (void *)func_ov013_02138028(b, fe, (u32)b + (h << 9) + 4, s);
+    r = (void *)WmGetSharedDataAddress(b, fe, (u32)b + (h << 9) + 4, s);
     if (q != 0) {
         MIi_CpuCopy16(q, r, b->f10);
     } else {

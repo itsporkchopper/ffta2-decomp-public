@@ -5,7 +5,7 @@ extern u8 *WMi_GetSystemWork(void);
 extern void WMi_SetCallbackTable(s32 a, s32 b);
 extern s32 WMi_SendCommand(s32 a, s32 b, s32 c);
 
-s32 func_ov013_02136dc8(s32 a, s32 b)
+s32 WMi_StartParentEx(s32 a, s32 b)
 {
     s32 r;
     u8 *p;

@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern s32 func_ov013_02136dc8(s32 a, s32 b);
+extern s32 WMi_StartParentEx(s32 a, s32 b);
 
 s32 WM_StartParent(s32 a)
 {
-    return func_ov013_02136dc8(a, 1);
+    return WMi_StartParentEx(a, 1);
 }

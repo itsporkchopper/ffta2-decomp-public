@@ -16,7 +16,7 @@ extern void OS_RestoreInterrupts(u32 v);
 extern void DC_InvalidateRange(void *p, u32 n);
 extern G gWirelessDriverState;
 
-u16 func_ov013_021366ec(void)
+u16 WMi_GetMPReadyAIDs(void)
 {
     u16 r;
     u32 s = OS_DisableInterrupts();

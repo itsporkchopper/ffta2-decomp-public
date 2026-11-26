@@ -7,7 +7,7 @@ typedef struct {
 
 extern u32 MATH_CountPopulation(u32 a);
 
-u32 func_ov013_02138028(B *b, u32 v, u32 base, u32 n)
+u32 WmGetSharedDataAddress(B *b, u32 v, u32 base, u32 n)
 {
     u32 r;
 

@@ -22,10 +22,10 @@ typedef struct {
 
 extern u8 *WMi_GetSystemWork(void);
 extern s32 WM_GetAID(void);
-extern void func_ov013_02137b94(void);
-extern void func_ov013_02137cc0(void);
+extern void WmDataSharingReceiveCallback_Parent(void);
+extern void WmDataSharingReceiveCallback_Child(void);
 
-void func_ov013_02137abc(M *m)
+void WmDataSharingSetDataCallback(M *m)
 {
     u8 *g;
     u32 x;
@@ -35,7 +35,7 @@ void func_ov013_02137abc(M *m)
     g = WMi_GetSystemWork();
     x = *(u32 *)(g + m->fa * 4 + 0xcc);
     b = *(B **)(g + m->fa * 4 + 0x10c);
-    if (x != (u32)func_ov013_02137b94 && x != (u32)func_ov013_02137cc0) {
+    if (x != (u32)WmDataSharingReceiveCallback_Parent && x != (u32)WmDataSharingReceiveCallback_Child) {
         return;
     }
     if (b == 0) {

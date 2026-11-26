@@ -2,7 +2,7 @@
 
 typedef struct { u8 p0[4]; u16 f4; u8 p6[0x12]; u16 f18; u8 p1a[0x18]; u16 f32; } S;
 
-s32 func_ov013_02136d78(S *s)
+s32 WmCheckParentParameter(S *s)
 {
     if (s->f4 > 0x70) {
         return 0;

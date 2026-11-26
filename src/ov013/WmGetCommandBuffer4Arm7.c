@@ -5,7 +5,7 @@ extern void DC_InvalidateRange(void *p, u32 n);
 extern void OS_JamMessage(void *a, void *b, s32 c);
 extern u8 bufMsgQ[];
 
-void *func_ov013_02136048(void)
+void *WmGetCommandBuffer4Arm7(void)
 {
     u16 *p;
     if (OS_ReceiveMessage(bufMsgQ, (void **)&p, 0) == 0) return 0;

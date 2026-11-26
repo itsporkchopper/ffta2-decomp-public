@@ -36,7 +36,7 @@ extern void OS_InitMessageQueue(void *a, void *b, s32 c);
 extern void DC_StoreRange(void *p, u32 n);
 extern void OS_SendMessage(void *a, void *b, s32 c);
 extern void PXI_SetFifoRecvCallback(s32 a, void *f);
-extern void func_ov013_02136670(void);
+extern void WmClearFifoRecvFlag(void);
 extern void WmReceiveFifo(void);
 extern G gWirelessDriverState;
 extern u8 bufMsgQ[];
@@ -77,7 +77,7 @@ s32 WmInitCore(u32 *a, u32 b, u32 c)
     gWirelessDriverState.p->f4 = gWirelessDriverState.p->f0 + 0x300;
     gWirelessDriverState.p->fc = gWirelessDriverState.p->f4 + 0x800;
     gWirelessDriverState.p->f10 = gWirelessDriverState.p->fc + 0x100;
-    func_ov013_02136670();
+    WmClearFifoRecvFlag();
     gWirelessDriverState.p->f14 = b;
     gWirelessDriverState.p->f14c = 0;
     gWirelessDriverState.p->f150 = 0;

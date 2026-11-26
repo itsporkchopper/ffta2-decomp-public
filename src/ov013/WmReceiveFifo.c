@@ -61,7 +61,7 @@ extern void MI_CpuCopy8(void *src, void *dst, u32 n);
 extern void MIi_CpuCopy16(void *a, void *b, s32 n);
 extern void MIi_CpuClear16(void *a, void *b, s32 n);
 extern void WM_Finish(void);
-extern void func_ov013_02136670(void);
+extern void WmClearFifoRecvFlag(void);
 extern G gWirelessDriverState;
 extern u8 gWirelessPortCallbackHeaderStorage[];
 extern u8 gWirelessPortCallbackMetadataStorage[];
@@ -172,7 +172,7 @@ void WmReceiveFifo(void *unused, u8 *m, s32 err)
         }
     }
     DC_InvalidateRange(p->f10, 0x100);
-    func_ov013_02136670();
+    WmClearFifoRecvFlag();
     if (m == (u8 *)p->f10) return;
     *(u16 *)m |= 0x8000;
     DC_StoreRange(m, 0x100);

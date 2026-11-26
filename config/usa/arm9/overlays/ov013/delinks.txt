@@ -224,7 +224,7 @@ src/ov013/func_ov013_02133fa0.c:
     complete
     .text       start:0x02133fa0 end:0x02134024
 
-src/ov013/func_ov013_02136d78.c:
+src/ov013/WmCheckParentParameter.c:
     complete
     .text       start:0x02136d78 end:0x02136dc8
 
@@ -232,7 +232,7 @@ src/ov013/WM_SetParentParameter.c:
     complete
     .text       start:0x02136c9c end:0x02136d78
 
-src/ov013/func_ov013_02136dc8.c:
+src/ov013/WMi_StartParentEx.c:
     complete
     .text       start:0x02136dc8 end:0x02136e24
 
@@ -268,7 +268,7 @@ src/ov013/WM_Disconnect.c:
     complete
     .text       start:0x0213706c end:0x02137154
 
-src/ov013/func_ov013_02137154.c:
+src/ov013/WMi_StartMP.c:
     complete
     .text       start:0x02137154 end:0x021372c4
 
@@ -300,19 +300,19 @@ src/ov013/WM_StepDataSharing.c:
     complete
     .text       start:0x02137774 end:0x02137abc
 
-src/ov013/func_ov013_02137abc.c:
+src/ov013/WmDataSharingSetDataCallback.c:
     complete
     .text       start:0x02137abc end:0x02137b94
 
-src/ov013/func_ov013_02137b94.c:
+src/ov013/WmDataSharingReceiveCallback_Parent.c:
     complete
     .text       start:0x02137b94 end:0x02137cc0
 
-src/ov013/func_ov013_02137cc0.c:
+src/ov013/WmDataSharingReceiveCallback_Child.c:
     complete
     .text       start:0x02137cc0 end:0x02137db4
 
-src/ov013/func_ov013_02138028.c:
+src/ov013/WmGetSharedDataAddress.c:
     complete
     .text       start:0x02138028 end:0x02138058
 
@@ -364,7 +364,7 @@ src/ov013/WH_IndicateHandler.c:
     complete
     .text       start:0x02135a40 end:0x02135a60
 
-src/ov013/func_ov013_02137db4.c:
+src/ov013/WmDataSharingReceiveData.c:
     complete
     .text       start:0x02137db4 end:0x02137e80
 
@@ -392,7 +392,7 @@ src/ov013/WM_Init.c:
     complete
     .text       start:0x02135db0 end:0x02135ddc
 
-src/ov013/func_ov013_02137e80.c:
+src/ov013/WmDataSharingSendDataSet.c:
     complete
     .text       start:0x02137e80 end:0x02137fd4
 
@@ -408,7 +408,7 @@ src/ov013/WMi_SetCallbackTable.c:
     complete
     .text       start:0x02136030 end:0x02136048
 
-src/ov013/func_ov013_02136048.c:
+src/ov013/WmGetCommandBuffer4Arm7.c:
     complete
     .text       start:0x02136048 end:0x021360a0
 
@@ -432,11 +432,11 @@ src/ov013/WMi_SendCommand.c:
     complete
     .text       start:0x021360a0 end:0x0213614c
 
-src/ov013/func_ov013_021361e8.c:
+src/ov013/WMi_CheckIdle.c:
     complete
     .text       start:0x021361e8 end:0x02136230
 
-src/ov013/func_ov013_02136670.c:
+src/ov013/WmClearFifoRecvFlag.c:
     complete
     .text       start:0x02136670 end:0x0213668c
 
@@ -448,7 +448,7 @@ src/ov013/WM_GetConnectedAIDs.c:
     complete
     .text       start:0x021366bc end:0x021366ec
 
-src/ov013/func_ov013_021366ec.c:
+src/ov013/WMi_GetMPReadyAIDs.c:
     complete
     .text       start:0x021366ec end:0x02136734
 

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_ov013_02138028(void *a, u32 v, u32 base, u32 n);
+extern u32 WmGetSharedDataAddress(void *a, u32 v, u32 base, u32 n);
 
 #pragma opt_propagation off
 u32 WM_GetSharedDataAddress(void *a, u16 *p, u32 n)
@@ -21,6 +21,6 @@ u32 WM_GetSharedDataAddress(void *a, u16 *p, u32 n)
     if (!(v1 & (one << n))) {
         return 0;
     }
-    return func_ov013_02138028(a, v0, (u32)p + 4, n);
+    return WmGetSharedDataAddress(a, v0, (u32)p + 4, n);
 }
 #pragma opt_propagation reset

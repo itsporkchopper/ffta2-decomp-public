@@ -13,7 +13,7 @@ extern void MIi_CpuClear32(s32 v, void *dst, u32 n);
 extern void MIi_CpuCopy32(void *src, void *dst, u32 n);
 extern s32 WMi_SendCommandDirect(T *t, s32 n);
 
-s32 func_ov013_02137154(s32 a, u32 b, s32 c, u32 d, u16 e, void *f)
+s32 WMi_StartMP(s32 a, u32 b, s32 c, u32 d, u16 e, void *f)
 {
     T t;
     u8 *s;
