@@ -1,0 +1,275 @@
+{
+  "status": "EARLY_EXACT_IN_FILE_ORDINARY_BINDING_CAPTURE_CLOSURE",
+  "logical_source_macros": 5,
+  "header_macros": 4,
+  "private_type_captures": 0,
+  "source_definition_capture_tokens": 11,
+  "definitions": [
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "name": "C",
+      "formals": [
+        "o"
+      ],
+      "source_byte": 1423,
+      "logical_block_sha256": "6291db3e55a2852c414b63344289c4712cbf00d599ff516241982fd56138c50b",
+      "selected_captures": [],
+      "private_type_captures": 0
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "name": "C",
+      "formals": [],
+      "source_byte": 1335,
+      "logical_block_sha256": "a26bfb5f7236505496b84f2ca2129fb5aa6cab7c453374389f7e90d2669376f7",
+      "selected_captures": [],
+      "private_type_captures": 0
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "name": "BLK",
+      "formals": [
+        "fld",
+        "sp0",
+        "last"
+      ],
+      "source_byte": 1360,
+      "logical_block_sha256": "2999305fd28748f830bca16f1ae5a93fdc8b42fffbb95c86ff0d7a8c8574dc38",
+      "selected_captures": [
+        {
+          "spelling": "e",
+          "byte": 1398,
+          "target_scope": "local:ItemInfo_DrawUnitStats:line48",
+          "target_declaration_byte": 1838,
+          "new": "itemRecord",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        },
+        {
+          "spelling": "e",
+          "byte": 1434,
+          "target_scope": "local:ItemInfo_DrawUnitStats:line48",
+          "target_declaration_byte": 1838,
+          "new": "itemRecord",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        }
+      ],
+      "private_type_captures": 0
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "name": "BUF",
+      "formals": [
+        "j",
+        "sp0"
+      ],
+      "source_byte": 1502,
+      "logical_block_sha256": "05c9272a6f0c767543312a640a8f9cb7ef2a5f7dbb2671ec78f0bfad66ceafe1",
+      "selected_captures": [
+        {
+          "spelling": "l",
+          "byte": 1551,
+          "target_scope": "local:ItemInfo_DrawUnitStats:line47",
+          "target_declaration_byte": 1828,
+          "new": "statScratch",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        },
+        {
+          "spelling": "b",
+          "byte": 1553,
+          "target_scope": "field:L.b",
+          "target_declaration_byte": 292,
+          "new": "equipmentStats",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        }
+      ],
+      "private_type_captures": 0
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "name": "DLT",
+      "formals": [
+        "j",
+        "sp0"
+      ],
+      "source_byte": 1617,
+      "logical_block_sha256": "f2ef8c19fa6d1efa968334af4d3ada3ec0c4de10bb2c776273445b523210321f",
+      "selected_captures": [
+        {
+          "spelling": "l",
+          "byte": 1643,
+          "target_scope": "local:ItemInfo_DrawUnitStats:line47",
+          "target_declaration_byte": 1828,
+          "new": "statScratch",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        },
+        {
+          "spelling": "b",
+          "byte": 1645,
+          "target_scope": "field:L.b",
+          "target_declaration_byte": 292,
+          "new": "equipmentStats",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        },
+        {
+          "spelling": "d",
+          "byte": 1652,
+          "target_scope": "local:ItemInfo_DrawUnitStats:line95",
+          "target_declaration_byte": 3540,
+          "new": "comparisonStats",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        },
+        {
+          "spelling": "l",
+          "byte": 1659,
+          "target_scope": "local:ItemInfo_DrawUnitStats:line47",
+          "target_declaration_byte": 1828,
+          "new": "statScratch",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        },
+        {
+          "spelling": "b",
+          "byte": 1661,
+          "target_scope": "field:L.b",
+          "target_declaration_byte": 292,
+          "new": "equipmentStats",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        },
+        {
+          "spelling": "l",
+          "byte": 1696,
+          "target_scope": "local:ItemInfo_DrawUnitStats:line47",
+          "target_declaration_byte": 1828,
+          "new": "statScratch",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        },
+        {
+          "spelling": "b",
+          "byte": 1698,
+          "target_scope": "field:L.b",
+          "target_declaration_byte": 292,
+          "new": "equipmentStats",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        }
+      ],
+      "private_type_captures": 0
+    }
+  ],
+  "captures": [
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "macro": "BLK",
+      "spelling": "e",
+      "byte": 1398,
+      "target_scope": "local:ItemInfo_DrawUnitStats:line48",
+      "target_declaration_byte": 1838,
+      "new": "itemRecord",
+      "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "macro": "BLK",
+      "spelling": "e",
+      "byte": 1434,
+      "target_scope": "local:ItemInfo_DrawUnitStats:line48",
+      "target_declaration_byte": 1838,
+      "new": "itemRecord",
+      "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "macro": "BUF",
+      "spelling": "l",
+      "byte": 1551,
+      "target_scope": "local:ItemInfo_DrawUnitStats:line47",
+      "target_declaration_byte": 1828,
+      "new": "statScratch",
+      "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "macro": "BUF",
+      "spelling": "b",
+      "byte": 1553,
+      "target_scope": "field:L.b",
+      "target_declaration_byte": 292,
+      "new": "equipmentStats",
+      "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "macro": "DLT",
+      "spelling": "l",
+      "byte": 1643,
+      "target_scope": "local:ItemInfo_DrawUnitStats:line47",
+      "target_declaration_byte": 1828,
+      "new": "statScratch",
+      "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "macro": "DLT",
+      "spelling": "b",
+      "byte": 1645,
+      "target_scope": "field:L.b",
+      "target_declaration_byte": 292,
+      "new": "equipmentStats",
+      "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "macro": "DLT",
+      "spelling": "d",
+      "byte": 1652,
+      "target_scope": "local:ItemInfo_DrawUnitStats:line95",
+      "target_declaration_byte": 3540,
+      "new": "comparisonStats",
+      "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "macro": "DLT",
+      "spelling": "l",
+      "byte": 1659,
+      "target_scope": "local:ItemInfo_DrawUnitStats:line47",
+      "target_declaration_byte": 1828,
+      "new": "statScratch",
+      "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "macro": "DLT",
+      "spelling": "b",
+      "byte": 1661,
+      "target_scope": "field:L.b",
+      "target_declaration_byte": 292,
+      "new": "equipmentStats",
+      "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "macro": "DLT",
+      "spelling": "l",
+      "byte": 1696,
+      "target_scope": "local:ItemInfo_DrawUnitStats:line47",
+      "target_declaration_byte": 1828,
+      "new": "statScratch",
+      "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "macro": "DLT",
+      "spelling": "b",
+      "byte": 1698,
+      "target_scope": "field:L.b",
+      "target_declaration_byte": 292,
+      "new": "equipmentStats",
+      "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+    }
+  ],
+  "capture_context": {
+    "BLK": "All 12 BLK invocations are in ItemInfo_DrawUnitStats and expand e to its one E* local at line48; fld is an unchanged formal naming raw E members.",
+    "BUF": "All eight BUF invocations expand l.b to the one local L at line47 and its exact eight-s16 field b; j/sp0 are unchanged formals.",
+    "DLT": "All eight DLT invocations lie in the lexical block after s16 *d at line95 and before its closing brace; l is the one outer L local, b its exact array member, d the one inner comparison pointer.",
+    "unchanged": "Macro declaration names, formals, operators, constants and all other definition tokens; C aliases and raw E member arguments unchanged. Ordinary in-file capture spellings must follow exact selected bindings; no private type capture exception."
+  }
+}

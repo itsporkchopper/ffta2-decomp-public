@@ -1,0 +1,160 @@
+{
+  "status": "PASS_EXACT_FOUR_APPROVED_GLOBAL_IDENTIFIERS_ONLY_IN_RESOLVER",
+  "root_application": {
+    "original": {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/combined_prefix31_root_apply/receipt.json",
+      "sha256": "7abc80381671ca2e28b4308a1c6a9cd6e694a5133aeb8ee4166e613c2bba85e6",
+      "bytes": 37436
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/stage_authority/build/research/names/naming-pass1/main_function_frontier_02/combined_prefix31_root_apply/receipt.json",
+      "sha256": "7abc80381671ca2e28b4308a1c6a9cd6e694a5133aeb8ee4166e613c2bba85e6",
+      "bytes": 37436
+    }
+  },
+  "accepted": {
+    "original": {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/combined_prefix31_root_apply/accepted.tsv",
+      "sha256": "4cb32d331b990ff72226454a57665e0f0bf212392321045e81969dc0557632e1",
+      "bytes": 27672
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/stage_authority/build/research/names/naming-pass1/main_function_frontier_02/combined_prefix31_root_apply/accepted.tsv",
+      "sha256": "4cb32d331b990ff72226454a57665e0f0bf212392321045e81969dc0557632e1",
+      "bytes": 27672
+    }
+  },
+  "frozen_original": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/support_sources/src/main/Unit_ResolveAbilityProgressIndex.c",
+    "sha256": "dc1008aa12d82e1f8f85dac0983e1e3e64b4b5b1f7407568562a0f746c9ee8b1",
+    "bytes": 3347
+  },
+  "current_copy": {
+    "original": {
+      "path": "src/main/Unit_ResolveAbilityProgressIndex.c",
+      "sha256": "9fe2fd2b34f90e8cee9da82019413cb66fd23a8390292e3c8a5adb28b6f827b5",
+      "bytes": 3403
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/stage_sources/src/main/Unit_ResolveAbilityProgressIndex.c",
+      "sha256": "9fe2fd2b34f90e8cee9da82019413cb66fd23a8390292e3c8a5adb28b6f827b5",
+      "bytes": 3403
+    }
+  },
+  "edits": [
+    {
+      "byte": 138,
+      "old": "func_020cb0ac",
+      "new": "SystemData_GetRAbilityEntry"
+    },
+    {
+      "byte": 172,
+      "old": "func_020cb0fc",
+      "new": "SystemData_GetPAbilityEntry"
+    },
+    {
+      "byte": 910,
+      "old": "func_020cb0ac",
+      "new": "SystemData_GetRAbilityEntry"
+    },
+    {
+      "byte": 1330,
+      "old": "func_020cb0fc",
+      "new": "SystemData_GetPAbilityEntry"
+    }
+  ],
+  "inverse_exact": true,
+  "Root_current_native": {
+    "owner": "Unit_ResolveAbilityProgressIndex",
+    "path": "src/main/Unit_ResolveAbilityProgressIndex.c",
+    "sha256": "9fe2fd2b34f90e8cee9da82019413cb66fd23a8390292e3c8a5adb28b6f827b5",
+    "log_sha256": "3cddf59680948108483e5fb4fcdd7add727ff7bb32a52c0d7bd0104c28365333",
+    "exit_code": 0
+  },
+  "Root_current_native_log": {
+    "original": {
+      "path": "build/research/names/naming-pass1/main_function_frontier_02/combined_prefix31_root_apply/Unit_ResolveAbilityProgressIndex.match.txt",
+      "sha256": "3cddf59680948108483e5fb4fcdd7add727ff7bb32a52c0d7bd0104c28365333",
+      "bytes": 53
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/stage_authority/build/research/names/naming-pass1/main_function_frontier_02/combined_prefix31_root_apply/Unit_ResolveAbilityProgressIndex.match.txt",
+      "sha256": "3cddf59680948108483e5fb4fcdd7add727ff7bb32a52c0d7bd0104c28365333",
+      "bytes": 53
+    }
+  },
+  "all14owners_unchanged": [
+    {
+      "path": "src/main/ItemInfo_BeginSharedGraphicsLoad.c",
+      "sha256": "5e9f211fb17c4df4390412da0e426d6a7edf34cf7c087e0bb5b2646bbab7152f",
+      "bytes": 1081
+    },
+    {
+      "path": "src/main/ItemInfo_ClearItemIcon.c",
+      "sha256": "f3011baadfd99384c639623e8f4b6564d0e3e7e4debf42cb6f1b2893748c3a07",
+      "bytes": 334
+    },
+    {
+      "path": "src/main/ItemInfo_DrawItemStats.c",
+      "sha256": "edea91ae941e234331fc478e4f2ecd9921c469ab242d916e2aa697eb7744ea6f",
+      "bytes": 4442
+    },
+    {
+      "path": "src/main/ItemInfo_DrawNumber.c",
+      "sha256": "04b4f278ba1881b502c82011b23a5b950e1f2561d3e055396fc3b16964bf89bd",
+      "bytes": 1853
+    },
+    {
+      "path": "src/main/ItemInfo_DrawSprites.c",
+      "sha256": "bd3dc1f542442f1b2944972edc2753c8a2a17896a654b59ce744d78746fbf43a",
+      "bytes": 8982
+    },
+    {
+      "path": "src/main/ItemInfo_DrawUnitStats.c",
+      "sha256": "90b206f0f33da18d3c7e5aab34a2437345f149aae06be32f32b23cb6b26e2791",
+      "bytes": 4870
+    },
+    {
+      "path": "src/main/ItemInfo_LoadViewGraphics.c",
+      "sha256": "b95546b4f65108b67967f8dc37b56f57a3939560ab10d528cccfab00c1f8c05d",
+      "bytes": 6078
+    },
+    {
+      "path": "src/main/ItemInfo_PollSharedGraphicsLoad.c",
+      "sha256": "4f74adfa21594cbd3de6c044392fdf7c12501852219757389256d8dd68eb20f9",
+      "bytes": 980
+    },
+    {
+      "path": "src/main/ItemInfo_RebuildDetailContent.c",
+      "sha256": "a1665c7a8836d65b1b58c9acce60f8acc3ada38a94770194b657d10fcd0e57f9",
+      "bytes": 9431
+    },
+    {
+      "path": "src/main/ItemInfo_ReleaseSharedGraphics.c",
+      "sha256": "b5f9f49430c4f15cce12e3c43d6b6d7e33347f155e7e7b68792393e7bc73a398",
+      "bytes": 932
+    },
+    {
+      "path": "src/main/ItemInfo_ReleaseViewGraphics.c",
+      "sha256": "15f6fe316a6408f2b70430d6287aa90548e68cc4618d297bf9a3f917b2580f4a",
+      "bytes": 1776
+    },
+    {
+      "path": "src/main/ItemInfo_UploadAbilityProgressBar.c",
+      "sha256": "500771d15e851d609f5660117cee701ec476a468bb135e717b0e930b34d6beba",
+      "bytes": 2715
+    },
+    {
+      "path": "src/main/ItemInfo_UploadJobLabel.c",
+      "sha256": "d47dcd66d489946998887c41ad6b72dbfc0151c0a33d0e0cbbedeab50d7d5a67",
+      "bytes": 1432
+    },
+    {
+      "path": "src/main/ResourceHeap_InitDefaultLayout.c",
+      "sha256": "46ae9fc2e6f9d1e06af873775643b631bfe06ed15b7057d0325be2759d1072aa",
+      "bytes": 2707
+    }
+  ],
+  "semantics": "Only two complete-global identifiers in declarations and calls. Original eight-formal resolver and ignored ninth wrapper operand, zero-ID early return before output initialization, first-output limit and second raw compatibility output unchanged.",
+  "no_new_proposals_compilation_or_native_runs": true
+}

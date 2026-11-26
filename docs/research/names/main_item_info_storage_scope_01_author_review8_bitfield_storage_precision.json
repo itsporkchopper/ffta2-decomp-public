@@ -1,0 +1,30 @@
+{
+  "status": "EXPLICIT_SELECTED_VALUE_BITS_VERSUS_CARRIER_STORAGE",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/semantic_plan.tsv",
+    "sha256": "a7b8ca3adeb79c75154b7b2dbe2bdea60e6d8317f91bd52a3964f6537327aabc",
+    "bytes": 33115
+  },
+  "field_manifest": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/field_spans.json",
+    "sha256": "c0ca855448e4f9f5cc905ea343cc1a111cb34a851f95753c7c59b21e3af871e3",
+    "bytes": 145885
+  },
+  "target": {
+    "owner": "ItemInfo_RebuildDetailContent",
+    "scope": "field:F.b0",
+    "declaration_byte": 445,
+    "old": "b0",
+    "new": "abilityGroupId"
+  },
+  "selected_value_bit_range": [
+    0,
+    8
+  ],
+  "selected_value_bytes": 1,
+  "carrier_storage_bytes": 4,
+  "signed": true,
+  "meaning": "field_spans width_bytes=4 describes the unchanged ARM32 bitfield allocation carrier, not four bytes of selected semantic value. Only the declared signed eight-bit member is renamed. All other F policy bits and their original layout remain raw.",
+  "record_size_bytes": 4,
+  "no_source_map_or_layout_change": true
+}

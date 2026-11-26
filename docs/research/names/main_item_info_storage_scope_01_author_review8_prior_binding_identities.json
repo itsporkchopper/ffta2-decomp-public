@@ -1,0 +1,664 @@
+{
+  "status": "PASS_ALL24_PREVIOUS_BINDINGS_ACTUAL_CURRENT_IDENTITIES",
+  "Root_intersection_receipt": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/prior_map_owner_intersections.json",
+    "sha256": "4c8a3de86483a2e1ef56f9b161ef61e8cffa821b5d283b92c2c11df673aa28b9",
+    "bytes": 842
+  },
+  "prior_applied_maps56": 56,
+  "prior_primary_rows9072": 9072,
+  "actual24bindings": [
+    {
+      "prior_map": {
+        "path": "docs/research/names/heap_locals_02_map.tsv",
+        "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+        "bytes": 68426
+      },
+      "exact_prior_row": {
+        "function_symbol": "ResourceHeap_InitDefaultLayout",
+        "scope": "field:P.f0",
+        "old": "f0",
+        "new": "baseAddress",
+        "evidence": "Resource arena is8bytes{backing base,remainingBytes}; five0x14-byte resource heap descriptors and17pool pointer/count views use established region backend. Normal layout allocates0x29ee0/600nodes;compact allocates0x10a00/128nodes. Index3 pool/heap4 separately retained. No interpretation of unknown startup flag. P exclusively views arena here. E is reused as heap descriptor and region node,and descriptor size interior alias gResourceHeapSizes has same E.f0 as base; all E fields deliberately retained."
+      },
+      "current_owner": "ResourceHeap_InitDefaultLayout",
+      "current_scope": "field:P.baseAddress",
+      "current_spelling": "baseAddress",
+      "actual_live_declaration_row": [
+        "ResourceHeap_InitDefaultLayout",
+        "field:P.baseAddress",
+        "baseAddress",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/heap_locals_02_map.tsv",
+        "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+        "bytes": 68426
+      },
+      "exact_prior_row": {
+        "function_symbol": "ResourceHeap_InitDefaultLayout",
+        "scope": "field:P.f4",
+        "old": "f4",
+        "new": "remainingBytes",
+        "evidence": "Resource arena is8bytes{backing base,remainingBytes}; five0x14-byte resource heap descriptors and17pool pointer/count views use established region backend. Normal layout allocates0x29ee0/600nodes;compact allocates0x10a00/128nodes. Index3 pool/heap4 separately retained. No interpretation of unknown startup flag. P exclusively views arena here. E is reused as heap descriptor and region node,and descriptor size interior alias gResourceHeapSizes has same E.f0 as base; all E fields deliberately retained."
+      },
+      "current_owner": "ResourceHeap_InitDefaultLayout",
+      "current_scope": "field:P.remainingBytes",
+      "current_spelling": "remainingBytes",
+      "actual_live_declaration_row": [
+        "ResourceHeap_InitDefaultLayout",
+        "field:P.remainingBytes",
+        "remainingBytes",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/heap_locals_02_map.tsv",
+        "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+        "bytes": 68426
+      },
+      "exact_prior_row": {
+        "function_symbol": "ResourceHeap_InitDefaultLayout",
+        "scope": "local:ResourceHeap_InitDefaultLayout:line26",
+        "old": "e",
+        "new": "freeRegion",
+        "evidence": "Resource arena is8bytes{backing base,remainingBytes}; five0x14-byte resource heap descriptors and17pool pointer/count views use established region backend. Normal layout allocates0x29ee0/600nodes;compact allocates0x10a00/128nodes. Index3 pool/heap4 separately retained. No interpretation of unknown startup flag. P exclusively views arena here. E is reused as heap descriptor and region node,and descriptor size interior alias gResourceHeapSizes has same E.f0 as base; all E fields deliberately retained."
+      },
+      "current_owner": "ResourceHeap_InitDefaultLayout",
+      "current_scope": "local:ResourceHeap_InitDefaultLayout:line26",
+      "current_spelling": "freeRegion",
+      "actual_live_declaration_row": [
+        "ResourceHeap_InitDefaultLayout",
+        "local:ResourceHeap_InitDefaultLayout:line26",
+        "freeRegion",
+        "E *"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/heap_locals_02_map.tsv",
+        "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+        "bytes": 68426
+      },
+      "exact_prior_row": {
+        "function_symbol": "ResourceHeap_InitDefaultLayout",
+        "scope": "local:ResourceHeap_InitDefaultLayout:line31",
+        "old": "n",
+        "new": "entryCount",
+        "evidence": "Resource arena is8bytes{backing base,remainingBytes}; five0x14-byte resource heap descriptors and17pool pointer/count views use established region backend. Normal layout allocates0x29ee0/600nodes;compact allocates0x10a00/128nodes. Index3 pool/heap4 separately retained. No interpretation of unknown startup flag. P exclusively views arena here. E is reused as heap descriptor and region node,and descriptor size interior alias gResourceHeapSizes has same E.f0 as base; all E fields deliberately retained."
+      },
+      "current_owner": "ResourceHeap_InitDefaultLayout",
+      "current_scope": "local:ResourceHeap_InitDefaultLayout:line31",
+      "current_spelling": "entryCount",
+      "actual_live_declaration_row": [
+        "ResourceHeap_InitDefaultLayout",
+        "local:ResourceHeap_InitDefaultLayout:line31",
+        "entryCount",
+        "s16"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/heap_locals_02_map.tsv",
+        "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+        "bytes": 68426
+      },
+      "exact_prior_row": {
+        "function_symbol": "ResourceHeap_InitDefaultLayout",
+        "scope": "local:ResourceHeap_InitDefaultLayout:line32",
+        "old": "sz",
+        "new": "alignedPoolBytes",
+        "evidence": "Resource arena is8bytes{backing base,remainingBytes}; five0x14-byte resource heap descriptors and17pool pointer/count views use established region backend. Normal layout allocates0x29ee0/600nodes;compact allocates0x10a00/128nodes. Index3 pool/heap4 separately retained. No interpretation of unknown startup flag. P exclusively views arena here. E is reused as heap descriptor and region node,and descriptor size interior alias gResourceHeapSizes has same E.f0 as base; all E fields deliberately retained."
+      },
+      "current_owner": "ResourceHeap_InitDefaultLayout",
+      "current_scope": "local:ResourceHeap_InitDefaultLayout:line32",
+      "current_spelling": "alignedPoolBytes",
+      "actual_live_declaration_row": [
+        "ResourceHeap_InitDefaultLayout",
+        "local:ResourceHeap_InitDefaultLayout:line32",
+        "alignedPoolBytes",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "parameter:ItemInfo_UploadJobLabel",
+        "old": "sel0",
+        "new": "labelSlotIndex",
+        "evidence": "Actual current body, registered callers/callees and original ROM establish this operation-specific role. Owned vs equipped counts, hidden getter r0, five unit slots, ANY-nonzero selectability, job-label permutation and neutral icon categories retain their exact contracts; mixed-role and unknown values remain untouched."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "param:ItemInfo_UploadJobLabel",
+      "current_spelling": "labelSlotIndex",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "param:ItemInfo_UploadJobLabel",
+        "labelSlotIndex",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "parameter:ItemInfo_UploadJobLabel",
+        "old": "v",
+        "new": "jobLabelId",
+        "evidence": "Actual current body, registered callers/callees and original ROM establish this operation-specific role. Owned vs equipped counts, hidden getter r0, five unit slots, ANY-nonzero selectability, job-label permutation and neutral icon categories retain their exact contracts; mixed-role and unknown values remain untouched."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "param:ItemInfo_UploadJobLabel",
+      "current_spelling": "jobLabelId",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "param:ItemInfo_UploadJobLabel",
+        "jobLabelId",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "local:ItemInfo_UploadJobLabel:line16",
+        "old": "buf",
+        "new": "labelTexture",
+        "evidence": "Actual current body, registered callers/callees and original ROM establish this operation-specific role. Owned vs equipped counts, hidden getter r0, five unit slots, ANY-nonzero selectability, job-label permutation and neutral icon categories retain their exact contracts; mixed-role and unknown values remain untouched."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "local:ItemInfo_UploadJobLabel:line16",
+      "current_spelling": "labelTexture",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "local:ItemInfo_UploadJobLabel:line16",
+        "labelTexture",
+        "u8 *"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "local:ItemInfo_UploadJobLabel:line17",
+        "old": "t",
+        "new": "atlasIndex",
+        "evidence": "Actual current body, registered callers/callees and original ROM establish this operation-specific role. Owned vs equipped counts, hidden getter r0, five unit slots, ANY-nonzero selectability, job-label permutation and neutral icon categories retain their exact contracts; mixed-role and unknown values remain untouched."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "local:ItemInfo_UploadJobLabel:line17",
+      "current_spelling": "atlasIndex",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "local:ItemInfo_UploadJobLabel:line17",
+        "atlasIndex",
+        "s32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "local:ItemInfo_UploadJobLabel:line18",
+        "old": "g",
+        "new": "atlasLabel",
+        "evidence": "Actual current body, registered callers/callees and original ROM establish this operation-specific role. Owned vs equipped counts, hidden getter r0, five unit slots, ANY-nonzero selectability, job-label permutation and neutral icon categories retain their exact contracts; mixed-role and unknown values remain untouched."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "local:ItemInfo_UploadJobLabel:line18",
+      "current_spelling": "atlasLabel",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "local:ItemInfo_UploadJobLabel:line18",
+        "atlasLabel",
+        "u8 *"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "typedef:G1",
+        "old": "G1",
+        "new": "ItemInfoGraphicsView",
+        "evidence": "ItemInfo_PollSharedGraphicsLoad transfers the finished shared-character allocation into gItemInfoState+0xc. This bounded private view names only the existing member; unrelated prefix/tail remains opaque."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "type",
+      "current_spelling": "ItemInfoGraphicsView",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "type",
+        "ItemInfoGraphicsView",
+        "struct ItemInfoGraphicsView"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "field:G1.fc",
+        "old": "fc",
+        "new": "sharedGraphicsData",
+        "evidence": "ItemInfo_PollSharedGraphicsLoad transfers the finished shared-character allocation into gItemInfoState+0xc. This bounded private view names only the existing member; unrelated prefix/tail remains opaque."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "field:ItemInfoGraphicsView.sharedGraphicsData",
+      "current_spelling": "sharedGraphicsData",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "field:ItemInfoGraphicsView.sharedGraphicsData",
+        "sharedGraphicsData",
+        "u8 *"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "typedef:G2",
+        "old": "G2",
+        "new": "SpriteResourceView",
+        "evidence": "Actual MenuGraphics_FinishSpriteLoad/UploadSubObjTextures retain the sub-OBJ allocation offset at resource+0x1c; label uploader adds its selected byte offset. Existing pointer placeholder, partial view and allocation contract stay exact."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "type",
+      "current_spelling": "SpriteResourceView",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "type",
+        "SpriteResourceView",
+        "struct SpriteResourceView"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "field:G2.f1c",
+        "old": "f1c",
+        "new": "textureOffset",
+        "evidence": "Actual MenuGraphics_FinishSpriteLoad/UploadSubObjTextures retain the sub-OBJ allocation offset at resource+0x1c; label uploader adds its selected byte offset. Existing pointer placeholder, partial view and allocation contract stay exact."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "field:SpriteResourceView.textureOffset",
+      "current_spelling": "textureOffset",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "field:SpriteResourceView.textureOffset",
+        "textureOffset",
+        "u8 *"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_02111804",
+        "scope": "field:global:data_02132634.fc",
+        "old": "fc",
+        "new": "sharedGraphicsData",
+        "evidence": "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Whole descriptor clears0x24,resourceIDs40/2aandrequestflagbit2 unchanged;do not name unresolved descriptorfields1c/20/18."
+      },
+      "current_owner": "ItemInfo_BeginSharedGraphicsLoad",
+      "current_scope": "field:global:gItemInfoState.sharedGraphicsData",
+      "current_spelling": "sharedGraphicsData",
+      "actual_live_declaration_row": [
+        "ItemInfo_BeginSharedGraphicsLoad",
+        "field",
+        "sharedGraphicsData",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_02111804",
+        "scope": "field:global:data_02132634.f9c",
+        "old": "f9c",
+        "new": "sharedGraphicsActive",
+        "evidence": "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Whole descriptor clears0x24,resourceIDs40/2aandrequestflagbit2 unchanged;do not name unresolved descriptorfields1c/20/18."
+      },
+      "current_owner": "ItemInfo_BeginSharedGraphicsLoad",
+      "current_scope": "field:global:gItemInfoState.sharedGraphicsActive",
+      "current_spelling": "sharedGraphicsActive",
+      "actual_live_declaration_row": [
+        "ItemInfo_BeginSharedGraphicsLoad",
+        "field",
+        "sharedGraphicsActive",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_02111894",
+        "scope": "field:global:data_02132634.fc",
+        "old": "fc",
+        "new": "sharedGraphicsData",
+        "evidence": "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Two requestpolls,shortcircuit order,pointertransfer+clear and return1withoutactiveflagreset preserved."
+      },
+      "current_owner": "ItemInfo_PollSharedGraphicsLoad",
+      "current_scope": "field:global:gItemInfoState.sharedGraphicsData",
+      "current_spelling": "sharedGraphicsData",
+      "actual_live_declaration_row": [
+        "ItemInfo_PollSharedGraphicsLoad",
+        "field",
+        "sharedGraphicsData",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_02111894",
+        "scope": "field:global:data_02132634.f9c",
+        "old": "f9c",
+        "new": "sharedGraphicsActive",
+        "evidence": "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Two requestpolls,shortcircuit order,pointertransfer+clear and return1withoutactiveflagreset preserved."
+      },
+      "current_owner": "ItemInfo_PollSharedGraphicsLoad",
+      "current_scope": "field:global:gItemInfoState.sharedGraphicsActive",
+      "current_spelling": "sharedGraphicsActive",
+      "actual_live_declaration_row": [
+        "ItemInfo_PollSharedGraphicsLoad",
+        "field",
+        "sharedGraphicsActive",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_02111894",
+        "scope": "field:global:data_02132abc.f18",
+        "old": "f18",
+        "new": "graphicsData",
+        "evidence": "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Two requestpolls,shortcircuit order,pointertransfer+clear and return1withoutactiveflagreset preserved."
+      },
+      "current_owner": "ItemInfo_PollSharedGraphicsLoad",
+      "current_scope": "field:global:gItemInfoSharedCharacterLoad.graphicsData",
+      "current_spelling": "graphicsData",
+      "actual_live_declaration_row": [
+        "ItemInfo_PollSharedGraphicsLoad",
+        "field",
+        "graphicsData",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_02111900",
+        "scope": "field:G.fc",
+        "old": "fc",
+        "new": "sharedGraphicsData",
+        "evidence": "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Clearactive,releasebothrequests,freepayload,clearpointerexactorder;no double-release or ownershiprepair."
+      },
+      "current_owner": "ItemInfo_ReleaseSharedGraphics",
+      "current_scope": "field:G.sharedGraphicsData",
+      "current_spelling": "sharedGraphicsData",
+      "actual_live_declaration_row": [
+        "ItemInfo_ReleaseSharedGraphics",
+        "field:G.sharedGraphicsData",
+        "sharedGraphicsData",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_02111900",
+        "scope": "field:G.f9c",
+        "old": "f9c",
+        "new": "sharedGraphicsActive",
+        "evidence": "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Clearactive,releasebothrequests,freepayload,clearpointerexactorder;no double-release or ownershiprepair."
+      },
+      "current_owner": "ItemInfo_ReleaseSharedGraphics",
+      "current_scope": "field:G.sharedGraphicsActive",
+      "current_spelling": "sharedGraphicsActive",
+      "actual_live_declaration_row": [
+        "ItemInfo_ReleaseSharedGraphics",
+        "field:G.sharedGraphicsActive",
+        "sharedGraphicsActive",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_02111900",
+        "scope": "local:func_02111900:line13",
+        "old": "g",
+        "new": "state",
+        "evidence": "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Clearactive,releasebothrequests,freepayload,clearpointerexactorder;no double-release or ownershiprepair."
+      },
+      "current_owner": "ItemInfo_ReleaseSharedGraphics",
+      "current_scope": "local:ItemInfo_ReleaseSharedGraphics:line13",
+      "current_spelling": "state",
+      "actual_live_declaration_row": [
+        "ItemInfo_ReleaseSharedGraphics",
+        "local:ItemInfo_ReleaseSharedGraphics:line13",
+        "state",
+        "G *"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/menu_locals_01_map.tsv",
+        "sha256": "9dd0fc9cc3b40996b295e0f3f99002603d7fad9ffdbc15f9055ce9450e74a8cd",
+        "bytes": 150480
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_0210de1c",
+        "scope": "parameter:func_0210de1c",
+        "old": "idx",
+        "new": "iconSlot",
+        "evidence": "Independently corrected Game05 TSV05e689f0220c9e734660e6be6ce83b65a34e38a64592d8b5c0c0d4e264b7e582;47 accepted operations with current15e92cf9 source/ROM/ABI proof. Scoped identifiers only;types,expressions,prototypes,macros,declaration order,padding,flags and raw selectors remain exact. ItemInfohasseven0x80bytesubBGcharacterslots;slot6usesBG1,othersBG3. RendererusesrealitemIDsandpaletteindexwithfourtilesandtwotilemaprows. Originalzeroitemcaseclears,allsignednessandnumericBG/transferconstantsunchanged. Queueszeroiconblocktoselectedslot;unnamedglobaloffsetarraynotrenamedasowner."
+      },
+      "current_owner": "ItemInfo_ClearItemIcon",
+      "current_scope": "param:ItemInfo_ClearItemIcon",
+      "current_spelling": "iconSlot",
+      "actual_live_declaration_row": [
+        "ItemInfo_ClearItemIcon",
+        "param:ItemInfo_ClearItemIcon",
+        "iconSlot",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/menu_locals_01_map.tsv",
+        "sha256": "9dd0fc9cc3b40996b295e0f3f99002603d7fad9ffdbc15f9055ce9450e74a8cd",
+        "bytes": 150480
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_0210de1c",
+        "scope": "parameter:func_0210de1c",
+        "old": "a",
+        "new": "bgIndex",
+        "evidence": "Independently corrected Game05 TSV05e689f0220c9e734660e6be6ce83b65a34e38a64592d8b5c0c0d4e264b7e582;47 accepted operations with current15e92cf9 source/ROM/ABI proof. Scoped identifiers only;types,expressions,prototypes,macros,declaration order,padding,flags and raw selectors remain exact. ItemInfohasseven0x80bytesubBGcharacterslots;slot6usesBG1,othersBG3. RendererusesrealitemIDsandpaletteindexwithfourtilesandtwotilemaprows. Originalzeroitemcaseclears,allsignednessandnumericBG/transferconstantsunchanged. Queueszeroiconblocktoselectedslot;unnamedglobaloffsetarraynotrenamedasowner."
+      },
+      "current_owner": "ItemInfo_ClearItemIcon",
+      "current_scope": "param:ItemInfo_ClearItemIcon",
+      "current_spelling": "bgIndex",
+      "actual_live_declaration_row": [
+        "ItemInfo_ClearItemIcon",
+        "param:ItemInfo_ClearItemIcon",
+        "bgIndex",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    }
+  ],
+  "prior_full4maps": [
+    {
+      "original": {
+        "path": "docs/research/names/heap_locals_02_map.tsv",
+        "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+        "bytes": 68426
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_maps/docs/research/names/heap_locals_02_map.tsv",
+        "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+        "bytes": 68426
+      }
+    },
+    {
+      "original": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_maps/docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      }
+    },
+    {
+      "original": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_maps/docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      }
+    },
+    {
+      "original": {
+        "path": "docs/research/names/menu_locals_01_map.tsv",
+        "sha256": "9dd0fc9cc3b40996b295e0f3f99002603d7fad9ffdbc15f9055ce9450e74a8cd",
+        "bytes": 150480
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_maps/docs/research/names/menu_locals_01_map.tsv",
+        "sha256": "9dd0fc9cc3b40996b295e0f3f99002603d7fad9ffdbc15f9055ce9450e74a8cd",
+        "bytes": 150480
+      }
+    }
+  ],
+  "all_retained": true,
+  "no_new_binding_rows_or_proposals": true
+}

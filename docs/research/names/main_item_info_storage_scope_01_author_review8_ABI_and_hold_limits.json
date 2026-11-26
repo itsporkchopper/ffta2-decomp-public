@@ -1,0 +1,56 @@
+{
+  "status": "BOUNDED_SUPPORTED_ROLES_WITH_RAW_ABI_STORAGE_AND_POLICY_RETAINED",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/semantic_plan.tsv",
+    "sha256": "a7b8ca3adeb79c75154b7b2dbe2bdea60e6d8317f91bd52a3964f6537327aabc",
+    "bytes": 33115
+  },
+  "complete_sources": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/complete_models_and_ROM.json",
+    "sha256": "3356cd3836a6af0417aac6c11cf1238e324310e074cbc6568dcc302ec7af8adc",
+    "bytes": 206254
+  },
+  "prior_identities": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_binding_identities.json",
+    "sha256": "f0b5849bdfb8be94d8035303aafe37b9ab247e63f908a03ac199d2763cb2db13",
+    "bytes": 39281
+  },
+  "noops": [
+    "ItemInfo_ClearItemIcon",
+    "ItemInfo_PollSharedGraphicsLoad",
+    "ItemInfo_UploadJobLabel"
+  ],
+  "noops_reason": {
+    "ItemInfo_ClearItemIcon": "Both owner parameters already accepted; external prototype operands are outside this owner scope.",
+    "ItemInfo_PollSharedGraphicsLoad": "All three proved shared-data/active/graphicsData member bindings already accepted; unused view members remain raw.",
+    "ItemInfo_UploadJobLabel": "Nine prior bindings accepted. Remaining sel is a useful slot-to-byte-offset selector; no forced rename."
+  },
+  "holds": {
+    "ResourceHeap_E": "Same E record is used for heap descriptor, allocated free-region node, and size-interior alias. f0/f4/f8/fc/f10 cannot receive one uniform role across these bases. All E spellings remain.",
+    "GraphicsLoadWordsAccess_w": "Entire u32 w[10] remains raw: the same private type addresses physical 36-byte and 40-byte owners and interior aliases. Type name is a word access view, not an asserted whole owner extent.",
+    "coordinates": "No selected naming of partial coordinate arrays, file-controlled positions span, comparison storage tail or coordinate-containing BSS owner. Local eight-stat array naming does not name the comparison global.",
+    "learning_row_unknowns": "Raw bytes +6/+7 and combined six-byte tail in Rebuild E12 remain unchanged. Byte-array pointer carriers stay arrays. No compatibility byte enum or special-item-family taxonomy.",
+    "query_policy": "Only signed F.b0 bits0..7 has proved abilityGroupId identity. F.b1/p24/p25/z/w/u and all B5 bitfields remain raw. No replacement enum values.",
+    "unused_state": "Unaccessed ItemInfo fields, mixed pad arrays, DrawSprites S.f8 selector, Rebuild unused E12*e and G.f20 remain raw.",
+    "mixed_temporaries": "DrawSprites p traverses progress-byte targets and twelve-byte learning rows, v1 carries coordinates and different numeric properties; UploadBar start changes from tile index to absolute word address. All stay raw."
+  },
+  "ABI": {
+    "progress_resolver": "Wrapper passes nine operands while actual complete resolver has eight formals. The ninth is not a mode contract. Resolver abilityId==0 returns before clearing outputs; first output is a learning limit only along existing paths. Second output remains raw compatibility-dependent. No prototype or initialization fix.",
+    "learning_rows": "Builder clears rowCount*12 and visits three item entries; byte learningLimit and progress truncations retained. Pointer encoded as u32 or four u8 bytes as originally declared.",
+    "DrawSubSprites": "Actual receiver has s8 starting index/u8 dx,dy, s32 palette override and returns original start index as u8; heterogeneous caller prototypes and narrowing retained.",
+    "DrawNumber": "Existing s16 negation, unsigned division/remainder carrier, byte digit counters, maxDigits bounds, overflow glyph/clamp and signed palette overwrite order retained.",
+    "UploadBar": "Existing signed quotient from unsigned intermediates, unchecked nonstandard input arithmetic, low-bit masks, template copy versus queue/free lifetimes retained; no divisibility/range guarantee.",
+    "graphics": "Yield callback fn(u32) called with1, no callback signature repair. Load flags written at routine end indicate existing active state only, not individual allocation/finish success.",
+    "heap": "No allocator signature, descriptor/list-node extent, pool selector or startup-flag interpretation is changed."
+  },
+  "macros": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/macro_capture_plan.json",
+    "sha256": "70480d303d942cb19da611a58f1526724362c6a50aeebcb38f1bf34df9bddb93",
+    "bytes": 11063
+  },
+  "bitfield_precision": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/bitfield_storage_precision.json",
+    "sha256": "4a030b6c27eca0bfc1a2878de07a6e0bbe2e3893d78782e437b6c07cd756c28e",
+    "bytes": 1164
+  }
+}

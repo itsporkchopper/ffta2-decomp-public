@@ -1,0 +1,162 @@
+{
+  "status": "FROZEN_AUTHOR172_FINAL_ENCLOSURE_FOR_INDEPENDENT_PEER",
+  "core": {
+    "semantic_plan.tsv": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/semantic_plan.tsv",
+      "sha256": "a7b8ca3adeb79c75154b7b2dbe2bdea60e6d8317f91bd52a3964f6537327aabc",
+      "bytes": 33115
+    },
+    "semantic_plan.json": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/semantic_plan.json",
+      "sha256": "dc4933203358aafa5274f059703b82ba9f538098ff705edbc57dc647604f7229",
+      "bytes": 148125
+    },
+    "initial_capture.json": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/initial_capture.json",
+      "sha256": "94c8faa65d68e3f77aff10a134b0d414ad119954908111afedc73ff5066fb4a9",
+      "bytes": 21114
+    },
+    "prior_binding_identities.json": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_binding_identities.json",
+      "sha256": "f0b5849bdfb8be94d8035303aafe37b9ab247e63f908a03ac199d2763cb2db13",
+      "bytes": 39281
+    },
+    "field_spans.json": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/field_spans.json",
+      "sha256": "c0ca855448e4f9f5cc905ea343cc1a111cb34a851f95753c7c59b21e3af871e3",
+      "bytes": 145885
+    },
+    "declaration_accounting.json": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/declaration_accounting.json",
+      "sha256": "855db1dd3ba9a5fb475b870ba29b630ac2e2a9f63de5b6793151f7080bd88059",
+      "bytes": 215787
+    },
+    "macro_capture_plan.json": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/macro_capture_plan.json",
+      "sha256": "70480d303d942cb19da611a58f1526724362c6a50aeebcb38f1bf34df9bddb93",
+      "bytes": 11063
+    },
+    "bitfield_storage_precision.json": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/bitfield_storage_precision.json",
+      "sha256": "4a030b6c27eca0bfc1a2878de07a6e0bbe2e3893d78782e437b6c07cd756c28e",
+      "bytes": 1164
+    },
+    "ABI_and_hold_limits.json": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/ABI_and_hold_limits.json",
+      "sha256": "bd50a22b1bc3cb831a067fcb671fb2a2ed0a7cac7ed58be81a6c8c55aa52935c",
+      "bytes": 4804
+    },
+    "main24_resolver_stage_bridge.json": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/main24_resolver_stage_bridge.json",
+      "sha256": "d260bc1ce3959c324175d0f839fc10618e47a576a341ce8d0db10e914a294f12",
+      "bytes": 6318
+    },
+    "prior_receiver_reuse.json": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_receiver_reuse.json",
+      "sha256": "10d384fccbb0350a25d5d03236643569aaddefb24976907b0159aa7f6a9de9cf",
+      "bytes": 44494
+    },
+    "complete_models_and_ROM.json": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/complete_models_and_ROM.json",
+      "sha256": "3356cd3836a6af0417aac6c11cf1238e324310e074cbc6568dcc302ec7af8adc",
+      "bytes": 206254
+    },
+    "full_prior_binding_history.json": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/full_prior_binding_history.json",
+      "sha256": "201365cafb432504d2c29a36a6d8eac6dcd87b28477ac9558ef20b3263f6957b",
+      "bytes": 40954
+    },
+    "prepared_core.json": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prepared_core.json",
+      "sha256": "98cec35b7d7aa3609c7d0f6afcf4ceb4a5661a1cbaf7be5d99fa154c876499a4",
+      "bytes": 3116
+    },
+    "Root_scratch_projection.json": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_scratch_projection.json",
+      "sha256": "d4f96577bfc64894b51712ce22a2dd0d28861731e21d470b8c9554652a6d9d49",
+      "bytes": 131595
+    },
+    "final_evidence.md": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/final_evidence.md",
+      "sha256": "1a780f73f23a22166851674a5af5eeb38fe376f667cd3130ee67eff16342ade1",
+      "bytes": 2988
+    },
+    "report.md": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/report.md",
+      "sha256": "5a938d986bc21fb5d7e892bec02b783a5a1869447a2844fad8e624ecef403c0b",
+      "bytes": 1601
+    },
+    "validation.json": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/validation.json",
+      "sha256": "afef958f71332a0cefc732601559d73f3743b21a39a2f8eb29fa9fbba786d578",
+      "bytes": 1679
+    },
+    "requirements.json": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/requirements.json",
+      "sha256": "9f0f27b7fff71bbe31b22267b961d061490d636f71d5229238adab450c0b8ec7",
+      "bytes": 4834
+    }
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/inventory.tsv",
+    "sha256": "a7dd5fbbc74884a845173b31fcb25f52e83d4f33766d5bb28044cbdb78d33523",
+    "bytes": 47445
+  },
+  "artifact_count": 220,
+  "map_sha256": "a7b8ca3adeb79c75154b7b2dbe2bdea60e6d8317f91bd52a3964f6537327aabc",
+  "Root_check_receipt_sha256": "6e5c13de9e4cb755fcadcc0079549b8404c7a6b32f1302e8fb04af2e43392f3c",
+  "Root_check_receipt": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/receipt.json",
+    "sha256": "6e5c13de9e4cb755fcadcc0079549b8404c7a6b32f1302e8fb04af2e43392f3c",
+    "bytes": 4283
+  },
+  "counts": {
+    "status": "PASS_AUTHOR_PACKET_READY_FOR_INDEPENDENT_FINAL_REVIEW",
+    "map_sha256": "a7b8ca3adeb79c75154b7b2dbe2bdea60e6d8317f91bd52a3964f6537327aabc",
+    "Root_check_receipt_sha256": "6e5c13de9e4cb755fcadcc0079549b8404c7a6b32f1302e8fb04af2e43392f3c",
+    "Root_actual_rebind_exit_code": 0,
+    "Root_actual_session": 40095,
+    "observations": 632,
+    "prior_bindings_retained": 24,
+    "primary": 172,
+    "types": 26,
+    "fields": 61,
+    "field_parents": 23,
+    "locals": 67,
+    "params": 18,
+    "physical_tags": 0,
+    "productive": 11,
+    "noops": 3,
+    "identifier_edits": 830,
+    "macro_definition_identifier_edits": 11,
+    "source_macro_definitions": 5,
+    "header_macro_definitions": 4,
+    "private_type_captures": 0,
+    "complete_models": 38,
+    "original_images": 21,
+    "qualified_outgoing": 522,
+    "source_and_ABI_limits": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/ABI_and_hold_limits.json",
+      "sha256": "bd50a22b1bc3cb831a067fcb671fb2a2ed0a7cac7ed58be81a6c8c55aa52935c",
+      "bytes": 4804
+    },
+    "bitfield_precision": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/bitfield_storage_precision.json",
+      "sha256": "4a030b6c27eca0bfc1a2878de07a6e0bbe2e3893d78782e437b6c07cd756c28e",
+      "bytes": 1164
+    },
+    "Root_scratch_projection": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_scratch_projection.json",
+      "sha256": "d4f96577bfc64894b51712ce22a2dd0d28861731e21d470b8c9554652a6d9d49",
+      "bytes": 131595
+    },
+    "author_new_compiler_native_rebind_Git_cache_production_actions": 0,
+    "independent_final_approval_pending": true
+  },
+  "independent_outputs_excluded": true,
+  "author_production_actions": 0,
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

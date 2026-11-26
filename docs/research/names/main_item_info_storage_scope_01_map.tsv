@@ -1,0 +1,173 @@
+function_symbol	scope	old	new	evidence
+ItemInfo_BeginSharedGraphicsLoad	field:global:gItemInfoSharedCharacterLoad.f1c	f1c	characterOffset	Signed offset at +0x1c initialized to -1 before character-load processing, matching complete character upload/release receiver contract. Whole declared member only; raw neighboring members remain.
+ItemInfo_BeginSharedGraphicsLoad	field:global:data_02132b08.f18	f18	paletteOffset	Signed palette offset +0x18 initialized to -1; UploadSubObjPalette gates it and records the selected destination offset. Whole declared member only; raw neighboring members remain.
+ItemInfo_BeginSharedGraphicsLoad	field:global:data_02132b08.f1c	f1c	heapId	Word +0x1c receives 5 and is the resource loader heap selector under its existing raw flag branch; no ownership/range assertion. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawItemStats	type	E8	SpriteListEntryAccess	Eight-byte access stride used for the sprite-list array; its individual misdeclared/raw members are not renamed. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_DrawItemStats	type	E12	ItemAbilityLearningRowAccess	Exact twelve-byte output stride of ItemAbility_BuildLearningRows. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_DrawItemStats	field:global:gItemInfoState.h4	h4	itemId	Halfword +4 is range-checked 1..0x19b and passed to ItemData_GetRecord and ItemAbility_BuildLearningRows. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawItemStats	field:global:gItemInfoSpriteLoad.fc	fc	spriteLists	Pointer +0xc indexes eight-byte sprite-list descriptors consumed by DrawSubSprites/DrawSubSpriteRange. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawItemStats	field:E12.pad	pad	progressPointerBytes	All four bytes at +0 are the row producer progress-pointer word, retained as the existing byte-array representation. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawItemStats	field:E12.h4	h4	abilityId	Halfword +4 is emitted from the item ability list and consumed by the icon/message lookup. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawItemStats	field:E12.p8	p8	hasProgressPointer	Producer clears each row then sets byte +8 to 1 exactly when its progress pointer is nonnull. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawItemStats	field:E12.b9	b9	jobLabelId	Producer copies the item label byte to +9; UploadJobLabel consumes it. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawItemStats	field:E12.ba	ba	learningLimit	Producer stores the resolver learning-limit output truncated to byte +0xa; invalid branches and zero remain possible. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawItemStats	field:E12.pb	pb	packedProgress	Producer copies the complete progress byte to +0xb, including high bit 0x80 and low-seven-bit numeric content; no policy enum. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawItemStats	local:ItemInfo_DrawItemStats:line34	e	learningRows	Three twelve-byte rows are completely cleared and populated by the certified item-ability row builder.
+ItemInfo_DrawItemStats	local:ItemInfo_DrawItemStats:line35	p	itemRecord	ItemData_GetRecord result after exact item validity checks; its stat-byte identities stay raw.
+ItemInfo_DrawItemStats	local:ItemInfo_DrawItemStats:line36	v	statValue	Numeric stat operand rendered from item bytes and the existing conditional save-variable additions.
+ItemInfo_DrawItemStats	local:ItemInfo_DrawItemStats:line37	ok	itemIdValid	Exact result of item ID nonzero and less-than-0x19c checks.
+ItemInfo_DrawItemStats	local:ItemInfo_DrawItemStats:line39	w	cachedMessageIds	Pointer to the existing detail cached-message-ID array passed by matching text slot.
+ItemInfo_DrawItemStats	local:ItemInfo_DrawItemStats:line40	q	learningRow	Pointer to one twelve-byte learningRows entry.
+ItemInfo_DrawItemStats	local:ItemInfo_DrawItemStats:line41	r8	abilityIconIndex	Result of ItemInfo_GetAbilityIconIndex used as the sprite-list index.
+ItemInfo_DrawItemStats	local:ItemInfo_DrawItemStats:line42	n	learningRowCount	Count returned by ItemAbility_BuildLearningRows; subsequent text loop still visits exactly three slots.
+ItemInfo_DrawNumber	type	G	SpriteListPointerAccess	Partial record accesses only the sprite-list pointer at +0xc. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_DrawNumber	field:G.fc	fc	spriteLists	Pointer carrier +0xc addresses the sprite descriptor table; integer representation retained. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawNumber	param:ItemInfo_DrawNumber	a	signedMode	Nonzero selects zero suppression, sign-sensitive palette adjustment and sign glyph branches; no Boolean normalization. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_DrawNumber	param:ItemInfo_DrawNumber	b	value	Existing signed-16 number, including its in-place negation and clamp behavior. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_DrawNumber	param:ItemInfo_DrawNumber	c	maxDigits	Unsigned bound compared against the existing byte digit loop counter. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_DrawNumber	param:ItemInfo_DrawNumber	d	rightX	X origin minus digitSpacing times digit index, narrowed at each draw call. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_DrawNumber	param:ItemInfo_DrawNumber	e	y	Y operand forwarded to each sprite draw. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_DrawNumber	param:ItemInfo_DrawNumber	f	digitSpacing	Spacing multiplied by the digit index for the X coordinate. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_DrawNumber	param:ItemInfo_DrawNumber	g	showLeadingZeros	Raw nonzero test allows a digit below its decimal place threshold. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_DrawNumber	param:ItemInfo_DrawNumber	h	glyphBankSelector	Raw zero/nonzero choice of glyph-base indices 0xe and 4; no font or resource identity claim. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_DrawNumber	param:ItemInfo_DrawNumber	i	paletteOverride	DrawSubSprites palette-override operand; signed mode can overwrite it with 5 or 6. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_DrawNumber	param:ItemInfo_DrawNumber	j	priority	DrawSubSprites priority operand retained at full original width. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_DrawNumber	param:ItemInfo_DrawNumber	k	useOverflowGlyphs	Raw nonzero branch draws repeated overflow descriptors for value above 999 instead of clamping. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_DrawNumber	local:ItemInfo_DrawNumber:line12	base	glyphBaseIndex	Selects 4 or 0xe, then adds the computed digit before multiplying by descriptor stride eight.
+ItemInfo_DrawNumber	local:ItemInfo_DrawNumber:line13	n	digitIndex	Existing byte position counter from the rightmost decimal digit.
+ItemInfo_DrawNumber	local:ItemInfo_DrawNumber:line14	m	powerIndex	Existing byte counter multiplying decimalPower by ten.
+ItemInfo_DrawNumber	local:ItemInfo_DrawNumber:line15	pw	decimalPower	Starts at ten and is multiplied by ten once per lower digit position; all wrapping arithmetic preserved.
+ItemInfo_DrawSprites	type	G	ItemInfoAbilityDisplayAccess	Partial ItemInfo state view for paging, ability progress arrays and the saved OAM starting index. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_DrawSprites	type	S	ItemInfoDetailPanelAccess	Detail panel mode and signed coordinate access view; opaque +8 selector retained. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_DrawSprites	type	T	SpriteListPointerAccess	Partial record accesses the pointer at +0xc. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_DrawSprites	type	P0	AbilityProgressByteAccess	One-byte pointer target carrying the original progress bits. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_DrawSprites	type	E	ItemAbilityLearningRowAccess	Exact twelve-byte item-ability learning-row view. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_DrawSprites	field:G.b0	b0	pageIndex	Byte +0 used in pageIndex*6 + row index. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:G.b1	b1	pageCount	Byte +1 computed by RebuildDetailContent from row count; this consumer tests greater than one. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:G.h2	h2	abilityRowCount	Halfword +2 is Unit_BuildAbilityRows returned count and the original loop bound, including its read-before-i>=6 ordering. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:G.h4	h4	itemId	Halfword +4 passed to the item-ability row builder. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:G.f10	f10	abilityProgressPointers	Four-byte array pointer +0x10 populated with progress-pointer results per ability row. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:G.f14	f14	unit	Original word +0x14 passed unchanged to Unit_GetProperty and ability-row APIs. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:G.f18	f18	abilityProgressLimits	Four-byte array pointer +0x18 receives the resolver first output per row; output initialization quirks retained. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:G.f1c	f1c	abilityGroupSelector	Raw signed selector +0x1c controls ability query and icon group branches; no gameplay enum. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:G.b98	b98	firstDetailOamIndex	Signed byte +0x98 stores the first detail DrawSubSprites returned starting OAM index, which the certified receiver returns unchanged as u8. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:S.f0	f0	detailMode	Full signed mode word selects this existing rendering switch; raw values unchanged. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:S.fc	fc	x	Signed coordinate +0xc added to rendered local offsets and narrowed by receiver ABI. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:S.fe	fe	y	Signed coordinate +0xe added to rendered local offsets and narrowed by receiver ABI. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:T.f0c	f0c	spriteLists	Pointer +0xc indexes eight-byte sprite-list descriptors. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:P0.b0	b0	packedProgress	Exact one-byte progress target; original high-bit test and full-byte bar call retained. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:E.pad0	pad0	progressPointerBytes	All four bytes +0 are the producer progress-pointer word, without changing the byte-array representation. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:E.h4	h4	abilityId	Halfword +4 consumed by ability icon lookup. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:E.b8	b8	hasProgressPointer	Producer cleared-row byte +8 becomes 1 exactly for a nonnull progress pointer. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:E.b9	b9	jobLabelId	Producer label byte +9 consumed by UploadJobLabel. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:E.ba	ba	learningLimit	Byte +0xa is the truncated resolver first output and bar/display bound. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	field:E.bb	bb	packedProgress	Byte +0xb retains both high flag bit and low numeric progress bits. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawSprites	param:ItemInfo_DrawSprites	a	refreshOamRange	Nonzero gates initial OAM clearing and final queueing; sprite drawing also occurs when zero. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_DrawSprites	local:ItemInfo_DrawSprites:line36	buf	learningRows	All 36 bytes form three exact twelve-byte row-builder outputs.
+ItemInfo_DrawSprites	local:ItemInfo_DrawSprites:line37	n	learningRowCount	Exact item-ability builder returned count.
+ItemInfo_DrawSprites	local:ItemInfo_DrawSprites:line38	v2	barDenominator	Unit properties 0x1e and 0x20 used as the respective numeric bar denominators; no intrinsic stat label.
+ItemInfo_DrawSprites	local:ItemInfo_DrawSprites:line42	k	abilityIconIndex	Result of the exact ability-icon mapping.
+ItemInfo_DrawSprites	local:ItemInfo_DrawSprites:line43	q	learningLimit	Value read from the per-row resolver-limit array.
+ItemInfo_DrawSprites	local:ItemInfo_DrawSprites:line49	rr	firstOamIndex	DrawSubSprites returns its original starting index, then stored into the state byte.
+ItemInfo_DrawSprites	local:ItemInfo_DrawSprites:line64	kk	rowIndex	Signed byte-derived row index used only for the conditional single descriptor Y placement.
+ItemInfo_DrawSprites	local:ItemInfo_DrawSprites:line72	kk	abilityGroupIconIndex	Raw ability group selector chooses icon index 1, 2 or 3; no gameplay/category identity.
+ItemInfo_DrawUnitStats	type	E	ItemStatFieldsAccess	Item record byte-prefix access; all individual stat identities stay raw. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_DrawUnitStats	type	G	ItemInfoUnitStatAccess	Partial state access for item ID and unit word. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_DrawUnitStats	type	T	SpriteListPointerAccess	Partial sprite-load pointer access. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_DrawUnitStats	type	L	UnitStatsScratch	Twenty-byte local scratch: two u16 ability sums plus eight existing s16 equipment-stat carriers. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_DrawUnitStats	field:G.h4	h4	itemId	Halfword +4 range-checked and used for ItemData_GetRecord. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawUnitStats	field:G.f14	f14	unit	Word +0x14 passed to Unit APIs unchanged. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawUnitStats	field:T.f0c	f0c	spriteLists	Pointer +0xc indexes sprite-list descriptors. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawUnitStats	field:L.a0	a0	learningProgressSum	First u16 output of complete Unit_SummarizeAbilityGroupLearning, including wrapping and its special-group branch. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawUnitStats	field:L.a1	a1	learningLimitSum	Second u16 output of the same certified summarizer; zero and division behavior retained. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawUnitStats	field:L.b	b	equipmentStats	Whole eight-element s16 array receives the complete 16-byte equipment-stat output, and later the existing comparison differences; representation and per-index meanings unchanged. Whole declared member only; raw neighboring members remain.
+ItemInfo_DrawUnitStats	local:ItemInfo_DrawUnitStats:line47	l	statScratch	Local sum pair and eight-stat array, including BUF/DLT macro free captures.
+ItemInfo_DrawUnitStats	local:ItemInfo_DrawUnitStats:line48	e	itemRecord	ItemData_GetRecord result used through the existing stat-byte view and BLK macro.
+ItemInfo_DrawUnitStats	local:ItemInfo_DrawUnitStats:line49	v	renderValue	Numeric display/glyph operand reused for exact existing property and item-byte operations.
+ItemInfo_DrawUnitStats	local:ItemInfo_DrawUnitStats:line50	w	scaledValue	Intermediate signed value multiplied by 0x45 for the existing render coordinate.
+ItemInfo_DrawUnitStats	local:ItemInfo_DrawUnitStats:line51	o	unit	Unit word passed to the summarizer and property query.
+ItemInfo_DrawUnitStats	local:ItemInfo_DrawUnitStats:line52	h	itemId	Item ID checked before fetching the item record.
+ItemInfo_DrawUnitStats	local:ItemInfo_DrawUnitStats:line58	t	statValue	Block-local Unit property 0xe numeric render operand, with no intrinsic stat label.
+ItemInfo_DrawUnitStats	local:ItemInfo_DrawUnitStats:line95	d	comparisonStats	Pointer to the comparison storage prefix used at eight s16 indices by DLT; no whole-global extent claim.
+ItemInfo_LoadViewGraphics	type	W	GraphicsLoadWordsAccess	Raw word-array access reused across distinct 36-byte and 40-byte load owners; the whole w[10] member stays raw and does not assert owner extent. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_LoadViewGraphics	type	O	YieldCallbackAccess	Partial record containing the exact +0xc one-argument callback. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_LoadViewGraphics	type	G6	ItemInfoGraphicsStateAccess	Partial shared-data and view-active state access. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_LoadViewGraphics	field:O.fn	fn	yieldCallback	Repeated exact one-argument callback call with value 1 while polling resources; no scheduler or ownership guarantee. Whole declared member only; raw neighboring members remain.
+ItemInfo_LoadViewGraphics	field:G6.fc	fc	sharedGraphicsData	Word +0xc takes shared character payload and later is released through the matching view release routine. Whole declared member only; raw neighboring members remain.
+ItemInfo_LoadViewGraphics	field:G6.f3c	f3c	viewGraphicsActive	Word +0x3c set to 1 at this routine end and cleared by ReleaseViewGraphics; not a per-resource success or allocation guarantee. Whole declared member only; raw neighboring members remain.
+ItemInfo_LoadViewGraphics	param:ItemInfo_LoadViewGraphics	sel	viewSelector	Raw 0/1 selector chooses tilemap source and gates stat-tilemap extraction; other values remain untouched. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_LoadViewGraphics	param:ItemInfo_LoadViewGraphics	o	yieldContext	Pointer containing the +0xc callback invoked unchanged with argument 1. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_LoadViewGraphics	local:ItemInfo_LoadViewGraphics:line46	m	tilemapRow	Thirteen-row copy counter, eight bytes copied from each source row.
+ItemInfo_LoadViewGraphics	local:ItemInfo_LoadViewGraphics:line47	base	tilemapData	BG2 pointer or prior loaded tilemap payload used as the copy source.
+ItemInfo_LoadViewGraphics	local:ItemInfo_LoadViewGraphics:line48	off	resourceByteOffset	Index multiplied by existing 0x28 resource-record stride.
+ItemInfo_LoadViewGraphics	local:ItemInfo_LoadViewGraphics:line49	e	statTilemapLoad	Pointer to one existing 0x28-byte stat-tilemap load record; no adjacent owner merger.
+ItemInfo_RebuildDetailContent	type	E8	AbilityListRowAccess	Exact eight-byte row-builder output access. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_RebuildDetailContent	type	G	ItemInfoAbilityBuildAccess	Partial ItemInfo state view used for row allocation and pagination. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_RebuildDetailContent	type	B5	AbilityListRowFlagsAccess	Six-byte prefix access to the raw row flag at byte +5; no bit-policy names. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_RebuildDetailContent	type	F	AbilityListQueryAccess	Exact four-byte packed query; only the signed eight-bit ability-group identity is named, policy selectors remain raw. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_RebuildDetailContent	type	E12	ItemAbilityLearningRowAccess	Exact twelve-byte item-ability row output view. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_RebuildDetailContent	type	L	AbilityBuildScratch	Four-byte query followed by three twelve-byte item-learning rows; original local representation retained. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_RebuildDetailContent	field:E8.a	a	abilityId	Halfword +0 is the emitted ability ID used for message lookup and progress resolution. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	field:E8.b	b	entryIndex	Halfword +2 is the producer emitted entry index passed to progress-pointer resolution. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	field:E8.c	c	costOrItemCount	Byte +4 is explicitly mixed ability cost or item count in the complete row producer. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	field:E8.d	d	rowFlags	Whole byte +5 carries multiple raw producer flags; no individual bit meanings are renamed. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	field:G.f0	f0	pageIndex	Byte +0 indexes six-row pages. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	field:G.f1	f1	pageCount	Byte +1 receives one or ceiling(rowCount/6), with original narrowing. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	field:G.f2	f2	abilityRowCount	Halfword +2 receives Unit_BuildAbilityRows returned count. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	field:G.f4	f4	itemId	Halfword +4 passed to item icon/message and learning-row APIs. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	field:G.f10	f10	abilityProgressPointers	Array pointer +0x10 allocated for and populated with per-row progress-pointer values. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	field:G.f14	f14	unit	Word +0x14 passed unchanged to Unit operations. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	field:G.f18	f18	abilityProgressLimits	Array pointer +0x18 stores the resolver first output per row; no forced initialization is added. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	field:G.f1c	f1c	abilityGroupSelector	Raw full signed selector chooses packed query setup; no gameplay enumeration. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	field:G.f24	f24	abilityRows	Pointer +0x24 allocated 0x100 bytes and filled with up to 0x20 eight-byte row outputs. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	field:F.b0	b0	abilityGroupId	Signed eight-bit query member at bits 0..7 matches complete Unit_BuildAbilityRows query access and controls actual ability-group enumeration; all remaining policy bits held. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	field:E12.handle	handle	progressPointer	Four-byte original integer carrier at +0 stores the learning-row producer pointer; no pointer type repair. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	field:E12.a	a	abilityId	Halfword +4 copied by the learning-row producer and used for message IDs. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	field:L.f	f	query	Complete four-byte packed ability-list query passed to the row builder; policy member spellings stay raw. Whole declared member only; raw neighboring members remain.
+ItemInfo_RebuildDetailContent	param:ItemInfo_RebuildDetailContent	a	detailMode	Raw mode switch selecting current item, unit and ability-list detail construction; no enum labels. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line59	r6	cachedMessageIds	Pointer to the existing detail text-slot cache array.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line61	t	unitType	Unit_GetProperty(unit,6) result, narrowed to low byte for progress resolution.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line61	v	abilityMessageId	Row ability ID plus existing 0xbb8 message base, narrowed to u16.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line62	l	buildScratch	Exact packed-query and three learning-row local scratch.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line63	vv	groupMessageId	Existing u16 message derived from the raw ability-group selector or unit property.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line64	n	learningRowCount	Exact item-ability row-builder returned count.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line65	e8	abilityRow	Pointer to one eight-byte ability-list row.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line66	idx	rowIndex	Page index times six plus visible row index.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line67	o	unit	Current unit carrier passed to progress resolution.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line67	a2	abilityId	Ability ID from the row passed to progress resolution.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line67	b	entryIndex	Entry index from the row passed to progress resolution.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line68	p	unitItemIds	Five u16 IDs from Unit property 0x25, consumed as item message/icon inputs without ownership assertion.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line118	g_	state	Block-local pointer to the current ItemInfo state view.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line75	v_	messageId	Distinct block-local u32 holding the existing u16-narrowed message ID for one cached-message call; exact lexical block preserved.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line77	v_	messageId	Distinct block-local u32 holding the existing u16-narrowed message ID for one cached-message call; exact lexical block preserved.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line79	v_	messageId	Distinct block-local u32 holding the existing u16-narrowed message ID for one cached-message call; exact lexical block preserved.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line81	v_	messageId	Distinct block-local u32 holding the existing u16-narrowed message ID for one cached-message call; exact lexical block preserved.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line83	v_	messageId	Distinct block-local u32 holding the existing u16-narrowed message ID for one cached-message call; exact lexical block preserved.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line85	v_	messageId	Distinct block-local u32 holding the existing u16-narrowed message ID for one cached-message call; exact lexical block preserved.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line86	v_	messageId	Distinct block-local u32 holding the existing u16-narrowed message ID for one cached-message call; exact lexical block preserved.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line90	v_	messageId	Distinct block-local u32 holding the existing u16-narrowed message ID for one cached-message call; exact lexical block preserved.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line93	v_	messageId	Distinct block-local u32 holding the existing u16-narrowed message ID for one cached-message call; exact lexical block preserved.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line100	v_	messageId	Distinct block-local u32 holding the existing u16-narrowed message ID for one cached-message call; exact lexical block preserved.
+ItemInfo_RebuildDetailContent	local:ItemInfo_RebuildDetailContent:line107	v_	messageId	Distinct block-local u32 holding the existing u16-narrowed message ID for one cached-message call; exact lexical block preserved.
+ItemInfo_ReleaseSharedGraphics	type	G	ItemInfoSharedGraphicsAccess	Partial shared-data and shared-active state access; existing meaningful member and local names retained. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_ReleaseViewGraphics	type	G6	ItemInfoGraphicsStateAccess	Partial shared-data and view-active state access. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_ReleaseViewGraphics	type	W	GraphicsLoadWordsAccess	Raw word-array load view; w[10] is retained because physical owners have different extents. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_ReleaseViewGraphics	field:G6.fc	fc	sharedGraphicsData	Word +0xc is released and zeroed, matching the current load routine. Whole declared member only; raw neighboring members remain.
+ItemInfo_ReleaseViewGraphics	field:G6.f3c	f3c	viewGraphicsActive	Word +0x3c is cleared on entry, paired with the load routine final write of 1. Whole declared member only; raw neighboring members remain.
+ItemInfo_ReleaseViewGraphics	local:ItemInfo_ReleaseViewGraphics:line29	v	statTilemapData	One of the twenty-one extracted stat-tilemap pointers, freed if nonnull and then zeroed.
+ItemInfo_ReleaseViewGraphics	local:ItemInfo_ReleaseViewGraphics:line30	g	state	Pointer to the current ItemInfo graphics state access view.
+ItemInfo_UploadAbilityProgressBar	type	G2	SpriteTextureDestinationAccess	Partial sprite-load access at texture destination offset +0x1c, retaining its existing pointer carrier. Private access type only; declaration, extent, signedness and ABI stay exact.
+ItemInfo_UploadAbilityProgressBar	field:G2.f1c	f1c	textureOffset	Original pointer carrier +0x1c is added to per-slot byte offsets and passed unchanged as transfer destination; no type repair or ownership claim. Whole declared member only; raw neighboring members remain.
+ItemInfo_UploadAbilityProgressBar	param:ItemInfo_UploadAbilityProgressBar	sel	barSlot	Raw 0..7 selector chooses exact existing texture byte offsets; default returns. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_UploadAbilityProgressBar	param:ItemInfo_UploadAbilityProgressBar	v1	progressValue	Original unsigned numerator compared with the limit and used in the missing-column calculation. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_UploadAbilityProgressBar	param:ItemInfo_UploadAbilityProgressBar	v2	progressLimit	Original unsigned bound; zero uses the existing clear path and signed division behavior is retained. Existing formal type and all call-site narrowing stay exact.
+ItemInfo_UploadAbilityProgressBar	local:ItemInfo_UploadAbilityProgressBar:line18	odd	oddColumnFlag	Exact n&1 parity bit selects the existing nibble-clear mask cases.
+ItemInfo_UploadAbilityProgressBar	local:ItemInfo_UploadAbilityProgressBar:line20	buf	progressBuffer	Allocated 0x100-byte copy of the progress template, modified before queued transfer/free.
+ItemInfo_UploadAbilityProgressBar	local:ItemInfo_UploadAbilityProgressBar:line21	off	textureByteOffset	Exact per-slot byte offset added to the original texture-destination carrier.
+ItemInfo_UploadAbilityProgressBar	local:ItemInfo_UploadAbilityProgressBar:line22	n	missingColumnCount	Original signed quotient of (limit-value)*0x3e by limit plus one; all overflow and invalid-input behavior retained.
+ItemInfo_UploadAbilityProgressBar	local:ItemInfo_UploadAbilityProgressBar:line24	half	wholeClearBytes	Partial tile column remainder shifted right once for existing byte/nibble masks.
+ItemInfo_UploadAbilityProgressBar	local:ItemInfo_UploadAbilityProgressBar:line25	q	wholeTilesToClear	Unsigned missing-column count shifted right three for existing tile clearing.
+ItemInfo_UploadAbilityProgressBar	local:ItemInfo_UploadAbilityProgressBar:line26	rem	partialTileColumns	Low three bits of the missing-column count for the partial-tile masks.
+ItemInfo_UploadAbilityProgressBar	local:ItemInfo_UploadAbilityProgressBar:line27	z	clearBuffer	Allocated 0x100-byte buffer fully zeroed on the zero-limit path and queued for transfer/free.
+ItemInfo_UploadAbilityProgressBar	local:ItemInfo_UploadAbilityProgressBar:line28	w	tileRowBits	Existing u32 tile-row word modified by exact masks and written back.
+ResourceHeap_InitDefaultLayout	type	P	ResourceHeapArenaAccess	Exact eight-byte arena view with already accepted baseAddress/remainingBytes members; mixed E record remains entirely raw. Private access type only; declaration, extent, signedness and ABI stay exact.

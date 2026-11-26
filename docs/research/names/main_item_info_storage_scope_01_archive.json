@@ -1,0 +1,157 @@
+{
+  "main_item_info_storage_scope_01_author_review8_ABI_and_hold_limits.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/ABI_and_hold_limits.json",
+    "bytes": 4804,
+    "sha256": "bd50a22b1bc3cb831a067fcb671fb2a2ed0a7cac7ed58be81a6c8c55aa52935c"
+  },
+  "main_item_info_storage_scope_01_author_review8_Root_scratch_projection.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_scratch_projection.json",
+    "bytes": 131595,
+    "sha256": "d4f96577bfc64894b51712ce22a2dd0d28861731e21d470b8c9554652a6d9d49"
+  },
+  "main_item_info_storage_scope_01_author_review8_bitfield_storage_precision.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/bitfield_storage_precision.json",
+    "bytes": 1164,
+    "sha256": "4a030b6c27eca0bfc1a2878de07a6e0bbe2e3893d78782e437b6c07cd756c28e"
+  },
+  "main_item_info_storage_scope_01_author_review8_complete_models_and_ROM.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/complete_models_and_ROM.json",
+    "bytes": 206254,
+    "sha256": "3356cd3836a6af0417aac6c11cf1238e324310e074cbc6568dcc302ec7af8adc"
+  },
+  "main_item_info_storage_scope_01_author_review8_declaration_accounting.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/declaration_accounting.json",
+    "bytes": 215787,
+    "sha256": "855db1dd3ba9a5fb475b870ba29b630ac2e2a9f63de5b6793151f7080bd88059"
+  },
+  "main_item_info_storage_scope_01_author_review8_field_spans.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/field_spans.json",
+    "bytes": 145885,
+    "sha256": "c0ca855448e4f9f5cc905ea343cc1a111cb34a851f95753c7c59b21e3af871e3"
+  },
+  "main_item_info_storage_scope_01_author_review8_final_evidence.md": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/final_evidence.md",
+    "bytes": 2988,
+    "sha256": "1a780f73f23a22166851674a5af5eeb38fe376f667cd3130ee67eff16342ade1"
+  },
+  "main_item_info_storage_scope_01_author_review8_final_metadata.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/final_metadata.json",
+    "bytes": 7851,
+    "sha256": "f1ab2a13b002ce4f4d59ed41e7f8722bb44a8411ba81adb5d234cee9020515fc"
+  },
+  "main_item_info_storage_scope_01_author_review8_full_prior_binding_history.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/full_prior_binding_history.json",
+    "bytes": 40954,
+    "sha256": "201365cafb432504d2c29a36a6d8eac6dcd87b28477ac9558ef20b3263f6957b"
+  },
+  "main_item_info_storage_scope_01_author_review8_inventory.tsv": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/inventory.tsv",
+    "bytes": 47445,
+    "sha256": "a7dd5fbbc74884a845173b31fcb25f52e83d4f33766d5bb28044cbdb78d33523"
+  },
+  "main_item_info_storage_scope_01_author_review8_macro_capture_plan.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/macro_capture_plan.json",
+    "bytes": 11063,
+    "sha256": "70480d303d942cb19da611a58f1526724362c6a50aeebcb38f1bf34df9bddb93"
+  },
+  "main_item_info_storage_scope_01_author_review8_main24_resolver_stage_bridge.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/main24_resolver_stage_bridge.json",
+    "bytes": 6318,
+    "sha256": "d260bc1ce3959c324175d0f839fc10618e47a576a341ce8d0db10e914a294f12"
+  },
+  "main_item_info_storage_scope_01_author_review8_prior_binding_identities.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/prior_binding_identities.json",
+    "bytes": 39281,
+    "sha256": "f0b5849bdfb8be94d8035303aafe37b9ab247e63f908a03ac199d2763cb2db13"
+  },
+  "main_item_info_storage_scope_01_author_review8_report.md": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/report.md",
+    "bytes": 1601,
+    "sha256": "5a938d986bc21fb5d7e892bec02b783a5a1869447a2844fad8e624ecef403c0b"
+  },
+  "main_item_info_storage_scope_01_author_review8_requirements.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/requirements.json",
+    "bytes": 4834,
+    "sha256": "9f0f27b7fff71bbe31b22267b961d061490d636f71d5229238adab450c0b8ec7"
+  },
+  "main_item_info_storage_scope_01_author_review8_semantic_plan.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/semantic_plan.json",
+    "bytes": 148125,
+    "sha256": "dc4933203358aafa5274f059703b82ba9f538098ff705edbc57dc647604f7229"
+  },
+  "main_item_info_storage_scope_01_author_review8_validation.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/validation.json",
+    "bytes": 1679,
+    "sha256": "afef958f71332a0cefc732601559d73f3743b21a39a2f8eb29fa9fbba786d578"
+  },
+  "main_item_info_storage_scope_01_durable_requirements.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/durable_requirements.json",
+    "bytes": 5775,
+    "sha256": "daa4560893f45a0c6b58826c69403327c03abe6174ac5d899befc49c2c4d9bdb"
+  },
+  "main_item_info_storage_scope_01_early_ROM_and_receiver_proofs.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/early_ROM_and_receiver_proofs.json",
+    "bytes": 227153,
+    "sha256": "de24f2049d84d1b9efc8317feb2aafaebefffa008dcfb6f1d41dbc82f5611e78"
+  },
+  "main_item_info_storage_scope_01_early_field_and_capture_proofs.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/early_field_and_capture_proofs.json",
+    "bytes": 149995,
+    "sha256": "d5ace7dd1e3cc9dce59f076d47f8b15ce8a9d6d34312f904231367568cc620ae"
+  },
+  "main_item_info_storage_scope_01_early_verdict.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/early_verdict.json",
+    "bytes": 1495,
+    "sha256": "a562ecbf8729eb24eb7aa51bb0fde8406b6831b4612c1c2af682d0c23b65e5f3"
+  },
+  "main_item_info_storage_scope_01_final_precision.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/final_precision.json",
+    "bytes": 3929,
+    "sha256": "6cc8460bbdd05aa98fb80b98eb5371fa6bfe20c565d20834e60b38604ff854e5"
+  },
+  "main_item_info_storage_scope_01_inventory.tsv": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/inventory.tsv",
+    "bytes": 15197,
+    "sha256": "8403effabbfd42cce4fe1aca1e01ef9a5351b69d3ca27688ce818a4dae92c954"
+  },
+  "main_item_info_storage_scope_01_map.tsv": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/semantic_plan.tsv",
+    "bytes": 33115,
+    "sha256": "a7b8ca3adeb79c75154b7b2dbe2bdea60e6d8317f91bd52a3964f6537327aabc"
+  },
+  "main_item_info_storage_scope_01_proofs.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/proofs.json",
+    "bytes": 39757,
+    "sha256": "84600afa514c32613d510e21010948b3059d80209deaebd44cdeebf0e5abd1cc"
+  },
+  "main_item_info_storage_scope_01_report.md": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/report.md",
+    "bytes": 1569,
+    "sha256": "2b8d8833cd413c32f5a6e9337a4315ae96023ccbd36e29b4af5f1b176f90d47a"
+  },
+  "main_item_info_storage_scope_01_root_apply_receipt.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/root_apply/receipt.json",
+    "bytes": 4283,
+    "sha256": "8c9aa9ca03e2768dfe47bad3f391ff3a16982558a3d8211e8ded2b7d4a6331b2"
+  },
+  "main_item_info_storage_scope_01_root_check_rebind.txt": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/rebind.log",
+    "bytes": 79,
+    "sha256": "d630c76f4508fc4ca4b77aad3f407c2b4c8fa8d93ce424b05efc21764c91cfff"
+  },
+  "main_item_info_storage_scope_01_root_check_receipt.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/receipt.json",
+    "bytes": 4283,
+    "sha256": "6e5c13de9e4cb755fcadcc0079549b8404c7a6b32f1302e8fb04af2e43392f3c"
+  },
+  "main_item_info_storage_scope_01_scratch_projection.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/scratch_projection.json",
+    "bytes": 226268,
+    "sha256": "e0390b57985557bc8501a5cdb6e696830443615512db5a9aa8459c75608433d4"
+  },
+  "main_item_info_storage_scope_01_verdict.json": {
+    "original": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/verdict.json",
+    "bytes": 1839,
+    "sha256": "f9cf02b33989ee49a3f78548e1c8a019654e9cf41d0db9a22d4be218f3ab47b9"
+  }
+}

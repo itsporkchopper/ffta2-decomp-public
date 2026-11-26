@@ -1,0 +1,44 @@
+{
+  "status": "PASS",
+  "decision": "APPROVED_EXACT_SCOPE172_AND11_ROOT_SCRATCH_OUTPUTS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/final_metadata.json",
+    "sha256": "f1ab2a13b002ce4f4d59ed41e7f8722bb44a8411ba81adb5d234cee9020515fc",
+    "bytes": 7851
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/inventory.tsv",
+    "sha256": "a7dd5fbbc74884a845173b31fcb25f52e83d4f33766d5bb28044cbdb78d33523",
+    "bytes": 47445
+  },
+  "map": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/semantic_plan.tsv",
+    "sha256": "a7b8ca3adeb79c75154b7b2dbe2bdea60e6d8317f91bd52a3964f6537327aabc",
+    "bytes": 33115
+  },
+  "root_scratch_receipt": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/receipt.json",
+    "sha256": "6e5c13de9e4cb755fcadcc0079549b8404c7a6b32f1302e8fb04af2e43392f3c",
+    "bytes": 4283
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/proofs.json",
+    "sha256": "84600afa514c32613d510e21010948b3059d80209deaebd44cdeebf0e5abd1cc",
+    "bytes": 39757
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/report.md",
+    "sha256": "2b8d8833cd413c32f5a6e9337a4315ae96023ccbd36e29b4af5f1b176f90d47a",
+    "bytes": 1569
+  },
+  "primary": 172,
+  "associated_tags": 0,
+  "fields": 61,
+  "identifier_edits": 830,
+  "productive": 11,
+  "noops": 3,
+  "name_fixes": 0,
+  "evidence_fixes": 0,
+  "application": "Root may apply only eleven exact scratch outputs against pinned preimages; original-ROM full gate remains required.",
+  "no_global_or_boundary_authority": true
+}

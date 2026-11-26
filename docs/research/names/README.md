@@ -370,3 +370,10 @@ verifies 52 names and native matches across 57 C files.
 The [main function and base storage ROM gate](main_function_frontier02_prefix31_full_gate.json)
 passed at `247e653a`, verifying 57 C source hashes, 21 function extents,
 and 321 linked data exports.
+
+The ItemInfo and heap pass names 172 scoped bindings across 11 files.
+All 830 identifier edits matched natively, including 11 macro spellings.
+See the [review](main_item_info_storage_scope_01_report.md),
+[scope map](main_item_info_storage_scope_01_map.tsv),
+[history correction](main_item_info_storage_scope_01_final_precision.json)
+and [application proof](main_item_info_storage_scope_01_root_apply_receipt.json).

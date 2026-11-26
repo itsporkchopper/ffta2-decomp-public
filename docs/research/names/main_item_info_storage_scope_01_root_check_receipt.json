@@ -1,0 +1,47 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "a7b8ca3adeb79c75154b7b2dbe2bdea60e6d8317f91bd52a3964f6537327aabc",
+  "verdict_sha256": "a562ecbf8729eb24eb7aa51bb0fde8406b6831b4612c1c2af682d0c23b65e5f3",
+  "preceding_receipt_sha256": "d0ac78dd1a278d5a287c07acb24339098b6555ed9ee283e37e844afd92a70f61",
+  "originals": {
+    "src/main/ItemInfo_BeginSharedGraphicsLoad.c": "5e9f211fb17c4df4390412da0e426d6a7edf34cf7c087e0bb5b2646bbab7152f",
+    "src/main/ItemInfo_DrawItemStats.c": "edea91ae941e234331fc478e4f2ecd9921c469ab242d916e2aa697eb7744ea6f",
+    "src/main/ItemInfo_DrawNumber.c": "04b4f278ba1881b502c82011b23a5b950e1f2561d3e055396fc3b16964bf89bd",
+    "src/main/ItemInfo_DrawSprites.c": "bd3dc1f542442f1b2944972edc2753c8a2a17896a654b59ce744d78746fbf43a",
+    "src/main/ItemInfo_DrawUnitStats.c": "90b206f0f33da18d3c7e5aab34a2437345f149aae06be32f32b23cb6b26e2791",
+    "src/main/ItemInfo_LoadViewGraphics.c": "b95546b4f65108b67967f8dc37b56f57a3939560ab10d528cccfab00c1f8c05d",
+    "src/main/ItemInfo_RebuildDetailContent.c": "a1665c7a8836d65b1b58c9acce60f8acc3ada38a94770194b657d10fcd0e57f9",
+    "src/main/ItemInfo_ReleaseSharedGraphics.c": "b5f9f49430c4f15cce12e3c43d6b6d7e33347f155e7e7b68792393e7bc73a398",
+    "src/main/ItemInfo_ReleaseViewGraphics.c": "15f6fe316a6408f2b70430d6287aa90548e68cc4618d297bf9a3f917b2580f4a",
+    "src/main/ItemInfo_UploadAbilityProgressBar.c": "500771d15e851d609f5660117cee701ec476a468bb135e717b0e930b34d6beba",
+    "src/main/ResourceHeap_InitDefaultLayout.c": "46ae9fc2e6f9d1e06af873775643b631bfe06ed15b7057d0325be2759d1072aa"
+  },
+  "scratch": {
+    "main/ItemInfo_BeginSharedGraphicsLoad.c": "46d2b6f9df4f33f6aeff2a9c882ea086dc5a8b1db732bea3bb2daa262fdc91e0",
+    "main/ItemInfo_DrawItemStats.c": "888e5100033acaf741d53e6085aa83ae7f44ba1b94539bdeb813c7f7110dbe91",
+    "main/ItemInfo_DrawNumber.c": "4ffc3cd992b836c4914829793517941440ca827f7393b5e5e8b09ab996ed253e",
+    "main/ItemInfo_DrawSprites.c": "cd48a9f3e4cbaf6789e07ac64094dc6b049d8c2cf3bb1f1252affce96e69bc64",
+    "main/ItemInfo_DrawUnitStats.c": "72877fed33b76cfff115c58e68b19985b190da5b36b67e7e00b9b5c333c803cd",
+    "main/ItemInfo_LoadViewGraphics.c": "40a515a2bbd5888a203de13b0b639865215ae65498e5347542e13bfd4a2ac845",
+    "main/ItemInfo_RebuildDetailContent.c": "c45cd3a568433190df9afed4b7c9bda225a5e2f6525859679b83544d1ad7c05c",
+    "main/ItemInfo_ReleaseSharedGraphics.c": "228880cce8580e1aeec46f248abfe22de27fc9b4949a37a54ca683434374dc1b",
+    "main/ItemInfo_ReleaseViewGraphics.c": "e57d375caaa04b6a71233762b15e49028a784d857573a16f06566c67f3aa60b1",
+    "main/ItemInfo_UploadAbilityProgressBar.c": "3c5da9abb6d4a7735aaf96c7e4f2991c5291e942ff3ac39e9b5a79e5bfd39366",
+    "main/ResourceHeap_InitDefaultLayout.c": "eb735c035582fb9b9eb60fe582ff16357bb4f3617ac9e0fdf77ecc0dbc43aaa9"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/scratch",
+  "sources": {
+    "src/main/ItemInfo_BeginSharedGraphicsLoad.c": "46d2b6f9df4f33f6aeff2a9c882ea086dc5a8b1db732bea3bb2daa262fdc91e0",
+    "src/main/ItemInfo_DrawItemStats.c": "888e5100033acaf741d53e6085aa83ae7f44ba1b94539bdeb813c7f7110dbe91",
+    "src/main/ItemInfo_DrawNumber.c": "4ffc3cd992b836c4914829793517941440ca827f7393b5e5e8b09ab996ed253e",
+    "src/main/ItemInfo_DrawSprites.c": "cd48a9f3e4cbaf6789e07ac64094dc6b049d8c2cf3bb1f1252affce96e69bc64",
+    "src/main/ItemInfo_DrawUnitStats.c": "72877fed33b76cfff115c58e68b19985b190da5b36b67e7e00b9b5c333c803cd",
+    "src/main/ItemInfo_LoadViewGraphics.c": "40a515a2bbd5888a203de13b0b639865215ae65498e5347542e13bfd4a2ac845",
+    "src/main/ItemInfo_RebuildDetailContent.c": "c45cd3a568433190df9afed4b7c9bda225a5e2f6525859679b83544d1ad7c05c",
+    "src/main/ItemInfo_ReleaseSharedGraphics.c": "228880cce8580e1aeec46f248abfe22de27fc9b4949a37a54ca683434374dc1b",
+    "src/main/ItemInfo_ReleaseViewGraphics.c": "e57d375caaa04b6a71233762b15e49028a784d857573a16f06566c67f3aa60b1",
+    "src/main/ItemInfo_UploadAbilityProgressBar.c": "3c5da9abb6d4a7735aaf96c7e4f2991c5291e942ff3ac39e9b5a79e5bfd39366",
+    "src/main/ResourceHeap_InitDefaultLayout.c": "eb735c035582fb9b9eb60fe582ff16357bb4f3617ac9e0fdf77ecc0dbc43aaa9"
+  },
+  "log_sha256": "d630c76f4508fc4ca4b77aad3f407c2b4c8fa8d93ce424b05efc21764c91cfff"
+}

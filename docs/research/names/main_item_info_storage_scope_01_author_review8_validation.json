@@ -1,0 +1,43 @@
+{
+  "status": "PASS_AUTHOR_PACKET_READY_FOR_INDEPENDENT_FINAL_REVIEW",
+  "map_sha256": "a7b8ca3adeb79c75154b7b2dbe2bdea60e6d8317f91bd52a3964f6537327aabc",
+  "Root_check_receipt_sha256": "6e5c13de9e4cb755fcadcc0079549b8404c7a6b32f1302e8fb04af2e43392f3c",
+  "Root_actual_rebind_exit_code": 0,
+  "Root_actual_session": 40095,
+  "observations": 632,
+  "prior_bindings_retained": 24,
+  "primary": 172,
+  "types": 26,
+  "fields": 61,
+  "field_parents": 23,
+  "locals": 67,
+  "params": 18,
+  "physical_tags": 0,
+  "productive": 11,
+  "noops": 3,
+  "identifier_edits": 830,
+  "macro_definition_identifier_edits": 11,
+  "source_macro_definitions": 5,
+  "header_macro_definitions": 4,
+  "private_type_captures": 0,
+  "complete_models": 38,
+  "original_images": 21,
+  "qualified_outgoing": 522,
+  "source_and_ABI_limits": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/ABI_and_hold_limits.json",
+    "sha256": "bd50a22b1bc3cb831a067fcb671fb2a2ed0a7cac7ed58be81a6c8c55aa52935c",
+    "bytes": 4804
+  },
+  "bitfield_precision": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/bitfield_storage_precision.json",
+    "sha256": "4a030b6c27eca0bfc1a2878de07a6e0bbe2e3893d78782e437b6c07cd756c28e",
+    "bytes": 1164
+  },
+  "Root_scratch_projection": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_scratch_projection.json",
+    "sha256": "d4f96577bfc64894b51712ce22a2dd0d28861731e21d470b8c9554652a6d9d49",
+    "bytes": 131595
+  },
+  "author_new_compiler_native_rebind_Git_cache_production_actions": 0,
+  "independent_final_approval_pending": true
+}

@@ -28,8 +28,8 @@ Landed coverage is 3986/9961 named symbols, 3961 registry entries,
 bindings across 57 maps.
 
 Pack001 retains 31 physical boundary questions and 73 raw trailing bytes.
-ItemInfo/heap scope has 172 bindings in 11 native-checked scratch
-sources (6e5c13de); final independent review is in progress.
+ItemInfo/heap scope applied 172 independently reviewed bindings across
+11 native-matched files (8c9aa9ca). The full ROM gate is pending.
 Data05 has 32 linked extents and 20 fresh native receiver briefs.
 World Map scope has 590 declarations across five matched owners.
 

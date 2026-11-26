@@ -1,0 +1,5418 @@
+{
+  "status": "PASS_AUTHOR_LEXICAL_INVERSE_EXTERNAL_ROOT_TOKEN_AST_NATIVE",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/semantic_plan.tsv",
+    "sha256": "a7b8ca3adeb79c75154b7b2dbe2bdea60e6d8317f91bd52a3964f6537327aabc",
+    "bytes": 33115
+  },
+  "Root_check_receipt": {
+    "original": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/receipt.json",
+      "sha256": "6e5c13de9e4cb755fcadcc0079549b8404c7a6b32f1302e8fb04af2e43392f3c",
+      "bytes": 4283
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_authority/build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/receipt.json",
+      "sha256": "6e5c13de9e4cb755fcadcc0079549b8404c7a6b32f1302e8fb04af2e43392f3c",
+      "bytes": 4283
+    }
+  },
+  "Root_rebind_log": {
+    "original": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/rebind.log",
+      "sha256": "d630c76f4508fc4ca4b77aad3f407c2b4c8fa8d93ce424b05efc21764c91cfff",
+      "bytes": 79
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_authority/build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/rebind.log",
+      "sha256": "d630c76f4508fc4ca4b77aad3f407c2b4c8fa8d93ce424b05efc21764c91cfff",
+      "bytes": 79
+    }
+  },
+  "Root_selected_current": {
+    "original": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/selected_current.json",
+      "sha256": "d0ac78dd1a278d5a287c07acb24339098b6555ed9ee283e37e844afd92a70f61",
+      "bytes": 6253
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_authority/build/research/names/naming-pass1/main_item_info_storage_scope_01/selected_current.json",
+      "sha256": "d0ac78dd1a278d5a287c07acb24339098b6555ed9ee283e37e844afd92a70f61",
+      "bytes": 6253
+    }
+  },
+  "independent_early_verdict": {
+    "original": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/early_verdict.json",
+      "sha256": "a562ecbf8729eb24eb7aa51bb0fde8406b6831b4612c1c2af682d0c23b65e5f3",
+      "bytes": 1495
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_authority/build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/early_verdict.json",
+      "sha256": "a562ecbf8729eb24eb7aa51bb0fde8406b6831b4612c1c2af682d0c23b65e5f3",
+      "bytes": 1495
+    }
+  },
+  "files": [
+    {
+      "owner": "ItemInfo_BeginSharedGraphicsLoad",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/frozen_sources/src/main/ItemInfo_BeginSharedGraphicsLoad.c",
+        "sha256": "5e9f211fb17c4df4390412da0e426d6a7edf34cf7c087e0bb5b2646bbab7152f",
+        "bytes": 1081
+      },
+      "current_original": {
+        "path": "src/main/ItemInfo_BeginSharedGraphicsLoad.c",
+        "sha256": "5e9f211fb17c4df4390412da0e426d6a7edf34cf7c087e0bb5b2646bbab7152f",
+        "bytes": 1081
+      },
+      "scratch_original": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/scratch/main/ItemInfo_BeginSharedGraphicsLoad.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_scratch/src/main/ItemInfo_BeginSharedGraphicsLoad.c",
+        "sha256": "46d2b6f9df4f33f6aeff2a9c882ea086dc5a8b1db732bea3bb2daa262fdc91e0",
+        "bytes": 1131
+      },
+      "identifier_edits": 6,
+      "edits": [
+        {
+          "old_offset": 328,
+          "new_offset": 328,
+          "old": "f1c",
+          "new": "characterOffset"
+        },
+        {
+          "old_offset": 408,
+          "new_offset": 420,
+          "old": "f18",
+          "new": "paletteOffset"
+        },
+        {
+          "old_offset": 417,
+          "new_offset": 439,
+          "old": "f1c",
+          "new": "heapId"
+        },
+        {
+          "old_offset": 792,
+          "new_offset": 817,
+          "old": "f1c",
+          "new": "characterOffset"
+        },
+        {
+          "old_offset": 981,
+          "new_offset": 1018,
+          "old": "f18",
+          "new": "paletteOffset"
+        },
+        {
+          "old_offset": 1009,
+          "new_offset": 1056,
+          "old": "f1c",
+          "new": "heapId"
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/frozen_sources/src/main/ItemInfo_DrawItemStats.c",
+        "sha256": "edea91ae941e234331fc478e4f2ecd9921c469ab242d916e2aa697eb7744ea6f",
+        "bytes": 4442
+      },
+      "current_original": {
+        "path": "src/main/ItemInfo_DrawItemStats.c",
+        "sha256": "edea91ae941e234331fc478e4f2ecd9921c469ab242d916e2aa697eb7744ea6f",
+        "bytes": 4442
+      },
+      "scratch_original": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/scratch/main/ItemInfo_DrawItemStats.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_scratch/src/main/ItemInfo_DrawItemStats.c",
+        "sha256": "888e5100033acaf741d53e6085aa83ae7f44ba1b94539bdeb813c7f7110dbe91",
+        "bytes": 5281
+      },
+      "identifier_edits": 81,
+      "edits": [
+        {
+          "old_offset": 125,
+          "new_offset": 125,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 240,
+          "new_offset": 244,
+          "old": "E8",
+          "new": "SpriteListEntryAccess"
+        },
+        {
+          "old_offset": 273,
+          "new_offset": 296,
+          "old": "E8",
+          "new": "SpriteListEntryAccess"
+        },
+        {
+          "old_offset": 277,
+          "new_offset": 319,
+          "old": "fc",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 495,
+          "new_offset": 546,
+          "old": "pad",
+          "new": "progressPointerBytes"
+        },
+        {
+          "old_offset": 507,
+          "new_offset": 575,
+          "old": "h4",
+          "new": "abilityId"
+        },
+        {
+          "old_offset": 528,
+          "new_offset": 603,
+          "old": "p8",
+          "new": "hasProgressPointer"
+        },
+        {
+          "old_offset": 535,
+          "new_offset": 626,
+          "old": "b9",
+          "new": "jobLabelId"
+        },
+        {
+          "old_offset": 542,
+          "new_offset": 641,
+          "old": "ba",
+          "new": "learningLimit"
+        },
+        {
+          "old_offset": 549,
+          "new_offset": 659,
+          "old": "pb",
+          "new": "packedProgress"
+        },
+        {
+          "old_offset": 555,
+          "new_offset": 677,
+          "old": "E12",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "old_offset": 1502,
+          "new_offset": 1649,
+          "old": "E12",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "old_offset": 1506,
+          "new_offset": 1678,
+          "old": "e",
+          "new": "learningRows"
+        },
+        {
+          "old_offset": 1520,
+          "new_offset": 1703,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 1535,
+          "new_offset": 1727,
+          "old": "v",
+          "new": "statValue"
+        },
+        {
+          "old_offset": 1546,
+          "new_offset": 1746,
+          "old": "ok",
+          "new": "itemIdValid"
+        },
+        {
+          "old_offset": 1570,
+          "new_offset": 1779,
+          "old": "w",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 1577,
+          "new_offset": 1801,
+          "old": "E12",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "old_offset": 1582,
+          "new_offset": 1831,
+          "old": "q",
+          "new": "learningRow"
+        },
+        {
+          "old_offset": 1593,
+          "new_offset": 1852,
+          "old": "r8",
+          "new": "abilityIconIndex"
+        },
+        {
+          "old_offset": 1605,
+          "new_offset": 1878,
+          "old": "n",
+          "new": "learningRowCount"
+        },
+        {
+          "old_offset": 1631,
+          "new_offset": 1919,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 1671,
+          "new_offset": 1963,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 1693,
+          "new_offset": 1989,
+          "old": "ok",
+          "new": "itemIdValid"
+        },
+        {
+          "old_offset": 1730,
+          "new_offset": 2035,
+          "old": "ok",
+          "new": "itemIdValid"
+        },
+        {
+          "old_offset": 1749,
+          "new_offset": 2063,
+          "old": "ok",
+          "new": "itemIdValid"
+        },
+        {
+          "old_offset": 1768,
+          "new_offset": 2091,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 1806,
+          "new_offset": 2138,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 1855,
+          "new_offset": 2191,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 1880,
+          "new_offset": 2225,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 1903,
+          "new_offset": 2252,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 1954,
+          "new_offset": 2312,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 2048,
+          "new_offset": 2415,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 2099,
+          "new_offset": 2475,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 2193,
+          "new_offset": 2578,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 2244,
+          "new_offset": 2638,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 2338,
+          "new_offset": 2741,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 2389,
+          "new_offset": 2801,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 2479,
+          "new_offset": 2900,
+          "old": "v",
+          "new": "statValue"
+        },
+        {
+          "old_offset": 2483,
+          "new_offset": 2912,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 2519,
+          "new_offset": 2957,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 2545,
+          "new_offset": 2987,
+          "old": "v",
+          "new": "statValue"
+        },
+        {
+          "old_offset": 2555,
+          "new_offset": 3005,
+          "old": "v",
+          "new": "statValue"
+        },
+        {
+          "old_offset": 2611,
+          "new_offset": 3069,
+          "old": "v",
+          "new": "statValue"
+        },
+        {
+          "old_offset": 2655,
+          "new_offset": 3121,
+          "old": "v",
+          "new": "statValue"
+        },
+        {
+          "old_offset": 2739,
+          "new_offset": 3213,
+          "old": "v",
+          "new": "statValue"
+        },
+        {
+          "old_offset": 2743,
+          "new_offset": 3225,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 2779,
+          "new_offset": 3270,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 2806,
+          "new_offset": 3301,
+          "old": "v",
+          "new": "statValue"
+        },
+        {
+          "old_offset": 2816,
+          "new_offset": 3319,
+          "old": "v",
+          "new": "statValue"
+        },
+        {
+          "old_offset": 2872,
+          "new_offset": 3383,
+          "old": "v",
+          "new": "statValue"
+        },
+        {
+          "old_offset": 2916,
+          "new_offset": 3435,
+          "old": "v",
+          "new": "statValue"
+        },
+        {
+          "old_offset": 3004,
+          "new_offset": 3531,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 3055,
+          "new_offset": 3591,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 3149,
+          "new_offset": 3694,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 3200,
+          "new_offset": 3754,
+          "old": "p",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 3292,
+          "new_offset": 3855,
+          "old": "n",
+          "new": "learningRowCount"
+        },
+        {
+          "old_offset": 3344,
+          "new_offset": 3922,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 3351,
+          "new_offset": 3933,
+          "old": "e",
+          "new": "learningRows"
+        },
+        {
+          "old_offset": 3359,
+          "new_offset": 3952,
+          "old": "w",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 3444,
+          "new_offset": 4052,
+          "old": "q",
+          "new": "learningRow"
+        },
+        {
+          "old_offset": 3449,
+          "new_offset": 4067,
+          "old": "e",
+          "new": "learningRows"
+        },
+        {
+          "old_offset": 3463,
+          "new_offset": 4092,
+          "old": "r8",
+          "new": "abilityIconIndex"
+        },
+        {
+          "old_offset": 3497,
+          "new_offset": 4140,
+          "old": "q",
+          "new": "learningRow"
+        },
+        {
+          "old_offset": 3500,
+          "new_offset": 4153,
+          "old": "h4",
+          "new": "abilityId"
+        },
+        {
+          "old_offset": 3517,
+          "new_offset": 4177,
+          "old": "q",
+          "new": "learningRow"
+        },
+        {
+          "old_offset": 3595,
+          "new_offset": 4265,
+          "old": "fc",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 3685,
+          "new_offset": 4364,
+          "old": "q",
+          "new": "learningRow"
+        },
+        {
+          "old_offset": 3688,
+          "new_offset": 4377,
+          "old": "b9",
+          "new": "jobLabelId"
+        },
+        {
+          "old_offset": 3765,
+          "new_offset": 4462,
+          "old": "q",
+          "new": "learningRow"
+        },
+        {
+          "old_offset": 3768,
+          "new_offset": 4475,
+          "old": "ba",
+          "new": "learningLimit"
+        },
+        {
+          "old_offset": 3898,
+          "new_offset": 4616,
+          "old": "fc",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 3904,
+          "new_offset": 4631,
+          "old": "r8",
+          "new": "abilityIconIndex"
+        },
+        {
+          "old_offset": 3996,
+          "new_offset": 4737,
+          "old": "n",
+          "new": "learningRowCount"
+        },
+        {
+          "old_offset": 4059,
+          "new_offset": 4815,
+          "old": "q",
+          "new": "learningRow"
+        },
+        {
+          "old_offset": 4064,
+          "new_offset": 4830,
+          "old": "e",
+          "new": "learningRows"
+        },
+        {
+          "old_offset": 4091,
+          "new_offset": 4868,
+          "old": "n",
+          "new": "learningRowCount"
+        },
+        {
+          "old_offset": 4179,
+          "new_offset": 4971,
+          "old": "q",
+          "new": "learningRow"
+        },
+        {
+          "old_offset": 4182,
+          "new_offset": 4984,
+          "old": "h4",
+          "new": "abilityId"
+        },
+        {
+          "old_offset": 4225,
+          "new_offset": 5034,
+          "old": "w",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 4335,
+          "new_offset": 5159,
+          "old": "w",
+          "new": "cachedMessageIds"
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/frozen_sources/src/main/ItemInfo_DrawNumber.c",
+        "sha256": "04b4f278ba1881b502c82011b23a5b950e1f2561d3e055396fc3b16964bf89bd",
+        "bytes": 1853
+      },
+      "current_original": {
+        "path": "src/main/ItemInfo_DrawNumber.c",
+        "sha256": "04b4f278ba1881b502c82011b23a5b950e1f2561d3e055396fc3b16964bf89bd",
+        "bytes": 1853
+      },
+      "scratch_original": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/scratch/main/ItemInfo_DrawNumber.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_scratch/src/main/ItemInfo_DrawNumber.c",
+        "sha256": "4ffc3cd992b836c4914829793517941440ca827f7393b5e5e8b09ab996ed253e",
+        "bytes": 2689
+      },
+      "identifier_edits": 93,
+      "edits": [
+        {
+          "old_offset": 86,
+          "new_offset": 86,
+          "old": "fc",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 92,
+          "new_offset": 101,
+          "old": "G",
+          "new": "SpriteListPointerAccess"
+        },
+        {
+          "old_offset": 102,
+          "new_offset": 133,
+          "old": "G",
+          "new": "SpriteListPointerAccess"
+        },
+        {
+          "old_offset": 290,
+          "new_offset": 343,
+          "old": "a",
+          "new": "signedMode"
+        },
+        {
+          "old_offset": 297,
+          "new_offset": 359,
+          "old": "b",
+          "new": "value"
+        },
+        {
+          "old_offset": 304,
+          "new_offset": 370,
+          "old": "c",
+          "new": "maxDigits"
+        },
+        {
+          "old_offset": 311,
+          "new_offset": 385,
+          "old": "d",
+          "new": "rightX"
+        },
+        {
+          "old_offset": 318,
+          "new_offset": 397,
+          "old": "e",
+          "new": "y"
+        },
+        {
+          "old_offset": 325,
+          "new_offset": 404,
+          "old": "f",
+          "new": "digitSpacing"
+        },
+        {
+          "old_offset": 332,
+          "new_offset": 422,
+          "old": "g",
+          "new": "showLeadingZeros"
+        },
+        {
+          "old_offset": 339,
+          "new_offset": 444,
+          "old": "h",
+          "new": "glyphBankSelector"
+        },
+        {
+          "old_offset": 346,
+          "new_offset": 467,
+          "old": "i",
+          "new": "paletteOverride"
+        },
+        {
+          "old_offset": 353,
+          "new_offset": 488,
+          "old": "j",
+          "new": "priority"
+        },
+        {
+          "old_offset": 360,
+          "new_offset": 502,
+          "old": "k",
+          "new": "useOverflowGlyphs"
+        },
+        {
+          "old_offset": 373,
+          "new_offset": 531,
+          "old": "base",
+          "new": "glyphBaseIndex"
+        },
+        {
+          "old_offset": 386,
+          "new_offset": 554,
+          "old": "n",
+          "new": "digitIndex"
+        },
+        {
+          "old_offset": 396,
+          "new_offset": 573,
+          "old": "m",
+          "new": "powerIndex"
+        },
+        {
+          "old_offset": 407,
+          "new_offset": 593,
+          "old": "pw",
+          "new": "decimalPower"
+        },
+        {
+          "old_offset": 463,
+          "new_offset": 659,
+          "old": "a",
+          "new": "signedMode"
+        },
+        {
+          "old_offset": 473,
+          "new_offset": 678,
+          "old": "b",
+          "new": "value"
+        },
+        {
+          "old_offset": 497,
+          "new_offset": 706,
+          "old": "h",
+          "new": "glyphBankSelector"
+        },
+        {
+          "old_offset": 505,
+          "new_offset": 730,
+          "old": "base",
+          "new": "glyphBaseIndex"
+        },
+        {
+          "old_offset": 524,
+          "new_offset": 759,
+          "old": "base",
+          "new": "glyphBaseIndex"
+        },
+        {
+          "old_offset": 544,
+          "new_offset": 789,
+          "old": "a",
+          "new": "signedMode"
+        },
+        {
+          "old_offset": 554,
+          "new_offset": 808,
+          "old": "b",
+          "new": "value"
+        },
+        {
+          "old_offset": 571,
+          "new_offset": 829,
+          "old": "i",
+          "new": "paletteOverride"
+        },
+        {
+          "old_offset": 593,
+          "new_offset": 865,
+          "old": "a",
+          "new": "signedMode"
+        },
+        {
+          "old_offset": 603,
+          "new_offset": 884,
+          "old": "b",
+          "new": "value"
+        },
+        {
+          "old_offset": 620,
+          "new_offset": 905,
+          "old": "b",
+          "new": "value"
+        },
+        {
+          "old_offset": 637,
+          "new_offset": 926,
+          "old": "i",
+          "new": "paletteOverride"
+        },
+        {
+          "old_offset": 658,
+          "new_offset": 961,
+          "old": "b",
+          "new": "value"
+        },
+        {
+          "old_offset": 683,
+          "new_offset": 990,
+          "old": "k",
+          "new": "useOverflowGlyphs"
+        },
+        {
+          "old_offset": 705,
+          "new_offset": 1028,
+          "old": "n",
+          "new": "digitIndex"
+        },
+        {
+          "old_offset": 724,
+          "new_offset": 1056,
+          "old": "b",
+          "new": "value"
+        },
+        {
+          "old_offset": 820,
+          "new_offset": 1156,
+          "old": "fc",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 838,
+          "new_offset": 1183,
+          "old": "d",
+          "new": "rightX"
+        },
+        {
+          "old_offset": 842,
+          "new_offset": 1192,
+          "old": "f",
+          "new": "digitSpacing"
+        },
+        {
+          "old_offset": 851,
+          "new_offset": 1212,
+          "old": "n",
+          "new": "digitIndex"
+        },
+        {
+          "old_offset": 855,
+          "new_offset": 1225,
+          "old": "e",
+          "new": "y"
+        },
+        {
+          "old_offset": 858,
+          "new_offset": 1228,
+          "old": "j",
+          "new": "priority"
+        },
+        {
+          "old_offset": 864,
+          "new_offset": 1241,
+          "old": "i",
+          "new": "paletteOverride"
+        },
+        {
+          "old_offset": 883,
+          "new_offset": 1274,
+          "old": "n",
+          "new": "digitIndex"
+        },
+        {
+          "old_offset": 892,
+          "new_offset": 1292,
+          "old": "n",
+          "new": "digitIndex"
+        },
+        {
+          "old_offset": 920,
+          "new_offset": 1329,
+          "old": "n",
+          "new": "digitIndex"
+        },
+        {
+          "old_offset": 924,
+          "new_offset": 1342,
+          "old": "c",
+          "new": "maxDigits"
+        },
+        {
+          "old_offset": 974,
+          "new_offset": 1400,
+          "old": "b",
+          "new": "value"
+        },
+        {
+          "old_offset": 995,
+          "new_offset": 1425,
+          "old": "n",
+          "new": "digitIndex"
+        },
+        {
+          "old_offset": 1023,
+          "new_offset": 1462,
+          "old": "pw",
+          "new": "decimalPower"
+        },
+        {
+          "old_offset": 1036,
+          "new_offset": 1485,
+          "old": "m",
+          "new": "powerIndex"
+        },
+        {
+          "old_offset": 1064,
+          "new_offset": 1522,
+          "old": "pw",
+          "new": "decimalPower"
+        },
+        {
+          "old_offset": 1069,
+          "new_offset": 1537,
+          "old": "pw",
+          "new": "decimalPower"
+        },
+        {
+          "old_offset": 1082,
+          "new_offset": 1560,
+          "old": "m",
+          "new": "powerIndex"
+        },
+        {
+          "old_offset": 1091,
+          "new_offset": 1578,
+          "old": "m",
+          "new": "powerIndex"
+        },
+        {
+          "old_offset": 1111,
+          "new_offset": 1607,
+          "old": "m",
+          "new": "powerIndex"
+        },
+        {
+          "old_offset": 1115,
+          "new_offset": 1620,
+          "old": "n",
+          "new": "digitIndex"
+        },
+        {
+          "old_offset": 1140,
+          "new_offset": 1654,
+          "old": "b",
+          "new": "value"
+        },
+        {
+          "old_offset": 1145,
+          "new_offset": 1663,
+          "old": "pw",
+          "new": "decimalPower"
+        },
+        {
+          "old_offset": 1156,
+          "new_offset": 1684,
+          "old": "g",
+          "new": "showLeadingZeros"
+        },
+        {
+          "old_offset": 1167,
+          "new_offset": 1710,
+          "old": "n",
+          "new": "digitIndex"
+        },
+        {
+          "old_offset": 1177,
+          "new_offset": 1729,
+          "old": "b",
+          "new": "value"
+        },
+        {
+          "old_offset": 1233,
+          "new_offset": 1789,
+          "old": "b",
+          "new": "value"
+        },
+        {
+          "old_offset": 1236,
+          "new_offset": 1796,
+          "old": "pw",
+          "new": "decimalPower"
+        },
+        {
+          "old_offset": 1311,
+          "new_offset": 1881,
+          "old": "pw",
+          "new": "decimalPower"
+        },
+        {
+          "old_offset": 1376,
+          "new_offset": 1956,
+          "old": "fc",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 1382,
+          "new_offset": 1971,
+          "old": "base",
+          "new": "glyphBaseIndex"
+        },
+        {
+          "old_offset": 1407,
+          "new_offset": 2006,
+          "old": "d",
+          "new": "rightX"
+        },
+        {
+          "old_offset": 1411,
+          "new_offset": 2015,
+          "old": "f",
+          "new": "digitSpacing"
+        },
+        {
+          "old_offset": 1420,
+          "new_offset": 2035,
+          "old": "n",
+          "new": "digitIndex"
+        },
+        {
+          "old_offset": 1424,
+          "new_offset": 2048,
+          "old": "e",
+          "new": "y"
+        },
+        {
+          "old_offset": 1427,
+          "new_offset": 2051,
+          "old": "j",
+          "new": "priority"
+        },
+        {
+          "old_offset": 1433,
+          "new_offset": 2064,
+          "old": "i",
+          "new": "paletteOverride"
+        },
+        {
+          "old_offset": 1455,
+          "new_offset": 2100,
+          "old": "a",
+          "new": "signedMode"
+        },
+        {
+          "old_offset": 1465,
+          "new_offset": 2119,
+          "old": "i",
+          "new": "paletteOverride"
+        },
+        {
+          "old_offset": 1535,
+          "new_offset": 2203,
+          "old": "fc",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 1552,
+          "new_offset": 2229,
+          "old": "d",
+          "new": "rightX"
+        },
+        {
+          "old_offset": 1556,
+          "new_offset": 2238,
+          "old": "f",
+          "new": "digitSpacing"
+        },
+        {
+          "old_offset": 1565,
+          "new_offset": 2258,
+          "old": "n",
+          "new": "digitIndex"
+        },
+        {
+          "old_offset": 1569,
+          "new_offset": 2271,
+          "old": "e",
+          "new": "y"
+        },
+        {
+          "old_offset": 1572,
+          "new_offset": 2274,
+          "old": "j",
+          "new": "priority"
+        },
+        {
+          "old_offset": 1578,
+          "new_offset": 2287,
+          "old": "i",
+          "new": "paletteOverride"
+        },
+        {
+          "old_offset": 1626,
+          "new_offset": 2349,
+          "old": "a",
+          "new": "signedMode"
+        },
+        {
+          "old_offset": 1654,
+          "new_offset": 2386,
+          "old": "i",
+          "new": "paletteOverride"
+        },
+        {
+          "old_offset": 1730,
+          "new_offset": 2476,
+          "old": "fc",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 1747,
+          "new_offset": 2502,
+          "old": "d",
+          "new": "rightX"
+        },
+        {
+          "old_offset": 1751,
+          "new_offset": 2511,
+          "old": "f",
+          "new": "digitSpacing"
+        },
+        {
+          "old_offset": 1760,
+          "new_offset": 2531,
+          "old": "n",
+          "new": "digitIndex"
+        },
+        {
+          "old_offset": 1764,
+          "new_offset": 2544,
+          "old": "e",
+          "new": "y"
+        },
+        {
+          "old_offset": 1767,
+          "new_offset": 2547,
+          "old": "j",
+          "new": "priority"
+        },
+        {
+          "old_offset": 1773,
+          "new_offset": 2560,
+          "old": "i",
+          "new": "paletteOverride"
+        },
+        {
+          "old_offset": 1806,
+          "new_offset": 2607,
+          "old": "n",
+          "new": "digitIndex"
+        },
+        {
+          "old_offset": 1815,
+          "new_offset": 2625,
+          "old": "n",
+          "new": "digitIndex"
+        },
+        {
+          "old_offset": 1835,
+          "new_offset": 2654,
+          "old": "n",
+          "new": "digitIndex"
+        },
+        {
+          "old_offset": 1839,
+          "new_offset": 2667,
+          "old": "c",
+          "new": "maxDigits"
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/frozen_sources/src/main/ItemInfo_DrawSprites.c",
+        "sha256": "bd3dc1f542442f1b2944972edc2753c8a2a17896a654b59ce744d78746fbf43a",
+        "bytes": 8982
+      },
+      "current_original": {
+        "path": "src/main/ItemInfo_DrawSprites.c",
+        "sha256": "bd3dc1f542442f1b2944972edc2753c8a2a17896a654b59ce744d78746fbf43a",
+        "bytes": 8982
+      },
+      "scratch_original": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/scratch/main/ItemInfo_DrawSprites.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_scratch/src/main/ItemInfo_DrawSprites.c",
+        "sha256": "cd48a9f3e4cbaf6789e07ac64094dc6b049d8c2cf3bb1f1252affce96e69bc64",
+        "bytes": 10568
+      },
+      "identifier_edits": 161,
+      "edits": [
+        {
+          "old_offset": 129,
+          "new_offset": 129,
+          "old": "b0",
+          "new": "pageIndex"
+        },
+        {
+          "old_offset": 136,
+          "new_offset": 143,
+          "old": "b1",
+          "new": "pageCount"
+        },
+        {
+          "old_offset": 144,
+          "new_offset": 158,
+          "old": "h2",
+          "new": "abilityRowCount"
+        },
+        {
+          "old_offset": 152,
+          "new_offset": 179,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 175,
+          "new_offset": 206,
+          "old": "f10",
+          "new": "abilityProgressPointers"
+        },
+        {
+          "old_offset": 184,
+          "new_offset": 235,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 194,
+          "new_offset": 246,
+          "old": "f18",
+          "new": "abilityProgressLimits"
+        },
+        {
+          "old_offset": 203,
+          "new_offset": 273,
+          "old": "f1c",
+          "new": "abilityGroupSelector"
+        },
+        {
+          "old_offset": 227,
+          "new_offset": 314,
+          "old": "b98",
+          "new": "firstDetailOamIndex"
+        },
+        {
+          "old_offset": 234,
+          "new_offset": 337,
+          "old": "G",
+          "new": "ItemInfoAbilityDisplayAccess"
+        },
+        {
+          "old_offset": 258,
+          "new_offset": 388,
+          "old": "f0",
+          "new": "detailMode"
+        },
+        {
+          "old_offset": 286,
+          "new_offset": 424,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "old_offset": 294,
+          "new_offset": 431,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 300,
+          "new_offset": 436,
+          "old": "S",
+          "new": "ItemInfoDetailPanelAccess"
+        },
+        {
+          "old_offset": 337,
+          "new_offset": 497,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 344,
+          "new_offset": 512,
+          "old": "T",
+          "new": "SpriteListPointerAccess"
+        },
+        {
+          "old_offset": 367,
+          "new_offset": 557,
+          "old": "b0",
+          "new": "packedProgress"
+        },
+        {
+          "old_offset": 373,
+          "new_offset": 575,
+          "old": "P0",
+          "new": "AbilityProgressByteAccess"
+        },
+        {
+          "old_offset": 397,
+          "new_offset": 622,
+          "old": "pad0",
+          "new": "progressPointerBytes"
+        },
+        {
+          "old_offset": 410,
+          "new_offset": 651,
+          "old": "h4",
+          "new": "abilityId"
+        },
+        {
+          "old_offset": 433,
+          "new_offset": 681,
+          "old": "b8",
+          "new": "hasProgressPointer"
+        },
+        {
+          "old_offset": 440,
+          "new_offset": 704,
+          "old": "b9",
+          "new": "jobLabelId"
+        },
+        {
+          "old_offset": 447,
+          "new_offset": 719,
+          "old": "ba",
+          "new": "learningLimit"
+        },
+        {
+          "old_offset": 454,
+          "new_offset": 737,
+          "old": "bb",
+          "new": "packedProgress"
+        },
+        {
+          "old_offset": 460,
+          "new_offset": 755,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "old_offset": 471,
+          "new_offset": 793,
+          "old": "G",
+          "new": "ItemInfoAbilityDisplayAccess"
+        },
+        {
+          "old_offset": 498,
+          "new_offset": 847,
+          "old": "S",
+          "new": "ItemInfoDetailPanelAccess"
+        },
+        {
+          "old_offset": 531,
+          "new_offset": 904,
+          "old": "T",
+          "new": "SpriteListPointerAccess"
+        },
+        {
+          "old_offset": 1500,
+          "new_offset": 1895,
+          "old": "a",
+          "new": "refreshOamRange"
+        },
+        {
+          "old_offset": 1512,
+          "new_offset": 1921,
+          "old": "buf",
+          "new": "learningRows"
+        },
+        {
+          "old_offset": 1531,
+          "new_offset": 1949,
+          "old": "n",
+          "new": "learningRowCount"
+        },
+        {
+          "old_offset": 1546,
+          "new_offset": 1979,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "old_offset": 1596,
+          "new_offset": 2041,
+          "old": "k",
+          "new": "abilityIconIndex"
+        },
+        {
+          "old_offset": 1607,
+          "new_offset": 2067,
+          "old": "q",
+          "new": "learningLimit"
+        },
+        {
+          "old_offset": 1618,
+          "new_offset": 2090,
+          "old": "a",
+          "new": "refreshOamRange"
+        },
+        {
+          "old_offset": 1662,
+          "new_offset": 2148,
+          "old": "b98",
+          "new": "firstDetailOamIndex"
+        },
+        {
+          "old_offset": 1708,
+          "new_offset": 2210,
+          "old": "f0",
+          "new": "detailMode"
+        },
+        {
+          "old_offset": 1767,
+          "new_offset": 2277,
+          "old": "rr",
+          "new": "firstOamIndex"
+        },
+        {
+          "old_offset": 1779,
+          "new_offset": 2300,
+          "old": "rr",
+          "new": "firstOamIndex"
+        },
+        {
+          "old_offset": 1836,
+          "new_offset": 2368,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 1869,
+          "new_offset": 2409,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "old_offset": 1897,
+          "new_offset": 2436,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 1958,
+          "new_offset": 2496,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "old_offset": 2015,
+          "new_offset": 2552,
+          "old": "b98",
+          "new": "firstDetailOamIndex"
+        },
+        {
+          "old_offset": 2021,
+          "new_offset": 2574,
+          "old": "rr",
+          "new": "firstOamIndex"
+        },
+        {
+          "old_offset": 2085,
+          "new_offset": 2649,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 2131,
+          "new_offset": 2703,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 2236,
+          "new_offset": 2807,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 2282,
+          "new_offset": 2861,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 2371,
+          "new_offset": 2949,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 2448,
+          "new_offset": 3027,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 2494,
+          "new_offset": 3081,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 2603,
+          "new_offset": 3189,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 2649,
+          "new_offset": 3243,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 2758,
+          "new_offset": 3351,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 2804,
+          "new_offset": 3405,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 2930,
+          "new_offset": 3530,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 2976,
+          "new_offset": 3584,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 3085,
+          "new_offset": 3692,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 3131,
+          "new_offset": 3746,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 3212,
+          "new_offset": 3826,
+          "old": "kk",
+          "new": "rowIndex"
+        },
+        {
+          "old_offset": 3253,
+          "new_offset": 3873,
+          "old": "kk",
+          "new": "rowIndex"
+        },
+        {
+          "old_offset": 3388,
+          "new_offset": 4014,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 3413,
+          "new_offset": 4047,
+          "old": "kk",
+          "new": "rowIndex"
+        },
+        {
+          "old_offset": 3501,
+          "new_offset": 4141,
+          "old": "kk",
+          "new": "abilityGroupIconIndex"
+        },
+        {
+          "old_offset": 3531,
+          "new_offset": 4190,
+          "old": "b98",
+          "new": "firstDetailOamIndex"
+        },
+        {
+          "old_offset": 3589,
+          "new_offset": 4264,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 3626,
+          "new_offset": 4309,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "old_offset": 3654,
+          "new_offset": 4336,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 3706,
+          "new_offset": 4387,
+          "old": "f1c",
+          "new": "abilityGroupSelector"
+        },
+        {
+          "old_offset": 3787,
+          "new_offset": 4485,
+          "old": "kk",
+          "new": "abilityGroupIconIndex"
+        },
+        {
+          "old_offset": 3821,
+          "new_offset": 4538,
+          "old": "kk",
+          "new": "abilityGroupIconIndex"
+        },
+        {
+          "old_offset": 3855,
+          "new_offset": 4591,
+          "old": "kk",
+          "new": "abilityGroupIconIndex"
+        },
+        {
+          "old_offset": 3940,
+          "new_offset": 4695,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 3947,
+          "new_offset": 4710,
+          "old": "kk",
+          "new": "abilityGroupIconIndex"
+        },
+        {
+          "old_offset": 3993,
+          "new_offset": 4775,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "old_offset": 4054,
+          "new_offset": 4835,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 4129,
+          "new_offset": 4909,
+          "old": "f10",
+          "new": "abilityProgressPointers"
+        },
+        {
+          "old_offset": 4159,
+          "new_offset": 4959,
+          "old": "f18",
+          "new": "abilityProgressLimits"
+        },
+        {
+          "old_offset": 4268,
+          "new_offset": 5086,
+          "old": "f10",
+          "new": "abilityProgressPointers"
+        },
+        {
+          "old_offset": 4290,
+          "new_offset": 5128,
+          "old": "b0",
+          "new": "pageIndex"
+        },
+        {
+          "old_offset": 4315,
+          "new_offset": 5160,
+          "old": "q",
+          "new": "learningLimit"
+        },
+        {
+          "old_offset": 4337,
+          "new_offset": 5194,
+          "old": "f18",
+          "new": "abilityProgressLimits"
+        },
+        {
+          "old_offset": 4359,
+          "new_offset": 5234,
+          "old": "b0",
+          "new": "pageIndex"
+        },
+        {
+          "old_offset": 4459,
+          "new_offset": 5341,
+          "old": "P0",
+          "new": "AbilityProgressByteAccess"
+        },
+        {
+          "old_offset": 4468,
+          "new_offset": 5373,
+          "old": "b0",
+          "new": "packedProgress"
+        },
+        {
+          "old_offset": 4549,
+          "new_offset": 5466,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 4601,
+          "new_offset": 5526,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "old_offset": 4629,
+          "new_offset": 5553,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 4747,
+          "new_offset": 5670,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 4800,
+          "new_offset": 5731,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "old_offset": 4828,
+          "new_offset": 5758,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 4894,
+          "new_offset": 5823,
+          "old": "P0",
+          "new": "AbilityProgressByteAccess"
+        },
+        {
+          "old_offset": 4903,
+          "new_offset": 5855,
+          "old": "b0",
+          "new": "packedProgress"
+        },
+        {
+          "old_offset": 4907,
+          "new_offset": 5871,
+          "old": "q",
+          "new": "learningLimit"
+        },
+        {
+          "old_offset": 5532,
+          "new_offset": 6508,
+          "old": "q",
+          "new": "learningLimit"
+        },
+        {
+          "old_offset": 5569,
+          "new_offset": 6557,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "old_offset": 5608,
+          "new_offset": 6595,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 5731,
+          "new_offset": 6717,
+          "old": "h2",
+          "new": "abilityRowCount"
+        },
+        {
+          "old_offset": 5785,
+          "new_offset": 6784,
+          "old": "b1",
+          "new": "pageCount"
+        },
+        {
+          "old_offset": 5857,
+          "new_offset": 6863,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 5894,
+          "new_offset": 6908,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "old_offset": 5922,
+          "new_offset": 6935,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 5995,
+          "new_offset": 7007,
+          "old": "n",
+          "new": "learningRowCount"
+        },
+        {
+          "old_offset": 6047,
+          "new_offset": 7074,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 6070,
+          "new_offset": 7098,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 6077,
+          "new_offset": 7109,
+          "old": "buf",
+          "new": "learningRows"
+        },
+        {
+          "old_offset": 6109,
+          "new_offset": 7150,
+          "old": "b98",
+          "new": "firstDetailOamIndex"
+        },
+        {
+          "old_offset": 6167,
+          "new_offset": 7224,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 6203,
+          "new_offset": 7268,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "old_offset": 6231,
+          "new_offset": 7295,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 6315,
+          "new_offset": 7378,
+          "old": "buf",
+          "new": "learningRows"
+        },
+        {
+          "old_offset": 6341,
+          "new_offset": 7413,
+          "old": "k",
+          "new": "abilityIconIndex"
+        },
+        {
+          "old_offset": 6376,
+          "new_offset": 7463,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "old_offset": 6384,
+          "new_offset": 7498,
+          "old": "h4",
+          "new": "abilityId"
+        },
+        {
+          "old_offset": 6407,
+          "new_offset": 7528,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "old_offset": 6448,
+          "new_offset": 7596,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "old_offset": 6456,
+          "new_offset": 7631,
+          "old": "bb",
+          "new": "packedProgress"
+        },
+        {
+          "old_offset": 6541,
+          "new_offset": 7728,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 6593,
+          "new_offset": 7788,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "old_offset": 6621,
+          "new_offset": 7815,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 6710,
+          "new_offset": 7903,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "old_offset": 6718,
+          "new_offset": 7938,
+          "old": "b9",
+          "new": "jobLabelId"
+        },
+        {
+          "old_offset": 6795,
+          "new_offset": 8023,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 6847,
+          "new_offset": 8083,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "old_offset": 6875,
+          "new_offset": 8110,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 6916,
+          "new_offset": 8150,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "old_offset": 6924,
+          "new_offset": 8185,
+          "old": "b8",
+          "new": "hasProgressPointer"
+        },
+        {
+          "old_offset": 7011,
+          "new_offset": 8288,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 7064,
+          "new_offset": 8349,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "old_offset": 7092,
+          "new_offset": 8376,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 7170,
+          "new_offset": 8453,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "old_offset": 7178,
+          "new_offset": 8488,
+          "old": "bb",
+          "new": "packedProgress"
+        },
+        {
+          "old_offset": 7184,
+          "new_offset": 8506,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "old_offset": 7192,
+          "new_offset": 8541,
+          "old": "ba",
+          "new": "learningLimit"
+        },
+        {
+          "old_offset": 7283,
+          "new_offset": 8643,
+          "old": "E",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "old_offset": 7291,
+          "new_offset": 8678,
+          "old": "ba",
+          "new": "learningLimit"
+        },
+        {
+          "old_offset": 7329,
+          "new_offset": 8727,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "old_offset": 7390,
+          "new_offset": 8787,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 7573,
+          "new_offset": 8969,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 7580,
+          "new_offset": 8984,
+          "old": "k",
+          "new": "abilityIconIndex"
+        },
+        {
+          "old_offset": 7625,
+          "new_offset": 9044,
+          "old": "fc",
+          "new": "x"
+        },
+        {
+          "old_offset": 7686,
+          "new_offset": 9104,
+          "old": "fe",
+          "new": "y"
+        },
+        {
+          "old_offset": 7771,
+          "new_offset": 9188,
+          "old": "n",
+          "new": "learningRowCount"
+        },
+        {
+          "old_offset": 7864,
+          "new_offset": 9296,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 8033,
+          "new_offset": 9466,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "old_offset": 8073,
+          "new_offset": 9518,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 8093,
+          "new_offset": 9539,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "old_offset": 8103,
+          "new_offset": 9561,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "old_offset": 8138,
+          "new_offset": 9608,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "old_offset": 8294,
+          "new_offset": 9776,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 8340,
+          "new_offset": 9830,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "old_offset": 8421,
+          "new_offset": 9923,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 8590,
+          "new_offset": 10093,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "old_offset": 8630,
+          "new_offset": 10145,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 8650,
+          "new_offset": 10166,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "old_offset": 8660,
+          "new_offset": 10188,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "old_offset": 8695,
+          "new_offset": 10235,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "old_offset": 8851,
+          "new_offset": 10403,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 8897,
+          "new_offset": 10457,
+          "old": "v2",
+          "new": "barDenominator"
+        },
+        {
+          "old_offset": 8944,
+          "new_offset": 10516,
+          "old": "a",
+          "new": "refreshOamRange"
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/frozen_sources/src/main/ItemInfo_DrawUnitStats.c",
+        "sha256": "90b206f0f33da18d3c7e5aab34a2437345f149aae06be32f32b23cb6b26e2791",
+        "bytes": 4870
+      },
+      "current_original": {
+        "path": "src/main/ItemInfo_DrawUnitStats.c",
+        "sha256": "90b206f0f33da18d3c7e5aab34a2437345f149aae06be32f32b23cb6b26e2791",
+        "bytes": 4870
+      },
+      "scratch_original": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/scratch/main/ItemInfo_DrawUnitStats.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_scratch/src/main/ItemInfo_DrawUnitStats.c",
+        "sha256": "72877fed33b76cfff115c58e68b19985b190da5b36b67e7e00b9b5c333c803cd",
+        "bytes": 5798
+      },
+      "identifier_edits": 98,
+      "edits": [
+        {
+          "old_offset": 143,
+          "new_offset": 143,
+          "old": "E",
+          "new": "ItemStatFieldsAccess"
+        },
+        {
+          "old_offset": 179,
+          "new_offset": 198,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 201,
+          "new_offset": 224,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 208,
+          "new_offset": 232,
+          "old": "G",
+          "new": "ItemInfoUnitStatAccess"
+        },
+        {
+          "old_offset": 245,
+          "new_offset": 290,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 252,
+          "new_offset": 305,
+          "old": "T",
+          "new": "SpriteListPointerAccess"
+        },
+        {
+          "old_offset": 276,
+          "new_offset": 351,
+          "old": "a0",
+          "new": "learningProgressSum"
+        },
+        {
+          "old_offset": 284,
+          "new_offset": 376,
+          "old": "a1",
+          "new": "learningLimitSum"
+        },
+        {
+          "old_offset": 292,
+          "new_offset": 398,
+          "old": "b",
+          "new": "equipmentStats"
+        },
+        {
+          "old_offset": 300,
+          "new_offset": 419,
+          "old": "L",
+          "new": "UnitStatsScratch"
+        },
+        {
+          "old_offset": 311,
+          "new_offset": 445,
+          "old": "G",
+          "new": "ItemInfoUnitStatAccess"
+        },
+        {
+          "old_offset": 369,
+          "new_offset": 524,
+          "old": "T",
+          "new": "SpriteListPointerAccess"
+        },
+        {
+          "old_offset": 949,
+          "new_offset": 1126,
+          "old": "E",
+          "new": "ItemStatFieldsAccess"
+        },
+        {
+          "old_offset": 1398,
+          "new_offset": 1594,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 1434,
+          "new_offset": 1639,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 1551,
+          "new_offset": 1765,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "old_offset": 1553,
+          "new_offset": 1777,
+          "old": "b",
+          "new": "equipmentStats"
+        },
+        {
+          "old_offset": 1643,
+          "new_offset": 1880,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "old_offset": 1645,
+          "new_offset": 1892,
+          "old": "b",
+          "new": "equipmentStats"
+        },
+        {
+          "old_offset": 1652,
+          "new_offset": 1912,
+          "old": "d",
+          "new": "comparisonStats"
+        },
+        {
+          "old_offset": 1659,
+          "new_offset": 1933,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "old_offset": 1661,
+          "new_offset": 1945,
+          "old": "b",
+          "new": "equipmentStats"
+        },
+        {
+          "old_offset": 1696,
+          "new_offset": 1993,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "old_offset": 1698,
+          "new_offset": 2005,
+          "old": "b",
+          "new": "equipmentStats"
+        },
+        {
+          "old_offset": 1826,
+          "new_offset": 2146,
+          "old": "L",
+          "new": "UnitStatsScratch"
+        },
+        {
+          "old_offset": 1828,
+          "new_offset": 2163,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "old_offset": 1835,
+          "new_offset": 2180,
+          "old": "E",
+          "new": "ItemStatFieldsAccess"
+        },
+        {
+          "old_offset": 1838,
+          "new_offset": 2202,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 1849,
+          "new_offset": 2222,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 1860,
+          "new_offset": 2243,
+          "old": "w",
+          "new": "scaledValue"
+        },
+        {
+          "old_offset": 1871,
+          "new_offset": 2264,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "old_offset": 1882,
+          "new_offset": 2278,
+          "old": "h",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 1919,
+          "new_offset": 2320,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 1960,
+          "new_offset": 2371,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 1996,
+          "new_offset": 2408,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 2057,
+          "new_offset": 2479,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 2090,
+          "new_offset": 2522,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 2159,
+          "new_offset": 2592,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 2165,
+          "new_offset": 2606,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 2208,
+          "new_offset": 2659,
+          "old": "t",
+          "new": "statValue"
+        },
+        {
+          "old_offset": 2244,
+          "new_offset": 2703,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 2287,
+          "new_offset": 2747,
+          "old": "t",
+          "new": "statValue"
+        },
+        {
+          "old_offset": 2352,
+          "new_offset": 2820,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 2393,
+          "new_offset": 2871,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 2431,
+          "new_offset": 2910,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 2494,
+          "new_offset": 2983,
+          "old": "w",
+          "new": "scaledValue"
+        },
+        {
+          "old_offset": 2503,
+          "new_offset": 3002,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 2569,
+          "new_offset": 3078,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 2588,
+          "new_offset": 3105,
+          "old": "w",
+          "new": "scaledValue"
+        },
+        {
+          "old_offset": 2628,
+          "new_offset": 3155,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 2669,
+          "new_offset": 3206,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 2712,
+          "new_offset": 3250,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 2806,
+          "new_offset": 3354,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 2821,
+          "new_offset": 3378,
+          "old": "h",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 2840,
+          "new_offset": 3402,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 2862,
+          "new_offset": 3428,
+          "old": "h",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 2866,
+          "new_offset": 3437,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 2889,
+          "new_offset": 3469,
+          "old": "h",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 2905,
+          "new_offset": 3490,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 3240,
+          "new_offset": 3834,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "old_offset": 3242,
+          "new_offset": 3846,
+          "old": "b",
+          "new": "equipmentStats"
+        },
+        {
+          "old_offset": 3260,
+          "new_offset": 3877,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 3540,
+          "new_offset": 4158,
+          "old": "d",
+          "new": "comparisonStats"
+        },
+        {
+          "old_offset": 3609,
+          "new_offset": 4241,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "old_offset": 3611,
+          "new_offset": 4253,
+          "old": "b",
+          "new": "equipmentStats"
+        },
+        {
+          "old_offset": 3835,
+          "new_offset": 4490,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 3850,
+          "new_offset": 4514,
+          "old": "h",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 3869,
+          "new_offset": 4538,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 3885,
+          "new_offset": 4558,
+          "old": "h",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 3905,
+          "new_offset": 4583,
+          "old": "h",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 3909,
+          "new_offset": 4592,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 3932,
+          "new_offset": 4624,
+          "old": "h",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 3950,
+          "new_offset": 4647,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 4088,
+          "new_offset": 4794,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 4092,
+          "new_offset": 4808,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 4127,
+          "new_offset": 4852,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 4139,
+          "new_offset": 4868,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 4149,
+          "new_offset": 4888,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 4195,
+          "new_offset": 4944,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 4225,
+          "new_offset": 4984,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 4295,
+          "new_offset": 5064,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 4299,
+          "new_offset": 5078,
+          "old": "e",
+          "new": "itemRecord"
+        },
+        {
+          "old_offset": 4334,
+          "new_offset": 5122,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 4347,
+          "new_offset": 5139,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 4357,
+          "new_offset": 5159,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 4403,
+          "new_offset": 5215,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 4433,
+          "new_offset": 5255,
+          "old": "v",
+          "new": "renderValue"
+        },
+        {
+          "old_offset": 4566,
+          "new_offset": 5398,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "old_offset": 4585,
+          "new_offset": 5420,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 4629,
+          "new_offset": 5465,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "old_offset": 4649,
+          "new_offset": 5488,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "old_offset": 4666,
+          "new_offset": 5508,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "old_offset": 4668,
+          "new_offset": 5520,
+          "old": "a0",
+          "new": "learningProgressSum"
+        },
+        {
+          "old_offset": 4729,
+          "new_offset": 5598,
+          "old": "f0c",
+          "new": "spriteLists"
+        },
+        {
+          "old_offset": 4759,
+          "new_offset": 5636,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "old_offset": 4761,
+          "new_offset": 5648,
+          "old": "a0",
+          "new": "learningProgressSum"
+        },
+        {
+          "old_offset": 4772,
+          "new_offset": 5676,
+          "old": "l",
+          "new": "statScratch"
+        },
+        {
+          "old_offset": 4774,
+          "new_offset": 5688,
+          "old": "a1",
+          "new": "learningLimitSum"
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/frozen_sources/src/main/ItemInfo_LoadViewGraphics.c",
+        "sha256": "b95546b4f65108b67967f8dc37b56f57a3939560ab10d528cccfab00c1f8c05d",
+        "bytes": 6078
+      },
+      "current_original": {
+        "path": "src/main/ItemInfo_LoadViewGraphics.c",
+        "sha256": "b95546b4f65108b67967f8dc37b56f57a3939560ab10d528cccfab00c1f8c05d",
+        "bytes": 6078
+      },
+      "scratch_original": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/scratch/main/ItemInfo_LoadViewGraphics.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_scratch/src/main/ItemInfo_LoadViewGraphics.c",
+        "sha256": "40a515a2bbd5888a203de13b0b639865215ae65498e5347542e13bfd4a2ac845",
+        "bytes": 6756
+      },
+      "identifier_edits": 48,
+      "edits": [
+        {
+          "old_offset": 111,
+          "new_offset": 111,
+          "old": "W",
+          "new": "GraphicsLoadWordsAccess"
+        },
+        {
+          "old_offset": 151,
+          "new_offset": 173,
+          "old": "fn",
+          "new": "yieldCallback"
+        },
+        {
+          "old_offset": 165,
+          "new_offset": 198,
+          "old": "O",
+          "new": "YieldCallbackAccess"
+        },
+        {
+          "old_offset": 202,
+          "new_offset": 253,
+          "old": "fc",
+          "new": "sharedGraphicsData"
+        },
+        {
+          "old_offset": 225,
+          "new_offset": 292,
+          "old": "f3c",
+          "new": "viewGraphicsActive"
+        },
+        {
+          "old_offset": 232,
+          "new_offset": 314,
+          "old": "G6",
+          "new": "ItemInfoGraphicsStateAccess"
+        },
+        {
+          "old_offset": 244,
+          "new_offset": 351,
+          "old": "W",
+          "new": "GraphicsLoadWordsAccess"
+        },
+        {
+          "old_offset": 277,
+          "new_offset": 406,
+          "old": "W",
+          "new": "GraphicsLoadWordsAccess"
+        },
+        {
+          "old_offset": 312,
+          "new_offset": 463,
+          "old": "W",
+          "new": "GraphicsLoadWordsAccess"
+        },
+        {
+          "old_offset": 346,
+          "new_offset": 519,
+          "old": "W",
+          "new": "GraphicsLoadWordsAccess"
+        },
+        {
+          "old_offset": 380,
+          "new_offset": 575,
+          "old": "W",
+          "new": "GraphicsLoadWordsAccess"
+        },
+        {
+          "old_offset": 410,
+          "new_offset": 627,
+          "old": "W",
+          "new": "GraphicsLoadWordsAccess"
+        },
+        {
+          "old_offset": 449,
+          "new_offset": 688,
+          "old": "W",
+          "new": "GraphicsLoadWordsAccess"
+        },
+        {
+          "old_offset": 700,
+          "new_offset": 961,
+          "old": "G6",
+          "new": "ItemInfoGraphicsStateAccess"
+        },
+        {
+          "old_offset": 1700,
+          "new_offset": 1986,
+          "old": "sel",
+          "new": "viewSelector"
+        },
+        {
+          "old_offset": 1705,
+          "new_offset": 2000,
+          "old": "O",
+          "new": "YieldCallbackAccess"
+        },
+        {
+          "old_offset": 1708,
+          "new_offset": 2021,
+          "old": "o",
+          "new": "yieldContext"
+        },
+        {
+          "old_offset": 1732,
+          "new_offset": 2056,
+          "old": "m",
+          "new": "tilemapRow"
+        },
+        {
+          "old_offset": 1743,
+          "new_offset": 2076,
+          "old": "base",
+          "new": "tilemapData"
+        },
+        {
+          "old_offset": 1757,
+          "new_offset": 2097,
+          "old": "off",
+          "new": "resourceByteOffset"
+        },
+        {
+          "old_offset": 1770,
+          "new_offset": 2125,
+          "old": "e",
+          "new": "statTilemapLoad"
+        },
+        {
+          "old_offset": 2486,
+          "new_offset": 2855,
+          "old": "sel",
+          "new": "viewSelector"
+        },
+        {
+          "old_offset": 2876,
+          "new_offset": 3254,
+          "old": "o",
+          "new": "yieldContext"
+        },
+        {
+          "old_offset": 2879,
+          "new_offset": 3268,
+          "old": "fn",
+          "new": "yieldCallback"
+        },
+        {
+          "old_offset": 4106,
+          "new_offset": 4506,
+          "old": "o",
+          "new": "yieldContext"
+        },
+        {
+          "old_offset": 4109,
+          "new_offset": 4520,
+          "old": "fn",
+          "new": "yieldCallback"
+        },
+        {
+          "old_offset": 4621,
+          "new_offset": 5043,
+          "old": "fc",
+          "new": "sharedGraphicsData"
+        },
+        {
+          "old_offset": 4713,
+          "new_offset": 5151,
+          "old": "sel",
+          "new": "viewSelector"
+        },
+        {
+          "old_offset": 4769,
+          "new_offset": 5216,
+          "old": "off",
+          "new": "resourceByteOffset"
+        },
+        {
+          "old_offset": 4793,
+          "new_offset": 5255,
+          "old": "e",
+          "new": "statTilemapLoad"
+        },
+        {
+          "old_offset": 4813,
+          "new_offset": 5289,
+          "old": "off",
+          "new": "resourceByteOffset"
+        },
+        {
+          "old_offset": 4838,
+          "new_offset": 5329,
+          "old": "e",
+          "new": "statTilemapLoad"
+        },
+        {
+          "old_offset": 4893,
+          "new_offset": 5398,
+          "old": "off",
+          "new": "resourceByteOffset"
+        },
+        {
+          "old_offset": 4946,
+          "new_offset": 5466,
+          "old": "off",
+          "new": "resourceByteOffset"
+        },
+        {
+          "old_offset": 4998,
+          "new_offset": 5533,
+          "old": "off",
+          "new": "resourceByteOffset"
+        },
+        {
+          "old_offset": 5055,
+          "new_offset": 5605,
+          "old": "e",
+          "new": "statTilemapLoad"
+        },
+        {
+          "old_offset": 5145,
+          "new_offset": 5709,
+          "old": "o",
+          "new": "yieldContext"
+        },
+        {
+          "old_offset": 5148,
+          "new_offset": 5723,
+          "old": "fn",
+          "new": "yieldCallback"
+        },
+        {
+          "old_offset": 5446,
+          "new_offset": 6032,
+          "old": "base",
+          "new": "tilemapData"
+        },
+        {
+          "old_offset": 5486,
+          "new_offset": 6079,
+          "old": "base",
+          "new": "tilemapData"
+        },
+        {
+          "old_offset": 5614,
+          "new_offset": 6214,
+          "old": "m",
+          "new": "tilemapRow"
+        },
+        {
+          "old_offset": 5668,
+          "new_offset": 6277,
+          "old": "base",
+          "new": "tilemapData"
+        },
+        {
+          "old_offset": 5677,
+          "new_offset": 6293,
+          "old": "m",
+          "new": "tilemapRow"
+        },
+        {
+          "old_offset": 5743,
+          "new_offset": 6368,
+          "old": "m",
+          "new": "tilemapRow"
+        },
+        {
+          "old_offset": 5762,
+          "new_offset": 6396,
+          "old": "m",
+          "new": "tilemapRow"
+        },
+        {
+          "old_offset": 5783,
+          "new_offset": 6426,
+          "old": "m",
+          "new": "tilemapRow"
+        },
+        {
+          "old_offset": 6026,
+          "new_offset": 6678,
+          "old": "o",
+          "new": "yieldContext"
+        },
+        {
+          "old_offset": 6067,
+          "new_offset": 6730,
+          "old": "f3c",
+          "new": "viewGraphicsActive"
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/frozen_sources/src/main/ItemInfo_RebuildDetailContent.c",
+        "sha256": "a1665c7a8836d65b1b58c9acce60f8acc3ada38a94770194b657d10fcd0e57f9",
+        "bytes": 9431
+      },
+      "current_original": {
+        "path": "src/main/ItemInfo_RebuildDetailContent.c",
+        "sha256": "a1665c7a8836d65b1b58c9acce60f8acc3ada38a94770194b657d10fcd0e57f9",
+        "bytes": 9431
+      },
+      "scratch_original": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/scratch/main/ItemInfo_RebuildDetailContent.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_scratch/src/main/ItemInfo_RebuildDetailContent.c",
+        "sha256": "c45cd3a568433190df9afed4b7c9bda225a5e2f6525859679b83544d1ad7c05c",
+        "bytes": 11813
+      },
+      "identifier_edits": 244,
+      "edits": [
+        {
+          "old_offset": 162,
+          "new_offset": 162,
+          "old": "a",
+          "new": "abilityId"
+        },
+        {
+          "old_offset": 169,
+          "new_offset": 177,
+          "old": "b",
+          "new": "entryIndex"
+        },
+        {
+          "old_offset": 175,
+          "new_offset": 192,
+          "old": "c",
+          "new": "costOrItemCount"
+        },
+        {
+          "old_offset": 181,
+          "new_offset": 212,
+          "old": "d",
+          "new": "rowFlags"
+        },
+        {
+          "old_offset": 195,
+          "new_offset": 233,
+          "old": "E8",
+          "new": "AbilityListRowAccess"
+        },
+        {
+          "old_offset": 223,
+          "new_offset": 279,
+          "old": "f0",
+          "new": "pageIndex"
+        },
+        {
+          "old_offset": 234,
+          "new_offset": 297,
+          "old": "f1",
+          "new": "pageCount"
+        },
+        {
+          "old_offset": 246,
+          "new_offset": 316,
+          "old": "f2",
+          "new": "abilityRowCount"
+        },
+        {
+          "old_offset": 258,
+          "new_offset": 341,
+          "old": "f4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 289,
+          "new_offset": 376,
+          "old": "f10",
+          "new": "abilityProgressPointers"
+        },
+        {
+          "old_offset": 302,
+          "new_offset": 409,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 316,
+          "new_offset": 424,
+          "old": "f18",
+          "new": "abilityProgressLimits"
+        },
+        {
+          "old_offset": 329,
+          "new_offset": 455,
+          "old": "f1c",
+          "new": "abilityGroupSelector"
+        },
+        {
+          "old_offset": 351,
+          "new_offset": 494,
+          "old": "E8",
+          "new": "AbilityListRowAccess"
+        },
+        {
+          "old_offset": 355,
+          "new_offset": 516,
+          "old": "f24",
+          "new": "abilityRows"
+        },
+        {
+          "old_offset": 362,
+          "new_offset": 531,
+          "old": "G",
+          "new": "ItemInfoAbilityBuildAccess"
+        },
+        {
+          "old_offset": 416,
+          "new_offset": 610,
+          "old": "B5",
+          "new": "AbilityListRowFlagsAccess"
+        },
+        {
+          "old_offset": 445,
+          "new_offset": 662,
+          "old": "b0",
+          "new": "abilityGroupId"
+        },
+        {
+          "old_offset": 563,
+          "new_offset": 792,
+          "old": "F",
+          "new": "AbilityListQueryAccess"
+        },
+        {
+          "old_offset": 587,
+          "new_offset": 837,
+          "old": "handle",
+          "new": "progressPointer"
+        },
+        {
+          "old_offset": 599,
+          "new_offset": 858,
+          "old": "a",
+          "new": "abilityId"
+        },
+        {
+          "old_offset": 615,
+          "new_offset": 882,
+          "old": "E12",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "old_offset": 637,
+          "new_offset": 929,
+          "old": "F",
+          "new": "AbilityListQueryAccess"
+        },
+        {
+          "old_offset": 639,
+          "new_offset": 952,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 642,
+          "new_offset": 959,
+          "old": "E12",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "old_offset": 657,
+          "new_offset": 999,
+          "old": "L",
+          "new": "AbilityBuildScratch"
+        },
+        {
+          "old_offset": 668,
+          "new_offset": 1028,
+          "old": "G",
+          "new": "ItemInfoAbilityBuildAccess"
+        },
+        {
+          "old_offset": 1844,
+          "new_offset": 2229,
+          "old": "a",
+          "new": "detailMode"
+        },
+        {
+          "old_offset": 1864,
+          "new_offset": 2258,
+          "old": "E12",
+          "new": "ItemAbilityLearningRowAccess"
+        },
+        {
+          "old_offset": 1881,
+          "new_offset": 2300,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 1941,
+          "new_offset": 2374,
+          "old": "t",
+          "new": "unitType"
+        },
+        {
+          "old_offset": 1944,
+          "new_offset": 2384,
+          "old": "v",
+          "new": "abilityMessageId"
+        },
+        {
+          "old_offset": 1951,
+          "new_offset": 2406,
+          "old": "L",
+          "new": "AbilityBuildScratch"
+        },
+        {
+          "old_offset": 1953,
+          "new_offset": 2426,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 1964,
+          "new_offset": 2448,
+          "old": "vv",
+          "new": "groupMessageId"
+        },
+        {
+          "old_offset": 1976,
+          "new_offset": 2472,
+          "old": "n",
+          "new": "learningRowCount"
+        },
+        {
+          "old_offset": 1983,
+          "new_offset": 2494,
+          "old": "E8",
+          "new": "AbilityListRowAccess"
+        },
+        {
+          "old_offset": 1987,
+          "new_offset": 2516,
+          "old": "e8",
+          "new": "abilityRow"
+        },
+        {
+          "old_offset": 1999,
+          "new_offset": 2536,
+          "old": "idx",
+          "new": "rowIndex"
+        },
+        {
+          "old_offset": 2012,
+          "new_offset": 2554,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "old_offset": 2015,
+          "new_offset": 2560,
+          "old": "a2",
+          "new": "abilityId"
+        },
+        {
+          "old_offset": 2019,
+          "new_offset": 2571,
+          "old": "b",
+          "new": "entryIndex"
+        },
+        {
+          "old_offset": 2031,
+          "new_offset": 2592,
+          "old": "p",
+          "new": "unitItemIds"
+        },
+        {
+          "old_offset": 2046,
+          "new_offset": 2617,
+          "old": "a",
+          "new": "detailMode"
+        },
+        {
+          "old_offset": 2119,
+          "new_offset": 2699,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 2145,
+          "new_offset": 2726,
+          "old": "p",
+          "new": "unitItemIds"
+        },
+        {
+          "old_offset": 2188,
+          "new_offset": 2779,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 2214,
+          "new_offset": 2806,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 2225,
+          "new_offset": 2824,
+          "old": "p",
+          "new": "unitItemIds"
+        },
+        {
+          "old_offset": 2298,
+          "new_offset": 2907,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 2355,
+          "new_offset": 2971,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 2400,
+          "new_offset": 3030,
+          "old": "p",
+          "new": "unitItemIds"
+        },
+        {
+          "old_offset": 2424,
+          "new_offset": 3064,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 2435,
+          "new_offset": 3082,
+          "old": "p",
+          "new": "unitItemIds"
+        },
+        {
+          "old_offset": 2513,
+          "new_offset": 3170,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 2570,
+          "new_offset": 3234,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 2619,
+          "new_offset": 3297,
+          "old": "p",
+          "new": "unitItemIds"
+        },
+        {
+          "old_offset": 2643,
+          "new_offset": 3331,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 2654,
+          "new_offset": 3349,
+          "old": "p",
+          "new": "unitItemIds"
+        },
+        {
+          "old_offset": 2732,
+          "new_offset": 3437,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 2789,
+          "new_offset": 3501,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 2838,
+          "new_offset": 3564,
+          "old": "p",
+          "new": "unitItemIds"
+        },
+        {
+          "old_offset": 2862,
+          "new_offset": 3598,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 2873,
+          "new_offset": 3616,
+          "old": "p",
+          "new": "unitItemIds"
+        },
+        {
+          "old_offset": 2951,
+          "new_offset": 3704,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 3008,
+          "new_offset": 3768,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 3057,
+          "new_offset": 3831,
+          "old": "p",
+          "new": "unitItemIds"
+        },
+        {
+          "old_offset": 3081,
+          "new_offset": 3865,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 3092,
+          "new_offset": 3883,
+          "old": "p",
+          "new": "unitItemIds"
+        },
+        {
+          "old_offset": 3170,
+          "new_offset": 3971,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 3227,
+          "new_offset": 4035,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 3276,
+          "new_offset": 4098,
+          "old": "p",
+          "new": "unitItemIds"
+        },
+        {
+          "old_offset": 3300,
+          "new_offset": 4132,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 3348,
+          "new_offset": 4187,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 3430,
+          "new_offset": 4270,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 3487,
+          "new_offset": 4334,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 3515,
+          "new_offset": 4376,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 3563,
+          "new_offset": 4431,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 3645,
+          "new_offset": 4514,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 3702,
+          "new_offset": 4578,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 3757,
+          "new_offset": 4647,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 3904,
+          "new_offset": 4795,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 4033,
+          "new_offset": 4938,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 4107,
+          "new_offset": 5013,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 4137,
+          "new_offset": 5057,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 4185,
+          "new_offset": 5112,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 4268,
+          "new_offset": 5196,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 4325,
+          "new_offset": 5260,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 4473,
+          "new_offset": 5422,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 4547,
+          "new_offset": 5497,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 4577,
+          "new_offset": 5541,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 4625,
+          "new_offset": 5596,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 4708,
+          "new_offset": 5680,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 4765,
+          "new_offset": 5744,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 4852,
+          "new_offset": 5845,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 4933,
+          "new_offset": 5940,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 4959,
+          "new_offset": 5973,
+          "old": "f4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 5030,
+          "new_offset": 6048,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 5087,
+          "new_offset": 6112,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 5147,
+          "new_offset": 6186,
+          "old": "f4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 5163,
+          "new_offset": 6206,
+          "old": "n",
+          "new": "learningRowCount"
+        },
+        {
+          "old_offset": 5212,
+          "new_offset": 6270,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 5232,
+          "new_offset": 6291,
+          "old": "f4",
+          "new": "itemId"
+        },
+        {
+          "old_offset": 5240,
+          "new_offset": 6303,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 5308,
+          "new_offset": 6382,
+          "old": "n",
+          "new": "learningRowCount"
+        },
+        {
+          "old_offset": 5331,
+          "new_offset": 6420,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 5342,
+          "new_offset": 6438,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 5352,
+          "new_offset": 6459,
+          "old": "a",
+          "new": "abilityId"
+        },
+        {
+          "old_offset": 5429,
+          "new_offset": 6544,
+          "old": "v_",
+          "new": "messageId"
+        },
+        {
+          "old_offset": 5479,
+          "new_offset": 6601,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 5592,
+          "new_offset": 6728,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 5723,
+          "new_offset": 6873,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 5725,
+          "new_offset": 6886,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 5745,
+          "new_offset": 6910,
+          "old": "G",
+          "new": "ItemInfoAbilityBuildAccess"
+        },
+        {
+          "old_offset": 5748,
+          "new_offset": 6938,
+          "old": "g_",
+          "new": "state"
+        },
+        {
+          "old_offset": 5778,
+          "new_offset": 6971,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 5780,
+          "new_offset": 6984,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 5799,
+          "new_offset": 7007,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 5801,
+          "new_offset": 7020,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 5820,
+          "new_offset": 7043,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 5822,
+          "new_offset": 7056,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 5848,
+          "new_offset": 7086,
+          "old": "g_",
+          "new": "state"
+        },
+        {
+          "old_offset": 5852,
+          "new_offset": 7093,
+          "old": "f1c",
+          "new": "abilityGroupSelector"
+        },
+        {
+          "old_offset": 5888,
+          "new_offset": 7146,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 5890,
+          "new_offset": 7159,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 5892,
+          "new_offset": 7165,
+          "old": "b0",
+          "new": "abilityGroupId"
+        },
+        {
+          "old_offset": 5897,
+          "new_offset": 7182,
+          "old": "g_",
+          "new": "state"
+        },
+        {
+          "old_offset": 5901,
+          "new_offset": 7189,
+          "old": "f1c",
+          "new": "abilityGroupSelector"
+        },
+        {
+          "old_offset": 5918,
+          "new_offset": 7223,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 5920,
+          "new_offset": 7236,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 5941,
+          "new_offset": 7261,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 5943,
+          "new_offset": 7274,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 5964,
+          "new_offset": 7299,
+          "old": "vv",
+          "new": "groupMessageId"
+        },
+        {
+          "old_offset": 5975,
+          "new_offset": 7322,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 5977,
+          "new_offset": 7335,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 5979,
+          "new_offset": 7341,
+          "old": "b0",
+          "new": "abilityGroupId"
+        },
+        {
+          "old_offset": 6042,
+          "new_offset": 7416,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6044,
+          "new_offset": 7429,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6046,
+          "new_offset": 7435,
+          "old": "b0",
+          "new": "abilityGroupId"
+        },
+        {
+          "old_offset": 6083,
+          "new_offset": 7484,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 6106,
+          "new_offset": 7508,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6108,
+          "new_offset": 7521,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6129,
+          "new_offset": 7546,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6131,
+          "new_offset": 7559,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6152,
+          "new_offset": 7584,
+          "old": "vv",
+          "new": "groupMessageId"
+        },
+        {
+          "old_offset": 6163,
+          "new_offset": 7607,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6165,
+          "new_offset": 7620,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6167,
+          "new_offset": 7626,
+          "old": "b0",
+          "new": "abilityGroupId"
+        },
+        {
+          "old_offset": 6230,
+          "new_offset": 7701,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6232,
+          "new_offset": 7714,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6234,
+          "new_offset": 7720,
+          "old": "b0",
+          "new": "abilityGroupId"
+        },
+        {
+          "old_offset": 6271,
+          "new_offset": 7769,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 6294,
+          "new_offset": 7793,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6296,
+          "new_offset": 7806,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6317,
+          "new_offset": 7831,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6319,
+          "new_offset": 7844,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6340,
+          "new_offset": 7869,
+          "old": "vv",
+          "new": "groupMessageId"
+        },
+        {
+          "old_offset": 6351,
+          "new_offset": 7892,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6353,
+          "new_offset": 7905,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6355,
+          "new_offset": 7911,
+          "old": "b0",
+          "new": "abilityGroupId"
+        },
+        {
+          "old_offset": 6418,
+          "new_offset": 7986,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6420,
+          "new_offset": 7999,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6422,
+          "new_offset": 8005,
+          "old": "b0",
+          "new": "abilityGroupId"
+        },
+        {
+          "old_offset": 6445,
+          "new_offset": 8040,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6447,
+          "new_offset": 8053,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6468,
+          "new_offset": 8078,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6470,
+          "new_offset": 8091,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6491,
+          "new_offset": 8116,
+          "old": "vv",
+          "new": "groupMessageId"
+        },
+        {
+          "old_offset": 6502,
+          "new_offset": 8139,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6504,
+          "new_offset": 8152,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6506,
+          "new_offset": 8158,
+          "old": "b0",
+          "new": "abilityGroupId"
+        },
+        {
+          "old_offset": 6569,
+          "new_offset": 8233,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6571,
+          "new_offset": 8246,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6592,
+          "new_offset": 8271,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6594,
+          "new_offset": 8284,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6615,
+          "new_offset": 8309,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6617,
+          "new_offset": 8322,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6638,
+          "new_offset": 8347,
+          "old": "vv",
+          "new": "groupMessageId"
+        },
+        {
+          "old_offset": 6681,
+          "new_offset": 8402,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 6752,
+          "new_offset": 8474,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6754,
+          "new_offset": 8487,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6775,
+          "new_offset": 8512,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6777,
+          "new_offset": 8525,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6798,
+          "new_offset": 8550,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 6800,
+          "new_offset": 8563,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 6821,
+          "new_offset": 8588,
+          "old": "vv",
+          "new": "groupMessageId"
+        },
+        {
+          "old_offset": 6864,
+          "new_offset": 8643,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 6951,
+          "new_offset": 8731,
+          "old": "f24",
+          "new": "abilityRows"
+        },
+        {
+          "old_offset": 6992,
+          "new_offset": 8780,
+          "old": "f24",
+          "new": "abilityRows"
+        },
+        {
+          "old_offset": 7021,
+          "new_offset": 8817,
+          "old": "f24",
+          "new": "abilityRows"
+        },
+        {
+          "old_offset": 7080,
+          "new_offset": 8884,
+          "old": "f2",
+          "new": "abilityRowCount"
+        },
+        {
+          "old_offset": 7128,
+          "new_offset": 8945,
+          "old": "f24",
+          "new": "abilityRows"
+        },
+        {
+          "old_offset": 7148,
+          "new_offset": 8973,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 7154,
+          "new_offset": 8980,
+          "old": "l",
+          "new": "buildScratch"
+        },
+        {
+          "old_offset": 7156,
+          "new_offset": 8993,
+          "old": "f",
+          "new": "query"
+        },
+        {
+          "old_offset": 7187,
+          "new_offset": 9028,
+          "old": "f2",
+          "new": "abilityRowCount"
+        },
+        {
+          "old_offset": 7211,
+          "new_offset": 9065,
+          "old": "f1",
+          "new": "pageCount"
+        },
+        {
+          "old_offset": 7247,
+          "new_offset": 9108,
+          "old": "f1",
+          "new": "pageCount"
+        },
+        {
+          "old_offset": 7268,
+          "new_offset": 9136,
+          "old": "f2",
+          "new": "abilityRowCount"
+        },
+        {
+          "old_offset": 7312,
+          "new_offset": 9193,
+          "old": "f10",
+          "new": "abilityProgressPointers"
+        },
+        {
+          "old_offset": 7353,
+          "new_offset": 9254,
+          "old": "f10",
+          "new": "abilityProgressPointers"
+        },
+        {
+          "old_offset": 7382,
+          "new_offset": 9303,
+          "old": "f10",
+          "new": "abilityProgressPointers"
+        },
+        {
+          "old_offset": 7452,
+          "new_offset": 9393,
+          "old": "f10",
+          "new": "abilityProgressPointers"
+        },
+        {
+          "old_offset": 7494,
+          "new_offset": 9455,
+          "old": "f18",
+          "new": "abilityProgressLimits"
+        },
+        {
+          "old_offset": 7535,
+          "new_offset": 9514,
+          "old": "f18",
+          "new": "abilityProgressLimits"
+        },
+        {
+          "old_offset": 7564,
+          "new_offset": 9561,
+          "old": "f18",
+          "new": "abilityProgressLimits"
+        },
+        {
+          "old_offset": 7661,
+          "new_offset": 9676,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "old_offset": 7680,
+          "new_offset": 9698,
+          "old": "f14",
+          "new": "unit"
+        },
+        {
+          "old_offset": 7697,
+          "new_offset": 9716,
+          "old": "e8",
+          "new": "abilityRow"
+        },
+        {
+          "old_offset": 7718,
+          "new_offset": 9745,
+          "old": "f24",
+          "new": "abilityRows"
+        },
+        {
+          "old_offset": 7738,
+          "new_offset": 9773,
+          "old": "b",
+          "new": "entryIndex"
+        },
+        {
+          "old_offset": 7742,
+          "new_offset": 9786,
+          "old": "e8",
+          "new": "abilityRow"
+        },
+        {
+          "old_offset": 7746,
+          "new_offset": 9798,
+          "old": "b",
+          "new": "entryIndex"
+        },
+        {
+          "old_offset": 7761,
+          "new_offset": 9822,
+          "old": "a2",
+          "new": "abilityId"
+        },
+        {
+          "old_offset": 7781,
+          "new_offset": 9849,
+          "old": "f24",
+          "new": "abilityRows"
+        },
+        {
+          "old_offset": 7788,
+          "new_offset": 9864,
+          "old": "a",
+          "new": "abilityId"
+        },
+        {
+          "old_offset": 7803,
+          "new_offset": 9887,
+          "old": "t",
+          "new": "unitType"
+        },
+        {
+          "old_offset": 7824,
+          "new_offset": 9915,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "old_offset": 7858,
+          "new_offset": 9952,
+          "old": "f10",
+          "new": "abilityProgressPointers"
+        },
+        {
+          "old_offset": 7898,
+          "new_offset": 10012,
+          "old": "o",
+          "new": "unit"
+        },
+        {
+          "old_offset": 7901,
+          "new_offset": 10018,
+          "old": "a2",
+          "new": "abilityId"
+        },
+        {
+          "old_offset": 7905,
+          "new_offset": 10029,
+          "old": "b",
+          "new": "entryIndex"
+        },
+        {
+          "old_offset": 7908,
+          "new_offset": 10041,
+          "old": "t",
+          "new": "unitType"
+        },
+        {
+          "old_offset": 7934,
+          "new_offset": 10074,
+          "old": "f18",
+          "new": "abilityProgressLimits"
+        },
+        {
+          "old_offset": 8011,
+          "new_offset": 10169,
+          "old": "f2",
+          "new": "abilityRowCount"
+        },
+        {
+          "old_offset": 8086,
+          "new_offset": 10257,
+          "old": "idx",
+          "new": "rowIndex"
+        },
+        {
+          "old_offset": 8107,
+          "new_offset": 10283,
+          "old": "f0",
+          "new": "pageIndex"
+        },
+        {
+          "old_offset": 8131,
+          "new_offset": 10314,
+          "old": "e8",
+          "new": "abilityRow"
+        },
+        {
+          "old_offset": 8152,
+          "new_offset": 10343,
+          "old": "f24",
+          "new": "abilityRows"
+        },
+        {
+          "old_offset": 8156,
+          "new_offset": 10355,
+          "old": "idx",
+          "new": "rowIndex"
+        },
+        {
+          "old_offset": 8178,
+          "new_offset": 10382,
+          "old": "idx",
+          "new": "rowIndex"
+        },
+        {
+          "old_offset": 8199,
+          "new_offset": 10408,
+          "old": "f2",
+          "new": "abilityRowCount"
+        },
+        {
+          "old_offset": 8221,
+          "new_offset": 10443,
+          "old": "v",
+          "new": "abilityMessageId"
+        },
+        {
+          "old_offset": 8231,
+          "new_offset": 10468,
+          "old": "e8",
+          "new": "abilityRow"
+        },
+        {
+          "old_offset": 8235,
+          "new_offset": 10480,
+          "old": "a",
+          "new": "abilityId"
+        },
+        {
+          "old_offset": 8344,
+          "new_offset": 10597,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 8959,
+          "new_offset": 11226,
+          "old": "B5",
+          "new": "AbilityListRowFlagsAccess"
+        },
+        {
+          "old_offset": 8964,
+          "new_offset": 11254,
+          "old": "e8",
+          "new": "abilityRow"
+        },
+        {
+          "old_offset": 9054,
+          "new_offset": 11352,
+          "old": "v",
+          "new": "abilityMessageId"
+        },
+        {
+          "old_offset": 9066,
+          "new_offset": 11379,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 9172,
+          "new_offset": 11499,
+          "old": "v",
+          "new": "abilityMessageId"
+        },
+        {
+          "old_offset": 9184,
+          "new_offset": 11526,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        },
+        {
+          "old_offset": 9333,
+          "new_offset": 11689,
+          "old": "vv",
+          "new": "groupMessageId"
+        },
+        {
+          "old_offset": 9390,
+          "new_offset": 11758,
+          "old": "r6",
+          "new": "cachedMessageIds"
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "owner": "ItemInfo_ReleaseSharedGraphics",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/frozen_sources/src/main/ItemInfo_ReleaseSharedGraphics.c",
+        "sha256": "b5f9f49430c4f15cce12e3c43d6b6d7e33347f155e7e7b68792393e7bc73a398",
+        "bytes": 932
+      },
+      "current_original": {
+        "path": "src/main/ItemInfo_ReleaseSharedGraphics.c",
+        "sha256": "b5f9f49430c4f15cce12e3c43d6b6d7e33347f155e7e7b68792393e7bc73a398",
+        "bytes": 932
+      },
+      "scratch_original": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/scratch/main/ItemInfo_ReleaseSharedGraphics.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_scratch/src/main/ItemInfo_ReleaseSharedGraphics.c",
+        "sha256": "228880cce8580e1aeec46f248abfe22de27fc9b4949a37a54ca683434374dc1b",
+        "bytes": 1013
+      },
+      "identifier_edits": 3,
+      "edits": [
+        {
+          "old_offset": 279,
+          "new_offset": 279,
+          "old": "G",
+          "new": "ItemInfoSharedGraphicsAccess"
+        },
+        {
+          "old_offset": 289,
+          "new_offset": 316,
+          "old": "G",
+          "new": "ItemInfoSharedGraphicsAccess"
+        },
+        {
+          "old_offset": 587,
+          "new_offset": 641,
+          "old": "G",
+          "new": "ItemInfoSharedGraphicsAccess"
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "owner": "ItemInfo_ReleaseViewGraphics",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/frozen_sources/src/main/ItemInfo_ReleaseViewGraphics.c",
+        "sha256": "15f6fe316a6408f2b70430d6287aa90548e68cc4618d297bf9a3f917b2580f4a",
+        "bytes": 1776
+      },
+      "current_original": {
+        "path": "src/main/ItemInfo_ReleaseViewGraphics.c",
+        "sha256": "15f6fe316a6408f2b70430d6287aa90548e68cc4618d297bf9a3f917b2580f4a",
+        "bytes": 1776
+      },
+      "scratch_original": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/scratch/main/ItemInfo_ReleaseViewGraphics.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_scratch/src/main/ItemInfo_ReleaseViewGraphics.c",
+        "sha256": "e57d375caaa04b6a71233762b15e49028a784d857573a16f06566c67f3aa60b1",
+        "bytes": 2177
+      },
+      "identifier_edits": 24,
+      "edits": [
+        {
+          "old_offset": 54,
+          "new_offset": 54,
+          "old": "fc",
+          "new": "sharedGraphicsData"
+        },
+        {
+          "old_offset": 77,
+          "new_offset": 93,
+          "old": "f3c",
+          "new": "viewGraphicsActive"
+        },
+        {
+          "old_offset": 84,
+          "new_offset": 115,
+          "old": "G6",
+          "new": "ItemInfoGraphicsStateAccess"
+        },
+        {
+          "old_offset": 118,
+          "new_offset": 174,
+          "old": "W",
+          "new": "GraphicsLoadWordsAccess"
+        },
+        {
+          "old_offset": 129,
+          "new_offset": 207,
+          "old": "G6",
+          "new": "ItemInfoGraphicsStateAccess"
+        },
+        {
+          "old_offset": 155,
+          "new_offset": 258,
+          "old": "W",
+          "new": "GraphicsLoadWordsAccess"
+        },
+        {
+          "old_offset": 188,
+          "new_offset": 313,
+          "old": "W",
+          "new": "GraphicsLoadWordsAccess"
+        },
+        {
+          "old_offset": 223,
+          "new_offset": 370,
+          "old": "W",
+          "new": "GraphicsLoadWordsAccess"
+        },
+        {
+          "old_offset": 257,
+          "new_offset": 426,
+          "old": "W",
+          "new": "GraphicsLoadWordsAccess"
+        },
+        {
+          "old_offset": 291,
+          "new_offset": 482,
+          "old": "W",
+          "new": "GraphicsLoadWordsAccess"
+        },
+        {
+          "old_offset": 321,
+          "new_offset": 534,
+          "old": "W",
+          "new": "GraphicsLoadWordsAccess"
+        },
+        {
+          "old_offset": 360,
+          "new_offset": 595,
+          "old": "W",
+          "new": "GraphicsLoadWordsAccess"
+        },
+        {
+          "old_offset": 968,
+          "new_offset": 1225,
+          "old": "v",
+          "new": "statTilemapData"
+        },
+        {
+          "old_offset": 975,
+          "new_offset": 1246,
+          "old": "G6",
+          "new": "ItemInfoGraphicsStateAccess"
+        },
+        {
+          "old_offset": 979,
+          "new_offset": 1275,
+          "old": "g",
+          "new": "state"
+        },
+        {
+          "old_offset": 1004,
+          "new_offset": 1304,
+          "old": "g",
+          "new": "state"
+        },
+        {
+          "old_offset": 1007,
+          "new_offset": 1311,
+          "old": "f3c",
+          "new": "viewGraphicsActive"
+        },
+        {
+          "old_offset": 1508,
+          "new_offset": 1827,
+          "old": "g",
+          "new": "state"
+        },
+        {
+          "old_offset": 1511,
+          "new_offset": 1834,
+          "old": "fc",
+          "new": "sharedGraphicsData"
+        },
+        {
+          "old_offset": 1520,
+          "new_offset": 1859,
+          "old": "g",
+          "new": "state"
+        },
+        {
+          "old_offset": 1523,
+          "new_offset": 1866,
+          "old": "fc",
+          "new": "sharedGraphicsData"
+        },
+        {
+          "old_offset": 1561,
+          "new_offset": 1920,
+          "old": "v",
+          "new": "statTilemapData"
+        },
+        {
+          "old_offset": 1606,
+          "new_offset": 1979,
+          "old": "v",
+          "new": "statTilemapData"
+        },
+        {
+          "old_offset": 1645,
+          "new_offset": 2032,
+          "old": "v",
+          "new": "statTilemapData"
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/frozen_sources/src/main/ItemInfo_UploadAbilityProgressBar.c",
+        "sha256": "500771d15e851d609f5660117cee701ec476a468bb135e717b0e930b34d6beba",
+        "bytes": 2715
+      },
+      "current_original": {
+        "path": "src/main/ItemInfo_UploadAbilityProgressBar.c",
+        "sha256": "500771d15e851d609f5660117cee701ec476a468bb135e717b0e930b34d6beba",
+        "bytes": 2715
+      },
+      "scratch_original": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/scratch/main/ItemInfo_UploadAbilityProgressBar.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_scratch/src/main/ItemInfo_UploadAbilityProgressBar.c",
+        "sha256": "3c5da9abb6d4a7735aaf96c7e4f2991c5291e942ff3ac39e9b5a79e5bfd39366",
+        "bytes": 3585
+      },
+      "identifier_edits": 70,
+      "edits": [
+        {
+          "old_offset": 176,
+          "new_offset": 176,
+          "old": "f1c",
+          "new": "textureOffset"
+        },
+        {
+          "old_offset": 183,
+          "new_offset": 193,
+          "old": "G2",
+          "new": "SpriteTextureDestinationAccess"
+        },
+        {
+          "old_offset": 194,
+          "new_offset": 232,
+          "old": "G2",
+          "new": "SpriteTextureDestinationAccess"
+        },
+        {
+          "old_offset": 588,
+          "new_offset": 654,
+          "old": "sel",
+          "new": "barSlot"
+        },
+        {
+          "old_offset": 597,
+          "new_offset": 667,
+          "old": "v1",
+          "new": "progressValue"
+        },
+        {
+          "old_offset": 605,
+          "new_offset": 686,
+          "old": "v2",
+          "new": "progressLimit"
+        },
+        {
+          "old_offset": 619,
+          "new_offset": 711,
+          "old": "odd",
+          "new": "oddColumnFlag"
+        },
+        {
+          "old_offset": 643,
+          "new_offset": 745,
+          "old": "buf",
+          "new": "progressBuffer"
+        },
+        {
+          "old_offset": 656,
+          "new_offset": 769,
+          "old": "off",
+          "new": "textureByteOffset"
+        },
+        {
+          "old_offset": 669,
+          "new_offset": 796,
+          "old": "n",
+          "new": "missingColumnCount"
+        },
+        {
+          "old_offset": 695,
+          "new_offset": 839,
+          "old": "half",
+          "new": "wholeClearBytes"
+        },
+        {
+          "old_offset": 709,
+          "new_offset": 864,
+          "old": "q",
+          "new": "wholeTilesToClear"
+        },
+        {
+          "old_offset": 720,
+          "new_offset": 891,
+          "old": "rem",
+          "new": "partialTileColumns"
+        },
+        {
+          "old_offset": 733,
+          "new_offset": 919,
+          "old": "z",
+          "new": "clearBuffer"
+        },
+        {
+          "old_offset": 744,
+          "new_offset": 940,
+          "old": "w",
+          "new": "tileRowBits"
+        },
+        {
+          "old_offset": 760,
+          "new_offset": 966,
+          "old": "sel",
+          "new": "barSlot"
+        },
+        {
+          "old_offset": 779,
+          "new_offset": 989,
+          "old": "off",
+          "new": "textureByteOffset"
+        },
+        {
+          "old_offset": 812,
+          "new_offset": 1036,
+          "old": "off",
+          "new": "textureByteOffset"
+        },
+        {
+          "old_offset": 845,
+          "new_offset": 1083,
+          "old": "off",
+          "new": "textureByteOffset"
+        },
+        {
+          "old_offset": 878,
+          "new_offset": 1130,
+          "old": "off",
+          "new": "textureByteOffset"
+        },
+        {
+          "old_offset": 911,
+          "new_offset": 1177,
+          "old": "off",
+          "new": "textureByteOffset"
+        },
+        {
+          "old_offset": 944,
+          "new_offset": 1224,
+          "old": "off",
+          "new": "textureByteOffset"
+        },
+        {
+          "old_offset": 977,
+          "new_offset": 1271,
+          "old": "off",
+          "new": "textureByteOffset"
+        },
+        {
+          "old_offset": 1010,
+          "new_offset": 1318,
+          "old": "off",
+          "new": "textureByteOffset"
+        },
+        {
+          "old_offset": 1066,
+          "new_offset": 1388,
+          "old": "v2",
+          "new": "progressLimit"
+        },
+        {
+          "old_offset": 1085,
+          "new_offset": 1418,
+          "old": "z",
+          "new": "clearBuffer"
+        },
+        {
+          "old_offset": 1140,
+          "new_offset": 1483,
+          "old": "z",
+          "new": "clearBuffer"
+        },
+        {
+          "old_offset": 1214,
+          "new_offset": 1567,
+          "old": "f1c",
+          "new": "textureOffset"
+        },
+        {
+          "old_offset": 1220,
+          "new_offset": 1583,
+          "old": "off",
+          "new": "textureByteOffset"
+        },
+        {
+          "old_offset": 1225,
+          "new_offset": 1602,
+          "old": "z",
+          "new": "clearBuffer"
+        },
+        {
+          "old_offset": 1266,
+          "new_offset": 1653,
+          "old": "v1",
+          "new": "progressValue"
+        },
+        {
+          "old_offset": 1272,
+          "new_offset": 1670,
+          "old": "v2",
+          "new": "progressLimit"
+        },
+        {
+          "old_offset": 1331,
+          "new_offset": 1740,
+          "old": "f1c",
+          "new": "textureOffset"
+        },
+        {
+          "old_offset": 1337,
+          "new_offset": 1756,
+          "old": "off",
+          "new": "textureByteOffset"
+        },
+        {
+          "old_offset": 1413,
+          "new_offset": 1846,
+          "old": "n",
+          "new": "missingColumnCount"
+        },
+        {
+          "old_offset": 1424,
+          "new_offset": 1874,
+          "old": "v2",
+          "new": "progressLimit"
+        },
+        {
+          "old_offset": 1429,
+          "new_offset": 1890,
+          "old": "v1",
+          "new": "progressValue"
+        },
+        {
+          "old_offset": 1448,
+          "new_offset": 1920,
+          "old": "v2",
+          "new": "progressLimit"
+        },
+        {
+          "old_offset": 1460,
+          "new_offset": 1943,
+          "old": "buf",
+          "new": "progressBuffer"
+        },
+        {
+          "old_offset": 1501,
+          "new_offset": 1995,
+          "old": "q",
+          "new": "wholeTilesToClear"
+        },
+        {
+          "old_offset": 1510,
+          "new_offset": 2020,
+          "old": "n",
+          "new": "missingColumnCount"
+        },
+        {
+          "old_offset": 1534,
+          "new_offset": 2061,
+          "old": "q",
+          "new": "wholeTilesToClear"
+        },
+        {
+          "old_offset": 1541,
+          "new_offset": 2084,
+          "old": "rem",
+          "new": "partialTileColumns"
+        },
+        {
+          "old_offset": 1547,
+          "new_offset": 2105,
+          "old": "n",
+          "new": "missingColumnCount"
+        },
+        {
+          "old_offset": 1562,
+          "new_offset": 2137,
+          "old": "rem",
+          "new": "partialTileColumns"
+        },
+        {
+          "old_offset": 1634,
+          "new_offset": 2224,
+          "old": "buf",
+          "new": "progressBuffer"
+        },
+        {
+          "old_offset": 1699,
+          "new_offset": 2300,
+          "old": "buf",
+          "new": "progressBuffer"
+        },
+        {
+          "old_offset": 1770,
+          "new_offset": 2382,
+          "old": "q",
+          "new": "wholeTilesToClear"
+        },
+        {
+          "old_offset": 1808,
+          "new_offset": 2436,
+          "old": "buf",
+          "new": "progressBuffer"
+        },
+        {
+          "old_offset": 1874,
+          "new_offset": 2513,
+          "old": "half",
+          "new": "wholeClearBytes"
+        },
+        {
+          "old_offset": 1881,
+          "new_offset": 2531,
+          "old": "rem",
+          "new": "partialTileColumns"
+        },
+        {
+          "old_offset": 1913,
+          "new_offset": 2578,
+          "old": "buf",
+          "new": "progressBuffer"
+        },
+        {
+          "old_offset": 1963,
+          "new_offset": 2639,
+          "old": "odd",
+          "new": "oddColumnFlag"
+        },
+        {
+          "old_offset": 1969,
+          "new_offset": 2655,
+          "old": "n",
+          "new": "missingColumnCount"
+        },
+        {
+          "old_offset": 1998,
+          "new_offset": 2701,
+          "old": "w",
+          "new": "tileRowBits"
+        },
+        {
+          "old_offset": 2037,
+          "new_offset": 2750,
+          "old": "odd",
+          "new": "oddColumnFlag"
+        },
+        {
+          "old_offset": 2073,
+          "new_offset": 2796,
+          "old": "half",
+          "new": "wholeClearBytes"
+        },
+        {
+          "old_offset": 2105,
+          "new_offset": 2839,
+          "old": "w",
+          "new": "tileRowBits"
+        },
+        {
+          "old_offset": 2153,
+          "new_offset": 2897,
+          "old": "w",
+          "new": "tileRowBits"
+        },
+        {
+          "old_offset": 2197,
+          "new_offset": 2951,
+          "old": "w",
+          "new": "tileRowBits"
+        },
+        {
+          "old_offset": 2239,
+          "new_offset": 3003,
+          "old": "w",
+          "new": "tileRowBits"
+        },
+        {
+          "old_offset": 2316,
+          "new_offset": 3090,
+          "old": "half",
+          "new": "wholeClearBytes"
+        },
+        {
+          "old_offset": 2348,
+          "new_offset": 3133,
+          "old": "w",
+          "new": "tileRowBits"
+        },
+        {
+          "old_offset": 2396,
+          "new_offset": 3191,
+          "old": "w",
+          "new": "tileRowBits"
+        },
+        {
+          "old_offset": 2441,
+          "new_offset": 3246,
+          "old": "w",
+          "new": "tileRowBits"
+        },
+        {
+          "old_offset": 2484,
+          "new_offset": 3299,
+          "old": "w",
+          "new": "tileRowBits"
+        },
+        {
+          "old_offset": 2565,
+          "new_offset": 3390,
+          "old": "w",
+          "new": "tileRowBits"
+        },
+        {
+          "old_offset": 2689,
+          "new_offset": 3524,
+          "old": "f1c",
+          "new": "textureOffset"
+        },
+        {
+          "old_offset": 2695,
+          "new_offset": 3540,
+          "old": "off",
+          "new": "textureByteOffset"
+        },
+        {
+          "old_offset": 2700,
+          "new_offset": 3559,
+          "old": "buf",
+          "new": "progressBuffer"
+        }
+      ],
+      "exact_inverse": true
+    },
+    {
+      "owner": "ResourceHeap_InitDefaultLayout",
+      "original": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/frozen_sources/src/main/ResourceHeap_InitDefaultLayout.c",
+        "sha256": "46ae9fc2e6f9d1e06af873775643b631bfe06ed15b7057d0325be2759d1072aa",
+        "bytes": 2707
+      },
+      "current_original": {
+        "path": "src/main/ResourceHeap_InitDefaultLayout.c",
+        "sha256": "46ae9fc2e6f9d1e06af873775643b631bfe06ed15b7057d0325be2759d1072aa",
+        "bytes": 2707
+      },
+      "scratch_original": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/scratch/main/ResourceHeap_InitDefaultLayout.c",
+      "scratch_copy": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/Root_scratch/src/main/ResourceHeap_InitDefaultLayout.c",
+        "sha256": "eb735c035582fb9b9eb60fe582ff16357bb4f3617ac9e0fdf77ecc0dbc43aaa9",
+        "bytes": 2751
+      },
+      "identifier_edits": 2,
+      "edits": [
+        {
+          "old_offset": 129,
+          "new_offset": 129,
+          "old": "P",
+          "new": "ResourceHeapArenaAccess"
+        },
+        {
+          "old_offset": 202,
+          "new_offset": 224,
+          "old": "P",
+          "new": "ResourceHeapArenaAccess"
+        }
+      ],
+      "exact_inverse": true
+    }
+  ],
+  "productive11": 11,
+  "primary172": 172,
+  "identifier_edits830": 830,
+  "macro_definition11": [
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "byte": 1398,
+      "old": "e",
+      "new": "itemRecord",
+      "target_scope": "local:ItemInfo_DrawUnitStats:line48"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "byte": 1434,
+      "old": "e",
+      "new": "itemRecord",
+      "target_scope": "local:ItemInfo_DrawUnitStats:line48"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "byte": 1551,
+      "old": "l",
+      "new": "statScratch",
+      "target_scope": "local:ItemInfo_DrawUnitStats:line47"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "byte": 1553,
+      "old": "b",
+      "new": "equipmentStats",
+      "target_scope": "field:L.b"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "byte": 1643,
+      "old": "l",
+      "new": "statScratch",
+      "target_scope": "local:ItemInfo_DrawUnitStats:line47"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "byte": 1645,
+      "old": "b",
+      "new": "equipmentStats",
+      "target_scope": "field:L.b"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "byte": 1652,
+      "old": "d",
+      "new": "comparisonStats",
+      "target_scope": "local:ItemInfo_DrawUnitStats:line95"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "byte": 1659,
+      "old": "l",
+      "new": "statScratch",
+      "target_scope": "local:ItemInfo_DrawUnitStats:line47"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "byte": 1661,
+      "old": "b",
+      "new": "equipmentStats",
+      "target_scope": "field:L.b"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "byte": 1696,
+      "old": "l",
+      "new": "statScratch",
+      "target_scope": "local:ItemInfo_DrawUnitStats:line47"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "byte": 1698,
+      "old": "b",
+      "new": "equipmentStats",
+      "target_scope": "field:L.b"
+    }
+  ],
+  "all5_macro_definitions": [
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "original_sha256": "6291db3e55a2852c414b63344289c4712cbf00d599ff516241982fd56138c50b",
+      "scratch_sha256": "6291db3e55a2852c414b63344289c4712cbf00d599ff516241982fd56138c50b",
+      "definition_identifier_changes": 0,
+      "all_other_tokens_exact": true
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "original_sha256": "a26bfb5f7236505496b84f2ca2129fb5aa6cab7c453374389f7e90d2669376f7",
+      "scratch_sha256": "a26bfb5f7236505496b84f2ca2129fb5aa6cab7c453374389f7e90d2669376f7",
+      "definition_identifier_changes": 0,
+      "all_other_tokens_exact": true
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "original_sha256": "2999305fd28748f830bca16f1ae5a93fdc8b42fffbb95c86ff0d7a8c8574dc38",
+      "scratch_sha256": "91aa117f663d73c27ddcfea44cde1417e29a44aa65e400d18587522d905fa4f2",
+      "definition_identifier_changes": 2,
+      "all_other_tokens_exact": true
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "original_sha256": "05c9272a6f0c767543312a640a8f9cb7ef2a5f7dbb2671ec78f0bfad66ceafe1",
+      "scratch_sha256": "225eba0c79648ca34de225149d0ae21d95875d003208dfa96c610a60f7aec729",
+      "definition_identifier_changes": 2,
+      "all_other_tokens_exact": true
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "original_sha256": "f2ef8c19fa6d1efa968334af4d3ada3ec0c4de10bb2c776273445b523210321f",
+      "scratch_sha256": "93146bd60d28fe21e8ccfa8e45989c0c0a9f17ef09fb0b4ff5836464802cfab4",
+      "definition_identifier_changes": 7,
+      "all_other_tokens_exact": true
+    }
+  ],
+  "all_nonidentifier_bytes_operators_constants_pragmas_types_layouts_preserved_lexically": true,
+  "scope_binding_reconstruction": "Final independent SDK review must reconstruct actual declaration/use identity. This author lexical audit is not selfapproval.",
+  "actual_external_process": {
+    "session": 40095,
+    "exit_code": 0,
+    "summary": "172 rows, 11 files: 11 pass (tokens, AST, MATCH; 830 tokens to change), 0 fail"
+  },
+  "author_rebind_compiler_native_Git_cache_production_actions": 0
+}

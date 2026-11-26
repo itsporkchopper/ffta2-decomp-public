@@ -1,0 +1,41 @@
+{
+  "status": "PASS",
+  "decision": "GO_EARLY_SEMANTICS_EXACT172",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/semantic_plan.tsv",
+    "sha256": "a7b8ca3adeb79c75154b7b2dbe2bdea60e6d8317f91bd52a3964f6537327aabc",
+    "bytes": 33115
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/semantic_plan.json",
+    "sha256": "dc4933203358aafa5274f059703b82ba9f538098ff705edbc57dc647604f7229",
+    "bytes": 148125
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/early_proofs.json",
+    "sha256": "8d809e4a91d88394d75060bdb1cdb539c4d396bebf2c17aad02e0a33d7a5345d",
+    "bytes": 1457
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/early_report.md",
+    "sha256": "e281348eb65e6e388117ff74456d5738d0d3c3243efac920c0751f26a141ba3b",
+    "bytes": 979
+  },
+  "primary": 172,
+  "fields": 61,
+  "field_parents": 23,
+  "types": 26,
+  "locals": 67,
+  "params": 18,
+  "physical_tags": 0,
+  "productive": 11,
+  "noops": 3,
+  "name_fixes": 0,
+  "evidence_fixes": 0,
+  "final_approval": false,
+  "conditions": [
+    "Root exact proposed token/AST/native check and independent output/inverse review.",
+    "Retain learning-limit/ninthargument/0x80/signedbitfield/mixedheap/tail/macrocapture limits."
+  ],
+  "compiler_native_rebind_cache_Git_production_calls": 0
+}

@@ -1,0 +1,7 @@
+Final independent PASS for exact ItemInfo/ResourceHeap scope172 map a7b8ca3a. All172 names remain unchanged:26types61fields67locals18params,0tags,11productive3noops. All632 declarations account172new,24prior and436other retained.
+
+Own source lexical declaration/member/type projection reconstructs all11 Root scratch files and830 identifier edits, then strict inverse recovers every original byte. All private numeric layouts, signedness, bitfields and arrays remain exact. The11 BLK/BUF/DLT free definition tokens bind the same current e/l/L.b/d declarations across30 source invocations; all other macro/formal/operator/constant bytes remain fixed. Root6e5c token/AST/native result is pinned,not replayed.
+
+All220author artifacts/core pins,38complete models/21original images/522qualified words verify. Author enumerated history56primary9072 and67tables10421 remains immutable; the separately landed144-binding BattleScript map is disjoint, giving current57primary9216 and68tables10565 with the same24prior owner hits. Mandatory bitfield precision distinguishes signed8semanticbits from4B carrier.
+
+Retain actual first learning-limit output, ninth-wrapper/eight-actual resolver ABI, ability0pre-output-init return, byte/0x80 progress behavior, equipment-stat delta reuse, mixed HeapE/raw loading-word/coordinate tails and callback/number/upload edge cases. No allocation/enum/global ownership claim. Resolver-only four global identifiers are separately bridged. Peer metadata guards and corrections are explicit; no compiler/native/rebind/cache/Git/production action.

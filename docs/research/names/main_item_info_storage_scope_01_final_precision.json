@@ -1,0 +1,94 @@
+{
+  "status": "PRESERVED_PEER_GUARDS_AND_ADDITIVE_HISTORY_PRECISION",
+  "original_author220_immutable": true,
+  "second_final_guard": {
+    "helper": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/final_review_v2.py",
+      "sha256": "ccf241d3838a00f898d2b35aeffe4d317e91c7a4d010eabdb57afd64ce7d732f",
+      "bytes": 11188
+    },
+    "actual_chunk": "aa1a14",
+    "exit_code": 1,
+    "phase": "Before final outputs",
+    "cause": "Author observation_index is per-owner rather than global concatenation index.",
+    "corrected_rule": "Validate exact632-row sequence and independently counted per-owner observation indices.",
+    "diagnostic_chunks": [
+      "03b98a",
+      "fc1f5a"
+    ],
+    "diagnostic_exit_codes": [
+      0,
+      0
+    ]
+  },
+  "initial_final_guard": {
+    "helper": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/final_review.py",
+      "sha256": "9fcdd3c6248ad943e0b5dcebf9125a15e15f8c4dae7f633d53d8ce2f7c174005",
+      "bytes": 10607
+    },
+    "actual_chunk": "93a7d7",
+    "exit_code": 1,
+    "phase": "Before final peer outputs",
+    "cause": "Compared author preserved pre-Main24 resolver copy against peer current resolver source; exact four-global-identifier stage bridge already proves both.",
+    "correction": "Compare original author resolver to independently frozen old resolver, and verify current resolver separately; all other37 sources exact directly.",
+    "diagnostic_chunk": "b625de",
+    "diagnostic_exit_code": 0
+  },
+  "initial_scratch_guard": {
+    "helper": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/scratch_review.py",
+      "sha256": "61ff7caa76992064b122209ea90882e9f47eabec8834db7dd207e33379aa943a",
+      "bytes": 7194
+    },
+    "actual_chunk": "f8988d",
+    "exit_code": 1,
+    "phase": "Before scratch proof output; no compiler/native/rebind.",
+    "cause": "Collected extern prototype q:void alongside owner local q:E12; exact owner-scope filter is required.",
+    "correction": "Only local:<currentowner>:... and param:<currentowner> declarations can type ordinary owner expression bases.",
+    "corrected_helper": {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/scratch_review_v2.py",
+      "sha256": "98cb5e9ac0382bbada2cc75d1c8fdfa67ff673b31fefcefd369d8584321fd43b",
+      "bytes": 7218
+    },
+    "actual_chunk_corrected": "e6ac6c",
+    "corrected_exit_code": 0
+  },
+  "early_peer_guards": [
+    {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/reserved_bitfield_reader_precision.json",
+      "sha256": "315985e5fdb6396c214289cc4623ab33aafbd216205918efe17c33368010d38e",
+      "bytes": 840
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/macro_logical_block_precision.json",
+      "sha256": "94874e8fae6c813eb50ff320d9cf57bbc10940299e1764247115c28944ef844a",
+      "bytes": 865
+    },
+    {
+      "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/early_precision.json",
+      "sha256": "c36a4b9e95851c2294cc7964a2d890a674c58d1a258a46c1bbb77bfad096421c",
+      "bytes": 427
+    }
+  ],
+  "author_history_basis": {
+    "primary_maps": 56,
+    "primary_rows": 9072,
+    "tables": 67,
+    "observations": 10421
+  },
+  "separately_current_durable_map": {
+    "path": "docs/research/names/main_battle_script_format_scope_01_author_sdk_map.tsv",
+    "sha256": "345914b41fa47a66a381450892b07d1d604079c835892626a8b7540d238a2ca1",
+    "bytes": 41485
+  },
+  "current_supplemental_history": {
+    "primary_maps": 57,
+    "primary_rows": 9216,
+    "tables": 68,
+    "observations": 10565,
+    "new_map_owner_hits": 0,
+    "prior_binding_hits_still24": true
+  },
+  "not_an_author_rewrite_or_compiler_variant": true
+}

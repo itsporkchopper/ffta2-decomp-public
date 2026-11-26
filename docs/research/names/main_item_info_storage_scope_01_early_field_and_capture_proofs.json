@@ -1,0 +1,5088 @@
+{
+  "status": "PASS172_EXACT_IDENTITIES61_WHOLE_FIELDS11_IN_FILE_MACRO_TOKENS",
+  "map": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/semantic_plan.tsv",
+    "sha256": "a7b8ca3adeb79c75154b7b2dbe2bdea60e6d8317f91bd52a3964f6537327aabc",
+    "bytes": 33115
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/semantic_plan.json",
+    "sha256": "dc4933203358aafa5274f059703b82ba9f538098ff705edbc57dc647604f7229",
+    "bytes": 148125
+  },
+  "blind": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/blind_contracts.json",
+    "sha256": "6f6f2ebaedcda8e89be038fc10a42ad58b9f39e346766af50a8feb884a6bd1cc",
+    "bytes": 11988
+  },
+  "declarations172": [
+    {
+      "owner": "ItemInfo_BeginSharedGraphicsLoad",
+      "scope": "field:global:gItemInfoSharedCharacterLoad.f1c",
+      "old": "f1c",
+      "new": "characterOffset",
+      "actual_declaration": [
+        "ItemInfo_BeginSharedGraphicsLoad",
+        "field",
+        "f1c",
+        "s32"
+      ],
+      "local_declaration_index": 23,
+      "source_byte": 328,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_BeginSharedGraphicsLoad",
+      "scope": "field:global:data_02132b08.f18",
+      "old": "f18",
+      "new": "paletteOffset",
+      "actual_declaration": [
+        "ItemInfo_BeginSharedGraphicsLoad",
+        "field",
+        "f18",
+        "s32"
+      ],
+      "local_declaration_index": 26,
+      "source_byte": 408,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_BeginSharedGraphicsLoad",
+      "scope": "field:global:data_02132b08.f1c",
+      "old": "f1c",
+      "new": "heapId",
+      "actual_declaration": [
+        "ItemInfo_BeginSharedGraphicsLoad",
+        "field",
+        "f1c",
+        "s32"
+      ],
+      "local_declaration_index": 27,
+      "source_byte": 417,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "type",
+      "old": "E8",
+      "new": "SpriteListEntryAccess",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "type",
+        "E8",
+        "struct E8"
+      ],
+      "local_declaration_index": 10,
+      "source_byte": 240,
+      "type": "struct E8"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "type",
+      "old": "E12",
+      "new": "ItemAbilityLearningRowAccess",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "type",
+        "E12",
+        "struct E12"
+      ],
+      "local_declaration_index": 21,
+      "source_byte": 555,
+      "type": "struct E12"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "field:global:gItemInfoState.h4",
+      "old": "h4",
+      "new": "itemId",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "field",
+        "h4",
+        "u16"
+      ],
+      "local_declaration_index": 3,
+      "source_byte": 125,
+      "type": "u16"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "field:global:gItemInfoSpriteLoad.fc",
+      "old": "fc",
+      "new": "spriteLists",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "field",
+        "fc",
+        "E8 *"
+      ],
+      "local_declaration_index": 12,
+      "source_byte": 277,
+      "type": "E8 *"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "field:E12.pad",
+      "old": "pad",
+      "new": "progressPointerBytes",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "field:E12.pad",
+        "pad",
+        "u8[4]"
+      ],
+      "local_declaration_index": 13,
+      "source_byte": 495,
+      "type": "u8[4]"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "field:E12.h4",
+      "old": "h4",
+      "new": "abilityId",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "field:E12.h4",
+        "h4",
+        "u16"
+      ],
+      "local_declaration_index": 14,
+      "source_byte": 507,
+      "type": "u16"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "field:E12.p8",
+      "old": "p8",
+      "new": "hasProgressPointer",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "field:E12.p8",
+        "p8",
+        "u8"
+      ],
+      "local_declaration_index": 17,
+      "source_byte": 528,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "field:E12.b9",
+      "old": "b9",
+      "new": "jobLabelId",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "field:E12.b9",
+        "b9",
+        "u8"
+      ],
+      "local_declaration_index": 18,
+      "source_byte": 535,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "field:E12.ba",
+      "old": "ba",
+      "new": "learningLimit",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "field:E12.ba",
+        "ba",
+        "u8"
+      ],
+      "local_declaration_index": 19,
+      "source_byte": 542,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "field:E12.pb",
+      "old": "pb",
+      "new": "packedProgress",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "field:E12.pb",
+        "pb",
+        "u8"
+      ],
+      "local_declaration_index": 20,
+      "source_byte": 549,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "local:ItemInfo_DrawItemStats:line34",
+      "old": "e",
+      "new": "learningRows",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "local:ItemInfo_DrawItemStats:line34",
+        "e",
+        "E12[3]"
+      ],
+      "local_declaration_index": 70,
+      "source_byte": 1506,
+      "type": "E12[3]"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "local:ItemInfo_DrawItemStats:line35",
+      "old": "p",
+      "new": "itemRecord",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "local:ItemInfo_DrawItemStats:line35",
+        "p",
+        "u8 *"
+      ],
+      "local_declaration_index": 71,
+      "source_byte": 1520,
+      "type": "u8 *"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "local:ItemInfo_DrawItemStats:line36",
+      "old": "v",
+      "new": "statValue",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "local:ItemInfo_DrawItemStats:line36",
+        "v",
+        "s32"
+      ],
+      "local_declaration_index": 72,
+      "source_byte": 1535,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "local:ItemInfo_DrawItemStats:line37",
+      "old": "ok",
+      "new": "itemIdValid",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "local:ItemInfo_DrawItemStats:line37",
+        "ok",
+        "u32"
+      ],
+      "local_declaration_index": 73,
+      "source_byte": 1546,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "local:ItemInfo_DrawItemStats:line39",
+      "old": "w",
+      "new": "cachedMessageIds",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "local:ItemInfo_DrawItemStats:line39",
+        "w",
+        "u16 *"
+      ],
+      "local_declaration_index": 75,
+      "source_byte": 1570,
+      "type": "u16 *"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "local:ItemInfo_DrawItemStats:line40",
+      "old": "q",
+      "new": "learningRow",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "local:ItemInfo_DrawItemStats:line40",
+        "q",
+        "E12 *"
+      ],
+      "local_declaration_index": 76,
+      "source_byte": 1582,
+      "type": "E12 *"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "local:ItemInfo_DrawItemStats:line41",
+      "old": "r8",
+      "new": "abilityIconIndex",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "local:ItemInfo_DrawItemStats:line41",
+        "r8",
+        "u32"
+      ],
+      "local_declaration_index": 77,
+      "source_byte": 1593,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "local:ItemInfo_DrawItemStats:line42",
+      "old": "n",
+      "new": "learningRowCount",
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "local:ItemInfo_DrawItemStats:line42",
+        "n",
+        "u32"
+      ],
+      "local_declaration_index": 78,
+      "source_byte": 1605,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "type",
+      "old": "G",
+      "new": "SpriteListPointerAccess",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "type",
+        "G",
+        "struct G"
+      ],
+      "local_declaration_index": 2,
+      "source_byte": 92,
+      "type": "struct G"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "field:G.fc",
+      "old": "fc",
+      "new": "spriteLists",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "field:G.fc",
+        "fc",
+        "u32"
+      ],
+      "local_declaration_index": 1,
+      "source_byte": 86,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "param:ItemInfo_DrawNumber",
+      "old": "a",
+      "new": "signedMode",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "param:ItemInfo_DrawNumber",
+        "a",
+        "u32"
+      ],
+      "local_declaration_index": 13,
+      "source_byte": 290,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "param:ItemInfo_DrawNumber",
+      "old": "b",
+      "new": "value",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "param:ItemInfo_DrawNumber",
+        "b",
+        "s16"
+      ],
+      "local_declaration_index": 14,
+      "source_byte": 297,
+      "type": "s16"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "param:ItemInfo_DrawNumber",
+      "old": "c",
+      "new": "maxDigits",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "param:ItemInfo_DrawNumber",
+        "c",
+        "u32"
+      ],
+      "local_declaration_index": 15,
+      "source_byte": 304,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "param:ItemInfo_DrawNumber",
+      "old": "d",
+      "new": "rightX",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "param:ItemInfo_DrawNumber",
+        "d",
+        "s32"
+      ],
+      "local_declaration_index": 16,
+      "source_byte": 311,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "param:ItemInfo_DrawNumber",
+      "old": "e",
+      "new": "y",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "param:ItemInfo_DrawNumber",
+        "e",
+        "u32"
+      ],
+      "local_declaration_index": 17,
+      "source_byte": 318,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "param:ItemInfo_DrawNumber",
+      "old": "f",
+      "new": "digitSpacing",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "param:ItemInfo_DrawNumber",
+        "f",
+        "s32"
+      ],
+      "local_declaration_index": 18,
+      "source_byte": 325,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "param:ItemInfo_DrawNumber",
+      "old": "g",
+      "new": "showLeadingZeros",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "param:ItemInfo_DrawNumber",
+        "g",
+        "u32"
+      ],
+      "local_declaration_index": 19,
+      "source_byte": 332,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "param:ItemInfo_DrawNumber",
+      "old": "h",
+      "new": "glyphBankSelector",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "param:ItemInfo_DrawNumber",
+        "h",
+        "u32"
+      ],
+      "local_declaration_index": 20,
+      "source_byte": 339,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "param:ItemInfo_DrawNumber",
+      "old": "i",
+      "new": "paletteOverride",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "param:ItemInfo_DrawNumber",
+        "i",
+        "u32"
+      ],
+      "local_declaration_index": 21,
+      "source_byte": 346,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "param:ItemInfo_DrawNumber",
+      "old": "j",
+      "new": "priority",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "param:ItemInfo_DrawNumber",
+        "j",
+        "u32"
+      ],
+      "local_declaration_index": 22,
+      "source_byte": 353,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "param:ItemInfo_DrawNumber",
+      "old": "k",
+      "new": "useOverflowGlyphs",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "param:ItemInfo_DrawNumber",
+        "k",
+        "u32"
+      ],
+      "local_declaration_index": 23,
+      "source_byte": 360,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "local:ItemInfo_DrawNumber:line12",
+      "old": "base",
+      "new": "glyphBaseIndex",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "local:ItemInfo_DrawNumber:line12",
+        "base",
+        "u32"
+      ],
+      "local_declaration_index": 24,
+      "source_byte": 373,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "local:ItemInfo_DrawNumber:line13",
+      "old": "n",
+      "new": "digitIndex",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "local:ItemInfo_DrawNumber:line13",
+        "n",
+        "u8"
+      ],
+      "local_declaration_index": 25,
+      "source_byte": 386,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "local:ItemInfo_DrawNumber:line14",
+      "old": "m",
+      "new": "powerIndex",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "local:ItemInfo_DrawNumber:line14",
+        "m",
+        "u8"
+      ],
+      "local_declaration_index": 26,
+      "source_byte": 396,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "local:ItemInfo_DrawNumber:line15",
+      "old": "pw",
+      "new": "decimalPower",
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "local:ItemInfo_DrawNumber:line15",
+        "pw",
+        "u32"
+      ],
+      "local_declaration_index": 27,
+      "source_byte": 407,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "type",
+      "old": "G",
+      "new": "ItemInfoAbilityDisplayAccess",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "type",
+        "G",
+        "struct G"
+      ],
+      "local_declaration_index": 11,
+      "source_byte": 234,
+      "type": "struct G"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "type",
+      "old": "S",
+      "new": "ItemInfoDetailPanelAccess",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "type",
+        "S",
+        "struct S"
+      ],
+      "local_declaration_index": 17,
+      "source_byte": 300,
+      "type": "struct S"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "type",
+      "old": "T",
+      "new": "SpriteListPointerAccess",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "type",
+        "T",
+        "struct T"
+      ],
+      "local_declaration_index": 20,
+      "source_byte": 344,
+      "type": "struct T"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "type",
+      "old": "P0",
+      "new": "AbilityProgressByteAccess",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "type",
+        "P0",
+        "struct P0"
+      ],
+      "local_declaration_index": 22,
+      "source_byte": 373,
+      "type": "struct P0"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "type",
+      "old": "E",
+      "new": "ItemAbilityLearningRowAccess",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "type",
+        "E",
+        "struct E"
+      ],
+      "local_declaration_index": 31,
+      "source_byte": 460,
+      "type": "struct E"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.b0",
+      "old": "b0",
+      "new": "pageIndex",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.b0",
+        "b0",
+        "u8"
+      ],
+      "local_declaration_index": 0,
+      "source_byte": 129,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.b1",
+      "old": "b1",
+      "new": "pageCount",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.b1",
+        "b1",
+        "u8"
+      ],
+      "local_declaration_index": 1,
+      "source_byte": 136,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.h2",
+      "old": "h2",
+      "new": "abilityRowCount",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.h2",
+        "h2",
+        "u16"
+      ],
+      "local_declaration_index": 2,
+      "source_byte": 144,
+      "type": "u16"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.h4",
+      "old": "h4",
+      "new": "itemId",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.h4",
+        "h4",
+        "u16"
+      ],
+      "local_declaration_index": 3,
+      "source_byte": 152,
+      "type": "u16"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.f10",
+      "old": "f10",
+      "new": "abilityProgressPointers",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.f10",
+        "f10",
+        "u32 *"
+      ],
+      "local_declaration_index": 5,
+      "source_byte": 175,
+      "type": "u32 *"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.f14",
+      "old": "f14",
+      "new": "unit",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.f14",
+        "f14",
+        "u32"
+      ],
+      "local_declaration_index": 6,
+      "source_byte": 184,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.f18",
+      "old": "f18",
+      "new": "abilityProgressLimits",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.f18",
+        "f18",
+        "u32 *"
+      ],
+      "local_declaration_index": 7,
+      "source_byte": 194,
+      "type": "u32 *"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.f1c",
+      "old": "f1c",
+      "new": "abilityGroupSelector",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.f1c",
+        "f1c",
+        "s32"
+      ],
+      "local_declaration_index": 8,
+      "source_byte": 203,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.b98",
+      "old": "b98",
+      "new": "firstDetailOamIndex",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.b98",
+        "b98",
+        "s8"
+      ],
+      "local_declaration_index": 10,
+      "source_byte": 227,
+      "type": "s8"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:S.f0",
+      "old": "f0",
+      "new": "detailMode",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:S.f0",
+        "f0",
+        "s32"
+      ],
+      "local_declaration_index": 12,
+      "source_byte": 258,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:S.fc",
+      "old": "fc",
+      "new": "x",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:S.fc",
+        "fc",
+        "s16"
+      ],
+      "local_declaration_index": 15,
+      "source_byte": 286,
+      "type": "s16"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:S.fe",
+      "old": "fe",
+      "new": "y",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:S.fe",
+        "fe",
+        "s16"
+      ],
+      "local_declaration_index": 16,
+      "source_byte": 294,
+      "type": "s16"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:T.f0c",
+      "old": "f0c",
+      "new": "spriteLists",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:T.f0c",
+        "f0c",
+        "u8 *"
+      ],
+      "local_declaration_index": 19,
+      "source_byte": 337,
+      "type": "u8 *"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:P0.b0",
+      "old": "b0",
+      "new": "packedProgress",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:P0.b0",
+        "b0",
+        "u8"
+      ],
+      "local_declaration_index": 21,
+      "source_byte": 367,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:E.pad0",
+      "old": "pad0",
+      "new": "progressPointerBytes",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:E.pad0",
+        "pad0",
+        "u8[4]"
+      ],
+      "local_declaration_index": 23,
+      "source_byte": 397,
+      "type": "u8[4]"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:E.h4",
+      "old": "h4",
+      "new": "abilityId",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:E.h4",
+        "h4",
+        "u16"
+      ],
+      "local_declaration_index": 24,
+      "source_byte": 410,
+      "type": "u16"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:E.b8",
+      "old": "b8",
+      "new": "hasProgressPointer",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:E.b8",
+        "b8",
+        "u8"
+      ],
+      "local_declaration_index": 27,
+      "source_byte": 433,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:E.b9",
+      "old": "b9",
+      "new": "jobLabelId",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:E.b9",
+        "b9",
+        "u8"
+      ],
+      "local_declaration_index": 28,
+      "source_byte": 440,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:E.ba",
+      "old": "ba",
+      "new": "learningLimit",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:E.ba",
+        "ba",
+        "u8"
+      ],
+      "local_declaration_index": 29,
+      "source_byte": 447,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:E.bb",
+      "old": "bb",
+      "new": "packedProgress",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:E.bb",
+        "bb",
+        "u8"
+      ],
+      "local_declaration_index": 30,
+      "source_byte": 454,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "param:ItemInfo_DrawSprites",
+      "old": "a",
+      "new": "refreshOamRange",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "param:ItemInfo_DrawSprites",
+        "a",
+        "u32"
+      ],
+      "local_declaration_index": 77,
+      "source_byte": 1500,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "local:ItemInfo_DrawSprites:line36",
+      "old": "buf",
+      "new": "learningRows",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "local:ItemInfo_DrawSprites:line36",
+        "buf",
+        "u8[36]"
+      ],
+      "local_declaration_index": 78,
+      "source_byte": 1512,
+      "type": "u8[36]"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "local:ItemInfo_DrawSprites:line37",
+      "old": "n",
+      "new": "learningRowCount",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "local:ItemInfo_DrawSprites:line37",
+        "n",
+        "s32"
+      ],
+      "local_declaration_index": 79,
+      "source_byte": 1531,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "local:ItemInfo_DrawSprites:line38",
+      "old": "v2",
+      "new": "barDenominator",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "local:ItemInfo_DrawSprites:line38",
+        "v2",
+        "s32"
+      ],
+      "local_declaration_index": 81,
+      "source_byte": 1546,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "local:ItemInfo_DrawSprites:line42",
+      "old": "k",
+      "new": "abilityIconIndex",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "local:ItemInfo_DrawSprites:line42",
+        "k",
+        "u32"
+      ],
+      "local_declaration_index": 86,
+      "source_byte": 1596,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "local:ItemInfo_DrawSprites:line43",
+      "old": "q",
+      "new": "learningLimit",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "local:ItemInfo_DrawSprites:line43",
+        "q",
+        "u32"
+      ],
+      "local_declaration_index": 87,
+      "source_byte": 1607,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "local:ItemInfo_DrawSprites:line49",
+      "old": "rr",
+      "new": "firstOamIndex",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "local:ItemInfo_DrawSprites:line49",
+        "rr",
+        "s32"
+      ],
+      "local_declaration_index": 88,
+      "source_byte": 1767,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "local:ItemInfo_DrawSprites:line64",
+      "old": "kk",
+      "new": "rowIndex",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "local:ItemInfo_DrawSprites:line64",
+        "kk",
+        "s32"
+      ],
+      "local_declaration_index": 89,
+      "source_byte": 3212,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "local:ItemInfo_DrawSprites:line72",
+      "old": "kk",
+      "new": "abilityGroupIconIndex",
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "local:ItemInfo_DrawSprites:line72",
+        "kk",
+        "s32"
+      ],
+      "local_declaration_index": 90,
+      "source_byte": 3501,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "type",
+      "old": "E",
+      "new": "ItemStatFieldsAccess",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "type",
+        "E",
+        "struct E"
+      ],
+      "local_declaration_index": 9,
+      "source_byte": 143,
+      "type": "struct E"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "type",
+      "old": "G",
+      "new": "ItemInfoUnitStatAccess",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "type",
+        "G",
+        "struct G"
+      ],
+      "local_declaration_index": 14,
+      "source_byte": 208,
+      "type": "struct G"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "type",
+      "old": "T",
+      "new": "SpriteListPointerAccess",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "type",
+        "T",
+        "struct T"
+      ],
+      "local_declaration_index": 17,
+      "source_byte": 252,
+      "type": "struct T"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "type",
+      "old": "L",
+      "new": "UnitStatsScratch",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "type",
+        "L",
+        "struct L"
+      ],
+      "local_declaration_index": 21,
+      "source_byte": 300,
+      "type": "struct L"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "field:G.h4",
+      "old": "h4",
+      "new": "itemId",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "field:G.h4",
+        "h4",
+        "u16"
+      ],
+      "local_declaration_index": 11,
+      "source_byte": 179,
+      "type": "u16"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "field:G.f14",
+      "old": "f14",
+      "new": "unit",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "field:G.f14",
+        "f14",
+        "u32"
+      ],
+      "local_declaration_index": 13,
+      "source_byte": 201,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "field:T.f0c",
+      "old": "f0c",
+      "new": "spriteLists",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "field:T.f0c",
+        "f0c",
+        "u8 *"
+      ],
+      "local_declaration_index": 16,
+      "source_byte": 245,
+      "type": "u8 *"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "field:L.a0",
+      "old": "a0",
+      "new": "learningProgressSum",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "field:L.a0",
+        "a0",
+        "u16"
+      ],
+      "local_declaration_index": 18,
+      "source_byte": 276,
+      "type": "u16"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "field:L.a1",
+      "old": "a1",
+      "new": "learningLimitSum",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "field:L.a1",
+        "a1",
+        "u16"
+      ],
+      "local_declaration_index": 19,
+      "source_byte": 284,
+      "type": "u16"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "field:L.b",
+      "old": "b",
+      "new": "equipmentStats",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "field:L.b",
+        "b",
+        "s16[8]"
+      ],
+      "local_declaration_index": 20,
+      "source_byte": 292,
+      "type": "s16[8]"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "local:ItemInfo_DrawUnitStats:line47",
+      "old": "l",
+      "new": "statScratch",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "local:ItemInfo_DrawUnitStats:line47",
+        "l",
+        "L"
+      ],
+      "local_declaration_index": 62,
+      "source_byte": 1828,
+      "type": "L"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "local:ItemInfo_DrawUnitStats:line48",
+      "old": "e",
+      "new": "itemRecord",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "local:ItemInfo_DrawUnitStats:line48",
+        "e",
+        "E *"
+      ],
+      "local_declaration_index": 63,
+      "source_byte": 1838,
+      "type": "E *"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "local:ItemInfo_DrawUnitStats:line49",
+      "old": "v",
+      "new": "renderValue",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "local:ItemInfo_DrawUnitStats:line49",
+        "v",
+        "s32"
+      ],
+      "local_declaration_index": 64,
+      "source_byte": 1849,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "local:ItemInfo_DrawUnitStats:line50",
+      "old": "w",
+      "new": "scaledValue",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "local:ItemInfo_DrawUnitStats:line50",
+        "w",
+        "s32"
+      ],
+      "local_declaration_index": 65,
+      "source_byte": 1860,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "local:ItemInfo_DrawUnitStats:line51",
+      "old": "o",
+      "new": "unit",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "local:ItemInfo_DrawUnitStats:line51",
+        "o",
+        "u32"
+      ],
+      "local_declaration_index": 66,
+      "source_byte": 1871,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "local:ItemInfo_DrawUnitStats:line52",
+      "old": "h",
+      "new": "itemId",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "local:ItemInfo_DrawUnitStats:line52",
+        "h",
+        "u32"
+      ],
+      "local_declaration_index": 67,
+      "source_byte": 1882,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "local:ItemInfo_DrawUnitStats:line58",
+      "old": "t",
+      "new": "statValue",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "local:ItemInfo_DrawUnitStats:line58",
+        "t",
+        "s32"
+      ],
+      "local_declaration_index": 68,
+      "source_byte": 2208,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "local:ItemInfo_DrawUnitStats:line95",
+      "old": "d",
+      "new": "comparisonStats",
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "local:ItemInfo_DrawUnitStats:line95",
+        "d",
+        "s16 *"
+      ],
+      "local_declaration_index": 69,
+      "source_byte": 3540,
+      "type": "s16 *"
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "scope": "type",
+      "old": "W",
+      "new": "GraphicsLoadWordsAccess",
+      "actual_declaration": [
+        "ItemInfo_LoadViewGraphics",
+        "type",
+        "W",
+        "struct W"
+      ],
+      "local_declaration_index": 1,
+      "source_byte": 111,
+      "type": "struct W"
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "scope": "type",
+      "old": "O",
+      "new": "YieldCallbackAccess",
+      "actual_declaration": [
+        "ItemInfo_LoadViewGraphics",
+        "type",
+        "O",
+        "struct O"
+      ],
+      "local_declaration_index": 4,
+      "source_byte": 165,
+      "type": "struct O"
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "scope": "type",
+      "old": "G6",
+      "new": "ItemInfoGraphicsStateAccess",
+      "actual_declaration": [
+        "ItemInfo_LoadViewGraphics",
+        "type",
+        "G6",
+        "struct G6"
+      ],
+      "local_declaration_index": 9,
+      "source_byte": 232,
+      "type": "struct G6"
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "scope": "field:O.fn",
+      "old": "fn",
+      "new": "yieldCallback",
+      "actual_declaration": [
+        "ItemInfo_LoadViewGraphics",
+        "field:O.fn",
+        "fn",
+        "void (*)(u32)"
+      ],
+      "local_declaration_index": 3,
+      "source_byte": 151,
+      "type": "void (*)(u32)"
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "scope": "field:G6.fc",
+      "old": "fc",
+      "new": "sharedGraphicsData",
+      "actual_declaration": [
+        "ItemInfo_LoadViewGraphics",
+        "field:G6.fc",
+        "fc",
+        "u32"
+      ],
+      "local_declaration_index": 6,
+      "source_byte": 202,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "scope": "field:G6.f3c",
+      "old": "f3c",
+      "new": "viewGraphicsActive",
+      "actual_declaration": [
+        "ItemInfo_LoadViewGraphics",
+        "field:G6.f3c",
+        "f3c",
+        "u32"
+      ],
+      "local_declaration_index": 8,
+      "source_byte": 225,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "scope": "param:ItemInfo_LoadViewGraphics",
+      "old": "sel",
+      "new": "viewSelector",
+      "actual_declaration": [
+        "ItemInfo_LoadViewGraphics",
+        "param:ItemInfo_LoadViewGraphics",
+        "sel",
+        "u32"
+      ],
+      "local_declaration_index": 38,
+      "source_byte": 1700,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "scope": "param:ItemInfo_LoadViewGraphics",
+      "old": "o",
+      "new": "yieldContext",
+      "actual_declaration": [
+        "ItemInfo_LoadViewGraphics",
+        "param:ItemInfo_LoadViewGraphics",
+        "o",
+        "O *"
+      ],
+      "local_declaration_index": 39,
+      "source_byte": 1708,
+      "type": "O *"
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "scope": "local:ItemInfo_LoadViewGraphics:line46",
+      "old": "m",
+      "new": "tilemapRow",
+      "actual_declaration": [
+        "ItemInfo_LoadViewGraphics",
+        "local:ItemInfo_LoadViewGraphics:line46",
+        "m",
+        "s32"
+      ],
+      "local_declaration_index": 41,
+      "source_byte": 1732,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "scope": "local:ItemInfo_LoadViewGraphics:line47",
+      "old": "base",
+      "new": "tilemapData",
+      "actual_declaration": [
+        "ItemInfo_LoadViewGraphics",
+        "local:ItemInfo_LoadViewGraphics:line47",
+        "base",
+        "u32"
+      ],
+      "local_declaration_index": 42,
+      "source_byte": 1743,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "scope": "local:ItemInfo_LoadViewGraphics:line48",
+      "old": "off",
+      "new": "resourceByteOffset",
+      "actual_declaration": [
+        "ItemInfo_LoadViewGraphics",
+        "local:ItemInfo_LoadViewGraphics:line48",
+        "off",
+        "u32"
+      ],
+      "local_declaration_index": 43,
+      "source_byte": 1757,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "scope": "local:ItemInfo_LoadViewGraphics:line49",
+      "old": "e",
+      "new": "statTilemapLoad",
+      "actual_declaration": [
+        "ItemInfo_LoadViewGraphics",
+        "local:ItemInfo_LoadViewGraphics:line49",
+        "e",
+        "u8 *"
+      ],
+      "local_declaration_index": 44,
+      "source_byte": 1770,
+      "type": "u8 *"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "type",
+      "old": "E8",
+      "new": "AbilityListRowAccess",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "type",
+        "E8",
+        "struct E8"
+      ],
+      "local_declaration_index": 5,
+      "source_byte": 195,
+      "type": "struct E8"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "type",
+      "old": "G",
+      "new": "ItemInfoAbilityBuildAccess",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "type",
+        "G",
+        "struct G"
+      ],
+      "local_declaration_index": 17,
+      "source_byte": 362,
+      "type": "struct G"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "type",
+      "old": "B5",
+      "new": "AbilityListRowFlagsAccess",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "type",
+        "B5",
+        "struct B5"
+      ],
+      "local_declaration_index": 21,
+      "source_byte": 416,
+      "type": "struct B5"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "type",
+      "old": "F",
+      "new": "AbilityListQueryAccess",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "type",
+        "F",
+        "struct F"
+      ],
+      "local_declaration_index": 29,
+      "source_byte": 563,
+      "type": "struct F"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "type",
+      "old": "E12",
+      "new": "ItemAbilityLearningRowAccess",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "type",
+        "E12",
+        "struct E12"
+      ],
+      "local_declaration_index": 33,
+      "source_byte": 615,
+      "type": "struct E12"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "type",
+      "old": "L",
+      "new": "AbilityBuildScratch",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "type",
+        "L",
+        "struct L"
+      ],
+      "local_declaration_index": 36,
+      "source_byte": 657,
+      "type": "struct L"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:E8.a",
+      "old": "a",
+      "new": "abilityId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:E8.a",
+        "a",
+        "u16"
+      ],
+      "local_declaration_index": 0,
+      "source_byte": 162,
+      "type": "u16"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:E8.b",
+      "old": "b",
+      "new": "entryIndex",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:E8.b",
+        "b",
+        "u16"
+      ],
+      "local_declaration_index": 1,
+      "source_byte": 169,
+      "type": "u16"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:E8.c",
+      "old": "c",
+      "new": "costOrItemCount",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:E8.c",
+        "c",
+        "u8"
+      ],
+      "local_declaration_index": 2,
+      "source_byte": 175,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:E8.d",
+      "old": "d",
+      "new": "rowFlags",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:E8.d",
+        "d",
+        "u8"
+      ],
+      "local_declaration_index": 3,
+      "source_byte": 181,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f0",
+      "old": "f0",
+      "new": "pageIndex",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f0",
+        "f0",
+        "u8"
+      ],
+      "local_declaration_index": 6,
+      "source_byte": 223,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f1",
+      "old": "f1",
+      "new": "pageCount",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f1",
+        "f1",
+        "u8"
+      ],
+      "local_declaration_index": 7,
+      "source_byte": 234,
+      "type": "u8"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f2",
+      "old": "f2",
+      "new": "abilityRowCount",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f2",
+        "f2",
+        "u16"
+      ],
+      "local_declaration_index": 8,
+      "source_byte": 246,
+      "type": "u16"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f4",
+      "old": "f4",
+      "new": "itemId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f4",
+        "f4",
+        "u16"
+      ],
+      "local_declaration_index": 9,
+      "source_byte": 258,
+      "type": "u16"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f10",
+      "old": "f10",
+      "new": "abilityProgressPointers",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f10",
+        "f10",
+        "u32 *"
+      ],
+      "local_declaration_index": 11,
+      "source_byte": 289,
+      "type": "u32 *"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f14",
+      "old": "f14",
+      "new": "unit",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f14",
+        "f14",
+        "u32"
+      ],
+      "local_declaration_index": 12,
+      "source_byte": 302,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f18",
+      "old": "f18",
+      "new": "abilityProgressLimits",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f18",
+        "f18",
+        "u32 *"
+      ],
+      "local_declaration_index": 13,
+      "source_byte": 316,
+      "type": "u32 *"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f1c",
+      "old": "f1c",
+      "new": "abilityGroupSelector",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f1c",
+        "f1c",
+        "s32"
+      ],
+      "local_declaration_index": 14,
+      "source_byte": 329,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f24",
+      "old": "f24",
+      "new": "abilityRows",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f24",
+        "f24",
+        "E8 *"
+      ],
+      "local_declaration_index": 16,
+      "source_byte": 355,
+      "type": "E8 *"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:F.b0",
+      "old": "b0",
+      "new": "abilityGroupId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:F.b0",
+        "b0",
+        "s32"
+      ],
+      "local_declaration_index": 22,
+      "source_byte": 445,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:E12.handle",
+      "old": "handle",
+      "new": "progressPointer",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:E12.handle",
+        "handle",
+        "u32"
+      ],
+      "local_declaration_index": 30,
+      "source_byte": 587,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:E12.a",
+      "old": "a",
+      "new": "abilityId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:E12.a",
+        "a",
+        "u16"
+      ],
+      "local_declaration_index": 31,
+      "source_byte": 599,
+      "type": "u16"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:L.f",
+      "old": "f",
+      "new": "query",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:L.f",
+        "f",
+        "F"
+      ],
+      "local_declaration_index": 34,
+      "source_byte": 639,
+      "type": "F"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "param:ItemInfo_RebuildDetailContent",
+      "old": "a",
+      "new": "detailMode",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "param:ItemInfo_RebuildDetailContent",
+        "a",
+        "u32"
+      ],
+      "local_declaration_index": 74,
+      "source_byte": 1844,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line59",
+      "old": "r6",
+      "new": "cachedMessageIds",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line59",
+        "r6",
+        "u16 *"
+      ],
+      "local_declaration_index": 77,
+      "source_byte": 1881,
+      "type": "u16 *"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line61",
+      "old": "t",
+      "new": "unitType",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line61",
+        "t",
+        "u32"
+      ],
+      "local_declaration_index": 80,
+      "source_byte": 1941,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line61",
+      "old": "v",
+      "new": "abilityMessageId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line61",
+        "v",
+        "u32"
+      ],
+      "local_declaration_index": 81,
+      "source_byte": 1944,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line62",
+      "old": "l",
+      "new": "buildScratch",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line62",
+        "l",
+        "L"
+      ],
+      "local_declaration_index": 82,
+      "source_byte": 1953,
+      "type": "L"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line63",
+      "old": "vv",
+      "new": "groupMessageId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line63",
+        "vv",
+        "u16"
+      ],
+      "local_declaration_index": 83,
+      "source_byte": 1964,
+      "type": "u16"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line64",
+      "old": "n",
+      "new": "learningRowCount",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line64",
+        "n",
+        "s32"
+      ],
+      "local_declaration_index": 84,
+      "source_byte": 1976,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line65",
+      "old": "e8",
+      "new": "abilityRow",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line65",
+        "e8",
+        "E8 *"
+      ],
+      "local_declaration_index": 85,
+      "source_byte": 1987,
+      "type": "E8 *"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line66",
+      "old": "idx",
+      "new": "rowIndex",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line66",
+        "idx",
+        "s32"
+      ],
+      "local_declaration_index": 86,
+      "source_byte": 1999,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line67",
+      "old": "o",
+      "new": "unit",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line67",
+        "o",
+        "u32"
+      ],
+      "local_declaration_index": 87,
+      "source_byte": 2012,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line67",
+      "old": "a2",
+      "new": "abilityId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line67",
+        "a2",
+        "u32"
+      ],
+      "local_declaration_index": 88,
+      "source_byte": 2015,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line67",
+      "old": "b",
+      "new": "entryIndex",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line67",
+        "b",
+        "u32"
+      ],
+      "local_declaration_index": 89,
+      "source_byte": 2019,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line68",
+      "old": "p",
+      "new": "unitItemIds",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line68",
+        "p",
+        "u16 *"
+      ],
+      "local_declaration_index": 90,
+      "source_byte": 2031,
+      "type": "u16 *"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line118",
+      "old": "g_",
+      "new": "state",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line118",
+        "g_",
+        "G *"
+      ],
+      "local_declaration_index": 102,
+      "source_byte": 5748,
+      "type": "G *"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line75",
+      "old": "v_",
+      "new": "messageId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line75",
+        "v_",
+        "u32"
+      ],
+      "local_declaration_index": 91,
+      "source_byte": 2214,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line77",
+      "old": "v_",
+      "new": "messageId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line77",
+        "v_",
+        "u32"
+      ],
+      "local_declaration_index": 92,
+      "source_byte": 2424,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line79",
+      "old": "v_",
+      "new": "messageId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line79",
+        "v_",
+        "u32"
+      ],
+      "local_declaration_index": 93,
+      "source_byte": 2643,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line81",
+      "old": "v_",
+      "new": "messageId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line81",
+        "v_",
+        "u32"
+      ],
+      "local_declaration_index": 94,
+      "source_byte": 2862,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line83",
+      "old": "v_",
+      "new": "messageId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line83",
+        "v_",
+        "u32"
+      ],
+      "local_declaration_index": 95,
+      "source_byte": 3081,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line85",
+      "old": "v_",
+      "new": "messageId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line85",
+        "v_",
+        "u32"
+      ],
+      "local_declaration_index": 96,
+      "source_byte": 3300,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line86",
+      "old": "v_",
+      "new": "messageId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line86",
+        "v_",
+        "u32"
+      ],
+      "local_declaration_index": 97,
+      "source_byte": 3515,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line90",
+      "old": "v_",
+      "new": "messageId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line90",
+        "v_",
+        "u32"
+      ],
+      "local_declaration_index": 98,
+      "source_byte": 4137,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line93",
+      "old": "v_",
+      "new": "messageId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line93",
+        "v_",
+        "u32"
+      ],
+      "local_declaration_index": 99,
+      "source_byte": 4577,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line100",
+      "old": "v_",
+      "new": "messageId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line100",
+        "v_",
+        "u32"
+      ],
+      "local_declaration_index": 100,
+      "source_byte": 4933,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "local:ItemInfo_RebuildDetailContent:line107",
+      "old": "v_",
+      "new": "messageId",
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "local:ItemInfo_RebuildDetailContent:line107",
+        "v_",
+        "u32"
+      ],
+      "local_declaration_index": 101,
+      "source_byte": 5331,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_ReleaseSharedGraphics",
+      "scope": "type",
+      "old": "G",
+      "new": "ItemInfoSharedGraphicsAccess",
+      "actual_declaration": [
+        "ItemInfo_ReleaseSharedGraphics",
+        "type",
+        "G",
+        "struct G"
+      ],
+      "local_declaration_index": 22,
+      "source_byte": 279,
+      "type": "struct G"
+    },
+    {
+      "owner": "ItemInfo_ReleaseViewGraphics",
+      "scope": "type",
+      "old": "G6",
+      "new": "ItemInfoGraphicsStateAccess",
+      "actual_declaration": [
+        "ItemInfo_ReleaseViewGraphics",
+        "type",
+        "G6",
+        "struct G6"
+      ],
+      "local_declaration_index": 4,
+      "source_byte": 84,
+      "type": "struct G6"
+    },
+    {
+      "owner": "ItemInfo_ReleaseViewGraphics",
+      "scope": "type",
+      "old": "W",
+      "new": "GraphicsLoadWordsAccess",
+      "actual_declaration": [
+        "ItemInfo_ReleaseViewGraphics",
+        "type",
+        "W",
+        "struct W"
+      ],
+      "local_declaration_index": 6,
+      "source_byte": 118,
+      "type": "struct W"
+    },
+    {
+      "owner": "ItemInfo_ReleaseViewGraphics",
+      "scope": "field:G6.fc",
+      "old": "fc",
+      "new": "sharedGraphicsData",
+      "actual_declaration": [
+        "ItemInfo_ReleaseViewGraphics",
+        "field:G6.fc",
+        "fc",
+        "u32"
+      ],
+      "local_declaration_index": 1,
+      "source_byte": 54,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_ReleaseViewGraphics",
+      "scope": "field:G6.f3c",
+      "old": "f3c",
+      "new": "viewGraphicsActive",
+      "actual_declaration": [
+        "ItemInfo_ReleaseViewGraphics",
+        "field:G6.f3c",
+        "f3c",
+        "u32"
+      ],
+      "local_declaration_index": 3,
+      "source_byte": 77,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_ReleaseViewGraphics",
+      "scope": "local:ItemInfo_ReleaseViewGraphics:line29",
+      "old": "v",
+      "new": "statTilemapData",
+      "actual_declaration": [
+        "ItemInfo_ReleaseViewGraphics",
+        "local:ItemInfo_ReleaseViewGraphics:line29",
+        "v",
+        "u32"
+      ],
+      "local_declaration_index": 23,
+      "source_byte": 968,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_ReleaseViewGraphics",
+      "scope": "local:ItemInfo_ReleaseViewGraphics:line30",
+      "old": "g",
+      "new": "state",
+      "actual_declaration": [
+        "ItemInfo_ReleaseViewGraphics",
+        "local:ItemInfo_ReleaseViewGraphics:line30",
+        "g",
+        "G6 *"
+      ],
+      "local_declaration_index": 24,
+      "source_byte": 979,
+      "type": "G6 *"
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "scope": "type",
+      "old": "G2",
+      "new": "SpriteTextureDestinationAccess",
+      "actual_declaration": [
+        "ItemInfo_UploadAbilityProgressBar",
+        "type",
+        "G2",
+        "struct G2"
+      ],
+      "local_declaration_index": 2,
+      "source_byte": 183,
+      "type": "struct G2"
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "scope": "field:G2.f1c",
+      "old": "f1c",
+      "new": "textureOffset",
+      "actual_declaration": [
+        "ItemInfo_UploadAbilityProgressBar",
+        "field:G2.f1c",
+        "f1c",
+        "u8 *"
+      ],
+      "local_declaration_index": 1,
+      "source_byte": 176,
+      "type": "u8 *"
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "scope": "param:ItemInfo_UploadAbilityProgressBar",
+      "old": "sel",
+      "new": "barSlot",
+      "actual_declaration": [
+        "ItemInfo_UploadAbilityProgressBar",
+        "param:ItemInfo_UploadAbilityProgressBar",
+        "sel",
+        "u32"
+      ],
+      "local_declaration_index": 19,
+      "source_byte": 588,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "scope": "param:ItemInfo_UploadAbilityProgressBar",
+      "old": "v1",
+      "new": "progressValue",
+      "actual_declaration": [
+        "ItemInfo_UploadAbilityProgressBar",
+        "param:ItemInfo_UploadAbilityProgressBar",
+        "v1",
+        "u32"
+      ],
+      "local_declaration_index": 20,
+      "source_byte": 597,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "scope": "param:ItemInfo_UploadAbilityProgressBar",
+      "old": "v2",
+      "new": "progressLimit",
+      "actual_declaration": [
+        "ItemInfo_UploadAbilityProgressBar",
+        "param:ItemInfo_UploadAbilityProgressBar",
+        "v2",
+        "u32"
+      ],
+      "local_declaration_index": 21,
+      "source_byte": 605,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "scope": "local:ItemInfo_UploadAbilityProgressBar:line18",
+      "old": "odd",
+      "new": "oddColumnFlag",
+      "actual_declaration": [
+        "ItemInfo_UploadAbilityProgressBar",
+        "local:ItemInfo_UploadAbilityProgressBar:line18",
+        "odd",
+        "s32"
+      ],
+      "local_declaration_index": 22,
+      "source_byte": 619,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "scope": "local:ItemInfo_UploadAbilityProgressBar:line20",
+      "old": "buf",
+      "new": "progressBuffer",
+      "actual_declaration": [
+        "ItemInfo_UploadAbilityProgressBar",
+        "local:ItemInfo_UploadAbilityProgressBar:line20",
+        "buf",
+        "u8 *"
+      ],
+      "local_declaration_index": 24,
+      "source_byte": 643,
+      "type": "u8 *"
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "scope": "local:ItemInfo_UploadAbilityProgressBar:line21",
+      "old": "off",
+      "new": "textureByteOffset",
+      "actual_declaration": [
+        "ItemInfo_UploadAbilityProgressBar",
+        "local:ItemInfo_UploadAbilityProgressBar:line21",
+        "off",
+        "u32"
+      ],
+      "local_declaration_index": 25,
+      "source_byte": 656,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "scope": "local:ItemInfo_UploadAbilityProgressBar:line22",
+      "old": "n",
+      "new": "missingColumnCount",
+      "actual_declaration": [
+        "ItemInfo_UploadAbilityProgressBar",
+        "local:ItemInfo_UploadAbilityProgressBar:line22",
+        "n",
+        "s32"
+      ],
+      "local_declaration_index": 26,
+      "source_byte": 669,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "scope": "local:ItemInfo_UploadAbilityProgressBar:line24",
+      "old": "half",
+      "new": "wholeClearBytes",
+      "actual_declaration": [
+        "ItemInfo_UploadAbilityProgressBar",
+        "local:ItemInfo_UploadAbilityProgressBar:line24",
+        "half",
+        "s32"
+      ],
+      "local_declaration_index": 28,
+      "source_byte": 695,
+      "type": "s32"
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "scope": "local:ItemInfo_UploadAbilityProgressBar:line25",
+      "old": "q",
+      "new": "wholeTilesToClear",
+      "actual_declaration": [
+        "ItemInfo_UploadAbilityProgressBar",
+        "local:ItemInfo_UploadAbilityProgressBar:line25",
+        "q",
+        "u32"
+      ],
+      "local_declaration_index": 29,
+      "source_byte": 709,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "scope": "local:ItemInfo_UploadAbilityProgressBar:line26",
+      "old": "rem",
+      "new": "partialTileColumns",
+      "actual_declaration": [
+        "ItemInfo_UploadAbilityProgressBar",
+        "local:ItemInfo_UploadAbilityProgressBar:line26",
+        "rem",
+        "u32"
+      ],
+      "local_declaration_index": 30,
+      "source_byte": 720,
+      "type": "u32"
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "scope": "local:ItemInfo_UploadAbilityProgressBar:line27",
+      "old": "z",
+      "new": "clearBuffer",
+      "actual_declaration": [
+        "ItemInfo_UploadAbilityProgressBar",
+        "local:ItemInfo_UploadAbilityProgressBar:line27",
+        "z",
+        "u8 *"
+      ],
+      "local_declaration_index": 31,
+      "source_byte": 733,
+      "type": "u8 *"
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "scope": "local:ItemInfo_UploadAbilityProgressBar:line28",
+      "old": "w",
+      "new": "tileRowBits",
+      "actual_declaration": [
+        "ItemInfo_UploadAbilityProgressBar",
+        "local:ItemInfo_UploadAbilityProgressBar:line28",
+        "w",
+        "u32"
+      ],
+      "local_declaration_index": 32,
+      "source_byte": 744,
+      "type": "u32"
+    },
+    {
+      "owner": "ResourceHeap_InitDefaultLayout",
+      "scope": "type",
+      "old": "P",
+      "new": "ResourceHeapArenaAccess",
+      "actual_declaration": [
+        "ResourceHeap_InitDefaultLayout",
+        "type",
+        "P",
+        "struct P"
+      ],
+      "local_declaration_index": 2,
+      "source_byte": 129,
+      "type": "struct P"
+    }
+  ],
+  "whole_fields61": [
+    {
+      "owner": "ItemInfo_BeginSharedGraphicsLoad",
+      "scope": "field:global:gItemInfoSharedCharacterLoad.f1c",
+      "old": "f1c",
+      "new": "characterOffset",
+      "derived": {
+        "name": "f1c",
+        "offset": 28,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 328,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "gItemInfoSharedCharacterLoad"
+      },
+      "record_size": 36,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_BeginSharedGraphicsLoad",
+        "field",
+        "f1c",
+        "s32"
+      ]
+    },
+    {
+      "owner": "ItemInfo_BeginSharedGraphicsLoad",
+      "scope": "field:global:data_02132b08.f18",
+      "old": "f18",
+      "new": "paletteOffset",
+      "derived": {
+        "name": "f18",
+        "offset": 24,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 408,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "data_02132b08"
+      },
+      "record_size": 32,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_BeginSharedGraphicsLoad",
+        "field",
+        "f18",
+        "s32"
+      ]
+    },
+    {
+      "owner": "ItemInfo_BeginSharedGraphicsLoad",
+      "scope": "field:global:data_02132b08.f1c",
+      "old": "f1c",
+      "new": "heapId",
+      "derived": {
+        "name": "f1c",
+        "offset": 28,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 417,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "data_02132b08"
+      },
+      "record_size": 32,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_BeginSharedGraphicsLoad",
+        "field",
+        "f1c",
+        "s32"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "field:global:gItemInfoState.h4",
+      "old": "h4",
+      "new": "itemId",
+      "derived": {
+        "name": "h4",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 125,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "gItemInfoState"
+      },
+      "record_size": 6,
+      "alignment": 2,
+      "semantic_width_bits": 16,
+      "claimed_allocation_width_bytes": 2,
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "field",
+        "h4",
+        "u16"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "field:global:gItemInfoSpriteLoad.fc",
+      "old": "fc",
+      "new": "spriteLists",
+      "derived": {
+        "name": "fc",
+        "offset": 12,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 277,
+        "declared_type": "E8*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "gItemInfoSpriteLoad"
+      },
+      "record_size": 16,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "field",
+        "fc",
+        "E8 *"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "field:E12.pad",
+      "old": "pad",
+      "new": "progressPointerBytes",
+      "derived": {
+        "name": "pad",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 495,
+        "declared_type": "u8",
+        "array_count": 4,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E12"
+      },
+      "record_size": 12,
+      "alignment": 2,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "field:E12.pad",
+        "pad",
+        "u8[4]"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "field:E12.h4",
+      "old": "h4",
+      "new": "abilityId",
+      "derived": {
+        "name": "h4",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 507,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E12"
+      },
+      "record_size": 12,
+      "alignment": 2,
+      "semantic_width_bits": 16,
+      "claimed_allocation_width_bytes": 2,
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "field:E12.h4",
+        "h4",
+        "u16"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "field:E12.p8",
+      "old": "p8",
+      "new": "hasProgressPointer",
+      "derived": {
+        "name": "p8",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 528,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E12"
+      },
+      "record_size": 12,
+      "alignment": 2,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 1,
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "field:E12.p8",
+        "p8",
+        "u8"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "field:E12.b9",
+      "old": "b9",
+      "new": "jobLabelId",
+      "derived": {
+        "name": "b9",
+        "offset": 9,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 535,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E12"
+      },
+      "record_size": 12,
+      "alignment": 2,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 1,
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "field:E12.b9",
+        "b9",
+        "u8"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "field:E12.ba",
+      "old": "ba",
+      "new": "learningLimit",
+      "derived": {
+        "name": "ba",
+        "offset": 10,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 542,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E12"
+      },
+      "record_size": 12,
+      "alignment": 2,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 1,
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "field:E12.ba",
+        "ba",
+        "u8"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "scope": "field:E12.pb",
+      "old": "pb",
+      "new": "packedProgress",
+      "derived": {
+        "name": "pb",
+        "offset": 11,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 549,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E12"
+      },
+      "record_size": 12,
+      "alignment": 2,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 1,
+      "actual_declaration": [
+        "ItemInfo_DrawItemStats",
+        "field:E12.pb",
+        "pb",
+        "u8"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "scope": "field:G.fc",
+      "old": "fc",
+      "new": "spriteLists",
+      "derived": {
+        "name": "fc",
+        "offset": 12,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 86,
+        "declared_type": "u32",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 16,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_DrawNumber",
+        "field:G.fc",
+        "fc",
+        "u32"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.b0",
+      "old": "b0",
+      "new": "pageIndex",
+      "derived": {
+        "name": "b0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 129,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 156,
+      "alignment": 4,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 1,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.b0",
+        "b0",
+        "u8"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.b1",
+      "old": "b1",
+      "new": "pageCount",
+      "derived": {
+        "name": "b1",
+        "offset": 1,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 136,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 156,
+      "alignment": 4,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 1,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.b1",
+        "b1",
+        "u8"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.h2",
+      "old": "h2",
+      "new": "abilityRowCount",
+      "derived": {
+        "name": "h2",
+        "offset": 2,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 144,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 156,
+      "alignment": 4,
+      "semantic_width_bits": 16,
+      "claimed_allocation_width_bytes": 2,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.h2",
+        "h2",
+        "u16"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.h4",
+      "old": "h4",
+      "new": "itemId",
+      "derived": {
+        "name": "h4",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 152,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 156,
+      "alignment": 4,
+      "semantic_width_bits": 16,
+      "claimed_allocation_width_bytes": 2,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.h4",
+        "h4",
+        "u16"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.f10",
+      "old": "f10",
+      "new": "abilityProgressPointers",
+      "derived": {
+        "name": "f10",
+        "offset": 16,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 175,
+        "declared_type": "u32*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 156,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.f10",
+        "f10",
+        "u32 *"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.f14",
+      "old": "f14",
+      "new": "unit",
+      "derived": {
+        "name": "f14",
+        "offset": 20,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 184,
+        "declared_type": "u32",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 156,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.f14",
+        "f14",
+        "u32"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.f18",
+      "old": "f18",
+      "new": "abilityProgressLimits",
+      "derived": {
+        "name": "f18",
+        "offset": 24,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 194,
+        "declared_type": "u32*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 156,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.f18",
+        "f18",
+        "u32 *"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.f1c",
+      "old": "f1c",
+      "new": "abilityGroupSelector",
+      "derived": {
+        "name": "f1c",
+        "offset": 28,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 203,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 156,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.f1c",
+        "f1c",
+        "s32"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:G.b98",
+      "old": "b98",
+      "new": "firstDetailOamIndex",
+      "derived": {
+        "name": "b98",
+        "offset": 152,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 227,
+        "declared_type": "s8",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 156,
+      "alignment": 4,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 1,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:G.b98",
+        "b98",
+        "s8"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:S.f0",
+      "old": "f0",
+      "new": "detailMode",
+      "derived": {
+        "name": "f0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 258,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "record_size": 16,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:S.f0",
+        "f0",
+        "s32"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:S.fc",
+      "old": "fc",
+      "new": "x",
+      "derived": {
+        "name": "fc",
+        "offset": 12,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 286,
+        "declared_type": "s16",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "record_size": 16,
+      "alignment": 4,
+      "semantic_width_bits": 16,
+      "claimed_allocation_width_bytes": 2,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:S.fc",
+        "fc",
+        "s16"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:S.fe",
+      "old": "fe",
+      "new": "y",
+      "derived": {
+        "name": "fe",
+        "offset": 14,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 294,
+        "declared_type": "s16",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "record_size": 16,
+      "alignment": 4,
+      "semantic_width_bits": 16,
+      "claimed_allocation_width_bytes": 2,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:S.fe",
+        "fe",
+        "s16"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:T.f0c",
+      "old": "f0c",
+      "new": "spriteLists",
+      "derived": {
+        "name": "f0c",
+        "offset": 12,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 337,
+        "declared_type": "u8*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "T"
+      },
+      "record_size": 16,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:T.f0c",
+        "f0c",
+        "u8 *"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:P0.b0",
+      "old": "b0",
+      "new": "packedProgress",
+      "derived": {
+        "name": "b0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 367,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "P0"
+      },
+      "record_size": 1,
+      "alignment": 1,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 1,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:P0.b0",
+        "b0",
+        "u8"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:E.pad0",
+      "old": "pad0",
+      "new": "progressPointerBytes",
+      "derived": {
+        "name": "pad0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 397,
+        "declared_type": "u8",
+        "array_count": 4,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E"
+      },
+      "record_size": 12,
+      "alignment": 2,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:E.pad0",
+        "pad0",
+        "u8[4]"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:E.h4",
+      "old": "h4",
+      "new": "abilityId",
+      "derived": {
+        "name": "h4",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 410,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E"
+      },
+      "record_size": 12,
+      "alignment": 2,
+      "semantic_width_bits": 16,
+      "claimed_allocation_width_bytes": 2,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:E.h4",
+        "h4",
+        "u16"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:E.b8",
+      "old": "b8",
+      "new": "hasProgressPointer",
+      "derived": {
+        "name": "b8",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 433,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E"
+      },
+      "record_size": 12,
+      "alignment": 2,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 1,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:E.b8",
+        "b8",
+        "u8"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:E.b9",
+      "old": "b9",
+      "new": "jobLabelId",
+      "derived": {
+        "name": "b9",
+        "offset": 9,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 440,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E"
+      },
+      "record_size": 12,
+      "alignment": 2,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 1,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:E.b9",
+        "b9",
+        "u8"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:E.ba",
+      "old": "ba",
+      "new": "learningLimit",
+      "derived": {
+        "name": "ba",
+        "offset": 10,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 447,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E"
+      },
+      "record_size": 12,
+      "alignment": 2,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 1,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:E.ba",
+        "ba",
+        "u8"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "scope": "field:E.bb",
+      "old": "bb",
+      "new": "packedProgress",
+      "derived": {
+        "name": "bb",
+        "offset": 11,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 454,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E"
+      },
+      "record_size": 12,
+      "alignment": 2,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 1,
+      "actual_declaration": [
+        "ItemInfo_DrawSprites",
+        "field:E.bb",
+        "bb",
+        "u8"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "field:G.h4",
+      "old": "h4",
+      "new": "itemId",
+      "derived": {
+        "name": "h4",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 179,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 24,
+      "alignment": 4,
+      "semantic_width_bits": 16,
+      "claimed_allocation_width_bytes": 2,
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "field:G.h4",
+        "h4",
+        "u16"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "field:G.f14",
+      "old": "f14",
+      "new": "unit",
+      "derived": {
+        "name": "f14",
+        "offset": 20,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 201,
+        "declared_type": "u32",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 24,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "field:G.f14",
+        "f14",
+        "u32"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "field:T.f0c",
+      "old": "f0c",
+      "new": "spriteLists",
+      "derived": {
+        "name": "f0c",
+        "offset": 12,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 245,
+        "declared_type": "u8*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "T"
+      },
+      "record_size": 16,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "field:T.f0c",
+        "f0c",
+        "u8 *"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "field:L.a0",
+      "old": "a0",
+      "new": "learningProgressSum",
+      "derived": {
+        "name": "a0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 276,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "L"
+      },
+      "record_size": 20,
+      "alignment": 2,
+      "semantic_width_bits": 16,
+      "claimed_allocation_width_bytes": 2,
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "field:L.a0",
+        "a0",
+        "u16"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "field:L.a1",
+      "old": "a1",
+      "new": "learningLimitSum",
+      "derived": {
+        "name": "a1",
+        "offset": 2,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 284,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "L"
+      },
+      "record_size": 20,
+      "alignment": 2,
+      "semantic_width_bits": 16,
+      "claimed_allocation_width_bytes": 2,
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "field:L.a1",
+        "a1",
+        "u16"
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "scope": "field:L.b",
+      "old": "b",
+      "new": "equipmentStats",
+      "derived": {
+        "name": "b",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 128,
+        "declaration_offset": 292,
+        "declared_type": "s16",
+        "array_count": 8,
+        "signed": true,
+        "nested": null,
+        "actual_record": "L"
+      },
+      "record_size": 20,
+      "alignment": 2,
+      "semantic_width_bits": 128,
+      "claimed_allocation_width_bytes": 16,
+      "actual_declaration": [
+        "ItemInfo_DrawUnitStats",
+        "field:L.b",
+        "b",
+        "s16[8]"
+      ]
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "scope": "field:O.fn",
+      "old": "fn",
+      "new": "yieldCallback",
+      "derived": {
+        "name": "fn",
+        "offset": 12,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 151,
+        "declared_type": "function pointer",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "O"
+      },
+      "record_size": 16,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_LoadViewGraphics",
+        "field:O.fn",
+        "fn",
+        "void (*)(u32)"
+      ]
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "scope": "field:G6.fc",
+      "old": "fc",
+      "new": "sharedGraphicsData",
+      "derived": {
+        "name": "fc",
+        "offset": 12,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 202,
+        "declared_type": "u32",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G6"
+      },
+      "record_size": 64,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_LoadViewGraphics",
+        "field:G6.fc",
+        "fc",
+        "u32"
+      ]
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "scope": "field:G6.f3c",
+      "old": "f3c",
+      "new": "viewGraphicsActive",
+      "derived": {
+        "name": "f3c",
+        "offset": 60,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 225,
+        "declared_type": "u32",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G6"
+      },
+      "record_size": 64,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_LoadViewGraphics",
+        "field:G6.f3c",
+        "f3c",
+        "u32"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:E8.a",
+      "old": "a",
+      "new": "abilityId",
+      "derived": {
+        "name": "a",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 162,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E8"
+      },
+      "record_size": 8,
+      "alignment": 2,
+      "semantic_width_bits": 16,
+      "claimed_allocation_width_bytes": 2,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:E8.a",
+        "a",
+        "u16"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:E8.b",
+      "old": "b",
+      "new": "entryIndex",
+      "derived": {
+        "name": "b",
+        "offset": 2,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 169,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E8"
+      },
+      "record_size": 8,
+      "alignment": 2,
+      "semantic_width_bits": 16,
+      "claimed_allocation_width_bytes": 2,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:E8.b",
+        "b",
+        "u16"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:E8.c",
+      "old": "c",
+      "new": "costOrItemCount",
+      "derived": {
+        "name": "c",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 175,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E8"
+      },
+      "record_size": 8,
+      "alignment": 2,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 1,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:E8.c",
+        "c",
+        "u8"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:E8.d",
+      "old": "d",
+      "new": "rowFlags",
+      "derived": {
+        "name": "d",
+        "offset": 5,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 181,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E8"
+      },
+      "record_size": 8,
+      "alignment": 2,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 1,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:E8.d",
+        "d",
+        "u8"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f0",
+      "old": "f0",
+      "new": "pageIndex",
+      "derived": {
+        "name": "f0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 223,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 40,
+      "alignment": 4,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 1,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f0",
+        "f0",
+        "u8"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f1",
+      "old": "f1",
+      "new": "pageCount",
+      "derived": {
+        "name": "f1",
+        "offset": 1,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 234,
+        "declared_type": "u8",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 40,
+      "alignment": 4,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 1,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f1",
+        "f1",
+        "u8"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f2",
+      "old": "f2",
+      "new": "abilityRowCount",
+      "derived": {
+        "name": "f2",
+        "offset": 2,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 246,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 40,
+      "alignment": 4,
+      "semantic_width_bits": 16,
+      "claimed_allocation_width_bytes": 2,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f2",
+        "f2",
+        "u16"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f4",
+      "old": "f4",
+      "new": "itemId",
+      "derived": {
+        "name": "f4",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 258,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 40,
+      "alignment": 4,
+      "semantic_width_bits": 16,
+      "claimed_allocation_width_bytes": 2,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f4",
+        "f4",
+        "u16"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f10",
+      "old": "f10",
+      "new": "abilityProgressPointers",
+      "derived": {
+        "name": "f10",
+        "offset": 16,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 289,
+        "declared_type": "u32*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 40,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f10",
+        "f10",
+        "u32 *"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f14",
+      "old": "f14",
+      "new": "unit",
+      "derived": {
+        "name": "f14",
+        "offset": 20,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 302,
+        "declared_type": "u32",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 40,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f14",
+        "f14",
+        "u32"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f18",
+      "old": "f18",
+      "new": "abilityProgressLimits",
+      "derived": {
+        "name": "f18",
+        "offset": 24,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 316,
+        "declared_type": "u32*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 40,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f18",
+        "f18",
+        "u32 *"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f1c",
+      "old": "f1c",
+      "new": "abilityGroupSelector",
+      "derived": {
+        "name": "f1c",
+        "offset": 28,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 329,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 40,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f1c",
+        "f1c",
+        "s32"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:G.f24",
+      "old": "f24",
+      "new": "abilityRows",
+      "derived": {
+        "name": "f24",
+        "offset": 36,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 355,
+        "declared_type": "E8*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "record_size": 40,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:G.f24",
+        "f24",
+        "E8 *"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:F.b0",
+      "old": "b0",
+      "new": "abilityGroupId",
+      "derived": {
+        "name": "b0",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 445,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "F"
+      },
+      "record_size": 4,
+      "alignment": 4,
+      "semantic_width_bits": 8,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:F.b0",
+        "b0",
+        "s32"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:E12.handle",
+      "old": "handle",
+      "new": "progressPointer",
+      "derived": {
+        "name": "handle",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 587,
+        "declared_type": "u32",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E12"
+      },
+      "record_size": 12,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:E12.handle",
+        "handle",
+        "u32"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:E12.a",
+      "old": "a",
+      "new": "abilityId",
+      "derived": {
+        "name": "a",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 599,
+        "declared_type": "u16",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "E12"
+      },
+      "record_size": 12,
+      "alignment": 4,
+      "semantic_width_bits": 16,
+      "claimed_allocation_width_bytes": 2,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:E12.a",
+        "a",
+        "u16"
+      ]
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "scope": "field:L.f",
+      "old": "f",
+      "new": "query",
+      "derived": {
+        "name": "f",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 639,
+        "declared_type": "F",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "L"
+      },
+      "record_size": 40,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_RebuildDetailContent",
+        "field:L.f",
+        "f",
+        "F"
+      ]
+    },
+    {
+      "owner": "ItemInfo_ReleaseViewGraphics",
+      "scope": "field:G6.fc",
+      "old": "fc",
+      "new": "sharedGraphicsData",
+      "derived": {
+        "name": "fc",
+        "offset": 12,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 54,
+        "declared_type": "u32",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G6"
+      },
+      "record_size": 64,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_ReleaseViewGraphics",
+        "field:G6.fc",
+        "fc",
+        "u32"
+      ]
+    },
+    {
+      "owner": "ItemInfo_ReleaseViewGraphics",
+      "scope": "field:G6.f3c",
+      "old": "f3c",
+      "new": "viewGraphicsActive",
+      "derived": {
+        "name": "f3c",
+        "offset": 60,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 77,
+        "declared_type": "u32",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "G6"
+      },
+      "record_size": 64,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_ReleaseViewGraphics",
+        "field:G6.f3c",
+        "f3c",
+        "u32"
+      ]
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "scope": "field:G2.f1c",
+      "old": "f1c",
+      "new": "textureOffset",
+      "derived": {
+        "name": "f1c",
+        "offset": 28,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 176,
+        "declared_type": "u8*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "G2"
+      },
+      "record_size": 32,
+      "alignment": 4,
+      "semantic_width_bits": 32,
+      "claimed_allocation_width_bytes": 4,
+      "actual_declaration": [
+        "ItemInfo_UploadAbilityProgressBar",
+        "field:G2.f1c",
+        "f1c",
+        "u8 *"
+      ]
+    }
+  ],
+  "field_parents23": 23,
+  "independent_math_basis": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_01/field_independent_sdk/layout_math.py",
+    "sha256": "79ce34ba549cb8d333ff6bceba9a1b5f618e42a8e6525970bf040d5ebbf22d74",
+    "bytes": 9593
+  },
+  "prior24_unchanged": [
+    {
+      "prior_map": {
+        "path": "docs/research/names/heap_locals_02_map.tsv",
+        "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+        "bytes": 68426
+      },
+      "exact_prior_row": {
+        "function_symbol": "ResourceHeap_InitDefaultLayout",
+        "scope": "field:P.f0",
+        "old": "f0",
+        "new": "baseAddress",
+        "evidence": "Resource arena is8bytes{backing base,remainingBytes}; five0x14-byte resource heap descriptors and17pool pointer/count views use established region backend. Normal layout allocates0x29ee0/600nodes;compact allocates0x10a00/128nodes. Index3 pool/heap4 separately retained. No interpretation of unknown startup flag. P exclusively views arena here. E is reused as heap descriptor and region node,and descriptor size interior alias gResourceHeapSizes has same E.f0 as base; all E fields deliberately retained."
+      },
+      "current_owner": "ResourceHeap_InitDefaultLayout",
+      "current_scope": "field:P.baseAddress",
+      "current_spelling": "baseAddress",
+      "actual_live_declaration_row": [
+        "ResourceHeap_InitDefaultLayout",
+        "field:P.baseAddress",
+        "baseAddress",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/heap_locals_02_map.tsv",
+        "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+        "bytes": 68426
+      },
+      "exact_prior_row": {
+        "function_symbol": "ResourceHeap_InitDefaultLayout",
+        "scope": "field:P.f4",
+        "old": "f4",
+        "new": "remainingBytes",
+        "evidence": "Resource arena is8bytes{backing base,remainingBytes}; five0x14-byte resource heap descriptors and17pool pointer/count views use established region backend. Normal layout allocates0x29ee0/600nodes;compact allocates0x10a00/128nodes. Index3 pool/heap4 separately retained. No interpretation of unknown startup flag. P exclusively views arena here. E is reused as heap descriptor and region node,and descriptor size interior alias gResourceHeapSizes has same E.f0 as base; all E fields deliberately retained."
+      },
+      "current_owner": "ResourceHeap_InitDefaultLayout",
+      "current_scope": "field:P.remainingBytes",
+      "current_spelling": "remainingBytes",
+      "actual_live_declaration_row": [
+        "ResourceHeap_InitDefaultLayout",
+        "field:P.remainingBytes",
+        "remainingBytes",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/heap_locals_02_map.tsv",
+        "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+        "bytes": 68426
+      },
+      "exact_prior_row": {
+        "function_symbol": "ResourceHeap_InitDefaultLayout",
+        "scope": "local:ResourceHeap_InitDefaultLayout:line26",
+        "old": "e",
+        "new": "freeRegion",
+        "evidence": "Resource arena is8bytes{backing base,remainingBytes}; five0x14-byte resource heap descriptors and17pool pointer/count views use established region backend. Normal layout allocates0x29ee0/600nodes;compact allocates0x10a00/128nodes. Index3 pool/heap4 separately retained. No interpretation of unknown startup flag. P exclusively views arena here. E is reused as heap descriptor and region node,and descriptor size interior alias gResourceHeapSizes has same E.f0 as base; all E fields deliberately retained."
+      },
+      "current_owner": "ResourceHeap_InitDefaultLayout",
+      "current_scope": "local:ResourceHeap_InitDefaultLayout:line26",
+      "current_spelling": "freeRegion",
+      "actual_live_declaration_row": [
+        "ResourceHeap_InitDefaultLayout",
+        "local:ResourceHeap_InitDefaultLayout:line26",
+        "freeRegion",
+        "E *"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/heap_locals_02_map.tsv",
+        "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+        "bytes": 68426
+      },
+      "exact_prior_row": {
+        "function_symbol": "ResourceHeap_InitDefaultLayout",
+        "scope": "local:ResourceHeap_InitDefaultLayout:line31",
+        "old": "n",
+        "new": "entryCount",
+        "evidence": "Resource arena is8bytes{backing base,remainingBytes}; five0x14-byte resource heap descriptors and17pool pointer/count views use established region backend. Normal layout allocates0x29ee0/600nodes;compact allocates0x10a00/128nodes. Index3 pool/heap4 separately retained. No interpretation of unknown startup flag. P exclusively views arena here. E is reused as heap descriptor and region node,and descriptor size interior alias gResourceHeapSizes has same E.f0 as base; all E fields deliberately retained."
+      },
+      "current_owner": "ResourceHeap_InitDefaultLayout",
+      "current_scope": "local:ResourceHeap_InitDefaultLayout:line31",
+      "current_spelling": "entryCount",
+      "actual_live_declaration_row": [
+        "ResourceHeap_InitDefaultLayout",
+        "local:ResourceHeap_InitDefaultLayout:line31",
+        "entryCount",
+        "s16"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/heap_locals_02_map.tsv",
+        "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+        "bytes": 68426
+      },
+      "exact_prior_row": {
+        "function_symbol": "ResourceHeap_InitDefaultLayout",
+        "scope": "local:ResourceHeap_InitDefaultLayout:line32",
+        "old": "sz",
+        "new": "alignedPoolBytes",
+        "evidence": "Resource arena is8bytes{backing base,remainingBytes}; five0x14-byte resource heap descriptors and17pool pointer/count views use established region backend. Normal layout allocates0x29ee0/600nodes;compact allocates0x10a00/128nodes. Index3 pool/heap4 separately retained. No interpretation of unknown startup flag. P exclusively views arena here. E is reused as heap descriptor and region node,and descriptor size interior alias gResourceHeapSizes has same E.f0 as base; all E fields deliberately retained."
+      },
+      "current_owner": "ResourceHeap_InitDefaultLayout",
+      "current_scope": "local:ResourceHeap_InitDefaultLayout:line32",
+      "current_spelling": "alignedPoolBytes",
+      "actual_live_declaration_row": [
+        "ResourceHeap_InitDefaultLayout",
+        "local:ResourceHeap_InitDefaultLayout:line32",
+        "alignedPoolBytes",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "parameter:ItemInfo_UploadJobLabel",
+        "old": "sel0",
+        "new": "labelSlotIndex",
+        "evidence": "Actual current body, registered callers/callees and original ROM establish this operation-specific role. Owned vs equipped counts, hidden getter r0, five unit slots, ANY-nonzero selectability, job-label permutation and neutral icon categories retain their exact contracts; mixed-role and unknown values remain untouched."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "param:ItemInfo_UploadJobLabel",
+      "current_spelling": "labelSlotIndex",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "param:ItemInfo_UploadJobLabel",
+        "labelSlotIndex",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "parameter:ItemInfo_UploadJobLabel",
+        "old": "v",
+        "new": "jobLabelId",
+        "evidence": "Actual current body, registered callers/callees and original ROM establish this operation-specific role. Owned vs equipped counts, hidden getter r0, five unit slots, ANY-nonzero selectability, job-label permutation and neutral icon categories retain their exact contracts; mixed-role and unknown values remain untouched."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "param:ItemInfo_UploadJobLabel",
+      "current_spelling": "jobLabelId",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "param:ItemInfo_UploadJobLabel",
+        "jobLabelId",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "local:ItemInfo_UploadJobLabel:line16",
+        "old": "buf",
+        "new": "labelTexture",
+        "evidence": "Actual current body, registered callers/callees and original ROM establish this operation-specific role. Owned vs equipped counts, hidden getter r0, five unit slots, ANY-nonzero selectability, job-label permutation and neutral icon categories retain their exact contracts; mixed-role and unknown values remain untouched."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "local:ItemInfo_UploadJobLabel:line16",
+      "current_spelling": "labelTexture",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "local:ItemInfo_UploadJobLabel:line16",
+        "labelTexture",
+        "u8 *"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "local:ItemInfo_UploadJobLabel:line17",
+        "old": "t",
+        "new": "atlasIndex",
+        "evidence": "Actual current body, registered callers/callees and original ROM establish this operation-specific role. Owned vs equipped counts, hidden getter r0, five unit slots, ANY-nonzero selectability, job-label permutation and neutral icon categories retain their exact contracts; mixed-role and unknown values remain untouched."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "local:ItemInfo_UploadJobLabel:line17",
+      "current_spelling": "atlasIndex",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "local:ItemInfo_UploadJobLabel:line17",
+        "atlasIndex",
+        "s32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "local:ItemInfo_UploadJobLabel:line18",
+        "old": "g",
+        "new": "atlasLabel",
+        "evidence": "Actual current body, registered callers/callees and original ROM establish this operation-specific role. Owned vs equipped counts, hidden getter r0, five unit slots, ANY-nonzero selectability, job-label permutation and neutral icon categories retain their exact contracts; mixed-role and unknown values remain untouched."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "local:ItemInfo_UploadJobLabel:line18",
+      "current_spelling": "atlasLabel",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "local:ItemInfo_UploadJobLabel:line18",
+        "atlasLabel",
+        "u8 *"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "typedef:G1",
+        "old": "G1",
+        "new": "ItemInfoGraphicsView",
+        "evidence": "ItemInfo_PollSharedGraphicsLoad transfers the finished shared-character allocation into gItemInfoState+0xc. This bounded private view names only the existing member; unrelated prefix/tail remains opaque."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "type",
+      "current_spelling": "ItemInfoGraphicsView",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "type",
+        "ItemInfoGraphicsView",
+        "struct ItemInfoGraphicsView"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "field:G1.fc",
+        "old": "fc",
+        "new": "sharedGraphicsData",
+        "evidence": "ItemInfo_PollSharedGraphicsLoad transfers the finished shared-character allocation into gItemInfoState+0xc. This bounded private view names only the existing member; unrelated prefix/tail remains opaque."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "field:ItemInfoGraphicsView.sharedGraphicsData",
+      "current_spelling": "sharedGraphicsData",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "field:ItemInfoGraphicsView.sharedGraphicsData",
+        "sharedGraphicsData",
+        "u8 *"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "typedef:G2",
+        "old": "G2",
+        "new": "SpriteResourceView",
+        "evidence": "Actual MenuGraphics_FinishSpriteLoad/UploadSubObjTextures retain the sub-OBJ allocation offset at resource+0x1c; label uploader adds its selected byte offset. Existing pointer placeholder, partial view and allocation contract stay exact."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "type",
+      "current_spelling": "SpriteResourceView",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "type",
+        "SpriteResourceView",
+        "struct SpriteResourceView"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/inventory_locals_01_map.tsv",
+        "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+        "bytes": 21879
+      },
+      "exact_prior_row": {
+        "function_symbol": "ItemInfo_UploadJobLabel",
+        "scope": "field:G2.f1c",
+        "old": "f1c",
+        "new": "textureOffset",
+        "evidence": "Actual MenuGraphics_FinishSpriteLoad/UploadSubObjTextures retain the sub-OBJ allocation offset at resource+0x1c; label uploader adds its selected byte offset. Existing pointer placeholder, partial view and allocation contract stay exact."
+      },
+      "current_owner": "ItemInfo_UploadJobLabel",
+      "current_scope": "field:SpriteResourceView.textureOffset",
+      "current_spelling": "textureOffset",
+      "actual_live_declaration_row": [
+        "ItemInfo_UploadJobLabel",
+        "field:SpriteResourceView.textureOffset",
+        "textureOffset",
+        "u8 *"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_02111804",
+        "scope": "field:global:data_02132634.fc",
+        "old": "fc",
+        "new": "sharedGraphicsData",
+        "evidence": "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Whole descriptor clears0x24,resourceIDs40/2aandrequestflagbit2 unchanged;do not name unresolved descriptorfields1c/20/18."
+      },
+      "current_owner": "ItemInfo_BeginSharedGraphicsLoad",
+      "current_scope": "field:global:gItemInfoState.sharedGraphicsData",
+      "current_spelling": "sharedGraphicsData",
+      "actual_live_declaration_row": [
+        "ItemInfo_BeginSharedGraphicsLoad",
+        "field",
+        "sharedGraphicsData",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_02111804",
+        "scope": "field:global:data_02132634.f9c",
+        "old": "f9c",
+        "new": "sharedGraphicsActive",
+        "evidence": "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Whole descriptor clears0x24,resourceIDs40/2aandrequestflagbit2 unchanged;do not name unresolved descriptorfields1c/20/18."
+      },
+      "current_owner": "ItemInfo_BeginSharedGraphicsLoad",
+      "current_scope": "field:global:gItemInfoState.sharedGraphicsActive",
+      "current_spelling": "sharedGraphicsActive",
+      "actual_live_declaration_row": [
+        "ItemInfo_BeginSharedGraphicsLoad",
+        "field",
+        "sharedGraphicsActive",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_02111894",
+        "scope": "field:global:data_02132634.fc",
+        "old": "fc",
+        "new": "sharedGraphicsData",
+        "evidence": "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Two requestpolls,shortcircuit order,pointertransfer+clear and return1withoutactiveflagreset preserved."
+      },
+      "current_owner": "ItemInfo_PollSharedGraphicsLoad",
+      "current_scope": "field:global:gItemInfoState.sharedGraphicsData",
+      "current_spelling": "sharedGraphicsData",
+      "actual_live_declaration_row": [
+        "ItemInfo_PollSharedGraphicsLoad",
+        "field",
+        "sharedGraphicsData",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_02111894",
+        "scope": "field:global:data_02132634.f9c",
+        "old": "f9c",
+        "new": "sharedGraphicsActive",
+        "evidence": "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Two requestpolls,shortcircuit order,pointertransfer+clear and return1withoutactiveflagreset preserved."
+      },
+      "current_owner": "ItemInfo_PollSharedGraphicsLoad",
+      "current_scope": "field:global:gItemInfoState.sharedGraphicsActive",
+      "current_spelling": "sharedGraphicsActive",
+      "actual_live_declaration_row": [
+        "ItemInfo_PollSharedGraphicsLoad",
+        "field",
+        "sharedGraphicsActive",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_02111894",
+        "scope": "field:global:data_02132abc.f18",
+        "old": "f18",
+        "new": "graphicsData",
+        "evidence": "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Two requestpolls,shortcircuit order,pointertransfer+clear and return1withoutactiveflagreset preserved."
+      },
+      "current_owner": "ItemInfo_PollSharedGraphicsLoad",
+      "current_scope": "field:global:gItemInfoSharedCharacterLoad.graphicsData",
+      "current_spelling": "graphicsData",
+      "actual_live_declaration_row": [
+        "ItemInfo_PollSharedGraphicsLoad",
+        "field",
+        "graphicsData",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_02111900",
+        "scope": "field:G.fc",
+        "old": "fc",
+        "new": "sharedGraphicsData",
+        "evidence": "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Clearactive,releasebothrequests,freepayload,clearpointerexactorder;no double-release or ownershiprepair."
+      },
+      "current_owner": "ItemInfo_ReleaseSharedGraphics",
+      "current_scope": "field:G.sharedGraphicsData",
+      "current_spelling": "sharedGraphicsData",
+      "actual_live_declaration_row": [
+        "ItemInfo_ReleaseSharedGraphics",
+        "field:G.sharedGraphicsData",
+        "sharedGraphicsData",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_02111900",
+        "scope": "field:G.f9c",
+        "old": "f9c",
+        "new": "sharedGraphicsActive",
+        "evidence": "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Clearactive,releasebothrequests,freepayload,clearpointerexactorder;no double-release or ownershiprepair."
+      },
+      "current_owner": "ItemInfo_ReleaseSharedGraphics",
+      "current_scope": "field:G.sharedGraphicsActive",
+      "current_spelling": "sharedGraphicsActive",
+      "actual_live_declaration_row": [
+        "ItemInfo_ReleaseSharedGraphics",
+        "field:G.sharedGraphicsActive",
+        "sharedGraphicsActive",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/item_locals_01_map.tsv",
+        "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+        "bytes": 61309
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_02111900",
+        "scope": "local:func_02111900:line13",
+        "old": "g",
+        "new": "state",
+        "evidence": "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Clearactive,releasebothrequests,freepayload,clearpointerexactorder;no double-release or ownershiprepair."
+      },
+      "current_owner": "ItemInfo_ReleaseSharedGraphics",
+      "current_scope": "local:ItemInfo_ReleaseSharedGraphics:line13",
+      "current_spelling": "state",
+      "actual_live_declaration_row": [
+        "ItemInfo_ReleaseSharedGraphics",
+        "local:ItemInfo_ReleaseSharedGraphics:line13",
+        "state",
+        "G *"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/menu_locals_01_map.tsv",
+        "sha256": "9dd0fc9cc3b40996b295e0f3f99002603d7fad9ffdbc15f9055ce9450e74a8cd",
+        "bytes": 150480
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_0210de1c",
+        "scope": "parameter:func_0210de1c",
+        "old": "idx",
+        "new": "iconSlot",
+        "evidence": "Independently corrected Game05 TSV05e689f0220c9e734660e6be6ce83b65a34e38a64592d8b5c0c0d4e264b7e582;47 accepted operations with current15e92cf9 source/ROM/ABI proof. Scoped identifiers only;types,expressions,prototypes,macros,declaration order,padding,flags and raw selectors remain exact. ItemInfohasseven0x80bytesubBGcharacterslots;slot6usesBG1,othersBG3. RendererusesrealitemIDsandpaletteindexwithfourtilesandtwotilemaprows. Originalzeroitemcaseclears,allsignednessandnumericBG/transferconstantsunchanged. Queueszeroiconblocktoselectedslot;unnamedglobaloffsetarraynotrenamedasowner."
+      },
+      "current_owner": "ItemInfo_ClearItemIcon",
+      "current_scope": "param:ItemInfo_ClearItemIcon",
+      "current_spelling": "iconSlot",
+      "actual_live_declaration_row": [
+        "ItemInfo_ClearItemIcon",
+        "param:ItemInfo_ClearItemIcon",
+        "iconSlot",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    },
+    {
+      "prior_map": {
+        "path": "docs/research/names/menu_locals_01_map.tsv",
+        "sha256": "9dd0fc9cc3b40996b295e0f3f99002603d7fad9ffdbc15f9055ce9450e74a8cd",
+        "bytes": 150480
+      },
+      "exact_prior_row": {
+        "function_symbol": "func_0210de1c",
+        "scope": "parameter:func_0210de1c",
+        "old": "a",
+        "new": "bgIndex",
+        "evidence": "Independently corrected Game05 TSV05e689f0220c9e734660e6be6ce83b65a34e38a64592d8b5c0c0d4e264b7e582;47 accepted operations with current15e92cf9 source/ROM/ABI proof. Scoped identifiers only;types,expressions,prototypes,macros,declaration order,padding,flags and raw selectors remain exact. ItemInfohasseven0x80bytesubBGcharacterslots;slot6usesBG1,othersBG3. RendererusesrealitemIDsandpaletteindexwithfourtilesandtwotilemaprows. Originalzeroitemcaseclears,allsignednessandnumericBG/transferconstantsunchanged. Queueszeroiconblocktoselectedslot;unnamedglobaloffsetarraynotrenamedasowner."
+      },
+      "current_owner": "ItemInfo_ClearItemIcon",
+      "current_scope": "param:ItemInfo_ClearItemIcon",
+      "current_spelling": "bgIndex",
+      "actual_live_declaration_row": [
+        "ItemInfo_ClearItemIcon",
+        "param:ItemInfo_ClearItemIcon",
+        "bgIndex",
+        "u32"
+      ],
+      "identity_resolution": "Exact owner alias, source-bound scoped declaration, typedef record bridge/member identity or original preserved local line; not a same-spelling search across owners.",
+      "retained_not_new_selection": true
+    }
+  ],
+  "later_primary_map144_disjoint": {
+    "path": "docs/research/names/main_battle_script_format_scope_01_author_sdk_map.tsv",
+    "sha256": "345914b41fa47a66a381450892b07d1d604079c835892626a8b7540d238a2ca1",
+    "bytes": 41485
+  },
+  "actual_current_primary_basis": {
+    "previous56_rows9072": true,
+    "one_new_map144_disjoint": true,
+    "current57_rows9216": true
+  },
+  "macro_definitions5": [
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "name": "C",
+      "formals": [
+        "o"
+      ],
+      "source_byte": 1423,
+      "logical_block_sha256": "6291db3e55a2852c414b63344289c4712cbf00d599ff516241982fd56138c50b",
+      "captures": []
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "name": "C",
+      "formals": [],
+      "source_byte": 1335,
+      "logical_block_sha256": "a26bfb5f7236505496b84f2ca2129fb5aa6cab7c453374389f7e90d2669376f7",
+      "captures": []
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "name": "BLK",
+      "formals": [
+        "fld",
+        "sp0",
+        "last"
+      ],
+      "source_byte": 1360,
+      "logical_block_sha256": "2999305fd28748f830bca16f1ae5a93fdc8b42fffbb95c86ff0d7a8c8574dc38",
+      "captures": [
+        {
+          "spelling": "e",
+          "byte": 1398,
+          "target_scope": "local:ItemInfo_DrawUnitStats:line48",
+          "target_declaration_byte": 1838,
+          "new": "itemRecord",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        },
+        {
+          "spelling": "e",
+          "byte": 1434,
+          "target_scope": "local:ItemInfo_DrawUnitStats:line48",
+          "target_declaration_byte": 1838,
+          "new": "itemRecord",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        }
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "name": "BUF",
+      "formals": [
+        "j",
+        "sp0"
+      ],
+      "source_byte": 1502,
+      "logical_block_sha256": "05c9272a6f0c767543312a640a8f9cb7ef2a5f7dbb2671ec78f0bfad66ceafe1",
+      "captures": [
+        {
+          "spelling": "l",
+          "byte": 1551,
+          "target_scope": "local:ItemInfo_DrawUnitStats:line47",
+          "target_declaration_byte": 1828,
+          "new": "statScratch",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        },
+        {
+          "spelling": "b",
+          "byte": 1553,
+          "target_scope": "field:L.b",
+          "target_declaration_byte": 292,
+          "new": "equipmentStats",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        }
+      ]
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "name": "DLT",
+      "formals": [
+        "j",
+        "sp0"
+      ],
+      "source_byte": 1617,
+      "logical_block_sha256": "f2ef8c19fa6d1efa968334af4d3ada3ec0c4de10bb2c776273445b523210321f",
+      "captures": [
+        {
+          "spelling": "l",
+          "byte": 1643,
+          "target_scope": "local:ItemInfo_DrawUnitStats:line47",
+          "target_declaration_byte": 1828,
+          "new": "statScratch",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        },
+        {
+          "spelling": "b",
+          "byte": 1645,
+          "target_scope": "field:L.b",
+          "target_declaration_byte": 292,
+          "new": "equipmentStats",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        },
+        {
+          "spelling": "d",
+          "byte": 1652,
+          "target_scope": "local:ItemInfo_DrawUnitStats:line95",
+          "target_declaration_byte": 3540,
+          "new": "comparisonStats",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        },
+        {
+          "spelling": "l",
+          "byte": 1659,
+          "target_scope": "local:ItemInfo_DrawUnitStats:line47",
+          "target_declaration_byte": 1828,
+          "new": "statScratch",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        },
+        {
+          "spelling": "b",
+          "byte": 1661,
+          "target_scope": "field:L.b",
+          "target_declaration_byte": 292,
+          "new": "equipmentStats",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        },
+        {
+          "spelling": "l",
+          "byte": 1696,
+          "target_scope": "local:ItemInfo_DrawUnitStats:line47",
+          "target_declaration_byte": 1828,
+          "new": "statScratch",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        },
+        {
+          "spelling": "b",
+          "byte": 1698,
+          "target_scope": "field:L.b",
+          "target_declaration_byte": 292,
+          "new": "equipmentStats",
+          "reason": "Unique same-function ordinary local or exact L member; invocation lexical blocks and actual member base separately checked in capture_context."
+        }
+      ]
+    }
+  ],
+  "header_macros4_fixed": true,
+  "private_type_captures0": true,
+  "in_file_definition_tokens11": 11,
+  "source_invocations": {
+    "BLK": 14,
+    "BUF": 8,
+    "DLT": 8
+  },
+  "expected_selected_macro_expanded_refs100": 100,
+  "field_bitfield_precision": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/bitfield_storage_precision.json",
+    "sha256": "4a030b6c27eca0bfc1a2878de07a6e0bbe2e3893d78782e437b6c07cd756c28e",
+    "bytes": 1164
+  },
+  "macro_target_final_condition": "Root proposed AST/spellingLocation/expanded targets must verify unchanged declaration references; early proof uses exact source declaration bytes and lexical contexts only."
+}

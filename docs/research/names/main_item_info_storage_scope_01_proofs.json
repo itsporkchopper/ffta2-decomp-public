@@ -1,0 +1,887 @@
+{
+  "status": "PASS_FINAL172",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/final_metadata.json",
+    "sha256": "f1ab2a13b002ce4f4d59ed41e7f8722bb44a8411ba81adb5d234cee9020515fc",
+    "bytes": 7851
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/inventory.tsv",
+    "sha256": "a7dd5fbbc74884a845173b31fcb25f52e83d4f33766d5bb28044cbdb78d33523",
+    "bytes": 47445
+  },
+  "author_artifacts": 220,
+  "author_core_pins": 19,
+  "map": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/semantic_plan.tsv",
+    "sha256": "a7b8ca3adeb79c75154b7b2dbe2bdea60e6d8317f91bd52a3964f6537327aabc",
+    "bytes": 33115
+  },
+  "root_scratch": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/root_check/receipt.json",
+    "sha256": "6e5c13de9e4cb755fcadcc0079549b8404c7a6b32f1302e8fb04af2e43392f3c",
+    "bytes": 4283
+  },
+  "independent_semantic_field_capture": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/early_field_and_capture_proofs.json",
+    "sha256": "d5ace7dd1e3cc9dce59f076d47f8b15ce8a9d6d34312f904231367568cc620ae",
+    "bytes": 149995
+  },
+  "independent_complete_ROM": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/early_ROM_and_receiver_proofs.json",
+    "sha256": "de24f2049d84d1b9efc8317feb2aafaebefffa008dcfb6f1d41dbc82f5611e78",
+    "bytes": 227153
+  },
+  "independent_scratch_projection": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/scratch_projection.json",
+    "sha256": "e0390b57985557bc8501a5cdb6e696830443615512db5a9aa8459c75608433d4",
+    "bytes": 226268
+  },
+  "precision": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/independent_sdk/final_precision.json",
+    "sha256": "6cc8460bbdd05aa98fb80b98eb5371fa6bfe20c565d20834e60b38604ff854e5",
+    "bytes": 3929
+  },
+  "primary172": 172,
+  "types26": 26,
+  "fields61": 61,
+  "parents23": 23,
+  "locals67": 67,
+  "params18": 18,
+  "tags0": 0,
+  "owners14": 14,
+  "productive11": 11,
+  "noops3": 3,
+  "observations632": 632,
+  "old24_retained": true,
+  "other436_retained": true,
+  "edits830": 830,
+  "macro_definition_tokens11": 11,
+  "macro_source_invocations30": 30,
+  "macro_selected_expanded_refs100": 100,
+  "private_type_captures0": 0,
+  "models38": 38,
+  "images21": 21,
+  "outgoing522": 522,
+  "history_tables67": [
+    {
+      "path": "docs/research/names/actor_locals_01_map.tsv",
+      "sha256": "04650a16db88edea3ef8839071c7148d6bb56445adc0c977a267e03bc2198555",
+      "bytes": 119153,
+      "rows": 214,
+      "primary": true,
+      "derived_rows": 214
+    },
+    {
+      "path": "docs/research/names/actor_locals_02_map.tsv",
+      "sha256": "f6bfe1111300bc44b0d59d8949bcba5c8ca7951d240286b5453a192089bfd90f",
+      "bytes": 61969,
+      "rows": 120,
+      "primary": true,
+      "derived_rows": 120
+    },
+    {
+      "path": "docs/research/names/auction_locals_01_map.tsv",
+      "sha256": "6b477a0c203720b0b877af2ae6813cd990ad63bf2200df0a3d73cf3a903b97d5",
+      "bytes": 71745,
+      "rows": 119,
+      "primary": true,
+      "derived_rows": 119
+    },
+    {
+      "path": "docs/research/names/auction_locals_02_map.tsv",
+      "sha256": "a5209ffdc535f7ef8f08e531de429dd254a69778fea3bbf0997014704e2692fd",
+      "bytes": 96118,
+      "rows": 145,
+      "primary": true,
+      "derived_rows": 145
+    },
+    {
+      "path": "docs/research/names/charamake_locals_01_map.tsv",
+      "sha256": "01c8e184ee52b0e7e7684133a5d898e8a1df144bf0cf005be8eff139ec641c95",
+      "bytes": 12441,
+      "rows": 56,
+      "primary": true,
+      "derived_rows": 56
+    },
+    {
+      "path": "docs/research/names/clan_pub_locals_01_map.tsv",
+      "sha256": "2034035aa08facd9a177e90eff36b586abda46602224fe040b36678f2920536f",
+      "bytes": 14283,
+      "rows": 68,
+      "primary": true,
+      "derived_rows": 68
+    },
+    {
+      "path": "docs/research/names/efx_curve_locals_02_map.tsv",
+      "sha256": "03b5b93c5321c8b6130fa57bc5b695c9f586df26d13abe5c39d90b3b9e2a7647",
+      "bytes": 37711,
+      "rows": 92,
+      "primary": true,
+      "derived_rows": 92
+    },
+    {
+      "path": "docs/research/names/efx_element_locals_01_map.tsv",
+      "sha256": "91b8ae0cf4a6aa915a1a6e64d51f6579b4c7ee63b0584f6521483d37f72a23c2",
+      "bytes": 8660,
+      "rows": 34,
+      "primary": true,
+      "derived_rows": 34
+    },
+    {
+      "path": "docs/research/names/efx_locals_01_map.tsv",
+      "sha256": "0899ba05e3247ebbfba6e217110652391dc7d7cf0f4559979ee4ecf56e582b25",
+      "bytes": 72190,
+      "rows": 133,
+      "primary": true,
+      "derived_rows": 133
+    },
+    {
+      "path": "docs/research/names/efx_locals_02_map.tsv",
+      "sha256": "5825c7ec2be5d88c4c8ba14a4ab07a9f73c4af4f380f3dd4b3282c3e121fd658",
+      "bytes": 91295,
+      "rows": 191,
+      "primary": true,
+      "derived_rows": 191
+    },
+    {
+      "path": "docs/research/names/efx_locals_03_map.tsv",
+      "sha256": "a8345cc24b5be4315f2bc7c3465cee2b5a00373a8f0a7e44d9b9bccb68797784",
+      "bytes": 43859,
+      "rows": 125,
+      "primary": true,
+      "derived_rows": 125
+    },
+    {
+      "path": "docs/research/names/efx_node_locals_03_map.tsv",
+      "sha256": "31dd05ced10b4043c5cb9dd61b80b77ff83ec64a6ecfcc3dd83a3cf7d138718b",
+      "bytes": 78805,
+      "rows": 96,
+      "primary": true,
+      "derived_rows": 96
+    },
+    {
+      "path": "docs/research/names/heap_locals_02_map.tsv",
+      "sha256": "544a173b08214e2415f20f01643be865bdcde86e59be55b02679e06367363ffd",
+      "bytes": 68426,
+      "rows": 149,
+      "primary": true,
+      "derived_rows": 149
+    },
+    {
+      "path": "docs/research/names/inventory_locals_01_map.tsv",
+      "sha256": "cbaf4097532aad3441010b6e3099d8b1c81eeffb331947b131e7fcb6f79de41e",
+      "bytes": 21879,
+      "rows": 61,
+      "primary": true,
+      "derived_rows": 61
+    },
+    {
+      "path": "docs/research/names/item_locals_01_map.tsv",
+      "sha256": "7ccae2b24ea422c011d875bcac5688dd5e23e36cfec5f06552113d33ecfa94ce",
+      "bytes": 61309,
+      "rows": 84,
+      "primary": true,
+      "derived_rows": 84
+    },
+    {
+      "path": "docs/research/names/item_selector_locals_01_map.tsv",
+      "sha256": "99a18ebf6a80bc144e65610d74c518a19baefff868ee9306dc296aa59fc2c961",
+      "bytes": 214806,
+      "rows": 261,
+      "primary": true,
+      "derived_rows": 261
+    },
+    {
+      "path": "docs/research/names/locals_heap_map.tsv",
+      "sha256": "0b31a55423c130e912c98b0a6cc82ddbd8ba1a39a728e67c5acf5ececf09ce2a",
+      "bytes": 8290,
+      "rows": 43,
+      "primary": true,
+      "derived_rows": 43
+    },
+    {
+      "path": "docs/research/names/map_locals_01_map.tsv",
+      "sha256": "0056de91cb7154f273937cc68a2aadce0e3e8f3decd97604c7013ace0a674357",
+      "bytes": 118475,
+      "rows": 223,
+      "primary": true,
+      "derived_rows": 223
+    },
+    {
+      "path": "docs/research/names/math_locals_01_map.tsv",
+      "sha256": "990f612ab6dfe8f3c28b8d2d311d405763e2d0b39437b56469224199480f8dcd",
+      "bytes": 135622,
+      "rows": 264,
+      "primary": true,
+      "derived_rows": 264
+    },
+    {
+      "path": "docs/research/names/menu_locals_01_map.tsv",
+      "sha256": "9dd0fc9cc3b40996b295e0f3f99002603d7fad9ffdbc15f9055ce9450e74a8cd",
+      "bytes": 150480,
+      "rows": 217,
+      "primary": true,
+      "derived_rows": 217
+    },
+    {
+      "path": "docs/research/names/name_entry_locals_01_map.tsv",
+      "sha256": "4837ef8129275a1acf018cc1474917297c8c2efa0ee762a32443f6b24d35abc3",
+      "bytes": 18766,
+      "rows": 104,
+      "primary": true,
+      "derived_rows": 104
+    },
+    {
+      "path": "docs/research/names/name_entry_locals_01_reviewed.tsv",
+      "sha256": "4837ef8129275a1acf018cc1474917297c8c2efa0ee762a32443f6b24d35abc3",
+      "bytes": 18766,
+      "rows": 104,
+      "primary": false,
+      "derived_rows": 104
+    },
+    {
+      "path": "docs/research/names/ov011_menu_sprite_scope_01_author_review8_map.tsv",
+      "sha256": "9b935d08784f1710b40360999759b034df256102458a8e58ced2713b51eeceb7",
+      "bytes": 12875,
+      "rows": 58,
+      "primary": true,
+      "derived_rows": 58
+    },
+    {
+      "path": "docs/research/names/ov011_menu_sprite_scope_01_reviewed.tsv",
+      "sha256": "9b935d08784f1710b40360999759b034df256102458a8e58ced2713b51eeceb7",
+      "bytes": 12875,
+      "rows": 58,
+      "primary": false,
+      "derived_rows": 58
+    },
+    {
+      "path": "docs/research/names/ov011_party_scope_01_author_semantic_plan.tsv",
+      "sha256": "ec59d1bec3b4aafb4d4b95b89f0510673abc3a1804999560a87172ac86b19aaa",
+      "bytes": 36801,
+      "rows": 229,
+      "primary": false,
+      "derived_rows": 229
+    },
+    {
+      "path": "docs/research/names/ov011_party_scope_01_map.tsv",
+      "sha256": "ec59d1bec3b4aafb4d4b95b89f0510673abc3a1804999560a87172ac86b19aaa",
+      "bytes": 36801,
+      "rows": 229,
+      "primary": true,
+      "derived_rows": 229
+    },
+    {
+      "path": "docs/research/names/ov011_party_scope_01_reviewed.tsv",
+      "sha256": "ec59d1bec3b4aafb4d4b95b89f0510673abc3a1804999560a87172ac86b19aaa",
+      "bytes": 36801,
+      "rows": 229,
+      "primary": false,
+      "derived_rows": 229
+    },
+    {
+      "path": "docs/research/names/ov011_party_scope_02_author_sdk_map.tsv",
+      "sha256": "0b55b28dc27005aeadb306bb653cb2d2c4fe4f2d62e09a5ba1702a86313035fa",
+      "bytes": 17950,
+      "rows": 97,
+      "primary": true,
+      "derived_rows": 97
+    },
+    {
+      "path": "docs/research/names/ov011_party_scope_02_reviewed.tsv",
+      "sha256": "0b55b28dc27005aeadb306bb653cb2d2c4fe4f2d62e09a5ba1702a86313035fa",
+      "bytes": 17950,
+      "rows": 97,
+      "primary": false,
+      "derived_rows": 97
+    },
+    {
+      "path": "docs/research/names/ov011_party_scope_03_author_review8_map.tsv",
+      "sha256": "7d9831cf15896e4faef6473c625fb9869581a1f4515d27602a97e3d33acf265d",
+      "bytes": 20614,
+      "rows": 99,
+      "primary": true,
+      "derived_rows": 99
+    },
+    {
+      "path": "docs/research/names/ov011_party_scope_03_reviewed.tsv",
+      "sha256": "7d9831cf15896e4faef6473c625fb9869581a1f4515d27602a97e3d33acf265d",
+      "bytes": 20614,
+      "rows": 99,
+      "primary": false,
+      "derived_rows": 99
+    },
+    {
+      "path": "docs/research/names/overlay_locals_01_map.tsv",
+      "sha256": "b4538d4374924eec6ec636892f4aa724ff984e718a436fd094d5bc5fc28eeb38",
+      "bytes": 59452,
+      "rows": 115,
+      "primary": true,
+      "derived_rows": 115
+    },
+    {
+      "path": "docs/research/names/render_locals_01_map.tsv",
+      "sha256": "ae726d4d012a828bcf1700cf41464cd8a068e3869bf8c77552524291a9cbcb50",
+      "bytes": 75434,
+      "rows": 230,
+      "primary": true,
+      "derived_rows": 230
+    },
+    {
+      "path": "docs/research/names/render_locals_02_map.tsv",
+      "sha256": "b15865113f59655aa34c6a5568649bd92bbd2dc6c29f177086bd42dbd5214d38",
+      "bytes": 140541,
+      "rows": 228,
+      "primary": true,
+      "derived_rows": 228
+    },
+    {
+      "path": "docs/research/names/runtime_locals_01_map.tsv",
+      "sha256": "e055cf39010c9bc75a8379c4d01b7addfc3f803a4943b14d7b203d576e5cc3a5",
+      "bytes": 375,
+      "rows": 1,
+      "primary": true,
+      "derived_rows": 1
+    },
+    {
+      "path": "docs/research/names/save_menu_locals_01_map.tsv",
+      "sha256": "9673f1a865456d3da3dbfb90019c456af7dac95872b2dc96b2650db9c1291b04",
+      "bytes": 10542,
+      "rows": 66,
+      "primary": true,
+      "derived_rows": 66
+    },
+    {
+      "path": "docs/research/names/save_menu_locals_01_map_proposed.tsv",
+      "sha256": "ce42ced57ba401b2f042f247c833635c1af7ef812a30a6251cf40e21cedc58a2",
+      "bytes": 10499,
+      "rows": 66,
+      "primary": false,
+      "derived_rows": 66
+    },
+    {
+      "path": "docs/research/names/script_locals_02_map.tsv",
+      "sha256": "e59b3aeb4b68c4819d2da873f5a9c280814d3b4a145fdd93a985a25a16ad0f27",
+      "bytes": 88491,
+      "rows": 149,
+      "primary": true,
+      "derived_rows": 149
+    },
+    {
+      "path": "docs/research/names/sdk_locals_01_map.tsv",
+      "sha256": "fb5dc68bf1e912542b5ee231a8dd69d0365d85a32bda1cb8152397ad84927dd8",
+      "bytes": 21404,
+      "rows": 166,
+      "primary": true,
+      "derived_rows": 166
+    },
+    {
+      "path": "docs/research/names/sdk_locals_02_map.tsv",
+      "sha256": "b3bf2167c3dd688770ca4cf697cc77ff84db4aa630e0d47f4814fcd5c4f8af10",
+      "bytes": 26132,
+      "rows": 181,
+      "primary": true,
+      "derived_rows": 181
+    },
+    {
+      "path": "docs/research/names/sdk_locals_03_map.tsv",
+      "sha256": "bde714847bb559061c6f6371d951c86fab9e74efe3edb1ab3cab501d37319578",
+      "bytes": 104295,
+      "rows": 196,
+      "primary": true,
+      "derived_rows": 196
+    },
+    {
+      "path": "docs/research/names/sound_locals_01_map.tsv",
+      "sha256": "c71399f5b307e1345b98b9fd234a66c8bf6a8ac4e3afe36db49570b1feb13598",
+      "bytes": 134846,
+      "rows": 263,
+      "primary": true,
+      "derived_rows": 263
+    },
+    {
+      "path": "docs/research/names/sound_locals_02_map.tsv",
+      "sha256": "ea35cf47e94eeaa8f37e76dc590dffcca84b4ca8a1cbbb5f86a224c2449cda2f",
+      "bytes": 71930,
+      "rows": 153,
+      "primary": true,
+      "derived_rows": 153
+    },
+    {
+      "path": "docs/research/names/title_staff_scope_01_map.tsv",
+      "sha256": "97c1efc28475e62a21aa59b42c81dc0ddd201d3436759f90eee0f29dfb03fcc4",
+      "bytes": 35912,
+      "rows": 176,
+      "primary": true,
+      "derived_rows": 176
+    },
+    {
+      "path": "docs/research/names/title_staff_scope_01_reviewed.tsv",
+      "sha256": "97c1efc28475e62a21aa59b42c81dc0ddd201d3436759f90eee0f29dfb03fcc4",
+      "bytes": 35912,
+      "rows": 176,
+      "primary": false,
+      "derived_rows": 176
+    },
+    {
+      "path": "docs/research/names/transform_locals_01_map.tsv",
+      "sha256": "4ebb67d8ac4092b4f1971a4368eadb4886440d1257834a23109445dff8645977",
+      "bytes": 78752,
+      "rows": 168,
+      "primary": true,
+      "derived_rows": 168
+    },
+    {
+      "path": "docs/research/names/ui_extra_03_prior_ui_locals_02_unresolved.tsv",
+      "sha256": "6babd5757ac69536c6d224b150207f1cd96c21052a1449c35890d9335c6ba014",
+      "bytes": 1790,
+      "rows": 13,
+      "primary": false,
+      "derived_rows": 13
+    },
+    {
+      "path": "docs/research/names/ui_locals_01_map.tsv",
+      "sha256": "88105d049fe95112a3aed5f6095a8efc57a701bac745b3a381493258e307081d",
+      "bytes": 166140,
+      "rows": 310,
+      "primary": true,
+      "derived_rows": 310
+    },
+    {
+      "path": "docs/research/names/ui_locals_02_map.tsv",
+      "sha256": "11cfd3c681942cc2908c097e3711203c10f44cc6488d1309ab8dd3498dcf265d",
+      "bytes": 24008,
+      "rows": 146,
+      "primary": true,
+      "derived_rows": 146
+    },
+    {
+      "path": "docs/research/names/ui_locals_03_map.tsv",
+      "sha256": "ee1db51ccb296d6096a28f9b6457f38c8a4af150ae566b6292f4104458e330fe",
+      "bytes": 84095,
+      "rows": 444,
+      "primary": true,
+      "derived_rows": 444
+    },
+    {
+      "path": "docs/research/names/ui_locals_04_map.tsv",
+      "sha256": "110b8eb19c951cc545ce19fcc06f2691091adbe95409c40994d08231e0204ec7",
+      "bytes": 59157,
+      "rows": 275,
+      "primary": true,
+      "derived_rows": 275
+    },
+    {
+      "path": "docs/research/names/ui_locals_05_map.tsv",
+      "sha256": "dbe901650e697a7c7a13d11ee6ebea6be8aa094db8fd03310724069fc3b45eb5",
+      "bytes": 29734,
+      "rows": 135,
+      "primary": true,
+      "derived_rows": 135
+    },
+    {
+      "path": "docs/research/names/unit_locals_02_map.tsv",
+      "sha256": "41abb5e2a1655c70626b50c1f8f61399f62adb54d0739e590ea0e207462dccaa",
+      "bytes": 41438,
+      "rows": 154,
+      "primary": true,
+      "derived_rows": 154
+    },
+    {
+      "path": "docs/research/names/unit_locals_03_map.tsv",
+      "sha256": "5111227a790ced1a7fa064b0404af7fd6b87224dc9575ebf9203c5b257d02e6c",
+      "bytes": 16978,
+      "rows": 67,
+      "primary": true,
+      "derived_rows": 67
+    },
+    {
+      "path": "docs/research/names/unit_locals_04_map.tsv",
+      "sha256": "db0ced0bdd81cf4aabddc982f1868e3139171e16955aef65e64d7cd5c38a1f57",
+      "bytes": 56400,
+      "rows": 161,
+      "primary": true,
+      "derived_rows": 161
+    },
+    {
+      "path": "docs/research/names/unit_locals_05_map.tsv",
+      "sha256": "e4a4194290d0c59ab1dbc691e554b389667455fcde8ae64e6df3ea4f4ccadce8",
+      "bytes": 72902,
+      "rows": 200,
+      "primary": true,
+      "derived_rows": 200
+    },
+    {
+      "path": "docs/research/names/unit_locals_06_map.tsv",
+      "sha256": "5dc2e3c424bbb6d088631044acfd9faa8529c5e5794c2634d66cf67ecd4568b9",
+      "bytes": 33773,
+      "rows": 151,
+      "primary": true,
+      "derived_rows": 151
+    },
+    {
+      "path": "docs/research/names/unit_locals_07_map.tsv",
+      "sha256": "3c9f7548c28874d3f78bb33078f9f78cc50405474aff2393d06813bc36de0df2",
+      "bytes": 61558,
+      "rows": 242,
+      "primary": true,
+      "derived_rows": 242
+    },
+    {
+      "path": "docs/research/names/unit_locals_08_map.tsv",
+      "sha256": "bf3207dee780d72e547a4d745b56c1a75bf85916e80277d9cb7c9314898ab71c",
+      "bytes": 87766,
+      "rows": 378,
+      "primary": true,
+      "derived_rows": 378
+    },
+    {
+      "path": "docs/research/names/unit_locals_09_map.tsv",
+      "sha256": "fea6597493c99cfd75da659b5f87e1b255736d2eaaefc4eac7aab37b8c1b2819",
+      "bytes": 139000,
+      "rows": 359,
+      "primary": true,
+      "derived_rows": 359
+    },
+    {
+      "path": "docs/research/names/vm_locals_01_map.tsv",
+      "sha256": "067ab5e7f7de3dc29414cc449b28ae7dd247ca75bf2fae7d269dd1cf4ed62502",
+      "bytes": 42554,
+      "rows": 180,
+      "primary": true,
+      "derived_rows": 180
+    },
+    {
+      "path": "docs/research/names/worldmap_locals_01_map.tsv",
+      "sha256": "72e50e86b9318ce870622f8130938a0da5d9dc1642235c1843ed6ed4979950b8",
+      "bytes": 24753,
+      "rows": 153,
+      "primary": true,
+      "derived_rows": 153
+    },
+    {
+      "path": "docs/research/names/worldmap_locals_01_semantic_plan.tsv",
+      "sha256": "3c18d241ec9ad23c144cb94860c32e6764099c2b20d8abfbac9c80d1a5197725",
+      "bytes": 24697,
+      "rows": 153,
+      "primary": false,
+      "derived_rows": 153
+    },
+    {
+      "path": "docs/research/names/ov003_worldmap_cursor_scope_02_author_sdk_retained.tsv",
+      "sha256": "9910e8c05a207bf31ad46c6948ce31ea00c310a381904f3aca51d2749bca66d9",
+      "bytes": 23199,
+      "rows": 125,
+      "primary": false,
+      "derived_rows": 125
+    },
+    {
+      "path": "docs/research/names/ov003_worldmap_cursor_scope_02_reviewed_map.tsv",
+      "sha256": "78654a8d3298b769a70fe825766c70669710f256860079ef6c7b2e12106077f2",
+      "bytes": 26727,
+      "rows": 127,
+      "primary": true,
+      "derived_rows": 127
+    },
+    {
+      "path": "docs/research/names/ov011_party_helpers05_scope_01_author_review8_map.tsv",
+      "sha256": "6d083aaabec70046cf1541a816f41b5359678d4df5a46c1e15dbf2e2b21d05c2",
+      "bytes": 29798,
+      "rows": 140,
+      "primary": true,
+      "derived_rows": 140
+    },
+    {
+      "path": "docs/research/names/ov003_worldmap_helpers03_scope_01_author_review8_map.tsv",
+      "sha256": "8e89b503d11b235e3d9e0361392100d83b5096be1629f51826f14b1209226ec1",
+      "bytes": 18101,
+      "rows": 76,
+      "primary": true,
+      "derived_rows": 76
+    }
+  ],
+  "old_owner_hits24": [
+    {
+      "path": "docs/research/names/heap_locals_02_map.tsv",
+      "owner": "ResourceHeap_InitDefaultLayout",
+      "row": [
+        "ResourceHeap_InitDefaultLayout",
+        "field:P.f0",
+        "f0",
+        "baseAddress",
+        "Resource arena is8bytes{backing base,remainingBytes}; five0x14-byte resource heap descriptors and17pool pointer/count views use established region backend. Normal layout allocates0x29ee0/600nodes;compact allocates0x10a00/128nodes. Index3 pool/heap4 separately retained. No interpretation of unknown startup flag. P exclusively views arena here. E is reused as heap descriptor and region node,and descriptor size interior alias gResourceHeapSizes has same E.f0 as base; all E fields deliberately retained."
+      ]
+    },
+    {
+      "path": "docs/research/names/heap_locals_02_map.tsv",
+      "owner": "ResourceHeap_InitDefaultLayout",
+      "row": [
+        "ResourceHeap_InitDefaultLayout",
+        "field:P.f4",
+        "f4",
+        "remainingBytes",
+        "Resource arena is8bytes{backing base,remainingBytes}; five0x14-byte resource heap descriptors and17pool pointer/count views use established region backend. Normal layout allocates0x29ee0/600nodes;compact allocates0x10a00/128nodes. Index3 pool/heap4 separately retained. No interpretation of unknown startup flag. P exclusively views arena here. E is reused as heap descriptor and region node,and descriptor size interior alias gResourceHeapSizes has same E.f0 as base; all E fields deliberately retained."
+      ]
+    },
+    {
+      "path": "docs/research/names/heap_locals_02_map.tsv",
+      "owner": "ResourceHeap_InitDefaultLayout",
+      "row": [
+        "ResourceHeap_InitDefaultLayout",
+        "local:ResourceHeap_InitDefaultLayout:line26",
+        "e",
+        "freeRegion",
+        "Resource arena is8bytes{backing base,remainingBytes}; five0x14-byte resource heap descriptors and17pool pointer/count views use established region backend. Normal layout allocates0x29ee0/600nodes;compact allocates0x10a00/128nodes. Index3 pool/heap4 separately retained. No interpretation of unknown startup flag. P exclusively views arena here. E is reused as heap descriptor and region node,and descriptor size interior alias gResourceHeapSizes has same E.f0 as base; all E fields deliberately retained."
+      ]
+    },
+    {
+      "path": "docs/research/names/heap_locals_02_map.tsv",
+      "owner": "ResourceHeap_InitDefaultLayout",
+      "row": [
+        "ResourceHeap_InitDefaultLayout",
+        "local:ResourceHeap_InitDefaultLayout:line31",
+        "n",
+        "entryCount",
+        "Resource arena is8bytes{backing base,remainingBytes}; five0x14-byte resource heap descriptors and17pool pointer/count views use established region backend. Normal layout allocates0x29ee0/600nodes;compact allocates0x10a00/128nodes. Index3 pool/heap4 separately retained. No interpretation of unknown startup flag. P exclusively views arena here. E is reused as heap descriptor and region node,and descriptor size interior alias gResourceHeapSizes has same E.f0 as base; all E fields deliberately retained."
+      ]
+    },
+    {
+      "path": "docs/research/names/heap_locals_02_map.tsv",
+      "owner": "ResourceHeap_InitDefaultLayout",
+      "row": [
+        "ResourceHeap_InitDefaultLayout",
+        "local:ResourceHeap_InitDefaultLayout:line32",
+        "sz",
+        "alignedPoolBytes",
+        "Resource arena is8bytes{backing base,remainingBytes}; five0x14-byte resource heap descriptors and17pool pointer/count views use established region backend. Normal layout allocates0x29ee0/600nodes;compact allocates0x10a00/128nodes. Index3 pool/heap4 separately retained. No interpretation of unknown startup flag. P exclusively views arena here. E is reused as heap descriptor and region node,and descriptor size interior alias gResourceHeapSizes has same E.f0 as base; all E fields deliberately retained."
+      ]
+    },
+    {
+      "path": "docs/research/names/inventory_locals_01_map.tsv",
+      "owner": "ItemInfo_UploadJobLabel",
+      "row": [
+        "ItemInfo_UploadJobLabel",
+        "parameter:ItemInfo_UploadJobLabel",
+        "sel0",
+        "labelSlotIndex",
+        "Actual current body, registered callers/callees and original ROM establish this operation-specific role. Owned vs equipped counts, hidden getter r0, five unit slots, ANY-nonzero selectability, job-label permutation and neutral icon categories retain their exact contracts; mixed-role and unknown values remain untouched."
+      ]
+    },
+    {
+      "path": "docs/research/names/inventory_locals_01_map.tsv",
+      "owner": "ItemInfo_UploadJobLabel",
+      "row": [
+        "ItemInfo_UploadJobLabel",
+        "parameter:ItemInfo_UploadJobLabel",
+        "v",
+        "jobLabelId",
+        "Actual current body, registered callers/callees and original ROM establish this operation-specific role. Owned vs equipped counts, hidden getter r0, five unit slots, ANY-nonzero selectability, job-label permutation and neutral icon categories retain their exact contracts; mixed-role and unknown values remain untouched."
+      ]
+    },
+    {
+      "path": "docs/research/names/inventory_locals_01_map.tsv",
+      "owner": "ItemInfo_UploadJobLabel",
+      "row": [
+        "ItemInfo_UploadJobLabel",
+        "local:ItemInfo_UploadJobLabel:line16",
+        "buf",
+        "labelTexture",
+        "Actual current body, registered callers/callees and original ROM establish this operation-specific role. Owned vs equipped counts, hidden getter r0, five unit slots, ANY-nonzero selectability, job-label permutation and neutral icon categories retain their exact contracts; mixed-role and unknown values remain untouched."
+      ]
+    },
+    {
+      "path": "docs/research/names/inventory_locals_01_map.tsv",
+      "owner": "ItemInfo_UploadJobLabel",
+      "row": [
+        "ItemInfo_UploadJobLabel",
+        "local:ItemInfo_UploadJobLabel:line17",
+        "t",
+        "atlasIndex",
+        "Actual current body, registered callers/callees and original ROM establish this operation-specific role. Owned vs equipped counts, hidden getter r0, five unit slots, ANY-nonzero selectability, job-label permutation and neutral icon categories retain their exact contracts; mixed-role and unknown values remain untouched."
+      ]
+    },
+    {
+      "path": "docs/research/names/inventory_locals_01_map.tsv",
+      "owner": "ItemInfo_UploadJobLabel",
+      "row": [
+        "ItemInfo_UploadJobLabel",
+        "local:ItemInfo_UploadJobLabel:line18",
+        "g",
+        "atlasLabel",
+        "Actual current body, registered callers/callees and original ROM establish this operation-specific role. Owned vs equipped counts, hidden getter r0, five unit slots, ANY-nonzero selectability, job-label permutation and neutral icon categories retain their exact contracts; mixed-role and unknown values remain untouched."
+      ]
+    },
+    {
+      "path": "docs/research/names/inventory_locals_01_map.tsv",
+      "owner": "ItemInfo_UploadJobLabel",
+      "row": [
+        "ItemInfo_UploadJobLabel",
+        "typedef:G1",
+        "G1",
+        "ItemInfoGraphicsView",
+        "ItemInfo_PollSharedGraphicsLoad transfers the finished shared-character allocation into gItemInfoState+0xc. This bounded private view names only the existing member; unrelated prefix/tail remains opaque."
+      ]
+    },
+    {
+      "path": "docs/research/names/inventory_locals_01_map.tsv",
+      "owner": "ItemInfo_UploadJobLabel",
+      "row": [
+        "ItemInfo_UploadJobLabel",
+        "field:G1.fc",
+        "fc",
+        "sharedGraphicsData",
+        "ItemInfo_PollSharedGraphicsLoad transfers the finished shared-character allocation into gItemInfoState+0xc. This bounded private view names only the existing member; unrelated prefix/tail remains opaque."
+      ]
+    },
+    {
+      "path": "docs/research/names/inventory_locals_01_map.tsv",
+      "owner": "ItemInfo_UploadJobLabel",
+      "row": [
+        "ItemInfo_UploadJobLabel",
+        "typedef:G2",
+        "G2",
+        "SpriteResourceView",
+        "Actual MenuGraphics_FinishSpriteLoad/UploadSubObjTextures retain the sub-OBJ allocation offset at resource+0x1c; label uploader adds its selected byte offset. Existing pointer placeholder, partial view and allocation contract stay exact."
+      ]
+    },
+    {
+      "path": "docs/research/names/inventory_locals_01_map.tsv",
+      "owner": "ItemInfo_UploadJobLabel",
+      "row": [
+        "ItemInfo_UploadJobLabel",
+        "field:G2.f1c",
+        "f1c",
+        "textureOffset",
+        "Actual MenuGraphics_FinishSpriteLoad/UploadSubObjTextures retain the sub-OBJ allocation offset at resource+0x1c; label uploader adds its selected byte offset. Existing pointer placeholder, partial view and allocation contract stay exact."
+      ]
+    },
+    {
+      "path": "docs/research/names/item_locals_01_map.tsv",
+      "owner": "ItemInfo_BeginSharedGraphicsLoad",
+      "row": [
+        "func_02111804",
+        "field:global:data_02132634.fc",
+        "fc",
+        "sharedGraphicsData",
+        "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Whole descriptor clears0x24,resourceIDs40/2aandrequestflagbit2 unchanged;do not name unresolved descriptorfields1c/20/18."
+      ]
+    },
+    {
+      "path": "docs/research/names/item_locals_01_map.tsv",
+      "owner": "ItemInfo_BeginSharedGraphicsLoad",
+      "row": [
+        "func_02111804",
+        "field:global:data_02132634.f9c",
+        "f9c",
+        "sharedGraphicsActive",
+        "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Whole descriptor clears0x24,resourceIDs40/2aandrequestflagbit2 unchanged;do not name unresolved descriptorfields1c/20/18."
+      ]
+    },
+    {
+      "path": "docs/research/names/item_locals_01_map.tsv",
+      "owner": "ItemInfo_PollSharedGraphicsLoad",
+      "row": [
+        "func_02111894",
+        "field:global:data_02132634.fc",
+        "fc",
+        "sharedGraphicsData",
+        "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Two requestpolls,shortcircuit order,pointertransfer+clear and return1withoutactiveflagreset preserved."
+      ]
+    },
+    {
+      "path": "docs/research/names/item_locals_01_map.tsv",
+      "owner": "ItemInfo_PollSharedGraphicsLoad",
+      "row": [
+        "func_02111894",
+        "field:global:data_02132634.f9c",
+        "f9c",
+        "sharedGraphicsActive",
+        "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Two requestpolls,shortcircuit order,pointertransfer+clear and return1withoutactiveflagreset preserved."
+      ]
+    },
+    {
+      "path": "docs/research/names/item_locals_01_map.tsv",
+      "owner": "ItemInfo_PollSharedGraphicsLoad",
+      "row": [
+        "func_02111894",
+        "field:global:data_02132abc.f18",
+        "f18",
+        "graphicsData",
+        "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Two requestpolls,shortcircuit order,pointertransfer+clear and return1withoutactiveflagreset preserved."
+      ]
+    },
+    {
+      "path": "docs/research/names/item_locals_01_map.tsv",
+      "owner": "ItemInfo_ReleaseSharedGraphics",
+      "row": [
+        "func_02111900",
+        "field:G.fc",
+        "fc",
+        "sharedGraphicsData",
+        "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Clearactive,releasebothrequests,freepayload,clearpointerexactorder;no double-release or ownershiprepair."
+      ]
+    },
+    {
+      "path": "docs/research/names/item_locals_01_map.tsv",
+      "owner": "ItemInfo_ReleaseSharedGraphics",
+      "row": [
+        "func_02111900",
+        "field:G.f9c",
+        "f9c",
+        "sharedGraphicsActive",
+        "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Clearactive,releasebothrequests,freepayload,clearpointerexactorder;no double-release or ownershiprepair."
+      ]
+    },
+    {
+      "path": "docs/research/names/item_locals_01_map.tsv",
+      "owner": "ItemInfo_ReleaseSharedGraphics",
+      "row": [
+        "func_02111900",
+        "local:func_02111900:line13",
+        "g",
+        "state",
+        "Corrected Game04 actual source/caller/ROM model owner02132634:pageIndex+0,pageCount+1,itemId u16+4,viewKind+8,sharedGraphicsData+c,selectedUnit+14,abilityCategory+1c,taskActive+20,shutdownRequested+2c,text/detail/full redraw+30/+34/+38,ready+3c,sharedGraphicsActive+9c. All partial struct/padding/word-pointer types remain exact;unknown view/category/flags numeric values not reclassified. Actual sharedloader begin/poll/release chain:resource requests at02132abc/02132b08;retainedpayload+c is movedoutof request+18,clearing formerpointer. Active flag+9c spans request/payload ownership until release,not just in-progress load. Request flags/indices remainopaque;21 stat tilemap pointers atowner+40..+94 are separate unmodified model evidence. Clearactive,releasebothrequests,freepayload,clearpointerexactorder;no double-release or ownershiprepair."
+      ]
+    },
+    {
+      "path": "docs/research/names/menu_locals_01_map.tsv",
+      "owner": "ItemInfo_ClearItemIcon",
+      "row": [
+        "func_0210de1c",
+        "parameter:func_0210de1c",
+        "idx",
+        "iconSlot",
+        "Independently corrected Game05 TSV05e689f0220c9e734660e6be6ce83b65a34e38a64592d8b5c0c0d4e264b7e582;47 accepted operations with current15e92cf9 source/ROM/ABI proof. Scoped identifiers only;types,expressions,prototypes,macros,declaration order,padding,flags and raw selectors remain exact. ItemInfohasseven0x80bytesubBGcharacterslots;slot6usesBG1,othersBG3. RendererusesrealitemIDsandpaletteindexwithfourtilesandtwotilemaprows. Originalzeroitemcaseclears,allsignednessandnumericBG/transferconstantsunchanged. Queueszeroiconblocktoselectedslot;unnamedglobaloffsetarraynotrenamedasowner."
+      ]
+    },
+    {
+      "path": "docs/research/names/menu_locals_01_map.tsv",
+      "owner": "ItemInfo_ClearItemIcon",
+      "row": [
+        "func_0210de1c",
+        "parameter:func_0210de1c",
+        "a",
+        "bgIndex",
+        "Independently corrected Game05 TSV05e689f0220c9e734660e6be6ce83b65a34e38a64592d8b5c0c0d4e264b7e582;47 accepted operations with current15e92cf9 source/ROM/ABI proof. Scoped identifiers only;types,expressions,prototypes,macros,declaration order,padding,flags and raw selectors remain exact. ItemInfohasseven0x80bytesubBGcharacterslots;slot6usesBG1,othersBG3. RendererusesrealitemIDsandpaletteindexwithfourtilesandtwotilemaprows. Originalzeroitemcaseclears,allsignednessandnumericBG/transferconstantsunchanged. Queueszeroiconblocktoselectedslot;unnamedglobaloffsetarraynotrenamedasowner."
+      ]
+    }
+  ],
+  "supplemental_new_map144": {
+    "path": "docs/research/names/main_battle_script_format_scope_01_author_sdk_map.tsv",
+    "sha256": "345914b41fa47a66a381450892b07d1d604079c835892626a8b7540d238a2ca1",
+    "bytes": 41485
+  },
+  "names_evidence_fixes": 0,
+  "all_types_layouts_signedness_order_ABI_control_expressions_nonidentifier_bytes_preserved": true,
+  "source_stage_resolver_bridge": {
+    "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/author_review8/main24_resolver_stage_bridge.json",
+    "sha256": "d260bc1ce3959c324175d0f839fc10618e47a576a341ce8d0db10e914a294f12",
+    "bytes": 6318
+  },
+  "compiler_rebind_native_AST_cache_Git_production_actions": 0,
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}
