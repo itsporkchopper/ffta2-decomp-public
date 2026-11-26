@@ -539,3 +539,8 @@ unclassified trailing bytes remain intact. The two affected C files
 matched after the renames. See the [first review](ov004_auction_data_01_reviewed.tsv),
 [second review](ov004_auction_data_02_reviewed.tsv), and
 [ledger receipt](ov004_auction_data_01_02_ledger_receipt.json).
+
+The [Auction storage ROM gate](ov004_auction_data_01_02_full_gate.json)
+passed at `9325e7d5`. Both changed C sources and 385 linked data exports
+were verified on the byte-identical rebuilt ROM. OV004 has 47 named data
+symbols and two anonymous data symbols.
