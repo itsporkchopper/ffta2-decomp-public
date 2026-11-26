@@ -20,7 +20,7 @@ typedef struct { s32 type; u32 a; u32 b; } Msg;
 extern G gStaffRoll;
 extern s32 data_ov015_02133544[];
 extern s32 data_ov015_02133548[];
-extern u8 data_ov015_02133658[];
+extern u8 gStaffRollTextureNameFormat[];
 
 extern void UiObj_SetRect(Self *self, s32 a, s32 b, s32 c, s32 d);
 extern void SndPlayer_Start(u32 a, s32 b);
@@ -93,7 +93,7 @@ s32 StaffRoll_WindowProc(Self *self, Msg *msg)
             break;
         case 4: {
             u8 buf[0x20];
-            OS_SPrintf(buf, data_ov015_02133658, self->f92 + 1);
+            OS_SPrintf(buf, gStaffRollTextureNameFormat, self->f92 + 1);
             UiTexture_Release(self->f80);
             self->f80 = UiTexture_GetOrLoad(0, buf, 1, 0);
             self->f91 = 5;
