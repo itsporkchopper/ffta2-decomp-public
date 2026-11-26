@@ -122,3 +122,7 @@ The [combined Save Menu, CharaMake, and Name Entry ROM gate](ov009_ov012_combine
 The [Title ROM gate](title_recon_01_gate.json) passed at `931d3fdc`. All fourteen linked function bounds and fifteen source hashes match their proofs.
 
 [CharaMake scoped naming](charamake_locals_01_evidence.md) records 56 bindings across ten owners, with [the exact reviewed map](charamake_locals_01_map.tsv), [independent reconstruction](charamake_locals_01_independent_sdk_final_verdict.json), and [the applied source checks](charamake_locals_01_rebind_apply_receipt.json).
+
+The [combined Name Entry and CharaMake ROM gate](name_entry_charamake_scope_gate.json) passed at `b8d233ba`, with 42 affected source hashes and 21 exact linked function bounds.
+
+[Title resource names](title_data_recon_01_evidence.md) records four reviewed basenames, the native match for their consumer, and the remaining data owner with an unknown four-byte tail.

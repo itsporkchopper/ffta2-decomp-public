@@ -1,0 +1,70 @@
+{
+  "status": "FROZEN_AUTHOR_FOUR_ALIASES_ONE_HOLD_PENDING_INDEPENDENT_REVIEW",
+  "source_root": "/Users/jocole/misc-repos/ffta2-decomp-naming",
+  "stage": "Title14 gated931d3fdc; exact six current source hashes and current namespace observed separately. No Title-data proposal applied.",
+  "counts": {
+    "module_images": 21,
+    "complete_C_models": 6,
+    "target_data": 5,
+    "proposed_aliases": 4,
+    "held": 1,
+    "qualified_data_loads": 7,
+    "source_files_changed_by_aliases": 1,
+    "source_identifier_edits": 8,
+    "source_moves": 0,
+    "compiler_runs": 0
+  },
+  "core": {
+    "out.tsv": {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/out.tsv",
+      "sha256": "1d718881eb135525789d904bbb8fc7dc609cf9c8e4e129ed081bf1d2e032db7f",
+      "bytes": 1603
+    },
+    "proofs.json": {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/proofs.json",
+      "sha256": "86c98fd8c37d2927401e77524e3b46bf43c21f4ae1dadde0bba0da6db29f1bca",
+      "bytes": 32057
+    },
+    "validation.json": {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/validation.json",
+      "sha256": "160f745cd3db9088cfb8e69dca2f4e75361cb30215ef4f2b47623749c4ca5a24",
+      "bytes": 1252
+    },
+    "evidence.md": {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/evidence.md",
+      "sha256": "84a9e08c9397126076e79044e5b572f3e1cda195d48152bab1f650625edbf8c2",
+      "bytes": 5625
+    },
+    "report.md": {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/report.md",
+      "sha256": "212edaad3a079a9b6494ef5581308a2248986e072b676db73aee836854c23b57",
+      "bytes": 450
+    },
+    "unresolved.tsv": {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/unresolved.tsv",
+      "sha256": "cdff61693fd17363375294156c5a6c20a6c8996edf76f4cfda56b8a4ab75efba",
+      "bytes": 266
+    },
+    "prior_reviewed_inputs.json": {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/prior_reviewed_inputs.json",
+      "sha256": "0d9af56548f80d255b23e274d4e3e7b65ae997542cecaed9de444919a6762413",
+      "bytes": 3629
+    },
+    "durable_requirements.json": {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/durable_requirements.json",
+      "sha256": "1988449b5456dcff60bb9cc509566eab04b6d8d7a432a250367c9955c3cb1367",
+      "bytes": 678
+    }
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/title_data_recon_01/author/inventory.tsv",
+    "sha256": "0ab343490513e20a7e89e3dc78e7ba4600a3659f7118d93a9aa4d1c95f80f11c",
+    "bytes": 21090
+  },
+  "inventory_entries": 117,
+  "protocol": "All generated files ignored-only; no source proposals, compiler/native/cache/Git/config mutation.",
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

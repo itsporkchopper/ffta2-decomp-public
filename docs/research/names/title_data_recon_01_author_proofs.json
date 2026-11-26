@@ -1,0 +1,914 @@
+{
+  "status": "PASS_BOUNDED_DATA_STATIC_PROOF_NOT_APPLICATION_APPROVAL",
+  "images": {
+    "main": {
+      "path": "extract/usa/arm9/arm9.bin",
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330",
+      "bytes": 1173728,
+      "base": "0x2000000"
+    },
+    "itcm": {
+      "path": "extract/usa/arm9/itcm.bin",
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe",
+      "bytes": 11552,
+      "base": "0x1ff8000"
+    },
+    "dtcm": {
+      "path": "extract/usa/arm9/dtcm.bin",
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce",
+      "bytes": 96,
+      "base": "0x27e0000"
+    },
+    "ov000": {
+      "path": "extract/usa/arm9_overlays/ov000.bin",
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a",
+      "bytes": 20608,
+      "base": "0x1ffad20"
+    },
+    "ov001": {
+      "path": "extract/usa/arm9_overlays/ov001.bin",
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "bytes": 32,
+      "base": "0x2132fc0"
+    },
+    "ov002": {
+      "path": "extract/usa/arm9_overlays/ov002.bin",
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c",
+      "bytes": 416,
+      "base": "0x2132fc0"
+    },
+    "ov003": {
+      "path": "extract/usa/arm9_overlays/ov003.bin",
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f",
+      "bytes": 49376,
+      "base": "0x2132fc0"
+    },
+    "ov004": {
+      "path": "extract/usa/arm9_overlays/ov004.bin",
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8",
+      "bytes": 45312,
+      "base": "0x2132fc0"
+    },
+    "ov005": {
+      "path": "extract/usa/arm9_overlays/ov005.bin",
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5",
+      "bytes": 24064,
+      "base": "0x2132fc0"
+    },
+    "ov006": {
+      "path": "extract/usa/arm9_overlays/ov006.bin",
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc",
+      "bytes": 12864,
+      "base": "0x2132fc0"
+    },
+    "ov007": {
+      "path": "extract/usa/arm9_overlays/ov007.bin",
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94",
+      "bytes": 63904,
+      "base": "0x2132fc0"
+    },
+    "ov008": {
+      "path": "extract/usa/arm9_overlays/ov008.bin",
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61",
+      "bytes": 27520,
+      "base": "0x2132fc0"
+    },
+    "ov009": {
+      "path": "extract/usa/arm9_overlays/ov009.bin",
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3",
+      "bytes": 7840,
+      "base": "0x2132fc0"
+    },
+    "ov010": {
+      "path": "extract/usa/arm9_overlays/ov010.bin",
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0",
+      "bytes": 10208,
+      "base": "0x2132fc0"
+    },
+    "ov011": {
+      "path": "extract/usa/arm9_overlays/ov011.bin",
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764",
+      "bytes": 68832,
+      "base": "0x2132fc0"
+    },
+    "ov012": {
+      "path": "extract/usa/arm9_overlays/ov012.bin",
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478",
+      "bytes": 17920,
+      "base": "0x2132fc0"
+    },
+    "ov013": {
+      "path": "extract/usa/arm9_overlays/ov013.bin",
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9",
+      "bytes": 21024,
+      "base": "0x2132fc0"
+    },
+    "ov014": {
+      "path": "extract/usa/arm9_overlays/ov014.bin",
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34",
+      "bytes": 1120,
+      "base": "0x2132fc0"
+    },
+    "ov015": {
+      "path": "extract/usa/arm9_overlays/ov015.bin",
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c",
+      "bytes": 1728,
+      "base": "0x2132fc0"
+    },
+    "ov016": {
+      "path": "extract/usa/arm9_overlays/ov016.bin",
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "bytes": 32,
+      "base": "0x2132fc0"
+    },
+    "ov017": {
+      "path": "extract/usa/arm9_overlays/ov017.bin",
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "bytes": 32,
+      "base": "0x213f0c0"
+    }
+  },
+  "symbol_tables": [
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/symbols.txt",
+      "sha256": "1ad5ce844beadce381769620b7e57aca574469362cf65b41b0ab4a73c2aa0ddb",
+      "bytes": 479351
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/itcm/symbols.txt",
+      "sha256": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+      "bytes": 3768
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/dtcm/symbols.txt",
+      "sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+      "bytes": 1282
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov000/symbols.txt",
+      "sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+      "bytes": 5779
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov001/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov002/symbols.txt",
+      "sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+      "bytes": 65
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov003/symbols.txt",
+      "sha256": "00b92d646cacdb56c72bfaee1208073fdc1f0838ccec72663d922a1d7d1f719d",
+      "bytes": 11397
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov004/symbols.txt",
+      "sha256": "2875d16658310d5c0047a373d128b824353306442229198c0fc4802602012d74",
+      "bytes": 13890
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov005/symbols.txt",
+      "sha256": "f21036c3d26e6bbf435637276f91c49f198e6a2921035f3b9a3715c968f3d412",
+      "bytes": 5629
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov006/symbols.txt",
+      "sha256": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+      "bytes": 3285
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov007/symbols.txt",
+      "sha256": "54b5e695faeb64b5c973951ef6f016a34fc497fc9c83d78304be5469ad0439a1",
+      "bytes": 23855
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov008/symbols.txt",
+      "sha256": "3e7c89c40b7a6e7f031ed101e2bde94d8c54c5ad03ce115e559f325efc99f0cc",
+      "bytes": 6220
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov009/symbols.txt",
+      "sha256": "bf0880ad0ce19d26ba9500e01c3c945cc59df0be481f697f4ddadf0956d8b32d",
+      "bytes": 1863
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov010/symbols.txt",
+      "sha256": "95bb6770d77369c9b9de860b30ff6852b7f069a61623a676c0c61e9b69dc4a17",
+      "bytes": 1404
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov011/symbols.txt",
+      "sha256": "b8b5915126537a3e697aee37418e8da6c8a6803848d6cbc20eee0b21cc46b716",
+      "bytes": 16502
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov012/symbols.txt",
+      "sha256": "ac6f626ca8f328522cf3bbe70e261f17cae0184127d25e39eab470806daca97d",
+      "bytes": 6694
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov013/symbols.txt",
+      "sha256": "736dcc48fb8e3f64523f30139784e4ab2e7f4251a4852ad1c03e036390f6641b",
+      "bytes": 11894
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov014/symbols.txt",
+      "sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+      "bytes": 275
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov015/symbols.txt",
+      "sha256": "2017072d88a5305f58ff76f1c99a3bb7b15834f945a1e108bbad1ee1e0751f60",
+      "bytes": 629
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov016/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/namespace/config/usa/arm9/overlays/ov017/symbols.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    }
+  ],
+  "models": [
+    {
+      "owner": "Title_HandleMenuWindowMessage",
+      "source": {
+        "path": "src/ov010/Title_HandleMenuWindowMessage.c",
+        "sha256": "aaec481babaf0c2eba88b809fa26415a4a8617f8ec2ba6f8fb93e738bc1b221b",
+        "bytes": 4623
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/author/models/src/ov010/Title_HandleMenuWindowMessage.c",
+        "sha256": "aaec481babaf0c2eba88b809fa26415a4a8617f8ec2ba6f8fb93e738bc1b221b",
+        "bytes": 4623
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/current_consumers/Title_HandleMenuWindowMessage.brief.txt",
+        "sha256": "613428507f7ce2f70fa745cc8bf0303d0a9e13e9163e697d2c6005e5a2106f63",
+        "bytes": 617
+      },
+      "rom": {
+        "module": "ov010",
+        "symbol": {
+          "name": "Title_HandleMenuWindowMessage",
+          "kind": "function(arm,size=0x650)",
+          "address": 34812040,
+          "row": "Title_HandleMenuWindowMessage kind:function(arm,size=0x650) addr:0x02133088",
+          "line": 2
+        },
+        "envelope": {
+          "path": "build/research/names/naming-pass1/title_data_recon_01/author/rom/Title_HandleMenuWindowMessage.bin",
+          "sha256": "431a295bc8146e873788ca6e3c8c2e701e6c0400e1c9edbc0906b30b86ca6b1a",
+          "bytes": 1616
+        }
+      }
+    },
+    {
+      "owner": "Title_HandleBinaryChoiceWindowMessage",
+      "source": {
+        "path": "src/ov010/Title_HandleBinaryChoiceWindowMessage.c",
+        "sha256": "7023ce01cb73bb1c64927def7a1a33608b4191c898fa536580b150bb4e40c5c5",
+        "bytes": 3222
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/author/models/src/ov010/Title_HandleBinaryChoiceWindowMessage.c",
+        "sha256": "7023ce01cb73bb1c64927def7a1a33608b4191c898fa536580b150bb4e40c5c5",
+        "bytes": 3222
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/current_consumers/Title_HandleBinaryChoiceWindowMessage.brief.txt",
+        "sha256": "8386d5f9f024d830f58716832c37a42099ffc5271f9a35664c7cda5118e40500",
+        "bytes": 616
+      },
+      "rom": {
+        "module": "ov010",
+        "symbol": {
+          "name": "Title_HandleBinaryChoiceWindowMessage",
+          "kind": "function(arm,size=0x284)",
+          "address": 34813656,
+          "row": "Title_HandleBinaryChoiceWindowMessage kind:function(arm,size=0x284) addr:0x021336d8",
+          "line": 3
+        },
+        "envelope": {
+          "path": "build/research/names/naming-pass1/title_data_recon_01/author/rom/Title_HandleBinaryChoiceWindowMessage.bin",
+          "sha256": "81ce703b0a5fca5483227fd77f90006efc7ed7a4fab7cdee0868908096353cc2",
+          "bytes": 644
+        }
+      }
+    },
+    {
+      "owner": "Title_HandleLanguageChoiceWindowMessage",
+      "source": {
+        "path": "src/ov010/Title_HandleLanguageChoiceWindowMessage.c",
+        "sha256": "6973b0d331a67038e3825133759f90119d0bdde4f7e48f4fbd0fbbec55934ae9",
+        "bytes": 2976
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/author/models/src/ov010/Title_HandleLanguageChoiceWindowMessage.c",
+        "sha256": "6973b0d331a67038e3825133759f90119d0bdde4f7e48f4fbd0fbbec55934ae9",
+        "bytes": 2976
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/current_consumers/Title_HandleLanguageChoiceWindowMessage.brief.txt",
+        "sha256": "9a4ec8418b4ebb2979506b93dbbd8b0706410cd053ed90cfd2a836d2228e5fe1",
+        "bytes": 616
+      },
+      "rom": {
+        "module": "ov010",
+        "symbol": {
+          "name": "Title_HandleLanguageChoiceWindowMessage",
+          "kind": "function(arm,size=0x35c)",
+          "address": 34814300,
+          "row": "Title_HandleLanguageChoiceWindowMessage kind:function(arm,size=0x35c) addr:0x0213395c",
+          "line": 4
+        },
+        "envelope": {
+          "path": "build/research/names/naming-pass1/title_data_recon_01/author/rom/Title_HandleLanguageChoiceWindowMessage.bin",
+          "sha256": "10f30cd7ae903e050423e967f07a16bbba8e5959a2d39ea111d897fe4bdce717",
+          "bytes": 860
+        }
+      }
+    },
+    {
+      "owner": "Title_Initialize",
+      "source": {
+        "path": "src/ov010/Title_Initialize.c",
+        "sha256": "9653d5e779f2c7e9f3abee3f88b26bb2fd61488400b978f61468d491495efc3c",
+        "bytes": 6292
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/author/models/src/ov010/Title_Initialize.c",
+        "sha256": "9653d5e779f2c7e9f3abee3f88b26bb2fd61488400b978f61468d491495efc3c",
+        "bytes": 6292
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/current_consumers/Title_Initialize.brief.txt",
+        "sha256": "2068881d44552fca545b41f904b0c2dd64da92c63718792ef42e013c92b4d326",
+        "bytes": 501
+      },
+      "rom": {
+        "module": "ov010",
+        "symbol": {
+          "name": "Title_Initialize",
+          "kind": "function(arm,size=0x6f8)",
+          "address": 34816012,
+          "row": "Title_Initialize kind:function(arm,size=0x6f8) addr:0x0213400c",
+          "line": 11
+        },
+        "envelope": {
+          "path": "build/research/names/naming-pass1/title_data_recon_01/author/rom/Title_Initialize.bin",
+          "sha256": "33ac2df67b0a40d5ef2a74337af3eed6e0a1de2656c694eeb968f4c09caf63aa",
+          "bytes": 1784
+        }
+      }
+    },
+    {
+      "owner": "UiDsl_SubmitLoadDescriptor",
+      "source": {
+        "path": "src/main/UiDsl_SubmitLoadDescriptor.c",
+        "sha256": "1605bf30c03d4446db5eaa2d7e05ea7c98d59e358e9c0dff5ce47291b590276e",
+        "bytes": 1108
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/author/models/src/main/UiDsl_SubmitLoadDescriptor.c",
+        "sha256": "1605bf30c03d4446db5eaa2d7e05ea7c98d59e358e9c0dff5ce47291b590276e",
+        "bytes": 1108
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/resource_support/UiDsl_SubmitLoadDescriptor.txt",
+        "sha256": "ab55e4f1f3f1cb4d0f77a196b1e0ff58820f79cbd3eefb4d0fd8532ed1367d9e",
+        "bytes": 554
+      },
+      "rom": {
+        "module": "main",
+        "symbol": {
+          "name": "UiDsl_SubmitLoadDescriptor",
+          "kind": "function(arm,size=0x9c)",
+          "address": 34228092,
+          "row": "UiDsl_SubmitLoadDescriptor kind:function(arm,size=0x9c) addr:0x020a477c",
+          "line": 3984
+        },
+        "envelope": {
+          "path": "build/research/names/naming-pass1/title_data_recon_01/author/rom/UiDsl_SubmitLoadDescriptor.bin",
+          "sha256": "3d88a2a09f73318c4ca437948893292e9fd03e14d617ca8c18685b67920edcf6",
+          "bytes": 156
+        }
+      }
+    },
+    {
+      "owner": "UiTexture_GetOrLoad",
+      "source": {
+        "path": "src/main/UiTexture_GetOrLoad.c",
+        "sha256": "76012ab1492d6eca5fa41768303ae2dc5e0e4421a04ba250ff8a59264cf45d87",
+        "bytes": 1463
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/author/models/src/main/UiTexture_GetOrLoad.c",
+        "sha256": "76012ab1492d6eca5fa41768303ae2dc5e0e4421a04ba250ff8a59264cf45d87",
+        "bytes": 1463
+      },
+      "brief": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/resource_support/UiTexture_GetOrLoad.txt",
+        "sha256": "0cf202854875183ddf65893b34d398d7313971d3ec22844575f182d04c602cf4",
+        "bytes": 529
+      },
+      "rom": {
+        "module": "main",
+        "symbol": {
+          "name": "UiTexture_GetOrLoad",
+          "kind": "function(arm,size=0xf4)",
+          "address": 34226652,
+          "row": "UiTexture_GetOrLoad kind:function(arm,size=0xf4) addr:0x020a41dc",
+          "line": 3979
+        },
+        "envelope": {
+          "path": "build/research/names/naming-pass1/title_data_recon_01/author/rom/UiTexture_GetOrLoad.bin",
+          "sha256": "037c4e805341647e3798f4a69bab2b9f2bf3ded0c521f2d29a2f6f008991d530",
+          "bytes": 244
+        }
+      }
+    }
+  ],
+  "data": [
+    {
+      "old": "data_ov010_02135728",
+      "start": "0x2135728",
+      "bytes": 24,
+      "end": "0x2135740",
+      "raw": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/author/rom/data_ov010_02135728.bin",
+        "sha256": "b96c9ca6f80532cb8a4dcfe66a5dc8f53df82b9d461d85ec14f4ab478cf9a750",
+        "bytes": 24
+      },
+      "hex": "00000a0013001c003d000000070000001a0027000c000000",
+      "all_kind_rows_in_interval": [
+        {
+          "name": "data_ov010_02135728",
+          "kind": "data(any)",
+          "address": 34821928,
+          "row": "data_ov010_02135728 kind:data(any) addr:0x02135728",
+          "line": 16
+        }
+      ],
+      "qualified_references": [
+        {
+          "source_module": "ov010",
+          "source": 34813652,
+          "kind": "load",
+          "target": 34821928,
+          "target_module": "overlay(10)",
+          "line": 125,
+          "row": "from:0x021336d4 kind:load to:0x02135728 module:overlay(10)",
+          "original_word": "0x2135728"
+        },
+        {
+          "source_module": "ov010",
+          "source": 34814296,
+          "kind": "load",
+          "target": 34821928,
+          "target_module": "overlay(10)",
+          "line": 153,
+          "row": "from:0x02133958 kind:load to:0x02135728 module:overlay(10)",
+          "original_word": "0x2135728"
+        },
+        {
+          "source_module": "ov010",
+          "source": 34815156,
+          "kind": "load",
+          "target": 34821928,
+          "target_module": "overlay(10)",
+          "line": 203,
+          "row": "from:0x02133cb4 kind:load to:0x02135728 module:overlay(10)",
+          "original_word": "0x2135728"
+        }
+      ],
+      "proved_u16_ids": [
+        0,
+        10,
+        19,
+        28,
+        61,
+        0,
+        7,
+        0,
+        26,
+        39
+      ],
+      "unclassified_final_word": "0xc",
+      "proved_payload_bytes": 20
+    },
+    {
+      "old": "data_ov010_02135760",
+      "start": "0x2135760",
+      "bytes": 8,
+      "end": "0x2135768",
+      "raw": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/author/rom/data_ov010_02135760.bin",
+        "sha256": "f95ad43804064e9987ab455e0a23c86d0046ce9eb9c611aefc5fef0a5d540ad7",
+        "bytes": 8
+      },
+      "hex": "7469746c65000000",
+      "all_kind_rows_in_interval": [
+        {
+          "name": "data_ov010_02135760",
+          "kind": "data(any)",
+          "address": 34821984,
+          "row": "data_ov010_02135760 kind:data(any) addr:0x02135760",
+          "line": 17
+        }
+      ],
+      "qualified_references": [
+        {
+          "source_module": "ov010",
+          "source": 34817760,
+          "kind": "load",
+          "target": 34821984,
+          "target_module": "overlay(10)",
+          "line": 309,
+          "row": "from:0x021346e0 kind:load to:0x02135760 module:overlay(10)",
+          "original_word": "0x2135760"
+        }
+      ],
+      "literal": "title",
+      "nul_inclusive_bytes": 6,
+      "trailing_zero_bytes": 2
+    },
+    {
+      "old": "data_ov010_02135768",
+      "start": "0x2135768",
+      "bytes": 12,
+      "end": "0x2135774",
+      "raw": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/author/rom/data_ov010_02135768.bin",
+        "sha256": "4c49542ca63db2ecc687d63fa10b04c48014725c2cb77f77ab27fc4585e99547",
+        "bytes": 12
+      },
+      "hex": "77696e5f7379735f31000000",
+      "all_kind_rows_in_interval": [
+        {
+          "name": "data_ov010_02135768",
+          "kind": "data(any)",
+          "address": 34821992,
+          "row": "data_ov010_02135768 kind:data(any) addr:0x02135768",
+          "line": 18
+        }
+      ],
+      "qualified_references": [
+        {
+          "source_module": "ov010",
+          "source": 34817764,
+          "kind": "load",
+          "target": 34821992,
+          "target_module": "overlay(10)",
+          "line": 310,
+          "row": "from:0x021346e4 kind:load to:0x02135768 module:overlay(10)",
+          "original_word": "0x2135768"
+        }
+      ],
+      "literal": "win_sys_1",
+      "nul_inclusive_bytes": 10,
+      "trailing_zero_bytes": 2
+    },
+    {
+      "old": "data_ov010_02135774",
+      "start": "0x2135774",
+      "bytes": 12,
+      "end": "0x2135780",
+      "raw": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/author/rom/data_ov010_02135774.bin",
+        "sha256": "23ac554af2c46e5c09340729833e5979bcfc9fef6e6b418b24b5e9d56627b8b2",
+        "bytes": 12
+      },
+      "hex": "77696e5f7469746c65000000",
+      "all_kind_rows_in_interval": [
+        {
+          "name": "data_ov010_02135774",
+          "kind": "data(any)",
+          "address": 34822004,
+          "row": "data_ov010_02135774 kind:data(any) addr:0x02135774",
+          "line": 19
+        }
+      ],
+      "qualified_references": [
+        {
+          "source_module": "ov010",
+          "source": 34817768,
+          "kind": "load",
+          "target": 34822004,
+          "target_module": "overlay(10)",
+          "line": 311,
+          "row": "from:0x021346e8 kind:load to:0x02135774 module:overlay(10)",
+          "original_word": "0x2135774"
+        }
+      ],
+      "literal": "win_title",
+      "nul_inclusive_bytes": 10,
+      "trailing_zero_bytes": 2
+    },
+    {
+      "old": "data_ov010_02135780",
+      "start": "0x2135780",
+      "bytes": 32,
+      "end": "0x21357a0",
+      "raw": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/author/rom/data_ov010_02135780.bin",
+        "sha256": "50393312cfcca79ed5862601f8b12b0cd7dda94a89cab5c0134eb53919adf3ea",
+        "bytes": 32
+      },
+      "hex": "77696e5f6d69736b000000000000000000000000000000000000000000000000",
+      "all_kind_rows_in_interval": [
+        {
+          "name": "data_ov010_02135780",
+          "kind": "data(any)",
+          "address": 34822016,
+          "row": "data_ov010_02135780 kind:data(any) addr:0x02135780",
+          "line": 20
+        }
+      ],
+      "qualified_references": [
+        {
+          "source_module": "ov010",
+          "source": 34817772,
+          "kind": "load",
+          "target": 34822016,
+          "target_module": "overlay(10)",
+          "line": 312,
+          "row": "from:0x021346ec kind:load to:0x02135780 module:overlay(10)",
+          "original_word": "0x2135780"
+        }
+      ],
+      "literal": "win_misk",
+      "nul_inclusive_bytes": 9,
+      "trailing_zero_bytes": 23
+    }
+  ],
+  "path_formats": [
+    {
+      "name": "gMenuDslLocalizedPathFmt",
+      "address": "0x211d140",
+      "literal": "menu/dsl_bin/%s/%s_dsl.bin",
+      "raw": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/author/rom/gMenuDslLocalizedPathFmt.bin",
+        "sha256": "b9dc6d298a5f64fa268bacc3f9117a72435bca47527513528a7891e433c76e5b",
+        "bytes": 27
+      }
+    },
+    {
+      "name": "gUiTextureLoadLocalizedPathFmt",
+      "address": "0x211d10c",
+      "literal": "menu/dst_bin/%s/%s_dst.bin",
+      "raw": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/author/rom/gUiTextureLoadLocalizedPathFmt.bin",
+        "sha256": "f15b6bd121009124cf965efaa8e34c6b85d78f38e0fee978dd4531ec236f40d2",
+        "bytes": 27
+      }
+    },
+    {
+      "name": "gUiTextureLoadSharedPathFmt",
+      "address": "0x211d128",
+      "literal": "menu/dst_bin/%s_dst.bin",
+      "raw": {
+        "path": "build/research/names/naming-pass1/title_data_recon_01/author/rom/gUiTextureLoadSharedPathFmt.bin",
+        "sha256": "e4455823342cde62ed2b838a85f0b8e30bf5648972b412234d3c3aeddc045c47",
+        "bytes": 24
+      }
+    }
+  ],
+  "source_references": [
+    {
+      "source": {
+        "path": "src/ov010/Title_HandleBinaryChoiceWindowMessage.c",
+        "sha256": "7023ce01cb73bb1c64927def7a1a33608b4191c898fa536580b150bb4e40c5c5",
+        "bytes": 3222
+      },
+      "lines": [
+        {
+          "line": 39,
+          "text": "extern u16 data_ov010_02135728[];"
+        },
+        {
+          "line": 66,
+          "text": "        ids[0] = data_ov010_02135728[5];"
+        },
+        {
+          "line": 67,
+          "text": "        ids[1] = data_ov010_02135728[6];"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "src/ov010/Title_HandleLanguageChoiceWindowMessage.c",
+        "sha256": "6973b0d331a67038e3825133759f90119d0bdde4f7e48f4fbd0fbbec55934ae9",
+        "bytes": 2976
+      },
+      "lines": [
+        {
+          "line": 39,
+          "text": "extern u16 data_ov010_02135728[];"
+        },
+        {
+          "line": 68,
+          "text": "        ids[0] = data_ov010_02135728[7];"
+        },
+        {
+          "line": 69,
+          "text": "        ids[1] = data_ov010_02135728[8];"
+        },
+        {
+          "line": 70,
+          "text": "        ids[2] = data_ov010_02135728[9];"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "src/ov010/Title_HandleMenuWindowMessage.c",
+        "sha256": "aaec481babaf0c2eba88b809fa26415a4a8617f8ec2ba6f8fb93e738bc1b221b",
+        "bytes": 4623
+      },
+      "lines": [
+        {
+          "line": 44,
+          "text": "extern u16 data_ov010_02135728[];"
+        },
+        {
+          "line": 78,
+          "text": "            W *w = UiElement_FindById(o->sub, data_ov010_02135728[i]);"
+        },
+        {
+          "line": 181,
+          "text": "            w = UiElement_FindById(o->sub, data_ov010_02135728[i]);"
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "src/ov010/Title_Initialize.c",
+        "sha256": "9653d5e779f2c7e9f3abee3f88b26bb2fd61488400b978f61468d491495efc3c",
+        "bytes": 6292
+      },
+      "lines": [
+        {
+          "line": 9,
+          "text": "extern u8 data_ov010_02135760[];"
+        },
+        {
+          "line": 10,
+          "text": "extern u8 data_ov010_02135768[];"
+        },
+        {
+          "line": 11,
+          "text": "extern u8 data_ov010_02135774[];"
+        },
+        {
+          "line": 12,
+          "text": "extern u8 data_ov010_02135780[];"
+        },
+        {
+          "line": 107,
+          "text": "    sp.p = data_ov010_02135760;"
+        },
+        {
+          "line": 113,
+          "text": "    UiTexture_GetOrLoad(0, data_ov010_02135768, 2, 0);"
+        },
+        {
+          "line": 114,
+          "text": "    UiTexture_GetOrLoad(0, data_ov010_02135774, 2, 0);"
+        },
+        {
+          "line": 115,
+          "text": "    UiTexture_GetOrLoad(0, data_ov010_02135780, 2, 0);"
+        }
+      ]
+    }
+  ],
+  "alias_source_effects": [
+    {
+      "source": {
+        "path": "src/ov010/Title_Initialize.c",
+        "sha256": "9653d5e779f2c7e9f3abee3f88b26bb2fd61488400b978f61468d491495efc3c",
+        "bytes": 6292
+      },
+      "proposed_sha256": "5cb47bf8dbae13795f69aec6f0c34e82b4b65cffb9c637145721db47c7a504f0",
+      "edits": [
+        {
+          "offset": 113,
+          "old": "data_ov010_02135760",
+          "new": "gTitleDslResourceName"
+        },
+        {
+          "offset": 146,
+          "old": "data_ov010_02135768",
+          "new": "gTitleWinSys1TextureName"
+        },
+        {
+          "offset": 179,
+          "old": "data_ov010_02135774",
+          "new": "gTitleWinTitleTextureName"
+        },
+        {
+          "offset": 212,
+          "old": "data_ov010_02135780",
+          "new": "gTitleWinMiskTextureName"
+        },
+        {
+          "offset": 3728,
+          "old": "data_ov010_02135760",
+          "new": "gTitleDslResourceName"
+        },
+        {
+          "offset": 3881,
+          "old": "data_ov010_02135768",
+          "new": "gTitleWinSys1TextureName"
+        },
+        {
+          "offset": 3936,
+          "old": "data_ov010_02135774",
+          "new": "gTitleWinTitleTextureName"
+        },
+        {
+          "offset": 3991,
+          "old": "data_ov010_02135780",
+          "new": "gTitleWinMiskTextureName"
+        }
+      ],
+      "inverse_exact": true,
+      "source_move": false
+    }
+  ],
+  "counts": {
+    "module_images": 21,
+    "complete_C_models": 6,
+    "target_data": 5,
+    "proposed_aliases": 4,
+    "held": 1,
+    "qualified_data_loads": 7,
+    "source_files_changed_by_aliases": 1,
+    "source_identifier_edits": 8,
+    "source_moves": 0,
+    "compiler_runs": 0
+  },
+  "history": {
+    "direct_target_or_proposed_name_prior_tsv_matches": 0,
+    "command": [
+      "rg",
+      "-l",
+      "--glob",
+      "*.tsv",
+      "data_ov010_02135728|data_ov010_02135760|data_ov010_02135768|data_ov010_02135774|data_ov010_02135780|gTitleDslResourceName|gTitleWinSys1TextureName|gTitleWinTitleTextureName|gTitleWinMiskTextureName",
+      "docs/research/names",
+      "build/research/names/naming-pass1"
+    ],
+    "exit_code": 1,
+    "stdout": "",
+    "stderr": "",
+    "canonical": {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "b93697a27217fa3417818412ebf9c63a4eb67453f09fd395cdc29702f1e7bc5a",
+      "bytes": 593851
+    },
+    "registry": {
+      "path": "tools/renames.txt",
+      "sha256": "8167e0087a2bc599723922febd41bbca10c142f9ea0a71ff43a9316174d1cedf",
+      "bytes": 137719
+    },
+    "prior_narrative": [
+      {
+        "path": "docs/research/names/evidence-2026-11-23-tables-overlays.md",
+        "line": 57,
+        "text": "- Title: Title_Main uses data_ov010_021357a0 for +0xec primary menu selection, +0xf0 first submenu selection, +0xf4 other submenu selection. Resource `title` is at 0x02135760. Specific submenu labels remain unverified."
+      },
+      {
+        "path": "docs/research/names/verified-2026-11-23.tsv",
+        "line": 201,
+        "text": "data\tdata_ov010_021357a0\tgTitle\tkeep\tTitle_Main reads/writes its three menu selections; title resource is verified at overlay address 0x02135760."
+      }
+    ]
+  },
+  "bounds": {
+    "rodata": [
+      "0x02135728",
+      "0x02135740"
+    ],
+    "inter_section_gap": [
+      "0x02135740",
+      "0x02135760"
+    ],
+    "data": [
+      "0x02135760",
+      "0x021357a0"
+    ],
+    "next_bss_symbol": "gTitle",
+    "kind_preserved": "data(any)",
+    "size_or_boundary_changes": 0
+  },
+  "abi": "Only eight data-identifier spellings change in memory; every declaration type, function prototype, descriptor field, expression, numeric operand, macro definition, source order, callback and instruction is retained. No source proposals written."
+}

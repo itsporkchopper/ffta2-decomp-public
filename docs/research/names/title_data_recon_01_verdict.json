@@ -1,0 +1,84 @@
+{
+  "status": "PASS",
+  "decision": "approve_four_aliases_retain_one_hold",
+  "approved_aliases": 4,
+  "held_owners": 1,
+  "fix": [],
+  "rejected_alias_names": [],
+  "blockers": [],
+  "per_row": [
+    {
+      "kind": "data",
+      "old": "data_ov010_02135728",
+      "new": "",
+      "verdict": "drop",
+      "decision": "hold",
+      "reason_unchanged": true
+    },
+    {
+      "kind": "data",
+      "old": "data_ov010_02135760",
+      "new": "gTitleDslResourceName",
+      "verdict": "keep",
+      "decision": "approve",
+      "reason_unchanged": true
+    },
+    {
+      "kind": "data",
+      "old": "data_ov010_02135768",
+      "new": "gTitleWinSys1TextureName",
+      "verdict": "keep",
+      "decision": "approve",
+      "reason_unchanged": true
+    },
+    {
+      "kind": "data",
+      "old": "data_ov010_02135774",
+      "new": "gTitleWinTitleTextureName",
+      "verdict": "keep",
+      "decision": "approve",
+      "reason_unchanged": true
+    },
+    {
+      "kind": "data",
+      "old": "data_ov010_02135780",
+      "new": "gTitleWinMiskTextureName",
+      "verdict": "keep",
+      "decision": "approve",
+      "reason_unchanged": true
+    }
+  ],
+  "exact_reviewed_table": {
+    "path": "build/research/names/naming-pass1/title_data_recon_01/independent_sdk/reviewed.tsv",
+    "sha256": "1d718881eb135525789d904bbb8fc7dc609cf9c8e4e129ed081bf1d2e032db7f",
+    "bytes": 1603
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/title_data_recon_01/author/final_metadata.json",
+    "sha256": "1d8f564d59197f8837964479c8b739af85ed69c875a6c244e03de3a1ecdac1f3",
+    "bytes": 2974
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/title_data_recon_01/independent_sdk/proofs.json",
+    "sha256": "b3a34105244365d9ee00f095e58fae6e7f00c754a60a65efae64c6757c0d0a8c",
+    "bytes": 56151
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/title_data_recon_01/independent_sdk/report.md",
+    "sha256": "ff0802455e0554c13cc39e07fcc1f207b632ff0b4306ade14df769f8156a3efc",
+    "bytes": 2901
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/title_data_recon_01/independent_sdk/durable_requirements.json",
+    "sha256": "c1cdc9495d9dc2f245c5d04f20049a82035d5ed17f3bfdff3d40900a5e60c851",
+    "bytes": 2290
+  },
+  "source_effects": {
+    "files": 1,
+    "identifier_edits": 8,
+    "moves": 0,
+    "exact_inverse": true
+  },
+  "size_or_boundary_change_approved": false,
+  "no_compiler_cache_native_Git_or_production_writes": true
+}

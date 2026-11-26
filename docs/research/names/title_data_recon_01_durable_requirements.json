@@ -1,0 +1,51 @@
+{
+  "status": "PASS_ESSENTIAL_DURABLE_EVIDENCE",
+  "exact_reviewed_table": {
+    "path": "build/research/names/naming-pass1/title_data_recon_01/independent_sdk/reviewed.tsv",
+    "sha256": "1d718881eb135525789d904bbb8fc7dc609cf9c8e4e129ed081bf1d2e032db7f",
+    "bytes": 1603
+  },
+  "full_original_report": {
+    "path": "build/research/names/naming-pass1/title_data_recon_01/author/report.md",
+    "sha256": "212edaad3a079a9b6494ef5581308a2248986e072b676db73aee836854c23b57",
+    "bytes": 450
+  },
+  "full_original_evidence": {
+    "path": "build/research/names/naming-pass1/title_data_recon_01/author/evidence.md",
+    "sha256": "84a9e08c9397126076e79044e5b572f3e1cda195d48152bab1f650625edbf8c2",
+    "bytes": 5625
+  },
+  "full_independent_report": {
+    "path": "build/research/names/naming-pass1/title_data_recon_01/independent_sdk/report.md",
+    "sha256": "ff0802455e0554c13cc39e07fcc1f207b632ff0b4306ade14df769f8156a3efc",
+    "bytes": 2901
+  },
+  "exact_companions": [
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/proofs.json",
+      "sha256": "86c98fd8c37d2927401e77524e3b46bf43c21f4ae1dadde0bba0da6db29f1bca",
+      "bytes": 32057
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/author/unresolved.tsv",
+      "sha256": "cdff61693fd17363375294156c5a6c20a6c8996edf76f4cfda56b8a4ab75efba",
+      "bytes": 266
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/baseline_linked_data.json",
+      "sha256": "b3ac5e389cbfd9490c34ec2e0a3538e7e02cca96c3a475d9045c98bf047c1c68",
+      "bytes": 549
+    },
+    {
+      "path": "build/research/names/naming-pass1/title_data_recon_01/independent_sdk/proofs.json",
+      "sha256": "b3a34105244365d9ee00f095e58fae6e7f00c754a60a65efae64c6757c0d0a8c",
+      "bytes": 56151
+    }
+  ],
+  "limits": [
+    "Retain exact24-byte20proved/4unknown hold;no split or fulltable label.",
+    "Retain all existing8/12/12/32export bytes and explicit uninterpreted trailing2/2/2/23zeros;no padding/originalarraylength claim.",
+    "Keep literalmisk and resource-basename-only role,not assetvisual/success or transitivecachebounds."
+  ],
+  "record_rule": "Only four keep rows authorize aliases;the first drop row preserves a precise unresolved owner decision."
+}

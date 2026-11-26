@@ -1,0 +1,36 @@
+{
+  "base_head": "b8d233bacc9bdd430360ff33f79fcd8b3f73230c",
+  "input_pins": {
+    "build/research/names/naming-pass1/title_data_recon_01/independent_sdk/reviewed.tsv": {
+      "table": "1d718881eb135525789d904bbb8fc7dc609cf9c8e4e129ed081bf1d2e032db7f",
+      "verdict": "03e28c715fcc365a1efcdd41ce5f55542b0fc08995170f2b9eb87cb53f0ae2e2"
+    }
+  },
+  "accepted_sha256": "f17b62853edab0a0851edfc1eeff2ef41b9a874e7c41842799364c78a45c451a",
+  "aliases": 4,
+  "moved": {},
+  "rewritten": {
+    "config/usa/arm9/overlays/ov010/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov010/symbols.txt",
+      "before": "95bb6770d77369c9b9de860b30ff6852b7f069a61623a676c0c61e9b69dc4a17",
+      "after": "82a3f428f0abff91dd4569cedf829af399d7fab2e2917184ecccdae7c99a8478",
+      "tokens": 4
+    },
+    "src/ov010/Title_Initialize.c": {
+      "projected_path": "src/ov010/Title_Initialize.c",
+      "before": "9653d5e779f2c7e9f3abee3f88b26bb2fd61488400b978f61468d491495efc3c",
+      "after": "5cb47bf8dbae13795f69aec6f0c34e82b4b65cffb9c637145721db47c7a504f0",
+      "tokens": 8
+    }
+  },
+  "native": [
+    {
+      "owner": "Title_Initialize",
+      "path": "src/ov010/Title_Initialize.c",
+      "sha256": "5cb47bf8dbae13795f69aec6f0c34e82b4b65cffb9c637145721db47c7a504f0",
+      "log_sha256": "538ccd4a2235c836e500abe5fb60a04d1a81e973a3fb01bd35d32d483c2751a0",
+      "exit_code": 0
+    }
+  ],
+  "registry_sha256": "f08737890d0925b8f6017cb99d8b79b44b221ce7aef1c4c0de57e0d7c018c8ba"
+}
