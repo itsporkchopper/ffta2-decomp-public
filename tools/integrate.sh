@@ -4,13 +4,31 @@
 # `sh tools/integrate.sh && git commit ...` never commits a broken state.
 set -e
 cd "$(dirname "$0")/.."
-# One grep for every old name (one per name took ~50 s at high load), then
-# all substitutions in one perl pass over the files that mention any.
-pat=$(awk 'NF == 2 {print $1}' tools/renames.txt | paste -sd'|' -)
-sub=$(awk 'NF == 2 {printf "s/\\b%s\\b/%s/g;", $1, $2}' tools/renames.txt)
-if [ -n "$pat" ]; then
-  grep -rlwE "$pat" src config 2>/dev/null | xargs -r perl -pi -e "$sub" || true
+# Scan for old names as fixed strings when ripgrep is available, then
+# replay the registry in order over the files that mention any old name.
+scratch=$(mktemp -d)
+names=$scratch/old_names
+rules=$scratch/renames.pl
+paths=$scratch/paths
+trap 'rm -f "$names" "$rules" "$paths"; rmdir "$scratch"' EXIT
+awk -v names="$names" 'NF == 2 {
+  print $1 > names
+  printf "s/\\b%s\\b/%s/g;\n", $1, $2
+}' tools/renames.txt >"$rules"
+if [ -s "$rules" ]; then
+  status=0
+  if command -v rg >/dev/null 2>&1; then
+    rg --no-config --hidden --no-ignore --text --no-unicode \
+      -F -w -l -0 -f "$names" src config >"$paths" || status=$?
+  else
+    LC_ALL=C grep --null -rlwF -f "$names" src config >"$paths" || status=$?
+  fi
+  [ "$status" -le 1 ] || exit "$status"
+  xargs -0 -r perl -pi "$rules" <"$paths"
 fi
+rm -f "$names" "$rules" "$paths"
+rmdir "$scratch"
+trap - EXIT
 python3 tools/configure.py >/dev/null
 # Drop outputs of edges the new build.ninja no longer has (a removed source's
 # object), so a reused tree cannot link a stale one.

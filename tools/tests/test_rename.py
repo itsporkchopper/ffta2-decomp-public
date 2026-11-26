@@ -36,6 +36,27 @@ class AssemblyRenameTest(unittest.TestCase):
         patches.enter_context(patch.object(rename, "RENAMES", self.renames))
         patches.enter_context(patch.object(match, "CONFIG", self.config))
 
+    def test_integrate_replays_large_registry_with_exact_words(self):
+        script = self.root / "tools/integrate.sh"
+        repository_script = Path(__file__).resolve().parent.parent / "integrate.sh"
+        script.write_bytes(repository_script.read_bytes())
+        # Stop at configure so this test needs no ROM or compiler.
+        (self.root / "tools/configure.py").write_text("raise SystemExit(17)\n")
+        other_pairs = "".join(f"func_{0x03000000 + i:08x} OS_RegistryEntry{i:05d}\n"
+                              for i in range(25000))
+        self.renames.write_text("func_02000010 OS_First\nOS_First OS_Final\n" + other_pairs)
+        asm = self.root / "src/main/caller space.s"
+        asm.write_bytes(b"    bl func_02000010\r\nfunc_02000010_local\r\n")
+        comment = self.root / "src/main/comment.s"
+        comment.write_bytes(b"; \xc3\xa9func_02000010\n")
+        config = self.config / "symbols.txt"
+        for _ in range(2):
+            result = subprocess.run(["sh", str(script)], cwd=self.root, capture_output=True)
+            self.assertEqual(result.returncode, 17, result.stdout + result.stderr)
+            self.assertEqual(asm.read_bytes(), b"    bl OS_Final\r\nfunc_02000010_local\r\n")
+            self.assertEqual(comment.read_bytes(), b"; \xc3\xa9OS_Final\n")
+            self.assertIn("OS_Final kind:function", config.read_text())
+
     def test_apply_renames_assembly_files_and_references(self):
         # Removing .s from the rewrite scan must leave this test failing.
         arm = self.root / "src/main/func_02000010.s"
