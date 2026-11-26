@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u8 data_ov011_02143c40[];
+extern u8 gPartyMenuEntryTextureName[];
 extern void *UiTexture_FindByName(void *);
 extern u8 *UiTexture_GetRect(void *, s32);
 extern void Map_GetViewPosition(void *, void *);
@@ -21,7 +21,7 @@ s32 func_ov011_02132fc0(u8 *self, u32 *msg) {
         u8 *p;
         s32 v;
         *(u32 *)(self + 0x7c) = *(u32 *)msg[1];
-        *(void **)(self + 0x80) = UiTexture_FindByName(data_ov011_02143c40);
+        *(void **)(self + 0x80) = UiTexture_FindByName(gPartyMenuEntryTextureName);
         p = UiTexture_GetRect(*(void **)(self + 0x80), 0x24);
         if (p != 0) {
             v = *(u16 *)(p + 4);

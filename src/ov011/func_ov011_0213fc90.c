@@ -15,9 +15,9 @@ typedef struct {
     u8 d;
 } S;
 
-extern u8 data_ov011_02143c60[];
-extern u8 data_ov011_02143c68[];
-extern u8 data_ov011_02143c78[];
+extern u8 gMenuSpritesDslName[];
+extern u8 gMenuItemIconTextureCacheName[];
+extern u8 gMenuSpritesSupplementalDslName[];
 extern void UiDsl_InitLoadDescriptor(void *);
 extern u32 UiDsl_SubmitLoadDescriptor(void *);
 extern u32 func_020a5278(void *, s32, s32);
@@ -27,14 +27,14 @@ extern s32 func_0208ac10(void);
 void func_ov011_0213fc90(Self *self) {
     S s;
     UiDsl_InitLoadDescriptor(&s);
-    s.b = (u32)data_ov011_02143c60;
+    s.b = (u32)gMenuSpritesDslName;
     s.c = 2;
     s.d = 3;
     self->w78 = UiDsl_SubmitLoadDescriptor(&s);
-    self->w80 = func_020a5278(data_ov011_02143c68, 8, 3);
+    self->w80 = func_020a5278(gMenuItemIconTextureCacheName, 8, 3);
     self->w84 = func_020a5354(3);
     if (func_0208ac10() == 0 || func_0208ac10() == 4 || func_0208ac10() == 7) {
-        s.b = (u32)data_ov011_02143c78;
+        s.b = (u32)gMenuSpritesSupplementalDslName;
         s.c = 2;
         s.d = 3;
         self->w7c = UiDsl_SubmitLoadDescriptor(&s);

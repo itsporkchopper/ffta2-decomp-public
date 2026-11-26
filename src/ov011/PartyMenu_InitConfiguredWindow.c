@@ -47,7 +47,7 @@ typedef struct {
     s32 f19 : 1;
 } Self;
 
-extern const u32 data_ov011_02143c4c[];
+extern const u32 gPartyMenuWindowTransitionPresets[];
 extern void func_020b18dc(void *, s32);
 extern u16 *UiElements_BuildFromLayout(void *, u32, u16, void *);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
@@ -102,5 +102,5 @@ void PartyMenu_InitConfiguredWindow(Self *self, u32 *msg) {
             UiList_SetItemDrawCallback(self->o7c, cfg->w2c);
         }
     }
-    UiObj_ConfigureTransitions(self, data_ov011_02143c4c[cfg->h8]);
+    UiObj_ConfigureTransitions(self, gPartyMenuWindowTransitionPresets[cfg->h8]);
 }
