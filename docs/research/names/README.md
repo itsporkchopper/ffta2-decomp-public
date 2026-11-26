@@ -265,3 +265,12 @@ cover sixteen affected C files and 52 identifier substitutions.
 records 140 names across 11 files. The
 [review](ov011_party_helpers05_scope_01_independent_sdk_verdict.json)
 reproduced 783 identifier edits and verified 63 field spans.
+
+The [World Map helper and party menu ROM gate](ov003_helpers03_ov011_scope140_full_gate.json)
+passed at `3dc1a124`, verifying 27 exact C source hashes,
+eleven function extents, and 117 linked data exports.
+
+[Save Menu storage](ov009_save_menu_data_01_author_b1_evidence.md)
+records ten reviewed aliases across seven resource keys, two buffer
+pointers, and a backup lock ID. The two-byte return-code export
+remains open pending evidence for its second byte.

@@ -1,0 +1,7 @@
+Independent PASS: exact10 ordinary data aliases unchanged, with4e60 retained as a research hold. No name/reason correction or boundary approval.
+
+All141 author artifacts,20 complete current source/original envelopes,21 original images,282 qualified outgoing words and24 target literals checked. Exact12 old/current91 linked exports agree. Seven initialized key-storage owners preserve full linked extents and unclassified zero tails; theu16 backup lockID is fully proved through address escapes and original STRH/LDRH. Both buffer names apply only to4-byte pointer storage, preserving uninitialized allocation, partial builderbyte7, failure/retry/callback paths and stale pointers afterfree.
+
+Independent current7711 projection has6C57tokens plus10 symbol identifiers,0moves/macros/headers/ASM/sidecar changes; strict inverse preserves every otherbyte/type/bound/ABI. Exactly11 disjoint Scope140 source changes are composed separately from frozen author7644 inventory using own approved783-edit scratch proof; all20Save models remain exact.
+
+No prior direct target decision exists. One oldWireless reason mentions theHelp label only as context and stays preserved, not treated as a target acceptance. Append10keeps only; do not append a new drop or split the held2-byte return carrier. BSS receipts are bounds/kind only, never fabricated initializedROM bytes. No compiler/native/cache/Git/production writes or author-validator imports.

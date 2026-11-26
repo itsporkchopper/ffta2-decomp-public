@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "decision": "APPROVED_EXACT10_ORDINARY_DATA_ALIASES_RETAIN1_RESEARCH_HOLD",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/final_metadata.json",
+    "sha256": "b0f0952ccf0d3aae5c3368765f2a7a6535e2577167e72cc4a269b862c4301962",
+    "bytes": 5472
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/inventory.tsv",
+    "sha256": "66017252edff4cc67fe485f2362a4e3aadee3d75181e1212af0d415328498d0c",
+    "bytes": 27553
+  },
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/out.tsv",
+    "sha256": "ed9e5c6083a67524c300bd9d3bc504523507c1b7bd6c451d7d4e84edda87941c",
+    "bytes": 5220
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/independent_sdk/reviewed.tsv",
+    "sha256": "ed9e5c6083a67524c300bd9d3bc504523507c1b7bd6c451d7d4e84edda87941c",
+    "bytes": 5220
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/independent_sdk/proofs.json",
+    "sha256": "f8f42063d4d18540bfc2692c5f6f08fe74ab8255130833a228a7da73c1f23369",
+    "bytes": 44557
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/independent_sdk/report.md",
+    "sha256": "c22580ca96d8aea21e08237226c21fd852973b2b06d44d3be86f3c13fcc95d3c",
+    "bytes": 1436
+  },
+  "accepted": 10,
+  "held": 1,
+  "names_reasons_fixes": 0,
+  "no_boundary_or_type_change": true,
+  "no_new_held_canonical_append": true,
+  "integration": "Apply only exact10keep aliases through normal guards; preserve4e60whole2byte hold/unknown4e61. Root owns native/fullROM gate."
+}

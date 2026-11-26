@@ -1,0 +1,386 @@
+{
+  "status": "11EXACT_LINKED_INTERVALS_ALL_QUALIFIED_REFS",
+  "objects": [
+    {
+      "symbol": {
+        "name": "data_ov009_02134e00",
+        "kind": "data(any)",
+        "address": 34819584,
+        "row": "data_ov009_02134e00 kind:data(any) addr:0x02134e00",
+        "canonical_rows": []
+      },
+      "linked_bytes": 12,
+      "end": 34819596,
+      "qualified_refs": [
+        {
+          "source_module": "ov009",
+          "site": 34814416,
+          "kind": "load",
+          "target": 34819584,
+          "qualifier": "overlay(9)",
+          "row": "from:0x021339d0 kind:load to:0x02134e00 module:overlay(9)",
+          "owner": "SaveMenu_Initialize"
+        }
+      ],
+      "interior_refs": [],
+      "other_labels": []
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e0c",
+        "kind": "data(any)",
+        "address": 34819596,
+        "row": "data_ov009_02134e0c kind:data(any) addr:0x02134e0c",
+        "canonical_rows": []
+      },
+      "linked_bytes": 12,
+      "end": 34819608,
+      "qualified_refs": [
+        {
+          "source_module": "ov009",
+          "site": 34814420,
+          "kind": "load",
+          "target": 34819596,
+          "qualifier": "overlay(9)",
+          "row": "from:0x021339d4 kind:load to:0x02134e0c module:overlay(9)",
+          "owner": "SaveMenu_Initialize"
+        }
+      ],
+      "interior_refs": [],
+      "other_labels": []
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e18",
+        "kind": "data(any)",
+        "address": 34819608,
+        "row": "data_ov009_02134e18 kind:data(any) addr:0x02134e18",
+        "canonical_rows": []
+      },
+      "linked_bytes": 12,
+      "end": 34819620,
+      "qualified_refs": [
+        {
+          "source_module": "ov009",
+          "site": 34814424,
+          "kind": "load",
+          "target": 34819608,
+          "qualifier": "overlay(9)",
+          "row": "from:0x021339d8 kind:load to:0x02134e18 module:overlay(9)",
+          "owner": "SaveMenu_Initialize"
+        }
+      ],
+      "interior_refs": [],
+      "other_labels": []
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e24",
+        "kind": "data(any)",
+        "address": 34819620,
+        "row": "data_ov009_02134e24 kind:data(any) addr:0x02134e24",
+        "canonical_rows": []
+      },
+      "linked_bytes": 12,
+      "end": 34819632,
+      "qualified_refs": [
+        {
+          "source_module": "ov009",
+          "site": 34814428,
+          "kind": "load",
+          "target": 34819620,
+          "qualifier": "overlay(9)",
+          "row": "from:0x021339dc kind:load to:0x02134e24 module:overlay(9)",
+          "owner": "SaveMenu_Initialize"
+        }
+      ],
+      "interior_refs": [],
+      "other_labels": []
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e30",
+        "kind": "data(any)",
+        "address": 34819632,
+        "row": "data_ov009_02134e30 kind:data(any) addr:0x02134e30",
+        "canonical_rows": []
+      },
+      "linked_bytes": 12,
+      "end": 34819644,
+      "qualified_refs": [
+        {
+          "source_module": "ov009",
+          "site": 34814432,
+          "kind": "load",
+          "target": 34819632,
+          "qualifier": "overlay(9)",
+          "row": "from:0x021339e0 kind:load to:0x02134e30 module:overlay(9)",
+          "owner": "SaveMenu_Initialize"
+        }
+      ],
+      "interior_refs": [],
+      "other_labels": []
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e3c",
+        "kind": "data(any)",
+        "address": 34819644,
+        "row": "data_ov009_02134e3c kind:data(any) addr:0x02134e3c",
+        "canonical_rows": []
+      },
+      "linked_bytes": 8,
+      "end": 34819652,
+      "qualified_refs": [
+        {
+          "source_module": "ov009",
+          "site": 34814436,
+          "kind": "load",
+          "target": 34819644,
+          "qualifier": "overlay(9)",
+          "row": "from:0x021339e4 kind:load to:0x02134e3c module:overlay(9)",
+          "owner": "SaveMenu_Initialize"
+        }
+      ],
+      "interior_refs": [],
+      "other_labels": []
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e44",
+        "kind": "data(any)",
+        "address": 34819652,
+        "row": "data_ov009_02134e44 kind:data(any) addr:0x02134e44",
+        "canonical_rows": []
+      },
+      "linked_bytes": 28,
+      "end": 34819680,
+      "qualified_refs": [
+        {
+          "source_module": "ov009",
+          "site": 34814440,
+          "kind": "load",
+          "target": 34819652,
+          "qualifier": "overlay(9)",
+          "row": "from:0x021339e8 kind:load to:0x02134e44 module:overlay(9)",
+          "owner": "SaveMenu_Initialize"
+        }
+      ],
+      "interior_refs": [],
+      "other_labels": []
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e60",
+        "kind": "bss",
+        "address": 34819680,
+        "row": "data_ov009_02134e60 kind:bss addr:0x02134e60",
+        "canonical_rows": []
+      },
+      "linked_bytes": 2,
+      "end": 34819682,
+      "qualified_refs": [
+        {
+          "source_module": "ov009",
+          "site": 34814396,
+          "kind": "load",
+          "target": 34819680,
+          "qualifier": "overlay(9)",
+          "row": "from:0x021339bc kind:load to:0x02134e60 module:overlay(9)",
+          "owner": "SaveMenu_Initialize"
+        },
+        {
+          "source_module": "ov009",
+          "site": 34817380,
+          "kind": "load",
+          "target": 34819680,
+          "qualifier": "overlay(9)",
+          "row": "from:0x02134564 kind:load to:0x02134e60 module:overlay(9)",
+          "owner": "SaveMenu_LoadSlot"
+        },
+        {
+          "source_module": "ov009",
+          "site": 34819564,
+          "kind": "load",
+          "target": 34819680,
+          "qualifier": "overlay(9)",
+          "row": "from:0x02134dec kind:load to:0x02134e60 module:overlay(9)",
+          "owner": "SaveMenu_Main"
+        }
+      ],
+      "interior_refs": [],
+      "other_labels": []
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e62",
+        "kind": "bss",
+        "address": 34819682,
+        "row": "data_ov009_02134e62 kind:bss addr:0x02134e62",
+        "canonical_rows": []
+      },
+      "linked_bytes": 2,
+      "end": 34819684,
+      "qualified_refs": [
+        {
+          "source_module": "ov009",
+          "site": 34814452,
+          "kind": "load",
+          "target": 34819682,
+          "qualifier": "overlay(9)",
+          "row": "from:0x021339f4 kind:load to:0x02134e62 module:overlay(9)",
+          "owner": "SaveMenu_Initialize"
+        },
+        {
+          "source_module": "ov009",
+          "site": 34814908,
+          "kind": "load",
+          "target": 34819682,
+          "qualifier": "overlay(9)",
+          "row": "from:0x02133bbc kind:load to:0x02134e62 module:overlay(9)",
+          "owner": "SaveMenu_Shutdown"
+        },
+        {
+          "source_module": "ov009",
+          "site": 34816340,
+          "kind": "load",
+          "target": 34819682,
+          "qualifier": "overlay(9)",
+          "row": "from:0x02134154 kind:load to:0x02134e62 module:overlay(9)",
+          "owner": "SaveMenu_WriteSlot"
+        },
+        {
+          "source_module": "ov009",
+          "site": 34817364,
+          "kind": "load",
+          "target": 34819682,
+          "qualifier": "overlay(9)",
+          "row": "from:0x02134554 kind:load to:0x02134e62 module:overlay(9)",
+          "owner": "SaveMenu_LoadSlot"
+        },
+        {
+          "source_module": "ov009",
+          "site": 34818436,
+          "kind": "load",
+          "target": 34819682,
+          "qualifier": "overlay(9)",
+          "row": "from:0x02134984 kind:load to:0x02134e62 module:overlay(9)",
+          "owner": "SaveMenu_RewriteSlotWithFlags"
+        },
+        {
+          "source_module": "ov009",
+          "site": 34819192,
+          "kind": "load",
+          "target": 34819682,
+          "qualifier": "overlay(9)",
+          "row": "from:0x02134c78 kind:load to:0x02134e62 module:overlay(9)",
+          "owner": "SaveMenu_LoadSlotSummaries"
+        }
+      ],
+      "interior_refs": [],
+      "other_labels": []
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e64",
+        "kind": "bss",
+        "address": 34819684,
+        "row": "data_ov009_02134e64 kind:bss addr:0x02134e64",
+        "canonical_rows": []
+      },
+      "linked_bytes": 4,
+      "end": 34819688,
+      "qualified_refs": [
+        {
+          "source_module": "ov009",
+          "site": 34814388,
+          "kind": "load",
+          "target": 34819684,
+          "qualifier": "overlay(9)",
+          "row": "from:0x021339b4 kind:load to:0x02134e64 module:overlay(9)",
+          "owner": "SaveMenu_Initialize"
+        },
+        {
+          "source_module": "ov009",
+          "site": 34814920,
+          "kind": "load",
+          "target": 34819684,
+          "qualifier": "overlay(9)",
+          "row": "from:0x02133bc8 kind:load to:0x02134e64 module:overlay(9)",
+          "owner": "SaveMenu_Shutdown"
+        },
+        {
+          "source_module": "ov009",
+          "site": 34818448,
+          "kind": "load",
+          "target": 34819684,
+          "qualifier": "overlay(9)",
+          "row": "from:0x02134990 kind:load to:0x02134e64 module:overlay(9)",
+          "owner": "SaveMenu_RewriteSlotWithFlags"
+        }
+      ],
+      "interior_refs": [],
+      "other_labels": []
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e68",
+        "kind": "bss",
+        "address": 34819688,
+        "row": "data_ov009_02134e68 kind:bss addr:0x02134e68",
+        "canonical_rows": []
+      },
+      "linked_bytes": 4,
+      "end": 34819692,
+      "qualified_refs": [
+        {
+          "source_module": "ov009",
+          "site": 34814384,
+          "kind": "load",
+          "target": 34819688,
+          "qualifier": "overlay(9)",
+          "row": "from:0x021339b0 kind:load to:0x02134e68 module:overlay(9)",
+          "owner": "SaveMenu_Initialize"
+        },
+        {
+          "source_module": "ov009",
+          "site": 34814916,
+          "kind": "load",
+          "target": 34819688,
+          "qualifier": "overlay(9)",
+          "row": "from:0x02133bc4 kind:load to:0x02134e68 module:overlay(9)",
+          "owner": "SaveMenu_Shutdown"
+        },
+        {
+          "source_module": "ov009",
+          "site": 34816356,
+          "kind": "load",
+          "target": 34819688,
+          "qualifier": "overlay(9)",
+          "row": "from:0x02134164 kind:load to:0x02134e68 module:overlay(9)",
+          "owner": "SaveMenu_WriteSlot"
+        },
+        {
+          "source_module": "ov009",
+          "site": 34817372,
+          "kind": "load",
+          "target": 34819688,
+          "qualifier": "overlay(9)",
+          "row": "from:0x0213455c kind:load to:0x02134e68 module:overlay(9)",
+          "owner": "SaveMenu_LoadSlot"
+        },
+        {
+          "source_module": "ov009",
+          "site": 34818460,
+          "kind": "load",
+          "target": 34819688,
+          "qualifier": "overlay(9)",
+          "row": "from:0x0213499c kind:load to:0x02134e68 module:overlay(9)",
+          "owner": "SaveMenu_RewriteSlotWithFlags"
+        }
+      ],
+      "interior_refs": [],
+      "other_labels": []
+    }
+  ]
+}

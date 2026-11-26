@@ -1,0 +1,167 @@
+{
+  "status": "11EXACT_LINKED_OBJECTS_STRUCTURE_NO_DATA_PAYLOAD_COPIES",
+  "original_image": {
+    "path": "extract/usa/arm9_overlays/ov009.bin",
+    "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3",
+    "bytes": 7840,
+    "base": "0x2132fc0"
+  },
+  "objects": [
+    {
+      "symbol": {
+        "name": "data_ov009_02134e00",
+        "kind": "data(any)",
+        "address": 34819584,
+        "row": "data_ov009_02134e00 kind:data(any) addr:0x02134e00",
+        "canonical_rows": []
+      },
+      "linked_bytes": 12,
+      "span_sha256": "4c49542ca63db2ecc687d63fa10b04c48014725c2cb77f77ab27fc4585e99547",
+      "logical_NUL_bytes": 10,
+      "tail_bytes": 2,
+      "tail_all_zero": true,
+      "key_identifier_tokens": "WinSys1",
+      "key_sha256": "97d64f690e115842fde229d924c199bcfec772bef44ddd10ca6f6fac4252e724"
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e0c",
+        "kind": "data(any)",
+        "address": 34819596,
+        "row": "data_ov009_02134e0c kind:data(any) addr:0x02134e0c",
+        "canonical_rows": []
+      },
+      "linked_bytes": 12,
+      "span_sha256": "950ba3039fcbea1a1c6112429cbb8203372dcba4c37a0f4bedf5adcbb8924528",
+      "logical_NUL_bytes": 9,
+      "tail_bytes": 3,
+      "tail_all_zero": true,
+      "key_identifier_tokens": "WinMisk",
+      "key_sha256": "cd0d018137372909319f32ac237defe4f6c5851a64541305dfe3c61fc217e388"
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e18",
+        "kind": "data(any)",
+        "address": 34819608,
+        "row": "data_ov009_02134e18 kind:data(any) addr:0x02134e18",
+        "canonical_rows": []
+      },
+      "linked_bytes": 12,
+      "span_sha256": "e6e5fa55df81eac6debc371d93468fc69b0d2dcd48edf928211e370f47fab89b",
+      "logical_NUL_bytes": 11,
+      "tail_bytes": 1,
+      "tail_all_zero": true,
+      "key_identifier_tokens": "ComFigure",
+      "key_sha256": "c43732393fd137eeaa0ad658412d52e5742f402bbe79ef721049fd9166722dd5"
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e24",
+        "kind": "data(any)",
+        "address": 34819620,
+        "row": "data_ov009_02134e24 kind:data(any) addr:0x02134e24",
+        "canonical_rows": []
+      },
+      "linked_bytes": 12,
+      "span_sha256": "23ac554af2c46e5c09340729833e5979bcfc9fef6e6b418b24b5e9d56627b8b2",
+      "logical_NUL_bytes": 10,
+      "tail_bytes": 2,
+      "tail_all_zero": true,
+      "key_identifier_tokens": "WinTitle",
+      "key_sha256": "5db8e5f6b97fc9a9387d2f5a6a6e27ccea00f9240da96e9720f8ffcfdce152c2"
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e30",
+        "kind": "data(any)",
+        "address": 34819632,
+        "row": "data_ov009_02134e30 kind:data(any) addr:0x02134e30",
+        "canonical_rows": []
+      },
+      "linked_bytes": 12,
+      "span_sha256": "069f0af4c4eb5a363325893292fc83cdeab6003cab0317a70f949353a028e8d7",
+      "logical_NUL_bytes": 11,
+      "tail_bytes": 1,
+      "tail_all_zero": true,
+      "key_identifier_tokens": "ComSignal",
+      "key_sha256": "40ac63b475404a8a73ec0d9d46851c28f0fd249fe0bb5fb6b97c16bef70cf2a3"
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e3c",
+        "kind": "data(any)",
+        "address": 34819644,
+        "row": "data_ov009_02134e3c kind:data(any) addr:0x02134e3c",
+        "canonical_rows": []
+      },
+      "linked_bytes": 8,
+      "span_sha256": "dcdf8026cc7297c24b2a17a7ab090fc15680f988bd640d20c771ef32221625bb",
+      "logical_NUL_bytes": 5,
+      "tail_bytes": 3,
+      "tail_all_zero": true,
+      "key_identifier_tokens": "Data",
+      "key_sha256": "cec3a9b89b2e391393d0f68e4bc12a9fa6cf358b3cdf79496dc442d52b8dd528"
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e44",
+        "kind": "data(any)",
+        "address": 34819652,
+        "row": "data_ov009_02134e44 kind:data(any) addr:0x02134e44",
+        "canonical_rows": []
+      },
+      "linked_bytes": 28,
+      "span_sha256": "00c1c3f04b1be08a812896d2465b92df6d19a8064a7487d9780a9ec36ba87aab",
+      "logical_NUL_bytes": 5,
+      "tail_bytes": 23,
+      "tail_all_zero": true,
+      "key_identifier_tokens": "Help",
+      "key_sha256": "106a5842fc5fce6f663176285ed1516dbb1e3d15c05abab12fdca46d60b539b7"
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e60",
+        "kind": "bss",
+        "address": 34819680,
+        "row": "data_ov009_02134e60 kind:bss addr:0x02134e60",
+        "canonical_rows": []
+      },
+      "linked_bytes": 2,
+      "physical": "NOBITS_STORAGE_NO_RUNTIME_OR_USER_BYTES_READ"
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e62",
+        "kind": "bss",
+        "address": 34819682,
+        "row": "data_ov009_02134e62 kind:bss addr:0x02134e62",
+        "canonical_rows": []
+      },
+      "linked_bytes": 2,
+      "physical": "NOBITS_STORAGE_NO_RUNTIME_OR_USER_BYTES_READ"
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e64",
+        "kind": "bss",
+        "address": 34819684,
+        "row": "data_ov009_02134e64 kind:bss addr:0x02134e64",
+        "canonical_rows": []
+      },
+      "linked_bytes": 4,
+      "physical": "NOBITS_STORAGE_NO_RUNTIME_OR_USER_BYTES_READ"
+    },
+    {
+      "symbol": {
+        "name": "data_ov009_02134e68",
+        "kind": "bss",
+        "address": 34819688,
+        "row": "data_ov009_02134e68 kind:bss addr:0x02134e68",
+        "canonical_rows": []
+      },
+      "linked_bytes": 4,
+      "physical": "NOBITS_STORAGE_NO_RUNTIME_OR_USER_BYTES_READ"
+    }
+  ]
+}

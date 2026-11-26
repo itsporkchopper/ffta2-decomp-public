@@ -1,0 +1,18 @@
+{
+  "status": "PASS_ADDITIVE_PEER_INVENTORY_SCHEMA_PRECISION",
+  "initial_helper": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/independent_sdk/review_initial_inventory_header_guard.py",
+    "sha256": "09b6b532fea212d5ccdd7f6dda781454526f0c1ce2c9ce42a1bfda95024ce31a",
+    "bytes": 17087
+  },
+  "actual_initial_chunk": "937427",
+  "actual_initial_exit_code": 1,
+  "actual_inventory_schema": "141headerless(path,sha256,bytes)rows;not140data rows after a header",
+  "failure": "DictReader treated first realartifact row as header;len140guard stopped before final outputs.",
+  "correction": "Explicit3-column csv.reader validates all141actual rows. Frozenauthor/table/source/inventory unchanged;no compiler/source/nativevariant.",
+  "corrected_helper": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/independent_sdk/review.py",
+    "sha256": "be5663bdd98449ee5dab1e4f30619f83b04418ef54f269655c2319ed07567b37",
+    "bytes": 17975
+  }
+}

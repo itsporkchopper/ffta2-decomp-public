@@ -1,0 +1,1180 @@
+{
+  "status": "PASS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/final_metadata.json",
+    "sha256": "b0f0952ccf0d3aae5c3368765f2a7a6535e2577167e72cc4a269b862c4301962",
+    "bytes": 5472
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/inventory.tsv",
+    "sha256": "66017252edff4cc67fe485f2362a4e3aadee3d75181e1212af0d415328498d0c",
+    "bytes": 27553
+  },
+  "author_artifacts": 141,
+  "author_core_pins": 15,
+  "mandatory_peer_inventory_precision": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/independent_sdk/preoutput_inventory_precision.json",
+    "sha256": "f0eb5733f955dc3659d718f143fc81a7acff5cc1ae824c1002b19ee31e2efc62",
+    "bytes": 986
+  },
+  "root_current_scope140_corroboration": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/root_scope140_bridge.json",
+    "sha256": "51900bf36b71cf2646de355fe3ea97f13587851276d0414c8c4a3255574bbdde",
+    "bytes": 5088
+  },
+  "table": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/out.tsv",
+    "sha256": "ed9e5c6083a67524c300bd9d3bc504523507c1b7bd6c451d7d4e84edda87941c",
+    "bytes": 5220
+  },
+  "linked12_baseline": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/linked_baseline_5eb41d00.json",
+    "sha256": "9fc4e10564b3742aaa94a722f3b2dbc0ff6b36ca8371b6a8bdbfa846ae719b3a",
+    "bytes": 1144
+  },
+  "current_main91_linked_exports": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_helpers_03/linked_baseline_26584983.json",
+    "sha256": "a5a78a847d0d755cdef55be513e07c79f9025c8d8a98f017827a4df81b58ed69",
+    "bytes": 8702
+  },
+  "all12_linked_exports_equal": true,
+  "objects11": [
+    {
+      "symbol": "data_ov009_02134e00",
+      "address": "0x2134e00",
+      "physical_kind": "data",
+      "linked_bytes": 12,
+      "same_address_labels": [
+        "data_ov009_02134e00"
+      ],
+      "interior_labels": [],
+      "all_qualified_base_literal_sites": [
+        [
+          "ov009",
+          34814416
+        ]
+      ],
+      "interior_refs": [],
+      "storage_sha256": "4c49542ca63db2ecc687d63fa10b04c48014725c2cb77f77ab27fc4585e99547",
+      "logical_key_bytes_including_NUL": 10,
+      "unclassified_zero_remainder": 2,
+      "key_prefix_sha256": "97d64f690e115842fde229d924c199bcfec772bef44ddd10ca6f6fac4252e724"
+    },
+    {
+      "symbol": "data_ov009_02134e0c",
+      "address": "0x2134e0c",
+      "physical_kind": "data",
+      "linked_bytes": 12,
+      "same_address_labels": [
+        "data_ov009_02134e0c"
+      ],
+      "interior_labels": [],
+      "all_qualified_base_literal_sites": [
+        [
+          "ov009",
+          34814420
+        ]
+      ],
+      "interior_refs": [],
+      "storage_sha256": "950ba3039fcbea1a1c6112429cbb8203372dcba4c37a0f4bedf5adcbb8924528",
+      "logical_key_bytes_including_NUL": 9,
+      "unclassified_zero_remainder": 3,
+      "key_prefix_sha256": "cd0d018137372909319f32ac237defe4f6c5851a64541305dfe3c61fc217e388"
+    },
+    {
+      "symbol": "data_ov009_02134e18",
+      "address": "0x2134e18",
+      "physical_kind": "data",
+      "linked_bytes": 12,
+      "same_address_labels": [
+        "data_ov009_02134e18"
+      ],
+      "interior_labels": [],
+      "all_qualified_base_literal_sites": [
+        [
+          "ov009",
+          34814424
+        ]
+      ],
+      "interior_refs": [],
+      "storage_sha256": "e6e5fa55df81eac6debc371d93468fc69b0d2dcd48edf928211e370f47fab89b",
+      "logical_key_bytes_including_NUL": 11,
+      "unclassified_zero_remainder": 1,
+      "key_prefix_sha256": "c43732393fd137eeaa0ad658412d52e5742f402bbe79ef721049fd9166722dd5"
+    },
+    {
+      "symbol": "data_ov009_02134e24",
+      "address": "0x2134e24",
+      "physical_kind": "data",
+      "linked_bytes": 12,
+      "same_address_labels": [
+        "data_ov009_02134e24"
+      ],
+      "interior_labels": [],
+      "all_qualified_base_literal_sites": [
+        [
+          "ov009",
+          34814428
+        ]
+      ],
+      "interior_refs": [],
+      "storage_sha256": "23ac554af2c46e5c09340729833e5979bcfc9fef6e6b418b24b5e9d56627b8b2",
+      "logical_key_bytes_including_NUL": 10,
+      "unclassified_zero_remainder": 2,
+      "key_prefix_sha256": "5db8e5f6b97fc9a9387d2f5a6a6e27ccea00f9240da96e9720f8ffcfdce152c2"
+    },
+    {
+      "symbol": "data_ov009_02134e30",
+      "address": "0x2134e30",
+      "physical_kind": "data",
+      "linked_bytes": 12,
+      "same_address_labels": [
+        "data_ov009_02134e30"
+      ],
+      "interior_labels": [],
+      "all_qualified_base_literal_sites": [
+        [
+          "ov009",
+          34814432
+        ]
+      ],
+      "interior_refs": [],
+      "storage_sha256": "069f0af4c4eb5a363325893292fc83cdeab6003cab0317a70f949353a028e8d7",
+      "logical_key_bytes_including_NUL": 11,
+      "unclassified_zero_remainder": 1,
+      "key_prefix_sha256": "40ac63b475404a8a73ec0d9d46851c28f0fd249fe0bb5fb6b97c16bef70cf2a3"
+    },
+    {
+      "symbol": "data_ov009_02134e3c",
+      "address": "0x2134e3c",
+      "physical_kind": "data",
+      "linked_bytes": 8,
+      "same_address_labels": [
+        "data_ov009_02134e3c"
+      ],
+      "interior_labels": [],
+      "all_qualified_base_literal_sites": [
+        [
+          "ov009",
+          34814436
+        ]
+      ],
+      "interior_refs": [],
+      "storage_sha256": "dcdf8026cc7297c24b2a17a7ab090fc15680f988bd640d20c771ef32221625bb",
+      "logical_key_bytes_including_NUL": 5,
+      "unclassified_zero_remainder": 3,
+      "key_prefix_sha256": "cec3a9b89b2e391393d0f68e4bc12a9fa6cf358b3cdf79496dc442d52b8dd528"
+    },
+    {
+      "symbol": "data_ov009_02134e44",
+      "address": "0x2134e44",
+      "physical_kind": "data",
+      "linked_bytes": 28,
+      "same_address_labels": [
+        "data_ov009_02134e44"
+      ],
+      "interior_labels": [],
+      "all_qualified_base_literal_sites": [
+        [
+          "ov009",
+          34814440
+        ]
+      ],
+      "interior_refs": [],
+      "storage_sha256": "00c1c3f04b1be08a812896d2465b92df6d19a8064a7487d9780a9ec36ba87aab",
+      "logical_key_bytes_including_NUL": 5,
+      "unclassified_zero_remainder": 23,
+      "key_prefix_sha256": "106a5842fc5fce6f663176285ed1516dbb1e3d15c05abab12fdca46d60b539b7"
+    },
+    {
+      "symbol": "data_ov009_02134e60",
+      "address": "0x2134e60",
+      "physical_kind": "bss",
+      "linked_bytes": 2,
+      "same_address_labels": [
+        "data_ov009_02134e60"
+      ],
+      "interior_labels": [],
+      "all_qualified_base_literal_sites": [
+        [
+          "ov009",
+          34814396
+        ],
+        [
+          "ov009",
+          34817380
+        ],
+        [
+          "ov009",
+          34819564
+        ]
+      ],
+      "interior_refs": [],
+      "original_initialized_bytes": "NOBITS: no raw runtime/BSS payload read or fabricated ROM byte receipt"
+    },
+    {
+      "symbol": "data_ov009_02134e62",
+      "address": "0x2134e62",
+      "physical_kind": "bss",
+      "linked_bytes": 2,
+      "same_address_labels": [
+        "data_ov009_02134e62"
+      ],
+      "interior_labels": [],
+      "all_qualified_base_literal_sites": [
+        [
+          "ov009",
+          34814452
+        ],
+        [
+          "ov009",
+          34814908
+        ],
+        [
+          "ov009",
+          34816340
+        ],
+        [
+          "ov009",
+          34817364
+        ],
+        [
+          "ov009",
+          34818436
+        ],
+        [
+          "ov009",
+          34819192
+        ]
+      ],
+      "interior_refs": [],
+      "original_initialized_bytes": "NOBITS: no raw runtime/BSS payload read or fabricated ROM byte receipt"
+    },
+    {
+      "symbol": "data_ov009_02134e64",
+      "address": "0x2134e64",
+      "physical_kind": "bss",
+      "linked_bytes": 4,
+      "same_address_labels": [
+        "data_ov009_02134e64"
+      ],
+      "interior_labels": [],
+      "all_qualified_base_literal_sites": [
+        [
+          "ov009",
+          34814388
+        ],
+        [
+          "ov009",
+          34814920
+        ],
+        [
+          "ov009",
+          34818448
+        ]
+      ],
+      "interior_refs": [],
+      "original_initialized_bytes": "NOBITS: no raw runtime/BSS payload read or fabricated ROM byte receipt"
+    },
+    {
+      "symbol": "data_ov009_02134e68",
+      "address": "0x2134e68",
+      "physical_kind": "bss",
+      "linked_bytes": 4,
+      "same_address_labels": [
+        "data_ov009_02134e68"
+      ],
+      "interior_labels": [],
+      "all_qualified_base_literal_sites": [
+        [
+          "ov009",
+          34814384
+        ],
+        [
+          "ov009",
+          34814916
+        ],
+        [
+          "ov009",
+          34816356
+        ],
+        [
+          "ov009",
+          34817372
+        ],
+        [
+          "ov009",
+          34818460
+        ]
+      ],
+      "interior_refs": [],
+      "original_initialized_bytes": "NOBITS: no raw runtime/BSS payload read or fabricated ROM byte receipt"
+    }
+  ],
+  "proposed10": 10,
+  "held1": "4e60 linked2byte BSS; actual u8store/s8return only byte0. Byte4e61 remains unknown. No ordinary2byte alias or boundary authorization.",
+  "models20": [
+    {
+      "owner": "SaveMenu_Initialize",
+      "current": {
+        "path": "src/ov009/SaveMenu_Initialize.c",
+        "sha256": "c789658c9d247ab59e089b1691ff9ec1b68c2d9b9e6dc01f38bedb2048e92497",
+        "bytes": 4629
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/sources/src/ov009/SaveMenu_Initialize.c",
+        "sha256": "c789658c9d247ab59e089b1691ff9ec1b68c2d9b9e6dc01f38bedb2048e92497",
+        "bytes": 4629
+      },
+      "basis": "seven fresh primary MATCH receipts",
+      "module": "ov009",
+      "address": 34813572,
+      "code_bytes": 888,
+      "symbol": {
+        "name": "SaveMenu_Initialize",
+        "kind": "function(arm,size=0x378)",
+        "address": 34813572,
+        "row": "SaveMenu_Initialize kind:function(arm,size=0x378) addr:0x02133684"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/ov009/SaveMenu_Initialize.bin",
+        "sha256": "9436042cccfef7ca896bf307515d515e08968aa8ad8e17d1d2d7ab539a181516",
+        "bytes": 888
+      }
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "current": {
+        "path": "src/ov009/SaveMenu_Shutdown.c",
+        "sha256": "3f2067764f9c847e36a3c63fc8eb47e8ae090504e7ade1b6e23654272458ae92",
+        "bytes": 2765
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/sources/src/ov009/SaveMenu_Shutdown.c",
+        "sha256": "3f2067764f9c847e36a3c63fc8eb47e8ae090504e7ade1b6e23654272458ae92",
+        "bytes": 2765
+      },
+      "basis": "seven fresh primary MATCH receipts",
+      "module": "ov009",
+      "address": 34814460,
+      "code_bytes": 464,
+      "symbol": {
+        "name": "SaveMenu_Shutdown",
+        "kind": "function(arm,size=0x1d0)",
+        "address": 34814460,
+        "row": "SaveMenu_Shutdown kind:function(arm,size=0x1d0) addr:0x021339fc"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/ov009/SaveMenu_Shutdown.bin",
+        "sha256": "e5a49474f3be896647c97ad4c72f20002cf428ccfeccea27a019e52c9fa9d9c5",
+        "bytes": 464
+      }
+    },
+    {
+      "owner": "SaveMenu_WriteSlot",
+      "current": {
+        "path": "src/ov009/SaveMenu_WriteSlot.c",
+        "sha256": "39f4588422ac52f404d3f011b4eb2faed8d00fa9cd5d55b1bec520a07f636fff",
+        "bytes": 4552
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/sources/src/ov009/SaveMenu_WriteSlot.c",
+        "sha256": "39f4588422ac52f404d3f011b4eb2faed8d00fa9cd5d55b1bec520a07f636fff",
+        "bytes": 4552
+      },
+      "basis": "seven fresh primary MATCH receipts",
+      "module": "ov009",
+      "address": 34815508,
+      "code_bytes": 852,
+      "symbol": {
+        "name": "SaveMenu_WriteSlot",
+        "kind": "function(arm,size=0x354)",
+        "address": 34815508,
+        "row": "SaveMenu_WriteSlot kind:function(arm,size=0x354) addr:0x02133e14"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/ov009/SaveMenu_WriteSlot.bin",
+        "sha256": "dca8e72178470e3f6d21ac173d0f442159d25f8f09db0c7c5155f303105c8466",
+        "bytes": 852
+      }
+    },
+    {
+      "owner": "SaveMenu_LoadSlot",
+      "current": {
+        "path": "src/ov009/SaveMenu_LoadSlot.c",
+        "sha256": "1e86235bb61b9d895091a26fc63b1b4f9dd21d5c369f6fb55c7f8d17617e000e",
+        "bytes": 3502
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/sources/src/ov009/SaveMenu_LoadSlot.c",
+        "sha256": "1e86235bb61b9d895091a26fc63b1b4f9dd21d5c369f6fb55c7f8d17617e000e",
+        "bytes": 3502
+      },
+      "basis": "seven fresh primary MATCH receipts",
+      "module": "ov009",
+      "address": 34816692,
+      "code_bytes": 696,
+      "symbol": {
+        "name": "SaveMenu_LoadSlot",
+        "kind": "function(arm,size=0x2b8)",
+        "address": 34816692,
+        "row": "SaveMenu_LoadSlot kind:function(arm,size=0x2b8) addr:0x021342b4"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/ov009/SaveMenu_LoadSlot.bin",
+        "sha256": "dcc886d744f032e8a328c2774d652c1821fd4b254804d7d0c12ac36c61f6aed8",
+        "bytes": 696
+      }
+    },
+    {
+      "owner": "SaveMenu_RewriteSlotWithFlags",
+      "current": {
+        "path": "src/ov009/SaveMenu_RewriteSlotWithFlags.c",
+        "sha256": "c07ce392f78a47b96feae377fe52280b385ee0493e592e3b76aa2dcca4ef9e3b",
+        "bytes": 4644
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/sources/src/ov009/SaveMenu_RewriteSlotWithFlags.c",
+        "sha256": "c07ce392f78a47b96feae377fe52280b385ee0493e592e3b76aa2dcca4ef9e3b",
+        "bytes": 4644
+      },
+      "basis": "seven fresh primary MATCH receipts",
+      "module": "ov009",
+      "address": 34817388,
+      "code_bytes": 1080,
+      "symbol": {
+        "name": "SaveMenu_RewriteSlotWithFlags",
+        "kind": "function(arm,size=0x438)",
+        "address": 34817388,
+        "row": "SaveMenu_RewriteSlotWithFlags kind:function(arm,size=0x438) addr:0x0213456c"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/ov009/SaveMenu_RewriteSlotWithFlags.bin",
+        "sha256": "414dc6c635efe4ba2a0ac3e57b38e4bd79b0f7e4186eac056275cfabd563c330",
+        "bytes": 1080
+      }
+    },
+    {
+      "owner": "SaveMenu_LoadSlotSummaries",
+      "current": {
+        "path": "src/ov009/SaveMenu_LoadSlotSummaries.c",
+        "sha256": "3ca57766534c53262817e33de5b43c27575cbce0d554b2f374184031cfa8da15",
+        "bytes": 2290
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/sources/src/ov009/SaveMenu_LoadSlotSummaries.c",
+        "sha256": "3ca57766534c53262817e33de5b43c27575cbce0d554b2f374184031cfa8da15",
+        "bytes": 2290
+      },
+      "basis": "seven fresh primary MATCH receipts",
+      "module": "ov009",
+      "address": 34818652,
+      "code_bytes": 544,
+      "symbol": {
+        "name": "SaveMenu_LoadSlotSummaries",
+        "kind": "function(arm,size=0x220)",
+        "address": 34818652,
+        "row": "SaveMenu_LoadSlotSummaries kind:function(arm,size=0x220) addr:0x02134a5c"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/ov009/SaveMenu_LoadSlotSummaries.bin",
+        "sha256": "0be46540f4fdf5ac4d5d974b0bfd697e51d4c67b1e20e1d76a45970e92b9b907",
+        "bytes": 544
+      }
+    },
+    {
+      "owner": "SaveMenu_Main",
+      "current": {
+        "path": "src/ov009/SaveMenu_Main.c",
+        "sha256": "f277ab07e902f00e9491780b9c30bef8dbb23e18358cbf88f180793a67437b43",
+        "bytes": 2271
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/sources/src/ov009/SaveMenu_Main.c",
+        "sha256": "f277ab07e902f00e9491780b9c30bef8dbb23e18358cbf88f180793a67437b43",
+        "bytes": 2271
+      },
+      "basis": "seven fresh primary MATCH receipts",
+      "module": "ov009",
+      "address": 34819216,
+      "code_bytes": 352,
+      "symbol": {
+        "name": "SaveMenu_Main",
+        "kind": "function(arm,size=0x160)",
+        "address": 34819216,
+        "row": "SaveMenu_Main kind:function(arm,size=0x160) addr:0x02134c90"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/ov009/SaveMenu_Main.bin",
+        "sha256": "3ce23d5dde5a568e8d3fcb5b31abacd1bf432858d635b90fd53b0abf860ca60c",
+        "bytes": 352
+      }
+    },
+    {
+      "owner": "func_0210cf9c",
+      "current": {
+        "path": "src/main/func_0210cf9c.c",
+        "sha256": "08ae0409437571c8a012dcaf108720991d9f792dd87b73612fa6e856110195a5",
+        "bytes": 744
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/fresh_support/src/main/func_0210cf9c.c",
+        "sha256": "08ae0409437571c8a012dcaf108720991d9f792dd87b73612fa6e856110195a5",
+        "bytes": 744
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/final_apis/func_0210cf9c.txt",
+        "sha256": "468d377a7ed2fbd738baef090dde28b0260960531b25f48e23321b0178b4abd9",
+        "bytes": 486
+      },
+      "basis": "fresh current MATCH receipt final_apis/receipt.json",
+      "module": "main",
+      "address": 34656156,
+      "code_bytes": 132,
+      "symbol": {
+        "name": "func_0210cf9c",
+        "kind": "function(arm,size=0x84)",
+        "address": 34656156,
+        "row": "func_0210cf9c kind:function(arm,size=0x84) addr:0x0210cf9c"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/main/func_0210cf9c.bin",
+        "sha256": "f5179654d42246984568b08cf95ce47cacee247e20c2df19d98f760a725aca33",
+        "bytes": 132
+      }
+    },
+    {
+      "owner": "func_0210d6f4",
+      "current": {
+        "path": "src/main/func_0210d6f4.c",
+        "sha256": "32cd02553e2a16e725b1376e6bb42f45714ff3a0cb26471fca24375b5b9f2ac0",
+        "bytes": 673
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/fresh_support/src/main/func_0210d6f4.c",
+        "sha256": "32cd02553e2a16e725b1376e6bb42f45714ff3a0cb26471fca24375b5b9f2ac0",
+        "bytes": 673
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/final_apis/func_0210d6f4.txt",
+        "sha256": "186309d19b5383f8d9794085ed8a0cb2abfc8268b66771583c4c61ef8b4b739e",
+        "bytes": 465
+      },
+      "basis": "fresh current MATCH receipt final_apis/receipt.json",
+      "module": "main",
+      "address": 34658036,
+      "code_bytes": 124,
+      "symbol": {
+        "name": "func_0210d6f4",
+        "kind": "function(arm,size=0x7c)",
+        "address": 34658036,
+        "row": "func_0210d6f4 kind:function(arm,size=0x7c) addr:0x0210d6f4"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/main/func_0210d6f4.bin",
+        "sha256": "1bb7f61700165a2faa6a27893a0455012b55a43cbad19ea8530bc67939d7fb81",
+        "bytes": 124
+      }
+    },
+    {
+      "owner": "func_0210d93c",
+      "current": {
+        "path": "src/main/func_0210d93c.c",
+        "sha256": "997b61d0c49a0e608ecf3bdf997cb2d3eaec703bc0d53ee992c31e3ae37ca486",
+        "bytes": 762
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/fresh_support/src/main/func_0210d93c.c",
+        "sha256": "997b61d0c49a0e608ecf3bdf997cb2d3eaec703bc0d53ee992c31e3ae37ca486",
+        "bytes": 762
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/final_apis/func_0210d93c.txt",
+        "sha256": "0b8d9aa4bc56a909376f451fac925f84ec9a9aca3b67fc5858d85a1ede1d75cf",
+        "bytes": 465
+      },
+      "basis": "fresh current MATCH receipt final_apis/receipt.json",
+      "module": "main",
+      "address": 34658620,
+      "code_bytes": 180,
+      "symbol": {
+        "name": "func_0210d93c",
+        "kind": "function(arm,size=0xb4)",
+        "address": 34658620,
+        "row": "func_0210d93c kind:function(arm,size=0xb4) addr:0x0210d93c"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/main/func_0210d93c.bin",
+        "sha256": "9f754128170a3fd23f1a12257a46c20552d9d13430656d34e3124f9603f5cde6",
+        "bytes": 180
+      }
+    },
+    {
+      "owner": "func_0210d770",
+      "current": {
+        "path": "src/main/func_0210d770.c",
+        "sha256": "7270811fd657997b8e68100b6fece36706050e64745b47664a7b422a1ef75d1a",
+        "bytes": 194
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/fresh_support/src/main/func_0210d770.c",
+        "sha256": "7270811fd657997b8e68100b6fece36706050e64745b47664a7b422a1ef75d1a",
+        "bytes": 194
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/final_apis/func_0210d770.txt",
+        "sha256": "5996c00ed6badb43abf33e21468547efc700f73fdcb3120dec0eeb93c0510a6a",
+        "bytes": 521
+      },
+      "basis": "fresh current MATCH receipt final_apis/receipt.json",
+      "module": "main",
+      "address": 34658160,
+      "code_bytes": 40,
+      "symbol": {
+        "name": "func_0210d770",
+        "kind": "function(arm,size=0x28)",
+        "address": 34658160,
+        "row": "func_0210d770 kind:function(arm,size=0x28) addr:0x0210d770"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/main/func_0210d770.bin",
+        "sha256": "7b0d38a3980e07d445a9a0351c84b348d6988f45844bdfc3fdea592a16265d8a",
+        "bytes": 40
+      }
+    },
+    {
+      "owner": "func_0210d52c",
+      "current": {
+        "path": "src/main/func_0210d52c.c",
+        "sha256": "917363500c8ad5c78920f84455c74e277893afa31efc536e1467b4b0579d7205",
+        "bytes": 178
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/fresh_support/src/main/func_0210d52c.c",
+        "sha256": "917363500c8ad5c78920f84455c74e277893afa31efc536e1467b4b0579d7205",
+        "bytes": 178
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/final_apis/func_0210d52c.txt",
+        "sha256": "fde3168bf5a21b7e0867417d3b82119671ca0866ca8891e4bab054a40b88b9f3",
+        "bytes": 465
+      },
+      "basis": "fresh current MATCH receipt final_apis/receipt.json",
+      "module": "main",
+      "address": 34657580,
+      "code_bytes": 36,
+      "symbol": {
+        "name": "func_0210d52c",
+        "kind": "function(arm,size=0x24)",
+        "address": 34657580,
+        "row": "func_0210d52c kind:function(arm,size=0x24) addr:0x0210d52c"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/main/func_0210d52c.bin",
+        "sha256": "c67758cdf6d29f2c5b2542095538f42a6c07f79d8f38061a071441cbd2cd56e0",
+        "bytes": 36
+      }
+    },
+    {
+      "owner": "UiDsl_InitLoadDescriptor",
+      "current": {
+        "path": "src/main/UiDsl_InitLoadDescriptor.c",
+        "sha256": "4862798eb619b86ed610e25ed36968e93e99619da84026032754f6e0e3a7831a",
+        "bytes": 151
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/fresh_support/src/main/UiDsl_InitLoadDescriptor.c",
+        "sha256": "4862798eb619b86ed610e25ed36968e93e99619da84026032754f6e0e3a7831a",
+        "bytes": 151
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/final_apis/UiDsl_InitLoadDescriptor.txt",
+        "sha256": "e700b2015bffb755ae6ef0d282eb3b233bd6841b02af81f9f83f54f42e476b90",
+        "bytes": 487
+      },
+      "basis": "fresh current MATCH receipt final_apis/receipt.json",
+      "module": "main",
+      "address": 34228072,
+      "code_bytes": 20,
+      "symbol": {
+        "name": "UiDsl_InitLoadDescriptor",
+        "kind": "function(arm,size=0x14)",
+        "address": 34228072,
+        "row": "UiDsl_InitLoadDescriptor kind:function(arm,size=0x14) addr:0x020a4768"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/main/UiDsl_InitLoadDescriptor.bin",
+        "sha256": "94c5c68b126cd198a81f3e57ab30d75c579dab3116187533e4f65d0262cefaa9",
+        "bytes": 20
+      }
+    },
+    {
+      "owner": "UiDsl_SubmitLoadDescriptor",
+      "current": {
+        "path": "src/main/UiDsl_SubmitLoadDescriptor.c",
+        "sha256": "1605bf30c03d4446db5eaa2d7e05ea7c98d59e358e9c0dff5ce47291b590276e",
+        "bytes": 1108
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/fresh_support/src/main/UiDsl_SubmitLoadDescriptor.c",
+        "sha256": "1605bf30c03d4446db5eaa2d7e05ea7c98d59e358e9c0dff5ce47291b590276e",
+        "bytes": 1108
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/final_apis/UiDsl_SubmitLoadDescriptor.txt",
+        "sha256": "ab55e4f1f3f1cb4d0f77a196b1e0ff58820f79cbd3eefb4d0fd8532ed1367d9e",
+        "bytes": 554
+      },
+      "basis": "fresh current MATCH receipt final_apis/receipt.json",
+      "module": "main",
+      "address": 34228092,
+      "code_bytes": 156,
+      "symbol": {
+        "name": "UiDsl_SubmitLoadDescriptor",
+        "kind": "function(arm,size=0x9c)",
+        "address": 34228092,
+        "row": "UiDsl_SubmitLoadDescriptor kind:function(arm,size=0x9c) addr:0x020a477c"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/main/UiDsl_SubmitLoadDescriptor.bin",
+        "sha256": "3d88a2a09f73318c4ca437948893292e9fd03e14d617ca8c18685b67920edcf6",
+        "bytes": 156
+      }
+    },
+    {
+      "owner": "func_0210d03c",
+      "current": {
+        "path": "src/main/func_0210d03c.c",
+        "sha256": "9c2108247bb14c32b0204f0abf80c7608bb38e110de11f0ff1a1cec822e605d3",
+        "bytes": 1197
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/fresh_support/src/main/func_0210d03c.c",
+        "sha256": "9c2108247bb14c32b0204f0abf80c7608bb38e110de11f0ff1a1cec822e605d3",
+        "bytes": 1197
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/lock_escape_apis/func_0210d03c.txt",
+        "sha256": "7fa7a43f584a80dbd4dd1815f9d9a3423c65822e42281dd233a2ec604ea3aa46",
+        "bytes": 524
+      },
+      "basis": "fresh current MATCH receipt lock_escape_apis/receipt.json",
+      "module": "main",
+      "address": 34656316,
+      "code_bytes": 304,
+      "symbol": {
+        "name": "func_0210d03c",
+        "kind": "function(arm,size=0x130)",
+        "address": 34656316,
+        "row": "func_0210d03c kind:function(arm,size=0x130) addr:0x0210d03c"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/main/func_0210d03c.bin",
+        "sha256": "e69e5cc850c72c8e5db9bc4f03b32605e9352c2b9777953193e6b79a1c60f61b",
+        "bytes": 304
+      }
+    },
+    {
+      "owner": "func_0210d16c",
+      "current": {
+        "path": "src/main/func_0210d16c.c",
+        "sha256": "31f3238d88a04a6c50be329e9c1a42ca49965b2134fe4e18e0bb2bdba20d6478",
+        "bytes": 836
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/fresh_support/src/main/func_0210d16c.c",
+        "sha256": "31f3238d88a04a6c50be329e9c1a42ca49965b2134fe4e18e0bb2bdba20d6478",
+        "bytes": 836
+      },
+      "log": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/lock_escape_apis/func_0210d16c.txt",
+        "sha256": "25195f645217b438c084c0bce731511122b248efb3f4997dc39b42e9f06ba16c",
+        "bytes": 465
+      },
+      "basis": "fresh current MATCH receipt lock_escape_apis/receipt.json",
+      "module": "main",
+      "address": 34656620,
+      "code_bytes": 196,
+      "symbol": {
+        "name": "func_0210d16c",
+        "kind": "function(arm,size=0xc4)",
+        "address": 34656620,
+        "row": "func_0210d16c kind:function(arm,size=0xc4) addr:0x0210d16c"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/main/func_0210d16c.bin",
+        "sha256": "0f73c9cbfd376486727fe43b2bec06e4106b968597115bffc55af640cbb65c5c",
+        "bytes": 196
+      }
+    },
+    {
+      "owner": "UiLayout_Load",
+      "current": {
+        "path": "src/main/UiLayout_Load.c",
+        "sha256": "78fad71098dd678ff896d7ed9d1fe3aab45f3f7ebbb91e0c498ccc4d9f773b90",
+        "bytes": 140
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/reused/src/main/UiLayout_Load.c",
+        "sha256": "78fad71098dd678ff896d7ed9d1fe3aab45f3f7ebbb91e0c498ccc4d9f773b90",
+        "bytes": 140
+      },
+      "basis": "exact prior certified current-source reuse",
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/primary_proofs.json",
+        "sha256": "f894a75f75cc08cdcf003220d2f75232ecde514eebc3627b4c665d0cbd8f8034"
+      },
+      "module": "main",
+      "address": 34228304,
+      "code_bytes": 24,
+      "symbol": {
+        "name": "UiLayout_Load",
+        "kind": "function(arm,size=0x18)",
+        "address": 34228304,
+        "row": "UiLayout_Load kind:function(arm,size=0x18) addr:0x020a4850"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/main/UiLayout_Load.bin",
+        "sha256": "eb760a5ca2c177d1a6f31ec47bba4a2b6954ea842f3a6447477d0d60e2c1f72e",
+        "bytes": 24
+      }
+    },
+    {
+      "owner": "UiTexture_ReserveCacheEntry",
+      "current": {
+        "path": "src/main/UiTexture_ReserveCacheEntry.c",
+        "sha256": "ed93f8e0e569caa10ed140a37cbe1e7edec7e870f876733688939692cf5e42e0",
+        "bytes": 845
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/reused/src/main/UiTexture_ReserveCacheEntry.c",
+        "sha256": "ed93f8e0e569caa10ed140a37cbe1e7edec7e870f876733688939692cf5e42e0",
+        "bytes": 845
+      },
+      "basis": "exact prior certified current-source reuse",
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/primary_proofs.json",
+        "sha256": "f894a75f75cc08cdcf003220d2f75232ecde514eebc3627b4c665d0cbd8f8034"
+      },
+      "module": "main",
+      "address": 34221180,
+      "code_bytes": 136,
+      "symbol": {
+        "name": "UiTexture_ReserveCacheEntry",
+        "kind": "function(arm,size=0x88)",
+        "address": 34221180,
+        "row": "UiTexture_ReserveCacheEntry kind:function(arm,size=0x88) addr:0x020a2c7c"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/main/UiTexture_ReserveCacheEntry.bin",
+        "sha256": "8122d16b9a7b8844ba98438d558f3ab53ce0ff2ab66c3b26556ccbea653cf526",
+        "bytes": 136
+      }
+    },
+    {
+      "owner": "UiTexture_GetOrLoad",
+      "current": {
+        "path": "src/main/UiTexture_GetOrLoad.c",
+        "sha256": "76012ab1492d6eca5fa41768303ae2dc5e0e4421a04ba250ff8a59264cf45d87",
+        "bytes": 1463
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/reused/src/main/UiTexture_GetOrLoad.c",
+        "sha256": "76012ab1492d6eca5fa41768303ae2dc5e0e4421a04ba250ff8a59264cf45d87",
+        "bytes": 1463
+      },
+      "basis": "exact prior certified current-source reuse",
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/primary_proofs.json",
+        "sha256": "f894a75f75cc08cdcf003220d2f75232ecde514eebc3627b4c665d0cbd8f8034"
+      },
+      "module": "main",
+      "address": 34226652,
+      "code_bytes": 244,
+      "symbol": {
+        "name": "UiTexture_GetOrLoad",
+        "kind": "function(arm,size=0xf4)",
+        "address": 34226652,
+        "row": "UiTexture_GetOrLoad kind:function(arm,size=0xf4) addr:0x020a41dc"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/main/UiTexture_GetOrLoad.bin",
+        "sha256": "037c4e805341647e3798f4a69bab2b9f2bf3ded0c521f2d29a2f6f008991d530",
+        "bytes": 244
+      }
+    },
+    {
+      "owner": "UiTexture_FindByName",
+      "current": {
+        "path": "src/main/UiTexture_FindByName.c",
+        "sha256": "043e06d23d56cc50c3dbc32eb857718baac5a98a629b6b21f200f165cb06b4b1",
+        "bytes": 369
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/reused/src/main/UiTexture_FindByName.c",
+        "sha256": "043e06d23d56cc50c3dbc32eb857718baac5a98a629b6b21f200f165cb06b4b1",
+        "bytes": 369
+      },
+      "basis": "exact prior certified current-source reuse",
+      "prior_proof": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/author_b1/primary_proofs.json",
+        "sha256": "f894a75f75cc08cdcf003220d2f75232ecde514eebc3627b4c665d0cbd8f8034"
+      },
+      "module": "main",
+      "address": 34223884,
+      "code_bytes": 72,
+      "symbol": {
+        "name": "UiTexture_FindByName",
+        "kind": "function(arm,size=0x48)",
+        "address": 34223884,
+        "row": "UiTexture_FindByName kind:function(arm,size=0x48) addr:0x020a370c"
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/author_b1/original_code_envelopes/main/UiTexture_FindByName.bin",
+        "sha256": "b088eeaf2af7f3fa0b3306fd3d7eaae79c343029ccb6d181c80657e47ba8d44c",
+        "bytes": 72
+      }
+    }
+  ],
+  "original21_images": {
+    "dtcm": {
+      "path": "extract/usa/arm9/dtcm.bin",
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce",
+      "bytes": 96,
+      "base": "0x27e0000"
+    },
+    "itcm": {
+      "path": "extract/usa/arm9/itcm.bin",
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe",
+      "bytes": 11552,
+      "base": "0x1ff8000"
+    },
+    "main": {
+      "path": "extract/usa/arm9/arm9.bin",
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330",
+      "bytes": 1173728,
+      "base": "0x2000000"
+    },
+    "ov000": {
+      "path": "extract/usa/arm9_overlays/ov000.bin",
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a",
+      "bytes": 20608,
+      "base": "0x1ffad20"
+    },
+    "ov001": {
+      "path": "extract/usa/arm9_overlays/ov001.bin",
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "bytes": 32,
+      "base": "0x2132fc0"
+    },
+    "ov002": {
+      "path": "extract/usa/arm9_overlays/ov002.bin",
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c",
+      "bytes": 416,
+      "base": "0x2132fc0"
+    },
+    "ov003": {
+      "path": "extract/usa/arm9_overlays/ov003.bin",
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f",
+      "bytes": 49376,
+      "base": "0x2132fc0"
+    },
+    "ov004": {
+      "path": "extract/usa/arm9_overlays/ov004.bin",
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8",
+      "bytes": 45312,
+      "base": "0x2132fc0"
+    },
+    "ov005": {
+      "path": "extract/usa/arm9_overlays/ov005.bin",
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5",
+      "bytes": 24064,
+      "base": "0x2132fc0"
+    },
+    "ov006": {
+      "path": "extract/usa/arm9_overlays/ov006.bin",
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc",
+      "bytes": 12864,
+      "base": "0x2132fc0"
+    },
+    "ov007": {
+      "path": "extract/usa/arm9_overlays/ov007.bin",
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94",
+      "bytes": 63904,
+      "base": "0x2132fc0"
+    },
+    "ov008": {
+      "path": "extract/usa/arm9_overlays/ov008.bin",
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61",
+      "bytes": 27520,
+      "base": "0x2132fc0"
+    },
+    "ov009": {
+      "path": "extract/usa/arm9_overlays/ov009.bin",
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3",
+      "bytes": 7840,
+      "base": "0x2132fc0"
+    },
+    "ov010": {
+      "path": "extract/usa/arm9_overlays/ov010.bin",
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0",
+      "bytes": 10208,
+      "base": "0x2132fc0"
+    },
+    "ov011": {
+      "path": "extract/usa/arm9_overlays/ov011.bin",
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764",
+      "bytes": 68832,
+      "base": "0x2132fc0"
+    },
+    "ov012": {
+      "path": "extract/usa/arm9_overlays/ov012.bin",
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478",
+      "bytes": 17920,
+      "base": "0x2132fc0"
+    },
+    "ov013": {
+      "path": "extract/usa/arm9_overlays/ov013.bin",
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9",
+      "bytes": 21024,
+      "base": "0x2132fc0"
+    },
+    "ov014": {
+      "path": "extract/usa/arm9_overlays/ov014.bin",
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34",
+      "bytes": 1120,
+      "base": "0x2132fc0"
+    },
+    "ov015": {
+      "path": "extract/usa/arm9_overlays/ov015.bin",
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c",
+      "bytes": 1728,
+      "base": "0x2132fc0"
+    },
+    "ov016": {
+      "path": "extract/usa/arm9_overlays/ov016.bin",
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "bytes": 32,
+      "base": "0x2132fc0"
+    },
+    "ov017": {
+      "path": "extract/usa/arm9_overlays/ov017.bin",
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925",
+      "bytes": 32,
+      "base": "0x213f0c0"
+    }
+  },
+  "original_qualified_words": 282,
+  "target_base_literals": 24,
+  "target_interior_refs": 0,
+  "resource_contract_reuse4": [
+    {
+      "owner": "UiLayout_Load",
+      "accepted_peer": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/proofs.json",
+        "sha256": "ec36f4bc9b67242bfae81d79b21f0924e83beb335239d7ebbac7609422282115",
+        "bytes": 47544
+      },
+      "source": {
+        "path": "src/main/UiLayout_Load.c",
+        "sha256": "78fad71098dd678ff896d7ed9d1fe3aab45f3f7ebbb91e0c498ccc4d9f773b90",
+        "bytes": 140
+      }
+    },
+    {
+      "owner": "UiTexture_ReserveCacheEntry",
+      "accepted_peer": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/proofs.json",
+        "sha256": "ec36f4bc9b67242bfae81d79b21f0924e83beb335239d7ebbac7609422282115",
+        "bytes": 47544
+      },
+      "source": {
+        "path": "src/main/UiTexture_ReserveCacheEntry.c",
+        "sha256": "ed93f8e0e569caa10ed140a37cbe1e7edec7e870f876733688939692cf5e42e0",
+        "bytes": 845
+      }
+    },
+    {
+      "owner": "UiTexture_GetOrLoad",
+      "accepted_peer": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/proofs.json",
+        "sha256": "ec36f4bc9b67242bfae81d79b21f0924e83beb335239d7ebbac7609422282115",
+        "bytes": 47544
+      },
+      "source": {
+        "path": "src/main/UiTexture_GetOrLoad.c",
+        "sha256": "76012ab1492d6eca5fa41768303ae2dc5e0e4421a04ba250ff8a59264cf45d87",
+        "bytes": 1463
+      }
+    },
+    {
+      "owner": "UiTexture_FindByName",
+      "accepted_peer": {
+        "path": "build/research/names/naming-pass1/ov003_worldmap_data_03/independent_sdk/proofs.json",
+        "sha256": "ec36f4bc9b67242bfae81d79b21f0924e83beb335239d7ebbac7609422282115",
+        "bytes": 47544
+      },
+      "source": {
+        "path": "src/main/UiTexture_FindByName.c",
+        "sha256": "043e06d23d56cc50c3dbc32eb857718baac5a98a629b6b21f200f165cb06b4b1",
+        "bytes": 369
+      }
+    }
+  ],
+  "critical_original_words": {
+    "0x210cfa8": "0xe1c500b0",
+    "0x210cfac": "0xe1d500b0",
+    "0x210cfc8": "0xe1d500b0",
+    "0x210d05c": "0xe1d900b0",
+    "0x210d150": "0xe1d900b0",
+    "0x210d18c": "0xe1d400b0",
+    "0x210d210": "0xe1d400b0",
+    "0x210d78c": "0xebfffe76",
+    "0x210d790": "0xe8bd8008",
+    "0x20a4850": "0xe59fc00c",
+    "0x20a4854": "0xe1a02001",
+    "0x20a4858": "0xe1a01000",
+    "0x20a485c": "0xe3a00000",
+    "0x20a4860": "0xe12fff1c",
+    "0x20a4864": "0x20a4818"
+  },
+  "contracts": {
+    "initialized7": "Five exact full linked texture-name storage owners, one descriptor resourceName and one direct DSL key. FirstNUL identity and unknown zero remainder preserved; no original arraylength/padding/descriptor/asset-content inference.",
+    "lock": "Whole2byte OS lockID store and backup lock/unlock halfword reads,then release+zero. Address-escape consumer bodies and original STRH/LDRH proved; no failure/sentinel/validity repair.",
+    "rewrite_source": "Whole4byte pointer allocated0x3408,loaded from backup and flags modified before separateIObuffer prep; no current RAMimage or ownership-success claim. Freed withoutclear.",
+    "io": "Whole4byte pointer allocated0x3408 and used by slotload/write/prep. Allocation uninitialized; builder writes0..6 andpayload8..,leavesbyte7raw. Free doesnotclear;voidC writewrapper retainsphysicalr0 after BL/POP.",
+    "ABI": "All per-TU pointer/u32/void declarations untouched; UiLayoutLoad LDRip/MOV/BX physicalr0 forwarding and callback/retry/error ordering remain. NOBITS owners have no rawROM initialized-payload receipt."
+  },
+  "projection": {
+    "path": "build/research/names/naming-pass1/ov009_save_menu_data_01/independent_sdk/current_source_projection.json",
+    "sha256": "e6889c6eeab18c669c134d59f30200819f0f63b2a0a12194a87eb56619294a31",
+    "bytes": 2001011
+  },
+  "history": [
+    {
+      "source": {
+        "path": "docs/research/names/ov013_wireless_2026-11-25.tsv",
+        "sha256": "ea960313409577d663f90d4d2065d58c9796367ab24ae5babed89cef89553e25",
+        "bytes": 35930
+      },
+      "rows": [
+        {
+          "line": 2,
+          "row": "data\tdata_ov013_021381d4\tgWirelessHelpLayoutName\tkeep\tROM bytes are 4 printable characters, a NUL and 3 zero bytes up to the 4-aligned u32 data_ov013_021381dc; its only user Wireless_InitUi passes it to UiLayout_Load(name, 2) to fill the shared layout handle data_0212f280, as other screens do with their own copies (data_ov004_0213e038, data_ov009_02134e44, data_0211e4a8).",
+          "sha256_no_LF": "9a639350c33dea6f96732a472bfb0535dffc04683470f415089800324e65dc1d",
+          "sha256_LF": "a672c86e05fa937b91c0012958f49a17a1097b012de49d4ab9fde71849697a07",
+          "direct_target_decision": false
+        }
+      ]
+    }
+  ],
+  "canonical_target_decisions": [],
+  "no_canonical_exception_or_hold_append": true,
+  "names_reasons_fixes": 0,
+  "compiler_native_rebind_Git_cache_production_actions": 0,
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

@@ -3,30 +3,23 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main 26584983. Thirty-six OV003 resource key and file suffix
-names landed with three native source matches and sixteen preserved
-old drop rows. The ROM is byte-identical and all 79 checked data
-exports retain their bounds (5043039b). The depth-table owner is
-the remaining anonymous OV003 data symbol.
+Latest main 3dc1a124. Eleven World Map helper names and 140 OV011
+party menu bindings landed together. The ROM is byte-identical
+with 27 native source hashes, eleven function extents, and 117
+linked data exports verified (d1e4faea).
 
-World Map cursor scope landed at 5eb41d00 with 127 bindings and 470
-identifier edits in twelve C files. The original ROM is byte-identical
-and all 79 data exports match (66c092a7).
+The preceding gates landed 36 World Map resource key and file suffix
+names (5043039b) and 127 cursor bindings (66c092a7). The depth-table
+owner remains the only anonymous OV003 data export.
 
-The preceding gate at 53497664 landed twelve OV011 and five OV003
-function names, with 34 exact source hashes, 17 linked function
-bounds and the same 79 data exports (0359ac05).
+Landed coverage is 3785/9961 named symbols, 3760 registry entries,
+3375 canonical rows (3280 accepts and 95 drops), and 8996 scoped
+bindings across 55 maps.
 
-Landed coverage is 3774/9961 named symbols, 3749 registry entries,
-3364 canonical rows (3269 accepts and 95 drops), and 8856 scoped
-bindings across 54 maps.
-
-Eleven World Map helper names cleared independent review (398a3188)
-and were applied with sixteen native source matches (baf3d393).
-The OV011 scope map cleared independent review (d5731ff9) and was
-applied with 140 bindings and 783 edits in eleven native matches
-(dc62cb7c). OV009 save-menu data has ten author proposals and one
-hold pending independent review (b0f0952c).
+Ten OV009 Save Menu data names passed independent review and were
+applied in six matched C files (c3e1edd1). Their ROM gate is pending.
+The two-byte return-code owner remains anonymous. The World Map
+frontier wrappers, OV004 Auction helpers, and OV012 data are in review.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

@@ -1,0 +1,78 @@
+{
+  "head": "3dc1a12426776d3f1d434a938804bde4c1421eda",
+  "status": "PASS_20_MODELS_AND_EXACT_SAVE_MENU_PROJECTION_AFTER_SCOPE140",
+  "author_table": "ed9e5c6083a67524c300bd9d3bc504523507c1b7bd6c451d7d4e84edda87941c",
+  "author_source_inventory_paths": 7644,
+  "verified_model_paths": {
+    "src/ov009/SaveMenu_Initialize.c": "c789658c9d247ab59e089b1691ff9ec1b68c2d9b9e6dc01f38bedb2048e92497",
+    "src/ov009/SaveMenu_Shutdown.c": "3f2067764f9c847e36a3c63fc8eb47e8ae090504e7ade1b6e23654272458ae92",
+    "src/ov009/SaveMenu_WriteSlot.c": "39f4588422ac52f404d3f011b4eb2faed8d00fa9cd5d55b1bec520a07f636fff",
+    "src/ov009/SaveMenu_LoadSlot.c": "1e86235bb61b9d895091a26fc63b1b4f9dd21d5c369f6fb55c7f8d17617e000e",
+    "src/ov009/SaveMenu_RewriteSlotWithFlags.c": "c07ce392f78a47b96feae377fe52280b385ee0493e592e3b76aa2dcca4ef9e3b",
+    "src/ov009/SaveMenu_LoadSlotSummaries.c": "3ca57766534c53262817e33de5b43c27575cbce0d554b2f374184031cfa8da15",
+    "src/ov009/SaveMenu_Main.c": "f277ab07e902f00e9491780b9c30bef8dbb23e18358cbf88f180793a67437b43",
+    "src/main/func_0210cf9c.c": "08ae0409437571c8a012dcaf108720991d9f792dd87b73612fa6e856110195a5",
+    "src/main/func_0210d6f4.c": "32cd02553e2a16e725b1376e6bb42f45714ff3a0cb26471fca24375b5b9f2ac0",
+    "src/main/func_0210d93c.c": "997b61d0c49a0e608ecf3bdf997cb2d3eaec703bc0d53ee992c31e3ae37ca486",
+    "src/main/func_0210d770.c": "7270811fd657997b8e68100b6fece36706050e64745b47664a7b422a1ef75d1a",
+    "src/main/func_0210d52c.c": "917363500c8ad5c78920f84455c74e277893afa31efc536e1467b4b0579d7205",
+    "src/main/UiDsl_InitLoadDescriptor.c": "4862798eb619b86ed610e25ed36968e93e99619da84026032754f6e0e3a7831a",
+    "src/main/UiDsl_SubmitLoadDescriptor.c": "1605bf30c03d4446db5eaa2d7e05ea7c98d59e358e9c0dff5ce47291b590276e",
+    "src/main/func_0210d03c.c": "9c2108247bb14c32b0204f0abf80c7608bb38e110de11f0ff1a1cec822e605d3",
+    "src/main/func_0210d16c.c": "31f3238d88a04a6c50be329e9c1a42ca49965b2134fe4e18e0bb2bdba20d6478",
+    "src/main/UiLayout_Load.c": "78fad71098dd678ff896d7ed9d1fe3aab45f3f7ebbb91e0c498ccc4d9f773b90",
+    "src/main/UiTexture_ReserveCacheEntry.c": "ed93f8e0e569caa10ed140a37cbe1e7edec7e870f876733688939692cf5e42e0",
+    "src/main/UiTexture_GetOrLoad.c": "76012ab1492d6eca5fa41768303ae2dc5e0e4421a04ba250ff8a59264cf45d87",
+    "src/main/UiTexture_FindByName.c": "043e06d23d56cc50c3dbc32eb857718baac5a98a629b6b21f200f165cb06b4b1"
+  },
+  "changed_disjoint_paths": {
+    "src/ov011/MenuSpritePalette_PollTint.c": {
+      "before": "a52b4db70e5befde461801ad3461e4dab5e44e7b5b93e1b2857b1a2c4ec32c9b",
+      "after": "ec2390601d1b7ea4d9c79904ac9254e2092d8d52ee8f943aac37fe8b9c9a7444"
+    },
+    "src/ov011/MenuUnitSprite_TransferStagedAnimation.c": {
+      "before": "975dd73b7e0350486569fc98c98f3ebdcd03209330a652b83c65a1b994955075",
+      "after": "09eafd9b88692025c91db1b174180327aa19f1f609644bdd4aa5514d371e8f01"
+    },
+    "src/ov011/PartyMenu_ApplyEquipmentReplacement.c": {
+      "before": "c1603394a301ff68a32b5cff4f569f22e286586db615488bafcbcb2a55c02d53",
+      "after": "153bf733ac5aa9e150b4af0fe1a502e1b3612e5ab023d00532ec9a582eddadf9"
+    },
+    "src/ov011/PartyMenu_BuildUnitTypeRows.c": {
+      "before": "a0e7c2c30ffefbb704e76c8f3c2ac3b9e8398b6ccd507c14d69128de7b71f1d9",
+      "after": "d219b3d6276a770986d0da0901eda585b9dc169c349c4c6c244f208528a0260a"
+    },
+    "src/ov011/PartyMenu_CreateSelectionWindow.c": {
+      "before": "2ce8200ae9d4ef7211fae256c1e746f013567b3ba9f669fb27c338751600d2d8",
+      "after": "0c08798908bb4ed620ff2e4a33ca3c004b55930c3e3930291b9c501bb883143e"
+    },
+    "src/ov011/PartyMenu_CreateViewChoiceWindow.c": {
+      "before": "bcce6071a113db999b75ad80bae243601e039e47139141df8afb27754cf456e3",
+      "after": "54f3f9aa7effda5e48af7de4f7411d4b4368256ab38f21e770c3b525601f04f6"
+    },
+    "src/ov011/PartyMenu_HandleUnitEntryOverlayMessage.c": {
+      "before": "95c22e630c45f4fff0685726a04b443ea62b88a4e7c2d0038533b6865dae358b",
+      "after": "196eadfa5956bbe2a57282b6621b82af21643c35d4a2d45ad632d414089b349f"
+    },
+    "src/ov011/PartyMenu_HandleUnitRecordActionMessage.c": {
+      "before": "8ff1919ed676dee48d166dd6b5e92f4729d9e2a14e360e6b5c5a3c7e78d9868a",
+      "after": "377986f8e6291cb531b0f60aee16d10dc10048563e0807ff7accbf90317df353"
+    },
+    "src/ov011/PartyMenu_PollSelectionWindowState.c": {
+      "before": "143bab116dabc1bca93042dc5d75de820cc9741f68df8848899943cd6d50a299",
+      "after": "8677cea13837edb8b509d6ab15fad7cb65700c1166c007f7d593fa1904206b55"
+    },
+    "src/ov011/PartyMenu_PrepareAbilityListWindow.c": {
+      "before": "30277395777352819c959a030c1206f01566aa3098f72a9162115751d0da2f1c",
+      "after": "77773f893604be36efec8cf18cad3f2a5d4a421a4439bfc39ee8dd28cbe63c59"
+    },
+    "src/ov011/PartyMenu_SizeListWindowToRows.c": {
+      "before": "9c030e597ffcc15a695ed7aa798004980708cceb86f5b948243dab1ba1ff09a4",
+      "after": "1d199acc5ac44719d8a531d8f861f2d0160a82f1f78d389dc5ff17242d8b9d41"
+    }
+  },
+  "scope140_receipt": "dc62cb7c0789d7b4ae85e9beedbc06b1c3a231e24e75af6e888da9cccfa68806",
+  "C_files": 6,
+  "identifier_edits": 57,
+  "moves": 0
+}

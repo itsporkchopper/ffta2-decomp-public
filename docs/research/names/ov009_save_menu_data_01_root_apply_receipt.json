@@ -1,0 +1,101 @@
+{
+  "base_head": "3dc1a12426776d3f1d434a938804bde4c1421eda",
+  "input_pins": {
+    "build/research/names/naming-pass1/ov009_save_menu_data_01/independent_sdk/reviewed.tsv": {
+      "table": "ed9e5c6083a67524c300bd9d3bc504523507c1b7bd6c451d7d4e84edda87941c",
+      "verdict": "153c20fffddd9547d6e7c0b733bce10c40f9a2831bb3af5040f9ca4a53d75054"
+    }
+  },
+  "accepted_sha256": "9df50c906113cc741e66b007574e60d8de136ea1506a982d692050f119db93fe",
+  "aliases": 10,
+  "moved": {},
+  "rewritten": {
+    "config/usa/arm9/overlays/ov009/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov009/symbols.txt",
+      "before": "bf0880ad0ce19d26ba9500e01c3c945cc59df0be481f697f4ddadf0956d8b32d",
+      "after": "bc4fafe5c053083e75e4edb1a9dbacfb7d009a2be3b0d388e9c30097e5a854f1",
+      "tokens": 10
+    },
+    "src/ov009/SaveMenu_Initialize.c": {
+      "projected_path": "src/ov009/SaveMenu_Initialize.c",
+      "before": "c789658c9d247ab59e089b1691ff9ec1b68c2d9b9e6dc01f38bedb2048e92497",
+      "after": "9a814e0ac65dda64fe34468ced7d4848a56ae23cb7547396b0f5beabef902490",
+      "tokens": 20
+    },
+    "src/ov009/SaveMenu_LoadSlot.c": {
+      "projected_path": "src/ov009/SaveMenu_LoadSlot.c",
+      "before": "1e86235bb61b9d895091a26fc63b1b4f9dd21d5c369f6fb55c7f8d17617e000e",
+      "after": "668f816bb3f2f0fde8794899ba1c8179ddf12bb08b1b98f1747737b65ec71a49",
+      "tokens": 7
+    },
+    "src/ov009/SaveMenu_LoadSlotSummaries.c": {
+      "projected_path": "src/ov009/SaveMenu_LoadSlotSummaries.c",
+      "before": "3ca57766534c53262817e33de5b43c27575cbce0d554b2f374184031cfa8da15",
+      "after": "f0f7bf2e8af5ce3f29b3a82c65b0b5d6bd10d3d357c9e037c4e67ef69c343823",
+      "tokens": 2
+    },
+    "src/ov009/SaveMenu_RewriteSlotWithFlags.c": {
+      "projected_path": "src/ov009/SaveMenu_RewriteSlotWithFlags.c",
+      "before": "c07ce392f78a47b96feae377fe52280b385ee0493e592e3b76aa2dcca4ef9e3b",
+      "after": "a8fb98bdc620ffa78247e3e1cd52d723ce0b7a0e4f9526c6bea45e2b82f3a90f",
+      "tokens": 12
+    },
+    "src/ov009/SaveMenu_Shutdown.c": {
+      "projected_path": "src/ov009/SaveMenu_Shutdown.c",
+      "before": "3f2067764f9c847e36a3c63fc8eb47e8ae090504e7ade1b6e23654272458ae92",
+      "after": "e0d9ffcd18e97bdd1930f69602dc676459b84b572de4a0b9a30eacd5c035e81e",
+      "tokens": 7
+    },
+    "src/ov009/SaveMenu_WriteSlot.c": {
+      "projected_path": "src/ov009/SaveMenu_WriteSlot.c",
+      "before": "39f4588422ac52f404d3f011b4eb2faed8d00fa9cd5d55b1bec520a07f636fff",
+      "after": "6f0ed5495becfe0b2bb0d68dd6d160bacf2c3ff8ac67b2228ec944cbf951485c",
+      "tokens": 9
+    }
+  },
+  "native": [
+    {
+      "owner": "SaveMenu_Initialize",
+      "path": "src/ov009/SaveMenu_Initialize.c",
+      "sha256": "9a814e0ac65dda64fe34468ced7d4848a56ae23cb7547396b0f5beabef902490",
+      "log_sha256": "140d48f63fc8d500a78a41776f86c34cfc7115d81010c9bbb17cdc00dbe16e10",
+      "exit_code": 0
+    },
+    {
+      "owner": "SaveMenu_LoadSlot",
+      "path": "src/ov009/SaveMenu_LoadSlot.c",
+      "sha256": "668f816bb3f2f0fde8794899ba1c8179ddf12bb08b1b98f1747737b65ec71a49",
+      "log_sha256": "9cc26912faa4d0fde854e277b0987252db6906ccd14d8398045bb3d581bcb805",
+      "exit_code": 0
+    },
+    {
+      "owner": "SaveMenu_LoadSlotSummaries",
+      "path": "src/ov009/SaveMenu_LoadSlotSummaries.c",
+      "sha256": "f0f7bf2e8af5ce3f29b3a82c65b0b5d6bd10d3d357c9e037c4e67ef69c343823",
+      "log_sha256": "0b6e6aeac0776ac8ce5aefa239f387b9fae6687e89e34c161af296170d9a1f96",
+      "exit_code": 0
+    },
+    {
+      "owner": "SaveMenu_RewriteSlotWithFlags",
+      "path": "src/ov009/SaveMenu_RewriteSlotWithFlags.c",
+      "sha256": "a8fb98bdc620ffa78247e3e1cd52d723ce0b7a0e4f9526c6bea45e2b82f3a90f",
+      "log_sha256": "95f5dd5f71c8b1e73615e398d70688d2b522eb9f4cbadde3f2acaf5d929aba75",
+      "exit_code": 0
+    },
+    {
+      "owner": "SaveMenu_Shutdown",
+      "path": "src/ov009/SaveMenu_Shutdown.c",
+      "sha256": "e0d9ffcd18e97bdd1930f69602dc676459b84b572de4a0b9a30eacd5c035e81e",
+      "log_sha256": "78b39c0a8f1f792475e76f88cc1edc2d45856e8c50cdb76c715efe98b20c0f1f",
+      "exit_code": 0
+    },
+    {
+      "owner": "SaveMenu_WriteSlot",
+      "path": "src/ov009/SaveMenu_WriteSlot.c",
+      "sha256": "6f0ed5495becfe0b2bb0d68dd6d160bacf2c3ff8ac67b2228ec944cbf951485c",
+      "log_sha256": "93b37acb2b7d741bc3766bad2cf3b2b0a2c1a936ca912b04c45dfaf76631cdd6",
+      "exit_code": 0
+    }
+  ],
+  "registry_sha256": "0c84352d1c07fdd4b08e20aea0bfd80d52fed59b2c5e49f90eca6cdf32146031"
+}
