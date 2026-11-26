@@ -1,0 +1,26 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "71f4cf73f723b6e3824a920ee21158aed683e70795ea04f28f11de1956930fa4",
+  "verdict_sha256": "25c867c4a654419c8cfbafe7192ab01c166f461f6bee664c66262115686e64cb",
+  "preceding_receipt_sha256": "de5425e62f2b965272726cd509fc55605641ca4d2fcfe4e4872677e6c6e68ba2",
+  "originals": {
+    "src/ov007/MenuWidget_HandleIndexedTextPanelMessage.c": "1e7d2a5b6e5ec614d6533572faee0bd024c023593a176ee30efc5c12bcf80af9",
+    "src/ov007/MenuWidget_HandleHitRegionMessage.c": "f642adba75189155576f5f86a62a0cd4841952312c8d714ec6b8f5e756e34bf1",
+    "src/ov007/MenuWidget_HandleTextRowMessage.c": "d70c59533b4075db91f39a6d62212cbefa0f093a3e4e17a859bc2a2baa54ba91",
+    "src/ov007/MenuWidget_HandleListMessage.c": "c493c31d9355b3613d80be946c540511858b41d8b2c4ce9b101b61b817a943ca"
+  },
+  "scratch": {
+    "ov007/MenuWidget_HandleHitRegionMessage.c": "2b9e797c98e2e6f3c23d37576299b1cd4400c0205aba3b4202665b96a04a3f27",
+    "ov007/MenuWidget_HandleIndexedTextPanelMessage.c": "5a7752a2ac8afc992279e69f131e4813af4479b35f0efbc62b002929911e937e",
+    "ov007/MenuWidget_HandleListMessage.c": "3102180721b3bda41892c0ba83e14630732cfef0589f849ffa4acd18a863bf91",
+    "ov007/MenuWidget_HandleTextRowMessage.c": "318a749fb8b545520310a5b8262fb8fe614ff5a543cfecf9d2c58bcc20b0cc64"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/widget_data_round_01/widget_scope_root_apply/scratch",
+  "sources": {
+    "src/ov007/MenuWidget_HandleHitRegionMessage.c": "2b9e797c98e2e6f3c23d37576299b1cd4400c0205aba3b4202665b96a04a3f27",
+    "src/ov007/MenuWidget_HandleIndexedTextPanelMessage.c": "5a7752a2ac8afc992279e69f131e4813af4479b35f0efbc62b002929911e937e",
+    "src/ov007/MenuWidget_HandleListMessage.c": "3102180721b3bda41892c0ba83e14630732cfef0589f849ffa4acd18a863bf91",
+    "src/ov007/MenuWidget_HandleTextRowMessage.c": "318a749fb8b545520310a5b8262fb8fe614ff5a543cfecf9d2c58bcc20b0cc64"
+  },
+  "log_sha256": "ecc9fb5c77047ef748d0634a3339e3d849a9bf27488cae1cac3127cf5a1856c7"
+}

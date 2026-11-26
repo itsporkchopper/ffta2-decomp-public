@@ -1,0 +1,20 @@
+{
+  "status": "PASS",
+  "accepted_map_sha256": "71f4cf73f723b6e3824a920ee21158aed683e70795ea04f28f11de1956930fa4",
+  "author_map_sha256": "71f4cf73f723b6e3824a920ee21158aed683e70795ea04f28f11de1956930fa4",
+  "root_scratch_receipt_sha256": "de5425e62f2b965272726cd509fc55605641ca4d2fcfe4e4872677e6c6e68ba2",
+  "root_log_sha256": "24ec8a4403aae4a437eba8f5d77c415a789923b520651e104d513c29ad25082c",
+  "projection_proofs_sha256": "a281cc683bddb33d4fad59654801cb47ba83e0e29d84a6bc4c3409820d308d46",
+  "evidence_sha256": "c14b5117a5a33a38a7f30da5d710931a90c269e4018958c9f9ea4c59d7c14669",
+  "primary_rows": 71,
+  "associated_tags": 8,
+  "whole_field_spans": 28,
+  "private_declared_records": 14,
+  "selected_cli": 79,
+  "retained_cli": 164,
+  "productive_sources": 4,
+  "identifier_edits": 337,
+  "name_or_reason_fixes": 0,
+  "typed_projection_inverse_exact": true,
+  "source_compiler_native_actions": false
+}

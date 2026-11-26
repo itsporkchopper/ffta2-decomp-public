@@ -872,3 +872,10 @@ The ROM build at `db015df5` matches the original byte for byte. The gate
 verified 53 source hashes, 14 function extents and 430 data exports. The
 scope inventory counted 10,797 primary bindings across 70 maps.
 [Combined ROM verification](transform_data_scope_01_full_gate.json)
+
+Four OV007 widget handlers gained 71 scoped names. These cover message
+inputs, layout rectangles, row selection, list payloads and pressed,
+repeat and held input. The application verified 337 identifier edits,
+and the review recorded eight associated tags separately.
+[Scope map](clan_pub_widget_scope_01_map.tsv)
+[Application receipt](clan_pub_widget_scope_01_root_apply.json)
