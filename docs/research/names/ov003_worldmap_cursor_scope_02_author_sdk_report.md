@@ -1,0 +1,1 @@
+Author Scope127 is frozen for independent review:12 owners,127 primary+4 tags,32 spans/12parents,125 retained CLI observations and Root12-file470-edit MATCH. No implementation/type/ABI/global extent change. Partial buffers,raw switches and all original omissions remain.

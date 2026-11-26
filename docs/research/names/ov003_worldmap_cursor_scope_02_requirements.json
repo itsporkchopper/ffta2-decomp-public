@@ -1,0 +1,98 @@
+{
+  "status": "MANDATORY_SCOPE127_DURABLE_EVIDENCE",
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/independent_review8/reviewed_map.tsv",
+      "sha256": "78654a8d3298b769a70fe825766c70669710f256860079ef6c7b2e12106077f2",
+      "bytes": 26727
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/semantic_plan.json",
+      "sha256": "f8ff92eeb68258a26a4959c4555c70c17869622ad1e2198a7cf3011db229b48c",
+      "bytes": 55961
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/coverage.json",
+      "sha256": "ffcaa835ecb671ab88066ea5c139fcb621214e405e75fb91bff336978bb7c5a0",
+      "bytes": 198667
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/field_spans.json",
+      "sha256": "90afd19dc9b3ef686f451caebe1b7da13c124d0afd859923a9906407a35cbc6b",
+      "bytes": 48572
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/history_screen.json",
+      "sha256": "19d47ee945c3ec466158e345b13043b79ae0df2b699f883598cd4918bd5d6b4a",
+      "bytes": 36063
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/independent_review8/full_history_precision.json",
+      "sha256": "1048cfd08d79a6979a190b383038c51dd482c4004ec885da5056ac93b78cf7d0",
+      "bytes": 17663
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/root_helpers02_support_bridge.json",
+      "sha256": "eb3de4a50ad38904bb5d195f708416ee1dcf59b7f3f131a90b89b6d10e44c3f4",
+      "bytes": 1136
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/root_check/receipt.json",
+      "sha256": "3c1321d352557ef8783e40aaf885a6dde0788c9f75db20f0d00b9575f8d852e6",
+      "bytes": 4737
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/evidence.md",
+      "sha256": "a2bb2ba9936a5aeb165fc3ba48723663757d327202a7df62f8f771e9e2f3606f",
+      "bytes": 2963
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/report.md",
+      "sha256": "24a3dc092a278dca3f64a59aa9b9957449fe3beebe98aa8acc47a8f291ca466b",
+      "bytes": 271
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/retained.tsv",
+      "sha256": "9910e8c05a207bf31ad46c6948ce31ea00c310a381904f3aca51d2749bca66d9",
+      "bytes": 23199
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/independent_review8/report.md",
+      "sha256": "66b99a50337e2ec3f94b9e864f049cb6619b04a450a5b54a8b6fccc785c7fb62",
+      "bytes": 1467
+    }
+  ],
+  "proof_sections": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/independent_review8/selected_core.json",
+      "sha256": "437781969b9c8de5c1bfd9c829fca3f581ec4b59607f0070e53b4a2f8f74e0f9",
+      "bytes": 216223
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/independent_review8/semantic_and_support_review.json",
+      "sha256": "f3616edecf336c7be329a8263fdd1eb95ec209c807c855cfa82f03cf9efb72d4",
+      "bytes": 37435
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/independent_review8/enclosing_proofs.json",
+      "sha256": "9665d0488ed88b4c6184b77b2525232a649aee93f0edf5727618c121739c2b54",
+      "bytes": 83669
+    }
+  ],
+  "author_boundary": [
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/final_metadata.json",
+      "sha256": "23af28b49d67ed55c5d6b35c73b48617640b4e25ee05bacaaabd7693c8cf93be",
+      "bytes": 4597
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/inventory.tsv",
+      "sha256": "2b74287696e6916f61985cc1e448a0381155ddf6696762ac732cb28b6b643056",
+      "bytes": 59273
+    }
+  ],
+  "canonical_policy": "No global canonical append/drop/resolution for scoped bindings. Preserve all125 holds and exact prior history/legacy-filter diagnostic.",
+  "Root_application_and_final_ROM_gate_separate": true
+}

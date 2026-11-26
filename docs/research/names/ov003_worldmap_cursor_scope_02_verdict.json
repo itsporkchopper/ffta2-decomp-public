@@ -1,0 +1,69 @@
+{
+  "status": "PASS",
+  "decision": "GO_EXACT_SCOPE127_PATCH",
+  "map_sha256": "78654a8d3298b769a70fe825766c70669710f256860079ef6c7b2e12106077f2",
+  "Root_check_receipt_sha256": "3c1321d352557ef8783e40aaf885a6dde0788c9f75db20f0d00b9575f8d852e6",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/independent_review8/reviewed_map.tsv",
+    "sha256": "78654a8d3298b769a70fe825766c70669710f256860079ef6c7b2e12106077f2",
+    "bytes": 26727
+  },
+  "Root_check_receipt": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/root_check/receipt.json",
+    "sha256": "3c1321d352557ef8783e40aaf885a6dde0788c9f75db20f0d00b9575f8d852e6",
+    "bytes": 4737
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/final_metadata.json",
+    "sha256": "23af28b49d67ed55c5d6b35c73b48617640b4e25ee05bacaaabd7693c8cf93be",
+    "bytes": 4597
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/inventory.tsv",
+    "sha256": "2b74287696e6916f61985cc1e448a0381155ddf6696762ac732cb28b6b643056",
+    "bytes": 59273
+  },
+  "primary": 127,
+  "associated_physical_tags": 4,
+  "tag_definitions": 4,
+  "tag_forwards": 0,
+  "retained": 125,
+  "files": 12,
+  "identifier_edits": 470,
+  "fields": 32,
+  "record_parents": 12,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "selected_core": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/independent_review8/selected_core.json",
+    "sha256": "437781969b9c8de5c1bfd9c829fca3f581ec4b59607f0070e53b4a2f8f74e0f9",
+    "bytes": 216223
+  },
+  "semantic": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/independent_review8/semantic_and_support_review.json",
+    "sha256": "f3616edecf336c7be329a8263fdd1eb95ec209c807c855cfa82f03cf9efb72d4",
+    "bytes": 37435
+  },
+  "enclosing": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/independent_review8/enclosing_proofs.json",
+    "sha256": "9665d0488ed88b4c6184b77b2525232a649aee93f0edf5727618c121739c2b54",
+    "bytes": 83669
+  },
+  "history": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/independent_review8/full_history_precision.json",
+    "sha256": "1048cfd08d79a6979a190b383038c51dd482c4004ec885da5056ac93b78cf7d0",
+    "bytes": 17663
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/independent_review8/report.md",
+    "sha256": "66b99a50337e2ec3f94b9e864f049cb6619b04a450a5b54a8b6fccc785c7fb62",
+    "bytes": 1467
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/independent_review8/requirements.json",
+    "sha256": "e6289c9e0efa25f1cd26c33b253d166d210501db635dfbeccb8c23f570fdf9d3",
+    "bytes": 4309
+  },
+  "Root_application_or_ROM_outcome_not_claimed": true,
+  "compiler_native_Git_cache_production_actions": 0
+}

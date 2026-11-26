@@ -1,0 +1,1709 @@
+{
+  "status": "FROZEN_EARLY_PLAN_NO_PROPOSED_SOURCE_OR_COMPILER",
+  "receipt": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/current/receipt.json",
+    "sha256": "d5dc76ee6eedcb4f55af952146203da580e5ecddbaf43dfb57a4f0a90627ab25",
+    "bytes": 8882
+  },
+  "map": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/map.tsv",
+    "sha256": "78654a8d3298b769a70fe825766c70669710f256860079ef6c7b2e12106077f2",
+    "bytes": 26727
+  },
+  "rows": [
+    {
+      "function_symbol": "WorldMap_AddAreaMapTouchDirectionKeys",
+      "scope": "type",
+      "old": "P",
+      "new": "WorldMapCursorPositionAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        3
+      ],
+      "declared_types": [
+        "struct P"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddAreaMapTouchDirectionKeys",
+      "scope": "type",
+      "old": "S",
+      "new": "WorldMapAreaTouchAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        9
+      ],
+      "declared_types": [
+        "struct S"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddAreaMapTouchDirectionKeys",
+      "scope": "field:S.p",
+      "old": "p",
+      "new": "cursor",
+      "evidence": "Whole existing pointer at+0x1bc. Certified MoveCursorToArea writes point-derived x/y at+4/+8; these routines only compute touch directions, with all null/range assumptions unchanged.",
+      "observation_indices": [
+        8
+      ],
+      "declared_types": [
+        "P *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddAreaMapTouchDirectionKeys",
+      "scope": "field:S.px",
+      "old": "px",
+      "new": "areaOffsetX",
+      "evidence": "Whole signed32 additive translation at+0x118 used with cursor in this area-map view; same translation is subtracted when clamping. No pixel/camera policy or global invariant.",
+      "observation_indices": [
+        5
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddAreaMapTouchDirectionKeys",
+      "scope": "field:S.py",
+      "old": "py",
+      "new": "areaOffsetY",
+      "evidence": "Whole signed32 additive translation at+0x11c used with cursor in this area-map view; same translation is subtracted when clamping. No pixel/camera policy or global invariant.",
+      "observation_indices": [
+        6
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddAreaMapTouchDirectionKeys",
+      "scope": "local:WorldMap_AddAreaMapTouchDirectionKeys:line14",
+      "old": "p",
+      "new": "cursor",
+      "evidence": "Local alias of exact cursor pointer; fetched before valid-touch/other-hit gates and no new null check.",
+      "observation_indices": [
+        18
+      ],
+      "declared_types": [
+        "P *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddAreaMapTouchDirectionKeys",
+      "scope": "local:WorldMap_AddAreaMapTouchDirectionKeys:line21",
+      "old": "xx",
+      "new": "touchX",
+      "evidence": "Signed32 copy of the u8 position supplied on a valid Touch_GetPos return; not used on invalid return. Original narrow/extended operands unchanged.",
+      "observation_indices": [
+        23
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddAreaMapTouchDirectionKeys",
+      "scope": "local:WorldMap_AddAreaMapTouchDirectionKeys:line22",
+      "old": "yy",
+      "new": "touchY",
+      "evidence": "Signed32 copy of the valid touch Y byte; not a guarantee about output bytes on invalid returns.",
+      "observation_indices": [
+        24
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddAreaMapTouchDirectionKeys",
+      "scope": "local:WorldMap_AddAreaMapTouchDirectionKeys:line25",
+      "old": "h",
+      "new": "boxRight",
+      "evidence": "Exact right edge centerX+8, with inclusive comparison; no rectangle normalization or overflow repair.",
+      "observation_indices": [
+        27
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddAreaMapTouchDirectionKeys",
+      "scope": "local:WorldMap_AddAreaMapTouchDirectionKeys:line26",
+      "old": "v",
+      "new": "boxBottom",
+      "evidence": "Exact bottom edge centerY+8, with inclusive comparison; raw arithmetic retained.",
+      "observation_indices": [
+        28
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddAreaMapTouchDirectionKeys",
+      "scope": "local:WorldMap_AddAreaMapTouchDirectionKeys:line27",
+      "old": "in",
+      "new": "insideCursorBox",
+      "evidence": "Exact inclusive point-in-16-by-16 computed box gate; direction bits are added only outside it. Existing hit-set/position gates remain.",
+      "observation_indices": [
+        29
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddTouchDirectionKeys",
+      "scope": "type",
+      "old": "P",
+      "new": "WorldMapCursorPositionAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        33
+      ],
+      "declared_types": [
+        "struct P"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddTouchDirectionKeys",
+      "scope": "type",
+      "old": "S",
+      "new": "WorldMapTouchStateAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        39
+      ],
+      "declared_types": [
+        "struct S"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddTouchDirectionKeys",
+      "scope": "field:S.p",
+      "old": "p",
+      "new": "cursor",
+      "evidence": "Whole existing pointer at+0x1bc. Certified MoveCursorToArea writes point-derived x/y at+4/+8; these routines only compute touch directions, with all null/range assumptions unchanged.",
+      "observation_indices": [
+        38
+      ],
+      "declared_types": [
+        "P *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddTouchDirectionKeys",
+      "scope": "field:S.ox",
+      "old": "ox",
+      "new": "scrollOffsetX",
+      "evidence": "Whole signed32 scroll translation at+0xec subtracted from cursor; certified X/Y clamps rewrite this same word to keep the cursor within raw limits. Fixed-point arithmetic/types unchanged.",
+      "observation_indices": [
+        35
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddTouchDirectionKeys",
+      "scope": "field:S.oy",
+      "old": "oy",
+      "new": "scrollOffsetY",
+      "evidence": "Whole signed32 scroll translation at+0xf0 subtracted from cursor; certified X/Y clamps rewrite this same word to keep the cursor within raw limits. Fixed-point arithmetic/types unchanged.",
+      "observation_indices": [
+        36
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddTouchDirectionKeys",
+      "scope": "local:WorldMap_AddTouchDirectionKeys:line17",
+      "old": "s",
+      "new": "worldMap",
+      "evidence": "Local alias of original gWorldMap view; no extent/lifetime promise.",
+      "observation_indices": [
+        49
+      ],
+      "declared_types": [
+        "S *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddTouchDirectionKeys",
+      "scope": "local:WorldMap_AddTouchDirectionKeys:line16",
+      "old": "xx",
+      "new": "touchX",
+      "evidence": "Signed32 copy of the u8 position supplied on a valid Touch_GetPos return; not used on invalid return. Original narrow/extended operands unchanged.",
+      "observation_indices": [
+        48
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddTouchDirectionKeys",
+      "scope": "local:WorldMap_AddTouchDirectionKeys:line18",
+      "old": "yy",
+      "new": "touchY",
+      "evidence": "Signed32 copy of the valid touch Y byte; not a guarantee about output bytes on invalid returns.",
+      "observation_indices": [
+        50
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddTouchDirectionKeys",
+      "scope": "local:WorldMap_AddTouchDirectionKeys:line25",
+      "old": "h",
+      "new": "boxRight",
+      "evidence": "Exact right edge centerX+8, with inclusive comparison; no rectangle normalization or overflow repair.",
+      "observation_indices": [
+        57
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddTouchDirectionKeys",
+      "scope": "local:WorldMap_AddTouchDirectionKeys:line26",
+      "old": "v",
+      "new": "boxBottom",
+      "evidence": "Exact bottom edge centerY+8, with inclusive comparison; raw arithmetic retained.",
+      "observation_indices": [
+        58
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_AddTouchDirectionKeys",
+      "scope": "local:WorldMap_AddTouchDirectionKeys:line27",
+      "old": "in",
+      "new": "insideCursorBox",
+      "evidence": "Exact inclusive point-in-16-by-16 computed box gate; direction bits are added only outside it. Existing hit-set/position gates remain.",
+      "observation_indices": [
+        59
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_ClampAreaCursor",
+      "scope": "param:WorldMap_ClampAreaCursor",
+      "old": "p",
+      "new": "cursorWords",
+      "evidence": "Existing signed32 word view uses only words1/2 as cursor x/y; word0 and larger pointee extent remain unknown and unchanged.",
+      "observation_indices": [
+        60
+      ],
+      "declared_types": [
+        "s32 *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_ClampAreaCursor",
+      "scope": "local:WorldMap_ClampAreaCursor:line4",
+      "old": "a",
+      "new": "areaOffsetX",
+      "evidence": "Local copy of gWorldMap signed32+0x118, added for raw clamping and subtracted from the resulting cursor X; later rereads remain unchanged.",
+      "observation_indices": [
+        61
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_ClampAreaCursor",
+      "scope": "local:WorldMap_ClampAreaCursor:line5",
+      "old": "b",
+      "new": "areaOffsetY",
+      "evidence": "Local copy of signed32+0x11c for cursor Y clamping; original asymmetric reloads and independent comparisons preserved.",
+      "observation_indices": [
+        62
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_ClampScrollOffsetToCursor",
+      "scope": "local:WorldMap_ClampScrollOffsetToCursor:line4",
+      "old": "s",
+      "new": "worldMap",
+      "evidence": "Existing byte-base alias after the X-clamp call; no complete context type.",
+      "observation_indices": [
+        65
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_ClampScrollOffsetToCursor",
+      "scope": "local:WorldMap_ClampScrollOffsetToCursor:line4",
+      "old": "pd",
+      "new": "scrollOffsetYPtr",
+      "evidence": "Pointer to exact signed32+0xf0 scroll word; existing writes and raw limits unchanged.",
+      "observation_indices": [
+        66
+      ],
+      "declared_types": [
+        "s32 *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_ClampScrollOffsetToCursor",
+      "scope": "local:WorldMap_ClampScrollOffsetToCursor:line4",
+      "old": "pa",
+      "new": "cursorYPtr",
+      "evidence": "Pointer to exact cursor+8 signed32 Y; caller assumes cursor pointer nonnull.",
+      "observation_indices": [
+        67
+      ],
+      "declared_types": [
+        "s32 *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_ClampScrollOffsetToCursor",
+      "scope": "local:WorldMap_ClampScrollOffsetToCursor:line4",
+      "old": "a",
+      "new": "cursorY",
+      "evidence": "Whole loaded cursor Y in the existing fixed arithmetic; no unit/type conversion.",
+      "observation_indices": [
+        68
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_ClampScrollOffsetToCursor",
+      "scope": "local:WorldMap_ClampScrollOffsetToCursor:line4",
+      "old": "d",
+      "new": "relativeY",
+      "evidence": "Existing cursorY-minus-scrollOffsetY intermediate, compared with raw0x30000/0x64000; no clamp-order or overflow repair.",
+      "observation_indices": [
+        69
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_CreateCursorAreaLabel",
+      "scope": "local:WorldMap_CreateCursorAreaLabel:line13",
+      "old": "buf",
+      "new": "labelInput",
+      "evidence": "Full existing0x160-byte input is initialized by certified0204d684 and passed to label construction; payload/gaps/ABI remain byte-exact.",
+      "observation_indices": [
+        74
+      ],
+      "declared_types": [
+        "u8[352]"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_CreateCursorAreaLabel",
+      "scope": "local:WorldMap_CreateCursorAreaLabel:line14",
+      "old": "g",
+      "new": "worldMap",
+      "evidence": "Existing world-map byte-base alias.",
+      "observation_indices": [
+        75
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_CreateCursorAreaLabel",
+      "scope": "local:WorldMap_CreateCursorAreaLabel:line15",
+      "old": "d",
+      "new": "pointData",
+      "evidence": "Existing pointer at+0xd8 provides point data beginning at+8; no full loaded-resource extent.",
+      "observation_indices": [
+        76
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_CreateCursorAreaLabel",
+      "scope": "local:WorldMap_CreateCursorAreaLabel:line16",
+      "old": "id",
+      "new": "areaId",
+      "evidence": "Signed16 cursor area ID used for raw point-index lookup and message ID arithmetic; no valid-range or availability guarantee.",
+      "observation_indices": [
+        77
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_CreateCursorAreaLabel",
+      "scope": "local:WorldMap_CreateCursorAreaLabel:line17",
+      "old": "k",
+      "new": "pointIndex",
+      "evidence": "Signed byte from gWorldMapAreaPointIndices; no nonnegative/index validity promise.",
+      "observation_indices": [
+        78
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_CreateCursorAreaLabel",
+      "scope": "local:WorldMap_CreateCursorAreaLabel:line18",
+      "old": "k4",
+      "new": "pointByteOffset",
+      "evidence": "Exact signed pointIndex*4 byte offset; multiplication/negative behavior unchanged.",
+      "observation_indices": [
+        79
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_CreateCursorAreaLabel",
+      "scope": "local:WorldMap_CreateCursorAreaLabel:line19",
+      "old": "a",
+      "new": "pointBytes",
+      "evidence": "Existing point data base+8; no array length or new record ownership.",
+      "observation_indices": [
+        80
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_CreateCursorAreaLabel",
+      "scope": "local:WorldMap_CreateCursorAreaLabel:line20",
+      "old": "e",
+      "new": "areaPoint",
+      "evidence": "Existing signed16 pair view at pointBytes+pointIndex*4; no allocation/lifetime promise.",
+      "observation_indices": [
+        81
+      ],
+      "declared_types": [
+        "s16 *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_FaceMarkerTowardCursor",
+      "scope": "type",
+      "old": "O",
+      "new": "WorldMapPositionAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        85
+      ],
+      "declared_types": [
+        "struct O"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_FaceMarkerTowardCursor",
+      "scope": "type",
+      "old": "G",
+      "new": "WorldMapMarkerFacingAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        91
+      ],
+      "declared_types": [
+        "struct G"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_FaceMarkerTowardCursor",
+      "scope": "field:G.a",
+      "old": "a",
+      "new": "cursor",
+      "evidence": "Whole+0x1bc position pointer, with MoveCursorToArea producer proving cursor coordinates.",
+      "observation_indices": [
+        87
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_FaceMarkerTowardCursor",
+      "scope": "field:G.b",
+      "old": "b",
+      "new": "marker",
+      "evidence": "Whole+0x1c0 position pointer used as origin for the marker-to-cursor direction; context swaps and no null checks remain.",
+      "observation_indices": [
+        88
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_FaceMarkerTowardCursor",
+      "scope": "field:G.r",
+      "old": "r",
+      "new": "directionSequence",
+      "evidence": "Whole signed32 receives only the direction-sequence lookup result in this per-file routine; other phases may directly write raw values to the same global storage, so no global direction-only invariant.",
+      "observation_indices": [
+        90
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_FaceMarkerTowardCursor",
+      "scope": "local:WorldMap_FaceMarkerTowardCursor:line10",
+      "old": "a",
+      "new": "cursor",
+      "evidence": "Exact existing position-pointer/component alias used by direction lookup; original signed32-to-float conversion and coordinate frame remain, with no precision/unit repair.",
+      "observation_indices": [
+        96
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_FaceMarkerTowardCursor",
+      "scope": "local:WorldMap_FaceMarkerTowardCursor:line11",
+      "old": "b",
+      "new": "marker",
+      "evidence": "Exact existing position-pointer/component alias used by direction lookup; original signed32-to-float conversion and coordinate frame remain, with no precision/unit repair.",
+      "observation_indices": [
+        97
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_FaceMarkerTowardCursor",
+      "scope": "local:WorldMap_FaceMarkerTowardCursor:line12",
+      "old": "w",
+      "new": "cursorX",
+      "evidence": "Exact existing position-pointer/component alias used by direction lookup; original signed32-to-float conversion and coordinate frame remain, with no precision/unit repair.",
+      "observation_indices": [
+        98
+      ],
+      "declared_types": [
+        "float"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_FaceMarkerTowardCursor",
+      "scope": "local:WorldMap_FaceMarkerTowardCursor:line13",
+      "old": "x",
+      "new": "cursorY",
+      "evidence": "Exact existing position-pointer/component alias used by direction lookup; original signed32-to-float conversion and coordinate frame remain, with no precision/unit repair.",
+      "observation_indices": [
+        99
+      ],
+      "declared_types": [
+        "float"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_FaceMarkerTowardCursor",
+      "scope": "local:WorldMap_FaceMarkerTowardCursor:line14",
+      "old": "y",
+      "new": "markerX",
+      "evidence": "Exact existing position-pointer/component alias used by direction lookup; original signed32-to-float conversion and coordinate frame remain, with no precision/unit repair.",
+      "observation_indices": [
+        100
+      ],
+      "declared_types": [
+        "float"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_FaceMarkerTowardCursor",
+      "scope": "local:WorldMap_FaceMarkerTowardCursor:line15",
+      "old": "z",
+      "new": "markerY",
+      "evidence": "Exact existing position-pointer/component alias used by direction lookup; original signed32-to-float conversion and coordinate frame remain, with no precision/unit repair.",
+      "observation_indices": [
+        101
+      ],
+      "declared_types": [
+        "float"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetAreaAt",
+      "scope": "type",
+      "old": "M",
+      "new": "WorldMapAreaLookupAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        109
+      ],
+      "declared_types": [
+        "struct M"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetAreaAt",
+      "scope": "type",
+      "old": "St",
+      "new": "WorldMapAreaLookupContextAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        112
+      ],
+      "declared_types": [
+        "struct St"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetAreaAt",
+      "scope": "field:M.th",
+      "old": "th",
+      "new": "lookupSplitX",
+      "evidence": "Whole signed16 threshold chooses tabA when half-coordinate X is below it, tabB otherwise; no threshold validation/format policy inferred.",
+      "observation_indices": [
+        104
+      ],
+      "declared_types": [
+        "s16"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetAreaAt",
+      "scope": "field:M.tabA",
+      "old": "tabA",
+      "new": "leftAreaIds",
+      "evidence": "Complete declared16-byte lookup addressed by value&0xf when X<lookupSplitX. No renamed trailing map payload or larger resource extent.",
+      "observation_indices": [
+        106
+      ],
+      "declared_types": [
+        "u8[16]"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetAreaAt",
+      "scope": "field:M.tabB",
+      "old": "tabB",
+      "new": "rightAreaIds",
+      "evidence": "Complete declared16-byte lookup addressed by value&0xf on the other threshold branch; raw lookup values and threshold semantics unchanged.",
+      "observation_indices": [
+        107
+      ],
+      "declared_types": [
+        "u8[16]"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetAreaAt",
+      "scope": "field:St.m",
+      "old": "m",
+      "new": "areaLookup",
+      "evidence": "Whole existing pointer at+0xd4 supplies the exact width/height/lookup access; nominal map[1] and unknown larger payload remain raw.",
+      "observation_indices": [
+        111
+      ],
+      "declared_types": [
+        "M *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetAreaAt",
+      "scope": "local:WorldMap_GetAreaAt:line6",
+      "old": "m",
+      "new": "areaLookup",
+      "evidence": "Local alias of the exact lookup pointer; negative coordinate and signed dimension gates unchanged.",
+      "observation_indices": [
+        115
+      ],
+      "declared_types": [
+        "M *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetAreaAt",
+      "scope": "local:WorldMap_GetAreaAt:line7",
+      "old": "tab",
+      "new": "areaIds",
+      "evidence": "Selected pointer to one of the two sixteen-byte lookup tables; no expanded array/bounds promise.",
+      "observation_indices": [
+        116
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetAreaAt",
+      "scope": "local:WorldMap_GetAreaAt:line8",
+      "old": "v",
+      "new": "cellValue",
+      "evidence": "Existing loaded byte and optional high-nibble shift used as lookup index; original integer promotions, casts and index formula unchanged.",
+      "observation_indices": [
+        117
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetDirectionSequence",
+      "scope": "param:WorldMap_GetDirectionSequence",
+      "old": "a",
+      "new": "targetX",
+      "evidence": "Exact two-point component in atan2(targetY-originY,targetX-originX); no coordinate units or gameplay direction enum. Float subtraction then double promotion remain exact.",
+      "observation_indices": [
+        122
+      ],
+      "declared_types": [
+        "float"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetDirectionSequence",
+      "scope": "param:WorldMap_GetDirectionSequence",
+      "old": "b",
+      "new": "targetY",
+      "evidence": "Exact two-point component in atan2(targetY-originY,targetX-originX); no coordinate units or gameplay direction enum. Float subtraction then double promotion remain exact.",
+      "observation_indices": [
+        123
+      ],
+      "declared_types": [
+        "float"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetDirectionSequence",
+      "scope": "param:WorldMap_GetDirectionSequence",
+      "old": "c",
+      "new": "originX",
+      "evidence": "Exact two-point component in atan2(targetY-originY,targetX-originX); no coordinate units or gameplay direction enum. Float subtraction then double promotion remain exact.",
+      "observation_indices": [
+        124
+      ],
+      "declared_types": [
+        "float"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetDirectionSequence",
+      "scope": "param:WorldMap_GetDirectionSequence",
+      "old": "d",
+      "new": "originY",
+      "evidence": "Exact two-point component in atan2(targetY-originY,targetX-originX); no coordinate units or gameplay direction enum. Float subtraction then double promotion remain exact.",
+      "observation_indices": [
+        125
+      ],
+      "declared_types": [
+        "float"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetDirectionSequence",
+      "scope": "local:WorldMap_GetDirectionSequence:line9",
+      "old": "ang",
+      "new": "angle",
+      "evidence": "Original atan2 result narrowed to float before interval comparisons.",
+      "observation_indices": [
+        127
+      ],
+      "declared_types": [
+        "float"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetDirectionSequence",
+      "scope": "local:WorldMap_GetDirectionSequence:line10",
+      "old": "lo",
+      "new": "sectorLowerBound",
+      "evidence": "Existing float lower bound advanced by rawstep; seven intervals and fallback index7 remain.",
+      "observation_indices": [
+        128
+      ],
+      "declared_types": [
+        "float"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetDirectionSequence",
+      "scope": "local:WorldMap_GetDirectionSequence:line12",
+      "old": "t1",
+      "new": "deltaY",
+      "evidence": "Original float Y subtraction stored in double; no precision repair.",
+      "observation_indices": [
+        130
+      ],
+      "declared_types": [
+        "double"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetDirectionSequence",
+      "scope": "local:WorldMap_GetDirectionSequence:line13",
+      "old": "t2",
+      "new": "deltaX",
+      "evidence": "Original float X subtraction stored in double; no precision repair.",
+      "observation_indices": [
+        131
+      ],
+      "declared_types": [
+        "double"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_GetDirectionSequence",
+      "scope": "local:WorldMap_GetDirectionSequence:line21",
+      "old": "hi",
+      "new": "sectorUpperBound",
+      "evidence": "Existing step+lower bound, exclusive upper comparison; rounding and fallback retained.",
+      "observation_indices": [
+        132
+      ],
+      "declared_types": [
+        "float"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "type",
+      "old": "P",
+      "new": "WorldMapCursorPositionAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        136
+      ],
+      "declared_types": [
+        "struct P"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "type",
+      "old": "S",
+      "new": "WorldMapCursorInputAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        147
+      ],
+      "declared_types": [
+        "struct S"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "field:S.ox",
+      "old": "ox",
+      "new": "scrollOffsetX",
+      "evidence": "Whole signed32+0xec is subtracted to form relative cursor coordinate before raw edge checks; certified matching axis clamp uses the same word. No unit/bounds fix.",
+      "observation_indices": [
+        138
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "field:S.oy",
+      "old": "oy",
+      "new": "scrollOffsetY",
+      "evidence": "Whole signed32+0xf0 is subtracted to form relative cursor coordinate before raw edge checks; certified matching axis clamp uses the same word. No unit/bounds fix.",
+      "observation_indices": [
+        139
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "field:S.p",
+      "old": "p",
+      "new": "cursor",
+      "evidence": "Whole+0x1bc pointer; only existing signed32 x/y fields are changed. Source view/pointer assumptions remain.",
+      "observation_indices": [
+        141
+      ],
+      "declared_types": [
+        "P *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "field:S.cnt",
+      "old": "cnt",
+      "new": "areaSelectionCount",
+      "evidence": "Whole signed32 count at+0x8874 bounds the cycle branch; zero is checked only on that path. The first-entry reset path is still unchecked and sel[0x400] stays raw.",
+      "observation_indices": [
+        145
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "field:S.cur",
+      "old": "cur",
+      "new": "areaSelectionIndex",
+      "evidence": "Whole signed32 index at+0x8878 selects signed area IDs from the existing raw selection span; wrap/reset and unchecked count/index cases unchanged.",
+      "observation_indices": [
+        146
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "param:WorldMap_HandleCursorInput",
+      "old": "a",
+      "new": "directionKeys",
+      "evidence": "Raw40/80/10/20 direction bits move the cursor; no input-source enum or key-policy repair.",
+      "observation_indices": [
+        150
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "param:WorldMap_HandleCursorInput",
+      "old": "b",
+      "new": "cycleKeys",
+      "evidence": "Raw100/200 bits cycle the area-selection index, taking priority over other branches; signed count/wrap behavior unchanged.",
+      "observation_indices": [
+        151
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "param:WorldMap_HandleCursorInput",
+      "old": "c",
+      "new": "firstAreaInputBits",
+      "evidence": "Only rawmask2 selects sel[0] and resets the index; no assumption whether this operand originated as pad/touch flags, and no empty-list guard added.",
+      "observation_indices": [
+        152
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "local:WorldMap_HandleCursorInput:line42",
+      "old": "p",
+      "new": "cursor",
+      "evidence": "Separate lexical-block alias of exact cursor pointer; four declarations remain distinct identities.",
+      "observation_indices": [
+        153
+      ],
+      "declared_types": [
+        "P *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "local:WorldMap_HandleCursorInput:line48",
+      "old": "p",
+      "new": "cursor",
+      "evidence": "Separate lexical-block alias of exact cursor pointer; four declarations remain distinct identities.",
+      "observation_indices": [
+        155
+      ],
+      "declared_types": [
+        "P *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "local:WorldMap_HandleCursorInput:line55",
+      "old": "p",
+      "new": "cursor",
+      "evidence": "Separate lexical-block alias of exact cursor pointer; four declarations remain distinct identities.",
+      "observation_indices": [
+        157
+      ],
+      "declared_types": [
+        "P *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "local:WorldMap_HandleCursorInput:line61",
+      "old": "p",
+      "new": "cursor",
+      "evidence": "Separate lexical-block alias of exact cursor pointer; four declarations remain distinct identities.",
+      "observation_indices": [
+        159
+      ],
+      "declared_types": [
+        "P *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "local:WorldMap_HandleCursorInput:line43",
+      "old": "d",
+      "new": "relativeY",
+      "evidence": "Separate existing cursor-minus-scroll component used by raw edge comparison; fixed-point scale and unchecked signed arithmetic unchanged.",
+      "observation_indices": [
+        154
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "local:WorldMap_HandleCursorInput:line49",
+      "old": "d",
+      "new": "relativeY",
+      "evidence": "Separate existing cursor-minus-scroll component used by raw edge comparison; fixed-point scale and unchecked signed arithmetic unchanged.",
+      "observation_indices": [
+        156
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "local:WorldMap_HandleCursorInput:line56",
+      "old": "d",
+      "new": "relativeX",
+      "evidence": "Separate existing cursor-minus-scroll component used by raw edge comparison; fixed-point scale and unchecked signed arithmetic unchanged.",
+      "observation_indices": [
+        158
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_HandleCursorInput",
+      "scope": "local:WorldMap_HandleCursorInput:line62",
+      "old": "d",
+      "new": "relativeX",
+      "evidence": "Separate existing cursor-minus-scroll component used by raw edge comparison; fixed-point scale and unchecked signed arithmetic unchanged.",
+      "observation_indices": [
+        160
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_IsMenuButtonTouched",
+      "scope": "type",
+      "old": "S174",
+      "new": "WorldMapMenuButtonAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        161,
+        164
+      ],
+      "declared_types": [
+        "",
+        "struct S174"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_IsMenuButtonTouched",
+      "scope": "type",
+      "old": "G",
+      "new": "WorldMapMenuButtonContextAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        165,
+        168
+      ],
+      "declared_types": [
+        "",
+        "struct G"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_IsMenuButtonTouched",
+      "scope": "field:G.p174",
+      "old": "p174",
+      "new": "menuButton",
+      "evidence": "Whole pointer at+0x174 supplies the existing menu hit-test region+0x7c. Its unused declared four-byte f7c is not renamed: actual receiver reads a wider hit-rectangle set, so no whole array/class extent claim.",
+      "observation_indices": [
+        167
+      ],
+      "declared_types": [
+        "S174 *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_IsMenuButtonTouched",
+      "scope": "local:WorldMap_IsMenuButtonTouched:line11",
+      "old": "a",
+      "new": "touchX",
+      "evidence": "Existing u8 position is used only after valid Touch_GetPos return; invalid-return write behavior is not broadened.",
+      "observation_indices": [
+        175
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_IsMenuButtonTouched",
+      "scope": "local:WorldMap_IsMenuButtonTouched:line11",
+      "old": "b",
+      "new": "touchY",
+      "evidence": "Existing valid touch Y byte, forwarded unchanged to hit search.",
+      "observation_indices": [
+        176
+      ],
+      "declared_types": [
+        "u8"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_IsMenuButtonTouched",
+      "scope": "local:WorldMap_IsMenuButtonTouched:line12",
+      "old": "p",
+      "new": "menuButton",
+      "evidence": "Whole pointer null-gated before touching its existing+0x7c hit-set region; no whole object allocation/extent promise.",
+      "observation_indices": [
+        177
+      ],
+      "declared_types": [
+        "S174 *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "type",
+      "old": "O",
+      "new": "WorldMapAreaTextAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        178,
+        182
+      ],
+      "declared_types": [
+        "",
+        "struct O"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "type",
+      "old": "G",
+      "new": "WorldMapAreaInfoAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        183,
+        194
+      ],
+      "declared_types": [
+        "",
+        "struct G"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "field:O.b22",
+      "old": "b22",
+      "new": "visible",
+      "evidence": "Whole unsigned one-bit element+8 bit22 matches certified UiElement_SetVisibleWithChildren exact flag; only UiElement_FindById results receive member accesses. Existing Text_GetNextSegment O* declaration and mixed local a remain unchanged.",
+      "observation_indices": [
+        181
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "field:G.h100",
+      "old": "h100",
+      "new": "cursorAreaId",
+      "evidence": "Whole signed16 area ID used by the cursor-label and message lookup path; raw0/sentinel/range behavior unchanged.",
+      "observation_indices": [
+        185
+      ],
+      "declared_types": [
+        "s16"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "field:G.h104",
+      "old": "h104",
+      "new": "cachedAreaId",
+      "evidence": "Whole signed16 last-processed comparison cache. It can be forced to current-1 and updated before availability/creation succeeds; not a displayed/valid-area guarantee.",
+      "observation_indices": [
+        187
+      ],
+      "declared_types": [
+        "s16"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "field:G.f168",
+      "old": "f168",
+      "new": "areaInfoPanel",
+      "evidence": "Whole pointer at+0x168 supplies three text elements and is passed to certified area-panel visibility wrapper; no whole panel class/layout claim.",
+      "observation_indices": [
+        189
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "field:G.h837c",
+      "old": "h837c",
+      "new": "areaLabelId",
+      "evidence": "Whole signed16 label ID/sentinel used by the existing creation guard; constructor returns ID via original per-TU width. No allocation/display success promise.",
+      "observation_indices": [
+        191
+      ],
+      "declared_types": [
+        "s16"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "field:G.b8393",
+      "old": "b8393",
+      "new": "areaPanelVisibilityRequest",
+      "evidence": "Whole signedbyte is set1 with this routine visibility request1 and set0 before its conditional request0; records request state,not completed visibility or a whole-global invariant.",
+      "observation_indices": [
+        193
+      ],
+      "declared_types": [
+        "s8"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "local:WorldMap_UpdateCursorAreaInfo:line30",
+      "old": "g",
+      "new": "worldMap",
+      "evidence": "Existing context alias with original reloads intact.",
+      "observation_indices": [
+        196
+      ],
+      "declared_types": [
+        "G *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "local:WorldMap_UpdateCursorAreaInfo:line31",
+      "old": "r7",
+      "new": "messageText",
+      "evidence": "Exact Msg_GetString encoded-text pointer; segment parsing and shared third operand stay original.",
+      "observation_indices": [
+        197
+      ],
+      "declared_types": [
+        "void *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "local:WorldMap_UpdateCursorAreaInfo:line33",
+      "old": "v",
+      "new": "messageId",
+      "evidence": "Existing area ID+0x7d00 message selector with original u16 narrowing.",
+      "observation_indices": [
+        199
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "local:WorldMap_UpdateCursorAreaInfo:line34",
+      "old": "c",
+      "new": "thirdTextElement",
+      "evidence": "UiElement_FindById ID6 result for third text segment/clear; no text content classification.",
+      "observation_indices": [
+        200
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "local:WorldMap_UpdateCursorAreaInfo:line35",
+      "old": "b",
+      "new": "secondTextElement",
+      "evidence": "UiElement_FindById ID5 result for second text segment/clear; no content guarantee.",
+      "observation_indices": [
+        201
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "local:WorldMap_UpdateCursorAreaInfo:line36",
+      "old": "id",
+      "new": "areaId",
+      "evidence": "Local copy of existing signed cursor area ID; no availability/range promise.",
+      "observation_indices": [
+        202
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "type",
+      "old": "O",
+      "new": "WorldMapNodeTextElementAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        206
+      ],
+      "declared_types": [
+        "struct O"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "type",
+      "old": "Buf",
+      "new": "WorldMapNodeLabelInputAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        212
+      ],
+      "declared_types": [
+        "struct Buf"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "type",
+      "old": "S",
+      "new": "WorldMapNodeInfoAccess",
+      "evidence": "Private per-file access view only; exact existing widths, order, signedness, gaps, partial arrays and foreign prototype uses remain. No whole global, original class/TU or pointee extent is inferred.",
+      "observation_indices": [
+        224
+      ],
+      "declared_types": [
+        "struct S"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "field:O.f",
+      "old": "f",
+      "new": "visible",
+      "evidence": "Whole unsigned element+8 bit22 matches exact UiElement_SetVisibleWithChildren bit. The first element is set1 even if text is null; this is not a hasText predicate.",
+      "observation_indices": [
+        205
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "field:Buf.a",
+      "old": "a",
+      "new": "horizontalAnchor",
+      "evidence": "Whole signed16 input copies to text-object fa, then horizontal alignment subtracts line width or half width. No pixel units or reinterpretation of second s16/gaps.",
+      "observation_indices": [
+        207
+      ],
+      "declared_types": [
+        "s16"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "field:Buf.w",
+      "old": "w",
+      "new": "horizontalAlignment",
+      "evidence": "Whole original signed32+0x154 carrier copies into the receiver signed3-bit selector; only raw0/1/2 branches adjust horizontal placement. Truncation,unknown codes and per-TU signedness remain; no enum/type repair.",
+      "observation_indices": [
+        210
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "field:S.cur",
+      "old": "cur",
+      "new": "nodeIndex",
+      "evidence": "Whole signed16 current relative node index; negative path remains distinct, no range validity.",
+      "observation_indices": [
+        214
+      ],
+      "declared_types": [
+        "s16"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "field:S.prev",
+      "old": "prev",
+      "new": "cachedNodeIndex",
+      "evidence": "Whole signed16 cache updated before label/text processing and reset-1 on negative current index; not displayed/success guarantee.",
+      "observation_indices": [
+        215
+      ],
+      "declared_types": [
+        "s16"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "field:S.obj",
+      "old": "obj",
+      "new": "nodeInfoPanel",
+      "evidence": "Whole pointer+0x164 supplies four elements and is passed through certified node-panel visibility wrapper; no whole window extent.",
+      "observation_indices": [
+        217
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "field:S.f390",
+      "old": "f390",
+      "new": "nodePanelVisibilityRequest",
+      "evidence": "Whole signedbyte set1 with request1 and set0 only under existing nonzero gate with request0; no completed visibility/global invariant. Rawf392 remains unnamed.",
+      "observation_indices": [
+        219
+      ],
+      "declared_types": [
+        "s8"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "param:WorldMap_UpdateNodeInfoPanel",
+      "old": "p",
+      "new": "nodeRangeEntry",
+      "evidence": "Original u8* points to the certified RunAreaMap eight-byte range entry; byte1 supplies global-node offset for relative current index. Other bytes/whole extent and source type unchanged.",
+      "observation_indices": [
+        242
+      ],
+      "declared_types": [
+        "u8 *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "param:WorldMap_UpdateNodeInfoPanel",
+      "old": "x",
+      "new": "loadTaskContext",
+      "evidence": "Original u32 carrier is passed unchanged to LoadNodeGraTexture, whose actual callback-wait view reads+0xc. RunAreaMap passes its task context; no pointer/prototype repair and its unused third call operand remains.",
+      "observation_indices": [
+        243
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "local:WorldMap_UpdateNodeInfoPanel:line27",
+      "old": "id",
+      "new": "labelMessageId",
+      "evidence": "Existing node ID+0x1388 selector with conditional raw replacement, then u16/s16 narrowing.",
+      "observation_indices": [
+        246
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "local:WorldMap_UpdateNodeInfoPanel:line28",
+      "old": "id2",
+      "new": "infoMessageId",
+      "evidence": "Existing message selector from raw lookup/sentinel fallback; no content or localization taxonomy.",
+      "observation_indices": [
+        247
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "local:WorldMap_UpdateNodeInfoPanel:line29",
+      "old": "t",
+      "new": "textSegment",
+      "evidence": "Existing u32 text pointer carrier iterated through segment parser; no pointer-type repair.",
+      "observation_indices": [
+        248
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "local:WorldMap_UpdateNodeInfoPanel:line30",
+      "old": "q",
+      "new": "nodeId",
+      "evidence": "Exact relative node index+range entry byte1; raw29 conditional and low8 lookup narrowing unchanged.",
+      "observation_indices": [
+        249
+      ],
+      "declared_types": [
+        "s32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "local:WorldMap_UpdateNodeInfoPanel:line31",
+      "old": "o1",
+      "new": "firstTextElement",
+      "evidence": "First element IDb; flag set even on null text, so no has-text guarantee.",
+      "observation_indices": [
+        250
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "local:WorldMap_UpdateNodeInfoPanel:line32",
+      "old": "o2",
+      "new": "secondTextElement",
+      "evidence": "Element IDe for next segment, with exact visibility/setter behavior.",
+      "observation_indices": [
+        251
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "local:WorldMap_UpdateNodeInfoPanel:line33",
+      "old": "o3",
+      "new": "thirdTextElement",
+      "evidence": "Element IDf for next segment, original nil behavior retained.",
+      "observation_indices": [
+        252
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "local:WorldMap_UpdateNodeInfoPanel:line34",
+      "old": "o4",
+      "new": "fourthTextElement",
+      "evidence": "Element ID10 for next segment, no layout/content inference.",
+      "observation_indices": [
+        253
+      ],
+      "declared_types": [
+        "O *"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "local:WorldMap_UpdateNodeInfoPanel:line35",
+      "old": "r",
+      "new": "messageLookupResult",
+      "evidence": "Raw helper result tested againstffff and used in message-offset arithmetic; no underlying property/enum identity inferred.",
+      "observation_indices": [
+        254
+      ],
+      "declared_types": [
+        "u32"
+      ]
+    },
+    {
+      "function_symbol": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "local:WorldMap_UpdateNodeInfoPanel:line36",
+      "old": "buf",
+      "new": "labelInput",
+      "evidence": "Existing partial0x160-byte input view initialized by certified initializer and passed through original hidden-r0 construction chain; all unclassified members remain.",
+      "observation_indices": [
+        255
+      ],
+      "declared_types": [
+        "Buf"
+      ]
+    }
+  ],
+  "primary": 127,
+  "categories": {
+    "type": 17,
+    "field": 32,
+    "local": 68,
+    "param": 10
+  },
+  "associated_physical_tags": 4,
+  "observations": 256,
+  "selected_observations": 131,
+  "retained": 125,
+  "productive": [
+    "WorldMap_AddAreaMapTouchDirectionKeys",
+    "WorldMap_AddTouchDirectionKeys",
+    "WorldMap_ClampAreaCursor",
+    "WorldMap_ClampScrollOffsetToCursor",
+    "WorldMap_CreateCursorAreaLabel",
+    "WorldMap_FaceMarkerTowardCursor",
+    "WorldMap_GetAreaAt",
+    "WorldMap_GetDirectionSequence",
+    "WorldMap_HandleCursorInput",
+    "WorldMap_IsMenuButtonTouched",
+    "WorldMap_UpdateCursorAreaInfo",
+    "WorldMap_UpdateNodeInfoPanel"
+  ],
+  "noops": [],
+  "scope_limits": [
+    "Only own exact declarations; all foreign formal names,types/prototypes/ABI/control/layout/expressions unchanged.",
+    "Raw map[1],sel[0x400],f7c[4],Buf.b/tails,unused members and mixed cursor-info a/sp0 remain unchanged.",
+    "Bit22 is exact UiElement flag,not hasText; signed request bytes record local requests,not render completion.",
+    "Buf horizontalAlignment is original signed32carrier narrowed to signed3bits by receiver; unknown numeric codes retained.",
+    "WorldMap_UpdateNodeInfoPanel retains u32 task carrier and RunAreaMap surplus third operand; label zero-C-operand helper preserves physicalr0.",
+    "Direction bounds float/double rounding,fallback7,signed coordinate/modulo/index behavior,valid-touch-only use and missing bounds remain exact.",
+    "Direction-sequence field is per-file writer role; area-map phases also directly write raw0/1 to same storage. No whole-global invariant."
+  ]
+}

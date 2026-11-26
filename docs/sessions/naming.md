@@ -3,27 +3,22 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main 0715f630. Sprite and unit-list Scope58 landed with
-187 exact identifier edits across twelve sources and all 20 OV011
-data exports verified (ffc653a5). The ROM matches byte for byte.
+Latest main 53497664. Twelve OV011 and five OV003 function names
+landed. The byte-identical ROM gate verified 34 C source hashes,
+17 function bounds, and 79 data exports (0359ac05).
 
-The preceding gates at 2f696356 and 2e4b8155 landed 99 Party Menu
-bindings and 23 function names (7470fda9 and fde0ea36). The helper
-projection verified 55 C sources and 23 function bounds. The old
-linked-window hide drop stays beside its additive acceptance.
+Current landed coverage is 3738/9961 named symbols, 3713 registry
+entries, 3328 canonical rows (3233 accepts and 95 drops), and
+8729 scoped bindings across 53 maps.
 
-Live coverage is 3721/9961 named symbols, 3696 registry entries,
-3311 canonical rows (3216 accepts and 95 drops), and 8729 scoped
-bindings across 53 maps.
+World Map cursor scope has 127 reviewed and applied bindings in
+twelve files. All 470 edits matched token, AST, and native checks
+(1c415051). The map awaits the next ROM gate.
 
-Seventeen function names are applied and await the ROM gate.
-Twelve OV011 names verified in 25 C files (5bdce072), and five
-OV003 names verified in nine C files (b38b2829). The 34 C files
-are distinct and the nine World Map holds remain archived.
-
-The World Map cursor map has 127 proposed bindings, with 470
-scratch edits verified in twelve files (3c1321d3). Independent
-review is underway. Exact linked bounds cover 59 OV003 data exports.
+The World Map data cohort has 36 proposed key-storage names and
+one held depth-table owner. Exact linked storage and the sixteen
+old canonical drops are under independent review. OV011 Helpers05
+scope investigation is underway.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

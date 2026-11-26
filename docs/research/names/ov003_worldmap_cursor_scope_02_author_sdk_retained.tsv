@@ -1,0 +1,126 @@
+function_symbol	scope	old	type	decision	reason
+WorldMap_AddAreaMapTouchDirectionKeys	field:P.pad0	pad0	u8[4]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddAreaMapTouchDirectionKeys	field:P.x	x	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddAreaMapTouchDirectionKeys	field:P.y	y	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddAreaMapTouchDirectionKeys	field:S.pad0	pad0	u8[280]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddAreaMapTouchDirectionKeys	field:S.pad1	pad1	u8[156]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddAreaMapTouchDirectionKeys	param:Touch_GetPos	x	u8 *	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_AddAreaMapTouchDirectionKeys	param:Touch_GetPos	y	u8 *	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_AddAreaMapTouchDirectionKeys	param:HitRects_HasOtherHitAt	a	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_AddAreaMapTouchDirectionKeys	param:HitRects_HasOtherHitAt	x	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_AddAreaMapTouchDirectionKeys	param:HitRects_HasOtherHitAt	y	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_AddAreaMapTouchDirectionKeys	param:WorldMap_AddAreaMapTouchDirectionKeys	flags	u16	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddAreaMapTouchDirectionKeys	local:WorldMap_AddAreaMapTouchDirectionKeys:line12	x	u8	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddAreaMapTouchDirectionKeys	local:WorldMap_AddAreaMapTouchDirectionKeys:line13	y	u8	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddAreaMapTouchDirectionKeys	local:WorldMap_AddAreaMapTouchDirectionKeys:line17	ax	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddAreaMapTouchDirectionKeys	local:WorldMap_AddAreaMapTouchDirectionKeys:line18	ay	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddAreaMapTouchDirectionKeys	local:WorldMap_AddAreaMapTouchDirectionKeys:line19	cx	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddAreaMapTouchDirectionKeys	local:WorldMap_AddAreaMapTouchDirectionKeys:line20	cy	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddAreaMapTouchDirectionKeys	local:WorldMap_AddAreaMapTouchDirectionKeys:line23	l	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddAreaMapTouchDirectionKeys	local:WorldMap_AddAreaMapTouchDirectionKeys:line24	t	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddTouchDirectionKeys	field:P.pad0	pad0	u8[4]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddTouchDirectionKeys	field:P.x	x	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddTouchDirectionKeys	field:P.y	y	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddTouchDirectionKeys	field:S.pad0	pad0	u8[236]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddTouchDirectionKeys	field:S.pad1	pad1	u8[200]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddTouchDirectionKeys	param:Touch_GetPos	x	u8 *	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_AddTouchDirectionKeys	param:Touch_GetPos	y	u8 *	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_AddTouchDirectionKeys	param:HitRects_HasOtherHitAt	a	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_AddTouchDirectionKeys	param:HitRects_HasOtherHitAt	x	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_AddTouchDirectionKeys	param:HitRects_HasOtherHitAt	y	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_AddTouchDirectionKeys	param:WorldMap_AddTouchDirectionKeys	flags	u16	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddTouchDirectionKeys	local:WorldMap_AddTouchDirectionKeys:line12	x	u8	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddTouchDirectionKeys	local:WorldMap_AddTouchDirectionKeys:line13	y	u8	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddTouchDirectionKeys	local:WorldMap_AddTouchDirectionKeys:line19	dx	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddTouchDirectionKeys	local:WorldMap_AddTouchDirectionKeys:line20	dy	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddTouchDirectionKeys	local:WorldMap_AddTouchDirectionKeys:line21	cx	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddTouchDirectionKeys	local:WorldMap_AddTouchDirectionKeys:line22	cy	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddTouchDirectionKeys	local:WorldMap_AddTouchDirectionKeys:line23	l	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_AddTouchDirectionKeys	local:WorldMap_AddTouchDirectionKeys:line24	t	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_ClampAreaCursor	local:WorldMap_ClampAreaCursor:line6	x	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_ClampAreaCursor	local:WorldMap_ClampAreaCursor:line7	y	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_CreateCursorAreaLabel	param:func_020cad30	a	s32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_CreateCursorAreaLabel	param:func_0204d684	a	u16	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_CreateCursorAreaLabel	param:func_0204d684	b	void *	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_CreateCursorAreaLabel	param:func_0204c7f0	a	void *	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_FaceMarkerTowardCursor	field:O.p0	p0	u8[4]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_FaceMarkerTowardCursor	field:O.x	x	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_FaceMarkerTowardCursor	field:O.y	y	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_FaceMarkerTowardCursor	field:G.pad	pad	u8[444]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_FaceMarkerTowardCursor	field:G.pad2	pad2	u8[276]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_FaceMarkerTowardCursor	param:WorldMap_GetDirectionSequence	a	float	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_FaceMarkerTowardCursor	param:WorldMap_GetDirectionSequence	b	float	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_FaceMarkerTowardCursor	param:WorldMap_GetDirectionSequence	c	float	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_FaceMarkerTowardCursor	param:WorldMap_GetDirectionSequence	d	float	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_GetAreaAt	field:M.w	w	s16	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_GetAreaAt	field:M.h	h	s16	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_GetAreaAt	field:M.pad	pad	s16	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_GetAreaAt	field:M.map	map	u8[1]	retain	Nominal/partial backing span lacks complete whole-field interpretation; preserve original array and every tail byte.
+WorldMap_GetAreaAt	field:St.pad	pad	u8[212]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_GetAreaAt	param:WorldMap_GetAreaAt	x	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_GetAreaAt	param:WorldMap_GetAreaAt	y	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_GetAreaAt	local:WorldMap_GetAreaAt:line8	hx	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_GetAreaAt	local:WorldMap_GetAreaAt:line8	hy	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_GetDirectionSequence	param:atan2	a	double	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_GetDirectionSequence	param:atan2	b	double	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_GetDirectionSequence	local:WorldMap_GetDirectionSequence:line8	step	float	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_GetDirectionSequence	local:WorldMap_GetDirectionSequence:line11	i	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_HandleCursorInput	field:P.pad0	pad0	u8[4]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_HandleCursorInput	field:P.x	x	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_HandleCursorInput	field:P.y	y	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_HandleCursorInput	field:S.pad0	pad0	u8[236]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_HandleCursorInput	field:S.pad1	pad1	u8[200]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_HandleCursorInput	field:S.pad2	pad2	u8[33460]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_HandleCursorInput	field:S.sel	sel	s8[1024]	retain	Nominal/partial backing span lacks complete whole-field interpretation; preserve original array and every tail byte.
+WorldMap_HandleCursorInput	field:S.pad3	pad3	u8[0]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_HandleCursorInput	param:WorldMap_MoveCursorToArea	a	s32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_HandleCursorInput	param:WorldMap_PlaySound	a	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_IsMenuButtonTouched	field:S174.pad	pad	u8[124]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_IsMenuButtonTouched	field:S174.f7c	f7c	u8[4]	retain	Nominal/partial backing span lacks complete whole-field interpretation; preserve original array and every tail byte.
+WorldMap_IsMenuButtonTouched	field:G.pad	pad	u8[372]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_IsMenuButtonTouched	param:Touch_GetPos	a	u8 *	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_IsMenuButtonTouched	param:Touch_GetPos	b	u8 *	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_IsMenuButtonTouched	param:HitRects_FindAt	p	void *	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_IsMenuButtonTouched	param:HitRects_FindAt	a	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_IsMenuButtonTouched	param:HitRects_FindAt	b	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_IsMenuButtonTouched	param:HitRects_FindAt	c	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateCursorAreaInfo	field:O.pad0	pad0	u8[8]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateCursorAreaInfo	field:O.lo	lo	u32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateCursorAreaInfo	field:G.pad0	pad0	u8[256]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateCursorAreaInfo	field:G.h102	h102	s16	retain	Unknown/unused whole member role remains raw; no classification from nearby named fields.
+WorldMap_UpdateCursorAreaInfo	field:G.pad1	pad1	u8[98]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateCursorAreaInfo	field:G.pad2	pad2	u8[33296]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateCursorAreaInfo	field:G.pad3	pad3	u8[21]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateCursorAreaInfo	local:WorldMap_UpdateCursorAreaInfo:line29	a	O *	retain	Mixed UiElement pointer then encoded-text segment carrier; retain original instead of a single-role label.
+WorldMap_UpdateCursorAreaInfo	local:WorldMap_UpdateCursorAreaInfo:line32	sp0	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateNodeInfoPanel	field:O.pad0	pad0	u8[8]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateNodeInfoPanel	field:O.pad1	pad1	u32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateNodeInfoPanel	field:Buf.b	b	s16	retain	Second signed16 copies through to text-object state; no additional vertical renderer contract in this bounded pass,so keep raw.
+WorldMap_UpdateNodeInfoPanel	field:Buf.pad	pad	u8[336]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateNodeInfoPanel	field:Buf.pad2	pad2	u8[8]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateNodeInfoPanel	field:S.pad0	pad0	u8[264]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateNodeInfoPanel	field:S.pad1	pad1	u8[88]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateNodeInfoPanel	field:S.pad2	pad2	u8[33320]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateNodeInfoPanel	field:S.pad3	pad3	u8	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateNodeInfoPanel	field:S.f392	f392	u8	retain	Unknown/unused whole member role remains raw; no classification from nearby named fields.
+WorldMap_UpdateNodeInfoPanel	field:S.pad4	pad4	u8[217]	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateNodeInfoPanel	field:S.n	n	s32	retain	Unknown/unused whole member role remains raw; no classification from nearby named fields.
+WorldMap_UpdateNodeInfoPanel	param:WorldMap_DestroyNodeLabel	a	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	param:WorldMap_SetNodeInfoPanelVisible	v	s32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	param:WorldMap_LoadNodeGraTexture	a	s32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	param:WorldMap_LoadNodeGraTexture	b	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	param:func_0204d684	a	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	param:func_0204d684	b	Buf *	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	param:func_0204c7f0	b	Buf *	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	param:func_020f5a20	a	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	param:UiElement_FindById	a	u8 *	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	param:UiElement_FindById	b	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	param:Msg_GetString	a	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	param:Msg_GetString	b	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	param:Msg_GetString	c	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	param:UiText_SetString	o	O *	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	param:UiText_SetString	t	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	param:UiText_SetString	c	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	param:Text_GetNextSegment	t	u32	retain	Foreign prototype formal retained unchanged; no ABI/prototype cleanup.
+WorldMap_UpdateNodeInfoPanel	local:WorldMap_UpdateNodeInfoPanel:line24	cur	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.
+WorldMap_UpdateNodeInfoPanel	local:WorldMap_UpdateNodeInfoPanel:line25	prev	s32	retain	Existing useful coordinate/index/component or ambiguous/unused/raw declaration retained; foreign prototype operands are not local scope targets.

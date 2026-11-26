@@ -1,0 +1,1724 @@
+{
+  "status": "SOURCE_ARM32_NUMERIC_FIELD_PROOF_NO_COMPILER",
+  "fields": [
+    {
+      "owner": "WorldMap_AddAreaMapTouchDirectionKeys",
+      "scope": "field:S.p",
+      "old": "p",
+      "new": "cursor",
+      "record": "S",
+      "derived": {
+        "name": "p",
+        "offset": 444,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 151,
+        "declared_type": "P*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "parent_size": 448,
+      "evidence": "Whole existing pointer at+0x1bc. Certified MoveCursorToArea writes point-derived x/y at+4/+8; these routines only compute touch directions, with all null/range assumptions unchanged."
+    },
+    {
+      "owner": "WorldMap_AddAreaMapTouchDirectionKeys",
+      "scope": "field:S.px",
+      "old": "px",
+      "new": "areaOffsetX",
+      "record": "S",
+      "derived": {
+        "name": "px",
+        "offset": 280,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 108,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "parent_size": 448,
+      "evidence": "Whole signed32 additive translation at+0x118 used with cursor in this area-map view; same translation is subtracted when clamping. No pixel/camera policy or global invariant."
+    },
+    {
+      "owner": "WorldMap_AddAreaMapTouchDirectionKeys",
+      "scope": "field:S.py",
+      "old": "py",
+      "new": "areaOffsetY",
+      "record": "S",
+      "derived": {
+        "name": "py",
+        "offset": 284,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 116,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "parent_size": 448,
+      "evidence": "Whole signed32 additive translation at+0x11c used with cursor in this area-map view; same translation is subtracted when clamping. No pixel/camera policy or global invariant."
+    },
+    {
+      "owner": "WorldMap_AddTouchDirectionKeys",
+      "scope": "field:S.p",
+      "old": "p",
+      "new": "cursor",
+      "record": "S",
+      "derived": {
+        "name": "p",
+        "offset": 444,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 149,
+        "declared_type": "P*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "parent_size": 448,
+      "evidence": "Whole existing pointer at+0x1bc. Certified MoveCursorToArea writes point-derived x/y at+4/+8; these routines only compute touch directions, with all null/range assumptions unchanged."
+    },
+    {
+      "owner": "WorldMap_AddTouchDirectionKeys",
+      "scope": "field:S.ox",
+      "old": "ox",
+      "new": "scrollOffsetX",
+      "record": "S",
+      "derived": {
+        "name": "ox",
+        "offset": 236,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 107,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "parent_size": 448,
+      "evidence": "Whole signed32 scroll translation at+0xec subtracted from cursor; certified X/Y clamps rewrite this same word to keep the cursor within raw limits. Fixed-point arithmetic/types unchanged."
+    },
+    {
+      "owner": "WorldMap_AddTouchDirectionKeys",
+      "scope": "field:S.oy",
+      "old": "oy",
+      "new": "scrollOffsetY",
+      "record": "S",
+      "derived": {
+        "name": "oy",
+        "offset": 240,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 115,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "parent_size": 448,
+      "evidence": "Whole signed32 scroll translation at+0xf0 subtracted from cursor; certified X/Y clamps rewrite this same word to keep the cursor within raw limits. Fixed-point arithmetic/types unchanged."
+    },
+    {
+      "owner": "WorldMap_FaceMarkerTowardCursor",
+      "scope": "field:G.a",
+      "old": "a",
+      "new": "cursor",
+      "record": "G",
+      "derived": {
+        "name": "a",
+        "offset": 444,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 101,
+        "declared_type": "O*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 732,
+      "evidence": "Whole+0x1bc position pointer, with MoveCursorToArea producer proving cursor coordinates."
+    },
+    {
+      "owner": "WorldMap_FaceMarkerTowardCursor",
+      "scope": "field:G.b",
+      "old": "b",
+      "new": "marker",
+      "record": "G",
+      "derived": {
+        "name": "b",
+        "offset": 448,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 107,
+        "declared_type": "O*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 732,
+      "evidence": "Whole+0x1c0 position pointer used as origin for the marker-to-cursor direction; context swaps and no null checks remain."
+    },
+    {
+      "owner": "WorldMap_FaceMarkerTowardCursor",
+      "scope": "field:G.r",
+      "old": "r",
+      "new": "directionSequence",
+      "record": "G",
+      "derived": {
+        "name": "r",
+        "offset": 728,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 138,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 732,
+      "evidence": "Whole signed32 receives only the direction-sequence lookup result in this per-file routine; other phases may directly write raw values to the same global storage, so no global direction-only invariant."
+    },
+    {
+      "owner": "WorldMap_GetAreaAt",
+      "scope": "field:M.th",
+      "old": "th",
+      "new": "lookupSplitX",
+      "record": "M",
+      "derived": {
+        "name": "th",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 54,
+        "declared_type": "s16",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "M"
+      },
+      "parent_size": 42,
+      "evidence": "Whole signed16 threshold chooses tabA when half-coordinate X is below it, tabB otherwise; no threshold validation/format policy inferred."
+    },
+    {
+      "owner": "WorldMap_GetAreaAt",
+      "scope": "field:M.tabA",
+      "old": "tabA",
+      "new": "leftAreaIds",
+      "record": "M",
+      "derived": {
+        "name": "tabA",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 128,
+        "declaration_offset": 70,
+        "declared_type": "u8",
+        "array_count": 16,
+        "signed": false,
+        "nested": null,
+        "actual_record": "M"
+      },
+      "parent_size": 42,
+      "evidence": "Complete declared16-byte lookup addressed by value&0xf when X<lookupSplitX. No renamed trailing map payload or larger resource extent."
+    },
+    {
+      "owner": "WorldMap_GetAreaAt",
+      "scope": "field:M.tabB",
+      "old": "tabB",
+      "new": "rightAreaIds",
+      "record": "M",
+      "derived": {
+        "name": "tabB",
+        "offset": 24,
+        "bit_offset": 0,
+        "width_bits": 128,
+        "declaration_offset": 83,
+        "declared_type": "u8",
+        "array_count": 16,
+        "signed": false,
+        "nested": null,
+        "actual_record": "M"
+      },
+      "parent_size": 42,
+      "evidence": "Complete declared16-byte lookup addressed by value&0xf on the other threshold branch; raw lookup values and threshold semantics unchanged."
+    },
+    {
+      "owner": "WorldMap_GetAreaAt",
+      "scope": "field:St.m",
+      "old": "m",
+      "new": "areaLookup",
+      "record": "St",
+      "derived": {
+        "name": "m",
+        "offset": 212,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 143,
+        "declared_type": "M*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "St"
+      },
+      "parent_size": 216,
+      "evidence": "Whole existing pointer at+0xd4 supplies the exact width/height/lookup access; nominal map[1] and unknown larger payload remain raw."
+    },
+    {
+      "owner": "WorldMap_HandleCursorInput",
+      "scope": "field:S.ox",
+      "old": "ox",
+      "new": "scrollOffsetX",
+      "record": "S",
+      "derived": {
+        "name": "ox",
+        "offset": 236,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 107,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "parent_size": 34940,
+      "evidence": "Whole signed32+0xec is subtracted to form relative cursor coordinate before raw edge checks; certified matching axis clamp uses the same word. No unit/bounds fix."
+    },
+    {
+      "owner": "WorldMap_HandleCursorInput",
+      "scope": "field:S.oy",
+      "old": "oy",
+      "new": "scrollOffsetY",
+      "record": "S",
+      "derived": {
+        "name": "oy",
+        "offset": 240,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 115,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "parent_size": 34940,
+      "evidence": "Whole signed32+0xf0 is subtracted to form relative cursor coordinate before raw edge checks; certified matching axis clamp uses the same word. No unit/bounds fix."
+    },
+    {
+      "owner": "WorldMap_HandleCursorInput",
+      "scope": "field:S.p",
+      "old": "p",
+      "new": "cursor",
+      "record": "S",
+      "derived": {
+        "name": "p",
+        "offset": 444,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 149,
+        "declared_type": "P*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "parent_size": 34940,
+      "evidence": "Whole+0x1bc pointer; only existing signed32 x/y fields are changed. Source view/pointer assumptions remain."
+    },
+    {
+      "owner": "WorldMap_HandleCursorInput",
+      "scope": "field:S.cnt",
+      "old": "cnt",
+      "new": "areaSelectionCount",
+      "record": "S",
+      "derived": {
+        "name": "cnt",
+        "offset": 34932,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 230,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "parent_size": 34940,
+      "evidence": "Whole signed32 count at+0x8874 bounds the cycle branch; zero is checked only on that path. The first-entry reset path is still unchecked and sel[0x400] stays raw."
+    },
+    {
+      "owner": "WorldMap_HandleCursorInput",
+      "scope": "field:S.cur",
+      "old": "cur",
+      "new": "areaSelectionIndex",
+      "record": "S",
+      "derived": {
+        "name": "cur",
+        "offset": 34936,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 239,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "parent_size": 34940,
+      "evidence": "Whole signed32 index at+0x8878 selects signed area IDs from the existing raw selection span; wrap/reset and unchecked count/index cases unchanged."
+    },
+    {
+      "owner": "WorldMap_IsMenuButtonTouched",
+      "scope": "field:G.p174",
+      "old": "p174",
+      "new": "menuButton",
+      "record": "G",
+      "derived": {
+        "name": "p174",
+        "offset": 372,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 115,
+        "declared_type": "S174*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 376,
+      "evidence": "Whole pointer at+0x174 supplies the existing menu hit-test region+0x7c. Its unused declared four-byte f7c is not renamed: actual receiver reads a wider hit-rectangle set, so no whole array/class extent claim."
+    },
+    {
+      "owner": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "field:O.b22",
+      "old": "b22",
+      "new": "visible",
+      "record": "O",
+      "derived": {
+        "name": "b22",
+        "offset": 8,
+        "bit_offset": 22,
+        "width_bits": 1,
+        "declaration_offset": 134,
+        "declared_type": "u32",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "O"
+      },
+      "parent_size": 12,
+      "evidence": "Whole unsigned one-bit element+8 bit22 matches certified UiElement_SetVisibleWithChildren exact flag; only UiElement_FindById results receive member accesses. Existing Text_GetNextSegment O* declaration and mixed local a remain unchanged."
+    },
+    {
+      "owner": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "field:G.h100",
+      "old": "h100",
+      "new": "cursorAreaId",
+      "record": "G",
+      "derived": {
+        "name": "h100",
+        "offset": 256,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 191,
+        "declared_type": "s16",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 33684,
+      "evidence": "Whole signed16 area ID used by the cursor-label and message lookup path; raw0/sentinel/range behavior unchanged."
+    },
+    {
+      "owner": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "field:G.h104",
+      "old": "h104",
+      "new": "cachedAreaId",
+      "record": "G",
+      "derived": {
+        "name": "h104",
+        "offset": 260,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 211,
+        "declared_type": "s16",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 33684,
+      "evidence": "Whole signed16 last-processed comparison cache. It can be forced to current-1 and updated before availability/creation succeeds; not a displayed/valid-area guarantee."
+    },
+    {
+      "owner": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "field:G.f168",
+      "old": "f168",
+      "new": "areaInfoPanel",
+      "record": "G",
+      "derived": {
+        "name": "f168",
+        "offset": 360,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 249,
+        "declared_type": "u8*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 33684,
+      "evidence": "Whole pointer at+0x168 supplies three text elements and is passed to certified area-panel visibility wrapper; no whole panel class/layout claim."
+    },
+    {
+      "owner": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "field:G.h837c",
+      "old": "h837c",
+      "new": "areaLabelId",
+      "record": "G",
+      "derived": {
+        "name": "h837c",
+        "offset": 33660,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 288,
+        "declared_type": "s16",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 33684,
+      "evidence": "Whole signed16 label ID/sentinel used by the existing creation guard; constructor returns ID via original per-TU width. No allocation/display success promise."
+    },
+    {
+      "owner": "WorldMap_UpdateCursorAreaInfo",
+      "scope": "field:G.b8393",
+      "old": "b8393",
+      "new": "areaPanelVisibilityRequest",
+      "record": "G",
+      "derived": {
+        "name": "b8393",
+        "offset": 33683,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 328,
+        "declared_type": "s8",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "G"
+      },
+      "parent_size": 33684,
+      "evidence": "Whole signedbyte is set1 with this routine visibility request1 and set0 before its conditional request0; records request state,not completed visibility or a whole-global invariant."
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "field:O.f",
+      "old": "f",
+      "new": "visible",
+      "record": "O",
+      "derived": {
+        "name": "f",
+        "offset": 8,
+        "bit_offset": 22,
+        "width_bits": 1,
+        "declaration_offset": 67,
+        "declared_type": "u32",
+        "array_count": null,
+        "signed": false,
+        "nested": null,
+        "actual_record": "O"
+      },
+      "parent_size": 12,
+      "evidence": "Whole unsigned element+8 bit22 matches exact UiElement_SetVisibleWithChildren bit. The first element is set1 even if text is null; this is not a hasText predicate."
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "field:Buf.a",
+      "old": "a",
+      "new": "horizontalAnchor",
+      "record": "Buf",
+      "derived": {
+        "name": "a",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 100,
+        "declared_type": "s16",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "Buf"
+      },
+      "parent_size": 352,
+      "evidence": "Whole signed16 input copies to text-object fa, then horizontal alignment subtracts line width or half width. No pixel units or reinterpretation of second s16/gaps."
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "field:Buf.w",
+      "old": "w",
+      "new": "horizontalAlignment",
+      "record": "Buf",
+      "derived": {
+        "name": "w",
+        "offset": 340,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 133,
+        "declared_type": "s32",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "Buf"
+      },
+      "parent_size": 352,
+      "evidence": "Whole original signed32+0x154 carrier copies into the receiver signed3-bit selector; only raw0/1/2 branches adjust horizontal placement. Truncation,unknown codes and per-TU signedness remain; no enum/type repair."
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "field:S.cur",
+      "old": "cur",
+      "new": "nodeIndex",
+      "record": "S",
+      "derived": {
+        "name": "cur",
+        "offset": 264,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 208,
+        "declared_type": "s16",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "parent_size": 33904,
+      "evidence": "Whole signed16 current relative node index; negative path remains distinct, no range validity."
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "field:S.prev",
+      "old": "prev",
+      "new": "cachedNodeIndex",
+      "record": "S",
+      "derived": {
+        "name": "prev",
+        "offset": 266,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 217,
+        "declared_type": "s16",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "parent_size": 33904,
+      "evidence": "Whole signed16 cache updated before label/text processing and reset-1 on negative current index; not displayed/success guarantee."
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "field:S.obj",
+      "old": "obj",
+      "new": "nodeInfoPanel",
+      "record": "S",
+      "derived": {
+        "name": "obj",
+        "offset": 356,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 255,
+        "declared_type": "u8*",
+        "array_count": null,
+        "signed": null,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "parent_size": 33904,
+      "evidence": "Whole pointer+0x164 supplies four elements and is passed through certified node-panel visibility wrapper; no whole window extent."
+    },
+    {
+      "owner": "WorldMap_UpdateNodeInfoPanel",
+      "scope": "field:S.f390",
+      "old": "f390",
+      "new": "nodePanelVisibilityRequest",
+      "record": "S",
+      "derived": {
+        "name": "f390",
+        "offset": 33680,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 292,
+        "declared_type": "s8",
+        "array_count": null,
+        "signed": true,
+        "nested": null,
+        "actual_record": "S"
+      },
+      "parent_size": 33904,
+      "evidence": "Whole signedbyte set1 with request1 and set0 only under existing nonzero gate with request0; no completed visibility/global invariant. Rawf392 remains unnamed."
+    }
+  ],
+  "count": 32,
+  "record_parents": 12,
+  "all_record_layouts": {
+    "WorldMap_AddAreaMapTouchDirectionKeys": {
+      "P": {
+        "kind": "struct",
+        "size": 12,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 39,
+            "declared_type": "u8",
+            "array_count": 4,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "x",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 52,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "y",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 59,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      },
+      "S": {
+        "kind": "struct",
+        "size": 448,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 2240,
+            "declaration_offset": 91,
+            "declared_type": "u8",
+            "array_count": 280,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "px",
+            "offset": 280,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 108,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "py",
+            "offset": 284,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 116,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad1",
+            "offset": 288,
+            "bit_offset": 0,
+            "width_bits": 1248,
+            "declaration_offset": 127,
+            "declared_type": "u8",
+            "array_count": 156,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "p",
+            "offset": 444,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 151,
+            "declared_type": "P*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "WorldMap_AddTouchDirectionKeys": {
+      "P": {
+        "kind": "struct",
+        "size": 12,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 39,
+            "declared_type": "u8",
+            "array_count": 4,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "x",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 52,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "y",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 59,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      },
+      "S": {
+        "kind": "struct",
+        "size": 448,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1888,
+            "declaration_offset": 91,
+            "declared_type": "u8",
+            "array_count": 236,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "ox",
+            "offset": 236,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 107,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "oy",
+            "offset": 240,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 115,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad1",
+            "offset": 244,
+            "bit_offset": 0,
+            "width_bits": 1600,
+            "declaration_offset": 126,
+            "declared_type": "u8",
+            "array_count": 200,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "p",
+            "offset": 444,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 149,
+            "declared_type": "P*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "WorldMap_ClampAreaCursor": {},
+    "WorldMap_ClampScrollOffsetToCursor": {},
+    "WorldMap_CreateCursorAreaLabel": {},
+    "WorldMap_FaceMarkerTowardCursor": {
+      "O": {
+        "kind": "struct",
+        "size": 12,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "p0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 40,
+            "declared_type": "u8",
+            "array_count": 4,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "x",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 51,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "y",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 58,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      },
+      "G": {
+        "kind": "struct",
+        "size": 732,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 3552,
+            "declaration_offset": 86,
+            "declared_type": "u8",
+            "array_count": 444,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "a",
+            "offset": 444,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 101,
+            "declared_type": "O*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "b",
+            "offset": 448,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 107,
+            "declared_type": "O*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "pad2",
+            "offset": 452,
+            "bit_offset": 0,
+            "width_bits": 2208,
+            "declaration_offset": 113,
+            "declared_type": "u8",
+            "array_count": 276,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "r",
+            "offset": 728,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 138,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "WorldMap_GetAreaAt": {
+      "M": {
+        "kind": "struct",
+        "size": 42,
+        "alignment": 2,
+        "fields": [
+          {
+            "name": "w",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 40,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "h",
+            "offset": 2,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 47,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "th",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 54,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad",
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 62,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "tabA",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 128,
+            "declaration_offset": 70,
+            "declared_type": "u8",
+            "array_count": 16,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "tabB",
+            "offset": 24,
+            "bit_offset": 0,
+            "width_bits": 128,
+            "declaration_offset": 83,
+            "declared_type": "u8",
+            "array_count": 16,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "map",
+            "offset": 40,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 96,
+            "declared_type": "u8",
+            "array_count": 1,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "St": {
+        "kind": "struct",
+        "size": 216,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1696,
+            "declaration_offset": 129,
+            "declared_type": "u8",
+            "array_count": 212,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "m",
+            "offset": 212,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 143,
+            "declared_type": "M*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "WorldMap_GetDirectionSequence": {},
+    "WorldMap_HandleCursorInput": {
+      "P": {
+        "kind": "struct",
+        "size": 12,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 39,
+            "declared_type": "u8",
+            "array_count": 4,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "x",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 52,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "y",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 59,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      },
+      "S": {
+        "kind": "struct",
+        "size": 34940,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1888,
+            "declaration_offset": 91,
+            "declared_type": "u8",
+            "array_count": 236,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "ox",
+            "offset": 236,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 107,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "oy",
+            "offset": 240,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 115,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad1",
+            "offset": 244,
+            "bit_offset": 0,
+            "width_bits": 1600,
+            "declaration_offset": 126,
+            "declared_type": "u8",
+            "array_count": 200,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "p",
+            "offset": 444,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 149,
+            "declared_type": "P*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "pad2",
+            "offset": 448,
+            "bit_offset": 0,
+            "width_bits": 267680,
+            "declaration_offset": 159,
+            "declared_type": "u8",
+            "array_count": 33460,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "sel",
+            "offset": 33908,
+            "bit_offset": 0,
+            "width_bits": 8192,
+            "declaration_offset": 184,
+            "declared_type": "s8",
+            "array_count": 1024,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad3",
+            "offset": 34932,
+            "bit_offset": 0,
+            "width_bits": 0,
+            "declaration_offset": 203,
+            "declared_type": "u8",
+            "array_count": 0,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "cnt",
+            "offset": 34932,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 230,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "cur",
+            "offset": 34936,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 239,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "WorldMap_IsMenuButtonTouched": {
+      "S174": {
+        "kind": "struct",
+        "size": 128,
+        "alignment": 1,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 992,
+            "declaration_offset": 45,
+            "declared_type": "u8",
+            "array_count": 124,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f7c",
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 59,
+            "declared_type": "u8",
+            "array_count": 4,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "G": {
+        "kind": "struct",
+        "size": 376,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 2976,
+            "declaration_offset": 97,
+            "declared_type": "u8",
+            "array_count": 372,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "p174",
+            "offset": 372,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 115,
+            "declared_type": "S174*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "WorldMap_UpdateCursorAreaInfo": {
+      "O": {
+        "kind": "struct",
+        "size": 12,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 100,
+            "declared_type": "u8",
+            "array_count": 8,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "lo",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 22,
+            "declaration_offset": 117,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "b22",
+            "offset": 8,
+            "bit_offset": 22,
+            "width_bits": 1,
+            "declaration_offset": 134,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "G": {
+        "kind": "struct",
+        "size": 33684,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 2048,
+            "declaration_offset": 174,
+            "declared_type": "u8",
+            "array_count": 256,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h100",
+            "offset": 256,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 191,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "h102",
+            "offset": 258,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 201,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "h104",
+            "offset": 260,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 211,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad1",
+            "offset": 262,
+            "bit_offset": 0,
+            "width_bits": 784,
+            "declaration_offset": 224,
+            "declared_type": "u8",
+            "array_count": 98,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f168",
+            "offset": 360,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 249,
+            "declared_type": "u8*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "pad2",
+            "offset": 364,
+            "bit_offset": 0,
+            "width_bits": 266368,
+            "declaration_offset": 262,
+            "declared_type": "u8",
+            "array_count": 33296,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "h837c",
+            "offset": 33660,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 288,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad3",
+            "offset": 33662,
+            "bit_offset": 0,
+            "width_bits": 168,
+            "declaration_offset": 302,
+            "declared_type": "u8",
+            "array_count": 21,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "b8393",
+            "offset": 33683,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 328,
+            "declared_type": "s8",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      }
+    },
+    "WorldMap_UpdateNodeInfoPanel": {
+      "O": {
+        "kind": "struct",
+        "size": 12,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 39,
+            "declared_type": "u8",
+            "array_count": 8,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "pad1",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 22,
+            "declaration_offset": 52,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f",
+            "offset": 8,
+            "bit_offset": 22,
+            "width_bits": 1,
+            "declaration_offset": 67,
+            "declared_type": "u32",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "Buf": {
+        "kind": "struct",
+        "size": 352,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "a",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 100,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "b",
+            "offset": 2,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 107,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 2688,
+            "declaration_offset": 113,
+            "declared_type": "u8",
+            "array_count": 336,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "w",
+            "offset": 340,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 133,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad2",
+            "offset": 344,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 139,
+            "declared_type": "u8",
+            "array_count": 8,
+            "signed": false,
+            "nested": null
+          }
+        ]
+      },
+      "S": {
+        "kind": "struct",
+        "size": 33904,
+        "alignment": 4,
+        "fields": [
+          {
+            "name": "pad0",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 2112,
+            "declaration_offset": 191,
+            "declared_type": "u8",
+            "array_count": 264,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "cur",
+            "offset": 264,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 208,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "prev",
+            "offset": 266,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 217,
+            "declared_type": "s16",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad1",
+            "offset": 268,
+            "bit_offset": 0,
+            "width_bits": 704,
+            "declaration_offset": 230,
+            "declared_type": "u8",
+            "array_count": 88,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "obj",
+            "offset": 356,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 255,
+            "declared_type": "u8*",
+            "array_count": null,
+            "signed": null,
+            "nested": null
+          },
+          {
+            "name": "pad2",
+            "offset": 360,
+            "bit_offset": 0,
+            "width_bits": 266560,
+            "declaration_offset": 267,
+            "declared_type": "u8",
+            "array_count": 33320,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f390",
+            "offset": 33680,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 292,
+            "declared_type": "s8",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          },
+          {
+            "name": "pad3",
+            "offset": 33681,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 301,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "f392",
+            "offset": 33682,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 310,
+            "declared_type": "u8",
+            "array_count": null,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "pad4",
+            "offset": 33683,
+            "bit_offset": 0,
+            "width_bits": 1736,
+            "declaration_offset": 323,
+            "declared_type": "u8",
+            "array_count": 217,
+            "signed": false,
+            "nested": null
+          },
+          {
+            "name": "n",
+            "offset": 33900,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 350,
+            "declared_type": "s32",
+            "array_count": null,
+            "signed": true,
+            "nested": null
+          }
+        ]
+      }
+    }
+  },
+  "source_macro_definitions": 0,
+  "private_type_captures": []
+}

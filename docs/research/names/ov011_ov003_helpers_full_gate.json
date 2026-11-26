@@ -1,0 +1,538 @@
+{
+  "main": "53497664037b188d22763e8cc777cc874b91845f",
+  "baseline": "0715f6309fa426e25dff95260821bfbacad3bed6",
+  "land_session": 8451,
+  "land_exit": 0,
+  "byte_cmp_exit": 0,
+  "rom_sha1": "7ec7646c527be6af87e3c7ab0ed454f952842001",
+  "link_seconds": 41,
+  "functions_matched": 7626,
+  "matched_code_bytes": 1508502,
+  "source_pins": {
+    "src/ov011/MenuSpritePalette_PollTintTask.c": "7bdd8ec5d03f191bee2361261ffefbfcd17d7e0ca85dbe853994d0a7155af145",
+    "src/ov011/PartyMenu_HandleEquipmentMessage.c": "d9346eb5e05b79643bdeed3ec25cf4f6f71ec8848bd3e074c58307f26c1acb83",
+    "src/ov011/PartyMenu_HandleListMessage.c": "cab114e03d0ffdad6adf201f5a099f78c7e197830156241c0b40a6b687d7603f",
+    "src/ov011/PartyMenu_HandleUnitTypeListMessage.c": "17cf62cad54aefc1b7a92d52a1f19bac9e44c3eb3f27d68d4da89a626bdce15d",
+    "src/ov011/PartyMenu_PollCommandSelectionWindow.c": "f61b8487e71da78b5b6e19d8feced887b1f371a33d0901da924e5c4ebeadc4a9",
+    "src/ov011/PartyMenu_ProcessViewRequest.c": "e9c361ed9c6b493f73c1c2fc213f3e473af0adcad216a4c58f1420a8a2a8c87f",
+    "src/ov011/PartyMenu_HandleUnitEntryOverlayMessage.c": "95c22e630c45f4fff0685726a04b443ea62b88a4e7c2d0038533b6865dae358b",
+    "src/ov011/PartyMenu_HandleUnitRecordActionMessage.c": "8ff1919ed676dee48d166dd6b5e92f4729d9e2a14e360e6b5c5a3c7e78d9868a",
+    "src/ov011/PartyMenu_CreateSelectionWindow.c": "2ce8200ae9d4ef7211fae256c1e746f013567b3ba9f669fb27c338751600d2d8",
+    "src/ov011/PartyMenu_PollSelectionWindowState.c": "143bab116dabc1bca93042dc5d75de820cc9741f68df8848899943cd6d50a299",
+    "src/ov011/func_ov011_02133aa8.c": "f8178d5597c582298c2fc2e179bd82941508e116a37303b081829b096beceb09",
+    "src/ov011/PartyMenu_ApplyEquipmentReplacement.c": "c1603394a301ff68a32b5cff4f569f22e286586db615488bafcbcb2a55c02d53",
+    "src/ov011/PartyMenu_SizeListWindowToRows.c": "9c030e597ffcc15a695ed7aa798004980708cceb86f5b948243dab1ba1ff09a4",
+    "src/ov011/func_ov011_02134e98.c": "8695a9436865e36f4c3fef6f49e4d113542df527fb955e3b45946833381b470c",
+    "src/ov011/func_ov011_02135ba8.c": "44ec72abed2e36063252734cdea7de89f8956a92bd2529d7e98e29495ef063f0",
+    "src/ov011/func_ov011_02136648.c": "a540e078aa89ea8ed8b7b937755beef326e3190ff45f02e088de0473332fef02",
+    "src/ov011/PartyMenu_PrepareAbilityListWindow.c": "30277395777352819c959a030c1206f01566aa3098f72a9162115751d0da2f1c",
+    "src/ov011/PartyMenu_BuildUnitTypeRows.c": "a0e7c2c30ffefbb704e76c8f3c2ac3b9e8398b6ccd507c14d69128de7b71f1d9",
+    "src/ov011/func_ov011_0213ca74.c": "18a1e3d9c401b4e95c0e893c437ce68e0fe5bf4e6eaa7aed3ba13efd7061abea",
+    "src/ov011/func_ov011_0213d238.c": "263c872c213d31608435db1ac035837dc62418eeee61fa3cede31f2b234f1260",
+    "src/ov011/PartyMenu_CreateViewChoiceWindow.c": "bcce6071a113db999b75ad80bae243601e039e47139141df8afb27754cf456e3",
+    "src/ov011/PartyMenu_PollUnitCycleInput.c": "371bc1972f318d84461115ba6beed8c0535f2909deaab90f73f8a4ca9936be10",
+    "src/ov011/func_ov011_02140fc4.c": "ad7a3fa955ca40edde2f9cb68418e6a79b3fd32cfdc80a88aabc987a65c3143b",
+    "src/ov011/MenuUnitSprite_TransferStagedAnimation.c": "975dd73b7e0350486569fc98c98f3ebdcd03209330a652b83c65a1b994955075",
+    "src/ov011/MenuSpritePalette_PollTint.c": "a52b4db70e5befde461801ad3461e4dab5e44e7b5b93e1b2857b1a2c4ec32c9b",
+    "src/ov003/WorldMap_EnterAreaView.c": "ba00ace7faaf599082374ec9e6951539cb9d487db7165c29e5221ffce4e80814",
+    "src/ov003/WorldMap_Init.c": "ac762d7dd1e55fe3ce8f7c5e4f02423397b899efa69f28059b1e7bf5f7eed49b",
+    "src/ov003/WorldMap_RunAreaMap.c": "20270f5235a0bfebe98cc0a599d71c4f9f606194521e9d2c486b8a6172962fc4",
+    "src/ov003/WorldMap_HandleAreaLabelMessage.c": "fdd6ec163edf851b3ae7a8589ae1890f36d0fe3160b5ed787397d84bc450b0c0",
+    "src/ov003/WorldMap_HandleAreaViewOverlayMessage.c": "775871e04705a56e7bd15ab455eaf5026b0ea254510898d2732c07d180aee9a6",
+    "src/ov003/WorldMap_HasPendingNodeStateEffects.c": "509d84606cffdae5871da3860f0b6462b08c8142d42c265e4a6428fa71e8f0b5",
+    "src/ov003/WorldMap_PlayFlaggedMusicAndEffect.c": "8a3f35f7e1089760c27a09bc2efdb9803faeb4052bbc738c3536e98e78cb6dd2",
+    "src/ov003/func_ov003_02139e78.c": "42c6ebe9e459b7d1ed3f987c8ac735525693f2490ef07a588e23ea1ea0923fc6",
+    "src/ov003/WorldMap_HitTestSelectedNode.c": "835751f2e525f9d617056ae2d1b8d6fcb05e55f47b390daef4f46ebc4b601217"
+  },
+  "function_exports": {
+    "MenuSpritePalette_PollTint": [
+      "02142d54",
+      "000000a4",
+      "N"
+    ],
+    "MenuUnitSprite_TransferStagedAnimation": [
+      "02142c10",
+      "00000074",
+      "N"
+    ],
+    "PartyMenu_ApplyEquipmentReplacement": [
+      "02133d98",
+      "00000170",
+      "N"
+    ],
+    "PartyMenu_BuildUnitTypeRows": [
+      "0213bd20",
+      "000006e4",
+      "N"
+    ],
+    "PartyMenu_CreateSelectionWindow": [
+      "021336fc",
+      "00000150",
+      "N"
+    ],
+    "PartyMenu_CreateViewChoiceWindow": [
+      "0213e178",
+      "00000354",
+      "N"
+    ],
+    "PartyMenu_HandleUnitEntryOverlayMessage": [
+      "02132fc0",
+      "00000178",
+      "N"
+    ],
+    "PartyMenu_HandleUnitRecordActionMessage": [
+      "02133140",
+      "000005bc",
+      "N"
+    ],
+    "PartyMenu_PollSelectionWindowState": [
+      "0213384c",
+      "00000154",
+      "N"
+    ],
+    "PartyMenu_PollUnitCycleInput": [
+      "0213ea98",
+      "00000010",
+      "N"
+    ],
+    "PartyMenu_PrepareAbilityListWindow": [
+      "02137a00",
+      "000002cc",
+      "N"
+    ],
+    "PartyMenu_SizeListWindowToRows": [
+      "02134c58",
+      "0000013c",
+      "N"
+    ],
+    "WorldMap_HandleAreaLabelMessage": [
+      "02136128",
+      "0000012c",
+      "N"
+    ],
+    "WorldMap_HandleAreaViewOverlayMessage": [
+      "0213673c",
+      "00000114",
+      "N"
+    ],
+    "WorldMap_HasPendingNodeStateEffects": [
+      "021388c0",
+      "00000060",
+      "N"
+    ],
+    "WorldMap_HitTestSelectedNode": [
+      "0213d348",
+      "000000c0",
+      "N"
+    ],
+    "WorldMap_PlayFlaggedMusicAndEffect": [
+      "02139d40",
+      "00000138",
+      "N"
+    ]
+  },
+  "data_exports": {
+    "data_ov003_0213ec60": [
+      "0213ec60",
+      "00000098",
+      "N"
+    ],
+    "data_ov003_0213ed00": [
+      "0213ed00",
+      "00000008",
+      "N"
+    ],
+    "data_ov003_0213ed08": [
+      "0213ed08",
+      "00000008",
+      "N"
+    ],
+    "data_ov003_0213ed10": [
+      "0213ed10",
+      "00000008",
+      "N"
+    ],
+    "data_ov003_0213ed18": [
+      "0213ed18",
+      "00000008",
+      "N"
+    ],
+    "data_ov003_0213ed20": [
+      "0213ed20",
+      "00000008",
+      "N"
+    ],
+    "data_ov003_0213ed28": [
+      "0213ed28",
+      "00000008",
+      "N"
+    ],
+    "data_ov003_0213ed30": [
+      "0213ed30",
+      "00000008",
+      "N"
+    ],
+    "data_ov003_0213ed38": [
+      "0213ed38",
+      "00000008",
+      "N"
+    ],
+    "data_ov003_0213ed40": [
+      "0213ed40",
+      "00000008",
+      "N"
+    ],
+    "data_ov003_0213ed48": [
+      "0213ed48",
+      "00000008",
+      "N"
+    ],
+    "data_ov003_0213ed50": [
+      "0213ed50",
+      "00000008",
+      "N"
+    ],
+    "data_ov003_0213ed58": [
+      "0213ed58",
+      "00000008",
+      "N"
+    ],
+    "data_ov003_0213ed60": [
+      "0213ed60",
+      "00000008",
+      "N"
+    ],
+    "data_ov003_0213ed68": [
+      "0213ed68",
+      "00000008",
+      "N"
+    ],
+    "data_ov003_0213ed70": [
+      "0213ed70",
+      "00000008",
+      "N"
+    ],
+    "data_ov003_0213ed88": [
+      "0213ed88",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213ed94": [
+      "0213ed94",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213eda0": [
+      "0213eda0",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213edac": [
+      "0213edac",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213ee5c": [
+      "0213ee5c",
+      "00000010",
+      "N"
+    ],
+    "data_ov003_0213ee6c": [
+      "0213ee6c",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213ee78": [
+      "0213ee78",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213ee84": [
+      "0213ee84",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213ee90": [
+      "0213ee90",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213ee9c": [
+      "0213ee9c",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213eea8": [
+      "0213eea8",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213eeb4": [
+      "0213eeb4",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213eec0": [
+      "0213eec0",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213eecc": [
+      "0213eecc",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213eed8": [
+      "0213eed8",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213eee4": [
+      "0213eee4",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213eefc": [
+      "0213eefc",
+      "00000010",
+      "N"
+    ],
+    "data_ov003_0213ef0c": [
+      "0213ef0c",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213ef18": [
+      "0213ef18",
+      "00000008",
+      "N"
+    ],
+    "data_ov003_0213f008": [
+      "0213f008",
+      "0000000c",
+      "N"
+    ],
+    "data_ov003_0213f07c": [
+      "0213f07c",
+      "00000024",
+      "N"
+    ],
+    "data_ov011_02143de8": [
+      "02143de8",
+      "00000010",
+      "N"
+    ],
+    "data_ov011_02143e00": [
+      "02143e00",
+      "00000020",
+      "N"
+    ],
+    "gBtStatusDslResourceName": [
+      "02143c84",
+      "0000000c",
+      "N"
+    ],
+    "gHelpDslResourceName": [
+      "02143c90",
+      "00000010",
+      "N"
+    ],
+    "gMenuConstructedUnit": [
+      "02143ccc",
+      "0000011c",
+      "N"
+    ],
+    "gMenuItemIconTextureCacheName": [
+      "02143c68",
+      "00000010",
+      "N"
+    ],
+    "gMenuSpritesContext": [
+      "02143df8",
+      "00000004",
+      "N"
+    ],
+    "gMenuSpritesDslName": [
+      "02143c60",
+      "00000008",
+      "N"
+    ],
+    "gMenuSpritesHeapId": [
+      "02143dfc",
+      "00000004",
+      "N"
+    ],
+    "gMenuSpritesSupplementalDslName": [
+      "02143c78",
+      "0000000c",
+      "N"
+    ],
+    "gMenuUnitListRuntimeHeader": [
+      "02143ca8",
+      "00000024",
+      "N"
+    ],
+    "gPartyMenu": [
+      "02143ca0",
+      "00000008",
+      "N"
+    ],
+    "gPartyMenuBankedListTransitionPreset": [
+      "02143be0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuBankedPanelPositiveYTransitionPreset": [
+      "02143bf0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuEntryTextureName": [
+      "02143c40",
+      "0000000c",
+      "N"
+    ],
+    "gPartyMenuNegativeXTransitionPreset": [
+      "02143bc0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuNegativeYTransitionPreset": [
+      "02143bd0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuPositiveXTransitionPreset": [
+      "02143bb0",
+      "00000010",
+      "N"
+    ],
+    "gPartyMenuWindowTransitionPresets": [
+      "02143c4c",
+      "00000014",
+      "N"
+    ],
+    "gUnitSortComparators": [
+      "02143c00",
+      "0000003c",
+      "N"
+    ],
+    "gWorldMap": [
+      "0213f0a0",
+      "00000020",
+      "N"
+    ],
+    "gWorldMapAirLine1TexturePath": [
+      "0213eff0",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapAirLine2TexturePath": [
+      "0213efd8",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapArea03FileSuffix": [
+      "0213ed80",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapArea08FileSuffix": [
+      "0213ed78",
+      "00000008",
+      "N"
+    ],
+    "gWorldMapAreaElementIds": [
+      "0213ee44",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapAreaFileNames": [
+      "0213edb8",
+      "00000054",
+      "N"
+    ],
+    "gWorldMapAreaPathFmt": [
+      "0213f048",
+      "0000001c",
+      "N"
+    ],
+    "gWorldMapAreaPointIndices": [
+      "0213ee2c",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapDirectionSequences": [
+      "0213ee0c",
+      "00000020",
+      "N"
+    ],
+    "gWorldMapKakusiNodePathFmt": [
+      "0213f014",
+      "00000020",
+      "N"
+    ],
+    "gWorldMapNodeGraPath": [
+      "0213f064",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapS01PalettePath": [
+      "0213ef38",
+      "00000014",
+      "N"
+    ],
+    "gWorldMapSLocaPalettePath": [
+      "0213ef4c",
+      "00000014",
+      "N"
+    ],
+    "gWorldMapSSelectPalettePath": [
+      "0213ef20",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapShipLinePath": [
+      "0213efc0",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapTexturePathFmt": [
+      "0213f034",
+      "00000014",
+      "N"
+    ],
+    "gWorldMapWeatherWinTextureName": [
+      "0213eef0",
+      "0000000c",
+      "N"
+    ],
+    "gWorldMapWolrdBack2PalettePath": [
+      "0213ef78",
+      "0000001c",
+      "N"
+    ],
+    "gWorldMapWolrdBackPalettePath": [
+      "0213ef60",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapWorldMiniPath": [
+      "0213ef94",
+      "00000018",
+      "N"
+    ],
+    "gWorldMapWorldPath": [
+      "0213efac",
+      "00000014",
+      "N"
+    ]
+  },
+  "input_pins": {
+    "build/research/names/naming-pass1/ov011_party_helpers_05/root_apply/receipt.json": "5bdce072c9b8a9f81b1f70d102d4712368446e59bd92d33e4d61a23e515b320f",
+    "build/research/names/naming-pass1/ov003_worldmap_helpers_02/root_apply/receipt.json": "b38b2829f5bbd7e74e06896a0866e07d412a6f8553bf6035529c3e99422b2ef3",
+    "build/research/names/naming-pass1/ov003_worldmap_data_03/linked_baseline_0715f630_ov003_ov011.json": "18dbb71e2a39ae416d9e2b71568416acbc934d6d7e21333adfb923f4f1335ba9"
+  },
+  "log": "/Users/jocole/misc-repos/ffta2-decomp-land-20261125-231239.log",
+  "log_sha256": "50c82f8b0d4b7f3c621886744b298e978ce8feab41225400bddd41f9e34522fa"
+}

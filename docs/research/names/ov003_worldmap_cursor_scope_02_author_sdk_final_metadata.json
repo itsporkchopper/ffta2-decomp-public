@@ -1,0 +1,107 @@
+{
+  "status": "FULLY_FROZEN_AUTHOR_SCOPE127_PENDING_INDEPENDENT_FINAL_REVIEW",
+  "core": {
+    "map.tsv": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/map.tsv",
+      "sha256": "78654a8d3298b769a70fe825766c70669710f256860079ef6c7b2e12106077f2",
+      "bytes": 26727
+    },
+    "semantic_plan.json": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/semantic_plan.json",
+      "sha256": "f8ff92eeb68258a26a4959c4555c70c17869622ad1e2198a7cf3011db229b48c",
+      "bytes": 55961
+    },
+    "coverage.json": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/coverage.json",
+      "sha256": "ffcaa835ecb671ab88066ea5c139fcb621214e405e75fb91bff336978bb7c5a0",
+      "bytes": 198667
+    },
+    "field_spans.json": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/field_spans.json",
+      "sha256": "90afd19dc9b3ef686f451caebe1b7da13c124d0afd859923a9906407a35cbc6b",
+      "bytes": 48572
+    },
+    "source_and_ROM_evidence.json": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/source_and_ROM_evidence.json",
+      "sha256": "9ea5138a1bfc131101a43262af901508231ba17c421b4d6a92109f8f9bc2f744",
+      "bytes": 153095
+    },
+    "Root_scratch_projection.json": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/Root_scratch_projection.json",
+      "sha256": "edf3681bca996e0dce24b63f372407607f0d68b0f783586f74c38f3f97e95a3c",
+      "bytes": 75562
+    },
+    "history_screen.json": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/history_screen.json",
+      "sha256": "19d47ee945c3ec466158e345b13043b79ae0df2b699f883598cd4918bd5d6b4a",
+      "bytes": 36063
+    },
+    "initial_metadata.json": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/initial_metadata.json",
+      "sha256": "86e755ab1b1ebf349defe8189eae45181f8d849788d6b05d07f7d497a5739df2",
+      "bytes": 12751
+    },
+    "retained.tsv": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/retained.tsv",
+      "sha256": "9910e8c05a207bf31ad46c6948ce31ea00c310a381904f3aca51d2749bca66d9",
+      "bytes": 23199
+    },
+    "evidence.md": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/evidence.md",
+      "sha256": "a2bb2ba9936a5aeb165fc3ba48723663757d327202a7df62f8f771e9e2f3606f",
+      "bytes": 2963
+    },
+    "report.md": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/report.md",
+      "sha256": "24a3dc092a278dca3f64a59aa9b9957449fe3beebe98aa8acc47a8f291ca466b",
+      "bytes": 271
+    },
+    "validation.json": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/validation.json",
+      "sha256": "c39818aea278e914894a3e4722913c98012337ec54fb1b28befedc4787887d1e",
+      "bytes": 864
+    },
+    "requirements.json": {
+      "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/requirements.json",
+      "sha256": "700aed624f7f9982cb90639f4311bbb5d536ea1e436ee02ff65d4bd128f54807",
+      "bytes": 5100
+    }
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/author_sdk/inventory.tsv",
+    "sha256": "2b74287696e6916f61985cc1e448a0381155ddf6696762ac732cb28b6b643056",
+    "bytes": 59273
+  },
+  "artifact_count": 281,
+  "primary": 127,
+  "categories": {
+    "type": 17,
+    "field": 32,
+    "local": 68,
+    "param": 10
+  },
+  "associated_tags": 4,
+  "observations": 256,
+  "retained": 125,
+  "productive": 12,
+  "noops": 0,
+  "fields": 32,
+  "field_parents": 12,
+  "models": 26,
+  "original_images": 21,
+  "qualified_outgoing": 207,
+  "primary_incoming": 23,
+  "Root_identifier_edits": 470,
+  "Root_check_receipt": {
+    "path": "build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/root_check/receipt.json",
+    "sha256": "3c1321d352557ef8783e40aaf885a6dde0788c9f75db20f0d00b9575f8d852e6",
+    "bytes": 4737
+  },
+  "author_compiler_native_Git_cache_production_actions": 0,
+  "independent_outputs_excluded": true,
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  }
+}

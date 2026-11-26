@@ -235,3 +235,10 @@ exact distinction between the two observed staging entries.
 [OV003 World Map helpers](ov003_worldmap_helpers_02_evidence.md)
 records five reviewed names, nine native source matches, and nine
 held candidates.
+
+The [OV011 and OV003 helper ROM gate](ov011_ov003_helpers_full_gate.json)
+passed at `53497664`, verifying 34 C source hashes, seventeen function
+bounds, and all 79 OV011 and OV003 data exports.
+
+[OV003 World Map cursor scoped naming](ov003_worldmap_cursor_scope_02_evidence.md)
+records 127 bindings, 32 field spans, and 470 reproduced identifier edits.

@@ -1,0 +1,50 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "78654a8d3298b769a70fe825766c70669710f256860079ef6c7b2e12106077f2",
+  "verdict_sha256": "a8925d882126ba6571a748e611427bb67d741c822f63727c98dfb870ddb7c2d0",
+  "preceding_receipt_sha256": "3c1321d352557ef8783e40aaf885a6dde0788c9f75db20f0d00b9575f8d852e6",
+  "originals": {
+    "src/ov003/WorldMap_AddAreaMapTouchDirectionKeys.c": "d523e904d186fc299f2f6faa1c74df70314d94675a7c983dcf695c0678db0b97",
+    "src/ov003/WorldMap_AddTouchDirectionKeys.c": "5a14073ff0e9b1a385e6327d87c6bd19c6bb8222134e3911bc610db7d4c210ef",
+    "src/ov003/WorldMap_ClampAreaCursor.c": "c8263fc071372d9d9d40ede29b3cc1162fe08725f2c312dcda7e72d567abcda4",
+    "src/ov003/WorldMap_ClampScrollOffsetToCursor.c": "e5fbe160546e3a74b03ef6cbed4ac7b55edd8524aefbb0532a8ac22919fbae20",
+    "src/ov003/WorldMap_CreateCursorAreaLabel.c": "790617a041fb384ebae66f602149dcc241100c1838652eda02cddcb80251a711",
+    "src/ov003/WorldMap_FaceMarkerTowardCursor.c": "88fb134dea6b7b259c00cad9614ccfb434f32dcdaacca74448aa6b4e62a9ee65",
+    "src/ov003/WorldMap_GetAreaAt.c": "188f6eab5ab7a94255f0d6d1febd574a464c2bbb115a752da9aeb075aba34865",
+    "src/ov003/WorldMap_GetDirectionSequence.c": "1c64bd6d3ecaa01b54f12312bf34fed9fd4c2e78af5b1b2f635d43200cf59971",
+    "src/ov003/WorldMap_HandleCursorInput.c": "5b9157eefe44714587832ab71d5aa5139c73614969ad0217e4f5bebb01dfe51d",
+    "src/ov003/WorldMap_IsMenuButtonTouched.c": "119c56346e3b9ea03b241c90fb6c8aa928be4a5938bd2de20e8192a39d3a4a83",
+    "src/ov003/WorldMap_UpdateCursorAreaInfo.c": "6f6786266ebe648cbf701804e9504a1e6cded9656a328d0e4d965f1d459952f7",
+    "src/ov003/WorldMap_UpdateNodeInfoPanel.c": "7782023c033ec2e781f7edbfb3731acc5b3755a04528b2dde828d548cf47cbb7"
+  },
+  "scratch": {
+    "ov003/WorldMap_AddAreaMapTouchDirectionKeys.c": "8398a064fb6fd33f58de56d880cc0a1431f12d93db8244e4ee34ef9958569d2d",
+    "ov003/WorldMap_AddTouchDirectionKeys.c": "a5020242ba4c02d6e8df7ed57f7bba0a9a1becc1e1defd68efec3461e32d2089",
+    "ov003/WorldMap_ClampAreaCursor.c": "b412c6c13dcdc5cd3d63187b757fa7a7990d2c2a3cce7ece5e02ab346d11e014",
+    "ov003/WorldMap_ClampScrollOffsetToCursor.c": "90ead7052e845e760d6126f9e20edeb2d12ebafd45f96e34a4cc4d8661f8869b",
+    "ov003/WorldMap_CreateCursorAreaLabel.c": "988399c4c1b3cddec17c5b3c7fa90e4c4bfbc0f0c829c73d89d6ccfd5263290b",
+    "ov003/WorldMap_FaceMarkerTowardCursor.c": "18522986c29811f403bc51f7cdb8b08111e3de3f60910942029f54a2b7600136",
+    "ov003/WorldMap_GetAreaAt.c": "850fea6f27674d98a905daa47d8c0e7affd7eb64d74694c0c46f1bc96ceb6b55",
+    "ov003/WorldMap_GetDirectionSequence.c": "2fcd5d8bd751396b79b0af26856bb16289df1cf951ec59ae62404709a8802235",
+    "ov003/WorldMap_HandleCursorInput.c": "2abe5c4b90c9cc61861db9193f1cc8a4b0e8f3e91ba2c48963508bc513ee49b1",
+    "ov003/WorldMap_IsMenuButtonTouched.c": "1e85d781866f2ec0e39a33892f90b2a9c91a01fdcdfcedea25a5e0e68d5af979",
+    "ov003/WorldMap_UpdateCursorAreaInfo.c": "32fdd489c535db5e403f4c56a4f6a731d6744d3a4f9d694dc587e08d87e06012",
+    "ov003/WorldMap_UpdateNodeInfoPanel.c": "7bcac5f221148e99a47fb5c408cebe786b7127ddb290c210989950ae937068a7"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov003_worldmap_cursor_scope_02/root_apply/scratch",
+  "sources": {
+    "src/ov003/WorldMap_AddAreaMapTouchDirectionKeys.c": "8398a064fb6fd33f58de56d880cc0a1431f12d93db8244e4ee34ef9958569d2d",
+    "src/ov003/WorldMap_AddTouchDirectionKeys.c": "a5020242ba4c02d6e8df7ed57f7bba0a9a1becc1e1defd68efec3461e32d2089",
+    "src/ov003/WorldMap_ClampAreaCursor.c": "b412c6c13dcdc5cd3d63187b757fa7a7990d2c2a3cce7ece5e02ab346d11e014",
+    "src/ov003/WorldMap_ClampScrollOffsetToCursor.c": "90ead7052e845e760d6126f9e20edeb2d12ebafd45f96e34a4cc4d8661f8869b",
+    "src/ov003/WorldMap_CreateCursorAreaLabel.c": "988399c4c1b3cddec17c5b3c7fa90e4c4bfbc0f0c829c73d89d6ccfd5263290b",
+    "src/ov003/WorldMap_FaceMarkerTowardCursor.c": "18522986c29811f403bc51f7cdb8b08111e3de3f60910942029f54a2b7600136",
+    "src/ov003/WorldMap_GetAreaAt.c": "850fea6f27674d98a905daa47d8c0e7affd7eb64d74694c0c46f1bc96ceb6b55",
+    "src/ov003/WorldMap_GetDirectionSequence.c": "2fcd5d8bd751396b79b0af26856bb16289df1cf951ec59ae62404709a8802235",
+    "src/ov003/WorldMap_HandleCursorInput.c": "2abe5c4b90c9cc61861db9193f1cc8a4b0e8f3e91ba2c48963508bc513ee49b1",
+    "src/ov003/WorldMap_IsMenuButtonTouched.c": "1e85d781866f2ec0e39a33892f90b2a9c91a01fdcdfcedea25a5e0e68d5af979",
+    "src/ov003/WorldMap_UpdateCursorAreaInfo.c": "32fdd489c535db5e403f4c56a4f6a731d6744d3a4f9d694dc587e08d87e06012",
+    "src/ov003/WorldMap_UpdateNodeInfoPanel.c": "7bcac5f221148e99a47fb5c408cebe786b7127ddb290c210989950ae937068a7"
+  },
+  "log_sha256": "2a2c3cf570cacca8a66a5b8c3d750489d0cd01f44a8d95ae724ae7ac42dcf6e2"
+}

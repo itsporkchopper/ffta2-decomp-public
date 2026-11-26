@@ -1,0 +1,26 @@
+{
+  "status": "PASS_DISJOINT_SCOPE_OWNERS_WITH_MEASURED_SUPPORT_ALIASES",
+  "alias_apply_sha256": "b38b2829f5bbd7e74e06896a0866e07d412a6f8553bf6035529c3e99422b2ef3",
+  "scope_check_sha256": "3c1321d352557ef8783e40aaf885a6dde0788c9f75db20f0d00b9575f8d852e6",
+  "unchanged_scope_owners": [
+    "src/ov003/WorldMap_AddAreaMapTouchDirectionKeys.c",
+    "src/ov003/WorldMap_AddTouchDirectionKeys.c",
+    "src/ov003/WorldMap_ClampAreaCursor.c",
+    "src/ov003/WorldMap_ClampScrollOffsetToCursor.c",
+    "src/ov003/WorldMap_CreateCursorAreaLabel.c",
+    "src/ov003/WorldMap_FaceMarkerTowardCursor.c",
+    "src/ov003/WorldMap_GetAreaAt.c",
+    "src/ov003/WorldMap_GetDirectionSequence.c",
+    "src/ov003/WorldMap_HandleCursorInput.c",
+    "src/ov003/WorldMap_IsMenuButtonTouched.c",
+    "src/ov003/WorldMap_UpdateCursorAreaInfo.c",
+    "src/ov003/WorldMap_UpdateNodeInfoPanel.c"
+  ],
+  "support_changes": {
+    "src/ov003/WorldMap_RunAreaMap.c": {
+      "before": "43c75a2b31db5507e98f96fbc40baf3c088be730c77f5602ae0a989fbd458e71",
+      "after": "20270f5235a0bfebe98cc0a599d71c4f9f606194521e9d2c486b8a6172962fc4",
+      "edits": 4
+    }
+  }
+}
