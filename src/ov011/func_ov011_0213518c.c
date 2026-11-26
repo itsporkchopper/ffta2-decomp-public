@@ -31,7 +31,7 @@ struct Self {
 };
 
 extern void func_ov011_02140e7c(void *, s32);
-extern void func_ov011_021414e8(Q *);
+extern void PartyMenu_ApplyBuiltEquipmentSet(Q *);
 extern void ItemInfo_RequestRefresh(void);
 extern void Sound_PlayMenuHenseiEffect(s32);
 extern void func_ov011_02135068(Self *, void *);
@@ -54,7 +54,7 @@ s32 func_ov011_0213518c(Self *self, s32 a) {
             if (self->o != 0) {
                 self->o->bb9 = -1;
             }
-            func_ov011_021414e8(self->q);
+            PartyMenu_ApplyBuiltEquipmentSet(self->q);
             if (self->f1e8 != 0) {
                 self->f1e8(self);
             }

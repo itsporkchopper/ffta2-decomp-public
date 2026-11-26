@@ -80,7 +80,7 @@ extern s32 ItemInfo_GetDetailView(void);
 extern void ItemInfo_SetComparisonItem(u32);
 extern void ItemInfo_ShowItemComparison(u32);
 extern void func_021116f4(u32);
-extern void func_ov011_02134b48(Self *, s32);
+extern void PartyMenu_ShowListMessagePanel(Self *, s32);
 extern void func_ov011_02134bec(Self *);
 
 s32 func_ov011_02139078(Self *self) {
@@ -153,7 +153,7 @@ s32 func_ov011_02139078(Self *self) {
         }
     }
     self->rec->f12 = 0;
-    func_ov011_02134b48(self, 0);
+    PartyMenu_ShowListMessagePanel(self, 0);
     if (!self->f17) {
         func_ov011_02134bec(self);
     }

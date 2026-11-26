@@ -98,7 +98,7 @@ struct PartyMenuBankedWindowAccess {
 typedef struct { s32 type; s32 sub; s32 idx; } Msg;
 
 extern void PartyMenu_InitConfiguredWindow(PartyMenuBankedWindowAccess *, void *);
-extern void func_ov011_021348c8(PartyMenuBankedWindowAccess *, void *);
+extern void PartyMenu_RefreshConfiguredListWindow(PartyMenuBankedWindowAccess *, void *);
 extern void HitRects_Register(void *);
 extern void HitRects_Unregister(void *);
 extern void *PartyMenu_GetSelectedEntry(PartyMenuBankedWindowAccess *);
@@ -135,13 +135,13 @@ extern void func_ov011_02138abc(PartyMenuBankedWindowAccess *);
 extern void func_ov011_02138ecc(PartyMenuBankedWindowAccess *);
 extern void func_020b3be0(void *, u32, u32, u32);
 extern void func_020b1834(void *);
-extern void func_ov011_02134638(PartyMenuBankedWindowAccess *);
+extern void PartyMenu_BeginLinkedWindowHide(PartyMenuBankedWindowAccess *);
 extern s32 func_ov011_02139be0(PartyMenuBankedWindowAccess *);
 extern s32 PartyMenu_AdvanceBankSelection(PartyMenuBankedWindowAccess *);
 extern s32 func_ov011_02139c00(PartyMenuBankedWindowAccess *);
 extern s32 func_ov011_02139d20(PartyMenuBankedWindowAccess *);
-extern s32 func_ov011_02139c18(PartyMenuBankedWindowAccess *, s32);
-extern void func_ov011_021392a8(PartyMenuBankedWindowAccess *);
+extern s32 PartyMenu_SelectBank(PartyMenuBankedWindowAccess *, s32);
+extern void PartyMenu_RefreshCurrentBankView(PartyMenuBankedWindowAccess *);
 extern void ItemInfo_ShowEquipment(s32);
 extern s32 func_02111664(void *);
 extern s32 func_02112928(u32, u32, u32);
@@ -159,7 +159,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
         PartyMenu_InitConfiguredWindow(window, msg);
         break;
     case 3:
-        func_ov011_021348c8(window, msg);
+        PartyMenu_RefreshConfiguredListWindow(window, msg);
         window->f12 = window->context->f11;
         break;
     case 5:
@@ -351,7 +351,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
                 }
             } else {
                 window->f17 = 0;
-                func_ov011_02134638(window);
+                PartyMenu_BeginLinkedWindowHide(window);
             }
             break;
         }
@@ -383,11 +383,11 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
                         }
                     }
                 } else {
-                    z = func_ov011_02139c18(window, listState->h6);
+                    z = PartyMenu_SelectBank(window, listState->h6);
                 }
                 if (z != 0) {
                     Sound_PlayMenuEffect(8);
-                    func_ov011_021392a8(window);
+                    PartyMenu_RefreshCurrentBankView(window);
                 }
             }
             break;
@@ -407,7 +407,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
             window->context->viewArgument2 = window->context->viewCode;
             window->context->requestedViewCode = 0xd;
             window->f10 = 0;
-            func_ov011_02134638(window);
+            PartyMenu_BeginLinkedWindowHide(window);
             break;
         }
         case 6: {

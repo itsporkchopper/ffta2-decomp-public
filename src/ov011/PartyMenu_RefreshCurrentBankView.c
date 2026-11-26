@@ -45,7 +45,7 @@ extern void UiList_ConfigureGrid(void *, s32, s32, s32);
 extern void func_020b3be0(void *, s32, s32, s32);
 extern void func_ov011_02138ecc(Self *);
 
-void func_ov011_021392a8(Self *self) {
+void PartyMenu_RefreshCurrentBankView(Self *self) {
     Tab *t = self->tab;
     Ent *e = &t->e[t->cur];
     Map *m;

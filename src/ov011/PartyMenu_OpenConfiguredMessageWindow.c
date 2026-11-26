@@ -22,7 +22,7 @@ extern void func_020a0798(s32);
 extern s32 PartyMenu_CreateMessageWindow(s32, s32, s32, u8, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 
-void func_ov011_02134e10(Self *self) {
+void PartyMenu_OpenConfiguredMessageWindow(Self *self) {
     if (HelpWindow_IsReady() != 0) {
         HelpWindow_RequestClose();
         self->b1fc = 6;

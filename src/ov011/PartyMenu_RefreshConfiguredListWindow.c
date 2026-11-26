@@ -25,7 +25,7 @@ extern void UiElements_RebuildTextBuffers(void *);
 extern void func_020b3be0(void *, s32, u32, s32);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 
-void func_ov011_021348c8(Self *self) {
+void PartyMenu_RefreshConfiguredListWindow(Self *self) {
     if (self->f1d8 != 0) {
         self->f1d8(self);
     }

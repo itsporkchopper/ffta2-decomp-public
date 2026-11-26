@@ -44,7 +44,7 @@ extern u8 *PartyMenu_GetSelectedEntry(Self *);
 extern s32 func_0208ac10(void);
 extern Obj *UiElement_FindById(void *, s32);
 extern void func_ov011_021346bc(Self *, s32);
-extern void func_ov011_021376b0(Self *);
+extern void PartyMenu_BuildAbilityGroupChoices(Self *);
 extern u8 PartyMenu_GetAbilityGroupSelector(Self *);
 extern u32 PartyMenu_BuildAbilityRows(Self *, u8, u16 *, u32 *);
 extern void UiList_ConfigureGrid(void *, s32, s16, s32);
@@ -57,7 +57,7 @@ extern void UiImage_SetPaletteIndex(void *, u8);
 extern s32 func_020e0ea0(s32);
 extern void UiObj_SetRect(void *, s16, s16, u16, u16);
 extern void UiList_RebuildHitRects(void *, void *, s32, s32);
-extern void func_ov011_02134c28(Self *);
+extern void PartyMenu_ShowAbilityListMessagePanel(Self *);
 
 #pragma opt_lifetimes off
 s32 func_ov011_02137a00(Self *self) {
@@ -100,7 +100,7 @@ s32 func_ov011_02137a00(Self *self) {
     fl |= 0x200000;
     *(u32 *)((u8 *)self + 0x21c) = fl;
     func_ov011_021346bc(self, 0x384);
-    func_ov011_021376b0(self);
+    PartyMenu_BuildAbilityGroupChoices(self);
     self->w214 = 0;
     n = PartyMenu_BuildAbilityRows(self, PartyMenu_GetAbilityGroupSelector(self), &out, &self->w214);
     UiList_ConfigureGrid(self->rec, *(s16 *)((u8 *)self->rec + 0x9e), (u16)n, 0);
@@ -134,6 +134,6 @@ s32 func_ov011_02137a00(Self *self) {
         UiObj_SetRect(self, self->h1c, y, self->h20, h22);
     }
     UiList_RebuildHitRects(self->rec, self->x88, 0xffff, 0);
-    func_ov011_02134c28(self);
+    PartyMenu_ShowAbilityListMessagePanel(self);
     return 0;
 }

@@ -50,7 +50,7 @@ extern u32 func_020efae0(void *, void *, u32, u32 *);
 extern void Unit_SetEquipmentSlot(void *, u32, u32, s32);
 extern void ItemInfo_RequestRefresh(void);
 extern void Sound_PlayMenuHenseiEffect(s32);
-extern void func_ov011_02134638(Self *);
+extern void PartyMenu_BeginLinkedWindowHide(Self *);
 
 #pragma opt_lifetimes off
 void func_ov011_021394a0(Self *self, Msg *m) {
@@ -88,5 +88,5 @@ done:
     ItemInfo_RequestRefresh();
     Sound_PlayMenuHenseiEffect(0);
     self->f17 = 0;
-    func_ov011_02134638(self);
+    PartyMenu_BeginLinkedWindowHide(self);
 }

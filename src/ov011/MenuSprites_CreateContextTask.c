@@ -15,7 +15,7 @@ extern void *gMenuSpritesHeapId;
 extern Big *gMenuSpritesContext;
 extern Big *MenuSprites_AllocFromHeap(s32);
 extern void MenuSprites_UpdateTask(void);
-extern void func_ov011_02143958(void);
+extern void MenuSprites_DrawTaskAnimations(void);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void SpriteResource_InitCacheBlocking(void *, void *, void *, void *, void *);
 extern void Mem_AllocHeap5Tail(void);
@@ -32,7 +32,7 @@ void MenuSprites_CreateContextTask(Obj *self) {
     SpriteAnim_InitManager((u8 *)p + 0x1ec + 0x3c00, p);
     p->p9db8 = Task_Create(gMenuSpritesHeapId, MenuSprites_UpdateTask, 0, 0xaa);
     p->p9db8->w8 = p;
-    p->p9dbc = Task_Create(gMenuSpritesHeapId, func_ov011_02143958, 0, 0xb5);
+    p->p9dbc = Task_Create(gMenuSpritesHeapId, MenuSprites_DrawTaskAnimations, 0, 0xb5);
     p->p9dbc->w8 = p;
     gMenuSpritesContext = p;
 }

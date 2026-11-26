@@ -58,7 +58,7 @@ struct Msg {
 };
 
 extern void PartyMenu_InitConfiguredWindow(PartyMenuPreviewWindowAccess *, Msg *);
-extern void func_ov011_021348c8(PartyMenuPreviewWindowAccess *);
+extern void PartyMenu_RefreshConfiguredListWindow(PartyMenuPreviewWindowAccess *);
 extern void HitRects_Register(void *);
 extern void PartyMenu_CleanupConfiguredWindow(PartyMenuPreviewWindowAccess *);
 extern void PartyMenu_ProcessPreviewListInput(PartyMenuPreviewWindowAccess *);
@@ -70,7 +70,7 @@ extern s32 HelpWindow_IsClosed(void);
 extern void UiObj_SetHitTestEnabled(void *, s32);
 extern s32 PartyMenu_PollWindowInput(void *, void *, s32, s32);
 extern void MapCursor_SetSuspended(s32);
-extern s32 func_ov011_02134a6c(PartyMenuPreviewWindowAccess *, Msg *);
+extern s32 PartyMenu_DispatchWindowCallback(PartyMenuPreviewWindowAccess *, Msg *);
 extern void PartyMenu_CycleDisplayedAbilityGroup(PartyMenuPreviewWindowAccess *);
 extern void func_020e0c78(s32, s32);
 extern void *PartyMenu_GetSelectedEntry(PartyMenuPreviewWindowAccess *);
@@ -80,7 +80,7 @@ extern s32 func_02112928(u16, s32, s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void HelpWindow_RequestClose(void);
 extern s32 PartyMenu_CreateMessageWindow(u32, void *, s32, s32, s32);
-extern void func_ov011_02134638(PartyMenuPreviewWindowAccess *);
+extern void PartyMenu_BeginLinkedWindowHide(PartyMenuPreviewWindowAccess *);
 extern void UiTextPanel_HideById(s32);
 extern void HitRects_Unregister(void *);
 extern void PartyMenu_FreeWindowStorage(PartyMenuPreviewWindowAccess *);
@@ -94,7 +94,7 @@ s32 PartyMenu_HandlePreviewListMessage(PartyMenuPreviewWindowAccess *self, Msg *
         PartyMenu_InitConfiguredWindow(self, msg);
         break;
     case 3:
-        func_ov011_021348c8(self);
+        PartyMenu_RefreshConfiguredListWindow(self);
         self->f12 = self->context->f11;
         break;
     case 5:
@@ -149,7 +149,7 @@ s32 PartyMenu_HandlePreviewListMessage(PartyMenuPreviewWindowAccess *self, Msg *
                     selectedRowIndex = 0;
                 }
                 selectionEvent.rowIndex = selectedRowIndex;
-                func_ov011_02134a6c(self, &selectionEvent);
+                PartyMenu_DispatchWindowCallback(self, &selectionEvent);
             }
         }
         break;
@@ -158,7 +158,7 @@ s32 PartyMenu_HandlePreviewListMessage(PartyMenuPreviewWindowAccess *self, Msg *
         switch (msg->eventId - 0x8000) {
         case 0:
         case 3:
-            func_ov011_02134a6c(self, msg);
+            PartyMenu_DispatchWindowCallback(self, msg);
             break;
         case 4:
             PartyMenu_CycleDisplayedAbilityGroup(self);
@@ -209,7 +209,7 @@ s32 PartyMenu_HandlePreviewListMessage(PartyMenuPreviewWindowAccess *self, Msg *
             func_020e0c78(0x49, 1);
             self->context->f12 = 0;
             self->context->f11 = self->f12;
-            func_ov011_02134638(self);
+            PartyMenu_BeginLinkedWindowHide(self);
             UiTextPanel_HideById(0x25);
             if (self->requestArgument2 != -1) {
                 self->context->f12 = 1;

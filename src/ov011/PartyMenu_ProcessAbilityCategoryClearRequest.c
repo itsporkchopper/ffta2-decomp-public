@@ -29,7 +29,7 @@ typedef struct {
 extern u8 *PartyMenu_GetSelectedEntry(void *);
 extern s32 Unit_PreviewEquipmentAbilityChange(u8 *, s32);
 extern void Sound_PlayMenuEffect(s32);
-extern void func_ov011_02136310(void *, s32);
+extern void PartyMenu_ApplyAbilityCategoryClear(void *, s32);
 
 s32 PartyMenu_ProcessAbilityCategoryClearRequest(PartyMenuAbilityCategoryClearAccess *self, s32 n) {
     PartyMenuAbilityCategoryGridAccess *listChild = self->listChild;
@@ -54,6 +54,6 @@ s32 PartyMenu_ProcessAbilityCategoryClearRequest(PartyMenuAbilityCategoryClearAc
         self->h212 = 0xcb26;
         return 1;
     }
-    func_ov011_02136310(self, n);
+    PartyMenu_ApplyAbilityCategoryClear(self, n);
     return 0;
 }

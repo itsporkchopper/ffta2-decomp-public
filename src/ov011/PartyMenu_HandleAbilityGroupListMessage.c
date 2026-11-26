@@ -54,10 +54,10 @@ struct Self {
 };
 
 extern void PartyMenu_InitConfiguredWindow(Self *, Msg *);
-extern void func_ov011_021348c8(Self *, Msg *);
+extern void PartyMenu_RefreshConfiguredListWindow(Self *, Msg *);
 extern void PartyMenu_CleanupConfiguredWindow(Self *, Msg *);
-extern void func_ov011_02134a6c(Self *, Msg *);
-extern void func_ov011_02134638(Self *);
+extern void PartyMenu_DispatchWindowCallback(Self *, Msg *);
+extern void PartyMenu_BeginLinkedWindowHide(Self *);
 extern s32 PartyMenu_FreeWindowStorage(Self *);
 extern s32 Stub_ReturnZero(Self *, s32);
 extern void HitRects_Register(void *);
@@ -88,7 +88,7 @@ s32 PartyMenu_HandleAbilityGroupListMessage(Self *self, Msg *msg) {
         PartyMenu_InitConfiguredWindow(self, msg);
         break;
     case 3:
-        func_ov011_021348c8(self, msg);
+        PartyMenu_RefreshConfiguredListWindow(self, msg);
         break;
     case 5:
         if (self->o != 0) {
@@ -162,7 +162,7 @@ s32 PartyMenu_HandleAbilityGroupListMessage(Self *self, Msg *msg) {
         switch (msg->w4 - 0x8000) {
         case 0:
         case 3:
-            func_ov011_02134a6c(self, msg);
+            PartyMenu_DispatchWindowCallback(self, msg);
             break;
         case 1:
             if (self->f1e4 == 0) {
@@ -170,7 +170,7 @@ s32 PartyMenu_HandleAbilityGroupListMessage(Self *self, Msg *msg) {
             }
             return self->f1e4(self, msg);
         case 2:
-            func_ov011_02134638(self);
+            PartyMenu_BeginLinkedWindowHide(self);
             break;
         case 4: {
             s32 r = ItemInfo_GetDetailView();
@@ -185,7 +185,7 @@ s32 PartyMenu_HandleAbilityGroupListMessage(Self *self, Msg *msg) {
                 self->p84->w5f8 = 0x65;
                 self->p84->h600 = 0xf;
                 self->w21c &= ~0x400;
-                func_ov011_02134638(self);
+                PartyMenu_BeginLinkedWindowHide(self);
             }
             break;
         }

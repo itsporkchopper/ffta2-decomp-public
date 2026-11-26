@@ -43,8 +43,8 @@ extern void *PartyMenu_GetSelectedEntry(Self *);
 extern u32 Unit_GetProperty(void *, s32);
 extern s32 SaveData_GetFlag(s32);
 extern void SaveData_SetFlag(s32, s32);
-extern void func_ov011_02134e10(Self *);
-extern void func_ov011_02134638(Self *);
+extern void PartyMenu_OpenConfiguredMessageWindow(Self *);
+extern void PartyMenu_BeginLinkedWindowHide(Self *);
 extern void func_020e02b8(s32);
 
 s32 func_ov011_02136088(Self *self) {
@@ -72,10 +72,10 @@ s32 func_ov011_02136088(Self *self) {
             if (SaveData_GetFlag(0x47) == 0) {
                 SaveData_SetFlag(0x47, 1);
                 self->h212 = 0xcb80;
-                func_ov011_02134e10(self);
+                PartyMenu_OpenConfiguredMessageWindow(self);
                 return 0;
             }
-            func_ov011_02134638(self);
+            PartyMenu_BeginLinkedWindowHide(self);
             func_020e02b8(0);
             return 0;
         case 0x63:
@@ -85,10 +85,10 @@ s32 func_ov011_02136088(Self *self) {
             if (SaveData_GetFlag(0x48) == 0) {
                 SaveData_SetFlag(0x48, 1);
                 self->h212 = 0xcb81;
-                func_ov011_02134e10(self);
+                PartyMenu_OpenConfiguredMessageWindow(self);
                 return 0;
             }
-            func_ov011_02134638(self);
+            PartyMenu_BeginLinkedWindowHide(self);
             func_020e02b8(0);
             return 0;
         case 0x64:
@@ -98,10 +98,10 @@ s32 func_ov011_02136088(Self *self) {
             if (SaveData_GetFlag(0x49) == 0) {
                 SaveData_SetFlag(0x49, 1);
                 self->h212 = 0xcb82;
-                func_ov011_02134e10(self);
+                PartyMenu_OpenConfiguredMessageWindow(self);
                 return 0;
             }
-            func_ov011_02134638(self);
+            PartyMenu_BeginLinkedWindowHide(self);
             func_020e02b8(0);
             return 0;
         default:
@@ -116,7 +116,7 @@ s32 func_ov011_02136088(Self *self) {
     self->q->w5f8 = e->h8e;
     self->q->h600 = 0xf;
     self->fl &= ~0x400;
-    func_ov011_02134638(self);
+    PartyMenu_BeginLinkedWindowHide(self);
     func_020e02b8(0);
     return 0;
 ret1:

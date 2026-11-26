@@ -8,7 +8,7 @@ typedef struct {
 
 extern void MsgGroup_Unload(u8);
 
-void func_ov011_0213dc54(Self *self) {
+void PartyMenu_UnloadStoredMessageGroups(Self *self) {
     if (self->b605 != 0xff) {
         MsgGroup_Unload(self->b605);
         self->b605 = 0xff;

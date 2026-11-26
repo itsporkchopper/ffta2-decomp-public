@@ -17,7 +17,7 @@ typedef struct {
 
 typedef struct { u8 pad[0x218]; PartyMenuBankSelectionStateAccess *bankState; } PartyMenuBankWindowAccess;
 
-extern s32 func_ov011_02139c18(PartyMenuBankWindowAccess *, s32);
+extern s32 PartyMenu_SelectBank(PartyMenuBankWindowAccess *, s32);
 
 s32 PartyMenu_AdvanceBankSelection(PartyMenuBankWindowAccess *window)
 {
@@ -30,5 +30,5 @@ s32 PartyMenu_AdvanceBankSelection(PartyMenuBankWindowAccess *window)
             break;
         }
     } while (bankState->banks[i].h990 == 0);
-    return func_ov011_02139c18(window, i);
+    return PartyMenu_SelectBank(window, i);
 }

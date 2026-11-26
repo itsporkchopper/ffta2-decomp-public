@@ -2,6 +2,6 @@
 
 extern void MenuSprites_IsResourceLoadQueueEmpty(void);
 
-void func_ov011_02142aec(void) {
+void PartyMenu_IsSpriteResourceQueueEmpty(void) {
     MenuSprites_IsResourceLoadQueueEmpty();
 }

@@ -25,11 +25,11 @@ typedef struct {
 
 extern u8 *PartyMenu_GetSelectedEntry(void *);
 extern void Unit_ClearEquipmentAbility(u8 *, s32);
-extern void func_ov011_02134a6c(void *, s32);
+extern void PartyMenu_DispatchWindowCallback(void *, s32);
 extern void ItemInfo_RequestRefresh(void);
 extern void Sound_PlayMenuHenseiEffect(s32);
 
-void func_ov011_02136310(u8 *a, s32 n) {
+void PartyMenu_ApplyAbilityCategoryClear(u8 *a, s32 n) {
     Self *self = (Self *)a;
     Rec *r = *(Rec **)(a + 0x7c);
     s32 idx;
@@ -58,7 +58,7 @@ void func_ov011_02136310(u8 *a, s32 n) {
         self->cb(self);
     }
     self->fl &= ~0x800;
-    func_ov011_02134a6c(self, n);
+    PartyMenu_DispatchWindowCallback(self, n);
     ItemInfo_RequestRefresh();
     Sound_PlayMenuHenseiEffect(1);
 }

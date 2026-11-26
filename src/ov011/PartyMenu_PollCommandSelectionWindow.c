@@ -51,7 +51,7 @@ extern void SaveData_SetFlag(s32, s32);
 extern void func_020a0798(s32);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 Unit_GetProperty(u32, s32);
-extern void func_ov011_0213dc54(Self *);
+extern void PartyMenu_UnloadStoredMessageGroups(Self *);
 extern void Msg_LoadGroup(s32, s32, s32);
 extern void PartyMenu_ShowMessagePanel(Self *, s32);
 extern u16 data_02131b86;
@@ -127,7 +127,7 @@ s32 PartyMenu_PollCommandSelectionWindow(Self *self) {
                     self->h614[self->b613] = 0xcb96;
                     v = Unit_GetProperty(*self->p6c, 0x12) + 0x1770;
                     data_02131b86 = v;
-                    func_ov011_0213dc54(self);
+                    PartyMenu_UnloadStoredMessageGroups(self);
                     Msg_LoadGroup(8, self->b605 = 6, 1);
                 }
                 break;

@@ -32,7 +32,7 @@ extern void *Unit_GetProperty(void *, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
 extern void Unit_ClearEquipmentSlot(void *, s32, s32);
 extern void func_ov011_02140f58(void *, s32, s32);
-extern void func_ov011_02134a6c(Self *, u32 *);
+extern void PartyMenu_DispatchWindowCallback(Self *, u32 *);
 extern void Sound_PlayMenuHenseiEffect(s32);
 
 void func_ov011_02135068(Self *self, u32 *msg) {
@@ -66,6 +66,6 @@ cond:
         self->f1e8(self);
     }
     self->fl &= ~0x800;
-    func_ov011_02134a6c(self, msg);
+    PartyMenu_DispatchWindowCallback(self, msg);
     Sound_PlayMenuHenseiEffect(1);
 }

@@ -16,7 +16,7 @@ typedef struct {
 
 typedef struct { u8 pad[0x7c]; u8 *sub; u8 pad2[0x218 - 0x80]; St *st; } Obj;
 
-s32 func_ov011_02139c18(Obj *o, s32 idx)
+s32 PartyMenu_SelectBank(Obj *o, s32 idx)
 {
     St *st = o->st;
     s32 cur = st->bank;

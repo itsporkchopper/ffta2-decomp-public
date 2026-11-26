@@ -36,7 +36,7 @@ typedef struct {
 extern G gMenuUnitListRuntimeHeader;
 extern s32 UnitList_CollectUnits(s32, s32, void *, s32);
 extern void MI_CpuFill8(void *, s32, s32);
-extern s32 func_ov011_02140778(s32);
+extern s32 UnitSort_GetComparator(s32);
 extern void Array_SortRecordsWithWorkspace(void *, void *, s32, s32, s32);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void *MenuSprites_GetAnimationManager(void);
@@ -66,7 +66,7 @@ b1:
     i++;
 c1:
     if (i < g->b145) goto b1;
-    Array_SortRecordsWithWorkspace(buf, dst, 4, g->b145, func_ov011_02140778(1));
+    Array_SortRecordsWithWorkspace(buf, dst, 4, g->b145, UnitSort_GetComparator(1));
     m = (g->b145 + 2) * 0x70;
     size = m; sg = m < 0 ? 0 : (size = m, 1);
     g->e8 = Mem_AllocFromHeap(7, size >= 0 ? size : -size, 2, sg);

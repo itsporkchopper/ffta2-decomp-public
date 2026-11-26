@@ -9,7 +9,7 @@ extern s32 PartyMenu_BuildEquipmentSet(Self *, u16 *);
 extern void Unit_ClearEquipmentSlots(void *);
 extern void Unit_SetEquipmentSlot(void *, u8, u32, s32);
 
-void func_ov011_021414e8(Self *self) {
+void PartyMenu_ApplyBuiltEquipmentSet(Self *self) {
     u16 buf[5];
     void *o;
     s32 i;

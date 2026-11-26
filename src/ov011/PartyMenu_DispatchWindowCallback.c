@@ -20,7 +20,7 @@ struct Self {
 
 extern void UiObj_SetHitTestEnabled(void *, s32);
 
-s32 func_ov011_02134a6c(Self *self, s32 a) {
+s32 PartyMenu_DispatchWindowCallback(Self *self, s32 a) {
     if (self->f1e0 != 0) {
         self->b1fc = self->f1e0(self, a);
     }

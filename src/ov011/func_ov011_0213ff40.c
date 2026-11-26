@@ -27,15 +27,15 @@ extern s32 ItemInfo_IsMenuTransitionIdle(void);
 extern void func_ov011_0213fc90(G *);
 extern s32 UiResource_AreLoadsComplete(void);
 extern void func_ov011_0213ca74(G *);
-extern void func_ov011_0213dc54(G *);
+extern void PartyMenu_UnloadStoredMessageGroups(G *);
 extern void func_ov011_0213dad0(G *);
 extern s32 func_ov011_0213dc90(G *);
 extern s32 func_02084a08(void);
 extern s32 PartyMenu_ProcessViewRequest(G *);
 extern void MsgGroup_Unload(s32);
-extern void func_ov011_0213d2fc(G *);
+extern void PartyMenu_TeardownWindowSlots(G *);
 extern s32 func_ov011_0213d340(G *);
-extern void func_ov011_0213f154(G *);
+extern void PartyMenu_ReleaseTexturesAndLoadedData(G *);
 extern void ItemIcon_UnloadSlot(s32);
 extern void PartyMenu_FreeContext(void);
 
@@ -73,7 +73,7 @@ void func_ov011_0213ff40(Self *self) {
         g->f1 = 1;
         g->h5ec = g->h5ee;
         g->h600 = 1;
-        func_ov011_0213dc54(g);
+        PartyMenu_UnloadStoredMessageGroups(g);
         func_ov011_0213dad0(g);
         self->st = 10;
         break;
@@ -87,12 +87,12 @@ void func_ov011_0213ff40(Self *self) {
     case 16:
         if (!g->f1) {
             MsgGroup_Unload(0x34);
-            func_ov011_0213dc54(g);
+            PartyMenu_UnloadStoredMessageGroups(g);
             if (g->h600 != 1) {
                 g->h5ee = g->h600;
                 self->st = 9;
             } else {
-                func_ov011_0213d2fc(g);
+                PartyMenu_TeardownWindowSlots(g);
                 self->st = 0x39;
             }
         }
@@ -100,7 +100,7 @@ void func_ov011_0213ff40(Self *self) {
     case 0x39:
         if (func_ov011_0213d340(g) != 0) {
             if (ItemInfo_IsMenuTransitionIdle() != 0) {
-                func_ov011_0213f154(g);
+                PartyMenu_ReleaseTexturesAndLoadedData(g);
                 ItemIcon_UnloadSlot(3);
                 ItemIcon_UnloadSlot(0);
                 ItemIcon_UnloadSlot(1);

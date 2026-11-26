@@ -8,7 +8,7 @@ typedef struct {
 extern void UiObj_RequestDestroy(void *);
 extern void UiObj_Destroy(void *);
 
-void func_ov011_0213d2fc(Self *self) {
+void PartyMenu_TeardownWindowSlots(Self *self) {
     s32 i = 0;
     goto cond;
 body:

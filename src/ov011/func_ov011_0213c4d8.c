@@ -49,7 +49,7 @@ typedef struct {
 } Self;
 
 extern void HelpWindow_RequestClose(void);
-extern void func_ov011_02134638(Self *);
+extern void PartyMenu_BeginLinkedWindowHide(Self *);
 
 s32 func_ov011_0213c4d8(Self *self, Msg *msg) {
     Item *it = self->p218 + msg->w8;
@@ -77,7 +77,7 @@ s32 func_ov011_0213c4d8(Self *self, Msg *msg) {
         self->p84->t.b603 = 0x17;
     }
     self->p84->t.b60d = it->h4;
-    func_ov011_02134638(self);
+    PartyMenu_BeginLinkedWindowHide(self);
     return 0;
     }
     return 1;

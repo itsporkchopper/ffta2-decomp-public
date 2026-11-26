@@ -65,7 +65,7 @@ extern s32 func_0211196c(void);
 extern s32 ItemInfo_GetSharedGraphicsData(void);
 extern void MapCursor_SetMoveCallback(void *);
 extern PartyMenuTaskContextAccess *PartyMenu_CreateContext(PartyMenuTaskStateAccess *);
-extern void func_ov011_0213eb70(void);
+extern void PartyMenu_ImportUnitListState(void);
 extern void func_ov011_0213eaa8(PartyMenuTaskContextAccess *);
 extern void func_ov011_0213fc90(PartyMenuTaskContextAccess *);
 extern s32 UiResource_AreLoadsComplete(void);
@@ -81,7 +81,7 @@ extern void MapCursor_SetSuspended(s32);
 extern void func_020a0798(s32);
 extern s32 func_0208ac10(void);
 extern s32 func_ov011_0214281c(void);
-extern void func_ov011_0213dc54(PartyMenuTaskContextAccess *);
+extern void PartyMenu_UnloadStoredMessageGroups(PartyMenuTaskContextAccess *);
 extern void func_ov011_0213dad0(PartyMenuTaskContextAccess *);
 extern s32 func_ov011_0213dc90(PartyMenuTaskContextAccess *);
 extern s32 PartyMenu_ProcessViewRequest(PartyMenuTaskContextAccess *);
@@ -117,10 +117,10 @@ extern void func_0208ac20(s32);
 extern s32 func_ov011_0213fe90(PartyMenuTaskContextAccess *, s32, s32, s32);
 extern s32 UiTextPanel_GetStateById(s32);
 extern s32 HelpWindow_IsCreated(void);
-extern void func_ov011_0213d2fc(PartyMenuTaskContextAccess *);
+extern void PartyMenu_TeardownWindowSlots(PartyMenuTaskContextAccess *);
 extern s32 func_ov011_0213d340(PartyMenuTaskContextAccess *);
 extern void func_ov011_0213ead8(PartyMenuTaskContextAccess *);
-extern void func_ov011_0213f154(PartyMenuTaskContextAccess *);
+extern void PartyMenu_ReleaseTexturesAndLoadedData(PartyMenuTaskContextAccess *);
 extern void PartyMenu_FreeContext(void);
 extern u32 Pad_GetPressed(void);
 extern u32 Pad_GetRepeat(void);
@@ -136,7 +136,7 @@ extern void func_020e639c(void);
 extern void func_0210aa58(void);
 extern void func_ov011_02140ee4(PartyMenuTaskContextAccess *);
 extern s32 func_020e02d4(s32);
-extern s32 func_ov011_0213e984(PartyMenuTaskContextAccess *, u32, s32);
+extern s32 PartyMenu_HandleUnitCycleInput(PartyMenuTaskContextAccess *, u32, s32);
 extern void func_ov011_021429cc(PartyMenuEntryAccess *);
 extern void MapCursor_GetTilePosition(s16 *, s32, s16 *);
 extern void *PartyMenu_FindEntryAtTile(PartyMenuTaskContextAccess *, s32, s32);
@@ -144,7 +144,7 @@ extern s32 Unit_GetProperty(void *, s32);
 extern void func_02024cac(void);
 extern void MenuUnitSprite_CreateAnimationFromEntry(PartyMenuEntryAccess *, s32);
 extern s32 func_02024ccc(void);
-extern s32 func_ov011_02142aec(void);
+extern s32 PartyMenu_IsSpriteResourceQueueEmpty(void);
 extern s32 MenuSpritePalette_CopyBuffer(void);
 extern s32 Task_Create(s32, void *, s32, s32);
 extern void MenuSpritePalette_PollTintTask(void);
@@ -192,7 +192,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         if (ItemInfo_GetSharedGraphicsData() == 0) return;
         MapCursor_SetMoveCallback(PartyMenu_AreItemInfoTextTransfersComplete);
         context = PartyMenu_CreateContext(task);
-        func_ov011_0213eb70();
+        PartyMenu_ImportUnitListState();
         func_ov011_0213eaa8(context);
         func_ov011_0213fc90(context);
         task->state = 6;
@@ -247,7 +247,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         task->state = 0x1c;
         return;
     case 9:
-        func_ov011_0213dc54(context);
+        PartyMenu_UnloadStoredMessageGroups(context);
         func_ov011_0213dad0(context);
         task->state = 10;
         return;
@@ -431,15 +431,15 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 20:
         if (HelpWindow_IsCreated() != 0) return;
-        func_ov011_0213dc54(context);
-        func_ov011_0213d2fc(context);
+        PartyMenu_UnloadStoredMessageGroups(context);
+        PartyMenu_TeardownWindowSlots(context);
         task->state = 0x39;
         return;
     case 57:
         if (func_ov011_0213d340(context) == 0) return;
         func_ov011_0213ead8(context);
         Obj_DestroyById(&context->menuObjectId);
-        func_ov011_0213f154(context);
+        PartyMenu_ReleaseTexturesAndLoadedData(context);
         PartyMenu_FreeContext();
         MapCursor_SetMoveCallback(0);
         task->state = 2;
@@ -540,7 +540,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
                 return;
             }
         } else {
-            if (func_ov011_0213e984(context, repeatInputBits, 0) == 0x11) {
+            if (PartyMenu_HandleUnitCycleInput(context, repeatInputBits, 0) == 0x11) {
                 MapCursor_SetTilePosition(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY);
                 context->fl.b2 = 1;
             }
@@ -593,14 +593,14 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         if (EventScript_IsMapViewMoveDone() == 0) return;
         if (func_020e02d4(0) != 0) return;
         Obj_DestroyById(&context->menuObjectId);
-        func_ov011_0213d2fc(context);
+        PartyMenu_TeardownWindowSlots(context);
         task->state = 0x27;
         return;
     case 39:
         if (func_ov011_0213d340(context) == 0) return;
         func_020a2840(0);
         func_ov011_0213ead8(context);
-        func_ov011_0213f154(context);
+        PartyMenu_ReleaseTexturesAndLoadedData(context);
         func_020a2824();
         task->state = 0x28;
         return;
@@ -611,7 +611,7 @@ void PartyMenu_ProcessTask(PartyMenuTaskStateAccess *task) {
         return;
     case 41:
         if (func_02024ccc() == 0) return;
-        if (func_ov011_02142aec() == 0) return;
+        if (PartyMenu_IsSpriteResourceQueueEmpty() == 0) return;
         if (MenuSpritePalette_CopyBuffer() == 0) return;
         context->auxiliaryTask = Task_Create(5, MenuSpritePalette_PollTintTask, 0, 0xa9);
         func_02024cf0(context->selectedEntryRecord->tileX, context->selectedEntryRecord->tileY, func_ov011_02140fc4, context);

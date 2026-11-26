@@ -32,7 +32,7 @@ extern void MapCursor_SetSuspended(s32);
 extern void MapCursor_SetTilePosition(u32, u32);
 
 #pragma opt_strength_reduction off
-void func_ov011_0213eb70(Self *self) {
+void PartyMenu_ImportUnitListState(Self *self) {
     s32 i;
     self->w4 = MenuUnitList_GetEntries();
     self->n7 = MenuUnitList_GetCount();

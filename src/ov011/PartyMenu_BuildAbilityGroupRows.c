@@ -50,9 +50,9 @@ typedef struct {
 
 extern void *PartyMenu_GetSelectedEntry(PartyMenuAbilityGroupWindowAccess *);
 extern s32 func_ov011_021346bc(PartyMenuAbilityGroupWindowAccess *, s32);
-extern void func_ov011_02134b48(PartyMenuAbilityGroupWindowAccess *, s32);
-extern void func_ov011_02134c28(PartyMenuAbilityGroupWindowAccess *);
-extern void func_ov011_0213af98(PartyMenuAbilityGroupRowAccess *, s32);
+extern void PartyMenu_ShowListMessagePanel(PartyMenuAbilityGroupWindowAccess *, s32);
+extern void PartyMenu_ShowAbilityListMessagePanel(PartyMenuAbilityGroupWindowAccess *);
+extern void PartyMenu_SortAbilityGroupRows(PartyMenuAbilityGroupRowAccess *, s32);
 extern s32 Unit_GetProperty(void *, s32);
 extern s32 func_020bc1e8(void *);
 extern void *Msg_GetString(u16, s32, s32);
@@ -98,8 +98,8 @@ s32 PartyMenu_BuildAbilityGroupRows(PartyMenuAbilityGroupWindowAccess *self) {
         self->rowCapacity = rowCapacity;
         func_ov011_021346bc(self, rowCapacity * rowStride);
     }
-    func_ov011_02134b48(self, 1);
-    func_ov011_02134c28(self);
+    PartyMenu_ShowListMessagePanel(self, 1);
+    PartyMenu_ShowAbilityListMessagePanel(self);
     *(u16 *)(self->context + 0x600) = 5;
     row = self->rows;
     unitMaskIndex = (u8)Unit_GetProperty(unit, 5);
@@ -200,7 +200,7 @@ body:
 cond:
     if (i < 0x60) goto body;
 done:
-    func_ov011_0213af98(self->rows + fixedPrefixCount, cnt - fixedPrefixCount);
+    PartyMenu_SortAbilityGroupRows(self->rows + fixedPrefixCount, cnt - fixedPrefixCount);
     UiList_ConfigureGrid(self->listChild, self->listChild->h9e, cnt, 0);
     self->initialRowIndex = 0;
     row = self->rows;

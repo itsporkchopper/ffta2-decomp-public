@@ -28,7 +28,7 @@ extern void func_ov011_02142af8(P *);
 extern void func_020a0798(s32);
 extern void MapCursor_SetTilePosition(s32, s32);
 extern void Sound_PlayMenuHenseiEffect(s32);
-extern void func_ov011_02140904(Self *);
+extern void PartyMenu_RepackUnitGridEntries(Self *);
 extern void MapCursor_GetTilePosition(s16 *, s32, s16 *);
 
 static inline s32 hit(s32 x, s32 y, s32 l, s32 tp, s32 r, s32 bt)
@@ -91,7 +91,7 @@ s32 PartyMenu_ProcessUnitGridReorderInput(Self *self) {
     } else if (r5 & 1) {
         PartyMenu_SetEntrySpriteAlpha(r4, 0x1f);
         Sound_PlayMenuHenseiEffect(3);
-        func_ov011_02140904(self);
+        PartyMenu_RepackUnitGridEntries(self);
         return 1;
     } else {
         P *q;

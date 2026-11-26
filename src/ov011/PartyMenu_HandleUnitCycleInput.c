@@ -31,7 +31,7 @@ extern s32 Obj_IsCurrentById(s32);
 extern void Obj_ClearCurrentById(s32);
 extern void Sound_PlayMenuEffect(s32);
 
-s32 func_ov011_0213e984(Self *self, u32 keys, s32 flag) {
+s32 PartyMenu_HandleUnitCycleInput(Self *self, u32 keys, s32 flag) {
     s32 r4 = 0;
     s32 r5 = 0;
     if (HelpWindow_IsReady() == 0) {

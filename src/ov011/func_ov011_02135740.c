@@ -39,7 +39,7 @@ typedef struct {
 } Self;
 
 extern s32 func_ov011_02135680(Self *);
-extern void func_ov011_02134638(Self *);
+extern void PartyMenu_BeginLinkedWindowHide(Self *);
 extern void HelpWindow_RequestClose(void);
 extern void func_020e02b8(s32);
 extern void *Unit_GetProperty(u32 *, s32);
@@ -72,7 +72,7 @@ s32 func_ov011_02135740(Self *self, u32 *msg) {
         self->q->h600 = 0xe;
         self->fl &= ~0x200;
         HelpWindow_RequestClose();
-        func_ov011_02134638(self);
+        PartyMenu_BeginLinkedWindowHide(self);
         func_020e02b8(0);
         return 0;
     case 2:
@@ -83,7 +83,7 @@ s32 func_ov011_02135740(Self *self, u32 *msg) {
         self->q->w5fc = -1;
         self->q->h600 = 0xd;
         self->fl &= ~0x400;
-        func_ov011_02134638(self);
+        PartyMenu_BeginLinkedWindowHide(self);
         func_020e02b8(0);
         return 0;
     case 0x14:
@@ -114,7 +114,7 @@ s32 func_ov011_02135740(Self *self, u32 *msg) {
         HelpWindow_RequestClose();
         func_020e639c();
         func_0210aa58();
-        func_ov011_02134638(self);
+        PartyMenu_BeginLinkedWindowHide(self);
         func_020e02b8(0);
         return 0;
     }

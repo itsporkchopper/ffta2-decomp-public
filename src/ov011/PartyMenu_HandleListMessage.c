@@ -56,11 +56,11 @@ struct PartyMenuListWindowAccess {
 };
 
 extern void PartyMenu_InitConfiguredWindow(PartyMenuListWindowAccess *, u32 *);
-extern void func_ov011_021348c8(PartyMenuListWindowAccess *);
+extern void PartyMenu_RefreshConfiguredListWindow(PartyMenuListWindowAccess *);
 extern void PartyMenu_UpdateAuxiliaryItemPanels(PartyMenuListWindowAccess *);
 extern void PartyMenu_CleanupConfiguredWindow(PartyMenuListWindowAccess *);
-extern s32 func_ov011_02134a6c(PartyMenuListWindowAccess *, void *);
-extern void func_ov011_02134638(PartyMenuListWindowAccess *);
+extern s32 PartyMenu_DispatchWindowCallback(PartyMenuListWindowAccess *, void *);
+extern void PartyMenu_BeginLinkedWindowHide(PartyMenuListWindowAccess *);
 extern void PartyMenu_BeginListMessage(PartyMenuListWindowAccess *);
 extern void PartyMenu_FreeWindowStorage(PartyMenuListWindowAccess *);
 extern s32 func_ov011_0213ea98(PartyMenuListContextAccess *, u16);
@@ -94,7 +94,7 @@ s32 PartyMenu_HandleListMessage(PartyMenuListWindowAccess *self, u32 *msg) {
         PartyMenu_InitConfiguredWindow(self, msg);
         break;
     case 3:
-        func_ov011_021348c8(self);
+        PartyMenu_RefreshConfiguredListWindow(self);
         if (func_020e02d4(0) == 0) {
             self->f8 = 1;
         }
@@ -179,7 +179,7 @@ s32 PartyMenu_HandleListMessage(PartyMenuListWindowAccess *self, u32 *msg) {
                     idx = self->listChild->columnCount * (self->listChild->ha6 + self->listChild->ha4) + (self->listChild->ha8 + self->listChild->ha2);
                 }
                 selectionEvent.rowIndex = idx;
-                func_ov011_02134a6c(self, &selectionEvent);
+                PartyMenu_DispatchWindowCallback(self, &selectionEvent);
                 if (self->b1fc == 0 && !self->f15) {
                     UiObj_SetHitTestEnabled(self->listChild, 1);
                 }
@@ -189,7 +189,7 @@ s32 PartyMenu_HandleListMessage(PartyMenuListWindowAccess *self, u32 *msg) {
             if (PartyMenu_PollWindowInput(&self->messageWindowId, 0, self->lo, 0) != 0) {
                 MapCursor_SetSuspended(0);
                 self->f15 = 0;
-                func_ov011_02134638(self);
+                PartyMenu_BeginLinkedWindowHide(self);
                 func_020e02b8(0);
             }
         }
@@ -199,7 +199,7 @@ s32 PartyMenu_HandleListMessage(PartyMenuListWindowAccess *self, u32 *msg) {
         switch (msg[1] - 0x8000) {
         case 0:
         case 3:
-            func_ov011_02134a6c(self, msg);
+            PartyMenu_DispatchWindowCallback(self, msg);
             break;
         case 1:
             if (self->cb1e4 != 0) {
@@ -212,7 +212,7 @@ s32 PartyMenu_HandleListMessage(PartyMenuListWindowAccess *self, u32 *msg) {
             }
             return 1;
         case 2:
-            func_ov011_02134638(self);
+            PartyMenu_BeginLinkedWindowHide(self);
             break;
         case 4:
             if (func_ov011_0213ea98(self->context, self->repeatInputBits) == 0x11) {
@@ -221,7 +221,7 @@ s32 PartyMenu_HandleListMessage(PartyMenuListWindowAccess *self, u32 *msg) {
                 if (self->cb1e8 != 0) {
                     self->cb1e8(self);
                 }
-                self->selectionEventResult = func_ov011_02134a6c(self, msg);
+                self->selectionEventResult = PartyMenu_DispatchWindowCallback(self, msg);
                 self->b1fc = 0;
                 if (self->selectionEventResult == 0) {
                     UiObj_SetHitTestEnabled(self->listChild, 0);

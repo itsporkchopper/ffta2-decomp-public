@@ -27,7 +27,7 @@ extern void func_ov011_02142af8(P *);
 extern void func_020a0798(s32);
 extern void MapCursor_SetTilePosition(s32, s32);
 
-void func_ov011_02140904(Self *self) {
+void PartyMenu_RepackUnitGridEntries(Self *self) {
     u32 buf[24];
     P *p;
     s32 j;

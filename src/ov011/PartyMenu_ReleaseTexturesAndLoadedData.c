@@ -11,7 +11,7 @@ typedef struct {
 extern void UiTexture_Release(void *);
 extern void UiResource_FreeLoadedData(void *);
 
-void func_ov011_0213f154(Self *self) {
+void PartyMenu_ReleaseTexturesAndLoadedData(Self *self) {
     UiTexture_Release(self->w80);
     UiTexture_Release(self->w84);
     UiResource_FreeLoadedData(self->w78);

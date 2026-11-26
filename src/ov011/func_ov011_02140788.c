@@ -27,7 +27,7 @@ typedef struct {
     u8 b609;
 } Self;
 
-extern s32 func_ov011_02140778(s32);
+extern s32 UnitSort_GetComparator(s32);
 extern void MI_CpuFill8(void *, s32, s32);
 extern void Array_SortRecordsWithWorkspace(void *, void *, s32, s32, s32);
 extern void func_ov011_02142af8(P *);
@@ -56,7 +56,7 @@ b1:
     r7++;
 c1:
     if (r8 < self->cnt) goto b1;
-    Array_SortRecordsWithWorkspace(s1, buf, 4, r5, func_ov011_02140778(idx));
+    Array_SortRecordsWithWorkspace(s1, buf, 4, r5, UnitSort_GetComparator(idx));
     MI_CpuFill8(&self->arr[0], 0, 0x64);
     r9 = 0;
     r8 = r9;

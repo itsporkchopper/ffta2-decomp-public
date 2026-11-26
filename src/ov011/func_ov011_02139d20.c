@@ -17,7 +17,7 @@ typedef struct {
 
 typedef struct { u8 pad[0x218]; St *st; } Obj;
 
-extern s32 func_ov011_02139c18(Obj *, s32);
+extern s32 PartyMenu_SelectBank(Obj *, s32);
 
 s32 func_ov011_02139d20(Obj *o)
 {
@@ -33,5 +33,5 @@ s32 func_ov011_02139d20(Obj *o)
             break;
         }
     } while (st->banks[i].h990 == 0);
-    return func_ov011_02139c18(o, i);
+    return PartyMenu_SelectBank(o, i);
 }

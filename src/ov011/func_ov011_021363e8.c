@@ -16,7 +16,7 @@ typedef struct {
     s32 w8;
 } Msg;
 
-extern void func_ov011_02136310(void *, Msg *);
+extern void PartyMenu_ApplyAbilityCategoryClear(void *, Msg *);
 
 s32 func_ov011_021363e8(u8 *self, s32 a) {
     Msg m;
@@ -33,6 +33,6 @@ s32 func_ov011_021363e8(u8 *self, s32 a) {
         idx = r->h9e * (r->ha6 + r->ha4) + (r->ha8 + r->ha2);
     }
     m.w8 = idx;
-    func_ov011_02136310(self, &m);
+    PartyMenu_ApplyAbilityCategoryClear(self, &m);
     return 0;
 }

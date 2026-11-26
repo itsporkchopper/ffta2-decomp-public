@@ -12,7 +12,7 @@ typedef struct {
 extern void UiObj_SetHitTestEnabled(void *, s32);
 extern void UiObj_HideTree(void *);
 
-void func_ov011_02134638(Self *self) {
+void PartyMenu_BeginLinkedWindowHide(Self *self) {
     s32 i;
     UiObj_SetHitTestEnabled(self->o, 0);
     self->b1fc = 0;

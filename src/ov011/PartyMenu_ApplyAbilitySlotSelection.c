@@ -33,7 +33,7 @@ extern u32 Msg_GetString(u16, s32, s32);
 extern void UiText_SetString(void *, u32, s32);
 extern void ItemInfo_RequestRefresh(void);
 extern void Sound_PlayMenuHenseiEffect(s32);
-extern void func_ov011_02134638(Self *);
+extern void PartyMenu_BeginLinkedWindowHide(Self *);
 
 void PartyMenu_ApplyAbilitySlotSelection(Self *self, Arg *arg) {
     Obj *o = PartyMenu_GetSelectedEntry(self);
@@ -59,5 +59,5 @@ void PartyMenu_ApplyAbilitySlotSelection(Self *self, Arg *arg) {
     UiText_SetString(p, Msg_GetString(v + 0xbb8, 0, 0), 0);
     ItemInfo_RequestRefresh();
     Sound_PlayMenuHenseiEffect(0);
-    func_ov011_02134638(self);
+    PartyMenu_BeginLinkedWindowHide(self);
 }

@@ -31,7 +31,7 @@ typedef struct {
 } PartyMenuAbilityGroupWindowAccess;
 
 extern u8 *PartyMenu_GetSelectedEntry(PartyMenuAbilityGroupWindowAccess *);
-extern void func_ov011_02134638(PartyMenuAbilityGroupWindowAccess *);
+extern void PartyMenu_BeginLinkedWindowHide(PartyMenuAbilityGroupWindowAccess *);
 extern u8 *UiElement_FindById(void *, s32);
 extern void *Msg_GetString(u16, s32, s32);
 extern void UiText_SetString(void *, void *, s32);
@@ -52,6 +52,6 @@ s32 PartyMenu_ApplyAbilityGroupSelection(PartyMenuAbilityGroupWindowAccess *self
     UiText_SetString(groupLabelElement, Msg_GetString(groupRow->id + 0x7d0, 0, 0), 0);
     ItemInfo_RequestRefresh();
     Sound_PlayMenuHenseiEffect(0);
-    func_ov011_02134638(self);
+    PartyMenu_BeginLinkedWindowHide(self);
     return 0;
 }

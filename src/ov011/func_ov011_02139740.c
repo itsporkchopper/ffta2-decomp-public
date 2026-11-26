@@ -64,7 +64,7 @@ extern void func_020b1834(void *);
 extern s32 func_020efb70(void *, u32);
 typedef struct { u32 f0 : 1; u32 f1 : 1; u32 f2 : 1; } Gf;
 extern Gf *func_020a0c74(void);
-extern void func_ov011_02134638(void *);
+extern void PartyMenu_BeginLinkedWindowHide(void *);
 extern void func_ov011_021394a0(void *, void *);
 extern u32 func_ov011_02139660(u32, u32);
 
@@ -133,7 +133,7 @@ s32 func_ov011_02139740(Obj *o, Msg *m)
         if (*e->a == ((u16 *)(r0 + 0x44))[st->b2]) {
             o->f21c = 0;
             Sound_PlayMenuHenseiEffect(0);
-            func_ov011_02134638(o);
+            PartyMenu_BeginLinkedWindowHide(o);
             return 0;
         }
         if (func_020efb70(r0, st->b2) != 0) {

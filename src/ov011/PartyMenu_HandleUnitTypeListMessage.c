@@ -39,11 +39,11 @@ typedef struct PartyMenuUnitTypeWindowAccess {
 } PartyMenuUnitTypeWindowAccess;
 
 extern void PartyMenu_InitConfiguredWindow(PartyMenuUnitTypeWindowAccess *, u32 *);
-extern void func_ov011_021348c8(PartyMenuUnitTypeWindowAccess *, u32 *);
+extern void PartyMenu_RefreshConfiguredListWindow(PartyMenuUnitTypeWindowAccess *, u32 *);
 extern void PartyMenu_UpdateAuxiliaryItemPanels(PartyMenuUnitTypeWindowAccess *);
 extern void PartyMenu_CleanupConfiguredWindow(PartyMenuUnitTypeWindowAccess *, u32 *);
-extern s32 func_ov011_02134a6c(PartyMenuUnitTypeWindowAccess *, u32 *);
-extern void func_ov011_02134638(PartyMenuUnitTypeWindowAccess *);
+extern s32 PartyMenu_DispatchWindowCallback(PartyMenuUnitTypeWindowAccess *, u32 *);
+extern void PartyMenu_BeginLinkedWindowHide(PartyMenuUnitTypeWindowAccess *);
 extern void PartyMenu_FreeWindowStorage(PartyMenuUnitTypeWindowAccess *);
 extern s32 func_ov011_0213ea98(PartyMenuUnitTypeContextAccess *, u16);
 extern void HitRects_Register(void *);
@@ -69,7 +69,7 @@ s32 PartyMenu_HandleUnitTypeListMessage(PartyMenuUnitTypeWindowAccess *self, u32
         PartyMenu_InitConfiguredWindow(self, msg);
         break;
     case 3:
-        func_ov011_021348c8(self, msg);
+        PartyMenu_RefreshConfiguredListWindow(self, msg);
         break;
     case 5:
         if (self->listChild != 0) {
@@ -127,7 +127,7 @@ s32 PartyMenu_HandleUnitTypeListMessage(PartyMenuUnitTypeWindowAccess *self, u32
         switch (msg[1] - 0x8000) {
         case 0:
         case 3:
-            func_ov011_02134a6c(self, msg);
+            PartyMenu_DispatchWindowCallback(self, msg);
             break;
         case 1:
             if (self->indexedEventCallback == 0) {
@@ -136,7 +136,7 @@ s32 PartyMenu_HandleUnitTypeListMessage(PartyMenuUnitTypeWindowAccess *self, u32
             return self->indexedEventCallback(self, msg);
         case 2:
             ItemInfo_ClearStatComparison();
-            func_ov011_02134638(self);
+            PartyMenu_BeginLinkedWindowHide(self);
             break;
         case 4:
             if (func_ov011_0213ea98(self->context, self->repeatInputBits) == 0x11) {
@@ -145,7 +145,7 @@ s32 PartyMenu_HandleUnitTypeListMessage(PartyMenuUnitTypeWindowAccess *self, u32
                 if (self->beforeActionCallback != 0) {
                     self->beforeActionCallback(self);
                 }
-                self->selectionEventResult = func_ov011_02134a6c(self, msg);
+                self->selectionEventResult = PartyMenu_DispatchWindowCallback(self, msg);
                 self->hitTestResumeGate = 0;
                 if (self->selectionEventResult == 0) {
                     UiObj_SetHitTestEnabled(self->listChild, 0);

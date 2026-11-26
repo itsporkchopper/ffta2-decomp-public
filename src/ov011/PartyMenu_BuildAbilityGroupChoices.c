@@ -41,7 +41,7 @@ extern s32 func_ov011_02137674(s32 *, s32 *);
 extern u8 PartyMenu_GetAbilityGroupSelector(Self *);
 extern s32 UiTextPanel_SetNormalBrightnessById(s32, s32);
 
-s32 func_ov011_021376b0(Self *self0) {
+s32 PartyMenu_BuildAbilityGroupChoices(Self *self0) {
     Tab *tab;
     Ent *p;
     u8 *o;

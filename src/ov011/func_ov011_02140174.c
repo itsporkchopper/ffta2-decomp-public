@@ -52,7 +52,7 @@ extern void func_ov011_0213fd48(G *, s32);
 extern s32 EventScript_IsMapViewMoveDone(void);
 extern void Obj_SetCurrentById(s32);
 extern void PartyMenu_TryResumeListHitTesting(s32);
-extern void func_ov011_0213dc54(G *);
+extern void PartyMenu_UnloadStoredMessageGroups(G *);
 extern void func_ov011_0213dad0(G *);
 extern s32 func_ov011_0213dc90(G *);
 extern s32 PartyMenu_ProcessViewRequest(G *);
@@ -60,11 +60,11 @@ extern s32 PartyMenu_PollCommandSelectionWindow(G *);
 extern s32 func_ov011_0213fe90(G *, s32, s32, s32);
 extern s32 UiTextPanel_GetStateById(s32);
 extern s32 HelpWindow_IsCreated(void);
-extern void func_ov011_0213d2fc(G *);
+extern void PartyMenu_TeardownWindowSlots(G *);
 extern s32 func_ov011_0213d340(G *);
 extern void func_ov011_0213ead8(G *);
 extern void Obj_DestroyById(s32 *);
-extern void func_ov011_0213f154(G *);
+extern void PartyMenu_ReleaseTexturesAndLoadedData(G *);
 extern void ItemIcon_UnloadSlot(s32);
 extern void func_0211147c(void);
 extern void MapCursor_SetTilePosition(s32, s32);
@@ -129,7 +129,7 @@ void func_ov011_02140174(Self *self) {
         }
         break;
     case 9:
-        func_ov011_0213dc54(g);
+        PartyMenu_UnloadStoredMessageGroups(g);
         func_ov011_0213dad0(g);
         self->st = 10;
         break;
@@ -177,8 +177,8 @@ void func_ov011_02140174(Self *self) {
         break;
     case 19:
         if (HelpWindow_IsCreated() == 0) {
-            func_ov011_0213dc54(g);
-            func_ov011_0213d2fc(g);
+            PartyMenu_UnloadStoredMessageGroups(g);
+            PartyMenu_TeardownWindowSlots(g);
             self->st = 0x14;
         }
         break;
@@ -187,7 +187,7 @@ void func_ov011_02140174(Self *self) {
             if (func_ov011_0213ff04(g->p6c->w0) != 0) {
                 func_ov011_0213ead8(g);
                 Obj_DestroyById(&g->wcc);
-                func_ov011_0213f154(g);
+                PartyMenu_ReleaseTexturesAndLoadedData(g);
                 ItemIcon_UnloadSlot(3);
                 ItemIcon_UnloadSlot(0);
                 ItemIcon_UnloadSlot(1);
