@@ -375,6 +375,7 @@ gClanPubResourceLookupKeyStorage kind:data(any) addr:0x021428d8
 gMenuWidgetListPresetVisibleRowCountBase kind:data(any) addr:0x021428e4
 gMenuWidgetListPresetRecordCountBase kind:data(any) addr:0x021428e5
 data_ov007_021428e6 kind:data(any) addr:0x021428e6
+data_ov007_021428e7 kind:data(any) addr:0x021428e7
 gMenuWidgetListPresetTextVariantCountBase kind:data(any) addr:0x021428e9
 data_ov007_021428ea kind:data(any) addr:0x021428ea
 gMenuWidgetEntryGridLoadResourceNameStorage kind:data(any) addr:0x02142920
