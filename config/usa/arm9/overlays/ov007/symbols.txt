@@ -334,6 +334,7 @@ gMenuWidgetEntryGroup1DisplayPreset kind:data(any) addr:0x02142662
 data_ov007_02142692 kind:data(any) addr:0x02142692
 data_ov007_021426c2 kind:data(any) addr:0x021426c2
 data_ov007_021426ca kind:data(any) addr:0x021426ca
+data_ov007_021426d6 kind:data(any) addr:0x021426d6
 gMenuWidgetContentListsTransitions kind:data(any) addr:0x021426dc
 gMenuWidgetNumberRowTransitionStorage kind:data(any) addr:0x021426ec
 gMenuWidgetHitRegionTransitionStorage kind:data(any) addr:0x021426fc
