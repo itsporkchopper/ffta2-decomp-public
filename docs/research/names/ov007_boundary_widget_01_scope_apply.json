@@ -1,0 +1,32 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "77cef5a795b01d84fff107ffe5560d511abd8e1c8a182ffa4c0bf51345b67c77",
+  "verdict_sha256": "23fba215806d46adc085922323fd8c76366188bdc6dfb85ab1ed6b8b51687504",
+  "preceding_receipt_sha256": "1a1afa12df389ab0d434cd6c15e84af0cdb26959e8c815fcb65259c623ef71cb",
+  "originals": {
+    "src/ov007/MenuWidget_HandleContentListsMessage.c": "eab668403fecf49b0d6fdaa044e1b2a6c0d22b475f61d9d50243882b8e854f0c",
+    "src/ov007/MenuWidget_HandleContentPanelMessage.c": "b168c6e9fbed30040dd741b3d3e78c9804b52fff0501cdbbb6e1eefbc8a99e64",
+    "src/ov007/MenuWidget_HandleCompositeMenuMessage.c": "28709d7aab41aaa79a8344d6ea8bce521ee56944a046536cc644f00806f57f28",
+    "src/ov007/MenuWidget_DrawUnitPreviewListRow.c": "8415ad0fc7ee9d8108ba78626862b862c6c5a70c14fb8f3243231844ac8febed",
+    "src/ov007/MenuWidget_ApplyListImagePreset.c": "bfec8eabfb3e107abb7f23eae02af7cc76e0924896c84db5ac50f3c0aab4c6d2",
+    "src/ov007/ClanPub_BuildEntryEvaluationSummary.c": "1c69413bf28241bc8821b290eddd5727a3772ac1fa34612d9ce4e06d100fac8b"
+  },
+  "scratch": {
+    "ov007/ClanPub_BuildEntryEvaluationSummary.c": "e6b788747cfa27d3d561463b3750204ab2dd87e539c9894202e71bb744426874",
+    "ov007/MenuWidget_ApplyListImagePreset.c": "aed30a2a75ffec9114012a0d910df029a01432552a06a8c06a82ebfe7ef10dd0",
+    "ov007/MenuWidget_DrawUnitPreviewListRow.c": "87302792c33cf895fae48a839688f9c0037fcd70276578c17696ec762fd90105",
+    "ov007/MenuWidget_HandleCompositeMenuMessage.c": "405388b51b424ff572df50ed8a93e9bbe058621d3a78c251ec6e2114cd9886f6",
+    "ov007/MenuWidget_HandleContentListsMessage.c": "238fa4c713071a3a7547c314ce9c8f136fef45776e41443922e7391ae72c1135",
+    "ov007/MenuWidget_HandleContentPanelMessage.c": "4dce67be92b9ac8be9b1dbb7a3487004a821953d8134b9652e24f22b497885f9"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_root_apply/scratch",
+  "sources": {
+    "src/ov007/ClanPub_BuildEntryEvaluationSummary.c": "e6b788747cfa27d3d561463b3750204ab2dd87e539c9894202e71bb744426874",
+    "src/ov007/MenuWidget_ApplyListImagePreset.c": "aed30a2a75ffec9114012a0d910df029a01432552a06a8c06a82ebfe7ef10dd0",
+    "src/ov007/MenuWidget_DrawUnitPreviewListRow.c": "87302792c33cf895fae48a839688f9c0037fcd70276578c17696ec762fd90105",
+    "src/ov007/MenuWidget_HandleCompositeMenuMessage.c": "405388b51b424ff572df50ed8a93e9bbe058621d3a78c251ec6e2114cd9886f6",
+    "src/ov007/MenuWidget_HandleContentListsMessage.c": "238fa4c713071a3a7547c314ce9c8f136fef45776e41443922e7391ae72c1135",
+    "src/ov007/MenuWidget_HandleContentPanelMessage.c": "4dce67be92b9ac8be9b1dbb7a3487004a821953d8134b9652e24f22b497885f9"
+  },
+  "log_sha256": "c582e9282f69ef662386ffb042884080b3f09fe5cc81251f1c0ed8152641276f"
+}

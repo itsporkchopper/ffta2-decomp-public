@@ -1,0 +1,135 @@
+function_symbol	scope	old	new	evidence
+MenuWidget_HandleContentListsMessage	type	Cfg	MenuWidgetLayoutRectAccess	Layout output prefix; declared access size 0xc
+MenuWidget_HandleContentListsMessage	type	Q	MenuWidgetListChildAccess	Declared list child view; raw flags and suffix remain opaque; declared access size 0xa8
+MenuWidget_HandleContentListsMessage	type	O	MenuWidgetContentListsAccess	Private content-list callback view; raw policy fields unchanged; declared access size 0x408
+MenuWidget_HandleContentListsMessage	type	Ev	MenuWidgetContentListsEvent	Two-word callback event carrier; declared access size 0x8
+MenuWidget_HandleContentListsMessage	type	D	MenuWidgetContentInitPrefix	Only declared six-byte init prefix; larger receiver accesses are not a new extent claim; declared access size 0x6
+MenuWidget_HandleContentListsMessage	type	Arr	MenuWidgetTransitionWords	Complete original transition copy storage; declared access size 0x10
+MenuWidget_HandleContentListsMessage	field:Cfg.f4	f4	x	Exact signed-origin/unsigned-size operand forwarded to UiObj_SetRect; native receiver narrows without type repair; complete declared member 0x4+0x2
+MenuWidget_HandleContentListsMessage	field:Cfg.f6	f6	y	Exact signed-origin/unsigned-size operand forwarded to UiObj_SetRect; native receiver narrows without type repair; complete declared member 0x6+0x2
+MenuWidget_HandleContentListsMessage	field:Cfg.f8	f8	width	Exact signed-origin/unsigned-size operand forwarded to UiObj_SetRect; native receiver narrows without type repair; complete declared member 0x8+0x2
+MenuWidget_HandleContentListsMessage	field:Cfg.fa	fa	height	Exact signed-origin/unsigned-size operand forwarded to UiObj_SetRect; native receiver narrows without type repair; complete declared member 0xa+0x2
+MenuWidget_HandleContentListsMessage	field:Q.f7c	f7c	childWindow	List child pointer used for element group+0x24; complete declared member 0x7c+0x4
+MenuWidget_HandleContentListsMessage	field:O.f1d2	f1d2	panelMessageId	Passed to UiTextPanel_Show unless0xffff; complete declared member 0x1d2+0x2
+MenuWidget_HandleContentListsMessage	field:O.f1d5	f1d5	textPanelId	Passed to UiTextPanel_Show/HideById; complete declared member 0x1d5+0x1
+MenuWidget_HandleContentListsMessage	field:O.f2e8	f2e8	iconTextureBuffer	Original allocation/free slot; current RefreshContentLists uses it as icon-copy destination; complete declared member 0x2e8+0x4
+MenuWidget_HandleContentListsMessage	field:O.f309	f309	previewCount	Same current unit-preview producer count; subtraction/narrowing in CreateTextRow remains; complete declared member 0x309+0x1
+MenuWidget_HandleContentListsMessage	field:O.f3f0	f3f0	previewListState	Same current unit-preview list pointer used for image IDs and raw selection access; complete declared member 0x3f0+0x4
+MenuWidget_HandleContentListsMessage	field:O.f3fc	f3fc	attachedTextRow	MenuWidget_CreateTextRow result; CloseTree/Destroy semantics unchanged; complete declared member 0x3fc+0x4
+MenuWidget_HandleContentListsMessage	field:O.f400	f400	resourceLoadGroup	ResourceLoad_Start result and later destruction request; no success/lifetime assertion; complete declared member 0x400+0x4
+MenuWidget_HandleContentListsMessage	field:O.f404	f404	previewResourceLoadGroup	Conditionally defaults to resourceLoadGroup; supplied group used by unit-preview lookup, not necessarily distinct; complete declared member 0x404+0x4
+MenuWidget_HandleContentListsMessage	field:Ev.f0	f0	type	Original message discriminant; complete declared member 0x0+0x4
+MenuWidget_HandleContentListsMessage	field:Ev.f4	f4	argument	Message1 pointer carrier and message13 raw codes share oneu32; no pointer-only invariant; complete declared member 0x4+0x4
+MenuWidget_HandleContentListsMessage	param:MenuWidget_HandleContentListsMessage	o	window	Callback owner
+MenuWidget_HandleContentListsMessage	param:MenuWidget_HandleContentListsMessage	ev	message	Two-word callback carrier retains raw ABI
+MenuWidget_HandleContentListsMessage	local:MenuWidget_HandleContentListsMessage:line115	m	loadDescriptors	Complete declared four8-byte local records; first is populated or helper fills them before ResourceLoad_Start
+MenuWidget_HandleContentListsMessage	local:MenuWidget_HandleContentListsMessage:line117	arr	transitionWords	Complete16-byte transition copy
+MenuWidget_HandleContentListsMessage	local:MenuWidget_HandleContentListsMessage:line118	lh	elementIds	Two u16 IDs passed to FindById
+MenuWidget_HandleContentListsMessage	local:MenuWidget_HandleContentListsMessage:line119	lb	routeValues	Two raw bytes compared with shared route byte; no domain category
+MenuWidget_HandleContentListsMessage	local:MenuWidget_HandleContentListsMessage:line122	v	layoutResource	Original resource route output forwarded to layout builder
+MenuWidget_HandleContentListsMessage	local:MenuWidget_HandleContentListsMessage:line123	i	elementIndex	Two-element visibility loop index
+MenuWidget_HandleContentListsMessage	local:MenuWidget_HandleContentListsMessage:line124	d	initArgs	Pointer to original declared six-byte init prefix
+MenuWidget_HandleContentListsMessage	local:MenuWidget_HandleContentListsMessage:line125	c	layoutRect	Layout result supplies original rectangle
+MenuWidget_HandleContentListsMessage	local:MenuWidget_HandleContentListsMessage:line126	cnt	descriptorCount	u8 resource descriptor count, unchecked and unmodified
+MenuWidget_HandleContentListsMessage	local:MenuWidget_HandleContentListsMessage:line160	r	element	Visibility-loop element
+MenuWidget_HandleContentListsMessage	local:MenuWidget_HandleContentListsMessage:line161	fl	visible	Exact local0/1 comparison result; one-bit destination semantics unchanged
+MenuWidget_HandleContentListsMessage	local:MenuWidget_HandleContentListsMessage:line268	q	previewList	List pointer used to find child element0
+MenuWidget_HandleContentListsMessage	local:MenuWidget_HandleContentListsMessage:line289	p	listValues	Signed16 access view over same preview list; no whole-layout retype
+MenuWidget_HandleContentListsMessage	local:MenuWidget_HandleContentListsMessage:line290	r	linearIndex	Original product-plus-sum list index forwarded unchanged
+MenuWidget_HandleContentPanelMessage	type	O	MenuWidgetVisibilityElementAccess	Element flags prefix; declared access size 0xc
+MenuWidget_HandleContentPanelMessage	type	A	MenuWidgetContentPanelAccess	Declared callback prefix; all signed lifecycle flags remain raw; declared access size 0x84
+MenuWidget_HandleContentPanelMessage	type	T	MenuWidgetLayoutRectAccess	Layout rectangle prefix; declared access size 0xc
+MenuWidget_HandleContentPanelMessage	type	B	MenuWidgetTransitionWords	Complete transition copy storage; declared access size 0x10
+MenuWidget_HandleContentPanelMessage	field:O.f	f	visible	Original UiElement visibility bit; complete bitfield byte0x8 bit22 width1
+MenuWidget_HandleContentPanelMessage	field:T.s4	s4	x	Original layout operand forwarded to UiObj_SetRect with unchanged signedness; complete declared member 0x4+0x2
+MenuWidget_HandleContentPanelMessage	field:T.s6	s6	y	Original layout operand forwarded to UiObj_SetRect with unchanged signedness; complete declared member 0x6+0x2
+MenuWidget_HandleContentPanelMessage	field:T.u8	u8	width	Original layout operand forwarded to UiObj_SetRect with unchanged signedness; complete declared member 0x8+0x2
+MenuWidget_HandleContentPanelMessage	field:T.ua	ua	height	Original layout operand forwarded to UiObj_SetRect with unchanged signedness; complete declared member 0xa+0x2
+MenuWidget_HandleContentPanelMessage	param:MenuWidget_HandleContentPanelMessage	a	window	Callback owner and sole free variable captured by file-local G macro
+MenuWidget_HandleContentPanelMessage	param:MenuWidget_HandleContentPanelMessage	m	message	Original raw two-word event view
+MenuWidget_HandleContentPanelMessage	local:MenuWidget_HandleContentPanelMessage:line63	d	initArgs	Raw init bytes passed to variant setter; no content taxonomy
+MenuWidget_HandleContentPanelMessage	local:MenuWidget_HandleContentPanelMessage:line64	t	layoutRect	Layout result
+MenuWidget_HandleContentPanelMessage	local:MenuWidget_HandleContentPanelMessage:line65	r1	layoutResource	Shared-route result, no exclusive ownership
+MenuWidget_HandleContentPanelMessage	local:MenuWidget_HandleContentPanelMessage:line66	i	elementIndex	Two-element route visibility loop
+MenuWidget_HandleContentPanelMessage	local:MenuWidget_HandleContentPanelMessage:line67	buf	transitionWords	Whole16-byte transition copy
+MenuWidget_HandleContentPanelMessage	local:MenuWidget_HandleContentPanelMessage:line92	fl	visible	Raw route equality normalized to0/1 locally
+MenuWidget_HandleContentPanelMessage	local:MenuWidget_HandleContentPanelMessage:line93	o	element	Route-controlled element pointer
+MenuWidget_HandleContentPanelMessage	macro	G	PANEL_ELEMENT	Private FindById macro; formal id unchanged; only free capture is this callback window parameter a, renamed with exact binding
+MenuWidget_HandleCompositeMenuMessage	type	Ev	MenuWidgetCompositeEvent	Three-word callback event carrier; declared access size 0xc
+MenuWidget_HandleCompositeMenuMessage	type	In	MenuWidgetCompositeInitPrefix	Declared raw init prefix, including unchanged signed flags; declared access size 0x8
+MenuWidget_HandleCompositeMenuMessage	type	Msg	MenuWidgetContentUpdateStorage	Complete32-byte zero-filled content update carrier; declared access size 0x20
+MenuWidget_HandleCompositeMenuMessage	type	O	MenuWidgetCompositeAccess	Private composite callback access view; no whole allocation claim; declared access size 0x104
+MenuWidget_HandleCompositeMenuMessage	field:Ev.f0	f0	type	Original event discriminant; complete declared member 0x0+0x4
+MenuWidget_HandleCompositeMenuMessage	field:Ev.f4	f4	argument	Raw pointer/data/result carrier varies by message case; complete declared member 0x4+0x4
+MenuWidget_HandleCompositeMenuMessage	field:Ev.f8	f8	auxArgument	Original third event word passed to initialization helper; complete declared member 0x8+0x4
+MenuWidget_HandleCompositeMenuMessage	field:Msg.f8	f8	stringTable	Certified b2e4 receiver stores into content-window+0x1d8 used by string setup; complete declared member 0x8+0x4
+MenuWidget_HandleCompositeMenuMessage	field:Msg.f14	f14	iconSourceData	Certified receiver stores into+0x2f0 consumed by icon source loop; complete declared member 0x14+0x4
+MenuWidget_HandleCompositeMenuMessage	field:Msg.f18	f18	secondaryIconSourceData	Certified receiver stores into+0x3f8 consumed by secondary icon loop; nullable original gate; complete declared member 0x18+0x4
+MenuWidget_HandleCompositeMenuMessage	field:Msg.f1c	f1c	previewResourceLoadGroup	Certified receiver stores whole word into content-window+0x404 for preview resource lookup; complete declared member 0x1c+0x4
+MenuWidget_HandleCompositeMenuMessage	field:O.f80_0	f80_0	childrenReady	Original signed1-bit cache of readiness of nonnull children; no BOOL type repair; complete bitfield byte0x80 bit0 width1
+MenuWidget_HandleCompositeMenuMessage	field:O.f88	f88	pageIndex	Current composite input updates page and number row image; original underflow/narrowing unchanged; complete declared member 0x88+0x1
+MenuWidget_HandleCompositeMenuMessage	field:O.f89	f89	pageCount	Number row count and original index bound; no positive-count assertion; complete declared member 0x89+0x1
+MenuWidget_HandleCompositeMenuMessage	field:O.fd1	fd1	deferredAction	Raw action operand dispatched when delay counter reaches0; no enum labels; complete declared member 0xd1+0x1
+MenuWidget_HandleCompositeMenuMessage	field:O.fd4	fd4	actionDelayCounter	Decremented per message8 then dispatches raw deferredAction; no timing units; complete declared member 0xd4+0x2
+MenuWidget_HandleCompositeMenuMessage	field:O.fe8	fe8	contentPanel	Constructor02139504 installs named ContentPanel callback; existing close/destroy handling; complete declared member 0xe8+0x4
+MenuWidget_HandleCompositeMenuMessage	field:O.fec	fec	contentLists	Named content-list refresh/update receiver uses this child; original null/optional rules; complete declared member 0xec+0x4
+MenuWidget_HandleCompositeMenuMessage	field:O.ff0	ff0	numberRow	Named number-row constructor/result and update calls; complete declared member 0xf0+0x4
+MenuWidget_HandleCompositeMenuMessage	field:O.ff4	ff4	hitRegion	Named hit-region constructor/result; complete declared member 0xf4+0x4
+MenuWidget_HandleCompositeMenuMessage	field:O.f100	f100	resourceLoadGroup	Initialization load result carrier and destruction request; no ownership/completion guarantee; complete declared member 0x100+0x4
+MenuWidget_HandleCompositeMenuMessage	param:MenuWidget_HandleCompositeMenuMessage	o	window	Composite callback owner
+MenuWidget_HandleCompositeMenuMessage	param:MenuWidget_HandleCompositeMenuMessage	ev	message	Original three-word event carrier
+MenuWidget_HandleCompositeMenuMessage	local:MenuWidget_HandleCompositeMenuMessage:line90	in	initArgs	Raw init prefix pointer; individual selectors/flags held
+MenuWidget_HandleCompositeMenuMessage	local:MenuWidget_HandleCompositeMenuMessage:line116	m	contentUpdate	Whole32-byte content-update local
+MenuWidget_HandleCompositeMenuMessage	local:MenuWidget_HandleCompositeMenuMessage:line147	h	secondarySourceData	Zero or owner+0xb0 forwarded as secondary source pointer operand
+MenuWidget_HandleCompositeMenuMessage	local:MenuWidget_HandleCompositeMenuMessage:line186	v	allReady	Local readiness0/1 for existing nonnull children; signed destination unchanged
+MenuWidget_DrawUnitPreviewListRow	type	Ob	MenuWidgetPreviewElementAccess	Element prefix with signed coordinates; declared access size 0x10
+MenuWidget_DrawUnitPreviewListRow	type	Ent	MenuWidgetEntryPreviewPrefix	Only12-byte declared access prefix, while actual record selection uses explicit32-byte stride; declared access size 0xc
+MenuWidget_DrawUnitPreviewListRow	type	V	MenuWidgetListSelectionAccess	Declared signed list-selection operand view; raw field identities held; declared access size 0xaa
+MenuWidget_DrawUnitPreviewListRow	type	W1	MenuWidgetListOriginAccess	List origin access prefix; declared access size 0x20
+MenuWidget_DrawUnitPreviewListRow	type	S	MenuWidgetUnitPreviewRowAccess	Private row-render access view ending in declared Ent[1] access prefix; no capacity inference; declared access size 0x320
+MenuWidget_DrawUnitPreviewListRow	type	Q	MenuWidgetPreviewRenderAccess	Declared38-byte actor-render access prefix; raw order field+0x24 remains held; declared access size 0x26
+MenuWidget_DrawUnitPreviewListRow	field:Ob.b22	b22	visible	Original UiElement visibility bit; complete bitfield byte0x8 bit22 width1
+MenuWidget_DrawUnitPreviewListRow	field:Ob.f0c	f0c	x	Signed element anchor X copied between UI elements; complete declared member 0xc+0x2
+MenuWidget_DrawUnitPreviewListRow	field:Ob.f0e	f0e	y	Signed element anchor Y copied between UI elements; complete declared member 0xe+0x2
+MenuWidget_DrawUnitPreviewListRow	field:Ent.f2	f2	messageOffset	Byte added to0xfa0 for displayed message; complete declared member 0x2+0x1
+MenuWidget_DrawUnitPreviewListRow	field:Ent.f3	f3	indicatorCount	Controls i<count visibility for six existing image indicators; complete declared member 0x3+0x1
+MenuWidget_DrawUnitPreviewListRow	field:Ent.f4	f4	imageVariantThreshold	Raw index threshold chooses texture code0x44 versus0x45; no filled/available policy; complete declared member 0x4+0x1
+MenuWidget_DrawUnitPreviewListRow	field:Ent.f8	f8	unitResourceKey	Raw word used by Unit_GetProperty; same preview producer treats it as type12 resource key, not intrinsic ID/range; complete declared member 0x8+0x4
+MenuWidget_DrawUnitPreviewListRow	field:W1.f1c	f1c	x	Signed local view of object rectangle X; exact UiObj_SetRect writes same halfword; complete declared member 0x1c+0x2
+MenuWidget_DrawUnitPreviewListRow	field:W1.f1e	f1e	y	Signed local view of object rectangle Y; exact UiObj_SetRect writes same halfword; complete declared member 0x1e+0x2
+MenuWidget_DrawUnitPreviewListRow	field:S.f309	f309	previewCount	Same current setup producer count; signed row test still lacks lower guard; complete declared member 0x309+0x1
+MenuWidget_DrawUnitPreviewListRow	field:S.f30c	f30c	mapViewX	Exact prior/current setup Map_GetViewPosition X output; complete declared member 0x30c+0x2
+MenuWidget_DrawUnitPreviewListRow	field:S.f30e	f30e	mapViewY	Exact prior/current setup Map_GetViewPosition Y output; complete declared member 0x30e+0x2
+MenuWidget_DrawUnitPreviewListRow	field:S.f312	f312	rowStepY	Original unsigned vertical row multiplier; complete declared member 0x312+0x2
+MenuWidget_DrawUnitPreviewListRow	field:Q.f20	f20	renderX	Signed render-instance X destination of the existing map/list-relative expression; original narrowing/units retained; complete declared member 0x20+0x2
+MenuWidget_DrawUnitPreviewListRow	field:Q.f22	f22	renderY	Signed render-instance Y destination of the existing map/list-relative expression; original narrowing/units retained; complete declared member 0x22+0x2
+MenuWidget_DrawUnitPreviewListRow	param:MenuWidget_DrawUnitPreviewListRow	a	window	Unit-preview row callback owner
+MenuWidget_DrawUnitPreviewListRow	param:MenuWidget_DrawUnitPreviewListRow	b	rowElements	Current row element group
+MenuWidget_DrawUnitPreviewListRow	param:MenuWidget_DrawUnitPreviewListRow	d	rowIndex	Original signed row index; no nonnegative/capacity guard added
+MenuWidget_DrawUnitPreviewListRow	local:MenuWidget_DrawUnitPreviewListRow:line83	sp4	unitTextAnchor	Element0x20 anchor used for nonzero preview unit word
+MenuWidget_DrawUnitPreviewListRow	local:MenuWidget_DrawUnitPreviewListRow:line86	r4	entry	Selected explicit32-byte-stride record access prefix
+MenuWidget_DrawUnitPreviewListRow	local:MenuWidget_DrawUnitPreviewListRow:line89	r11	emptyTextAnchor	Element0x21 anchor used when raw preview unit word is0
+MenuWidget_DrawUnitPreviewListRow	local:MenuWidget_DrawUnitPreviewListRow:line91	i	indicatorIndex	Six-indicator loop index
+MenuWidget_DrawUnitPreviewListRow	local:MenuWidget_DrawUnitPreviewListRow:line144	q	renderInstance	Existing UnitActor_GetRenderInstanceByUnit result; null assumptions unchanged
+MenuWidget_DrawUnitPreviewListRow	local:MenuWidget_DrawUnitPreviewListRow:line145	w	listOrigin	List origin pointer used in coordinate expression
+MenuWidget_DrawUnitPreviewListRow	local:MenuWidget_DrawUnitPreviewListRow:line166	t7	prefixString	Selected first message string; no dialogue copied
+MenuWidget_DrawUnitPreviewListRow	local:MenuWidget_DrawUnitPreviewListRow:line166	t11	entryString	Message string from entry offset+0xfa0
+MenuWidget_DrawUnitPreviewListRow	local:MenuWidget_DrawUnitPreviewListRow:line166	n0	entryStringSize	Original Text_GetSizeWithTerminator result used in buffer-length comparison; no encoding/character-unit claim
+MenuWidget_DrawUnitPreviewListRow	local:MenuWidget_DrawUnitPreviewListRow:line214	w	listSelection	Signed view used only for original product-plus-sum index
+MenuWidget_DrawUnitPreviewListRow	local:MenuWidget_DrawUnitPreviewListRow:line215	v	linearIndex	Original computed list index used in row comparison
+MenuWidget_ApplyListImagePreset	type	B	MenuWidgetVisibilityElementAccess	Original element visibility prefix; declared access size 0xc
+MenuWidget_ApplyListImagePreset	field:B.f	f	visible	Original bit22;0xfe/0xff rules unchanged; complete bitfield byte0x8 bit22 width1
+MenuWidget_ApplyListImagePreset	param:MenuWidget_ApplyListImagePreset	p	window	Owner element-group base+0x24
+MenuWidget_ApplyListImagePreset	param:MenuWidget_ApplyListImagePreset	idx	presetIndex	Unchecked original image preset selector
+MenuWidget_ApplyListImagePreset	local:MenuWidget_ApplyListImagePreset:line13	i	elementIndex	Four-element loop
+MenuWidget_ApplyListImagePreset	local:MenuWidget_ApplyListImagePreset:line17	b	element	Current preset element, physical hidden texture operand unchanged
+ClanPub_BuildEntryEvaluationSummary	type	Item	ClanPubEvaluationFlagRecordAccess	Declared raw flag-record stride only; underlying category and individual bits held; declared access size 0x3c
+ClanPub_BuildEntryEvaluationSummary	param:ClanPub_BuildEntryEvaluationSummary	ent	entry	Original byte-based evaluation view containing six12-byte slots and raw thresholds
+ClanPub_BuildEntryEvaluationSummary	param:ClanPub_BuildEntryEvaluationSummary	arr	flagRecords	Optional array tested at existing raw f1 bit; no new item category claim
+ClanPub_BuildEntryEvaluationSummary	param:ClanPub_BuildEntryEvaluationSummary	cnt	flagRecordCount	Originalu8 number of raw flag records; no bounds added
+ClanPub_BuildEntryEvaluationSummary	local:ClanPub_BuildEntryEvaluationSummary:line30	p	entryMetadata	Original metadata lookup result; no intrinsic ID/category claim
+ClanPub_BuildEntryEvaluationSummary	local:ClanPub_BuildEntryEvaluationSummary:line33	a	contributionBits	u32 carrier of original float-helper bit pattern, never retyped as integer or float
+ClanPub_BuildEntryEvaluationSummary	local:ClanPub_BuildEntryEvaluationSummary:line34	sum	weightedSumBits	u32 IEEE helper-result carrier accumulated with _fadd; arithmetic unchanged
+ClanPub_BuildEntryEvaluationSummary	local:ClanPub_BuildEntryEvaluationSummary:line35	v	slotUnit	Raw firstu32 of current12-byte slot used by unit property helpers
+ClanPub_BuildEntryEvaluationSummary	local:ClanPub_BuildEntryEvaluationSummary:line36	e	slot	Current six-slot byte view
+ClanPub_BuildEntryEvaluationSummary	local:ClanPub_BuildEntryEvaluationSummary:line76	t	comparisonThreshold	Original signed float-to-int comparison operand; gameplay-stat identity held

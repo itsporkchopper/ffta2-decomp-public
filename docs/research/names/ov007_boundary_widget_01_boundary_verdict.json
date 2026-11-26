@@ -1,0 +1,109 @@
+{
+  "status": "PASS",
+  "review_scope": "Independent conditional semantic approval of four exact post-split OV007 data aliases",
+  "conditional": true,
+  "accepted_table": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/boundary_independent_sdk/accepted.tsv",
+  "accepted_sha256": "d1b00d268d926e790dd76a0c0e152e8e3f3d95a186ee2d2324b1b1b694355e8d",
+  "held_table": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/boundary_independent_sdk/held.tsv",
+  "held_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "counts": {
+    "accepted_conditional_names": 4,
+    "held_proposed_names": 0,
+    "name_or_reason_corrections": 0,
+    "segments": 4,
+    "boundaries": 2,
+    "original_literal_and_pointer_words": 35
+  },
+  "author_table_sha256": "d1b00d268d926e790dd76a0c0e152e8e3f3d95a186ee2d2324b1b1b694355e8d",
+  "contract": "build/research/names/naming-pass1/ov007_callbacks_round_01/boundary_followup/contract.json",
+  "contract_sha256": "7080799fe195a2393530608822b589b60f640761cf85319f85b054d84db4a089",
+  "source_bridge": "build/research/names/naming-pass1/ov007_callbacks_round_01/boundary_current_source_bridge_a5ef7591.json",
+  "source_bridge_sha256": "77cb39dd825eb5ed9233a9a3b23eba0bfd4666483c18baf77dc50ef550fa7bc0",
+  "current_dsd_fixture": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/boundary_dsd_fixture/receipt.json",
+  "current_dsd_fixture_sha256": "7c451048e84c796c1a7ebf3b917a5d9de8f1609d30f7f40a34b44a7c2bf7512d",
+  "reviewed_production_stage": "a5ef7591165f6bc0bd285af35c94957eaedc6051",
+  "reviewed_fixture_stage": "c511691b2bf66ddc951d9c4ee93c23e921d4942e",
+  "proofs_sha256": "810204bfccc8fce3d95407bae58152efcf17f230f26df80fae7f3e6434c1145e",
+  "evidence_sha256": "6a16b8e34ccbbe69c54bf2b08df4dbf22a29875fc587d22d9882f62f6f5e3310",
+  "semantic_alias": {
+    "status": "PASS",
+    "table_unchanged": true,
+    "whole_range_roles_supported": true,
+    "raw_selectors_indices_counts_flags_and_signedness_preserved": true,
+    "no_enum_or_asset_meaning_inferred": true
+  },
+  "required_exact_boundaries": [
+    {
+      "old": "data_ov007_021424d0",
+      "old_address": "0x021424d0",
+      "old_bytes": 246,
+      "head_bytes": 240,
+      "tail": "data_ov007_021425c0",
+      "tail_address": "0x021425c0",
+      "tail_bytes": 6,
+      "next_symbol_address": "0x021425c6",
+      "section": ".rodata"
+    },
+    {
+      "old": "data_ov007_021425ea",
+      "old_address": "0x021425ea",
+      "old_bytes": 20,
+      "head_bytes": 14,
+      "tail": "data_ov007_021425f8",
+      "tail_address": "0x021425f8",
+      "tail_bytes": 6,
+      "next_symbol_address": "0x021425fe",
+      "section": ".rodata"
+    }
+  ],
+  "conditional_prerequisites": {
+    "independent_semantic_review": {
+      "satisfied": true,
+      "this_verdict": true
+    },
+    "current_isolated_DSD_preview": {
+      "satisfied": true,
+      "sha256": "7c451048e84c796c1a7ebf3b917a5d9de8f1609d30f7f40a34b44a7c2bf7512d",
+      "objects": 296,
+      "normalized_relocations": 1731,
+      "storage_unchanged": true
+    },
+    "guarded_actual_boundary_installation": {
+      "required": true,
+      "satisfied_by_this_review": false,
+      "exact_boundaries_above_only": true
+    },
+    "postinstallation_linked_bounds_sections_byte_lookups_and_relocation_verification": {
+      "required": true,
+      "satisfied_by_this_review": false,
+      "all_other_symbols_storage_and_resolved_addresses_unchanged": true
+    },
+    "ordinary_alias_application": {
+      "required_current_preimages_and_namespace_revalidated": true,
+      "only_after_actual_boundary_requirements_satisfied": true,
+      "required_lint_projection_native_full_original_ROM_gates": true
+    }
+  },
+  "ordinary_aliases_currently_authorized_without_verified_installation": 0,
+  "preserve_biased_accesses": {
+    "base": "gMenuWidgetListRowVisibilityGroup0Storage",
+    "address": "0x0214230c",
+    "offset_ranges": [
+      "0x2b4..0x2b9",
+      "0x2ec..0x2f1",
+      "0x3ce..0x3cf"
+    ],
+    "source_rebase_authorized": false
+  },
+  "preserve_history": {
+    "original_mixed_owner_holds": "ov007_callbacks_round_01/data_author/held.tsv",
+    "original_holds_removed_or_edited": false,
+    "approval_additive_for_exact_postsplit_ranges_only": true
+  },
+  "limitations": [
+    "No bounds, pointer validation, type, ABI, allocation, section or behavior change authorized.",
+    "No unconditional alias approval on either unsplit mixed owner.",
+    "No claim that a mechanical DSD preview installs production boundaries."
+  ],
+  "production_compiler_native_DSD_Git_cache_actions": 0
+}

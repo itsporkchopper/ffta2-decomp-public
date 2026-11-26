@@ -1,0 +1,67 @@
+{
+  "status": "THREE_BOUNDED_PEER_CORRECTIONS",
+  "original_map": {
+    "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_author/proposed_map.tsv",
+    "sha256": "1362afd2bc0f6b29a56eec778553f3f521f87863774abf035d258e20b6c21cb7"
+  },
+  "reviewed_map_sha256": "77cef5a795b01d84fff107ffe5560d511abd8e1c8a182ffa4c0bf51345b67c77",
+  "changes": [
+    {
+      "row": 89,
+      "before": [
+        "MenuWidget_DrawUnitPreviewListRow",
+        "type",
+        "S",
+        "MenuWidgetUnitPreviewRowAccess",
+        "Private row-render access view ending in unused declared Ent[1] prefix; no capacity inference; declared access size 0x320"
+      ],
+      "after": [
+        "MenuWidget_DrawUnitPreviewListRow",
+        "type",
+        "S",
+        "MenuWidgetUnitPreviewRowAccess",
+        "Private row-render access view ending in declared Ent[1] access prefix; no capacity inference; declared access size 0x320"
+      ]
+    },
+    {
+      "row": 104,
+      "before": [
+        "MenuWidget_DrawUnitPreviewListRow",
+        "field:Q.f20",
+        "f20",
+        "projectedX",
+        "Signed destination of map/list-relative X expression; no new coordinate units; complete declared member 0x20+0x2"
+      ],
+      "after": [
+        "MenuWidget_DrawUnitPreviewListRow",
+        "field:Q.f20",
+        "f20",
+        "renderX",
+        "Signed render-instance X destination of the existing map/list-relative expression; original narrowing/units retained; complete declared member 0x20+0x2"
+      ]
+    },
+    {
+      "row": 105,
+      "before": [
+        "MenuWidget_DrawUnitPreviewListRow",
+        "field:Q.f22",
+        "f22",
+        "projectedY",
+        "Signed destination of map/list-relative Y expression; original narrowing retained; complete declared member 0x22+0x2"
+      ],
+      "after": [
+        "MenuWidget_DrawUnitPreviewListRow",
+        "field:Q.f22",
+        "f22",
+        "renderY",
+        "Signed render-instance Y destination of the existing map/list-relative expression; original narrowing/units retained; complete declared member 0x22+0x2"
+      ]
+    }
+  ],
+  "rationale": [
+    "The declared Ent[1] member has no direct named-member use, but its bytes are accessed through explicit32-byte record casts. No unused-storage implication is justified.",
+    "The two signed fields receive render-coordinate expressions; projection transform/units are not independently established. renderX/renderY preserve the bounded role."
+  ],
+  "counts_and_scopes_unchanged": true,
+  "original_artifacts_preserved": true
+}

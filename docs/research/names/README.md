@@ -999,3 +999,33 @@ The ROM build at `a5ef7591` matches the original byte for byte. The gate
 verified 36 source hashes, 12 function extents and 485 data exports. The
 scope inventory counted 11,074 primary bindings across 74 maps.
 [Combined ROM verification](ov007_callbacks_01_full_gate.json)
+
+## OV007 widget helpers and data boundaries
+
+Seventeen function names cover content host constructors, list selection
+and drawing helpers, text suffix handling, and entry evaluation. Two
+function roles remain open. The constructor evidence records the
+unwritten carrier words and the original physical result register.
+[Function names](ov007_boundary_widget_01_functions_accepted.tsv)
+[Open functions](ov007_boundary_widget_01_functions_held.tsv)
+[Function review](ov007_boundary_widget_01_functions_verdict.json)
+
+The 246-byte visibility symbol now has a 240-byte panel preset table
+and six failure result codes. The 20-byte text symbol now has seven
+message IDs and six viewport element IDs. The anonymous split was linked
+before applying any of the four aliases. It matched the original ROM,
+and 296 DSD objects retained their storage and 1,731 relocations.
+Existing biased references still target the same bytes.
+[Data names](ov007_boundary_widget_01_boundary_accepted.tsv)
+[Boundary installation](ov007_boundary_widget_01_boundary_install.json)
+[Installed DSD verification](ov007_boundary_widget_01_boundary_installed_dsd.json)
+[Intermediate linked ROM](ov007_boundary_widget_01_boundary_intermediate_rom.json)
+
+Six sources gained 134 scoped names. Independent reconstruction checked
+all 922 edits, 53 fields and the one private macro capture. The reviewed
+map uses renderX and renderY for the coordinate destinations and records
+the declared preview-entry prefix without assigning a capacity. The
+three sources with scoped and global edits matched after both.
+[Scope map](ov007_boundary_widget_01_scope_map.tsv)
+[Scope review](ov007_boundary_widget_01_scope_verdict.json)
+[Alias application receipt](ov007_boundary_widget_01_alias_apply.json)

@@ -1,0 +1,16 @@
+{
+  "status": "ADDITIVE_EVIDENCE_WORD_PRECISION",
+  "governs": {
+    "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/functions_author/evidence.md",
+    "sha256": "07f366591f5c0a4a71f35ab1d0cb7a1ae91410452578d16be5f7ea10e2721b47"
+  },
+  "original_phrase": "initialization of outer unused carrier words",
+  "effective_phrase": "initialization of outer unwritten carrier words",
+  "reason": "The source proves those outer words are unwritten by this constructor. This note makes no blanket unused-byte or unused-operand claim.",
+  "accepted_sha256": "1cac6bff0ecf2f186cf957c6f82ce2bfb944bd61f63e4f099a9224cdfeb0b258",
+  "names_actions_and_source_unchanged": true,
+  "original_final_metadata_preserved": {
+    "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/functions_author/final_metadata.json",
+    "sha256": "43e8364e2890c5793074783a4df19aaa16cd039451ced50e1ac822954614e269"
+  }
+}

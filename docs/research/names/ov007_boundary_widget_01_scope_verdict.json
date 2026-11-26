@@ -1,0 +1,139 @@
+{
+  "status": "PASS",
+  "accepted_map_sha256": "77cef5a795b01d84fff107ffe5560d511abd8e1c8a182ffa4c0bf51345b67c77",
+  "reviewed_map": {
+    "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_independent_b1/reviewed_map.tsv",
+    "sha256": "77cef5a795b01d84fff107ffe5560d511abd8e1c8a182ffa4c0bf51345b67c77",
+    "bytes": 21379
+  },
+  "root_scratch_receipt_sha256": "1a1afa12df389ab0d434cd6c15e84af0cdb26959e8c815fcb65259c623ef71cb",
+  "root_scratch_receipt": {
+    "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_root_revised_check/receipt.json",
+    "sha256": "1a1afa12df389ab0d434cd6c15e84af0cdb26959e8c815fcb65259c623ef71cb",
+    "bytes": 2787
+  },
+  "root_scratch_log": {
+    "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_root_revised_check/rebind.log",
+    "sha256": "28b4a08823e6ffc025761fd9e5d09c11198adc930f0efa4c2f5fb1ccce8c99fc",
+    "bytes": 77
+  },
+  "original_author_map": {
+    "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_author/proposed_map.tsv",
+    "sha256": "1362afd2bc0f6b29a56eec778553f3f521f87863774abf035d258e20b6c21cb7",
+    "bytes": 21311
+  },
+  "author_finish": {
+    "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_author/finish.json",
+    "sha256": "8c187fbf997ec847544565476eaf5241a262888a51ead37c48425d67076c389f",
+    "bytes": 5084
+  },
+  "author_evidence": {
+    "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_author/evidence.md",
+    "sha256": "494cafc177ed5108ffb405d89b6c94136ffa64a9d5c06979aee382c82c7074ba",
+    "bytes": 8631
+  },
+  "author_field_spans": {
+    "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_author/field_spans.json",
+    "sha256": "7f60353fe9882fd1b80a1d9e208f9cb797d9dc188d14d6f0b7d7c9ff26fb56fa",
+    "bytes": 17791
+  },
+  "original_root_receipt": {
+    "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_root_check/receipt.json",
+    "sha256": "bc9a71aed37414bd8d51ac258c81913583a619b47b887f0c17c815dc4192c40d",
+    "bytes": 2779
+  },
+  "artifacts": {
+    "reviewed_map.tsv": {
+      "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_independent_b1/reviewed_map.tsv",
+      "sha256": "77cef5a795b01d84fff107ffe5560d511abd8e1c8a182ffa4c0bf51345b67c77",
+      "bytes": 21379
+    },
+    "map_precision.json": {
+      "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_independent_b1/map_precision.json",
+      "sha256": "a7c2e51de98960e02fb1cae63e3b4f7ce6058d0c94bd28a91caf5e444e2b9fd7",
+      "bytes": 2561
+    },
+    "evidence.md": {
+      "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_independent_b1/evidence.md",
+      "sha256": "2b578fdf144d614dd527921f928b424ede6f32fb88bb28fdf9e0cdcd94443fbe",
+      "bytes": 7171
+    },
+    "authored_input_projection.json": {
+      "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_independent_b1/authored_input_projection.json",
+      "sha256": "9f3f5f049df5e5b7cdaff6df7ef160371c96f201b7c838e731606b34dc8d083b",
+      "bytes": 165669
+    },
+    "projection_proofs.json": {
+      "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_independent_b1/projection_proofs.json",
+      "sha256": "1de4383d545a7471dc79d7b83105e7286123dfb8b71a4555b081873375e32466",
+      "bytes": 165659
+    },
+    "authored_root_comparison.json": {
+      "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_independent_b1/authored_root_comparison.json",
+      "sha256": "1091229ef9dfd38c11640060a5a072a1bfc4625d90a349fa19ce3917f5e1a6cd",
+      "bytes": 1809
+    },
+    "revised_root_comparison.json": {
+      "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_independent_b1/revised_root_comparison.json",
+      "sha256": "441f27df6a016d2307c6ea75d4f1c4422a70077ab63dcaa82bc4e9a58418fa48",
+      "bytes": 1670
+    },
+    "macro_proofs.json": {
+      "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_independent_b1/macro_proofs.json",
+      "sha256": "dcdc31ca4f696f10bf2fea371fc52ff7c5e00d82484b4bb4c8814cd8c8195646",
+      "bytes": 1066
+    },
+    "map_position_authority.json": {
+      "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_independent_b1/map_position_authority.json",
+      "sha256": "da6752d0d98d84d36db9d6ae5560d6263239c42392c478d1d88b759f3684645e",
+      "bytes": 700
+    },
+    "string_setup_reuse.json": {
+      "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_independent_b1/string_setup_reuse.json",
+      "sha256": "ddef7e853ef20eaef960ab2b1beda95bc2c31bd428eaaa17da6da553532d8e36",
+      "bytes": 608
+    },
+    "reconstruct.py": {
+      "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_independent_b1/reconstruct.py",
+      "sha256": "ae2b4fa4131ecbd27d4888bd1cfb6090b1fdad18e4c3dd6da8d9789e3c33ea64",
+      "bytes": 10047
+    },
+    "reconstruct_initial.py": {
+      "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_independent_b1/reconstruct_initial.py",
+      "sha256": "8a5039dd23168fc4435cc0b6ccea73f66e3e7468620902bf58c7eb578cb9a6e2",
+      "bytes": 10043
+    },
+    "reconstruct_pre_path_precision.py": {
+      "path": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/scope_independent_b1/reconstruct_pre_path_precision.py",
+      "sha256": "94692620b50dd9bce24a4882ba086344400f517853ea8da41d10b452fb45397c",
+      "bytes": 10037
+    }
+  },
+  "counts": {
+    "primary": 134,
+    "types": 22,
+    "fields": 53,
+    "params": 14,
+    "locals": 44,
+    "macros": 1,
+    "associated_tags": 14,
+    "compiler_observations": 475,
+    "selected_observations": 148,
+    "retained_observations": 327,
+    "owners": 6,
+    "identifier_substitutions": 922,
+    "macro_free_captures": 1,
+    "macro_invocations": 3
+  },
+  "corrections": {
+    "type_reason_rows": 1,
+    "field_names_and_reasons": 2,
+    "scopes_or_counts_changed": false
+  },
+  "required_limits": [
+    "Preserve original author/early/root artifacts and all three exact peer corrections.",
+    "Only identifier substitutions; original widths/types/ABI/raw flags/counts/capacities and all behavior remain.",
+    "Root owns production composition/application/native/link/ROM gates; no investigator compiler/native/rebind/Git/cache action."
+  ],
+  "production_actions": 0
+}

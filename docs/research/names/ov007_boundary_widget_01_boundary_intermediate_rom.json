@@ -1,0 +1,25 @@
+{
+  "status": "PASS",
+  "main": "a5ef7591165f6bc0bd285af35c94957eaedc6051",
+  "intermediate_stage": "a1b56e9847125d0024b6c5b6d6d7f591c86faa0d",
+  "landed_main": false,
+  "build_session": 84165,
+  "rom_sha1": "7ec7646c527be6af87e3c7ab0ed454f952842001",
+  "byte_cmp_exit": 0,
+  "checked_exports_count": 487,
+  "split_exports": {
+    "data_ov007_021424d0": "021424d0 000000f0 N data_ov007_021424d0",
+    "data_ov007_021425c0": "021425c0 00000006 N data_ov007_021425c0",
+    "data_ov007_021425ea": "021425ea 0000000e N data_ov007_021425ea",
+    "data_ov007_021425f8": "021425f8 00000006 N data_ov007_021425f8"
+  },
+  "split_sections": {
+    "data_ov007_021425ea": "021425ea g     O OV007\t0000000e data_ov007_021425ea",
+    "data_ov007_021425f8": "021425f8 g     O OV007\t00000006 data_ov007_021425f8",
+    "data_ov007_021425c0": "021425c0 g     O OV007\t00000006 data_ov007_021425c0",
+    "data_ov007_021424d0": "021424d0 g     O OV007\t000000f0 data_ov007_021424d0"
+  },
+  "linked_object_sha256": "5c7c4016c2983c57885ec504fe56cf2a009bc606c86b580ef2540a394990ed6d",
+  "installed_symbols_sha256": "5e6e18ef9961ec70c5469d68f86d235b1a2b40668947ebf6e9223088206ea973",
+  "build_log_sha256": "17d619f86d3da12c74cd9dba832c29549d983eb547bf2eb495859ff98e01fb31"
+}

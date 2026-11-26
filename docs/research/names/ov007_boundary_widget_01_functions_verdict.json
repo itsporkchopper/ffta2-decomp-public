@@ -1,0 +1,40 @@
+{
+  "status": "PASS",
+  "accepted_table": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/functions_independent_sdk/accepted.tsv",
+  "accepted_sha256": "1cac6bff0ecf2f186cf957c6f82ce2bfb944bd61f63e4f099a9224cdfeb0b258",
+  "held_table": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/functions_independent_sdk/held.tsv",
+  "held_sha256": "7f08be0e1e08687e90925f7370b6127a76dbbebbac0e21e0b954702f1f3118e0",
+  "author_final_metadata": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/functions_author/final_metadata.json",
+  "author_final_metadata_sha256": "43e8364e2890c5793074783a4df19aaa16cd039451ced50e1ac822954614e269",
+  "author_accepted_sha256": "1cac6bff0ecf2f186cf957c6f82ce2bfb944bd61f63e4f099a9224cdfeb0b258",
+  "mandatory_author_word_precision": "build/research/names/naming-pass1/ov007_boundary_and_widget_round_01/functions_author/evidence_word_precision.json",
+  "mandatory_author_word_precision_sha256": "3f5d312fb69ade0fd618a758d641399acd5c447ea3100cbff01399e8027b64a9",
+  "proofs_sha256": "8d127712aef7f9c88dceef452cd53ccb50e4291457e1e8def44867081c996032",
+  "evidence_sha256": "956a9a4d62c84e8f1859ad9e5060b749f8cd9baf6318da8e38eccdc0da6debe2",
+  "source_authority_sha256": "c4edc96ed04dcf53f83f1d195d083cb17fe9e4cdc02cbbc7c8dcc408d583166e",
+  "reviewed_production_basis": "a5ef7591165f6bc0bd285af35c94957eaedc6051",
+  "native_docs_stage": "c511691b2bf66ddc951d9c4ee93c23e921d4942e",
+  "counts": {
+    "dispositions": 19,
+    "accepted": 17,
+    "held": 2,
+    "name_reason_or_action_corrections": 0,
+    "complete_current_models": 41,
+    "fresh_models": 29,
+    "exact_prior_current_models": 12,
+    "original_incoming": 39,
+    "original_outgoing": 88,
+    "original_physical_sites": 127,
+    "sealed_author_artifacts": 17
+  },
+  "semantic_result": "All seventeen exact operation names and reasons are supported; both old holds remain.",
+  "scope_limits": [
+    "Ordinary function aliases only; preserve all original C/physical-r0/callback ABI and hidden operands.",
+    "Preserve packed signed-halfword formula, narrowing, raw selectors, unchecked counts and partial carriers.",
+    "Unwritten outer carrier words are not declared unused globally.",
+    "Original55f0/40258 historical rows remain exact; no speculative acceptance.",
+    "Root must compose any later source/config stage and run its normal lint/projection/native/link/full original-ROM gates."
+  ],
+  "root_mechanical_projection_used_as_semantic_authority": false,
+  "production_compiler_native_Git_cache_actions": 0
+}
