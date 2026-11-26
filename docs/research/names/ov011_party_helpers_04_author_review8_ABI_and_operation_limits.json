@@ -1,0 +1,32 @@
+{
+  "status": "PRESERVE_ALL_ORIGINAL_ABI_AND_RAW_BEHAVIOR",
+  "wrapper": {
+    "owner": "func_ov011_02142aec",
+    "module": "ov011",
+    "address": 34876140,
+    "original_words": [
+      "0xe59fc000",
+      "0xe12fff1c",
+      "0x2143b74"
+    ],
+    "instructions": "LDRip literal;BXip;targetaddress; no argument/return transformation",
+    "target": "MenuSprites_IsResourceLoadQueueEmpty",
+    "target_address": 34880372,
+    "source_return_declarations": "Both wrapper and extern are void here; callee own declaration BOOL returns0/1 inr0. All remain unchanged.",
+    "physical_r0_forwarding": true
+  },
+  "limits": [
+    "Getter table access returns s32 pointer carrier unchecked,including existingnullslots;does not itself dispatch or classifyheldkeys.",
+    "Task callback receives context through self+8 assigned by exact creator; manager atcontext+3dec matches initializer. Renderer may skip/filter/sort via raw flags and EventScript status; no all-animation guarantee.",
+    "Original zero-C-operand/void wrappers and callback prototypes remain; no ABI repair.",
+    "Group sorting keys are actual metadata byte+10 thenIDties;bytepurpose unknown,notintrinsicgameplay taxonomy.",
+    "Ability group choices leave count unreset on populatingpaths; raw blockedmodes,mode3,masks,flags,duplicate/stale rows and unchecked signedcount retained.",
+    "Configured callback is invoked ifnonnull; no promise of callbackpolicy or dynamicwindowkind. Nested+7cchild fields are accessviews only.",
+    "Bank icon update can retain previousvalue forNULL rowandreturnearly atcount;remainingvisiblebuffers not cleared.",
+    "Comparison scratch16bytes zeroed;only8/a/c filled by sign-extendedrowbytes,thenall16copied;no gameplaystatlabels.",
+    "First15slots invokeDestroy,lastslotRequestDestroy;both receiversflag-dependent andcanrelease/hide/mark. Slotsarenotzeroed;ownership/immediacy/successnotguaranteed.",
+    "Messagegroup slotsresetffafterunloadregardlessstatus;duplicateIDs mayunloadtwice;underdeclaredcallee prototypes/narrowingkept.",
+    "Texturehandles80/84notzeroed;loadeddata78/7carezeroed afterfree. Texturecachecount/unrecognizedpointer/resourcefollowupquirks andpossibleoverlapremain.",
+    "Grid pointer order rebuilt from24positions andduplicate unitwords;raw recordsnotmoved. No dedup,bijection,initializedcapacity,nullsafety or stableselectionguarantee."
+  ]
+}

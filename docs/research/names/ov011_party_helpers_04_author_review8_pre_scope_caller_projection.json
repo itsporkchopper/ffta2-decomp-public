@@ -1,0 +1,625 @@
+{
+  "status": "FROZEN_PRE_SCOPE_ORIGINAL_CALLERS_AND_PROVISIONAL14_GLOBAL_PROJECTION",
+  "early_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/early_out.tsv",
+    "sha256": "eaa895c9119a6860c8058ae59a90a1d6bbd610ebdf247ce94468ea92d4d77d8a",
+    "bytes": 5347
+  },
+  "scope03_root_check": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/root_check/receipt.json",
+    "sha256": "9e1754537b9c60846910453644a8546f5f608ad05af6517638153905c76b208c",
+    "bytes": 3815
+  },
+  "files": [
+    {
+      "path": "src/ov011/MenuSprites_CreateContextTask.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/MenuSprites_CreateContextTask.c",
+        "sha256": "4a78e42cff9e4ee9bf79b7fe648ab7fffae95228e6fc54e0f4eaa9381e67e1e6",
+        "bytes": 1219
+      },
+      "actual_current": {
+        "path": "src/ov011/MenuSprites_CreateContextTask.c",
+        "sha256": "4a78e42cff9e4ee9bf79b7fe648ab7fffae95228e6fc54e0f4eaa9381e67e1e6",
+        "bytes": 1219
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 2,
+      "global_only_sha256": "bf8c8edea6de598c6f200c155700b6bf3043d771c4f1879a3a1e42bb20119af6",
+      "global_old_identifiers": [
+        "func_ov011_02143958"
+      ]
+    },
+    {
+      "path": "src/ov011/MenuUnitList_BuildEntries.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/MenuUnitList_BuildEntries.c",
+        "sha256": "62b5404cd35d7df016a70042877a157d5dbda510bc0cd45580c74b40d20f37a0",
+        "bytes": 2549
+      },
+      "actual_current": {
+        "path": "src/ov011/MenuUnitList_BuildEntries.c",
+        "sha256": "62b5404cd35d7df016a70042877a157d5dbda510bc0cd45580c74b40d20f37a0",
+        "bytes": 2549
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 2,
+      "global_only_sha256": "2357a78588047cb73c7968c1390b2b0a3cb9f9a009838fdcfba8cbdd9a921d33",
+      "global_old_identifiers": [
+        "func_ov011_02140778"
+      ]
+    },
+    {
+      "path": "src/ov011/PartyMenu_BuildAbilityGroupRows.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/PartyMenu_BuildAbilityGroupRows.c",
+        "sha256": "b5aa2f31be6f895ded6a839383066f93a57111a0a530cc6937ab305318588381",
+        "bytes": 6135
+      },
+      "actual_current": {
+        "path": "src/ov011/PartyMenu_BuildAbilityGroupRows.c",
+        "sha256": "b5aa2f31be6f895ded6a839383066f93a57111a0a530cc6937ab305318588381",
+        "bytes": 6135
+      },
+      "actual_stage": "CURRENT_EQUALS_SCOPE03_ORIGINAL",
+      "global_token_edits": 2,
+      "global_only_sha256": "7e81136d4a33c473377b4a1a3e047d7a036d3b42276efc98415bafaccae0b4ec",
+      "global_old_identifiers": [
+        "func_ov011_0213af98"
+      ],
+      "scope03_scratch_sha256": "63e5554b562ab5a074fb68fedc1eef6557c7bacb4a2d94906a1dab6ac0e96e75",
+      "combined_scope_then_global_sha256": "f1fe8248adea85f2458461789e4d4bfc0e2c38ba385676d3f6ba48d99cc4d753"
+    },
+    {
+      "path": "src/ov011/PartyMenu_HandleAbilityGroupListMessage.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/PartyMenu_HandleAbilityGroupListMessage.c",
+        "sha256": "6c2995620c7e55210b1a7e4c49dbaed3efbd75e76f92660afc0c04d236b4bcb9",
+        "bytes": 5507
+      },
+      "actual_current": {
+        "path": "src/ov011/PartyMenu_HandleAbilityGroupListMessage.c",
+        "sha256": "6c2995620c7e55210b1a7e4c49dbaed3efbd75e76f92660afc0c04d236b4bcb9",
+        "bytes": 5507
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 2,
+      "global_only_sha256": "669dc3b85c6ae4bfb4e392220db67a924045168ff779a0749e21bd3e1e0ef584",
+      "global_old_identifiers": [
+        "func_ov011_021348c8"
+      ]
+    },
+    {
+      "path": "src/ov011/PartyMenu_HandleBankedListMessage.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/PartyMenu_HandleBankedListMessage.c",
+        "sha256": "93193e07d2ac1581feb7569c4bc449106787311ce39520e2d74ac1ca3c6ebb6b",
+        "bytes": 16337
+      },
+      "actual_current": {
+        "path": "src/ov011/PartyMenu_HandleBankedListMessage.c",
+        "sha256": "93193e07d2ac1581feb7569c4bc449106787311ce39520e2d74ac1ca3c6ebb6b",
+        "bytes": 16337
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 4,
+      "global_only_sha256": "c2bb2a77776d15c0f3a8529b91e09eeda912128a5ee289bd6324e7ed991f2eff",
+      "global_old_identifiers": [
+        "func_ov011_021348c8",
+        "func_ov011_021392a8"
+      ]
+    },
+    {
+      "path": "src/ov011/PartyMenu_HandleListMessage.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/PartyMenu_HandleListMessage.c",
+        "sha256": "a8addba984970b1a7f29fa96a394fcd610c57031b4a677765572f8582471e030",
+        "bytes": 8717
+      },
+      "actual_current": {
+        "path": "src/ov011/PartyMenu_HandleListMessage.c",
+        "sha256": "a8addba984970b1a7f29fa96a394fcd610c57031b4a677765572f8582471e030",
+        "bytes": 8717
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 2,
+      "global_only_sha256": "c1ae3d48032b94f2c9427ef823bec023156595a98b8484e47f2ad11ab1524897",
+      "global_old_identifiers": [
+        "func_ov011_021348c8"
+      ]
+    },
+    {
+      "path": "src/ov011/PartyMenu_HandlePreviewListMessage.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/PartyMenu_HandlePreviewListMessage.c",
+        "sha256": "40564872a014ecbeee59e6c2dd73ac9fe3d7067b8aa259291589a1c68cfd0552",
+        "bytes": 8081
+      },
+      "actual_current": {
+        "path": "src/ov011/PartyMenu_HandlePreviewListMessage.c",
+        "sha256": "40564872a014ecbeee59e6c2dd73ac9fe3d7067b8aa259291589a1c68cfd0552",
+        "bytes": 8081
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 2,
+      "global_only_sha256": "83edc4afe268e9c4fdf50bfc3d5e4fb9754347c1c0bdf9f1f99120407f807acc",
+      "global_old_identifiers": [
+        "func_ov011_021348c8"
+      ]
+    },
+    {
+      "path": "src/ov011/PartyMenu_HandleUnitTypeListMessage.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/PartyMenu_HandleUnitTypeListMessage.c",
+        "sha256": "5a409b2198ab5365be25a839bf96fe18272b0e0a096837081f3eba8bc029533d",
+        "bytes": 5715
+      },
+      "actual_current": {
+        "path": "src/ov011/PartyMenu_HandleUnitTypeListMessage.c",
+        "sha256": "5a409b2198ab5365be25a839bf96fe18272b0e0a096837081f3eba8bc029533d",
+        "bytes": 5715
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 2,
+      "global_only_sha256": "848e3434f8419ce2f66b5f961237a2d8022780ad37df296316c5e5555595028f",
+      "global_old_identifiers": [
+        "func_ov011_021348c8"
+      ]
+    },
+    {
+      "path": "src/ov011/PartyMenu_PollCommandSelectionWindow.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/PartyMenu_PollCommandSelectionWindow.c",
+        "sha256": "68f47560d5d0dcae5237890b7c3da7f516a9c4f44efdee206a751b9500d6ca36",
+        "bytes": 6828
+      },
+      "actual_current": {
+        "path": "src/ov011/PartyMenu_PollCommandSelectionWindow.c",
+        "sha256": "68f47560d5d0dcae5237890b7c3da7f516a9c4f44efdee206a751b9500d6ca36",
+        "bytes": 6828
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 2,
+      "global_only_sha256": "1401b9ae84beb8cbe89d01bfe2e9b933669b94394e847db9839ac097ecd9b41f",
+      "global_old_identifiers": [
+        "func_ov011_0213dc54"
+      ]
+    },
+    {
+      "path": "src/ov011/PartyMenu_ProcessTask.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/PartyMenu_ProcessTask.c",
+        "sha256": "bdb4ab4f8218c51c22a69b0e6cb4ee8b8bb9ae99823d5d593133c290d566a23e",
+        "bytes": 23897
+      },
+      "actual_current": {
+        "path": "src/ov011/PartyMenu_ProcessTask.c",
+        "sha256": "bdb4ab4f8218c51c22a69b0e6cb4ee8b8bb9ae99823d5d593133c290d566a23e",
+        "bytes": 23897
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 13,
+      "global_only_sha256": "5926d47194261d9dc51b6353192aeb70b229e69f0ea6f60e03909737f161824c",
+      "global_old_identifiers": [
+        "func_ov011_0213d2fc",
+        "func_ov011_0213dc54",
+        "func_ov011_0213eb70",
+        "func_ov011_0213f154",
+        "func_ov011_02142aec"
+      ]
+    },
+    {
+      "path": "src/ov011/PartyMenu_ProcessUnitGridReorderInput.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/PartyMenu_ProcessUnitGridReorderInput.c",
+        "sha256": "48ffa5765156c9c8a3043046c8512b8ee1b3889c67a253055031b790042eff68",
+        "bytes": 3159
+      },
+      "actual_current": {
+        "path": "src/ov011/PartyMenu_ProcessUnitGridReorderInput.c",
+        "sha256": "48ffa5765156c9c8a3043046c8512b8ee1b3889c67a253055031b790042eff68",
+        "bytes": 3159
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 2,
+      "global_only_sha256": "8ca0376ac0dabb968fa8d58dd4b5f4ca0bb369ea5cc61ba1dc13f92fcf5096f0",
+      "global_old_identifiers": [
+        "func_ov011_02140904"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_021348c8.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_021348c8.c",
+        "sha256": "226591224f102642e141c42545677c46eabc34a90e8de1cc59f7be0b3e6ecb7d",
+        "bytes": 1451
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_021348c8.c",
+        "sha256": "226591224f102642e141c42545677c46eabc34a90e8de1cc59f7be0b3e6ecb7d",
+        "bytes": 1451
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 1,
+      "global_only_sha256": "fa20592b202b6404a937dd1a77508869a86f419a2c7e951a19c7a54dfc02f66b",
+      "global_old_identifiers": [
+        "func_ov011_021348c8"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_021376b0.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_021376b0.c",
+        "sha256": "ce2ca4f1f130124ce5f385724321f57beaeea59f027e3ec45f481f4d16c1a6b3",
+        "bytes": 2948
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_021376b0.c",
+        "sha256": "ce2ca4f1f130124ce5f385724321f57beaeea59f027e3ec45f481f4d16c1a6b3",
+        "bytes": 2948
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 1,
+      "global_only_sha256": "93ef22b04bc4b656dbc6af27113cd27d6f3180fa2e8e9476c633ecc092553521",
+      "global_old_identifiers": [
+        "func_ov011_021376b0"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_02137a00.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_02137a00.c",
+        "sha256": "fb9d03ac30f2880a932e824448d2469feec56e00b4036270db5c2c48046f0398",
+        "bytes": 3688
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_02137a00.c",
+        "sha256": "fb9d03ac30f2880a932e824448d2469feec56e00b4036270db5c2c48046f0398",
+        "bytes": 3688
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 2,
+      "global_only_sha256": "7d2c36c9681f55d7d2467bf0c059555caddf85c3938e256ea03da3127a028492",
+      "global_old_identifiers": [
+        "func_ov011_021376b0"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_021392a8.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_021392a8.c",
+        "sha256": "38c578b75b5b56fc49dfe966ed1f6397cbcd02f42b593dca1114c57ddb176614",
+        "bytes": 1036
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_021392a8.c",
+        "sha256": "38c578b75b5b56fc49dfe966ed1f6397cbcd02f42b593dca1114c57ddb176614",
+        "bytes": 1036
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 1,
+      "global_only_sha256": "6022911888b698590ca3be7530c80c54ff4a8957fa34dbeb40e02833b165ca28",
+      "global_old_identifiers": [
+        "func_ov011_021392a8"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_0213af98.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_0213af98.c",
+        "sha256": "210b63d872467c6a60fae569166c68cb99264a9ba7f7f25a51f8bd72666d3fcf",
+        "bytes": 305
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_0213af98.c",
+        "sha256": "210b63d872467c6a60fae569166c68cb99264a9ba7f7f25a51f8bd72666d3fcf",
+        "bytes": 305
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 1,
+      "global_only_sha256": "38fb7a373a52e8bca94b513cbb0f416bc84fc4cead15878d1090694c07e0027f",
+      "global_old_identifiers": [
+        "func_ov011_0213af98"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_0213b5b8.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_0213b5b8.c",
+        "sha256": "3ab868736db334f533a14091f9621aa7d3fc55ce172dff45da71652b23f1bfd1",
+        "bytes": 976
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_0213b5b8.c",
+        "sha256": "3ab868736db334f533a14091f9621aa7d3fc55ce172dff45da71652b23f1bfd1",
+        "bytes": 976
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 1,
+      "global_only_sha256": "e56ee21fff8fd67e0dd245788b2fc661156834a1cc750d6c310af65e1683c718",
+      "global_old_identifiers": [
+        "func_ov011_0213b5b8"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_0213c404.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_0213c404.c",
+        "sha256": "68318213df089403c400c64c8405275ed38cff1aa1a61b8acf860d8213cc6c67",
+        "bytes": 1443
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_0213c404.c",
+        "sha256": "68318213df089403c400c64c8405275ed38cff1aa1a61b8acf860d8213cc6c67",
+        "bytes": 1443
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 1,
+      "global_only_sha256": "eaee7131a2fddc9ef1250beb1f4a2ae0e71f0432cc9c327ab03d6d98ac1e29f7",
+      "global_old_identifiers": [
+        "func_ov011_0213c404"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_0213ca74.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_0213ca74.c",
+        "sha256": "8b8214dfae9b0bb6ea88548b412e3aadcf17f2ed9ee0d4963f108b20c56e8213",
+        "bytes": 9826
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_0213ca74.c",
+        "sha256": "8b8214dfae9b0bb6ea88548b412e3aadcf17f2ed9ee0d4963f108b20c56e8213",
+        "bytes": 9826
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 4,
+      "global_only_sha256": "ea2b5ecfaff62d4d6f140bf32e14ebfd06c3a2e1d3e17786531ce2adc08fd7d8",
+      "global_old_identifiers": [
+        "func_ov011_0213b5b8",
+        "func_ov011_0213c404"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_0213d2fc.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_0213d2fc.c",
+        "sha256": "29dec42112dc1188cbe006fbac6ce69753a05a6182174ce259c6ea1fb56b76ee",
+        "bytes": 455
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_0213d2fc.c",
+        "sha256": "29dec42112dc1188cbe006fbac6ce69753a05a6182174ce259c6ea1fb56b76ee",
+        "bytes": 455
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 1,
+      "global_only_sha256": "ddafc31c0d3b809d7cb69382d33ad0788f488883b2ae3492c45333c174289f76",
+      "global_old_identifiers": [
+        "func_ov011_0213d2fc"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_0213dc54.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_0213dc54.c",
+        "sha256": "7d8c242f848d73d860d8b656f73d500b0899c2f7aec4986c13cc25ea5bbb631d",
+        "bytes": 367
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_0213dc54.c",
+        "sha256": "7d8c242f848d73d860d8b656f73d500b0899c2f7aec4986c13cc25ea5bbb631d",
+        "bytes": 367
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 1,
+      "global_only_sha256": "d43666b67d003164620200b667ebc55c5289e1e59d14c08e06d5753c4df5c20e",
+      "global_old_identifiers": [
+        "func_ov011_0213dc54"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_0213eb70.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_0213eb70.c",
+        "sha256": "18167c94d7a4642c2b78985c3d61dbbb35db353e7e50318dcac828b78e031c0a",
+        "bytes": 1429
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_0213eb70.c",
+        "sha256": "18167c94d7a4642c2b78985c3d61dbbb35db353e7e50318dcac828b78e031c0a",
+        "bytes": 1429
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 1,
+      "global_only_sha256": "f2555a3a3785fec000fbd6b03348d53eafd514195faa107e0fc6672761e4dcaa",
+      "global_old_identifiers": [
+        "func_ov011_0213eb70"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_0213f154.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_0213f154.c",
+        "sha256": "bb0b9d2b6bf43c1de1b40865866e0a5c0be643447dd81a530d7383701ac4047a",
+        "bytes": 443
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_0213f154.c",
+        "sha256": "bb0b9d2b6bf43c1de1b40865866e0a5c0be643447dd81a530d7383701ac4047a",
+        "bytes": 443
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 1,
+      "global_only_sha256": "009d80a6877d68a2ef6843f737d6aa857c50fccfefc759b32d4610e062707b72",
+      "global_old_identifiers": [
+        "func_ov011_0213f154"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_0213ff40.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_0213ff40.c",
+        "sha256": "f2da88cbd2454e8b36f585bc6b30bcd04ab4deea733fbcb2e95d783650013d89",
+        "bytes": 3012
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_0213ff40.c",
+        "sha256": "f2da88cbd2454e8b36f585bc6b30bcd04ab4deea733fbcb2e95d783650013d89",
+        "bytes": 3012
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 7,
+      "global_only_sha256": "bda14c56807d907edf1625274a65c01736275f7de4ae6178778f2ceb335c3d7c",
+      "global_old_identifiers": [
+        "func_ov011_0213d2fc",
+        "func_ov011_0213dc54",
+        "func_ov011_0213f154"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_02140174.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_02140174.c",
+        "sha256": "f0c21a03486b20eb7e17c2ca8624e3a91a5ee24707b4499ea43e5d27d24643b8",
+        "bytes": 5626
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_02140174.c",
+        "sha256": "f0c21a03486b20eb7e17c2ca8624e3a91a5ee24707b4499ea43e5d27d24643b8",
+        "bytes": 5626
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 7,
+      "global_only_sha256": "d5ea6f51e78f75d520d22769179d0385d16e7929b982dd503a40ec562fe41703",
+      "global_old_identifiers": [
+        "func_ov011_0213d2fc",
+        "func_ov011_0213dc54",
+        "func_ov011_0213f154"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_02140778.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_02140778.c",
+        "sha256": "d66d91ec4ec315366dc7c0e03d4c0d746fcee5ce17995cdb10e217e87533fc2f",
+        "bytes": 127
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_02140778.c",
+        "sha256": "d66d91ec4ec315366dc7c0e03d4c0d746fcee5ce17995cdb10e217e87533fc2f",
+        "bytes": 127
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 1,
+      "global_only_sha256": "6d4f8f2b40b75d4c5cd24d82d8d98b9845fa70fcfdfee2e921cf52212b90c9cb",
+      "global_old_identifiers": [
+        "func_ov011_02140778"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_02140788.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_02140788.c",
+        "sha256": "6c3e7ec14bf426e535689d5597937cc1258bba042bf874e2cd9f9521c003a498",
+        "bytes": 1830
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_02140788.c",
+        "sha256": "6c3e7ec14bf426e535689d5597937cc1258bba042bf874e2cd9f9521c003a498",
+        "bytes": 1830
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 2,
+      "global_only_sha256": "a00bbe6ad6cd4f5223e56da9f8726614344e59c4605f917925d764afec752c01",
+      "global_old_identifiers": [
+        "func_ov011_02140778"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_02140904.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_02140904.c",
+        "sha256": "00d9f92665104dbabb1a2a23a262fa4fdfdc5552211b3d0b92c9cf8fd18aad9f",
+        "bytes": 1823
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_02140904.c",
+        "sha256": "00d9f92665104dbabb1a2a23a262fa4fdfdc5552211b3d0b92c9cf8fd18aad9f",
+        "bytes": 1823
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 1,
+      "global_only_sha256": "94156f51c3ca24cb6e8b6a3d6357d753cffc1bc77692a617024377ca3ca0d0d2",
+      "global_old_identifiers": [
+        "func_ov011_02140904"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_02142aec.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_02142aec.c",
+        "sha256": "33ede66f993d92f7b295f65c5c0c25361c596828dfec2fed7315221668720e94",
+        "bytes": 156
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_02142aec.c",
+        "sha256": "33ede66f993d92f7b295f65c5c0c25361c596828dfec2fed7315221668720e94",
+        "bytes": 156
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 1,
+      "global_only_sha256": "5806801bd11deac2eefae3f058de554d2e6ce5ab1c32998e1831e0dd5d05f206",
+      "global_old_identifiers": [
+        "func_ov011_02142aec"
+      ]
+    },
+    {
+      "path": "src/ov011/func_ov011_02143958.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/func_ov011_02143958.c",
+        "sha256": "6375968ce40ca66c8fbd86ec163b13f85faba12a7b857bd29f944747a45bf94d",
+        "bytes": 312
+      },
+      "actual_current": {
+        "path": "src/ov011/func_ov011_02143958.c",
+        "sha256": "6375968ce40ca66c8fbd86ec163b13f85faba12a7b857bd29f944747a45bf94d",
+        "bytes": 312
+      },
+      "actual_stage": "CURRENT_EQUALS_PRE_SCOPE_OR_DISJOINT",
+      "global_token_edits": 1,
+      "global_only_sha256": "d455f416ba0946dc3651c4a273a4302d7782541516f66af31146d520055d3b56",
+      "global_old_identifiers": [
+        "func_ov011_02143958"
+      ]
+    }
+  ],
+  "scope03_overlap": [
+    {
+      "path": "src/ov011/PartyMenu_BuildAbilityGroupRows.c",
+      "before_scope": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/pre_scope_callers/src/ov011/PartyMenu_BuildAbilityGroupRows.c",
+        "sha256": "b5aa2f31be6f895ded6a839383066f93a57111a0a530cc6937ab305318588381",
+        "bytes": 6135
+      },
+      "actual_current": {
+        "path": "src/ov011/PartyMenu_BuildAbilityGroupRows.c",
+        "sha256": "b5aa2f31be6f895ded6a839383066f93a57111a0a530cc6937ab305318588381",
+        "bytes": 6135
+      },
+      "actual_stage": "CURRENT_EQUALS_SCOPE03_ORIGINAL",
+      "global_token_edits": 2,
+      "global_only_sha256": "7e81136d4a33c473377b4a1a3e047d7a036d3b42276efc98415bafaccae0b4ec",
+      "global_old_identifiers": [
+        "func_ov011_0213af98"
+      ],
+      "scope03_scratch_sha256": "63e5554b562ab5a074fb68fedc1eef6557c7bacb4a2d94906a1dab6ac0e96e75",
+      "combined_scope_then_global_sha256": "f1fe8248adea85f2458461789e4d4bfc0e2c38ba385676d3f6ba48d99cc4d753"
+    }
+  ],
+  "scope03_overlap_files": 1,
+  "scope03_overlap_identifier_edits": 2,
+  "scope03_applied_receipt_required_for_later_actual_stage_bridge": true,
+  "no_production_or_compiler_actions": true,
+  "not_independent_semantic_approval": true
+}

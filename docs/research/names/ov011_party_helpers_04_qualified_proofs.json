@@ -1,0 +1,8 @@
+{
+  "status": "PASS_EXACT_MODULE_QUALIFIED_SYMBOL_AND_RELOCATION_TARGETS",
+  "outgoing": 117,
+  "incoming": 31,
+  "all_incoming_selected_closure": true,
+  "total_target_records": 148,
+  "no_compiler": true
+}

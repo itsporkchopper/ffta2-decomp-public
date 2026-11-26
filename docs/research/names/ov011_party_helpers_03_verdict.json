@@ -1,0 +1,125 @@
+{
+  "status": "PASS",
+  "decision": "approve",
+  "blockers": [],
+  "approved_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/independent_sdk/reviewed.tsv",
+    "sha256": "028fc7d263b4a12d2971162eb8702a295eae45a580517d34f1f89cec53a3be71",
+    "bytes": 3525
+  },
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/out.tsv",
+    "sha256": "ba145132572fe23e54fe2e00fc2681e6f9fd9e68e5e64a064318626a02e01dd3",
+    "bytes": 3440
+  },
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/final_metadata.json",
+    "sha256": "b82b19229bfb49c96be0957decec2e058d337c7b57dbc6591276cd027d39b6cb",
+    "bytes": 4001
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/inventory.tsv",
+    "sha256": "6f618d4bd7da56851a92c0526bb23684a9a254e010b968ac02377843b7404db6",
+    "bytes": 51745
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/independent_sdk/proofs.json",
+    "sha256": "1798e246f7e4cf2bfcb213a72b329fc845b634c742fa0393133293f7fba7d6b5",
+    "bytes": 11853
+  },
+  "core_proofs": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/independent_sdk/core_proofs.json",
+    "sha256": "f66f2c4dcb698ae7e4cbd2c655e62d83862e3f13f57d883f89b20a3698f27dec",
+    "bytes": 1595966
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/independent_sdk/report.md",
+    "sha256": "90868a51b014175da63b2c9e1deb19b0f0f812ecdeda1d0633e7e7eeaa5a54d8",
+    "bytes": 2277
+  },
+  "reason_erratum": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/independent_sdk/erratum.json",
+    "sha256": "4e56704128cf8da90fc66d95ccd58809a37cb7e960bfe5440177b1ac9e829773",
+    "bytes": 1733
+  },
+  "explicit_historical_drop_resolution": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/independent_sdk/historical_resolution_approval.json",
+    "sha256": "780b5060500346a820a1dfd82fef87bcc5c97ac1913acddd2745a468f9ef8f99",
+    "bytes": 1358
+  },
+  "keep": [
+    {
+      "kind": "func",
+      "old": "func_ov011_02134c28",
+      "new": "PartyMenu_ShowAbilityListMessagePanel",
+      "action": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov011_021414e8",
+      "new": "PartyMenu_ApplyBuiltEquipmentSet",
+      "action": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov011_02134a6c",
+      "new": "PartyMenu_DispatchWindowCallback",
+      "action": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov011_02134e10",
+      "new": "PartyMenu_OpenConfiguredMessageWindow",
+      "action": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov011_02136310",
+      "new": "PartyMenu_ApplyAbilityCategoryClear",
+      "action": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov011_02134638",
+      "new": "PartyMenu_BeginLinkedWindowHide",
+      "action": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov011_0213e984",
+      "new": "PartyMenu_HandleUnitCycleInput",
+      "action": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov011_02134b48",
+      "new": "PartyMenu_ShowListMessagePanel",
+      "action": "keep"
+    },
+    {
+      "kind": "func",
+      "old": "func_ov011_02139c18",
+      "new": "PartyMenu_SelectBank",
+      "action": "keep"
+    }
+  ],
+  "hold": {
+    "original_drop": {
+      "symbol": "func_ov011_02139c00",
+      "row": "func\tfunc_ov011_02139c00\t\tdrop\tHold: tests only whether the private signed bank byte equals0. Existing producer/consumer contracts establish bank indexing but not a meaningful equipment/ability/category distinction for bank0;do not replace it with an ordinal or guessed bank-policy name.",
+      "sha256_without_LF": "fd105c22c595b20c55fa17e4914b974e475567a632edaefa9f3c164c0db5cfb8",
+      "sha256_with_LF": "cd14d9d3edbde01300b999035a9deaa2c84f3513a98da79a999c5c6be565bd85",
+      "line": 3205
+    },
+    "action": "retain original canonical drop, no duplicate row"
+  },
+  "name_fixes": [],
+  "reason_fixes": [
+    "func_ov011_0213e984 conditional current-object clear only"
+  ],
+  "source_C_files": 33,
+  "source_C_tokens": 87,
+  "moves": 9,
+  "author_originals_immutable": true,
+  "compiler_native_replay": 0
+}

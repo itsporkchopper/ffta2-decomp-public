@@ -211,3 +211,7 @@ records 99 bindings in nine files. Independent reconstruction reproduced
 
 The [scope03 ROM gate](ov011_party_scope_03_full_gate.json) passed at
 `2f696356`. It verified nine source hashes and all 20 OV011 data exports.
+
+[OV011 Party Menu helpers](ov011_party_helpers_combined_evidence.md)
+records 23 reviewed names, 55 native source comparisons, and the
+append-only resolution of the linked-window hide hold.

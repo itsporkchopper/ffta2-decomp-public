@@ -1,0 +1,18 @@
+{
+  "status": "AUTHOR_COMPLETE_BODY_CONTRACTS",
+  "per_owner": {
+    "02134c28": "Zero-formal definition retains callers surplus self operand. State4 on panel0x41 suppresses show; otherwise raw resource0x23de show. Actual ability-row callers justify ability-list context, not text or display-success labels.",
+    "021414e8": "Selected-unit pointer is dereferenced before unit-null check. BuildEquipmentSet must succeed, then clears five slots and sets only IDs1..0x19b. SetEquipmentSlot inventory counter update is conditional/capped. No optimality, ownership or guaranteed inventory-success claim.",
+    "02134a6c": "Optional configured callback stored from cfg+18 to self+1e0; raw s32 operand receives actual message pointers at callers. Returned s32 truncates into signed byte+1fc. Null callback retains old byte. Nonzero6/3 controls parent+620 bit0 and hit-test disable. Underdeclared/void caller views stay exact.",
+    "02134e10": "Only help-close/wait is conditional. Cursor/control/flags, configured message-window request and hit-test disable are unconditional. No confirmation/tutorial/content or successful-open claim.",
+    "02136310": "Signed row index and stride0x94 select row. Only selectors0x61/0x63/0x64 clear their respective unit byte/u16/equipment-ability targets; other selectors retain callback/refresh/sound path. Synthetic caller leaves word0 uninitialized and passes message pointer through scalar declaration. No bounds/NULL/prototype repair.",
+    "02134638": "Wrapper disables hit-test, clears cached result, requests mode0 hide for controller and two nonnull linked trees. Exact UI protocol invokes root and descendant message4 and visibility transition slot1; no close/free/destruction/completion guarantee. Factory proves linked controllers, not child ownership.",
+    "0213e984": "Raw input0x100 takes precedence over0x200. Current-entry movement skips null units and conditionally property8 bit0x200. On change selection is published; current-object ID clear occurs only under wcc!=-1 and Obj_IsCurrentById(wcc)!=0. No all-path clear, faction/alive or empty-list bounds guarantee.",
+    "02134b48": "Unused first formal retains actual pointer/scalar caller views. Raw panel0x24 state4 suppresses show; second operand selects raw show/offset paths. List callers justify list context only, not message content.",
+    "02139c18": "Compares requested index with signed bank byte before truncation; saves old bank coordinates, writes target cur twice and bank byte, returns changed result. No bounds check, scroll restore, bank-category or uniqueness claim.",
+    "02139c00": "Exact canonical drop retained: signed private bank byte equals0; meaningful bank0 policy remains unknown."
+  },
+  "no_type_layout_expression_control_prototype_or_implementation_changes": true,
+  "macro_definition_edits": 0,
+  "compiler_runs": 0
+}

@@ -1,0 +1,35 @@
+{
+  "status": "NEW_SEPARATE_34638_NEUTRAL_HIDE_ACCEPTANCE_REQUESTED_39c00_RETAINED",
+  "historical_rows": [
+    {
+      "symbol": "func_ov011_02134638",
+      "row": "func\tfunc_ov011_02134638\t\tdrop\tCallee 020b2658 starts node mode-0 transition and notifies descendants; inspect message-4 handlers before deciding Hide versus Close.",
+      "sha256_without_LF": "efe44eed7b44a8c00fd64a34f8453a921c4a2569ff694788122feae4c40b4f53",
+      "sha256_with_LF": "336949964c7434139a057460afb5bacdd2e66907a4be31929cf9ce7a4d5d479a"
+    },
+    {
+      "symbol": "func_ov011_02139c00",
+      "row": "func\tfunc_ov011_02139c00\t\tdrop\tHold: tests only whether the private signed bank byte equals0. Existing producer/consumer contracts establish bank indexing but not a meaningful equipment/ability/category distinction for bank0;do not replace it with an ordinal or guessed bank-policy name.",
+      "sha256_without_LF": "fd105c22c595b20c55fa17e4914b974e475567a632edaefa9f3c164c0db5cfb8",
+      "sha256_with_LF": "cd14d9d3edbde01300b999035a9deaa2c84f3513a98da79a999c5c6be565bd85"
+    }
+  ],
+  "oldcanonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "ed3d6b6c0abec6441b023f1cae78663442fc2ec48bee2d01115e507a584b10f1",
+    "bytes": 639435
+  },
+  "new_hide_proof": "ActualHideTreeinitiatesmode0visibilitytransition,root/descendantmessage4protocol,wrapperclearsresultandrequestscontroller/twolinkedtreehides. NoClosedestroycompletionclaim.",
+  "template": {
+    "symbol": {
+      "name": "gUiObjectHideTreeMessageTemplate",
+      "kind": "data(any)",
+      "address": 34711996,
+      "row": "gUiObjectHideTreeMessageTemplate kind:data(any) addr:0x0211a9bc"
+    },
+    "first_protocol_word": 4
+  },
+  "callback_semantics": "Currentmenuhandlerspreserveexistingmessage4effects;noclaimthatarbitrarydescendanthandlerslacksideeffects.",
+  "bank_zero": "Stillonlybank==0;meaningfulbank0policy/identityunproved,noordinalrename.",
+  "ledger_edit_performed": false
+}

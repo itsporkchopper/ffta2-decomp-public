@@ -1,0 +1,33 @@
+{
+  "status": "PASS_ADDITIVE_PEER_METRIC_PRECISION",
+  "core_original": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/independent_sdk/core_proofs.json",
+    "sha256": "f66f2c4dcb698ae7e4cbd2c655e62d83862e3f13f57d883f89b20a3698f27dec",
+    "bytes": 1595966
+  },
+  "selected_reference_scope": "The core keys named initial10_selected_outgoing/incoming are an imprecise label only: actual raw sets contain nine supported owners,35 outgoing and46 incoming. The tenth candidate39c00 has one incoming in all-model metadata,excluded from the selected sets. No reference was added/removed.",
+  "source_path_scope": "Core scans7708 actual src/include/config paths. Exactly tools/asm_functions.txt,tools/compiler_overrides.txt,tools/renames.txt complete the standard7711 production-metadata universe; all three are pinned here. No equality to a different path cohort is inferred.",
+  "additional_metadata_pins": [
+    {
+      "path": "tools/asm_functions.txt",
+      "sha256": "4fa509555963ae2beadb9bdba28acdf46e8b68b545febcce1ea511f666ffcc82",
+      "bytes": 2302
+    },
+    {
+      "path": "tools/compiler_overrides.txt",
+      "sha256": "9529e95cd857924e900d21d508a88710559c6b0b9031403e4d929e861e96ad35",
+      "bytes": 1375
+    },
+    {
+      "path": "tools/renames.txt",
+      "sha256": "9b988bdb5e9905eb5eefa2e0f23b43c5c65623c0226b2fb533adfff7f217a25b",
+      "bytes": 144563
+    }
+  ],
+  "legacy_path_category_witness": {
+    "path": "build/research/names/naming-pass1/landing36_root_baseline.json",
+    "sha256": "22a03c4e2943471deba5ac901ead20b4f315b527ad8890a689448f36ac75fce6",
+    "bytes": 1319480
+  },
+  "pre_output_guards": "Two read-only checks stopped before output because reused model schemas differ:16 carry Root accepted-source receipts without a prior member; three explicit prior records use copy or source_copy. Corrected typed branches independently validate exact current hashes and structured authority. Initial scripts/logs retained; final seal also stopped before output on a header assumption,corrected to actual headerless SHA/bytes/path inventory. No source or compiler variant."
+}

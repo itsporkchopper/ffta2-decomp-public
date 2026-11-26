@@ -1,0 +1,25 @@
+{
+  "status": "ADDITIVE_REASON_ONLY_EXPLICIT_HEX_NOTATION",
+  "original": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/out.tsv",
+    "sha256": "eaa895c9119a6860c8058ae59a90a1d6bbd610ebdf247ce94468ea92d4d77d8a",
+    "bytes": 5347
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_04/independent_b1/reviewed.tsv",
+    "sha256": "040655d0e4668be68ad49a74a7f56a050d0788147935e9ff6250b13ff7b33b72",
+    "bytes": 5368
+  },
+  "rows": [
+    {
+      "symbol": "func_ov011_021376b0",
+      "original_reason": "Populates/sorts existing group-ID choices and finds the existing selector for initial cursor; adjusts label brightness from count. Raw modes63/64/65 clear count and return0; other paths do not reset the existing signed count before appending. Group-record byte+10 sort, raw mode3 eligibility, masks/flags, duplicate/stale entries and unchecked capacity remain unclassified.",
+      "reviewed_reason": "Populates/sorts existing group-ID choices and finds the existing selector for initial cursor; adjusts label brightness from count. Raw modes0x63/0x64/0x65 clear count and return0; other paths do not reset the existing signed count before appending. Group-record byte+10 sort, raw mode3 eligibility, masks/flags, duplicate/stale entries and unchecked capacity remain unclassified."
+    },
+    {
+      "symbol": "func_ov011_0213b5b8",
+      "original_reason": "Reads group ID from unchecked event row index, sets ItemInfo ability category and label brightness, then calls existing help controller with selector11 and raw event/context gates. Source row group identity follows certified group-row producer. Callback/prototype, narrowing, null/index and help-policy limits remain; no acceptance or display-completion guarantee.",
+      "reviewed_reason": "Reads group ID from unchecked event row index, sets ItemInfo ability category and label brightness, then calls existing help controller with selector0x11 (17 decimal) and raw event/context gates. Source row group identity follows certified group-row producer. Callback/prototype, narrowing, null/index and help-policy limits remain; no acceptance or display-completion guarantee."
+    }
+  ]
+}

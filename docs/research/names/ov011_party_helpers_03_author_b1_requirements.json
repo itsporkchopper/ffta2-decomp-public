@@ -1,0 +1,52 @@
+{
+  "status": "AUTHOR_DURABLE_REQUIREMENTS_PENDING_PEER_AUTHORITY",
+  "exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/out.tsv",
+      "sha256": "ba145132572fe23e54fe2e00fc2681e6f9fd9e68e5e64a064318626a02e01dd3",
+      "bytes": 3440
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/historical_resolution.json",
+      "sha256": "997cb0f86f5a92186a5508af6dd4c018de78b26eae912ac293e5dfd74a56be4e",
+      "bytes": 1978
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/current_object_clear_precision.json",
+      "sha256": "8a028702dde521981234531a686bb54feae8fc42186464c2d759ae85ac622389",
+      "bytes": 569
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/scope03_actual_stage_bridge.json",
+      "sha256": "07a98749bd4b00f0f49936207c204c3a63b7ec94a2806aba8e2107bb08b57a48",
+      "bytes": 2295
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/ABI_and_role_limits.json",
+      "sha256": "6512b59a03e1624a88354f5e9eef5f45e5da826d77ff0b85e1b0d70a6f0ad0c4",
+      "bytes": 2854
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/evidence.md",
+      "sha256": "73b59ad39395419223bf11546572f34c0cc9211bae5ac388e00c26f997a2aacc",
+      "bytes": 4307
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/report.md",
+      "sha256": "4b352e791b52cdadc57d00ab6f60589ee4c0c069a17cc4817f566f3fe227d06b",
+      "bytes": 432
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/unresolved.tsv",
+      "sha256": "cd14d9d3edbde01300b999035a9deaa2c84f3513a98da79a999c5c6be565bd85",
+      "bytes": 288
+    }
+  ],
+  "preserve_full_inventory_and_metadata": true,
+  "preserve_original_table_and_both_original_drops": true,
+  "append_only_34638_acceptance_requires_independent_authorization": true,
+  "scope_application_does_not_authorize_helper_global_aliases": true,
+  "peer_reviewed_reason_precision_required": true
+}

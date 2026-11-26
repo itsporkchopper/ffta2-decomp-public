@@ -1,0 +1,27 @@
+{
+  "status": "PASS_EXPLICIT_ADDITIVE_HISTORICAL_DROP_RESOLUTION",
+  "old_canonical_drop": {
+    "symbol": "func_ov011_02134638",
+    "row": "func\tfunc_ov011_02134638\t\tdrop\tCallee 020b2658 starts node mode-0 transition and notifies descendants; inspect message-4 handlers before deciding Hide versus Close.",
+    "sha256_without_LF": "efe44eed7b44a8c00fd64a34f8453a921c4a2569ff694788122feae4c40b4f53",
+    "sha256_with_LF": "336949964c7434139a057460afb5bacdd2e66907a4be31929cf9ce7a4d5d479a",
+    "line": 212
+  },
+  "semantic_alias": {
+    "kind": "func",
+    "old": "func_ov011_02134638",
+    "new": "PartyMenu_BeginLinkedWindowHide",
+    "action": "keep"
+  },
+  "required_history_policy": "Preserve old row212 exact including LF; append one new independent acceptance. Do not erase/edit/reinterpret original drop.39c00 row3205 remains unchanged and is not re-appended.",
+  "original_ROM_and_contract_proof": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/independent_sdk/proofs.json",
+    "sha256": "1798e246f7e4cf2bfcb213a72b329fc845b634c742fa0393133293f7fba7d6b5",
+    "bytes": 11853
+  },
+  "author_history": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/historical_resolution.json",
+    "sha256": "997cb0f86f5a92186a5508af6dd4c018de78b26eae912ac293e5dfd74a56be4e",
+    "bytes": 1978
+  }
+}

@@ -15,13 +15,13 @@ Live coverage is 3698/9961 named symbols, 3673 registry entries,
 3288 canonical rows (3193 accepts and 95 drops), and 8671 scoped
 bindings across 52 maps.
 
-Two helper batches have 23 function candidates. Their combined
-preview covers 55 C sources, including three exact overlaps with
-Scope03 (de01049a). Helpers04 has final independent approval for
-14 names. Helpers03 is completing independent review.
+Both helper batches are applied and await the ROM gate: 23 names,
+55 native source matches, 158 C identifier edits and 23 moves
+(72f76f8e). The window-hide acceptance preserves its old drop.
 
-The sort-key follow-up archives eleven holds (297cc913). Sixteen
-sprite and unit-list functions are in the next scoped investigation.
+Expected coverage after landing is 3721/9961 named symbols, 3696
+registry entries, 3311 canonical rows (3216 accepts and 95 drops),
+and 8671 scoped bindings. Sprite/list scope and Helpers05 are active.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

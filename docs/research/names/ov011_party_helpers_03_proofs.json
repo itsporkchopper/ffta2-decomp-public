@@ -1,0 +1,200 @@
+{
+  "status": "PASS",
+  "blockers": [],
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/final_metadata.json",
+    "sha256": "b82b19229bfb49c96be0957decec2e058d337c7b57dbc6591276cd027d39b6cb",
+    "bytes": 4001
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/inventory.tsv",
+    "sha256": "6f618d4bd7da56851a92c0526bb23684a9a254e010b968ac02377843b7404db6",
+    "bytes": 51745
+  },
+  "author_artifacts": 276,
+  "core": {
+    "out.tsv": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/out.tsv",
+      "sha256": "ba145132572fe23e54fe2e00fc2681e6f9fd9e68e5e64a064318626a02e01dd3",
+      "bytes": 3440
+    },
+    "early_component.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/early_component.json",
+      "sha256": "5d41c37a9449a8be6425e231ed91b63aff074bca62d2c51f7109ea0ff78af213",
+      "bytes": 946
+    },
+    "primary_proofs.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/primary_proofs.json",
+      "sha256": "1bf8e5ca0515118b5a654264f8a0e32e182a8586442ee6d9fda8fd55f38ffb67",
+      "bytes": 479018
+    },
+    "source_effects.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/source_effects.json",
+      "sha256": "869146bea0a61c6015ce851b20d1e914f006f48f87140125d9c8922e4be44d13",
+      "bytes": 26038
+    },
+    "historical_resolution.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/historical_resolution.json",
+      "sha256": "997cb0f86f5a92186a5508af6dd4c018de78b26eae912ac293e5dfd74a56be4e",
+      "bytes": 1978
+    },
+    "scope03_compatibility.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/scope03_compatibility.json",
+      "sha256": "0c551d91bbbad31804bad9ee6addfb179c4dfc187bfba17a21ed1e9095021a21",
+      "bytes": 3971
+    },
+    "scope03_actual_stage_bridge.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/scope03_actual_stage_bridge.json",
+      "sha256": "07a98749bd4b00f0f49936207c204c3a63b7ec94a2806aba8e2107bb08b57a48",
+      "bytes": 2295
+    },
+    "ABI_and_role_limits.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/ABI_and_role_limits.json",
+      "sha256": "6512b59a03e1624a88354f5e9eef5f45e5da826d77ff0b85e1b0d70a6f0ad0c4",
+      "bytes": 2854
+    },
+    "current_object_clear_precision.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/current_object_clear_precision.json",
+      "sha256": "8a028702dde521981234531a686bb54feae8fc42186464c2d759ae85ac622389",
+      "bytes": 569
+    },
+    "evidence.md": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/evidence.md",
+      "sha256": "73b59ad39395419223bf11546572f34c0cc9211bae5ac388e00c26f997a2aacc",
+      "bytes": 4307
+    },
+    "report.md": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/report.md",
+      "sha256": "4b352e791b52cdadc57d00ab6f60589ee4c0c069a17cc4817f566f3fe227d06b",
+      "bytes": 432
+    },
+    "unresolved.tsv": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/unresolved.tsv",
+      "sha256": "cd14d9d3edbde01300b999035a9deaa2c84f3513a98da79a999c5c6be565bd85",
+      "bytes": 288
+    },
+    "requirements.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/requirements.json",
+      "sha256": "e88c39d54e516fb5eb46125a0b2dc35ce6c387e3d2cd42db1763ee3cbf093c42",
+      "bytes": 2189
+    },
+    "validation.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/validation.json",
+      "sha256": "5e6ce48123c21dad616248d0206f7f5b8ff7c06ac9aaa2af74fa369647350c41",
+      "bytes": 1076
+    }
+  },
+  "independent_core": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/independent_sdk/core_proofs.json",
+    "sha256": "f66f2c4dcb698ae7e4cbd2c655e62d83862e3f13f57d883f89b20a3698f27dec",
+    "bytes": 1595966
+  },
+  "metric_precision": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/independent_sdk/metric_precision.json",
+    "sha256": "72adf5d0857b0987ad7e557ff13943ddafb79574ddf7064789d106af703e585c",
+    "bytes": 2128
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/independent_sdk/reviewed.tsv",
+    "sha256": "028fc7d263b4a12d2971162eb8702a295eae45a580517d34f1f89cec53a3be71",
+    "bytes": 3525
+  },
+  "erratum": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/independent_sdk/erratum.json",
+    "sha256": "4e56704128cf8da90fc66d95ccd58809a37cb7e960bfe5440177b1ac9e829773",
+    "bytes": 1733
+  },
+  "all9_names_supported": true,
+  "per_owner_contracts": {
+    "func_ov011_02134c28": "Actual ability/group-list setup callers share panel0x41 state4 gate and the exact Show operands. Zero-formal definition retains surplus caller r0; no content/hint/success promise.",
+    "func_ov011_021414e8": "Cached selected-unit dereference precedes null test; builder success triggers five-slot clear and valid1..0x19b ID writes through unchanged setter. Inventory count flag1 is passed; setter outcome/optimality not promised.",
+    "func_ov011_02134a6c": "Factory cfg+0x18 feeds configured window+0x1e0 callback. Raw r1 carrier is scalar in body and message pointer in callers. Return truncates into signed+0x1fc; absent callback keeps stale byte. Cached6/3 control context+0x620 bit0; any nonzero disables list hit-testing. Original per-TU prototypes and indirection unchanged.",
+    "func_ov011_02134e10": "Help request/byte6 path is conditional; cursor suspension,rawcontrol4,flags/lowbyte4,configured+0x212 message-window request and hit-test disable occur independently. No eventual opening or confirmation-content claim.",
+    "func_ov011_02136310": "Exact grid index and0x94 descriptor select raw0x61/0x63/0x64 clearing byte0xf/u16+0x4e/equipment ability. Unknown selectors still run existing callback/dispatcher/refresh/sound. Synthetic message pointer may carry uninitialized word0, scalar ABI remains.",
+    "func_ov011_02134638": "Distinct beginning hide request: disables list hit testing,zeros cached byte,requests HideTree(self) and up to two nonnull linked controller pointers. Factory establishes linked controllers. Actual root mode0 sends message4; descendants receive copied message4. Real message4 handlers unregister rectangles/hide panels or perform their original effects, distinct from6/2 cleanup/free. No close/destroy/completion or no-side-effects invariant.",
+    "func_ov011_0213e984": "Raw key0x100 takes precedence over0x200; current help/input/detail gates, raw view-dependent filter and forward/backward loops stay. On changed index,selection helper publishes ItemInfo carrier; outer flag and variant/pointer gates may clear animation bit400 and variant word. ID clear needs stored ID!=-1 and current-object query. Effect8 and return0x11 versus0xb preserved.",
+    "func_ov011_02134b48": "Shared banked-item/group-list callers supply second operand deciding exact Show and zero-branch group-offset operands. First formal remains unused despite pointer/scalar declarations. State4 early return and trailing020e0c78 call exact. No content/policy/success inference.",
+    "func_ov011_02139c18": "Raw index compared against signed current bank before u8/s8 store; saves two different grid formulas to old-bank halfwords,duplicates target cur=0 write,and changes bank byte. Returns1/0 by raw index comparison. No bounds,restoration or category promise.",
+    "func_ov011_02139c00": "Retain exact old drop. Private signed bank==0 alone does not prove a meaningful bank-domain policy; no ordinal rename."
+  },
+  "keeps": 9,
+  "holds": 1,
+  "reason_fixes": 1,
+  "name_fixes": 0,
+  "new_compiler_native_Git_cache_production_actions": 0,
+  "required_historical_resolution": {
+    "original_drop": {
+      "symbol": "func_ov011_02134638",
+      "row": "func\tfunc_ov011_02134638\t\tdrop\tCallee 020b2658 starts node mode-0 transition and notifies descendants; inspect message-4 handlers before deciding Hide versus Close.",
+      "sha256_without_LF": "efe44eed7b44a8c00fd64a34f8453a921c4a2569ff694788122feae4c40b4f53",
+      "sha256_with_LF": "336949964c7434139a057460afb5bacdd2e66907a4be31929cf9ce7a4d5d479a",
+      "line": 212
+    },
+    "new_acceptance": [
+      "func",
+      "func_ov011_02134638",
+      "PartyMenu_BeginLinkedWindowHide",
+      "keep",
+      "New separate neutral resolution of the oldHide/Close hold: disables rootlist hit testing,clears cachedresult,and calls UiObj_HideTree on the controller and up to two nonnull linked controllers. Exactmode0/message4 visibility protocol,not destroy/close completion;preserve originalcanonicaldrop and allcallback/NULL/duplicate-link behavior."
+    ],
+    "approve_additive_acceptance_only": true,
+    "old_row_must_remain_byteexact": true,
+    "evidence": "UiObj_HideTree begins mode0 transition;actual BeginVisibilityTransition sends message4 on root;HideTree traverses descendants with copied message4;current list/preview/group/banked handlers distinguish4 from cleanup6/2. Wrapper clears cached result/disables list hit testing and requests three controller-tree hides,not destruction/completion."
+  },
+  "retained39c00": {
+    "original_drop": {
+      "symbol": "func_ov011_02139c00",
+      "row": "func\tfunc_ov011_02139c00\t\tdrop\tHold: tests only whether the private signed bank byte equals0. Existing producer/consumer contracts establish bank indexing but not a meaningful equipment/ability/category distinction for bank0;do not replace it with an ordinal or guessed bank-policy name.",
+      "sha256_without_LF": "fd105c22c595b20c55fa17e4914b974e475567a632edaefa9f3c164c0db5cfb8",
+      "sha256_with_LF": "cd14d9d3edbde01300b999035a9deaa2c84f3513a98da79a999c5c6be565bd85",
+      "line": 3205
+    },
+    "action": "retain original canonical drop, no duplicate row"
+  },
+  "effective_namespace_paths": 7711,
+  "ROM_metrics": {
+    "models": 46,
+    "images": 21,
+    "all_model_outgoing": 789,
+    "all_model_incoming": 181,
+    "unique_physical_sites": 873,
+    "selected9_outgoing": 35,
+    "selected9_incoming": 46
+  },
+  "source_effect_metrics": {
+    "C_files": 33,
+    "C_tokens": 87,
+    "moves": 9,
+    "config_files": 2,
+    "macro_definition_edits": 0
+  },
+  "scope_composition": {
+    "receipt": {
+      "path": "build/research/names/naming-pass1/ov011_party_scope_03/root_apply/receipt.json",
+      "sha256": "c756e04bb89f26e6e7ec4eb45b8e5ba7d99a8787c028b926ce2a142fe4525f8a",
+      "bytes": 3815
+    },
+    "changed_semantic_models": [
+      "PartyMenu_ProcessAbilityCategoryClearRequest",
+      "PartyMenu_AdvanceBankSelection",
+      "PartyMenu_AdvanceUnitEntryIndex",
+      "PartyMenu_BuildAbilityGroupRows"
+    ],
+    "changed_affected_files": [
+      "src/ov011/PartyMenu_AdvanceBankSelection.c",
+      "src/ov011/PartyMenu_BuildAbilityGroupRows.c",
+      "src/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.c"
+    ],
+    "all_other_sources_exact": true
+  },
+  "python": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "resolved": "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/bin/python3.9",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "seal_script": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov011_party_helpers_03/independent_sdk/seal.py",
+    "sha256": "9af1943d4bdda5890d9e84faff0c564eca7244baf411472d631bf1e07024f598",
+    "bytes": 13242
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "status": "PASS_ACTUAL_SCOPE03_APPLIED_SEPARATE_FROM_INITIAL_AUTHOR_PROOF",
+  "root_receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_03/root_apply/receipt.json",
+    "sha256": "c756e04bb89f26e6e7ec4eb45b8e5ba7d99a8787c028b926ce2a142fe4525f8a",
+    "bytes": 3815
+  },
+  "immutable_receipt_copy": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/inputs/scope03_actual_applied_receipt.json",
+    "sha256": "c756e04bb89f26e6e7ec4eb45b8e5ba7d99a8787c028b926ce2a142fe4525f8a",
+    "bytes": 3815
+  },
+  "initial_proof": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/primary_proofs.json",
+    "sha256": "1bf8e5ca0515118b5a654264f8a0e32e182a8586442ee6d9fda8fd55f38ffb67",
+    "bytes": 479018
+  },
+  "hypothetical_compatibility": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/scope03_compatibility.json",
+    "sha256": "0c551d91bbbad31804bad9ee6addfb179c4dfc187bfba17a21ed1e9095021a21",
+    "bytes": 3971
+  },
+  "all46_models_current_equal_initial_or_exact_scope_proposals": true,
+  "changed_models": [
+    {
+      "path": "src/ov011/PartyMenu_ProcessAbilityCategoryClearRequest.c",
+      "old_sha256": "a69b105a14dd45f1a8a26df5db66b391ad2d4f2332084f5d85cf3854c7b45c8b",
+      "current_sha256": "a2c0748ede822895460e2024eddf56ff942c18f1065f94ac46539ef8d3c8fe5d"
+    },
+    {
+      "path": "src/ov011/PartyMenu_AdvanceBankSelection.c",
+      "old_sha256": "5af464e0f52522ffcb83dd786afbbfac0909e7e9745e7ab7ed3a36869a83e1bb",
+      "current_sha256": "1a80e45262e7082e310fdfe59aad9f4d31bf11c6fd0c37941444c78f5cbef65c"
+    },
+    {
+      "path": "src/ov011/PartyMenu_AdvanceUnitEntryIndex.c",
+      "old_sha256": "51ea340c8e6f3bef339bfad12412813c18fa4d8c122e1fde21c2ac51cd6041b2",
+      "current_sha256": "4ba9b3b8a93496c1874d3d5bb784924eafb6e094937070d1f19fd12a97a18049"
+    },
+    {
+      "path": "src/ov011/PartyMenu_BuildAbilityGroupRows.c",
+      "old_sha256": "b5aa2f31be6f895ded6a839383066f93a57111a0a530cc6937ab305318588381",
+      "current_sha256": "63e5554b562ab5a074fb68fedc1eef6557c7bacb4a2d94906a1dab6ac0e96e75"
+    }
+  ],
+  "projection_overlap": 3,
+  "semantic_only_overlap": 1,
+  "scope_reapplication_or_compiler": false,
+  "helper_aliases_applied": false
+}

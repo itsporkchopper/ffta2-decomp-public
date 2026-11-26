@@ -1,0 +1,10 @@
+{
+  "status": "INITIAL_HELPER_SYNTAX_GUARD_BEFORE_EXECUTION",
+  "chunk": "f05aa5",
+  "exit_code": 1,
+  "reason": "Repeated metadata dict keyword held; Python rejected the module before any statement/table/source-copy/projection execution.",
+  "original_helper": "early_names_initial_duplicate_keyword.py",
+  "original_log": "early_names_initial_duplicate_keyword.log",
+  "correction": "Rename numeric count key held_count; no candidate name or reason change.",
+  "compiler_native_or_source_variants": 0
+}

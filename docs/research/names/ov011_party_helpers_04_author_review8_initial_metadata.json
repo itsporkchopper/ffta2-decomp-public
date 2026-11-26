@@ -1,0 +1,517 @@
+{
+  "status": "CERTIFIED14_SOURCE_FREEZE_AND_QUALIFIED_CALL_METADATA_NO_ALIAS_PROPOSALS_YET",
+  "receipt": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_04/current/receipt.json",
+    "sha256": "10519cabc0eaa9fa542d71d6f62475d2c06a84f3e1515296adc18b2ba886eab5",
+    "bytes": 6014
+  },
+  "models": [
+    {
+      "owner": "func_ov011_02142aec",
+      "module": "ov011",
+      "address": 34876140,
+      "bytes": 12,
+      "source": {
+        "path": "src/ov011/func_ov011_02142aec.c",
+        "sha256": "33ede66f993d92f7b295f65c5c0c25361c596828dfec2fed7315221668720e94",
+        "bytes": 156
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/initial_sources/src/ov011/func_ov011_02142aec.c",
+        "sha256": "33ede66f993d92f7b295f65c5c0c25361c596828dfec2fed7315221668720e94",
+        "bytes": 156
+      },
+      "incoming": [
+        {
+          "source": "PartyMenu_ProcessTask",
+          "module": "ov011",
+          "site": 34874744,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_ov011_0213eb70",
+      "module": "ov011",
+      "address": 34859888,
+      "bytes": 200,
+      "source": {
+        "path": "src/ov011/func_ov011_0213eb70.c",
+        "sha256": "18167c94d7a4642c2b78985c3d61dbbb35db353e7e50318dcac828b78e031c0a",
+        "bytes": 1429
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/initial_sources/src/ov011/func_ov011_0213eb70.c",
+        "sha256": "18167c94d7a4642c2b78985c3d61dbbb35db353e7e50318dcac828b78e031c0a",
+        "bytes": 1429
+      },
+      "incoming": [
+        {
+          "source": "PartyMenu_ProcessTask",
+          "module": "ov011",
+          "site": 34870988,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_ov011_0213af98",
+      "module": "ov011",
+      "address": 34844568,
+      "bytes": 52,
+      "source": {
+        "path": "src/ov011/func_ov011_0213af98.c",
+        "sha256": "210b63d872467c6a60fae569166c68cb99264a9ba7f7f25a51f8bd72666d3fcf",
+        "bytes": 305
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/initial_sources/src/ov011/func_ov011_0213af98.c",
+        "sha256": "210b63d872467c6a60fae569166c68cb99264a9ba7f7f25a51f8bd72666d3fcf",
+        "bytes": 305
+      },
+      "incoming": [
+        {
+          "source": "PartyMenu_BuildAbilityGroupRows",
+          "module": "ov011",
+          "site": 34845648,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_ov011_02140778",
+      "module": "ov011",
+      "address": 34867064,
+      "bytes": 16,
+      "source": {
+        "path": "src/ov011/func_ov011_02140778.c",
+        "sha256": "d66d91ec4ec315366dc7c0e03d4c0d746fcee5ce17995cdb10e217e87533fc2f",
+        "bytes": 127
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/initial_sources/src/ov011/func_ov011_02140778.c",
+        "sha256": "d66d91ec4ec315366dc7c0e03d4c0d746fcee5ce17995cdb10e217e87533fc2f",
+        "bytes": 127
+      },
+      "incoming": [
+        {
+          "source": "func_ov011_02140788",
+          "module": "ov011",
+          "site": 34867176,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "MenuUnitList_BuildEntries",
+          "module": "ov011",
+          "site": 34877548,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_ov011_02143958",
+      "module": "ov011",
+      "address": 34879832,
+      "bytes": 44,
+      "source": {
+        "path": "src/ov011/func_ov011_02143958.c",
+        "sha256": "6375968ce40ca66c8fbd86ec163b13f85faba12a7b857bd29f944747a45bf94d",
+        "bytes": 312
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/initial_sources/src/ov011/func_ov011_02143958.c",
+        "sha256": "6375968ce40ca66c8fbd86ec163b13f85faba12a7b857bd29f944747a45bf94d",
+        "bytes": 312
+      },
+      "incoming": [
+        {
+          "source": "MenuSprites_CreateContextTask",
+          "module": "ov011",
+          "site": 34880072,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_ov011_021376b0",
+      "module": "ov011",
+      "address": 34830000,
+      "bytes": 552,
+      "source": {
+        "path": "src/ov011/func_ov011_021376b0.c",
+        "sha256": "ce2ca4f1f130124ce5f385724321f57beaeea59f027e3ec45f481f4d16c1a6b3",
+        "bytes": 2948
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/initial_sources/src/ov011/func_ov011_021376b0.c",
+        "sha256": "ce2ca4f1f130124ce5f385724321f57beaeea59f027e3ec45f481f4d16c1a6b3",
+        "bytes": 2948
+      },
+      "incoming": [
+        {
+          "source": "func_ov011_02137a00",
+          "module": "ov011",
+          "site": 34831092,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_ov011_021348c8",
+      "module": "ov011",
+      "address": 34818248,
+      "bytes": 232,
+      "source": {
+        "path": "src/ov011/func_ov011_021348c8.c",
+        "sha256": "226591224f102642e141c42545677c46eabc34a90e8de1cc59f7be0b3e6ecb7d",
+        "bytes": 1451
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/initial_sources/src/ov011/func_ov011_021348c8.c",
+        "sha256": "226591224f102642e141c42545677c46eabc34a90e8de1cc59f7be0b3e6ecb7d",
+        "bytes": 1451
+      },
+      "incoming": [
+        {
+          "source": "PartyMenu_HandleListMessage",
+          "module": "ov011",
+          "site": 34826308,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_HandlePreviewListMessage",
+          "module": "ov011",
+          "site": 34833988,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_HandleBankedListMessage",
+          "module": "ov011",
+          "site": 34840016,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_HandleAbilityGroupListMessage",
+          "module": "ov011",
+          "site": 34846916,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_HandleUnitTypeListMessage",
+          "module": "ov011",
+          "site": 34850812,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_ov011_021392a8",
+      "module": "ov011",
+      "address": 34837160,
+      "bytes": 104,
+      "source": {
+        "path": "src/ov011/func_ov011_021392a8.c",
+        "sha256": "38c578b75b5b56fc49dfe966ed1f6397cbcd02f42b593dca1114c57ddb176614",
+        "bytes": 1036
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/initial_sources/src/ov011/func_ov011_021392a8.c",
+        "sha256": "38c578b75b5b56fc49dfe966ed1f6397cbcd02f42b593dca1114c57ddb176614",
+        "bytes": 1036
+      },
+      "incoming": [
+        {
+          "source": "PartyMenu_HandleBankedListMessage",
+          "module": "ov011",
+          "site": 34842160,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_ov011_0213b5b8",
+      "module": "ov011",
+      "address": 34846136,
+      "bytes": 164,
+      "source": {
+        "path": "src/ov011/func_ov011_0213b5b8.c",
+        "sha256": "3ab868736db334f533a14091f9621aa7d3fc55ce172dff45da71652b23f1bfd1",
+        "bytes": 976
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/initial_sources/src/ov011/func_ov011_0213b5b8.c",
+        "sha256": "3ab868736db334f533a14091f9621aa7d3fc55ce172dff45da71652b23f1bfd1",
+        "bytes": 976
+      },
+      "incoming": [
+        {
+          "source": "func_ov011_0213ca74",
+          "module": "ov011",
+          "site": 34853356,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_ov011_0213c404",
+      "module": "ov011",
+      "address": 34849796,
+      "bytes": 212,
+      "source": {
+        "path": "src/ov011/func_ov011_0213c404.c",
+        "sha256": "68318213df089403c400c64c8405275ed38cff1aa1a61b8acf860d8213cc6c67",
+        "bytes": 1443
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/initial_sources/src/ov011/func_ov011_0213c404.c",
+        "sha256": "68318213df089403c400c64c8405275ed38cff1aa1a61b8acf860d8213cc6c67",
+        "bytes": 1443
+      },
+      "incoming": [
+        {
+          "source": "func_ov011_0213ca74",
+          "module": "ov011",
+          "site": 34853392,
+          "kind": "load",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_ov011_0213d2fc",
+      "module": "ov011",
+      "address": 34853628,
+      "bytes": 68,
+      "source": {
+        "path": "src/ov011/func_ov011_0213d2fc.c",
+        "sha256": "29dec42112dc1188cbe006fbac6ce69753a05a6182174ce259c6ea1fb56b76ee",
+        "bytes": 455
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/initial_sources/src/ov011/func_ov011_0213d2fc.c",
+        "sha256": "29dec42112dc1188cbe006fbac6ce69753a05a6182174ce259c6ea1fb56b76ee",
+        "bytes": 455
+      },
+      "incoming": [
+        {
+          "source": "func_ov011_0213ff40",
+          "module": "ov011",
+          "site": 34865420,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov011_02140174",
+          "module": "ov011",
+          "site": 34866324,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_ProcessTask",
+          "module": "ov011",
+          "site": 34873124,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_ProcessTask",
+          "module": "ov011",
+          "site": 34874612,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_ov011_0213dc54",
+      "module": "ov011",
+      "address": 34856020,
+      "bytes": 60,
+      "source": {
+        "path": "src/ov011/func_ov011_0213dc54.c",
+        "sha256": "7d8c242f848d73d860d8b656f73d500b0899c2f7aec4986c13cc25ea5bbb631d",
+        "bytes": 367
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/initial_sources/src/ov011/func_ov011_0213dc54.c",
+        "sha256": "7d8c242f848d73d860d8b656f73d500b0899c2f7aec4986c13cc25ea5bbb631d",
+        "bytes": 367
+      },
+      "incoming": [
+        {
+          "source": "PartyMenu_PollCommandSelectionWindow",
+          "module": "ov011",
+          "site": 34863628,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov011_0213ff40",
+          "module": "ov011",
+          "site": 34865280,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov011_0213ff40",
+          "module": "ov011",
+          "site": 34865376,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov011_02140174",
+          "module": "ov011",
+          "site": 34866004,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov011_02140174",
+          "module": "ov011",
+          "site": 34866316,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_ProcessTask",
+          "module": "ov011",
+          "site": 34871428,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_ProcessTask",
+          "module": "ov011",
+          "site": 34873116,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_ov011_0213f154",
+      "module": "ov011",
+      "address": 34861396,
+      "bytes": 60,
+      "source": {
+        "path": "src/ov011/func_ov011_0213f154.c",
+        "sha256": "bb0b9d2b6bf43c1de1b40865866e0a5c0be643447dd81a530d7383701ac4047a",
+        "bytes": 443
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/initial_sources/src/ov011/func_ov011_0213f154.c",
+        "sha256": "bb0b9d2b6bf43c1de1b40865866e0a5c0be643447dd81a530d7383701ac4047a",
+        "bytes": 443
+      },
+      "incoming": [
+        {
+          "source": "func_ov011_0213ff40",
+          "module": "ov011",
+          "site": 34865468,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "func_ov011_02140174",
+          "module": "ov011",
+          "site": 34866396,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_ProcessTask",
+          "module": "ov011",
+          "site": 34873184,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "source": "PartyMenu_ProcessTask",
+          "module": "ov011",
+          "site": 34874672,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_ov011_02140904",
+      "module": "ov011",
+      "address": 34867460,
+      "bytes": 432,
+      "source": {
+        "path": "src/ov011/func_ov011_02140904.c",
+        "sha256": "00d9f92665104dbabb1a2a23a262fa4fdfdc5552211b3d0b92c9cf8fd18aad9f",
+        "bytes": 1823
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_helpers_04/author_review8/initial_sources/src/ov011/func_ov011_02140904.c",
+        "sha256": "00d9f92665104dbabb1a2a23a262fa4fdfdc5552211b3d0b92c9cf8fd18aad9f",
+        "bytes": 1823
+      },
+      "incoming": [
+        {
+          "source": "PartyMenu_ProcessUnitGridReorderInput",
+          "module": "ov011",
+          "site": 34868296,
+          "kind": "arm_call",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    }
+  ],
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "ed3d6b6c0abec6441b023f1cae78663442fc2ec48bee2d01115e507a584b10f1",
+    "bytes": 639435
+  },
+  "canonical_hits": [],
+  "no_new_compiler_native_or_production_actions": true
+}

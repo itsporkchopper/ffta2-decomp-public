@@ -1,0 +1,84 @@
+{
+  "status": "FROZEN_AUTHOR_NINE_NAMES_ONE_HOLD_PENDING_INDEPENDENT_REVIEW",
+  "core": {
+    "out.tsv": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/out.tsv",
+      "sha256": "ba145132572fe23e54fe2e00fc2681e6f9fd9e68e5e64a064318626a02e01dd3",
+      "bytes": 3440
+    },
+    "early_component.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/early_component.json",
+      "sha256": "5d41c37a9449a8be6425e231ed91b63aff074bca62d2c51f7109ea0ff78af213",
+      "bytes": 946
+    },
+    "primary_proofs.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/primary_proofs.json",
+      "sha256": "1bf8e5ca0515118b5a654264f8a0e32e182a8586442ee6d9fda8fd55f38ffb67",
+      "bytes": 479018
+    },
+    "source_effects.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/source_effects.json",
+      "sha256": "869146bea0a61c6015ce851b20d1e914f006f48f87140125d9c8922e4be44d13",
+      "bytes": 26038
+    },
+    "historical_resolution.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/historical_resolution.json",
+      "sha256": "997cb0f86f5a92186a5508af6dd4c018de78b26eae912ac293e5dfd74a56be4e",
+      "bytes": 1978
+    },
+    "scope03_compatibility.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/scope03_compatibility.json",
+      "sha256": "0c551d91bbbad31804bad9ee6addfb179c4dfc187bfba17a21ed1e9095021a21",
+      "bytes": 3971
+    },
+    "scope03_actual_stage_bridge.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/scope03_actual_stage_bridge.json",
+      "sha256": "07a98749bd4b00f0f49936207c204c3a63b7ec94a2806aba8e2107bb08b57a48",
+      "bytes": 2295
+    },
+    "ABI_and_role_limits.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/ABI_and_role_limits.json",
+      "sha256": "6512b59a03e1624a88354f5e9eef5f45e5da826d77ff0b85e1b0d70a6f0ad0c4",
+      "bytes": 2854
+    },
+    "current_object_clear_precision.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/current_object_clear_precision.json",
+      "sha256": "8a028702dde521981234531a686bb54feae8fc42186464c2d759ae85ac622389",
+      "bytes": 569
+    },
+    "evidence.md": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/evidence.md",
+      "sha256": "73b59ad39395419223bf11546572f34c0cc9211bae5ac388e00c26f997a2aacc",
+      "bytes": 4307
+    },
+    "report.md": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/report.md",
+      "sha256": "4b352e791b52cdadc57d00ab6f60589ee4c0c069a17cc4817f566f3fe227d06b",
+      "bytes": 432
+    },
+    "unresolved.tsv": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/unresolved.tsv",
+      "sha256": "cd14d9d3edbde01300b999035a9deaa2c84f3513a98da79a999c5c6be565bd85",
+      "bytes": 288
+    },
+    "requirements.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/requirements.json",
+      "sha256": "e88c39d54e516fb5eb46125a0b2dc35ce6c387e3d2cd42db1763ee3cbf093c42",
+      "bytes": 2189
+    },
+    "validation.json": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/validation.json",
+      "sha256": "5e6ce48123c21dad616248d0206f7f5b8ff7c06ac9aaa2af74fa369647350c41",
+      "bytes": 1076
+    }
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/inventory.tsv",
+    "sha256": "6f618d4bd7da56851a92c0526bb23684a9a254e010b968ac02377843b7404db6",
+    "bytes": 51745
+  },
+  "artifacts": 276,
+  "initial_stage": "e7aa17a3 gated; 0e518c87 docs-only at initial capture",
+  "current_stage": "Root Scope03 applied c756e04b, exactly four reused models changed; Helpers03 aliases not applied",
+  "original_components_immutable": true
+}

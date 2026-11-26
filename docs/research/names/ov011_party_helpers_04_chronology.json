@@ -1,0 +1,36 @@
+{
+  "initial_failed_check": {
+    "tool_chunk": "f113cc",
+    "exit_code": 1,
+    "stage": "First brief-log syntax guard after all283 inventory/core pins; expected score:0 vs actual score0",
+    "helper": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_04/independent_b1/check_initial_log_format_guard.py",
+      "sha256": "7ed519539adf5946a0a3fcbe7040af39c13152b10a2a9f2ecf934eb795d96895",
+      "bytes": 6847
+    },
+    "diagnostic": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_04/independent_b1/initial_log_format_guard.txt",
+      "sha256": "3b764ddd17960f6b72e686fb6038ca2c60ce0ab041586d2bbbb8ef2428b61fbd",
+      "bytes": 199
+    }
+  },
+  "corrected_check": {
+    "tool_chunk": "02502a",
+    "exit_code": 0,
+    "helper": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_04/independent_b1/check.py",
+      "sha256": "5749be69c745cbfed09cffe8cfcfc71d2ffa966f32a1e1319b18c4da9fd3d18b",
+      "bytes": 6860
+    }
+  },
+  "qualified_check": {
+    "tool_chunk": "7aa880",
+    "exit_code": 0,
+    "helper": {
+      "path": "build/research/names/naming-pass1/ov011_party_helpers_04/independent_b1/qualified_check.py",
+      "sha256": "bd3d8cea122d4d144543a2709b5afcdd141e4748f29e2c413234cde75710d416",
+      "bytes": 1850
+    }
+  },
+  "compiler_native_cache_source_actions": 0
+}

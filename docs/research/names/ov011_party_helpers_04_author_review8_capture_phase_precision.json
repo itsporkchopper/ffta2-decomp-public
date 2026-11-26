@@ -1,0 +1,11 @@
+{
+  "status": "ACTUAL_NAMESPACE_CAPTURE_POST_SCOPE03_SINGLE_FILE_NOT_PRE_SCOPE",
+  "failed_chunk": "3ceaa8",
+  "exit_code": 1,
+  "stage": "Final sidecar guard before writing any stage/final/enclosing output.",
+  "reason": "early_names capture froze pre-scope30sources;later capture.py full namespace already observed appliedScope03 scratch in BuildAbilityGroupRows. Initial seal assumption that both were pre-scope was false.",
+  "preserved_early_pre_scope_projection": "7e63a7bbe04da5093e916c0c95154719e380b1102edcef2a60f8a1e32ec64694",
+  "preserved_namespace_capture": "b193ca729c7f8983f364e07f15552bf5f54bd0a93452dca201265bc9e4bec3fb",
+  "fix": "Accept and label exact Rootoriginal orRootscratch capturedhash; actual current must equalRootappliedscratch. Preserve both observations separately.",
+  "candidate_or_compiler_or_source_changes": 0
+}

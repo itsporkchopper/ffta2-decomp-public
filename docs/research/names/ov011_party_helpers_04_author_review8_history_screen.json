@@ -1,0 +1,9 @@
+{
+  "status": "ACTUAL_DURABLE_AND_IGNORED_HISTORY_LOOKUP_NOT_ACCEPTANCE",
+  "scanned_paths": 3617,
+  "unique_TSV_contents": 420,
+  "matching_contents": 0,
+  "matches": [],
+  "canonical_target_rows": [],
+  "interpretation": "Only actual fivecolumn global decision rows can be prior holds/aliases; scope-owner/context rows are not global name decisions. All observations retain exact rawrow/filehash and source paths; duplicated payloads are not new decisions."
+}

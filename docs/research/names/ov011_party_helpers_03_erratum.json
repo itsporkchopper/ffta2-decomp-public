@@ -1,0 +1,30 @@
+{
+  "status": "PASS_REASON_ONLY_PRECISION",
+  "original": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/author_b1/out.tsv",
+    "sha256": "ba145132572fe23e54fe2e00fc2681e6f9fd9e68e5e64a064318626a02e01dd3",
+    "bytes": 3440
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/ov011_party_helpers_03/independent_sdk/reviewed.tsv",
+    "sha256": "028fc7d263b4a12d2971162eb8702a295eae45a580517d34f1f89cec53a3be71",
+    "bytes": 3525
+  },
+  "identity": "func_ov011_0213e984",
+  "before": [
+    "func",
+    "func_ov011_0213e984",
+    "PartyMenu_HandleUnitCycleInput",
+    "keep",
+    "Under existing help/input/detail gates,rawkey0x100 attempts forward index cycling else0x200 backward,using the original view-dependent flagfilter. On change publishes selected entry,optionally clears variant0x19 bit0x400,clears current object ID and plays effect8;returns original0xb/0x11 with all bounds/NULL/rawflags unchanged."
+  ],
+  "after": [
+    "func",
+    "func_ov011_0213e984",
+    "PartyMenu_HandleUnitCycleInput",
+    "keep",
+    "Under existing help/input/detail gates,rawkey0x100 attempts forward index cycling else0x200 backward,using the original view-dependent flagfilter. On change publishes selected entry,optionally clears variant0x19 bit0x400,conditionally clears current object ID only when the stored ID is not-1 and Obj_IsCurrentById returns nonzero,and plays effect8;returns original0xb/0x11 with all bounds/NULL/rawflags unchanged."
+  ],
+  "basis": "Exact certified full body gates Obj_ClearCurrentById(wcc) under wcc!=-1 and Obj_IsCurrentById(wcc)!=0. All nine pairs/action/order identical; author explicitly agreed. No source/ABI/proposed variant.",
+  "compiler_native_actions": 0
+}
