@@ -76,7 +76,7 @@ extern void func_020e0c78(s32, s32);
 extern void *PartyMenu_GetSelectedEntry(PartyMenuPreviewWindowAccess *);
 extern s32 func_021116a0(void *, s32);
 extern s32 func_02111664(void *);
-extern s32 func_02112928(u16, s32, s32);
+extern s32 ItemInfo_RequestItemTransition(u16, s32, s32);
 extern void Sound_PlayMenuEffect(s32);
 extern void HelpWindow_RequestClose(void);
 extern s32 PartyMenu_CreateMessageWindow(u32, void *, s32, s32, s32);
@@ -179,7 +179,7 @@ s32 PartyMenu_HandlePreviewListMessage(PartyMenuPreviewWindowAccess *self, Msg *
                     }
                 }
             } else {
-                if (func_02112928(self->requestArgument1, 0, 0) != 0) {
+                if (ItemInfo_RequestItemTransition(self->requestArgument1, 0, 0) != 0) {
                     self->f12 = 1;
                     self->f13 = 1;
                 }

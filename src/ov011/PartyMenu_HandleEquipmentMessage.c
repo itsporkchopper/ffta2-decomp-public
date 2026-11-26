@@ -70,7 +70,7 @@ extern s32 func_02101b84(void);
 extern void UiObj_HideTree(void *);
 extern s32 func_0210aaf0(void);
 extern void ItemInfo_ShowEquipment(s32);
-extern s32 func_02112928(u16, s32, s32);
+extern s32 ItemInfo_RequestItemTransition(u16, s32, s32);
 extern s32 Stub_ReturnZero(void *, s32);
 
 s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *msg) {
@@ -234,7 +234,7 @@ s32 PartyMenu_HandleEquipmentMessage(PartyMenuEquipmentWindowAccess *self, u32 *
                 }
             } else {
                 func_0210a5f8(&self->w88);
-                if (func_02112928(self->selectedItemId, 0, 0) != 0) {
+                if (ItemInfo_RequestItemTransition(self->selectedItemId, 0, 0) != 0) {
                     self->f1 = 1;
                     self->f0 = 1;
                 }

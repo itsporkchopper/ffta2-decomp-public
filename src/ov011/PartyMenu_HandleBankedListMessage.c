@@ -144,7 +144,7 @@ extern s32 PartyMenu_SelectBank(PartyMenuBankedWindowAccess *, s32);
 extern void PartyMenu_RefreshCurrentBankView(PartyMenuBankedWindowAccess *);
 extern void ItemInfo_ShowEquipment(s32);
 extern s32 func_02111664(void *);
-extern s32 func_02112928(u32, u32, u32);
+extern s32 ItemInfo_RequestItemTransition(u32, u32, u32);
 extern void PartyMenu_FreeWindowStorage(PartyMenuBankedWindowAccess *);
 extern s32 Stub_ReturnZero(PartyMenuBankedWindowAccess *, u32);
 
@@ -424,7 +424,7 @@ s32 PartyMenu_HandleBankedListMessage(PartyMenuBankedWindowAccess *window, Msg *
                 if (rowValuePointer != 0) {
                     z = *rowValuePointer;
                 }
-                if (func_02112928(z, 0, 0) != 0) {
+                if (ItemInfo_RequestItemTransition(z, 0, 0) != 0) {
                     window->f12 = 1;
                     window->f13 = 1;
                 }

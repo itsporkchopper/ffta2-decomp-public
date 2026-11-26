@@ -24,7 +24,7 @@ extern s32 SpriteAnim_GetPaletteData(void *, void *, void *);
 extern void Mem_Free(void *);
 extern void *Mem_AllocFromHeap(s32, s32, s32, s32);
 extern void MI_CpuCopy8(void *, void *, s32);
-extern void func_02040580(void *, void *, void *, s32);
+extern void SpriteAnim_SetPaletteOverrideBuffer(void *, void *, void *, s32);
 
 s32 MenuSpritePalette_CopyBuffer(void) {
     G *g = &gMenuUnitListRuntimeHeader;
@@ -43,6 +43,6 @@ s32 MenuSpritePalette_CopyBuffer(void) {
     g->p18 = Mem_AllocFromHeap(3, m >= 0 ? m : -m, 2, sg);
     g->b148 = -2;
     MI_CpuCopy8(buf, g->p18, v);
-    func_02040580(g->p10, e->p58, g->p18, 0);
+    SpriteAnim_SetPaletteOverrideBuffer(g->p10, e->p58, g->p18, 0);
     return 1;
 }

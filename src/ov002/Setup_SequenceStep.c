@@ -5,7 +5,7 @@ typedef struct { u8 pad[8]; s32 state; } O;
 extern s32 FileEntry_AreAllDone(void);
 extern void func_02020070(s32);
 extern void func_020210b4(s32);
-extern void func_020caefc(void);
+extern void SystemData_LoadInitialTables(void);
 extern void EventScript_BeginArchiveIndexLoads(void);
 extern void UiObj_InitRegistryAndPool(void);
 extern void func_020a4d78(void);
@@ -46,7 +46,7 @@ void Setup_SequenceStep(O *o) {
         if (FileEntry_AreAllDone() == 0) break;
         func_02020070(0x40000);
         func_020210b4(0);
-        func_020caefc();
+        SystemData_LoadInitialTables();
         EventScript_BeginArchiveIndexLoads();
         UiObj_InitRegistryAndPool();
         func_020a4d78();
