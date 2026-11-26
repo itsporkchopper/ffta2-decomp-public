@@ -427,3 +427,7 @@ source files and verified all five affected assembly envelopes. See the
 [ITCM review](itcm_remaining_symbols_01_report.md),
 [application receipt](ov006_itcm_application.json), and
 [assembly checks](ov006_itcm_assembly_checks.json).
+
+The [OV006 and ITCM ROM gate](ov006_itcm_full_gate.json) passed at
+`363c9a1a`, verifying 66 source hashes, 58 function extents, and 338
+linked data exports against the byte-identical rebuilt ROM.
