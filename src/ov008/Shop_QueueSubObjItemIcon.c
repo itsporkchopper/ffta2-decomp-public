@@ -19,7 +19,7 @@ extern void func_02085c0c(void *a, void *b, u32 c, u32 d, u32 e, u32 f, u32 g);
 extern void TransferQueue_Push(u32 a, u8 *b, u32 c, u32 d);
 extern void TransferQueue_PushAndFree(u32 a, u8 *b, void *c, u32 d);
 
-void func_ov008_021378d0(u32 a)
+void Shop_QueueSubObjItemIcon(u32 a)
 {
     u8 buf[0x80];
     void *p;

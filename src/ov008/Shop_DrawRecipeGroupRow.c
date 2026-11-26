@@ -37,7 +37,7 @@ extern u8 *gShop;
 extern void UiText_SetMessage(O *o, u32 a, u32 b);
 extern void UiElement_SetVisibleWithChildren(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 func_ov008_02133634(u32 p, u32 i);
+extern u32 Shop_GetRecipeSlotIndicatorGroup(u32 p, u32 i);
 
 #define G gShop
 
@@ -85,17 +85,17 @@ body1:
         case 0:
             break;
         case 1:
-            k = func_ov008_02133634(p, (u8)i) - 1;
+            k = Shop_GetRecipeSlotIndicatorGroup(p, (u8)i) - 1;
             if (arr[k] == 1 || !arr[k]) {
                 arr[k] = 2;
             }
             break;
         case 2:
-            k = func_ov008_02133634(p, (u8)i) - 1;
+            k = Shop_GetRecipeSlotIndicatorGroup(p, (u8)i) - 1;
             arr[k] = 3;
             break;
         case 3:
-            k = func_ov008_02133634(p, (u8)i) - 1;
+            k = Shop_GetRecipeSlotIndicatorGroup(p, (u8)i) - 1;
             if (arr[k] == 1) {
                 arr[k] = z;
             }

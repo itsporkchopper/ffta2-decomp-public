@@ -22,7 +22,7 @@ extern s16 data_ov008_02139c6c[];
 
 extern void func_ov008_02137bbc(s32 v);
 extern void func_ov008_02137748(u32 v);
-extern void func_ov008_021378d0(u32 v);
+extern void Shop_QueueSubObjItemIcon(u32 v);
 extern void Obj_DestroyById(void *p);
 extern void Bg_SetSubScroll(u32 a, u32 b, s32 c);
 extern void MenuText_UpdateCachedMessage(void *a, u32 b, s32 c, s32 d, u32 e, void *f, u32 g);
@@ -59,6 +59,6 @@ void func_ov008_02137980(u32 mode)
         s->f4a = -8;
         Bg_SetSubScroll(3, 0, -s->f48);
         MenuText_UpdateCachedMessage(data_ov008_02139b90, (u16)(s->f6 + 0x5dc0), data_ov008_02139c6c[0xb], data_ov008_02139c6c[0xc], 3, data_ov008_02139ba0, 0);
-        func_ov008_021378d0(0);
+        Shop_QueueSubObjItemIcon(0);
     }
 }

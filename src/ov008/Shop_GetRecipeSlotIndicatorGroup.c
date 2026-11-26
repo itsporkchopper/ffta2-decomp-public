@@ -1,6 +1,6 @@
 #include "types.h"
 
-u32 func_ov008_02133634(u8 *p, u32 i)
+u32 Shop_GetRecipeSlotIndicatorGroup(u8 *p, u32 i)
 {
     switch (i) {
     case 0: return p[6];

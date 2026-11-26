@@ -76,7 +76,7 @@ extern u32 UiObj_TestRegistryAbsence(void *p);
 extern void UiObj_RequestDestroy(void *p);
 extern void func_ov008_02137980(u32 a);
 extern u32 func_ov008_02137aec(void);
-extern void func_ov008_02134b10(void);
+extern void Shop_BuildRecipeIngredientChoices(void);
 extern void func_0210cc20(u32 a);
 extern void func_0210ce48(void *p, u32 a);
 extern void func_0210ce64(void *p, u32 a);
@@ -89,11 +89,11 @@ extern void func_ov008_02137bbc(s32 a);
 extern u32 ItemSelect_TryConsumeResult(void *p, void *ev);
 extern void Shop_RequestWindowDestroyAndWait(void **p, Obj *o);
 extern u32 func_ov008_02134f90(Obj *o, void *h);
-extern void func_ov008_021348c4(void);
+extern void Shop_UpdateRecipeSelectionTextBrightness(void);
 extern u32 func_ov008_021376b4(u32 a);
 extern void func_ov008_02137bdc(void *p, u32 a);
 extern u32 MenuText_OpenMessageWindow(u32 a, u32 b, u32 c, u32 d);
-extern u32 func_ov008_02134c9c(Obj *o, u32 h);
+extern u32 Shop_WaitForChoiceConfirmation(Obj *o, u32 h);
 extern u32 Obj_GetStateById(u32 h);
 extern void Obj_DestroyById(u32 *h);
 extern void SaveData_SetFlag(u32 a, u32 b);
@@ -119,13 +119,13 @@ extern u32 UiTextPanel_GetTouchStateById(u32 a);
 extern void Sound_PlayMenuEffect(u32 a);
 extern void MsgGroup_Unload(u32 a);
 extern void Sound_UnloadCommonBanks(u32 a);
-extern void func_ov008_02134ec0(Obj *o);
+extern void Shop_RunRecipeMenuExitSequence(Obj *o);
 extern void ResourceHeap_Free(u32 a, u8 *p);
 extern void Shop_HandleRecipeGroupListMessage(void);
 extern void Shop_HandleRecipeGroupHelpMessage(void);
 extern void Shop_HandleRecipeSelectionTextMessage(void);
 
-void func_ov008_02134fe0(Obj *o, void *b, s32 i, void *a)
+void Shop_RunRecipeSelectionMenu(Obj *o, void *b, s32 i, void *a)
 {
     u8 buf[0x88];
     void *p40;
@@ -234,7 +234,7 @@ c5:
     }
     gShop->selected18b4 = 0;
     gShop->group18b5 = 0;
-    func_ov008_02134b10();
+    Shop_BuildRecipeIngredientChoices();
     func_0210cc20(0);
     MI_CpuFill8(buf, 0, 0x88);
     i = 0;
@@ -298,7 +298,7 @@ mainloop:
             }
             func_0210cd6c(a, 0);
             h34 = MenuText_OpenMessageWindow(0xc364, 1, 0, 0);
-            if (func_ov008_02134c9c(o, h34) != 0) {
+            if (Shop_WaitForChoiceConfirmation(o, h34) != 0) {
                 gShop->state = 0;
             }
             goto c8;
@@ -317,7 +317,7 @@ c8:
             } else if (ev.h2 == gShop->groups18b6[2]) {
                 gShop->group18b5 = 2;
             }
-            func_ov008_02134b10();
+            Shop_BuildRecipeIngredientChoices();
             func_ov008_02137bbc(gShop->group18b5);
             Shop_UpdateRecipeIngredientSelectability(a);
             gShop->selected18b4 = 0;
@@ -359,7 +359,7 @@ c16:
             func_ov008_02137bdc(a, 0);
         }
     }
-    func_ov008_021348c4();
+    Shop_UpdateRecipeSelectionTextBrightness();
     if (gShop->pending18ba == 0) {
         sp0c = 1;
         goto endloop;
@@ -375,7 +375,7 @@ c16:
         func_0210cd6c(a, 0);
         o->cb(10);
         h30 = MenuText_OpenMessageWindow(0xc35d, 1, 0, 0);
-        i = func_ov008_02134c9c(o, h30);
+        i = Shop_WaitForChoiceConfirmation(o, h30);
         goto c9;
 b9:
         o->cb(1);
@@ -493,7 +493,7 @@ done:
         Sound_UnloadCommonBanks(8);
     }
     MenuTransition_Start(0xb, o);
-    func_ov008_02134ec0(o);
+    Shop_RunRecipeMenuExitSequence(o);
     ResourceHeap_Free(4, G);
     gShop = 0;
 }

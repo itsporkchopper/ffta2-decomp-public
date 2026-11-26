@@ -50,7 +50,7 @@ extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern void UiList_HandleInput(X *x, u32 a, u32 b, u32 c, u32 d);
-extern void func_ov008_021336c0(u32 a);
+extern void Shop_RequestRecipeGroupHelpRefresh(u32 a);
 extern void func_ov008_02137b08(u32 a);
 extern u32 SaveData_GetFlag(u32 a);
 extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, u32 c);
@@ -158,7 +158,7 @@ u32 Shop_HandleRecipeGroupListMessage(S *s, u32 *m)
             }
             G[0x1716] = v;
             *(u16 *)(G + 0x1718) = *(u16 *)(G + G[0x1715] * 0x30 + 0x334);
-            func_ov008_021336c0(s->w80);
+            Shop_RequestRecipeGroupHelpRefresh(s->w80);
             func_ov008_02137b08(*(u16 *)(G + 0x1718));
             Sound_PlayMenuEffect(8);
             break;

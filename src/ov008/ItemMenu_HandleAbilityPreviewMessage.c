@@ -23,9 +23,9 @@ typedef struct {
     s32 f8;
 } M;
 
-extern void func_ov008_02139128(O *o);
+extern void ItemMenu_InitializeAbilityPreview(O *o);
 extern void ItemMenu_RebuildAbilityPreview(O *o);
-extern u32 func_ov008_02139618(O *o, M *m);
+extern u32 ItemMenu_HandleAbilityPreviewControlEvent(O *o, M *m);
 extern void HitRects_Register();
 extern void HitRects_Unregister();
 extern void UiObj_SetHitTestEnabled();
@@ -49,7 +49,7 @@ u32 ItemMenu_HandleAbilityPreviewMessage(O *o, M *m)
 {
     switch (m->f0) {
     case 1:
-        func_ov008_02139128(o);
+        ItemMenu_InitializeAbilityPreview(o);
         o->f1d2 = m->f0;
         break;
     case 3:
@@ -119,7 +119,7 @@ u32 ItemMenu_HandleAbilityPreviewMessage(O *o, M *m)
         switch (m->f4 - 0x8000) {
         case 0:
         case 3:
-            o->f1d6 = func_ov008_02139618(o, m);
+            o->f1d6 = ItemMenu_HandleAbilityPreviewControlEvent(o, m);
             break;
         case 1:
             return 1;

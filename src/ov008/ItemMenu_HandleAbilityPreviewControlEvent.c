@@ -23,7 +23,7 @@ typedef struct {
 extern s32 HelpWindow_IsClosed();
 extern u32 ItemMenu_UpdateAbilityPreviewHelp(O *o, u16 a, s32 b, s32 c);
 
-u32 func_ov008_02139618(O *o, M *m)
+u32 ItemMenu_HandleAbilityPreviewControlEvent(O *o, M *m)
 {
     E *e = (E *)(o->f80 + 0x6a0) + (m->f8 + 1);
     s32 r = 1;

@@ -28,7 +28,7 @@ static inline R *getr(O *x, u32 t)
     return UiElements_BuildFromLayout(x->f24, t, 0x14, x);
 }
 
-u32 func_ov008_02136318(O *o, u32 *msg)
+u32 Shop_HandleSellItemHelpMessage(O *o, u32 *msg)
 {
     switch (*msg) {
     case 1: {

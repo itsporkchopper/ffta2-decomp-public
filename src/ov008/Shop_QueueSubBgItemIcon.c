@@ -8,7 +8,7 @@ extern void SubBgChar_QueueTransfer(u32 a, void *b, u32 c, u32 d, u32 e);
 extern void TransferQueue_PushAndFree(u32 a, u32 b, void *c, u32 d);
 extern void func_ov008_02137748(u32 i);
 
-void func_ov008_02137778(u32 idx, u32 a1)
+void Shop_QueueSubBgItemIcon(u32 idx, u32 a1)
 {
     u8 buf[0x80];
     u8 q;

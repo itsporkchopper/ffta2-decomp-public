@@ -71,7 +71,7 @@ extern u32 Pad_GetRepeat(void);
 extern u32 Pad_GetHeld(void);
 extern u32 Touch_GetFlags(void);
 extern void UiList_HandleInput(void *, u32, u32, u32, u32);
-extern void func_ov008_02136230(u32);
+extern void Shop_RequestSellItemHelpRefresh(u32);
 extern void UiTextPanel_SetGroupOffset(u32, u32, u32);
 extern void UiTextPanel_Show(u32, u32, u32, u32);
 extern void func_020e0c78(u32, u32);
@@ -198,7 +198,7 @@ s32 Shop_HandleSellItemListMessage(O *o, u32 *msg)
                 v = x->s9e * (x->sa6 + x->sa4) + (x->sa8 + x->sa2);
             }
             gShop.p->f19d = v;
-            func_ov008_02136230(o->f80);
+            Shop_RequestSellItemHelpRefresh(o->f80);
             Sound_PlayMenuEffect(8);
             break;
         }

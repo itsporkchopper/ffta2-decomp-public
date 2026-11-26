@@ -44,7 +44,7 @@ extern void UiObj_ConfigureTransitions(void *o, void *p);
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
 extern void ItemMenu_DrawAbilityPreviewRow(void);
 
-void func_ov008_02139128(O *o)
+void ItemMenu_InitializeAbilityPreview(O *o)
 {
     W *w;
     w = data_ov008_02139d10->f0;

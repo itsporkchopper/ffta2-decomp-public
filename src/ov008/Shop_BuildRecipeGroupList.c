@@ -32,8 +32,8 @@ extern void Mem_FreeThunk(void *p);
 extern void UiList_ConfigureGrid(void *a, s32 b, u32 c, u32 d);
 extern s32 UiList_GetVisibleRowCount(void *a);
 extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
-extern void func_ov008_021336c0(u32 a);
-extern s32 func_ov008_02134284(void *a, void *b);
+extern void Shop_RequestRecipeGroupHelpRefresh(u32 a);
+extern s32 Shop_CompareRecipeGroupsForDisplay(void *a, void *b);
 
 #define G gShop
 #define ENT(i) ((Ent *)(G + 0x334))[i]
@@ -173,7 +173,7 @@ c0:
         sz = 4;
     }
     buf = Mem_AllocSigned(5, sz);
-    MATH_QSort(G + 0x334, G[0x1714], 0x30, func_ov008_02134284, buf);
+    MATH_QSort(G + 0x334, G[0x1714], 0x30, Shop_CompareRecipeGroupsForDisplay, buf);
     Mem_FreeThunk(buf);
     UiList_ConfigureGrid(s->x88, s->x88->h9e, G[0x1714], 0);
     if (*(u16 *)(G + 0x1718) != 0) {
@@ -201,5 +201,5 @@ d4:
         G[0x1716] = G[0x1714] - UiList_GetVisibleRowCount(s->x88);
     }
     func_020b3be0(s->x88, G[0x1716], G[0x1715], 0);
-    func_ov008_021336c0(s->w80);
+    Shop_RequestRecipeGroupHelpRefresh(s->w80);
 }

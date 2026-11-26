@@ -30,7 +30,7 @@ extern void func_ov008_0213770c(void);
 extern void Obj_DestroyById(void *p);
 
 #pragma opt_strength_reduction off
-void func_ov008_02138cc0(void)
+void Shop_StopSubDisplayPreview(void)
 {
     s32 i;
     gShop.f8 = 1;

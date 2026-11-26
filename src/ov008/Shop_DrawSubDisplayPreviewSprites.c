@@ -44,7 +44,7 @@ extern void MenuGraphics_DrawSubSpriteRange(void *p, u8 a, s8 b, s32 c, s16 d, u
 extern void MenuGraphics_QueueSubOam(void);
 extern u32 func_020cb60c(u32 v);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 func_ov008_02133634(u32 a, u8 b);
+extern u32 Shop_GetRecipeSlotIndicatorGroup(u32 a, u8 b);
 
 #define TAB ((E8 *)data_ov008_02139bb0[3])
 #define C data_ov008_02139c6c
@@ -52,7 +52,7 @@ extern u32 func_ov008_02133634(u32 a, u8 b);
 #define G40 gShop
 
 #pragma optimization_level 2
-void func_ov008_02138168(void)
+void Shop_DrawSubDisplayPreviewSprites(void)
 {
     s32 i;
     s32 j;
@@ -160,14 +160,14 @@ b4:
         case 0:
             break;
         case 1:
-            ka = func_ov008_02133634(j, i) - 1;
+            ka = Shop_GetRecipeSlotIndicatorGroup(j, i) - 1;
             if (buf[ka] != 1) {
                 if (buf[ka] != 0) break;
             }
             buf[ka] = 2;
             break;
         case 2:
-            kb = func_ov008_02133634(j, i);
+            kb = Shop_GetRecipeSlotIndicatorGroup(j, i);
             if (B.f13 == kb) {
                 mb = kb - 1;
                 buf[mb] = 4;
@@ -177,7 +177,7 @@ b4:
             }
             break;
         case 3:
-            kc = func_ov008_02133634(j, i) - 1;
+            kc = Shop_GetRecipeSlotIndicatorGroup(j, i) - 1;
             if (buf[kc] == 1) {
                 buf[kc] = 0;
             }

@@ -5,7 +5,7 @@ extern G data_ov008_02139b60;
 extern s32 data_ov008_02139b78[];
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 
-void func_ov008_0213763c(void)
+void Shop_ResetSubDisplayPreviewState(void)
 {
     s32 i;
     MI_CpuFill8(&data_ov008_02139b60, 0, 0x50);

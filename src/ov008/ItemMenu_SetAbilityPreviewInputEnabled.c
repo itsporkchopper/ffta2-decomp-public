@@ -20,7 +20,7 @@ typedef struct {
 
 extern G *data_ov008_02139d10;
 
-void func_ov008_02138f08(u32 v)
+void ItemMenu_SetAbilityPreviewInputEnabled(u32 v)
 {
     G *g = data_ov008_02139d10;
     Z *z;

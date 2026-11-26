@@ -4,7 +4,7 @@ extern const u16 data_ov008_02139a6c[8];
 extern void UiObj_ConfigureTransitions(u32 a, void *b);
 extern void UiObj_ShowTree(u32 a);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
-extern void func_ov008_021348c4(void);
+extern void Shop_UpdateRecipeSelectionTextBrightness(void);
 extern void UiTextPanel_HideById(u32 a);
 extern void Stub_ReturnZero(u32 a, u32 b);
 
@@ -21,7 +21,7 @@ u32 Shop_HandleRecipeSelectionTextMessage(u32 a, u32 *b)
         break;
     case 3:
         UiTextPanel_Show(1, 0x4b, 0x23c8, 0);
-        func_ov008_021348c4();
+        Shop_UpdateRecipeSelectionTextBrightness();
         break;
     case 4:
         UiTextPanel_HideById(0x4b);

@@ -42,10 +42,10 @@ extern void MenuGraphics_UploadSubBgCharacters(void *p, u32 a);
 extern void MenuGraphics_UploadSubBgTilemap(void *p, u32 a);
 extern void MenuGraphics_UploadSubObjPalette(void *p);
 extern void MenuGraphics_UploadSubObjTextures(void *p);
-extern void func_ov008_021376d0(void);
+extern void Shop_AllocateSubBgIconSlots(void);
 extern void MenuGraphics_LoadSubResourcePositions(P *p, u32 a, void *b);
-extern void func_ov008_021388b0(void);
-extern void func_ov008_02138168(void);
+extern void Shop_UpdateSubDisplayPreviewScroll(void);
+extern void Shop_DrawSubDisplayPreviewSprites(void);
 extern void func_ov008_021387d0(void);
 
 void Shop_RunSubDisplayPreviewTask(P *p)
@@ -91,15 +91,15 @@ void Shop_RunSubDisplayPreviewTask(P *p)
     MenuGraphics_UploadSubBgTilemap(data_ov008_02139bfc, 0);
     MenuGraphics_UploadSubObjPalette(data_ov008_02139bd8);
     MenuGraphics_UploadSubObjTextures(data_ov008_02139bb0);
-    func_ov008_021376d0();
+    Shop_AllocateSubBgIconSlots();
     MenuGraphics_LoadSubResourcePositions(p, 2, data_ov008_02139c6c);
     gShop.fc = 1;
     goto cond;
 body:
-    func_ov008_021388b0();
+    Shop_UpdateSubDisplayPreviewScroll();
     if (data_ov008_02139b60.flag0 == 1) {
         data_ov008_02139b60.flag0 = 0;
-        func_ov008_02138168();
+        Shop_DrawSubDisplayPreviewSprites();
         func_ov008_021387d0();
     }
     p->cb(1);

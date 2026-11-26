@@ -15,7 +15,7 @@ extern u32 func_020a48b0(void);
 extern void func_02099e50(u32 a, u32 b);
 extern u32 UiResource_AreLoadsComplete(void);
 
-void func_ov008_02134ec0(CB *p)
+void Shop_RunRecipeMenuExitSequence(CB *p)
 {
     if (SaveData_GetFlag(0x30) != 0) {
         return;

@@ -15,7 +15,7 @@ static inline void setb(u8 *b, u32 id)
     u8 *c = b + (k >> 3);
     *c = *c | (1 << (k & 7));
 }
-void func_ov008_02136df0(void)
+void Shop_MarkSellConfirmationItems(void)
 {
     u16 i;
     u16 *r;

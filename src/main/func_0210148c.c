@@ -41,7 +41,7 @@ extern void ItemInfo_StopUnitView(void);
 extern void ItemInfo_StartUnitViewTask(void);
 extern void Shop_OpenSelectedPreview(void);
 extern s32 Shop_IsPreviewReady(void);
-extern void func_ov008_02138cc0(void);
+extern void Shop_StopSubDisplayPreview(void);
 
 void func_0210148c(Cb *p)
 {
@@ -126,13 +126,13 @@ c3:
         WAIT_Z(Shop_IsPreviewReady);
         break;
     case 11:
-        func_ov008_02138cc0();
+        Shop_StopSubDisplayPreview();
         Bg_ConfigureSubLayout(2);
         func_0210137c();
         WAIT_Z(func_020ebcf8);
         break;
     case 12:
-        func_ov008_02138cc0();
+        Shop_StopSubDisplayPreview();
         ItemInfo_StartItemViewTask();
         WAIT_Z(ItemInfo_IsReady);
         break;

@@ -14,8 +14,8 @@
     .extern func_020d3a5c
     .extern Inventory_FindEntry
     .extern func_020f2058
-    .extern func_ov008_021336c0
-    .extern func_ov008_02134284
+    .extern Shop_RequestRecipeGroupHelpRefresh
+    .extern Shop_CompareRecipeGroupsForDisplay
     .global Shop_BuildRecipeGroupList
     .type Shop_BuildRecipeGroupList, @function
     .arm
@@ -440,7 +440,7 @@ Shop_BuildRecipeGroupList:
     bl func_020b3be0
     ldr r0, [sp, #0x4]
     ldr r0, [r0, #0x80]
-    bl func_ov008_021336c0
+    bl Shop_RequestRecipeGroupHelpRefresh
     add sp, sp, #0x20
     ldmfd sp!, {r3-r11, pc}
 .L_021348b4:
@@ -450,5 +450,5 @@ Shop_BuildRecipeGroupList:
 .L_021348bc:
     .word 0xfffffe51
 .L_021348c0:
-    .word func_ov008_02134284
+    .word Shop_CompareRecipeGroupsForDisplay
     .size Shop_BuildRecipeGroupList, .-Shop_BuildRecipeGroupList

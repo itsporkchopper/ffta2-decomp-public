@@ -3,7 +3,7 @@
 extern u32 data_ov008_02139b54[];
 extern u32 SubBgChar_AllocBytes(u32 a, u32 b);
 
-void func_ov008_021376d0(void)
+void Shop_AllocateSubBgIconSlots(void)
 {
     s32 i = 0;
     goto cond;

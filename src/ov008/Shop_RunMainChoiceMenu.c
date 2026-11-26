@@ -32,7 +32,7 @@ extern void Obj_DestroyById(u32 *h);
 extern void Sound_PlayMenuEffect(u32 a);
 extern void func_02088120(u32 a, u32 b);
 
-u32 func_ov008_02133234(S *s)
+u32 Shop_RunMainChoiceMenu(S *s)
 {
     u32 h;
     u8 B[2];

@@ -45,8 +45,8 @@ extern void ResourceHeap_Free(u32, void *);
 extern void MI_CpuFill8(void *, u32, u32);
 extern void *UiObj_Create(u32, u32, void *, u32);
 extern u32 func_ov008_02136c9c(void *, u8);
-extern void func_ov008_02136d20(void *, u32);
-extern void func_ov008_02136df0(void);
+extern void Shop_SetSellCategory(void *, u32);
+extern void Shop_MarkSellConfirmationItems(void);
 extern void Shop_SelectSellCategory(u32, s32);
 extern u32 func_020e649c(void);
 extern u32 Pad_GetPressed(void);
@@ -62,7 +62,7 @@ extern void Sound_PlayMenuEffect(u32);
 extern void Sound_PlayMenuExtEffect(u32);
 extern void UiObj_SetHitTestEnabled(void *, u32);
 extern u32 MenuText_OpenMessageWindow(u32, u32, u32, u32);
-extern void *func_ov008_02134c9c(void *, u32);
+extern void *Shop_WaitForChoiceConfirmation(void *, u32);
 extern u32 Obj_GetStateById(u32);
 extern void Obj_DestroyById(u32 *);
 extern void ItemMenu_OpenQuantitySelector(u32, s32);
@@ -81,7 +81,7 @@ extern void func_020e639c(void);
 extern u32 UiObj_TestRegistryAbsence(void *);
 extern void Shop_HandleSellCategoryPanelMessage(void);
 extern void Shop_HandleSellItemListMessage(void);
-extern void func_ov008_02136318(void);
+extern void Shop_HandleSellItemHelpMessage(void);
 
 static inline s32 calc1(X *x)
 {
@@ -123,7 +123,7 @@ void Shop_RunSellItemList(C *o)
     gShop.p->mode = 0;
     a = UiObj_Create(0, 0x21c, Shop_HandleSellCategoryPanelMessage, 0);
     b = UiObj_Create(0, 0x214, Shop_HandleSellItemListMessage, 0);
-    c = UiObj_Create(0, 0x98, func_ov008_02136318, 0);
+    c = UiObj_Create(0, 0x98, Shop_HandleSellItemHelpMessage, 0);
     a->f80 = b;
     b->f7c = a;
     b->f80 = c;
@@ -140,8 +140,8 @@ lb0:
     i--;
 lc0:
     if (i >= 0) goto lb0;
-    func_ov008_02136d20(b, m);
-    func_ov008_02136df0();
+    Shop_SetSellCategory(b, m);
+    Shop_MarkSellConfirmationItems();
     k = 1;
     goto lc1;
 lb1:
@@ -183,7 +183,7 @@ lc1:
                         void *r;
                         UiObj_SetHitTestEnabled(b->x88, 0);
                         h = MenuText_OpenMessageWindow(0xc367, 1, 0, 0);
-                        r = func_ov008_02134c9c(o, h);
+                        r = Shop_WaitForChoiceConfirmation(o, h);
                         k = 1;
                         goto lc2;
                     lb2:
@@ -211,13 +211,13 @@ lc1:
             }
             if (t != -1) {
                 Shop_SelectSellCategory(1, t);
-                func_ov008_02136d20(b, gShop.p->f19e);
+                Shop_SetSellCategory(b, gShop.p->f19e);
             } else if (n & 0x20) {
                 Shop_SelectSellCategory(1, -1);
-                func_ov008_02136d20(b, gShop.p->f19e);
+                Shop_SetSellCategory(b, gShop.p->f19e);
             } else if (n & 0x10) {
                 Shop_SelectSellCategory(0, -1);
-                func_ov008_02136d20(b, gShop.p->f19e);
+                Shop_SetSellCategory(b, gShop.p->f19e);
             }
             break;
         case 2:
@@ -272,7 +272,7 @@ lc1:
             lc3:
                 if (func_020e6448() == 0) goto lb3;
                 Inventory_AdjustQuantity(v, (s8)d);
-                func_ov008_02136d20(b, gShop.p->f19e);
+                Shop_SetSellCategory(b, gShop.p->f19e);
             } else if (m & 2) {
                 ItemMenu_RequestQuantitySelectorClose();
                 gShop.p->mode = 3;

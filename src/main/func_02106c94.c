@@ -8,7 +8,7 @@ extern void func_02106b80(S *, s32);
 extern void func_02106ae0(S *, s32);
 extern void func_020917dc(s32);
 extern s32 EventScript_IsQueueActive(void);
-extern s32 func_ov008_02133234(S *);
+extern s32 Shop_RunMainChoiceMenu(S *);
 extern void func_0210a300(S *);
 extern s32 SaveData_GetFlag(s32);
 extern void func_02099e94(void);
@@ -32,7 +32,7 @@ w1:
     t = 1;
 w2:
     if (EventScript_IsQueueActive() != 0) { s->fc(t); goto w2; }
-    if (func_ov008_02133234(s) != 0) func_0210a300(s);
+    if (Shop_RunMainChoiceMenu(s) != 0) func_0210a300(s);
     func_02106ae0(s, 0);
     if (SaveData_GetFlag(0x4c) == 0) {
         func_02099e94();
@@ -46,7 +46,7 @@ w2:
     w4:
         if (UiResource_AreLoadsComplete() == 0) { s->fc(t); goto w4; }
         func_02106b80(s, 0);
-        if (func_ov008_02133234(s) != 0) func_0210a300(s);
+        if (Shop_RunMainChoiceMenu(s) != 0) func_0210a300(s);
         func_02106ae0(s, 0);
     }
     Overlay_UnloadCurrent();

@@ -128,10 +128,10 @@ extern void MenuText_ShowModalMessage(void *, void *, s32, s32, s32, s32);
 extern void ItemMenu_OpenQuantitySelector(s32, s32);
 extern void ItemMenu_MoveCategorySelection(s32, s32);
 extern s32 func_ov008_02138f5c(void);
-extern void func_ov008_02138f08(s32);
+extern void ItemMenu_SetAbilityPreviewInputEnabled(s32);
 extern void ItemInfo_RequestDetailView(s32);
 extern void ItemInfo_RequestItemTransition(u32, s32, void *);
-extern void func_ov008_02138e8c(u32);
+extern void ItemMenu_StartAbilityPreviewTask(u32);
 extern s32 ItemMenu_PollQuantitySelectorOpen(void);
 extern void UiTextPanel_SetNormalBrightnessById(s32, s32);
 extern s32 ItemMenu_PollQuantitySelectorClosed(void);
@@ -490,7 +490,7 @@ L_9524:
             goto L_a148;
         }
         if (data_02132410.listState->menuMode != 2 && (r5 & 0x200) && func_ov008_02138f5c() == 0) {
-            func_ov008_02138f08(0);
+            ItemMenu_SetAbilityPreviewInputEnabled(0);
             if (data_02132410.f0 != 0) {
                 Sound_PlayMenuEffect(0x10);
                 data_02132410.f0 = 0;
@@ -502,7 +502,7 @@ L_9524:
                 ItemInfo_RequestDetailView(0);
                 ItemInfo_RequestItemTransition(*data_02132410.listState->selectedItem, 1, task);
             }
-            func_ov008_02138f08(1);
+            ItemMenu_SetAbilityPreviewInputEnabled(1);
             goto L_a148;
         }
         if (data_02132410.listState->menuMode == 2) goto L_a148;
@@ -515,7 +515,7 @@ L_9524:
             task->yieldCallback(r4);
             goto L_9b10;
         }
-        func_ov008_02138e8c(*data_02132410.listState->selectedItem);
+        ItemMenu_StartAbilityPreviewTask(*data_02132410.listState->selectedItem);
         r11 = 0;
         r10 = 1;
         r5 = 0;
@@ -523,7 +523,7 @@ L_9524:
     L_9b78:
         if (Pad_GetPressed() & 0x200) {
             if (func_ov008_02138f5c() == 0) {
-                func_ov008_02138f08(r11);
+                ItemMenu_SetAbilityPreviewInputEnabled(r11);
                 if (data_02132410.f0 != 0) {
                     Sound_PlayMenuEffect(0x10);
                     data_02132410.f0 = r5;
@@ -535,7 +535,7 @@ L_9524:
                     ItemInfo_RequestDetailView(0);
                     ItemInfo_RequestItemTransition(*data_02132410.listState->selectedItem, 1, task);
                 }
-                func_ov008_02138f08(1);
+                ItemMenu_SetAbilityPreviewInputEnabled(1);
             }
         }
         task->yieldCallback(1);

@@ -15,7 +15,7 @@ extern void func_ov008_021349f8(u16 *o, u16 *i);
 
 #define G gShop
 
-void func_ov008_02134b10(void)
+void Shop_BuildRecipeIngredientChoices(void)
 {
     u16 t[3];
     u16 *tp; s32 i; u32 n;

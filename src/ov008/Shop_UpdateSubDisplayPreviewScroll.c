@@ -20,7 +20,7 @@ extern u8 *gShop;
 extern void Bg_SetSubScroll(u32 a, u32 b, s32 c);
 extern void Obj_DestroyById(void *p);
 
-void func_ov008_021388b0(void)
+void Shop_UpdateSubDisplayPreviewScroll(void)
 {
     if (data_ov008_02139b60.f4a != 0) {
         data_ov008_02139b60.flag0 = 1;
