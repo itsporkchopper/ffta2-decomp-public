@@ -1,0 +1,469 @@
+{
+  "status": "PASS_SELECTED_ORDINARY_DGT_TEST_INPUT0_AND31_RETAINED_HOLDS_PENDING_ENCLOSURE",
+  "original_table": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/out.tsv",
+    "sha256": "07522e4fb161d805edd2febddbb5129304ea23f9f256437746b59073b044547c",
+    "bytes": 14476
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_independent_review8/reviewed.tsv",
+    "sha256": "07522e4fb161d805edd2febddbb5129304ea23f9f256437746b59073b044547c",
+    "bytes": 14476
+  },
+  "primary_archive": {
+    "path": "build/research/names/naming-pass1/sdk_extra_13_reference/sdk_dgt_libdgt.a",
+    "sha256": "89e3b334a6f3c80b10c200c34a37c004a8cdc2daab39721736c2336924afd241",
+    "bytes": 20408
+  },
+  "accepted_parent_proof": {
+    "path": "build/research/names/naming-pass1/sdk_extra_13_dgt_group_audit.json",
+    "sha256": "fcb902cef93e5be99bbd642ecdcde237cd4b5ee3c3735290401516b558f5fe8d",
+    "bytes": 5523
+  },
+  "primary_parts": {
+    "DGTi_Hash2ProcessMessageBlockFunc": {
+      "name": "DGTi_Hash2ProcessMessageBlockFunc",
+      "value": 0,
+      "size": 4,
+      "info": 1,
+      "section": 6
+    },
+    "DGTi_Hash2ResultArray": {
+      "name": "DGTi_Hash2ResultArray",
+      "value": 4,
+      "size": 16,
+      "info": 17,
+      "section": 6
+    },
+    "DGTi_Hash2SampleArray": {
+      "name": "DGTi_Hash2SampleArray",
+      "value": 20,
+      "size": 16,
+      "info": 17,
+      "section": 6
+    },
+    "DGTi_Hash2RepeatCount": {
+      "name": "DGTi_Hash2RepeatCount",
+      "value": 36,
+      "size": 16,
+      "info": 17,
+      "section": 6
+    }
+  },
+  "all9fixups": [
+    {
+      "offset": 0,
+      "primary_symbol": "DGTi_hash2_arm4_small",
+      "addend": 0,
+      "actual_target": 33608780,
+      "complete_literal_size": null
+    },
+    {
+      "offset": 16,
+      "primary_symbol": "@8395",
+      "addend": 0,
+      "actual_target": 34716160,
+      "complete_literal_size": 21
+    },
+    {
+      "offset": 12,
+      "primary_symbol": "@8394",
+      "addend": 0,
+      "actual_target": 34716136,
+      "complete_literal_size": 21
+    },
+    {
+      "offset": 8,
+      "primary_symbol": "@8393",
+      "addend": 0,
+      "actual_target": 34716208,
+      "complete_literal_size": 21
+    },
+    {
+      "offset": 4,
+      "primary_symbol": "@8392",
+      "addend": 0,
+      "actual_target": 34716184,
+      "complete_literal_size": 21
+    },
+    {
+      "offset": 32,
+      "primary_symbol": "@8391",
+      "addend": 0,
+      "actual_target": 34716292,
+      "complete_literal_size": 65
+    },
+    {
+      "offset": 28,
+      "primary_symbol": "@8390",
+      "addend": 0,
+      "actual_target": 34716076,
+      "complete_literal_size": 2
+    },
+    {
+      "offset": 24,
+      "primary_symbol": "@8389",
+      "addend": 0,
+      "actual_target": 34716232,
+      "complete_literal_size": 57
+    },
+    {
+      "offset": 20,
+      "primary_symbol": "@8388",
+      "addend": 0,
+      "actual_target": 34716132,
+      "complete_literal_size": 4
+    }
+  ],
+  "all_nonfixup_bytes_equal": true,
+  "independent_current_vectors": [
+    {
+      "index": 0,
+      "sample_address": 34716132,
+      "sample_bytes": 3,
+      "repetitions": 1,
+      "expected_digest_address": 34716184,
+      "all20_digest_bytes_recomputed": true
+    },
+    {
+      "index": 1,
+      "sample_address": 34716232,
+      "sample_bytes": 56,
+      "repetitions": 1,
+      "expected_digest_address": 34716208,
+      "all20_digest_bytes_recomputed": true
+    },
+    {
+      "index": 2,
+      "sample_address": 34716076,
+      "sample_bytes": 1,
+      "repetitions": 1000000,
+      "expected_digest_address": 34716136,
+      "all20_digest_bytes_recomputed": true
+    },
+    {
+      "index": 3,
+      "sample_address": 34716292,
+      "sample_bytes": 64,
+      "repetitions": 10,
+      "expected_digest_address": 34716160,
+      "all20_digest_bytes_recomputed": true
+    }
+  ],
+  "exact_primary_candidate": {
+    "primary_symbol": "@8388",
+    "bytes": 4,
+    "initialized_whole_sha256": "dc1114cd074914bd872cc1f9a23ec910ea2203bc79779ab2e17da25782a624fc",
+    "terminator_at3": true,
+    "sample_array_index0": true,
+    "sole_pointer_at": 34716100
+  },
+  "objects32": [
+    {
+      "owner": "data_0211b9e4",
+      "address": 34716132,
+      "linked_bytes": 4,
+      "primary_bytes": 4,
+      "unclassified_tail_bytes": 0,
+      "whole_storage_sha256": "dc1114cd074914bd872cc1f9a23ec910ea2203bc79779ab2e17da25782a624fc",
+      "retained_hold": false
+    },
+    {
+      "owner": "data_0211b9e8",
+      "address": 34716136,
+      "linked_bytes": 24,
+      "primary_bytes": 21,
+      "unclassified_tail_bytes": 3,
+      "whole_storage_sha256": "08f3ee09ef9fa3e39efcef794b55779f5100fcc2a45754a98836ba562f5b64cc",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211ba00",
+      "address": 34716160,
+      "linked_bytes": 24,
+      "primary_bytes": 21,
+      "unclassified_tail_bytes": 3,
+      "whole_storage_sha256": "5082a45efe2dc2a4a2a60937eee5cda3079d491afc2d3696301740e8c5c567b2",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211ba18",
+      "address": 34716184,
+      "linked_bytes": 24,
+      "primary_bytes": 21,
+      "unclassified_tail_bytes": 3,
+      "whole_storage_sha256": "8640874119a60b5e0759ce69b58416a2f1934d5332252d052520c5ae2314566f",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211ba30",
+      "address": 34716208,
+      "linked_bytes": 24,
+      "primary_bytes": 21,
+      "unclassified_tail_bytes": 3,
+      "whole_storage_sha256": "880852973fe397912c1168bbc8402d7577896ccbc447211be75aa586dd9fe797",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211ba48",
+      "address": 34716232,
+      "linked_bytes": 60,
+      "primary_bytes": 57,
+      "unclassified_tail_bytes": 3,
+      "whole_storage_sha256": "f0151dc998951c10d70f09292876fc9780ef187ed57f61ea3d0e391d1ff48c01",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211ba84",
+      "address": 34716292,
+      "linked_bytes": 68,
+      "primary_bytes": 65,
+      "unclassified_tail_bytes": 3,
+      "whole_storage_sha256": "c6d8071cf8921d4fed444e9e8f85f2422ee5dd8dbbebe27ee72480fad7814103",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bad0",
+      "address": 34716368,
+      "linked_bytes": 4,
+      "primary_bytes": 1,
+      "unclassified_tail_bytes": 3,
+      "whole_storage_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bad4",
+      "address": 34716372,
+      "linked_bytes": 4,
+      "primary_bytes": 3,
+      "unclassified_tail_bytes": 1,
+      "whole_storage_sha256": "6d6809df9f9f5b88708e348ed1c0f50ecc3e48dbf93e4c30eaaff160a9b4349c",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bad8",
+      "address": 34716376,
+      "linked_bytes": 8,
+      "primary_bytes": 6,
+      "unclassified_tail_bytes": 2,
+      "whole_storage_sha256": "d6f232101fe093319ac0f47fcf618965c9fbf187eb52d319a7911fdaeceb6689",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bbd8",
+      "address": 34716632,
+      "linked_bytes": 12,
+      "primary_bytes": 9,
+      "unclassified_tail_bytes": 3,
+      "whole_storage_sha256": "bf378c0689ddc062ab3090b9fcd26797dda405d5c8d473f54c342885351d1462",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bbfc",
+      "address": 34716668,
+      "linked_bytes": 16,
+      "primary_bytes": 15,
+      "unclassified_tail_bytes": 1,
+      "whole_storage_sha256": "ab8cf1ab8b4a1c0164e9301d1026c0491b14f59c8fa25c5831de927452cbf38e",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bc0c",
+      "address": 34716684,
+      "linked_bytes": 88,
+      "primary_bytes": 85,
+      "unclassified_tail_bytes": 3,
+      "whole_storage_sha256": "f3350f91c71f0febf52fea52d1e8255e9f14b5b7a2673220d94b660ebb08b01e",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bc64",
+      "address": 34716772,
+      "linked_bytes": 136,
+      "primary_bytes": 134,
+      "unclassified_tail_bytes": 2,
+      "whole_storage_sha256": "bc90e6c457c8ee8806679b90844583b4e447769b5712f9a3dd5c1568fcf7c069",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bcec",
+      "address": 34716908,
+      "linked_bytes": 8,
+      "primary_bytes": 6,
+      "unclassified_tail_bytes": 2,
+      "whole_storage_sha256": "abcdffc3737aff1107165216c7f6da6f2e71fe6e4d02ecca50533e4fc7da3b58",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bcf4",
+      "address": 34716916,
+      "linked_bytes": 8,
+      "primary_bytes": 5,
+      "unclassified_tail_bytes": 3,
+      "whole_storage_sha256": "acec872371a010bdc47be6bfa9a0b6b56ee6cf432e92243eb8bd4434ca042daf",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bcfc",
+      "address": 34716924,
+      "linked_bytes": 8,
+      "primary_bytes": 5,
+      "unclassified_tail_bytes": 3,
+      "whole_storage_sha256": "39e4ec11ab9a640ca7cadcef9bab4e7eefb065d8cfc008e849869270078932cc",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bd0c",
+      "address": 34716940,
+      "linked_bytes": 8,
+      "primary_bytes": 5,
+      "unclassified_tail_bytes": 3,
+      "whole_storage_sha256": "2830a405d2f8a3b9f5fca5a46d3814fe91d412317d0c017640bb6f560c2dbc0c",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bd14",
+      "address": 34716948,
+      "linked_bytes": 8,
+      "primary_bytes": 5,
+      "unclassified_tail_bytes": 3,
+      "whole_storage_sha256": "4819e91ed1a8335f558a0885f1188a85c1762cd733aa5a62050b0580edaf3295",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bd24",
+      "address": 34716964,
+      "linked_bytes": 4,
+      "primary_bytes": 2,
+      "unclassified_tail_bytes": 2,
+      "whole_storage_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bd28",
+      "address": 34716968,
+      "linked_bytes": 4,
+      "primary_bytes": 1,
+      "unclassified_tail_bytes": 3,
+      "whole_storage_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bd30",
+      "address": 34716976,
+      "linked_bytes": 48,
+      "primary_bytes": 46,
+      "unclassified_tail_bytes": 2,
+      "whole_storage_sha256": "20ea8c9bfd21aab7762ebdd55d4568fcc33692ece88571a5c2c0f54c37c24649",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bd60",
+      "address": 34717024,
+      "linked_bytes": 40,
+      "primary_bytes": 39,
+      "unclassified_tail_bytes": 1,
+      "whole_storage_sha256": "142e4e1d39d35fd7544a20ac6251dff1acd244fbeb8e7b1ae0dc3c92953ec6f6",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bda0",
+      "address": 34717088,
+      "linked_bytes": 16,
+      "primary_bytes": 13,
+      "unclassified_tail_bytes": 3,
+      "whole_storage_sha256": "ddba0bd8ddc58481d2a41d65ebf86e56118a29c0cf91b0eaa59066f5b0ffd516",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bdb0",
+      "address": 34717104,
+      "linked_bytes": 8,
+      "primary_bytes": 7,
+      "unclassified_tail_bytes": 1,
+      "whole_storage_sha256": "0b122c0d3e63b2738fd8f9f912cb6072d18afbc10a7a2ec0ac7b50ade586db96",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bdb8",
+      "address": 34717112,
+      "linked_bytes": 8,
+      "primary_bytes": 6,
+      "unclassified_tail_bytes": 2,
+      "whole_storage_sha256": "34c76771f3e4757fe1580027a47535531783ee361543c1381bc79a666a68ebde",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bdc0",
+      "address": 34717120,
+      "linked_bytes": 8,
+      "primary_bytes": 6,
+      "unclassified_tail_bytes": 2,
+      "whole_storage_sha256": "b94b64e990c67c9e88512e13f18d3bbb8fe416072a9b44b1b44791348b9606e9",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bdc8",
+      "address": 34717128,
+      "linked_bytes": 8,
+      "primary_bytes": 5,
+      "unclassified_tail_bytes": 3,
+      "whole_storage_sha256": "9d6baff97b61f3136551979eeb2e928160fe6fe376399837d27fd36427d33cfb",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bdd8",
+      "address": 34717144,
+      "linked_bytes": 4,
+      "primary_bytes": 3,
+      "unclassified_tail_bytes": 1,
+      "whole_storage_sha256": "e561fd638f2b9ca3b112290bfcf06cde0b90766d665773435fce24df0d357da3",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bddc",
+      "address": 34717148,
+      "linked_bytes": 4,
+      "primary_bytes": 2,
+      "unclassified_tail_bytes": 2,
+      "whole_storage_sha256": "8432386e2c3b0e400891a239cc3678c90f26e43195559dda3e8111f692b880e5",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bde0",
+      "address": 34717152,
+      "linked_bytes": 4,
+      "primary_bytes": 2,
+      "unclassified_tail_bytes": 2,
+      "whole_storage_sha256": "60864aae264519399c7a7379382e411d40a3bd0f1641e669fb73183d223f6bd0",
+      "retained_hold": true
+    },
+    {
+      "owner": "data_0211bde4",
+      "address": 34717156,
+      "linked_bytes": 4,
+      "primary_bytes": 2,
+      "unclassified_tail_bytes": 2,
+      "whole_storage_sha256": "85dd751867e3155c7f2e23e8446546906f5bf617d4d985ed474822613764d69e",
+      "retained_hold": true
+    }
+  ],
+  "config_input": {
+    "path": "config/usa/arm9/symbols.txt",
+    "sha256": "d6f96dbeab15b0d8ce1e524381c6ef02a1be053d74a5c19d0872754660bf073b",
+    "bytes": 481055
+  },
+  "projected_config_sha256": "56e44cc2ecd663b70accd2b2f341db5b80c24d03a02d4b5621c256a1100dd9c6",
+  "config_identifier_edits": 1,
+  "C_edits": 0,
+  "moves": 0,
+  "history": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/history_screen.json",
+    "sha256": "3fee03162ab20c4c98a44634ef7a5e69f60fee32a97bc1f40aba5ffdb88a19d7",
+    "bytes": 27431
+  },
+  "no_live_ROM_DGT_Hash2Test_API_claim": true,
+  "no_boundary_or_tail_authority": true,
+  "no_text_asset_or_sample_payload_emitted": true,
+  "no_compiler_native_Git_cache_or_production_actions": true
+}

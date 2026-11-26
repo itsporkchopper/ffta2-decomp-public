@@ -1,0 +1,23 @@
+{
+  "status": "EXACT_OLD_NONCANONICAL_C14_HOLD_RETAINED",
+  "full_original": {
+    "path": "build/research/names/naming-pass1/game_extra_04_unresolved.tsv",
+    "sha256": "4154a821a828f301b155f3643a01dd2e907903874a4959c9c3e2b31a5832c5e6",
+    "bytes": 2781
+  },
+  "full_copy": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/history/game_extra_04_unresolved.tsv",
+    "sha256": "4154a821a828f301b155f3643a01dd2e907903874a4959c9c3e2b31a5832c5e6",
+    "bytes": 2781
+  },
+  "line17": "data\tdata_02132c14\t\tdrop\tContains assorted screen layout coordinates with several interior labels; full table schema and every aliased range remain unclassified.",
+  "row_no_LF_sha256": "98779b96dd27ce9f94af2b59011b78391b98bf703f4958cc7f5e1dee383cca69",
+  "row_with_LF_sha256": "fe26cfbaa2ee2542fc027a370d0da6df262e23246010a477304cef8eeaa80545",
+  "initial_full_lookup": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/initial_history.json",
+    "sha256": "bd6cb4ecd99d46d2d58c7e531cc78f9ce50ad06ca69cfd4cfadcc708803b2024",
+    "bytes": 295213
+  },
+  "no_canonical_exception_or_acceptance": true,
+  "remaining_new7holds_research_only": true
+}

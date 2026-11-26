@@ -1,0 +1,61 @@
+{
+  "status": "PASS_FINAL_SELECTED_SEMANTIC_AND_ENCLOSING",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/final_metadata.json",
+    "sha256": "25c1be72dd27365b768f22a14d6a39d87a96e560b46b473eebeac076ccdf9032",
+    "bytes": 6383
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/inventory.tsv",
+    "sha256": "e60c6580236bc1ddcf724aca54c925258b9bb2086be1ebfae9253d53f8705ecf",
+    "bytes": 23651
+  },
+  "author_artifacts": 127,
+  "selected": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/selected_core.json",
+    "sha256": "a4eae8972ce8866fb841226ab7817839deccbd10ff7d5c25924f5c5b77fb12b1",
+    "bytes": 258653
+  },
+  "blind": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/blind_contracts.json",
+    "sha256": "ad2427d5507512fcd3ca9721dbad9317d5a1181dc5ebafa5046fb042e28e970a",
+    "bytes": 150008
+  },
+  "receiver_closure": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/receiver_closure.json",
+    "sha256": "7539fb7af9a0c19cb301af7010b5496ae9b55dc5a691a608a1d9b59212c5a061",
+    "bytes": 24606
+  },
+  "semantic_review": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/semantic_review.json",
+    "sha256": "1648bfed9ef39129ee71d69274f091281aedcf53c8a34b76e880616ef92c0a86",
+    "bytes": 3340
+  },
+  "operational_tag_precision": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/tag_precision.json",
+    "sha256": "58d5a7e1a77109669729f6c70a6af1b5a1e0400ebdebf48be0dc99186ac00260",
+    "bytes": 4707
+  },
+  "helper_precision": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/helper_precision.json",
+    "sha256": "4f893558b563db2fc47b2b5a84cf82d8f03737ebec11e858c88e085e4cf385c4",
+    "bytes": 1718
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/reviewed.tsv",
+    "sha256": "0012847cbf519aadf0917267f241443b416e12ac12a3bea145099cb8f1ab8075",
+    "bytes": 10820
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/accepted.tsv",
+    "sha256": "aa809f5b1a77db80fe0a514e54c337409e9368916e3517c138c32147685573ea",
+    "bytes": 9354
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/held.tsv",
+    "sha256": "afd9ae8d7fe8ab698fe96da7118837997c12e2ed8b81c805dcdc5f39bde8404b",
+    "bytes": 1466
+  },
+  "all27_physical_BSS_kinds_and_extents_unchanged": true,
+  "no_production_application_or_gate_claim": true
+}

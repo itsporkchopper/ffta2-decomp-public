@@ -1,0 +1,349 @@
+{
+  "status": "PASS_EXACT73_ACCEPTED_ALIAS_NAMESPACE_DELTA_6_MODELS_32_OWNERS_UNCHANGED",
+  "stages": [
+    {
+      "receipt": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/stages/build/research/names/naming-pass1/ov004_auction_helpers_09/root_apply/receipt.json",
+        "sha256": "1ee44effd9f47a2b05094acba028280bee510b8620439214e9d86ac2e4194f80",
+        "bytes": 14184
+      },
+      "table": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/stages/build/research/names/naming-pass1/ov004_auction_helpers_09/root_apply/accepted.tsv",
+        "sha256": "f314e5a20b11c7723f1962559baa0ac5d72847a101871cba39fa9fd68f3427de",
+        "bytes": 6273
+      },
+      "aliases": 14
+    },
+    {
+      "receipt": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/stages/build/research/names/naming-pass1/main_ranked_packs_01/002_root_apply/receipt.json",
+        "sha256": "9b87208d375a1f9f85f1c3e77761e3b11a14807e98d1769dcbc8b84b5eb1e919",
+        "bytes": 11894
+      },
+      "table": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/stages/build/research/names/naming-pass1/main_ranked_packs_01/002_root_apply/accepted.tsv",
+        "sha256": "7594c5c43cec99bb1f59237b15928250a9195aad11c4f3ca956a22b3cebb1a66",
+        "bytes": 14811
+      },
+      "aliases": 27
+    },
+    {
+      "receipt": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/stages/build/research/names/naming-pass1/main_ranked_expanded_01/003_root_apply/receipt.json",
+        "sha256": "07637e43b33f4f3bc9e44af0d2588056e440b2ed1b49e86699db0ba1547bc1b4",
+        "bytes": 22380
+      },
+      "table": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/stages/build/research/names/naming-pass1/main_ranked_expanded_01/003_root_apply/accepted.tsv",
+        "sha256": "7d278698364b0bdfa8f2409bc747760c1e1b46438442ca8d10621c53003d675c",
+        "bytes": 20295
+      },
+      "aliases": 32
+    }
+  ],
+  "symbol_relocation_delink_files": [
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "initial_sha256": "1ad5ce844beadce381769620b7e57aca574469362cf65b41b0ab4a73c2aa0ddb",
+      "current_sha256": "d6f96dbeab15b0d8ce1e524381c6ef02a1be053d74a5c19d0872754660bf073b",
+      "composed_tokens": 59
+    },
+    {
+      "path": "config/usa/arm9/relocs.txt",
+      "initial_sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+      "current_sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/delinks.txt",
+      "initial_sha256": "6a4db27652c2e840eec13750a01b335b7d3b72e9787d4776beaa9834ac9b88ad",
+      "current_sha256": "6a4db27652c2e840eec13750a01b335b7d3b72e9787d4776beaa9834ac9b88ad",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/itcm/symbols.txt",
+      "initial_sha256": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+      "current_sha256": "526b7a6508e60cde2a37ea9d958a4ac0fce99192d9c390a10b2e036074b0b504",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/itcm/relocs.txt",
+      "initial_sha256": "74b89cf2a42a67eef20c725ee07fe06b31284087326068e97b764ff22d331e95",
+      "current_sha256": "74b89cf2a42a67eef20c725ee07fe06b31284087326068e97b764ff22d331e95",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/symbols.txt",
+      "initial_sha256": "b3ea09d721082e20cb2032c03ebb6431afa40bdf51a2617dbd698301a046adc3",
+      "current_sha256": "b3ea09d721082e20cb2032c03ebb6431afa40bdf51a2617dbd698301a046adc3",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov012/relocs.txt",
+      "initial_sha256": "a910231c1c8ec4525c255a7d045520bd796c26204a8e5877e10fef7e04518e0d",
+      "current_sha256": "a910231c1c8ec4525c255a7d045520bd796c26204a8e5877e10fef7e04518e0d",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/symbols.txt",
+      "initial_sha256": "ce96cd56a7c4d9747e055c365641ae36c26f603ab86cc5f9505e2c1c8d30fc7a",
+      "current_sha256": "ce96cd56a7c4d9747e055c365641ae36c26f603ab86cc5f9505e2c1c8d30fc7a",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov015/relocs.txt",
+      "initial_sha256": "4d3080be8ce99954a18fb0dc36e62c886a15cb0f0979132876d82c1a0595665a",
+      "current_sha256": "4d3080be8ce99954a18fb0dc36e62c886a15cb0f0979132876d82c1a0595665a",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov014/symbols.txt",
+      "initial_sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+      "current_sha256": "ee540f5808f841f60159f6c95fc716d1507a8a05bd0c76aa56e8fb2397edb4c4",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov014/relocs.txt",
+      "initial_sha256": "ae96853b98afb0dd5c968301a98ecd3e5951e8f1a53754c069f0133edf53484b",
+      "current_sha256": "ae96853b98afb0dd5c968301a98ecd3e5951e8f1a53754c069f0133edf53484b",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "initial_sha256": "736dcc48fb8e3f64523f30139784e4ab2e7f4251a4852ad1c03e036390f6641b",
+      "current_sha256": "736dcc48fb8e3f64523f30139784e4ab2e7f4251a4852ad1c03e036390f6641b",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/relocs.txt",
+      "initial_sha256": "834969db3c22fbd5cde7be4f47e76e2382abab193b8031cc6c3019e5c36c0a0c",
+      "current_sha256": "834969db3c22fbd5cde7be4f47e76e2382abab193b8031cc6c3019e5c36c0a0c",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/symbols.txt",
+      "initial_sha256": "bc4fafe5c053083e75e4edb1a9dbacfb7d009a2be3b0d388e9c30097e5a854f1",
+      "current_sha256": "bc4fafe5c053083e75e4edb1a9dbacfb7d009a2be3b0d388e9c30097e5a854f1",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov009/relocs.txt",
+      "initial_sha256": "97336bc33e0cb217a35e2307cc189cf7867e180dadc376236043a93e7e0f0cbb",
+      "current_sha256": "97336bc33e0cb217a35e2307cc189cf7867e180dadc376236043a93e7e0f0cbb",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov000/symbols.txt",
+      "initial_sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+      "current_sha256": "ce424b3fc0c284f1db9d145dce35e892c907bec095088fed7a6916284a63133f",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov000/relocs.txt",
+      "initial_sha256": "70a64f0e7b54e6609d52976112ea6d32b5b0d5b3d0a802ebab7e4130ed860606",
+      "current_sha256": "70a64f0e7b54e6609d52976112ea6d32b5b0d5b3d0a802ebab7e4130ed860606",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/symbols.txt",
+      "initial_sha256": "54b5e695faeb64b5c973951ef6f016a34fc497fc9c83d78304be5469ad0439a1",
+      "current_sha256": "54b5e695faeb64b5c973951ef6f016a34fc497fc9c83d78304be5469ad0439a1",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov007/relocs.txt",
+      "initial_sha256": "f61688254042afaaa127cd20200634757765e150328e21ae6ee145ccf1bded37",
+      "current_sha256": "f61688254042afaaa127cd20200634757765e150328e21ae6ee145ccf1bded37",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov006/symbols.txt",
+      "initial_sha256": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+      "current_sha256": "26564d779d33d4058ba9db9fae6adfd81e41a8d021852999bef289ce9f92cd34",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov006/relocs.txt",
+      "initial_sha256": "81f9413a656b9443c3e4cc16841be1c449fb27655c2e9be89513e16bce43035e",
+      "current_sha256": "81f9413a656b9443c3e4cc16841be1c449fb27655c2e9be89513e16bce43035e",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov001/symbols.txt",
+      "initial_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov001/relocs.txt",
+      "initial_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov008/symbols.txt",
+      "initial_sha256": "3e7c89c40b7a6e7f031ed101e2bde94d8c54c5ad03ce115e559f325efc99f0cc",
+      "current_sha256": "3e7c89c40b7a6e7f031ed101e2bde94d8c54c5ad03ce115e559f325efc99f0cc",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov008/relocs.txt",
+      "initial_sha256": "b7ef90a981ab17b4a7ee3b4f0c6c640f8cac393c49bd1cdc976daa2c0881a380",
+      "current_sha256": "b7ef90a981ab17b4a7ee3b4f0c6c640f8cac393c49bd1cdc976daa2c0881a380",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov016/symbols.txt",
+      "initial_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov016/relocs.txt",
+      "initial_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+      "initial_sha256": "aa6155d577810b6e79031f7392f6a4b7ee727688cd8704c2a082ea6dea51bc40",
+      "current_sha256": "aa6155d577810b6e79031f7392f6a4b7ee727688cd8704c2a082ea6dea51bc40",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov011/relocs.txt",
+      "initial_sha256": "998d20a5e38920300244046a98758543abe59ca782ba793214e0e804b7eb1513",
+      "current_sha256": "998d20a5e38920300244046a98758543abe59ca782ba793214e0e804b7eb1513",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov010/symbols.txt",
+      "initial_sha256": "82a3f428f0abff91dd4569cedf829af399d7fab2e2917184ecccdae7c99a8478",
+      "current_sha256": "82a3f428f0abff91dd4569cedf829af399d7fab2e2917184ecccdae7c99a8478",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov010/relocs.txt",
+      "initial_sha256": "70cc5ce0f2443f7cdbb4163fab5831927785a993df14fbb0bb12bbc5597a21a6",
+      "current_sha256": "70cc5ce0f2443f7cdbb4163fab5831927785a993df14fbb0bb12bbc5597a21a6",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov017/symbols.txt",
+      "initial_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov017/relocs.txt",
+      "initial_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "current_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "initial_sha256": "388549ff9764984f808654b0da156e2abff18c81b05360680bef10ace14cfbeb",
+      "current_sha256": "85ed60c5f3df6153de5bafe754d1a28760fb29ac870b26e0c6e9138fda2ec489",
+      "composed_tokens": 14
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/relocs.txt",
+      "initial_sha256": "7b1b5d091bf3fc781cb2c8627dbbcb17faa471e81dc8dd197da817cb1efa4840",
+      "current_sha256": "7b1b5d091bf3fc781cb2c8627dbbcb17faa471e81dc8dd197da817cb1efa4840",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/symbols.txt",
+      "initial_sha256": "ccd9f1d0ed7ab71ac1597efd3d9a589f793200164999fb7c2524f84951a8f272",
+      "current_sha256": "ccd9f1d0ed7ab71ac1597efd3d9a589f793200164999fb7c2524f84951a8f272",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov003/relocs.txt",
+      "initial_sha256": "3b5252453fae91fa658489b9e49914352b511407ae7577c521f7210b6cc0fe80",
+      "current_sha256": "3b5252453fae91fa658489b9e49914352b511407ae7577c521f7210b6cc0fe80",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov002/symbols.txt",
+      "initial_sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+      "current_sha256": "8f23c5fa41b5255f2109e3012830ba8d83d6fc259e0ab6433866e502a0913b28",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov002/relocs.txt",
+      "initial_sha256": "dd6b4c1506d840201fa4beeb749f63efdbf15fc2f0700715093305827f19e510",
+      "current_sha256": "dd6b4c1506d840201fa4beeb749f63efdbf15fc2f0700715093305827f19e510",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/symbols.txt",
+      "initial_sha256": "f21036c3d26e6bbf435637276f91c49f198e6a2921035f3b9a3715c968f3d412",
+      "current_sha256": "f21036c3d26e6bbf435637276f91c49f198e6a2921035f3b9a3715c968f3d412",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov005/relocs.txt",
+      "initial_sha256": "7bbbf6cf0791281406bfe492b1f07623bcb253f0a35ae155a14d01151fcfd118",
+      "current_sha256": "7bbbf6cf0791281406bfe492b1f07623bcb253f0a35ae155a14d01151fcfd118",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/dtcm/symbols.txt",
+      "initial_sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+      "current_sha256": "7096c8bc45ecafa2b22536c830dfa94d667bc02026aefc49b3c3e1d54bcba312",
+      "composed_tokens": 0
+    },
+    {
+      "path": "config/usa/arm9/dtcm/relocs.txt",
+      "initial_sha256": "08472a677767bca0ea54a29e162166292ff7de72caa381f3c34de6c1171d3bca",
+      "current_sha256": "08472a677767bca0ea54a29e162166292ff7de72caa381f3c34de6c1171d3bca",
+      "composed_tokens": 0
+    }
+  ],
+  "registry": {
+    "path": "tools/renames.txt",
+    "sha256": "fac49ea2a461de7deffcbd70492f309189f309e19052b5e7f2c9e8692f012afc",
+    "bytes": 155147
+  },
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "e85d43ee10e258c6c92065399ef256abeaa1ad614116c37eedf14cf65eba5a3f",
+    "bytes": 738680
+  },
+  "appended_rows": 73,
+  "all6_sources": [
+    {
+      "path": "src/main/MslPrintf_FormatHexFloat.c",
+      "sha256": "5d7844ebbbcf4993335bc9d4ad1b6bd8fef6626909f594570047a6dbd407d1ad",
+      "bytes": 4025
+    },
+    {
+      "path": "src/main/MslPrintf_FormatDecimalFloat.c",
+      "sha256": "03a5ec80479b82575909b8cae499e44ac4e2bff7787b3d6a43b36d0005147934",
+      "bytes": 5731
+    },
+    {
+      "path": "src/main/MslPrintf_FormatOutput.c",
+      "sha256": "7e9672a64af1f99caef5f403c18082cc100c79f19185d5fbb43b921329d276cb",
+      "bytes": 9921
+    },
+    {
+      "path": "src/main/MslDecimal_ConvertPowerOfTwo.c",
+      "sha256": "e592762e42c5a3b41f80ce37ccd1d03e9b026babdea3e6f0fe7c5922ef7fdca4",
+      "bytes": 3319
+    },
+    {
+      "path": "src/main/__str2dec.c",
+      "sha256": "5d5549b3b129134b033b0cdb47238930539cde7f864d36a004fffb3ed0d3dc7a",
+      "bytes": 832
+    },
+    {
+      "path": "src/main/wcstombs.c",
+      "sha256": "bcf2c9fccc661f35be89abdc45476da873580ef68aa8cf0c39e9021710be919a",
+      "bytes": 504
+    }
+  ],
+  "target32_rows_unchanged": true,
+  "gate_state": "Root Gate3 running at519d289f; no gate success asserted"
+}

@@ -1,0 +1,8 @@
+data	data_02132c14		drop	Retain exact prior noncanonical research hold4154a821 row17. Linked98-byte owner is only one interval in a larger file-sized position-copy destination; source offsets beyond it reach other labels, no full schema/whole-span meaning established.
+data	data_02132c76		drop	Linked12-byte interval has bounded coindexed s16 row-position reads but only a slice is explained; remaining bytes and relationship to neighboring position anchors remain raw.
+data	data_02132c82		drop	Linked8-byte interval has coindexed s16 row-position reads but no complete four-element/whole-owner meaning; file-section copy extent is not validated.
+data	data_02132c8a		drop	Linked44-byte interval has bounded coindexed position reads without whole44-byte coverage/schema; retain all unclassified bytes.
+data	data_02132cb6		drop	Linked8-byte interval has row-position reads but whole-span meaning and final bytes remain unproved.
+data	data_02132cbe		drop	Linked8-byte interval has row-position reads but whole-span meaning and final bytes remain unproved.
+data	data_02132cc6		drop	Linked10-byte interval has row-position reads but whole-span meaning and remaining bytes remain unproved.
+data	data_02132f94		drop	Linked16-byte owner begins at heap4+8: two list-head words, pool selector at+8 and four final unclassified bytes. DList_Append uses only first head; Heap_ResetDescriptor also passes second head. No whole free-list/descriptor alias or tail reinterpretation.

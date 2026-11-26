@@ -1,0 +1,102 @@
+{
+  "status": "PASS_INITIAL_PACK002_STAGE_PLUS_EXACT_DISJOINT_PACK003",
+  "actual_apply": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_root_apply/receipt.json",
+    "sha256": "07637e43b33f4f3bc9e44af0d2588056e440b2ed1b49e86699db0ba1547bc1b4",
+    "bytes": 22380
+  },
+  "accepted32": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/003_author_sdk/out.tsv",
+    "sha256": "7d278698364b0bdfa8f2409bc747760c1e1b46438442ca8d10621c53003d675c",
+    "bytes": 20295
+  },
+  "namespace_relations": [
+    {
+      "path": "config/usa/arm9/symbols.txt",
+      "initial": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/initial_inputs/config/usa/arm9/symbols.txt",
+        "sha256": "fa723eb3b84ef480a2c8dc142e96e86a1d7a18701da793571e672c82cd66777f",
+        "bytes": 479892
+      },
+      "current": {
+        "path": "config/usa/arm9/symbols.txt",
+        "sha256": "d6f96dbeab15b0d8ce1e524381c6ef02a1be053d74a5c19d0872754660bf073b",
+        "bytes": 481055
+      },
+      "unchanged": false
+    },
+    {
+      "path": "config/usa/arm9/relocs.txt",
+      "initial": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/initial_inputs/config/usa/arm9/relocs.txt",
+        "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+        "bytes": 1805378
+      },
+      "current": {
+        "path": "config/usa/arm9/relocs.txt",
+        "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+        "bytes": 1805378
+      },
+      "unchanged": true
+    },
+    {
+      "path": "config/usa/arm9/delinks.txt",
+      "initial": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/initial_inputs/config/usa/arm9/delinks.txt",
+        "sha256": "6a4db27652c2e840eec13750a01b335b7d3b72e9787d4776beaa9834ac9b88ad",
+        "bytes": 575461
+      },
+      "current": {
+        "path": "config/usa/arm9/delinks.txt",
+        "sha256": "6a4db27652c2e840eec13750a01b335b7d3b72e9787d4776beaa9834ac9b88ad",
+        "bytes": 575461
+      },
+      "unchanged": true
+    },
+    {
+      "path": "include/types.h",
+      "initial": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/initial_inputs/include/types.h",
+        "sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+        "bytes": 479
+      },
+      "current": {
+        "path": "include/types.h",
+        "sha256": "d2f12d612444ff790ef7677edff10d1c8a9548396de1503843501872729a447b",
+        "bytes": 479
+      },
+      "unchanged": true
+    },
+    {
+      "path": "tools/renames.txt",
+      "initial": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/initial_inputs/tools/renames.txt",
+        "sha256": "3a46a41084dd4635063fc0ff0e5a093e4d414ae7b18254bc562e1897c4e462fb",
+        "bytes": 153088
+      },
+      "current": {
+        "path": "tools/renames.txt",
+        "sha256": "fac49ea2a461de7deffcbd70492f309189f309e19052b5e7f2c9e8692f012afc",
+        "bytes": 155147
+      },
+      "unchanged": false
+    },
+    {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "initial": {
+        "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/initial_inputs/docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "7b2201fd655557365f43a6e1349b5fdf9ec102960bae5c55a06f586d2534a68b",
+        "bytes": 718385
+      },
+      "current": {
+        "path": "docs/research/names/verified-2026-11-23.tsv",
+        "sha256": "e85d43ee10e258c6c92065399ef256abeaa1ad614116c37eedf14cf65eba5a3f",
+        "bytes": 738680
+      },
+      "unchanged": false
+    }
+  ],
+  "all34model_current_sources_exact": true,
+  "no_target_extent_or_code_overlap": true,
+  "original_metadata_and_models_unchanged": true
+}

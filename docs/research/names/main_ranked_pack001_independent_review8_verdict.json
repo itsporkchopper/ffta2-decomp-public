@@ -1,0 +1,53 @@
+{
+  "status": "PASS",
+  "approved": "EXACT_ONE_ORDINARY_DGT_TEST_INPUT0_ALIAS_ONLY",
+  "author_metadata_sha256": "93f2c3f63000db1aa2879473721a6f58acb3750910bb8cda0bc678158cebe2bb",
+  "author_inventory_sha256": "165231c43cca3f07237c787e2272d46ae6e113722082f917e06fa3c89e369d78",
+  "original_table_sha256": "07522e4fb161d805edd2febddbb5129304ea23f9f256437746b59073b044547c",
+  "reviewed_table_sha256": "07522e4fb161d805edd2febddbb5129304ea23f9f256437746b59073b044547c",
+  "accepted_table_sha256": "21ef6ce650a86043ebc5fa16d97a60497ed3e74c03a9d9003ffb82d8133ab3cf",
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_independent_review8/reviewed.tsv",
+    "sha256": "07522e4fb161d805edd2febddbb5129304ea23f9f256437746b59073b044547c",
+    "bytes": 14476
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_independent_review8/accepted.tsv",
+    "sha256": "21ef6ce650a86043ebc5fa16d97a60497ed3e74c03a9d9003ffb82d8133ab3cf",
+    "bytes": 425
+  },
+  "held_table": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_independent_review8/held.tsv",
+    "sha256": "a500be4e6186247420747a7e6d9b8ef3c8d4d2d955e0bb8b085f131abdb49d3d",
+    "bytes": 14051
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_independent_review8/proofs.json",
+    "sha256": "dc1938b8baacf642ab721a43139e04af43a9255d8a6ce2d217802da509a0407a",
+    "bytes": 2827
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_independent_review8/requirements.json",
+    "sha256": "5f87d8febd63dca1168c1d85b50dbc29d9a3b1ecc83070ccb03d97fbde5bc026",
+    "bytes": 5108
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_independent_review8/report.md",
+    "sha256": "615840033bb427013642ec6ef0bdb479ec38e25890f8b471b9b45720b1685ff9",
+    "bytes": 1222
+  },
+  "keep": 1,
+  "hold": 31,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "primary_literal_bytes": 4,
+  "source_C_edits": 0,
+  "config_label_edits": 1,
+  "moves": 0,
+  "author_artifacts": 98,
+  "linked_exports_checked": 32,
+  "primary_parent_fixups": 9,
+  "recomputed_test_vectors": 4,
+  "no_production_application_or_gate_claim": true,
+  "independent_compiler_native_DSD_Git_cache_or_production_actions": 0
+}

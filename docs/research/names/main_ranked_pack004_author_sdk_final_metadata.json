@@ -1,0 +1,140 @@
+{
+  "status": "FULLY_FROZEN_PACK004_AUTHOR19_BSS_ALIASES8_HOLDS_PENDING_PEER",
+  "core": {
+    "out.tsv": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/out.tsv",
+      "sha256": "0012847cbf519aadf0917267f241443b416e12ac12a3bea145099cb8f1ab8075",
+      "bytes": 10820
+    },
+    "held.tsv": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/held.tsv",
+      "sha256": "afd9ae8d7fe8ab698fe96da7118837997c12e2ed8b81c805dcdc5f39bde8404b",
+      "bytes": 1466
+    },
+    "keep_only.tsv": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/keep_only.tsv",
+      "sha256": "aa809f5b1a77db80fe0a514e54c337409e9368916e3517c138c32147685573ea",
+      "bytes": 9354
+    },
+    "metadata.json": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/metadata.json",
+      "sha256": "de68bb064bb7712751097e65fd318ae9c7ec5be915fa2be55d3cb49b33ca4aca",
+      "bytes": 28295
+    },
+    "initial_history.json": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/initial_history.json",
+      "sha256": "bd6cb4ecd99d46d2d58c7e531cc78f9ce50ad06ca69cfd4cfadcc708803b2024",
+      "bytes": 295213
+    },
+    "prior_hold_preservation.json": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/prior_hold_preservation.json",
+      "sha256": "a0ecbe56d749ff5290a3fb346dbc9189caf8d1a300b31858962fdd8db8dbfae8",
+      "bytes": 1209
+    },
+    "current_models.json": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/current_models.json",
+      "sha256": "66345be2d12293c55237713c935f8f97d2a290e6590e721a0d17f9591da3739c",
+      "bytes": 18270
+    },
+    "API_models.json": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/API_models.json",
+      "sha256": "753fcfe45fa02a53e53c01290bf2d95e6963cbaf5d88858f9da2ba775bdfe531",
+      "bytes": 10376
+    },
+    "transfer_models.json": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/transfer_models.json",
+      "sha256": "68460bfa58df3fea15a177829adf48527402c9b73c33efb01a82709bc747ef26",
+      "bytes": 6385
+    },
+    "early_out.tsv": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/early_out.tsv",
+      "sha256": "d31f16b6e17890a4248366ead755ea87565628e25cd164ae6695c59dcf162fa2",
+      "bytes": 10793
+    },
+    "early_component.json": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/early_component.json",
+      "sha256": "15ed1a05d1636be80788917e8527e374a7b85c748cc6841d5e23cc6c7442c567",
+      "bytes": 2457
+    },
+    "whole_owner_roles.json": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/whole_owner_roles.json",
+      "sha256": "beb0950ac3dd998c8f3c729acce9df7852c96266285f25026708d807448e5ec9",
+      "bytes": 17912
+    },
+    "receiver_and_ownership_closure.json": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/receiver_and_ownership_closure.json",
+      "sha256": "9d758b9c36565257cc095d3fbaac4bd497db6011862d07274d6d24cf09e704b5",
+      "bytes": 2638
+    },
+    "operational_kind_precision.json": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/operational_kind_precision.json",
+      "sha256": "d96bc0fa9e0c250574df630140ed1a4f59630a7e6f9bdecc44258fe590de0d6a",
+      "bytes": 918
+    },
+    "complete_models_ROM_ABI.json": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/complete_models_ROM_ABI.json",
+      "sha256": "cf756f880bbce486941d90657e786bfd42ac0cfcb921f0f0f421487ddc3c3025",
+      "bytes": 209393
+    },
+    "source_effects_and_namespace.json": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/source_effects_and_namespace.json",
+      "sha256": "63d6c15fd6f35a8c1440a0220f7fab32758b7efefabec1f0b65a6f2c5610bd56",
+      "bytes": 2024384
+    },
+    "pack003_applied_stage_relation.json": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/pack003_applied_stage_relation.json",
+      "sha256": "e0e915b5244372681bb5ed2515bd272ba0c1815f44694c991d16f5b9abc7f169",
+      "bytes": 3907
+    },
+    "lint_receipt.json": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/lint_receipt.json",
+      "sha256": "0c019a63e2cd1873735ed1599be68017805bc3a08b9878f8554f390c8a15b0a5",
+      "bytes": 1506
+    },
+    "validation.json": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/validation.json",
+      "sha256": "58e95d1af566016ac21d1681947692aba7f5f9d3d2493960432bc2b3ef40e572",
+      "bytes": 2378
+    },
+    "evidence.md": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/evidence.md",
+      "sha256": "19ad5d6c65b01a5fb4f735e03525aa385d5c853e117cdf48d79c33bbbfef7e77",
+      "bytes": 4567
+    },
+    "report.md": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/report.md",
+      "sha256": "18658a0b3cb4e8eb7c4fd2ed936d05eac1b1e9ccd922f8dd7402b71a6ac1b314",
+      "bytes": 421
+    },
+    "durable_requirements.json": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/durable_requirements.json",
+      "sha256": "43457436b191ffb3b5e0dff21578ac606640f9baeee9f2d34211bf81d6cedca9",
+      "bytes": 5951
+    }
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/inventory.tsv",
+    "sha256": "e60c6580236bc1ddcf724aca54c925258b9bb2086be1ebfae9253d53f8705ecf",
+    "bytes": 23651
+  },
+  "artifacts": 127,
+  "keep": 19,
+  "held": 8,
+  "targets": 27,
+  "physical_kind": "BSS_NOBITS",
+  "operational_TSV_kind": "data",
+  "models": 34,
+  "fresh18_10_6": 34,
+  "images": 21,
+  "outgoing_words": 479,
+  "target_literals": 52,
+  "C_files": 14,
+  "C_identifier_edits": 144,
+  "config_labels": 19,
+  "moves": 0,
+  "all_current_paths": 7711,
+  "symbol_records": 9961,
+  "no_BSS_payload_or_asset_text": true,
+  "independent_outputs_excluded": true,
+  "no_compiler_native_cache_Git_production_mutation": true
+}

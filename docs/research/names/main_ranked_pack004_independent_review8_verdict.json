@@ -1,0 +1,57 @@
+{
+  "status": "PASS",
+  "approved": "EXACT19_ORDINARY_MAIN_BSS_IDENTIFIER_ALIASES_ONLY",
+  "author_metadata_sha256": "25c1be72dd27365b768f22a14d6a39d87a96e560b46b473eebeac076ccdf9032",
+  "author_inventory_sha256": "e60c6580236bc1ddcf724aca54c925258b9bb2086be1ebfae9253d53f8705ecf",
+  "original_semantic_table_sha256": "d31f16b6e17890a4248366ead755ea87565628e25cd164ae6695c59dcf162fa2",
+  "operational_table_sha256": "0012847cbf519aadf0917267f241443b416e12ac12a3bea145099cb8f1ab8075",
+  "reviewed_table_sha256": "0012847cbf519aadf0917267f241443b416e12ac12a3bea145099cb8f1ab8075",
+  "accepted_table_sha256": "aa809f5b1a77db80fe0a514e54c337409e9368916e3517c138c32147685573ea",
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/reviewed.tsv",
+    "sha256": "0012847cbf519aadf0917267f241443b416e12ac12a3bea145099cb8f1ab8075",
+    "bytes": 10820
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/accepted.tsv",
+    "sha256": "aa809f5b1a77db80fe0a514e54c337409e9368916e3517c138c32147685573ea",
+    "bytes": 9354
+  },
+  "held_table": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/held.tsv",
+    "sha256": "afd9ae8d7fe8ab698fe96da7118837997c12e2ed8b81c805dcdc5f39bde8404b",
+    "bytes": 1466
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/proofs.json",
+    "sha256": "002090d60cf1974f7649eca931971e99ebd6b9b6c21c973e0702f1089e9b3b36",
+    "bytes": 2825
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/requirements.json",
+    "sha256": "5e9e77d924203880b5111a36d460d25ca8c9ec95dfc9ca4900c2483711bdd04b",
+    "bytes": 6232
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/report.md",
+    "sha256": "97a5c093c3c9008b47fdf6d707b48b0debe7024003ac7e66c6200989a664a2c8",
+    "bytes": 1276
+  },
+  "keep": 19,
+  "hold": 8,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "operational_first_column_changes": 27,
+  "physical_BSS_kinds_and_extents_unchanged": true,
+  "author_artifacts": 127,
+  "complete_models": 34,
+  "original_images": 21,
+  "outgoing_full": 479,
+  "target_base_literals": 52,
+  "C_files": 14,
+  "C_identifier_edits": 144,
+  "config_label_edits": 19,
+  "moves": 0,
+  "no_production_application_or_gate_claim": true,
+  "independent_compiler_native_DSD_Git_cache_or_production_actions": 0
+}

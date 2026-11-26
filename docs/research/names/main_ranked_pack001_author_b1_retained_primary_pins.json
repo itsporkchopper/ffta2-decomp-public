@@ -1,0 +1,46 @@
+{
+  "status": "EXISTING_PRIMARY_INPUTS_PINNED_NOT_REPRODUCED",
+  "inputs": [
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_12_graph_audit.json",
+      "sha256": "4c400262ac9a2252eadf0a3b7117c1155f99df95f614b6c87c64d6931079c69d",
+      "bytes": 257121
+    },
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_12_semantic_audit.json",
+      "sha256": "8ec5d112a0d74376afc116f00884ab815ae024e93ddee6bf54be121f6b6d53eb",
+      "bytes": 4715
+    },
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_12_primary_package_audit.json",
+      "sha256": "b4d2694f2b78deb7f67bce016ee5d440b7299cd18d13576789caeaaaa8ce9121",
+      "bytes": 4603
+    },
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_12_source_snapshot.json",
+      "sha256": "91af779d9e162e12e8682b6982001e16c8ed9e3ada73f831817711e8d6799013",
+      "bytes": 1537
+    },
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_13_dgt_group_audit.json",
+      "sha256": "fcb902cef93e5be99bbd642ecdcde237cd4b5ee3c3735290401516b558f5fe8d",
+      "bytes": 5523
+    },
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_13_reference/sdk_dgt_libdgt.a",
+      "sha256": "89e3b334a6f3c80b10c200c34a37c004a8cdc2daab39721736c2336924afd241",
+      "bytes": 20408
+    },
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_11_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_ARM/Lib/MSL_C_NITRO_Ai_LE.a",
+      "sha256": "14361e317fd490d00f6b7de99cf2d338ceca2400a0c1f38c5a95a295b76ee922",
+      "bytes": 506416
+    },
+    {
+      "path": "build/research/names/naming-pass1/sdk_extra_12_reference/cw_ds_2.0/sp2/msl/MSL_C/MSL_Common/Include/locale_api.h",
+      "sha256": "3b1690cf8100577367fafc99fa656abe6b6178cc2a9e128d7cd36235e38ddf96",
+      "bytes": 6272
+    }
+  ],
+  "note": "Existing SDK audits may contain literal payloads; this packet outputs only structure, hashes and numeric roles. No payload bytes copied into new evidence."
+}

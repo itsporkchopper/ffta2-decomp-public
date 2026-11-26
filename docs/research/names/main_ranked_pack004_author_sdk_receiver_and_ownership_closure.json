@@ -1,0 +1,67 @@
+{
+  "status": "PASS19_WHOLE_OWNER_ROLES8_PRECISE_HOLDS",
+  "initial_assumptions": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/initial_assumptions_and_receiver_request.json",
+    "sha256": "72ff22e412e4e9feb23413f87a61183d2f2374224fad6b59098889821d6efc2b",
+    "bytes": 1701
+  },
+  "whole_owner_roles": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/whole_owner_roles.json",
+    "sha256": "beb0950ac3dd998c8f3c729acce9df7852c96266285f25026708d807448e5ec9",
+    "bytes": 17912
+  },
+  "API_models": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/API_models.json",
+    "sha256": "753fcfe45fa02a53e53c01290bf2d95e6963cbaf5d88858f9da2ba775bdfe531",
+    "bytes": 10376
+  },
+  "transfer_models": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/transfer_models.json",
+    "sha256": "68460bfa58df3fea15a177829adf48527402c9b73c33efb01a82709bc747ef26",
+    "bytes": 6385
+  },
+  "resolved": [
+    {
+      "assumption": "Six whole load records",
+      "result": "CONFIRMED",
+      "record_sizes": {
+        "character": 36,
+        "palette": 36,
+        "tilemap": 40,
+        "sprite": 40
+      },
+      "source": "Complete Finish receivers + exact full clear + Upload selectors0/2; no unknown internal fields renamed."
+    },
+    {
+      "assumption": "c00 full cached-ID array",
+      "result": "CONFIRMED",
+      "elements": 10,
+      "width": 2,
+      "bytes": 20,
+      "source": "Init/Clear loops and per-cell MenuText contracts."
+    },
+    {
+      "assumption": "Both heap globals wholly nameable",
+      "result": "REFUTED_PARTLY",
+      "actual": "Only f8c8-byte base+size pair; f94 contains12 recognized descriptor bytes plus4 unclassified bytes, stays held."
+    },
+    {
+      "assumption": "Position buffers whole typed coordinate arrays",
+      "result": "UNRESOLVED_HELD",
+      "risk": "No alias selected; seven owners raw. File-sized copy lacks destination bound. No padding or prefix ownership escape."
+    },
+    {
+      "assumption": "cd0 always zero",
+      "result": "NOT_ASSERTED",
+      "actual": "Whole128-byte observed transfer-source role only; BSS does not establish permanent blank runtime invariant."
+    }
+  ],
+  "selected_aliases": 19,
+  "held": 8,
+  "operational_kind_precision": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/operational_kind_precision.json",
+    "sha256": "d96bc0fa9e0c250574df630140ed1a4f59630a7e6f9bdecc44258fe590de0d6a",
+    "bytes": 918
+  },
+  "compiler_native_production_actions": 0
+}

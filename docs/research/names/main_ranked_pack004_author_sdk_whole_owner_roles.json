@@ -1,0 +1,318 @@
+{
+  "status": "EARLY19_SUPPORTED8_HELD_PENDING_UPLOAD_RECEIVER_CONFIRMATION",
+  "metadata": "metadata.json",
+  "objects": [
+    {
+      "owner": "data_02132abc",
+      "address": 34810556,
+      "linked_bytes": 36,
+      "linked_end": 34810592,
+      "decision": "keep",
+      "alias": "gItemInfoSharedCharacterLoad",
+      "role": "Complete36-byte clear and BeginResourceLoad/FinishCharacterLoad lifecycle; resource0x40 characterData at+0x18 transfers to sharedGraphicsData and is cleared in the load record. This is the load record, not the separately allocated shared payload. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132ae0",
+      "address": 34810592,
+      "linked_bytes": 40,
+      "linked_end": 34810632,
+      "decision": "keep",
+      "alias": "gItemInfoSpriteLoad",
+      "role": "Complete40-byte clear and BeginResourceLoad/FinishSpriteLoad lifecycle. Full receiver view is40bytes; list/texture pointers feed drawing and texture uploads, and the progress template is copied from textureData+0x2d00. Raw heap selectors and failed/zero handle behavior remain. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132b2c",
+      "address": 34810668,
+      "linked_bytes": 40,
+      "linked_end": 34810708,
+      "decision": "keep",
+      "alias": "gItemInfoBg0TilemapLoad",
+      "role": "Complete40-byte clear and BeginResourceLoad/FinishTilemapLoad lifecycle; load caller passes this exact record to tilemap upload/release selector0. The second record initialization through base+0x44/+0x48 remains as written. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132b54",
+      "address": 34810708,
+      "linked_bytes": 40,
+      "linked_end": 34810748,
+      "decision": "keep",
+      "alias": "gItemInfoBg2TilemapLoad",
+      "role": "Complete40-byte clear and BeginResourceLoad/FinishTilemapLoad lifecycle; load caller passes this exact record to tilemap upload/release selector2. Resource selection0x28/0x29 and unhandled selection paths remain. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132b7c",
+      "address": 34810748,
+      "linked_bytes": 36,
+      "linked_end": 34810784,
+      "decision": "keep",
+      "alias": "gItemInfoBgCharacterLoad",
+      "role": "Complete36-byte clear and BeginResourceLoad/FinishCharacterLoad lifecycle; character payload and offset occupy+0x18/+0x1c, flags at+0x20; actual upload/release receives selector0. No successful-load guarantee. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132ba0",
+      "address": 34810784,
+      "linked_bytes": 36,
+      "linked_end": 34810820,
+      "decision": "keep",
+      "alias": "gItemInfoBgPaletteLoad",
+      "role": "Complete36-byte clear and BeginResourceLoad/FinishResourceLoad lifecycle; full receiver copies resource header and owns allocated payload+0x14, offset+0x18 and raw selector/flags+0x1c/+0x20; caller uploads/releases the sub-BG palette. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132bdc",
+      "address": 34810844,
+      "linked_bytes": 4,
+      "linked_end": 34810848,
+      "decision": "keep",
+      "alias": "gItemInfoDetailTextHandleSlot1",
+      "role": "Exact4-byte export is slot1 of ten s32 text-object IDs rooted at existing gItemInfoDetailTextHandles0x02132bd8. Init/Clear cover this exact word; Rebuild supplies its address to complete MenuText Update/Clear paired with cached-ID cell1. Keep equal-ID early return, destroy sentinel recheck and failure behavior; no fixed content or wider array/owner extent claim. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132be0",
+      "address": 34810848,
+      "linked_bytes": 4,
+      "linked_end": 34810852,
+      "decision": "keep",
+      "alias": "gItemInfoDetailTextHandleSlot2",
+      "role": "Exact4-byte export is slot2 of ten s32 text-object IDs rooted at existing gItemInfoDetailTextHandles0x02132bd8. Init/Clear cover this exact word; Rebuild supplies its address to complete MenuText Update/Clear paired with cached-ID cell2. Keep equal-ID early return, destroy sentinel recheck and failure behavior; no fixed content or wider array/owner extent claim. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132be4",
+      "address": 34810852,
+      "linked_bytes": 4,
+      "linked_end": 34810856,
+      "decision": "keep",
+      "alias": "gItemInfoDetailTextHandleSlot3",
+      "role": "Exact4-byte export is slot3 of ten s32 text-object IDs rooted at existing gItemInfoDetailTextHandles0x02132bd8. Init/Clear cover this exact word; Rebuild supplies its address to complete MenuText Update/Clear paired with cached-ID cell3. Keep equal-ID early return, destroy sentinel recheck and failure behavior; no fixed content or wider array/owner extent claim. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132be8",
+      "address": 34810856,
+      "linked_bytes": 4,
+      "linked_end": 34810860,
+      "decision": "keep",
+      "alias": "gItemInfoDetailTextHandleSlot4",
+      "role": "Exact4-byte export is slot4 of ten s32 text-object IDs rooted at existing gItemInfoDetailTextHandles0x02132bd8. Init/Clear cover this exact word; Rebuild supplies its address to complete MenuText Update/Clear paired with cached-ID cell4. Keep equal-ID early return, destroy sentinel recheck and failure behavior; no fixed content or wider array/owner extent claim. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132bec",
+      "address": 34810860,
+      "linked_bytes": 4,
+      "linked_end": 34810864,
+      "decision": "keep",
+      "alias": "gItemInfoDetailTextHandleSlot5",
+      "role": "Exact4-byte export is slot5 of ten s32 text-object IDs rooted at existing gItemInfoDetailTextHandles0x02132bd8. Init/Clear cover this exact word; Rebuild supplies its address to complete MenuText Update/Clear paired with cached-ID cell5. Keep equal-ID early return, destroy sentinel recheck and failure behavior; no fixed content or wider array/owner extent claim. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132bf0",
+      "address": 34810864,
+      "linked_bytes": 4,
+      "linked_end": 34810868,
+      "decision": "keep",
+      "alias": "gItemInfoDetailTextHandleSlot6",
+      "role": "Exact4-byte export is slot6 of ten s32 text-object IDs rooted at existing gItemInfoDetailTextHandles0x02132bd8. Init/Clear cover this exact word; Rebuild supplies its address to complete MenuText Update/Clear paired with cached-ID cell6. Keep equal-ID early return, destroy sentinel recheck and failure behavior; no fixed content or wider array/owner extent claim. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132bf4",
+      "address": 34810868,
+      "linked_bytes": 4,
+      "linked_end": 34810872,
+      "decision": "keep",
+      "alias": "gItemInfoDetailTextHandleSlot7",
+      "role": "Exact4-byte export is slot7 of ten s32 text-object IDs rooted at existing gItemInfoDetailTextHandles0x02132bd8. Init/Clear cover this exact word; Rebuild supplies its address to complete MenuText Update/Clear paired with cached-ID cell7. Keep equal-ID early return, destroy sentinel recheck and failure behavior; no fixed content or wider array/owner extent claim. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132bf8",
+      "address": 34810872,
+      "linked_bytes": 4,
+      "linked_end": 34810876,
+      "decision": "keep",
+      "alias": "gItemInfoDetailTextHandleSlot8",
+      "role": "Exact4-byte export is slot8 of ten s32 text-object IDs rooted at existing gItemInfoDetailTextHandles0x02132bd8. Init/Clear cover this exact word; Rebuild supplies its address to complete MenuText Update/Clear paired with cached-ID cell8. Keep equal-ID early return, destroy sentinel recheck and failure behavior; no fixed content or wider array/owner extent claim. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132bfc",
+      "address": 34810876,
+      "linked_bytes": 4,
+      "linked_end": 34810880,
+      "decision": "keep",
+      "alias": "gItemInfoDetailTextHandleSlot9",
+      "role": "Exact4-byte export is slot9 of ten s32 text-object IDs rooted at existing gItemInfoDetailTextHandles0x02132bd8. Init/Clear cover this exact word; Rebuild supplies its address to complete MenuText Update/Clear paired with cached-ID cell9. Keep equal-ID early return, destroy sentinel recheck and failure behavior; no fixed content or wider array/owner extent claim. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132c00",
+      "address": 34810880,
+      "linked_bytes": 20,
+      "linked_end": 34810900,
+      "decision": "keep",
+      "alias": "gItemInfoDetailCachedMessageIds",
+      "role": "Whole20-byte owner is ten u16 cache cells at exactly(gItemInfoDetailTextHandles+10). Init/Clear loops initialize all ten to0xffff; direct per-slot MenuText Update/Clear receives these cells. Update can return on equal cached ID before destroying or creating, and writes cache before subsequent object handling; no success invariant. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132c14",
+      "address": 34810900,
+      "linked_bytes": 98,
+      "linked_end": 34810998,
+      "decision": "drop",
+      "alias": "",
+      "role": "Retain exact prior noncanonical research hold4154a821 row17. Linked98-byte owner is only one interval in a larger file-sized position-copy destination; source offsets beyond it reach other labels, no full schema/whole-span meaning established.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132c76",
+      "address": 34810998,
+      "linked_bytes": 12,
+      "linked_end": 34811010,
+      "decision": "drop",
+      "alias": "",
+      "role": "Linked12-byte interval has bounded coindexed s16 row-position reads but only a slice is explained; remaining bytes and relationship to neighboring position anchors remain raw.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132c82",
+      "address": 34811010,
+      "linked_bytes": 8,
+      "linked_end": 34811018,
+      "decision": "drop",
+      "alias": "",
+      "role": "Linked8-byte interval has coindexed s16 row-position reads but no complete four-element/whole-owner meaning; file-section copy extent is not validated.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132c8a",
+      "address": 34811018,
+      "linked_bytes": 44,
+      "linked_end": 34811062,
+      "decision": "drop",
+      "alias": "",
+      "role": "Linked44-byte interval has bounded coindexed position reads without whole44-byte coverage/schema; retain all unclassified bytes.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132cb6",
+      "address": 34811062,
+      "linked_bytes": 8,
+      "linked_end": 34811070,
+      "decision": "drop",
+      "alias": "",
+      "role": "Linked8-byte interval has row-position reads but whole-span meaning and final bytes remain unproved.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132cbe",
+      "address": 34811070,
+      "linked_bytes": 8,
+      "linked_end": 34811078,
+      "decision": "drop",
+      "alias": "",
+      "role": "Linked8-byte interval has row-position reads but whole-span meaning and final bytes remain unproved.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132cc6",
+      "address": 34811078,
+      "linked_bytes": 10,
+      "linked_end": 34811088,
+      "decision": "drop",
+      "alias": "",
+      "role": "Linked10-byte interval has row-position reads but whole-span meaning and remaining bytes remain unproved.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132cd0",
+      "address": 34811088,
+      "linked_bytes": 128,
+      "linked_end": 34811216,
+      "decision": "keep",
+      "alias": "gItemInfoIconClearTransferBuffer",
+      "role": "ClearItemIcon passes this whole128-byte owner as the0x80-byte transfer source. Name states that observed transfer role only, not a constant-zero runtime invariant or initialized ROM payload; file-sized position-copy destination is separately unbounded in source. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132d50",
+      "address": 34811216,
+      "linked_bytes": 256,
+      "linked_end": 34811472,
+      "decision": "keep",
+      "alias": "gItemInfoAbilityProgressBarTemplate",
+      "role": "LoadViewGraphics copies exactly256bytes from sprite textureData+0x2d00 into this whole256-byte owner; UploadAbilityProgressBar sends all256 unchanged for v1>=v2 or copies all256 before masking a temporary image. No asset contents, validation, overflow or lifetime changes. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132f8c",
+      "address": 34811788,
+      "linked_bytes": 8,
+      "linked_end": 34811796,
+      "decision": "keep",
+      "alias": "gResourceHeap4BaseAndSize",
+      "role": "gResourceHeaps begins0x02132f3c with exact20-byte descriptor stride; index4 begins0x02132f8c. Entire8-byte export is the base and byte-count pair, zeroed by Heap_ResetDescriptor and set to allocation result/0xb400 in first-time default layout. Adjacent list heads/pool selector and unexplained tail are excluded; no physical heap/remapping or allocation-success guarantee. Ordinary whole-existing BSS alias only; every type, expression, ABI, linked extent and unknown internal field stays unchanged.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    },
+    {
+      "owner": "data_02132f94",
+      "address": 34811796,
+      "linked_bytes": 16,
+      "linked_end": 34811812,
+      "decision": "drop",
+      "alias": "",
+      "role": "Linked16-byte owner begins at heap4+8: two list-head words, pool selector at+8 and four final unclassified bytes. DList_Append uses only first head; Heap_ResetDescriptor also passes second head. No whole free-list/descriptor alias or tail reinterpretation.",
+      "physical_kind": "BSS_NOBITS",
+      "no_initialized_payload": true
+    }
+  ],
+  "zero_BSS_payload_copied": true,
+  "whole_heap_math": {
+    "heap_base": "0x02132f3c",
+    "stride": 20,
+    "index": 4,
+    "selected_base": "0x02132f8c",
+    "selected_bytes": 8,
+    "next_owner": "0x02132f94",
+    "next_owner_bytes": 16
+  },
+  "limits": [
+    "All BSS bounds derive actual linked exports; no initialized ROM payload claimed.",
+    "Raw C views may cross distinct labels; aliases do not widen types or storage.",
+    "c14 old research hold retained, no canonical acceptance or history rewrite."
+  ]
+}

@@ -1,0 +1,191 @@
+{
+  "status": "PASS_EXACT27_OPERATIONAL_TSV_TAG_CHANGES_ONLY",
+  "original": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/early_out.tsv",
+    "sha256": "d31f16b6e17890a4248366ead755ea87565628e25cd164ae6695c59dcf162fa2",
+    "bytes": 10793
+  },
+  "operational": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/out.tsv",
+    "sha256": "0012847cbf519aadf0917267f241443b416e12ac12a3bea145099cb8f1ab8075",
+    "bytes": 10820
+  },
+  "reviewed": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/reviewed.tsv",
+    "sha256": "0012847cbf519aadf0917267f241443b416e12ac12a3bea145099cb8f1ab8075",
+    "bytes": 10820
+  },
+  "changed_cells": [
+    {
+      "row": 1,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132abc"
+    },
+    {
+      "row": 2,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132ae0"
+    },
+    {
+      "row": 3,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132b2c"
+    },
+    {
+      "row": 4,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132b54"
+    },
+    {
+      "row": 5,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132b7c"
+    },
+    {
+      "row": 6,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132ba0"
+    },
+    {
+      "row": 7,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132bdc"
+    },
+    {
+      "row": 8,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132be0"
+    },
+    {
+      "row": 9,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132be4"
+    },
+    {
+      "row": 10,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132be8"
+    },
+    {
+      "row": 11,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132bec"
+    },
+    {
+      "row": 12,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132bf0"
+    },
+    {
+      "row": 13,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132bf4"
+    },
+    {
+      "row": 14,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132bf8"
+    },
+    {
+      "row": 15,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132bfc"
+    },
+    {
+      "row": 16,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132c00"
+    },
+    {
+      "row": 17,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132c14"
+    },
+    {
+      "row": 18,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132c76"
+    },
+    {
+      "row": 19,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132c82"
+    },
+    {
+      "row": 20,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132c8a"
+    },
+    {
+      "row": 21,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132cb6"
+    },
+    {
+      "row": 22,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132cbe"
+    },
+    {
+      "row": 23,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132cc6"
+    },
+    {
+      "row": 24,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132cd0"
+    },
+    {
+      "row": 25,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132d50"
+    },
+    {
+      "row": 26,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132f8c"
+    },
+    {
+      "row": 27,
+      "column1_original": "bss",
+      "column1_operational": "data",
+      "owner": "data_02132f94"
+    }
+  ],
+  "all_other_columns_bytes_and_order_exact": true,
+  "physical_config_kind_bss_27_unchanged": true,
+  "linked_extents_unchanged": true,
+  "reason_or_pair_fixes": 0,
+  "author_precision": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/operational_kind_precision.json",
+    "sha256": "d96bc0fa9e0c250574df630140ed1a4f59630a7e6f9bdecc44258fe590de0d6a",
+    "bytes": 918
+  }
+}

@@ -1,0 +1,209 @@
+{
+  "base_head": "049d247b8bc8eec0f5f7c70ac0b6654540b25d6f",
+  "input_pins": {
+    "build/research/names/naming-pass1/main_ranked_packs_01/001_independent_review8/reviewed.tsv": {
+      "table": "07522e4fb161d805edd2febddbb5129304ea23f9f256437746b59073b044547c",
+      "verdict": "422823b934a1329b8d8e14b6f9fd51adcb85079e081dc619d625b6fab69ba33d"
+    },
+    "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/reviewed.tsv": {
+      "table": "0012847cbf519aadf0917267f241443b416e12ac12a3bea145099cb8f1ab8075",
+      "verdict": "8d08dcdec8e30c7e8dabb9beece0c0c73a6cfcc1cd1029c5d6f6a598f4832789"
+    }
+  },
+  "accepted_sha256": "fb747acdda00bf7dde443c2c5ae1a989132291061eba57ab18d5946c2e11e558",
+  "aliases": 20,
+  "moved": {},
+  "rewritten": {
+    "config/usa/arm9/symbols.txt": {
+      "projected_path": "config/usa/arm9/symbols.txt",
+      "before": "d6f96dbeab15b0d8ce1e524381c6ef02a1be053d74a5c19d0872754660bf073b",
+      "after": "f7ba0448be5689aab72885a1a3dcd7676b7159acb496f03346f5333ef1aa4133",
+      "tokens": 20
+    },
+    "src/main/ItemInfo_BeginSharedGraphicsLoad.c": {
+      "projected_path": "src/main/ItemInfo_BeginSharedGraphicsLoad.c",
+      "before": "06198095fbadff9100316c2847dad13d6d72031a37cbe4f3b3f2d77ee865a3d9",
+      "after": "5e9f211fb17c4df4390412da0e426d6a7edf34cf7c087e0bb5b2646bbab7152f",
+      "tokens": 5
+    },
+    "src/main/ItemInfo_ClearItemIcon.c": {
+      "projected_path": "src/main/ItemInfo_ClearItemIcon.c",
+      "before": "8f75a44e6b4dffc62b711e951ff8a0ef0e83246d87feae3d45ae3fccd120406b",
+      "after": "f3011baadfd99384c639623e8f4b6564d0e3e7e4debf42cb6f1b2893748c3a07",
+      "tokens": 2
+    },
+    "src/main/ItemInfo_DrawItemStats.c": {
+      "projected_path": "src/main/ItemInfo_DrawItemStats.c",
+      "before": "63cf8963f6caeb2fb8eefc9581824c8095855e46c52211bb24faccca43447f8e",
+      "after": "edea91ae941e234331fc478e4f2ecd9921c469ab242d916e2aa697eb7744ea6f",
+      "tokens": 5
+    },
+    "src/main/ItemInfo_DrawNumber.c": {
+      "projected_path": "src/main/ItemInfo_DrawNumber.c",
+      "before": "59634a18405d261eb3486cd3c0859d0bf4a312cc77a010ba525acfceb2a5d6e2",
+      "after": "04b4f278ba1881b502c82011b23a5b950e1f2561d3e055396fc3b16964bf89bd",
+      "tokens": 5
+    },
+    "src/main/ItemInfo_DrawSprites.c": {
+      "projected_path": "src/main/ItemInfo_DrawSprites.c",
+      "before": "6b25ddae8f9a9821c09f7052ec86bd93a0ffd9ff3fb820d397578669e6aedd37",
+      "after": "bd3dc1f542442f1b2944972edc2753c8a2a17896a654b59ce744d78746fbf43a",
+      "tokens": 22
+    },
+    "src/main/ItemInfo_DrawUnitStats.c": {
+      "projected_path": "src/main/ItemInfo_DrawUnitStats.c",
+      "before": "0c74d481c8d5a8a7d0bb77d922e60c452ed07b9f5501f677e923051ee87ed32a",
+      "after": "90b206f0f33da18d3c7e5aab34a2437345f149aae06be32f32b23cb6b26e2791",
+      "tokens": 4
+    },
+    "src/main/ItemInfo_LoadViewGraphics.c": {
+      "projected_path": "src/main/ItemInfo_LoadViewGraphics.c",
+      "before": "016e2e6ad7c33cd8320de1a1edb819add179f0c0928690935c31ae94b0457c71",
+      "after": "b95546b4f65108b67967f8dc37b56f57a3939560ab10d528cccfab00c1f8c05d",
+      "tokens": 48
+    },
+    "src/main/ItemInfo_PollSharedGraphicsLoad.c": {
+      "projected_path": "src/main/ItemInfo_PollSharedGraphicsLoad.c",
+      "before": "8f2604e31fa80f18515976c916229b319f6091564d53db1f7b212d60fafa5f90",
+      "after": "4f74adfa21594cbd3de6c044392fdf7c12501852219757389256d8dd68eb20f9",
+      "tokens": 4
+    },
+    "src/main/ItemInfo_RebuildDetailContent.c": {
+      "projected_path": "src/main/ItemInfo_RebuildDetailContent.c",
+      "before": "5cfb0f942ec911119f2af1b3d97469f3b805f79dd0a047450c5653b7af0bf79f",
+      "after": "a1665c7a8836d65b1b58c9acce60f8acc3ada38a94770194b657d10fcd0e57f9",
+      "tokens": 24
+    },
+    "src/main/ItemInfo_ReleaseSharedGraphics.c": {
+      "projected_path": "src/main/ItemInfo_ReleaseSharedGraphics.c",
+      "before": "c612122dcac35ac561241da7ad744f0bf3b7b6492e95260df27abfad82b926b2",
+      "after": "b5f9f49430c4f15cce12e3c43d6b6d7e33347f155e7e7b68792393e7bc73a398",
+      "tokens": 2
+    },
+    "src/main/ItemInfo_ReleaseViewGraphics.c": {
+      "projected_path": "src/main/ItemInfo_ReleaseViewGraphics.c",
+      "before": "5d99b44d61c02436ab855f258bdeee00a58c7f1cba355d38eb58e5f7f3116c83",
+      "after": "15f6fe316a6408f2b70430d6287aa90548e68cc4618d297bf9a3f917b2580f4a",
+      "tokens": 12
+    },
+    "src/main/ItemInfo_UploadAbilityProgressBar.c": {
+      "projected_path": "src/main/ItemInfo_UploadAbilityProgressBar.c",
+      "before": "6d13f0cd0e975ab0e84b8b19f86fa75c0de8a462fa2429d12fcb05dc468589a5",
+      "after": "500771d15e851d609f5660117cee701ec476a468bb135e717b0e930b34d6beba",
+      "tokens": 7
+    },
+    "src/main/ItemInfo_UploadJobLabel.c": {
+      "projected_path": "src/main/ItemInfo_UploadJobLabel.c",
+      "before": "1a3dd9036fc7da21d59e74a2d2ff9b5d1526cde386663bb08cb1ab6aaf9b7403",
+      "after": "d47dcd66d489946998887c41ad6b72dbfc0151c0a33d0e0cbbedeab50d7d5a67",
+      "tokens": 2
+    },
+    "src/main/ResourceHeap_InitDefaultLayout.c": {
+      "projected_path": "src/main/ResourceHeap_InitDefaultLayout.c",
+      "before": "0ed7b247470a87cb26db88eb3a7be35afe1f8707a102f4e6eeac87da83b2e29f",
+      "after": "46ae9fc2e6f9d1e06af873775643b631bfe06ed15b7057d0325be2759d1072aa",
+      "tokens": 2
+    }
+  },
+  "native": [
+    {
+      "owner": "ItemInfo_BeginSharedGraphicsLoad",
+      "path": "src/main/ItemInfo_BeginSharedGraphicsLoad.c",
+      "sha256": "5e9f211fb17c4df4390412da0e426d6a7edf34cf7c087e0bb5b2646bbab7152f",
+      "log_sha256": "640220835529f09fe1a334e88f0ff3060ebdb843dd349b8841c503d91553a813",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemInfo_ClearItemIcon",
+      "path": "src/main/ItemInfo_ClearItemIcon.c",
+      "sha256": "f3011baadfd99384c639623e8f4b6564d0e3e7e4debf42cb6f1b2893748c3a07",
+      "log_sha256": "d77a093c7da06ad678edcbc333e1483226c68123d60e0637e81e000731a78d5d",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemInfo_DrawItemStats",
+      "path": "src/main/ItemInfo_DrawItemStats.c",
+      "sha256": "edea91ae941e234331fc478e4f2ecd9921c469ab242d916e2aa697eb7744ea6f",
+      "log_sha256": "7bd1765a98a88acc0f21acd8e510b01e3d0498042813698c51ae44eb1e9a8958",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemInfo_DrawNumber",
+      "path": "src/main/ItemInfo_DrawNumber.c",
+      "sha256": "04b4f278ba1881b502c82011b23a5b950e1f2561d3e055396fc3b16964bf89bd",
+      "log_sha256": "0675e09d4f0d59c79597bfa7b3bbecfba1785437d1cc84503b9998620781ae87",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemInfo_DrawSprites",
+      "path": "src/main/ItemInfo_DrawSprites.c",
+      "sha256": "bd3dc1f542442f1b2944972edc2753c8a2a17896a654b59ce744d78746fbf43a",
+      "log_sha256": "0453849c8be49915b1566460b5eab833c14ad230072a2710feadd69836810707",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemInfo_DrawUnitStats",
+      "path": "src/main/ItemInfo_DrawUnitStats.c",
+      "sha256": "90b206f0f33da18d3c7e5aab34a2437345f149aae06be32f32b23cb6b26e2791",
+      "log_sha256": "7052007e13f73a3d73ad4395db68f5a3b060bc24778e6b70a54e6e660b5b8410",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemInfo_LoadViewGraphics",
+      "path": "src/main/ItemInfo_LoadViewGraphics.c",
+      "sha256": "b95546b4f65108b67967f8dc37b56f57a3939560ab10d528cccfab00c1f8c05d",
+      "log_sha256": "f88a37e44b2058450e13b8ec4ab306e3c057b31cf6731c1b8383f11b451b5b7a",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemInfo_PollSharedGraphicsLoad",
+      "path": "src/main/ItemInfo_PollSharedGraphicsLoad.c",
+      "sha256": "4f74adfa21594cbd3de6c044392fdf7c12501852219757389256d8dd68eb20f9",
+      "log_sha256": "e6e6a7cc86117c83fcd1c7e2292f2cf0077951e81438886c33d2bc11b78c156e",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemInfo_RebuildDetailContent",
+      "path": "src/main/ItemInfo_RebuildDetailContent.c",
+      "sha256": "a1665c7a8836d65b1b58c9acce60f8acc3ada38a94770194b657d10fcd0e57f9",
+      "log_sha256": "a212727c6201c504e66cb38b5863d028aee7f05ca16c222a5c5690b4ae76309e",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemInfo_ReleaseSharedGraphics",
+      "path": "src/main/ItemInfo_ReleaseSharedGraphics.c",
+      "sha256": "b5f9f49430c4f15cce12e3c43d6b6d7e33347f155e7e7b68792393e7bc73a398",
+      "log_sha256": "465bb9ad456630571afb37beffc48bdf7cdaaeb9ce838ed1b7672f490d3d2198",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemInfo_ReleaseViewGraphics",
+      "path": "src/main/ItemInfo_ReleaseViewGraphics.c",
+      "sha256": "15f6fe316a6408f2b70430d6287aa90548e68cc4618d297bf9a3f917b2580f4a",
+      "log_sha256": "151e94e165cf7b7f267d0d25ec23cffe7fbb4a1d2a1efb6543a7aaeb3df78729",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemInfo_UploadAbilityProgressBar",
+      "path": "src/main/ItemInfo_UploadAbilityProgressBar.c",
+      "sha256": "500771d15e851d609f5660117cee701ec476a468bb135e717b0e930b34d6beba",
+      "log_sha256": "f0a1c4485961b9226eb399e21a0369e823eea983828d43a44583e32007b7b25f",
+      "exit_code": 0
+    },
+    {
+      "owner": "ItemInfo_UploadJobLabel",
+      "path": "src/main/ItemInfo_UploadJobLabel.c",
+      "sha256": "d47dcd66d489946998887c41ad6b72dbfc0151c0a33d0e0cbbedeab50d7d5a67",
+      "log_sha256": "055767648c1c1b709d897f2fec5c2c09c24230b9f051f3c7ed32bfa5e1b8ad3f",
+      "exit_code": 0
+    },
+    {
+      "owner": "ResourceHeap_InitDefaultLayout",
+      "path": "src/main/ResourceHeap_InitDefaultLayout.c",
+      "sha256": "46ae9fc2e6f9d1e06af873775643b631bfe06ed15b7057d0325be2759d1072aa",
+      "log_sha256": "628beebad1bfcb7820eb810325fc30b473c79dacdfdda2c5df0dc64cd8599c2d",
+      "exit_code": 0
+    }
+  ],
+  "registry_sha256": "987bfc474be97c103bfc2c3a47539cac181e7cb55d292d3320637044eb3eb429"
+}

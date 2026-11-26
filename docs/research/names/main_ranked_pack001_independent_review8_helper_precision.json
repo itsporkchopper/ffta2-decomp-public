@@ -1,0 +1,21 @@
+{
+  "status": "READ_ONLY_PRIMARY_ELF_FORMAT_GUARD_CORRECTED",
+  "initial_script": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_independent_review8/diagnostics/01_ELF_relocation_guard/check_selected.py",
+    "sha256": "2bf9ba88c0e210d4b850367bf093bf9599876bc543aed606a66a54c083125e2d",
+    "bytes": 7390
+  },
+  "initial_log": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_independent_review8/diagnostics/01_ELF_relocation_guard/check_selected_run.log",
+    "sha256": "406a9dddda2fdeefef7d53af988de1fbfcba8a1f538a7ebba3a51ce83ac94746",
+    "bytes": 332
+  },
+  "initial_chunk": "1de0ff",
+  "initial_exit": 1,
+  "boundary": "Primary archive/member/symbol/object checks completed, then zero SHT_REL entries caused the9-fixup guard to stop. This retained CodeWarrior object uses SHT_RELA with explicit12-byte entries.",
+  "correction": "Decode actual SHT_RELA offsets/symbol/type/addend. All9ABS32 fixups/nonfixup bytes and exact primary4-byte literal match; independently recompute all4 complete SHA1 vectors. No author/input/source/ROM changes.",
+  "completion_chunk": "c73b13",
+  "completion_exit": 0,
+  "metadata_discovery": "Inline final-metadata inspection assumed core rather than actual core_pins and stopped; corrected actual schema used for98pin replay.",
+  "compiler_native_DSD_calls": 0
+}

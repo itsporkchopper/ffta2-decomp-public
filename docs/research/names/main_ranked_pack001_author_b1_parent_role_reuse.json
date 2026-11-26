@@ -1,0 +1,124 @@
+{
+  "status": "PASS_TYPED_PRIOR_PARENTS_CURRENT_POINTERS_AND_VECTORS",
+  "parents": [
+    {
+      "name": "gDgtHash2ProcessorAndTestVectors",
+      "address": 34716080,
+      "bytes": 52,
+      "sha256": "581dc8de5d7614effa8c5ec81a6a1c700f7d737996337c2a5aec039f47a896eb",
+      "basis": {
+        "path": "build/research/names/naming-pass1/sdk_extra_13_dgt_group_audit.json",
+        "sha256": "fcb902cef93e5be99bbd642ecdcde237cd4b5ee3c3735290401516b558f5fe8d",
+        "bytes": 5523
+      }
+    },
+    {
+      "name": "gMslCLocaleTime",
+      "address": 34716408,
+      "bytes": 32,
+      "sha256": "285eaf865e18256b79fa0f270a9dc4e24f2e1a16ec82ac1f1e8bdf258794b9f2",
+      "basis": {
+        "path": "build/research/names/naming-pass1/sdk_extra_12_semantic_audit.json",
+        "sha256": "8ec5d112a0d74376afc116f00884ab815ae024e93ddee6bf54be121f6b6d53eb",
+        "bytes": 4715
+      }
+    }
+  ],
+  "DGT_nine_parent_fixups_equal": true,
+  "DGT_four_vectors": [
+    {
+      "index": 0,
+      "sample_address": "0x211b9e4",
+      "sample_bytes": 3,
+      "repetitions": 1,
+      "expected_address": "0x211ba18",
+      "all20_equal": true
+    },
+    {
+      "index": 1,
+      "sample_address": "0x211ba48",
+      "sample_bytes": 56,
+      "repetitions": 1,
+      "expected_address": "0x211ba30",
+      "all20_equal": true
+    },
+    {
+      "index": 2,
+      "sample_address": "0x211b9ac",
+      "sample_bytes": 1,
+      "repetitions": 1000000,
+      "expected_address": "0x211b9e8",
+      "all20_equal": true
+    },
+    {
+      "index": 3,
+      "sample_address": "0x211ba84",
+      "sample_bytes": 64,
+      "repetitions": 10,
+      "expected_address": "0x211ba00",
+      "all20_equal": true
+    }
+  ],
+  "no_live_ROM_DGT_Hash2Test_API_claim": true,
+  "Time_size": 32,
+  "Time_fields": [
+    {
+      "field": "am_pm",
+      "offset": 0,
+      "pointer_bytes": 4,
+      "target": "0x211bad8"
+    },
+    {
+      "field": "DateTime_Format",
+      "offset": 4,
+      "pointer_bytes": 4,
+      "target": "0x211bbfc"
+    },
+    {
+      "field": "Twelve_hr_format",
+      "offset": 8,
+      "pointer_bytes": 4,
+      "target": "0x211bbf0"
+    },
+    {
+      "field": "Date_Format",
+      "offset": 12,
+      "pointer_bytes": 4,
+      "target": "0x211bbd8"
+    },
+    {
+      "field": "Time_Format",
+      "offset": 16,
+      "pointer_bytes": 4,
+      "target": "0x211bad4"
+    },
+    {
+      "field": "Day_Names",
+      "offset": 20,
+      "pointer_bytes": 4,
+      "target": "0x211bc0c"
+    },
+    {
+      "field": "MonthNames",
+      "offset": 24,
+      "pointer_bytes": 4,
+      "target": "0x211bc64"
+    },
+    {
+      "field": "TimeZone",
+      "offset": 28,
+      "pointer_bytes": 4,
+      "target": "0x211bad0"
+    }
+  ],
+  "primary_locale_model": {
+    "path": "build/research/names/naming-pass1/sdk_extra_12_semantic_audit.json",
+    "sha256": "8ec5d112a0d74376afc116f00884ab815ae024e93ddee6bf54be121f6b6d53eb",
+    "bytes": 4715
+  },
+  "primary_package": {
+    "path": "build/research/names/naming-pass1/sdk_extra_12_primary_package_audit.json",
+    "sha256": "b4d2694f2b78deb7f67bce016ee5d440b7299cd18d13576789caeaaaa8ce9121",
+    "bytes": 4603
+  }
+}

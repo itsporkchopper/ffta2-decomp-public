@@ -1,0 +1,35 @@
+{
+  "status": "PASS19_UNCHANGED_NAMES_REASONS_EIGHT_HOLDS",
+  "blind_contracts": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/blind_contracts.json",
+    "sha256": "ad2427d5507512fcd3ca9721dbad9317d5a1181dc5ebafa5046fb042e28e970a",
+    "bytes": 150008
+  },
+  "receiver_closure": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/receiver_closure.json",
+    "sha256": "7539fb7af9a0c19cb301af7010b5496ae9b55dc5a691a608a1d9b59212c5a061",
+    "bytes": 24606
+  },
+  "complete_bodies_read": 34,
+  "fresh_native_models_18_10_6": [
+    18,
+    10,
+    6
+  ],
+  "findings": [
+    "Six graphics-load names identify complete36/40-byte existing BSS records with whole clear, direct initialization and exact complete character/resource/tilemap/sprite receiver layouts. Load records are distinct from transferred/allocated payloads, and do not promise successful loading.",
+    "Actual certified tilemap uploader maps selectors0/2 to GXS BG0/BG2 calls, supporting both explicit destination names. Character uploader selector0 and palette upload retain actual sub-screen routes. No asset/content layout classification is inferred.",
+    "Nine4-byte exports are slots1..9 of the already used ten-s32 text-object-ID access view rootedbd8. Exact whole-word init/clear and per-slot MenuText consumer operands support slot names without increasing the base export extent or asserting fixed message content/unique valid handles.",
+    "The whole20-byte c00 export is exactly tenu16 cache cells. Update returns early on equal cachedID, writes cache before object destruction/creation, and rechecks signed-1 sentinel; Clear writesffff. No successful render/cache-coherence invariant is claimed.",
+    "IconClearTransferBuffer describes the entire128-byte source operand. Queue routing uses flag0/nonfree Push; graphics-state0 can reject submission. It is mutable BSS, not a guaranteed blank/zero constant; unbounded external position-copy destination is separately preserved.",
+    "AbilityProgressBarTemplate is the whole256-byte source copied from sprite textureData+2d00. Full ratio branch sends it unchanged; partial branch copies all256 before masks on scratch. It is not an inferred immutable asset or ownership/lifetime guarantee.",
+    "ResourceHeap4BaseAndSize is the exact8-byte prefix at gResourceHeaps+4*20: allocation return/base and byte count0xb400, with first-time gating. Descriptor heads/pool field and unexplained following4bytes are excluded; no physical-heap identity or allocation-success guarantee.",
+    "Seven position intervals remain held: the loader copies file-controlled sectionLengths[1] with no destination bound and current broader c14 C views cross separate linked owners. The f94 whole16 hold also remains, with12understood bytes and4unclassified. No boundary, type/layout repair, or canonical exception authorized.",
+    "Original bss-tag table d31 is immutable. Operational data tag is names.py TSV grammar only: all27 first-column changes are exact, while every other cell/order, actual config kind:bss and all linked extents remain unchanged."
+  ],
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "operational_first_column_changes": 27,
+  "ABI_and_prototypes_unchanged": true,
+  "no_BSS_payload_game_text_or_assets_emitted": true
+}

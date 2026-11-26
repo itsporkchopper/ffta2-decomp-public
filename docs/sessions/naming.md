@@ -21,11 +21,11 @@ Landed coverage is 3897/9961 named symbols, 3872 registry entries,
 3487 canonical rows (3392 accepts and 95 drops), and 9072 scoped
 bindings across 56 maps.
 
-Pack001 has one four-byte DGT proposal and 31 exact prefix questions.
-Pack004 has 19 early BSS aliases and eight holds. Operational TSV uses
-`data` while config retains `kind:bss`. The 20-function main worklist
-has native receipts (b1ce02c1). The 32 battle script scope owners have
-295 declaration observations (0bd8652c).
+Pack001 and Pack004 applied 20 aliases with 14 native matches
+(fc350cc7). Their ROM gate is pending. Pack001 records 31 exact prefix
+questions. Pack004 records eight holds and preserves physical BSS kinds.
+The main function worklist has 17 proposals and three holds. The 32
+battle script scope owners have 295 declaration observations (0bd8652c).
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

@@ -1,0 +1,410 @@
+{
+  "status": "EXACT_PRIOR_ROWS_RETAINED_ZERO_CANONICAL_TARGET_ROWS",
+  "paths": 10892,
+  "unique_contents": 1017,
+  "matching_tables": [
+    {
+      "file": {
+        "path": "docs/research/names/main_ranked_pack002_historical_d7180cce87bb.tsv",
+        "sha256": "d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2",
+        "bytes": 9045
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/history/d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2/main_ranked_pack002_historical_d7180cce87bb.tsv",
+        "sha256": "d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2",
+        "bytes": 9045
+      },
+      "rows": [
+        {
+          "line": 10,
+          "row": "data\tdata_0211bcf4\t\tdrop\tPrimary literal occupies 5 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 11,
+          "row": "data\tdata_0211bcfc\t\tdrop\tPrimary literal occupies 5 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 12,
+          "row": "data\tdata_0211bd0c\t\tdrop\tPrimary literal occupies 5 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 13,
+          "row": "data\tdata_0211bd14\t\tdrop\tPrimary literal occupies 5 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 21,
+          "row": "data\tdata_0211bcec\t\tdrop\tPrimary literal occupies 6 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 22,
+          "row": "data\tdata_0211bd24\t\tdrop\tPrimary literal occupies 2 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 23,
+          "row": "data\tdata_0211bd28\t\tdrop\tPrimary literal occupies 1 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 24,
+          "row": "data\tdata_0211bd30\t\tdrop\tPrimary literal occupies 46 bytes of the complete 48-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 25,
+          "row": "data\tdata_0211bd60\t\tdrop\tPrimary literal occupies 39 bytes of the complete 40-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 26,
+          "row": "data\tdata_0211bda0\t\tdrop\tPrimary literal occupies 13 bytes of the complete 16-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 27,
+          "row": "data\tdata_0211bdb0\t\tdrop\tPrimary literal occupies 7 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 28,
+          "row": "data\tdata_0211bdb8\t\tdrop\tPrimary literal occupies 6 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 29,
+          "row": "data\tdata_0211bdc0\t\tdrop\tPrimary literal occupies 6 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 30,
+          "row": "data\tdata_0211bdc8\t\tdrop\tPrimary literal occupies 5 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 31,
+          "row": "data\tdata_0211bdd8\t\tdrop\tPrimary literal occupies 3 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 32,
+          "row": "data\tdata_0211bddc\t\tdrop\tPrimary literal occupies 2 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 33,
+          "row": "data\tdata_0211bde0\t\tdrop\tPrimary literal occupies 2 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 34,
+          "row": "data\tdata_0211bde4\t\tdrop\tPrimary literal occupies 2 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        }
+      ]
+    },
+    {
+      "file": {
+        "path": "docs/research/names/main_ranked_pack002_historical_01f354e746ab.tsv",
+        "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+        "bytes": 8070
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/history/01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb/main_ranked_pack002_historical_01f354e746ab.tsv",
+        "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+        "bytes": 8070
+      },
+      "rows": [
+        {
+          "line": 10,
+          "row": "data\tdata_0211bcf4\t\tdrop\tPrimary literal occupies 5 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 11,
+          "row": "data\tdata_0211bcfc\t\tdrop\tPrimary literal occupies 5 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 12,
+          "row": "data\tdata_0211bd0c\t\tdrop\tPrimary literal occupies 5 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 13,
+          "row": "data\tdata_0211bd14\t\tdrop\tPrimary literal occupies 5 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 18,
+          "row": "data\tdata_0211bcec\t\tdrop\tPrimary literal occupies 6 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 19,
+          "row": "data\tdata_0211bd24\t\tdrop\tPrimary literal occupies 2 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 20,
+          "row": "data\tdata_0211bd28\t\tdrop\tPrimary literal occupies 1 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 21,
+          "row": "data\tdata_0211bd30\t\tdrop\tPrimary literal occupies 46 bytes of the complete 48-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 22,
+          "row": "data\tdata_0211bd60\t\tdrop\tPrimary literal occupies 39 bytes of the complete 40-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 23,
+          "row": "data\tdata_0211bda0\t\tdrop\tPrimary literal occupies 13 bytes of the complete 16-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 24,
+          "row": "data\tdata_0211bdb0\t\tdrop\tPrimary literal occupies 7 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 25,
+          "row": "data\tdata_0211bdb8\t\tdrop\tPrimary literal occupies 6 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 26,
+          "row": "data\tdata_0211bdc0\t\tdrop\tPrimary literal occupies 6 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 27,
+          "row": "data\tdata_0211bdc8\t\tdrop\tPrimary literal occupies 5 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 28,
+          "row": "data\tdata_0211bdd8\t\tdrop\tPrimary literal occupies 3 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 29,
+          "row": "data\tdata_0211bddc\t\tdrop\tPrimary literal occupies 2 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 30,
+          "row": "data\tdata_0211bde0\t\tdrop\tPrimary literal occupies 2 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 31,
+          "row": "data\tdata_0211bde4\t\tdrop\tPrimary literal occupies 2 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+          "status": "historical observation, not inferred current approval"
+        }
+      ]
+    },
+    {
+      "file": {
+        "path": "docs/research/names/main_ranked_pack002_historical_fc4f2fce886e.tsv",
+        "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+        "bytes": 20192
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/history/fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee/main_ranked_pack002_historical_fc4f2fce886e.tsv",
+        "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+        "bytes": 20192
+      },
+      "rows": [
+        {
+          "line": 7,
+          "row": "data\tdata_0211bcec\t\tdrop\tFull all-kind next-symbol interval 0x8 bytes; observed SDK consumers MslPrintf_FormatHexFloat. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 3 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 8,
+          "row": "data\tdata_0211bcf4\t\tdrop\tFull all-kind next-symbol interval 0x8 bytes; observed SDK consumers MslPrintf_FormatHexFloat,MslPrintf_FormatDecimalFloat. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 3 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 9,
+          "row": "data\tdata_0211bcfc\t\tdrop\tFull all-kind next-symbol interval 0x8 bytes; observed SDK consumers MslPrintf_FormatHexFloat,MslPrintf_FormatDecimalFloat. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 3 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 10,
+          "row": "data\tdata_0211bd0c\t\tdrop\tFull all-kind next-symbol interval 0x8 bytes; observed SDK consumers MslPrintf_FormatHexFloat,MslPrintf_FormatDecimalFloat. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 3 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 11,
+          "row": "data\tdata_0211bd14\t\tdrop\tFull all-kind next-symbol interval 0x8 bytes; observed SDK consumers MslPrintf_FormatHexFloat,MslPrintf_FormatDecimalFloat. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 3 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 12,
+          "row": "data\tdata_0211bd24\t\tdrop\tFull all-kind next-symbol interval 0x4 bytes; observed SDK consumers MslPrintf_FormatOutput. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 13,
+          "row": "data\tdata_0211bd28\t\tdrop\tFull all-kind next-symbol interval 0x4 bytes; observed SDK consumers MslPrintf_FormatOutput. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 14,
+          "row": "data\tdata_0211bd30\t\tdrop\tFull all-kind next-symbol interval 0x30 bytes; observed SDK consumers MslDecimal_ConvertPowerOfTwo. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 3 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 15,
+          "row": "data\tdata_0211bd60\t\tdrop\tFull all-kind next-symbol interval 0x28 bytes; observed SDK consumers MslDecimal_ConvertPowerOfTwo. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 3 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 16,
+          "row": "data\tdata_0211bda0\t\tdrop\tFull all-kind next-symbol interval 0x10 bytes; observed SDK consumers MslDecimal_ConvertPowerOfTwo. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 17,
+          "row": "data\tdata_0211bdb0\t\tdrop\tFull all-kind next-symbol interval 0x8 bytes; observed SDK consumers MslDecimal_ConvertPowerOfTwo. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 18,
+          "row": "data\tdata_0211bdb8\t\tdrop\tFull all-kind next-symbol interval 0x8 bytes; observed SDK consumers MslDecimal_ConvertPowerOfTwo. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 19,
+          "row": "data\tdata_0211bdc0\t\tdrop\tFull all-kind next-symbol interval 0x8 bytes; observed SDK consumers MslDecimal_ConvertPowerOfTwo. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 20,
+          "row": "data\tdata_0211bdc8\t\tdrop\tFull all-kind next-symbol interval 0x8 bytes; observed SDK consumers MslDecimal_ConvertPowerOfTwo. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 21,
+          "row": "data\tdata_0211bdd8\t\tdrop\tFull all-kind next-symbol interval 0x4 bytes; observed SDK consumers MslDecimal_ConvertPowerOfTwo. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 22,
+          "row": "data\tdata_0211bddc\t\tdrop\tFull all-kind next-symbol interval 0x4 bytes; observed SDK consumers MslDecimal_ConvertPowerOfTwo. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 23,
+          "row": "data\tdata_0211bde0\t\tdrop\tFull all-kind next-symbol interval 0x4 bytes; observed SDK consumers MslDecimal_ConvertPowerOfTwo. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 24,
+          "row": "data\tdata_0211bde4\t\tdrop\tFull all-kind next-symbol interval 0x4 bytes; observed SDK consumers MslDecimal_ConvertPowerOfTwo. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+          "status": "historical observation, not inferred current approval"
+        }
+      ]
+    },
+    {
+      "file": {
+        "path": "build/research/names/naming-pass1/sdk_extra_12_unresolved.tsv",
+        "sha256": "ca709d9996b31c153bbf69c6f7c16094815b4592acebee40177fdce4f7a51c2e",
+        "bytes": 2482
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/history/ca709d9996b31c153bbf69c6f7c16094815b4592acebee40177fdce4f7a51c2e/sdk_extra_12_unresolved.tsv",
+        "sha256": "ca709d9996b31c153bbf69c6f7c16094815b4592acebee40177fdce4f7a51c2e",
+        "bytes": 2482
+      },
+      "rows": [
+        {
+          "line": 4,
+          "row": "data\tdata_0211bad0\t\tdrop\tPrimary empty time-zone string occupies one byte of a four-byte configured interval; trailing ownership is not accepted.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 5,
+          "row": "data\tdata_0211bad4\t\tdrop\tPrimary time-format literal occupies three bytes of a four-byte interval; padding ownership is not independently established.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 6,
+          "row": "data\tdata_0211bad8\t\tdrop\tPrimary AM/PM string occupies six bytes of an eight-byte interval; only exact primary extents are accepted in this pass.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 7,
+          "row": "data\tdata_0211bbd8\t\tdrop\tPrimary date-format literal occupies nine bytes of a twelve-byte configured interval; unknown tail remains deferred.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 8,
+          "row": "data\tdata_0211bbfc\t\tdrop\tPrimary date-time format occupies fifteen bytes of a sixteen-byte configured interval; whole ownership is deferred.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 9,
+          "row": "data\tdata_0211bc0c\t\tdrop\tPrimary day-name string occupies eighty-five bytes of an eighty-eight-byte configured interval; whole ownership is deferred.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 10,
+          "row": "data\tdata_0211bc64\t\tdrop\tPrimary month-name string occupies134 bytes of136 configured bytes; tail ownership remains unaccepted.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 11,
+          "row": "data\tdata_0211bcec\t\tdrop\tPrimary hexadecimal-zero string occupies six bytes of eight configured bytes; no whole-interval name is proposed.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 12,
+          "row": "data\tdata_0211bcf4\t\tdrop\tPrimary uppercase negative-infinity literal occupies five bytes of eight configured bytes; tail ownership is deferred.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 13,
+          "row": "data\tdata_0211bcfc\t\tdrop\tPrimary lowercase negative-infinity literal occupies five bytes of eight configured bytes; tail ownership is deferred.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 14,
+          "row": "data\tdata_0211bd0c\t\tdrop\tPrimary uppercase negative-NaN literal occupies five bytes of eight configured bytes; tail ownership is deferred.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 15,
+          "row": "data\tdata_0211bd14\t\tdrop\tPrimary lowercase negative-NaN literal occupies five bytes of eight configured bytes; tail ownership is deferred.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 16,
+          "row": "data\tdata_0211bd30\t\tdrop\tThe minus64 decimal anchor occupies forty-six bytes of a forty-eight-byte interval; complete tail ownership is deferred.",
+          "status": "historical observation, not inferred current approval"
+        },
+        {
+          "line": 17,
+          "row": "data\tdata_0211bd60\t\tdrop\tThe minus53 decimal anchor occupies thirty-nine bytes of a forty-byte interval; complete tail ownership is deferred.",
+          "status": "historical observation, not inferred current approval"
+        }
+      ]
+    }
+  ],
+  "canonical": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "e85d43ee10e258c6c92065399ef256abeaa1ad614116c37eedf14cf65eba5a3f",
+    "bytes": 738680
+  },
+  "canonical_rows": [],
+  "existing31_extent_holds_not_overridden": true
+}

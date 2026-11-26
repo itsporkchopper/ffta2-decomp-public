@@ -334,3 +334,9 @@ verifies 64 identifier edits across 32 native-matched C files.
 The [main data ROM gate](main_ranked_pack002_003_full_gate.json)
 passed at `519d289f`, verifying 50 C source hashes and 289 linked data
 exports, including the original addresses and sizes of all 59 aliases.
+
+[DGT test input](main_ranked_pack001_author_b1_evidence.md) records the
+four-byte source and 31 separate questions about linked object extents.
+[Item graphics and heap BSS](main_ranked_pack004_author_sdk_evidence.md)
+records 19 storage names and eight holds. Their [application receipt](main_ranked_pack001_004_application.json)
+verifies 20 symbol replacements and native matches in 14 C files.

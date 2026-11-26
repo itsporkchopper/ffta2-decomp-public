@@ -1,0 +1,90 @@
+{
+  "status": "READ_ONLY_FINDING_NO_READY_GENERIC_BOUNDARY_APPLICATOR",
+  "inputs": [
+    {
+      "original": {
+        "path": "tools/rename.py",
+        "sha256": "d0a58b903c17876cf633434698ff7e85fd83f8003fba93a77fd66bfa7c53c71c",
+        "bytes": 9643
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/tool_inputs/rename.py",
+        "sha256": "d0a58b903c17876cf633434698ff7e85fd83f8003fba93a77fd66bfa7c53c71c",
+        "bytes": 9643
+      }
+    },
+    {
+      "original": {
+        "path": "tools/names.py",
+        "sha256": "c8d92e5dbca5eac825c45c5870c5bfe70491cfb40991c4d6fe11aab8659915ff",
+        "bytes": 26008
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/tool_inputs/names.py",
+        "sha256": "c8d92e5dbca5eac825c45c5870c5bfe70491cfb40991c4d6fe11aab8659915ff",
+        "bytes": 26008
+      }
+    },
+    {
+      "original": {
+        "path": "tools/namegraph.py",
+        "sha256": "259225c5e318674d3ac66ff58176183f9cba2bebe667b1f3bdc4fb113eb5a7e8",
+        "bytes": 9535
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/tool_inputs/namegraph.py",
+        "sha256": "259225c5e318674d3ac66ff58176183f9cba2bebe667b1f3bdc4fb113eb5a7e8",
+        "bytes": 9535
+      }
+    },
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/root_install_boundary.py",
+        "sha256": "94ce62badc011e1fa17b8fb1c0246185b69385a42ce504f95df6788788714fbe",
+        "bytes": 7262
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/tool_inputs/root_install_boundary.py",
+        "sha256": "94ce62badc011e1fa17b8fb1c0246185b69385a42ce504f95df6788788714fbe",
+        "bytes": 7262
+      }
+    }
+  ],
+  "rename_contract": {
+    "path": "tools/rename.py",
+    "lines": [
+      4,
+      60,
+      174,
+      229
+    ],
+    "finding": "check validates rename pairs; apply substitutes names and source paths and appends registry. It has no boundary/size/anonymous-row operation or semantic-boundary approval guard. Ordinary one-name alias uses it unchanged; it cannot install any of the31 splits."
+  },
+  "names_commands": {
+    "path": "tools/names.py",
+    "finding": "status,next,brief,twins,pack,high,lint,backtest are discovery/lint commands, not geometry writers."
+  },
+  "namegraph_contract": {
+    "path": "tools/namegraph.py",
+    "lines": [
+      16,
+      94,
+      130
+    ],
+    "finding": "reader honors explicit size attributes and otherwise infers to next symbol; that is analysis representation, not a validated DSD boundary install."
+  },
+  "existing_guarded_BSS_pattern": {
+    "path": "build/research/names/naming-pass1/ov011_party_dfc_boundary_01/root_install_boundary.py",
+    "finding": "Exact OV011 BSS-only installer hardcodes root/module/hash, one row, section, semantic verdict and fixture pins. It is not applicable to main initialized data or a31-row batch without new exact specialization/review."
+  },
+  "possible_representation": "For Root preview only: retain each original row and add one anonymous data(any) row at its primary-prefix end. This asks whether inferred prefix/tail objects can preserve all initialized bytes. Do not assume DSD alignment, allocation or safe linker output from this reader model.",
+  "registered_data_source_overlaps": [],
+  "required_before_any_Root_apply": [
+    "exact current whole-input hash/module/section guards and all31 cut/name/registry collisions checked",
+    "independent semantic approval of exact prefix extents with old holds retained",
+    "Root installed DSD/ELF preview proving only approved export extents/cuts and all initialized bytes, other objects, relocations and section geometry unchanged",
+    "whole-tail-byte assembly lookup and computed/wider-read concerns documented, no allocation/alignment inference from absent explicit targets",
+    "narrow Root-owned atomic boundary writer with embedded exact approval/fixture pins and wrong-root/stale-input refusal; ordinary aliases afterward only"
+  ],
+  "author_native_DSD_Git_configuration_writes": 0
+}

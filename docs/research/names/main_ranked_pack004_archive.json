@@ -1,0 +1,151 @@
+{
+  "archived": {
+    "main_ranked_pack004_independent_review8_reviewed.tsv": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/reviewed.tsv",
+      "bytes": 10820,
+      "sha256": "0012847cbf519aadf0917267f241443b416e12ac12a3bea145099cb8f1ab8075"
+    },
+    "main_ranked_pack004_independent_review8_accepted.tsv": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/accepted.tsv",
+      "bytes": 9354,
+      "sha256": "aa809f5b1a77db80fe0a514e54c337409e9368916e3517c138c32147685573ea"
+    },
+    "main_ranked_pack004_independent_review8_held.tsv": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/held.tsv",
+      "bytes": 1466,
+      "sha256": "afd9ae8d7fe8ab698fe96da7118837997c12e2ed8b81c805dcdc5f39bde8404b"
+    },
+    "main_ranked_pack004_independent_review8_proofs.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/proofs.json",
+      "bytes": 2825,
+      "sha256": "002090d60cf1974f7649eca931971e99ebd6b9b6c21c973e0702f1089e9b3b36"
+    },
+    "main_ranked_pack004_independent_review8_selected_core.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/selected_core.json",
+      "bytes": 258653,
+      "sha256": "a4eae8972ce8866fb841226ab7817839deccbd10ff7d5c25924f5c5b77fb12b1"
+    },
+    "main_ranked_pack004_independent_review8_semantic_review.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/semantic_review.json",
+      "bytes": 3340,
+      "sha256": "1648bfed9ef39129ee71d69274f091281aedcf53c8a34b76e880616ef92c0a86"
+    },
+    "main_ranked_pack004_independent_review8_tag_precision.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/tag_precision.json",
+      "bytes": 4707,
+      "sha256": "58d5a7e1a77109669729f6c70a6af1b5a1e0400ebdebf48be0dc99186ac00260"
+    },
+    "main_ranked_pack004_independent_review8_helper_precision.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/helper_precision.json",
+      "bytes": 1718,
+      "sha256": "4f893558b563db2fc47b2b5a84cf82d8f03737ebec11e858c88e085e4cf385c4"
+    },
+    "main_ranked_pack004_author_sdk_early_out.tsv": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/early_out.tsv",
+      "bytes": 10793,
+      "sha256": "d31f16b6e17890a4248366ead755ea87565628e25cd164ae6695c59dcf162fa2"
+    },
+    "main_ranked_pack004_author_sdk_operational_kind_precision.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/operational_kind_precision.json",
+      "bytes": 918,
+      "sha256": "d96bc0fa9e0c250574df630140ed1a4f59630a7e6f9bdecc44258fe590de0d6a"
+    },
+    "main_ranked_pack004_author_sdk_prior_hold_preservation.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/prior_hold_preservation.json",
+      "bytes": 1209,
+      "sha256": "a0ecbe56d749ff5290a3fb346dbc9189caf8d1a300b31858962fdd8db8dbfae8"
+    },
+    "main_ranked_pack004_author_sdk_whole_owner_roles.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/whole_owner_roles.json",
+      "bytes": 17912,
+      "sha256": "beb0950ac3dd998c8f3c729acce9df7852c96266285f25026708d807448e5ec9"
+    },
+    "main_ranked_pack004_author_sdk_receiver_and_ownership_closure.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/receiver_and_ownership_closure.json",
+      "bytes": 2638,
+      "sha256": "9d758b9c36565257cc095d3fbaac4bd497db6011862d07274d6d24cf09e704b5"
+    },
+    "main_ranked_pack004_author_sdk_pack003_applied_stage_relation.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/pack003_applied_stage_relation.json",
+      "bytes": 3907,
+      "sha256": "e0e915b5244372681bb5ed2515bd272ba0c1815f44694c991d16f5b9abc7f169"
+    },
+    "main_ranked_pack004_author_sdk_history_game_extra_04_unresolved.tsv": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/history/game_extra_04_unresolved.tsv",
+      "bytes": 2781,
+      "sha256": "4154a821a828f301b155f3643a01dd2e907903874a4959c9c3e2b31a5832c5e6"
+    },
+    "main_ranked_pack004_independent_review8_report.md": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/report.md",
+      "bytes": 1276,
+      "sha256": "97a5c093c3c9008b47fdf6d707b48b0debe7024003ac7e66c6200989a664a2c8"
+    },
+    "main_ranked_pack004_author_sdk_evidence.md": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/evidence.md",
+      "bytes": 4567,
+      "sha256": "19ad5d6c65b01a5fb4f735e03525aa385d5c853e117cdf48d79c33bbbfef7e77"
+    },
+    "main_ranked_pack004_author_sdk_report.md": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/report.md",
+      "bytes": 421,
+      "sha256": "18658a0b3cb4e8eb7c4fd2ed936d05eac1b1e9ccd922f8dd7402b71a6ac1b314"
+    },
+    "main_ranked_pack004_independent_review8_requirements.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/requirements.json",
+      "bytes": 6232,
+      "sha256": "5e9e77d924203880b5111a36d460d25ca8c9ec95dfc9ca4900c2483711bdd04b"
+    },
+    "main_ranked_pack004_author_sdk_final_metadata.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/final_metadata.json",
+      "bytes": 6383,
+      "sha256": "25c1be72dd27365b768f22a14d6a39d87a96e560b46b473eebeac076ccdf9032"
+    },
+    "main_ranked_pack004_author_sdk_inventory.tsv": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/inventory.tsv",
+      "bytes": 23651,
+      "sha256": "e60c6580236bc1ddcf724aca54c925258b9bb2086be1ebfae9253d53f8705ecf"
+    },
+    "main_ranked_pack004_independent_review8_verdict.json": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/verdict.json",
+      "bytes": 2576,
+      "sha256": "8d08dcdec8e30c7e8dabb9beece0c0c73a6cfcc1cd1029c5d6f6a598f4832789"
+    },
+    "main_ranked_pack004_independent_review8_inventory.tsv": {
+      "original": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/inventory.tsv",
+      "bytes": 10646,
+      "sha256": "b70542d72fba4d385ac09a3e6f037d6f8183e093e27b0eb4047e194c8e73179e"
+    }
+  },
+  "additional_author_enclosure_pins": {
+    "metadata": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/final_metadata.json",
+      "sha256": "25c1be72dd27365b768f22a14d6a39d87a96e560b46b473eebeac076ccdf9032",
+      "bytes": 6383
+    },
+    "inventory": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/inventory.tsv",
+      "sha256": "e60c6580236bc1ddcf724aca54c925258b9bb2086be1ebfae9253d53f8705ecf",
+      "bytes": 23651
+    },
+    "validation": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/validation.json",
+      "sha256": "58e95d1af566016ac21d1681947692aba7f5f9d3d2493960432bc2b3ef40e572",
+      "bytes": 2378
+    },
+    "ROM": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/complete_models_ROM_ABI.json",
+      "sha256": "cf756f880bbce486941d90657e786bfd42ac0cfcb921f0f0f421487ddc3c3025",
+      "bytes": 209393
+    },
+    "source_effects": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/source_effects_and_namespace.json",
+      "sha256": "63d6c15fd6f35a8c1440a0220f7fab32758b7efefabec1f0b65a6f2c5610bd56",
+      "bytes": 2024384
+    },
+    "current_linked_baseline": {
+      "path": "build/research/names/naming-pass1/main_ranked_expanded_01/linked_baseline_519d289f.json",
+      "sha256": "e658e241d6479c36bc19e32c01b8f0902c4b20db87b7bf707fe807c7da94bbb1",
+      "bytes": 28024
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "status": "PEER_METADATA_SCHEMA_GUARD_CORRECTED_NO_COMPILER",
+  "initial_script": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/diagnostics/01_literal_record_schema_guard/final_check.py",
+    "sha256": "55ac1706a3fbdf4035be1de963329fde64ebce973f6732f739f67c2339ce872f",
+    "bytes": 9214
+  },
+  "initial_log": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/diagnostics/01_literal_record_schema_guard/final_check_run.log",
+    "sha256": "b943fc310da05a08f1c0f14e70d793ec0ba263cad655d8a066ada41fc550ddf4",
+    "bytes": 425
+  },
+  "initial_chunk": "b8b1d8",
+  "initial_exit": 1,
+  "boundary": "After127inventory/corepins,34source/ROM envelopes,479qualified outgoing records and27BSS/current linked extents. First target-literal record uses offset, not outgoing-record addend; wrong field lookup stopped before source projection.",
+  "correction": "Read actual target-literal offset field. All52 physical literal words and exact source/inverse/current-stage checks pass without author mutation or any compiler/native replay.",
+  "completion_session": 65239,
+  "completion_exit": 0,
+  "completion_log": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_independent_review8/final_check_run.log",
+    "sha256": "dbdeac7a2d902a9323994fa4db4768dccf929ea238ce66a05bf9386de905bb35",
+    "bytes": 116
+  },
+  "earlier_probe": "Initial direct-model schema probe expected root_receipt; actual Root_receipt read after the metadata-only KeyError, before any bodies. Blind proof and ten-receiver closure subsequently passed first execution.",
+  "compiler_native_DSD_Git_cache_or_production_actions": 0
+}

@@ -1,0 +1,17 @@
+{
+  "status": "OPERATIONAL_TSV_KIND_ONLY_CORRECTION",
+  "original": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/early_out.tsv",
+    "sha256": "d31f16b6e17890a4248366ead755ea87565628e25cd164ae6695c59dcf162fa2",
+    "bytes": 10793
+  },
+  "operational": {
+    "path": "build/research/names/naming-pass1/main_ranked_expanded_01/004_author_sdk/out.tsv",
+    "sha256": "0012847cbf519aadf0917267f241443b416e12ac12a3bea145099cb8f1ab8075",
+    "bytes": 10820
+  },
+  "Root_observation": "Root read-only names.py lint rejected bss TSV tag; actual tools read_rows accepts func/data only.",
+  "delta": "Exactly27 first-column bss\u2192data. Columns2..5,order,19aliaspairs,8holdrows unchanged.",
+  "physical_kind": "All27 remain configkind:bss/NOBITS. Generic operationaldata tag is not initialized-byte,type,extent or boundary change.",
+  "no_compiler_source_config_tool_change": true
+}

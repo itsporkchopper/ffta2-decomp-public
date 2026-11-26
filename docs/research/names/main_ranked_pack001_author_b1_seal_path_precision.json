@@ -1,0 +1,16 @@
+{
+  "status": "METADATA_ONLY_PATH_COMPLETION",
+  "original_helper": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/001_author_b1/seal.py",
+    "sha256": "62c492cd770e4e3701bdd72837dc80a92ff38df65595b6c76e4b6cdf71e5db7d"
+  },
+  "actual_chunk": "ec42ab",
+  "actual_exit_code": 1,
+  "stopped_at": "retained primary archive path check after complete namespace/source/projection checks",
+  "incorrect_path": "sdk_dgt_libdgt.a",
+  "actual_retained_path": "sdk_extra_13_reference/sdk_dgt_libdgt.a",
+  "ordinary_table_changed": false,
+  "completed_stage_bridge_and_projection_preserved": true,
+  "compiler_native_DSD_calls": 0,
+  "completion": "seal_completion.py only finishes primary pins/prose/inventory; no semantic/vector/source projection rerun"
+}
