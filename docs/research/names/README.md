@@ -795,8 +795,21 @@ and Wireless. [Depth storage review](ov003_depth_storage_01_verdict.json)
 
 Four Auction Sub files gained 41 scoped names covering the numeric
 windows, their descriptor and rectangle views, the progress-flag query,
-and the counter and flag list driver. Six saved bitfield bindings and
-other unclassified declarations keep their previous names. The review
+and the counter and flag list driver. The individual saved flag meanings
+remain open. The review
 verified all 158 identifier edits against the exact declaration map.
 [Scoped names](ov005_numeric_counter_scope_01_map.tsv)
 [Application receipt](ov005_numeric_counter_scope_01_root_apply.json)
+
+The EventScript pass names four opcode handlers for inventory adjustment,
+unit flags, animation waits and storing a filtered unit count. Seven
+other handlers and queries remain open pending stronger field evidence.
+[EventScript names](main_script_ops_01_accepted.tsv)
+[Open EventScript labels](main_script_ops_01_held.tsv)
+
+Three shared Auction accessors retrieve bidder records, progress counters
+and assignment-count weights. `MenuGraphics_QueueSubBgTilemapUpdate`
+queues the retained tilemap data at its current screen offset and
+normalizes the `-1` sentinel to zero. The review traced the four sub-BG
+screen transfer dispatch entries. [Shared names](main_auction_and_tilemap_01_accepted.tsv)
+[Application receipt](main_script_and_auction_01_root_apply.json)

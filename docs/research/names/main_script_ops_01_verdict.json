@@ -1,0 +1,972 @@
+{
+  "status": "PASS",
+  "scope": "EXACT_FOUR_MAIN_SCRIPT_OPCODE_ALIASES_SEVEN_HOLDS",
+  "map_sha256": "5a621dd3ee42a1ab94294e7982c2619153a505319a4c57256b481f530133b328",
+  "accepted_sha256": "933e0718f4b77ed4f596c0bf74b52f21e4b6e5a5ae8e47491d1c06c14313c38c",
+  "author_early_component_sha256": "3f19e0a57caaba24618de61a30150c6b69f788a14dc6bc3d70a07a5b8a852bea",
+  "accepted": 4,
+  "held": 7,
+  "fixes": [],
+  "names_changed": 0,
+  "reasons_changed": 0,
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_independent_review8/accepted.tsv",
+    "sha256": "933e0718f4b77ed4f596c0bf74b52f21e4b6e5a5ae8e47491d1c06c14313c38c",
+    "bytes": 1594
+  },
+  "held_table": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_independent_review8/held.tsv",
+    "sha256": "a90ceed26142d0d70a0635a4604e192f057bb73f8d28176bcbd6a38e18cd24e6",
+    "bytes": 1729
+  },
+  "initial_authority": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_independent_review8/initial_authority.json",
+    "sha256": "b7cbde1a1f3f584988c0535076ef731753684b9cea16a1324500a34a611f27e0",
+    "bytes": 16924
+  },
+  "models": [
+    {
+      "owner": "func_0209d890",
+      "source": {
+        "path": "src/main/func_0209d890.c",
+        "sha256": "757b078447e672d6a2932753859f195d70a79465507d6814939811e4f5ce395b",
+        "bytes": 314
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_native/receipt.json",
+        "sha256": "a575344de6763e109122b34a62ae4603931c77cce7370057aefce70b19a40c67"
+      },
+      "address": "0x209d890",
+      "original_code_bytes": 72,
+      "original_code_sha256": "8de0da213bbc468d454d06fde8a1f8d845cda333d00e7adbf7f0fc11a675cab3",
+      "qualified_outgoing": [
+        {
+          "site": "0x209d8b8",
+          "word": "0xebffcff5",
+          "kind": "arm_call",
+          "target": "EventScript_GetResult",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x209d8c8",
+          "word": "0xeb014ea2",
+          "kind": "arm_call",
+          "target": "Inventory_AdjustQuantity",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0209e918",
+      "source": {
+        "path": "src/main/func_0209e918.c",
+        "sha256": "4583363449ae381aa72e874208a3f623009b741feffd852791a312cf687a25a2",
+        "bytes": 386
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_native/receipt.json",
+        "sha256": "a575344de6763e109122b34a62ae4603931c77cce7370057aefce70b19a40c67"
+      },
+      "address": "0x209e918",
+      "original_code_bytes": 84,
+      "original_code_sha256": "19b55dfff35143564f9bb7e826ebdca75840866540b5adbca7288428b6f4fa25",
+      "qualified_outgoing": [
+        {
+          "site": "0x209e924",
+          "word": "0xebffd60d",
+          "kind": "arm_call",
+          "target": "Unit_ResolveSelector",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x209e930",
+          "word": "0xeb005938",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0209efd0",
+      "source": {
+        "path": "src/main/func_0209efd0.c",
+        "sha256": "6bea1a54c1161087d905a9e120b62f5187be0814e2cf8deb401f9ad3675fe41d",
+        "bytes": 423
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_native/receipt.json",
+        "sha256": "a575344de6763e109122b34a62ae4603931c77cce7370057aefce70b19a40c67"
+      },
+      "address": "0x209efd0",
+      "original_code_bytes": 96,
+      "original_code_sha256": "03ca73b61be710e1a19f85196771d2ea603b68c6bb891b79448fdacb9b2cebac",
+      "qualified_outgoing": [
+        {
+          "site": "0x209efdc",
+          "word": "0xebffd45f",
+          "kind": "arm_call",
+          "target": "Unit_ResolveSelector",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x209efe8",
+          "word": "0xeb00578a",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x209f00c",
+          "word": "0xeb005781",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0209f848",
+      "source": {
+        "path": "src/main/func_0209f848.c",
+        "sha256": "525703e621e60fa132fd55aa05583eeb07de88a7094dac37345dda10eec0bd0b",
+        "bytes": 360
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_native/receipt.json",
+        "sha256": "a575344de6763e109122b34a62ae4603931c77cce7370057aefce70b19a40c67"
+      },
+      "address": "0x209f848",
+      "original_code_bytes": 68,
+      "original_code_sha256": "64f21f22ebb61002fa6c22cc5ad67a269a478232f05d2d8d78f4243be0924c84",
+      "qualified_outgoing": [
+        {
+          "site": "0x209f854",
+          "word": "0xebffd241",
+          "kind": "arm_call",
+          "target": "Unit_ResolveSelector",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x209f85c",
+          "word": "0xeb00556d",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0209faa4",
+      "source": {
+        "path": "src/main/func_0209faa4.c",
+        "sha256": "7833a258d4dd6882a03c580d3930c84a6dbb11a239889d2f7f682f188fdae68c",
+        "bytes": 289
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_native/receipt.json",
+        "sha256": "a575344de6763e109122b34a62ae4603931c77cce7370057aefce70b19a40c67"
+      },
+      "address": "0x209faa4",
+      "original_code_bytes": 36,
+      "original_code_sha256": "e1a9196668ac0ac24939ba8090b7887247af6be8a7c3b4d3d0443fbc10b67bd2",
+      "qualified_outgoing": [
+        {
+          "site": "0x209fab0",
+          "word": "0xebffd1aa",
+          "kind": "arm_call",
+          "target": "Unit_ResolveSelector",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x209fab8",
+          "word": "0xebff3990",
+          "kind": "arm_call",
+          "target": "UnitActor_QueueAnimationWaitByUnit",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_0209fb6c",
+      "source": {
+        "path": "src/main/func_0209fb6c.c",
+        "sha256": "1143a599f0eab1fd8d15fed479d7f3c568e8ffb6a1d387518ec02f31c89d6458",
+        "bytes": 313
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_native/receipt.json",
+        "sha256": "a575344de6763e109122b34a62ae4603931c77cce7370057aefce70b19a40c67"
+      },
+      "address": "0x209fb6c",
+      "original_code_bytes": 68,
+      "original_code_sha256": "66aa384e4edc6786505322092e998f10bcb40f8e50d38706ecb2ddf35ac1f9ca",
+      "qualified_outgoing": [
+        {
+          "site": "0x209fb94",
+          "word": "0xeb006a06",
+          "kind": "arm_call",
+          "target": "Battle_CountUnitMatches",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x209fba4",
+          "word": "0xeb00c433",
+          "kind": "arm_call",
+          "target": "SaveData_SetByteVariable",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_02113738",
+      "source": {
+        "path": "src/main/func_02113738.c",
+        "sha256": "e144bf19d5ccee3cf11fe97691fa30ffce014ddc33b614ed8c2014866395a89e",
+        "bytes": 191
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_native/receipt.json",
+        "sha256": "a575344de6763e109122b34a62ae4603931c77cce7370057aefce70b19a40c67"
+      },
+      "address": "0x2113738",
+      "original_code_bytes": 24,
+      "original_code_sha256": "c2c323777d2d561369d518559d85f5e70bfd016491f99623de47e28f99250e36",
+      "qualified_outgoing": [
+        {
+          "site": "0x2113740",
+          "word": "0xebfe0286",
+          "kind": "arm_call",
+          "target": "Unit_ResolveSelector",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x2113748",
+          "word": "0xebfe85b2",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_02113750",
+      "source": {
+        "path": "src/main/func_02113750.c",
+        "sha256": "d8e77c5902cc1bf0c3a01406731694af7828286ce909940cbf3b97cc1945399a",
+        "bytes": 191
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_native/receipt.json",
+        "sha256": "a575344de6763e109122b34a62ae4603931c77cce7370057aefce70b19a40c67"
+      },
+      "address": "0x2113750",
+      "original_code_bytes": 24,
+      "original_code_sha256": "529ec961b1cf9856fdc30d47218e90a3254007e06380fc7dd56fb61b4e435a29",
+      "qualified_outgoing": [
+        {
+          "site": "0x2113758",
+          "word": "0xebfe0280",
+          "kind": "arm_call",
+          "target": "Unit_ResolveSelector",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x2113760",
+          "word": "0xebfe85ac",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_02113768",
+      "source": {
+        "path": "src/main/func_02113768.c",
+        "sha256": "a0c8939177bff5bffb3ef9e27de4c87498aaa80e188d0f0182713d7a11d194a4",
+        "bytes": 194
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_native/receipt.json",
+        "sha256": "a575344de6763e109122b34a62ae4603931c77cce7370057aefce70b19a40c67"
+      },
+      "address": "0x2113768",
+      "original_code_bytes": 24,
+      "original_code_sha256": "1fcda42fd56a895aede106a2e5b255e0f8c09bdfdb1550bf1cf0561d7dceb8e5",
+      "qualified_outgoing": [
+        {
+          "site": "0x2113770",
+          "word": "0xebfe027a",
+          "kind": "arm_call",
+          "target": "Unit_ResolveSelector",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x2113778",
+          "word": "0xebfe85a6",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_021137bc",
+      "source": {
+        "path": "src/main/func_021137bc.c",
+        "sha256": "0cbc72763d988ca24a2975bdc52a6c262ed4a328bc9f1183cbb7865a23e328b2",
+        "bytes": 214
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_native/receipt.json",
+        "sha256": "a575344de6763e109122b34a62ae4603931c77cce7370057aefce70b19a40c67"
+      },
+      "address": "0x21137bc",
+      "original_code_bytes": 24,
+      "original_code_sha256": "b286c511769de642f995d5e451d019046321eeb156b9ab58bdd2848a602d46c0",
+      "qualified_outgoing": [
+        {
+          "site": "0x21137c4",
+          "word": "0xebfe0265",
+          "kind": "arm_call",
+          "target": "Unit_ResolveSelector",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x21137cc",
+          "word": "0xebfe8714",
+          "kind": "arm_call",
+          "target": "Unit_GetBattleSlotProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "func_02113a70",
+      "source": {
+        "path": "src/main/func_02113a70.c",
+        "sha256": "0a3a57747b58eeca1a4401bd7b0add4aba2231dc2572799c0f71b1a1a2608b52",
+        "bytes": 218
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_native/receipt.json",
+        "sha256": "a575344de6763e109122b34a62ae4603931c77cce7370057aefce70b19a40c67"
+      },
+      "address": "0x2113a70",
+      "original_code_bytes": 24,
+      "original_code_sha256": "b6c225f360720dae1b8753f8d0379cc92033e9166d004096c8a89d080584f66e",
+      "qualified_outgoing": [
+        {
+          "site": "0x2113a78",
+          "word": "0xebfe01b8",
+          "kind": "arm_call",
+          "target": "Unit_ResolveSelector",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x2113a80",
+          "word": "0xebfe8667",
+          "kind": "arm_call",
+          "target": "Unit_GetBattleSlotProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "Unit_GetProperty",
+      "source": {
+        "path": "src/main/Unit_GetProperty.c",
+        "sha256": "42bfabd929469eb3ab115dee94891b4831d1a3b1337eb0033507184298fe55c5",
+        "bytes": 1810
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_support_native/receipt.json",
+        "sha256": "371e8133ab02ed7da2ebdeaf485419e8f0064209783cb99509b7689e9b2756cc"
+      },
+      "address": "0x20b4e18",
+      "original_code_bytes": 584,
+      "original_code_sha256": "b895f3e09fddf0ade7f36ff16d98b491b8c82e65004e7bffc80e67ff61d55652",
+      "qualified_outgoing": []
+    },
+    {
+      "owner": "Unit_GetBattleSlotProperty",
+      "source": {
+        "path": "src/main/Unit_GetBattleSlotProperty.c",
+        "sha256": "22d432ce0e4543df7d7e579efa5b76d9ddd5f7c6e4e636fe291c2ea75edc43ca",
+        "bytes": 297
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_support_native/receipt.json",
+        "sha256": "371e8133ab02ed7da2ebdeaf485419e8f0064209783cb99509b7689e9b2756cc"
+      },
+      "address": "0x20b5424",
+      "original_code_bytes": 48,
+      "original_code_sha256": "e25d390c189ac0f1af93c187b22d97ef52d86996482e06a638bcdea5f4151cf2",
+      "qualified_outgoing": [
+        {
+          "site": "0x20b543c",
+          "word": "0xebfffe75",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20b544c",
+          "word": "0xebffff89",
+          "kind": "arm_call",
+          "target": "BattleSlot_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "Battle_CountUnitMatches",
+      "source": {
+        "path": "src/main/Battle_CountUnitMatches.c",
+        "sha256": "2914aa3bd9b29b93f28c2223d5863ce1fbb605a81985055866b7635f2af2b87e",
+        "bytes": 2706
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_support_native/receipt.json",
+        "sha256": "371e8133ab02ed7da2ebdeaf485419e8f0064209783cb99509b7689e9b2756cc"
+      },
+      "address": "0x20ba3b4",
+      "original_code_bytes": 908,
+      "original_code_sha256": "12a7d7ae266136cdbc38d2aceda9d04c4734e9c851d9115b277f9a92cb83783b",
+      "qualified_outgoing": [
+        {
+          "site": "0x20ba3cc",
+          "word": "0xeb0009b0",
+          "kind": "arm_call",
+          "target": "BattleSlot_GetArray",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba408",
+          "word": "0xebffeb9a",
+          "kind": "arm_call",
+          "target": "BattleSlot_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba414",
+          "word": "0xebffea7f",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba434",
+          "word": "0xebffea77",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba460",
+          "word": "0xebffed46",
+          "kind": "arm_call",
+          "target": "Unit_TestFlagSafe",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba488",
+          "word": "0xebffed3c",
+          "kind": "arm_call",
+          "target": "Unit_TestFlagSafe",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba49c",
+          "word": "0xebffed37",
+          "kind": "arm_call",
+          "target": "Unit_TestFlagSafe",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba4b8",
+          "word": "0xebffed30",
+          "kind": "arm_call",
+          "target": "Unit_TestFlagSafe",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba4ec",
+          "word": "0xebffed23",
+          "kind": "arm_call",
+          "target": "Unit_TestFlagSafe",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba508",
+          "word": "0xebffea42",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba528",
+          "word": "0xebffea3a",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba554",
+          "word": "0xebffea2f",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba580",
+          "word": "0xebffea24",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba5a4",
+          "word": "0xeb000934",
+          "kind": "arm_call",
+          "target": "func_020bca7c",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba5c0",
+          "word": "0xebffea14",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba5e8",
+          "word": "0xebffea0a",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba608",
+          "word": "0xebffea02",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba630",
+          "word": "0xebffe9f8",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba664",
+          "word": "0xebffe9eb",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba684",
+          "word": "0xebffe9e3",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba6ac",
+          "word": "0xebffe9d9",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba6e4",
+          "word": "0xebffe9cb",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20ba704",
+          "word": "0xebffe9c3",
+          "kind": "arm_call",
+          "target": "Unit_GetProperty",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "UnitActor_QueueAnimationWaitByUnit",
+      "source": {
+        "path": "src/main/UnitActor_QueueAnimationWaitByUnit.c",
+        "sha256": "8450297237c63d954e6ac3c2bbb5cd89266075ed784d519f3eff360261d8954a",
+        "bytes": 394
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_support_native/receipt.json",
+        "sha256": "371e8133ab02ed7da2ebdeaf485419e8f0064209783cb99509b7689e9b2756cc"
+      },
+      "address": "0x206e100",
+      "original_code_bytes": 64,
+      "original_code_sha256": "f574508db99b6001951f3d8dd6300d28310256fe5d04b5312424bcfbc83e0b1c",
+      "qualified_outgoing": [
+        {
+          "site": "0x206e108",
+          "word": "0xebffe477",
+          "kind": "arm_call",
+          "target": "Battle_GetContext",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x206e118",
+          "word": "0xebffbdc2",
+          "kind": "arm_call",
+          "target": "UnitActor_FindByUnit",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x206e124",
+          "word": "0xebffe470",
+          "kind": "arm_call",
+          "target": "Battle_GetContext",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x206e138",
+          "word": "0xebffae88",
+          "kind": "arm_call",
+          "target": "UnitActor_QueueAnimationWait",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "Inventory_AdjustQuantity",
+      "source": {
+        "path": "src/main/Inventory_AdjustQuantity.c",
+        "sha256": "28e60226b8085c4296ee211ad42643378cdbd9b627ba287919dd74cb08c49451",
+        "bytes": 1558
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_support_native/receipt.json",
+        "sha256": "371e8133ab02ed7da2ebdeaf485419e8f0064209783cb99509b7689e9b2756cc"
+      },
+      "address": "0x20f1358",
+      "original_code_bytes": 316,
+      "original_code_sha256": "1717d429ce6e20d69595b2cb965751304dc73fd2fb3372a3add8c71e0a361f25",
+      "qualified_outgoing": [
+        {
+          "site": "0x20f139c",
+          "word": "0xebffffa4",
+          "kind": "arm_call",
+          "target": "func_020f1234",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        },
+        {
+          "site": "0x20f1480",
+          "word": "0xebffff87",
+          "kind": "arm_call",
+          "target": "func_020f12a4",
+          "target_module": "main",
+          "addend": 0,
+          "ambiguous": false
+        }
+      ]
+    },
+    {
+      "owner": "BattleSlot_GetProperty",
+      "source": {
+        "path": "src/main/BattleSlot_GetProperty.c",
+        "sha256": "f8d7e1a82a98210f0a5f6bdc8f08f1e27de07c93f587782d83ef6332e3c1feed",
+        "bytes": 1599
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_slot_native/receipt.json",
+        "sha256": "91ab9f6c151ecb760e96278bd9a9b625338bd47a699b934c36cd31db2664c5e9"
+      },
+      "address": "0x20b5278",
+      "original_code_bytes": 428,
+      "original_code_sha256": "4673bffc525e94ce45ed935b85a44ea749ef3abc9f4f739e5235fe4f956ce3dd",
+      "qualified_outgoing": []
+    }
+  ],
+  "original_qualified_outgoing": 54,
+  "opcode_and_value_table_assignments": [
+    {
+      "owner": "func_0209d890",
+      "table": "gEventScriptOpcodeHandlers",
+      "module": "main",
+      "index": "0x66",
+      "site": "0x211a4d8",
+      "target": "0x209d890",
+      "ambiguous": false
+    },
+    {
+      "owner": "func_0209e918",
+      "table": "gEventScriptOpcodeHandlers",
+      "module": "main",
+      "index": "0xb8",
+      "site": "0x211a620",
+      "target": "0x209e918",
+      "ambiguous": false
+    },
+    {
+      "owner": "func_0209efd0",
+      "table": "gEventScriptOpcodeHandlers",
+      "module": "main",
+      "index": "0xfe",
+      "site": "0x211a738",
+      "target": "0x209efd0",
+      "ambiguous": false
+    },
+    {
+      "owner": "func_0209f848",
+      "table": "gEventScriptOpcodeHandlers",
+      "module": "main",
+      "index": "0x14c",
+      "site": "0x211a870",
+      "target": "0x209f848",
+      "ambiguous": false
+    },
+    {
+      "owner": "func_0209faa4",
+      "table": "gEventScriptOpcodeHandlers",
+      "module": "main",
+      "index": "0x162",
+      "site": "0x211a8c8",
+      "target": "0x209faa4",
+      "ambiguous": false
+    },
+    {
+      "owner": "func_0209fb6c",
+      "table": "gEventScriptOpcodeHandlers",
+      "module": "main",
+      "index": "0x170",
+      "site": "0x211a900",
+      "target": "0x209fb6c",
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02113738",
+      "table": "gEventScriptValueQueries",
+      "module": "main",
+      "index": "0x2",
+      "site": "0x211b8e8",
+      "target": "0x2113738",
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02113750",
+      "table": "gEventScriptValueQueries",
+      "module": "main",
+      "index": "0x3",
+      "site": "0x211b8ec",
+      "target": "0x2113750",
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02113768",
+      "table": "gEventScriptValueQueries",
+      "module": "main",
+      "index": "0x4",
+      "site": "0x211b8f0",
+      "target": "0x2113768",
+      "ambiguous": false
+    },
+    {
+      "owner": "func_021137bc",
+      "table": "gEventScriptValueQueries",
+      "module": "main",
+      "index": "0x6",
+      "site": "0x211b8f8",
+      "target": "0x21137bc",
+      "ambiguous": false
+    },
+    {
+      "owner": "func_02113a70",
+      "table": "gEventScriptValueQueries",
+      "module": "main",
+      "index": "0x15",
+      "site": "0x211b934",
+      "target": "0x2113a70",
+      "ambiguous": false
+    }
+  ],
+  "animation_original_words": [
+    "0xe92d4038",
+    "0xe1a05000",
+    "0xe5d10002",
+    "0xebffd1aa",
+    "0xe1a04000",
+    "0xebff3990",
+    "0xe5854008",
+    "0xe3a0001c",
+    "0xe8bd8038"
+  ],
+  "animation_physical_operands": "MOVr4,r0 afterUnitResolve BL preservesr0 reaching waitBL;only afterward STRr4,[r5,#8],thenreturn1c. UnderdeclaredC untouched.",
+  "static_projection": {
+    "paths_examined": 7711,
+    "effects": [
+      {
+        "path": "config/usa/arm9/delinks.txt",
+        "before": "e3439856c758ad3669f78c97dda675f3b3e37616a8e1d67b0aa0b3b8b0e9b9b7",
+        "after": "e92fcb302c42b99d2f4eab286ca81d2250385d16b8bace613c8bb019d2742599",
+        "projected_path": "config/usa/arm9/delinks.txt",
+        "tokens": 4
+      },
+      {
+        "path": "config/usa/arm9/symbols.txt",
+        "before": "082498071b83ac7f3a386bd12ea17ecb0c3ecfb8255ab26169a77c8c1695f69b",
+        "after": "58c8d8f71e5903315d6f5e43095e4af8ae40dc7b6546412934b3ff0ef71ae844",
+        "projected_path": "config/usa/arm9/symbols.txt",
+        "tokens": 4
+      },
+      {
+        "path": "src/main/func_0209d890.c",
+        "before": "757b078447e672d6a2932753859f195d70a79465507d6814939811e4f5ce395b",
+        "after": "e8e599be86511e28f29d62911749b097f566a81ddbb904b321a0c5b57e3c1406",
+        "projected_path": "src/main/EventScript_AdjustInventoryQuantity.c",
+        "tokens": 1
+      },
+      {
+        "path": "src/main/func_0209e918.c",
+        "before": "4583363449ae381aa72e874208a3f623009b741feffd852791a312cf687a25a2",
+        "after": "ddf63b549965e9f63fbc9d07e0299c9d5ae826044c49ffc13d492afac18d2c6c",
+        "projected_path": "src/main/EventScript_OrUnitFlags.c",
+        "tokens": 1
+      },
+      {
+        "path": "src/main/func_0209faa4.c",
+        "before": "7833a258d4dd6882a03c580d3930c84a6dbb11a239889d2f7f682f188fdae68c",
+        "after": "aacb769a0699ba56c80001c1860df310ba4130d1f54a6568025836ca1b160f08",
+        "projected_path": "src/main/EventScript_QueueUnitAnimationWait.c",
+        "tokens": 1
+      },
+      {
+        "path": "src/main/func_0209fb6c.c",
+        "before": "1143a599f0eab1fd8d15fed479d7f3c568e8ffb6a1d387518ec02f31c89d6458",
+        "after": "de9c01a506ef5536d2a9b4c7237a407a328ace7255a183688031e3470b566c8c",
+        "projected_path": "src/main/EventScript_StoreMatchingUnitCount.c",
+        "tokens": 1
+      }
+    ],
+    "strict_inverse": true
+  },
+  "prior_direct_rows": [],
+  "evidence": {
+    "path": "build/research/names/naming-pass1/near_complete_round_01/main_script_independent_review8/evidence.md",
+    "sha256": "b07b9ea66b31cc2c552235faa797be8af7716b09ce2cd48ee7b806a256e9e547",
+    "bytes": 1650
+  },
+  "production_native_compiler_Git_cache_actions": 0,
+  "actual_application_or_gate_not_claimed": true
+}
