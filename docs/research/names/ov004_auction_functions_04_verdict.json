@@ -1,0 +1,66 @@
+{
+  "status": "PASS",
+  "decision": "APPROVED_EXACT13_NAMES_WITH_TWO_REASON_CORRECTIONS_AND_TWO_RETAINED_HOLDS",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/004_author_b1/final_metadata.json",
+    "sha256": "dd9d141aa409e9242b7e4a01b8a909efd2d756719d299149fc1b33ca7b836c4e",
+    "bytes": 3925
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/004_author_b1/inventory.tsv",
+    "sha256": "36a9fa56ef0345754de942dec5fce2fca5fbf9a07f7157f621764ad702e35be4",
+    "bytes": 26579
+  },
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/004_author_b1/out.tsv",
+    "sha256": "a7d3a5ab33538adbbc026ecce50262d9845085d2b9e453e5a58062c1b0c8f63a",
+    "bytes": 6434
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/004_independent_sdk/reviewed.tsv",
+    "sha256": "2c65bf8587ca8e8e9c242658ae739673e2bc5e04320af45506cda6d45eae1360",
+    "bytes": 6592
+  },
+  "accepted": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/004_independent_sdk/accepted.tsv",
+    "sha256": "c03f85afb90b42d7194e1c0bdcf356caa755ea2a1d0502c5f6492a68e39403f4",
+    "bytes": 5889
+  },
+  "held": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/004_independent_sdk/held.tsv",
+    "sha256": "a74e27ce87ca782ed95d88a0a4f1b437db82873d86eef77da00496af86436415",
+    "bytes": 703
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/004_independent_sdk/proofs.json",
+    "sha256": "889d6b91b0a6cf8700d67e93c9b9b8502d2c48dcbdbbb3690fa13ee496854f31",
+    "bytes": 126294
+  },
+  "mandatory_reason_precision": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/004_independent_sdk/reason_precision.json",
+    "sha256": "2eb91640765de6d50640cd3c905a4c8d6c2a3413984fd1a9d02f38a2be68fab1",
+    "bytes": 7162
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/004_independent_sdk/durable_requirements.json",
+    "sha256": "db0cdb2b165c7e28684899e4c870fdc158dc8a1c59261a70ae5c7ce3e8b82205",
+    "bytes": 9745
+  },
+  "research_only_closure": {
+    "owner": "func_ov004_0213cd34",
+    "new_name": "Auction_ResetBidderCountTransferState",
+    "approved": true,
+    "original_request": {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/004_author_b1/old_hold_closure_request.json",
+      "sha256": "4a38ff59354cb5d8fd75006669830ce2bfb644bea867840637d5502f13a8b5c5",
+      "bytes": 1083
+    },
+    "original_old_row_unchanged": true,
+    "canonical_revival": false
+  },
+  "keep": 13,
+  "hold": 2,
+  "name_fixes": 0,
+  "reason_fixes": 2,
+  "compiler_native_replays": 0
+}

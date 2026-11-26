@@ -1,0 +1,128 @@
+{
+  "status": "TWO_REASON_ONLY_CORRECTIONS_ALL_FIRST4_TUPLES_EXACT",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/004_author_b1/final_metadata.json",
+    "sha256": "dd9d141aa409e9242b7e4a01b8a909efd2d756719d299149fc1b33ca7b836c4e",
+    "bytes": 3925
+  },
+  "original_table": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/004_author_b1/out.tsv",
+    "sha256": "a7d3a5ab33538adbbc026ecce50262d9845085d2b9e453e5a58062c1b0c8f63a",
+    "bytes": 6434
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/004_independent_sdk/reviewed.tsv",
+    "sha256": "2c65bf8587ca8e8e9c242658ae739673e2bc5e04320af45506cda6d45eae1360",
+    "bytes": 6592
+  },
+  "exact_changes": [
+    {
+      "before": [
+        "func",
+        "func_ov004_021390e0",
+        "Auction_RunBidderSequenceWithSpriteContexts",
+        "keep",
+        "Sets the original capture/display control bit, optionally initializes bidder slots/configured counts/thresholds for literal message0xac21, resets scheduling, creates bidder sprite contexts, invokes the unchanged held coordinator, waits/releases the contexts and clears the control bit. Name covers the bounded resource lifecycle, not the inner policy/scene or success; preserve underdeclared callback operands and control-register behavior."
+      ],
+      "after": [
+        "func",
+        "func_ov004_021390e0",
+        "Auction_RunBidderSequenceWithSpriteContexts",
+        "keep",
+        "Sets the original literal bit0x8000 at hardware register0x04000304, optionally initializes bidder slots/configured counts/thresholds for literal message0xac21, resets scheduling, creates bidder sprite contexts, invokes the unchanged held coordinator, waits/releases the contexts and clears the control bit. Name covers the bounded resource lifecycle, not the inner policy/scene or success; preserve underdeclared callback operands and control-register behavior."
+      ]
+    },
+    {
+      "before": [
+        "func",
+        "func_ov004_0213a350",
+        "Auction_RunBidderStateIndicatorTask",
+        "keep",
+        "Requests the exact position-keyed textured indicator using the row key/raw state, waits for readiness or cancellation, optionally yields for the original delay and requests phase2/removal, then releases the entry and clears its tracked task word. Fresh complete visual receiver draws this keyed mode as a textured quad; preserve missing-key readiness, raw state selection, skip/cancel paths and failure behavior without an asset/emote category."
+      ],
+      "after": [
+        "func",
+        "func_ov004_0213a350",
+        "Auction_RunBidderStateIndicatorTask",
+        "keep",
+        "Requests the original position-keyed textured indicator using the row key/raw state, polls readiness or cancellation, optionally yields for the original delay and requests phase2, then invokes the final keyed helper to mark the matched visual entry for stopping and clears its tracked task word. The helper only sets byte+0xb8 bit2; later buffer/list freeing belongs to the visual task, and missing-key helper results remain ignored. Preserve raw state selection, skip/cancel paths, missing-key readiness and failure behavior; no asset/emote category or synchronous-free guarantee."
+      ]
+    }
+  ],
+  "mandatory_repeated_evidence_overrides": [
+    {
+      "owner": "func_ov004_021390e0",
+      "rule": "Only exact0x04000304 bit0x8000 set/clear is established; do not interpret capture/display hardware taxonomy."
+    },
+    {
+      "owner": "func_ov004_0213a350",
+      "rule": "Final same-key helper reaches72d0 which sets byte+b8 bit2 only; it requests stop. Buffer/list freeing is asynchronous in visual72e0 cleanup,not performed by final helper. This also qualifies repeated readiness/removal/release wording in original evidence."
+    }
+  ],
+  "fresh_stop_native": {
+    "owner": "func_020e72d0",
+    "source": {
+      "path": "src/main/func_020e72d0.c",
+      "sha256": "0b38eaccd896867dacc7ab8ba8cd1b1632787646edf54e1699e45666f0f23a77",
+      "bytes": 136
+    },
+    "receipt": {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/fourth_pack_stop_receiver/receipt.json",
+      "sha256": "82bc9b1935811ec5953647326d0e296b6e830bd4033bf844df1ad17a5366f256",
+      "bytes": 650
+    },
+    "native_record": {
+      "owner": "func_020e72d0",
+      "source_path": "src/main/func_020e72d0.c",
+      "source_sha256": "0b38eaccd896867dacc7ab8ba8cd1b1632787646edf54e1699e45666f0f23a77",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov004_auction_remaining_01/fourth_pack_stop_receiver/func_020e72d0.brief.txt",
+      "brief_sha256": "12fe872acccc06c69052d5e4a5d8408d100579bad103932d25f916c164c69ec0",
+      "exit_code": 0,
+      "matched": true
+    },
+    "log": {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/fourth_pack_stop_receiver/func_020e72d0.brief.txt",
+      "sha256": "12fe872acccc06c69052d5e4a5d8408d100579bad103932d25f916c164c69ec0",
+      "bytes": 555
+    },
+    "address": 34501328,
+    "bytes": 16,
+    "code_sha256": "65010ad45c4dd08de1dcd040e3a1ae5e46acfe41b2829c17ec8ccaf345bf84bc"
+  },
+  "full_wait_release_inherited_witness": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/004_author_b1/postseal_inherited_lifecycle_witness.json",
+    "sha256": "014d354065f34b4fbb4e9724be8f6a8a5298604fe80c75225055d81328c9aab8",
+    "bytes": 12792
+  },
+  "fresh_wait_release_native": {
+    "owner": "Auction_WaitAndReleaseBidderSpriteContexts",
+    "source": {
+      "path": "src/ov004/Auction_WaitAndReleaseBidderSpriteContexts.c",
+      "sha256": "6f1920ba250dabe75be2da71625729dda7ea18bbf94282d9e40b620cbc846d03",
+      "bytes": 1651
+    },
+    "receipt": {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/fourth_pack_wait_release/receipt.json",
+      "sha256": "848fc24356a8ec11d79332b0f8acd710508b2c02d5f95e95cc2140b3c1d45760",
+      "bytes": 737
+    },
+    "native_record": {
+      "owner": "Auction_WaitAndReleaseBidderSpriteContexts",
+      "source_path": "src/ov004/Auction_WaitAndReleaseBidderSpriteContexts.c",
+      "source_sha256": "6f1920ba250dabe75be2da71625729dda7ea18bbf94282d9e40b620cbc846d03",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov004_auction_remaining_01/fourth_pack_wait_release/Auction_WaitAndReleaseBidderSpriteContexts.brief.txt",
+      "brief_sha256": "8c55c3f9fcc4bf99ce483554d010db486a06c09ae4ad507a9c813480c76748d8",
+      "exit_code": 0,
+      "matched": true
+    },
+    "log": {
+      "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/fourth_pack_wait_release/Auction_WaitAndReleaseBidderSpriteContexts.brief.txt",
+      "sha256": "8c55c3f9fcc4bf99ce483554d010db486a06c09ae4ad507a9c813480c76748d8",
+      "bytes": 656
+    },
+    "address": 34841056,
+    "bytes": 228,
+    "code_sha256": "7623325686d97cae25939e2f9b81c5783cbb58211935b27cccc7c5ff040b20c7"
+  },
+  "author45_model_count_and137_original_inventory_unchanged": true
+}

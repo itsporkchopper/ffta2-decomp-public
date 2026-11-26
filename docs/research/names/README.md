@@ -572,3 +572,12 @@ edits passed token, Clang AST, and native match checks. See the
 The [Auction UI scope ROM gate](ov004_auction_ui_scope_01_full_gate.json)
 passed at `dc84129b`. All four source hashes and 385 linked data exports
 were verified on the byte-identical rebuilt ROM.
+
+The fourth OV004 Auction function pass names 13 operations for bidder
+results, textured indicators, effect creation, and count transfers. The
+review closes the earlier count-transfer reset hold and records the
+observed register bit and the separation between a stop request and
+later cleanup. Two candidates remain held. All 19 affected C files
+matched. See the [reviewed names](ov004_auction_functions_04_reviewed.tsv),
+[review precisions](ov004_auction_functions_04_reason_precision.json), and
+[application receipt](ov004_auction_functions_04_root_apply_receipt.json).

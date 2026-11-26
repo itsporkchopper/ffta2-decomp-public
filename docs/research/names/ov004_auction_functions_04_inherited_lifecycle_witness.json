@@ -1,0 +1,484 @@
+{
+  "status": "POSTSEAL_EXACT_INHERITED_FULL_SOURCE_SEMANTIC_NATIVE_WITNESS",
+  "original137_author_inventory": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/004_author_b1/inventory.tsv",
+    "sha256": "36a9fa56ef0345754de942dec5fce2fca5fbf9a07f7157f621764ad702e35be4",
+    "bytes": 26579
+  },
+  "original_author_metadata": {
+    "path": "build/research/names/naming-pass1/ov004_auction_remaining_01/packs/004_author_b1/final_metadata.json",
+    "sha256": "dd9d141aa409e9242b7e4a01b8a909efd2d756719d299149fc1b33ca7b836c4e",
+    "bytes": 3925
+  },
+  "owner": "Auction_WaitAndReleaseBidderSpriteContexts",
+  "old_id": "func_ov004_0213a1e0",
+  "current_complete_source": {
+    "path": "src/ov004/Auction_WaitAndReleaseBidderSpriteContexts.c",
+    "sha256": "6f1920ba250dabe75be2da71625729dda7ea18bbf94282d9e40b620cbc846d03",
+    "bytes": 1651
+  },
+  "exact_old_approved_scope_source": {
+    "path": "build/research/names/naming-pass1/auction_locals_02_proposed/src/ov004/Auction_WaitAndReleaseBidderSpriteContexts.c",
+    "sha256": "6f1920ba250dabe75be2da71625729dda7ea18bbf94282d9e40b620cbc846d03",
+    "bytes": 1651
+  },
+  "source_equal": true,
+  "old_scope_manifest": {
+    "path": "build/research/names/naming-pass1/auction_locals_02_manifest.json",
+    "sha256": "50f895c60ea9d39dcbe45716117049cab62230383b001f67f27993d786c4c78d",
+    "bytes": 13129
+  },
+  "exact_manifest_entry": {
+    "function_symbol": "Auction_WaitAndReleaseBidderSpriteContexts",
+    "path": "src/ov004/Auction_WaitAndReleaseBidderSpriteContexts.c",
+    "status": "changed",
+    "base_sha256": "c088db217ac686fe61a682e2a25a2b836780bc64fa323ab2bc9f6bfee0d9805f",
+    "proposed_sha256": "6f1920ba250dabe75be2da71625729dda7ea18bbf94282d9e40b620cbc846d03",
+    "renamed_bindings": 9,
+    "identifier_token_edits": 25,
+    "base_bytes": 1314,
+    "proposed_bytes": 1651
+  },
+  "independent_full_semantic_and_mechanical_proofs": {
+    "path": "build/research/names/naming-pass1/auction_locals_02_independent_proofs.json",
+    "sha256": "2143eb6d229f2919d8c61a01aa72d4264ab7c754340db1f9bd85f61817a1aa2c",
+    "bytes": 541837
+  },
+  "independent_scope_verdict": {
+    "path": "build/research/names/naming-pass1/auction_locals_02_independent_verdict.json",
+    "sha256": "fcac0766215b8594425ed8a27c6274abd6dad62aff42f5522ad40d8aed8ef955",
+    "bytes": 114416
+  },
+  "independent_mechanical_component": {
+    "path": "build/research/names/naming-pass1/auction_locals_02_independent_mechanical_current.json",
+    "sha256": "bd87ad60d18bc98e2bca1930baee11a400aae0f2739f42186a7439ae0e2a77f4",
+    "bytes": 296942
+  },
+  "exact_mechanical_model": {
+    "owner": "Auction_WaitAndReleaseBidderSpriteContexts",
+    "path": "src/ov004/Auction_WaitAndReleaseBidderSpriteContexts.c",
+    "base_sha256": "c088db217ac686fe61a682e2a25a2b836780bc64fa323ab2bc9f6bfee0d9805f",
+    "proposed_sha256": "6f1920ba250dabe75be2da71625729dda7ea18bbf94282d9e40b620cbc846d03",
+    "bindings": 9,
+    "identifier_edits": 25,
+    "complete_reference_edges": 43,
+    "complete_calls": 6,
+    "macro_reference_edges": 0,
+    "selected_macro_edits": 0,
+    "layout_numeric_rows": [
+      [
+        "0",
+        1,
+        null
+      ],
+      [
+        "0",
+        3,
+        null
+      ],
+      [
+        "",
+        1,
+        "[sizeof=4, align=4]"
+      ],
+      [
+        "0",
+        1,
+        null
+      ],
+      [
+        "0",
+        3,
+        null
+      ],
+      [
+        "4",
+        3,
+        null
+      ],
+      [
+        "8",
+        3,
+        null
+      ],
+      [
+        "12",
+        3,
+        null
+      ],
+      [
+        "",
+        1,
+        "[sizeof=16, align=4]"
+      ],
+      [
+        "0",
+        1,
+        null
+      ],
+      [
+        "0",
+        3,
+        null
+      ],
+      [
+        "4",
+        3,
+        null
+      ],
+      [
+        "8",
+        3,
+        null
+      ],
+      [
+        "",
+        1,
+        "[sizeof=12, align=4]"
+      ],
+      [
+        "0",
+        1,
+        null
+      ],
+      [
+        "0",
+        3,
+        null
+      ],
+      [
+        "12",
+        3,
+        null
+      ],
+      [
+        "",
+        1,
+        "[sizeof=16, align=4]"
+      ],
+      [
+        "0",
+        1,
+        null
+      ],
+      [
+        "0",
+        3,
+        null
+      ],
+      [
+        "2",
+        3,
+        null
+      ],
+      [
+        "4",
+        3,
+        null
+      ],
+      [
+        "5",
+        3,
+        null
+      ],
+      [
+        "6",
+        3,
+        null
+      ],
+      [
+        "8",
+        3,
+        null
+      ],
+      [
+        "",
+        1,
+        "[sizeof=12, align=4]"
+      ]
+    ],
+    "declaration_type_order_control_call_AST_reference_identity_invariant": true,
+    "all_unselected_declarations_unchanged": true,
+    "exact_lexical_inverse": true,
+    "edits": [
+      {
+        "offset": 172,
+        "proposed_offset": 172,
+        "old": "cb",
+        "new": "yieldCallback",
+        "declaration_offset": 172,
+        "declaration_ordinal": 25,
+        "role": "declaration",
+        "row": 104
+      },
+      {
+        "offset": 212,
+        "proposed_offset": 223,
+        "old": "a",
+        "new": "currentAnimationId",
+        "declaration_offset": 212,
+        "declaration_ordinal": 28,
+        "role": "declaration",
+        "row": 101
+      },
+      {
+        "offset": 223,
+        "proposed_offset": 251,
+        "old": "b",
+        "new": "requestedAnimationId",
+        "declaration_offset": 223,
+        "declaration_ordinal": 29,
+        "role": "declaration",
+        "row": 102
+      },
+      {
+        "offset": 267,
+        "proposed_offset": 314,
+        "old": "e",
+        "new": "contextHandle",
+        "declaration_offset": 267,
+        "declaration_ordinal": 33,
+        "role": "declaration",
+        "row": 103
+      },
+      {
+        "offset": 493,
+        "proposed_offset": 552,
+        "old": "arg",
+        "new": "task",
+        "declaration_offset": 493,
+        "declaration_ordinal": 41,
+        "role": "declaration",
+        "row": 105
+      },
+      {
+        "offset": 514,
+        "proposed_offset": 574,
+        "old": "q",
+        "new": "contextHandleFields",
+        "declaration_offset": 514,
+        "declaration_ordinal": 42,
+        "role": "declaration",
+        "row": 108
+      },
+      {
+        "offset": 525,
+        "proposed_offset": 603,
+        "old": "q2",
+        "new": "releaseHandleFields",
+        "declaration_offset": 525,
+        "declaration_ordinal": 43,
+        "role": "declaration",
+        "row": 109
+      },
+      {
+        "offset": 564,
+        "proposed_offset": 659,
+        "old": "cnt",
+        "new": "liveContextCount",
+        "declaration_offset": 564,
+        "declaration_ordinal": 46,
+        "role": "declaration",
+        "row": 107
+      },
+      {
+        "offset": 576,
+        "proposed_offset": 684,
+        "old": "e",
+        "new": "spriteStates",
+        "declaration_offset": 576,
+        "declaration_ordinal": 47,
+        "role": "declaration",
+        "row": 106
+      },
+      {
+        "offset": 633,
+        "proposed_offset": 752,
+        "old": "cnt",
+        "new": "liveContextCount",
+        "declaration_offset": 564,
+        "declaration_ordinal": 46,
+        "role": "reference",
+        "row": 107
+      },
+      {
+        "offset": 667,
+        "proposed_offset": 799,
+        "old": "e",
+        "new": "spriteStates",
+        "declaration_offset": 576,
+        "declaration_ordinal": 47,
+        "role": "reference",
+        "row": 106
+      },
+      {
+        "offset": 672,
+        "proposed_offset": 815,
+        "old": "e",
+        "new": "contextHandle",
+        "declaration_offset": 267,
+        "declaration_ordinal": 33,
+        "role": "member",
+        "row": 103
+      },
+      {
+        "offset": 680,
+        "proposed_offset": 835,
+        "old": "cnt",
+        "new": "liveContextCount",
+        "declaration_offset": 564,
+        "declaration_ordinal": 46,
+        "role": "reference",
+        "row": 107
+      },
+      {
+        "offset": 742,
+        "proposed_offset": 910,
+        "old": "q",
+        "new": "contextHandleFields",
+        "declaration_offset": 514,
+        "declaration_ordinal": 42,
+        "role": "reference",
+        "row": 108
+      },
+      {
+        "offset": 752,
+        "proposed_offset": 938,
+        "old": "e",
+        "new": "spriteStates",
+        "declaration_offset": 576,
+        "declaration_ordinal": 47,
+        "role": "reference",
+        "row": 106
+      },
+      {
+        "offset": 849,
+        "proposed_offset": 1046,
+        "old": "q",
+        "new": "contextHandleFields",
+        "declaration_offset": 514,
+        "declaration_ordinal": 42,
+        "role": "reference",
+        "row": 108
+      },
+      {
+        "offset": 928,
+        "proposed_offset": 1143,
+        "old": "q",
+        "new": "contextHandleFields",
+        "declaration_offset": 514,
+        "declaration_ordinal": 42,
+        "role": "reference",
+        "row": 108
+      },
+      {
+        "offset": 1044,
+        "proposed_offset": 1277,
+        "old": "cnt",
+        "new": "liveContextCount",
+        "declaration_offset": 564,
+        "declaration_ordinal": 46,
+        "role": "reference",
+        "row": 107
+      },
+      {
+        "offset": 1064,
+        "proposed_offset": 1310,
+        "old": "arg",
+        "new": "task",
+        "declaration_offset": 493,
+        "declaration_ordinal": 41,
+        "role": "reference",
+        "row": 105
+      },
+      {
+        "offset": 1069,
+        "proposed_offset": 1316,
+        "old": "cb",
+        "new": "yieldCallback",
+        "declaration_offset": 172,
+        "declaration_ordinal": 25,
+        "role": "member",
+        "row": 104
+      },
+      {
+        "offset": 1097,
+        "proposed_offset": 1355,
+        "old": "q2",
+        "new": "releaseHandleFields",
+        "declaration_offset": 525,
+        "declaration_ordinal": 43,
+        "role": "reference",
+        "row": 109
+      },
+      {
+        "offset": 1108,
+        "proposed_offset": 1383,
+        "old": "e",
+        "new": "spriteStates",
+        "declaration_offset": 576,
+        "declaration_ordinal": 47,
+        "role": "reference",
+        "row": 106
+      },
+      {
+        "offset": 1167,
+        "proposed_offset": 1453,
+        "old": "q2",
+        "new": "releaseHandleFields",
+        "declaration_offset": 525,
+        "declaration_ordinal": 43,
+        "role": "reference",
+        "row": 109
+      },
+      {
+        "offset": 1221,
+        "proposed_offset": 1524,
+        "old": "q2",
+        "new": "releaseHandleFields",
+        "declaration_offset": 525,
+        "declaration_ordinal": 43,
+        "role": "reference",
+        "row": 109
+      },
+      {
+        "offset": 1246,
+        "proposed_offset": 1566,
+        "old": "q2",
+        "new": "releaseHandleFields",
+        "declaration_offset": 525,
+        "declaration_ordinal": 43,
+        "role": "reference",
+        "row": 109
+      }
+    ]
+  },
+  "semantic_contract": {
+    "basis": "Counts live context handles,scans handle fields at offset8/stride12 for queue-empty,then reference-releases those actual handles and zeros them.",
+    "preserved_limits": "No direct-free guarantee;raw counters/loop order unchanged."
+  },
+  "actual_Root_postproposal_native_checks": {
+    "path": "build/research/names/naming-pass1/landing24_auction_checks.log",
+    "sha256": "4a7b3c9f6e4ccd3f92bb566422b30a00558f31777f8f376981d7ef91b03e2235",
+    "bytes": 2519
+  },
+  "actual_Root_native_MATCH_line": 40,
+  "Root_preedit_native_brief_manifest": {
+    "path": "build/research/names/naming-pass1/landing24_brief_manifest.json",
+    "sha256": "9fdc5d1618e2b096f9e4cbc938874ab6cb7bba323877f8890b0f93b39df47808",
+    "bytes": 3431
+  },
+  "Root_preedit27log": {
+    "path": "build/research/names/naming-pass1/auction_locals_02_root_briefs.log",
+    "sha256": "1809cbf82176d44a52975d28f3e1ad9ba2e35c89e636f2d1e3ceba81fbfb4a78",
+    "bytes": 16406
+  },
+  "canonical_exact_row": "func\tfunc_ov004_0213a1e0\tAuction_WaitAndReleaseBidderSpriteContexts\tfix\tCount nonzero bidder sprite handles,wait until each corresponding command queue is empty,release every nonzero context and clear its handle.",
+  "canonical_row_sha256": "2e26f5843bf27d8da9898db525ee12cceec486999daf09a03fc143329c1e876e",
+  "counts": "Inherited full-source witness is additional to the frozen45 models, not retroactively counted as an author fresh46th model or compile.",
+  "limits": [
+    "No source/native/compiler/cache/Git actions; no new body analysis needed to measure exact source/proof correspondence.",
+    "Reference-release is established; no direct-free/completion-success guarantee.",
+    "Original137 input files, table, model coverage and pending-review status unchanged."
+  ]
+}

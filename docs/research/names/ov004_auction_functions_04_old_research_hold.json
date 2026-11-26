@@ -1,0 +1,21 @@
+{
+  "status": "ONE_RESEARCH_ONLY_APPEND_CLOSURE_REQUEST_PENDING_PEER",
+  "owner": "func_ov004_0213cd34",
+  "old_exact_rows": [
+    {
+      "path": "docs/research/names/ov004_auction_helpers_09_author_b1_history_ad497f5c390a8dc9bab1b92ca05ed44d291fa471810a146c72cd4c942530c131_overlay_extra_02_unresolved.tsv",
+      "line": 6,
+      "row": "func\tfunc_ov004_0213cd34\t\tdrop\tClears bidder base counter,four flags and16 structured entries;the broader entry lifecycle/category remains unproved. No guessed coin/token/point effect name.",
+      "row_sha256": "ae694782fbfff5647af04cab739f68f8f793c4c72fedfb41845f88c2f773d6f8"
+    }
+  ],
+  "new_pair": [
+    "func",
+    "func_ov004_0213cd34",
+    "Auction_ResetBidderCountTransferState",
+    "keep"
+  ],
+  "stronger_proof": "Current complete37980/37b98 transfer producers, certified bidder-display completion and ae9c flush share the exact count/flag/16x16 entry domain. Neutral count-transfer-state naming does not assert the old unproved denomination/category.",
+  "preserve_all_old_rows": true,
+  "canonical_revivals_requested": 0
+}
