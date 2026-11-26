@@ -4,12 +4,12 @@ extern u8 *gClanPubWindow;
 
 u32 ClanPub_CanReadEntrySelectionResult(void)
 {
-    u32 s;
+    u32 state;
     if (gClanPubWindow == 0) {
         return 1;
     }
-    s = gClanPubWindow[0x7c];
-    switch (s) {
+    state = gClanPubWindow[0x7c];
+    switch (state) {
     case 3:
     case 0xe:
         return 1;

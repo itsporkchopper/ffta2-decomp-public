@@ -12,44 +12,44 @@ typedef struct {
     u32 g4 : 1;
     u32 gpad : 27;
     u16 h4c;
-    u8 b4e;
+    u8 textPanelId;
     u8 b4f;
-    u32 f50;
-} S;
+    u32 host;
+} MenuWidgetMessageIndexRequestStorage;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 func_020e5f60(void *p);
 extern void func_020e5354(void);
 
-u32 MenuWidget_SubmitMessageIndexRequest(u32 a, u32 sel, u16 h)
+u32 MenuWidget_SubmitMessageIndexRequest(u32 host, u32 mode, u16 h)
 {
-    S s;
-    u32 r;
-    MI_CpuFill8(&s, 0, 0x54);
-    s.f50 = a;
-    s.h4c = h;
-    s.b4e = 0x20;
-    MI_CpuFill8(&s, 0, 0x4c);
-    s.f24 = 0;
-    s.f4 = 3;
-    s.f8 = 3;
-    s.f10 = 2;
-    s.fc = 0;
-    s.f16 = 3;
-    s.f1a = 6;
-    s.f20 = 0;
-    s.f1b = 0;
-    s.g1 = 1;
-    s.g2 = 1;
-    s.g4 = 1;
-    switch (sel) {
+    MenuWidgetMessageIndexRequestStorage requestStorage;
+    u32 indexRequest;
+    MI_CpuFill8(&requestStorage, 0, 0x54);
+    requestStorage.host = host;
+    requestStorage.h4c = h;
+    requestStorage.textPanelId = 0x20;
+    MI_CpuFill8(&requestStorage, 0, 0x4c);
+    requestStorage.f24 = 0;
+    requestStorage.f4 = 3;
+    requestStorage.f8 = 3;
+    requestStorage.f10 = 2;
+    requestStorage.fc = 0;
+    requestStorage.f16 = 3;
+    requestStorage.f1a = 6;
+    requestStorage.f20 = 0;
+    requestStorage.f1b = 0;
+    requestStorage.g1 = 1;
+    requestStorage.g2 = 1;
+    requestStorage.g4 = 1;
+    switch (mode) {
     case 0:
-        s.f18 = 0x90;
+        requestStorage.f18 = 0x90;
         break;
     case 1:
-        s.f18 = 0x90;
+        requestStorage.f18 = 0x90;
         break;
     }
-    r = func_020e5f60(&s);
+    indexRequest = func_020e5f60(&requestStorage);
     func_020e5354();
-    return r;
+    return indexRequest;
 }
