@@ -4,7 +4,7 @@
 extern u8 *gAuction[];
 extern s32 _s32_div_f(s32 a, s32 b);
 extern u16 UiColor_Get(u32 a);
-extern void func_ov004_02135a80(u16 *a, u16 *b, u16 *c, s32 d, s32 e);
+extern void Auction_BlendPackedColors(u16 *a, u16 *b, u16 *c, s32 d, s32 e);
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020a42d0(u32 a, void *b, u32 c, s32 flag);
 
@@ -42,7 +42,7 @@ void Auction_DrawProgressGauge(u8 *self)
     }
     v0 = UiColor_Get(0x20);
     v1 = UiColor_Get(0x21);
-    func_ov004_02135a80(&v0, &v1, &v2, _s32_div_f((s32)((u32)r6 << 8), r8), 2);
+    Auction_BlendPackedColors(&v0, &v1, &v2, _s32_div_f((s32)((u32)r6 << 8), r8), 2);
     r6 = _s32_div_f((s32)((u32)r6 * 5), r8);
     if (r6 > 5) r6 = 5;
     MI_CpuFill8(&s, 0, 0x20);

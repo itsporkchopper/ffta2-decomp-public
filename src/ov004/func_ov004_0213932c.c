@@ -38,7 +38,7 @@ extern void func_ov004_0213cda0(void);
 extern void UiObj_RequestDestroy(int);
 extern int UiObj_TestRegistryAbsence(int);
 extern void Auction_DestroyListedUiObjects(void);
-extern void func_ov004_02136634(int);
+extern void Auction_LoadRecordProgressThresholds(int);
 extern void func_ov004_021381f0(void);
 extern void func_ov004_02138288(void);
 extern void func_ov004_0213864c(void);
@@ -152,7 +152,7 @@ done:
         o->fn(1);
     }
     Auction_DestroyListedUiObjects();
-    func_ov004_02136634(data_021318a6);
+    Auction_LoadRecordProgressThresholds(data_021318a6);
     gAuction.p[0x96c] = 0;
     gAuction.p[0x96d] = 0;
     gAuction.p[0x96e] = 0;

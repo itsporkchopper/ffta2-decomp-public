@@ -4,7 +4,7 @@
 #pragma opt_propagation off
 
 
-void func_ov004_02135a80(u16 *a, u16 *b, u16 *dst, u32 w, int n)
+void Auction_BlendPackedColors(u16 *a, u16 *b, u16 *dst, u32 w, int n)
 {
     int i;
     u16 pa, pb;

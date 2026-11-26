@@ -9,7 +9,7 @@ extern void Auction_ResetBidderSpriteStates(void);
 extern int func_020e8b6c(void);
 extern int UnitData_GetProperty(int, int, int);
 extern u32 Auction_CreateSpriteContext(u32, u32);
-extern void func_ov004_0213398c(u32, int, int, int);
+extern void Auction_SetSpriteProjectedPosition(u32, int, int, int);
 extern void Auction_QueueSpriteAnimationCommand(u32, int, int, int, int);
 extern int Auction_IsSpriteCommandQueueEmpty(u32);
 
@@ -44,7 +44,7 @@ b1:
     }
     rb = Auction_CreateSpriteContext((u16)rb, (u16)ra);
     spriteStates[(u32)i].contextHandle = rb;
-    func_ov004_0213398c(rb, (s16)y, 0x94, -100);
+    Auction_SetSpriteProjectedPosition(rb, (s16)y, 0x94, -100);
     Auction_QueueSpriteAnimationCommand(rb, spriteState->currentAnimationId, 2, 0, 1);
     y = (s32)((u32)y + 0x30u);
     i++;

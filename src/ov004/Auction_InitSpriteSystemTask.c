@@ -2,7 +2,7 @@
 extern void Auction_AllocateSpriteReadBuffer(s32);
 extern void Auction_AllocateSpritePrimaryBuffer(s32);
 extern void Auction_AllocateSpriteWorkBuffer(s32);
-extern void func_ov004_02133090(void);
+extern void Auction_NoOpSpritePositionUpdate(void);
 extern void Auction_AllocateSpriteTexture(s32);
 extern void Auction_AllocateSpritePalette(s32);
 extern void Auction_FreeSpriteTexture(const char *, ...);
@@ -19,7 +19,7 @@ void Auction_InitSpriteSystemTask(u8 *task) {
     SpriteResource_InitCacheBlocking(spriteSystem, task, Auction_AllocateSpritePrimaryBuffer, Auction_AllocateSpriteWorkBuffer, Auction_AllocateSpriteReadBuffer);
     SpriteAnim_InitManager(spriteSystem + 0x1ec + 0x3c00, spriteSystem);
     *(u32 *)(spriteSystem + 0x9000 + 0xd94) |= 4;
-    *(void **)(spriteSystem + 0x9000 + 0xda0) = func_ov004_02133090;
+    *(void **)(spriteSystem + 0x9000 + 0xda0) = Auction_NoOpSpritePositionUpdate;
     *(void **)(spriteSystem + 0x9000 + 0xda4) = Auction_AllocateSpriteTexture;
     *(void **)(spriteSystem + 0x9000 + 0xda8) = Auction_AllocateSpritePalette;
     *(void **)(spriteSystem + 0x9000 + 0xdac) = Auction_FreeSpriteTexture;

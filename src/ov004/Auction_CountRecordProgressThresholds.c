@@ -1,6 +1,6 @@
 #include "types.h"
 extern u8 *gAuction[];
-s32 func_ov004_021368bc(s32 i)
+s32 Auction_CountRecordProgressThresholds(s32 i)
 {
     u8 *p;
     s32 n = 0;

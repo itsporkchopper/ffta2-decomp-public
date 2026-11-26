@@ -1,7 +1,7 @@
 #include "types.h"
 #pragma opt_lifetimes off
 
-extern s32 func_ov004_021365fc(s32 a);
+extern s32 Auction_ScaleProgressThresholdPercentage(s32 a);
 
 typedef struct {
     u8 pad0[0x64];
@@ -14,21 +14,21 @@ typedef struct {
 typedef struct { u32 a; u32 b; S *p; } GG;
 extern GG gAuction;
 
-void func_ov004_02136634(s32 idx)
+void Auction_LoadRecordProgressThresholds(s32 idx)
 {
     s32 n;
     s32 v;
     s32 i;
     u8 *e = *(u8 **)((u8 *)gAuction.p + 0x954) + (u32)idx * 0x1c;
     gAuction.p->f64 = *(u16 *)(e + 8);
-    gAuction.p->d0[0] = func_ov004_021365fc(e[0xa]);
-    gAuction.p->d0[1] = func_ov004_021365fc(e[0xb]);
-    gAuction.p->d0[2] = func_ov004_021365fc(e[0xc]);
-    gAuction.p->d0[3] = func_ov004_021365fc(e[0xd]);
-    gAuction.p->d0[4] = func_ov004_021365fc(e[0xe]);
-    gAuction.p->d0[5] = func_ov004_021365fc(e[0xf]);
-    gAuction.p->d0[6] = func_ov004_021365fc(e[0x10]);
-    gAuction.p->d0[7] = func_ov004_021365fc(e[0x11]);
+    gAuction.p->d0[0] = Auction_ScaleProgressThresholdPercentage(e[0xa]);
+    gAuction.p->d0[1] = Auction_ScaleProgressThresholdPercentage(e[0xb]);
+    gAuction.p->d0[2] = Auction_ScaleProgressThresholdPercentage(e[0xc]);
+    gAuction.p->d0[3] = Auction_ScaleProgressThresholdPercentage(e[0xd]);
+    gAuction.p->d0[4] = Auction_ScaleProgressThresholdPercentage(e[0xe]);
+    gAuction.p->d0[5] = Auction_ScaleProgressThresholdPercentage(e[0xf]);
+    gAuction.p->d0[6] = Auction_ScaleProgressThresholdPercentage(e[0x10]);
+    gAuction.p->d0[7] = Auction_ScaleProgressThresholdPercentage(e[0x11]);
     gAuction.p->cc = 0;
     i = 0;
     goto c1;

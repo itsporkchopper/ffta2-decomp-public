@@ -4,7 +4,7 @@
     .data       start:0x0213de00 end:0x0213e0c0 kind:data align:32
     .bss        start:0x0213e0c0 end:0x0213e0e0 kind:bss align:32
 
-src/ov004/func_ov004_021365fc.c:
+src/ov004/Auction_ScaleProgressThresholdPercentage.c:
     complete
     .text       start:0x021365fc end:0x02136634
 
@@ -72,15 +72,15 @@ src/ov004/func_ov004_02139824.c:
     complete
     .text       start:0x02139824 end:0x02139840
 
-src/ov004/func_ov004_02137980.c:
+src/ov004/Auction_BeginBidderSlotCountTransfer.c:
     complete
     .text       start:0x02137980 end:0x02137a78
 
-src/ov004/func_ov004_021368bc.c:
+src/ov004/Auction_CountRecordProgressThresholds.c:
     complete
     .text       start:0x021368bc end:0x02136940
 
-src/ov004/func_ov004_02136940.c:
+src/ov004/Auction_CountRemainingProgressThresholds.c:
     complete
     .text       start:0x02136940 end:0x021369a4
 
@@ -140,7 +140,7 @@ src/ov004/Auction_FindCurrentBidderIndex.c:
     complete
     .text       start:0x02134750 end:0x02134798
 
-src/ov004/func_ov004_02137b98.c:
+src/ov004/Auction_ApplyBidderSlotCountTransfer.c:
     complete
     .text       start:0x02137b98 end:0x02137c34
 
@@ -252,11 +252,11 @@ src/ov004/Auction_IsSpriteCommandQueueEmpty.c:
     complete
     .text       start:0x02133978 end:0x0213398c
 
-src/ov004/func_ov004_0213398c.c:
+src/ov004/Auction_SetSpriteProjectedPosition.c:
     complete
     .text       start:0x0213398c end:0x0213399c
 
-src/ov004/func_ov004_0213399c.c:
+src/ov004/Auction_SetSpritePolygonId.c:
     complete
     .text       start:0x0213399c end:0x021339a4
 
@@ -516,7 +516,7 @@ src/ov004/func_ov004_0213a350.c:
     complete
     .text       start:0x0213a350 end:0x0213a468
 
-src/ov004/func_ov004_02136a60.c:
+src/ov004/Auction_CreateTextureFromMemory.c:
     complete
     .text       start:0x02136a60 end:0x02136ad8
 
@@ -536,7 +536,7 @@ src/ov004/Auction_HandleRoundExitChoiceInput.c:
     complete
     .text       start:0x0213cb64 end:0x0213cd34
 
-src/ov004/func_ov004_02136634.c:
+src/ov004/Auction_LoadRecordProgressThresholds.c:
     complete
     .text       start:0x02136634 end:0x021368bc
 
@@ -610,7 +610,7 @@ src/ov004/Auction_HandleScriptCommand.c:
     complete
     .text       start:0x02134948 end:0x021355c8
 
-src/ov004/func_ov004_02133090.c:
+src/ov004/Auction_NoOpSpritePositionUpdate.c:
     complete
     .text       start:0x02133090 end:0x02133094
 
@@ -622,7 +622,7 @@ src/ov004/Auction_HandleBidderDisplayMessage.c:
     complete
     .text       start:0x02135ca4 end:0x02136420
 
-src/ov004/func_ov004_02135a80.c:
+src/ov004/Auction_BlendPackedColors.c:
     complete
     .text       start:0x02135a80 end:0x02135b34
 

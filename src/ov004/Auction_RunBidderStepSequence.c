@@ -8,7 +8,7 @@ extern int func_020e8b6c(void);
 extern void func_ov004_0213ae9c(void);
 extern int _s32_div_f(int, int);
 extern void Auction_SnapshotBidderSlotValues(void);
-extern void func_ov004_02137b98(int, int);
+extern void Auction_ApplyBidderSlotCountTransfer(int, int);
 extern void Auction_UpdateRankMatchedBidderRequests(int, void *);
 extern void Auction_WriteBidderSlotTilemap(void);
 extern void func_ov004_02133fb8(int);
@@ -39,7 +39,7 @@ void Auction_RunBidderStepSequence(A *arg, int b)
         i = 1;
         goto cond;
 body:
-        func_ov004_02137b98(i, (s8) * (u32 *)(gAuction.p + i * 4 + 0x68));
+        Auction_ApplyBidderSlotCountTransfer(i, (s8) * (u32 *)(gAuction.p + i * 4 + 0x68));
         i++;
 cond:
         if (i < func_020e8b6c()) goto body;

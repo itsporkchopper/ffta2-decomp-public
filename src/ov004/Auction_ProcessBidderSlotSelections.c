@@ -3,7 +3,7 @@
 typedef struct { u32 a; u32 b; u8 *p; } G;
 extern G gAuction;
 extern int func_020e8b6c(void);
-extern void func_ov004_02137980(int, int);
+extern void Auction_BeginBidderSlotCountTransfer(int, int);
 
 #define SLOT(i) (*(s32 *)(gAuction.p + (i) * 4 + 0x68))
 
@@ -17,7 +17,7 @@ void Auction_ProcessBidderSlotSelections(S *S_)
     i = 0;
     goto cond;
 body:
-    func_ov004_02137980(i, (s8)SLOT(i));
+    Auction_BeginBidderSlotCountTransfer(i, (s8)SLOT(i));
     if (i == 0) {
         switch (SLOT(i)) {
         case 0: INC(0); break;

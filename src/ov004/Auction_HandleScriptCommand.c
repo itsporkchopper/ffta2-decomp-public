@@ -22,8 +22,8 @@ extern void Auction_BuildBidderOrderWithSlotTies(void);
 extern s32 Auction_FindBidderOrderTieStart(s32 a);
 extern s32 Auction_FindBidderOrderIndex(s32 a);
 extern void Auction_BuildBidderOrderWithRandomTies(void);
-extern s32 func_ov004_02136940(void);
-extern s32 func_ov004_021368bc(s32 a);
+extern s32 Auction_CountRemainingProgressThresholds(void);
+extern s32 Auction_CountRecordProgressThresholds(s32 a);
 extern s32 Auction_FindCurrentBidderIndex(void);
 extern s32 Auction_FindLastActiveBidderSlot(s32 a);
 extern s32 Auction_IsBidderSlotActive(s32 a, s32 b);
@@ -280,10 +280,10 @@ consume_cond:
             *(s32 *)(self + 0x208) = *(s32 *)(Q + 0xcc) - *(s8 *)(Q + 0x96d);
             break;
         case 3:
-            *(s32 *)(self + 0x208) = func_ov004_02136940();
+            *(s32 *)(self + 0x208) = Auction_CountRemainingProgressThresholds();
             break;
         case 4:
-            *(s32 *)(self + 0x208) = func_ov004_021368bc(b1);
+            *(s32 *)(self + 0x208) = Auction_CountRecordProgressThresholds(b1);
             break;
         case 5:
             r2 = 0;
