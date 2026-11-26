@@ -1,5 +1,5 @@
 #include "types.h"
-s32 func_02066d94(u32 *pa, u32 *pb)
+s32 UnitList_ComparePresence(u32 *pa, u32 *pb)
 {
     u32 a = *pa;
     u32 b = *pb;

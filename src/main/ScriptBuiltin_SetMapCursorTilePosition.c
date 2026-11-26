@@ -2,7 +2,7 @@
 extern void ScriptVm_ReadArguments(void *, const void *, ...);
 extern void MapCursor_SetTilePosition(u32, u32);
 extern const u8 data_0211c4e0[];
-s32 func_02068af0(void *self)
+s32 ScriptBuiltin_SetMapCursorTilePosition(void *self)
 {
     u32 a;
     u32 b;

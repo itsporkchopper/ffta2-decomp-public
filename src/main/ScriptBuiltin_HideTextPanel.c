@@ -4,7 +4,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 extern const char data_0211c5f8[];
 extern void UiTextPanel_HideById(s32);
-s32 func_0206a70c(S *s)
+s32 ScriptBuiltin_HideTextPanel(S *s)
 {
     s32 a;
     ScriptVm_ReadArguments(s, data_0211c5f8, &a);

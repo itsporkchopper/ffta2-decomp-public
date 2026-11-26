@@ -8276,7 +8276,7 @@ src/main/func_02066d34.c:
     complete
     .text       start:0x02066d34 end:0x02066d94
 
-src/main/func_02066d94.c:
+src/main/UnitList_ComparePresence.c:
     complete
     .text       start:0x02066d94 end:0x02066dc8
 
@@ -8292,7 +8292,7 @@ src/main/func_02068aa4.c:
     complete
     .text       start:0x02068aa4 end:0x02068af0
 
-src/main/func_02068af0.c:
+src/main/ScriptBuiltin_SetMapCursorTilePosition.c:
     complete
     .text       start:0x02068af0 end:0x02068b2c
 
@@ -8300,7 +8300,7 @@ src/main/func_02068b2c.c:
     complete
     .text       start:0x02068b2c end:0x02068b60
 
-src/main/func_02068b60.c:
+src/main/ScriptBuiltin_FindUnitAtTile.c:
     complete
     .text       start:0x02068b60 end:0x02068bb0
 
@@ -8448,7 +8448,7 @@ src/main/func_020672fc.c:
     complete
     .text       start:0x020672fc end:0x02067370
 
-src/main/func_020691c4.c:
+src/main/ScriptBuiltin_ApplyUnitActorDirectionAndPlacement.c:
     complete
     .text       start:0x020691c4 end:0x020691e8
 
@@ -8488,7 +8488,7 @@ src/main/func_020694d4.c:
     complete
     .text       start:0x020694d4 end:0x02069508
 
-src/main/func_02069508.c:
+src/main/ScriptBuiltin_SetUnitSelectionEnabled.c:
     complete
     .text       start:0x02069508 end:0x0206952c
 
@@ -8592,7 +8592,7 @@ src/main/func_02069ca4.c:
     complete
     .text       start:0x02069ca4 end:0x02069cbc
 
-src/main/func_0206a370.c:
+src/main/ScriptBuiltin_CreateTwoNumberWindow.c:
     complete
     .text       start:0x0206a370 end:0x0206a3ac
 
@@ -8616,7 +8616,7 @@ src/main/func_0206a674.c:
     complete
     .text       start:0x0206a674 end:0x0206a70c
 
-src/main/func_0206a70c.c:
+src/main/ScriptBuiltin_HideTextPanel.c:
     complete
     .text       start:0x0206a70c end:0x0206a730
 
@@ -8712,7 +8712,7 @@ src/main/func_0206b1f8.c:
     complete
     .text       start:0x0206b1f8 end:0x0206b21c
 
-src/main/func_0206b334.c:
+src/main/ScriptBuiltin_GetUiActivityMask.c:
     complete
     .text       start:0x0206b334 end:0x0206b34c
 
@@ -8732,7 +8732,7 @@ src/main/func_0206b474.c:
     complete
     .text       start:0x0206b474 end:0x0206b47c
 
-src/main/func_0206b21c.c:
+src/main/ScriptBuiltin_SetTextPanelNormalBrightness.c:
     complete
     .text       start:0x0206b21c end:0x0206b250
 
@@ -10480,7 +10480,7 @@ src/main/func_0208a324.c:
     complete
     .text       start:0x0208a324 end:0x0208a340
 
-src/main/func_0208a340.c:
+src/main/EventScript_IsQueueCountNonzero.c:
     complete
     .text       start:0x0208a340 end:0x0208a358
 
@@ -13052,7 +13052,7 @@ src/main/func_0209ebd8.c:
     complete
     .text       start:0x0209ebd8 end:0x0209ec04
 
-src/main/func_0209ec04.c:
+src/main/EventScript_OpWriteSavedThreeBitValue.c:
     complete
     .text       start:0x0209ec04 end:0x0209ec2c
 
@@ -13068,7 +13068,7 @@ src/main/func_0209eca8.c:
     complete
     .text       start:0x0209eca8 end:0x0209ecb8
 
-src/main/func_0209ece4.c:
+src/main/EventScript_OpAddClampedSavedValue.c:
     complete
     .text       start:0x0209ece4 end:0x0209ed08
 
@@ -15626,7 +15626,7 @@ src/main/func_020c225c.c:
     complete
     .text       start:0x020c225c end:0x020c2368
 
-src/main/func_020c2368.c:
+src/main/ScriptBuiltin_GetDirectionFromDelta.c:
     complete
     .text       start:0x020c2368 end:0x020c23b4
 
@@ -16870,7 +16870,7 @@ src/main/UnitActorAfterimage_Update.c:
     complete
     .text       start:0x020d73f0 end:0x020d75b0
 
-src/main/func_020d9070.c:
+src/main/BattleScriptNative_QueueUnitActorCommand0B.c:
     complete
     .text       start:0x020d9070 end:0x020d90a4
 
@@ -21334,7 +21334,7 @@ src/main/func_02114560.c:
     complete
     .text       start:0x02114560 end:0x021145a0
 
-src/main/func_021138f0.c:
+src/main/EventScript_ReadRandomStockItemForText.c:
     complete
     .text       start:0x021138f0 end:0x02113908
 
@@ -21342,7 +21342,7 @@ src/main/func_021145a0.c:
     complete
     .text       start:0x021145a0 end:0x0211460c
 
-src/main/func_02113908.c:
+src/main/EventScript_ReadReverseIndexedStockItemForText.c:
     complete
     .text       start:0x02113908 end:0x02113920
 

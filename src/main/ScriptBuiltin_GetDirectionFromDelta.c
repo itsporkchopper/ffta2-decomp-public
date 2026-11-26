@@ -4,7 +4,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 
 extern const char data_0211d47c[];
 extern s32 Dir_FromDelta(s8, s8);
-s32 func_020c2368(S *s)
+s32 ScriptBuiltin_GetDirectionFromDelta(S *s)
 {
     s32 a, b;
     ScriptVm_ReadArguments(s, data_0211d47c, &a, &b);

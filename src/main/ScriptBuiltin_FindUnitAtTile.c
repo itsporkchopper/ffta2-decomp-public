@@ -3,7 +3,7 @@ extern u8 *Battle_GetContext(void);
 extern void ScriptVm_ReadArguments(void *, const void *, ...);
 extern u32 UnitActor_FindUnitAtTile(u8 *, u8, u8);
 extern const u8 data_0211c4ec[];
-s32 func_02068b60(u8 *self)
+s32 ScriptBuiltin_FindUnitAtTile(u8 *self)
 {
     u32 a;
     u32 b;

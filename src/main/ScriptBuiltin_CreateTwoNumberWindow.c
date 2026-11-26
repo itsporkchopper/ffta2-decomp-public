@@ -4,7 +4,7 @@ extern void ScriptVm_ReadArguments(void *, const char *, ...);
 extern s32 Battle_GetContext(void);
 extern const char data_0211c5cc[];
 extern void func_020dfd10(s32, s32);
-s32 func_0206a370(S *s)
+s32 ScriptBuiltin_CreateTwoNumberWindow(S *s)
 {
     s32 a, b;
     ScriptVm_ReadArguments(s, data_0211c5cc, &a, &b);
