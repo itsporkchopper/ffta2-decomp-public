@@ -1073,3 +1073,10 @@ and global identifier changes.
 [Scope map](ov007_resources_01_scope_map.tsv)
 [Scope review](ov007_resources_01_scope_verdict.json)
 [Application receipt](ov007_resources_01_alias_apply.json)
+
+The ROM build at `06f3f1d8` matches the original byte for byte. The gate
+verified 52 source hashes, 17 function extents, and 503 tracked data
+exports. The scope inventory counted 11,327 primary bindings in 76 maps.
+The source bridge pins both split consumers after the resource aliases.
+[ROM verification](ov007_resources_01_full_gate.json)
+[Split consumer source bridge](ov007_resources_01_boundary_source_bridge.json)

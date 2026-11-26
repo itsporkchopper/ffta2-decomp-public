@@ -1,0 +1,20 @@
+{
+  "head": "06f3f1d8f54320530dfebc9f0a28c881e98a3198",
+  "previous_head": "0c461fa7d8b6d63682d558095c6ba9cb63b2bfc0",
+  "contract_sha256": "42ff9a79076c8981e9d22de3358e30379ceafb481d5ba18bf30e8faa85ecb5cd",
+  "alias_receipt_sha256": "b408b6096a0e8750fa82540f4c3b5ee82d3bfb1c7a819f8338ffbca6d55641cd",
+  "sources": [
+    {
+      "source": "src/ov007/MenuWidget_DrawUnitPreviewListRow.c",
+      "before": "87302792c33cf895fae48a839688f9c0037fcd70276578c17696ec762fd90105",
+      "after": "87302792c33cf895fae48a839688f9c0037fcd70276578c17696ec762fd90105",
+      "changed": false
+    },
+    {
+      "source": "src/ov007/MenuWidget_HandleContentListsMessage.c",
+      "before": "c6d84061a74f3d31a4a699dcab8e217002d9035cadb2274b6378a3ca60280d52",
+      "after": "be3fb517f817186c10f18e90e472f89915087b02cf212a77488155c5a8dad89c",
+      "changed": true
+    }
+  ]
+}

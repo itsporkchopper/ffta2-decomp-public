@@ -3,29 +3,29 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main 0c461fa7 landed 17 OV007 functions, four split data names and
-134 scoped names. The ROM gate verified 44 sources, 17 function extents
-and 487 data exports (d4c89bc4). All 7626 functions and 1508502 code bytes
-match. Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
+Latest main 06f3f1d8 landed 17 OV007 functions, 10 data names and
+119 scoped names. The ROM gate verified 52 sources, 17 function extents
+and 503 tracked data exports (43f3e085). All 7626 functions and 1508502
+code bytes match. Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
 
-Coverage is 4549/9963 global symbols, 4524 registry entries, 4139 canonical
-rows (4044 accepts, 95 drops), and 11208 scoped names across 75 maps
-(3ac3e916). OV007 has 105/295 functions and 35/90 data names.
+Coverage is 4576/9963 global symbols, 4551 registry entries, 4166 canonical
+rows (4071 accepts, 95 drops), and 11327 scoped names across 76 maps
+(40732f3a). OV007 has 122/295 functions and 45/90 data names.
 
-Current evidence is in ov007_boundary_and_widget_round_01/. Its linked
-baseline linked_baseline_0c461fa7.json (d195893e) covers all 487 checked
-exports. The intermediate anonymous split ROM passed before the aliases
-(6b927720); live DSD installation preserved 296 objects/1731 relocations
-(887fd9f4). The final four linked split bounds are recorded at ea40fd45.
+Current evidence is under ov007_resources_round_01/. The exact current
+linked baseline linked_baseline_06f3f1d8.json (e99f82e4) tracks 503 exports.
+Scope119 checked 526 edits over ten files and 52 whole field spans.
+Three files passed native checks after both scoped and global edits.
 
-The latest scoped review reproduced 922 edits, 53 field spans and one
-private macro capture across six files. It narrowed two coordinate names
-to renderX/renderY, and kept 327 raw declarations. The three sources with
-both edit types matched after scope-first application. Two function roles
-remain open in this tranche, including the raw map-control callback.
+The 26ca mixed 18-byte hold remains. A 12+6 split preview retained 296
+DSD objects' storage and 1731 relocations (4b329eb9). Two names have
+conditional peer approval (54e9025e). Current two-source bridge 7515e7df
+pins scope and global alias effects. Refresh the fixture and semantic
+preimage checks before guarded split installation and intermediate ROM
+and linked-bound proof. Then apply the two names with the final ROM gate.
 
-Continue with other OV007 high-reference data and function owners using
-names.py next. At a5ef7591 the prior callback tranche landed 12 functions,
-10 data names and 63 scoped names (e75b8581).
+At 0c461fa7 the prior tranche landed 17 functions, four split data
+names and 134 scoped names (d4c89bc4). Continue with the proposed 26ca
+boundary and other high-reference targets using names.py next.
 Root owns native checks, Git, config, caches and docs. Investigators
 write ignored evidence.
