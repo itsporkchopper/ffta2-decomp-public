@@ -10,7 +10,13 @@ For more evidence use only read-only commands:
 
 Rules:
 - A name states what the code does, established from the code: what it reads, writes, calls and returns, and how its callers use the result. Name only what you can support. A wrong name is worse than none: leave proposed_name empty and say in evidence what you found and what is still missing.
-- Not evidence on their own: the address, the position between named neighbours, one call site, the prefix_hint column (an approximate vote, a starting point for reading).
+- Not evidence on their own: the address, the position between named neighbours, one call site, the prefix_hint and prefix_measured columns (starting points for reading).
+- The brief lines marked "measured" are computed, and say how far to trust them:
+  - `prefix (measured)`: a predicted Module prefix, its margin, and the share of existing names a prediction of that strength agrees with. On functions named afterwards, margin 1 and up (or "after confident predictions vote") was right about 6 times in 7 and below 1 about 1 in 5: a lead on the Module, never on the VerbNoun, and the code may call for a sibling or a new prefix.
+  - `unit`: functions that share private data and so came from one source file. Read a unit as a whole and expect one Module prefix across it unless the code disagrees.
+  - `shape`: what a one-statement body is (getter, setter, thunk, forward, callget, const, stub) and the verbs the named functions of that shape carry. A getter of a field still needs the field's meaning.
+  - `address passed`: where the function's address goes (argument N of a callee, a stored field) and the named functions in the same role. The callee's parameter says what the function is for (a task body, a comparator, a message handler); the peers show the wording used for that role.
+  - `callers pass`: what the callers' sources give each parameter (`sym:` a global, `call:` another function's result, `int:` a literal, `param:` the caller's own parameter).
 - Game functions: Module_VerbNoun (Task_Create, Mem_Free, Pad_GetPressed, UnitActor_QueueFade). Reuse the Module prefix the surrounding named code already uses; introduce a new prefix only when the code is a distinct subsystem, and say why. Game globals: gCamelCase (gPad, gAuction). No addresses or placeholder words (Unk, Sub, Func) in a name.
 - NitroSDK / MSL / NitroSystem code keeps the real API name, and only when behaviour and argument count match that API function.
 - A function with the same code as a named one does the same thing on other data or in another overlay: name it after its twin and what differs, never with the twin's own name.

@@ -7,17 +7,29 @@ func_ADDR / data_ADDR.
                                       functions with the most weak local names
     names.py next [-n N] [--kind func|data] [--module M] [--min-named K]
                                       anonymous symbols, best-evidenced first
+    names.py next --by body|unlock|confidence [--fresh] [same options]
+                                      other orders, with the measured columns:
+                                      body = readable now (its callees and
+                                      data are named), unlock = named
+                                      references it would give other anonymous
+                                      symbols, confidence = prefix precision;
+                                      --fresh leaves out symbols an earlier
+                                      verdict dropped or held
     names.py brief SYM [--lines N]    everything known about one symbol
     names.py twins [--all]            anonymous functions with the same code
                                       as another function
-    names.py pack [--size N] [--module M] [--out DIR] [--limit K]
-                                      write naming batches for agents
+    names.py pack [--size N] [--module M] [--out DIR] [--limit K] [--units]
+                                      write naming batches for agents; --units
+                                      never splits an inferred source file
+    names.py stale [DIR]              pack by pack: rows still anonymous,
+                                      renamed since, and tables already written
     names.py high FILE...             NNN_proposed.tsv -> NNN_high.tsv: the rows
                                       marked high, the verifier's input
     names.py lint FILE                check a proposal table against the
                                       naming conventions and rename.py's rules
     names.py backtest                 how often the prefix vote is right for
-                                      the game functions that have names
+                                      the game functions that have names, then
+                                      the measurements behind every signal
 
 The flow these serve: `pack` writes NNN_in.tsv, NNN_brief.md and the two
 prompts; one read-only agent per pack proposes names (NNN_proposed.tsv),
@@ -44,6 +56,15 @@ Approximate, and marked so in the output:
   that already have names: 2026-11-25, right for 1539 of the 1842 with
   any vote (84%). A hint for the namer, never a name.
 - The `next` order is a heuristic: share of named references, then count.
+- The brief lines `prefix (measured)`, `unit`, `shape`, `address passed`
+  and `callers pass` come from namesignal.py, which says what each is,
+  prints the numbers behind it (`names.py backtest`) and records how the
+  prefix did on names landed later (about 6 in 7 at margin 1 and up).
+  They need the facts cache (namefacts.py, clang); without clang a brief
+  leaves out the lines read from source.
+- `lint` warns when a main source uses OLD's name for a reference whose
+  relocation can also reach another overlay's symbol at the same address:
+  renaming would put the new name on a call that may not go there.
 - `--bindings` is lexical: an identifier that is not a symbol, keyword or
   types.h name counts as weak when it is one or two characters long
   (i j k n x y z excepted) or looks generated (param_1, iVar2, unk_10,
@@ -79,6 +100,8 @@ include define undef ifdef ifndef endif elif opt_rotateloops off on push pop
 reset thumb arm u8 u16 u32 u64 s8 s16 s32 s64 BOOL fx32 fx16 TRUE FALSE NULL
 vu8 vu16 vu32 types h""".split())
 FINE_SHORT = set("i j k n x y z".split())
+SDK_PREFIX = re.compile(r"^(OS|MI|GX|G2|G3|G3X|GXS|FX|MTX|VEC|FS|CARD|PXI|SND|PM|RTC|TP|DC|IC|STD|MATH|CTRDG"
+                        r"|WM|WH|WVR|SPI|EXI|SVC|CP|DGT|NNS|NNSi?[A-Z][A-Za-z0-9]*)i?_[A-Za-z0-9_]+$")
 GENERATED = re.compile(r"^(param|arg|local|var|unk|pad|tmp|temp|field|[iupcbsl]Var|sp|"
                        r"[fpvarhbwq])_?[0-9a-fA-F]+_?$")
 
@@ -110,6 +133,48 @@ class Evidence:
         self._twins = None
         self._proposals = None
         self._images = {}
+        self._signals = None
+        self._mentions = None
+
+    @property
+    def signals(self):
+        """namesignal.Signals over this graph (no source facts when clang
+        is missing and the facts cache is out of date)."""
+        if self._signals is None:
+            import namesignal
+            sg = namesignal.Signals(self)
+            try:
+                sg.facts
+            except SystemExit:
+                sg._facts = {}
+            self._signals = sg
+        return self._signals
+
+    def held(self, name: str) -> int:
+        """Earlier verdicts that dropped or held this symbol."""
+        return sum(1 for _, cols in self.proposals(name) if len(cols) >= 2 and cols[1].strip() == "drop")
+
+    def stray_users(self, sym: Sym) -> list[tuple[str, list[Sym]]]:
+        """(function, the other symbols its reference can reach) for each
+        C source that names sym where the relocation is not sym's alone."""
+        if self._mentions is None:
+            self._mentions = collections.defaultdict(set)
+            for fn, fact in self.signals.facts.items():
+                for word in [c for c, _ in fact["calls"]] + [n for n, _ in fact["passed"]] + fact["reads"]:
+                    self._mentions[word].add(fn)
+        out = []
+        direct = {e.src for e in self.g.inn[sym] if not e.ambiguous}
+        for fn in sorted(self._mentions.get(sym.name, ())):
+            src = self.g.by_name.get(fn)
+            if src is None or src is sym or src in direct:
+                continue
+            # A call cannot land on data: only functions are real alternatives.
+            others = _uniq(e.dst for e in self.g.out[src] if e.dst is not sym and e.dst.addr == sym.addr
+                           and e.dst.module != sym.module and (e.dst.is_func or not e.is_call))
+            if not others and any(e.dst is sym for e in self.g.out[src]):
+                continue
+            out.append((fn, others))
+        return out
 
     # -- references ---------------------------------------------------
     def related(self, sym: Sym) -> list[Sym]:
@@ -317,13 +382,54 @@ def select(ev: Evidence, args: list[str]) -> list[Sym]:
             continue
         if ev.readiness(s)[0] < min_named:
             continue
+        if "--fresh" in args and ev.held(s.name):
+            continue
         out.append(s)
     return out
+
+
+def body_share(ev: Evidence, sym: Sym) -> float:
+    """Share of what a function calls and loads that is named (1.0 for a
+    leaf): how much of its body reads without naming anything else."""
+    out = _uniq(e.dst for e in ev.g.out[sym])
+    return sum(1 for s in out if not s.anon) / len(out) if out else 1.0
+
+
+def unlock_count(ev: Evidence, sym: Sym) -> int:
+    """Anonymous symbols that would gain a named reference."""
+    return sum(1 for s in ev.related(sym) if s.anon)
+
+
+def next_by(ev: Evidence, syms: list[Sym], by: str, n: int) -> int:
+    sg = ev.signals
+    rows = []
+    for s in syms:
+        pred = sg.predict(s) if s.is_func else None
+        conf = pred["right"] / pred["of"] if pred and pred["of"] else 0.0
+        rows.append((s, body_share(ev, s) if s.is_func else 0.0, unlock_count(ev, s), conf, pred))
+    order = {"body": lambda r: (-r[1], -r[2], r[0].size, r[0].module, r[0].addr),
+             "unlock": lambda r: (-r[2], -r[1], r[0].module, r[0].addr),
+             "confidence": lambda r: (-r[3], -(r[4]["margin"] if r[4] else 0), r[0].module, r[0].addr)}
+    if by not in order:
+        sys.exit("--by takes body, unlock or confidence")
+    rows.sort(key=order[by])
+    print(f"{len(rows)} anonymous by {by}; showing {min(n, len(rows))}")
+    print("symbol\tmodule\tsize\tbody named\tunlocks\theld\tshape\tprefix (measured)")
+    for s, body, unlock, conf, pred in rows[:n]:
+        shape = sg.shape(s)[0] if s.is_func else ""
+        hint = f"{pred['prefix']} {100 * conf:.0f}%{' propagated' if pred['how'] != 'direct' else ''}" if pred else ""
+        if not s.is_func:
+            hint = sg.data_hint(s).split(" (")[0]
+        print(f"{s.name}\t{s.module}\t{s.size:#x}\t{100 * body:.0f}%\t{unlock}\t{ev.held(s.name) or ''}\t"
+              f"{'' if shape == 'other' else shape}\t{hint}")
+    return 0
 
 
 def cmd_next(ev: Evidence, args: list[str]) -> int:
     n = int(_opt(args, "-n", "30"))
     syms = select(ev, args)
+    if "--by" in args:
+        return next_by(ev, syms, _opt(args, "--by"), n)
 
     def key(s):
         named, total = ev.readiness(s)
@@ -337,6 +443,54 @@ def cmd_next(ev: Evidence, args: list[str]) -> int:
         print(f"{s.name}\t{s.module}\t{s.size:#x}\t{named}/{total}\t{ev.prefix_hint(s)}\t"
               + " ".join(names[:6]) + (" ..." if len(names) > 6 else ""))
     return 0
+
+
+def _some(names: list[str], n: int = 6) -> str:
+    return " ".join(names[:n]) + (f" ... {len(names) - n} more" if len(names) > n else "")
+
+
+def measured_lines(ev: Evidence, sym: Sym) -> list[str]:
+    """The namesignal.py evidence for one symbol, as brief lines."""
+    sg, out = ev.signals, []
+    if not sym.is_func:
+        hint = sg.data_hint(sym) if sym.kind != "label" else ""
+        return [f"prefix (measured, from users): {hint}"] if hint else []
+    hint = sg.hint(sym)
+    if hint:
+        out.append(f"prefix (measured): {hint}")
+    unit = sg.unit(sym)
+    if unit:
+        members, data = unit
+        named = [x.name for x in members if not x.anon and x is not sym]
+        same, pairs = sg.unit_pairs()
+        out.append(f"unit (inferred source file; named pairs in one unit share a prefix "
+                   f"{100.0 * same / max(pairs, 1):.0f}% of the time): {len(members)} functions {members[0].name} .. "
+                   f"{members[-1].name} share private data {_some([d.name for d in data], 3)}; "
+                   f"named members ({len(named)}): {_some(named) or 'none'}")
+    shape, detail = sg.shape(sym)
+    if shape and shape != "other":
+        verbs = sg.shape_verbs().get(shape)
+        out.append(f"shape: {shape}{' ' + detail if detail else ''}"
+                   + (f"; the {sum(verbs.values())} named {shape} functions start with: "
+                      + ", ".join(f"{v} {n}" for v, n in verbs.most_common(4)) if verbs else ""))
+    for how, src, peers in sg.roles(sym):
+        if how.startswith("arg:"):
+            _, callee, index = how.split(":")
+            named = sorted(x.name for x in peers if not x.anon)
+            out.append(f"address passed: argument {index} of {callee} in {src.name}; "
+                       f"{len(peers)} other functions go there, named ({len(named)}): {_some(named) or 'none'}")
+        else:
+            out.append(f"address passed: {how.replace(':', ' to ', 1)} in {src.name}")
+    flow = sg.flow(sym)
+    if flow:
+        parts = []
+        for i, c in enumerate(flow):
+            top = [f"{a}{' x' + str(n) if n > 1 else ''}" for a, n in c.most_common(4) if a != "expr"]
+            if top:
+                parts.append(f"#{i} " + ", ".join(top) + (" ..." if len(c) > 4 else ""))
+        if parts:
+            out.append(f"callers pass ({sum(flow[0].values())} call sites): " + "; ".join(parts))
+    return out
 
 
 def brief(ev: Evidence, sym: Sym, lines: int = 80) -> str:
@@ -355,6 +509,7 @@ def brief(ev: Evidence, sym: Sym, lines: int = 80) -> str:
     hint = ev.prefix_hint(sym)
     if hint:
         out.append(f"prefix (approximate vote): {hint}")
+    out.extend(measured_lines(ev, sym))
     s = ev.string_at(sym)
     if s:
         out.append(f"ROM string: {s!r}")
@@ -446,19 +601,57 @@ def cmd_twins(ev: Evidence, args: list[str]) -> int:
     return 0
 
 
-def make_packs(ev: Evidence, syms: list[Sym], size: int) -> list[list[Sym]]:
+def unit_runs(ev: Evidence, funcs: list[Sym], size: int) -> list[list[Sym]]:
+    """Address-ordered packs that never split an inferred source file
+    (namesignal unit) unless it alone exceeds the limit, and never join
+    two modules. Functions outside any unit fill the space between. A
+    pack may run a quarter over size to take a unit whole."""
+    sg = ev.signals
+    sg.units()
+    groups = []                      # runs sharing one unit (or no unit)
+    for s in funcs:
+        key = (s.module, sg._unit_of.get(s))
+        if groups and groups[-1][0] == key:
+            groups[-1][1].append(s)
+        else:
+            groups.append((key, [s]))
+    packs, cur, limit = [], [], size + size // 4
+    for (module, unit), members in groups:
+        if unit is None:                 # no unit: any cut is as good as another
+            for s in members:
+                if cur and (cur[-1].module != module or len(cur) >= size):
+                    packs.append(cur)
+                    cur = []
+                cur.append(s)
+            continue
+        if cur and (cur[-1].module != module or len(cur) + len(members) > limit):
+            packs.append(cur)
+            cur = []
+        if len(members) > limit:
+            for i in range(0, len(members), size):
+                packs.append(members[i:i + size])
+        else:
+            cur = cur + members
+    if cur:
+        packs.append(cur)
+    return packs
+
+
+def make_packs(ev: Evidence, syms: list[Sym], size: int, units: bool = False) -> list[list[Sym]]:
     """Address-ordered runs of functions, each with the anonymous data
     whose first referencing function is in the run; leftover data last."""
     wanted = set(syms)
     funcs = sorted((s for s in syms if s.is_func), key=lambda s: (s.module, s.addr))
     packs, cur = [], []
-    for s in funcs:
+    for s in ([] if units else funcs):
         if cur and (len(cur) >= size or cur[-1].module != s.module):
             packs.append(cur)
             cur = []
         cur.append(s)
     if cur:
         packs.append(cur)
+    if units:
+        packs = unit_runs(ev, funcs, size)
     owner = {}
     for i, pack in enumerate(packs):
         for s in pack:
@@ -484,7 +677,8 @@ def cmd_pack(ev: Evidence, args: list[str]) -> int:
     lines = int(_opt(args, "--lines", "60"))
     outdir = Path(_opt(args, "--out", str(PACKS)))
     syms = select(ev, args)
-    packs = make_packs(ev, syms, size)
+    units = "--units" in args
+    packs = make_packs(ev, syms, size, units)
 
     def score(pack):
         r = [ev.readiness(s) for s in pack]
@@ -498,12 +692,15 @@ def cmd_pack(ev: Evidence, args: list[str]) -> int:
             (TOOLS / name).read_text())
     index = ["pack\tsymbols\tfunctions\tmodule\tfirst\tnamed_reference_share"]
     for i, pack in enumerate(packs, 1):
-        rows = ["kind\tsymbol\tmodule\taddress\tsize\tnamed_refs\tprefix_hint"]
+        rows = ["kind\tsymbol\tmodule\taddress\tsize\tnamed_refs\tprefix_hint" + ("\tprefix_measured" if units else "")]
         briefs = []
         for s in pack:
             named, total = ev.readiness(s)
             rows.append(f"{'func' if s.is_func else 'data'}\t{s.name}\t{s.module}\t{s.addr:#010x}\t"
                         f"{s.size:#x}\t{named}/{total}\t{ev.prefix_hint(s)}")
+            if units:
+                sg = ev.signals
+                rows[-1] += "\t" + (sg.hint(s) if s.is_func else sg.data_hint(s))
             briefs.append(brief(ev, s, lines))
         (outdir / f"{i:03d}_in.tsv").write_text("\n".join(rows) + "\n")
         (outdir / f"{i:03d}_brief.md").write_text("\n\n".join(briefs) + "\n")
@@ -512,6 +709,39 @@ def cmd_pack(ev: Evidence, args: list[str]) -> int:
     (outdir / "INDEX.tsv").write_text("\n".join(index) + "\n")
     print(f"{len(packs)} packs, {sum(len(p) for p in packs)} symbols -> {outdir}")
     print("per pack: NNN_in.tsv (rows), NNN_brief.md (evidence); prompts: PROPOSE_PROMPT.txt, VERIFY_PROMPT.txt")
+    return 0
+
+
+def cmd_stale(ev: Evidence, args: list[str]) -> int:
+    """Pack by pack: how many rows are still anonymous symbols."""
+    import rename
+    outdir = Path(args[0]) if args else PACKS
+    files = sorted(outdir.rglob("*_in.tsv"))
+    if not files:
+        print(f"no NNN_in.tsv under {outdir}")
+        return 1
+    current = {}
+    for line in (TOOLS / "renames.txt").read_text().splitlines():
+        parts = line.split()
+        if len(parts) == 2:
+            current[parts[0]] = parts[1]
+    print("pack\trows\tanonymous\trenamed\tgone\tstate")
+    for f in files:
+        names = [ln.split("\t")[1] for ln in f.read_text().splitlines()[1:] if "\t" in ln]
+        live = sum(1 for n in names if n in ev.g.by_name and is_anon(n))
+        renamed = 0
+        for n in names:
+            new = n
+            for _ in range(8):
+                if new not in current:
+                    break
+                new = current[new]
+            renamed += new != n and new in ev.g.by_name
+        gone = len(names) - live - renamed
+        done = [s for s in ("_proposed", "_high", "_out") if f.with_name(f.name.replace("_in", s)).exists()]
+        state = "done" if live == 0 else ("fresh" if live == len(names) else "partly stale: pack again")
+        print(f"{f.relative_to(outdir).as_posix()[:-7]}\t{len(names)}\t{live}\t{renamed}\t{gone}\t{state}"
+              + (" (has " + " ".join(d[1:] for d in done) + ")" if done else ""))
     return 0
 
 
@@ -541,6 +771,8 @@ def cmd_backtest(ev: Evidence, args: list[str]) -> int:
             right += votes.most_common(1)[0][0] == prefix_of(s.name)
     print(f"named game functions {total}: {voted} get a vote, top vote right for {right} "
           f"({100.0 * right / max(voted, 1):.0f}% of voted)")
+    import namesignal
+    print("\n".join(namesignal.backtest(ev.signals)))
     return 0
 
 
@@ -571,10 +803,17 @@ def lint_rows(ev: Evidence, rows: list[tuple[str, str, str]]) -> tuple[list[str]
     errors, warnings = [], []
     existing = {s.name.replace("_", "").lower(): s.name for s in ev.g.syms if not s.anon}
     prefixes = collections.Counter(p for p in (prefix_of(s.name) for s in ev.g.syms) if p)
+    renamed = {}
+    for line in (TOOLS / "renames.txt").read_text().splitlines():
+        parts = line.split()
+        if len(parts) == 2:
+            renamed[parts[0]] = parts[1]
     for kind, old, new in rows:
         sym = ev.g.by_name.get(old)
         if sym is None:
-            errors.append(f"{old} -> {new}: OLD is not a symbol")
+            now = renamed.get(old)
+            errors.append(f"{old} -> {new}: OLD is not a symbol"
+                          + (f" (already renamed to {now})" if now else ""))
             continue
         if kind and (kind == "func") != sym.is_func:
             errors.append(f"{old} -> {new}: row says {kind}, the symbol is {sym.kind}")
@@ -584,7 +823,13 @@ def lint_rows(ev: Evidence, rows: list[tuple[str, str, str]]) -> tuple[list[str]
         clash = existing.get(new.replace("_", "").lower())
         if clash and clash != new:
             warnings.append(f"{old} -> {new}: differs from existing {clash} only by case or underscores")
-        if is_sdk(sym):
+        if sym.module.startswith("ov"):
+            for fn, others in ev.stray_users(sym):
+                warnings.append(f"{old} -> {new}: {fn}'s source uses this name, but its reference "
+                                + (f"can also reach {' '.join(o.name for o in others)}" if others
+                                   else "is not a relocation to this symbol")
+                                + "; confirm which overlay it reaches before renaming")
+        if is_sdk(sym) or SDK_PREFIX.match(new):
             continue
         if sym.is_func:
             if not GAME_FUNC.match(new):
@@ -604,7 +849,7 @@ def cmd_lint(ev: Evidence, args: list[str]) -> int:
     rows = read_rows(Path(args[0]))
     errors, warnings = lint_rows(ev, rows)
     _, bad = rename.validate([(old, new) for _, old, new in rows])
-    errors += [b for b in bad if b not in errors]
+    errors += [b for b in bad if not any(e.startswith(b) for e in errors)]
     for w in warnings:
         print("warning: " + w)
     for e in errors:
@@ -614,7 +859,7 @@ def cmd_lint(ev: Evidence, args: list[str]) -> int:
 
 
 COMMANDS = {"status": cmd_status, "next": cmd_next, "brief": cmd_brief, "twins": cmd_twins,
-            "pack": cmd_pack, "high": cmd_high, "lint": cmd_lint, "backtest": cmd_backtest}
+            "pack": cmd_pack, "stale": cmd_stale, "high": cmd_high, "lint": cmd_lint, "backtest": cmd_backtest}
 
 
 def main(argv: list[str]) -> int:

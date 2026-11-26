@@ -76,6 +76,19 @@ It replaces the per-group generate/verify scripts; `rebind.py decls
 FUNC` lists a file's bindings in map spelling. `namegraph.py` is the
 reference graph both use.
 
+Measured signals (2026-11-26, `namesignal.py`; `names.py backtest` prints
+the current numbers): `brief` adds a predicted module prefix (right for
+about 6 in 7 of the functions named the next day at margin 1 and up,
+`namesignal.py holdout OLDROOT` repeats that check), the inferred source
+file (functions sharing private data: named pairs agree on the prefix 90%
+against 67% for functions ten apart), body shape, where the address is
+passed with the named functions in the same role, and what callers pass.
+`next --by body|unlock|confidence [--fresh]` gives other orders, `pack
+--units` never splits an inferred source file, `stale` lists packs that
+landings have overtaken, and `lint` warns when a source names an overlay
+symbol through a relocation that also reaches another overlay.
+`namefacts.py` caches the clang facts these read. Leads, not names.
+
 ### Assembly source workflow
 
 `python3 tools/asmsrc.py gen --all`, `check --all`, and `add --all` generate,
