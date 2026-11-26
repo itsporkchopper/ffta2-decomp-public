@@ -1,0 +1,65 @@
+{
+  "status": "PREREQUISITES_PENDING_NO_EFFECTIVE_FUNCTION_ACCEPTANCE",
+  "exact_author_requirements": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/conditional_requirements.json",
+    "sha256": "62cfd53a7b6e9dea11ce12f8a7d705122aaa0013d431226e9bae55a6dc656083",
+    "bytes": 1708
+  },
+  "author_required_sequence": {
+    "status": "PREREQUISITES_PENDING_NO_EFFECTIVE_APPROVAL",
+    "conditional_table": {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/conditional_out.tsv",
+      "sha256": "8a3fb3aee45c0edb2cebb93583c06e390a76361ec93c079fef4bc82453550238",
+      "bytes": 768
+    },
+    "semantic_proof": {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/semantic_and_ROM_proofs.json",
+      "sha256": "f79541927db4477e398fd8b0d8fd2280e18ed3a4a73968924b9f71df8d3777dc",
+      "bytes": 28162
+    },
+    "required_sequence": [
+      "Separate overlay7 source-label/runtime-context review must resolve the actual qualified main uses without changing original branch targets or bytes.",
+      "Root applies that correction and proves exact native matches and full byte-identical ROM gate.",
+      "Preserve the original old research drop and freeze exact post-correction source/registration/qualified-reference/hash bridge; no silent removal or rewriting of old history.",
+      "Independent review of this exact conditional function candidate and post-correction stage is required before any effective alias or append-only old-drop resolution authorization.",
+      "Only then Root may propose normal rename application and a separate native/full-ROM proof."
+    ],
+    "no_current_alias_or_drop_resolution_authorization": true,
+    "all_three_current_main_identifier_occurrences_forbidden_to_rewrite_by_this_packet": true,
+    "raw_ambiguous_tags_may_remain_metadata_and_need_runtime_source_context_not_invented_requalification": true,
+    "no_automatic_condition_satisfaction_by_elapsed_time_or_name_similarity": true
+  },
+  "peer_exact_copies": [
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/reviewed_conditional.tsv",
+      "sha256": "8a3fb3aee45c0edb2cebb93583c06e390a76361ec93c079fef4bc82453550238",
+      "bytes": 768
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/accepted.tsv",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "bytes": 0
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/input_pins.json",
+      "sha256": "db5bec700f0378adfaeaeb04d425a83054ff5444057394c0ce9dce18968fd1ff",
+      "bytes": 2331
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/conditional_proofs.json",
+      "sha256": "d610b0526d14ecd08a2619a3bc24de73a7a314b0a7580643f67663c780a5dce2",
+      "bytes": 6686
+    }
+  ],
+  "required_before_final_GO": [
+    "Separate B1-approved overlay7 correction must actually match,be applied and land through original-ROM gate.",
+    "Pin actual corrected main source/registration/qualified-reference/hash stage bridge without editing earlier source or hold observations.",
+    "Independently recheck exact function candidate and genuine caller/receiver current hashes after that gate.",
+    "Only an explicit later peer final verdict may authorize ordinary alias and append-only hold resolution;elapsed time or author naming similarity never satisfies prerequisites."
+  ],
+  "mandatory_peer_schema_precision": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/peer_schema_precision.json",
+    "sha256": "60e5ed184c6a35ea19b32461425683d57cbf5a35596c23926a9c21bf92e8311d",
+    "bytes": 838
+  }
+}

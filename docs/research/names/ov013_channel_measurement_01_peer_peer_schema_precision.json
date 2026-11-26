@@ -1,0 +1,14 @@
+{
+  "status": "CORRECTED_PREOUTPUT_METADATA_SCHEMA_GUARD",
+  "actual_failed_chunk": "060e34",
+  "actual_exit": 1,
+  "failed_helper": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/failed_outgoing_schema_guard.py",
+    "sha256": "eb14bf395159c094d42ee909e9e8e265a4840d7d3bf10d2648bf7fe17b7a6f5f",
+    "bytes": 8591
+  },
+  "cause": "Peer convenience reader expected model.outgoing;actual author schema is model.qualified_outgoing. Incoming rows separately omit addend and have exact zero-offset branch destinations.",
+  "correction": "Use actual named outgoing list and derive literal zero addend for actual incoming schema;every word/branch/graph binding is checked.",
+  "author_source_table_role_prototypes_words_unchanged": true,
+  "compiler_native_replay": 0
+}

@@ -1,0 +1,144 @@
+{
+  "status": "SUPPORTED_EXACT_ROLE_ABI_ONLY_PREREQUISITES_PENDING",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/final_metadata.json",
+    "sha256": "5a79e36b53d7a790f677c5f9f89749075d8c5cfe110f5aa87f85e66493c33c54",
+    "bytes": 1847
+  },
+  "author18_hash_sizes_verified": true,
+  "conditional_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/reviewed_conditional.tsv",
+    "sha256": "8a3fb3aee45c0edb2cebb93583c06e390a76361ec93c079fef4bc82453550238",
+    "bytes": 768
+  },
+  "input_native_pins": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/input_pins.json",
+    "sha256": "db5bec700f0378adfaeaeb04d425a83054ff5444057394c0ce9dce18968fd1ff",
+    "bytes": 2331
+  },
+  "three_complete_current_native_source_models": [
+    {
+      "owner": "func_ov013_021358a0",
+      "source": {
+        "path": "src/ov013/func_ov013_021358a0.c",
+        "sha256": "e60958a775706f1ab326ae427a24dc7ce9556ee9f33c22e7283cb84b30e62a46",
+        "bytes": 183
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/frozen/build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/receipt.json",
+        "sha256": "688cc3f73ef7515e4bc97985c13240441083390912f4efaf32e858ee85aa9c4c",
+        "bytes": 1197
+      },
+      "original_code_sha256": "edf7e4282864a1250a320edac72af65e9b12bb74f9e587c4e42e274eeefc5b2f"
+    },
+    {
+      "owner": "WH_StateInMeasureChannel",
+      "source": {
+        "path": "src/ov013/WH_StateInMeasureChannel.c",
+        "sha256": "89a211b5ecf0cf91ed30ee1b2baf69d8efa736b7961c8c2f8db47c4aa4d5b7f7",
+        "bytes": 679
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/frozen/build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/receipt.json",
+        "sha256": "688cc3f73ef7515e4bc97985c13240441083390912f4efaf32e858ee85aa9c4c",
+        "bytes": 1197
+      },
+      "original_code_sha256": "f3abc588cdb6098349d6454a963c5f9e0bbb03c1e27779493286b800c877dcd5"
+    },
+    {
+      "owner": "WM_MeasureChannel",
+      "source": {
+        "path": "src/ov013/WM_MeasureChannel.c",
+        "sha256": "2b36003334d1ace030bd3d3dd22a909b9a7648260b75f51edf931698867be4a5",
+        "bytes": 639
+      },
+      "native_receipt": {
+        "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/frozen/build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_receiver/receipt.json",
+        "sha256": "c342f9f8fe7812f2fccef3c475b37a3b2219531a96c3a7060bce6d7df77045d1",
+        "bytes": 668
+      },
+      "original_code_sha256": "d92c50d16baccad4cee7be6fdfca0166b960ab746baca7735582c2e3ea94b99d"
+    }
+  ],
+  "original21_images_verified": true,
+  "qualified_outgoing12_physical12": true,
+  "incoming7_raw_metadata": "One genuine OV013 caller plus six ambiguous main sites;raw relocations remain unchanged.",
+  "helper_original8words": [
+    "0xe92d4008",
+    "0xe1a03001",
+    "0xe3a0c01e",
+    "0xe3a01003",
+    "0xe3a02011",
+    "0xe58dc000",
+    "0xeb000a1e",
+    "0xe8bd8008"
+  ],
+  "ABI": {
+    "r0_callback_preserved": true,
+    "r1_u32_channel_forwarded_to_r3": true,
+    "r1_fixed": 3,
+    "r2_fixed": 17,
+    "stack_word0_fixed": 30,
+    "r0_return_unchanged_after_receiver_call": true,
+    "genuine_caller_returns_low16_by_original_shift_pair": true,
+    "downstream_receiver_4u16_formals_and5halfword10byte_command": true,
+    "receiver_state_check": [
+      1,
+      2
+    ],
+    "callback_slot": 30,
+    "send_zero_maps_to2": true
+  },
+  "role": "WH_RequestChannelMeasurement describes submitting the existing WH callback/channel through fixed raw WM_MeasureChannel arguments,not choosing/validating a channel or guaranteeing asynchronous completion.",
+  "limits": [
+    "Raw3,17,30 operands have no asserted units or taxonomy.",
+    "Caller allowed-mask errors,initialu16 channel,unchecked shift/increment behavior stay exact.",
+    "Pointer/signed callback carrier and all per-TU formal/return widths remain unchanged.",
+    "Exact old hold remains active;this packet cannot change three main source identifiers or globally rename while prerequisite pending."
+  ],
+  "conditional_local_projection_only": [
+    {
+      "path": "src/ov013/func_ov013_021358a0.c",
+      "before": "e60958a775706f1ab326ae427a24dc7ce9556ee9f33c22e7283cb84b30e62a46",
+      "conditional_after": "6899867ead1fe2a30bad5ef69b60fe7a9dafe3529e3fef86fadd8f22eee6c487",
+      "tokens": 1,
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov013/WH_StateInMeasureChannel.c",
+      "before": "89a211b5ecf0cf91ed30ee1b2baf69d8efa736b7961c8c2f8db47c4aa4d5b7f7",
+      "conditional_after": "9a18d2dc9156db5f2fe847ca5d532ac0dc51a3cd140525dc1f4b8ee0807bc0e9",
+      "tokens": 2,
+      "inverse_exact": true
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "before": "01e12c0e2e767a1b62445251a1db891ffdb1ceb36e41c2c33f78c34927024591",
+      "conditional_after": "451595d163d06f5eaad80df64a54b7e4d6429aaca2e5e032eae23296049073b6",
+      "tokens": 1,
+      "inverse_exact": true
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/delinks.txt",
+      "before": "7bbc99ee2830a496dc91a422989bb47cd108cbdeb9278ac38336b61890fbef1f",
+      "conditional_after": "7d5409493192a08221accaa9fc3849311919f6521af77838ef3a55674a23bc62",
+      "tokens": 1,
+      "inverse_exact": true
+    }
+  ],
+  "no_name_or_reason_fix": true,
+  "original_hold": {
+    "file": {
+      "path": "docs/research/names/ov013_wireless_2026-11-25.tsv",
+      "sha256": "ea960313409577d663f90d4d2065d58c9796367ab24ae5babed89cef89553e25",
+      "bytes": 35930
+    },
+    "line": 106,
+    "row": "func\tfunc_ov013_021358a0\t\tdrop\tReturns WM_MeasureChannel(callback, 3, 17, channel, 30), wh.c's measure helper (WirelessManager_RequestChannelMeasurement fits), but src/main/func_020add1c.c declares this symbol for its one-argument overlays(7,13) call that is ov007 ClanPub_HasValueInOtherEntries, so repoint that extern before naming it.",
+    "row_sha256": "75b085c4ad37699a92f7f25ba764127681bf87059459467d78acb2da59ad73c6",
+    "preserved_active": true
+  },
+  "global_application_authorization": false,
+  "effective_accepted": 0,
+  "new_native_compiler_Git_cache_production_actions": 0
+}

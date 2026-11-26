@@ -1,0 +1,26 @@
+{
+  "status": "PREREQUISITE_STAGE_QUALIFICATION_ONLY_SAME_PAIR_AND_MECHANICS",
+  "original_conditional": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/reviewed_conditional.tsv",
+    "sha256": "8a3fb3aee45c0edb2cebb93583c06e390a76361ec93c079fef4bc82453550238",
+    "bytes": 768
+  },
+  "original_effective_accepted_zero": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/accepted.tsv",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "effective_accepted_one": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/effective_accepted.tsv",
+    "sha256": "f1d8c8b17528f5346664f557fce79e5a8c0bdeba3472f3a21e6de379471d7ecf",
+    "bytes": 814
+  },
+  "first_four_columns_exact": true,
+  "name_or_operation_reason_fix": false,
+  "change": "Replace pending prerequisite/active-hold stage wording with actual completed gate/source-qualification provenance. All original semantics retained.",
+  "prerequisite_closure": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/postgate_prerequisite_closure.json",
+    "sha256": "ee646e4f710a266817d4dd4b5ec45eb0d8c1aaf140282ee9a8e60cb7cb6d0d90",
+    "bytes": 4981
+  }
+}

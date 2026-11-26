@@ -1,0 +1,37 @@
+{
+  "status": "APPROVED_APPEND_ONLY_RESOLUTION_OF_ONE_PRIOR_RESEARCH_HOLD",
+  "old_exact_record": {
+    "file": {
+      "path": "docs/research/names/ov013_wireless_2026-11-25.tsv",
+      "sha256": "ea960313409577d663f90d4d2065d58c9796367ab24ae5babed89cef89553e25",
+      "bytes": 35930
+    },
+    "line": 106,
+    "row": "func\tfunc_ov013_021358a0\t\tdrop\tReturns WM_MeasureChannel(callback, 3, 17, channel, 30), wh.c's measure helper (WirelessManager_RequestChannelMeasurement fits), but src/main/func_020add1c.c declares this symbol for its one-argument overlays(7,13) call that is ov007 ClanPub_HasValueInOtherEntries, so repoint that extern before naming it.",
+    "row_sha256": "75b085c4ad37699a92f7f25ba764127681bf87059459467d78acb2da59ad73c6",
+    "preserved_active": true
+  },
+  "old_fullfile_and_row_retained": true,
+  "resolution_basis": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/postgate_prerequisite_closure.json",
+    "sha256": "ee646e4f710a266817d4dd4b5ec45eb0d8c1aaf140282ee9a8e60cb7cb6d0d90",
+    "bytes": 4981
+  },
+  "semantic_role_proof": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/conditional_proofs.json",
+    "sha256": "d610b0526d14ecd08a2619a3bc24de73a7a314b0a7580643f67663c780a5dce2",
+    "bytes": 6686
+  },
+  "approved_pair": [
+    "func_ov013_021358a0",
+    "WH_RequestChannelMeasurement"
+  ],
+  "module": "ov013",
+  "address": 34822304,
+  "kind": "function",
+  "bytes": 32,
+  "no_prior_canonical_row": true,
+  "canonical_revival": false,
+  "only_one_research_owner_resolved": true,
+  "global_alias_to_OV007_owner_forbidden": true
+}

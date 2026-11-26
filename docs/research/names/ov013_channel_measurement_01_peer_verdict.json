@@ -1,0 +1,61 @@
+{
+  "status": "PASS",
+  "decision": "FINAL_GO_EXACT_OV013_WH_RequestChannelMeasurement_AFTER_LANDED_OVERLAY7_PREREQUISITES",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/final_metadata.json",
+    "sha256": "5a79e36b53d7a790f677c5f9f89749075d8c5cfe110f5aa87f85e66493c33c54",
+    "bytes": 1847
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/inventory.tsv",
+    "sha256": "e72dd3f6504de878810aa3855ca162b4c8147a050be2dddbd93f7372a938f648",
+    "bytes": 4222
+  },
+  "conditional_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/reviewed_conditional.tsv",
+    "sha256": "8a3fb3aee45c0edb2cebb93583c06e390a76361ec93c079fef4bc82453550238",
+    "bytes": 768
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/effective_accepted.tsv",
+    "sha256": "f1d8c8b17528f5346664f557fce79e5a8c0bdeba3472f3a21e6de379471d7ecf",
+    "bytes": 814
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/proofs.json",
+    "sha256": "a303601d5e8371bb55cd9fde35f2d71b1023078cff8a8bc549809e1758a1a680",
+    "bytes": 2764
+  },
+  "durable_requirements": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/durable_requirements.json",
+    "sha256": "ab5d3491e4727b540ee33b8ebd37d6281e13aa9a4e42a655e44247c4e0e5be7f",
+    "bytes": 5959
+  },
+  "semantic_alias": {
+    "old": "func_ov013_021358a0",
+    "new": "WH_RequestChannelMeasurement",
+    "module": "ov013",
+    "address": 34822304,
+    "bytes": 32,
+    "effective_accepted": 1
+  },
+  "prerequisite_closure": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/postgate_prerequisite_closure.json",
+    "sha256": "ee646e4f710a266817d4dd4b5ec45eb0d8c1aaf140282ee9a8e60cb7cb6d0d90",
+    "bytes": 4981
+  },
+  "old_research_hold_resolution": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/hold_resolution.json",
+    "sha256": "6507e829b9a739da4ff21fc122e156d17aca4e93bc574c583ecd590812918b75",
+    "bytes": 1718
+  },
+  "conditional_history_preserved": true,
+  "canonical_revival": false,
+  "C_files": 2,
+  "identifier_edits": 5,
+  "moves": 1,
+  "name_fixes": 0,
+  "semantic_reason_fixes": 0,
+  "stage_reason_qualification": 1,
+  "compiler_native_replay": 0
+}

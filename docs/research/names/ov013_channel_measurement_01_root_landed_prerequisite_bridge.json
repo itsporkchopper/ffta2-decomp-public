@@ -1,0 +1,18 @@
+{
+  "current_projection_sha256": "c78802fa894557d65dc4ab1ac40814600949a4ac121f6e02612e8e9b95f64cd2",
+  "data_exports": 411,
+  "exact_current_native_role_source_pins": {
+    "src/ov013/WH_StateInMeasureChannel.c": "89a211b5ecf0cf91ed30ee1b2baf69d8efa736b7961c8c2f8db47c4aa4d5b7f7",
+    "src/ov013/WM_MeasureChannel.c": "2b36003334d1ace030bd3d3dd22a909b9a7648260b75f51edf931698867be4a5",
+    "src/ov013/func_ov013_021358a0.c": "e60958a775706f1ab326ae427a24dc7ce9556ee9f33c22e7283cb84b30e62a46"
+  },
+  "gate_path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_full_gate.json",
+  "gate_sha256": "63bc5eb1726d8f2fd477ab8042af8910cf36fe15a33132e800d5db95c9e698cf",
+  "main": "4989d69cb5a74489811479db602605f23a3820d8",
+  "original_OV013_source_references": [
+    "src/ov013/WH_StateInMeasureChannel.c:6:extern u32 func_ov013_021358a0(void *f, u32 a);",
+    "src/ov013/WH_StateInMeasureChannel.c:28:    return func_ov013_021358a0(WH_StateOutMeasureChannel, a);",
+    "src/ov013/func_ov013_021358a0.c:5:u32 func_ov013_021358a0(void *a, u32 d)"
+  ],
+  "source_corrected_sha256": "e1aa1b40446dc8b6c8c314c362b26a3e10addf7184c5730c449c8f2bfe98970b"
+}

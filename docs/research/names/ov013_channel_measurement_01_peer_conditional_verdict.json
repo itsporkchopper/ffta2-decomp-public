@@ -1,0 +1,41 @@
+{
+  "status": "CONDITIONAL_SEMANTIC_SUPPORT_PREREQUISITES_PENDING",
+  "decision": "SUPPORT_EXACT_WH_RequestChannelMeasurement_ROLE_AND_ABI_ONLY",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/final_metadata.json",
+    "sha256": "5a79e36b53d7a790f677c5f9f89749075d8c5cfe110f5aa87f85e66493c33c54",
+    "bytes": 1847
+  },
+  "conditional_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/reviewed_conditional.tsv",
+    "sha256": "8a3fb3aee45c0edb2cebb93583c06e390a76361ec93c079fef4bc82453550238",
+    "bytes": 768
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/conditional_proofs.json",
+    "sha256": "d610b0526d14ecd08a2619a3bc24de73a7a314b0a7580643f67663c780a5dce2",
+    "bytes": 6686
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/conditional_requirements.json",
+    "sha256": "ea63c3a3144dce5a067c61a7b4eb6e56e27a10fc8c39f2358feaf227faf22440",
+    "bytes": 4097
+  },
+  "conditional_supported": 1,
+  "effective_accepted": 0,
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/accepted.tsv",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "bytes": 0
+  },
+  "old_hold_active": true,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "prerequisite_overlay7_source_correction_not_closed_by_this_review": true,
+  "global_alias_or_history_resolution_authorized": false,
+  "mandatory_peer_schema_precision": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/peer_schema_precision.json",
+    "sha256": "60e5ed184c6a35ea19b32461425683d57cbf5a35596c23926a9c21bf92e8311d",
+    "bytes": 838
+  }
+}

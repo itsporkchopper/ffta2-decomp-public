@@ -672,3 +672,12 @@ the unresolved arbitrary-entry and loader-failure cases. See the
 The [ClanPub dispatcher ROM gate](ov007_dispatch_label_01_full_gate.json)
 passed at `4989d69c`. The rebuilt ROM was byte-identical, with the changed
 source hash and 411 linked data exports verified.
+
+`WH_RequestChannelMeasurement` names the final anonymous OV013 function.
+The wrapper forwards the existing callback and channel to
+`WM_MeasureChannel` with three fixed arguments and returns its result.
+The earlier hold stays recorded. Its resolution follows the separately
+landed ClanPub dispatcher correction. See the
+[reviewed alias](ov013_channel_measurement_01_peer_effective_accepted.tsv),
+[independent review](ov013_channel_measurement_01_peer_verdict.json), and
+[application receipt](ov013_channel_measurement_01_root_apply_receipt.json).

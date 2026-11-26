@@ -1,0 +1,55 @@
+{
+  "status": "FINAL_PASS_EXACT_ONE_CHANNEL_REQUEST_ALIAS_AFTER_ACTUAL_PREREQUISITES",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/final_metadata.json",
+    "sha256": "5a79e36b53d7a790f677c5f9f89749075d8c5cfe110f5aa87f85e66493c33c54",
+    "bytes": 1847
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/inventory.tsv",
+    "sha256": "e72dd3f6504de878810aa3855ca162b4c8147a050be2dddbd93f7372a938f648",
+    "bytes": 4222
+  },
+  "author18_original_hash_sizes_verified": true,
+  "unchanged_conditional_semantic_ABI_ROM_proof": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/conditional_proofs.json",
+    "sha256": "d610b0526d14ecd08a2619a3bc24de73a7a314b0a7580643f67663c780a5dce2",
+    "bytes": 6686
+  },
+  "original_conditional_verdict": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/conditional_verdict.json",
+    "sha256": "500233f3fd717452272656ceaa3a4f350206994a169e2e248d17535f5bb5bcaa",
+    "bytes": 2044
+  },
+  "actual_prerequisite_closure": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/postgate_prerequisite_closure.json",
+    "sha256": "ee646e4f710a266817d4dd4b5ec45eb0d8c1aaf140282ee9a8e60cb7cb6d0d90",
+    "bytes": 4981
+  },
+  "append_only_research_hold_resolution": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/hold_resolution.json",
+    "sha256": "6507e829b9a739da4ff21fc122e156d17aca4e93bc574c583ecd590812918b75",
+    "bytes": 1718
+  },
+  "effective_row_stage_precision": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/effective_row_precision.json",
+    "sha256": "e9fd2ef3cddcee2c0d1d85ccc96f51e07a62bdf9b4e9c4844d33c24baadc12ae",
+    "bytes": 1445
+  },
+  "peer_metadata_guard_history": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/peer_schema_precision.json",
+    "sha256": "60e5ed184c6a35ea19b32461425683d57cbf5a35596c23926a9c21bf92e8311d",
+    "bytes": 838
+  },
+  "models": 3,
+  "original_images": 21,
+  "outgoing_words": 12,
+  "raw_incoming_graph_observations": 7,
+  "actual_genuine_OV013_caller": 1,
+  "repaired_main_graph_observations_retained": 6,
+  "conditional_candidate_count": 1,
+  "effective_accepted": 1,
+  "name_fixes": 0,
+  "semantic_reason_fixes": 0,
+  "compiler_native_replay": 0
+}

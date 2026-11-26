@@ -1,0 +1,58 @@
+{
+  "base_head": "10369faa800cf6c5749e1f0626edb965d747c855",
+  "input_pins": {
+    "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/independent_sdk/effective_accepted.tsv": {
+      "table": "f1d8c8b17528f5346664f557fce79e5a8c0bdeba3472f3a21e6de379471d7ecf",
+      "verdict": "9f6b732d3b9709ab29a4b7c12eedba893d9c0d179e3feca49037e3e44f72f8f0"
+    }
+  },
+  "accepted_sha256": "f1d8c8b17528f5346664f557fce79e5a8c0bdeba3472f3a21e6de379471d7ecf",
+  "aliases": 1,
+  "moved": {
+    "src/ov013/func_ov013_021358a0.c": "src/ov013/WH_RequestChannelMeasurement.c"
+  },
+  "rewritten": {
+    "config/usa/arm9/overlays/ov013/delinks.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov013/delinks.txt",
+      "before": "7bbc99ee2830a496dc91a422989bb47cd108cbdeb9278ac38336b61890fbef1f",
+      "after": "7d5409493192a08221accaa9fc3849311919f6521af77838ef3a55674a23bc62",
+      "tokens": 1
+    },
+    "config/usa/arm9/overlays/ov013/symbols.txt": {
+      "projected_path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "before": "01e12c0e2e767a1b62445251a1db891ffdb1ceb36e41c2c33f78c34927024591",
+      "after": "451595d163d06f5eaad80df64a54b7e4d6429aaca2e5e032eae23296049073b6",
+      "tokens": 1
+    },
+    "src/ov013/WH_StateInMeasureChannel.c": {
+      "projected_path": "src/ov013/WH_StateInMeasureChannel.c",
+      "before": "89a211b5ecf0cf91ed30ee1b2baf69d8efa736b7961c8c2f8db47c4aa4d5b7f7",
+      "after": "9a18d2dc9156db5f2fe847ca5d532ac0dc51a3cd140525dc1f4b8ee0807bc0e9",
+      "tokens": 2
+    },
+    "src/ov013/func_ov013_021358a0.c": {
+      "projected_path": "src/ov013/WH_RequestChannelMeasurement.c",
+      "before": "e60958a775706f1ab326ae427a24dc7ce9556ee9f33c22e7283cb84b30e62a46",
+      "after": "6899867ead1fe2a30bad5ef69b60fe7a9dafe3529e3fef86fadd8f22eee6c487",
+      "tokens": 1
+    }
+  },
+  "native": [
+    {
+      "owner": "WH_RequestChannelMeasurement",
+      "path": "src/ov013/WH_RequestChannelMeasurement.c",
+      "sha256": "6899867ead1fe2a30bad5ef69b60fe7a9dafe3529e3fef86fadd8f22eee6c487",
+      "log_sha256": "21f2d3962eb7b89084494f25e7c9830958d50c931a26f969452491a833bcaa92",
+      "exit_code": 0
+    },
+    {
+      "owner": "WH_StateInMeasureChannel",
+      "path": "src/ov013/WH_StateInMeasureChannel.c",
+      "sha256": "9a18d2dc9156db5f2fe847ca5d532ac0dc51a3cd140525dc1f4b8ee0807bc0e9",
+      "log_sha256": "d2093e8c754cf51a89248fa565a85b4ad7f60d55964ffe2aa002885f113bc49d",
+      "exit_code": 0
+    }
+  ],
+  "projected_only": [],
+  "registry_sha256": "db10227f7489abc046c3448dceaa1cd00c80b4c9d9841619b48d49a09d6159fd"
+}

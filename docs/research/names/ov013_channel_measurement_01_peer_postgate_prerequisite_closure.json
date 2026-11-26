@@ -1,0 +1,104 @@
+{
+  "status": "ACTUAL_PREREQUISITES_CLOSED_FOR_EXACT_ONE_OV013_ALIAS",
+  "independent_overlay7_peer": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_context/independent_b1/verdict.json",
+    "sha256": "e465a734b2781385ce0f795035c1b9f13281d09f650203d8b396da1b018bb051",
+    "bytes": 1942
+  },
+  "independent_normal_mode2_scope": "Only inspected normal mode2/slot7 loader-bracketed ClanPub routing; successful loading,arbitrary-entry exclusion,global state integrity and dynamic script order are not universally proved. No active-overlay guard exists in add1c. No guard or behavior change is added.",
+  "universal_overlay_invariant_approved": false,
+  "actual_source_correction_application": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_apply/receipt.json",
+    "sha256": "c9d1542071c9ed9e32f9ad4e37a09276fe2243a020e58ec65a5615c03a5606b0",
+    "bytes": 873
+  },
+  "actual_native_log": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_apply/native_match.log",
+    "sha256": "3cf02f6c2c1f709cde6b652fd7cb0289fa11daf7b5bf5bf1010c450620ed3f52",
+    "bytes": 34
+  },
+  "actual_landed_original_ROM_gate": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/overlay7_dispatch_full_gate.json",
+    "sha256": "63bc5eb1726d8f2fd477ab8042af8910cf36fe15a33132e800d5db95c9e698cf",
+    "bytes": 38364
+  },
+  "actual_main": "4989d69cb5a74489811479db602605f23a3820d8",
+  "Root_poststage_bridge": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/post_overlay7_gate_root_bridge.json",
+    "sha256": "d0ff34827a1cc771ad6e73e3831bad7ee9b42062869fa78ccbae30b1d25c01fa",
+    "bytes": 1213
+  },
+  "current_three_native_role_sources_exact": {
+    "src/ov013/WH_StateInMeasureChannel.c": "89a211b5ecf0cf91ed30ee1b2baf69d8efa736b7961c8c2f8db47c4aa4d5b7f7",
+    "src/ov013/WM_MeasureChannel.c": "2b36003334d1ace030bd3d3dd22a909b9a7648260b75f51edf931698867be4a5",
+    "src/ov013/func_ov013_021358a0.c": "e60958a775706f1ab326ae427a24dc7ce9556ee9f33c22e7283cb84b30e62a46"
+  },
+  "actual_corrected_main_source": {
+    "path": "src/main/func_020add1c.c",
+    "sha256": "e1aa1b40446dc8b6c8c314c362b26a3e10addf7184c5730c449c8f2bfe98970b",
+    "bytes": 1761
+  },
+  "remaining_genuine_OV013_source_tokens": [
+    {
+      "path": "src/ov013/WH_StateInMeasureChannel.c",
+      "source_sha256": "89a211b5ecf0cf91ed30ee1b2baf69d8efa736b7961c8c2f8db47c4aa4d5b7f7",
+      "offsets": [
+        140,
+        626
+      ]
+    },
+    {
+      "path": "src/ov013/func_ov013_021358a0.c",
+      "source_sha256": "e60958a775706f1ab326ae427a24dc7ce9556ee9f33c22e7283cb84b30e62a46",
+      "offsets": [
+        92
+      ]
+    }
+  ],
+  "unchanged_raw_ambiguous_relocations": {
+    "path": "config/usa/arm9/relocs.txt",
+    "sha256": "00323a2c466472c0ab9675a6b6ce432299be8da43a360305f9def9285b3f53f2",
+    "bytes": 1805378
+  },
+  "current_four_path_projection": [
+    {
+      "path": "config/usa/arm9/overlays/ov013/delinks.txt",
+      "before": "7bbc99ee2830a496dc91a422989bb47cd108cbdeb9278ac38336b61890fbef1f",
+      "after": "7d5409493192a08221accaa9fc3849311919f6521af77838ef3a55674a23bc62",
+      "tokens": 1,
+      "projected_path": "config/usa/arm9/overlays/ov013/delinks.txt",
+      "inverse_exact": true
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "before": "01e12c0e2e767a1b62445251a1db891ffdb1ceb36e41c2c33f78c34927024591",
+      "after": "451595d163d06f5eaad80df64a54b7e4d6429aaca2e5e032eae23296049073b6",
+      "tokens": 1,
+      "projected_path": "config/usa/arm9/overlays/ov013/symbols.txt",
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov013/WH_StateInMeasureChannel.c",
+      "before": "89a211b5ecf0cf91ed30ee1b2baf69d8efa736b7961c8c2f8db47c4aa4d5b7f7",
+      "after": "9a18d2dc9156db5f2fe847ca5d532ac0dc51a3cd140525dc1f4b8ee0807bc0e9",
+      "tokens": 2,
+      "projected_path": "src/ov013/WH_StateInMeasureChannel.c",
+      "inverse_exact": true
+    },
+    {
+      "path": "src/ov013/func_ov013_021358a0.c",
+      "before": "e60958a775706f1ab326ae427a24dc7ce9556ee9f33c22e7283cb84b30e62a46",
+      "after": "6899867ead1fe2a30bad5ef69b60fe7a9dafe3529e3fef86fadd8f22eee6c487",
+      "tokens": 1,
+      "projected_path": "src/ov013/WH_RequestChannelMeasurement.c",
+      "inverse_exact": true
+    }
+  ],
+  "root_prospective_projection": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/root_prospective_projection.json",
+    "sha256": "c78802fa894557d65dc4ab1ac40814600949a4ac121f6e02612e8e9b95f64cd2",
+    "bytes": 1530
+  },
+  "scope": "Only the prior source-label prerequisite for func_ov013_021358a0 is closed. Normal loader-bracketed mode2 constraints remain; no arbitrary-entry/current-overlay invariant is created.",
+  "no_new_compiler_native_Git_source_config_cache_actions": true
+}

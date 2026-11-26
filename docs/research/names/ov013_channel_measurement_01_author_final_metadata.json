@@ -1,0 +1,38 @@
+{
+  "status": "FROZEN_CONDITIONAL_SEMANTIC_PROPOSAL_NOT_APPROVED_FOR_APPLICATION",
+  "table": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/conditional_out.tsv",
+    "sha256": "8a3fb3aee45c0edb2cebb93583c06e390a76361ec93c079fef4bc82453550238",
+    "bytes": 768
+  },
+  "proof": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/semantic_and_ROM_proofs.json",
+    "sha256": "f79541927db4477e398fd8b0d8fd2280e18ed3a4a73968924b9f71df8d3777dc",
+    "bytes": 28162
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/conditional_requirements.json",
+    "sha256": "62cfd53a7b6e9dea11ce12f8a7d705122aaa0013d431226e9bae55a6dc656083",
+    "bytes": 1708
+  },
+  "validation": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/validation.json",
+    "sha256": "4cf79a861db60f1f91929f2ab7f393aa06eb1adaaa9630ec36eb85a1e9cd5633",
+    "bytes": 332
+  },
+  "evidence": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/evidence.md",
+    "sha256": "00933334a9f6bbdd4939eb44dea4bb394865c73743434dd22a82cf35638e4772",
+    "bytes": 1186
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov013_wireless_remaining_01/ov013_channel_helper_context/author_review8/inventory.tsv",
+    "sha256": "e72dd3f6504de878810aa3855ca162b4c8147a050be2dddbd93f7372a938f648",
+    "bytes": 4222
+  },
+  "inventory_artifacts": 18,
+  "candidate_count": 1,
+  "effective_accepted": 0,
+  "old_research_hold_active": true,
+  "separate_prerequisites_not_satisfied_or_audited_by_this_packet": true
+}
