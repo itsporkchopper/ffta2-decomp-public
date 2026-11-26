@@ -11,30 +11,30 @@ typedef struct {
     u8 pad3;
     u16 f4;
     u16 pad6;
-    u32 f8;
+    u32 stringTable;
     u32 fc;
     u8 f10;
     u8 pad11[3];
-    u32 f14;
-    u32 f18;
-    u32 f1c;
-} Msg;
+    u32 iconSourceData;
+    u32 secondaryIconSourceData;
+    u32 previewResourceLoadGroup;
+} MenuWidgetContentListsInitStorage;
 
-void MenuWidget_CreateContentLists(u8 a, u8 b, u16 c, u32 d, u32 e, u8 f, u32 g, u32 h, u32 i)
+void MenuWidget_CreateContentLists(u8 a, u8 b, u16 c, u32 stringTable, u32 e, u8 f, u32 iconSourceData, u32 secondaryIconSourceData, u32 previewResourceLoadGroup)
 {
-    struct { u32 x; Msg *p; u32 y; } w;
-    Msg m;
-    MI_CpuFill8(&m, 0, 0x20);
-    m.f0 = 0;
-    m.f1 = a;
-    m.f2 = b;
-    m.f4 = c;
-    m.f8 = d;
-    m.fc = e;
-    m.f10 = f;
-    m.f14 = g;
-    m.f18 = h;
-    m.f1c = i;
-    w.p = &m;
-    UiObj_Create(0, 0x408, MenuWidget_HandleContentListsMessage, &w);
+    struct { u32 x; MenuWidgetContentListsInitStorage *initArgs; u32 y; } createMessage;
+    MenuWidgetContentListsInitStorage initStorage;
+    MI_CpuFill8(&initStorage, 0, 0x20);
+    initStorage.f0 = 0;
+    initStorage.f1 = a;
+    initStorage.f2 = b;
+    initStorage.f4 = c;
+    initStorage.stringTable = stringTable;
+    initStorage.fc = e;
+    initStorage.f10 = f;
+    initStorage.iconSourceData = iconSourceData;
+    initStorage.secondaryIconSourceData = secondaryIconSourceData;
+    initStorage.previewResourceLoadGroup = previewResourceLoadGroup;
+    createMessage.initArgs = &initStorage;
+    UiObj_Create(0, 0x408, MenuWidget_HandleContentListsMessage, &createMessage);
 }

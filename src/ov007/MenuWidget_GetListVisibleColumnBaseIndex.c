@@ -1,24 +1,24 @@
 #include "types.h"
 
-typedef struct { u8 pad[0x9e]; s16 a9e; u8 pad2[2]; s16 aa2; s16 aa4; s16 aa6; s16 aa8; } T;
+typedef struct { u8 pad[0x9e]; s16 columnCount; u8 pad2[2]; s16 cursorColumn; s16 aa4; s16 scrollRow; s16 scrollColumn; } MenuWidgetListSelectionAccess;
 
-static inline s32 calc(T *t)
+static inline s32 calc(MenuWidgetListSelectionAccess *listState)
 {
-    if (t == 0) {
+    if (listState == 0) {
         return 0;
     }
-    return t->a9e * t->aa6 + (t->aa8 + t->aa2);
+    return listState->columnCount * listState->scrollRow + (listState->scrollColumn + listState->cursorColumn);
 }
 
-s32 MenuWidget_GetListVisibleColumnBaseIndex(u8 *p)
+s32 MenuWidget_GetListVisibleColumnBaseIndex(u8 *window)
 {
-    T *t;
-    if (p == 0) {
+    MenuWidgetListSelectionAccess *listState;
+    if (window == 0) {
         return 0;
     }
-    t = *(T **)(p + 0x1d8);
-    if (t == 0) {
+    listState = *(MenuWidgetListSelectionAccess **)(window + 0x1d8);
+    if (listState == 0) {
         return 0;
     }
-    return calc(t);
+    return calc(listState);
 }

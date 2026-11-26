@@ -1,115 +1,115 @@
 #include "types.h"
 
-typedef struct It {
-    u8 b0;
-    u8 b1;
-    u16 w2;
-    u16 w4;
-    u16 w6;
-    void *p8;
-} It;
-typedef struct S {
-    u8 n;
-    u8 cur;
+typedef struct MenuWidgetListRecordStorage {
+    u8 presetIndex;
+    u8 selectionOffset;
+    u16 valueCount;
+    u16 visibleColumnBaseIndex;
+    u16 selectedValueIndex;
+    void *values;
+} MenuWidgetListRecordStorage;
+typedef struct MenuWidgetListRecordsAccess {
+    u8 recordCount;
+    u8 selectedRecordIndex;
     u8 pad[0x402];
-    It e[1];
-} S;
-typedef struct Ent {
-    u16 w0;
-    u16 w2;
-    u16 w4;
-    u16 w6;
-} Ent;
-typedef struct A {
+    MenuWidgetListRecordStorage records[1];
+} MenuWidgetListRecordsAccess;
+typedef struct MenuWidgetListSelectionState {
+    u16 presetIndex;
+    u16 visibleColumnBaseIndex;
+    u16 preferredValue;
+    u16 selectionOffset;
+} MenuWidgetListSelectionState;
+typedef struct MenuWidgetSelectionStateAccess {
     u8 pad0[0x84];
     u8 mode;
     u8 pad1[5];
-    u16 f8a;
-    u16 f8c;
-    u16 f8e;
-    Ent ent[1];
+    u16 preferredPresetIndex;
+    u16 initialRecordIndex;
+    u16 selectionStateCount;
+    MenuWidgetListSelectionState selectionStates[1];
     u8 pad2[0xa8 - 0x98];
-    S *s;
-} A;
+    MenuWidgetListRecordsAccess *recordStorage;
+} MenuWidgetSelectionStateAccess;
 
 #pragma opt_strength_reduction off
 #pragma opt_lifetimes off
 #pragma opt_loop_invariants off
-void MenuWidget_ApplyListSelectionState(A *a)
+void MenuWidget_ApplyListSelectionState(MenuWidgetSelectionStateAccess *window)
 {
-    s32 i;
-    s32 j;
-    u16 k;
-    S *s;
-    S *post_s;
-    It *it;
-    Ent *en;
-    a->s->cur = a->f8c;
-    if (a->s->cur >= a->s->n) {
-        a->s->cur = a->s->n - 1;
+    s32 recordIndex;
+    s32 stateIndex;
+    u16 valueIndex;
+    MenuWidgetListRecordsAccess *recordsForSelection;
+    MenuWidgetListRecordsAccess *recordsForUpdate;
+    MenuWidgetListRecordStorage *record;
+    MenuWidgetListSelectionState *selectionState;
+    window->recordStorage->selectedRecordIndex = window->initialRecordIndex;
+    if (window->recordStorage->selectedRecordIndex >= window->recordStorage->recordCount) {
+        window->recordStorage->selectedRecordIndex = window->recordStorage->recordCount - 1;
     }
-    i = 0;
+    recordIndex = 0;
     goto c1;
 b1:
-    if (a->f8a == s->e[i].b0) {
-        s->cur = i;
+    if (window->preferredPresetIndex == recordsForSelection->records[recordIndex].presetIndex) {
+        recordsForSelection->selectedRecordIndex = recordIndex;
         goto d1;
     }
-    i++;
+    recordIndex++;
 c1:
-    s = a->s;
-    if (i < s->n) goto b1;
+    recordsForSelection = window->recordStorage;
+    if (recordIndex < recordsForSelection->recordCount) goto b1;
 d1:
-    i = 0;
+    recordIndex = 0;
     goto c2;
 b2:
-    it = &post_s->e[i];
-    j = 0;
+    record = &recordsForUpdate->records[recordIndex];
+    stateIndex = 0;
     goto c3;
 b3:
-    en = &a->ent[j];
-    if (it->b0 == en->w0) {
-        it->w4 = en->w2;
-        it->b1 = en->w6;
-        it->w6 = en->w2 + en->w6;
-        if (it->w6 >= it->w2) {
-            it->w6 = it->w2 - 1;
+    selectionState = &window->selectionStates[stateIndex];
+    if (record->presetIndex == selectionState->presetIndex) {
+        record->visibleColumnBaseIndex = selectionState->visibleColumnBaseIndex;
+        record->selectionOffset = selectionState->selectionOffset;
+        record->selectedValueIndex = selectionState->visibleColumnBaseIndex + selectionState->selectionOffset;
+        if (record->selectedValueIndex >= record->valueCount) {
+            record->selectedValueIndex = record->valueCount - 1;
         }
-        if (en->w4 != 0) {
-            k = 0;
+        if (selectionState->preferredValue != 0) {
+            valueIndex = 0;
             goto c4;
 b4:
             {
-                u32 v = 0;
-                switch (a->mode) {
+                u32 candidateValue = 0;
+                switch (window->mode) {
                 case 0:
                 case 4:
                 case 5:
-                    v = ((u8 *)it->p8)[k];
+                    candidateValue = ((u8 *)record->values)[valueIndex];
                     break;
                 case 1:
                 case 2:
                 case 3:
-                    v = ((u16 *)it->p8)[k];
+                    candidateValue = ((u16 *)record->values)[valueIndex];
                     break;
                 }
-                if (v == en->w4) {
-                    it->w6 = k;
-                    it->b1 = 0xff;
+                if (candidateValue == selectionState->preferredValue) {
+                    record->selectedValueIndex = valueIndex;
+                    record->selectionOffset = 0xff;
                     goto d4;
                 }
             }
-            k++;
+            valueIndex++;
 c4:
-            if (k < it->w2) goto b4;
+            if (valueIndex < record->valueCount) goto b4;
 d4:;
         }
     }
-    j++;
+    stateIndex++;
 c3:
-    if (j < a->f8e) goto b3;
-    i++;
+    if (stateIndex < window->selectionStateCount) goto b3;
+    recordIndex++;
 c2:
-    post_s = a->s;
-    if (i < post_s->n) goto b2;
+    recordsForUpdate = window->recordStorage;
+    if (recordIndex < recordsForUpdate->recordCount) goto b2;
 }

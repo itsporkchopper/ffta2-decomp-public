@@ -13,18 +13,18 @@ typedef struct {
     u8 pad6[0xb];
     u8 f11;
     u8 pad12[0xe];
-} Msg;
+} MenuWidgetPresetContentInitStorage;
 
 void MenuWidget_CreatePresetContentLists(u16 a, u8 b)
 {
-    struct { u32 x; Msg *p; u32 y; } w;
-    Msg m;
-    MI_CpuFill8(&m, 0, 0x20);
-    m.f0 = 1;
-    m.f1 = 5;
-    m.f2 = 3;
-    m.f4 = a;
-    m.f11 = b;
-    w.p = &m;
-    UiObj_Create(0, 0x408, MenuWidget_HandleContentListsMessage, &w);
+    struct { u32 x; MenuWidgetPresetContentInitStorage *initArgs; u32 y; } createMessage;
+    MenuWidgetPresetContentInitStorage initStorage;
+    MI_CpuFill8(&initStorage, 0, 0x20);
+    initStorage.f0 = 1;
+    initStorage.f1 = 5;
+    initStorage.f2 = 3;
+    initStorage.f4 = a;
+    initStorage.f11 = b;
+    createMessage.initArgs = &initStorage;
+    UiObj_Create(0, 0x408, MenuWidget_HandleContentListsMessage, &createMessage);
 }
