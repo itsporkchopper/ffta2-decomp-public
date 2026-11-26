@@ -51,7 +51,7 @@ extern void MenuWidget_Dismiss(s32);
 extern s32 MenuWidget_CreateListSelectionHost(u8, void *, s32);
 extern s32 func_020e51f0(s32, void *);
 extern s32 ItemSelect_CreateWindow(s32, s32);
-extern s32 func_ov007_02136058(u8);
+extern s32 MenuWidget_CreateIndexedMessageHost(u8);
 extern void MenuWidget_CloseTree(s32);
 extern void func_0210cc84(s32);
 extern void func_ov007_021360b4(s32);
@@ -94,7 +94,7 @@ s32 func_02105460(S *s, u32 st)
             break;
         case 2:
             { G *g = data_02132400.f8; v = g->f0 == 5 ? 0 : (v = 0, 1); g->f2 = v; }
-            s->f98 = func_ov007_02136058(data_02132400.f8->f2);
+            s->f98 = MenuWidget_CreateIndexedMessageHost(data_02132400.f8->f2);
             break;
         case 3:
         case 4:

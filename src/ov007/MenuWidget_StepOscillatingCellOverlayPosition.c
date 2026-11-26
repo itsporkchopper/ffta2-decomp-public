@@ -2,7 +2,7 @@
 
 extern s32 LineStepper_IsDone(u8 *p);
 extern void LineStepper_Step(u8 *p);
-extern void func_ov007_0213e738(u8 *p);
+extern void MenuWidget_ApplyOscillatingCellOverlayPosition(u8 *p);
 
 void MenuWidget_StepOscillatingCellOverlayPosition(u8 *p)
 {
@@ -18,6 +18,6 @@ void MenuWidget_StepOscillatingCellOverlayPosition(u8 *p)
         *(s16 *)(p + 0x86) = *(s16 *)(p + 0xa2);
     }
     if (c != 0) {
-        func_ov007_0213e738(p);
+        MenuWidget_ApplyOscillatingCellOverlayPosition(p);
     }
 }

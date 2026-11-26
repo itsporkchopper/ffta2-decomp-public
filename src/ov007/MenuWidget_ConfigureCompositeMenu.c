@@ -36,7 +36,7 @@ extern void ResourceLoad_RequestDestroy(void *);
 extern u32 MenuWidget_BuildPreviewUnitLoadDescriptors(u32, void *, void *, u32);
 extern void *ResourceLoad_Start(void *, u32, void *);
 
-u32 func_ov007_0213ca5c(O *o, u32 a1, u32 a2, void *src)
+u32 MenuWidget_ConfigureCompositeMenu(O *o, u32 a1, u32 a2, void *src)
 {
     struct { u8 a[0x20]; Msg m; u8 b[0x20]; } L;
     u8 cnt = 0;

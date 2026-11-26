@@ -28,9 +28,9 @@ typedef struct {
 } MenuWidgetContentViewAccess;
 extern void func_ov007_02139e98(void *a);
 extern void func_ov007_02139864(void *a, u32 b);
-extern void func_ov007_02139b10(void *a, u32 b);
-extern void func_ov007_02139d30(void *a, u32 b);
-extern void func_ov007_02139e80(void *a, u32 b);
+extern void MenuWidget_UpdateEntryGroupDisplays(void *a, u32 b);
+extern void MenuWidget_UpdateEntryDetailMessages(void *a, u32 b);
+extern void MenuWidget_HideUnitPreviewsIfDisabled(void *a, u32 b);
 extern void HitRects_Unregister(void *a);
 extern void HitRects_Init(void *a);
 extern MenuWidgetElementRectAccess *UiElement_FindById(void *a, u32 b);
@@ -52,13 +52,13 @@ void MenuWidget_RefreshContentListView(MenuWidgetContentViewAccess *window) {
         func_ov007_02139864(window, 1);
         break;
     case 1:
-        func_ov007_02139b10(window, 1);
+        MenuWidget_UpdateEntryGroupDisplays(window, 1);
         break;
     case 2:
-        func_ov007_02139d30(window, 1);
+        MenuWidget_UpdateEntryDetailMessages(window, 1);
         break;
     case 3:
-        func_ov007_02139e80(window, 1);
+        MenuWidget_HideUnitPreviewsIfDisabled(window, 1);
         break;
     }
     HitRects_Unregister((u8 *)window + 0x8c);

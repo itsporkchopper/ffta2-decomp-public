@@ -44,7 +44,7 @@ typedef struct {
     u32 f400;
 } S;
 
-void func_ov007_02139b10(S *a, u32 b) {
+void MenuWidget_UpdateEntryGroupDisplays(S *a, u32 b) {
     L l;
     signed long i;
     Obj *o;

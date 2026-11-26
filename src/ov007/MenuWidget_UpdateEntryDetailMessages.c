@@ -7,7 +7,7 @@ extern void UiText_Clear(void *a);
 extern u32 func_ov007_021364c0(u32 a);
 extern u32 func_ov007_0213647c(u32 a, u32 b);
 
-void func_ov007_02139d30(u8 *a, u32 b) {
+void MenuWidget_UpdateEntryDetailMessages(u8 *a, u32 b) {
     u8 *t;
     void *o;
     u16 v;

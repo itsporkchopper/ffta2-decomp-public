@@ -2,7 +2,7 @@
 
 extern u8 *func_020cb288(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u8 func_ov007_0213e298(u32 id);
+extern u8 MenuWidget_GetEntryMessageOffset(u32 id);
 
 void ClanPub_InitializeEntryPrefix(u8 *out, u32 id)
 {
@@ -12,6 +12,6 @@ void ClanPub_InitializeEntryPrefix(u8 *out, u32 id)
     }
     MI_CpuFill8(out, 0, 0x20);
     *(u16 *)out = id;
-    out[2] = func_ov007_0213e298(id);
+    out[2] = MenuWidget_GetEntryMessageOffset(id);
     out[3] = entryMetadata[0x29];
 }

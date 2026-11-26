@@ -39,7 +39,7 @@ extern u32 Stub_ReturnZero(MenuWidgetIndexedMessageHostAccess *a, u32 b);
 extern void UiObj_ShowTree(MenuWidgetIndexedMessageHostAccess *a);
 extern void func_020e5560(u32 a);
 extern u32 func_ov007_02135928(MenuWidgetIndexedMessageHostAccess *a, u32 b, u32 c);
-extern u32 func_ov007_02135a68(MenuWidgetIndexedMessageHostAccess *a, u32 b, u32 c);
+extern u32 MenuWidget_CreateIndexedMessageRequest(MenuWidgetIndexedMessageHostAccess *a, u32 b, u32 c);
 extern s32 func_020e5490(u32 a);
 extern void func_020e552c(u32 a);
 extern void UiTextPanel_HideById(u32 a);
@@ -106,7 +106,7 @@ u32 MenuWidget_HandleIndexedMessageHostMessage(MenuWidgetIndexedMessageHostAcces
             messageId = (u16)(messageId + 0xa410);
             break;
         }
-        window->messageWindow = func_ov007_02135a68(window, window->variant, messageId);
+        window->messageWindow = MenuWidget_CreateIndexedMessageRequest(window, window->variant, messageId);
         if (window != 0) {
             window->c7 = 0;
         }

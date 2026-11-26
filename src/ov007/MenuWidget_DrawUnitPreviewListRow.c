@@ -64,7 +64,7 @@ typedef struct {
     s16 renderY;
     u16 f24;
 } MenuWidgetPreviewRenderAccess;
-extern u16 data_ov007_021426ca[];
+extern u16 gMenuWidgetUnitPreviewIndicatorElementIds[];
 extern u8 data_ov007_02142970[];
 extern MenuWidgetPreviewElementAccess *UiElement_FindById(void *a, u32 b);
 extern void UiElement_SetVisibleWithChildren(void *a, u8 b);
@@ -194,7 +194,7 @@ u32 MenuWidget_DrawUnitPreviewListRow(MenuWidgetUnitPreviewRowAccess *window, vo
         indicatorIndex = 0;
         goto cond;
     body:
-        r5 = UiElement_FindById(rowElements, data_ov007_021426ca[indicatorIndex]);
+        r5 = UiElement_FindById(rowElements, gMenuWidgetUnitPreviewIndicatorElementIds[indicatorIndex]);
         r7 = 0;
         if (indicatorIndex < entry->indicatorCount) {
             UiImage_SetTextureRectIndex(r5, indicatorIndex < entry->imageVariantThreshold ? 0x44 : 0x45);

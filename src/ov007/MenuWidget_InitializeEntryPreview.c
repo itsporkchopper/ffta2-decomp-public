@@ -6,7 +6,7 @@ typedef struct {
     u32 units[1];
 } MenuWidgetEntryPreviewAccess;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u8 func_ov007_0213e298(u32 a);
+extern u8 MenuWidget_GetEntryMessageOffset(u32 a);
 extern u8 *func_020cb288(u32 a);
 extern u32 func_020f524c(u32 a);
 extern void func_020f50bc(u32 a, u8 *b);
@@ -21,7 +21,7 @@ void MenuWidget_InitializeEntryPreview(MenuWidgetEntryPreviewAccess *preview, u1
     if (entryId == 0) return;
     MI_CpuFill8(preview, 0, 0x20);
     preview->id = entryId;
-    preview->messageOffset = func_ov007_0213e298(entryId);
+    preview->messageOffset = MenuWidget_GetEntryMessageOffset(entryId);
     preview->indicatorCount = func_020cb288(entryId)[0x29];
     if (func_020f524c(entryId) == 0) return;
     func_020f50bc(entryId, (u8 *)&st);

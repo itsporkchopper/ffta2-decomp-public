@@ -28,9 +28,9 @@ extern void UiList_SetVisibleRowCount(void *a, u32 b);
 extern void UiList_ConfigureGrid(void *a, s32 b, u32 c, u32 d);
 extern void func_020b3be0(void *a, u32 b, u32 c, u32 d);
 extern void func_ov007_02139864(void *a, u32 b);
-extern void func_ov007_02139b10(void *a, u32 b);
-extern void func_ov007_02139d30(void *a, u32 b);
-extern void func_ov007_02139e80(void *a, u32 b);
+extern void MenuWidget_UpdateEntryGroupDisplays(void *a, u32 b);
+extern void MenuWidget_UpdateEntryDetailMessages(void *a, u32 b);
+extern void MenuWidget_HideUnitPreviewsIfDisabled(void *a, u32 b);
 
 void func_ov007_02139e98(S *a) {
     u32 i;
@@ -46,13 +46,13 @@ body:
             func_ov007_02139864(a, 0);
             break;
         case 1:
-            func_ov007_02139b10(a, 0);
+            MenuWidget_UpdateEntryGroupDisplays(a, 0);
             break;
         case 2:
-            func_ov007_02139d30(a, 0);
+            MenuWidget_UpdateEntryDetailMessages(a, 0);
             break;
         case 3:
-            func_ov007_02139e80(a, 0);
+            MenuWidget_HideUnitPreviewsIfDisabled(a, 0);
             break;
         }
         UiElement_SetVisibleWithChildren(UiElement_FindById((u8 *)a + 0x24, data_ov007_021426c2[i]), 0);

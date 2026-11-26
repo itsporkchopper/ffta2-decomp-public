@@ -3,7 +3,7 @@
 extern void UiObj_Create(u32 a, u32 b, void *fn, void *c);
 extern void MenuWidget_HandleIndexedMessageHostMessage(void);
 
-void func_ov007_02136058(u8 v)
+void MenuWidget_CreateIndexedMessageHost(u8 v)
 {
     struct {
         u8 b;

@@ -24,7 +24,7 @@ extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, u32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern u8 func_ov007_021359e8(u32 a, u32 b);
 
-u32 func_ov007_02135a68(u8 *a, u32 sel, u16 b)
+u32 MenuWidget_CreateIndexedMessageRequest(u8 *a, u32 sel, u16 b)
 {
     S s;
     u32 r;

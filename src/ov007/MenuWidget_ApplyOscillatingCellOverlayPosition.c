@@ -1,6 +1,6 @@
 #include "types.h"
 
-void func_ov007_0213e738(u8 *p)
+void MenuWidget_ApplyOscillatingCellOverlayPosition(u8 *p)
 {
     if (p == 0) {
         return;

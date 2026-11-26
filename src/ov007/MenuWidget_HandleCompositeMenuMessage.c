@@ -58,7 +58,7 @@ typedef struct MenuWidgetCompositeAccess {
 extern struct { u8 f0; u8 f1; u8 pad[10]; void *fc; } data_ov007_02142970;
 
 extern void UiObj_SetRect(void *o, s32 a, s32 b, u32 c, u32 d);
-extern u32 func_ov007_0213ca5c(void *o, u32 a, u32 b, u32 c);
+extern u32 MenuWidget_ConfigureCompositeMenu(void *o, u32 a, u32 b, u32 c);
 extern void UiObj_ShowTree(void *o);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u8 MenuWidget_GetCompositePageView(u32 a, u32 b);
@@ -107,7 +107,7 @@ u32 MenuWidget_HandleCompositeMenuMessage(MenuWidgetCompositeAccess *window, Men
         window->fc_5 = 0;
         window->fc_6 = 0;
         UiObj_SetRect(window, 0, 0, 0x100, 0xc0);
-        if (func_ov007_0213ca5c(window, initArgs->f0, initArgs->f2, message->auxArgument) == 0) {
+        if (MenuWidget_ConfigureCompositeMenu(window, initArgs->f0, initArgs->f2, message->auxArgument) == 0) {
             UiObj_ShowTree(window);
         }
         break;

@@ -6,7 +6,7 @@ extern void func_ov007_02133098(u8 *out, u32 id);
 extern u8 func_ov007_02133530(u32 a, u32 id);
 extern u32 func_ov007_0213357c(u32 a, u32 id);
 extern u8 func_ov007_021335e8(u32 a);
-extern BOOL func_ov007_021335f8(u8 *r, u8 *q);
+extern BOOL ClanPub_AreSlotThresholdsMet(u8 *r, u8 *q);
 extern BOOL func_ov007_02133624(u8 *r, u32 id);
 extern u8 func_ov007_021336ac(u32 a);
 extern u8 func_ov007_021336bc(u32 a, u32 id);
@@ -42,7 +42,7 @@ void ClanPub_BuildEntrySlotEvaluations(u8 *evaluation, u32 entryId, u32 *slotUni
         evaluation[8] = func_ov007_02133530(*(u32 *)evaluation, entryId);
         *(u32 *)(evaluation + 4) = func_ov007_0213357c(*(u32 *)evaluation, entryId);
         evaluation[9] = func_ov007_021335e8(*(u32 *)evaluation);
-        a = func_ov007_021335f8(evaluation, evaluation + 0x4c);
+        a = ClanPub_AreSlotThresholdsMet(evaluation, evaluation + 0x4c);
         b = func_ov007_02133624(evaluation, entryId);
         if (a != 0 && b != 0) {
             evaluation[0xb] = 0;
