@@ -1,0 +1,41 @@
+{
+  "head": "7da5c4210289fad384ff3598e26c95c49e379ecc",
+  "exit": 0,
+  "sources_unchanged": true,
+  "map_sha256": "ec599e7c0f53e54bdfdcb016c0dacd33a7efe0d98fcafcba9843a2768ccc51ba",
+  "source_receipt_sha256": "2800cc6290d386845d0e8dda837fdf358750548562d20a67eee5da4a158e1f07",
+  "tool_sha256": "8f6c001be54c9b0c9e1d645409127bd6dfce5da2e808fec114524e62c41839c7",
+  "log_sha256": "d618ee57cdb5104b47a3692ec8a894809eeeb688fb1292f9177ffe345828b546",
+  "rows": 134,
+  "tokens": 828,
+  "records": [
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "source": "src/ov008/Shop_RunRecipeSelectionMenu.c",
+      "before": "bcf381cde9aabbb50394448337e8f730f4474dbd715107d2573890573c373b17",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/scratch/ov008/Shop_RunRecipeSelectionMenu.c",
+      "proposal_sha256": "54e401ee40268432d2a70d8834dd74afd06ce4ee8edd03d5eb90b63819f1f560"
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "source": "src/ov008/Shop_HandleSellItemListMessage.c",
+      "before": "09c504812533561f3c44576d13778a1e0cf089625214b16ea98d4907dd02e954",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/scratch/ov008/Shop_HandleSellItemListMessage.c",
+      "proposal_sha256": "2767a545ad0f7d506b1348a377ea69d39354881ff4bf6ce944a326923258934a"
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "source": "src/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+      "before": "4226da7c123978776543fb7e95ee7ec98729f3f097c46e0e3ef99bd088fec4ea",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/scratch/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+      "proposal_sha256": "b7bca25c393ccbb80ac33337e3fe925e82bfbb334b59d3bc3f131f2dff8ad7c6"
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "source": "src/ov008/Shop_HandleRecipeGroupListMessage.c",
+      "before": "6bcf36c3436224d896e56dfd6f601a2397fc97b34b1deca0742126633433ec59",
+      "proposal": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/scratch/ov008/Shop_HandleRecipeGroupListMessage.c",
+      "proposal_sha256": "0dbd499ca8f2ab83b2cf3b74b008cbf9d0b44e44dbe359bee71b8b23f7a0a16e"
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "status": "FROZEN134_EARLY_SCOPE_PLAN_PENDING_PEER",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/map.tsv",
+    "sha256": "ec599e7c0f53e54bdfdcb016c0dacd33a7efe0d98fcafcba9843a2768ccc51ba",
+    "bytes": 33509
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/semantic_plan.json",
+    "sha256": "e907bb72912a0ccdfa184406b1a427b77f07691257daa99a18cb085e8904777a",
+    "bytes": 50796
+  },
+  "field_spans": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/field_spans.json",
+    "sha256": "093bf8dede8913e955e7961eb45de416b36e3ddedf596909ab1f36db753988a3",
+    "bytes": 63049
+  },
+  "macro_capture_plan": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/macro_capture_plan.json",
+    "sha256": "16288d4974cdebfa1cdd51cb95d4d8acf6e2720cc29d14554b46f5445f278625",
+    "bytes": 1279
+  },
+  "retained": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/retained_observations.json",
+    "sha256": "3cbe4a4aaa4fa98c8f5c0afd487cf3b75d792ef567d3c19c54daf8e0d8cfd22b",
+    "bytes": 84604
+  },
+  "initial_capture": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/initial_capture.json",
+    "sha256": "fe73cd1afe3775b8c92c30041d27799d28582b3bf6e8c501df15433e09f65621",
+    "bytes": 3378
+  },
+  "counts": {
+    "type": 22,
+    "field": 61,
+    "param": 6,
+    "local": 45
+  },
+  "primary": 134,
+  "tags": 0,
+  "owners": 4,
+  "no_proposed_sources_or_compiler_actions": true
+}

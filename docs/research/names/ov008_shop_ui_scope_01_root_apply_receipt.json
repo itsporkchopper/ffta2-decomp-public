@@ -1,0 +1,16 @@
+{
+  "head": "31be189cd6e34318b95830567be66fc6de76d056",
+  "exit_code": 0,
+  "reviewed_map_sha256": "ec599e7c0f53e54bdfdcb016c0dacd33a7efe0d98fcafcba9843a2768ccc51ba",
+  "verdict_sha256": "8e94745387aefe714dc0dfadb3addd9d3b474bcebbfd30e1f283fca01ec9ffdd",
+  "preceding_receipt_sha256": "ab3024a174a1029e8091b5f6b0a41bb0c71e7b41336f1f6e63acf12f0b33bf4b",
+  "log_sha256": "b503dc067e6cbce77bd501785f11d96898d5461587a2eef8ae56d552343ce9cc",
+  "tool_sha256": "8f6c001be54c9b0c9e1d645409127bd6dfce5da2e808fec114524e62c41839c7",
+  "tokens": 828,
+  "sources": {
+    "src/ov008/Shop_RunRecipeSelectionMenu.c": "54e401ee40268432d2a70d8834dd74afd06ce4ee8edd03d5eb90b63819f1f560",
+    "src/ov008/Shop_HandleSellItemListMessage.c": "2767a545ad0f7d506b1348a377ea69d39354881ff4bf6ce944a326923258934a",
+    "src/ov008/Shop_DrawSubDisplayPreviewSprites.c": "b7bca25c393ccbb80ac33337e3fe925e82bfbb334b59d3bc3f131f2dff8ad7c6",
+    "src/ov008/Shop_HandleRecipeGroupListMessage.c": "0dbd499ca8f2ab83b2cf3b74b008cbf9d0b44e44dbe359bee71b8b23f7a0a16e"
+  }
+}

@@ -606,3 +606,13 @@ retain their original targets. See the
 The [wireless data and dispatcher ROM gate](ov013_wireless_data_01_dispatch_full_gate.json)
 passed at `7da5c421`. The rebuilt ROM was byte-identical, with all three
 changed source hashes and 411 linked data exports verified.
+
+The OV008 Shop UI pass names 134 bindings across recipe selection, the
+sell-item list, the sub-display preview, and the recipe-group list. Two
+macro casts follow their renamed typedefs. The preview scratch buffer
+still has a three-byte suffix whose use is unresolved. The independent
+history check covered all 64 preceding maps. All 828 identifier edits
+passed token, Clang AST, and native match checks. See the
+[scope map](ov008_shop_ui_scope_01_map.tsv),
+[independent review](ov008_shop_ui_scope_01_verdict.json), and
+[application receipt](ov008_shop_ui_scope_01_root_apply_receipt.json).

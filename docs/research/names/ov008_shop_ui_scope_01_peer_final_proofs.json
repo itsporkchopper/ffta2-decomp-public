@@ -1,0 +1,290 @@
+{
+  "status": "PASS_FINAL134_EXACT_ENCLOSURE_AND_RETAINED_PROOF",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/final_metadata.json",
+    "sha256": "8946da1d64c9a205e1d8d9139ef8f8072ca9837f311f9eb733f51b5a93f3af52",
+    "bytes": 3805
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/inventory.tsv",
+    "sha256": "3470a505dcb9faa307690002df9260661e3f8a0fdc1b623e425b0dfbee0c8b81",
+    "bytes": 14792
+  },
+  "author72_hash_sizes_verified": true,
+  "exact_map": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/map.tsv",
+    "sha256": "ec599e7c0f53e54bdfdcb016c0dacd33a7efe0d98fcafcba9843a2768ccc51ba",
+    "bytes": 33509
+  },
+  "root_receipt": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/receipt.json",
+    "sha256": "ab3024a174a1029e8091b5f6b0a41bb0c71e7b41336f1f6e63acf12f0b33bf4b",
+    "bytes": 2455
+  },
+  "early_semantic_proof": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/independent_sdk/early_proofs.json",
+    "sha256": "c4505a6745e877ecddc7467ec1cf095a70f2a78a492269424983ffcca196d14e",
+    "bytes": 3077
+  },
+  "independent_source_binding_reconstruction": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/independent_sdk/scratch_projection.json",
+    "sha256": "d52d32df98980d369b5bc53551be5b71366c193992b7162e573ef65089967000",
+    "bytes": 154935
+  },
+  "author_projection_matches_own_every_original_offset": true,
+  "whole61_fields19_parents": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/independent_sdk/numeric_fields.json",
+    "sha256": "b6720a6bf7cd2ef11d33afeae6b27b3954e12e910e0c05ab023a92552c754e0c",
+    "bytes": 46823
+  },
+  "two_macro_definition_cast_tokens": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/independent_sdk/macro_identity.json",
+    "sha256": "d920fcbec0d80c0ca890e2442ed658980af138303429f28ad31b9846f6aee95f",
+    "bytes": 1776
+  },
+  "model_union17": [
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "source": {
+        "path": "src/ov008/Shop_RunRecipeSelectionMenu.c",
+        "sha256": "bcf381cde9aabbb50394448337e8f730f4474dbd715107d2573890573c373b17",
+        "bytes": 14293
+      },
+      "code_sha256": "83cb55155b4c8324aaa13f1abb100e615f30db0b6445f7ac104e9abf03c9a29b",
+      "module": "ov008",
+      "address": 34820064,
+      "bytes": 3272,
+      "kind": "fresh_selected_C"
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "source": {
+        "path": "src/ov008/Shop_HandleSellItemListMessage.c",
+        "sha256": "09c504812533561f3c44576d13778a1e0cf089625214b16ea98d4907dd02e954",
+        "bytes": 6527
+      },
+      "code_sha256": "6be76cb04af4a91de10edf6626334f55ae02175302fa878701b416fc02bcf293",
+      "module": "ov008",
+      "address": 34826012,
+      "bytes": 1252,
+      "kind": "fresh_selected_C"
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "source": {
+        "path": "src/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+        "sha256": "4226da7c123978776543fb7e95ee7ec98729f3f097c46e0e3ef99bd088fec4ea",
+        "bytes": 5608
+      },
+      "code_sha256": "23bb65465f33f7c2bae2ef0bd462196a623acf0789ed5e0cb6187b45919bf348",
+      "module": "ov008",
+      "address": 34832744,
+      "bytes": 1640,
+      "kind": "fresh_selected_C"
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "source": {
+        "path": "src/ov008/Shop_HandleRecipeGroupListMessage.c",
+        "sha256": "6bcf36c3436224d896e56dfd6f601a2397fc97b34b1deca0742126633433ec59",
+        "bytes": 6951
+      },
+      "code_sha256": "b036f17f7989b2d9504e154b1af0a94b5ce5b177a6b3ec6931cb56b2df9e95f4",
+      "module": "ov008",
+      "address": 34815064,
+      "bytes": 1580,
+      "kind": "fresh_selected_C"
+    },
+    {
+      "owner": "Shop_DrawSellItemRow",
+      "source": {
+        "path": "src/ov008/Shop_DrawSellItemRow.c",
+        "sha256": "d65d4dc0f426cae43a24a1ca29c82ae4839213591fe4629d28c06adb6f719313",
+        "bytes": 3136
+      },
+      "code_sha256": "83a7dc83bb17fb2b5ca2a00e4c0a677e5b96afe775d8b4b4af47ea147590fdfe",
+      "module": "ov008",
+      "address": 34825268,
+      "bytes": 744,
+      "kind": "exact_previous_C"
+    },
+    {
+      "owner": "Shop_GetRecipeSlotIndicatorGroup",
+      "source": {
+        "path": "src/ov008/Shop_GetRecipeSlotIndicatorGroup.c",
+        "sha256": "4d5b7bf6f4fdb7b50ab7a9e05241efd141c3ef2a8c79755c1a4ab68aca1949cf",
+        "bytes": 387
+      },
+      "code_sha256": "716dda274ecd22916dc2ef019ad341a74fd3b4de5e01b7cfa924e95dc1ce7ff7",
+      "module": "ov008",
+      "address": 34813492,
+      "bytes": 140,
+      "kind": "exact_previous_C"
+    },
+    {
+      "owner": "Shop_BuildRecipeIngredientChoices",
+      "source": {
+        "path": "src/ov008/Shop_BuildRecipeIngredientChoices.c",
+        "sha256": "268e35e0deb057619e502ccb6be9018d7d573ab7f26b43baa528ad0ba90ad1ae",
+        "bytes": 1347
+      },
+      "code_sha256": "7cea05911bd1465b383313c6ac5d80a93d391b11ca1a471e0d5854eb46864b1b",
+      "module": "ov008",
+      "address": 34818832,
+      "bytes": 396,
+      "kind": "exact_previous_C"
+    },
+    {
+      "owner": "Shop_SetPreviewIngredient",
+      "source": {
+        "path": "src/ov008/Shop_SetPreviewIngredient.c",
+        "sha256": "ef3a13e63ac162c19b046c2e2576a19cde5b7cbceda0796aef7cde059ff73943",
+        "bytes": 4702
+      },
+      "code_sha256": "5066261ecf266cdb5d1f2ac0813edcb13f169b1eb9af46b3e05a4141f0af5815",
+      "module": "ov008",
+      "address": 34831324,
+      "bytes": 1336,
+      "kind": "exact_previous_C"
+    },
+    {
+      "owner": "Shop_SetPreviewIngredientSlot",
+      "source": {
+        "path": "src/ov008/Shop_SetPreviewIngredientSlot.c",
+        "sha256": "f6eb8f3fc8988b57951e7eefd1f4b42458147b0f940b3ec1a4b051a650de0ccf",
+        "bytes": 254
+      },
+      "code_sha256": "82978525c900a177824853e4ab5d2e6232ec25d09349285e76d95639ec7b58cc",
+      "module": "ov008",
+      "address": 34831292,
+      "bytes": 32,
+      "kind": "exact_previous_C"
+    },
+    {
+      "owner": "Shop_SetPreviewRecipeGroup",
+      "source": {
+        "path": "src/ov008/Shop_SetPreviewRecipeGroup.c",
+        "sha256": "e23d9f2f7df85adcf921c65bbb660b4053bc32b64885b52eeec92d91cee7de56",
+        "bytes": 1044
+      },
+      "code_sha256": "dc0706db726fc5d8fffd108589db44cca33b32cfcbc1c65d66ec8fe6e2c7f0e9",
+      "module": "ov008",
+      "address": 34831112,
+      "bytes": 180,
+      "kind": "exact_previous_C"
+    },
+    {
+      "owner": "UiList_GetVisibleRowCount",
+      "source": {
+        "path": "src/main/UiList_GetVisibleRowCount.c",
+        "sha256": "c3a78539645f75f9c35cd576fb263950901fe48e4065777f1110feb8fa1b93a0",
+        "bytes": 150
+      },
+      "code_sha256": "98ab22d5f1b4be1fdbec090953da91527a6da6c76c33ce9990ba4ee4454e8373",
+      "module": "main",
+      "address": 34290024,
+      "bytes": 20,
+      "kind": "exact_previous_C"
+    },
+    {
+      "owner": "MenuGraphics_DrawSubSpriteRange",
+      "source": {
+        "path": "src/main/MenuGraphics_DrawSubSpriteRange.c",
+        "sha256": "70391daed66caa43a009b8931b728d5ad3c3184eebea046fbc9245b057506878",
+        "bytes": 1765
+      },
+      "code_sha256": "19e11f97d7df42eed28d6d0f6abf7d9a709e04dc23c278c95a8f7bf50bed1432",
+      "module": "main",
+      "address": 34614308,
+      "bytes": 256,
+      "kind": "exact_previous_C"
+    },
+    {
+      "owner": "MenuGraphics_DrawSubSprites",
+      "source": {
+        "path": "src/main/MenuGraphics_DrawSubSprites.c",
+        "sha256": "8f27c21fc26f463df33738b5349148d8f6732ac288aba9118c18c266fab782ec",
+        "bytes": 2416
+      },
+      "code_sha256": "b1b2b8eefd26a8347bb3d0b07786ee08c7cd3b6b7d1c44ab1dad70fbeb4a690d",
+      "module": "main",
+      "address": 34613896,
+      "bytes": 412,
+      "kind": "exact_previous_C"
+    },
+    {
+      "owner": "Shop_BuildRecipeGroupList",
+      "source": {
+        "path": "src/ov008/Shop_BuildRecipeGroupList.s",
+        "sha256": "a42b4b69d7e7b9d1e4bf8112f44faabf3c2498416133434190d9fedb21c4e549",
+        "bytes": 9760
+      },
+      "code_sha256": "0b635c88887035d571e8f25c4f8c126793f9030542386bbb3090656ad3219075",
+      "module": "ov008",
+      "address": 34816668,
+      "bytes": 1576,
+      "kind": "registered_ASM"
+    },
+    {
+      "owner": "UiList_ConfigureGrid",
+      "source": {
+        "path": "src/main/UiList_ConfigureGrid.c",
+        "sha256": "cf10d850b1337937921a98a9f55d1c805f5a3ade3e5f9241e150ede0cadb6e4b",
+        "bytes": 2187
+      },
+      "code_sha256": "f57045548b7fea79e5ebb18dda946f6817077c18c265e06a95223c307ef71df5",
+      "module": "main",
+      "address": 34289604,
+      "bytes": 296,
+      "kind": "exact_previous_C"
+    },
+    {
+      "owner": "func_020b3be0",
+      "source": {
+        "path": "src/main/func_020b3be0.c",
+        "sha256": "396dce19226bdd3ebb45cfd15f02f406feff54f1fe7211392681767c5d8018b8",
+        "bytes": 612
+      },
+      "code_sha256": "c24d5b3e587e48437c74529041a682bc195cc8af72eaa84c991d8e459952596f",
+      "module": "main",
+      "address": 34290656,
+      "bytes": 112,
+      "kind": "exact_previous_C"
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "source": {
+        "path": "src/main/UiList_HandleInput.c",
+        "sha256": "2f6f6f1c46df876421f4556962afdb8ac08541da8b44db54a650a5764685f18a",
+        "bytes": 1954
+      },
+      "code_sha256": "568003883b0c3192cb7cb9f88d7540a45fab9972e0bb1f8b73c4981a11fa8b1a",
+      "module": "main",
+      "address": 34293548,
+      "bytes": 424,
+      "kind": "exact_previous_C"
+    }
+  ],
+  "original21_images_hashes_verified": true,
+  "qualified389_outgoing4_incoming_words_independently_verified": true,
+  "prior_physical_r0_window_checked": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen/build/research/names/naming-pass1/ov008_remaining_symbols_01/independent_review8_functions/ROM_ABI_proof.json",
+    "sha256": "bce54ddf14db3f21a10fcd845cf09635a2d4715dbeb0f3380b6c4a03eb4c381d",
+    "bytes": 259885
+  },
+  "history_schema_precision": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/independent_sdk/history_schema_precision.json",
+    "sha256": "3b5a82986114198ef9a7ac939dd8ae00fef97a566b0879834e3be6293658e71e",
+    "bytes": 17927
+  },
+  "all389_declarations134_selected255_retained0_tags": true,
+  "chronology_guard_failure_and_success_preserved": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/chronology.json",
+    "sha256": "3dd4973069286200128d6517da34c483ad6b6e813b2b8a064ea0f93b18bbc0a1",
+    "bytes": 2690
+  },
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "new_receiver_requests": [],
+  "compiler_native_cache_Git_production_source_changes": 0
+}

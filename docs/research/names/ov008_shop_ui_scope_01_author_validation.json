@@ -1,0 +1,35 @@
+{
+  "status": "AUTHOR134_SOURCE_ROLE_LAYOUT_ORIGINAL_ROM_AND_ACTUAL_ROOT_SCRATCH_PASS_PENDING_PEER",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/map.tsv",
+    "sha256": "ec599e7c0f53e54bdfdcb016c0dacd33a7efe0d98fcafcba9843a2768ccc51ba",
+    "bytes": 33509
+  },
+  "selected": 134,
+  "held": 255,
+  "observed": 389,
+  "associated_tags": 0,
+  "field_spans": 61,
+  "field_parents": 19,
+  "complete_models": 17,
+  "registered_assembly_models": 1,
+  "dormant_C_models": 0,
+  "original_images": 21,
+  "outgoing_physical_words": 389,
+  "selected_incoming_words": 4,
+  "macro_type_definition_tokens": 2,
+  "Root_check": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/receipt.json",
+    "sha256": "ab3024a174a1029e8091b5f6b0a41bb0c71e7b41336f1f6e63acf12f0b33bf4b",
+    "bytes": 2455
+  },
+  "Root_scratch_identifiers": 828,
+  "Root_scratch_files": 4,
+  "Root_scratch_inverse": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/Root_scratch_projection.json",
+    "sha256": "a1ac4cde6e4e0787ef2645fc8a0a5ddc546979f62c212e3c6e112a9b020a931e",
+    "bytes": 95439
+  },
+  "source_current_all7711_rehash": true,
+  "no_author_compiler_native_or_production_actions": true
+}

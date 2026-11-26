@@ -1,0 +1,54 @@
+{
+  "status": "FOUR_CERTIFIED_CURRENT_SOURCES_AND389_DECLARATIONS_FROZEN_BEFORE_REVIEW",
+  "receipt_sha256": "2800cc6290d386845d0e8dda837fdf358750548562d20a67eee5da4a158e1f07",
+  "records": [
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "source_path": "src/ov008/Shop_RunRecipeSelectionMenu.c",
+      "source_sha256": "bcf381cde9aabbb50394448337e8f730f4474dbd715107d2573890573c373b17",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov008_shop_ui_scope_01/current/Shop_RunRecipeSelectionMenu.brief.txt",
+      "brief_sha256": "4d71067ce3b754234e1082f7658d499e15c08195118547e8b68e57861b23bc5d",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov008_shop_ui_scope_01/current/Shop_RunRecipeSelectionMenu.decls.tsv",
+      "decls_sha256": "0682cff11eada39b4f468cdcfe31c5f32d010b6e9b2f91eea55d84a0cae1a5cf",
+      "decls_rows": 155
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "source_path": "src/ov008/Shop_HandleSellItemListMessage.c",
+      "source_sha256": "09c504812533561f3c44576d13778a1e0cf089625214b16ea98d4907dd02e954",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov008_shop_ui_scope_01/current/Shop_HandleSellItemListMessage.brief.txt",
+      "brief_sha256": "d125e9dd4b4c2db2a35f8bb2787783ec6c35dd25828860ba7b025bf97ebf4ff0",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov008_shop_ui_scope_01/current/Shop_HandleSellItemListMessage.decls.tsv",
+      "decls_sha256": "910ea88c89889b93c38741584b4135e4d80ec995865233ef48af35ace6ae380c",
+      "decls_rows": 82
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "source_path": "src/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+      "source_sha256": "4226da7c123978776543fb7e95ee7ec98729f3f097c46e0e3ef99bd088fec4ea",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov008_shop_ui_scope_01/current/Shop_DrawSubDisplayPreviewSprites.brief.txt",
+      "brief_sha256": "ef764ebac3e00f40c2cce4ac00e8bf0296bac5b533c538635576053335258a1a",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov008_shop_ui_scope_01/current/Shop_DrawSubDisplayPreviewSprites.decls.tsv",
+      "decls_sha256": "3e6674294a7a30c452565623e2a5b0b104014cd656b97f598df720ffc6743a80",
+      "decls_rows": 64
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "source_path": "src/ov008/Shop_HandleRecipeGroupListMessage.c",
+      "source_sha256": "6bcf36c3436224d896e56dfd6f601a2397fc97b34b1deca0742126633433ec59",
+      "brief": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov008_shop_ui_scope_01/current/Shop_HandleRecipeGroupListMessage.brief.txt",
+      "brief_sha256": "621ac21cd74aaafe1f7e16acd6758a1b07fbccc01a86ba48a187c1f917fc6281",
+      "exit_code": 0,
+      "matched": true,
+      "decls": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov008_shop_ui_scope_01/current/Shop_HandleRecipeGroupListMessage.decls.tsv",
+      "decls_sha256": "b5d4cd06de5b81f75cb1c8db79c4653880438a2b5f529c526970867afed7a5a5",
+      "decls_rows": 88
+    }
+  ]
+}

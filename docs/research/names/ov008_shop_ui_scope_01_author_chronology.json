@@ -1,0 +1,68 @@
+{
+  "status": "PRESERVED_AUTHOR_STAGES_AND_ACTUAL_ROOT_CHECK",
+  "initial_capture": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/initial_capture.json",
+    "sha256": "fe73cd1afe3775b8c92c30041d27799d28582b3bf6e8c501df15433e09f65621",
+    "bytes": 3378
+  },
+  "frozen_early_component": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/early_component.json",
+    "sha256": "981da68daa86629e1584bd9e8b7632814371418da732fbf80531c885d4539a88",
+    "bytes": 1618
+  },
+  "frozen_map": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/map.tsv",
+    "sha256": "ec599e7c0f53e54bdfdcb016c0dacd33a7efe0d98fcafcba9843a2768ccc51ba",
+    "bytes": 33509
+  },
+  "receiver_reuse": [
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/receiver_reuse_screen.json",
+      "sha256": "f714bd68bea924d959cc572ce8a64b31f41083ec57a5aad8fe1e03a44994ece5",
+      "bytes": 11793
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/list_receiver_reuse.json",
+      "sha256": "4fcbe37382472149dcc97247ceae4ddc9e0cea977682227996f14e9a99ef7c9f",
+      "bytes": 3899
+    }
+  ],
+  "preparatory_parse_guard": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/preparation_precision.json",
+    "sha256": "8d9baffed827846cef1b2bf8e8b4d720c2c5366593286f3fc246544d9c86f198",
+    "bytes": 457
+  },
+  "corrected_original_evidence_process": {
+    "session_id": 83882,
+    "chunk": "367dbb",
+    "exit_code": 0
+  },
+  "original_pending_check_requirements_preserved": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/Root_check_requirements.json",
+    "sha256": "67cc62543f89b37bd9a8a167fb08b7268453a3d46a2e32fac678595c92bddfa0",
+    "bytes": 2371
+  },
+  "actual_Root_check": {
+    "receipt": {
+      "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/receipt.json",
+      "sha256": "ab3024a174a1029e8091b5f6b0a41bb0c71e7b41336f1f6e63acf12f0b33bf4b",
+      "bytes": 2455
+    },
+    "session_id": 49465,
+    "chunk": "ae0004",
+    "exit_code": 0,
+    "files": 4,
+    "tokens": 828,
+    "pass_kind": "token/Clang AST/native"
+  },
+  "actual_author_scratch_binding": {
+    "chunk": "3afc6a",
+    "exit_code": 0,
+    "proof": {
+      "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/Root_scratch_projection.json",
+      "sha256": "a1ac4cde6e4e0787ef2645fc8a0a5ddc546979f62c212e3c6e112a9b020a931e",
+      "bytes": 95439
+    }
+  },
+  "author_proposed_compiler_native_source_variants": 0
+}

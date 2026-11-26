@@ -1,0 +1,53 @@
+{
+  "status": "PASS_EXACT_TWO_PHYSICAL_CAST_TYPE_TOKENS",
+  "captures": [
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "macro": "ENT",
+      "definition": "#define ENT(i) ((Ent *)(G + 0x334))[i]",
+      "definition_byte": 904,
+      "type_identifier_byte": 921,
+      "old": "Ent",
+      "new": "ShopRecipeGroupRecordAccess",
+      "exact_binding": "Sole file-scope anonymous typedef; no inner redefinition or formal with this name. Every expansion retains the same declared type identity.",
+      "all_other_definition_bytes_fixed": true,
+      "ordinary_source_expansion_sites": [
+        5601,
+        13756
+      ],
+      "ordinary_expansions": 2,
+      "no_type_shadowing_or_macro_formal_capture": true
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "macro": "TAB",
+      "definition": "#define TAB ((E8 *)gShopSubDisplaySpriteLoad[3])",
+      "definition_byte": 1016,
+      "type_identifier_byte": 1030,
+      "old": "E8",
+      "new": "ShopPreviewSpriteListAccess",
+      "exact_binding": "Sole file-scope anonymous typedef; no inner redefinition or formal with this name. Every expansion retains the same declared type identity.",
+      "all_other_definition_bytes_fixed": true,
+      "ordinary_source_expansion_sites": [
+        1469,
+        1650,
+        1814,
+        2112,
+        3327,
+        4983,
+        5091,
+        5244,
+        5310,
+        5400,
+        5518
+      ],
+      "ordinary_expansions": 11,
+      "no_type_shadowing_or_macro_formal_capture": true
+    }
+  ],
+  "physical_tokens": 2,
+  "free_local_or_field_captures": 0,
+  "all_other_definition_bytes_fixed": true,
+  "selected_type_bindings_are_sole_same_TU_typedefs": true,
+  "Root_scratch_inverse_and_expanded_binding_identity_pending_final_peer": true
+}

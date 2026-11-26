@@ -1,0 +1,8 @@
+{
+  "actual_chunk": "342619",
+  "exit_code": 1,
+  "stage": "Python parse before any execution/output/source/compiler/native actions",
+  "cause": "Missing space in conditional expression else0.",
+  "failed_helper_sha256": "9c0806d1caec8ed440ce88c18e8bc62a84a6d963cf7c096f32068c6dbfe040ed",
+  "correction": "Spacing only plus replace an unexecuted placeholder assertion with exact measured prior peer proof pin; all134 frozen map/semantic/spans unchanged."
+}

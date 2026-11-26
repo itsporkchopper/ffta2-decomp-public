@@ -1,0 +1,1914 @@
+{
+  "status": "PASS61_WHOLE_FIELDS19_PARENTS_ORIGINAL_ARM32_DECLARATION_MATH",
+  "fields": [
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Obj.cb",
+      "new": "yieldCallback",
+      "derived": {
+        "offset": 12,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "function pointer"
+      },
+      "parent_size": 16
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:W.w80",
+      "new": "helpWindow",
+      "derived": {
+        "offset": 128,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "u32"
+      },
+      "parent_size": 140
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:W.w88",
+      "new": "list",
+      "derived": {
+        "offset": 136,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "u32"
+      },
+      "parent_size": 140
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:V.hcc",
+      "new": "itemId",
+      "derived": {
+        "offset": 204,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "u16"
+      },
+      "parent_size": 206
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:V2.w7c",
+      "new": "peerWindow",
+      "derived": {
+        "offset": 124,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "u32"
+      },
+      "parent_size": 132
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ev.type",
+      "new": "eventKind",
+      "derived": {
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "u8"
+      },
+      "parent_size": 8
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ev.h2",
+      "new": "groupCode",
+      "derived": {
+        "offset": 2,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "u16"
+      },
+      "parent_size": 8
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ev.h4",
+      "new": "itemId",
+      "derived": {
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "u16"
+      },
+      "parent_size": 8
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ent.id",
+      "new": "recipeGroupId",
+      "derived": {
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "u16"
+      },
+      "parent_size": 48
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ent.k",
+      "new": "optionStates",
+      "derived": {
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 320,
+        "array_count": 10,
+        "declared_type": "s32"
+      },
+      "parent_size": 48
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.n1714",
+      "new": "recipeGroupCount",
+      "derived": {
+        "offset": 5908,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "u8"
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.selected1715",
+      "new": "selectedRecipeGroupIndex",
+      "derived": {
+        "offset": 5909,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "u8"
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.flag1717",
+      "new": "groupCloseRequested",
+      "derived": {
+        "offset": 5911,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "u8"
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.n18b3",
+      "new": "ingredientChoiceCount",
+      "derived": {
+        "offset": 6323,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "u8"
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.selected18b4",
+      "new": "selectedChoiceIndex",
+      "derived": {
+        "offset": 6324,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "u8"
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.group18b5",
+      "new": "selectedIngredientSlot",
+      "derived": {
+        "offset": 6325,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "s8"
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.groups18b6",
+      "new": "ingredientGroupCodes",
+      "derived": {
+        "offset": 6326,
+        "bit_offset": 0,
+        "width_bits": 24,
+        "array_count": 3,
+        "declared_type": "u8"
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.pending18ba",
+      "new": "pendingItemId",
+      "derived": {
+        "offset": 6330,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "u16"
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.previous18bc",
+      "new": "previousRecipeGroupId",
+      "derived": {
+        "offset": 6332,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "u16"
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:P.s4",
+      "new": "x",
+      "derived": {
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "s16"
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:P.s6",
+      "new": "y",
+      "derived": {
+        "offset": 6,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "s16"
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:P.h8",
+      "new": "width",
+      "derived": {
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "u16"
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:P.ha",
+      "new": "height",
+      "derived": {
+        "offset": 10,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "u16"
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.x88",
+      "new": "list",
+      "derived": {
+        "offset": 136,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "u8*"
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.b8c",
+      "new": "visibleRowCount",
+      "derived": {
+        "offset": 140,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "u8"
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.p90",
+      "new": "rowIconBuffers",
+      "derived": {
+        "offset": 144,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "u32*"
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.p94",
+      "new": "rowIconTexture",
+      "derived": {
+        "offset": 148,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "u32"
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.h98",
+      "new": "selectionMarker",
+      "derived": {
+        "offset": 152,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "u32"
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.ha4",
+      "new": "ownedCountElement",
+      "derived": {
+        "offset": 164,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "u32"
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.ha8",
+      "new": "sellPriceElement",
+      "derived": {
+        "offset": 168,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "u32"
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.hac",
+      "new": "itemTextElement",
+      "derived": {
+        "offset": 172,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "u32"
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.hb0",
+      "new": "iconImage",
+      "derived": {
+        "offset": 176,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "u32"
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f19d",
+      "new": "selectedItemIndex",
+      "derived": {
+        "offset": 413,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "u8"
+      },
+      "parent_size": 468
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f19e",
+      "new": "selectionCacheIndex",
+      "derived": {
+        "offset": 414,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "u8"
+      },
+      "parent_size": 468
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f1a0",
+      "new": "selectedIndexCache",
+      "derived": {
+        "offset": 416,
+        "bit_offset": 0,
+        "width_bits": 64,
+        "array_count": 8,
+        "declared_type": "u8"
+      },
+      "parent_size": 468
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f1a8",
+      "new": "viewStartIndexCache",
+      "derived": {
+        "offset": 424,
+        "bit_offset": 0,
+        "width_bits": 64,
+        "array_count": 8,
+        "declared_type": "u8"
+      },
+      "parent_size": 468
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f1d2",
+      "new": "secondaryActionRequested",
+      "derived": {
+        "offset": 466,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "u8"
+      },
+      "parent_size": 468
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f1d3",
+      "new": "primaryActionRequested",
+      "derived": {
+        "offset": 467,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "u8"
+      },
+      "parent_size": 468
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:G.p",
+      "new": "sellRuntime",
+      "derived": {
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "Q*"
+      },
+      "parent_size": 8
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:X.s9e",
+      "new": "columnCount",
+      "derived": {
+        "offset": 158,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "s16"
+      },
+      "parent_size": 170
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:E8.b",
+      "new": "sprites",
+      "derived": {
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "u32"
+      },
+      "parent_size": 8
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.h",
+      "new": "selectedIngredientIds",
+      "derived": {
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 48,
+        "array_count": 3,
+        "declared_type": "u16"
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f6",
+      "new": "recipeGroupId",
+      "derived": {
+        "offset": 6,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "u16"
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f8",
+      "new": "matchedItemId",
+      "derived": {
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "u16"
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f11",
+      "new": "ingredientSlotCount",
+      "derived": {
+        "offset": 17,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "u8"
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f12",
+      "new": "selectedIngredientSlot",
+      "derived": {
+        "offset": 18,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "s8"
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f13",
+      "new": "matchedIndicatorGroup",
+      "derived": {
+        "offset": 19,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "u8"
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f14",
+      "new": "indicatorGroupMask",
+      "derived": {
+        "offset": 20,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "u8"
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f48",
+      "new": "previewYOffset",
+      "derived": {
+        "offset": 72,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "s16"
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.flag1",
+      "new": "showMatchIndicators",
+      "derived": {
+        "offset": 77,
+        "bit_offset": 1,
+        "width_bits": 1,
+        "array_count": null,
+        "declared_type": "u8"
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:G.p",
+      "new": "recipeRuntime",
+      "derived": {
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "u8*"
+      },
+      "parent_size": 20
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:G.f10",
+      "new": "blinkPhase",
+      "derived": {
+        "offset": 16,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "array_count": null,
+        "declared_type": "u8"
+      },
+      "parent_size": 20
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Y.p7c",
+      "new": "contentWindow",
+      "derived": {
+        "offset": 124,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "u8*"
+      },
+      "parent_size": 128
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:X.h9e",
+      "new": "columnCount",
+      "derived": {
+        "offset": 158,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "s16"
+      },
+      "parent_size": 200
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:S.w80",
+      "new": "helpWindow",
+      "derived": {
+        "offset": 128,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "u32"
+      },
+      "parent_size": 260
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:S.x88",
+      "new": "list",
+      "derived": {
+        "offset": 136,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "array_count": null,
+        "declared_type": "X*"
+      },
+      "parent_size": 260
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:S.w",
+      "new": "rowElements",
+      "derived": {
+        "offset": 140,
+        "bit_offset": 0,
+        "width_bits": 928,
+        "array_count": 29,
+        "declared_type": "u32"
+      },
+      "parent_size": 260
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Q.h4",
+      "new": "x",
+      "derived": {
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "s16"
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Q.h6",
+      "new": "y",
+      "derived": {
+        "offset": 6,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "s16"
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Q.h8",
+      "new": "width",
+      "derived": {
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "u16"
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Q.ha",
+      "new": "height",
+      "derived": {
+        "offset": 10,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "array_count": null,
+        "declared_type": "u16"
+      },
+      "parent_size": 12
+    }
+  ],
+  "complete_views": {
+    "Shop_RunRecipeSelectionMenu": {
+      "Obj": {
+        "size": 16,
+        "align": 4,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 96,
+            "array_count": 12,
+            "declared_type": "u8"
+          },
+          "cb": {
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "function pointer"
+          }
+        }
+      },
+      "W": {
+        "size": 140,
+        "align": 4,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1024,
+            "array_count": 128,
+            "declared_type": "u8"
+          },
+          "w80": {
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "pad84": {
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "w88": {
+            "offset": 136,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          }
+        }
+      },
+      "V": {
+        "size": 206,
+        "align": 2,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1056,
+            "array_count": 132,
+            "declared_type": "u8"
+          },
+          "f84_0": {
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "pad85": {
+            "offset": 133,
+            "bit_offset": 0,
+            "width_bits": 568,
+            "array_count": 71,
+            "declared_type": "u8"
+          },
+          "hcc": {
+            "offset": 204,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "u16"
+          }
+        }
+      },
+      "V2": {
+        "size": 132,
+        "align": 4,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 992,
+            "array_count": 124,
+            "declared_type": "u8"
+          },
+          "w7c": {
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "w80": {
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          }
+        }
+      },
+      "Ev": {
+        "size": 8,
+        "align": 2,
+        "fields": {
+          "type": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "pad1": {
+            "offset": 1,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "h2": {
+            "offset": 2,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "u16"
+          },
+          "h4": {
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "u16"
+          },
+          "h6": {
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "u16"
+          }
+        }
+      },
+      "Ent": {
+        "size": 48,
+        "align": 4,
+        "fields": {
+          "id": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "u16"
+          },
+          "pad": {
+            "offset": 2,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "u16"
+          },
+          "w4": {
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "k": {
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 320,
+            "array_count": 10,
+            "declared_type": "s32"
+          }
+        }
+      },
+      "D": {
+        "size": 6336,
+        "align": 4,
+        "fields": {
+          "state": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "pad4": {
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 47232,
+            "array_count": 5904,
+            "declared_type": "u8"
+          },
+          "n1714": {
+            "offset": 5908,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "selected1715": {
+            "offset": 5909,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "pad1716": {
+            "offset": 5910,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "flag1717": {
+            "offset": 5911,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "pad1718": {
+            "offset": 5912,
+            "bit_offset": 0,
+            "width_bits": 3280,
+            "array_count": 410,
+            "declared_type": "u8"
+          },
+          "flag18b2": {
+            "offset": 6322,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "n18b3": {
+            "offset": 6323,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "selected18b4": {
+            "offset": 6324,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "group18b5": {
+            "offset": 6325,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "s8"
+          },
+          "groups18b6": {
+            "offset": 6326,
+            "bit_offset": 0,
+            "width_bits": 24,
+            "array_count": 3,
+            "declared_type": "u8"
+          },
+          "pad18b9": {
+            "offset": 6329,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "pending18ba": {
+            "offset": 6330,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "u16"
+          },
+          "previous18bc": {
+            "offset": 6332,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "u16"
+          },
+          "pad18be": {
+            "offset": 6334,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "u16"
+          }
+        }
+      }
+    },
+    "Shop_HandleSellItemListMessage": {
+      "T16": {
+        "size": 16,
+        "align": 2,
+        "fields": {
+          "h": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 128,
+            "array_count": 8,
+            "declared_type": "u16"
+          }
+        }
+      },
+      "W": {
+        "size": 12,
+        "align": 4,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "array_count": 8,
+            "declared_type": "u8"
+          },
+          "lo": {
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 31,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "hi": {
+            "offset": 8,
+            "bit_offset": 31,
+            "width_bits": 1,
+            "array_count": null,
+            "declared_type": "u32"
+          }
+        }
+      },
+      "P": {
+        "size": 12,
+        "align": 2,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": 4,
+            "declared_type": "u8"
+          },
+          "s4": {
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "s16"
+          },
+          "s6": {
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "s16"
+          },
+          "h8": {
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "u16"
+          },
+          "ha": {
+            "offset": 10,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "u16"
+          }
+        }
+      },
+      "R": {
+        "size": 24,
+        "align": 4,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 160,
+            "array_count": 20,
+            "declared_type": "u8"
+          },
+          "f14": {
+            "offset": 20,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u8*"
+          }
+        }
+      },
+      "O": {
+        "size": 212,
+        "align": 4,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 288,
+            "array_count": 36,
+            "declared_type": "u8"
+          },
+          "sub24": {
+            "offset": 36,
+            "bit_offset": 0,
+            "width_bits": 704,
+            "array_count": 88,
+            "declared_type": "u8"
+          },
+          "pad7c": {
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": 4,
+            "declared_type": "u8"
+          },
+          "f80": {
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "pad84": {
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "x88": {
+            "offset": 136,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u8*"
+          },
+          "b8c": {
+            "offset": 140,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "pad8d": {
+            "offset": 141,
+            "bit_offset": 0,
+            "width_bits": 24,
+            "array_count": 3,
+            "declared_type": "u8"
+          },
+          "p90": {
+            "offset": 144,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32*"
+          },
+          "p94": {
+            "offset": 148,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "h98": {
+            "offset": 152,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "h9c": {
+            "offset": 156,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "ha0": {
+            "offset": 160,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "ha4": {
+            "offset": 164,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "ha8": {
+            "offset": 168,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "hac": {
+            "offset": 172,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "hb0": {
+            "offset": 176,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "hb4": {
+            "offset": 180,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "hb8": {
+            "offset": 184,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "hbc": {
+            "offset": 188,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "hc0": {
+            "offset": 192,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "wc4": {
+            "offset": 196,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "W*"
+          },
+          "hc8": {
+            "offset": 200,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "hcc": {
+            "offset": 204,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "subd0": {
+            "offset": 208,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": 1,
+            "declared_type": "u8"
+          }
+        }
+      },
+      "Q": {
+        "size": 468,
+        "align": 1,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 3296,
+            "array_count": 412,
+            "declared_type": "u8"
+          },
+          "f19c": {
+            "offset": 412,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "f19d": {
+            "offset": 413,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "f19e": {
+            "offset": 414,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "pad1": {
+            "offset": 415,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "f1a0": {
+            "offset": 416,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "array_count": 8,
+            "declared_type": "u8"
+          },
+          "f1a8": {
+            "offset": 424,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "array_count": 8,
+            "declared_type": "u8"
+          },
+          "pad2": {
+            "offset": 432,
+            "bit_offset": 0,
+            "width_bits": 272,
+            "array_count": 34,
+            "declared_type": "u8"
+          },
+          "f1d2": {
+            "offset": 466,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "f1d3": {
+            "offset": 467,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          }
+        }
+      },
+      "G": {
+        "size": 8,
+        "align": 4,
+        "fields": {
+          "a": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "p": {
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "Q*"
+          }
+        }
+      },
+      "X": {
+        "size": 170,
+        "align": 2,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1264,
+            "array_count": 158,
+            "declared_type": "u8"
+          },
+          "s9e": {
+            "offset": 158,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "s16"
+          },
+          "pad1": {
+            "offset": 160,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": 2,
+            "declared_type": "u8"
+          },
+          "sa2": {
+            "offset": 162,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "s16"
+          },
+          "sa4": {
+            "offset": 164,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "s16"
+          },
+          "sa6": {
+            "offset": 166,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "s16"
+          },
+          "sa8": {
+            "offset": 168,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "s16"
+          }
+        }
+      }
+    },
+    "Shop_DrawSubDisplayPreviewSprites": {
+      "E8": {
+        "size": 8,
+        "align": 4,
+        "fields": {
+          "a": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "b": {
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          }
+        }
+      },
+      "S": {
+        "size": 78,
+        "align": 2,
+        "fields": {
+          "h": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 48,
+            "array_count": 3,
+            "declared_type": "u16"
+          },
+          "f6": {
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "u16"
+          },
+          "f8": {
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "u16"
+          },
+          "pad_a": {
+            "offset": 10,
+            "bit_offset": 0,
+            "width_bits": 48,
+            "array_count": 6,
+            "declared_type": "u8"
+          },
+          "f10": {
+            "offset": 16,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "f11": {
+            "offset": 17,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "f12": {
+            "offset": 18,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "s8"
+          },
+          "f13": {
+            "offset": 19,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "f14": {
+            "offset": 20,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "f15": {
+            "offset": 21,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "pad_16": {
+            "offset": 22,
+            "bit_offset": 0,
+            "width_bits": 400,
+            "array_count": 50,
+            "declared_type": "u8"
+          },
+          "f48": {
+            "offset": 72,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "s16"
+          },
+          "pad_4a": {
+            "offset": 74,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": 2,
+            "declared_type": "u8"
+          },
+          "f4c": {
+            "offset": 76,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "flag0": {
+            "offset": 77,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "array_count": null,
+            "declared_type": "u8"
+          },
+          "flag1": {
+            "offset": 77,
+            "bit_offset": 1,
+            "width_bits": 1,
+            "array_count": null,
+            "declared_type": "u8"
+          }
+        }
+      },
+      "G": {
+        "size": 20,
+        "align": 4,
+        "fields": {
+          "p": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u8*"
+          },
+          "pad": {
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 96,
+            "array_count": 12,
+            "declared_type": "u8"
+          },
+          "f10": {
+            "offset": 16,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "array_count": null,
+            "declared_type": "u8"
+          }
+        }
+      }
+    },
+    "Shop_HandleRecipeGroupListMessage": {
+      "Y": {
+        "size": 128,
+        "align": 4,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 992,
+            "array_count": 124,
+            "declared_type": "u8"
+          },
+          "p7c": {
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u8*"
+          }
+        }
+      },
+      "X": {
+        "size": 200,
+        "align": 4,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1264,
+            "array_count": 158,
+            "declared_type": "u8"
+          },
+          "h9e": {
+            "offset": 158,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "s16"
+          },
+          "pada0": {
+            "offset": 160,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": 2,
+            "declared_type": "u8"
+          },
+          "ha2": {
+            "offset": 162,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "s16"
+          },
+          "ha4": {
+            "offset": 164,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "s16"
+          },
+          "ha6": {
+            "offset": 166,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "s16"
+          },
+          "ha8": {
+            "offset": 168,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "s16"
+          },
+          "padaa": {
+            "offset": 170,
+            "bit_offset": 0,
+            "width_bits": 208,
+            "array_count": 26,
+            "declared_type": "u8"
+          },
+          "fc4": {
+            "offset": 196,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          }
+        }
+      },
+      "S": {
+        "size": 260,
+        "align": 4,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 288,
+            "array_count": 36,
+            "declared_type": "u8"
+          },
+          "x": {
+            "offset": 36,
+            "bit_offset": 0,
+            "width_bits": 736,
+            "array_count": 92,
+            "declared_type": "u8"
+          },
+          "w80": {
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "pad84": {
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "u32"
+          },
+          "x88": {
+            "offset": 136,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": null,
+            "declared_type": "X*"
+          },
+          "w": {
+            "offset": 140,
+            "bit_offset": 0,
+            "width_bits": 928,
+            "array_count": 29,
+            "declared_type": "u32"
+          },
+          "x100": {
+            "offset": 256,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": 4,
+            "declared_type": "u8"
+          }
+        }
+      },
+      "Q": {
+        "size": 12,
+        "align": 2,
+        "fields": {
+          "pad": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "array_count": 4,
+            "declared_type": "u8"
+          },
+          "h4": {
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "s16"
+          },
+          "h6": {
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "s16"
+          },
+          "h8": {
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "u16"
+          },
+          "ha": {
+            "offset": 10,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "array_count": null,
+            "declared_type": "u16"
+          }
+        }
+      },
+      "T": {
+        "size": 16,
+        "align": 2,
+        "fields": {
+          "h": {
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 128,
+            "array_count": 8,
+            "declared_type": "u16"
+          }
+        }
+      }
+    }
+  },
+  "author_reader_imported": false,
+  "compiler_native_AST_actions": 0
+}

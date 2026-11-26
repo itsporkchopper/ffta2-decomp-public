@@ -1,0 +1,998 @@
+{
+  "status": "FROZEN_EARLY134_BINDING_PLAN_PENDING_INDEPENDENT_REVIEW",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/map.tsv",
+    "sha256": "ec599e7c0f53e54bdfdcb016c0dacd33a7efe0d98fcafcba9843a2768ccc51ba",
+    "bytes": 33509
+  },
+  "initial_authority": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/initial_capture.json",
+    "sha256": "fe73cd1afe3775b8c92c30041d27799d28582b3bf6e8c501df15433e09f65621",
+    "bytes": 3378
+  },
+  "selected": [
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "type",
+      "old": "Obj",
+      "new": "ShopRecipeTaskAccess",
+      "evidence": "Existing cooperative callback header. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "type",
+      "old": "W",
+      "new": "ShopRecipeGroupWindowLinkAccess",
+      "evidence": "Existing group-window help and list link carriers. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "type",
+      "old": "V",
+      "new": "ShopItemHelpWindowAccess",
+      "evidence": "Partial help-panel view with the original raw flag and item word. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "type",
+      "old": "V2",
+      "new": "ShopLinkedHelpWindowAccess",
+      "evidence": "Partial reciprocal help-window link view. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "type",
+      "old": "Ev",
+      "new": "ShopItemSelectionEventAccess",
+      "evidence": "Existing8-byte event view; numeric kinds/payload constraints remain raw. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "type",
+      "old": "Ent",
+      "new": "ShopRecipeGroupRecordAccess",
+      "evidence": "Existing0x30-stride record,whose ID and ten raw option states are supported by the registered ASM producer; ENT captures this exact typedef. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "type",
+      "old": "D",
+      "new": "ShopRecipeRuntimeAccess",
+      "evidence": "Partial runtime view of the recipe-group/ingredient-selection flow; other policies and broad storage remain raw. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Obj.cb",
+      "old": "cb",
+      "new": "yieldCallback",
+      "evidence": "Original+c callback supplies cooperative waits. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:W.w80",
+      "old": "w80",
+      "new": "helpWindow",
+      "evidence": "Stores the recipe help callback window pointer carrier and supplies help refresh. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:W.w88",
+      "old": "w88",
+      "new": "list",
+      "evidence": "Same+88 child list used by the certified registered builder/grid and caller hit-test APIs. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:V.hcc",
+      "old": "hcc",
+      "new": "itemId",
+      "evidence": "Receives the exact pending item word after ItemInfo_SetItem; raw flag siblings retained. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:V2.w7c",
+      "old": "w7c",
+      "new": "peerWindow",
+      "evidence": "Stores the help panel carrier in the existing reciprocal link; no parent/child taxonomy. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ev.type",
+      "old": "type",
+      "new": "eventKind",
+      "evidence": "Raw byte dispatches original kinds1..4; no enum or validity invariant. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ev.h2",
+      "old": "h2",
+      "new": "groupCode",
+      "evidence": "Used only in kind3 to compare the original three group-code bytes. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ev.h4",
+      "old": "h4",
+      "new": "itemId",
+      "evidence": "Kinds3/4 compare this raw halfword to the certified ingredient-choice item IDs. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ent.id",
+      "old": "id",
+      "new": "recipeGroupId",
+      "evidence": "Registered producer stores the iterated group ID at entry0; caller passes it unchanged to preview selection. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ent.k",
+      "old": "k",
+      "new": "optionStates",
+      "evidence": "Whole ten-word field matches the registered producer writes0/1/2/3 and all ten raw-state tests; meanings/ranges are not normalized. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.n1714",
+      "old": "n1714",
+      "new": "recipeGroupCount",
+      "evidence": "Registered ASM builds and counts0x30-stride groups then configures the list from this byte. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.selected1715",
+      "old": "selected1715",
+      "new": "selectedRecipeGroupIndex",
+      "evidence": "Exact list selection byte indexes group records; original truncation/indexing retained. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.flag1717",
+      "old": "flag1717",
+      "new": "groupCloseRequested",
+      "evidence": "Event8002 conditionally sets this request; original caller gate then requests both group/help windows destroyed. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.n18b3",
+      "old": "n18b3",
+      "new": "ingredientChoiceCount",
+      "evidence": "Certified BuildRecipeIngredientChoices clears/increments this byte while appending item IDs. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.selected18b4",
+      "old": "selected18b4",
+      "new": "selectedChoiceIndex",
+      "evidence": "Raw index into the ingredient-choice ID sequence; event search/fallback is unchanged. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.group18b5",
+      "old": "group18b5",
+      "new": "selectedIngredientSlot",
+      "evidence": "Kinds3 comparisons select0/1/2 and pass it to the certified preview-slot writer. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.groups18b6",
+      "old": "groups18b6",
+      "new": "ingredientGroupCodes",
+      "evidence": "Whole three-byte field is zeroed/filled from the three sorted ingredient records and compared to selection group payloads; no category enum. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.pending18ba",
+      "old": "pending18ba",
+      "new": "pendingItemId",
+      "evidence": "Shared halfword supplied to ItemInfo_SetItem and original item operations; no successful-creation/lifetime guarantee. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.previous18bc",
+      "old": "previous18bc",
+      "new": "previousRecipeGroupId",
+      "evidence": "Stores the selected record ID and is checked by group-list construction/activation. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_RunRecipeSelectionMenu",
+      "old": "o",
+      "new": "task",
+      "evidence": "Original cooperative task context. Exact original signature and physical ABI retained."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_RunRecipeSelectionMenu",
+      "old": "b",
+      "new": "helpWindow",
+      "evidence": "Overwritten before use; pointer working carrier for the recipe-help window then the item-help panel,not a meaningful incoming argument. Exact original signature and physical ABI retained."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line131",
+      "old": "p40",
+      "new": "selectionTextWindow",
+      "evidence": "Created with the selection-text callback and passed by address to exact destruction/wait helper. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line132",
+      "old": "ev",
+      "new": "selectionEvent",
+      "evidence": "Original caller-owned event record passed to TryConsumeResult. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line133",
+      "old": "h34",
+      "new": "exitPromptWindowId",
+      "evidence": "Choice-window ID on the existing return-from-selection path; no text-content or yes/no claim. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line134",
+      "old": "h30",
+      "new": "recipeConfirmationWindowId",
+      "evidence": "Choice-window ID used before the pending-item operation; original return policy retained. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line135",
+      "old": "h2c",
+      "new": "itemMessageWindowId",
+      "evidence": "Message-window ID displayed with the pending item argument and paired help panels. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line136",
+      "old": "sp14",
+      "new": "initialTransitionPending",
+      "evidence": "Original1-to0 guard for the one initial transition; no frame/time units. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line137",
+      "old": "sp10",
+      "new": "unloadCommonBankOnExit",
+      "evidence": "Set only on the original request path and controls the matching unload call; no success/ownership claim. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line138",
+      "old": "sp0c",
+      "new": "confirmationPromptNeeded",
+      "evidence": "Existing flag gates repeating the confirmation window and keeps its original reset/rearm conditions. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line140",
+      "old": "j",
+      "new": "recipeOptionIndex",
+      "evidence": "Only the0..9 inner loop index through each group record raw option word. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line142",
+      "old": "x",
+      "new": "touchFlags",
+      "evidence": "Raw Touch_GetFlags word in the existing two input phases. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line143",
+      "old": "y",
+      "new": "pressedKeys",
+      "evidence": "Original Pad_GetPressed bits with exact synthetic touch-mask overrides. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line145",
+      "old": "v2",
+      "new": "linkedHelpWindow",
+      "evidence": "Returned companion with reciprocal pointer and exact UiObj teardown; no subtype/parent classification. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line146",
+      "old": "r10",
+      "new": "selectionUpdatePerformed",
+      "evidence": "Set only after the event1 selection-update call; records branch execution,not guaranteed logical change or success. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "type",
+      "old": "T16",
+      "new": "ShopSellListTransitionConfig",
+      "evidence": "Whole16-byte copied transition config; internal words remain raw. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "type",
+      "old": "W",
+      "new": "ShopSellElementFlagAccess",
+      "evidence": "Partial element flag view; all bit meanings remain unnamed. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "type",
+      "old": "P",
+      "new": "ShopSellLayoutRectAccess",
+      "evidence": "Existing signed x/y and unsigned width/height layout view. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "type",
+      "old": "O",
+      "new": "ShopSellListWindowAccess",
+      "evidence": "Existing child list,visible-row buffers and cached row elements; unused/partial storage remains raw. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "type",
+      "old": "Q",
+      "new": "ShopSellRuntimeAccess",
+      "evidence": "Partial sell-selection caches and raw action-request view. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "type",
+      "old": "G",
+      "new": "ShopSellGlobalAccess",
+      "evidence": "Only the original+4 sell-runtime pointer is interpreted. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "type",
+      "old": "X",
+      "new": "ShopSellListSelectionAccess",
+      "evidence": "Partial signed16 list-index arithmetic view; non-column fields remain raw. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:P.s4",
+      "old": "s4",
+      "new": "x",
+      "evidence": "Direct original x argument to UiObj_SetRect. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:P.s6",
+      "old": "s6",
+      "new": "y",
+      "evidence": "Direct original y argument to UiObj_SetRect. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:P.h8",
+      "old": "h8",
+      "new": "width",
+      "evidence": "Direct original unsigned width argument to UiObj_SetRect. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:P.ha",
+      "old": "ha",
+      "new": "height",
+      "evidence": "Direct original unsigned height argument to UiObj_SetRect. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.x88",
+      "old": "x88",
+      "new": "list",
+      "evidence": "Exact child pointer from element+14 supplied to list input/render/hit APIs. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.b8c",
+      "old": "b8c",
+      "new": "visibleRowCount",
+      "evidence": "Exact getter result narrowed to existing byte before allocations and cleanup loops. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.p90",
+      "old": "p90",
+      "new": "rowIconBuffers",
+      "evidence": "Full pointer member refers to per-visible-row0x80 buffers; certified row receiver copies/uploads item icons through the same entries. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.p94",
+      "old": "p94",
+      "new": "rowIconTexture",
+      "evidence": "Original resource result is bound to the icon image and released through UiTexture_Release; no validity guarantee. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.h98",
+      "old": "h98",
+      "new": "selectionMarker",
+      "evidence": "Certified row callback shows/hides this element under the exact selected-index comparison. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.ha4",
+      "old": "ha4",
+      "new": "ownedCountElement",
+      "evidence": "Certified row callback supplies the narrowed owned count to this number element. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.ha8",
+      "old": "ha8",
+      "new": "sellPriceElement",
+      "evidence": "Certified row callback supplies ItemMenu_GetSellPrice result to this number element. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.hac",
+      "old": "hac",
+      "new": "itemTextElement",
+      "evidence": "Certified row callback sets the item-derived message on this text element; no copied content. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.hb0",
+      "old": "hb0",
+      "new": "iconImage",
+      "evidence": "Certified row callback queues item-icon texture data and its palette into this element. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f19d",
+      "old": "f19d",
+      "new": "selectedItemIndex",
+      "evidence": "Receives the existing flat selected-index formula; raw byte truncation retained. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f19e",
+      "old": "f19e",
+      "new": "selectionCacheIndex",
+      "evidence": "Only an opaque byte index into the two declared eight-byte caches; no category policy/range asserted. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f1a0",
+      "old": "f1a0",
+      "new": "selectedIndexCache",
+      "evidence": "Whole eight-byte cache stores the selected-index byte at the original unchecked cache index. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f1a8",
+      "old": "f1a8",
+      "new": "viewStartIndexCache",
+      "evidence": "Whole eight-byte cache stores the list view-start formula used by the complete row receiver; original byte narrowing retained. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f1d2",
+      "old": "f1d2",
+      "new": "secondaryActionRequested",
+      "evidence": "Set by raw indexed control event8002 and cleared before original input handling; no cancel/gameplay meaning. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f1d3",
+      "old": "f1d3",
+      "new": "primaryActionRequested",
+      "evidence": "Set by raw indexed control event8001 and cleared before original input handling; no successful confirmation claim. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:G.p",
+      "old": "p",
+      "new": "sellRuntime",
+      "evidence": "Exact+4 pointer to this TU sell runtime view; other gShop views are unchanged. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "field:X.s9e",
+      "old": "s9e",
+      "new": "columnCount",
+      "evidence": "Same signed16+9e member written by complete UiList_ConfigureGrid. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "param:Shop_HandleSellItemListMessage",
+      "old": "o",
+      "new": "window",
+      "evidence": "Original UI window receiver. Exact original signature and physical ABI retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "param:Shop_HandleSellItemListMessage",
+      "old": "msg",
+      "new": "message",
+      "evidence": "Raw event-code/payload pointer with unchanged dispatch. Exact original signature and physical ABI retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line99",
+      "old": "i",
+      "new": "rowIndex",
+      "evidence": "Index for matching per-visible-row allocation/free loops. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line102",
+      "old": "t",
+      "new": "layoutRecord",
+      "evidence": "Original layout builder result used for rectangle arguments. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line103",
+      "old": "r",
+      "new": "listElement",
+      "evidence": "Exact element2b result supplying child pointer+14. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line104",
+      "old": "x",
+      "new": "list",
+      "evidence": "Existing list pointer used to extract its row child. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line105",
+      "old": "r4",
+      "new": "rowWindow",
+      "evidence": "Original list child+7c used as the row-element lookup base. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line107",
+      "old": "tbl",
+      "new": "transitions",
+      "evidence": "Whole copied16-byte transition config. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line108",
+      "old": "q",
+      "new": "layoutHandle",
+      "evidence": "Original current-layout getter carrier. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line165",
+      "old": "s",
+      "new": "list",
+      "evidence": "Existing list receiver in message12. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line166",
+      "old": "a",
+      "new": "pressedKeys",
+      "evidence": "Original Pad_GetPressed value. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line166",
+      "old": "b",
+      "new": "repeatKeys",
+      "evidence": "Original Pad_GetRepeat value. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line166",
+      "old": "c",
+      "new": "heldKeys",
+      "evidence": "Original Pad_GetHeld value. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line177",
+      "old": "x",
+      "new": "listSelection",
+      "evidence": "Partial list view used only by the view-start index formula. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line178",
+      "old": "v",
+      "new": "viewStartIndex",
+      "evidence": "Original null-to0 view-start calculation; certified row receiver subtracts the same formula from row index. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line179",
+      "old": "p",
+      "new": "sellRuntime",
+      "evidence": "Original runtime pointer for caching list indices. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line193",
+      "old": "x",
+      "new": "listSelection",
+      "evidence": "Distinct inner-scope partial list view for selected-index calculation. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line194",
+      "old": "v",
+      "new": "selectedItemIndex",
+      "evidence": "Original null-to0 selected-index formula before byte assignment. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "type",
+      "old": "E8",
+      "new": "ShopPreviewSpriteListAccess",
+      "evidence": "Exact8-byte entry view passed to complete sub-sprite renderers; its full first word remains raw count+unknown bytes. TAB captures this same typedef. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "type",
+      "old": "S",
+      "new": "ShopRecipePreviewAccess",
+      "evidence": "Partial/coindexed preview storage view; gaps,raw mode and unproved animation bytes remain untouched. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "type",
+      "old": "G",
+      "new": "ShopPreviewGlobalAccess",
+      "evidence": "Exact recipe-runtime pointer and small draw-updated phase byte; no whole singleton-layout claim. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:E8.b",
+      "old": "b",
+      "new": "sprites",
+      "evidence": "Whole32-bit second word matches both complete renderers sprite-list data pointer; original integer carrier remains. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.h",
+      "old": "h",
+      "new": "selectedIngredientIds",
+      "evidence": "Whole three-u16 array is explicitly read/written by complete ingredient selection and matching helpers. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f6",
+      "old": "f6",
+      "new": "recipeGroupId",
+      "evidence": "Certified group setter stores the raw group input here with original u16 narrowing. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f8",
+      "old": "f8",
+      "new": "matchedItemId",
+      "evidence": "Certified selection helper writes the matched item ID only on its original complete-match path; zero/raw cases unchanged. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f11",
+      "old": "f11",
+      "new": "ingredientSlotCount",
+      "evidence": "Certified group setter counts the three sorted nonzero ingredients; no uniform range invariant across all external uses. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f12",
+      "old": "f12",
+      "new": "selectedIngredientSlot",
+      "evidence": "Same byte written by preview-slot setter,read here through original signed8 view. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f13",
+      "old": "f13",
+      "new": "matchedIndicatorGroup",
+      "evidence": "Same raw record byte compared with GetRecipeSlotIndicatorGroup results; no quantity/category taxonomy. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f14",
+      "old": "f14",
+      "new": "indicatorGroupMask",
+      "evidence": "Existing bitmask selects five drawn groups; original unchecked shifts/high bits remain. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f48",
+      "old": "f48",
+      "new": "previewYOffset",
+      "evidence": "Signed16 value contributes only to original draw y expressions,before preserved receiver u8 narrowing. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.flag1",
+      "old": "flag1",
+      "new": "showMatchIndicators",
+      "evidence": "Existing unsigned1-bit gate for match-indicator branches; complete writer sets it for partial as well as complete compatibility,not a full-match/availability guarantee. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:G.p",
+      "old": "p",
+      "new": "recipeRuntime",
+      "evidence": "Original first-word runtime pointer used for group index/option-state reads. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:G.f10",
+      "old": "f10",
+      "new": "blinkPhase",
+      "evidence": "Incremented and wrapped modulo4 inside matching indicator draws; no once-per-frame/time cadence. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "local:Shop_DrawSubDisplayPreviewSprites:line59",
+      "old": "t",
+      "new": "indicatorSpriteIndex",
+      "evidence": "Original raw indicator-state to sprite-table index result. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "local:Shop_DrawSubDisplayPreviewSprites:line60",
+      "old": "k",
+      "new": "selectedSpriteIndexOffset",
+      "evidence": "Literal0/3 table-index offset for the selected ingredient slot; not a screen-position offset. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "local:Shop_DrawSubDisplayPreviewSprites:line61",
+      "old": "m",
+      "new": "indicatorYOffset",
+      "evidence": "Literal0/-3 contribution to original draw y,with original receiver narrowing. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "local:Shop_DrawSubDisplayPreviewSprites:line62",
+      "old": "idx",
+      "new": "slotSpriteIndex",
+      "evidence": "Computed sprite-table index for one displayed slot. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "local:Shop_DrawSubDisplayPreviewSprites:line63",
+      "old": "v",
+      "new": "paletteOverride",
+      "evidence": "Original signed palette override operand of the certified range renderer; raw3/4 values retained. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "local:Shop_DrawSubDisplayPreviewSprites:line65",
+      "old": "kb",
+      "new": "groupCode",
+      "evidence": "Raw indicator-group result used in matching and minus-one indexing. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "local:Shop_DrawSubDisplayPreviewSprites:line66",
+      "old": "mb",
+      "new": "groupIndex",
+      "evidence": "Original group-code minus1 index; unchecked/raw behavior retained. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "type",
+      "old": "Y",
+      "new": "ShopRecipeListChildAccess",
+      "evidence": "Existing+7c list-child pointer view. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "type",
+      "old": "X",
+      "new": "ShopRecipeListSelectionAccess",
+      "evidence": "Partial list-selection arithmetic and raw flags view. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "type",
+      "old": "S",
+      "new": "ShopRecipeGroupWindowAccess",
+      "evidence": "Existing help/list links and whole29-element cache; other storage spans remain raw. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "type",
+      "old": "Q",
+      "new": "ShopRecipeLayoutRectAccess",
+      "evidence": "Existing signed x/y and unsigned extent layout prefix. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "type",
+      "old": "T",
+      "new": "ShopRecipeGroupTransitionConfig",
+      "evidence": "Whole16-byte transition copy; raw words remain unchanged. Private access/config type only: every declared width,gap,array,bitfield and original ABI remains fixed; no global complete-owner extent claim."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Y.p7c",
+      "old": "p7c",
+      "new": "contentWindow",
+      "evidence": "Same list+7c child passed to UiObj_SetRect in complete grid receiver; source uses it as element-lookup base. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:X.h9e",
+      "old": "h9e",
+      "new": "columnCount",
+      "evidence": "Exact signed16+9e member written by complete grid receiver. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:S.w80",
+      "old": "w80",
+      "new": "helpWindow",
+      "evidence": "Caller stores the recipe help-window carrier here and this handler requests its refresh. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:S.x88",
+      "old": "x88",
+      "new": "list",
+      "evidence": "Exact element child pointer used by list input/draw/grid methods. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:S.w",
+      "old": "w",
+      "new": "rowElements",
+      "evidence": "All29 original whole-array slots are explicitly filled with row-child element pointers,without asset/widget subtype inference. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Q.h4",
+      "old": "h4",
+      "new": "x",
+      "evidence": "Direct original signed x rectangle operand. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Q.h6",
+      "old": "h6",
+      "new": "y",
+      "evidence": "Direct original signed y rectangle operand. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Q.h8",
+      "old": "h8",
+      "new": "width",
+      "evidence": "Direct original unsigned width rectangle operand. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Q.ha",
+      "old": "ha",
+      "new": "height",
+      "evidence": "Direct original unsigned height rectangle operand. Whole existing declared member only; no type,range,allocation,layout or raw-policy repair."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:Shop_HandleRecipeGroupListMessage",
+      "old": "s",
+      "new": "window",
+      "evidence": "Original group-list UI receiver. Exact original signature and physical ABI retained."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:Shop_HandleRecipeGroupListMessage",
+      "old": "m",
+      "new": "message",
+      "evidence": "Original raw message code/payload pointer. Exact original signature and physical ABI retained."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "local:Shop_HandleRecipeGroupListMessage:line68",
+      "old": "q",
+      "new": "layoutRecord",
+      "evidence": "Original layout builder result. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "local:Shop_HandleRecipeGroupListMessage:line69",
+      "old": "t",
+      "new": "transitions",
+      "evidence": "Exact copied16-byte transition config. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "local:Shop_HandleRecipeGroupListMessage:line70",
+      "old": "r",
+      "new": "layoutHandle",
+      "evidence": "Original current-layout getter carrier. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "local:Shop_HandleRecipeGroupListMessage:line71",
+      "old": "y",
+      "new": "contentWindow",
+      "evidence": "Existing list child used to fill the row element cache. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "local:Shop_HandleRecipeGroupListMessage:line72",
+      "old": "v",
+      "new": "listItemIndex",
+      "evidence": "Shared raw selected/view-start index carrier; no bounds guarantee. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "local:Shop_HandleRecipeGroupListMessage:line138",
+      "old": "x",
+      "new": "list",
+      "evidence": "Existing input receiver. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "local:Shop_HandleRecipeGroupListMessage:line139",
+      "old": "a",
+      "new": "pressedKeys",
+      "evidence": "Original Pad_GetPressed value. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "local:Shop_HandleRecipeGroupListMessage:line140",
+      "old": "b",
+      "new": "repeatKeys",
+      "evidence": "Original Pad_GetRepeat value. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    },
+    {
+      "function_symbol": "Shop_HandleRecipeGroupListMessage",
+      "scope": "local:Shop_HandleRecipeGroupListMessage:line141",
+      "old": "c",
+      "new": "heldKeys",
+      "evidence": "Original Pad_GetHeld value. Exact declaration scope and all original initialization/control/arithmetic behavior retained."
+    }
+  ],
+  "counts": {
+    "type": 22,
+    "field": 61,
+    "param": 6,
+    "local": 45
+  },
+  "selected_primary": 134,
+  "associated_tags": 0,
+  "productive_owners": 4,
+  "retained": 255,
+  "all389_accounted": true,
+  "fields": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/field_spans.json",
+    "sha256": "093bf8dede8913e955e7961eb45de416b36e3ddedf596909ab1f36db753988a3",
+    "bytes": 63049
+  },
+  "macros": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/macro_capture_plan.json",
+    "sha256": "16288d4974cdebfa1cdd51cb95d4d8acf6e2720cc29d14554b46f5445f278625",
+    "bytes": 1279
+  },
+  "receiver_reuse": [
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/receiver_reuse_screen.json",
+      "sha256": "f714bd68bea924d959cc572ce8a64b31f41083ec57a5aad8fe1e03a44994ece5",
+      "bytes": 11793
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/list_receiver_reuse.json",
+      "sha256": "4fcbe37382472149dcc97247ceae4ddc9e0cea977682227996f14e9a99ef7c9f",
+      "bytes": 3899
+    }
+  ],
+  "scope_history": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/primary_scope_history.json",
+    "sha256": "30d89b284bf62383ef4b0fac5983f7bdf318f28c776c66ad7c0592132a7734c6",
+    "bytes": 292
+  },
+  "core_limits": [
+    "Exact signed declarations,whole spans,gaps,counts and raw pointer/integer carriers remain.",
+    "Two same-typedef macro captures are bounded; every other macro byte/formal/operator/constant fixed.",
+    "Registered BuildRecipeGroupList ASM only is native authority; dormant C not read or treated as native.",
+    "Caller/callee prototype mismatches and sub-sprite coordinate u8 narrowing remain; no type/ABI repair.",
+    "No proposed C,rebind/compiler/native/cache/Git/production actions by author."
+  ]
+}

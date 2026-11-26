@@ -1,0 +1,31 @@
+{
+  "status": "TWO_EXACT_SAME_TYPEDEF_DEFINITION_CAPTURES",
+  "physical_type_tokens": 2,
+  "captures": [
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "macro": "ENT",
+      "definition": "#define ENT(i) ((Ent *)(G + 0x334))[i]",
+      "definition_byte": 904,
+      "type_identifier_byte": 921,
+      "old": "Ent",
+      "new": "ShopRecipeGroupRecordAccess",
+      "exact_binding": "Sole file-scope anonymous typedef; no inner redefinition or formal with this name. Every expansion retains the same declared type identity.",
+      "all_other_definition_bytes_fixed": true
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "macro": "TAB",
+      "definition": "#define TAB ((E8 *)gShopSubDisplaySpriteLoad[3])",
+      "definition_byte": 1016,
+      "type_identifier_byte": 1030,
+      "old": "E8",
+      "new": "ShopPreviewSpriteListAccess",
+      "exact_binding": "Sole file-scope anonymous typedef; no inner redefinition or formal with this name. Every expansion retains the same declared type identity.",
+      "all_other_definition_bytes_fixed": true
+    }
+  ],
+  "free_local_or_field_captures": 0,
+  "source_formals_operators_constants_and_other_definitions_fixed": true,
+  "scope_closure_and_inverse_required_from_future_Root_scratch": true
+}

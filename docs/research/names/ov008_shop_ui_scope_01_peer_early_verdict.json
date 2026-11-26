@@ -1,0 +1,36 @@
+{
+  "status": "PASS",
+  "decision": "EARLY_GO_EXACT134_SCOPED_NAMES_TWO_SAME_TYPEDEF_CAST_CAPTURES",
+  "map": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/map.tsv",
+    "sha256": "ec599e7c0f53e54bdfdcb016c0dacd33a7efe0d98fcafcba9843a2768ccc51ba",
+    "bytes": 33509
+  },
+  "author_component": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/early_component.json",
+    "sha256": "981da68daa86629e1584bd9e8b7632814371418da732fbf80531c885d4539a88",
+    "bytes": 1618
+  },
+  "source_decl_authority": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov008_shop_ui_scope_01/current/receipt.json",
+    "sha256": "2800cc6290d386845d0e8dda837fdf358750548562d20a67eee5da4a158e1f07",
+    "bytes": 3345
+  },
+  "proofs": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov008_shop_ui_scope_01/independent_sdk/early_proofs.json",
+    "sha256": "c4505a6745e877ecddc7467ec1cf095a70f2a78a492269424983ffcca196d14e",
+    "bytes": 3077
+  },
+  "selected": 134,
+  "fields": 61,
+  "field_parents": 19,
+  "types": 22,
+  "params": 6,
+  "locals": 45,
+  "tags": 0,
+  "retained": 255,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "new_receiver_requests": [],
+  "final_output_inverse_and_enclosure_approval_pending": true
+}

@@ -1,0 +1,4462 @@
+{
+  "status": "PASS_EXACT_ROOT4_OUTPUTS828_ALLOWED_IDENTIFIERS_SELECTED_ANCHORS_ALL_LAYOUTS_AND_INVERSE",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/map.tsv",
+    "sha256": "ec599e7c0f53e54bdfdcb016c0dacd33a7efe0d98fcafcba9843a2768ccc51ba",
+    "bytes": 33509
+  },
+  "Root_receipt": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/receipt.json",
+    "sha256": "ab3024a174a1029e8091b5f6b0a41bb0c71e7b41336f1f6e63acf12f0b33bf4b",
+    "bytes": 2455
+  },
+  "Root_log": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/check.log",
+    "sha256": "d618ee57cdb5104b47a3692ec8a894809eeeb688fb1292f9177ffe345828b546",
+    "bytes": 77
+  },
+  "files": [
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "base": {
+        "path": "src/ov008/Shop_RunRecipeSelectionMenu.c",
+        "sha256": "bcf381cde9aabbb50394448337e8f730f4474dbd715107d2573890573c373b17",
+        "bytes": 14293
+      },
+      "actual_Root_scratch": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/scratch/ov008/Shop_RunRecipeSelectionMenu.c",
+        "sha256": "54e401ee40268432d2a70d8834dd74afd06ce4ee8edd03d5eb90b63819f1f560",
+        "bytes": 17508
+      },
+      "retained_scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen_final/build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/scratch/ov008/Shop_RunRecipeSelectionMenu.c",
+        "sha256": "54e401ee40268432d2a70d8834dd74afd06ce4ee8edd03d5eb90b63819f1f560",
+        "bytes": 17508
+      },
+      "edits": [
+        {
+          "byte": 158,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 172,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess"
+        },
+        {
+          "byte": 221,
+          "old": "w80",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 249,
+          "old": "w88",
+          "new": "list"
+        },
+        {
+          "byte": 256,
+          "old": "W",
+          "new": "ShopRecipeGroupWindowLinkAccess"
+        },
+        {
+          "byte": 341,
+          "old": "hcc",
+          "new": "itemId"
+        },
+        {
+          "byte": 348,
+          "old": "V",
+          "new": "ShopItemHelpWindowAccess"
+        },
+        {
+          "byte": 395,
+          "old": "w7c",
+          "new": "peerWindow"
+        },
+        {
+          "byte": 415,
+          "old": "V2",
+          "new": "ShopLinkedHelpWindowAccess"
+        },
+        {
+          "byte": 444,
+          "old": "type",
+          "new": "eventKind"
+        },
+        {
+          "byte": 471,
+          "old": "h2",
+          "new": "groupCode"
+        },
+        {
+          "byte": 483,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "byte": 501,
+          "old": "Ev",
+          "new": "ShopItemSelectionEventAccess"
+        },
+        {
+          "byte": 531,
+          "old": "id",
+          "new": "recipeGroupId"
+        },
+        {
+          "byte": 568,
+          "old": "k",
+          "new": "optionStates"
+        },
+        {
+          "byte": 577,
+          "old": "Ent",
+          "new": "ShopRecipeGroupRecordAccess"
+        },
+        {
+          "byte": 647,
+          "old": "n1714",
+          "new": "recipeGroupCount"
+        },
+        {
+          "byte": 654,
+          "old": "selected1715",
+          "new": "selectedRecipeGroupIndex"
+        },
+        {
+          "byte": 677,
+          "old": "flag1717",
+          "new": "groupCloseRequested"
+        },
+        {
+          "byte": 737,
+          "old": "n18b3",
+          "new": "ingredientChoiceCount"
+        },
+        {
+          "byte": 744,
+          "old": "selected18b4",
+          "new": "selectedChoiceIndex"
+        },
+        {
+          "byte": 765,
+          "old": "group18b5",
+          "new": "selectedIngredientSlot"
+        },
+        {
+          "byte": 783,
+          "old": "groups18b6",
+          "new": "ingredientGroupCodes"
+        },
+        {
+          "byte": 822,
+          "old": "pending18ba",
+          "new": "pendingItemId"
+        },
+        {
+          "byte": 835,
+          "old": "previous18bc",
+          "new": "previousRecipeGroupId"
+        },
+        {
+          "byte": 860,
+          "old": "D",
+          "new": "ShopRecipeRuntimeAccess"
+        },
+        {
+          "byte": 870,
+          "old": "D",
+          "new": "ShopRecipeRuntimeAccess"
+        },
+        {
+          "byte": 921,
+          "old": "Ent",
+          "new": "ShopRecipeGroupRecordAccess"
+        },
+        {
+          "byte": 1254,
+          "old": "W",
+          "new": "ShopRecipeGroupWindowLinkAccess"
+        },
+        {
+          "byte": 1340,
+          "old": "W",
+          "new": "ShopRecipeGroupWindowLinkAccess"
+        },
+        {
+          "byte": 1423,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess"
+        },
+        {
+          "byte": 1517,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess"
+        },
+        {
+          "byte": 2370,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess"
+        },
+        {
+          "byte": 2413,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess"
+        },
+        {
+          "byte": 2706,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess"
+        },
+        {
+          "byte": 3310,
+          "old": "V",
+          "new": "ShopItemHelpWindowAccess"
+        },
+        {
+          "byte": 3352,
+          "old": "V2",
+          "new": "ShopLinkedHelpWindowAccess"
+        },
+        {
+          "byte": 3759,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess"
+        },
+        {
+          "byte": 4010,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess"
+        },
+        {
+          "byte": 4015,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 4024,
+          "old": "b",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 4073,
+          "old": "p40",
+          "new": "selectionTextWindow"
+        },
+        {
+          "byte": 4082,
+          "old": "Ev",
+          "new": "ShopItemSelectionEventAccess"
+        },
+        {
+          "byte": 4085,
+          "old": "ev",
+          "new": "selectionEvent"
+        },
+        {
+          "byte": 4097,
+          "old": "h34",
+          "new": "exitPromptWindowId"
+        },
+        {
+          "byte": 4110,
+          "old": "h30",
+          "new": "recipeConfirmationWindowId"
+        },
+        {
+          "byte": 4123,
+          "old": "h2c",
+          "new": "itemMessageWindowId"
+        },
+        {
+          "byte": 4136,
+          "old": "sp14",
+          "new": "initialTransitionPending"
+        },
+        {
+          "byte": 4150,
+          "old": "sp10",
+          "new": "unloadCommonBankOnExit"
+        },
+        {
+          "byte": 4164,
+          "old": "sp0c",
+          "new": "confirmationPromptNeeded"
+        },
+        {
+          "byte": 4192,
+          "old": "j",
+          "new": "recipeOptionIndex"
+        },
+        {
+          "byte": 4214,
+          "old": "x",
+          "new": "touchFlags"
+        },
+        {
+          "byte": 4225,
+          "old": "y",
+          "new": "pressedKeys"
+        },
+        {
+          "byte": 4246,
+          "old": "V2",
+          "new": "ShopLinkedHelpWindowAccess"
+        },
+        {
+          "byte": 4250,
+          "old": "v2",
+          "new": "linkedHelpWindow"
+        },
+        {
+          "byte": 4262,
+          "old": "r10",
+          "new": "selectionUpdatePerformed"
+        },
+        {
+          "byte": 4272,
+          "old": "sp10",
+          "new": "unloadCommonBankOnExit"
+        },
+        {
+          "byte": 4286,
+          "old": "sp14",
+          "new": "initialTransitionPending"
+        },
+        {
+          "byte": 4300,
+          "old": "p40",
+          "new": "selectionTextWindow"
+        },
+        {
+          "byte": 4314,
+          "old": "sp10",
+          "new": "unloadCommonBankOnExit"
+        },
+        {
+          "byte": 4391,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 4394,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 4496,
+          "old": "sp10",
+          "new": "unloadCommonBankOnExit"
+        },
+        {
+          "byte": 4610,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 4613,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 4706,
+          "old": "D",
+          "new": "ShopRecipeRuntimeAccess"
+        },
+        {
+          "byte": 4851,
+          "old": "b",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 4922,
+          "old": "W",
+          "new": "ShopRecipeGroupWindowLinkAccess"
+        },
+        {
+          "byte": 4930,
+          "old": "w80",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 4941,
+          "old": "b",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 4975,
+          "old": "W",
+          "new": "ShopRecipeGroupWindowLinkAccess"
+        },
+        {
+          "byte": 5108,
+          "old": "j",
+          "new": "recipeOptionIndex"
+        },
+        {
+          "byte": 5172,
+          "old": "j",
+          "new": "recipeOptionIndex"
+        },
+        {
+          "byte": 5256,
+          "old": "j",
+          "new": "recipeOptionIndex"
+        },
+        {
+          "byte": 5277,
+          "old": "j",
+          "new": "recipeOptionIndex"
+        },
+        {
+          "byte": 5310,
+          "old": "j",
+          "new": "recipeOptionIndex"
+        },
+        {
+          "byte": 5371,
+          "old": "D",
+          "new": "ShopRecipeRuntimeAccess"
+        },
+        {
+          "byte": 5383,
+          "old": "n1714",
+          "new": "recipeGroupCount"
+        },
+        {
+          "byte": 5485,
+          "old": "sp14",
+          "new": "initialTransitionPending"
+        },
+        {
+          "byte": 5506,
+          "old": "sp14",
+          "new": "initialTransitionPending"
+        },
+        {
+          "byte": 5549,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 5612,
+          "old": "selected1715",
+          "new": "selectedRecipeGroupIndex"
+        },
+        {
+          "byte": 5626,
+          "old": "id",
+          "new": "recipeGroupId"
+        },
+        {
+          "byte": 5684,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 5687,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 5729,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 5734,
+          "old": "W",
+          "new": "ShopRecipeGroupWindowLinkAccess"
+        },
+        {
+          "byte": 5742,
+          "old": "w88",
+          "new": "list"
+        },
+        {
+          "byte": 5773,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 5776,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 5820,
+          "old": "W",
+          "new": "ShopRecipeGroupWindowLinkAccess"
+        },
+        {
+          "byte": 5828,
+          "old": "w88",
+          "new": "list"
+        },
+        {
+          "byte": 5848,
+          "old": "sp0c",
+          "new": "confirmationPromptNeeded"
+        },
+        {
+          "byte": 5929,
+          "old": "b",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 6031,
+          "old": "flag1717",
+          "new": "groupCloseRequested"
+        },
+        {
+          "byte": 6118,
+          "old": "b",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 6245,
+          "old": "b",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 6266,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 6269,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 6352,
+          "old": "b",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 6466,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 6469,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 6510,
+          "old": "selected18b4",
+          "new": "selectedChoiceIndex"
+        },
+        {
+          "byte": 6539,
+          "old": "group18b5",
+          "new": "selectedIngredientSlot"
+        },
+        {
+          "byte": 6706,
+          "old": "groups18b6",
+          "new": "ingredientGroupCodes"
+        },
+        {
+          "byte": 6735,
+          "old": "groups18b6",
+          "new": "ingredientGroupCodes"
+        },
+        {
+          "byte": 6764,
+          "old": "groups18b6",
+          "new": "ingredientGroupCodes"
+        },
+        {
+          "byte": 6937,
+          "old": "groups18b6",
+          "new": "ingredientGroupCodes"
+        },
+        {
+          "byte": 7116,
+          "old": "p40",
+          "new": "selectionTextWindow"
+        },
+        {
+          "byte": 7136,
+          "old": "p40",
+          "new": "selectionTextWindow"
+        },
+        {
+          "byte": 7234,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 7237,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 7354,
+          "old": "group18b5",
+          "new": "selectedIngredientSlot"
+        },
+        {
+          "byte": 7413,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 7416,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 7458,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 7490,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 7493,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 7613,
+          "old": "p40",
+          "new": "selectionTextWindow"
+        },
+        {
+          "byte": 7618,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 7654,
+          "old": "r10",
+          "new": "selectionUpdatePerformed"
+        },
+        {
+          "byte": 7703,
+          "old": "ev",
+          "new": "selectionEvent"
+        },
+        {
+          "byte": 7731,
+          "old": "ev",
+          "new": "selectionEvent"
+        },
+        {
+          "byte": 7734,
+          "old": "type",
+          "new": "eventKind"
+        },
+        {
+          "byte": 7835,
+          "old": "selected18b4",
+          "new": "selectedChoiceIndex"
+        },
+        {
+          "byte": 7938,
+          "old": "r10",
+          "new": "selectionUpdatePerformed"
+        },
+        {
+          "byte": 7976,
+          "old": "r10",
+          "new": "selectionUpdatePerformed"
+        },
+        {
+          "byte": 7998,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 8001,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 8053,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 8056,
+          "old": "r10",
+          "new": "selectionUpdatePerformed"
+        },
+        {
+          "byte": 8072,
+          "old": "r10",
+          "new": "selectionUpdatePerformed"
+        },
+        {
+          "byte": 8077,
+          "old": "r10",
+          "new": "selectionUpdatePerformed"
+        },
+        {
+          "byte": 8099,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 8102,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 8173,
+          "old": "r10",
+          "new": "selectionUpdatePerformed"
+        },
+        {
+          "byte": 8265,
+          "old": "r10",
+          "new": "selectionUpdatePerformed"
+        },
+        {
+          "byte": 8395,
+          "old": "r10",
+          "new": "selectionUpdatePerformed"
+        },
+        {
+          "byte": 8433,
+          "old": "r10",
+          "new": "selectionUpdatePerformed"
+        },
+        {
+          "byte": 8521,
+          "old": "h34",
+          "new": "exitPromptWindowId"
+        },
+        {
+          "byte": 8619,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 8622,
+          "old": "h34",
+          "new": "exitPromptWindowId"
+        },
+        {
+          "byte": 8720,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 8723,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 8767,
+          "old": "h34",
+          "new": "exitPromptWindowId"
+        },
+        {
+          "byte": 8816,
+          "old": "h34",
+          "new": "exitPromptWindowId"
+        },
+        {
+          "byte": 8906,
+          "old": "ev",
+          "new": "selectionEvent"
+        },
+        {
+          "byte": 8909,
+          "old": "h2",
+          "new": "groupCode"
+        },
+        {
+          "byte": 8922,
+          "old": "groups18b6",
+          "new": "ingredientGroupCodes"
+        },
+        {
+          "byte": 8962,
+          "old": "group18b5",
+          "new": "selectedIngredientSlot"
+        },
+        {
+          "byte": 8974,
+          "old": "r10",
+          "new": "selectionUpdatePerformed"
+        },
+        {
+          "byte": 9002,
+          "old": "ev",
+          "new": "selectionEvent"
+        },
+        {
+          "byte": 9005,
+          "old": "h2",
+          "new": "groupCode"
+        },
+        {
+          "byte": 9018,
+          "old": "groups18b6",
+          "new": "ingredientGroupCodes"
+        },
+        {
+          "byte": 9058,
+          "old": "group18b5",
+          "new": "selectedIngredientSlot"
+        },
+        {
+          "byte": 9096,
+          "old": "ev",
+          "new": "selectionEvent"
+        },
+        {
+          "byte": 9099,
+          "old": "h2",
+          "new": "groupCode"
+        },
+        {
+          "byte": 9112,
+          "old": "groups18b6",
+          "new": "ingredientGroupCodes"
+        },
+        {
+          "byte": 9152,
+          "old": "group18b5",
+          "new": "selectedIngredientSlot"
+        },
+        {
+          "byte": 9279,
+          "old": "group18b5",
+          "new": "selectedIngredientSlot"
+        },
+        {
+          "byte": 9367,
+          "old": "selected18b4",
+          "new": "selectedChoiceIndex"
+        },
+        {
+          "byte": 9447,
+          "old": "ev",
+          "new": "selectionEvent"
+        },
+        {
+          "byte": 9450,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "byte": 9518,
+          "old": "selected18b4",
+          "new": "selectedChoiceIndex"
+        },
+        {
+          "byte": 9626,
+          "old": "D",
+          "new": "ShopRecipeRuntimeAccess"
+        },
+        {
+          "byte": 9638,
+          "old": "n18b3",
+          "new": "ingredientChoiceCount"
+        },
+        {
+          "byte": 9725,
+          "old": "r10",
+          "new": "selectionUpdatePerformed"
+        },
+        {
+          "byte": 9773,
+          "old": "ev",
+          "new": "selectionEvent"
+        },
+        {
+          "byte": 9776,
+          "old": "h4",
+          "new": "itemId"
+        },
+        {
+          "byte": 9844,
+          "old": "selected18b4",
+          "new": "selectedChoiceIndex"
+        },
+        {
+          "byte": 9952,
+          "old": "D",
+          "new": "ShopRecipeRuntimeAccess"
+        },
+        {
+          "byte": 9964,
+          "old": "n18b3",
+          "new": "ingredientChoiceCount"
+        },
+        {
+          "byte": 10050,
+          "old": "x",
+          "new": "touchFlags"
+        },
+        {
+          "byte": 10080,
+          "old": "y",
+          "new": "pressedKeys"
+        },
+        {
+          "byte": 10114,
+          "old": "x",
+          "new": "touchFlags"
+        },
+        {
+          "byte": 10199,
+          "old": "y",
+          "new": "pressedKeys"
+        },
+        {
+          "byte": 10246,
+          "old": "y",
+          "new": "pressedKeys"
+        },
+        {
+          "byte": 10383,
+          "old": "pending18ba",
+          "new": "pendingItemId"
+        },
+        {
+          "byte": 10411,
+          "old": "sp0c",
+          "new": "confirmationPromptNeeded"
+        },
+        {
+          "byte": 10504,
+          "old": "selected18b4",
+          "new": "selectedChoiceIndex"
+        },
+        {
+          "byte": 10531,
+          "old": "sp0c",
+          "new": "confirmationPromptNeeded"
+        },
+        {
+          "byte": 10544,
+          "old": "r10",
+          "new": "selectionUpdatePerformed"
+        },
+        {
+          "byte": 10709,
+          "old": "sp0c",
+          "new": "confirmationPromptNeeded"
+        },
+        {
+          "byte": 10743,
+          "old": "sp0c",
+          "new": "confirmationPromptNeeded"
+        },
+        {
+          "byte": 10793,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 10796,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 10812,
+          "old": "h30",
+          "new": "recipeConfirmationWindowId"
+        },
+        {
+          "byte": 10906,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 10909,
+          "old": "h30",
+          "new": "recipeConfirmationWindowId"
+        },
+        {
+          "byte": 10944,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 10947,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 10987,
+          "old": "h30",
+          "new": "recipeConfirmationWindowId"
+        },
+        {
+          "byte": 11032,
+          "old": "h30",
+          "new": "recipeConfirmationWindowId"
+        },
+        {
+          "byte": 11075,
+          "old": "sp0c",
+          "new": "confirmationPromptNeeded"
+        },
+        {
+          "byte": 11230,
+          "old": "p40",
+          "new": "selectionTextWindow"
+        },
+        {
+          "byte": 11235,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 11282,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 11373,
+          "old": "pending18ba",
+          "new": "pendingItemId"
+        },
+        {
+          "byte": 11422,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess"
+        },
+        {
+          "byte": 11440,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 11443,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 11508,
+          "old": "pending18ba",
+          "new": "pendingItemId"
+        },
+        {
+          "byte": 11554,
+          "old": "pending18ba",
+          "new": "pendingItemId"
+        },
+        {
+          "byte": 11642,
+          "old": "pending18ba",
+          "new": "pendingItemId"
+        },
+        {
+          "byte": 11672,
+          "old": "pending18ba",
+          "new": "pendingItemId"
+        },
+        {
+          "byte": 11775,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 11778,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 11823,
+          "old": "pending18ba",
+          "new": "pendingItemId"
+        },
+        {
+          "byte": 11894,
+          "old": "pending18ba",
+          "new": "pendingItemId"
+        },
+        {
+          "byte": 11952,
+          "old": "h2c",
+          "new": "itemMessageWindowId"
+        },
+        {
+          "byte": 12026,
+          "old": "h2c",
+          "new": "itemMessageWindowId"
+        },
+        {
+          "byte": 12064,
+          "old": "h2c",
+          "new": "itemMessageWindowId"
+        },
+        {
+          "byte": 12104,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 12107,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 12148,
+          "old": "h2c",
+          "new": "itemMessageWindowId"
+        },
+        {
+          "byte": 12177,
+          "old": "b",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 12219,
+          "old": "V",
+          "new": "ShopItemHelpWindowAccess"
+        },
+        {
+          "byte": 12223,
+          "old": "b",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 12248,
+          "old": "V",
+          "new": "ShopItemHelpWindowAccess"
+        },
+        {
+          "byte": 12252,
+          "old": "b",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 12256,
+          "old": "hcc",
+          "new": "itemId"
+        },
+        {
+          "byte": 12269,
+          "old": "pending18ba",
+          "new": "pendingItemId"
+        },
+        {
+          "byte": 12290,
+          "old": "v2",
+          "new": "linkedHelpWindow"
+        },
+        {
+          "byte": 12335,
+          "old": "b",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 12352,
+          "old": "v2",
+          "new": "linkedHelpWindow"
+        },
+        {
+          "byte": 12364,
+          "old": "v2",
+          "new": "linkedHelpWindow"
+        },
+        {
+          "byte": 12368,
+          "old": "w7c",
+          "new": "peerWindow"
+        },
+        {
+          "byte": 12379,
+          "old": "b",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 12405,
+          "old": "b",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 12440,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 12443,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 12521,
+          "old": "h2c",
+          "new": "itemMessageWindowId"
+        },
+        {
+          "byte": 12582,
+          "old": "h2c",
+          "new": "itemMessageWindowId"
+        },
+        {
+          "byte": 12662,
+          "old": "h2c",
+          "new": "itemMessageWindowId"
+        },
+        {
+          "byte": 12705,
+          "old": "b",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 12746,
+          "old": "v2",
+          "new": "linkedHelpWindow"
+        },
+        {
+          "byte": 12798,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 12801,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 12859,
+          "old": "b",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 12896,
+          "old": "v2",
+          "new": "linkedHelpWindow"
+        },
+        {
+          "byte": 12932,
+          "old": "b",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 12988,
+          "old": "x",
+          "new": "touchFlags"
+        },
+        {
+          "byte": 13022,
+          "old": "y",
+          "new": "pressedKeys"
+        },
+        {
+          "byte": 13060,
+          "old": "x",
+          "new": "touchFlags"
+        },
+        {
+          "byte": 13153,
+          "old": "y",
+          "new": "pressedKeys"
+        },
+        {
+          "byte": 13212,
+          "old": "y",
+          "new": "pressedKeys"
+        },
+        {
+          "byte": 13370,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 13470,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 13518,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 13521,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 13598,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 13657,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 13741,
+          "old": "previous18bc",
+          "new": "previousRecipeGroupId"
+        },
+        {
+          "byte": 13767,
+          "old": "selected1715",
+          "new": "selectedRecipeGroupIndex"
+        },
+        {
+          "byte": 13781,
+          "old": "id",
+          "new": "recipeGroupId"
+        },
+        {
+          "byte": 13800,
+          "old": "pending18ba",
+          "new": "pendingItemId"
+        },
+        {
+          "byte": 13836,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 13839,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 13947,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 14017,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 14020,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 14052,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 14055,
+          "old": "cb",
+          "new": "yieldCallback"
+        },
+        {
+          "byte": 14119,
+          "old": "sp10",
+          "new": "unloadCommonBankOnExit"
+        },
+        {
+          "byte": 14204,
+          "old": "o",
+          "new": "task"
+        },
+        {
+          "byte": 14243,
+          "old": "o",
+          "new": "task"
+        }
+      ],
+      "identifier_tokens": 266,
+      "all_selected_declaration_anchors_present": true,
+      "all_nonidentifier_bytes_and_trivia_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "base": {
+        "path": "src/ov008/Shop_HandleSellItemListMessage.c",
+        "sha256": "09c504812533561f3c44576d13778a1e0cf089625214b16ea98d4907dd02e954",
+        "bytes": 6527
+      },
+      "actual_Root_scratch": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/scratch/ov008/Shop_HandleSellItemListMessage.c",
+        "sha256": "2767a545ad0f7d506b1348a377ea69d39354881ff4bf6ce944a326923258934a",
+        "bytes": 8775
+      },
+      "retained_scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen_final/build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/scratch/ov008/Shop_HandleSellItemListMessage.c",
+        "sha256": "2767a545ad0f7d506b1348a377ea69d39354881ff4bf6ce944a326923258934a",
+        "bytes": 8775
+      },
+      "edits": [
+        {
+          "byte": 49,
+          "old": "T16",
+          "new": "ShopSellListTransitionConfig"
+        },
+        {
+          "byte": 109,
+          "old": "W",
+          "new": "ShopSellElementFlagAccess"
+        },
+        {
+          "byte": 144,
+          "old": "s4",
+          "new": "x"
+        },
+        {
+          "byte": 152,
+          "old": "s6",
+          "new": "y"
+        },
+        {
+          "byte": 160,
+          "old": "h8",
+          "new": "width"
+        },
+        {
+          "byte": 168,
+          "old": "ha",
+          "new": "height"
+        },
+        {
+          "byte": 174,
+          "old": "P",
+          "new": "ShopSellLayoutRectAccess"
+        },
+        {
+          "byte": 338,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 350,
+          "old": "b8c",
+          "new": "visibleRowCount"
+        },
+        {
+          "byte": 381,
+          "old": "p90",
+          "new": "rowIconBuffers"
+        },
+        {
+          "byte": 394,
+          "old": "p94",
+          "new": "rowIconTexture"
+        },
+        {
+          "byte": 407,
+          "old": "h98",
+          "new": "selectionMarker"
+        },
+        {
+          "byte": 446,
+          "old": "ha4",
+          "new": "ownedCountElement"
+        },
+        {
+          "byte": 459,
+          "old": "ha8",
+          "new": "sellPriceElement"
+        },
+        {
+          "byte": 472,
+          "old": "hac",
+          "new": "itemTextElement"
+        },
+        {
+          "byte": 485,
+          "old": "hb0",
+          "new": "iconImage"
+        },
+        {
+          "byte": 546,
+          "old": "W",
+          "new": "ShopSellElementFlagAccess"
+        },
+        {
+          "byte": 599,
+          "old": "O",
+          "new": "ShopSellListWindowAccess"
+        },
+        {
+          "byte": 658,
+          "old": "f19d",
+          "new": "selectedItemIndex"
+        },
+        {
+          "byte": 671,
+          "old": "f19e",
+          "new": "selectionCacheIndex"
+        },
+        {
+          "byte": 697,
+          "old": "f1a0",
+          "new": "selectedIndexCache"
+        },
+        {
+          "byte": 713,
+          "old": "f1a8",
+          "new": "viewStartIndexCache"
+        },
+        {
+          "byte": 757,
+          "old": "f1d2",
+          "new": "secondaryActionRequested"
+        },
+        {
+          "byte": 770,
+          "old": "f1d3",
+          "new": "primaryActionRequested"
+        },
+        {
+          "byte": 778,
+          "old": "Q",
+          "new": "ShopSellRuntimeAccess"
+        },
+        {
+          "byte": 805,
+          "old": "Q",
+          "new": "ShopSellRuntimeAccess"
+        },
+        {
+          "byte": 808,
+          "old": "p",
+          "new": "sellRuntime"
+        },
+        {
+          "byte": 813,
+          "old": "G",
+          "new": "ShopSellGlobalAccess"
+        },
+        {
+          "byte": 824,
+          "old": "G",
+          "new": "ShopSellGlobalAccess"
+        },
+        {
+          "byte": 840,
+          "old": "T16",
+          "new": "ShopSellListTransitionConfig"
+        },
+        {
+          "byte": 941,
+          "old": "P",
+          "new": "ShopSellLayoutRectAccess"
+        },
+        {
+          "byte": 2249,
+          "old": "s9e",
+          "new": "columnCount"
+        },
+        {
+          "byte": 2324,
+          "old": "X",
+          "new": "ShopSellListSelectionAccess"
+        },
+        {
+          "byte": 2389,
+          "old": "O",
+          "new": "ShopSellListWindowAccess"
+        },
+        {
+          "byte": 2392,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 2400,
+          "old": "msg",
+          "new": "message"
+        },
+        {
+          "byte": 2415,
+          "old": "i",
+          "new": "rowIndex"
+        },
+        {
+          "byte": 2430,
+          "old": "msg",
+          "new": "message"
+        },
+        {
+          "byte": 2462,
+          "old": "P",
+          "new": "ShopSellLayoutRectAccess"
+        },
+        {
+          "byte": 2465,
+          "old": "t",
+          "new": "layoutRecord"
+        },
+        {
+          "byte": 2480,
+          "old": "r",
+          "new": "listElement"
+        },
+        {
+          "byte": 2495,
+          "old": "x",
+          "new": "list"
+        },
+        {
+          "byte": 2510,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 2537,
+          "old": "T16",
+          "new": "ShopSellListTransitionConfig"
+        },
+        {
+          "byte": 2541,
+          "old": "tbl",
+          "new": "transitions"
+        },
+        {
+          "byte": 2558,
+          "old": "q",
+          "new": "layoutHandle"
+        },
+        {
+          "byte": 2591,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 2613,
+          "old": "t",
+          "new": "layoutRecord"
+        },
+        {
+          "byte": 2649,
+          "old": "t",
+          "new": "layoutRecord"
+        },
+        {
+          "byte": 2680,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 2690,
+          "old": "q",
+          "new": "layoutHandle"
+        },
+        {
+          "byte": 2698,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 2734,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 2737,
+          "old": "t",
+          "new": "layoutRecord"
+        },
+        {
+          "byte": 2740,
+          "old": "s4",
+          "new": "x"
+        },
+        {
+          "byte": 2744,
+          "old": "t",
+          "new": "layoutRecord"
+        },
+        {
+          "byte": 2747,
+          "old": "s6",
+          "new": "y"
+        },
+        {
+          "byte": 2751,
+          "old": "t",
+          "new": "layoutRecord"
+        },
+        {
+          "byte": 2754,
+          "old": "h8",
+          "new": "width"
+        },
+        {
+          "byte": 2758,
+          "old": "t",
+          "new": "layoutRecord"
+        },
+        {
+          "byte": 2761,
+          "old": "ha",
+          "new": "height"
+        },
+        {
+          "byte": 2774,
+          "old": "r",
+          "new": "listElement"
+        },
+        {
+          "byte": 2797,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 2822,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 2825,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 2840,
+          "old": "r",
+          "new": "listElement"
+        },
+        {
+          "byte": 2863,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 2866,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 2899,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 2902,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 2968,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 2971,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 3007,
+          "old": "x",
+          "new": "list"
+        },
+        {
+          "byte": 3011,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3014,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 3031,
+          "old": "x",
+          "new": "list"
+        },
+        {
+          "byte": 3053,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 3067,
+          "old": "x",
+          "new": "list"
+        },
+        {
+          "byte": 3107,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 3133,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3136,
+          "old": "h98",
+          "new": "selectionMarker"
+        },
+        {
+          "byte": 3166,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 3189,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3222,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 3247,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3280,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 3305,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3308,
+          "old": "ha4",
+          "new": "ownedCountElement"
+        },
+        {
+          "byte": 3338,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 3361,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3364,
+          "old": "ha8",
+          "new": "sellPriceElement"
+        },
+        {
+          "byte": 3394,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 3420,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3423,
+          "old": "hac",
+          "new": "itemTextElement"
+        },
+        {
+          "byte": 3453,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 3476,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3479,
+          "old": "hb0",
+          "new": "iconImage"
+        },
+        {
+          "byte": 3509,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 3535,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3568,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 3591,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3624,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 3649,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3682,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 3707,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3740,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 3766,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3776,
+          "old": "W",
+          "new": "ShopSellElementFlagAccess"
+        },
+        {
+          "byte": 3799,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 3825,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3858,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 3884,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3917,
+          "old": "r4",
+          "new": "rowWindow"
+        },
+        {
+          "byte": 3943,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3967,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 3970,
+          "old": "b8c",
+          "new": "visibleRowCount"
+        },
+        {
+          "byte": 4002,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4005,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 4019,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4022,
+          "old": "p90",
+          "new": "rowIconBuffers"
+        },
+        {
+          "byte": 4048,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4051,
+          "old": "b8c",
+          "new": "visibleRowCount"
+        },
+        {
+          "byte": 4072,
+          "old": "i",
+          "new": "rowIndex"
+        },
+        {
+          "byte": 4112,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4115,
+          "old": "p90",
+          "new": "rowIconBuffers"
+        },
+        {
+          "byte": 4119,
+          "old": "i",
+          "new": "rowIndex"
+        },
+        {
+          "byte": 4187,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4190,
+          "old": "p90",
+          "new": "rowIconBuffers"
+        },
+        {
+          "byte": 4194,
+          "old": "i",
+          "new": "rowIndex"
+        },
+        {
+          "byte": 4216,
+          "old": "i",
+          "new": "rowIndex"
+        },
+        {
+          "byte": 4241,
+          "old": "i",
+          "new": "rowIndex"
+        },
+        {
+          "byte": 4245,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4248,
+          "old": "b8c",
+          "new": "visibleRowCount"
+        },
+        {
+          "byte": 4270,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4273,
+          "old": "p94",
+          "new": "rowIconTexture"
+        },
+        {
+          "byte": 4308,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4311,
+          "old": "b8c",
+          "new": "visibleRowCount"
+        },
+        {
+          "byte": 4342,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4345,
+          "old": "hb0",
+          "new": "iconImage"
+        },
+        {
+          "byte": 4350,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4353,
+          "old": "p94",
+          "new": "rowIconTexture"
+        },
+        {
+          "byte": 4387,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4390,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 4395,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4429,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4432,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 4464,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4467,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 4505,
+          "old": "tbl",
+          "new": "transitions"
+        },
+        {
+          "byte": 4576,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4580,
+          "old": "tbl",
+          "new": "transitions"
+        },
+        {
+          "byte": 4609,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4696,
+          "old": "s",
+          "new": "list"
+        },
+        {
+          "byte": 4711,
+          "old": "a",
+          "new": "pressedKeys"
+        },
+        {
+          "byte": 4714,
+          "old": "b",
+          "new": "repeatKeys"
+        },
+        {
+          "byte": 4717,
+          "old": "c",
+          "new": "heldKeys"
+        },
+        {
+          "byte": 4734,
+          "old": "p",
+          "new": "sellRuntime"
+        },
+        {
+          "byte": 4737,
+          "old": "f1d2",
+          "new": "secondaryActionRequested"
+        },
+        {
+          "byte": 4761,
+          "old": "p",
+          "new": "sellRuntime"
+        },
+        {
+          "byte": 4764,
+          "old": "f1d3",
+          "new": "primaryActionRequested"
+        },
+        {
+          "byte": 4782,
+          "old": "s",
+          "new": "list"
+        },
+        {
+          "byte": 4786,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 4789,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 4802,
+          "old": "a",
+          "new": "pressedKeys"
+        },
+        {
+          "byte": 4832,
+          "old": "b",
+          "new": "repeatKeys"
+        },
+        {
+          "byte": 4861,
+          "old": "c",
+          "new": "heldKeys"
+        },
+        {
+          "byte": 4907,
+          "old": "s",
+          "new": "list"
+        },
+        {
+          "byte": 4910,
+          "old": "a",
+          "new": "pressedKeys"
+        },
+        {
+          "byte": 4913,
+          "old": "b",
+          "new": "repeatKeys"
+        },
+        {
+          "byte": 4916,
+          "old": "c",
+          "new": "heldKeys"
+        },
+        {
+          "byte": 4981,
+          "old": "X",
+          "new": "ShopSellListSelectionAccess"
+        },
+        {
+          "byte": 4984,
+          "old": "x",
+          "new": "listSelection"
+        },
+        {
+          "byte": 4999,
+          "old": "v",
+          "new": "viewStartIndex"
+        },
+        {
+          "byte": 5010,
+          "old": "Q",
+          "new": "ShopSellRuntimeAccess"
+        },
+        {
+          "byte": 5013,
+          "old": "p",
+          "new": "sellRuntime"
+        },
+        {
+          "byte": 5023,
+          "old": "p",
+          "new": "sellRuntime"
+        },
+        {
+          "byte": 5034,
+          "old": "p",
+          "new": "sellRuntime"
+        },
+        {
+          "byte": 5037,
+          "old": "f1a0",
+          "new": "selectedIndexCache"
+        },
+        {
+          "byte": 5042,
+          "old": "p",
+          "new": "sellRuntime"
+        },
+        {
+          "byte": 5045,
+          "old": "f19e",
+          "new": "selectionCacheIndex"
+        },
+        {
+          "byte": 5053,
+          "old": "p",
+          "new": "sellRuntime"
+        },
+        {
+          "byte": 5056,
+          "old": "f19d",
+          "new": "selectedItemIndex"
+        },
+        {
+          "byte": 5070,
+          "old": "x",
+          "new": "listSelection"
+        },
+        {
+          "byte": 5075,
+          "old": "X",
+          "new": "ShopSellListSelectionAccess"
+        },
+        {
+          "byte": 5079,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 5082,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5099,
+          "old": "x",
+          "new": "listSelection"
+        },
+        {
+          "byte": 5121,
+          "old": "v",
+          "new": "viewStartIndex"
+        },
+        {
+          "byte": 5157,
+          "old": "v",
+          "new": "viewStartIndex"
+        },
+        {
+          "byte": 5161,
+          "old": "x",
+          "new": "listSelection"
+        },
+        {
+          "byte": 5164,
+          "old": "s9e",
+          "new": "columnCount"
+        },
+        {
+          "byte": 5170,
+          "old": "x",
+          "new": "listSelection"
+        },
+        {
+          "byte": 5180,
+          "old": "x",
+          "new": "listSelection"
+        },
+        {
+          "byte": 5189,
+          "old": "x",
+          "new": "listSelection"
+        },
+        {
+          "byte": 5222,
+          "old": "p",
+          "new": "sellRuntime"
+        },
+        {
+          "byte": 5225,
+          "old": "f1a8",
+          "new": "viewStartIndexCache"
+        },
+        {
+          "byte": 5236,
+          "old": "p",
+          "new": "sellRuntime"
+        },
+        {
+          "byte": 5239,
+          "old": "f19e",
+          "new": "selectionCacheIndex"
+        },
+        {
+          "byte": 5247,
+          "old": "v",
+          "new": "viewStartIndex"
+        },
+        {
+          "byte": 5300,
+          "old": "msg",
+          "new": "message"
+        },
+        {
+          "byte": 5345,
+          "old": "X",
+          "new": "ShopSellListSelectionAccess"
+        },
+        {
+          "byte": 5348,
+          "old": "x",
+          "new": "listSelection"
+        },
+        {
+          "byte": 5353,
+          "old": "X",
+          "new": "ShopSellListSelectionAccess"
+        },
+        {
+          "byte": 5357,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 5360,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5381,
+          "old": "v",
+          "new": "selectedItemIndex"
+        },
+        {
+          "byte": 5400,
+          "old": "x",
+          "new": "listSelection"
+        },
+        {
+          "byte": 5426,
+          "old": "v",
+          "new": "selectedItemIndex"
+        },
+        {
+          "byte": 5470,
+          "old": "v",
+          "new": "selectedItemIndex"
+        },
+        {
+          "byte": 5474,
+          "old": "x",
+          "new": "listSelection"
+        },
+        {
+          "byte": 5477,
+          "old": "s9e",
+          "new": "columnCount"
+        },
+        {
+          "byte": 5484,
+          "old": "x",
+          "new": "listSelection"
+        },
+        {
+          "byte": 5493,
+          "old": "x",
+          "new": "listSelection"
+        },
+        {
+          "byte": 5504,
+          "old": "x",
+          "new": "listSelection"
+        },
+        {
+          "byte": 5513,
+          "old": "x",
+          "new": "listSelection"
+        },
+        {
+          "byte": 5554,
+          "old": "p",
+          "new": "sellRuntime"
+        },
+        {
+          "byte": 5557,
+          "old": "f19d",
+          "new": "selectedItemIndex"
+        },
+        {
+          "byte": 5564,
+          "old": "v",
+          "new": "selectedItemIndex"
+        },
+        {
+          "byte": 5611,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 5725,
+          "old": "p",
+          "new": "sellRuntime"
+        },
+        {
+          "byte": 5728,
+          "old": "f1d3",
+          "new": "primaryActionRequested"
+        },
+        {
+          "byte": 5796,
+          "old": "p",
+          "new": "sellRuntime"
+        },
+        {
+          "byte": 5799,
+          "old": "f1d2",
+          "new": "secondaryActionRequested"
+        },
+        {
+          "byte": 6044,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 6110,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 6194,
+          "old": "i",
+          "new": "rowIndex"
+        },
+        {
+          "byte": 6254,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 6257,
+          "old": "p90",
+          "new": "rowIconBuffers"
+        },
+        {
+          "byte": 6261,
+          "old": "i",
+          "new": "rowIndex"
+        },
+        {
+          "byte": 6274,
+          "old": "i",
+          "new": "rowIndex"
+        },
+        {
+          "byte": 6299,
+          "old": "i",
+          "new": "rowIndex"
+        },
+        {
+          "byte": 6303,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 6306,
+          "old": "b8c",
+          "new": "visibleRowCount"
+        },
+        {
+          "byte": 6340,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 6343,
+          "old": "p90",
+          "new": "rowIconBuffers"
+        },
+        {
+          "byte": 6357,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 6360,
+          "old": "p90",
+          "new": "rowIconBuffers"
+        },
+        {
+          "byte": 6395,
+          "old": "o",
+          "new": "window"
+        },
+        {
+          "byte": 6398,
+          "old": "p94",
+          "new": "rowIconTexture"
+        },
+        {
+          "byte": 6469,
+          "old": "o",
+          "new": "window"
+        }
+      ],
+      "identifier_tokens": 240,
+      "all_selected_declaration_anchors_present": true,
+      "all_nonidentifier_bytes_and_trivia_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "base": {
+        "path": "src/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+        "sha256": "4226da7c123978776543fb7e95ee7ec98729f3f097c46e0e3ef99bd088fec4ea",
+        "bytes": 5608
+      },
+      "actual_Root_scratch": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/scratch/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+        "sha256": "b7bca25c393ccbb80ac33337e3fe925e82bfbb334b59d3bc3f131f2dff8ad7c6",
+        "bytes": 6882
+      },
+      "retained_scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen_final/build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/scratch/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+        "sha256": "b7bca25c393ccbb80ac33337e3fe925e82bfbb334b59d3bc3f131f2dff8ad7c6",
+        "bytes": 6882
+      },
+      "edits": [
+        {
+          "byte": 56,
+          "old": "b",
+          "new": "sprites"
+        },
+        {
+          "byte": 61,
+          "old": "E8",
+          "new": "ShopPreviewSpriteListAccess"
+        },
+        {
+          "byte": 91,
+          "old": "h",
+          "new": "selectedIngredientIds"
+        },
+        {
+          "byte": 105,
+          "old": "f6",
+          "new": "recipeGroupId"
+        },
+        {
+          "byte": 117,
+          "old": "f8",
+          "new": "matchedItemId"
+        },
+        {
+          "byte": 157,
+          "old": "f11",
+          "new": "ingredientSlotCount"
+        },
+        {
+          "byte": 169,
+          "old": "f12",
+          "new": "selectedIngredientSlot"
+        },
+        {
+          "byte": 181,
+          "old": "f13",
+          "new": "matchedIndicatorGroup"
+        },
+        {
+          "byte": 193,
+          "old": "f14",
+          "new": "indicatorGroupMask"
+        },
+        {
+          "byte": 246,
+          "old": "f48",
+          "new": "previewYOffset"
+        },
+        {
+          "byte": 306,
+          "old": "flag1",
+          "new": "showMatchIndicators"
+        },
+        {
+          "byte": 319,
+          "old": "S",
+          "new": "ShopRecipePreviewAccess"
+        },
+        {
+          "byte": 348,
+          "old": "p",
+          "new": "recipeRuntime"
+        },
+        {
+          "byte": 375,
+          "old": "f10",
+          "new": "blinkPhase"
+        },
+        {
+          "byte": 382,
+          "old": "G",
+          "new": "ShopPreviewGlobalAccess"
+        },
+        {
+          "byte": 393,
+          "old": "S",
+          "new": "ShopRecipePreviewAccess"
+        },
+        {
+          "byte": 425,
+          "old": "G",
+          "new": "ShopPreviewGlobalAccess"
+        },
+        {
+          "byte": 1030,
+          "old": "E8",
+          "new": "ShopPreviewSpriteListAccess"
+        },
+        {
+          "byte": 1250,
+          "old": "t",
+          "new": "indicatorSpriteIndex"
+        },
+        {
+          "byte": 1261,
+          "old": "k",
+          "new": "selectedSpriteIndexOffset"
+        },
+        {
+          "byte": 1272,
+          "old": "m",
+          "new": "indicatorYOffset"
+        },
+        {
+          "byte": 1283,
+          "old": "idx",
+          "new": "slotSpriteIndex"
+        },
+        {
+          "byte": 1296,
+          "old": "v",
+          "new": "paletteOverride"
+        },
+        {
+          "byte": 1319,
+          "old": "kb",
+          "new": "groupCode"
+        },
+        {
+          "byte": 1331,
+          "old": "mb",
+          "new": "groupIndex"
+        },
+        {
+          "byte": 1425,
+          "old": "k",
+          "new": "selectedSpriteIndexOffset"
+        },
+        {
+          "byte": 1564,
+          "old": "f12",
+          "new": "selectedIngredientSlot"
+        },
+        {
+          "byte": 1579,
+          "old": "k",
+          "new": "selectedSpriteIndexOffset"
+        },
+        {
+          "byte": 1596,
+          "old": "idx",
+          "new": "slotSpriteIndex"
+        },
+        {
+          "byte": 1610,
+          "old": "k",
+          "new": "selectedSpriteIndexOffset"
+        },
+        {
+          "byte": 1654,
+          "old": "idx",
+          "new": "slotSpriteIndex"
+        },
+        {
+          "byte": 1699,
+          "old": "flag1",
+          "new": "showMatchIndicators"
+        },
+        {
+          "byte": 1715,
+          "old": "h",
+          "new": "selectedIngredientIds"
+        },
+        {
+          "byte": 1736,
+          "old": "v",
+          "new": "paletteOverride"
+        },
+        {
+          "byte": 1764,
+          "old": "v",
+          "new": "paletteOverride"
+        },
+        {
+          "byte": 1818,
+          "old": "idx",
+          "new": "slotSpriteIndex"
+        },
+        {
+          "byte": 1849,
+          "old": "v",
+          "new": "paletteOverride"
+        },
+        {
+          "byte": 1885,
+          "old": "m",
+          "new": "indicatorYOffset"
+        },
+        {
+          "byte": 1945,
+          "old": "v",
+          "new": "paletteOverride"
+        },
+        {
+          "byte": 1973,
+          "old": "v",
+          "new": "paletteOverride"
+        },
+        {
+          "byte": 1996,
+          "old": "f8",
+          "new": "matchedItemId"
+        },
+        {
+          "byte": 2021,
+          "old": "f14",
+          "new": "indicatorGroupMask"
+        },
+        {
+          "byte": 2051,
+          "old": "m",
+          "new": "indicatorYOffset"
+        },
+        {
+          "byte": 2138,
+          "old": "m",
+          "new": "indicatorYOffset"
+        },
+        {
+          "byte": 2154,
+          "old": "v",
+          "new": "paletteOverride"
+        },
+        {
+          "byte": 2222,
+          "old": "f11",
+          "new": "ingredientSlotCount"
+        },
+        {
+          "byte": 2246,
+          "old": "flag1",
+          "new": "showMatchIndicators"
+        },
+        {
+          "byte": 2296,
+          "old": "f11",
+          "new": "ingredientSlotCount"
+        },
+        {
+          "byte": 2337,
+          "old": "f8",
+          "new": "matchedItemId"
+        },
+        {
+          "byte": 2399,
+          "old": "h",
+          "new": "selectedIngredientIds"
+        },
+        {
+          "byte": 2463,
+          "old": "h",
+          "new": "selectedIngredientIds"
+        },
+        {
+          "byte": 2527,
+          "old": "h",
+          "new": "selectedIngredientIds"
+        },
+        {
+          "byte": 2633,
+          "old": "f8",
+          "new": "matchedItemId"
+        },
+        {
+          "byte": 2666,
+          "old": "h",
+          "new": "selectedIngredientIds"
+        },
+        {
+          "byte": 2705,
+          "old": "h",
+          "new": "selectedIngredientIds"
+        },
+        {
+          "byte": 2785,
+          "old": "h",
+          "new": "selectedIngredientIds"
+        },
+        {
+          "byte": 2946,
+          "old": "h",
+          "new": "selectedIngredientIds"
+        },
+        {
+          "byte": 2985,
+          "old": "h",
+          "new": "selectedIngredientIds"
+        },
+        {
+          "byte": 3264,
+          "old": "f14",
+          "new": "indicatorGroupMask"
+        },
+        {
+          "byte": 3503,
+          "old": "f6",
+          "new": "recipeGroupId"
+        },
+        {
+          "byte": 3605,
+          "old": "p",
+          "new": "recipeRuntime"
+        },
+        {
+          "byte": 3613,
+          "old": "p",
+          "new": "recipeRuntime"
+        },
+        {
+          "byte": 3921,
+          "old": "kb",
+          "new": "groupCode"
+        },
+        {
+          "byte": 3984,
+          "old": "f13",
+          "new": "matchedIndicatorGroup"
+        },
+        {
+          "byte": 3991,
+          "old": "kb",
+          "new": "groupCode"
+        },
+        {
+          "byte": 4013,
+          "old": "mb",
+          "new": "groupIndex"
+        },
+        {
+          "byte": 4018,
+          "old": "kb",
+          "new": "groupCode"
+        },
+        {
+          "byte": 4046,
+          "old": "mb",
+          "new": "groupIndex"
+        },
+        {
+          "byte": 4092,
+          "old": "mb",
+          "new": "groupIndex"
+        },
+        {
+          "byte": 4097,
+          "old": "kb",
+          "new": "groupCode"
+        },
+        {
+          "byte": 4125,
+          "old": "mb",
+          "new": "groupIndex"
+        },
+        {
+          "byte": 4500,
+          "old": "t",
+          "new": "indicatorSpriteIndex"
+        },
+        {
+          "byte": 4554,
+          "old": "t",
+          "new": "indicatorSpriteIndex"
+        },
+        {
+          "byte": 4608,
+          "old": "t",
+          "new": "indicatorSpriteIndex"
+        },
+        {
+          "byte": 4662,
+          "old": "t",
+          "new": "indicatorSpriteIndex"
+        },
+        {
+          "byte": 4720,
+          "old": "f10",
+          "new": "blinkPhase"
+        },
+        {
+          "byte": 4747,
+          "old": "f10",
+          "new": "blinkPhase"
+        },
+        {
+          "byte": 4779,
+          "old": "f10",
+          "new": "blinkPhase"
+        },
+        {
+          "byte": 4822,
+          "old": "f10",
+          "new": "blinkPhase"
+        },
+        {
+          "byte": 4853,
+          "old": "t",
+          "new": "indicatorSpriteIndex"
+        },
+        {
+          "byte": 4897,
+          "old": "t",
+          "new": "indicatorSpriteIndex"
+        },
+        {
+          "byte": 5095,
+          "old": "t",
+          "new": "indicatorSpriteIndex"
+        },
+        {
+          "byte": 5146,
+          "old": "f48",
+          "new": "previewYOffset"
+        },
+        {
+          "byte": 5332,
+          "old": "f48",
+          "new": "previewYOffset"
+        },
+        {
+          "byte": 5423,
+          "old": "f48",
+          "new": "previewYOffset"
+        },
+        {
+          "byte": 5466,
+          "old": "f8",
+          "new": "matchedItemId"
+        }
+      ],
+      "identifier_tokens": 86,
+      "all_selected_declaration_anchors_present": true,
+      "all_nonidentifier_bytes_and_trivia_exact": true,
+      "inverse_exact": true
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "base": {
+        "path": "src/ov008/Shop_HandleRecipeGroupListMessage.c",
+        "sha256": "6bcf36c3436224d896e56dfd6f601a2397fc97b34b1deca0742126633433ec59",
+        "bytes": 6951
+      },
+      "actual_Root_scratch": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/scratch/ov008/Shop_HandleRecipeGroupListMessage.c",
+        "sha256": "0dbd499ca8f2ab83b2cf3b74b008cbf9d0b44e44dbe359bee71b8b23f7a0a16e",
+        "bytes": 9059
+      },
+      "retained_scratch_copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen_final/build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/scratch/ov008/Shop_HandleRecipeGroupListMessage.c",
+        "sha256": "0dbd499ca8f2ab83b2cf3b74b008cbf9d0b44e44dbe359bee71b8b23f7a0a16e",
+        "bytes": 9059
+      },
+      "edits": [
+        {
+          "byte": 63,
+          "old": "p7c",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 70,
+          "old": "Y",
+          "new": "ShopRecipeListChildAccess"
+        },
+        {
+          "byte": 117,
+          "old": "h9e",
+          "new": "columnCount"
+        },
+        {
+          "byte": 226,
+          "old": "X",
+          "new": "ShopRecipeListSelectionAccess"
+        },
+        {
+          "byte": 289,
+          "old": "w80",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 313,
+          "old": "X",
+          "new": "ShopRecipeListSelectionAccess"
+        },
+        {
+          "byte": 316,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 329,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 356,
+          "old": "S",
+          "new": "ShopRecipeGroupWindowAccess"
+        },
+        {
+          "byte": 392,
+          "old": "h4",
+          "new": "x"
+        },
+        {
+          "byte": 400,
+          "old": "h6",
+          "new": "y"
+        },
+        {
+          "byte": 408,
+          "old": "h8",
+          "new": "width"
+        },
+        {
+          "byte": 416,
+          "old": "ha",
+          "new": "height"
+        },
+        {
+          "byte": 422,
+          "old": "Q",
+          "new": "ShopRecipeLayoutRectAccess"
+        },
+        {
+          "byte": 454,
+          "old": "T",
+          "new": "ShopRecipeGroupTransitionConfig"
+        },
+        {
+          "byte": 489,
+          "old": "T",
+          "new": "ShopRecipeGroupTransitionConfig"
+        },
+        {
+          "byte": 650,
+          "old": "Q",
+          "new": "ShopRecipeLayoutRectAccess"
+        },
+        {
+          "byte": 739,
+          "old": "S",
+          "new": "ShopRecipeGroupWindowAccess"
+        },
+        {
+          "byte": 858,
+          "old": "X",
+          "new": "ShopRecipeListSelectionAccess"
+        },
+        {
+          "byte": 911,
+          "old": "X",
+          "new": "ShopRecipeListSelectionAccess"
+        },
+        {
+          "byte": 959,
+          "old": "X",
+          "new": "ShopRecipeListSelectionAccess"
+        },
+        {
+          "byte": 1028,
+          "old": "S",
+          "new": "ShopRecipeGroupWindowAccess"
+        },
+        {
+          "byte": 1034,
+          "old": "T",
+          "new": "ShopRecipeGroupTransitionConfig"
+        },
+        {
+          "byte": 1068,
+          "old": "S",
+          "new": "ShopRecipeGroupWindowAccess"
+        },
+        {
+          "byte": 1275,
+          "old": "X",
+          "new": "ShopRecipeListSelectionAccess"
+        },
+        {
+          "byte": 1780,
+          "old": "S",
+          "new": "ShopRecipeGroupWindowAccess"
+        },
+        {
+          "byte": 1850,
+          "old": "S",
+          "new": "ShopRecipeGroupWindowAccess"
+        },
+        {
+          "byte": 1853,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 1861,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "byte": 1870,
+          "old": "Q",
+          "new": "ShopRecipeLayoutRectAccess"
+        },
+        {
+          "byte": 1873,
+          "old": "q",
+          "new": "layoutRecord"
+        },
+        {
+          "byte": 1880,
+          "old": "T",
+          "new": "ShopRecipeGroupTransitionConfig"
+        },
+        {
+          "byte": 1882,
+          "old": "t",
+          "new": "transitions"
+        },
+        {
+          "byte": 1893,
+          "old": "r",
+          "new": "layoutHandle"
+        },
+        {
+          "byte": 1904,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 1915,
+          "old": "v",
+          "new": "listItemIndex"
+        },
+        {
+          "byte": 1931,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "byte": 1963,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 1999,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2030,
+          "old": "r",
+          "new": "layoutHandle"
+        },
+        {
+          "byte": 2063,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2085,
+          "old": "q",
+          "new": "layoutRecord"
+        },
+        {
+          "byte": 2121,
+          "old": "q",
+          "new": "layoutRecord"
+        },
+        {
+          "byte": 2152,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2158,
+          "old": "r",
+          "new": "layoutHandle"
+        },
+        {
+          "byte": 2164,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2200,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2203,
+          "old": "q",
+          "new": "layoutRecord"
+        },
+        {
+          "byte": 2206,
+          "old": "h4",
+          "new": "x"
+        },
+        {
+          "byte": 2210,
+          "old": "q",
+          "new": "layoutRecord"
+        },
+        {
+          "byte": 2213,
+          "old": "h6",
+          "new": "y"
+        },
+        {
+          "byte": 2217,
+          "old": "q",
+          "new": "layoutRecord"
+        },
+        {
+          "byte": 2220,
+          "old": "h8",
+          "new": "width"
+        },
+        {
+          "byte": 2224,
+          "old": "q",
+          "new": "layoutRecord"
+        },
+        {
+          "byte": 2227,
+          "old": "ha",
+          "new": "height"
+        },
+        {
+          "byte": 2240,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2243,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 2250,
+          "old": "X",
+          "new": "ShopRecipeListSelectionAccess"
+        },
+        {
+          "byte": 2273,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2299,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2302,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 2326,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2329,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 2389,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2392,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 2413,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2416,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 2440,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 2446,
+          "old": "Y",
+          "new": "ShopRecipeListChildAccess"
+        },
+        {
+          "byte": 2450,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2453,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 2459,
+          "old": "p7c",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 2493,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 2518,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2521,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 2552,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 2574,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2577,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 2608,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 2630,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2633,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 2664,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 2686,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2689,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 2720,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 2742,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2745,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 2776,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 2800,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2803,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 2834,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 2858,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2861,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 2892,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 2916,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2919,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 2950,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 2974,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 2977,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3008,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3032,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3035,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3066,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3091,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3094,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3126,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3151,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3154,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3186,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3211,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3214,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3246,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3271,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3274,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3306,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3331,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3334,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3366,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3391,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3394,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3426,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3451,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3454,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3486,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3511,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3514,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3546,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3571,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3574,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3606,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3631,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3634,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3666,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3691,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3694,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3726,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3751,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3754,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3786,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3811,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3814,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3846,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3871,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3874,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3906,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3931,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3934,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 3966,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 3991,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 3994,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 4026,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 4051,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 4054,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 4086,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 4111,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 4114,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 4146,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 4171,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 4174,
+          "old": "w",
+          "new": "rowElements"
+        },
+        {
+          "byte": 4206,
+          "old": "y",
+          "new": "contentWindow"
+        },
+        {
+          "byte": 4258,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 4261,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 4320,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 4323,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 4328,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 4361,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 4364,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 4395,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 4398,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 4435,
+          "old": "t",
+          "new": "transitions"
+        },
+        {
+          "byte": 4507,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 4511,
+          "old": "t",
+          "new": "transitions"
+        },
+        {
+          "byte": 4538,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 4650,
+          "old": "X",
+          "new": "ShopRecipeListSelectionAccess"
+        },
+        {
+          "byte": 4653,
+          "old": "x",
+          "new": "list"
+        },
+        {
+          "byte": 4657,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 4660,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 4681,
+          "old": "a",
+          "new": "pressedKeys"
+        },
+        {
+          "byte": 4719,
+          "old": "b",
+          "new": "repeatKeys"
+        },
+        {
+          "byte": 4756,
+          "old": "c",
+          "new": "heldKeys"
+        },
+        {
+          "byte": 4806,
+          "old": "x",
+          "new": "list"
+        },
+        {
+          "byte": 4809,
+          "old": "a",
+          "new": "pressedKeys"
+        },
+        {
+          "byte": 4812,
+          "old": "b",
+          "new": "repeatKeys"
+        },
+        {
+          "byte": 4815,
+          "old": "c",
+          "new": "heldKeys"
+        },
+        {
+          "byte": 4891,
+          "old": "m",
+          "new": "message"
+        },
+        {
+          "byte": 4936,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 4939,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 4967,
+          "old": "v",
+          "new": "listItemIndex"
+        },
+        {
+          "byte": 5011,
+          "old": "v",
+          "new": "listItemIndex"
+        },
+        {
+          "byte": 5015,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5018,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5023,
+          "old": "h9e",
+          "new": "columnCount"
+        },
+        {
+          "byte": 5030,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5033,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5044,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5047,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5060,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5063,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5074,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5077,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5126,
+          "old": "v",
+          "new": "listItemIndex"
+        },
+        {
+          "byte": 5145,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5148,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5176,
+          "old": "v",
+          "new": "listItemIndex"
+        },
+        {
+          "byte": 5220,
+          "old": "v",
+          "new": "listItemIndex"
+        },
+        {
+          "byte": 5224,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5227,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5232,
+          "old": "h9e",
+          "new": "columnCount"
+        },
+        {
+          "byte": 5238,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5241,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5253,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5256,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5267,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5270,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5319,
+          "old": "v",
+          "new": "listItemIndex"
+        },
+        {
+          "byte": 5444,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5447,
+          "old": "w80",
+          "new": "helpWindow"
+        },
+        {
+          "byte": 5608,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5611,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5639,
+          "old": "v",
+          "new": "listItemIndex"
+        },
+        {
+          "byte": 5683,
+          "old": "v",
+          "new": "listItemIndex"
+        },
+        {
+          "byte": 5687,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5690,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5695,
+          "old": "h9e",
+          "new": "columnCount"
+        },
+        {
+          "byte": 5702,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5705,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5716,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5719,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5732,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5735,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5746,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 5749,
+          "old": "x88",
+          "new": "list"
+        },
+        {
+          "byte": 5831,
+          "old": "v",
+          "new": "listItemIndex"
+        },
+        {
+          "byte": 6691,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 6756,
+          "old": "s",
+          "new": "window"
+        },
+        {
+          "byte": 6922,
+          "old": "s",
+          "new": "window"
+        }
+      ],
+      "identifier_tokens": 236,
+      "all_selected_declaration_anchors_present": true,
+      "all_nonidentifier_bytes_and_trivia_exact": true,
+      "inverse_exact": true
+    }
+  ],
+  "layouts": [
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "original_record": "Obj",
+      "proposed_record": "ShopRecipeTaskAccess",
+      "size": 16,
+      "align": 4,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "original_record": "W",
+      "proposed_record": "ShopRecipeGroupWindowLinkAccess",
+      "size": 140,
+      "align": 4,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "original_record": "V",
+      "proposed_record": "ShopItemHelpWindowAccess",
+      "size": 206,
+      "align": 2,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "original_record": "V2",
+      "proposed_record": "ShopLinkedHelpWindowAccess",
+      "size": 132,
+      "align": 4,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "original_record": "Ev",
+      "proposed_record": "ShopItemSelectionEventAccess",
+      "size": 8,
+      "align": 2,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "original_record": "Ent",
+      "proposed_record": "ShopRecipeGroupRecordAccess",
+      "size": 48,
+      "align": 4,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "original_record": "D",
+      "proposed_record": "ShopRecipeRuntimeAccess",
+      "size": 6336,
+      "align": 4,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "original_record": "T16",
+      "proposed_record": "ShopSellListTransitionConfig",
+      "size": 16,
+      "align": 2,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "original_record": "W",
+      "proposed_record": "ShopSellElementFlagAccess",
+      "size": 12,
+      "align": 4,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "original_record": "P",
+      "proposed_record": "ShopSellLayoutRectAccess",
+      "size": 12,
+      "align": 2,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "original_record": "R",
+      "proposed_record": "R",
+      "size": 24,
+      "align": 4,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "original_record": "O",
+      "proposed_record": "ShopSellListWindowAccess",
+      "size": 212,
+      "align": 4,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "original_record": "Q",
+      "proposed_record": "ShopSellRuntimeAccess",
+      "size": 468,
+      "align": 1,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "original_record": "G",
+      "proposed_record": "ShopSellGlobalAccess",
+      "size": 8,
+      "align": 4,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "original_record": "X",
+      "proposed_record": "ShopSellListSelectionAccess",
+      "size": 170,
+      "align": 2,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "original_record": "E8",
+      "proposed_record": "ShopPreviewSpriteListAccess",
+      "size": 8,
+      "align": 4,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "original_record": "S",
+      "proposed_record": "ShopRecipePreviewAccess",
+      "size": 78,
+      "align": 2,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "original_record": "G",
+      "proposed_record": "ShopPreviewGlobalAccess",
+      "size": 20,
+      "align": 4,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "original_record": "Y",
+      "proposed_record": "ShopRecipeListChildAccess",
+      "size": 128,
+      "align": 4,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "original_record": "X",
+      "proposed_record": "ShopRecipeListSelectionAccess",
+      "size": 200,
+      "align": 4,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "original_record": "S",
+      "proposed_record": "ShopRecipeGroupWindowAccess",
+      "size": 260,
+      "align": 4,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "original_record": "Q",
+      "proposed_record": "ShopRecipeLayoutRectAccess",
+      "size": 12,
+      "align": 2,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "original_record": "T",
+      "proposed_record": "ShopRecipeGroupTransitionConfig",
+      "size": 16,
+      "align": 2,
+      "all_fields_order_width_signedness_arrays_unchanged": true
+    }
+  ],
+  "macro_definition_changes": [
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "before": "#define ENT(i) ((Ent *)(G + 0x334))[i]",
+      "after": "#define ENT(i) ((ShopRecipeGroupRecordAccess *)(G + 0x334))[i]",
+      "same_typedef_binding": true
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "before": "#define TAB ((E8 *)gShopSubDisplaySpriteLoad[3])",
+      "after": "#define TAB ((ShopPreviewSpriteListAccess *)gShopSubDisplaySpriteLoad[3])",
+      "same_typedef_binding": true
+    }
+  ],
+  "physical_macro_type_identifiers": 2,
+  "primary": 134,
+  "associated_tags": 0,
+  "source_identifiers": 828,
+  "no_authored_source_variant_or_compiler_native_actions": true,
+  "independent_peer_binding_reconstruction_still_required": true
+}

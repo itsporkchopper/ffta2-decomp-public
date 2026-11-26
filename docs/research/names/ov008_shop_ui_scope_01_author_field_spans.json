@@ -1,0 +1,2424 @@
+{
+  "status": "WHOLE61_DECLARED_FIELDS_BY_SOURCE_ARM32_MATH",
+  "fields": [
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Obj.cb",
+      "old": "cb",
+      "new": "yieldCallback",
+      "derived": {
+        "name": "cb",
+        "offset": 12,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 158,
+        "declared_type": "function pointer",
+        "array_count": null
+      },
+      "parent_size": 16
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:W.w80",
+      "old": "w80",
+      "new": "helpWindow",
+      "derived": {
+        "name": "w80",
+        "offset": 128,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 221,
+        "declared_type": "u32",
+        "array_count": null
+      },
+      "parent_size": 140
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:W.w88",
+      "old": "w88",
+      "new": "list",
+      "derived": {
+        "name": "w88",
+        "offset": 136,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 249,
+        "declared_type": "u32",
+        "array_count": null
+      },
+      "parent_size": 140
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:V.hcc",
+      "old": "hcc",
+      "new": "itemId",
+      "derived": {
+        "name": "hcc",
+        "offset": 204,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 341,
+        "declared_type": "u16",
+        "array_count": null
+      },
+      "parent_size": 206
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:V2.w7c",
+      "old": "w7c",
+      "new": "peerWindow",
+      "derived": {
+        "name": "w7c",
+        "offset": 124,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 395,
+        "declared_type": "u32",
+        "array_count": null
+      },
+      "parent_size": 132
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ev.type",
+      "old": "type",
+      "new": "eventKind",
+      "derived": {
+        "name": "type",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 444,
+        "declared_type": "u8",
+        "array_count": null
+      },
+      "parent_size": 8
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ev.h2",
+      "old": "h2",
+      "new": "groupCode",
+      "derived": {
+        "name": "h2",
+        "offset": 2,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 471,
+        "declared_type": "u16",
+        "array_count": null
+      },
+      "parent_size": 8
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ev.h4",
+      "old": "h4",
+      "new": "itemId",
+      "derived": {
+        "name": "h4",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 483,
+        "declared_type": "u16",
+        "array_count": null
+      },
+      "parent_size": 8
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ent.id",
+      "old": "id",
+      "new": "recipeGroupId",
+      "derived": {
+        "name": "id",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 531,
+        "declared_type": "u16",
+        "array_count": null
+      },
+      "parent_size": 48
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ent.k",
+      "old": "k",
+      "new": "optionStates",
+      "derived": {
+        "name": "k",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 320,
+        "declaration_offset": 568,
+        "declared_type": "s32",
+        "array_count": 10
+      },
+      "parent_size": 48
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.n1714",
+      "old": "n1714",
+      "new": "recipeGroupCount",
+      "derived": {
+        "name": "n1714",
+        "offset": 5908,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 647,
+        "declared_type": "u8",
+        "array_count": null
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.selected1715",
+      "old": "selected1715",
+      "new": "selectedRecipeGroupIndex",
+      "derived": {
+        "name": "selected1715",
+        "offset": 5909,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 654,
+        "declared_type": "u8",
+        "array_count": null
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.flag1717",
+      "old": "flag1717",
+      "new": "groupCloseRequested",
+      "derived": {
+        "name": "flag1717",
+        "offset": 5911,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 677,
+        "declared_type": "u8",
+        "array_count": null
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.n18b3",
+      "old": "n18b3",
+      "new": "ingredientChoiceCount",
+      "derived": {
+        "name": "n18b3",
+        "offset": 6323,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 737,
+        "declared_type": "u8",
+        "array_count": null
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.selected18b4",
+      "old": "selected18b4",
+      "new": "selectedChoiceIndex",
+      "derived": {
+        "name": "selected18b4",
+        "offset": 6324,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 744,
+        "declared_type": "u8",
+        "array_count": null
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.group18b5",
+      "old": "group18b5",
+      "new": "selectedIngredientSlot",
+      "derived": {
+        "name": "group18b5",
+        "offset": 6325,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 765,
+        "declared_type": "s8",
+        "array_count": null
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.groups18b6",
+      "old": "groups18b6",
+      "new": "ingredientGroupCodes",
+      "derived": {
+        "name": "groups18b6",
+        "offset": 6326,
+        "bit_offset": 0,
+        "width_bits": 24,
+        "declaration_offset": 783,
+        "declared_type": "u8",
+        "array_count": 3
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.pending18ba",
+      "old": "pending18ba",
+      "new": "pendingItemId",
+      "derived": {
+        "name": "pending18ba",
+        "offset": 6330,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 822,
+        "declared_type": "u16",
+        "array_count": null
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.previous18bc",
+      "old": "previous18bc",
+      "new": "previousRecipeGroupId",
+      "derived": {
+        "name": "previous18bc",
+        "offset": 6332,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 835,
+        "declared_type": "u16",
+        "array_count": null
+      },
+      "parent_size": 6336
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:P.s4",
+      "old": "s4",
+      "new": "x",
+      "derived": {
+        "name": "s4",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 144,
+        "declared_type": "s16",
+        "array_count": null
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:P.s6",
+      "old": "s6",
+      "new": "y",
+      "derived": {
+        "name": "s6",
+        "offset": 6,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 152,
+        "declared_type": "s16",
+        "array_count": null
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:P.h8",
+      "old": "h8",
+      "new": "width",
+      "derived": {
+        "name": "h8",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 160,
+        "declared_type": "u16",
+        "array_count": null
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:P.ha",
+      "old": "ha",
+      "new": "height",
+      "derived": {
+        "name": "ha",
+        "offset": 10,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 168,
+        "declared_type": "u16",
+        "array_count": null
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.x88",
+      "old": "x88",
+      "new": "list",
+      "derived": {
+        "name": "x88",
+        "offset": 136,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 338,
+        "declared_type": "u8*",
+        "array_count": null
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.b8c",
+      "old": "b8c",
+      "new": "visibleRowCount",
+      "derived": {
+        "name": "b8c",
+        "offset": 140,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 350,
+        "declared_type": "u8",
+        "array_count": null
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.p90",
+      "old": "p90",
+      "new": "rowIconBuffers",
+      "derived": {
+        "name": "p90",
+        "offset": 144,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 381,
+        "declared_type": "u32*",
+        "array_count": null
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.p94",
+      "old": "p94",
+      "new": "rowIconTexture",
+      "derived": {
+        "name": "p94",
+        "offset": 148,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 394,
+        "declared_type": "u32",
+        "array_count": null
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.h98",
+      "old": "h98",
+      "new": "selectionMarker",
+      "derived": {
+        "name": "h98",
+        "offset": 152,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 407,
+        "declared_type": "u32",
+        "array_count": null
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.ha4",
+      "old": "ha4",
+      "new": "ownedCountElement",
+      "derived": {
+        "name": "ha4",
+        "offset": 164,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 446,
+        "declared_type": "u32",
+        "array_count": null
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.ha8",
+      "old": "ha8",
+      "new": "sellPriceElement",
+      "derived": {
+        "name": "ha8",
+        "offset": 168,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 459,
+        "declared_type": "u32",
+        "array_count": null
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.hac",
+      "old": "hac",
+      "new": "itemTextElement",
+      "derived": {
+        "name": "hac",
+        "offset": 172,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 472,
+        "declared_type": "u32",
+        "array_count": null
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.hb0",
+      "old": "hb0",
+      "new": "iconImage",
+      "derived": {
+        "name": "hb0",
+        "offset": 176,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 485,
+        "declared_type": "u32",
+        "array_count": null
+      },
+      "parent_size": 212
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f19d",
+      "old": "f19d",
+      "new": "selectedItemIndex",
+      "derived": {
+        "name": "f19d",
+        "offset": 413,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 658,
+        "declared_type": "u8",
+        "array_count": null
+      },
+      "parent_size": 468
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f19e",
+      "old": "f19e",
+      "new": "selectionCacheIndex",
+      "derived": {
+        "name": "f19e",
+        "offset": 414,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 671,
+        "declared_type": "u8",
+        "array_count": null
+      },
+      "parent_size": 468
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f1a0",
+      "old": "f1a0",
+      "new": "selectedIndexCache",
+      "derived": {
+        "name": "f1a0",
+        "offset": 416,
+        "bit_offset": 0,
+        "width_bits": 64,
+        "declaration_offset": 697,
+        "declared_type": "u8",
+        "array_count": 8
+      },
+      "parent_size": 468
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f1a8",
+      "old": "f1a8",
+      "new": "viewStartIndexCache",
+      "derived": {
+        "name": "f1a8",
+        "offset": 424,
+        "bit_offset": 0,
+        "width_bits": 64,
+        "declaration_offset": 713,
+        "declared_type": "u8",
+        "array_count": 8
+      },
+      "parent_size": 468
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f1d2",
+      "old": "f1d2",
+      "new": "secondaryActionRequested",
+      "derived": {
+        "name": "f1d2",
+        "offset": 466,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 757,
+        "declared_type": "u8",
+        "array_count": null
+      },
+      "parent_size": 468
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f1d3",
+      "old": "f1d3",
+      "new": "primaryActionRequested",
+      "derived": {
+        "name": "f1d3",
+        "offset": 467,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 770,
+        "declared_type": "u8",
+        "array_count": null
+      },
+      "parent_size": 468
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:G.p",
+      "old": "p",
+      "new": "sellRuntime",
+      "derived": {
+        "name": "p",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 808,
+        "declared_type": "Q*",
+        "array_count": null
+      },
+      "parent_size": 8
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:X.s9e",
+      "old": "s9e",
+      "new": "columnCount",
+      "derived": {
+        "name": "s9e",
+        "offset": 158,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 2249,
+        "declared_type": "s16",
+        "array_count": null
+      },
+      "parent_size": 170
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:E8.b",
+      "old": "b",
+      "new": "sprites",
+      "derived": {
+        "name": "b",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 56,
+        "declared_type": "u32",
+        "array_count": null
+      },
+      "parent_size": 8
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.h",
+      "old": "h",
+      "new": "selectedIngredientIds",
+      "derived": {
+        "name": "h",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 48,
+        "declaration_offset": 91,
+        "declared_type": "u16",
+        "array_count": 3
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f6",
+      "old": "f6",
+      "new": "recipeGroupId",
+      "derived": {
+        "name": "f6",
+        "offset": 6,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 105,
+        "declared_type": "u16",
+        "array_count": null
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f8",
+      "old": "f8",
+      "new": "matchedItemId",
+      "derived": {
+        "name": "f8",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 117,
+        "declared_type": "u16",
+        "array_count": null
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f11",
+      "old": "f11",
+      "new": "ingredientSlotCount",
+      "derived": {
+        "name": "f11",
+        "offset": 17,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 157,
+        "declared_type": "u8",
+        "array_count": null
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f12",
+      "old": "f12",
+      "new": "selectedIngredientSlot",
+      "derived": {
+        "name": "f12",
+        "offset": 18,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 169,
+        "declared_type": "s8",
+        "array_count": null
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f13",
+      "old": "f13",
+      "new": "matchedIndicatorGroup",
+      "derived": {
+        "name": "f13",
+        "offset": 19,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 181,
+        "declared_type": "u8",
+        "array_count": null
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f14",
+      "old": "f14",
+      "new": "indicatorGroupMask",
+      "derived": {
+        "name": "f14",
+        "offset": 20,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 193,
+        "declared_type": "u8",
+        "array_count": null
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f48",
+      "old": "f48",
+      "new": "previewYOffset",
+      "derived": {
+        "name": "f48",
+        "offset": 72,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 246,
+        "declared_type": "s16",
+        "array_count": null
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.flag1",
+      "old": "flag1",
+      "new": "showMatchIndicators",
+      "derived": {
+        "name": "flag1",
+        "offset": 77,
+        "bit_offset": 1,
+        "width_bits": 1,
+        "declaration_offset": 306,
+        "declared_type": "u8",
+        "array_count": null
+      },
+      "parent_size": 78
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:G.p",
+      "old": "p",
+      "new": "recipeRuntime",
+      "derived": {
+        "name": "p",
+        "offset": 0,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 348,
+        "declared_type": "u8*",
+        "array_count": null
+      },
+      "parent_size": 20
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:G.f10",
+      "old": "f10",
+      "new": "blinkPhase",
+      "derived": {
+        "name": "f10",
+        "offset": 16,
+        "bit_offset": 0,
+        "width_bits": 8,
+        "declaration_offset": 375,
+        "declared_type": "u8",
+        "array_count": null
+      },
+      "parent_size": 20
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Y.p7c",
+      "old": "p7c",
+      "new": "contentWindow",
+      "derived": {
+        "name": "p7c",
+        "offset": 124,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 63,
+        "declared_type": "u8*",
+        "array_count": null
+      },
+      "parent_size": 128
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:X.h9e",
+      "old": "h9e",
+      "new": "columnCount",
+      "derived": {
+        "name": "h9e",
+        "offset": 158,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 117,
+        "declared_type": "s16",
+        "array_count": null
+      },
+      "parent_size": 200
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:S.w80",
+      "old": "w80",
+      "new": "helpWindow",
+      "derived": {
+        "name": "w80",
+        "offset": 128,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 289,
+        "declared_type": "u32",
+        "array_count": null
+      },
+      "parent_size": 260
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:S.x88",
+      "old": "x88",
+      "new": "list",
+      "derived": {
+        "name": "x88",
+        "offset": 136,
+        "bit_offset": 0,
+        "width_bits": 32,
+        "declaration_offset": 316,
+        "declared_type": "X*",
+        "array_count": null
+      },
+      "parent_size": 260
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:S.w",
+      "old": "w",
+      "new": "rowElements",
+      "derived": {
+        "name": "w",
+        "offset": 140,
+        "bit_offset": 0,
+        "width_bits": 928,
+        "declaration_offset": 329,
+        "declared_type": "u32",
+        "array_count": 29
+      },
+      "parent_size": 260
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Q.h4",
+      "old": "h4",
+      "new": "x",
+      "derived": {
+        "name": "h4",
+        "offset": 4,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 392,
+        "declared_type": "s16",
+        "array_count": null
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Q.h6",
+      "old": "h6",
+      "new": "y",
+      "derived": {
+        "name": "h6",
+        "offset": 6,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 400,
+        "declared_type": "s16",
+        "array_count": null
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Q.h8",
+      "old": "h8",
+      "new": "width",
+      "derived": {
+        "name": "h8",
+        "offset": 8,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 408,
+        "declared_type": "u16",
+        "array_count": null
+      },
+      "parent_size": 12
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Q.ha",
+      "old": "ha",
+      "new": "height",
+      "derived": {
+        "name": "ha",
+        "offset": 10,
+        "bit_offset": 0,
+        "width_bits": 16,
+        "declaration_offset": 416,
+        "declared_type": "u16",
+        "array_count": null
+      },
+      "parent_size": 12
+    }
+  ],
+  "parent_count": 19,
+  "layouts": {
+    "Shop_RunRecipeSelectionMenu": {
+      "Obj": {
+        "body": "\n    u8 pad[0xc];\n    void (*cb)(u32 a);\n",
+        "start": 129,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 96,
+            "declaration_offset": 137,
+            "declared_type": "u8",
+            "array_count": 12
+          },
+          {
+            "name": "cb",
+            "offset": 12,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 158,
+            "declared_type": "function pointer",
+            "array_count": null
+          }
+        ],
+        "size": 16,
+        "align": 4
+      },
+      "W": {
+        "body": "\n    u8 pad[0x80];\n    u32 w80;\n    u32 pad84;\n    u32 w88;\n",
+        "start": 194,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1024,
+            "declaration_offset": 202,
+            "declared_type": "u8",
+            "array_count": 128
+          },
+          {
+            "name": "w80",
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 221,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "pad84",
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 234,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "w88",
+            "offset": 136,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 249,
+            "declared_type": "u32",
+            "array_count": null
+          }
+        ],
+        "size": 140,
+        "align": 4
+      },
+      "V": {
+        "body": "\n    u8 pad[0x84];\n    u8 f84_0 : 1;\n    u8 pad85[0x47];\n    u16 hcc;\n",
+        "start": 276,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1056,
+            "declaration_offset": 284,
+            "declared_type": "u8",
+            "array_count": 132
+          },
+          {
+            "name": "f84_0",
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 302,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "pad85",
+            "offset": 133,
+            "bit_offset": 0,
+            "width_bits": 568,
+            "declaration_offset": 320,
+            "declared_type": "u8",
+            "array_count": 71
+          },
+          {
+            "name": "hcc",
+            "offset": 204,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 341,
+            "declared_type": "u16",
+            "array_count": null
+          }
+        ],
+        "size": 206,
+        "align": 2
+      },
+      "V2": {
+        "body": "\n    u8 pad[0x7c];\n    u32 w7c;\n    u32 w80;\n",
+        "start": 368,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 992,
+            "declaration_offset": 376,
+            "declared_type": "u8",
+            "array_count": 124
+          },
+          {
+            "name": "w7c",
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 395,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "w80",
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 408,
+            "declared_type": "u32",
+            "array_count": null
+          }
+        ],
+        "size": 132,
+        "align": 4
+      },
+      "Ev": {
+        "body": "\n    u8 type;\n    u8 pad1;\n    u16 h2;\n    u16 h4;\n    u16 h6;\n",
+        "start": 436,
+        "fields": [
+          {
+            "name": "type",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 444,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "pad1",
+            "offset": 1,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 457,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "h2",
+            "offset": 2,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 471,
+            "declared_type": "u16",
+            "array_count": null
+          },
+          {
+            "name": "h4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 483,
+            "declared_type": "u16",
+            "array_count": null
+          },
+          {
+            "name": "h6",
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 495,
+            "declared_type": "u16",
+            "array_count": null
+          }
+        ],
+        "size": 8,
+        "align": 2
+      },
+      "Ent": {
+        "body": "\n    u16 id;\n    u16 pad;\n    u32 w4;\n    s32 k[10];\n",
+        "start": 522,
+        "fields": [
+          {
+            "name": "id",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 531,
+            "declared_type": "u16",
+            "array_count": null
+          },
+          {
+            "name": "pad",
+            "offset": 2,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 543,
+            "declared_type": "u16",
+            "array_count": null
+          },
+          {
+            "name": "w4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 556,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "k",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 320,
+            "declaration_offset": 568,
+            "declared_type": "s32",
+            "array_count": 10
+          }
+        ],
+        "size": 48,
+        "align": 4
+      },
+      "D": {
+        "body": "\n    u32 state;\n    u8 pad4[0x1714 - 4];\n    u8 n1714, selected1715, pad1716, flag1717;\n    u8 pad1718[0x18b2 - 0x1718];\n    u8 flag18b2, n18b3, selected18b4;\n    s8 group18b5;\n    u8 groups18b6[3];\n    u8 pad18b9;\n    u16 pending18ba, previous18bc, pad18be;\n",
+        "start": 599,
+        "fields": [
+          {
+            "name": "state",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 608,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "pad4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 47232,
+            "declaration_offset": 622,
+            "declared_type": "u8",
+            "array_count": 5904
+          },
+          {
+            "name": "n1714",
+            "offset": 5908,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 647,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "selected1715",
+            "offset": 5909,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 654,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "pad1716",
+            "offset": 5910,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 668,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "flag1717",
+            "offset": 5911,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 677,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "pad1718",
+            "offset": 5912,
+            "bit_offset": 0,
+            "width_bits": 3280,
+            "declaration_offset": 694,
+            "declared_type": "u8",
+            "array_count": 410
+          },
+          {
+            "name": "flag18b2",
+            "offset": 6322,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 727,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "n18b3",
+            "offset": 6323,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 737,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "selected18b4",
+            "offset": 6324,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 744,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "group18b5",
+            "offset": 6325,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 765,
+            "declared_type": "s8",
+            "array_count": null
+          },
+          {
+            "name": "groups18b6",
+            "offset": 6326,
+            "bit_offset": 0,
+            "width_bits": 24,
+            "declaration_offset": 783,
+            "declared_type": "u8",
+            "array_count": 3
+          },
+          {
+            "name": "pad18b9",
+            "offset": 6329,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 805,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "pending18ba",
+            "offset": 6330,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 822,
+            "declared_type": "u16",
+            "array_count": null
+          },
+          {
+            "name": "previous18bc",
+            "offset": 6332,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 835,
+            "declared_type": "u16",
+            "array_count": null
+          },
+          {
+            "name": "pad18be",
+            "offset": 6334,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 849,
+            "declared_type": "u16",
+            "array_count": null
+          }
+        ],
+        "size": 6336,
+        "align": 4
+      }
+    },
+    "Shop_HandleSellItemListMessage": {
+      "T16": {
+        "body": " u16 h[8]; ",
+        "start": 36,
+        "fields": [
+          {
+            "name": "h",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 128,
+            "declaration_offset": 41,
+            "declared_type": "u16",
+            "array_count": 8
+          }
+        ],
+        "size": 16,
+        "align": 2
+      },
+      "W": {
+        "body": " u8 pad[8]; u32 lo : 31; u32 hi : 1; ",
+        "start": 70,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 74,
+            "declared_type": "u8",
+            "array_count": 8
+          },
+          {
+            "name": "lo",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 31,
+            "declaration_offset": 86,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "hi",
+            "offset": 8,
+            "bit_offset": 31,
+            "width_bits": 1,
+            "declaration_offset": 99,
+            "declared_type": "u32",
+            "array_count": null
+          }
+        ],
+        "size": 12,
+        "align": 4
+      },
+      "P": {
+        "body": " u8 pad[4]; s16 s4; s16 s6; u16 h8; u16 ha; ",
+        "start": 128,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 132,
+            "declared_type": "u8",
+            "array_count": 4
+          },
+          {
+            "name": "s4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 144,
+            "declared_type": "s16",
+            "array_count": null
+          },
+          {
+            "name": "s6",
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 152,
+            "declared_type": "s16",
+            "array_count": null
+          },
+          {
+            "name": "h8",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 160,
+            "declared_type": "u16",
+            "array_count": null
+          },
+          {
+            "name": "ha",
+            "offset": 10,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 168,
+            "declared_type": "u16",
+            "array_count": null
+          }
+        ],
+        "size": 12,
+        "align": 2
+      },
+      "R": {
+        "body": "\n    u8 pad[0x14];\n    u8 *f14;\n",
+        "start": 193,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 160,
+            "declaration_offset": 201,
+            "declared_type": "u8",
+            "array_count": 20
+          },
+          {
+            "name": "f14",
+            "offset": 20,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 220,
+            "declared_type": "u8*",
+            "array_count": null
+          }
+        ],
+        "size": 24,
+        "align": 4
+      },
+      "O": {
+        "body": "\n    u8 pad[0x24];\n    u8 sub24[0x58];\n    u8 pad7c[4];\n    u32 f80;\n    u32 pad84;\n    u8 *x88;\n    u8 b8c;\n    u8 pad8d[3];\n    u32 *p90;\n    u32 p94;\n    u32 h98;\n    u32 h9c;\n    u32 ha0;\n    u32 ha4;\n    u32 ha8;\n    u32 hac;\n    u32 hb0;\n    u32 hb4;\n    u32 hb8;\n    u32 hbc;\n    u32 hc0;\n    W *wc4;\n    u32 hc8;\n    u32 hcc;\n    u8 subd0[1];\n",
+        "start": 246,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 288,
+            "declaration_offset": 254,
+            "declared_type": "u8",
+            "array_count": 36
+          },
+          {
+            "name": "sub24",
+            "offset": 36,
+            "bit_offset": 0,
+            "width_bits": 704,
+            "declaration_offset": 272,
+            "declared_type": "u8",
+            "array_count": 88
+          },
+          {
+            "name": "pad7c",
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 292,
+            "declared_type": "u8",
+            "array_count": 4
+          },
+          {
+            "name": "f80",
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 310,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "pad84",
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 323,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "x88",
+            "offset": 136,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 338,
+            "declared_type": "u8*",
+            "array_count": null
+          },
+          {
+            "name": "b8c",
+            "offset": 140,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 350,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "pad8d",
+            "offset": 141,
+            "bit_offset": 0,
+            "width_bits": 24,
+            "declaration_offset": 362,
+            "declared_type": "u8",
+            "array_count": 3
+          },
+          {
+            "name": "p90",
+            "offset": 144,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 381,
+            "declared_type": "u32*",
+            "array_count": null
+          },
+          {
+            "name": "p94",
+            "offset": 148,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 394,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "h98",
+            "offset": 152,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 407,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "h9c",
+            "offset": 156,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 420,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "ha0",
+            "offset": 160,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 433,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "ha4",
+            "offset": 164,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 446,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "ha8",
+            "offset": 168,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 459,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "hac",
+            "offset": 172,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 472,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "hb0",
+            "offset": 176,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 485,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "hb4",
+            "offset": 180,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 498,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "hb8",
+            "offset": 184,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 511,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "hbc",
+            "offset": 188,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 524,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "hc0",
+            "offset": 192,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 537,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "wc4",
+            "offset": 196,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 549,
+            "declared_type": "W*",
+            "array_count": null
+          },
+          {
+            "name": "hc8",
+            "offset": 200,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 562,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "hcc",
+            "offset": 204,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 575,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "subd0",
+            "offset": 208,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 587,
+            "declared_type": "u8",
+            "array_count": 1
+          }
+        ],
+        "size": 212,
+        "align": 4
+      },
+      "Q": {
+        "body": "\n    u8 pad[0x19c];\n    u8 f19c;\n    u8 f19d;\n    u8 f19e;\n    u8 pad1;\n    u8 f1a0[8];\n    u8 f1a8[8];\n    u8 pad2[0x1d2 - 0x1b0];\n    u8 f1d2;\n    u8 f1d3;\n",
+        "start": 618,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 3296,
+            "declaration_offset": 626,
+            "declared_type": "u8",
+            "array_count": 412
+          },
+          {
+            "name": "f19c",
+            "offset": 412,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 645,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "f19d",
+            "offset": 413,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 658,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "f19e",
+            "offset": 414,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 671,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "pad1",
+            "offset": 415,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 684,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "f1a0",
+            "offset": 416,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 697,
+            "declared_type": "u8",
+            "array_count": 8
+          },
+          {
+            "name": "f1a8",
+            "offset": 424,
+            "bit_offset": 0,
+            "width_bits": 64,
+            "declaration_offset": 713,
+            "declared_type": "u8",
+            "array_count": 8
+          },
+          {
+            "name": "pad2",
+            "offset": 432,
+            "bit_offset": 0,
+            "width_bits": 272,
+            "declaration_offset": 729,
+            "declared_type": "u8",
+            "array_count": 34
+          },
+          {
+            "name": "f1d2",
+            "offset": 466,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 757,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "f1d3",
+            "offset": 467,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 770,
+            "declared_type": "u8",
+            "array_count": null
+          }
+        ],
+        "size": 468,
+        "align": 1
+      },
+      "G": {
+        "body": " u32 a; Q *p; ",
+        "start": 797,
+        "fields": [
+          {
+            "name": "a",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 802,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "p",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 808,
+            "declared_type": "Q*",
+            "array_count": null
+          }
+        ],
+        "size": 8,
+        "align": 4
+      },
+      "X": {
+        "body": "\n    u8 pad[0x9e];\n    s16 s9e;\n    u8 pad1[2];\n    s16 sa2;\n    s16 sa4;\n    s16 sa6;\n    s16 sa8;\n",
+        "start": 2222,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1264,
+            "declaration_offset": 2230,
+            "declared_type": "u8",
+            "array_count": 158
+          },
+          {
+            "name": "s9e",
+            "offset": 158,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 2249,
+            "declared_type": "s16",
+            "array_count": null
+          },
+          {
+            "name": "pad1",
+            "offset": 160,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 2261,
+            "declared_type": "u8",
+            "array_count": 2
+          },
+          {
+            "name": "sa2",
+            "offset": 162,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 2278,
+            "declared_type": "s16",
+            "array_count": null
+          },
+          {
+            "name": "sa4",
+            "offset": 164,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 2291,
+            "declared_type": "s16",
+            "array_count": null
+          },
+          {
+            "name": "sa6",
+            "offset": 166,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 2304,
+            "declared_type": "s16",
+            "array_count": null
+          },
+          {
+            "name": "sa8",
+            "offset": 168,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 2317,
+            "declared_type": "s16",
+            "array_count": null
+          }
+        ],
+        "size": 170,
+        "align": 2
+      }
+    },
+    "Shop_DrawSubDisplayPreviewSprites": {
+      "E8": {
+        "body": "\n    u32 a;\n    u32 b;\n",
+        "start": 36,
+        "fields": [
+          {
+            "name": "a",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 45,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "b",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 56,
+            "declared_type": "u32",
+            "array_count": null
+          }
+        ],
+        "size": 8,
+        "align": 4
+      },
+      "S": {
+        "body": "\n    u16 h[3];\n    u16 f6;\n    u16 f8;\n    u8 pad_a[6];\n    u8 f10;\n    u8 f11;\n    s8 f12;\n    u8 f13;\n    u8 f14;\n    u8 f15;\n    u8 pad_16[0x48 - 0x16];\n    s16 f48;\n    u8 pad_4a[2];\n    u8 f4c;\n    u8 flag0 : 1;\n    u8 flag1 : 1;\n",
+        "start": 82,
+        "fields": [
+          {
+            "name": "h",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 48,
+            "declaration_offset": 91,
+            "declared_type": "u16",
+            "array_count": 3
+          },
+          {
+            "name": "f6",
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 105,
+            "declared_type": "u16",
+            "array_count": null
+          },
+          {
+            "name": "f8",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 117,
+            "declared_type": "u16",
+            "array_count": null
+          },
+          {
+            "name": "pad_a",
+            "offset": 10,
+            "bit_offset": 0,
+            "width_bits": 48,
+            "declaration_offset": 128,
+            "declared_type": "u8",
+            "array_count": 6
+          },
+          {
+            "name": "f10",
+            "offset": 16,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 145,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "f11",
+            "offset": 17,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 157,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "f12",
+            "offset": 18,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 169,
+            "declared_type": "s8",
+            "array_count": null
+          },
+          {
+            "name": "f13",
+            "offset": 19,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 181,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "f14",
+            "offset": 20,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 193,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "f15",
+            "offset": 21,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 205,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "pad_16",
+            "offset": 22,
+            "bit_offset": 0,
+            "width_bits": 400,
+            "declaration_offset": 217,
+            "declared_type": "u8",
+            "array_count": 50
+          },
+          {
+            "name": "f48",
+            "offset": 72,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 246,
+            "declared_type": "s16",
+            "array_count": null
+          },
+          {
+            "name": "pad_4a",
+            "offset": 74,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 258,
+            "declared_type": "u8",
+            "array_count": 2
+          },
+          {
+            "name": "f4c",
+            "offset": 76,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 276,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "flag0",
+            "offset": 77,
+            "bit_offset": 0,
+            "width_bits": 1,
+            "declaration_offset": 288,
+            "declared_type": "u8",
+            "array_count": null
+          },
+          {
+            "name": "flag1",
+            "offset": 77,
+            "bit_offset": 1,
+            "width_bits": 1,
+            "declaration_offset": 306,
+            "declared_type": "u8",
+            "array_count": null
+          }
+        ],
+        "size": 78,
+        "align": 2
+      },
+      "G": {
+        "body": "\n    u8 *p;\n    u8 pad[0xc];\n    u8 f10;\n",
+        "start": 339,
+        "fields": [
+          {
+            "name": "p",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 348,
+            "declared_type": "u8*",
+            "array_count": null
+          },
+          {
+            "name": "pad",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 96,
+            "declaration_offset": 358,
+            "declared_type": "u8",
+            "array_count": 12
+          },
+          {
+            "name": "f10",
+            "offset": 16,
+            "bit_offset": 0,
+            "width_bits": 8,
+            "declaration_offset": 375,
+            "declared_type": "u8",
+            "array_count": null
+          }
+        ],
+        "size": 20,
+        "align": 4
+      }
+    },
+    "Shop_HandleRecipeGroupListMessage": {
+      "Y": {
+        "body": "\n    u8 pad[0x7c];\n    u8 *p7c;\n",
+        "start": 36,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 992,
+            "declaration_offset": 44,
+            "declared_type": "u8",
+            "array_count": 124
+          },
+          {
+            "name": "p7c",
+            "offset": 124,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 63,
+            "declared_type": "u8*",
+            "array_count": null
+          }
+        ],
+        "size": 128,
+        "align": 4
+      },
+      "X": {
+        "body": "\n    u8 pad[0x9e];\n    s16 h9e;\n    u8 pada0[2];\n    s16 ha2;\n    s16 ha4;\n    s16 ha6;\n    s16 ha8;\n    u8 padaa[0x1a];\n    u32 fc4;\n",
+        "start": 90,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 1264,
+            "declaration_offset": 98,
+            "declared_type": "u8",
+            "array_count": 158
+          },
+          {
+            "name": "h9e",
+            "offset": 158,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 117,
+            "declared_type": "s16",
+            "array_count": null
+          },
+          {
+            "name": "pada0",
+            "offset": 160,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 129,
+            "declared_type": "u8",
+            "array_count": 2
+          },
+          {
+            "name": "ha2",
+            "offset": 162,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 147,
+            "declared_type": "s16",
+            "array_count": null
+          },
+          {
+            "name": "ha4",
+            "offset": 164,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 160,
+            "declared_type": "s16",
+            "array_count": null
+          },
+          {
+            "name": "ha6",
+            "offset": 166,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 173,
+            "declared_type": "s16",
+            "array_count": null
+          },
+          {
+            "name": "ha8",
+            "offset": 168,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 186,
+            "declared_type": "s16",
+            "array_count": null
+          },
+          {
+            "name": "padaa",
+            "offset": 170,
+            "bit_offset": 0,
+            "width_bits": 208,
+            "declaration_offset": 198,
+            "declared_type": "u8",
+            "array_count": 26
+          },
+          {
+            "name": "fc4",
+            "offset": 196,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 219,
+            "declared_type": "u32",
+            "array_count": null
+          }
+        ],
+        "size": 200,
+        "align": 4
+      },
+      "S": {
+        "body": "\n    u8 pad[0x24];\n    u8 x[0x5c];\n    u32 w80;\n    u32 pad84;\n    X *x88;\n    u32 w[0x1d];\n    u8 x100[4];\n",
+        "start": 246,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 288,
+            "declaration_offset": 254,
+            "declared_type": "u8",
+            "array_count": 36
+          },
+          {
+            "name": "x",
+            "offset": 36,
+            "bit_offset": 0,
+            "width_bits": 736,
+            "declaration_offset": 272,
+            "declared_type": "u8",
+            "array_count": 92
+          },
+          {
+            "name": "w80",
+            "offset": 128,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 289,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "pad84",
+            "offset": 132,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 302,
+            "declared_type": "u32",
+            "array_count": null
+          },
+          {
+            "name": "x88",
+            "offset": 136,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 316,
+            "declared_type": "X*",
+            "array_count": null
+          },
+          {
+            "name": "w",
+            "offset": 140,
+            "bit_offset": 0,
+            "width_bits": 928,
+            "declaration_offset": 329,
+            "declared_type": "u32",
+            "array_count": 29
+          },
+          {
+            "name": "x100",
+            "offset": 256,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 345,
+            "declared_type": "u8",
+            "array_count": 4
+          }
+        ],
+        "size": 260,
+        "align": 4
+      },
+      "Q": {
+        "body": " u8 pad[4]; s16 h4; s16 h6; u16 h8; u16 ha; ",
+        "start": 376,
+        "fields": [
+          {
+            "name": "pad",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 32,
+            "declaration_offset": 380,
+            "declared_type": "u8",
+            "array_count": 4
+          },
+          {
+            "name": "h4",
+            "offset": 4,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 392,
+            "declared_type": "s16",
+            "array_count": null
+          },
+          {
+            "name": "h6",
+            "offset": 6,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 400,
+            "declared_type": "s16",
+            "array_count": null
+          },
+          {
+            "name": "h8",
+            "offset": 8,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 408,
+            "declared_type": "u16",
+            "array_count": null
+          },
+          {
+            "name": "ha",
+            "offset": 10,
+            "bit_offset": 0,
+            "width_bits": 16,
+            "declaration_offset": 416,
+            "declared_type": "u16",
+            "array_count": null
+          }
+        ],
+        "size": 12,
+        "align": 2
+      },
+      "T": {
+        "body": " u16 h[8]; ",
+        "start": 441,
+        "fields": [
+          {
+            "name": "h",
+            "offset": 0,
+            "bit_offset": 0,
+            "width_bits": 128,
+            "declaration_offset": 446,
+            "declared_type": "u16",
+            "array_count": 8
+          }
+        ],
+        "size": 16,
+        "align": 2
+      }
+    }
+  },
+  "reader": {
+    "path": "build/research/names/naming-pass1/ov004_auction_ui_scope_01/independent_review8/reconstruct.py",
+    "sha256": "8b746f714c0b2b48810231aef0dea24398926d6ffc23cd927d61c17adb4a3f67",
+    "bytes": 11572
+  },
+  "no_compiler_native_calls": true
+}

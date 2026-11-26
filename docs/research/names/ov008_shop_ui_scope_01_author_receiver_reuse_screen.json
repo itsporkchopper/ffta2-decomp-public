@@ -1,0 +1,265 @@
+{
+  "status": "TEN_EXACT_CURRENT_NATIVE_BACKED_RECEIVERS_REUSED_BEFORE_BODY_READ",
+  "models": [
+    {
+      "owner": "Shop_DrawSellItemRow",
+      "source": {
+        "path": "src/ov008/Shop_DrawSellItemRow.c",
+        "sha256": "d65d4dc0f426cae43a24a1ca29c82ae4839213591fe4629d28c06adb6f719313",
+        "bytes": 3136
+      },
+      "native_record": {
+        "owner": "Shop_DrawSellItemRow",
+        "path": "src/ov008/Shop_DrawSellItemRow.c",
+        "sha256": "d65d4dc0f426cae43a24a1ca29c82ae4839213591fe4629d28c06adb6f719313",
+        "log_sha256": "fc734385d737081b10b116924df495a26e7580429f2950a52f6c6017e5415dfe",
+        "exit_code": 0
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_01/root_apply/receipt.json",
+        "sha256": "2981fc78fae3101fa3929c6124ebbeba5510425bce6a02aca2cd6d239b45833d",
+        "bytes": 24000
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen/src/ov008/Shop_DrawSellItemRow.c",
+        "sha256": "d65d4dc0f426cae43a24a1ca29c82ae4839213591fe4629d28c06adb6f719313",
+        "bytes": 3136
+      }
+    },
+    {
+      "owner": "Shop_GetRecipeSlotIndicatorGroup",
+      "source": {
+        "path": "src/ov008/Shop_GetRecipeSlotIndicatorGroup.c",
+        "sha256": "4d5b7bf6f4fdb7b50ab7a9e05241efd141c3ef2a8c79755c1a4ab68aca1949cf",
+        "bytes": 387
+      },
+      "native_record": {
+        "owner": "Shop_GetRecipeSlotIndicatorGroup",
+        "path": "src/ov008/Shop_GetRecipeSlotIndicatorGroup.c",
+        "sha256": "4d5b7bf6f4fdb7b50ab7a9e05241efd141c3ef2a8c79755c1a4ab68aca1949cf",
+        "log_sha256": "618aa14593bb1d8a05a6fc8831e8ed5cd88d72178e04db1d1d05d2cb2d32f638",
+        "exit_code": 0
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/root_apply/receipt.json",
+        "sha256": "f1be30f13f8fa6b4b6932b420146b7a788c7bdbd6d49d27281d41add14d2cdcf",
+        "bytes": 27481
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen/src/ov008/Shop_GetRecipeSlotIndicatorGroup.c",
+        "sha256": "4d5b7bf6f4fdb7b50ab7a9e05241efd141c3ef2a8c79755c1a4ab68aca1949cf",
+        "bytes": 387
+      }
+    },
+    {
+      "owner": "Shop_BuildRecipeIngredientChoices",
+      "source": {
+        "path": "src/ov008/Shop_BuildRecipeIngredientChoices.c",
+        "sha256": "268e35e0deb057619e502ccb6be9018d7d573ab7f26b43baa528ad0ba90ad1ae",
+        "bytes": 1347
+      },
+      "native_record": {
+        "owner": "Shop_BuildRecipeIngredientChoices",
+        "path": "src/ov008/Shop_BuildRecipeIngredientChoices.c",
+        "sha256": "268e35e0deb057619e502ccb6be9018d7d573ab7f26b43baa528ad0ba90ad1ae",
+        "log_sha256": "d5de6ac8a1d7ba8341621a2fc1c99c632314f724f7cd25fb50709a3d43ff3253",
+        "exit_code": 0
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/root_joint_apply/receipt.json",
+        "sha256": "02594d832f71e26e0cbd890c3791a058e4b8c0c47da83e947c26f38f05cf76d0",
+        "bytes": 28757
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen/src/ov008/Shop_BuildRecipeIngredientChoices.c",
+        "sha256": "268e35e0deb057619e502ccb6be9018d7d573ab7f26b43baa528ad0ba90ad1ae",
+        "bytes": 1347
+      }
+    },
+    {
+      "owner": "Shop_SetPreviewIngredient",
+      "source": {
+        "path": "src/ov008/Shop_SetPreviewIngredient.c",
+        "sha256": "ef3a13e63ac162c19b046c2e2576a19cde5b7cbceda0796aef7cde059ff73943",
+        "bytes": 4702
+      },
+      "native_record": {
+        "owner": "Shop_SetPreviewIngredient",
+        "path": "src/ov008/Shop_SetPreviewIngredient.c",
+        "sha256": "ef3a13e63ac162c19b046c2e2576a19cde5b7cbceda0796aef7cde059ff73943",
+        "log_sha256": "d1ee6f82cc22af62aac2c92ac1fd69020f630eb46d27e862e0cc96d135ef3add",
+        "exit_code": 0
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/root_joint_apply/receipt.json",
+        "sha256": "02594d832f71e26e0cbd890c3791a058e4b8c0c47da83e947c26f38f05cf76d0",
+        "bytes": 28757
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen/src/ov008/Shop_SetPreviewIngredient.c",
+        "sha256": "ef3a13e63ac162c19b046c2e2576a19cde5b7cbceda0796aef7cde059ff73943",
+        "bytes": 4702
+      }
+    },
+    {
+      "owner": "Shop_SetPreviewIngredientSlot",
+      "source": {
+        "path": "src/ov008/Shop_SetPreviewIngredientSlot.c",
+        "sha256": "f6eb8f3fc8988b57951e7eefd1f4b42458147b0f940b3ec1a4b051a650de0ccf",
+        "bytes": 254
+      },
+      "native_record": {
+        "owner": "Shop_SetPreviewIngredientSlot",
+        "path": "src/ov008/Shop_SetPreviewIngredientSlot.c",
+        "sha256": "f6eb8f3fc8988b57951e7eefd1f4b42458147b0f940b3ec1a4b051a650de0ccf",
+        "log_sha256": "0ca79a47531533bac2353ba2ef2e01db87b7e7aa4ef7ae4f873738dcfd10402e",
+        "exit_code": 0
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/root_joint_apply/receipt.json",
+        "sha256": "02594d832f71e26e0cbd890c3791a058e4b8c0c47da83e947c26f38f05cf76d0",
+        "bytes": 28757
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen/src/ov008/Shop_SetPreviewIngredientSlot.c",
+        "sha256": "f6eb8f3fc8988b57951e7eefd1f4b42458147b0f940b3ec1a4b051a650de0ccf",
+        "bytes": 254
+      }
+    },
+    {
+      "owner": "Shop_SetPreviewRecipeGroup",
+      "source": {
+        "path": "src/ov008/Shop_SetPreviewRecipeGroup.c",
+        "sha256": "e23d9f2f7df85adcf921c65bbb660b4053bc32b64885b52eeec92d91cee7de56",
+        "bytes": 1044
+      },
+      "native_record": {
+        "owner": "Shop_SetPreviewRecipeGroup",
+        "path": "src/ov008/Shop_SetPreviewRecipeGroup.c",
+        "sha256": "e23d9f2f7df85adcf921c65bbb660b4053bc32b64885b52eeec92d91cee7de56",
+        "log_sha256": "a023e5a73590fa90a939aae4cdc588e7d462cce61eb8c82e9c058ef49fa0b47f",
+        "exit_code": 0
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov008_remaining_symbols_01/root_joint_apply/receipt.json",
+        "sha256": "02594d832f71e26e0cbd890c3791a058e4b8c0c47da83e947c26f38f05cf76d0",
+        "bytes": 28757
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen/src/ov008/Shop_SetPreviewRecipeGroup.c",
+        "sha256": "e23d9f2f7df85adcf921c65bbb660b4053bc32b64885b52eeec92d91cee7de56",
+        "bytes": 1044
+      }
+    },
+    {
+      "owner": "UiList_GetVisibleRowCount",
+      "source": {
+        "path": "src/main/UiList_GetVisibleRowCount.c",
+        "sha256": "c3a78539645f75f9c35cd576fb263950901fe48e4065777f1110feb8fa1b93a0",
+        "bytes": 150
+      },
+      "native_record": {
+        "owner": "UiList_GetVisibleRowCount",
+        "source_path": "src/main/UiList_GetVisibleRowCount.c",
+        "sha256": "c3a78539645f75f9c35cd576fb263950901fe48e4065777f1110feb8fa1b93a0",
+        "log": "build/research/names/naming-pass1/ov012_remaining_01_grid_support/UiList_GetVisibleRowCount.txt",
+        "log_sha256": "8d4d53fa54427b944d663e1359fbc89fd436a56704fc5f2e90699fb477fefa06",
+        "exit_code": 0,
+        "matched": true
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov012_remaining_01_grid_support/receipt.json",
+        "sha256": "7b4c2cd97c9bdb95c143e60f96b019a338b2acfb61d0a8c6487150ec15aa7297",
+        "bytes": 1345
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen/src/main/UiList_GetVisibleRowCount.c",
+        "sha256": "c3a78539645f75f9c35cd576fb263950901fe48e4065777f1110feb8fa1b93a0",
+        "bytes": 150
+      }
+    },
+    {
+      "owner": "MenuGraphics_DrawSubSpriteRange",
+      "source": {
+        "path": "src/main/MenuGraphics_DrawSubSpriteRange.c",
+        "sha256": "70391daed66caa43a009b8931b728d5ad3c3184eebea046fbc9245b057506878",
+        "bytes": 1765
+      },
+      "native_record": {
+        "owner": "MenuGraphics_DrawSubSpriteRange",
+        "source_path": "src/main/MenuGraphics_DrawSubSpriteRange.c",
+        "source_sha256": "70391daed66caa43a009b8931b728d5ad3c3184eebea046fbc9245b057506878",
+        "brief": "build/research/names/naming-pass1/ov008_shop_frontier_02/first_receivers/MenuGraphics_DrawSubSpriteRange.brief.txt",
+        "brief_sha256": "12808471347ff145da4e48662315b9faae000c1023d0417a7fe402f675962239",
+        "exit_code": 0,
+        "matched": true
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/first_receivers/receipt.json",
+        "sha256": "509d0186b8a8020882f725dd433137e83c89015b856bb8759cbd6ecbd03c7fda",
+        "bytes": 6002
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen/src/main/MenuGraphics_DrawSubSpriteRange.c",
+        "sha256": "70391daed66caa43a009b8931b728d5ad3c3184eebea046fbc9245b057506878",
+        "bytes": 1765
+      }
+    },
+    {
+      "owner": "MenuGraphics_DrawSubSprites",
+      "source": {
+        "path": "src/main/MenuGraphics_DrawSubSprites.c",
+        "sha256": "8f27c21fc26f463df33738b5349148d8f6732ac288aba9118c18c266fab782ec",
+        "bytes": 2416
+      },
+      "native_record": {
+        "owner": "MenuGraphics_DrawSubSprites",
+        "source_path": "src/main/MenuGraphics_DrawSubSprites.c",
+        "sha256": "8f27c21fc26f463df33738b5349148d8f6732ac288aba9118c18c266fab782ec",
+        "log": "build/research/names/naming-pass1/main_item_info_storage_scope_01/receivers/MenuGraphics_DrawSubSprites.txt",
+        "log_sha256": "50bb5eaef52112f90a61642bb7f387791e578f0fd2d42c3727a5ff2d441f47c8",
+        "exit_code": 0,
+        "matched": true
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/main_item_info_storage_scope_01/receivers/receipt.json",
+        "sha256": "d55b0c068f61f20f9c344454892f552f55ab796ae87088001243f0daea9c0115",
+        "bytes": 3292
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen/src/main/MenuGraphics_DrawSubSprites.c",
+        "sha256": "8f27c21fc26f463df33738b5349148d8f6732ac288aba9118c18c266fab782ec",
+        "bytes": 2416
+      }
+    },
+    {
+      "owner": "Shop_BuildRecipeGroupList",
+      "source": {
+        "path": "src/ov008/Shop_BuildRecipeGroupList.s",
+        "sha256": "a42b4b69d7e7b9d1e4bf8112f44faabf3c2498416133434190d9fedb21c4e549",
+        "bytes": 9760
+      },
+      "native_record": {
+        "owner": "Shop_BuildRecipeGroupList",
+        "path": "src/ov008/Shop_BuildRecipeGroupList.s",
+        "sha256": "a42b4b69d7e7b9d1e4bf8112f44faabf3c2498416133434190d9fedb21c4e549",
+        "log_sha256": "bc4a96655340f155cc0b269505653ebc2ad43b6877082127d9818236828172bc",
+        "exit_code": 0
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov008_shop_frontier_02/root_assembly_check/receipt.json",
+        "sha256": "216bc10705143e6da4267bfc521eaafdaffbdb79639afdd52974ade10413e823"
+      },
+      "registered_assembly": true,
+      "dormant_C_not_read_or_native_certified": true,
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen/src/ov008/Shop_BuildRecipeGroupList.s",
+        "sha256": "a42b4b69d7e7b9d1e4bf8112f44faabf3c2498416133434190d9fedb21c4e549",
+        "bytes": 9760
+      }
+    }
+  ],
+  "fresh_native_requests": 0,
+  "registered_assembly_model": 1,
+  "dormant_C_models": 0
+}

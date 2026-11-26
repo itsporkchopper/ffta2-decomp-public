@@ -1,0 +1,52 @@
+{
+  "status": "PASS_EARLY134_NAMES_UNCHANGED",
+  "exact_author_component": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/early_component.json",
+    "sha256": "981da68daa86629e1584bd9e8b7632814371418da732fbf80531c885d4539a88",
+    "bytes": 1618
+  },
+  "exact_map": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/map.tsv",
+    "sha256": "ec599e7c0f53e54bdfdcb016c0dacd33a7efe0d98fcafcba9843a2768ccc51ba",
+    "bytes": 33509
+  },
+  "all4_current13_receiver_authority_pins": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov008_shop_ui_scope_01/independent_sdk/input_pins.json",
+    "sha256": "ec6c0bdeb63b3174ae6ecd36ac20c25c62683fe6c0074b82d311ed30bd0ab527",
+    "bytes": 22072
+  },
+  "four_full_owners_and13_certified_receivers_read": true,
+  "all389_declaration_observations": 389,
+  "selected134": 134,
+  "retained255": 255,
+  "selected_retained_disjoint_complete": true,
+  "associated_tags": 0,
+  "numeric_fields": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov008_shop_ui_scope_01/independent_sdk/numeric_fields.json",
+    "sha256": "b6720a6bf7cd2ef11d33afeae6b27b3954e12e910e0c05ab023a92552c754e0c",
+    "bytes": 46823
+  },
+  "macro_identity": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov008_shop_ui_scope_01/independent_sdk/macro_identity.json",
+    "sha256": "d920fcbec0d80c0ca890e2442ed658980af138303429f28ad31b9846f6aee95f",
+    "bytes": 1776
+  },
+  "prior_scope_history": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov008_shop_ui_scope_01/independent_sdk/history.json",
+    "sha256": "202cb0ebcd5fea84632970d61808e702f04e5d0296523e7b911b8c5078538e57",
+    "bytes": 17335
+  },
+  "limits": [
+    "Registered Shop_BuildRecipeGroupList.s is sole producer authority; dormant C not used.",
+    "Ent remains48-byte group record with all10 s32 option states; recipe group IDs and runtime option bytes are raw.",
+    "Whole3u16 selected IDs/3u8 ingredient codes/8-byte caches/29u32 row elements supported; no padding,extra ranges or global object extent inferred.",
+    "Selected signed s8/s16 members and u8/u32 carriers,1-bit gate and u8 draw-coordinate narrowing unchanged.",
+    "flag1 means match-indicator branch gate,including partial compatibility; no full-match/availability guarantee.",
+    "blinkPhase updates inside matching indicator draws,not once per frame; no cadence guarantee.",
+    "Unused raw fields,pads,one-element hit spans,opaque event/state/flag policies and over-written/mixed incoming carriers retained.",
+    "No private source variants,rebind,compiler,native,cache,Git or production actions."
+  ],
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "new_receiver_requests": []
+}

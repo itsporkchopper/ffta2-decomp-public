@@ -1,0 +1,75 @@
+{
+  "status": "THREE_ADDITIONAL_EXACT_CURRENT_NATIVE_RECEIVERS_REUSED_BEFORE_BODY_READ",
+  "models": [
+    {
+      "owner": "UiList_ConfigureGrid",
+      "source_path": "src/main/UiList_ConfigureGrid.c",
+      "source_sha256": "cf10d850b1337937921a98a9f55d1c805f5a3ade3e5f9241e150ede0cadb6e4b",
+      "copy": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen/src/main/UiList_ConfigureGrid.c",
+      "native_record": {
+        "owner": "UiList_ConfigureGrid",
+        "source_path": "src/main/UiList_ConfigureGrid.c",
+        "sha256": "cf10d850b1337937921a98a9f55d1c805f5a3ade3e5f9241e150ede0cadb6e4b",
+        "log": "build/research/names/naming-pass1/ov011_party_recon_01/last_support/UiList_ConfigureGrid.txt",
+        "log_sha256": "8648dd25e6d2b8aa6f8ec47e278443dd19f2757b36ae078fdb4a5a17e6228244",
+        "exit_code": 0,
+        "matched": true
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_support/receipt.json",
+        "sha256": "2da6a8106cde7404d57acdc3927f32b650ab9a1c4f09941dac4cf31262ed97fc"
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/ov011_party_recon_01/last_support/UiList_ConfigureGrid.txt",
+        "sha256": "8648dd25e6d2b8aa6f8ec47e278443dd19f2757b36ae078fdb4a5a17e6228244"
+      }
+    },
+    {
+      "owner": "func_020b3be0",
+      "source_path": "src/main/func_020b3be0.c",
+      "source_sha256": "396dce19226bdd3ebb45cfd15f02f406feff54f1fe7211392681767c5d8018b8",
+      "copy": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen/src/main/func_020b3be0.c",
+      "native_record": {
+        "owner": "func_020b3be0",
+        "source_path": "src/main/func_020b3be0.c",
+        "source_sha256": "396dce19226bdd3ebb45cfd15f02f406feff54f1fe7211392681767c5d8018b8",
+        "brief": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/first_support/func_020b3be0.brief.txt",
+        "brief_sha256": "717e7c3b46565635d7ebd3161af89003525a684e5397c84f712105601341024c",
+        "exit_code": 0,
+        "matched": true
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/first_support/receipt.json",
+        "sha256": "8dba89885e6459734078aaea7b20d5477b0b23d74b5d8151de9950108a838aae"
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/first_support/func_020b3be0.brief.txt",
+        "sha256": "717e7c3b46565635d7ebd3161af89003525a684e5397c84f712105601341024c"
+      }
+    },
+    {
+      "owner": "UiList_HandleInput",
+      "source_path": "src/main/UiList_HandleInput.c",
+      "source_sha256": "2f6f6f1c46df876421f4556962afdb8ac08541da8b44db54a650a5764685f18a",
+      "copy": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/frozen/src/main/UiList_HandleInput.c",
+      "native_record": {
+        "owner": "UiList_HandleInput",
+        "source_path": "src/main/UiList_HandleInput.c",
+        "source_sha256": "2f6f6f1c46df876421f4556962afdb8ac08541da8b44db54a650a5764685f18a",
+        "brief": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/remaining_support/UiList_HandleInput.brief.txt",
+        "brief_sha256": "175ff436bd08e9915f2766954c3d4444a65108967faf05f31205ee19d1026758",
+        "exit_code": 0,
+        "matched": true
+      },
+      "receipt": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/remaining_support/receipt.json",
+        "sha256": "8e18f60dcf229ad7591884a5f56cda4afc67acf971d6f31836203d28b9de6993"
+      },
+      "native_log": {
+        "path": "build/research/names/naming-pass1/ov007_clan_menu_frontier_01/remaining_support/UiList_HandleInput.brief.txt",
+        "sha256": "175ff436bd08e9915f2766954c3d4444a65108967faf05f31205ee19d1026758"
+      }
+    }
+  ],
+  "native_compiler_Git_source_actions": 0
+}

@@ -1,0 +1,6017 @@
+{
+  "status": "PASS_INDEPENDENT_FOUR_FILE_BINDING_PROJECTION_AND_INVERSE828",
+  "map": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/map.tsv",
+    "sha256": "ec599e7c0f53e54bdfdcb016c0dacd33a7efe0d98fcafcba9843a2768ccc51ba",
+    "bytes": 33509
+  },
+  "root_receipt": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/receipt.json",
+    "sha256": "ab3024a174a1029e8091b5f6b0a41bb0c71e7b41336f1f6e63acf12f0b33bf4b",
+    "bytes": 2455
+  },
+  "root_log": {
+    "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/check.log",
+    "sha256": "d618ee57cdb5104b47a3692ec8a894809eeeb688fb1292f9177ffe345828b546",
+    "bytes": 77
+  },
+  "files": [
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "original": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/ov008/Shop_RunRecipeSelectionMenu.c",
+        "sha256": "bcf381cde9aabbb50394448337e8f730f4474dbd715107d2573890573c373b17",
+        "bytes": 14293
+      },
+      "root_output": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/scratch/ov008/Shop_RunRecipeSelectionMenu.c",
+        "sha256": "54e401ee40268432d2a70d8834dd74afd06ce4ee8edd03d5eb90b63819f1f560",
+        "bytes": 17508
+      },
+      "edits": 266,
+      "selected_bindings": 41,
+      "by_scope": {
+        "field:Obj.cb": 24,
+        "type": 33,
+        "field:W.w80": 2,
+        "field:W.w88": 3,
+        "field:V.hcc": 2,
+        "field:V2.w7c": 2,
+        "field:Ev.type": 2,
+        "field:Ev.h2": 4,
+        "field:Ev.h4": 3,
+        "field:Ent.id": 3,
+        "field:Ent.k": 1,
+        "field:D.n1714": 2,
+        "field:D.selected1715": 3,
+        "field:D.flag1717": 2,
+        "field:D.n18b3": 3,
+        "field:D.selected18b4": 7,
+        "field:D.group18b5": 7,
+        "field:D.groups18b6": 8,
+        "field:D.pending18ba": 11,
+        "field:D.previous18bc": 2,
+        "param:Shop_RunRecipeSelectionMenu": 56,
+        "local:Shop_RunRecipeSelectionMenu:line131": 6,
+        "local:Shop_RunRecipeSelectionMenu:line132": 8,
+        "local:Shop_RunRecipeSelectionMenu:line133": 5,
+        "local:Shop_RunRecipeSelectionMenu:line134": 5,
+        "local:Shop_RunRecipeSelectionMenu:line135": 8,
+        "local:Shop_RunRecipeSelectionMenu:line136": 4,
+        "local:Shop_RunRecipeSelectionMenu:line137": 5,
+        "local:Shop_RunRecipeSelectionMenu:line138": 7,
+        "local:Shop_RunRecipeSelectionMenu:line140": 6,
+        "local:Shop_RunRecipeSelectionMenu:line142": 5,
+        "local:Shop_RunRecipeSelectionMenu:line143": 7,
+        "local:Shop_RunRecipeSelectionMenu:line145": 6,
+        "local:Shop_RunRecipeSelectionMenu:line146": 14
+      },
+      "edits_by_original_offset": [
+        {
+          "offset": 158,
+          "end": 160,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 172,
+          "end": 175,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 221,
+          "end": 224,
+          "old": "w80",
+          "new": "helpWindow",
+          "scope": "field:W.w80"
+        },
+        {
+          "offset": 249,
+          "end": 252,
+          "old": "w88",
+          "new": "list",
+          "scope": "field:W.w88"
+        },
+        {
+          "offset": 256,
+          "end": 257,
+          "old": "W",
+          "new": "ShopRecipeGroupWindowLinkAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 341,
+          "end": 344,
+          "old": "hcc",
+          "new": "itemId",
+          "scope": "field:V.hcc"
+        },
+        {
+          "offset": 348,
+          "end": 349,
+          "old": "V",
+          "new": "ShopItemHelpWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 395,
+          "end": 398,
+          "old": "w7c",
+          "new": "peerWindow",
+          "scope": "field:V2.w7c"
+        },
+        {
+          "offset": 415,
+          "end": 417,
+          "old": "V2",
+          "new": "ShopLinkedHelpWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 444,
+          "end": 448,
+          "old": "type",
+          "new": "eventKind",
+          "scope": "field:Ev.type"
+        },
+        {
+          "offset": 471,
+          "end": 473,
+          "old": "h2",
+          "new": "groupCode",
+          "scope": "field:Ev.h2"
+        },
+        {
+          "offset": 483,
+          "end": 485,
+          "old": "h4",
+          "new": "itemId",
+          "scope": "field:Ev.h4"
+        },
+        {
+          "offset": 501,
+          "end": 503,
+          "old": "Ev",
+          "new": "ShopItemSelectionEventAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 531,
+          "end": 533,
+          "old": "id",
+          "new": "recipeGroupId",
+          "scope": "field:Ent.id"
+        },
+        {
+          "offset": 568,
+          "end": 569,
+          "old": "k",
+          "new": "optionStates",
+          "scope": "field:Ent.k"
+        },
+        {
+          "offset": 577,
+          "end": 580,
+          "old": "Ent",
+          "new": "ShopRecipeGroupRecordAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 647,
+          "end": 652,
+          "old": "n1714",
+          "new": "recipeGroupCount",
+          "scope": "field:D.n1714"
+        },
+        {
+          "offset": 654,
+          "end": 666,
+          "old": "selected1715",
+          "new": "selectedRecipeGroupIndex",
+          "scope": "field:D.selected1715"
+        },
+        {
+          "offset": 677,
+          "end": 685,
+          "old": "flag1717",
+          "new": "groupCloseRequested",
+          "scope": "field:D.flag1717"
+        },
+        {
+          "offset": 737,
+          "end": 742,
+          "old": "n18b3",
+          "new": "ingredientChoiceCount",
+          "scope": "field:D.n18b3"
+        },
+        {
+          "offset": 744,
+          "end": 756,
+          "old": "selected18b4",
+          "new": "selectedChoiceIndex",
+          "scope": "field:D.selected18b4"
+        },
+        {
+          "offset": 765,
+          "end": 774,
+          "old": "group18b5",
+          "new": "selectedIngredientSlot",
+          "scope": "field:D.group18b5"
+        },
+        {
+          "offset": 783,
+          "end": 793,
+          "old": "groups18b6",
+          "new": "ingredientGroupCodes",
+          "scope": "field:D.groups18b6"
+        },
+        {
+          "offset": 822,
+          "end": 833,
+          "old": "pending18ba",
+          "new": "pendingItemId",
+          "scope": "field:D.pending18ba"
+        },
+        {
+          "offset": 835,
+          "end": 847,
+          "old": "previous18bc",
+          "new": "previousRecipeGroupId",
+          "scope": "field:D.previous18bc"
+        },
+        {
+          "offset": 860,
+          "end": 861,
+          "old": "D",
+          "new": "ShopRecipeRuntimeAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 870,
+          "end": 871,
+          "old": "D",
+          "new": "ShopRecipeRuntimeAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 921,
+          "end": 924,
+          "old": "Ent",
+          "new": "ShopRecipeGroupRecordAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1254,
+          "end": 1255,
+          "old": "W",
+          "new": "ShopRecipeGroupWindowLinkAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1340,
+          "end": 1341,
+          "old": "W",
+          "new": "ShopRecipeGroupWindowLinkAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1423,
+          "end": 1426,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1517,
+          "end": 1520,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 2370,
+          "end": 2373,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 2413,
+          "end": 2416,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 2706,
+          "end": 2709,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 3310,
+          "end": 3311,
+          "old": "V",
+          "new": "ShopItemHelpWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 3352,
+          "end": 3354,
+          "old": "V2",
+          "new": "ShopLinkedHelpWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 3759,
+          "end": 3762,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 4010,
+          "end": 4013,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 4015,
+          "end": 4016,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 4024,
+          "end": 4025,
+          "old": "b",
+          "new": "helpWindow",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 4073,
+          "end": 4076,
+          "old": "p40",
+          "new": "selectionTextWindow",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line131"
+        },
+        {
+          "offset": 4082,
+          "end": 4084,
+          "old": "Ev",
+          "new": "ShopItemSelectionEventAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 4085,
+          "end": 4087,
+          "old": "ev",
+          "new": "selectionEvent",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line132"
+        },
+        {
+          "offset": 4097,
+          "end": 4100,
+          "old": "h34",
+          "new": "exitPromptWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line133"
+        },
+        {
+          "offset": 4110,
+          "end": 4113,
+          "old": "h30",
+          "new": "recipeConfirmationWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line134"
+        },
+        {
+          "offset": 4123,
+          "end": 4126,
+          "old": "h2c",
+          "new": "itemMessageWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line135"
+        },
+        {
+          "offset": 4136,
+          "end": 4140,
+          "old": "sp14",
+          "new": "initialTransitionPending",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line136"
+        },
+        {
+          "offset": 4150,
+          "end": 4154,
+          "old": "sp10",
+          "new": "unloadCommonBankOnExit",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line137"
+        },
+        {
+          "offset": 4164,
+          "end": 4168,
+          "old": "sp0c",
+          "new": "confirmationPromptNeeded",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line138"
+        },
+        {
+          "offset": 4192,
+          "end": 4193,
+          "old": "j",
+          "new": "recipeOptionIndex",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line140"
+        },
+        {
+          "offset": 4214,
+          "end": 4215,
+          "old": "x",
+          "new": "touchFlags",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line142"
+        },
+        {
+          "offset": 4225,
+          "end": 4226,
+          "old": "y",
+          "new": "pressedKeys",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line143"
+        },
+        {
+          "offset": 4246,
+          "end": 4248,
+          "old": "V2",
+          "new": "ShopLinkedHelpWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 4250,
+          "end": 4252,
+          "old": "v2",
+          "new": "linkedHelpWindow",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line145"
+        },
+        {
+          "offset": 4262,
+          "end": 4265,
+          "old": "r10",
+          "new": "selectionUpdatePerformed",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line146"
+        },
+        {
+          "offset": 4272,
+          "end": 4276,
+          "old": "sp10",
+          "new": "unloadCommonBankOnExit",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line137"
+        },
+        {
+          "offset": 4286,
+          "end": 4290,
+          "old": "sp14",
+          "new": "initialTransitionPending",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line136"
+        },
+        {
+          "offset": 4300,
+          "end": 4303,
+          "old": "p40",
+          "new": "selectionTextWindow",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line131"
+        },
+        {
+          "offset": 4314,
+          "end": 4318,
+          "old": "sp10",
+          "new": "unloadCommonBankOnExit",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line137"
+        },
+        {
+          "offset": 4391,
+          "end": 4392,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 4394,
+          "end": 4396,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 4496,
+          "end": 4500,
+          "old": "sp10",
+          "new": "unloadCommonBankOnExit",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line137"
+        },
+        {
+          "offset": 4610,
+          "end": 4611,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 4613,
+          "end": 4615,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 4706,
+          "end": 4707,
+          "old": "D",
+          "new": "ShopRecipeRuntimeAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 4851,
+          "end": 4852,
+          "old": "b",
+          "new": "helpWindow",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 4922,
+          "end": 4923,
+          "old": "W",
+          "new": "ShopRecipeGroupWindowLinkAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 4930,
+          "end": 4933,
+          "old": "w80",
+          "new": "helpWindow",
+          "scope": "field:W.w80"
+        },
+        {
+          "offset": 4941,
+          "end": 4942,
+          "old": "b",
+          "new": "helpWindow",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 4975,
+          "end": 4976,
+          "old": "W",
+          "new": "ShopRecipeGroupWindowLinkAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 5108,
+          "end": 5109,
+          "old": "j",
+          "new": "recipeOptionIndex",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line140"
+        },
+        {
+          "offset": 5172,
+          "end": 5173,
+          "old": "j",
+          "new": "recipeOptionIndex",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line140"
+        },
+        {
+          "offset": 5256,
+          "end": 5257,
+          "old": "j",
+          "new": "recipeOptionIndex",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line140"
+        },
+        {
+          "offset": 5277,
+          "end": 5278,
+          "old": "j",
+          "new": "recipeOptionIndex",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line140"
+        },
+        {
+          "offset": 5310,
+          "end": 5311,
+          "old": "j",
+          "new": "recipeOptionIndex",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line140"
+        },
+        {
+          "offset": 5371,
+          "end": 5372,
+          "old": "D",
+          "new": "ShopRecipeRuntimeAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 5383,
+          "end": 5388,
+          "old": "n1714",
+          "new": "recipeGroupCount",
+          "scope": "field:D.n1714"
+        },
+        {
+          "offset": 5485,
+          "end": 5489,
+          "old": "sp14",
+          "new": "initialTransitionPending",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line136"
+        },
+        {
+          "offset": 5506,
+          "end": 5510,
+          "old": "sp14",
+          "new": "initialTransitionPending",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line136"
+        },
+        {
+          "offset": 5549,
+          "end": 5550,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 5612,
+          "end": 5624,
+          "old": "selected1715",
+          "new": "selectedRecipeGroupIndex",
+          "scope": "field:D.selected1715"
+        },
+        {
+          "offset": 5626,
+          "end": 5628,
+          "old": "id",
+          "new": "recipeGroupId",
+          "scope": "field:Ent.id"
+        },
+        {
+          "offset": 5684,
+          "end": 5685,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 5687,
+          "end": 5689,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 5729,
+          "end": 5730,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 5734,
+          "end": 5735,
+          "old": "W",
+          "new": "ShopRecipeGroupWindowLinkAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 5742,
+          "end": 5745,
+          "old": "w88",
+          "new": "list",
+          "scope": "field:W.w88"
+        },
+        {
+          "offset": 5773,
+          "end": 5774,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 5776,
+          "end": 5778,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 5820,
+          "end": 5821,
+          "old": "W",
+          "new": "ShopRecipeGroupWindowLinkAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 5828,
+          "end": 5831,
+          "old": "w88",
+          "new": "list",
+          "scope": "field:W.w88"
+        },
+        {
+          "offset": 5848,
+          "end": 5852,
+          "old": "sp0c",
+          "new": "confirmationPromptNeeded",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line138"
+        },
+        {
+          "offset": 5929,
+          "end": 5930,
+          "old": "b",
+          "new": "helpWindow",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 6031,
+          "end": 6039,
+          "old": "flag1717",
+          "new": "groupCloseRequested",
+          "scope": "field:D.flag1717"
+        },
+        {
+          "offset": 6118,
+          "end": 6119,
+          "old": "b",
+          "new": "helpWindow",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 6245,
+          "end": 6246,
+          "old": "b",
+          "new": "helpWindow",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 6266,
+          "end": 6267,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 6269,
+          "end": 6271,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 6352,
+          "end": 6353,
+          "old": "b",
+          "new": "helpWindow",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 6466,
+          "end": 6467,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 6469,
+          "end": 6471,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 6510,
+          "end": 6522,
+          "old": "selected18b4",
+          "new": "selectedChoiceIndex",
+          "scope": "field:D.selected18b4"
+        },
+        {
+          "offset": 6539,
+          "end": 6548,
+          "old": "group18b5",
+          "new": "selectedIngredientSlot",
+          "scope": "field:D.group18b5"
+        },
+        {
+          "offset": 6706,
+          "end": 6716,
+          "old": "groups18b6",
+          "new": "ingredientGroupCodes",
+          "scope": "field:D.groups18b6"
+        },
+        {
+          "offset": 6735,
+          "end": 6745,
+          "old": "groups18b6",
+          "new": "ingredientGroupCodes",
+          "scope": "field:D.groups18b6"
+        },
+        {
+          "offset": 6764,
+          "end": 6774,
+          "old": "groups18b6",
+          "new": "ingredientGroupCodes",
+          "scope": "field:D.groups18b6"
+        },
+        {
+          "offset": 6937,
+          "end": 6947,
+          "old": "groups18b6",
+          "new": "ingredientGroupCodes",
+          "scope": "field:D.groups18b6"
+        },
+        {
+          "offset": 7116,
+          "end": 7119,
+          "old": "p40",
+          "new": "selectionTextWindow",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line131"
+        },
+        {
+          "offset": 7136,
+          "end": 7139,
+          "old": "p40",
+          "new": "selectionTextWindow",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line131"
+        },
+        {
+          "offset": 7234,
+          "end": 7235,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 7237,
+          "end": 7239,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 7354,
+          "end": 7363,
+          "old": "group18b5",
+          "new": "selectedIngredientSlot",
+          "scope": "field:D.group18b5"
+        },
+        {
+          "offset": 7413,
+          "end": 7414,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 7416,
+          "end": 7418,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 7458,
+          "end": 7459,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 7490,
+          "end": 7491,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 7493,
+          "end": 7495,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 7613,
+          "end": 7616,
+          "old": "p40",
+          "new": "selectionTextWindow",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line131"
+        },
+        {
+          "offset": 7618,
+          "end": 7619,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 7654,
+          "end": 7657,
+          "old": "r10",
+          "new": "selectionUpdatePerformed",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line146"
+        },
+        {
+          "offset": 7703,
+          "end": 7705,
+          "old": "ev",
+          "new": "selectionEvent",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line132"
+        },
+        {
+          "offset": 7731,
+          "end": 7733,
+          "old": "ev",
+          "new": "selectionEvent",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line132"
+        },
+        {
+          "offset": 7734,
+          "end": 7738,
+          "old": "type",
+          "new": "eventKind",
+          "scope": "field:Ev.type"
+        },
+        {
+          "offset": 7835,
+          "end": 7847,
+          "old": "selected18b4",
+          "new": "selectedChoiceIndex",
+          "scope": "field:D.selected18b4"
+        },
+        {
+          "offset": 7938,
+          "end": 7941,
+          "old": "r10",
+          "new": "selectionUpdatePerformed",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line146"
+        },
+        {
+          "offset": 7976,
+          "end": 7979,
+          "old": "r10",
+          "new": "selectionUpdatePerformed",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line146"
+        },
+        {
+          "offset": 7998,
+          "end": 7999,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 8001,
+          "end": 8003,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 8053,
+          "end": 8054,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 8056,
+          "end": 8059,
+          "old": "r10",
+          "new": "selectionUpdatePerformed",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line146"
+        },
+        {
+          "offset": 8072,
+          "end": 8075,
+          "old": "r10",
+          "new": "selectionUpdatePerformed",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line146"
+        },
+        {
+          "offset": 8077,
+          "end": 8080,
+          "old": "r10",
+          "new": "selectionUpdatePerformed",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line146"
+        },
+        {
+          "offset": 8099,
+          "end": 8100,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 8102,
+          "end": 8104,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 8173,
+          "end": 8176,
+          "old": "r10",
+          "new": "selectionUpdatePerformed",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line146"
+        },
+        {
+          "offset": 8265,
+          "end": 8268,
+          "old": "r10",
+          "new": "selectionUpdatePerformed",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line146"
+        },
+        {
+          "offset": 8395,
+          "end": 8398,
+          "old": "r10",
+          "new": "selectionUpdatePerformed",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line146"
+        },
+        {
+          "offset": 8433,
+          "end": 8436,
+          "old": "r10",
+          "new": "selectionUpdatePerformed",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line146"
+        },
+        {
+          "offset": 8521,
+          "end": 8524,
+          "old": "h34",
+          "new": "exitPromptWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line133"
+        },
+        {
+          "offset": 8619,
+          "end": 8620,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 8622,
+          "end": 8625,
+          "old": "h34",
+          "new": "exitPromptWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line133"
+        },
+        {
+          "offset": 8720,
+          "end": 8721,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 8723,
+          "end": 8725,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 8767,
+          "end": 8770,
+          "old": "h34",
+          "new": "exitPromptWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line133"
+        },
+        {
+          "offset": 8816,
+          "end": 8819,
+          "old": "h34",
+          "new": "exitPromptWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line133"
+        },
+        {
+          "offset": 8906,
+          "end": 8908,
+          "old": "ev",
+          "new": "selectionEvent",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line132"
+        },
+        {
+          "offset": 8909,
+          "end": 8911,
+          "old": "h2",
+          "new": "groupCode",
+          "scope": "field:Ev.h2"
+        },
+        {
+          "offset": 8922,
+          "end": 8932,
+          "old": "groups18b6",
+          "new": "ingredientGroupCodes",
+          "scope": "field:D.groups18b6"
+        },
+        {
+          "offset": 8962,
+          "end": 8971,
+          "old": "group18b5",
+          "new": "selectedIngredientSlot",
+          "scope": "field:D.group18b5"
+        },
+        {
+          "offset": 8974,
+          "end": 8977,
+          "old": "r10",
+          "new": "selectionUpdatePerformed",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line146"
+        },
+        {
+          "offset": 9002,
+          "end": 9004,
+          "old": "ev",
+          "new": "selectionEvent",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line132"
+        },
+        {
+          "offset": 9005,
+          "end": 9007,
+          "old": "h2",
+          "new": "groupCode",
+          "scope": "field:Ev.h2"
+        },
+        {
+          "offset": 9018,
+          "end": 9028,
+          "old": "groups18b6",
+          "new": "ingredientGroupCodes",
+          "scope": "field:D.groups18b6"
+        },
+        {
+          "offset": 9058,
+          "end": 9067,
+          "old": "group18b5",
+          "new": "selectedIngredientSlot",
+          "scope": "field:D.group18b5"
+        },
+        {
+          "offset": 9096,
+          "end": 9098,
+          "old": "ev",
+          "new": "selectionEvent",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line132"
+        },
+        {
+          "offset": 9099,
+          "end": 9101,
+          "old": "h2",
+          "new": "groupCode",
+          "scope": "field:Ev.h2"
+        },
+        {
+          "offset": 9112,
+          "end": 9122,
+          "old": "groups18b6",
+          "new": "ingredientGroupCodes",
+          "scope": "field:D.groups18b6"
+        },
+        {
+          "offset": 9152,
+          "end": 9161,
+          "old": "group18b5",
+          "new": "selectedIngredientSlot",
+          "scope": "field:D.group18b5"
+        },
+        {
+          "offset": 9279,
+          "end": 9288,
+          "old": "group18b5",
+          "new": "selectedIngredientSlot",
+          "scope": "field:D.group18b5"
+        },
+        {
+          "offset": 9367,
+          "end": 9379,
+          "old": "selected18b4",
+          "new": "selectedChoiceIndex",
+          "scope": "field:D.selected18b4"
+        },
+        {
+          "offset": 9447,
+          "end": 9449,
+          "old": "ev",
+          "new": "selectionEvent",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line132"
+        },
+        {
+          "offset": 9450,
+          "end": 9452,
+          "old": "h4",
+          "new": "itemId",
+          "scope": "field:Ev.h4"
+        },
+        {
+          "offset": 9518,
+          "end": 9530,
+          "old": "selected18b4",
+          "new": "selectedChoiceIndex",
+          "scope": "field:D.selected18b4"
+        },
+        {
+          "offset": 9626,
+          "end": 9627,
+          "old": "D",
+          "new": "ShopRecipeRuntimeAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 9638,
+          "end": 9643,
+          "old": "n18b3",
+          "new": "ingredientChoiceCount",
+          "scope": "field:D.n18b3"
+        },
+        {
+          "offset": 9725,
+          "end": 9728,
+          "old": "r10",
+          "new": "selectionUpdatePerformed",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line146"
+        },
+        {
+          "offset": 9773,
+          "end": 9775,
+          "old": "ev",
+          "new": "selectionEvent",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line132"
+        },
+        {
+          "offset": 9776,
+          "end": 9778,
+          "old": "h4",
+          "new": "itemId",
+          "scope": "field:Ev.h4"
+        },
+        {
+          "offset": 9844,
+          "end": 9856,
+          "old": "selected18b4",
+          "new": "selectedChoiceIndex",
+          "scope": "field:D.selected18b4"
+        },
+        {
+          "offset": 9952,
+          "end": 9953,
+          "old": "D",
+          "new": "ShopRecipeRuntimeAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 9964,
+          "end": 9969,
+          "old": "n18b3",
+          "new": "ingredientChoiceCount",
+          "scope": "field:D.n18b3"
+        },
+        {
+          "offset": 10050,
+          "end": 10051,
+          "old": "x",
+          "new": "touchFlags",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line142"
+        },
+        {
+          "offset": 10080,
+          "end": 10081,
+          "old": "y",
+          "new": "pressedKeys",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line143"
+        },
+        {
+          "offset": 10114,
+          "end": 10115,
+          "old": "x",
+          "new": "touchFlags",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line142"
+        },
+        {
+          "offset": 10199,
+          "end": 10200,
+          "old": "y",
+          "new": "pressedKeys",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line143"
+        },
+        {
+          "offset": 10246,
+          "end": 10247,
+          "old": "y",
+          "new": "pressedKeys",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line143"
+        },
+        {
+          "offset": 10383,
+          "end": 10394,
+          "old": "pending18ba",
+          "new": "pendingItemId",
+          "scope": "field:D.pending18ba"
+        },
+        {
+          "offset": 10411,
+          "end": 10415,
+          "old": "sp0c",
+          "new": "confirmationPromptNeeded",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line138"
+        },
+        {
+          "offset": 10504,
+          "end": 10516,
+          "old": "selected18b4",
+          "new": "selectedChoiceIndex",
+          "scope": "field:D.selected18b4"
+        },
+        {
+          "offset": 10531,
+          "end": 10535,
+          "old": "sp0c",
+          "new": "confirmationPromptNeeded",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line138"
+        },
+        {
+          "offset": 10544,
+          "end": 10547,
+          "old": "r10",
+          "new": "selectionUpdatePerformed",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line146"
+        },
+        {
+          "offset": 10709,
+          "end": 10713,
+          "old": "sp0c",
+          "new": "confirmationPromptNeeded",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line138"
+        },
+        {
+          "offset": 10743,
+          "end": 10747,
+          "old": "sp0c",
+          "new": "confirmationPromptNeeded",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line138"
+        },
+        {
+          "offset": 10793,
+          "end": 10794,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 10796,
+          "end": 10798,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 10812,
+          "end": 10815,
+          "old": "h30",
+          "new": "recipeConfirmationWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line134"
+        },
+        {
+          "offset": 10906,
+          "end": 10907,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 10909,
+          "end": 10912,
+          "old": "h30",
+          "new": "recipeConfirmationWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line134"
+        },
+        {
+          "offset": 10944,
+          "end": 10945,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 10947,
+          "end": 10949,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 10987,
+          "end": 10990,
+          "old": "h30",
+          "new": "recipeConfirmationWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line134"
+        },
+        {
+          "offset": 11032,
+          "end": 11035,
+          "old": "h30",
+          "new": "recipeConfirmationWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line134"
+        },
+        {
+          "offset": 11075,
+          "end": 11079,
+          "old": "sp0c",
+          "new": "confirmationPromptNeeded",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line138"
+        },
+        {
+          "offset": 11230,
+          "end": 11233,
+          "old": "p40",
+          "new": "selectionTextWindow",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line131"
+        },
+        {
+          "offset": 11235,
+          "end": 11236,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 11282,
+          "end": 11283,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 11373,
+          "end": 11384,
+          "old": "pending18ba",
+          "new": "pendingItemId",
+          "scope": "field:D.pending18ba"
+        },
+        {
+          "offset": 11422,
+          "end": 11425,
+          "old": "Obj",
+          "new": "ShopRecipeTaskAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 11440,
+          "end": 11441,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 11443,
+          "end": 11445,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 11508,
+          "end": 11519,
+          "old": "pending18ba",
+          "new": "pendingItemId",
+          "scope": "field:D.pending18ba"
+        },
+        {
+          "offset": 11554,
+          "end": 11565,
+          "old": "pending18ba",
+          "new": "pendingItemId",
+          "scope": "field:D.pending18ba"
+        },
+        {
+          "offset": 11642,
+          "end": 11653,
+          "old": "pending18ba",
+          "new": "pendingItemId",
+          "scope": "field:D.pending18ba"
+        },
+        {
+          "offset": 11672,
+          "end": 11683,
+          "old": "pending18ba",
+          "new": "pendingItemId",
+          "scope": "field:D.pending18ba"
+        },
+        {
+          "offset": 11775,
+          "end": 11776,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 11778,
+          "end": 11780,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 11823,
+          "end": 11834,
+          "old": "pending18ba",
+          "new": "pendingItemId",
+          "scope": "field:D.pending18ba"
+        },
+        {
+          "offset": 11894,
+          "end": 11905,
+          "old": "pending18ba",
+          "new": "pendingItemId",
+          "scope": "field:D.pending18ba"
+        },
+        {
+          "offset": 11952,
+          "end": 11955,
+          "old": "h2c",
+          "new": "itemMessageWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line135"
+        },
+        {
+          "offset": 12026,
+          "end": 12029,
+          "old": "h2c",
+          "new": "itemMessageWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line135"
+        },
+        {
+          "offset": 12064,
+          "end": 12067,
+          "old": "h2c",
+          "new": "itemMessageWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line135"
+        },
+        {
+          "offset": 12104,
+          "end": 12105,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 12107,
+          "end": 12109,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 12148,
+          "end": 12151,
+          "old": "h2c",
+          "new": "itemMessageWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line135"
+        },
+        {
+          "offset": 12177,
+          "end": 12178,
+          "old": "b",
+          "new": "helpWindow",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 12219,
+          "end": 12220,
+          "old": "V",
+          "new": "ShopItemHelpWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 12223,
+          "end": 12224,
+          "old": "b",
+          "new": "helpWindow",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 12248,
+          "end": 12249,
+          "old": "V",
+          "new": "ShopItemHelpWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 12252,
+          "end": 12253,
+          "old": "b",
+          "new": "helpWindow",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 12256,
+          "end": 12259,
+          "old": "hcc",
+          "new": "itemId",
+          "scope": "field:V.hcc"
+        },
+        {
+          "offset": 12269,
+          "end": 12280,
+          "old": "pending18ba",
+          "new": "pendingItemId",
+          "scope": "field:D.pending18ba"
+        },
+        {
+          "offset": 12290,
+          "end": 12292,
+          "old": "v2",
+          "new": "linkedHelpWindow",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line145"
+        },
+        {
+          "offset": 12335,
+          "end": 12336,
+          "old": "b",
+          "new": "helpWindow",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 12352,
+          "end": 12354,
+          "old": "v2",
+          "new": "linkedHelpWindow",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line145"
+        },
+        {
+          "offset": 12364,
+          "end": 12366,
+          "old": "v2",
+          "new": "linkedHelpWindow",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line145"
+        },
+        {
+          "offset": 12368,
+          "end": 12371,
+          "old": "w7c",
+          "new": "peerWindow",
+          "scope": "field:V2.w7c"
+        },
+        {
+          "offset": 12379,
+          "end": 12380,
+          "old": "b",
+          "new": "helpWindow",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 12405,
+          "end": 12406,
+          "old": "b",
+          "new": "helpWindow",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 12440,
+          "end": 12441,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 12443,
+          "end": 12445,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 12521,
+          "end": 12524,
+          "old": "h2c",
+          "new": "itemMessageWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line135"
+        },
+        {
+          "offset": 12582,
+          "end": 12585,
+          "old": "h2c",
+          "new": "itemMessageWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line135"
+        },
+        {
+          "offset": 12662,
+          "end": 12665,
+          "old": "h2c",
+          "new": "itemMessageWindowId",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line135"
+        },
+        {
+          "offset": 12705,
+          "end": 12706,
+          "old": "b",
+          "new": "helpWindow",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 12746,
+          "end": 12748,
+          "old": "v2",
+          "new": "linkedHelpWindow",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line145"
+        },
+        {
+          "offset": 12798,
+          "end": 12799,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 12801,
+          "end": 12803,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 12859,
+          "end": 12860,
+          "old": "b",
+          "new": "helpWindow",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 12896,
+          "end": 12898,
+          "old": "v2",
+          "new": "linkedHelpWindow",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line145"
+        },
+        {
+          "offset": 12932,
+          "end": 12933,
+          "old": "b",
+          "new": "helpWindow",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 12988,
+          "end": 12989,
+          "old": "x",
+          "new": "touchFlags",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line142"
+        },
+        {
+          "offset": 13022,
+          "end": 13023,
+          "old": "y",
+          "new": "pressedKeys",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line143"
+        },
+        {
+          "offset": 13060,
+          "end": 13061,
+          "old": "x",
+          "new": "touchFlags",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line142"
+        },
+        {
+          "offset": 13153,
+          "end": 13154,
+          "old": "y",
+          "new": "pressedKeys",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line143"
+        },
+        {
+          "offset": 13212,
+          "end": 13213,
+          "old": "y",
+          "new": "pressedKeys",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line143"
+        },
+        {
+          "offset": 13370,
+          "end": 13371,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 13470,
+          "end": 13471,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 13518,
+          "end": 13519,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 13521,
+          "end": 13523,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 13598,
+          "end": 13599,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 13657,
+          "end": 13658,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 13741,
+          "end": 13753,
+          "old": "previous18bc",
+          "new": "previousRecipeGroupId",
+          "scope": "field:D.previous18bc"
+        },
+        {
+          "offset": 13767,
+          "end": 13779,
+          "old": "selected1715",
+          "new": "selectedRecipeGroupIndex",
+          "scope": "field:D.selected1715"
+        },
+        {
+          "offset": 13781,
+          "end": 13783,
+          "old": "id",
+          "new": "recipeGroupId",
+          "scope": "field:Ent.id"
+        },
+        {
+          "offset": 13800,
+          "end": 13811,
+          "old": "pending18ba",
+          "new": "pendingItemId",
+          "scope": "field:D.pending18ba"
+        },
+        {
+          "offset": 13836,
+          "end": 13837,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 13839,
+          "end": 13841,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 13947,
+          "end": 13948,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 14017,
+          "end": 14018,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 14020,
+          "end": 14022,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 14052,
+          "end": 14053,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 14055,
+          "end": 14057,
+          "old": "cb",
+          "new": "yieldCallback",
+          "scope": "field:Obj.cb"
+        },
+        {
+          "offset": 14119,
+          "end": 14123,
+          "old": "sp10",
+          "new": "unloadCommonBankOnExit",
+          "scope": "local:Shop_RunRecipeSelectionMenu:line137"
+        },
+        {
+          "offset": 14204,
+          "end": 14205,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        },
+        {
+          "offset": 14243,
+          "end": 14244,
+          "old": "o",
+          "new": "task",
+          "scope": "param:Shop_RunRecipeSelectionMenu"
+        }
+      ],
+      "exact_forward_projection": true,
+      "exact_position_inverse": true
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "original": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/ov008/Shop_HandleSellItemListMessage.c",
+        "sha256": "09c504812533561f3c44576d13778a1e0cf089625214b16ea98d4907dd02e954",
+        "bytes": 6527
+      },
+      "root_output": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/scratch/ov008/Shop_HandleSellItemListMessage.c",
+        "sha256": "2767a545ad0f7d506b1348a377ea69d39354881ff4bf6ce944a326923258934a",
+        "bytes": 8775
+      },
+      "edits": 240,
+      "selected_bindings": 46,
+      "by_scope": {
+        "type": 21,
+        "field:P.s4": 2,
+        "field:P.s6": 2,
+        "field:P.h8": 2,
+        "field:P.ha": 2,
+        "field:O.x88": 13,
+        "field:O.b8c": 6,
+        "field:O.p90": 7,
+        "field:O.p94": 4,
+        "field:O.h98": 2,
+        "field:O.ha4": 2,
+        "field:O.ha8": 2,
+        "field:O.hac": 2,
+        "field:O.hb0": 3,
+        "field:Q.f19d": 3,
+        "field:Q.f19e": 3,
+        "field:Q.f1a0": 2,
+        "field:Q.f1a8": 2,
+        "field:Q.f1d2": 3,
+        "field:Q.f1d3": 3,
+        "field:G.p": 9,
+        "field:X.s9e": 3,
+        "param:Shop_HandleSellItemListMessage": 58,
+        "local:Shop_HandleSellItemListMessage:line99": 10,
+        "local:Shop_HandleSellItemListMessage:line102": 7,
+        "local:Shop_HandleSellItemListMessage:line103": 3,
+        "local:Shop_HandleSellItemListMessage:line104": 4,
+        "local:Shop_HandleSellItemListMessage:line105": 17,
+        "local:Shop_HandleSellItemListMessage:line107": 3,
+        "local:Shop_HandleSellItemListMessage:line108": 2,
+        "local:Shop_HandleSellItemListMessage:line165": 3,
+        "local:Shop_HandleSellItemListMessage:line166": 9,
+        "local:Shop_HandleSellItemListMessage:line177": 7,
+        "local:Shop_HandleSellItemListMessage:line178": 4,
+        "local:Shop_HandleSellItemListMessage:line179": 4,
+        "local:Shop_HandleSellItemListMessage:line193": 7,
+        "local:Shop_HandleSellItemListMessage:line194": 4
+      },
+      "edits_by_original_offset": [
+        {
+          "offset": 49,
+          "end": 52,
+          "old": "T16",
+          "new": "ShopSellListTransitionConfig",
+          "scope": "type"
+        },
+        {
+          "offset": 109,
+          "end": 110,
+          "old": "W",
+          "new": "ShopSellElementFlagAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 144,
+          "end": 146,
+          "old": "s4",
+          "new": "x",
+          "scope": "field:P.s4"
+        },
+        {
+          "offset": 152,
+          "end": 154,
+          "old": "s6",
+          "new": "y",
+          "scope": "field:P.s6"
+        },
+        {
+          "offset": 160,
+          "end": 162,
+          "old": "h8",
+          "new": "width",
+          "scope": "field:P.h8"
+        },
+        {
+          "offset": 168,
+          "end": 170,
+          "old": "ha",
+          "new": "height",
+          "scope": "field:P.ha"
+        },
+        {
+          "offset": 174,
+          "end": 175,
+          "old": "P",
+          "new": "ShopSellLayoutRectAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 338,
+          "end": 341,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:O.x88"
+        },
+        {
+          "offset": 350,
+          "end": 353,
+          "old": "b8c",
+          "new": "visibleRowCount",
+          "scope": "field:O.b8c"
+        },
+        {
+          "offset": 381,
+          "end": 384,
+          "old": "p90",
+          "new": "rowIconBuffers",
+          "scope": "field:O.p90"
+        },
+        {
+          "offset": 394,
+          "end": 397,
+          "old": "p94",
+          "new": "rowIconTexture",
+          "scope": "field:O.p94"
+        },
+        {
+          "offset": 407,
+          "end": 410,
+          "old": "h98",
+          "new": "selectionMarker",
+          "scope": "field:O.h98"
+        },
+        {
+          "offset": 446,
+          "end": 449,
+          "old": "ha4",
+          "new": "ownedCountElement",
+          "scope": "field:O.ha4"
+        },
+        {
+          "offset": 459,
+          "end": 462,
+          "old": "ha8",
+          "new": "sellPriceElement",
+          "scope": "field:O.ha8"
+        },
+        {
+          "offset": 472,
+          "end": 475,
+          "old": "hac",
+          "new": "itemTextElement",
+          "scope": "field:O.hac"
+        },
+        {
+          "offset": 485,
+          "end": 488,
+          "old": "hb0",
+          "new": "iconImage",
+          "scope": "field:O.hb0"
+        },
+        {
+          "offset": 546,
+          "end": 547,
+          "old": "W",
+          "new": "ShopSellElementFlagAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 599,
+          "end": 600,
+          "old": "O",
+          "new": "ShopSellListWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 658,
+          "end": 662,
+          "old": "f19d",
+          "new": "selectedItemIndex",
+          "scope": "field:Q.f19d"
+        },
+        {
+          "offset": 671,
+          "end": 675,
+          "old": "f19e",
+          "new": "selectionCacheIndex",
+          "scope": "field:Q.f19e"
+        },
+        {
+          "offset": 697,
+          "end": 701,
+          "old": "f1a0",
+          "new": "selectedIndexCache",
+          "scope": "field:Q.f1a0"
+        },
+        {
+          "offset": 713,
+          "end": 717,
+          "old": "f1a8",
+          "new": "viewStartIndexCache",
+          "scope": "field:Q.f1a8"
+        },
+        {
+          "offset": 757,
+          "end": 761,
+          "old": "f1d2",
+          "new": "secondaryActionRequested",
+          "scope": "field:Q.f1d2"
+        },
+        {
+          "offset": 770,
+          "end": 774,
+          "old": "f1d3",
+          "new": "primaryActionRequested",
+          "scope": "field:Q.f1d3"
+        },
+        {
+          "offset": 778,
+          "end": 779,
+          "old": "Q",
+          "new": "ShopSellRuntimeAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 805,
+          "end": 806,
+          "old": "Q",
+          "new": "ShopSellRuntimeAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 808,
+          "end": 809,
+          "old": "p",
+          "new": "sellRuntime",
+          "scope": "field:G.p"
+        },
+        {
+          "offset": 813,
+          "end": 814,
+          "old": "G",
+          "new": "ShopSellGlobalAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 824,
+          "end": 825,
+          "old": "G",
+          "new": "ShopSellGlobalAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 840,
+          "end": 843,
+          "old": "T16",
+          "new": "ShopSellListTransitionConfig",
+          "scope": "type"
+        },
+        {
+          "offset": 941,
+          "end": 942,
+          "old": "P",
+          "new": "ShopSellLayoutRectAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 2249,
+          "end": 2252,
+          "old": "s9e",
+          "new": "columnCount",
+          "scope": "field:X.s9e"
+        },
+        {
+          "offset": 2324,
+          "end": 2325,
+          "old": "X",
+          "new": "ShopSellListSelectionAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 2389,
+          "end": 2390,
+          "old": "O",
+          "new": "ShopSellListWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 2392,
+          "end": 2393,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 2400,
+          "end": 2403,
+          "old": "msg",
+          "new": "message",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 2415,
+          "end": 2416,
+          "old": "i",
+          "new": "rowIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line99"
+        },
+        {
+          "offset": 2430,
+          "end": 2433,
+          "old": "msg",
+          "new": "message",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 2462,
+          "end": 2463,
+          "old": "P",
+          "new": "ShopSellLayoutRectAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 2465,
+          "end": 2466,
+          "old": "t",
+          "new": "layoutRecord",
+          "scope": "local:Shop_HandleSellItemListMessage:line102"
+        },
+        {
+          "offset": 2480,
+          "end": 2481,
+          "old": "r",
+          "new": "listElement",
+          "scope": "local:Shop_HandleSellItemListMessage:line103"
+        },
+        {
+          "offset": 2495,
+          "end": 2496,
+          "old": "x",
+          "new": "list",
+          "scope": "local:Shop_HandleSellItemListMessage:line104"
+        },
+        {
+          "offset": 2510,
+          "end": 2512,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 2537,
+          "end": 2540,
+          "old": "T16",
+          "new": "ShopSellListTransitionConfig",
+          "scope": "type"
+        },
+        {
+          "offset": 2541,
+          "end": 2544,
+          "old": "tbl",
+          "new": "transitions",
+          "scope": "local:Shop_HandleSellItemListMessage:line107"
+        },
+        {
+          "offset": 2558,
+          "end": 2559,
+          "old": "q",
+          "new": "layoutHandle",
+          "scope": "local:Shop_HandleSellItemListMessage:line108"
+        },
+        {
+          "offset": 2591,
+          "end": 2592,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 2613,
+          "end": 2614,
+          "old": "t",
+          "new": "layoutRecord",
+          "scope": "local:Shop_HandleSellItemListMessage:line102"
+        },
+        {
+          "offset": 2649,
+          "end": 2650,
+          "old": "t",
+          "new": "layoutRecord",
+          "scope": "local:Shop_HandleSellItemListMessage:line102"
+        },
+        {
+          "offset": 2680,
+          "end": 2681,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 2690,
+          "end": 2691,
+          "old": "q",
+          "new": "layoutHandle",
+          "scope": "local:Shop_HandleSellItemListMessage:line108"
+        },
+        {
+          "offset": 2698,
+          "end": 2699,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 2734,
+          "end": 2735,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 2737,
+          "end": 2738,
+          "old": "t",
+          "new": "layoutRecord",
+          "scope": "local:Shop_HandleSellItemListMessage:line102"
+        },
+        {
+          "offset": 2740,
+          "end": 2742,
+          "old": "s4",
+          "new": "x",
+          "scope": "field:P.s4"
+        },
+        {
+          "offset": 2744,
+          "end": 2745,
+          "old": "t",
+          "new": "layoutRecord",
+          "scope": "local:Shop_HandleSellItemListMessage:line102"
+        },
+        {
+          "offset": 2747,
+          "end": 2749,
+          "old": "s6",
+          "new": "y",
+          "scope": "field:P.s6"
+        },
+        {
+          "offset": 2751,
+          "end": 2752,
+          "old": "t",
+          "new": "layoutRecord",
+          "scope": "local:Shop_HandleSellItemListMessage:line102"
+        },
+        {
+          "offset": 2754,
+          "end": 2756,
+          "old": "h8",
+          "new": "width",
+          "scope": "field:P.h8"
+        },
+        {
+          "offset": 2758,
+          "end": 2759,
+          "old": "t",
+          "new": "layoutRecord",
+          "scope": "local:Shop_HandleSellItemListMessage:line102"
+        },
+        {
+          "offset": 2761,
+          "end": 2763,
+          "old": "ha",
+          "new": "height",
+          "scope": "field:P.ha"
+        },
+        {
+          "offset": 2774,
+          "end": 2775,
+          "old": "r",
+          "new": "listElement",
+          "scope": "local:Shop_HandleSellItemListMessage:line103"
+        },
+        {
+          "offset": 2797,
+          "end": 2798,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 2822,
+          "end": 2823,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 2825,
+          "end": 2828,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:O.x88"
+        },
+        {
+          "offset": 2840,
+          "end": 2841,
+          "old": "r",
+          "new": "listElement",
+          "scope": "local:Shop_HandleSellItemListMessage:line103"
+        },
+        {
+          "offset": 2863,
+          "end": 2864,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 2866,
+          "end": 2869,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:O.x88"
+        },
+        {
+          "offset": 2899,
+          "end": 2900,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 2902,
+          "end": 2905,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:O.x88"
+        },
+        {
+          "offset": 2968,
+          "end": 2969,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 2971,
+          "end": 2974,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:O.x88"
+        },
+        {
+          "offset": 3007,
+          "end": 3008,
+          "old": "x",
+          "new": "list",
+          "scope": "local:Shop_HandleSellItemListMessage:line104"
+        },
+        {
+          "offset": 3011,
+          "end": 3012,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3014,
+          "end": 3017,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:O.x88"
+        },
+        {
+          "offset": 3031,
+          "end": 3032,
+          "old": "x",
+          "new": "list",
+          "scope": "local:Shop_HandleSellItemListMessage:line104"
+        },
+        {
+          "offset": 3053,
+          "end": 3055,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 3067,
+          "end": 3068,
+          "old": "x",
+          "new": "list",
+          "scope": "local:Shop_HandleSellItemListMessage:line104"
+        },
+        {
+          "offset": 3107,
+          "end": 3109,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 3133,
+          "end": 3134,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3136,
+          "end": 3139,
+          "old": "h98",
+          "new": "selectionMarker",
+          "scope": "field:O.h98"
+        },
+        {
+          "offset": 3166,
+          "end": 3168,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 3189,
+          "end": 3190,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3222,
+          "end": 3224,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 3247,
+          "end": 3248,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3280,
+          "end": 3282,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 3305,
+          "end": 3306,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3308,
+          "end": 3311,
+          "old": "ha4",
+          "new": "ownedCountElement",
+          "scope": "field:O.ha4"
+        },
+        {
+          "offset": 3338,
+          "end": 3340,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 3361,
+          "end": 3362,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3364,
+          "end": 3367,
+          "old": "ha8",
+          "new": "sellPriceElement",
+          "scope": "field:O.ha8"
+        },
+        {
+          "offset": 3394,
+          "end": 3396,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 3420,
+          "end": 3421,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3423,
+          "end": 3426,
+          "old": "hac",
+          "new": "itemTextElement",
+          "scope": "field:O.hac"
+        },
+        {
+          "offset": 3453,
+          "end": 3455,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 3476,
+          "end": 3477,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3479,
+          "end": 3482,
+          "old": "hb0",
+          "new": "iconImage",
+          "scope": "field:O.hb0"
+        },
+        {
+          "offset": 3509,
+          "end": 3511,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 3535,
+          "end": 3536,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3568,
+          "end": 3570,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 3591,
+          "end": 3592,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3624,
+          "end": 3626,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 3649,
+          "end": 3650,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3682,
+          "end": 3684,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 3707,
+          "end": 3708,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3740,
+          "end": 3742,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 3766,
+          "end": 3767,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3776,
+          "end": 3777,
+          "old": "W",
+          "new": "ShopSellElementFlagAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 3799,
+          "end": 3801,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 3825,
+          "end": 3826,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3858,
+          "end": 3860,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 3884,
+          "end": 3885,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3917,
+          "end": 3919,
+          "old": "r4",
+          "new": "rowWindow",
+          "scope": "local:Shop_HandleSellItemListMessage:line105"
+        },
+        {
+          "offset": 3943,
+          "end": 3944,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3967,
+          "end": 3968,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 3970,
+          "end": 3973,
+          "old": "b8c",
+          "new": "visibleRowCount",
+          "scope": "field:O.b8c"
+        },
+        {
+          "offset": 4002,
+          "end": 4003,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4005,
+          "end": 4008,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:O.x88"
+        },
+        {
+          "offset": 4019,
+          "end": 4020,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4022,
+          "end": 4025,
+          "old": "p90",
+          "new": "rowIconBuffers",
+          "scope": "field:O.p90"
+        },
+        {
+          "offset": 4048,
+          "end": 4049,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4051,
+          "end": 4054,
+          "old": "b8c",
+          "new": "visibleRowCount",
+          "scope": "field:O.b8c"
+        },
+        {
+          "offset": 4072,
+          "end": 4073,
+          "old": "i",
+          "new": "rowIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line99"
+        },
+        {
+          "offset": 4112,
+          "end": 4113,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4115,
+          "end": 4118,
+          "old": "p90",
+          "new": "rowIconBuffers",
+          "scope": "field:O.p90"
+        },
+        {
+          "offset": 4119,
+          "end": 4120,
+          "old": "i",
+          "new": "rowIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line99"
+        },
+        {
+          "offset": 4187,
+          "end": 4188,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4190,
+          "end": 4193,
+          "old": "p90",
+          "new": "rowIconBuffers",
+          "scope": "field:O.p90"
+        },
+        {
+          "offset": 4194,
+          "end": 4195,
+          "old": "i",
+          "new": "rowIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line99"
+        },
+        {
+          "offset": 4216,
+          "end": 4217,
+          "old": "i",
+          "new": "rowIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line99"
+        },
+        {
+          "offset": 4241,
+          "end": 4242,
+          "old": "i",
+          "new": "rowIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line99"
+        },
+        {
+          "offset": 4245,
+          "end": 4246,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4248,
+          "end": 4251,
+          "old": "b8c",
+          "new": "visibleRowCount",
+          "scope": "field:O.b8c"
+        },
+        {
+          "offset": 4270,
+          "end": 4271,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4273,
+          "end": 4276,
+          "old": "p94",
+          "new": "rowIconTexture",
+          "scope": "field:O.p94"
+        },
+        {
+          "offset": 4308,
+          "end": 4309,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4311,
+          "end": 4314,
+          "old": "b8c",
+          "new": "visibleRowCount",
+          "scope": "field:O.b8c"
+        },
+        {
+          "offset": 4342,
+          "end": 4343,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4345,
+          "end": 4348,
+          "old": "hb0",
+          "new": "iconImage",
+          "scope": "field:O.hb0"
+        },
+        {
+          "offset": 4350,
+          "end": 4351,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4353,
+          "end": 4356,
+          "old": "p94",
+          "new": "rowIconTexture",
+          "scope": "field:O.p94"
+        },
+        {
+          "offset": 4387,
+          "end": 4388,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4390,
+          "end": 4393,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:O.x88"
+        },
+        {
+          "offset": 4395,
+          "end": 4396,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4429,
+          "end": 4430,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4432,
+          "end": 4435,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:O.x88"
+        },
+        {
+          "offset": 4464,
+          "end": 4465,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4467,
+          "end": 4470,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:O.x88"
+        },
+        {
+          "offset": 4505,
+          "end": 4508,
+          "old": "tbl",
+          "new": "transitions",
+          "scope": "local:Shop_HandleSellItemListMessage:line107"
+        },
+        {
+          "offset": 4576,
+          "end": 4577,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4580,
+          "end": 4583,
+          "old": "tbl",
+          "new": "transitions",
+          "scope": "local:Shop_HandleSellItemListMessage:line107"
+        },
+        {
+          "offset": 4609,
+          "end": 4610,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4696,
+          "end": 4697,
+          "old": "s",
+          "new": "list",
+          "scope": "local:Shop_HandleSellItemListMessage:line165"
+        },
+        {
+          "offset": 4711,
+          "end": 4712,
+          "old": "a",
+          "new": "pressedKeys",
+          "scope": "local:Shop_HandleSellItemListMessage:line166"
+        },
+        {
+          "offset": 4714,
+          "end": 4715,
+          "old": "b",
+          "new": "repeatKeys",
+          "scope": "local:Shop_HandleSellItemListMessage:line166"
+        },
+        {
+          "offset": 4717,
+          "end": 4718,
+          "old": "c",
+          "new": "heldKeys",
+          "scope": "local:Shop_HandleSellItemListMessage:line166"
+        },
+        {
+          "offset": 4734,
+          "end": 4735,
+          "old": "p",
+          "new": "sellRuntime",
+          "scope": "field:G.p"
+        },
+        {
+          "offset": 4737,
+          "end": 4741,
+          "old": "f1d2",
+          "new": "secondaryActionRequested",
+          "scope": "field:Q.f1d2"
+        },
+        {
+          "offset": 4761,
+          "end": 4762,
+          "old": "p",
+          "new": "sellRuntime",
+          "scope": "field:G.p"
+        },
+        {
+          "offset": 4764,
+          "end": 4768,
+          "old": "f1d3",
+          "new": "primaryActionRequested",
+          "scope": "field:Q.f1d3"
+        },
+        {
+          "offset": 4782,
+          "end": 4783,
+          "old": "s",
+          "new": "list",
+          "scope": "local:Shop_HandleSellItemListMessage:line165"
+        },
+        {
+          "offset": 4786,
+          "end": 4787,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 4789,
+          "end": 4792,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:O.x88"
+        },
+        {
+          "offset": 4802,
+          "end": 4803,
+          "old": "a",
+          "new": "pressedKeys",
+          "scope": "local:Shop_HandleSellItemListMessage:line166"
+        },
+        {
+          "offset": 4832,
+          "end": 4833,
+          "old": "b",
+          "new": "repeatKeys",
+          "scope": "local:Shop_HandleSellItemListMessage:line166"
+        },
+        {
+          "offset": 4861,
+          "end": 4862,
+          "old": "c",
+          "new": "heldKeys",
+          "scope": "local:Shop_HandleSellItemListMessage:line166"
+        },
+        {
+          "offset": 4907,
+          "end": 4908,
+          "old": "s",
+          "new": "list",
+          "scope": "local:Shop_HandleSellItemListMessage:line165"
+        },
+        {
+          "offset": 4910,
+          "end": 4911,
+          "old": "a",
+          "new": "pressedKeys",
+          "scope": "local:Shop_HandleSellItemListMessage:line166"
+        },
+        {
+          "offset": 4913,
+          "end": 4914,
+          "old": "b",
+          "new": "repeatKeys",
+          "scope": "local:Shop_HandleSellItemListMessage:line166"
+        },
+        {
+          "offset": 4916,
+          "end": 4917,
+          "old": "c",
+          "new": "heldKeys",
+          "scope": "local:Shop_HandleSellItemListMessage:line166"
+        },
+        {
+          "offset": 4981,
+          "end": 4982,
+          "old": "X",
+          "new": "ShopSellListSelectionAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 4984,
+          "end": 4985,
+          "old": "x",
+          "new": "listSelection",
+          "scope": "local:Shop_HandleSellItemListMessage:line177"
+        },
+        {
+          "offset": 4999,
+          "end": 5000,
+          "old": "v",
+          "new": "viewStartIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line178"
+        },
+        {
+          "offset": 5010,
+          "end": 5011,
+          "old": "Q",
+          "new": "ShopSellRuntimeAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 5013,
+          "end": 5014,
+          "old": "p",
+          "new": "sellRuntime",
+          "scope": "local:Shop_HandleSellItemListMessage:line179"
+        },
+        {
+          "offset": 5023,
+          "end": 5024,
+          "old": "p",
+          "new": "sellRuntime",
+          "scope": "field:G.p"
+        },
+        {
+          "offset": 5034,
+          "end": 5035,
+          "old": "p",
+          "new": "sellRuntime",
+          "scope": "local:Shop_HandleSellItemListMessage:line179"
+        },
+        {
+          "offset": 5037,
+          "end": 5041,
+          "old": "f1a0",
+          "new": "selectedIndexCache",
+          "scope": "field:Q.f1a0"
+        },
+        {
+          "offset": 5042,
+          "end": 5043,
+          "old": "p",
+          "new": "sellRuntime",
+          "scope": "local:Shop_HandleSellItemListMessage:line179"
+        },
+        {
+          "offset": 5045,
+          "end": 5049,
+          "old": "f19e",
+          "new": "selectionCacheIndex",
+          "scope": "field:Q.f19e"
+        },
+        {
+          "offset": 5053,
+          "end": 5054,
+          "old": "p",
+          "new": "sellRuntime",
+          "scope": "local:Shop_HandleSellItemListMessage:line179"
+        },
+        {
+          "offset": 5056,
+          "end": 5060,
+          "old": "f19d",
+          "new": "selectedItemIndex",
+          "scope": "field:Q.f19d"
+        },
+        {
+          "offset": 5070,
+          "end": 5071,
+          "old": "x",
+          "new": "listSelection",
+          "scope": "local:Shop_HandleSellItemListMessage:line177"
+        },
+        {
+          "offset": 5075,
+          "end": 5076,
+          "old": "X",
+          "new": "ShopSellListSelectionAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 5079,
+          "end": 5080,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 5082,
+          "end": 5085,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:O.x88"
+        },
+        {
+          "offset": 5099,
+          "end": 5100,
+          "old": "x",
+          "new": "listSelection",
+          "scope": "local:Shop_HandleSellItemListMessage:line177"
+        },
+        {
+          "offset": 5121,
+          "end": 5122,
+          "old": "v",
+          "new": "viewStartIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line178"
+        },
+        {
+          "offset": 5157,
+          "end": 5158,
+          "old": "v",
+          "new": "viewStartIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line178"
+        },
+        {
+          "offset": 5161,
+          "end": 5162,
+          "old": "x",
+          "new": "listSelection",
+          "scope": "local:Shop_HandleSellItemListMessage:line177"
+        },
+        {
+          "offset": 5164,
+          "end": 5167,
+          "old": "s9e",
+          "new": "columnCount",
+          "scope": "field:X.s9e"
+        },
+        {
+          "offset": 5170,
+          "end": 5171,
+          "old": "x",
+          "new": "listSelection",
+          "scope": "local:Shop_HandleSellItemListMessage:line177"
+        },
+        {
+          "offset": 5180,
+          "end": 5181,
+          "old": "x",
+          "new": "listSelection",
+          "scope": "local:Shop_HandleSellItemListMessage:line177"
+        },
+        {
+          "offset": 5189,
+          "end": 5190,
+          "old": "x",
+          "new": "listSelection",
+          "scope": "local:Shop_HandleSellItemListMessage:line177"
+        },
+        {
+          "offset": 5222,
+          "end": 5223,
+          "old": "p",
+          "new": "sellRuntime",
+          "scope": "field:G.p"
+        },
+        {
+          "offset": 5225,
+          "end": 5229,
+          "old": "f1a8",
+          "new": "viewStartIndexCache",
+          "scope": "field:Q.f1a8"
+        },
+        {
+          "offset": 5236,
+          "end": 5237,
+          "old": "p",
+          "new": "sellRuntime",
+          "scope": "field:G.p"
+        },
+        {
+          "offset": 5239,
+          "end": 5243,
+          "old": "f19e",
+          "new": "selectionCacheIndex",
+          "scope": "field:Q.f19e"
+        },
+        {
+          "offset": 5247,
+          "end": 5248,
+          "old": "v",
+          "new": "viewStartIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line178"
+        },
+        {
+          "offset": 5300,
+          "end": 5303,
+          "old": "msg",
+          "new": "message",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 5345,
+          "end": 5346,
+          "old": "X",
+          "new": "ShopSellListSelectionAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 5348,
+          "end": 5349,
+          "old": "x",
+          "new": "listSelection",
+          "scope": "local:Shop_HandleSellItemListMessage:line193"
+        },
+        {
+          "offset": 5353,
+          "end": 5354,
+          "old": "X",
+          "new": "ShopSellListSelectionAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 5357,
+          "end": 5358,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 5360,
+          "end": 5363,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:O.x88"
+        },
+        {
+          "offset": 5381,
+          "end": 5382,
+          "old": "v",
+          "new": "selectedItemIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line194"
+        },
+        {
+          "offset": 5400,
+          "end": 5401,
+          "old": "x",
+          "new": "listSelection",
+          "scope": "local:Shop_HandleSellItemListMessage:line193"
+        },
+        {
+          "offset": 5426,
+          "end": 5427,
+          "old": "v",
+          "new": "selectedItemIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line194"
+        },
+        {
+          "offset": 5470,
+          "end": 5471,
+          "old": "v",
+          "new": "selectedItemIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line194"
+        },
+        {
+          "offset": 5474,
+          "end": 5475,
+          "old": "x",
+          "new": "listSelection",
+          "scope": "local:Shop_HandleSellItemListMessage:line193"
+        },
+        {
+          "offset": 5477,
+          "end": 5480,
+          "old": "s9e",
+          "new": "columnCount",
+          "scope": "field:X.s9e"
+        },
+        {
+          "offset": 5484,
+          "end": 5485,
+          "old": "x",
+          "new": "listSelection",
+          "scope": "local:Shop_HandleSellItemListMessage:line193"
+        },
+        {
+          "offset": 5493,
+          "end": 5494,
+          "old": "x",
+          "new": "listSelection",
+          "scope": "local:Shop_HandleSellItemListMessage:line193"
+        },
+        {
+          "offset": 5504,
+          "end": 5505,
+          "old": "x",
+          "new": "listSelection",
+          "scope": "local:Shop_HandleSellItemListMessage:line193"
+        },
+        {
+          "offset": 5513,
+          "end": 5514,
+          "old": "x",
+          "new": "listSelection",
+          "scope": "local:Shop_HandleSellItemListMessage:line193"
+        },
+        {
+          "offset": 5554,
+          "end": 5555,
+          "old": "p",
+          "new": "sellRuntime",
+          "scope": "field:G.p"
+        },
+        {
+          "offset": 5557,
+          "end": 5561,
+          "old": "f19d",
+          "new": "selectedItemIndex",
+          "scope": "field:Q.f19d"
+        },
+        {
+          "offset": 5564,
+          "end": 5565,
+          "old": "v",
+          "new": "selectedItemIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line194"
+        },
+        {
+          "offset": 5611,
+          "end": 5612,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 5725,
+          "end": 5726,
+          "old": "p",
+          "new": "sellRuntime",
+          "scope": "field:G.p"
+        },
+        {
+          "offset": 5728,
+          "end": 5732,
+          "old": "f1d3",
+          "new": "primaryActionRequested",
+          "scope": "field:Q.f1d3"
+        },
+        {
+          "offset": 5796,
+          "end": 5797,
+          "old": "p",
+          "new": "sellRuntime",
+          "scope": "field:G.p"
+        },
+        {
+          "offset": 5799,
+          "end": 5803,
+          "old": "f1d2",
+          "new": "secondaryActionRequested",
+          "scope": "field:Q.f1d2"
+        },
+        {
+          "offset": 6044,
+          "end": 6045,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 6110,
+          "end": 6111,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 6194,
+          "end": 6195,
+          "old": "i",
+          "new": "rowIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line99"
+        },
+        {
+          "offset": 6254,
+          "end": 6255,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 6257,
+          "end": 6260,
+          "old": "p90",
+          "new": "rowIconBuffers",
+          "scope": "field:O.p90"
+        },
+        {
+          "offset": 6261,
+          "end": 6262,
+          "old": "i",
+          "new": "rowIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line99"
+        },
+        {
+          "offset": 6274,
+          "end": 6275,
+          "old": "i",
+          "new": "rowIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line99"
+        },
+        {
+          "offset": 6299,
+          "end": 6300,
+          "old": "i",
+          "new": "rowIndex",
+          "scope": "local:Shop_HandleSellItemListMessage:line99"
+        },
+        {
+          "offset": 6303,
+          "end": 6304,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 6306,
+          "end": 6309,
+          "old": "b8c",
+          "new": "visibleRowCount",
+          "scope": "field:O.b8c"
+        },
+        {
+          "offset": 6340,
+          "end": 6341,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 6343,
+          "end": 6346,
+          "old": "p90",
+          "new": "rowIconBuffers",
+          "scope": "field:O.p90"
+        },
+        {
+          "offset": 6357,
+          "end": 6358,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 6360,
+          "end": 6363,
+          "old": "p90",
+          "new": "rowIconBuffers",
+          "scope": "field:O.p90"
+        },
+        {
+          "offset": 6395,
+          "end": 6396,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        },
+        {
+          "offset": 6398,
+          "end": 6401,
+          "old": "p94",
+          "new": "rowIconTexture",
+          "scope": "field:O.p94"
+        },
+        {
+          "offset": 6469,
+          "end": 6470,
+          "old": "o",
+          "new": "window",
+          "scope": "param:Shop_HandleSellItemListMessage"
+        }
+      ],
+      "exact_forward_projection": true,
+      "exact_position_inverse": true
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "original": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+        "sha256": "4226da7c123978776543fb7e95ee7ec98729f3f097c46e0e3ef99bd088fec4ea",
+        "bytes": 5608
+      },
+      "root_output": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/scratch/ov008/Shop_DrawSubDisplayPreviewSprites.c",
+        "sha256": "b7bca25c393ccbb80ac33337e3fe925e82bfbb334b59d3bc3f131f2dff8ad7c6",
+        "bytes": 6882
+      },
+      "edits": 86,
+      "selected_bindings": 22,
+      "by_scope": {
+        "field:E8.b": 1,
+        "type": 6,
+        "field:S.h": 10,
+        "field:S.f6": 2,
+        "field:S.f8": 5,
+        "field:S.f11": 3,
+        "field:S.f12": 2,
+        "field:S.f13": 2,
+        "field:S.f14": 3,
+        "field:S.f48": 4,
+        "field:S.flag1": 3,
+        "field:G.p": 3,
+        "field:G.f10": 5,
+        "local:Shop_DrawSubDisplayPreviewSprites:line59": 8,
+        "local:Shop_DrawSubDisplayPreviewSprites:line60": 4,
+        "local:Shop_DrawSubDisplayPreviewSprites:line61": 4,
+        "local:Shop_DrawSubDisplayPreviewSprites:line62": 4,
+        "local:Shop_DrawSubDisplayPreviewSprites:line63": 7,
+        "local:Shop_DrawSubDisplayPreviewSprites:line65": 5,
+        "local:Shop_DrawSubDisplayPreviewSprites:line66": 5
+      },
+      "edits_by_original_offset": [
+        {
+          "offset": 56,
+          "end": 57,
+          "old": "b",
+          "new": "sprites",
+          "scope": "field:E8.b"
+        },
+        {
+          "offset": 61,
+          "end": 63,
+          "old": "E8",
+          "new": "ShopPreviewSpriteListAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 91,
+          "end": 92,
+          "old": "h",
+          "new": "selectedIngredientIds",
+          "scope": "field:S.h"
+        },
+        {
+          "offset": 105,
+          "end": 107,
+          "old": "f6",
+          "new": "recipeGroupId",
+          "scope": "field:S.f6"
+        },
+        {
+          "offset": 117,
+          "end": 119,
+          "old": "f8",
+          "new": "matchedItemId",
+          "scope": "field:S.f8"
+        },
+        {
+          "offset": 157,
+          "end": 160,
+          "old": "f11",
+          "new": "ingredientSlotCount",
+          "scope": "field:S.f11"
+        },
+        {
+          "offset": 169,
+          "end": 172,
+          "old": "f12",
+          "new": "selectedIngredientSlot",
+          "scope": "field:S.f12"
+        },
+        {
+          "offset": 181,
+          "end": 184,
+          "old": "f13",
+          "new": "matchedIndicatorGroup",
+          "scope": "field:S.f13"
+        },
+        {
+          "offset": 193,
+          "end": 196,
+          "old": "f14",
+          "new": "indicatorGroupMask",
+          "scope": "field:S.f14"
+        },
+        {
+          "offset": 246,
+          "end": 249,
+          "old": "f48",
+          "new": "previewYOffset",
+          "scope": "field:S.f48"
+        },
+        {
+          "offset": 306,
+          "end": 311,
+          "old": "flag1",
+          "new": "showMatchIndicators",
+          "scope": "field:S.flag1"
+        },
+        {
+          "offset": 319,
+          "end": 320,
+          "old": "S",
+          "new": "ShopRecipePreviewAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 348,
+          "end": 349,
+          "old": "p",
+          "new": "recipeRuntime",
+          "scope": "field:G.p"
+        },
+        {
+          "offset": 375,
+          "end": 378,
+          "old": "f10",
+          "new": "blinkPhase",
+          "scope": "field:G.f10"
+        },
+        {
+          "offset": 382,
+          "end": 383,
+          "old": "G",
+          "new": "ShopPreviewGlobalAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 393,
+          "end": 394,
+          "old": "S",
+          "new": "ShopRecipePreviewAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 425,
+          "end": 426,
+          "old": "G",
+          "new": "ShopPreviewGlobalAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1030,
+          "end": 1032,
+          "old": "E8",
+          "new": "ShopPreviewSpriteListAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1250,
+          "end": 1251,
+          "old": "t",
+          "new": "indicatorSpriteIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line59"
+        },
+        {
+          "offset": 1261,
+          "end": 1262,
+          "old": "k",
+          "new": "selectedSpriteIndexOffset",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line60"
+        },
+        {
+          "offset": 1272,
+          "end": 1273,
+          "old": "m",
+          "new": "indicatorYOffset",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line61"
+        },
+        {
+          "offset": 1283,
+          "end": 1286,
+          "old": "idx",
+          "new": "slotSpriteIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line62"
+        },
+        {
+          "offset": 1296,
+          "end": 1297,
+          "old": "v",
+          "new": "paletteOverride",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line63"
+        },
+        {
+          "offset": 1319,
+          "end": 1321,
+          "old": "kb",
+          "new": "groupCode",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line65"
+        },
+        {
+          "offset": 1331,
+          "end": 1333,
+          "old": "mb",
+          "new": "groupIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line66"
+        },
+        {
+          "offset": 1425,
+          "end": 1426,
+          "old": "k",
+          "new": "selectedSpriteIndexOffset",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line60"
+        },
+        {
+          "offset": 1564,
+          "end": 1567,
+          "old": "f12",
+          "new": "selectedIngredientSlot",
+          "scope": "field:S.f12"
+        },
+        {
+          "offset": 1579,
+          "end": 1580,
+          "old": "k",
+          "new": "selectedSpriteIndexOffset",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line60"
+        },
+        {
+          "offset": 1596,
+          "end": 1599,
+          "old": "idx",
+          "new": "slotSpriteIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line62"
+        },
+        {
+          "offset": 1610,
+          "end": 1611,
+          "old": "k",
+          "new": "selectedSpriteIndexOffset",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line60"
+        },
+        {
+          "offset": 1654,
+          "end": 1657,
+          "old": "idx",
+          "new": "slotSpriteIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line62"
+        },
+        {
+          "offset": 1699,
+          "end": 1704,
+          "old": "flag1",
+          "new": "showMatchIndicators",
+          "scope": "field:S.flag1"
+        },
+        {
+          "offset": 1715,
+          "end": 1716,
+          "old": "h",
+          "new": "selectedIngredientIds",
+          "scope": "field:S.h"
+        },
+        {
+          "offset": 1736,
+          "end": 1737,
+          "old": "v",
+          "new": "paletteOverride",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line63"
+        },
+        {
+          "offset": 1764,
+          "end": 1765,
+          "old": "v",
+          "new": "paletteOverride",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line63"
+        },
+        {
+          "offset": 1818,
+          "end": 1821,
+          "old": "idx",
+          "new": "slotSpriteIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line62"
+        },
+        {
+          "offset": 1849,
+          "end": 1850,
+          "old": "v",
+          "new": "paletteOverride",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line63"
+        },
+        {
+          "offset": 1885,
+          "end": 1886,
+          "old": "m",
+          "new": "indicatorYOffset",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line61"
+        },
+        {
+          "offset": 1945,
+          "end": 1946,
+          "old": "v",
+          "new": "paletteOverride",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line63"
+        },
+        {
+          "offset": 1973,
+          "end": 1974,
+          "old": "v",
+          "new": "paletteOverride",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line63"
+        },
+        {
+          "offset": 1996,
+          "end": 1998,
+          "old": "f8",
+          "new": "matchedItemId",
+          "scope": "field:S.f8"
+        },
+        {
+          "offset": 2021,
+          "end": 2024,
+          "old": "f14",
+          "new": "indicatorGroupMask",
+          "scope": "field:S.f14"
+        },
+        {
+          "offset": 2051,
+          "end": 2052,
+          "old": "m",
+          "new": "indicatorYOffset",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line61"
+        },
+        {
+          "offset": 2138,
+          "end": 2139,
+          "old": "m",
+          "new": "indicatorYOffset",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line61"
+        },
+        {
+          "offset": 2154,
+          "end": 2155,
+          "old": "v",
+          "new": "paletteOverride",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line63"
+        },
+        {
+          "offset": 2222,
+          "end": 2225,
+          "old": "f11",
+          "new": "ingredientSlotCount",
+          "scope": "field:S.f11"
+        },
+        {
+          "offset": 2246,
+          "end": 2251,
+          "old": "flag1",
+          "new": "showMatchIndicators",
+          "scope": "field:S.flag1"
+        },
+        {
+          "offset": 2296,
+          "end": 2299,
+          "old": "f11",
+          "new": "ingredientSlotCount",
+          "scope": "field:S.f11"
+        },
+        {
+          "offset": 2337,
+          "end": 2339,
+          "old": "f8",
+          "new": "matchedItemId",
+          "scope": "field:S.f8"
+        },
+        {
+          "offset": 2399,
+          "end": 2400,
+          "old": "h",
+          "new": "selectedIngredientIds",
+          "scope": "field:S.h"
+        },
+        {
+          "offset": 2463,
+          "end": 2464,
+          "old": "h",
+          "new": "selectedIngredientIds",
+          "scope": "field:S.h"
+        },
+        {
+          "offset": 2527,
+          "end": 2528,
+          "old": "h",
+          "new": "selectedIngredientIds",
+          "scope": "field:S.h"
+        },
+        {
+          "offset": 2633,
+          "end": 2635,
+          "old": "f8",
+          "new": "matchedItemId",
+          "scope": "field:S.f8"
+        },
+        {
+          "offset": 2666,
+          "end": 2667,
+          "old": "h",
+          "new": "selectedIngredientIds",
+          "scope": "field:S.h"
+        },
+        {
+          "offset": 2705,
+          "end": 2706,
+          "old": "h",
+          "new": "selectedIngredientIds",
+          "scope": "field:S.h"
+        },
+        {
+          "offset": 2785,
+          "end": 2786,
+          "old": "h",
+          "new": "selectedIngredientIds",
+          "scope": "field:S.h"
+        },
+        {
+          "offset": 2946,
+          "end": 2947,
+          "old": "h",
+          "new": "selectedIngredientIds",
+          "scope": "field:S.h"
+        },
+        {
+          "offset": 2985,
+          "end": 2986,
+          "old": "h",
+          "new": "selectedIngredientIds",
+          "scope": "field:S.h"
+        },
+        {
+          "offset": 3264,
+          "end": 3267,
+          "old": "f14",
+          "new": "indicatorGroupMask",
+          "scope": "field:S.f14"
+        },
+        {
+          "offset": 3503,
+          "end": 3505,
+          "old": "f6",
+          "new": "recipeGroupId",
+          "scope": "field:S.f6"
+        },
+        {
+          "offset": 3605,
+          "end": 3606,
+          "old": "p",
+          "new": "recipeRuntime",
+          "scope": "field:G.p"
+        },
+        {
+          "offset": 3613,
+          "end": 3614,
+          "old": "p",
+          "new": "recipeRuntime",
+          "scope": "field:G.p"
+        },
+        {
+          "offset": 3921,
+          "end": 3923,
+          "old": "kb",
+          "new": "groupCode",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line65"
+        },
+        {
+          "offset": 3984,
+          "end": 3987,
+          "old": "f13",
+          "new": "matchedIndicatorGroup",
+          "scope": "field:S.f13"
+        },
+        {
+          "offset": 3991,
+          "end": 3993,
+          "old": "kb",
+          "new": "groupCode",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line65"
+        },
+        {
+          "offset": 4013,
+          "end": 4015,
+          "old": "mb",
+          "new": "groupIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line66"
+        },
+        {
+          "offset": 4018,
+          "end": 4020,
+          "old": "kb",
+          "new": "groupCode",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line65"
+        },
+        {
+          "offset": 4046,
+          "end": 4048,
+          "old": "mb",
+          "new": "groupIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line66"
+        },
+        {
+          "offset": 4092,
+          "end": 4094,
+          "old": "mb",
+          "new": "groupIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line66"
+        },
+        {
+          "offset": 4097,
+          "end": 4099,
+          "old": "kb",
+          "new": "groupCode",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line65"
+        },
+        {
+          "offset": 4125,
+          "end": 4127,
+          "old": "mb",
+          "new": "groupIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line66"
+        },
+        {
+          "offset": 4500,
+          "end": 4501,
+          "old": "t",
+          "new": "indicatorSpriteIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line59"
+        },
+        {
+          "offset": 4554,
+          "end": 4555,
+          "old": "t",
+          "new": "indicatorSpriteIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line59"
+        },
+        {
+          "offset": 4608,
+          "end": 4609,
+          "old": "t",
+          "new": "indicatorSpriteIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line59"
+        },
+        {
+          "offset": 4662,
+          "end": 4663,
+          "old": "t",
+          "new": "indicatorSpriteIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line59"
+        },
+        {
+          "offset": 4720,
+          "end": 4723,
+          "old": "f10",
+          "new": "blinkPhase",
+          "scope": "field:G.f10"
+        },
+        {
+          "offset": 4747,
+          "end": 4750,
+          "old": "f10",
+          "new": "blinkPhase",
+          "scope": "field:G.f10"
+        },
+        {
+          "offset": 4779,
+          "end": 4782,
+          "old": "f10",
+          "new": "blinkPhase",
+          "scope": "field:G.f10"
+        },
+        {
+          "offset": 4822,
+          "end": 4825,
+          "old": "f10",
+          "new": "blinkPhase",
+          "scope": "field:G.f10"
+        },
+        {
+          "offset": 4853,
+          "end": 4854,
+          "old": "t",
+          "new": "indicatorSpriteIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line59"
+        },
+        {
+          "offset": 4897,
+          "end": 4898,
+          "old": "t",
+          "new": "indicatorSpriteIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line59"
+        },
+        {
+          "offset": 5095,
+          "end": 5096,
+          "old": "t",
+          "new": "indicatorSpriteIndex",
+          "scope": "local:Shop_DrawSubDisplayPreviewSprites:line59"
+        },
+        {
+          "offset": 5146,
+          "end": 5149,
+          "old": "f48",
+          "new": "previewYOffset",
+          "scope": "field:S.f48"
+        },
+        {
+          "offset": 5332,
+          "end": 5335,
+          "old": "f48",
+          "new": "previewYOffset",
+          "scope": "field:S.f48"
+        },
+        {
+          "offset": 5423,
+          "end": 5426,
+          "old": "f48",
+          "new": "previewYOffset",
+          "scope": "field:S.f48"
+        },
+        {
+          "offset": 5466,
+          "end": 5468,
+          "old": "f8",
+          "new": "matchedItemId",
+          "scope": "field:S.f8"
+        }
+      ],
+      "exact_forward_projection": true,
+      "exact_position_inverse": true
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "original": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp-worktrees.noindex/naming/src/ov008/Shop_HandleRecipeGroupListMessage.c",
+        "sha256": "6bcf36c3436224d896e56dfd6f601a2397fc97b34b1deca0742126633433ec59",
+        "bytes": 6951
+      },
+      "root_output": {
+        "path": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/ov008_shop_ui_scope_01/root_native_map01_check/scratch/ov008/Shop_HandleRecipeGroupListMessage.c",
+        "sha256": "0dbd499ca8f2ab83b2cf3b74b008cbf9d0b44e44dbe359bee71b8b23f7a0a16e",
+        "bytes": 9059
+      },
+      "edits": 236,
+      "selected_bindings": 25,
+      "by_scope": {
+        "field:Y.p7c": 2,
+        "type": 23,
+        "field:X.h9e": 4,
+        "field:S.w80": 2,
+        "field:S.x88": 29,
+        "field:S.w": 30,
+        "field:Q.h4": 2,
+        "field:Q.h6": 2,
+        "field:Q.h8": 2,
+        "field:Q.ha": 2,
+        "param:Shop_HandleRecipeGroupListMessage": 75,
+        "local:Shop_HandleRecipeGroupListMessage:line68": 7,
+        "local:Shop_HandleRecipeGroupListMessage:line69": 3,
+        "local:Shop_HandleRecipeGroupListMessage:line70": 3,
+        "local:Shop_HandleRecipeGroupListMessage:line71": 32,
+        "local:Shop_HandleRecipeGroupListMessage:line72": 10,
+        "local:Shop_HandleRecipeGroupListMessage:line138": 2,
+        "local:Shop_HandleRecipeGroupListMessage:line139": 2,
+        "local:Shop_HandleRecipeGroupListMessage:line140": 2,
+        "local:Shop_HandleRecipeGroupListMessage:line141": 2
+      },
+      "edits_by_original_offset": [
+        {
+          "offset": 63,
+          "end": 66,
+          "old": "p7c",
+          "new": "contentWindow",
+          "scope": "field:Y.p7c"
+        },
+        {
+          "offset": 70,
+          "end": 71,
+          "old": "Y",
+          "new": "ShopRecipeListChildAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 117,
+          "end": 120,
+          "old": "h9e",
+          "new": "columnCount",
+          "scope": "field:X.h9e"
+        },
+        {
+          "offset": 226,
+          "end": 227,
+          "old": "X",
+          "new": "ShopRecipeListSelectionAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 289,
+          "end": 292,
+          "old": "w80",
+          "new": "helpWindow",
+          "scope": "field:S.w80"
+        },
+        {
+          "offset": 313,
+          "end": 314,
+          "old": "X",
+          "new": "ShopRecipeListSelectionAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 316,
+          "end": 319,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 329,
+          "end": 330,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 356,
+          "end": 357,
+          "old": "S",
+          "new": "ShopRecipeGroupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 392,
+          "end": 394,
+          "old": "h4",
+          "new": "x",
+          "scope": "field:Q.h4"
+        },
+        {
+          "offset": 400,
+          "end": 402,
+          "old": "h6",
+          "new": "y",
+          "scope": "field:Q.h6"
+        },
+        {
+          "offset": 408,
+          "end": 410,
+          "old": "h8",
+          "new": "width",
+          "scope": "field:Q.h8"
+        },
+        {
+          "offset": 416,
+          "end": 418,
+          "old": "ha",
+          "new": "height",
+          "scope": "field:Q.ha"
+        },
+        {
+          "offset": 422,
+          "end": 423,
+          "old": "Q",
+          "new": "ShopRecipeLayoutRectAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 454,
+          "end": 455,
+          "old": "T",
+          "new": "ShopRecipeGroupTransitionConfig",
+          "scope": "type"
+        },
+        {
+          "offset": 489,
+          "end": 490,
+          "old": "T",
+          "new": "ShopRecipeGroupTransitionConfig",
+          "scope": "type"
+        },
+        {
+          "offset": 650,
+          "end": 651,
+          "old": "Q",
+          "new": "ShopRecipeLayoutRectAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 739,
+          "end": 740,
+          "old": "S",
+          "new": "ShopRecipeGroupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 858,
+          "end": 859,
+          "old": "X",
+          "new": "ShopRecipeListSelectionAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 911,
+          "end": 912,
+          "old": "X",
+          "new": "ShopRecipeListSelectionAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 959,
+          "end": 960,
+          "old": "X",
+          "new": "ShopRecipeListSelectionAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1028,
+          "end": 1029,
+          "old": "S",
+          "new": "ShopRecipeGroupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1034,
+          "end": 1035,
+          "old": "T",
+          "new": "ShopRecipeGroupTransitionConfig",
+          "scope": "type"
+        },
+        {
+          "offset": 1068,
+          "end": 1069,
+          "old": "S",
+          "new": "ShopRecipeGroupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1275,
+          "end": 1276,
+          "old": "X",
+          "new": "ShopRecipeListSelectionAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1780,
+          "end": 1781,
+          "old": "S",
+          "new": "ShopRecipeGroupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1850,
+          "end": 1851,
+          "old": "S",
+          "new": "ShopRecipeGroupWindowAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1853,
+          "end": 1854,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 1861,
+          "end": 1862,
+          "old": "m",
+          "new": "message",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 1870,
+          "end": 1871,
+          "old": "Q",
+          "new": "ShopRecipeLayoutRectAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 1873,
+          "end": 1874,
+          "old": "q",
+          "new": "layoutRecord",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line68"
+        },
+        {
+          "offset": 1880,
+          "end": 1881,
+          "old": "T",
+          "new": "ShopRecipeGroupTransitionConfig",
+          "scope": "type"
+        },
+        {
+          "offset": 1882,
+          "end": 1883,
+          "old": "t",
+          "new": "transitions",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line69"
+        },
+        {
+          "offset": 1893,
+          "end": 1894,
+          "old": "r",
+          "new": "layoutHandle",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line70"
+        },
+        {
+          "offset": 1904,
+          "end": 1905,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 1915,
+          "end": 1916,
+          "old": "v",
+          "new": "listItemIndex",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line72"
+        },
+        {
+          "offset": 1931,
+          "end": 1932,
+          "old": "m",
+          "new": "message",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 1963,
+          "end": 1964,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 1999,
+          "end": 2000,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2030,
+          "end": 2031,
+          "old": "r",
+          "new": "layoutHandle",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line70"
+        },
+        {
+          "offset": 2063,
+          "end": 2064,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2085,
+          "end": 2086,
+          "old": "q",
+          "new": "layoutRecord",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line68"
+        },
+        {
+          "offset": 2121,
+          "end": 2122,
+          "old": "q",
+          "new": "layoutRecord",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line68"
+        },
+        {
+          "offset": 2152,
+          "end": 2153,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2158,
+          "end": 2159,
+          "old": "r",
+          "new": "layoutHandle",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line70"
+        },
+        {
+          "offset": 2164,
+          "end": 2165,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2200,
+          "end": 2201,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2203,
+          "end": 2204,
+          "old": "q",
+          "new": "layoutRecord",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line68"
+        },
+        {
+          "offset": 2206,
+          "end": 2208,
+          "old": "h4",
+          "new": "x",
+          "scope": "field:Q.h4"
+        },
+        {
+          "offset": 2210,
+          "end": 2211,
+          "old": "q",
+          "new": "layoutRecord",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line68"
+        },
+        {
+          "offset": 2213,
+          "end": 2215,
+          "old": "h6",
+          "new": "y",
+          "scope": "field:Q.h6"
+        },
+        {
+          "offset": 2217,
+          "end": 2218,
+          "old": "q",
+          "new": "layoutRecord",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line68"
+        },
+        {
+          "offset": 2220,
+          "end": 2222,
+          "old": "h8",
+          "new": "width",
+          "scope": "field:Q.h8"
+        },
+        {
+          "offset": 2224,
+          "end": 2225,
+          "old": "q",
+          "new": "layoutRecord",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line68"
+        },
+        {
+          "offset": 2227,
+          "end": 2229,
+          "old": "ha",
+          "new": "height",
+          "scope": "field:Q.ha"
+        },
+        {
+          "offset": 2240,
+          "end": 2241,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2243,
+          "end": 2246,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 2250,
+          "end": 2251,
+          "old": "X",
+          "new": "ShopRecipeListSelectionAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 2273,
+          "end": 2274,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2299,
+          "end": 2300,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2302,
+          "end": 2305,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 2326,
+          "end": 2327,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2329,
+          "end": 2332,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 2389,
+          "end": 2390,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2392,
+          "end": 2395,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 2413,
+          "end": 2414,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2416,
+          "end": 2419,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 2440,
+          "end": 2441,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 2446,
+          "end": 2447,
+          "old": "Y",
+          "new": "ShopRecipeListChildAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 2450,
+          "end": 2451,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2453,
+          "end": 2456,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 2459,
+          "end": 2462,
+          "old": "p7c",
+          "new": "contentWindow",
+          "scope": "field:Y.p7c"
+        },
+        {
+          "offset": 2493,
+          "end": 2494,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 2518,
+          "end": 2519,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2521,
+          "end": 2522,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 2552,
+          "end": 2553,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 2574,
+          "end": 2575,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2577,
+          "end": 2578,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 2608,
+          "end": 2609,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 2630,
+          "end": 2631,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2633,
+          "end": 2634,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 2664,
+          "end": 2665,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 2686,
+          "end": 2687,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2689,
+          "end": 2690,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 2720,
+          "end": 2721,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 2742,
+          "end": 2743,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2745,
+          "end": 2746,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 2776,
+          "end": 2777,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 2800,
+          "end": 2801,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2803,
+          "end": 2804,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 2834,
+          "end": 2835,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 2858,
+          "end": 2859,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2861,
+          "end": 2862,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 2892,
+          "end": 2893,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 2916,
+          "end": 2917,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2919,
+          "end": 2920,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 2950,
+          "end": 2951,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 2974,
+          "end": 2975,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 2977,
+          "end": 2978,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3008,
+          "end": 3009,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3032,
+          "end": 3033,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3035,
+          "end": 3036,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3066,
+          "end": 3067,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3091,
+          "end": 3092,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3094,
+          "end": 3095,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3126,
+          "end": 3127,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3151,
+          "end": 3152,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3154,
+          "end": 3155,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3186,
+          "end": 3187,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3211,
+          "end": 3212,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3214,
+          "end": 3215,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3246,
+          "end": 3247,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3271,
+          "end": 3272,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3274,
+          "end": 3275,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3306,
+          "end": 3307,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3331,
+          "end": 3332,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3334,
+          "end": 3335,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3366,
+          "end": 3367,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3391,
+          "end": 3392,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3394,
+          "end": 3395,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3426,
+          "end": 3427,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3451,
+          "end": 3452,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3454,
+          "end": 3455,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3486,
+          "end": 3487,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3511,
+          "end": 3512,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3514,
+          "end": 3515,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3546,
+          "end": 3547,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3571,
+          "end": 3572,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3574,
+          "end": 3575,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3606,
+          "end": 3607,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3631,
+          "end": 3632,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3634,
+          "end": 3635,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3666,
+          "end": 3667,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3691,
+          "end": 3692,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3694,
+          "end": 3695,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3726,
+          "end": 3727,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3751,
+          "end": 3752,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3754,
+          "end": 3755,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3786,
+          "end": 3787,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3811,
+          "end": 3812,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3814,
+          "end": 3815,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3846,
+          "end": 3847,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3871,
+          "end": 3872,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3874,
+          "end": 3875,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3906,
+          "end": 3907,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3931,
+          "end": 3932,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3934,
+          "end": 3935,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 3966,
+          "end": 3967,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 3991,
+          "end": 3992,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 3994,
+          "end": 3995,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 4026,
+          "end": 4027,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 4051,
+          "end": 4052,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 4054,
+          "end": 4055,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 4086,
+          "end": 4087,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 4111,
+          "end": 4112,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 4114,
+          "end": 4115,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 4146,
+          "end": 4147,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 4171,
+          "end": 4172,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 4174,
+          "end": 4175,
+          "old": "w",
+          "new": "rowElements",
+          "scope": "field:S.w"
+        },
+        {
+          "offset": 4206,
+          "end": 4207,
+          "old": "y",
+          "new": "contentWindow",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line71"
+        },
+        {
+          "offset": 4258,
+          "end": 4259,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 4261,
+          "end": 4264,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 4320,
+          "end": 4321,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 4323,
+          "end": 4326,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 4328,
+          "end": 4329,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 4361,
+          "end": 4362,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 4364,
+          "end": 4367,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 4395,
+          "end": 4396,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 4398,
+          "end": 4401,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 4435,
+          "end": 4436,
+          "old": "t",
+          "new": "transitions",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line69"
+        },
+        {
+          "offset": 4507,
+          "end": 4508,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 4511,
+          "end": 4512,
+          "old": "t",
+          "new": "transitions",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line69"
+        },
+        {
+          "offset": 4538,
+          "end": 4539,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 4650,
+          "end": 4651,
+          "old": "X",
+          "new": "ShopRecipeListSelectionAccess",
+          "scope": "type"
+        },
+        {
+          "offset": 4653,
+          "end": 4654,
+          "old": "x",
+          "new": "list",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line138"
+        },
+        {
+          "offset": 4657,
+          "end": 4658,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 4660,
+          "end": 4663,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 4681,
+          "end": 4682,
+          "old": "a",
+          "new": "pressedKeys",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line139"
+        },
+        {
+          "offset": 4719,
+          "end": 4720,
+          "old": "b",
+          "new": "repeatKeys",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line140"
+        },
+        {
+          "offset": 4756,
+          "end": 4757,
+          "old": "c",
+          "new": "heldKeys",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line141"
+        },
+        {
+          "offset": 4806,
+          "end": 4807,
+          "old": "x",
+          "new": "list",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line138"
+        },
+        {
+          "offset": 4809,
+          "end": 4810,
+          "old": "a",
+          "new": "pressedKeys",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line139"
+        },
+        {
+          "offset": 4812,
+          "end": 4813,
+          "old": "b",
+          "new": "repeatKeys",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line140"
+        },
+        {
+          "offset": 4815,
+          "end": 4816,
+          "old": "c",
+          "new": "heldKeys",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line141"
+        },
+        {
+          "offset": 4891,
+          "end": 4892,
+          "old": "m",
+          "new": "message",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 4936,
+          "end": 4937,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 4939,
+          "end": 4942,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 4967,
+          "end": 4968,
+          "old": "v",
+          "new": "listItemIndex",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line72"
+        },
+        {
+          "offset": 5011,
+          "end": 5012,
+          "old": "v",
+          "new": "listItemIndex",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line72"
+        },
+        {
+          "offset": 5015,
+          "end": 5016,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5018,
+          "end": 5021,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 5023,
+          "end": 5026,
+          "old": "h9e",
+          "new": "columnCount",
+          "scope": "field:X.h9e"
+        },
+        {
+          "offset": 5030,
+          "end": 5031,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5033,
+          "end": 5036,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 5044,
+          "end": 5045,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5047,
+          "end": 5050,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 5060,
+          "end": 5061,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5063,
+          "end": 5066,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 5074,
+          "end": 5075,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5077,
+          "end": 5080,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 5126,
+          "end": 5127,
+          "old": "v",
+          "new": "listItemIndex",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line72"
+        },
+        {
+          "offset": 5145,
+          "end": 5146,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5148,
+          "end": 5151,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 5176,
+          "end": 5177,
+          "old": "v",
+          "new": "listItemIndex",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line72"
+        },
+        {
+          "offset": 5220,
+          "end": 5221,
+          "old": "v",
+          "new": "listItemIndex",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line72"
+        },
+        {
+          "offset": 5224,
+          "end": 5225,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5227,
+          "end": 5230,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 5232,
+          "end": 5235,
+          "old": "h9e",
+          "new": "columnCount",
+          "scope": "field:X.h9e"
+        },
+        {
+          "offset": 5238,
+          "end": 5239,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5241,
+          "end": 5244,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 5253,
+          "end": 5254,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5256,
+          "end": 5259,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 5267,
+          "end": 5268,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5270,
+          "end": 5273,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 5319,
+          "end": 5320,
+          "old": "v",
+          "new": "listItemIndex",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line72"
+        },
+        {
+          "offset": 5444,
+          "end": 5445,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5447,
+          "end": 5450,
+          "old": "w80",
+          "new": "helpWindow",
+          "scope": "field:S.w80"
+        },
+        {
+          "offset": 5608,
+          "end": 5609,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5611,
+          "end": 5614,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 5639,
+          "end": 5640,
+          "old": "v",
+          "new": "listItemIndex",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line72"
+        },
+        {
+          "offset": 5683,
+          "end": 5684,
+          "old": "v",
+          "new": "listItemIndex",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line72"
+        },
+        {
+          "offset": 5687,
+          "end": 5688,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5690,
+          "end": 5693,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 5695,
+          "end": 5698,
+          "old": "h9e",
+          "new": "columnCount",
+          "scope": "field:X.h9e"
+        },
+        {
+          "offset": 5702,
+          "end": 5703,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5705,
+          "end": 5708,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 5716,
+          "end": 5717,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5719,
+          "end": 5722,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 5732,
+          "end": 5733,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5735,
+          "end": 5738,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 5746,
+          "end": 5747,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 5749,
+          "end": 5752,
+          "old": "x88",
+          "new": "list",
+          "scope": "field:S.x88"
+        },
+        {
+          "offset": 5831,
+          "end": 5832,
+          "old": "v",
+          "new": "listItemIndex",
+          "scope": "local:Shop_HandleRecipeGroupListMessage:line72"
+        },
+        {
+          "offset": 6691,
+          "end": 6692,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 6756,
+          "end": 6757,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        },
+        {
+          "offset": 6922,
+          "end": 6923,
+          "old": "s",
+          "new": "window",
+          "scope": "param:Shop_HandleRecipeGroupListMessage"
+        }
+      ],
+      "exact_forward_projection": true,
+      "exact_position_inverse": true
+    }
+  ],
+  "selected134": 134,
+  "retained255": 255,
+  "two_macro_cast_type_tokens": 2,
+  "identifier_only_nonidentifier_bytes_exact": true,
+  "method": "Independent original-source lexical block variable resolution, exact record-member declarations and expression view/cast typing; no author validator or rebind imports.",
+  "author_validator_rebind_compiler_native_cache_Git_production_actions": 0
+}

@@ -1,0 +1,50 @@
+{
+  "status": "EXACT134_SCOPE_REQUEST_PENDING_INDEPENDENT_EARLY_AND_ROOT_CHECK",
+  "map": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/map.tsv",
+    "sha256": "ec599e7c0f53e54bdfdcb016c0dacd33a7efe0d98fcafcba9843a2768ccc51ba",
+    "bytes": 33509
+  },
+  "initial_sources": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/initial_capture.json",
+    "sha256": "fe73cd1afe3775b8c92c30041d27799d28582b3bf6e8c501df15433e09f65621",
+    "bytes": 3378
+  },
+  "plan": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/semantic_plan.json",
+    "sha256": "e907bb72912a0ccdfa184406b1a427b77f07691257daa99a18cb085e8904777a",
+    "bytes": 50796
+  },
+  "source_ROM": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/source_ROM_and_ABI.json",
+    "sha256": "87fdfb56f65d52ccf6bd6cbb482ff3c2fa43c8ccd21a7aaca8d34270ed1a9a10",
+    "bytes": 266617
+  },
+  "fields": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/field_spans.json",
+    "sha256": "093bf8dede8913e955e7961eb45de416b36e3ddedf596909ab1f36db753988a3",
+    "bytes": 63049
+  },
+  "macros": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/macro_capture_plan.json",
+    "sha256": "16288d4974cdebfa1cdd51cb95d4d8acf6e2720cc29d14554b46f5445f278625",
+    "bytes": 1279
+  },
+  "retained": {
+    "path": "build/research/names/naming-pass1/ov008_shop_ui_scope_01/author_review8/retained_observations.json",
+    "sha256": "3cbe4a4aaa4fa98c8f5c0afd487cf3b75d792ef567d3c19c54daf8e0d8cfd22b",
+    "bytes": 84604
+  },
+  "selected_owners": [
+    "Shop_RunRecipeSelectionMenu",
+    "Shop_DrawSubDisplayPreviewSprites",
+    "Shop_HandleSellItemListMessage",
+    "Shop_HandleRecipeGroupListMessage"
+  ],
+  "requirements": [
+    "Use exact134 map and four unchanged native source preimages; types/fields/macros need same-binding closure.",
+    "Native registered source of support BuildRecipeGroupList is.s; no dormant C match claim.",
+    "No author compiler/rebind/native actions. Actual Root receipt/log/scratch pins will be bound only after they exist.",
+    "Final author enclosure and independent final review require actual Root four-file token/AST/native proof and identifier reconstruction/inverse."
+  ]
+}

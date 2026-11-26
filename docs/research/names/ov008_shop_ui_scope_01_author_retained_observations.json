@@ -1,0 +1,1799 @@
+{
+  "status": "ALL389_OBSERVATIONS_ACCOUNTED134_SELECTED255_RETAINED",
+  "retained": [
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Obj.pad",
+      "old": "pad",
+      "type": "u8[12]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:W.pad",
+      "old": "pad",
+      "type": "u8[128]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:W.pad84",
+      "old": "pad84",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:V.pad",
+      "old": "pad",
+      "type": "u8[132]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:V.f84_0",
+      "old": "f84_0",
+      "type": "u8",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:V.pad85",
+      "old": "pad85",
+      "type": "u8[71]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:V2.pad",
+      "old": "pad",
+      "type": "u8[124]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:V2.w80",
+      "old": "w80",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ev.pad1",
+      "old": "pad1",
+      "type": "u8",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ev.h6",
+      "old": "h6",
+      "type": "u16",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ent.pad",
+      "old": "pad",
+      "type": "u16",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:Ent.w4",
+      "old": "w4",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.state",
+      "old": "state",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.pad4",
+      "old": "pad4",
+      "type": "u8[5904]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.pad1716",
+      "old": "pad1716",
+      "type": "u8",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.pad1718",
+      "old": "pad1718",
+      "type": "u8[410]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.flag18b2",
+      "old": "flag18b2",
+      "type": "u8",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.pad18b9",
+      "old": "pad18b9",
+      "type": "u8",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "field:D.pad18be",
+      "old": "pad18be",
+      "type": "u16",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Msg_LoadGroup",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Msg_LoadGroup",
+      "old": "b",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Msg_LoadGroup",
+      "old": "c",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Sound_HasCommonBank",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Sound_RequestCommonBanks",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Sound_FinishCommonBankLoads",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:ResourceHeap_Alloc",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:ResourceHeap_Alloc",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:MI_CpuFill8",
+      "old": "p",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:MI_CpuFill8",
+      "old": "v",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:MI_CpuFill8",
+      "old": "n",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:UiObj_Create",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:UiObj_Create",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:UiObj_Create",
+      "old": "fn",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:UiObj_Create",
+      "old": "d",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_BuildRecipeGroupList",
+      "old": "w",
+      "type": "W *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:SaveData_GetFlag",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:MenuTransition_Start",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:MenuTransition_Start",
+      "old": "o",
+      "type": "Obj *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_SetPreviewRecipeGroup",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:MenuText_ShowModalMessage",
+      "old": "o",
+      "type": "Obj *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:MenuText_ShowModalMessage",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:MenuText_ShowModalMessage",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:MenuText_ShowModalMessage",
+      "old": "c",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:MenuText_ShowModalMessage",
+      "old": "d",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:MenuText_ShowModalMessage",
+      "old": "e",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:UiObj_SetHitTestEnabled",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:UiObj_SetHitTestEnabled",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:UiObj_TestRegistryAbsence",
+      "old": "p",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:UiObj_RequestDestroy",
+      "old": "p",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_BeginSubDisplayPreviewTransition",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_0210cc20",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_0210ce48",
+      "old": "p",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_0210ce48",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_0210ce64",
+      "old": "p",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_0210ce64",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:ItemSelect_CreateWindow",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:ItemSelect_CreateWindow",
+      "old": "p",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_UpdateRecipeIngredientSelectability",
+      "old": "p",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_0210cd6c",
+      "old": "p",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_0210cd6c",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_0210cc30",
+      "old": "p",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_SetPreviewIngredientSlot",
+      "old": "a",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:ItemSelect_TryConsumeResult",
+      "old": "p",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:ItemSelect_TryConsumeResult",
+      "old": "ev",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_RequestWindowDestroyAndWait",
+      "old": "p",
+      "type": "void **",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_RequestWindowDestroyAndWait",
+      "old": "o",
+      "type": "Obj *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_CloseItemSelector",
+      "old": "o",
+      "type": "Obj *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_CloseItemSelector",
+      "old": "h",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_GetPreviewIngredientBySlot",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_SetPreviewIngredient",
+      "old": "p",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_SetPreviewIngredient",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:MenuText_OpenMessageWindow",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:MenuText_OpenMessageWindow",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:MenuText_OpenMessageWindow",
+      "old": "c",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:MenuText_OpenMessageWindow",
+      "old": "d",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_WaitForChoiceConfirmation",
+      "old": "o",
+      "type": "Obj *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_WaitForChoiceConfirmation",
+      "old": "h",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Obj_GetStateById",
+      "old": "h",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Obj_DestroyById",
+      "old": "h",
+      "type": "u32 *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:SaveData_SetFlag",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:SaveData_SetFlag",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_02101ba0",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_02101bb0",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:ItemInfo_SetItem",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_020f2088",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_020f2088",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_0210a534",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_0210a534",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_0204bb00",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_0204bb00",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Text_SetPrimaryArgument",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Sound_PlayMenuExtEffect",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_020535b4",
+      "old": "h",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_020535b4",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_020535b4",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_02053e10",
+      "old": "h",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_02053e10",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:UiObj_ShowTree",
+      "old": "p",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:func_0204bce8",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:UiTextPanel_GetTouchStateById",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Sound_PlayMenuEffect",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:MsgGroup_Unload",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Sound_UnloadCommonBanks",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_RunRecipeMenuExitSequence",
+      "old": "o",
+      "type": "Obj *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:ResourceHeap_Free",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:ResourceHeap_Free",
+      "old": "p",
+      "type": "u8 *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_RunRecipeSelectionMenu",
+      "old": "i",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "param:Shop_RunRecipeSelectionMenu",
+      "old": "a",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line130",
+      "old": "buf",
+      "type": "u8[136]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line139",
+      "old": "sp08",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line141",
+      "old": "t",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "local:Shop_RunRecipeSelectionMenu:line144",
+      "old": "flag",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "macro",
+      "old": "ENT",
+      "type": "",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_RunRecipeSelectionMenu",
+      "scope": "macro",
+      "old": "G",
+      "type": "",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:T16.h",
+      "old": "h",
+      "type": "u16[8]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:W.pad",
+      "old": "pad",
+      "type": "u8[8]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:W.lo",
+      "old": "lo",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:W.hi",
+      "old": "hi",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:P.pad",
+      "old": "pad",
+      "type": "u8[4]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:R.pad",
+      "old": "pad",
+      "type": "u8[20]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:R.f14",
+      "old": "f14",
+      "type": "u8 *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "type",
+      "old": "R",
+      "type": "struct R",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.pad",
+      "old": "pad",
+      "type": "u8[36]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.sub24",
+      "old": "sub24",
+      "type": "u8[88]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.pad7c",
+      "old": "pad7c",
+      "type": "u8[4]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.f80",
+      "old": "f80",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.pad84",
+      "old": "pad84",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.pad8d",
+      "old": "pad8d",
+      "type": "u8[3]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.h9c",
+      "old": "h9c",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.ha0",
+      "old": "ha0",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.hb4",
+      "old": "hb4",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.hb8",
+      "old": "hb8",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.hbc",
+      "old": "hbc",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.hc0",
+      "old": "hc0",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.wc4",
+      "old": "wc4",
+      "type": "W *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.hc8",
+      "old": "hc8",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.hcc",
+      "old": "hcc",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:O.subd0",
+      "old": "subd0",
+      "type": "u8[1]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.pad",
+      "old": "pad",
+      "type": "u8[412]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.f19c",
+      "old": "f19c",
+      "type": "u8",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.pad1",
+      "old": "pad1",
+      "type": "u8",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:Q.pad2",
+      "old": "pad2",
+      "type": "u8[34]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:G.a",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:X.pad",
+      "old": "pad",
+      "type": "u8[158]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:X.pad1",
+      "old": "pad1",
+      "type": "u8[2]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:X.sa2",
+      "old": "sa2",
+      "type": "s16",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:X.sa4",
+      "old": "sa4",
+      "type": "s16",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:X.sa6",
+      "old": "sa6",
+      "type": "s16",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "field:X.sa8",
+      "old": "sa8",
+      "type": "s16",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleSellItemListMessage",
+      "scope": "local:Shop_HandleSellItemListMessage:line106",
+      "old": "k",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:E8.a",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.pad_a",
+      "old": "pad_a",
+      "type": "u8[6]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f10",
+      "old": "f10",
+      "type": "u8",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f15",
+      "old": "f15",
+      "type": "u8",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.pad_16",
+      "old": "pad_16",
+      "type": "u8[50]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.pad_4a",
+      "old": "pad_4a",
+      "type": "u8[2]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.f4c",
+      "old": "f4c",
+      "type": "u8",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:S.flag0",
+      "old": "flag0",
+      "type": "u8",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "field:G.pad",
+      "old": "pad",
+      "type": "u8[12]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:SubOam_ClearRange",
+      "old": "a",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:SubOam_ClearRange",
+      "old": "b",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MenuGraphics_DrawSubSprites",
+      "old": "a",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MenuGraphics_DrawSubSprites",
+      "old": "p",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MenuGraphics_DrawSubSprites",
+      "old": "b",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MenuGraphics_DrawSubSprites",
+      "old": "c",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MenuGraphics_DrawSubSprites",
+      "old": "d",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MenuGraphics_DrawSubSprites",
+      "old": "e",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MenuGraphics_DrawSubSprites",
+      "old": "f",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MenuGraphics_DrawSubSprites",
+      "old": "g",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MenuGraphics_DrawSubSpriteRange",
+      "old": "p",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MenuGraphics_DrawSubSpriteRange",
+      "old": "a",
+      "type": "u8",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MenuGraphics_DrawSubSpriteRange",
+      "old": "b",
+      "type": "s8",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MenuGraphics_DrawSubSpriteRange",
+      "old": "c",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MenuGraphics_DrawSubSpriteRange",
+      "old": "d",
+      "type": "s16",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MenuGraphics_DrawSubSpriteRange",
+      "old": "e",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MenuGraphics_DrawSubSpriteRange",
+      "old": "f",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MenuGraphics_DrawSubSpriteRange",
+      "old": "g",
+      "type": "s8",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:func_020cb60c",
+      "old": "v",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MI_CpuFill8",
+      "old": "p",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MI_CpuFill8",
+      "old": "v",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:MI_CpuFill8",
+      "old": "n",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:Shop_GetRecipeSlotIndicatorGroup",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "param:Shop_GetRecipeSlotIndicatorGroup",
+      "old": "b",
+      "type": "u8",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "local:Shop_DrawSubDisplayPreviewSprites:line57",
+      "old": "i",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "local:Shop_DrawSubDisplayPreviewSprites:line58",
+      "old": "j",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "local:Shop_DrawSubDisplayPreviewSprites:line64",
+      "old": "ka",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "local:Shop_DrawSubDisplayPreviewSprites:line67",
+      "old": "kc",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "local:Shop_DrawSubDisplayPreviewSprites:line68",
+      "old": "buf",
+      "type": "u8[8]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "macro",
+      "old": "B",
+      "type": "",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "macro",
+      "old": "C",
+      "type": "",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "macro",
+      "old": "G40",
+      "type": "",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_DrawSubDisplayPreviewSprites",
+      "scope": "macro",
+      "old": "TAB",
+      "type": "",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Y.pad",
+      "old": "pad",
+      "type": "u8[124]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:X.pad",
+      "old": "pad",
+      "type": "u8[158]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:X.pada0",
+      "old": "pada0",
+      "type": "u8[2]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:X.ha2",
+      "old": "ha2",
+      "type": "s16",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:X.ha4",
+      "old": "ha4",
+      "type": "s16",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:X.ha6",
+      "old": "ha6",
+      "type": "s16",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:X.ha8",
+      "old": "ha8",
+      "type": "s16",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:X.padaa",
+      "old": "padaa",
+      "type": "u8[26]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:X.fc4",
+      "old": "fc4",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:S.pad",
+      "old": "pad",
+      "type": "u8[36]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:S.x",
+      "old": "x",
+      "type": "u8[92]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:S.pad84",
+      "old": "pad84",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:S.x100",
+      "old": "x100",
+      "type": "u8[4]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:Q.pad",
+      "old": "pad",
+      "type": "u8[4]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "field:T.h",
+      "old": "h",
+      "type": "u16[8]",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:func_020b18dc",
+      "old": "a",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:func_020b18dc",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiElements_BuildFromLayout",
+      "old": "a",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiElements_BuildFromLayout",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiElements_BuildFromLayout",
+      "old": "c",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiElements_BuildFromLayout",
+      "old": "d",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiObj_SetRect",
+      "old": "s",
+      "type": "S *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiObj_SetRect",
+      "old": "a",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiObj_SetRect",
+      "old": "b",
+      "type": "s32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiObj_SetRect",
+      "old": "c",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiObj_SetRect",
+      "old": "d",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiElement_FindById",
+      "old": "a",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiElement_FindById",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiObj_SetHitTestEnabled",
+      "old": "x",
+      "type": "X *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiObj_SetHitTestEnabled",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiList_SetItemDrawCallback",
+      "old": "x",
+      "type": "X *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiList_SetItemDrawCallback",
+      "old": "f",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiList_InitHitRects",
+      "old": "x",
+      "type": "X *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiList_InitHitRects",
+      "old": "a",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiList_InitHitRects",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiList_InitHitRects",
+      "old": "c",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiObj_ConfigureTransitions",
+      "old": "s",
+      "type": "S *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiObj_ConfigureTransitions",
+      "old": "t",
+      "type": "T *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiObj_ShowTree",
+      "old": "s",
+      "type": "S *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:Sound_PlayMenuEffect",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiList_HandleInput",
+      "old": "x",
+      "type": "X *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiList_HandleInput",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiList_HandleInput",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiList_HandleInput",
+      "old": "c",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiList_HandleInput",
+      "old": "d",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:Shop_RequestRecipeGroupHelpRefresh",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:Shop_SetPreviewRecipeGroup",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:SaveData_GetFlag",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiTextPanel_SetGroupOffset",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiTextPanel_SetGroupOffset",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiTextPanel_SetGroupOffset",
+      "old": "c",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiTextPanel_Show",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiTextPanel_Show",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiTextPanel_Show",
+      "old": "c",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiTextPanel_Show",
+      "old": "d",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiTextPanel_SetNormalBrightnessById",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiTextPanel_SetNormalBrightnessById",
+      "old": "b",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:HitRects_Register",
+      "old": "a",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:HitRects_Unregister",
+      "old": "a",
+      "type": "void *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:UiTextPanel_HideById",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:Stub_ReturnZero",
+      "old": "s",
+      "type": "S *",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "param:Stub_ReturnZero",
+      "old": "a",
+      "type": "u32",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    },
+    {
+      "owner": "Shop_HandleRecipeGroupListMessage",
+      "scope": "macro",
+      "old": "G",
+      "type": "",
+      "reason": "Retain original raw/unused/foreign-prototype or mixed-phase identity. No inferred policy,enum,partial-array,coindexed-gap,unproved sprite/asset taxonomy or ABI repair."
+    }
+  ],
+  "observed_count": 389,
+  "selected": 134,
+  "associated_tags": 0,
+  "limits": [
+    "Main a/i/t and other mixed-phase carriers remain raw.",
+    "Draw buf[8] uses a5-byte prefix with3 uninitialized bytes; whole-array role is held.",
+    "Raw event values,status0/1/2/3 meanings,partial/coindexed spans and all unproved flag or sprite-asset roles remain.",
+    "Same raw field names in separate private views are not globally unified."
+  ]
+}
