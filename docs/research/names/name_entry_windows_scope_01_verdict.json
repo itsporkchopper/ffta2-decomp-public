@@ -1,0 +1,18 @@
+{
+  "status": "PASS",
+  "accepted_map_sha256": "49cbdf0e7f3c44734d89aef1eeebaa44e670c01bf786c5c971b97df2a7caa95b",
+  "author_map_sha256": "1aa54963b24e641e90bf5c39be5df80584488e7b38f73e9fa832605f0b4588e5",
+  "root_scratch_receipt_sha256": "e8b4c7b30071dead5057b92d55f0b0795e925a7640b708fe92a4b11dddcdef05",
+  "original_root_scratch_receipt_sha256": "3864c5c23d1e463dbf44dabfc5a58f0cfe05167454043c77b151a2745af661d9",
+  "projection_proofs_sha256": "7584fc92c47f933fb6173279bdabc9fc37e867fc155ec60c63fe174f24d27288",
+  "reason_precision_sha256": "f8530e409a4c44193ca71e59db06e0c65862f83399a9081cc44d0e5ceec9d33f",
+  "author_message_carrier_precision_sha256": "8541027ee681d9e3780d4100d7a5705ada4395694fab332bcc48d96d919cf4cb",
+  "primary_bindings": 89,
+  "separate_tags": 15,
+  "whole_fields": 40,
+  "owners": 4,
+  "exact_identifier_edits": 442,
+  "fixes": "Two evidence cells only; all executable tuples/order/count unchanged.",
+  "source_mutations": false,
+  "compiler_native_replay": false
+}

@@ -1,0 +1,90 @@
+function_symbol	scope	old	new	evidence
+NameEntry_HandleKeyboardWindowMessage	type	C	NameEntryKeyboardListView	Child obtained from element zero payload and passed to UiList APIs; prefix through +0xc7 only; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleKeyboardWindowMessage	type	O	NameEntryKeyboardWindowView	Window receiver passed unchanged to rectangle, transition and tree APIs; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleKeyboardWindowMessage	type	M	NameEntryKeyboardMessageView	Dispatch word id and original argument carriers; pointer-valued arg may also carry integer event codes; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleKeyboardWindowMessage	type	P	NameEntryLayoutRectView	Layout builder result consumed as signed x/y and unsigned width/height; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleKeyboardWindowMessage	type	T	NameEntryTransitionStorage	Full sixteen-byte transition copy passed by address; two eight-byte descriptors; stride bytes 7 and 15 remain unclassified; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleKeyboardWindowMessage	field:M.id	id	messageId	Switch discriminant for handler message dispatch; whole declared s32 at +0x0 size 0x4
+NameEntry_HandleKeyboardWindowMessage	field:P.h4	h4	x	Forwarded in this order to UiObj_SetRect; preserve caller prototype and all narrowing; whole declared s16 at +0x4 size 0x2
+NameEntry_HandleKeyboardWindowMessage	field:P.h6	h6	y	Forwarded in this order to UiObj_SetRect; preserve caller prototype and all narrowing; whole declared s16 at +0x6 size 0x2
+NameEntry_HandleKeyboardWindowMessage	field:P.h8	h8	width	Forwarded in this order to UiObj_SetRect; preserve caller prototype and all narrowing; whole declared u16 at +0x8 size 0x2
+NameEntry_HandleKeyboardWindowMessage	field:P.ha	ha	height	Forwarded in this order to UiObj_SetRect; preserve caller prototype and all narrowing; whole declared u16 at +0xa size 0x2
+NameEntry_HandleKeyboardWindowMessage	field:T.h	h	descriptorStorage	Whole assigned transition record; no new descriptor type or classified stride bytes; whole declared u16[8] at +0x0 size 0x10
+NameEntry_HandleKeyboardWindowMessage	param:NameEntry_HandleKeyboardWindowMessage	o	window	Original window receiver; no new null guard or ownership assumption
+NameEntry_HandleKeyboardWindowMessage	param:func_sel	o	window	Original window receiver; no new null guard or ownership assumption
+NameEntry_HandleKeyboardWindowMessage	param:NameEntry_HandleKeyboardWindowMessage	m	message	Original message receiver and dispatch; ABI and carrier types unchanged
+NameEntry_HandleKeyboardWindowMessage	param:func_sel	x	layoutResourceId	Forwarded unchanged to UiElements_BuildFromLayout with fixed layout selector
+NameEntry_HandleKeyboardWindowMessage	type	A	NameEntryKeyboardInitArgs	Message-one argument view; original byte fields and signed/u32 operands unchanged; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleKeyboardWindowMessage	field:C.w	w	width	Added to composed list origin to calculate corresponding end coordinate; whole declared u16 at +0x20 size 0x2
+NameEntry_HandleKeyboardWindowMessage	field:C.h	h	height	Added to composed list origin to calculate corresponding end coordinate; whole declared u16 at +0x22 size 0x2
+NameEntry_HandleKeyboardWindowMessage	field:O.b87	b87	visibleRowCount	Assigned directly from the corresponding UiList_GetVisible count API; column count is the event-index divisor; whole declared u8 at +0x87 size 0x1
+NameEntry_HandleKeyboardWindowMessage	field:O.b88	b88	visibleColumnCount	Assigned directly from the corresponding UiList_GetVisible count API; column count is the event-index divisor; whole declared u8 at +0x88 size 0x1
+NameEntry_HandleKeyboardWindowMessage	field:O.wa0	wa0	messageRecipient	Copied from init argument and forwarded unchanged to UiObj_CallHandler; opaque recipient key, no pooled handle or uniqueness claim; whole declared u32 at +0xa0 size 0x4
+NameEntry_HandleKeyboardWindowMessage	field:O.wa4	wa4	listOriginX	Stores window.x plus child.x; no coordinate-space or clipping guarantee; whole declared s32 at +0xa4 size 0x4
+NameEntry_HandleKeyboardWindowMessage	field:O.wa8	wa8	listOriginY	Stores window.y plus child.y; no coordinate-space or clipping guarantee; whole declared s32 at +0xa8 size 0x4
+NameEntry_HandleKeyboardWindowMessage	field:O.wac	wac	listEndX	Stores listOriginX plus unsigned child width; no coordinate-space or clipping guarantee; whole declared s32 at +0xac size 0x4
+NameEntry_HandleKeyboardWindowMessage	field:O.wb0	wb0	listEndY	Stores listOriginY plus unsigned child height; no coordinate-space or clipping guarantee; whole declared s32 at +0xb0 size 0x4
+NameEntry_HandleKeyboardWindowMessage	field:A.b1	b1	gridLayout	Passed to NameEntry_SetKeyboardGridLayout; whole declared u8 at +0x1 size 0x1
+NameEntry_HandleKeyboardWindowMessage	field:A.b2	b2	gridVariant	Passed to NameEntry_SetKeyboardGridVariant; whole declared u8 at +0x2 size 0x1
+NameEntry_HandleKeyboardWindowMessage	field:A.w4	w4	focusRow	First coordinate passed to NameEntry_SetKeyboardFocus; event path derives the same coordinate by division by visible columns; whole declared s32 at +0x4 size 0x4
+NameEntry_HandleKeyboardWindowMessage	field:A.w8	w8	focusColumn	Second coordinate passed to NameEntry_SetKeyboardFocus; event path derives the same coordinate by remainder; whole declared s32 at +0x8 size 0x4
+NameEntry_HandleKeyboardWindowMessage	field:A.wc	wc	layoutResourceId	Forwarded as layout-builder resource identifier for selector 0xb; whole declared u32 at +0xc size 0x4
+NameEntry_HandleKeyboardWindowMessage	field:A.w10	w10	messageRecipient	Stored unchanged and used as UiObj_CallHandler first operand; opaque key; whole declared u32 at +0x10 size 0x4
+NameEntry_HandleKeyboardWindowMessage	field:M.w8	w8	cellIndex	Only read in message13 events0x8000/0x8001; divided/remaindered by visibleColumnCount; no range or nonnegative guarantee; whole declared s32 at +0x8 size 0x4
+NameEntry_HandleKeyboardWindowMessage	local:NameEntry_HandleKeyboardWindowMessage:line110	a	initArgs	Message-one argument pointer; event-code use of message.arg remains unchanged
+NameEntry_HandleKeyboardWindowMessage	local:NameEntry_HandleKeyboardWindowMessage:line111	p	layoutRect	Layout builder return used for rectangle components
+NameEntry_HandleKeyboardWindowMessage	local:NameEntry_HandleKeyboardWindowMessage:line112	t	transitions	Full transition record automatic copy
+NameEntry_HandleKeyboardWindowMessage	local:NameEntry_HandleKeyboardWindowMessage:line113	buf	outgoingMessage	Existing three-s32 message array; code0x12 initializes only words0/1 and leaves word2 uninitialized
+NameEntry_HandleKeyboardWindowMessage	local:NameEntry_HandleKeyboardWindowMessage:line114	q	focusRow	Signed event cellIndex / promoted visibleColumnCount
+NameEntry_HandleKeyboardWindowMessage	local:NameEntry_HandleKeyboardWindowMessage:line114	r	focusColumn	Signed event cellIndex % promoted visibleColumnCount
+NameEntry_HandleKeyboardWindowMessage	local:NameEntry_HandleKeyboardWindowMessage:line162	dv	columnCount	Promoted u8 visible-column count divisor; original zero/range behavior unchanged
+NameEntry_HandleKeyboardWindowMessage	local:NameEntry_HandleKeyboardWindowMessage:line163	v	cellIndex	Raw signed message event value used for division and remainder
+NameEntry_HandleKeyboardWindowMessage	local:NameEntry_HandleKeyboardWindowMessage:line176	dv	columnCount	Same role in the separate0x8001 block; independently scoped declaration
+NameEntry_HandleKeyboardWindowMessage	local:NameEntry_HandleKeyboardWindowMessage:line177	v	cellIndex	Same role in the separate0x8001 block; independently scoped declaration
+NameEntry_HandleTextSlotsMessage	type	O	NameEntryTextSlotsWindowView	Window receiver passed unchanged to rectangle, transition and tree APIs; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleTextSlotsMessage	type	M	NameEntryTextSlotsMessageView	Per-file message view with s32 dispatch id and A * initialization argument; this handler does not use arg as an integer event code; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleTextSlotsMessage	type	P	NameEntryLayoutRectView	Layout builder result consumed as signed x/y and unsigned width/height; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleTextSlotsMessage	type	T	NameEntryTransitionStorage	Full sixteen-byte transition copy passed by address; two eight-byte descriptors; stride bytes 7 and 15 remain unclassified; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleTextSlotsMessage	field:M.id	id	messageId	Switch discriminant for handler message dispatch; whole declared s32 at +0x0 size 0x4
+NameEntry_HandleTextSlotsMessage	field:P.h4	h4	x	Forwarded in this order to UiObj_SetRect; preserve caller prototype and all narrowing; whole declared s16 at +0x4 size 0x2
+NameEntry_HandleTextSlotsMessage	field:P.h6	h6	y	Forwarded in this order to UiObj_SetRect; preserve caller prototype and all narrowing; whole declared s16 at +0x6 size 0x2
+NameEntry_HandleTextSlotsMessage	field:P.h8	h8	width	Forwarded in this order to UiObj_SetRect; preserve caller prototype and all narrowing; whole declared u16 at +0x8 size 0x2
+NameEntry_HandleTextSlotsMessage	field:P.ha	ha	height	Forwarded in this order to UiObj_SetRect; preserve caller prototype and all narrowing; whole declared u16 at +0xa size 0x2
+NameEntry_HandleTextSlotsMessage	field:T.h	h	descriptorStorage	Whole assigned transition record; no new descriptor type or classified stride bytes; whole declared u16[8] at +0x0 size 0x10
+NameEntry_HandleTextSlotsMessage	param:NameEntry_HandleTextSlotsMessage	o	window	Original window receiver; no new null guard or ownership assumption
+NameEntry_HandleTextSlotsMessage	param:func_sel	o	window	Original window receiver; no new null guard or ownership assumption
+NameEntry_HandleTextSlotsMessage	param:NameEntry_HandleTextSlotsMessage	m	message	Original message receiver and dispatch; ABI and carrier types unchanged
+NameEntry_HandleTextSlotsMessage	param:func_sel	x	layoutResourceId	Forwarded unchanged to UiElements_BuildFromLayout with fixed layout selector
+NameEntry_HandleTextSlotsMessage	type	A	NameEntryTextSlotsInitArgs	Message-one argument view with raw mode byte, layout resource operand and opaque u32 context carrier; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleTextSlotsMessage	field:A.w4	w4	layoutResourceId	Forwarded with existing signed-to-u32 conversion to layout-builder resource operand for selector0xf; whole declared s32 at +0x4 size 0x4
+NameEntry_HandleTextSlotsMessage	field:O.b86	b86	textSlotCount	Set to nine for raw modes0/1; drives grid count, nine-entry clear and saved-text loop; unsupported modes unchanged; whole declared u8 at +0x86 size 0x1
+NameEntry_HandleTextSlotsMessage	field:O.h90	h90	textSlots	All nine declared entries addressed in initialization Text_Copy loop; no claim beyond this18-byte array; whole declared u16[9] at +0x90 size 0x12
+NameEntry_HandleTextSlotsMessage	field:O.wb4	wb4	textSlotList	Element0xc payload used unchanged by UiList grid/callback/hit-rectangle APIs; whole declared u8 * at +0xb4 size 0x4
+NameEntry_HandleTextSlotsMessage	local:NameEntry_HandleTextSlotsMessage:line80	a	initArgs	Message-one argument pointer
+NameEntry_HandleTextSlotsMessage	local:NameEntry_HandleTextSlotsMessage:line81	p	layoutRect	Layout builder return used for signed coordinates and unsigned dimensions
+NameEntry_HandleTextSlotsMessage	local:NameEntry_HandleTextSlotsMessage:line82	t	transitions	Whole sixteen-byte automatic transition copy
+NameEntry_HandleTextSlotsMessage	local:NameEntry_HandleTextSlotsMessage:line83	src	savedText	Raw mode0/1 select metadata+0x2c/+0x18; loop copies nonzero source bytes without assigning text domain
+NameEntry_HandleTextSlotsMessage	local:NameEntry_HandleTextSlotsMessage:line85	buf	characterText	Existing two-byte local with copied byte and zero second byte passed to NameEntry_WriteCharacter; anonymous member names remain raw
+NameEntry_HandleLayout0WindowMessage	type	O	NameEntryLayout0WindowView	Declared window prefix through its original signed bitfields; raw access at+0x84 remains outside declared prefix; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleLayout0WindowMessage	type	T	NameEntryTransitionStorage	Whole sixteen-byte transition copy; stride bytes7/15 remain unclassified; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleLayout0WindowMessage	field:T.a	a	descriptorStorage	Whole assigned transition record; no byte classification or new extent; whole declared u16[8] at +0x0 size 0x10
+NameEntry_HandleLayout0WindowMessage	local:NameEntry_HandleLayout0WindowMessage:line18	x	layoutRect	Layout builder result; signed16 at+4/+6 and u16 at+8/+a forwarded to SetRect
+NameEntry_HandleLayout0WindowMessage	local:NameEntry_HandleLayout0WindowMessage:line19	t	transitions	Full sixteen-byte local copy passed to transition API
+NameEntry_HandleLayout0WindowMessage	local:NameEntry_HandleLayout0WindowMessage:line20	id	layoutResourceId	Message word2 forwarded to layout-builder resource operand with selector0
+NameEntry_HandleLayout10WindowMessage	type	O	NameEntryLayout10WindowView	Window receiver passed unchanged to rectangle, transition and tree APIs; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleLayout10WindowMessage	type	M	NameEntryLayout10MessageView	Per-file message view of three s32 words: dispatch id, raw initialization carrier and layout-resource operand; no pointer-valued argument member; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleLayout10WindowMessage	type	P	NameEntryLayoutRectView	Layout builder result consumed as signed x/y and unsigned width/height; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleLayout10WindowMessage	type	T	NameEntryTransitionStorage	Full sixteen-byte transition copy passed by address; two eight-byte descriptors; stride bytes 7 and 15 remain unclassified; private declared access view, preserves every member and unknown byte; not an allocation-size claim
+NameEntry_HandleLayout10WindowMessage	field:M.id	id	messageId	Switch discriminant for handler message dispatch; whole declared s32 at +0x0 size 0x4
+NameEntry_HandleLayout10WindowMessage	field:P.h4	h4	x	Forwarded in this order to UiObj_SetRect; preserve caller prototype and all narrowing; whole declared s16 at +0x4 size 0x2
+NameEntry_HandleLayout10WindowMessage	field:P.h6	h6	y	Forwarded in this order to UiObj_SetRect; preserve caller prototype and all narrowing; whole declared s16 at +0x6 size 0x2
+NameEntry_HandleLayout10WindowMessage	field:P.h8	h8	width	Forwarded in this order to UiObj_SetRect; preserve caller prototype and all narrowing; whole declared u16 at +0x8 size 0x2
+NameEntry_HandleLayout10WindowMessage	field:P.ha	ha	height	Forwarded in this order to UiObj_SetRect; preserve caller prototype and all narrowing; whole declared u16 at +0xa size 0x2
+NameEntry_HandleLayout10WindowMessage	field:T.h	h	descriptorStorage	Whole assigned transition record; no new descriptor type or classified stride bytes; whole declared u16[8] at +0x0 size 0x10
+NameEntry_HandleLayout10WindowMessage	param:NameEntry_HandleLayout10WindowMessage	o	window	Original window receiver; no new null guard or ownership assumption
+NameEntry_HandleLayout10WindowMessage	param:func_sel	o	window	Original window receiver; no new null guard or ownership assumption
+NameEntry_HandleLayout10WindowMessage	param:NameEntry_HandleLayout10WindowMessage	m	message	Original message receiver and dispatch; ABI and carrier types unchanged
+NameEntry_HandleLayout10WindowMessage	param:func_sel	x	layoutResourceId	Forwarded unchanged to UiElements_BuildFromLayout with fixed layout selector
+NameEntry_HandleLayout10WindowMessage	field:M.w8	w8	layoutResourceId	Message-one third word forwarded through existing conversion to layout-builder resource operand for selector0xa; whole declared s32 at +0x8 size 0x4
+NameEntry_HandleLayout10WindowMessage	local:NameEntry_HandleLayout10WindowMessage:line50	p	layoutRect	Layout builder return used for rectangle fields
+NameEntry_HandleLayout10WindowMessage	local:NameEntry_HandleLayout10WindowMessage:line51	t	transitions	Full sixteen-byte local transition copy

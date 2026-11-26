@@ -818,3 +818,10 @@ The ROM build at `a03963f3` matches the original byte for byte. The gate
 verified 25 source hashes, eight function extents and 425 data exports.
 The scoped inventory counted 10,660 primary bindings across 68 maps.
 [Combined ROM verification](overlay_script_scope_01_full_gate.json)
+
+Four Name Entry handlers gained 89 scoped names. The keyboard and text
+slot handlers now identify their message inputs, UI element groups and
+layout indices. The two passive layout handlers identify their rectangles
+and transition storage. The scope check reproduced all 442 identifier
+edits and matched all four functions. [Scope map](name_entry_windows_scope_01_map.tsv)
+[Application receipt](name_entry_windows_scope_01_root_apply.json)

@@ -1,0 +1,26 @@
+{
+  "exit_code": 0,
+  "reviewed_map_sha256": "49cbdf0e7f3c44734d89aef1eeebaa44e670c01bf786c5c971b97df2a7caa95b",
+  "verdict_sha256": "26eef73a57605fe0c82bdf498152cb7100fa589d691b7d1624952bc23ed3b798",
+  "preceding_receipt_sha256": "e8b4c7b30071dead5057b92d55f0b0795e925a7640b708fe92a4b11dddcdef05",
+  "originals": {
+    "src/ov012/NameEntry_HandleKeyboardWindowMessage.c": "04e66746ef55ad53dbae37871a090dbd7af723b0ae5c4729233cac0da3efd558",
+    "src/ov012/NameEntry_HandleTextSlotsMessage.c": "3be3e60968e25647e3d8beb16bb9a0272af51fa2321efe479bf0667a7bf920f1",
+    "src/ov012/NameEntry_HandleLayout0WindowMessage.c": "8e5b118f7005ef79a2e9883ba201b3f2cf27d8096ed8af61bd52459231948462",
+    "src/ov012/NameEntry_HandleLayout10WindowMessage.c": "60353f784137192556677a2304579d0901438c7970fd56e84d5d5ca92d050842"
+  },
+  "scratch": {
+    "ov012/NameEntry_HandleKeyboardWindowMessage.c": "a1543038cdac09c0122058e75d9ded2a1db431572f82b209bbff27f127454a94",
+    "ov012/NameEntry_HandleLayout0WindowMessage.c": "9ed0ae93012acfa0797ba55586c0e23a0bcff385029224acf3996b5fe2ab850f",
+    "ov012/NameEntry_HandleLayout10WindowMessage.c": "1d6c4a859bf17a6f7b9d75ba50bc3cd7b6edab2bb82b9c96a4fbfeec2fe46a30",
+    "ov012/NameEntry_HandleTextSlotsMessage.c": "07d5d275f152d85c2c79f31676f826ddea2c386b231d451ddc71a8c0a6d8e210"
+  },
+  "scratch_dir": "/Users/jocole/misc-repos/ffta2-decomp/build/research/names/naming-pass1/main_ui_effects_round_01/name_entry_scope_root_apply/scratch",
+  "sources": {
+    "src/ov012/NameEntry_HandleKeyboardWindowMessage.c": "a1543038cdac09c0122058e75d9ded2a1db431572f82b209bbff27f127454a94",
+    "src/ov012/NameEntry_HandleLayout0WindowMessage.c": "9ed0ae93012acfa0797ba55586c0e23a0bcff385029224acf3996b5fe2ab850f",
+    "src/ov012/NameEntry_HandleLayout10WindowMessage.c": "1d6c4a859bf17a6f7b9d75ba50bc3cd7b6edab2bb82b9c96a4fbfeec2fe46a30",
+    "src/ov012/NameEntry_HandleTextSlotsMessage.c": "07d5d275f152d85c2c79f31676f826ddea2c386b231d451ddc71a8c0a6d8e210"
+  },
+  "log_sha256": "dd7478eef40519a92ba3d55b2f3a78afc61d1062405cd84f39f721f61381c35d"
+}
