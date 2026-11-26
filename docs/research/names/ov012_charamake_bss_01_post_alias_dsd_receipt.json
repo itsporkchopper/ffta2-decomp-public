@@ -1,0 +1,15 @@
+{
+  "status": "PASS_POST_ALIAS_DSD",
+  "head": "74756120c117475e0afd3f8e9392f846066b7dfc",
+  "table_sha256": "33d0994a60c17464813b79199836da1127d5211f64697c9d360774964509c5be",
+  "objects": 77,
+  "normalized_relocations": 480,
+  "only_symbol_spelling_changed_in": [
+    "CharaMake_GetOrCreateState.o",
+    "CharaMake_ReleaseState.o",
+    "CharaMake_StateStep.o",
+    "_dsd_gap@ov012_2.o"
+  ],
+  "storage_geometry_and_bytes_exact": true,
+  "configuration_writes": 0
+}
