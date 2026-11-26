@@ -3,26 +3,26 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main 4fcaafbf. Party Menu's 30 function names landed with 48
-native sources and 30 linked function bounds. Full gate a8d9ba92
-passed direct ROM comparison. Two investigated functions remain
-unnamed, and OV011 has 191 anonymous functions in total.
+Latest main 965ca6bf. Party Menu scope229 landed with 16 exact source
+hashes, 1450 identifier edits, six associated tags and direct ROM
+equality (gate 04fe7ee0). All 30 recent function bounds and all 18
+OV011 data exports were also rechecked (15e6161e).
 
-CharaMake's pointer split and alias landed at 74756120. Gate 26b7d581
-verified three affected sources and all 26 OV012 data exports. The
-unknown four-byte tail has its own anonymous label.
+This pass landed 31 symbols and 229 scoped bindings. CharaMake's
+pointer and four-byte anonymous tail landed at 74756120 (26b7d581).
+Party Menu30 landed at 4fcaafbf (a8d9ba92), with 48 matched sources.
+Two investigated Party Menu functions are still unnamed.
 
-Party Menu scope229 is reviewed and applied across 16 source files.
-All match natively. The mutually verified 1450 identifier edits include
-six associated tags. There are 108 audited field spans and a documented
-phase-dependent message slot. Full ROM verification is pending.
+Main has 3637/9959 named symbols, 3612 registry entries, 3227
+canonical rows (3132 accepts, 95 historical drops), and 8299 scoped
+bindings across 49 maps. All 7626 functions and 1508502 code bytes
+match. Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
 
-With that scope queued: 3637/9959 named symbols, 3612 registry entries,
-3227 canonical rows (3132 accepts, 95 historical drops), and 8299
-scoped bindings across 49 maps. The 17 anonymous OV011 data owners
-are in metadata investigation.
+OV011 data research has all 17 linked bounds and qualified uses pinned,
+including exact first-tranche metadata 5b154868 and roster 773b74ce.
+Ten initialized candidates and a separate 60-byte callback table are
+in source investigation. Current consumer briefs are under
+ov011_party_data_recon_01/. The existing bt_status hold is preserved.
 
-All 7626 functions and 1508502 code bytes match the latest landed ROM.
-Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.
 Root owns native checks, Git, config, caches, and docs. Investigators
 write ignored evidence.

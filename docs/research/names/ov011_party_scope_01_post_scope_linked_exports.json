@@ -1,0 +1,214 @@
+{
+  "status": "PASS_EXACT_LINKED_FUNCTION_AND_DATA_EXPORTS",
+  "head": "965ca6bf0999a130b2a81aadcc987eab33aee690",
+  "prior_functions_sha256": "a8d9ba923a75c738d0f04b5ed1530a8df8791cb20c5068ec42bcb44a806cfee7",
+  "prior_data_sha256": "fc480bdaae16441aacf799b5c3bd9cb55432bd058593020ec418e745b522b839",
+  "function_exports": {
+    "MenuSpritePalette_CopyBuffer": [
+      "02142c84",
+      "000000d0",
+      "N"
+    ],
+    "MenuSpritePalette_PollTintTask": [
+      "02141014",
+      "00000038",
+      "N"
+    ],
+    "MenuSprites_UpdateTask": [
+      "02143930",
+      "00000028",
+      "N"
+    ],
+    "PartyMenu_ApplyAbilitySlotSelection": [
+      "02137e28",
+      "0000011c",
+      "N"
+    ],
+    "PartyMenu_AreItemInfoTextTransfersComplete": [
+      "02141574",
+      "00000018",
+      "N"
+    ],
+    "PartyMenu_BeginListMessage": [
+      "02134d94",
+      "0000007c",
+      "N"
+    ],
+    "PartyMenu_BuildGroupedUnitEntries": [
+      "0213ec38",
+      "00000480",
+      "N"
+    ],
+    "PartyMenu_CopySelectedUnitToRoster": [
+      "02140700",
+      "00000078",
+      "N"
+    ],
+    "PartyMenu_CycleDisplayedAbilityGroup": [
+      "021378d8",
+      "00000128",
+      "N"
+    ],
+    "PartyMenu_FindBankedListTouchHit": [
+      "0213ac3c",
+      "00000060",
+      "N"
+    ],
+    "PartyMenu_FindEntryAtTile": [
+      "0213e7b4",
+      "00000048",
+      "N"
+    ],
+    "PartyMenu_HandleAbilityGroupListMessage": [
+      "0213b864",
+      "00000394",
+      "N"
+    ],
+    "PartyMenu_InitConfiguredWindow": [
+      "02134744",
+      "00000184",
+      "N"
+    ],
+    "PartyMenu_LayoutBankTabs": [
+      "0213a9d4",
+      "00000268",
+      "N"
+    ],
+    "PartyMenu_OpenActionMessageWindow": [
+      "0213f408",
+      "00000284",
+      "N"
+    ],
+    "PartyMenu_PollChoiceTaskState": [
+      "0213f68c",
+      "000000f0",
+      "N"
+    ],
+    "PartyMenu_PollCommandSelectionWindow": [
+      "0213f77c",
+      "00000514",
+      "N"
+    ],
+    "PartyMenu_PreviewStoredEquipmentItem": [
+      "02133f08",
+      "00000070",
+      "N"
+    ],
+    "PartyMenu_ProcessPreviewListInput": [
+      "021383ac",
+      "000001b0",
+      "N"
+    ],
+    "PartyMenu_ProcessUnitGridReorderInput": [
+      "02140ab4",
+      "00000270",
+      "N"
+    ],
+    "PartyMenu_ReconcileEquipmentCounts": [
+      "02140d90",
+      "000000ec",
+      "N"
+    ],
+    "PartyMenu_RefreshItemLearningPreview": [
+      "02136d0c",
+      "0000038c",
+      "N"
+    ],
+    "PartyMenu_SetActionRequestCode": [
+      "02133138",
+      "00000008",
+      "N"
+    ],
+    "PartyMenu_SetEquipmentWindowParameters": [
+      "02133d0c",
+      "0000000c",
+      "N"
+    ],
+    "PartyMenu_ShowMessagePanel": [
+      "0213d3b8",
+      "00000034",
+      "N"
+    ],
+    "PartyMenu_ShowWindowAndChildren": [
+      "021345f4",
+      "00000044",
+      "N"
+    ],
+    "PartyMenu_UpdateAuxiliaryItemPanels": [
+      "021349b0",
+      "0000003c",
+      "N"
+    ],
+    "PartyMenu_UpdateChoiceAvailability": [
+      "0213dec0",
+      "000002b8",
+      "N"
+    ],
+    "PartyMenu_UpdateComparisonItemAndHelp": [
+      "021355d4",
+      "000000ac",
+      "N"
+    ],
+    "PartyMenu_UpdateTextPanel": [
+      "0213d3ec",
+      "0000005c",
+      "N"
+    ]
+  },
+  "data_exports": {
+    "data_ov011_02143bb0": [
+      "02143bb0 00000010 N data_ov011_02143bb0"
+    ],
+    "data_ov011_02143bc0": [
+      "02143bc0 00000010 N data_ov011_02143bc0"
+    ],
+    "data_ov011_02143bd0": [
+      "02143bd0 00000010 N data_ov011_02143bd0"
+    ],
+    "data_ov011_02143be0": [
+      "02143be0 00000010 N data_ov011_02143be0"
+    ],
+    "data_ov011_02143bf0": [
+      "02143bf0 00000010 N data_ov011_02143bf0"
+    ],
+    "data_ov011_02143c00": [
+      "02143c00 0000003c N data_ov011_02143c00"
+    ],
+    "data_ov011_02143c40": [
+      "02143c40 0000000c N data_ov011_02143c40"
+    ],
+    "data_ov011_02143c4c": [
+      "02143c4c 00000014 N data_ov011_02143c4c"
+    ],
+    "data_ov011_02143c60": [
+      "02143c60 00000008 N data_ov011_02143c60"
+    ],
+    "data_ov011_02143c68": [
+      "02143c68 00000010 N data_ov011_02143c68"
+    ],
+    "data_ov011_02143c78": [
+      "02143c78 0000000c N data_ov011_02143c78"
+    ],
+    "data_ov011_02143c84": [
+      "02143c84 0000000c N data_ov011_02143c84"
+    ],
+    "data_ov011_02143c90": [
+      "02143c90 00000010 N data_ov011_02143c90"
+    ],
+    "data_ov011_02143ca8": [
+      "02143ca8 00000024 N data_ov011_02143ca8"
+    ],
+    "data_ov011_02143ccc": [
+      "02143ccc 0000012c N data_ov011_02143ccc"
+    ],
+    "data_ov011_02143df8": [
+      "02143df8 00000004 N data_ov011_02143df8"
+    ],
+    "data_ov011_02143dfc": [
+      "02143dfc 00000024 N data_ov011_02143dfc"
+    ],
+    "gPartyMenu": [
+      "02143ca0 00000008 N gPartyMenu"
+    ]
+  }
+}

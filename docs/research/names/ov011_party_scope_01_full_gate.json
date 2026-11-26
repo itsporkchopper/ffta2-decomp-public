@@ -1,0 +1,36 @@
+{
+  "main": "965ca6bf0999a130b2a81aadcc987eab33aee690",
+  "baseline": "4fcaafbfe0c952c1a115ba40f7b599f82fa58666",
+  "land_session": 78906,
+  "land_exit": 0,
+  "byte_cmp_exit": 0,
+  "rom_sha1": "7ec7646c527be6af87e3c7ab0ed454f952842001",
+  "link_seconds": 42,
+  "functions_matched": 7626,
+  "matched_code_bytes": 1508502,
+  "source_pins": {
+    "src/ov011/PartyMenu_ApplyAbilityGroupSelection.c": "f1cc8de443df2f0c321a51c76b2169320c1a9e8a38bf702b4a0f32e7f77a70fe",
+    "src/ov011/PartyMenu_BuildAbilityRows.c": "8764e99c7b2e5ef68926722203eb1a662e05fbfdd5b9590b261a823137c2ccee",
+    "src/ov011/PartyMenu_CreateContext.c": "ccd8245eb9d7d3a4d4055b03f812bd3fcdb428bddf823d5a3031ce54f975aa45",
+    "src/ov011/PartyMenu_FreeContext.c": "4a1e317df15081dda0dc6217319611df5f42060d2358bfe02bbc1816d6ba1de8",
+    "src/ov011/PartyMenu_GetAbilityGroupSelector.c": "d3ed852d2822396140997d9c56a9af79d23eb59f0e60ea4a3f9e9b651b949310",
+    "src/ov011/PartyMenu_GetSelectedEntry.c": "0fee041760814399e5aa8f5e860f1b93dcd7789da8725a1652e4efe1c8df153f",
+    "src/ov011/PartyMenu_GetSlotObject.c": "978abc34bc9786265c04990f9c387535c6fa7681ebd23de140da1845b91bb79f",
+    "src/ov011/PartyMenu_HandleBankedListMessage.c": "6186cf4a139bb924e83ff3d945d6ccc5891768fd53b9cf8e5097762fd6b9bf48",
+    "src/ov011/PartyMenu_HandleEquipmentMessage.c": "2af702166259495d068c9819fed1846173f8f8308db4df35d220e7482e24df49",
+    "src/ov011/PartyMenu_HandleListMessage.c": "c48cbab4f9ae9eebe95710881e9f177766201305dc0b7736d7e558059ac18f7a",
+    "src/ov011/PartyMenu_HandlePreviewListMessage.c": "f20eaa160c1eced6823b9d64175eb715ec218e9abb5751b003f680aec78c275a",
+    "src/ov011/PartyMenu_PollWindowInput.c": "ee1cdc3ddbce12d414d3977ddc46af3e95e84514911bc52cea7f018f798b9dbd",
+    "src/ov011/PartyMenu_PreviewEquipmentItem.c": "bf1af5bb880bf7823cdbc65d9b6aa2884994f323c967b4db481917014787be9b",
+    "src/ov011/PartyMenu_PreviewEquipmentSelection.c": "a1e4e233676516be7a0e143663279b6ed4001bda6ec7a973de2cfb66485a2905",
+    "src/ov011/PartyMenu_ProcessTask.c": "ece4e4843068312fbae7e68a8c328cecfa2354e127eb6b19fd2eaa3f899d0c03",
+    "src/ov011/PartyMenu_ProcessViewRequest.c": "d15c4c7a169944476ebdd4ed73784d0e6668d4ce1edff7ba3f8eec23592022c5"
+  },
+  "function_exports": {},
+  "data_exports": {},
+  "input_pins": {
+    "build/research/names/naming-pass1/ov011_party_scope_01/root_apply/receipt.json": "37473488a05fedaebff7d50100a106c626590592ee5b560a0c7181499e9cfcc3"
+  },
+  "log": "/Users/jocole/misc-repos/ffta2-decomp-land-20261125-202841.log",
+  "log_sha256": "9b77c31382e3ea9d2a6f5008333c533f0251d696012935d19df608b4dad1907e"
+}

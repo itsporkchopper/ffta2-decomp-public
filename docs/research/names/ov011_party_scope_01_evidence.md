@@ -21,3 +21,10 @@ physical slot in a separate phase. The per-file name describes the
 message writes and constructor read.
 [Phase qualification](ov011_party_scope_01_author_phase_precision_phase_alias_precision.md)
 [Evidence archive](ov011_party_scope_01_archive.json)
+
+The full build at `965ca6bf` reproduced the original ROM byte for byte
+and verified all 16 scoped source hashes. A linked-export check also
+verified that the 30 previously renamed functions and all 18 OV011 data
+exports kept their addresses, sizes, and types.
+[Full ROM verification](ov011_party_scope_01_full_gate.json)
+[Linked exports](ov011_party_scope_01_post_scope_linked_exports.json)
