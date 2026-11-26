@@ -390,3 +390,7 @@ The OV007 review approved 12 functions in the Clan Pub and menu widget
 code and recorded four holds. The application matched all 52 C files
 affected by both batches. See the [OV007 review](ov007_clan_menu_frontier_01_report.md)
 and [application receipt](main_data_frontier05_ov007_application.json).
+
+The [main data and OV007 ROM gate](main_data_frontier05_ov007_full_gate.json)
+passed at `aea4e148`, verifying 52 C source hashes, 12 function extents,
+and 338 linked data exports.
