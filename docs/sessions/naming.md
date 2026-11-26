@@ -3,31 +3,31 @@
 Goal active. Production changes use agent/naming.
 Evidence is under build/research/names/naming-pass1/.
 
-Latest main a86c2fb8. Eight Auction Sub data names, five main function
-names and 46 UiList bindings landed. The ROM gate verified 29 source
-hashes, five function extents and 424 linked data exports (8a312910).
-The registered recipe-group assembly is the native authority. The dormant
-C received the ordinary alias projection. UiList preserved 40 earlier names.
+Latest main a219b343. Fifteen Auction Sub functions, one Auction Sub
+message-ID label and six main helpers landed. Exact gate ca36a314
+verified 37 source hashes, 21 function extents and 424 linked data exports.
+OV005 now has 46 named and 28 anonymous functions, 11 named and four
+anonymous data symbols. Pack002/003 retains six holds. The main pass
+retains two raw-predicate holds. The frame getter's older coordination
+exclusion remains recorded with a separate resolution.
 
-At 6e6c72d9, WH_RequestChannelMeasurement completed the 137 OV013 function
-names. Ten OV013 data symbols remain anonymous. The separate slot-7
-qualification and old research hold remain recorded (63bc5eb1 and ba291dcd).
-At 6b953517, 2b0e3c77 and 4a7dcec4, the final OV013 packets landed.
-At 7da5c421, the slot-6 dispatcher label and four storage names landed.
+At a86c2fb8, eight Auction Sub data names, five main functions and 46
+UiList bindings landed. The gate checked 29 source pins, five extents and
+424 data exports (8a312910). The registered Shop assembly and dormant C
+spelling projection are separately recorded. UiList retained 40 names.
+The 22-byte Auction Sub counter preset still uses only its first 16 bytes.
 
-At 1c7b72fa, Shop UI landed 134 scoped names (b166e2c6). At b0d80840,
-Auction landed thirteen functions (0b51db51). OV004 has 148 named
-functions and nine anonymous. All OV008 and ITCM functions are named.
+At 6e6c72d9, WH_RequestChannelMeasurement completed all 137 OV013 function
+names. Ten OV013 data labels remain anonymous. At 4989d69c, the slot-7
+source correction passed its ROM gate. At 7da5c421, the slot-6 reference
+and first four OV013 storage names landed. At 1c7b72fa, 134 Shop UI
+bindings landed. All functions in OV008 and ITCM have names.
 
-Landed coverage is 4326/9961 named symbols, 4301 registry entries,
-3916 canonical rows (3821 accepts and 95 drops), and 10580 scoped
-bindings across 66 maps.
-
-Current research continues OV005 Pack002 (12 matched owners, three data
-candidates), OV005 Pack003 (seven matched owners), and a second main
-high-reference collection (eight matched owners). OV005 Pack001 held the
-22-byte counter preset because its caller consumes the first 16 bytes.
-The first main pass retains seven holds, including six historical holds.
+Landed coverage is 4348/9961 named symbols, 4323 registry entries,
+3938 canonical rows (3843 accepts and 95 drops), and 10580 scoped
+bindings across 66 maps. Exact remaining OV005 input packets 004/005
+are in ov005_auction_sub_remaining_01/packs. The first main cohort kept
+seven holds. Original claim and evidence rows are preserved.
 
 All 7626 functions and 1508502 code bytes match latest main. Original
 ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

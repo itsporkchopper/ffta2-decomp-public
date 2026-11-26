@@ -729,3 +729,7 @@ The graphics-transfer review retains the unavailable-state behavior.
 See the [reviewed functions](main_high_refs_02_peer_reviewed.tsv),
 [prefix decision](main_high_refs_02_peer_frame_prefix_and_exclusion_resolution.json),
 and [combined application receipt](auction_sub_and_main_global_02_apply_receipt.json).
+
+The [second Auction Sub and main ROM gate](auction_sub_and_main_global_02_full_gate.json)
+passed at `a219b343`. It verified 37 source hashes, 21 function extents,
+and 424 linked data exports. The rebuilt ROM was byte-identical.
