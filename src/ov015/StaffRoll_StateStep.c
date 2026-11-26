@@ -1,9 +1,9 @@
 #include "types.h"
 
-typedef struct { u8 pad[0xb0]; s32 f; } O;
-typedef struct { O *a; u32 b; u32 c; u32 d; } G;
-typedef struct { u8 pad[8]; s32 state; } Self;
-extern G gStaffRoll;
+typedef struct { u8 pad[0xb0]; s32 f; } StaffRollSoundPlayerAccess;
+typedef struct { StaffRollSoundPlayerAccess *soundPlayer; u32 b; u32 c; u32 d; } StaffRollContextAccess;
+typedef struct { u8 pad[8]; s32 state; } StaffRollTaskAccess;
+extern StaffRollContextAccess gStaffRoll;
 extern void MI_CpuFill8(void *p, s32 v, s32 n);
 extern void func_020210b4(s32 a);
 extern void GraphicsHeap_Init(s32 a);
@@ -29,12 +29,12 @@ extern void UiResource_ReleaseAllLoadRequests(void);
 extern void func_020b1950(void);
 extern void GraphicsHeap_Shutdown(void);
 
-void StaffRoll_StateStep(Self *self)
+void StaffRoll_StateStep(StaffRollTaskAccess *self)
 {
-    G *g = &gStaffRoll;
+    StaffRollContextAccess *context = &gStaffRoll;
     switch (self->state) {
     case 3:
-        MI_CpuFill8(g, 0, 0x10);
+        MI_CpuFill8(context, 0, 0x10);
         func_020210b4(6);
         GraphicsHeap_Init(10);
         func_020838e4(10);
@@ -47,11 +47,11 @@ void StaffRoll_StateStep(Self *self)
         if (func_020885bc() == 0) return;
         func_02026454();
         func_02088ebc(0);
-        g->a = (O *)EventAudio_LoadMidi(0x11);
+        context->soundPlayer = (StaffRollSoundPlayerAccess *)EventAudio_LoadMidi(0x11);
         self->state = 5;
         break;
     case 5:
-        if (SndPlayer_FinishArchiveLoad((u32)g->a) == 0) return;
+        if (SndPlayer_FinishArchiveLoad((u32)context->soundPlayer) == 0) return;
         StaffRoll_CreateWindow();
         self->state = 6;
         break;
@@ -59,9 +59,9 @@ void StaffRoll_StateStep(Self *self)
         if (StaffRoll_IsWindowDone() != 0) self->state = 7;
         break;
     case 7:
-        if (g->a->f != 0) return;
-        SndPlayer_UnloadArchive(g->a);
-        g->a = 0;
+        if (context->soundPlayer->f != 0) return;
+        SndPlayer_UnloadArchive(context->soundPlayer);
+        context->soundPlayer = 0;
         Sound_RequestCommonBanks(5);
         self->state = 8;
         break;

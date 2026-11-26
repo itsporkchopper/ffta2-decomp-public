@@ -1,8 +1,8 @@
 #include "types.h"
 
-extern void Title_ApplyLanguageChoice(u32 a)
+extern void Title_ApplyLanguageChoice(u32 choiceIndex)
 {
-    switch (a) {
+    switch (choiceIndex) {
     case 1:
         Language_SetResourceIndex(2);
         break;

@@ -2,35 +2,35 @@
 
 typedef struct {
     u8 pad[0xdc];
-} E;
+} TitleSaveDirectoryAccess;
 
 extern s32 func_0210d52c(void *a, void *b, void *c);
 extern s32 func_0210d550(void *a);
 extern s32 func_0210d59c(void *a, u32 b);
 extern s32 func_0210d674(void *a, u32 b);
 
-u32 Title_CheckSaveDirectoryAvailability(void *a, void *b)
+u32 Title_CheckSaveDirectoryAvailability(void *scene, void *ioState)
 {
-    E buf[2];
-    E *e;
+    TitleSaveDirectoryAccess directoryCopies[2];
+    TitleSaveDirectoryAccess *directory;
     s32 x, y;
-    u32 r;
+    u32 unavailable;
 
-    if (func_0210d52c(a, buf, b) == 1) {
+    if (func_0210d52c(scene, directoryCopies, ioState) == 1) {
         return 1;
     }
-    e = &buf[func_0210d550(buf)];
-    if (func_0210d59c(e, 0) == 0) {
+    directory = &directoryCopies[func_0210d550(directoryCopies)];
+    if (func_0210d59c(directory, 0) == 0) {
         return 1;
     }
-    x = func_0210d674(e, 0);
-    y = func_0210d674(e, 1);
-    r = 1;
+    x = func_0210d674(directory, 0);
+    y = func_0210d674(directory, 1);
+    unavailable = 1;
     if (x >= 0) {
-        r = 0;
+        unavailable = 0;
     }
     if (y >= 0) {
-        r = 0;
+        unavailable = 0;
     }
-    return r;
+    return unavailable;
 }

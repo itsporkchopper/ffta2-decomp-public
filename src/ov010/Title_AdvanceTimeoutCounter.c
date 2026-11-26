@@ -2,15 +2,15 @@
 
 typedef struct {
     u8 pad[0x140];
-    s32 w140;
-} G;
+    s32 timeoutCounter;
+} TitleTimeoutContextAccess;
 
-extern G *gTitle;
+extern TitleTimeoutContextAccess *gTitle;
 
 void Title_AdvanceTimeoutCounter(void)
 {
-    gTitle->w140++;
-    if (gTitle->w140 >= 0x1824) {
-        gTitle->w140 = 0x1824;
+    gTitle->timeoutCounter++;
+    if (gTitle->timeoutCounter >= 0x1824) {
+        gTitle->timeoutCounter = 0x1824;
     }
 }
