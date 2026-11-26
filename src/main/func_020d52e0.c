@@ -31,7 +31,7 @@ extern s32 func_02090f08(void);
 extern void *func_02090f8c(void);
 extern s32 func_02090f60(void);
 extern u16 func_020d70e0(Cr *, u32);
-extern Q *func_01ffa034(Q *, void *, s32, Q *);
+extern Q *Graphics_SubtractRectsFromColorQuad(Q *, void *, s32, Q *);
 
 #define W(a, v) (*(vu32 *)(a) = (v))
 #define PK(v) ((u32)(u16)((s32)((v) << 8) >> 16) << 16)
@@ -218,7 +218,7 @@ ob:
     c3 = col;
     o = out;
     rc2 = func_02090f8c();
-    oe = func_01ffa034(&q, rc2, func_02090f60(), out);
+    oe = Graphics_SubtractRectsFromColorQuad(&q, rc2, func_02090f60(), out);
     W(0x4000500, 1);
     if (oe != out) {
         do {
@@ -249,7 +249,7 @@ ob:
         q.s[7] = sy;
         o = out;
         rc2 = func_02090f8c();
-        oe = func_01ffa034(&q, rc2, func_02090f60(), out);
+        oe = Graphics_SubtractRectsFromColorQuad(&q, rc2, func_02090f60(), out);
         if (oe != out) {
             do {
                 j = 0;
@@ -281,7 +281,7 @@ ob:
         q.s[7] = yb;
         o = out;
         rc2 = func_02090f8c();
-        oe = func_01ffa034(&q, rc2, func_02090f60(), out);
+        oe = Graphics_SubtractRectsFromColorQuad(&q, rc2, func_02090f60(), out);
         if (oe != out) {
             do {
                 j = 0;

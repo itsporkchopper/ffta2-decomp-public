@@ -90,7 +90,7 @@ extern void *func_0203c118(void);
 extern u32 G3X_GetClipMtx(void *);
 extern void MI_Copy64B(void *, void *);
 extern void func_ov000_01ffaf1c(void *, u32, u32, u32);
-extern Q *func_01ffa5b4(Q *q, R *rects, s32 n, Q *out);
+extern Q *Graphics_SubtractRectsFromTexturedQuad(Q *q, R *rects, s32 n, Q *out);
 
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
@@ -153,7 +153,7 @@ lb:
 lc:
     if (i < 4) goto lb;
     r5 = out;
-    end = func_01ffa5b4(&in, rects, n, r5);
+    end = Graphics_SubtractRectsFromTexturedQuad(&in, rects, n, r5);
     goto wc;
 wb:
     {

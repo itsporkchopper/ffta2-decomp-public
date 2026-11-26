@@ -2,7 +2,7 @@
     .text
     .extern INITi_CpuClear32
     .extern data_027e0000
-    .extern func_01ff8000
+    .extern Interrupt_DispatchPendingHandler
     .extern MIi_UncompressBackward
     .extern Crt_LoadAutoloadSections
     .extern Crt_InitArm9Memory
@@ -112,7 +112,7 @@ Entry:
 .L_02000944:
     .word 0x027fff9c
 .L_02000948:
-    .word func_01ff8000
+    .word Interrupt_DispatchPendingHandler
 .L_0200094c:
     .word main
 .L_02000950:

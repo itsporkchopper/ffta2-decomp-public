@@ -5,7 +5,7 @@ typedef struct { u8 pad0[0x60]; u32 f60; } C;
 extern G gCardCommonAndThreadStack;
 extern C *gCardRomHeaderAddress;
 extern u32 OS_GetDTCMAddress(void);
-extern u32 func_01ff8000;
+extern u32 Interrupt_DispatchPendingHandler;
 extern u32 OS_DisableInterrupts(void);
 extern void OS_RestoreInterrupts(u32);
 extern void IC_InvalidateRange(u32, u32);
@@ -22,7 +22,7 @@ extern void CARDi_SetCardDma(void);
 static inline BOOL istcm(u32 buf, u32 len)
 {
     u32 dtcm = OS_GetDTCMAddress();
-    return ((buf + len > (u32)&func_01ff8000) && (buf < 0x2000000)) ||
+    return ((buf + len > (u32)&Interrupt_DispatchPendingHandler) && (buf < 0x2000000)) ||
            ((dtcm < buf + len) && (dtcm + 0x4000 > buf));
 }
 BOOL CARDi_TryReadCardDma(S *a) {

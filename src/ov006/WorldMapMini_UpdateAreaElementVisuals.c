@@ -1,0 +1,93 @@
+#include "types.h"
+#pragma opt_lifetimes off
+
+typedef struct F {
+    u8 pad0[8];
+    u32 flags;
+} F;
+
+typedef struct G {
+    u8 pad[0x50];
+    u8 b50;
+    u8 b51;
+    u8 b52;
+    u8 b53;
+} G;
+
+typedef struct B5 {
+    u8 b[5];
+} B5;
+
+typedef struct W {
+    u8 pad[0x9c];
+    u8 f9c : 1;
+} W;
+
+extern G *data_ov006_02136200;
+extern s8 data_021318a6;
+extern B5 data_ov006_021360d0;
+extern F *UiElement_FindById(void *, u32);
+extern F *func_020afe8c(void *, s32);
+extern s32 func_020e89b4(s32);
+extern s32 func_020e8a70(s32);
+extern s32 func_020e88e8(s32);
+extern void func_020b0bec(void *, u32);
+extern void func_020b0b68(void *, u32);
+extern u32 func_020b0b98(void *);
+extern void UiImage_SetTextureRectIndex(void *, u32);
+extern W *func_020e89a0(void);
+extern s32 func_020cad30(s32);
+extern s32 func_020e8ab8(s32);
+
+void WorldMapMini_UpdateAreaElementVisuals(s32 id, u8 *obj, u32 k)
+{
+    B5 buf = data_ov006_021360d0;
+    //DECL
+    F *t;
+    s32 y;
+    u32 c;
+    W *w;
+    s32 im;
+    s32 x;
+    //ENDDECL
+    if (id == 0) {
+        return;
+    }
+    t = UiElement_FindById(obj + 0x24, 0);
+    im = (s32)((u32)id - 1);
+    t = func_020afe8c(t, im);
+    x = func_020e8a70(func_020e89b4(id));
+    y = func_020e88e8(id);
+    if (y == 0x20 || x != 0) {
+        if (data_021318a6 == id) {
+            c = data_ov006_02136200->b53;
+        } else {
+            c = data_ov006_02136200->b52;
+        }
+    } else {
+        if (data_021318a6 == id) {
+            c = data_ov006_02136200->b51;
+        } else {
+            c = data_ov006_02136200->b50;
+        }
+    }
+    func_020b0bec(t, buf.b[k]);
+    func_020b0b68(t, c);
+    t = func_020afe8c(UiElement_FindById(obj + 0x24, 0x14), im);
+    if (y == 0x20 || x != 0) {
+        t->flags |= 0x400000;
+        UiImage_SetTextureRectIndex(t, func_020b0b98(t));
+    }
+    w = func_020e89a0();
+    if (func_020cad30(id) == 0) {
+        return;
+    }
+    if (w->f9c == 0) {
+        return;
+    }
+    if (func_020e8ab8(id) != 0) {
+        return;
+    }
+    t->flags |= 0x400000;
+    UiImage_SetTextureRectIndex(t, 0x39);
+}

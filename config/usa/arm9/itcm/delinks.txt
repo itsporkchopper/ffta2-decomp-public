@@ -1,35 +1,35 @@
     .text       start:0x01ff8000 end:0x01ffad04 kind:code align:32
     .bss        start:0x01ffad20 end:0x01ffad20 kind:bss align:32
 
-src/itcm/func_01ff934c.c:
+src/itcm/GraphicsTransfer_LoadClearImageColor.c:
     complete
     .text       start:0x01ff934c end:0x01ff9370
 
-src/itcm/func_01ff9370.c:
+src/itcm/GraphicsTransfer_LoadClearImageDepth.c:
     complete
     .text       start:0x01ff9370 end:0x01ff9394
 
-src/itcm/func_01ff9400.c:
+src/itcm/GraphicsTransfer_LoadMainObjExtendedPalette.c:
     complete
     .text       start:0x01ff9400 end:0x01ff942c
 
-src/itcm/func_01ff942c.c:
+src/itcm/GraphicsTransfer_LoadMainBgExtendedPalette.c:
     complete
     .text       start:0x01ff942c end:0x01ff9458
 
-src/itcm/func_01ff9394.c:
+src/itcm/GraphicsTransfer_LoadOrClearMainBg3Tilemap.c:
     complete
     .text       start:0x01ff9394 end:0x01ff9400
 
-src/itcm/func_01ff9458.c:
+src/itcm/GraphicsTransfer_LoadSubObjExtendedPalette.c:
     complete
     .text       start:0x01ff9458 end:0x01ff9484
 
-src/itcm/func_01ff9484.c:
+src/itcm/GraphicsTransfer_LoadSubBgExtendedPalette.c:
     complete
     .text       start:0x01ff9484 end:0x01ff94b0
 
-src/itcm/func_01ff94b0.c:
+src/itcm/GraphicsTransfer_CopyMappedTexturePaletteBytes.c:
     complete
     .text       start:0x01ff94b0 end:0x01ff94dc
 
@@ -53,7 +53,7 @@ src/itcm/GraphicsTransferQueue_GetWriteEntry.c:
     complete
     .text       start:0x01ff9580 end:0x01ff958c
 
-src/itcm/func_01ff958c.c:
+src/itcm/GraphicsTransferQueue_PopReadEntry.c:
     complete
     .text       start:0x01ff958c end:0x01ff95cc
 
@@ -61,11 +61,11 @@ src/itcm/GraphicsTransferQueue_IsFull.c:
     complete
     .text       start:0x01ff92cc end:0x01ff92e4
 
-src/itcm/func_01ff92e4.c:
+src/itcm/GraphicsTransfer_LoadTexture.c:
     complete
     .text       start:0x01ff92e4 end:0x01ff9310
 
-src/itcm/func_01ff9310.c:
+src/itcm/GraphicsTransfer_LoadTexturePaletteWithOverride.c:
     complete
     .text       start:0x01ff9310 end:0x01ff934c
 
@@ -81,7 +81,7 @@ src/itcm/MIi_DmaSetParams.c:
     complete
     .text       start:0x01ff8480 end:0x01ff84c0
 
-src/itcm/func_01ff97b4.c:
+src/itcm/GraphicsTransferQueue_FreeDeferredSources.c:
     complete
     .text       start:0x01ff97b4 end:0x01ff9808
 
@@ -201,11 +201,11 @@ src/itcm/ScriptVm_ReadArguments.c:
     complete
     .text       start:0x01ff9218 end:0x01ff92cc
 
-src/itcm/func_01ff95cc.c:
+src/itcm/GraphicsTransferQueue_ProcessVBlank.c:
     complete
     .text       start:0x01ff95cc end:0x01ff97b4
 
-src/itcm/func_01ffa034.c:
+src/itcm/Graphics_SubtractRectsFromColorQuad.c:
     complete
     .text       start:0x01ffa034 end:0x01ffa5b4
 
@@ -213,30 +213,30 @@ src/itcm/ScriptVm_ApplyBinaryOp.c:
     complete
     .text       start:0x01ff8fbc end:0x01ff907c
 
-src/itcm/func_01ffa5b4.c:
+src/itcm/Graphics_SubtractRectsFromTexturedQuad.c:
     complete
     .text       start:0x01ffa5b4 end:0x01ffad04
 
-src/itcm/func_01ff98bc.c:
+src/itcm/Graphics_SubtractRectsFromTexturedColorQuad.c:
     complete
     .text       start:0x01ff98bc end:0x01ffa034
 
-src/itcm/func_01ff9808.c:
+src/itcm/Color_InterpolateRgb555.c:
     complete
     .text       start:0x01ff9808 end:0x01ff98bc
 
-src/itcm/func_01ff8000.s:
+src/itcm/Interrupt_DispatchPendingHandler.s:
     complete
     .text       start:0x01ff8000 end:0x01ff8068
 
-src/itcm/func_01ff8068.s:
+src/itcm/Interrupt_ResumeWithThreadScheduling.s:
     complete
     .text       start:0x01ff8068 end:0x01ff81e4
 
-src/itcm/func_01ff8218.s:
+src/itcm/Reset_ClearSharedStateAndJumpToEntry.s:
     complete
     .text       start:0x01ff8218 end:0x01ff82e4
 
-src/itcm/func_01ff82e4.s:
+src/itcm/Reset_FillWords.s:
     complete
     .text       start:0x01ff82e4 end:0x01ff8300

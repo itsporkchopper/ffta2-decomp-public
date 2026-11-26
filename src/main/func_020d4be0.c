@@ -44,7 +44,7 @@ extern s32 func_02090f08(void);
 extern void *func_02090f8c(void);
 extern s32 func_02090f60(void);
 extern u32 func_020d70e0(Cr *, u32);
-extern Q *func_01ff98bc(Q *, void *, s32, Q *);
+extern Q *Graphics_SubtractRectsFromTexturedColorQuad(Q *, void *, s32, Q *);
 
 #define W(a, v) (*(vu32 *)(a) = (v))
 
@@ -223,7 +223,7 @@ sdone:
         o = out;
         rc = func_02090f8c();
         cnt = func_02090f60();
-        oe = func_01ff98bc(&q, rc, cnt, o);
+        oe = Graphics_SubtractRectsFromTexturedColorQuad(&q, rc, cnt, o);
         if (oe != o) {
             b[0x20] = 1;
             do {
