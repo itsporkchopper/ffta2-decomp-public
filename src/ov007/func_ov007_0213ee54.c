@@ -11,7 +11,7 @@ extern void UiObj_ShowTree(u8 *p);
 extern void UiObj_Destroy(u8 *p);
 extern void UiObj_HideTree(u8 *p);
 extern s32 Stub_ReturnZero(u8 *p, u32 v);
-extern u16 data_ov007_021427b0[];
+extern u16 gMenuWidgetLayout6HiddenElementIds[];
 
 #pragma opt_strength_reduction off
 s32 func_ov007_0213ee54(u8 *p, u32 *m)
@@ -32,7 +32,7 @@ s32 func_ov007_0213ee54(u8 *p, u32 *m)
             c = UiElements_BuildFromLayout(p + 0x24, id, 6, p);
         }
         i = 0;
-        t = data_ov007_021427b0;
+        t = gMenuWidgetLayout6HiddenElementIds;
         goto cond;
     body:
         UiElement_FindById(p + 0x24, t[i])->f = 0;

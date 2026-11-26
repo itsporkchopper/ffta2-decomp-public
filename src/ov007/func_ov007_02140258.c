@@ -9,7 +9,7 @@ typedef struct Ob { u8 pad[0xc]; s16 a; s16 b; u16 c; u16 d; u32 e; } Ob;
 typedef struct Tg { u8 pad[0x70]; u32 f70; u32 f74; u32 f78; u32 f7c; } Tg;
 typedef struct It { u32 pad0[2]; u32 pad : 19; u32 k : 3; u32 b : 1; } It;
 
-extern Tbl data_ov007_02142810;
+extern Tbl gMenuWidgetListHostTransitions;
 extern void func_ov007_02140250();
 extern Rc *UiElements_BuildFromLayout(u8 *p, u32 a, u32 b, u8 *c);
 extern Ob *UiElement_FindById(u8 *p, u32 i);
@@ -55,7 +55,7 @@ s32 func_ov007_02140258(u8 *p, u32 *m)
         UiList_SetItemDrawCallback(*(u32 *)(p + 0x84), func_ov007_02140250);
         *(u32 *)(p + 0x80) = 0;
         UiObj_SetRect(p, rc->x, rc->y, rc->w, rc->h);
-        t = data_ov007_02142810;
+        t = gMenuWidgetListHostTransitions;
         if (a->b.f0) {
             t.v[0] = 0;
         }

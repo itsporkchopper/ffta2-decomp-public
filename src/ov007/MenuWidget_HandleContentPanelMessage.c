@@ -37,7 +37,7 @@ extern void UiElement_SetVisibleWithChildren(MenuWidgetVisibilityElementAccess *
 extern u32 Graphics_AdvancePolygonId(void);
 extern void func_020e6550(MenuWidgetVisibilityElementAccess *o, u32 a, u32 b);
 extern void MenuWidget_SetContentPanelVariant(MenuWidgetContentPanelAccess *a, u32 b, u32 c);
-extern void func_ov007_021391fc(MenuWidgetContentPanelAccess *a);
+extern void MenuWidget_RefreshEntryContentPanel(MenuWidgetContentPanelAccess *a);
 extern void UiObj_SetRect(MenuWidgetContentPanelAccess *a, s32 b, s32 c, u32 d, u32 e);
 extern void UiObj_ConfigureTransitions(MenuWidgetContentPanelAccess *a, MenuWidgetTransitionWords *b);
 extern void UiObj_SetDrawPriority(MenuWidgetContentPanelAccess *a, u32 b);
@@ -106,7 +106,7 @@ cnd:
         PANEL_ELEMENT(0x52)->visible = 0;
         *(u32 *)((u8 *)window + 0x80) = 0;
         MenuWidget_SetContentPanelVariant(window, initArgs[0], *(u16 *)(initArgs + 2));
-        func_ov007_021391fc(window);
+        MenuWidget_RefreshEntryContentPanel(window);
         UiObj_SetRect(window, layoutRect->x, layoutRect->y, layoutRect->width, layoutRect->height);
         transitionWords = gMenuWidgetContentPanelTransitions;
         UiObj_ConfigureTransitions(window, &transitionWords);

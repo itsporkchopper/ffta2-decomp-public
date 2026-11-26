@@ -7,7 +7,7 @@ typedef struct Tbl { u16 v[8]; } Tbl;
 extern Tbl gMenuWidgetTextPanelHostTransitionStorage;
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
 extern void UiTextPanel_HideById(u32 a);
-extern void func_ov007_0213f03c(u8 *p, u32 v);
+extern void MenuWidget_SetTextPanelHostMessage(u8 *p, u32 v);
 extern void MenuWidget_SetTextPanelHostVisibility(u8 *p, u32 v);
 extern void UiObj_ConfigureTransitions(u8 *p, Tbl *t);
 extern void UiObj_ShowTree(u8 *p);
@@ -25,7 +25,7 @@ s32 MenuWidget_HandleTextPanelHostMessage(u8 *p, u32 *m)
         p[0x7c] = 0x11;
         *(u32 *)(p + 0x80) = 0;
         UiTextPanel_Show(0, 0x70, 0x233b, 0);
-        func_ov007_0213f03c(p, a->a);
+        MenuWidget_SetTextPanelHostMessage(p, a->a);
         MenuWidget_SetTextPanelHostVisibility(p, a->b);
         t = gMenuWidgetTextPanelHostTransitionStorage;
         UiObj_ConfigureTransitions(p, &t);

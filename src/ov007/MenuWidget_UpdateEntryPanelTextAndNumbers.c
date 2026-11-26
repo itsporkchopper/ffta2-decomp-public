@@ -10,7 +10,7 @@ typedef struct MenuWidgetPanelElementVisibilityAccess {
     u32 hi : 9;
 } MenuWidgetPanelElementVisibilityAccess;
 
-extern u32 func_ov007_021361d8(u32 a);
+extern u32 MenuWidget_GetListContentKind(u32 a);
 extern u8 *func_020cb288(u32 a);
 extern MenuWidgetPanelElementVisibilityAccess *UiElement_FindById(void *a, u32 b);
 extern void UiText_SetMessage(MenuWidgetPanelElementVisibilityAccess *o, u32 a, u32 b);
@@ -38,7 +38,7 @@ void MenuWidget_UpdateEntryPanelTextAndNumbers(u8 *window, s32 displayFlag)
     MenuWidgetPanelElementVisibilityAccess *element;
     u32 elementIndex;
 
-    switch (func_ov007_021361d8(window[0x84])) {
+    switch (MenuWidget_GetListContentKind(window[0x84])) {
     case 0:
         r5 = func_020cb288(*(u16 *)(window + 0x86));
         if (r5 == 0) {

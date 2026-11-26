@@ -39,7 +39,7 @@ extern char abs_0000aff1[];
 extern void MI_CpuFill8(void *, u32, u32);
 extern void *func_020f6b74(s32, void *);
 extern void func_020f7164(O *);
-extern void func_ov007_0213dd6c(void *, s32);
+extern void MenuWidget_SetNestedListHitTestEnabled(void *, s32);
 extern void *MenuWidget_CreateMessageRequestHost(u32);
 extern void *func_020f7054(u32, void *, void *);
 extern s32 func_ov007_0213e5c0(void *, u32);
@@ -81,7 +81,7 @@ s32 func_020f7274(O *o, u32 st)
             x = (u32)abs_0000b00a;
             break;
         case 2:
-            func_ov007_0213dd6c(o->fd0, 0);
+            MenuWidget_SetNestedListHitTestEnabled(o->fd0, 0);
             x = (u32)abs_0000b05f;
             break;
         }

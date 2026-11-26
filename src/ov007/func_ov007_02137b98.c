@@ -2,7 +2,7 @@
 
 typedef struct { u8 pad[0x9e]; s16 a9e; u8 pad2[2]; s16 aa2; s16 aa4; s16 aa6; s16 aa8; } T;
 
-extern u32 func_ov007_021361d8(u32 a);
+extern u32 MenuWidget_GetListContentKind(u32 a);
 
 static inline u32 calc(T *t)
 {
@@ -24,7 +24,7 @@ u32 func_ov007_02137b98(u8 *p)
         return 0;
     }
     cur = calc(t);
-    switch (func_ov007_021361d8(p[0x88])) {
+    switch (MenuWidget_GetListContentKind(p[0x88])) {
     case 0:
         return ((u16 *)*(u32 *)(p + 0x90))[cur];
     case 1:

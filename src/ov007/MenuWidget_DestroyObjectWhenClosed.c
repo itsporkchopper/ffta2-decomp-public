@@ -3,7 +3,7 @@
 extern s32 func_ov007_02136124(void *a);
 extern void MenuWidget_DestroyObjectIfPresent(void *a);
 
-void *func_ov007_02136154(void *a)
+void *MenuWidget_DestroyObjectWhenClosed(void *a)
 {
     if (a == 0) {
         return 0;

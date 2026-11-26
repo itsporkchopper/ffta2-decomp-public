@@ -37,7 +37,7 @@ extern u32 SaveData_GetFlag(s32);
 extern void SaveData_SetFlag(s32, s32);
 extern u32 func_ov007_0213e6b4(s32);
 extern u32 MenuWidget_DestroyIfClosed(u32);
-extern void func_ov007_0213dd6c(u32, s32);
+extern void MenuWidget_SetNestedListHitTestEnabled(u32, s32);
 extern void MenuWidget_SetInteractionEnabled(u32, s32);
 extern u32 func_020f6d08(u32);
 extern u32 func_020f7090(u32, void *);
@@ -52,7 +52,7 @@ extern void func_ov007_0213db9c(u32, s32);
 extern void func_ov007_0213dbe4(u32, void *);
 extern u32 func_ov007_0213da58(u32);
 extern s32 func_020f77b4(void *);
-extern void func_ov007_0213daf0(u32, u32, u32, void *);
+extern void MenuWidget_ReconfigureCompositeMenu(u32, u32, u32, void *);
 extern void Sound_PlayMenuEffect(s32);
 extern void func_020e63cc(s32);
 extern void Inventory_AdjustQuantity(u32, s32);
@@ -94,7 +94,7 @@ s32 func_020f795c(Sx *self)
         case 1:
             return 3;
         case 2:
-            func_ov007_0213dd6c(*(u32 *)((u8 *)self + 0xd0), 1);
+            MenuWidget_SetNestedListHitTestEnabled(*(u32 *)((u8 *)self + 0xd0), 1);
             MenuWidget_SetInteractionEnabled(*(u32 *)((u8 *)self + 0xd0), 1);
             return 9;
         }
@@ -210,7 +210,7 @@ s32 func_020f795c(Sx *self)
                 func_ov007_0213dbe4(*(u32 *)((u8 *)self + 0xd4), &l.h4);
                 func_ov007_0213db9c(*(u32 *)((u8 *)self + 0xd4), 0);
                 v = (u16)v;
-                func_ov007_0213daf0(*(u32 *)((u8 *)self + 0xd4), data_02131b7c.q->b2, v, &l.h4);
+                MenuWidget_ReconfigureCompositeMenu(*(u32 *)((u8 *)self + 0xd4), data_02131b7c.q->b2, v, &l.h4);
                 self->f84.b4 = 1;
                 {
                     Pe *p = (Pe *)data_02131b7c.q->f454;

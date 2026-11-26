@@ -51,7 +51,7 @@ extern void MI_CpuFill8(void *dst, u32 v, u32 n);
 extern u32 func_020f872c(u32 a);
 extern u32 func_021064cc(u32 a);
 extern u32 MenuWidget_FindListPresetViewIndex(u32 a, u32 b);
-extern u32 func_ov007_02137c60(u32 a);
+extern u32 MenuWidget_GetListPresetViewCount(u32 a);
 extern void func_ov007_02137fc4(A *a, u32 b);
 extern void MenuWidget_ApplyListSelectionState(A *a);
 extern void UiObj_SetRect(A *a, s32 b, s32 c, u32 d, u32 e);
@@ -59,7 +59,7 @@ extern void UiObj_ShowTree(A *a);
 extern void MenuWidget_Dismiss(void *p);
 extern void *MenuWidget_CreateTextChoice(u32 a, u32 b);
 extern void *MenuWidget_CreateIndexedTextPanel(u32 a);
-extern u32 func_ov007_02137c84(u32 a, u32 b);
+extern u32 MenuWidget_GetListPresetView(u32 a, u32 b);
 extern void *MenuWidget_CreateList(u32 a, u32 b, It *c);
 extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, u32 c);
 extern void UiTextPanel_Show(u32 a, u32 b, u32 c, u32 d);
@@ -127,7 +127,7 @@ u32 MenuWidget_HandleListSelectionMessage(A *a, u32 *m)
             r = func_021064cc(md);
         }
         a->f85 = MenuWidget_FindListPresetViewIndex(a->mode, r);
-        a->f86 = func_ov007_02137c60(a->mode);
+        a->f86 = MenuWidget_GetListPresetViewCount(a->mode);
         func_ov007_02137fc4(a, 0);
         MenuWidget_ApplyListSelectionState(a);
         UiObj_SetRect(a, 0, 0, 0x100, 0xc0);
@@ -146,7 +146,7 @@ u32 MenuWidget_HandleListSelectionMessage(A *a, u32 *m)
             if (a->pb0 != 0) {
                 MenuWidget_Dismiss(a->pb0);
             }
-            a->pb0 = MenuWidget_CreateIndexedTextPanel(func_ov007_02137c84(a->mode, a->f85));
+            a->pb0 = MenuWidget_CreateIndexedTextPanel(MenuWidget_GetListPresetView(a->mode, a->f85));
         }
         if (a->pb4 != 0) {
             MenuWidget_Dismiss(a->pb4);
@@ -273,7 +273,7 @@ u32 MenuWidget_HandleListSelectionMessage(A *a, u32 *m)
                     if (a->f85 == a->f86) {
                         a->f85 = 0;
                     }
-                    r5 = func_ov007_02137c84(a->mode, a->f85);
+                    r5 = MenuWidget_GetListPresetView(a->mode, a->f85);
                     MenuWidget_UpdateIndexedTextPanel(a->pb0, r5);
                     r7 = a->mode;
                     if (data_ov007_02142970[0] == 0) {

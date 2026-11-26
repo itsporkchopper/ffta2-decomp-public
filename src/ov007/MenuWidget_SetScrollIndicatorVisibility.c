@@ -3,7 +3,7 @@
 typedef struct Ent { u32 pad[2]; u32 pad2 : 22; u32 f : 1; } Ent;
 extern Ent *UiElement_FindById(u8 *p, u32 n);
 
-void func_ov007_0213efcc(u8 *p, u32 k, u32 v)
+void MenuWidget_SetScrollIndicatorVisibility(u8 *p, u32 k, u32 v)
 {
     u32 n;
     if (p == 0) {

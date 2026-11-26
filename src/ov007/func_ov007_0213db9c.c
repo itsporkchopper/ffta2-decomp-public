@@ -7,11 +7,11 @@ typedef struct {
     u32 c1 : 1;
     u32 c2 : 1;
 } O;
-extern void func_ov007_0213d2f0(O *o, u32 b);
+extern void MenuWidget_SetCompositeContentViewGate(O *o, u32 b);
 void func_ov007_0213db9c(O *o, u32 b)
 {
     if (o == 0) return;
     if (o->f7c != 4) return;
-    func_ov007_0213d2f0(o, b != 0);
+    MenuWidget_SetCompositeContentViewGate(o, b != 0);
     o->c2 = b;
 }

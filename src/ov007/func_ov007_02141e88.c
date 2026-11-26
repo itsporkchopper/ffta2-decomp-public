@@ -19,7 +19,7 @@ struct S {
     u32 p730;
 };
 
-extern u32 data_ov007_02142940[];
+extern u32 gMenuWidgetEntryGridDetailResourceNameStorage[];
 extern void UiTextPanel_HideById(u32 v);
 extern u32 func_020e51f0(u32 a, void *b);
 extern void UiTextPanel_SetGroupOffset(u32 a, u32 b, s32 c);
@@ -32,7 +32,7 @@ extern void *MenuWidget_CreateTextPanelHost(u32 a, u32 b, u32 c);
 extern void *MenuWidget_CreateOscillatingCellOverlay(u32 a);
 extern void *MenuWidget_CreateCellOverlay(u32 a);
 extern void func_ov007_02140eb8(void *s, s32 a, u32 b);
-extern void func_ov007_0213e888(void *o, s32 a, s32 b);
+extern void MenuWidget_SetOscillatingCellOverlayOrigin(void *o, s32 a, s32 b);
 extern void func_ov007_0213eca0(void *o, s32 a, s32 b);
 
 void func_ov007_02141e88(S *s, s32 flag)
@@ -57,7 +57,7 @@ void func_ov007_02141e88(S *s, s32 flag)
     } else {
         if (!s->g2) return;
         if (s->g3) return;
-        r = func_020e51f0(s->p730, data_ov007_02142940);
+        r = func_020e51f0(s->p730, gMenuWidgetEntryGridDetailResourceNameStorage);
         UiTextPanel_SetGroupOffset(0, 0, -0x36);
         UiTextPanel_SetGroupOffset(2, 0, 0xad);
         UiTextPanel_Show(0, 0x71, 0x23de, 1);
@@ -69,7 +69,7 @@ void func_ov007_02141e88(S *s, s32 flag)
         func_ov007_02140eb8(s, *(s16 *)((u8 *)s + 0x704), 0);
         x = (s16)-*(s16 *)((u8 *)s + 0x706);
         y = (s16)-*(s16 *)((u8 *)s + 0x708);
-        func_ov007_0213e888(s->c[3], x, y);
+        MenuWidget_SetOscillatingCellOverlayOrigin(s->c[3], x, y);
         func_ov007_0213eca0(s->c[4], x, y);
         s->g2 = 0;
         s->g3 = 1;

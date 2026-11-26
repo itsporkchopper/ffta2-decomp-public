@@ -32,7 +32,7 @@ typedef struct {
 extern MenuWidgetIndexedMessageHostAccess *gMenuWidgetIndexedMessageHost;
 extern u8 gMenuWidgetMessageGroupLoadDescriptors[];
 extern u8 gMenuWidgetAlternateMessageGroupLoadDescriptors[];
-extern u32 func_ov007_02135ba8(u32 sel, void *a, u32 b);
+extern u32 MenuWidget_BuildMessageIndexOffsets(u32 sel, void *a, u32 b);
 extern u32 ResourceLoad_Start(void *a, u32 b, void *c);
 extern void UiObj_SetRect(MenuWidgetIndexedMessageHostAccess *a, u32 b, u32 c, u32 d, u32 e);
 extern u32 Stub_ReturnZero(MenuWidgetIndexedMessageHostAccess *a, u32 b);
@@ -79,7 +79,7 @@ u32 MenuWidget_HandleIndexedMessageHostMessage(MenuWidgetIndexedMessageHostAcces
             descriptorCount = 2;
             break;
         }
-        window->b85 = func_ov007_02135ba8(window->variant, window->indexOffsets, sz);
+        window->b85 = MenuWidget_BuildMessageIndexOffsets(window->variant, window->indexOffsets, sz);
         window->resourceLoadGroup = ResourceLoad_Start(loadDescriptors, descriptorCount, window);
         UiObj_SetRect(window, 0, 0, 0x100, 0xc0);
         break;

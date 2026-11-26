@@ -1,6 +1,6 @@
 #include "types.h"
 
-u32 func_ov007_021361d8(u32 a)
+u32 MenuWidget_GetListContentKind(u32 a)
 {
     switch (a) {
     case 0:

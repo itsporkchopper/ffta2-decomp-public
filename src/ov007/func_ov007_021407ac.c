@@ -5,8 +5,8 @@ typedef struct E { u16 id; u8 m; u8 lo : 4; u8 b4 : 1; u8 b5 : 1; u8 b6 : 1; } E
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_ov007_02140594(u8 *p, u32 id);
 extern s32 func_020f5e4c(u32 id);
-extern u8 data_ov007_02142820[];
-extern u8 data_ov007_02142822[];
+extern u8 gMenuWidgetGridNeighborFirstDeltaX[];
+extern u8 gMenuWidgetGridNeighborOffsetSuffix[];
 
 #pragma opt_strength_reduction off
 #pragma opt_propagation off
@@ -65,8 +65,8 @@ b4:
         goto c5;
 b5:
         if (e->m & (1 << i)) {
-            nx = x + *(s16 *)(data_ov007_02142820 + i * 4);
-            ny = y + *(s16 *)(data_ov007_02142822 + i * 4);
+            nx = x + *(s16 *)(gMenuWidgetGridNeighborFirstDeltaX + i * 4);
+            ny = y + *(s16 *)(gMenuWidgetGridNeighborOffsetSuffix + i * 4);
             if (nx < 0 || nx >= 20) {
                 e->m &= ~(1 << i);
             } else if (ny < 0 || ny >= 20) {

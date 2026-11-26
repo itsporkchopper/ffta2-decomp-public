@@ -87,7 +87,7 @@ extern s32 ItemSelect_TryConsumeResult(s32, void *);
 extern s32 func_ov007_0213608c(s32, void *);
 extern s32 MenuWidget_DestroyIfClosed(s32);
 extern s32 func_0210cd40(s32);
-extern s32 func_ov007_02136154(s32);
+extern s32 MenuWidget_DestroyObjectWhenClosed(s32);
 extern s32 func_ov007_0213db68(s32);
 extern void func_ov007_0213db9c(s32, s32);
 extern void func_ov007_0213dbe4(s32, void *);
@@ -95,7 +95,7 @@ extern void func_ov007_02141d7c(s32);
 extern void func_0208a49c(s32, s32, s32, s32);
 extern s32 func_ov007_0213da58(s32);
 extern s32 func_02105194(S *);
-extern void func_ov007_0213daf0(s32, s32, u32, void *);
+extern void MenuWidget_ReconfigureCompositeMenu(s32, s32, u32, void *);
 extern void Sound_PlayMenuEffect(s32);
 extern s32 func_02105844(S *);
 extern s32 func_ov007_02141cdc(s32);
@@ -207,7 +207,7 @@ s32 func_02105a00(S *s)
             if (s->f98 != 0) break;
             return 3;
         case 2:
-            s->f98 = func_ov007_02136154(s->f98);
+            s->f98 = MenuWidget_DestroyObjectWhenClosed(s->f98);
             if (s->f98 != 0) break;
             return 3;
         case 3:
@@ -259,7 +259,7 @@ s32 func_02105a00(S *s)
             func_ov007_0213dbe4(s->f9c, &buf);
             func_ov007_0213db9c(s->f9c, 0);
             r4 = (u16)r4;
-            func_ov007_0213daf0(s->f9c, data_02132400.f8->f3, r4, &buf);
+            MenuWidget_ReconfigureCompositeMenu(s->f9c, data_02132400.f8->f3, r4, &buf);
             s->b1 = 1;
             {
                 P *p = data_02132400.f8->f454;

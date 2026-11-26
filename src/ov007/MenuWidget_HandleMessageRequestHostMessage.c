@@ -20,7 +20,7 @@ typedef struct {
     u16 *initArgs;
 } MenuWidgetMessageRequestHostMessageView;
 extern void MenuWidget_SubmitHostMessageRequest(MenuWidgetMessageRequestHostView *a, u16 b);
-extern void func_ov007_0213d3a8(MenuWidgetMessageRequestHostView *a);
+extern void MenuWidget_PollAndReleaseHostMessageRequest(MenuWidgetMessageRequestHostView *a);
 extern void UiObj_SetRect(void *, s32, s32, u32, u32);
 extern void UiObj_ShowTree(void *);
 extern u32 Stub_ReturnZero(void *, s32);
@@ -45,7 +45,7 @@ u32 MenuWidget_HandleMessageRequestHostMessage(MenuWidgetMessageRequestHostView 
         break;
     case 8:
         if (window->requestWindow != 0) {
-            func_ov007_0213d3a8(window);
+            MenuWidget_PollAndReleaseHostMessageRequest(window);
             if (window->requestWindow == 0) {
                 window->h0 = 0;
                 window->h3 = 1;

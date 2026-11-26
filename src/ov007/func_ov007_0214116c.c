@@ -29,8 +29,8 @@ typedef struct P {
 
 typedef struct M { u32 kind; u32 f4; u32 f8; } M;
 
-extern u8 data_ov007_02142858[];
-extern u8 data_ov007_02142930[];
+extern u8 gMenuWidgetEntryGridLoadDescriptors[];
+extern u8 gMenuWidgetEntryGridInitialResourceNameStorage[];
 
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void MI_CpuCopy8(void *src, void *dst, u32 n);
@@ -51,14 +51,14 @@ extern u32 MenuWidget_CreateTextPanelHost(u32 a, u32 b, u32 c);
 extern u32 func_ov007_0213ef98(u32 a);
 extern u32 MenuWidget_CreateOscillatingCellOverlay(u32 a);
 extern u32 MenuWidget_CreateCellOverlay(u32 a);
-extern void func_ov007_0213e984(u32 a, u32 b);
-extern void func_ov007_0213ecbc(u32 a, u32 b);
+extern void MenuWidget_SetOscillatingCellOverlayVisibility(u32 a, u32 b);
+extern void MenuWidget_SetCellOverlayVisibility(u32 a, u32 b);
 extern void func_ov007_02140eb8(P *p, s32 a, u32 b);
 extern void func_ov007_021400ac(u32 o, s16 *out);
 extern void func_ov007_02140bd0(P *p, u32 a, u32 b);
 extern void func_ov007_021409f0(P *p, s32 a, s32 b);
 extern void func_ov007_02141138(P *p);
-extern u32 func_ov007_0213e70c(u32 o);
+extern u32 MenuWidget_DestroyGridChildWhenClosed(u32 o);
 extern void func_ov007_02141a3c(P *p, u32 a);
 extern void func_ov007_02140e14(P *p);
 extern BOOL func_ov007_02141cdc(u32 o);
@@ -114,7 +114,7 @@ u32 func_ov007_0214116c(P *p, M *m)
         p->obj[4] = 0;
         p->obj[2] = 0;
         p->f728 = 0;
-        p->f730 = ResourceLoad_Start(data_ov007_02142858, 2, p);
+        p->f730 = ResourceLoad_Start(gMenuWidgetEntryGridLoadDescriptors, 2, p);
         UiObj_SetRect(p, 0, 0, 0x100, 0xc0);
         break;
     }
@@ -128,7 +128,7 @@ u32 func_ov007_0214116c(P *p, M *m)
         Fl loc;
         s16 nx, ny;
         p->f84 = 0;
-        r4 = func_020e51f0(p->f730, data_ov007_02142930);
+        r4 = func_020e51f0(p->f730, gMenuWidgetEntryGridInitialResourceNameStorage);
         MI_CpuFill8(&loc, 0, 4);
         loc.b0 = p->f72c.b5;
         loc.b1 = p->f72c.b6;
@@ -142,9 +142,9 @@ u32 func_ov007_0214116c(P *p, M *m)
             p->obj[2] = MenuWidget_CreateTextPanelHost(0x233b, p->f86 != 0xffff, r4);
             p->obj[0] = func_ov007_0213ef98(r4);
             p->obj[3] = MenuWidget_CreateOscillatingCellOverlay(r4);
-            func_ov007_0213e984(p->obj[3], 0);
+            MenuWidget_SetOscillatingCellOverlayVisibility(p->obj[3], 0);
             p->obj[4] = MenuWidget_CreateCellOverlay(r4);
-            func_ov007_0213ecbc(p->obj[4], 0);
+            MenuWidget_SetCellOverlayVisibility(p->obj[4], 0);
             func_ov007_02140eb8(p, p->f704, 0);
         }
         func_ov007_021400ac(p->obj[5], rc);
@@ -173,31 +173,31 @@ u32 func_ov007_0214116c(P *p, M *m)
         if (p->f72c.b4 == 0) {
             if (p->f72c.b1) {
                 if (p->obj[0] != 0) {
-                    p->obj[0] = func_ov007_0213e70c(p->obj[0]);
+                    p->obj[0] = MenuWidget_DestroyGridChildWhenClosed(p->obj[0]);
                     if (p->obj[0] != 0) {
                         break;
                     }
                 }
                 if (p->obj[1] != 0) {
-                    p->obj[1] = func_ov007_0213e70c(p->obj[1]);
+                    p->obj[1] = MenuWidget_DestroyGridChildWhenClosed(p->obj[1]);
                     if (p->obj[1] != 0) {
                         break;
                     }
                 }
                 if (p->obj[2] != 0) {
-                    p->obj[2] = func_ov007_0213e70c(p->obj[2]);
+                    p->obj[2] = MenuWidget_DestroyGridChildWhenClosed(p->obj[2]);
                     if (p->obj[2] != 0) {
                         break;
                     }
                 }
                 if (p->obj[3] != 0) {
-                    p->obj[3] = func_ov007_0213e70c(p->obj[3]);
+                    p->obj[3] = MenuWidget_DestroyGridChildWhenClosed(p->obj[3]);
                     if (p->obj[3] != 0) {
                         break;
                     }
                 }
                 if (p->obj[4] != 0) {
-                    p->obj[4] = func_ov007_0213e70c(p->obj[4]);
+                    p->obj[4] = MenuWidget_DestroyGridChildWhenClosed(p->obj[4]);
                     if (p->obj[4] != 0) {
                         break;
                     }
@@ -266,10 +266,10 @@ c1:
                     func_ov007_021401b4(p->obj[5], 1);
                 }
                 if (p->obj[3] != 0) {
-                    func_ov007_0213e984(p->obj[3], 1);
+                    MenuWidget_SetOscillatingCellOverlayVisibility(p->obj[3], 1);
                 }
                 if (p->obj[4] != 0) {
-                    func_ov007_0213ecbc(p->obj[4], 1);
+                    MenuWidget_SetCellOverlayVisibility(p->obj[4], 1);
                 }
                 p->f72c.b4 = 0;
             }
@@ -294,7 +294,7 @@ c2:
             goto c3;
 b3:
             if (p->obj[i] != 0) {
-                p->obj[i] = func_ov007_0213e70c(p->obj[i]);
+                p->obj[i] = MenuWidget_DestroyGridChildWhenClosed(p->obj[i]);
                 if (p->obj[i] != 0) {
                     return 0;
                 }

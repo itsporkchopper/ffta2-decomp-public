@@ -2,7 +2,7 @@
 
 extern void MenuWidget_ApplyOscillatingCellOverlayPosition(u8 *p);
 
-void func_ov007_0213e888(u8 *p, s16 a, s16 b)
+void MenuWidget_SetOscillatingCellOverlayOrigin(u8 *p, s16 a, s16 b)
 {
     if (p == 0) {
         return;

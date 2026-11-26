@@ -57,7 +57,7 @@ extern void func_ov007_0213db9c(s32, s32);
 extern s32 func_ov007_0213da58(s32);
 extern u32 func_0210533c(S *);
 extern s32 func_ov007_02142180(s32, u32);
-extern void func_ov007_0213daf0(s32, s32, u32, void *);
+extern void MenuWidget_ReconfigureCompositeMenu(s32, s32, u32, void *);
 extern void func_ov007_02142130(s32, u32);
 extern void Sound_PlayMenuEffect(s32);
 
@@ -94,7 +94,7 @@ s32 func_02105844(S *s)
         func_ov007_0213dbe4(s->f9c, &buf);
         r5 = func_ov007_02142180(s->fa0, r6);
         func_ov007_0213db9c(s->f9c, 0);
-        func_ov007_0213daf0(s->f9c, r5, r6, &buf);
+        MenuWidget_ReconfigureCompositeMenu(s->f9c, r5, r6, &buf);
         s->b1 = 1;
         func_ov007_02142130(s->fa0, r6);
         Sound_PlayMenuEffect(8);

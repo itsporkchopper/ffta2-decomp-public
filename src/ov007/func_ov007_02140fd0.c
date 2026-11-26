@@ -25,7 +25,7 @@ typedef struct Q {
     u32 w30;
 } Q;
 
-extern Tb data_ov007_02142840;
+extern Tb gMenuWidgetEntryGridChoiceMessageIdStorage;
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern BOOL func_020f5120(u32 id);
 extern BOOL func_020f51f8(u32 id);
@@ -41,7 +41,7 @@ void func_ov007_02140fd0(u8 *p)
     u32 r6;
     u32 r5;
 
-    t = data_ov007_02142840;
+    t = gMenuWidgetEntryGridChoiceMessageIdStorage;
     if (*(u32 *)(p + 0x728) != 0) {
         return;
     }

@@ -1,6 +1,6 @@
 #include "types.h"
 
-extern u32 func_ov007_02136180(u32 a);
+extern u32 MenuWidget_GetTextChoiceCount(u32 a);
 extern u32 MenuWidget_CollectTextChoiceElements(u8 *p, u32 *out);
 
 #pragma opt_propagation off
@@ -11,7 +11,7 @@ void MenuWidget_SetTextChoiceSelection(u8 *window, u32 selectionIndex)
     u32 choiceElements[3];
     u32 choiceCount; s32 choiceIndex;
     if (window == 0) return;
-    if (selectionIndex >= func_ov007_02136180(window[0x1c8])) return;
+    if (selectionIndex >= MenuWidget_GetTextChoiceCount(window[0x1c8])) return;
     window[0x1c9] = selectionIndex;
     choiceCount = MenuWidget_CollectTextChoiceElements(window, choiceElements);
     if (choiceCount < 2) return;
