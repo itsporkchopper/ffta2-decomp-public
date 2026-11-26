@@ -1,9 +1,9 @@
 #include "types.h"
 
-struct M;
-typedef void (*Fn)(struct M *);
+struct WmFifoCallbackMessageView;
+typedef void (*WmFifoCallback)(struct WmFifoCallbackMessageView *);
 
-typedef struct M {
+typedef struct WmFifoCallbackMessageView {
     u16 type;
     u16 f2;
     u16 f4;
@@ -18,40 +18,40 @@ typedef struct M {
     u8 pad16[6];
     u16 f1c;
     u16 pad1e;
-} M;
+} WmFifoCallbackMessageView;
 
 typedef struct {
     u8 pad0[4];
-    u8 *f4;
+    u8 *sharedBuffer;
     u8 pad8[8];
-    M *f10;
+    WmFifoCallbackMessageView *fifoReceiveBuffer;
     u16 f14;
     u16 f16;
-    Fn f18[0x2c];
-    Fn fc8;
-    Fn fcc[16];
-    u32 f10c[16];
+    WmFifoCallback commandCallbacks[0x2c];
+    WmFifoCallback indicationCallback;
+    WmFifoCallback portCallbacks[16];
+    u32 portCallbackArguments[16];
     u32 f14c;
     u16 f150;
-} P;
+} WmFifoCallbackStateView;
 
 typedef struct {
     u16 flag;
     u16 pad;
-    P *p;
+    WmFifoCallbackStateView *callbackState;
     u8 pad8[0x48];
-    u16 t50, f52, f54, f56;
+    u16 callbackType, f52, portEventCode, portIndex;
     u32 f58, f5c;
     u16 f60, f62;
-    u8 pad64[6];
+    u8 portCallbackMetadata[6];
     u16 f6a;
-    u32 f6c;
+    u32 callbackArgument;
     u16 f70, f72;
-    u8 pad74[0x18];
+    u8 portCallbackTail[0x18];
     u16 f8c;
     u16 pad8e;
     u16 f90, f92;
-} G;
+} WmFifoDriverStateView;
 
 extern void DC_InvalidateRange(void *p, u32 n);
 extern void DC_StoreRange(void *p, u32 n);
@@ -62,97 +62,97 @@ extern void MIi_CpuCopy16(void *a, void *b, s32 n);
 extern void MIi_CpuClear16(void *a, void *b, s32 n);
 extern void WM_Finish(void);
 extern void WmClearFifoRecvFlag(void);
-extern G gWirelessDriverState;
+extern WmFifoDriverStateView gWirelessDriverState;
 extern u8 gWirelessPortCallbackHeaderStorage[];
 extern u8 gWirelessPortCallbackMetadataStorage[];
 extern u8 gWirelessPortCallbackTailStorage[];
 
-void WmReceiveFifo(void *unused, u8 *m, s32 err)
+void WmReceiveFifo(void *unused, u8 *message, s32 fifoError)
 {
-    P *p = gWirelessDriverState.p;
-    u32 t;
-    u16 r5;
+    WmFifoCallbackStateView *callbackState = gWirelessDriverState.callbackState;
+    u32 commandId;
+    u16 portEventCode;
     u16 r6;
     u16 r7;
     u16 w;
-    u8 *r11;
-    u8 *src;
+    u8 *portCallbackTailSource;
+    u8 *portCallbackMetadataSource;
     u16 r8;
     u16 r9;
-    if (err != 0) return;
-    DC_InvalidateRange(p->f10, 0x100);
-    if (p->f16 == 0) DC_InvalidateRange(p->f4, 0x800);
-    if (m != (u8 *)p->f10) DC_InvalidateRange(m, 0x100);
-    if (*(u16 *)m >= 0x2c) {
-        if (*(u16 *)m == 0x80) {
-            if (*(u16 *)(m + 2) == 0x13) OS_Terminate();
-            if (p->fc8 != 0) p->fc8((M *)m);
-        } else if (*(u16 *)m == 0x82) {
-            if (p->fcc[*(u16 *)(m + 6)] != 0) {
-                *(u32 *)(m + 0x1c) = p->f10c[*(u16 *)(m + 6)];
-                *(u16 *)(m + 0x22) = p->f14c;
-                DC_InvalidateRange(*(u8 **)(m + 8), *(u16 *)(p->f4 + 0x72));
-                p->fcc[*(u16 *)(m + 6)]((M *)m);
+    if (fifoError != 0) return;
+    DC_InvalidateRange(callbackState->fifoReceiveBuffer, 0x100);
+    if (callbackState->f16 == 0) DC_InvalidateRange(callbackState->sharedBuffer, 0x800);
+    if (message != (u8 *)callbackState->fifoReceiveBuffer) DC_InvalidateRange(message, 0x100);
+    if (*(u16 *)message >= 0x2c) {
+        if (*(u16 *)message == 0x80) {
+            if (*(u16 *)(message + 2) == 0x13) OS_Terminate();
+            if (callbackState->indicationCallback != 0) callbackState->indicationCallback((WmFifoCallbackMessageView *)message);
+        } else if (*(u16 *)message == 0x82) {
+            if (callbackState->portCallbacks[*(u16 *)(message + 6)] != 0) {
+                *(u32 *)(message + 0x1c) = callbackState->portCallbackArguments[*(u16 *)(message + 6)];
+                *(u16 *)(message + 0x22) = callbackState->f14c;
+                DC_InvalidateRange(*(u8 **)(message + 8), *(u16 *)(callbackState->sharedBuffer + 0x72));
+                callbackState->portCallbacks[*(u16 *)(message + 6)]((WmFifoCallbackMessageView *)message);
             }
-        } else if (*(u16 *)m == 0x81) {
-            Fn f;
-            *(u16 *)m = 0xf;
-            f = *(Fn *)(m + 0x1c);
-            if (f != 0) f((M *)m);
+        } else if (*(u16 *)message == 0x81) {
+            WmFifoCallback packetCallback;
+            *(u16 *)message = 0xf;
+            packetCallback = *(WmFifoCallback *)(message + 0x1c);
+            if (packetCallback != 0) packetCallback((WmFifoCallbackMessageView *)message);
         }
     } else {
-        if (*(u16 *)m == 0xe && (u16)(*(u16 *)(m + 4) + 0xfff5) <= 1 && *(u16 *)(m + 2) == 0) {
-            DC_InvalidateRange(*(u8 **)(m + 8), *(u16 *)(p->f4 + 0x72));
+        if (*(u16 *)message == 0xe && (u16)(*(u16 *)(message + 4) + 0xfff5) <= 1 && *(u16 *)(message + 2) == 0) {
+            DC_InvalidateRange(*(u8 **)(message + 8), *(u16 *)(callbackState->sharedBuffer + 0x72));
         }
-        t = *(u16 *)m;
-        if (t == 2 && *(u16 *)(m + 2) == 0) {
-            Fn h = p->f18[t];
+        commandId = *(u16 *)message;
+        if (commandId == 2 && *(u16 *)(message + 2) == 0) {
+            WmFifoCallback finishCallback = callbackState->commandCallbacks[commandId];
             WM_Finish();
-            if (h == 0) return;
-            h((M *)m);
+            if (finishCallback == 0) return;
+            finishCallback((WmFifoCallbackMessageView *)message);
             return;
         }
-        if (p->f18[t] != 0) {
-            p->f18[t]((M *)m);
+        if (callbackState->commandCallbacks[commandId] != 0) {
+            callbackState->commandCallbacks[commandId]((WmFifoCallbackMessageView *)message);
             if (gWirelessDriverState.flag == 0) return;
         }
-        if (*(u16 *)m == 8 || *(u16 *)m == 0xc) {
-            if (*(u16 *)m == 8) {
-                src = m + 0xa;
-                r5 = *(u16 *)(m + 8);
-                r6 = *(u16 *)(m + 0x10);
-                w = *(u16 *)(m + 0x12);
-                r11 = m + 0x14;
+        if (*(u16 *)message == 8 || *(u16 *)message == 0xc) {
+            if (*(u16 *)message == 8) {
+                portCallbackMetadataSource = message + 0xa;
+                portEventCode = *(u16 *)(message + 8);
+                r6 = *(u16 *)(message + 0x10);
+                w = *(u16 *)(message + 0x12);
+                portCallbackTailSource = message + 0x14;
                 r7 = 0;
-                r8 = *(u16 *)(m + 0x2c);
-                r9 = *(u16 *)(m + 0x2e);
-            } else if (*(u16 *)m == 0xc) {
-                r5 = *(u16 *)(m + 8);
-                r7 = *(u16 *)(m + 0xa);
-                w = *(u16 *)(m + 0xc);
-                r11 = (u8 *)(r6 = 0);
-                src = m + 0x10;
-                r8 = *(u16 *)(m + 0x16);
-                r9 = *(u16 *)(m + 0x18);
+                r8 = *(u16 *)(message + 0x2c);
+                r9 = *(u16 *)(message + 0x2e);
+            } else if (*(u16 *)message == 0xc) {
+                portEventCode = *(u16 *)(message + 8);
+                r7 = *(u16 *)(message + 0xa);
+                w = *(u16 *)(message + 0xc);
+                portCallbackTailSource = (u8 *)(r6 = 0);
+                portCallbackMetadataSource = message + 0x10;
+                r8 = *(u16 *)(message + 0x16);
+                r9 = *(u16 *)(message + 0x18);
             }
-            if (r5 == 7 || r5 == 9 || r5 == 0x1a) {
-                if (r5 == 7) p->f14c = p->f14c | (1 << r6);
-                else p->f14c = p->f14c & ~(1 << r6);
-                p->f150 = r7;
+            if (portEventCode == 7 || portEventCode == 9 || portEventCode == 0x1a) {
+                if (portEventCode == 7) callbackState->f14c = callbackState->f14c | (1 << r6);
+                else callbackState->f14c = callbackState->f14c & ~(1 << r6);
+                callbackState->f150 = r7;
                 MI_CpuFill8(gWirelessPortCallbackHeaderStorage, 0, 0x44);
-                gWirelessDriverState.t50 = 0x82;
+                gWirelessDriverState.callbackType = 0x82;
                 gWirelessDriverState.f52 = 0;
-                gWirelessDriverState.f54 = r5;
+                gWirelessDriverState.portEventCode = portEventCode;
                 gWirelessDriverState.f58 = 0;
                 gWirelessDriverState.f5c = 0;
                 gWirelessDriverState.f60 = 0;
                 gWirelessDriverState.f62 = r6;
                 gWirelessDriverState.f70 = r7;
-                gWirelessDriverState.f72 = p->f14c;
+                gWirelessDriverState.f72 = callbackState->f14c;
                 gWirelessDriverState.f6a = 0xffff;
                 gWirelessDriverState.f8c = w;
-                MI_CpuCopy8(src, gWirelessPortCallbackMetadataStorage, 6);
-                if (r11 != 0) MIi_CpuCopy16(r11, gWirelessPortCallbackTailStorage, 0x18);
+                MI_CpuCopy8(portCallbackMetadataSource, gWirelessPortCallbackMetadataStorage, 6);
+                if (portCallbackTailSource != 0) MIi_CpuCopy16(portCallbackTailSource, gWirelessPortCallbackTailStorage, 0x18);
                 else MIi_CpuClear16(0, gWirelessPortCallbackTailStorage, 0x18);
                 gWirelessDriverState.f90 = (r7 == 0) ? r8 : r9;
                 if (r7 != 0) r9 = r8;
@@ -160,10 +160,10 @@ void WmReceiveFifo(void *unused, u8 *m, s32 err)
                 r6 = 0;
             loop:
                 {
-                    gWirelessDriverState.f56 = r6;
-                    if (p->fcc[r6] != 0) {
-                        gWirelessDriverState.f6c = p->f10c[r6];
-                        p->fcc[r6]((M *)gWirelessPortCallbackHeaderStorage);
+                    gWirelessDriverState.portIndex = r6;
+                    if (callbackState->portCallbacks[r6] != 0) {
+                        gWirelessDriverState.callbackArgument = callbackState->portCallbackArguments[r6];
+                        callbackState->portCallbacks[r6]((WmFifoCallbackMessageView *)gWirelessPortCallbackHeaderStorage);
                     }
                     r6++;
                     if (r6 < 16) goto loop;
@@ -171,9 +171,9 @@ void WmReceiveFifo(void *unused, u8 *m, s32 err)
             }
         }
     }
-    DC_InvalidateRange(p->f10, 0x100);
+    DC_InvalidateRange(callbackState->fifoReceiveBuffer, 0x100);
     WmClearFifoRecvFlag();
-    if (m == (u8 *)p->f10) return;
-    *(u16 *)m |= 0x8000;
-    DC_StoreRange(m, 0x100);
+    if (message == (u8 *)callbackState->fifoReceiveBuffer) return;
+    *(u16 *)message |= 0x8000;
+    DC_StoreRange(message, 0x100);
 }

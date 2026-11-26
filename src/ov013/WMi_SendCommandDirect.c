@@ -7,16 +7,16 @@ extern s32 PXI_SendWordByFifo(s32 a, void *b, s32 c);
 extern void OS_SendMessage(void *a, void *b, s32 c);
 extern u8 bufMsgQ[];
 
-s32 WMi_SendCommandDirect(void *src, u32 n)
+s32 WMi_SendCommandDirect(void *commandData, u32 commandLength)
 {
-    u16 *p;
-    s32 r;
-    p = WmGetCommandBuffer4Arm7();
-    if (p == 0) return 8;
-    MI_CpuCopy8(src, p, n);
-    DC_StoreRange(p, n);
-    r = PXI_SendWordByFifo(10, p, 0);
-    OS_SendMessage(bufMsgQ, p, 1);
-    if (r < 0) return 8;
+    u16 *commandBuffer;
+    s32 fifoResult;
+    commandBuffer = WmGetCommandBuffer4Arm7();
+    if (commandBuffer == 0) return 8;
+    MI_CpuCopy8(commandData, commandBuffer, commandLength);
+    DC_StoreRange(commandBuffer, commandLength);
+    fifoResult = PXI_SendWordByFifo(10, commandBuffer, 0);
+    OS_SendMessage(bufMsgQ, commandBuffer, 1);
+    if (fifoResult < 0) return 8;
     return 2;
 }

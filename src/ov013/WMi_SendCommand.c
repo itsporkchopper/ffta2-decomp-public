@@ -11,16 +11,16 @@ extern void OS_SendMessage(void *a, void *b, s32 c);
 extern u8 bufMsgQ[];
 
 #pragma opt_lifetimes off
-s32 WMi_SendCommand(u16 id, u16 n, ...)
+s32 WMi_SendCommand(u16 id, u16 argumentCount, ...)
 {
-    va_list ap; u16 *p; s32 i; s32 r;
-    if ((p = WmGetCommandBuffer4Arm7()) == 0) return 8;
-    p[0] = id;
-    va_start(ap, n);
-    for (i = 0; i < n; i++) ((u32 *)p)[i + 1] = va_arg(ap, u32);
-    DC_StoreRange(p, 0x100);
-    r = PXI_SendWordByFifo(10, p, 0);
-    OS_SendMessage(bufMsgQ, p, 1);
-    if (r < 0) return 8;
+    va_list arguments; u16 *commandBuffer; s32 argumentIndex; s32 fifoResult;
+    if ((commandBuffer = WmGetCommandBuffer4Arm7()) == 0) return 8;
+    commandBuffer[0] = id;
+    va_start(arguments, argumentCount);
+    for (argumentIndex = 0; argumentIndex < argumentCount; argumentIndex++) ((u32 *)commandBuffer)[argumentIndex + 1] = va_arg(arguments, u32);
+    DC_StoreRange(commandBuffer, 0x100);
+    fifoResult = PXI_SendWordByFifo(10, commandBuffer, 0);
+    OS_SendMessage(bufMsgQ, commandBuffer, 1);
+    if (fifoResult < 0) return 8;
     return 2;
 }
