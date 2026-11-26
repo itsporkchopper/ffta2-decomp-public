@@ -28,7 +28,7 @@ typedef struct {
 } E;
 
 extern G *gSaveMenu;
-extern u8 data_ov009_02134e62[];
+extern u8 gSaveMenuBackupLockId[];
 
 extern s32 func_0210d52c(C *c, void *buf, void *p);
 extern s32 func_0210d550(void *buf);
@@ -59,7 +59,7 @@ b1:
     i++;
 c1:
     if (i < 3) goto b1;
-    if (func_0210d52c(self, e, data_ov009_02134e62) == 1) {
+    if (func_0210d52c(self, e, gSaveMenuBackupLockId) == 1) {
         gSaveMenu->w20 = 0;
         gSaveMenu->w1c = 1;
         *out = 4;

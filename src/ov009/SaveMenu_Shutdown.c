@@ -14,9 +14,9 @@ typedef struct {
 } SaveMenuLifecycleAccess;
 
 extern SaveMenuLifecycleAccess *gSaveMenu;
-extern u16 data_ov009_02134e62;
-extern void *data_ov009_02134e68;
-extern void *data_ov009_02134e64;
+extern u16 gSaveMenuBackupLockId;
+extern void *gSaveMenuSlotIoBuffer;
+extern void *gSaveMenuRewriteSourceBuffer;
 extern u32 data_0212f280;
 
 extern void SndPlayer_FadeVolume(void *a, s32 b, s32 c);
@@ -54,8 +54,8 @@ void SaveMenu_Shutdown(TaskContextAccess *taskContext)
         taskContext->cb(one);
     }
     SndPlayer_UnloadArchive(gSaveMenu->audioHandle);
-    OS_ReleaseLockID(data_ov009_02134e62);
-    data_ov009_02134e62 = 0;
+    OS_ReleaseLockID(gSaveMenuBackupLockId);
+    gSaveMenuBackupLockId = 0;
     func_0201f698(0);
     UiObj_RequestDestroy(gSaveMenu->windowObject);
     one = 1;
@@ -85,8 +85,8 @@ void SaveMenu_Shutdown(TaskContextAccess *taskContext)
     func_020a2c4c();
     UiResource_ReleaseAllLoadRequests();
     func_020b1950();
-    Mem_Free(data_ov009_02134e68);
-    Mem_Free(data_ov009_02134e64);
+    Mem_Free(gSaveMenuSlotIoBuffer);
+    Mem_Free(gSaveMenuRewriteSourceBuffer);
     Mem_Free(gSaveMenu);
     GraphicsHeap_Shutdown();
     if (func_0210cea4() == 2) {

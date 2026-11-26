@@ -43,9 +43,9 @@ typedef struct {
 } G;
 
 extern G *gSaveMenu;
-extern u8 *data_ov009_02134e64;
-extern u8 *data_ov009_02134e68;
-extern u8 data_ov009_02134e62[];
+extern u8 *gSaveMenuRewriteSourceBuffer;
+extern u8 *gSaveMenuSlotIoBuffer;
+extern u8 gSaveMenuBackupLockId[];
 
 extern void func_0201e698(C *, u32, u32, u32, u32, u32, u32);
 extern s32 func_0210cee4(void);
@@ -98,7 +98,7 @@ u32 SaveMenu_RewriteSlotWithFlags(C *c)
             continue;
         }
         b = gSaveMenu->buf;
-        if (func_0210d52c(c, b, data_ov009_02134e62) == 1) {
+        if (func_0210d52c(c, b, gSaveMenuBackupLockId) == 1) {
             func_0210dd04(c, 0x90ab);
             return 4;
         }
@@ -116,11 +116,11 @@ u32 SaveMenu_RewriteSlotWithFlags(C *c)
             }
             c->cb(8);
         }
-        y = func_0210d93c(c, x, data_ov009_02134e64, data_ov009_02134e62);
+        y = func_0210d93c(c, x, gSaveMenuRewriteSourceBuffer, gSaveMenuBackupLockId);
         if (y != 0) {
             if (y == 2 && x >= 0) {
                 b->rec[x].b5 = 1;
-                if (func_0210d828(c, b, n, data_ov009_02134e62) == 1) {
+                if (func_0210d828(c, b, n, gSaveMenuBackupLockId) == 1) {
                     func_0210dd04(c, 0x90a7);
                     return 4;
                 }
@@ -128,7 +128,7 @@ u32 SaveMenu_RewriteSlotWithFlags(C *c)
             SaveMenu_HandleSlotReadError(c, &local10, idx, y == 1);
             continue;
         }
-        saved = data_ov009_02134e64;
+        saved = gSaveMenuRewriteSourceBuffer;
         BitArray_Set(saved + 0x269c, 0xe, 1);
         k = func_0210d6c4(b);
         if (x >= 0) {
@@ -146,12 +146,12 @@ u32 SaveMenu_RewriteSlotWithFlags(C *c)
         local10 = SaveMenu_OpenMessageWindow(c, 0x90a5, 0x40);
         b->rec[k].d = b->rec[x].d;
         b->rec[k].d.h1c |= 0x8000;
-        func_0210d6f4(data_ov009_02134e68, saved + 8);
-        if (func_0210d770(c, k, data_ov009_02134e68, data_ov009_02134e62) == 1) {
+        func_0210d6f4(gSaveMenuSlotIoBuffer, saved + 8);
+        if (func_0210d770(c, k, gSaveMenuSlotIoBuffer, gSaveMenuBackupLockId) == 1) {
             SaveMenu_HandleWriteError(c, &local10, k);
             return 4;
         }
-        if (func_0210d828(c, b, (n + 1) & 1, data_ov009_02134e62) == 1) {
+        if (func_0210d828(c, b, (n + 1) & 1, gSaveMenuBackupLockId) == 1) {
             SaveMenu_HandleWriteError(c, &local10, k);
             return 4;
         }

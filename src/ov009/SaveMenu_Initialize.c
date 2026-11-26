@@ -16,17 +16,17 @@ typedef struct {
 } SaveMenuLifecycleAccess;
 
 extern SaveMenuLifecycleAccess *gSaveMenu;
-extern void *data_ov009_02134e68;
-extern void *data_ov009_02134e64;
+extern void *gSaveMenuSlotIoBuffer;
+extern void *gSaveMenuRewriteSourceBuffer;
 extern u8 data_ov009_02134e60;
-extern u8 data_ov009_02134e62[];
-extern u8 data_ov009_02134e00[];
-extern u8 data_ov009_02134e0c[];
-extern u8 data_ov009_02134e18[];
-extern u8 data_ov009_02134e24[];
-extern u8 data_ov009_02134e30[];
-extern u8 data_ov009_02134e3c[];
-extern u8 data_ov009_02134e44[];
+extern u8 gSaveMenuBackupLockId[];
+extern u8 gSaveMenuWinSys1TextureName[];
+extern u8 gSaveMenuWinMiskTextureName[];
+extern u8 gSaveMenuComFigureTextureName[];
+extern u8 gSaveMenuWinTitleTextureName[];
+extern u8 gSaveMenuComSignalTextureName[];
+extern u8 gSaveMenuDataLayoutName[];
+extern u8 gSaveMenuHelpLayoutName[];
 extern u32 data_0212f280;
 
 extern void SoftReset_SetInhibit(s32 a);
@@ -73,8 +73,8 @@ u32 SaveMenu_Initialize(TaskContextAccess *taskContext)
         taskContext->cb(one);
     }
     func_02020070(0x40000);
-    data_ov009_02134e68 = Mem_AllocFromHeap(6, 0x3408, 3, 1);
-    data_ov009_02134e64 = Mem_AllocFromHeap(6, 0x3408, 3, 1);
+    gSaveMenuSlotIoBuffer = Mem_AllocFromHeap(6, 0x3408, 3, 1);
+    gSaveMenuRewriteSourceBuffer = Mem_AllocFromHeap(6, 0x3408, 3, 1);
     gSaveMenu = Mem_AllocFromHeap(6, 0x264, 3, 1);
     MI_CpuFill8(gSaveMenu, 0, 0x264);
     data_ov009_02134e60 = 9;
@@ -94,19 +94,19 @@ u32 SaveMenu_Initialize(TaskContextAccess *taskContext)
     gSaveMenu->wc = Task_Create(6, func_020840a0, 0, 0xad);
     gSaveMenu->w10 = Task_Create(6, func_ov000_01ffb4f0, 0, 0xb0);
     gSaveMenu->w14 = Task_Create(6, func_0208f96c, 0, 0xac);
-    UiTexture_GetOrLoad(0, data_ov009_02134e00, 2, 0);
-    UiTexture_GetOrLoad(0, data_ov009_02134e0c, 2, 0);
-    UiTexture_GetOrLoad(0, data_ov009_02134e18, 2, 0);
-    UiTexture_GetOrLoad(0, data_ov009_02134e24, 2, 0);
-    UiTexture_GetOrLoad(0, data_ov009_02134e30, 2, 0);
+    UiTexture_GetOrLoad(0, gSaveMenuWinSys1TextureName, 2, 0);
+    UiTexture_GetOrLoad(0, gSaveMenuWinMiskTextureName, 2, 0);
+    UiTexture_GetOrLoad(0, gSaveMenuComFigureTextureName, 2, 0);
+    UiTexture_GetOrLoad(0, gSaveMenuWinTitleTextureName, 2, 0);
+    UiTexture_GetOrLoad(0, gSaveMenuComSignalTextureName, 2, 0);
     UiDsl_InitLoadDescriptor(&loadDescriptor);
-    loadDescriptor.p = data_ov009_02134e3c;
+    loadDescriptor.p = gSaveMenuDataLayoutName;
     loadDescriptor.a = 1;
     loadDescriptor.b = 1;
     loadDescriptor.c = 3;
     loadDescriptor.d = 2;
     gSaveMenu->layoutHandle = UiDsl_SubmitLoadDescriptor(&loadDescriptor);
-    data_0212f280 = UiLayout_Load(data_ov009_02134e44, 2);
+    data_0212f280 = UiLayout_Load(gSaveMenuHelpLayoutName, 2);
     one = 1;
     for (;;) {
         if (UiResource_AreLoadsComplete()) break;
@@ -127,7 +127,7 @@ u32 SaveMenu_Initialize(TaskContextAccess *taskContext)
     }
     func_02020070(0x800);
     func_0201f698(1);
-    backupProbeResult = func_0210cf9c(data_ov009_02134e62);
+    backupProbeResult = func_0210cf9c(gSaveMenuBackupLockId);
     if (backupProbeResult < 0) {
         return 0;
     }

@@ -20,8 +20,8 @@ typedef struct {
 } G;
 
 extern G *gSaveMenu;
-extern void *data_ov009_02134e68;
-extern u8 data_ov009_02134e62[];
+extern void *gSaveMenuSlotIoBuffer;
+extern u8 gSaveMenuBackupLockId[];
 extern s8 data_ov009_02134e60;
 
 extern s32 func_0210cee4(void);
@@ -71,7 +71,7 @@ u32 SaveMenu_LoadSlot(C *c)
         c->cb(8);
         gSaveMenu->w2c = 1;
         local = SaveMenu_OpenMessageWindow(c, 0xcb89, 0x40);
-        if (func_0210d52c(c, &buf, data_ov009_02134e62) == 1) {
+        if (func_0210d52c(c, &buf, gSaveMenuBackupLockId) == 1) {
             SaveMenu_CloseAndHandleSlotReadError(c, &local, idx, 1);
             return 0;
         }
@@ -86,11 +86,11 @@ u32 SaveMenu_LoadSlot(C *c)
             SaveMenu_CloseAndHandleSlotReadError(c, &local, idx, 0);
             continue;
         }
-        y = func_0210d93c(c, x, data_ov009_02134e68, data_ov009_02134e62);
+        y = func_0210d93c(c, x, gSaveMenuSlotIoBuffer, gSaveMenuBackupLockId);
         if (y != 0) {
             if (y == 2 && x >= 0) {
                 e->s[x].b[0x31] = 1;
-                if (func_0210d828(c, e, n, data_ov009_02134e62) == 1) {
+                if (func_0210d828(c, e, n, gSaveMenuBackupLockId) == 1) {
                     func_0210dd04(c, 0x90a7);
                     return 4;
                 }
@@ -98,7 +98,7 @@ u32 SaveMenu_LoadSlot(C *c)
             SaveMenu_CloseAndHandleSlotReadError(c, &local, idx, y == 1);
             continue;
         }
-        MI_CpuCopy8((u8 *)data_ov009_02134e68 + 8, SaveData_GetMainBlock(), 0x3400);
+        MI_CpuCopy8((u8 *)gSaveMenuSlotIoBuffer + 8, SaveData_GetMainBlock(), 0x3400);
         SaveMenu_SanitizeMetadataByteArrays();
         c->cb(0x1e);
         data_ov009_02134e60 = e->s[x].b[0x52];
