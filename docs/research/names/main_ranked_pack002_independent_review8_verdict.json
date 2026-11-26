@@ -1,0 +1,63 @@
+{
+  "status": "PASS",
+  "approved": "EXACT27_ORDINARY_MAIN_INITIALIZED_DATA_ALIASES_ONLY",
+  "author_metadata_sha256": "237cf4058bb32edd428dbf5eca2075b52d3287a6166d26af7530612bef274a87",
+  "author_inventory_sha256": "f13d41333987c38c34008dedfd9f6ca245235be706f4d0593f42efa414019782",
+  "original_table_sha256": "28ad3be2a364d6b007e873f60ad75c0319e8da151b77d38aaf8f8b96befb4072",
+  "reviewed_table_sha256": "28ad3be2a364d6b007e873f60ad75c0319e8da151b77d38aaf8f8b96befb4072",
+  "accepted_table_sha256": "7594c5c43cec99bb1f59237b15928250a9195aad11c4f3ca956a22b3cebb1a66",
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/reviewed.tsv",
+    "sha256": "28ad3be2a364d6b007e873f60ad75c0319e8da151b77d38aaf8f8b96befb4072",
+    "bytes": 16611
+  },
+  "accepted_table": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/accepted.tsv",
+    "sha256": "7594c5c43cec99bb1f59237b15928250a9195aad11c4f3ca956a22b3cebb1a66",
+    "bytes": 14811
+  },
+  "held_table": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/held.tsv",
+    "sha256": "d749f7a6091164a8ba8f66d4a3c8387bbc7bc531d3b593d4c42a0caa0b1c545c",
+    "bytes": 1800
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/proofs.json",
+    "sha256": "c5a2ecbc77c21903b5d26f52bbf90613632f7c8c477674ab2223ed3908f4a4e6",
+    "bytes": 7986
+  },
+  "semantic_review": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/semantic_review.json",
+    "sha256": "bc93b0cf894217d02754bf479eb2531fa5498abeee65b57ddce65974ce6b67f5",
+    "bytes": 2228
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/requirements.json",
+    "sha256": "c457bbc6bb528dee6478d7fc626c710f1fee628ed5a82b57bfbde613f1bd5d3e",
+    "bytes": 6259
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/report.md",
+    "sha256": "dc2ece72660bc926cadd3208a31955c93727bf92f3489d2148cef44f340d7eee",
+    "bytes": 1208
+  },
+  "keep": 27,
+  "hold": 5,
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "complete_models": 24,
+  "fresh_models": 23,
+  "prior_wrapper_reuse": 1,
+  "linked_exports": 32,
+  "original_images": 21,
+  "qualified_outgoing": 184,
+  "target_base_literals": 32,
+  "C_files": 18,
+  "C_identifier_edits": 54,
+  "config_label_edits": 27,
+  "moves": 0,
+  "author_artifacts": 126,
+  "whole_current_production_paths": 7711,
+  "no_production_application_or_gate_claim": true,
+  "independent_compiler_native_Git_cache_or_production_actions": 0
+}

@@ -22,8 +22,9 @@ bindings across 56 maps.
 
 Auction09 has fourteen applied aliases and 19 native matches
 (1ee44eff). Its full ROM gate is pending.
-Main data pack002 has 27 proposals and five earlier holds.
-Pack001 is tracing four native-matched MSL consumers.
+Main data pack002 has 27 applied aliases and 18 native matches
+(9b87208d), with five earlier MSL holds preserved. Pack001 is checking
+exact prefix extents. Pack003 is reviewing 32 script format records.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

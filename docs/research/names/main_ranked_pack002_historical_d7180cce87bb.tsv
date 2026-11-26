@@ -1,0 +1,56 @@
+data	data_02124224		drop	First24-byte view is a prefix of the sound-player array; later aliases split fields and the last array interval has unresolved tail ownership.
+data	data_02120a74		drop	RTC control base is split from its lock alias; observed callback/output/request fields extend beyond this four-byte configured fragment. Full record and trailing ownership remain unproved.
+data	data_02124774		drop	Capture active/type words are a prefix of CaptureParam; this eight-byte fragment is not a whole capture record.
+data	data_021213a0		drop	Module-info initialization guard and other cartridge callbacks share a32-byte unit; primary identities for every stored word are not established.
+data	data_021247bc		drop	Capture tail fields share a1460-byte unit with worker/thread/message storage; arithmetic layout fits do not establish every original object placement.
+data	data_02121140		drop	One-past CARD worker-stack high boundary also starts a32-byte bookkeeping interval before gCardRomState; that following interval is not part of the proved stack.
+data	data_0212138c		drop	Primary CTRDGWork accounts for four bytes including lockID; this twenty-byte configured group also contains other private storage not completely mapped.
+data	data_0212199c		drop	Whole primary root-list model is twelve bytes but configured interval is36; no list-only claim is accepted for the unknown tail.
+data	data_021189e8		drop	Combined1792-byte math lookup interval has multiple roles and only partial primary table correspondence; whole ownership remains unproved.
+data	data_0211bcf4		drop	Primary literal occupies 5 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bcfc		drop	Primary literal occupies 5 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bd0c		drop	Primary literal occupies 5 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bd14		drop	Primary literal occupies 5 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_02120a78		drop	RTC lock is an interior member view of the control unit beginning four bytes earlier, not a separate forty-byte busy flag.
+data	data_02120aa0		drop	Primary CARD enable flag is four bytes while this configured interval is32; no padded scalar-only name is accepted.
+data	data_02124db0		drop	Prepare-thread pointer is only the middle word of a twelve-byte archive-stream unit; remaining words need actual placement/consumer proof.
+data	data_02118888		drop	First-block page view is a strided u16 member of a six-byte texture table record; do not present it as a separate contiguous base array.
+data	data_0211888a		drop	Second-block page view is a strided u16 member of the same six-byte texture record, not a whole independent table.
+data	data_0211888c		drop	First-block-size view starts inside that texture record and configured348-byte range extends beyond the96-byte primary table.
+data	data_0211b99c		drop	Primary archive/path punctuation literal is shorter than the four-byte interval; padding ownership remains deferred.
+data	data_0211bcec		drop	Primary literal occupies 6 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bd24		drop	Primary literal occupies 2 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bd28		drop	Primary literal occupies 1 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bd30		drop	Primary literal occupies 46 bytes of the complete 48-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bd60		drop	Primary literal occupies 39 bytes of the complete 40-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bda0		drop	Primary literal occupies 13 bytes of the complete 16-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bdb0		drop	Primary literal occupies 7 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bdb8		drop	Primary literal occupies 6 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bdc0		drop	Primary literal occupies 6 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bdc8		drop	Primary literal occupies 5 bytes of the complete 8-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bdd8		drop	Primary literal occupies 3 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bddc		drop	Primary literal occupies 2 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bde0		drop	Primary literal occupies 2 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bde4		drop	Primary literal occupies 2 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bde8		drop	Primary literal occupies 2 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bdec		drop	Primary literal occupies 2 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bdf0		drop	Primary literal occupies 3 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bdf4		drop	Primary literal occupies 3 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211bdf8		drop	Primary literal occupies 3 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.
+data	data_0211e8d0		drop	Linker overlay-digest end view computes an empty range with start0211e8d4; no independent constructor/count record ownership is established.
+data	data_0211e8d4		drop	Overlay-digest start equals the computed end in FS_StartOverlay; twelve configured bytes do not establish a complete twenty-byte digest record or table.
+data	data_0211e940		drop	IRQ callback enable field is a strided alias inside twelve-byte callback records, not an independent flag array.
+data	data_0211e944		drop	IRQ callback argument field is a strided alias inside the same table, not an independent contiguous argument array.
+data	data_0211fd80		drop	Alias points into the already named256-entry command pool; only a far offset to the last next pointer is used, so a standalone owner name would be false.
+data	data_02120a50		drop	PM callback uses the pointer member with eight-byte record stride inside existing power-register result records; not a separate pointer array.
+data	data_021213c4		drop	Interior Nintendo-logo view inside the already named192-byte gCtrdgHeaderBuffer; not an independent188-byte header record.
+data	data_0212156c		drop	Primary task-info record covers36 bytes, followed by the worker stack beginning02121590; this244-byte interval includes only a208-byte stack prefix, so no task-record-only ownership is claimed.
+data	data_021219c0		drop	Sound driver-info flags and initialization state share sixteen bytes; no fully mapped whole-unit model is established from the linked initializer alone.
+data	data_021219dc		drop	Post-sleep callback begins this9188-byte interval; callback-only naming would omit driver-info/scratch storage whose exact full placement is unresolved.
+data	data_0212423c		drop	Four-byte playable-count view is an interior player-record member, not a separate whole player-state record.
+data	data_02124240		drop	Allocatable-channel view is interior to the player array;1128-byte configured interval does not independently establish full array-plus-tail ownership.
+data	data_021246a8		drop	ReleaseState passes the start to list removal, but primary list is twelve bytes and the configured interval is76; later object roles are not fully proved.
+data	data_0212477c		drop	Capture format view starts inside CaptureParam; the64-byte interval omits both its prefix and trailing fields.
+data	data_02124dbc		drop	Free-command list is only the first twelve bytes of a1644-byte interval containing further pool/worker storage. Full object placement cannot be inferred solely from size arithmetic.
+func	func_02003348		drop	Empty initialization body has many unrelated primary matches; no independent exact primary caller establishes original API identity.
+func	func_02018b5c		drop	Uncalled INT_MAX-return stub has no complete matching named primary implementation and signature.

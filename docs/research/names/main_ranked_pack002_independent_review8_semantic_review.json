@@ -1,0 +1,19 @@
+{
+  "status": "PASS27_UNCHANGED_NAMES_REASONS_FIVE_RETAINED_HOLDS",
+  "whole_models_read": 24,
+  "fresh_native_backed_models": 23,
+  "separate_exact_prior_wrapper": 1,
+  "findings": [
+    "Ordinary aliases name existing complete linked initialized string-storage exports. Logical NUL prefix and unclassified trailing zero remainder are recorded separately. No inferred padding, source array length, extent ownership change, boundary insertion, or claim that unconsumed bytes are read.",
+    "Language code names describe literal spellings and exact0/1/2/3/default branches. Equal default and selector0 records stay separate; no locale enumeration or English-policy inference.",
+    "EFX import keys are substring predicates whose matches skip retention. Playback tags are distinct substring inputs used only after the existing ready-player branch fails. Priorities, sequenceNumber-1, volume bits, zero-player gates and two calls to the raw Sumn player getter remain unchanged.",
+    "Empty archive-path sentinel selects reusable cache record by strcmp, not referenceCount. Exhaustion leaves original output behavior and no successful-load/capacity promise.",
+    "Per-task/builtin argument-format names identify the complete certified callers. ReadArguments scans percent controls and copies raw stack words identically for integer/float control; narrowings, null writes, unchecked stack, malformed/unknown-format behavior and original ABI remain exact.",
+    "Empty task format still saves stack state and appends a zero sentinel through PushArguments/V. Empty does not mean a no-op. Equal format owners remain distinct physical addresses.",
+    "Fixed24-byte common-all resource path is copied in full by raw resourceKind0, then open/size/close. FileEntry_Open prior full wrapper is current-byte exact; no allocation/open-success or valid-kind guarantee.",
+    "Five MSL research holds retain both exact older reason variants and whole original tables. Current logical decimal use is evidence, not authorization to resolve those earlier whole-storage obligations. No new canonical drops or exception appends are requested."
+  ],
+  "name_fixes": 0,
+  "reason_fixes": 0,
+  "storage_payload_text_or_asset_bytes_emitted": false
+}

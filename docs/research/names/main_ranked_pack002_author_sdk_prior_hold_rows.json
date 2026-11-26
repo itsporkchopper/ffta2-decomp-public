@@ -1,0 +1,130 @@
+{
+  "status": "PRESERVE_FIVE_NONCANONICAL_HOLDS_NO_CANONICAL_REVIVAL",
+  "initial_lookup": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/history_initial.json",
+    "sha256": "8951e43fd3fc2f563a747e1e65bc68b4bb91b381ede7dc473f1a88f90b8668c6",
+    "bytes": 335166
+  },
+  "whole_tables": [
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2.tsv",
+        "sha256": "d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2",
+        "bytes": 9045
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/history/d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2/d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2.tsv",
+        "sha256": "d7180cce87bbdeaf4350d8543e27ba13b0492429575a6f03657df1fa6918b9b2",
+        "bytes": 9045
+      }
+    },
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb.tsv",
+        "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+        "bytes": 8070
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/history/01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb/01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb.tsv",
+        "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+        "bytes": 8070
+      }
+    },
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/unit_extra_05_independent_namespace/content/fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee.tsv",
+        "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+        "bytes": 20192
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/history/fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee/fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee.tsv",
+        "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+        "bytes": 20192
+      }
+    }
+  ],
+  "unique_rows": [
+    {
+      "table": "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb.tsv",
+      "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+      "line": 32,
+      "row": "data\tdata_0211bde8\t\tdrop\tPrimary literal occupies 2 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+      "row_sha256_without_LF": "dfea4198886aa7d88fa0697c1b9efbd91a42c03599084d842c41a6fbf61bdbc0",
+      "direct_target_decision": true
+    },
+    {
+      "table": "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb.tsv",
+      "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+      "line": 33,
+      "row": "data\tdata_0211bdec\t\tdrop\tPrimary literal occupies 2 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+      "row_sha256_without_LF": "fb50365206fa955d71c02a1afa7f57cd7a208b14fb1becdd7c9ccaef3e19eab5",
+      "direct_target_decision": true
+    },
+    {
+      "table": "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb.tsv",
+      "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+      "line": 34,
+      "row": "data\tdata_0211bdf0\t\tdrop\tPrimary literal occupies 3 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+      "row_sha256_without_LF": "ad10da1f3d5ad6cf745e2975fc141c299b5f362b5f663bb52201dddc21f40607",
+      "direct_target_decision": true
+    },
+    {
+      "table": "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb.tsv",
+      "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+      "line": 35,
+      "row": "data\tdata_0211bdf4\t\tdrop\tPrimary literal occupies 3 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+      "row_sha256_without_LF": "48023771debad38bbd51d7edbf658c1e37fc862b915629a8866469f86c93cdcc",
+      "direct_target_decision": true
+    },
+    {
+      "table": "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb.tsv",
+      "sha256": "01f354e746abf734625a61cef9c170228090ba95d0c7a765a06bfdb8a58883fb",
+      "line": 36,
+      "row": "data\tdata_0211bdf8\t\tdrop\tPrimary literal occupies 3 bytes of the complete 4-byte configured interval; no padded or partial literal-only ownership is claimed.",
+      "row_sha256_without_LF": "a840543f566b572afd5863734b8e0a6f51168b5292cb1482a3cd12f3e31bc1a2",
+      "direct_target_decision": true
+    },
+    {
+      "table": "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee.tsv",
+      "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+      "line": 25,
+      "row": "data\tdata_0211bde8\t\tdrop\tFull all-kind next-symbol interval 0x4 bytes; observed SDK consumers MslDecimal_ConvertPowerOfTwo. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+      "row_sha256_without_LF": "51cae96124962e8e9d9ce556fb465bfef4db01c152a8211f35ead6fe5c016c24",
+      "direct_target_decision": true
+    },
+    {
+      "table": "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee.tsv",
+      "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+      "line": 26,
+      "row": "data\tdata_0211bdec\t\tdrop\tFull all-kind next-symbol interval 0x4 bytes; observed SDK consumers MslDecimal_ConvertPowerOfTwo. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+      "row_sha256_without_LF": "f168cf53b0b501a6ee9132a641b56d90f5bbfac7a55c03e5ce885ca7e5e547cb",
+      "direct_target_decision": true
+    },
+    {
+      "table": "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee.tsv",
+      "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+      "line": 27,
+      "row": "data\tdata_0211bdf0\t\tdrop\tFull all-kind next-symbol interval 0x4 bytes; observed SDK consumers MslDecimal_ConvertPowerOfTwo. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+      "row_sha256_without_LF": "5226a4573b7198d8d582900ba018cc621ca2faf082e71e19d9043588e91fcc31",
+      "direct_target_decision": true
+    },
+    {
+      "table": "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee.tsv",
+      "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+      "line": 28,
+      "row": "data\tdata_0211bdf4\t\tdrop\tFull all-kind next-symbol interval 0x4 bytes; observed SDK consumers MslDecimal_ConvertPowerOfTwo. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+      "row_sha256_without_LF": "b6cc94e655735ced7085fadbb74e689c702bf693935ce1081cefad0ffb99d766",
+      "direct_target_decision": true
+    },
+    {
+      "table": "build/research/names/naming-pass1/ui_locals_01_independent_enclosing_inputs/observed_tables/fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee.tsv",
+      "sha256": "fc4f2fce886e386770c659b7efae21238749e44614328b78eb337f7de84d6bee",
+      "line": 29,
+      "row": "data\tdata_0211bdf8\t\tdrop\tFull all-kind next-symbol interval 0x4 bytes; observed SDK consumers MslDecimal_ConvertPowerOfTwo. Current scalar/table consumers and raw adjacent-label interval do not alone establish the exact complete primary record/table extent and independent ownership; all older constant/tail decisions remain held. Preserved prior row receipts: 2 in sdk_extra_15_held_history.json.",
+      "row_sha256_without_LF": "29ba29563534c7eb1bbed67d4bab522720bf8b5015831c61159fbf494788ee8a",
+      "direct_target_decision": true
+    }
+  ],
+  "ordinary_keep_targets_have_no_prior_decisions": true,
+  "do_not_append5new_canonical_drops": true
+}

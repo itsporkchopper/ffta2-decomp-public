@@ -1,0 +1,26 @@
+{
+  "status": "PEER_METADATA_STAGE_GUARD_CORRECTION_ONLY",
+  "initial_failed_script": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/diagnostics/01_registry_stage_guard/check_core.py",
+    "sha256": "bfbd31c8f8a44d41a8d8d5ee4f2233ea66cfb5466f7768a57f7c82c15b1e8646",
+    "bytes": 9791
+  },
+  "initial_failed_log": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/diagnostics/01_registry_stage_guard/check_core_run.log",
+    "sha256": "fd9f260cab891563b934c0e3abfead4f451e5b00587f87933bca57bd130b319f",
+    "bytes": 457
+  },
+  "initial_session": 24261,
+  "initial_exit_code": 1,
+  "boundary": "After all32 bounds,24 source/ROM envelopes and184 outgoing word checks, full7711 loop stopped at tools/renames.txt because it was initially classified with21 foreign source/config deltas. Registry is an explicit separate14-pair append.",
+  "correction": "Require old registry prefix and exact14 accepted Auction09 pairs in a separate branch. Current21 disjoint source/config deltas and canonical append independently verified; author snapshots unchanged.",
+  "completion_session": 44771,
+  "completion_exit_code": 0,
+  "completion_log": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/check_core_run.log",
+    "sha256": "5390cb645545eb71db5a3b9e92ba43680eb184281a3cc8c7482a9decf7c7530c",
+    "bytes": 155
+  },
+  "read_only_schema_discovery": "Two inline metadata probes stopped at dict-versus-list linked exports and old name-versus-owner source schema; no new source read or output emitted by those probes.",
+  "compiler_native_Git_cache_or_source_actions": 0
+}

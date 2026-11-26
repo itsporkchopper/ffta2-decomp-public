@@ -1,0 +1,7 @@
+{
+  "status": "PREOUTPUT_METADATA_GUARD_ONLY",
+  "actual_failed_chunk": "d8204c",
+  "actual_failed_exit_code": 1,
+  "observation": "Inline prior FileEntry_Open witness selection expected an owner/symbol key that was absent; StopIteration occurred before any early table/storage/history/component output. No saved initial script existed. This optional reuse probe was removed from the early planner; no source/compiler/candidate variant.",
+  "complete_current_sources23_unchanged": true
+}

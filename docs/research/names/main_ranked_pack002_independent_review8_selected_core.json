@@ -1,0 +1,4429 @@
+{
+  "status": "PASS_EARLY_EXACT27_ORDINARY_DATA_ALIASES_FIVE_PRIOR_HOLDS",
+  "original_table": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/early_out.tsv",
+    "sha256": "28ad3be2a364d6b007e873f60ad75c0319e8da151b77d38aaf8f8b96befb4072",
+    "bytes": 16611
+  },
+  "early_component": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/early_component.json",
+    "sha256": "fa30c00d81cd0da857b3b3df4c4b00d9a5e20e24da7cdf8fe91215d3edafd490",
+    "bytes": 2929
+  },
+  "complete_models": [
+    {
+      "owner": "MslDecimal_ConvertPowerOfTwo",
+      "source": {
+        "original": {
+          "path": "src/main/MslDecimal_ConvertPowerOfTwo.c",
+          "sha256": "e592762e42c5a3b41f80ce37ccd1d03e9b026babdea3e6f0fe7c5922ef7fdca4",
+          "bytes": 3319
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/MslDecimal_ConvertPowerOfTwo.c",
+          "sha256": "e592762e42c5a3b41f80ce37ccd1d03e9b026babdea3e6f0fe7c5922ef7fdca4",
+          "bytes": 3319
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/MslDecimal_ConvertPowerOfTwo.bin",
+        "sha256": "d059bc0c67f080634155c1da74c307da429904a748ee8476894cfb9a3c625f0c",
+        "bytes": 900
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "Language_GetResourceCode",
+      "source": {
+        "original": {
+          "path": "src/main/Language_GetResourceCode.c",
+          "sha256": "5df6297c2a3708f59724df545489d71e014cbbe00bfcdba27d054c5e05aae468",
+          "bytes": 471
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/Language_GetResourceCode.c",
+          "sha256": "5df6297c2a3708f59724df545489d71e014cbbe00bfcdba27d054c5e05aae468",
+          "bytes": 471
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/Language_GetResourceCode.bin",
+        "sha256": "79e0d08dfcbc33c21e3073c7190d5f5c9f610d4fbcac9c22cc3161960867cc81",
+        "bytes": 100
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "EfxPool_ImportLoadedResource",
+      "source": {
+        "original": {
+          "path": "src/main/EfxPool_ImportLoadedResource.c",
+          "sha256": "13af8f75cc9e9e5c323fe11ce4d8eb0299e925a8bf8870e245effb31a4e87f8f",
+          "bytes": 2967
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/EfxPool_ImportLoadedResource.c",
+          "sha256": "13af8f75cc9e9e5c323fe11ce4d8eb0299e925a8bf8870e245effb31a4e87f8f",
+          "bytes": 2967
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/EfxPool_ImportLoadedResource.bin",
+        "sha256": "fa65f56bbb5f46b365459a2cebd784e828a755ce277bcf5b1891c25b84cff99c",
+        "bytes": 656
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "EfxAudio_RetainArchive",
+      "source": {
+        "original": {
+          "path": "src/main/EfxAudio_RetainArchive.c",
+          "sha256": "f25006bf55cb3252afd2f5a2b98d3a6203715591f4430bfd3554e910d0b9ff07",
+          "bytes": 1353
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/EfxAudio_RetainArchive.c",
+          "sha256": "f25006bf55cb3252afd2f5a2b98d3a6203715591f4430bfd3554e910d0b9ff07",
+          "bytes": 1353
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/EfxAudio_RetainArchive.bin",
+        "sha256": "5987687fd1ab0613061aac6fd37f7e088efae2279f22e10c45770bff8f8c6bf5",
+        "bytes": 248
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "EfxAudio_PlaySoundEvent",
+      "source": {
+        "original": {
+          "path": "src/main/EfxAudio_PlaySoundEvent.c",
+          "sha256": "753fda4f108fa95c252686a1db54de42d269f927054d60b2d7358b8b33050729",
+          "bytes": 1877
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/EfxAudio_PlaySoundEvent.c",
+          "sha256": "753fda4f108fa95c252686a1db54de42d269f927054d60b2d7358b8b33050729",
+          "bytes": 1877
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/EfxAudio_PlaySoundEvent.bin",
+        "sha256": "1e17b3db7a37de714cc2a7c215418f073e5a7d746d192f79448bbfdaf3976ebc",
+        "bytes": 332
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "ScriptVm_RunFunctionTask",
+      "source": {
+        "original": {
+          "path": "src/main/ScriptVm_RunFunctionTask.c",
+          "sha256": "340c42ef79b06ff1ae48f0c9b1650fb3c5f67a300a291141307c91380375366b",
+          "bytes": 613
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/ScriptVm_RunFunctionTask.c",
+          "sha256": "340c42ef79b06ff1ae48f0c9b1650fb3c5f67a300a291141307c91380375366b",
+          "bytes": 613
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/ScriptVm_RunFunctionTask.bin",
+        "sha256": "aeb19c374504dd8932f261ab015100113101c17c59ff38624bc23f5956f27958",
+        "bytes": 84
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "ScriptBuiltin_GetAbsoluteValue",
+      "source": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_GetAbsoluteValue.c",
+          "sha256": "091a5a875c10600e25272497b5c9d43c196c5e678ff2359c832e03bdef06c28e",
+          "bytes": 352
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/ScriptBuiltin_GetAbsoluteValue.c",
+          "sha256": "091a5a875c10600e25272497b5c9d43c196c5e678ff2359c832e03bdef06c28e",
+          "bytes": 352
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/ScriptBuiltin_GetAbsoluteValue.bin",
+        "sha256": "be110c5f18754b7ed4bd7644476a7c1ca09b1c67844de4a6b05369c8d0c0eef7",
+        "bytes": 52
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "ScriptBuiltin_GetSquareRoot",
+      "source": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_GetSquareRoot.c",
+          "sha256": "c61c0451f819115aa3b8829aa570a3b5c01207fbb1b437955b16f88a5ede02b7",
+          "bytes": 379
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/ScriptBuiltin_GetSquareRoot.c",
+          "sha256": "c61c0451f819115aa3b8829aa570a3b5c01207fbb1b437955b16f88a5ede02b7",
+          "bytes": 379
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/ScriptBuiltin_GetSquareRoot.bin",
+        "sha256": "eeafdb2b292a3d3117bb0fdc216f1aada675b4a9bb58606065cc0a8a8f51e917",
+        "bytes": 52
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "ScriptBuiltin_WaitFrames",
+      "source": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_WaitFrames.c",
+          "sha256": "eb11058a818deedd88d9102a3357b7c2262b7a3533a01cfc5409be0c9713f689",
+          "bytes": 337
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/ScriptBuiltin_WaitFrames.c",
+          "sha256": "eb11058a818deedd88d9102a3357b7c2262b7a3533a01cfc5409be0c9713f689",
+          "bytes": 337
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/ScriptBuiltin_WaitFrames.bin",
+        "sha256": "4822edbe76c527be88e30971c5f0c388c2afc5a2cb84899e227b379a322ca527",
+        "bytes": 52
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "ScriptBuiltin_TestAButton",
+      "source": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_TestAButton.c",
+          "sha256": "20e568fd7383bd1e1444df987579e848b2bf6948fd9402a6e046ff2e3b8c8fbb",
+          "bytes": 725
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/ScriptBuiltin_TestAButton.c",
+          "sha256": "20e568fd7383bd1e1444df987579e848b2bf6948fd9402a6e046ff2e3b8c8fbb",
+          "bytes": 725
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/ScriptBuiltin_TestAButton.bin",
+        "sha256": "e2634798db7b9ca1e089b6916bf6b3c243fbc0c316916dcdcf23200b33c0099f",
+        "bytes": 164
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "ScriptBuiltin_TestBButton",
+      "source": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_TestBButton.c",
+          "sha256": "29d44e3b1b0eea3ffbba3f6b8782f3e8897c02066c806accf92e414a076461ab",
+          "bytes": 725
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/ScriptBuiltin_TestBButton.c",
+          "sha256": "29d44e3b1b0eea3ffbba3f6b8782f3e8897c02066c806accf92e414a076461ab",
+          "bytes": 725
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/ScriptBuiltin_TestBButton.bin",
+        "sha256": "83895bdb1eb630888f2d47c7946798db42c3951040f276828d6a9d4d97dd497e",
+        "bytes": 164
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "ScriptBuiltin_PlayMenuCue",
+      "source": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_PlayMenuCue.c",
+          "sha256": "517c3a58ba5bb2dc2b222ca6616fb31af13d24b5662bbfa1c0cc0de85b81addb",
+          "bytes": 367
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/ScriptBuiltin_PlayMenuCue.c",
+          "sha256": "517c3a58ba5bb2dc2b222ca6616fb31af13d24b5662bbfa1c0cc0de85b81addb",
+          "bytes": 367
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/ScriptBuiltin_PlayMenuCue.bin",
+        "sha256": "f432a0e47ab21134b5211b16ec5e1c5ea875a8c5ae563830f058d93af1ee4556",
+        "bytes": 36
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "ScriptBuiltin_PlaySoundEffect",
+      "source": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_PlaySoundEffect.c",
+          "sha256": "5cdd447380c1e79ffed480a5a89bfc3f675d7faea2c1dc2e24b9c306dc4ceafa",
+          "bytes": 517
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/ScriptBuiltin_PlaySoundEffect.c",
+          "sha256": "5cdd447380c1e79ffed480a5a89bfc3f675d7faea2c1dc2e24b9c306dc4ceafa",
+          "bytes": 517
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/ScriptBuiltin_PlaySoundEffect.bin",
+        "sha256": "feff286b875f6ec5b9b9dfd6f6371e4d1be55cc886cffc9c6b26936777181539",
+        "bytes": 84
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "ScriptBuiltin_ReadSaveFlag",
+      "source": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_ReadSaveFlag.c",
+          "sha256": "61eb655bcb45d129d780496baccae162410ff3210f4a59e910edf27a3a6f4413",
+          "bytes": 388
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/ScriptBuiltin_ReadSaveFlag.c",
+          "sha256": "61eb655bcb45d129d780496baccae162410ff3210f4a59e910edf27a3a6f4413",
+          "bytes": 388
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/ScriptBuiltin_ReadSaveFlag.bin",
+        "sha256": "da3285b8c46e168a70d6d363277b80e614b66b89d81186b74c0370f7ac8326ce",
+        "bytes": 60
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "ScriptBuiltin_WriteSaveFlag",
+      "source": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_WriteSaveFlag.c",
+          "sha256": "8e41480585db0d4847feb1ad7b555efe926dd13145b6facaa185d1c7876c6499",
+          "bytes": 437
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/ScriptBuiltin_WriteSaveFlag.c",
+          "sha256": "8e41480585db0d4847feb1ad7b555efe926dd13145b6facaa185d1c7876c6499",
+          "bytes": 437
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/ScriptBuiltin_WriteSaveFlag.bin",
+        "sha256": "036756ee138318060f8d8fb8f4bf2756b19c6b151e294c174d3bb9a3fb82d257",
+        "bytes": 92
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "ScriptBuiltin_ReadSavedByte",
+      "source": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_ReadSavedByte.c",
+          "sha256": "0afb8a9ede1e1bce1e1a9b850800fe64e549faddbf2ccbbf716b9cc83e9c79d6",
+          "bytes": 405
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/ScriptBuiltin_ReadSavedByte.c",
+          "sha256": "0afb8a9ede1e1bce1e1a9b850800fe64e549faddbf2ccbbf716b9cc83e9c79d6",
+          "bytes": 405
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/ScriptBuiltin_ReadSavedByte.bin",
+        "sha256": "3a7ac496833468d8c35651d40345f112dafef44ffbc75b1a4e1cf63cad30f90c",
+        "bytes": 60
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "ScriptBuiltin_WriteSavedByte",
+      "source": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_WriteSavedByte.c",
+          "sha256": "6697e8c19705ef9836ea8197bab3e462a9cd7b316d95019a655b376e97524f72",
+          "bytes": 453
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/ScriptBuiltin_WriteSavedByte.c",
+          "sha256": "6697e8c19705ef9836ea8197bab3e462a9cd7b316d95019a655b376e97524f72",
+          "bytes": 453
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/ScriptBuiltin_WriteSavedByte.bin",
+        "sha256": "da368d90802fa6c445b61418cb4baca3fd0a68d2b47c67ccbec4a3599054bc64",
+        "bytes": 84
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "ScriptBuiltin_SetFunctionTaskEnabled",
+      "source": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_SetFunctionTaskEnabled.c",
+          "sha256": "c13b7842cc691a7aab63afd553d8a587c73e3277d7988cfd67c565f89f56f8a1",
+          "bytes": 1140
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/ScriptBuiltin_SetFunctionTaskEnabled.c",
+          "sha256": "c13b7842cc691a7aab63afd553d8a587c73e3277d7988cfd67c565f89f56f8a1",
+          "bytes": 1140
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/ScriptBuiltin_SetFunctionTaskEnabled.bin",
+        "sha256": "0ca2c31b2985d24fdc2088f6152460cec59692cae0d6fecd090abf8503791cd2",
+        "bytes": 216
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "Efx_GetResourceFileSize",
+      "source": {
+        "original": {
+          "path": "src/main/Efx_GetResourceFileSize.c",
+          "sha256": "2a4dd3a721af86ef2eca0579d1b556a9e3e69cf55122c529401aebc69e7d45e3",
+          "bytes": 2263
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/Efx_GetResourceFileSize.c",
+          "sha256": "2a4dd3a721af86ef2eca0579d1b556a9e3e69cf55122c529401aebc69e7d45e3",
+          "bytes": 2263
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/Efx_GetResourceFileSize.bin",
+        "sha256": "ea6b4e376911eb50046fc1910c2264b4a056fddc9fc1245abf8968dbf40cb20c",
+        "bytes": 584
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "ScriptVm_ReadArguments",
+      "source": {
+        "original": {
+          "path": "src/itcm/ScriptVm_ReadArguments.c",
+          "sha256": "173030b573dd95c36703bf34fa4960030bc40b71b1a485450c023f86ff1c5c1b",
+          "bytes": 947
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/itcm/ScriptVm_ReadArguments.c",
+          "sha256": "173030b573dd95c36703bf34fa4960030bc40b71b1a485450c023f86ff1c5c1b",
+          "bytes": 947
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/itcm/ScriptVm_ReadArguments.bin",
+        "sha256": "6b3c864add582fe6c56e1938339be61698a5200a48cbc0009a27ebbfdf02ff59",
+        "bytes": 180
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "ScriptVm_PushArguments",
+      "source": {
+        "original": {
+          "path": "src/main/ScriptVm_PushArguments.c",
+          "sha256": "c537337c3698bfddd6a4b76058110a321a26be919acb8a19f562b414e20c4995",
+          "bytes": 244
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/ScriptVm_PushArguments.c",
+          "sha256": "c537337c3698bfddd6a4b76058110a321a26be919acb8a19f562b414e20c4995",
+          "bytes": 244
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/ScriptVm_PushArguments.bin",
+        "sha256": "f75dc53df4e8fc35fa393d132be59aab3dfce5399c33b141ee3a420da7b492ab",
+        "bytes": 48
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "__str2dec",
+      "source": {
+        "original": {
+          "path": "src/main/__str2dec.c",
+          "sha256": "5d5549b3b129134b033b0cdb47238930539cde7f864d36a004fffb3ed0d3dc7a",
+          "bytes": 832
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/__str2dec.c",
+          "sha256": "5d5549b3b129134b033b0cdb47238930539cde7f864d36a004fffb3ed0d3dc7a",
+          "bytes": 832
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/__str2dec.bin",
+        "sha256": "9773fd94080af207586f1e2d298f12c21d3d376b14fcd7509fcf6db2be324e1c",
+        "bytes": 156
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "ScriptVm_PushArgumentsV",
+      "source": {
+        "original": {
+          "path": "src/main/ScriptVm_PushArgumentsV.c",
+          "sha256": "ebacf7da9738f4d23e3c721c05f2fc39fb1fe98d96cd80d5c208693b3cf07ff9",
+          "bytes": 1323
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/ScriptVm_PushArgumentsV.c",
+          "sha256": "ebacf7da9738f4d23e3c721c05f2fc39fb1fe98d96cd80d5c208693b3cf07ff9",
+          "bytes": 1323
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/ScriptVm_PushArgumentsV.bin",
+        "sha256": "1bfbd5bd2d4d013bee90848059dad323f430ec38e31ec660364edbf25aafcc11",
+        "bytes": 276
+      },
+      "basis": "Current RootMATCH; no new compiler"
+    },
+    {
+      "owner": "FileEntry_Open",
+      "source": {
+        "original": {
+          "path": "src/main/FileEntry_Open.c",
+          "sha256": "41624423e7b87ce25e5649ed4d4a7862d252f9fb6bf7595ff9083112f3f970d5",
+          "bytes": 131
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/current_sources/src/main/FileEntry_Open.c",
+          "sha256": "41624423e7b87ce25e5649ed4d4a7862d252f9fb6bf7595ff9083112f3f970d5",
+          "bytes": 131
+        }
+      },
+      "original_code": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/original_code/main/FileEntry_Open.bin",
+        "sha256": "1de71d0f9111aeadb9954f0b17c0b8ab26d5d00eee70e5853b1bbe45e7993312",
+        "bytes": 16
+      },
+      "basis": "One exact previous accepted full-source contract reuse; not a fresh native/AST receipt"
+    }
+  ],
+  "fresh_native_authorities": [
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_receivers/receipt.json",
+        "sha256": "74ee4f09487d1a93d9dd8a206fae9d6cfe65047a84111859628998027be0c191",
+        "bytes": 8631
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/inputs/build/research/names/naming-pass1/main_ranked_packs_01/002_receivers/receipt.json",
+        "sha256": "74ee4f09487d1a93d9dd8a206fae9d6cfe65047a84111859628998027be0c191",
+        "bytes": 8631
+      }
+    },
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_API_receivers/receipt.json",
+        "sha256": "97b30d17f66bad383d9aaf0f04ae67dfcf74833df16bf31911b3da3669d48320",
+        "bytes": 1315
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/inputs/build/research/names/naming-pass1/main_ranked_packs_01/002_API_receivers/receipt.json",
+        "sha256": "97b30d17f66bad383d9aaf0f04ae67dfcf74833df16bf31911b3da3669d48320",
+        "bytes": 1315
+      }
+    },
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_pushv/receipt.json",
+        "sha256": "0f165cdaeace070d3388a3d1958df259ecfddb4830e1360ec425b5795c2cd952",
+        "bytes": 461
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/inputs/build/research/names/naming-pass1/main_ranked_packs_01/002_pushv/receipt.json",
+        "sha256": "0f165cdaeace070d3388a3d1958df259ecfddb4830e1360ec425b5795c2cd952",
+        "bytes": 461
+      }
+    }
+  ],
+  "fresh_models23": 23,
+  "separate_exact_prior_FileEntry_Open": {
+    "path": "build/research/names/naming-pass1/ui_extra_05_final_models.json",
+    "sha256": "9215768a49d7c38e2597486a97e4c895c2d68fdea492315939627714a9e52386",
+    "bytes": 170802
+  },
+  "original21_images": {
+    "main": {
+      "base": 33554432,
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": 33521664,
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": 41811968,
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": 33533216,
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": 34811840,
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": 34811840,
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": 34811840,
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": 34811840,
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": 34811840,
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": 34811840,
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": 34811840,
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": 34811840,
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": 34811840,
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": 34811840,
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": 34811840,
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": 34811840,
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": 34811840,
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": 34811840,
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": 34861248,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "original_outgoing_words": [
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33649924,
+      "word": "0xebffff9b",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33649944,
+      "word": "0xebffff96",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33649964,
+      "word": "0xebffff91",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33649984,
+      "word": "0xebffff8c",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650004,
+      "word": "0xebffff87",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650024,
+      "word": "0xebffff82",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650044,
+      "word": "0xebffff7d",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650064,
+      "word": "0xebffff78",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650084,
+      "word": "0xebffff73",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650104,
+      "word": "0xebffff6e",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650124,
+      "word": "0xebffff69",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650144,
+      "word": "0xebffff64",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650164,
+      "word": "0xebffff5f",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650184,
+      "word": "0xebffff5a",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650204,
+      "word": "0xebffff55",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650224,
+      "word": "0xebffff50",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650244,
+      "word": "0xebffff4b",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650264,
+      "word": "0xebffff46",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650284,
+      "word": "0xebffff41",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650304,
+      "word": "0xebffff3c",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650324,
+      "word": "0xebffff37",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650352,
+      "word": "0xebffff57",
+      "kind": "arm_call",
+      "target": "MslDecimal_ConvertPowerOfTwo",
+      "target_module": "main",
+      "target_address": 33649684,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650368,
+      "word": "0xebfffecb",
+      "kind": "arm_call",
+      "target": "MslDecimal_MultiplySignificands",
+      "target_module": "main",
+      "target_address": 33649140,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650456,
+      "word": "0xebffff16",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650472,
+      "word": "0xebffff12",
+      "kind": "arm_call",
+      "target": "__str2dec",
+      "target_module": "main",
+      "target_address": 33649528,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650488,
+      "word": "0xebfffead",
+      "kind": "arm_call",
+      "target": "MslDecimal_MultiplySignificands",
+      "target_module": "main",
+      "target_address": 33649140,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650500,
+      "word": "0x211bd30",
+      "kind": "load",
+      "target": "data_0211bd30",
+      "target_module": "main",
+      "target_address": 34716976,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650504,
+      "word": "0x211bd60",
+      "kind": "load",
+      "target": "data_0211bd60",
+      "target_module": "main",
+      "target_address": 34717024,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650508,
+      "word": "0x211bd88",
+      "kind": "load",
+      "target": "gMslDecimalTwoToNegative32Digits",
+      "target_module": "main",
+      "target_address": 34717064,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650512,
+      "word": "0x211bda0",
+      "kind": "load",
+      "target": "data_0211bda0",
+      "target_module": "main",
+      "target_address": 34717088,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650516,
+      "word": "0x211bdb0",
+      "kind": "load",
+      "target": "data_0211bdb0",
+      "target_module": "main",
+      "target_address": 34717104,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650520,
+      "word": "0x211bdb8",
+      "kind": "load",
+      "target": "data_0211bdb8",
+      "target_module": "main",
+      "target_address": 34717112,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650524,
+      "word": "0x211bdc0",
+      "kind": "load",
+      "target": "data_0211bdc0",
+      "target_module": "main",
+      "target_address": 34717120,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650528,
+      "word": "0x211bdc8",
+      "kind": "load",
+      "target": "data_0211bdc8",
+      "target_module": "main",
+      "target_address": 34717128,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650532,
+      "word": "0x211bdd0",
+      "kind": "load",
+      "target": "gMslDecimalTwoToNegative4Digits",
+      "target_module": "main",
+      "target_address": 34717136,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650536,
+      "word": "0x211bdd4",
+      "kind": "load",
+      "target": "gMslDecimalTwoToNegative3Digits",
+      "target_module": "main",
+      "target_address": 34717140,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650540,
+      "word": "0x211bdd8",
+      "kind": "load",
+      "target": "data_0211bdd8",
+      "target_module": "main",
+      "target_address": 34717144,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650544,
+      "word": "0x211bddc",
+      "kind": "load",
+      "target": "data_0211bddc",
+      "target_module": "main",
+      "target_address": 34717148,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650548,
+      "word": "0x211bde0",
+      "kind": "load",
+      "target": "data_0211bde0",
+      "target_module": "main",
+      "target_address": 34717152,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650552,
+      "word": "0x211bde4",
+      "kind": "load",
+      "target": "data_0211bde4",
+      "target_module": "main",
+      "target_address": 34717156,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650556,
+      "word": "0x211bde8",
+      "kind": "load",
+      "target": "data_0211bde8",
+      "target_module": "main",
+      "target_address": 34717160,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650560,
+      "word": "0x211bdec",
+      "kind": "load",
+      "target": "data_0211bdec",
+      "target_module": "main",
+      "target_address": 34717164,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650564,
+      "word": "0x211bdf0",
+      "kind": "load",
+      "target": "data_0211bdf0",
+      "target_module": "main",
+      "target_address": 34717168,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650568,
+      "word": "0x211bdf4",
+      "kind": "load",
+      "target": "data_0211bdf4",
+      "target_module": "main",
+      "target_address": 34717172,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650572,
+      "word": "0x211bdf8",
+      "kind": "load",
+      "target": "data_0211bdf8",
+      "target_module": "main",
+      "target_address": 34717176,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650576,
+      "word": "0x211bdfc",
+      "kind": "load",
+      "target": "gMslDecimalTwoTo7Digits",
+      "target_module": "main",
+      "target_address": 34717180,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "source_module": "main",
+      "site": 33650580,
+      "word": "0x211be00",
+      "kind": "load",
+      "target": "gMslDecimalTwoTo8Digits",
+      "target_module": "main",
+      "target_address": 34717184,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Language_GetResourceCode",
+      "source_module": "main",
+      "site": 33674920,
+      "word": "0x2125a1c",
+      "kind": "load",
+      "target": "data_02125a1c",
+      "target_module": "main",
+      "target_address": 34757148,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Language_GetResourceCode",
+      "source_module": "main",
+      "site": 33674924,
+      "word": "0x211be04",
+      "kind": "load",
+      "target": "data_0211be04",
+      "target_module": "main",
+      "target_address": 34717188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Language_GetResourceCode",
+      "source_module": "main",
+      "site": 33674928,
+      "word": "0x211be08",
+      "kind": "load",
+      "target": "data_0211be08",
+      "target_module": "main",
+      "target_address": 34717192,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Language_GetResourceCode",
+      "source_module": "main",
+      "site": 33674932,
+      "word": "0x211be0c",
+      "kind": "load",
+      "target": "data_0211be0c",
+      "target_module": "main",
+      "target_address": 34717196,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Language_GetResourceCode",
+      "source_module": "main",
+      "site": 33674936,
+      "word": "0x211be10",
+      "kind": "load",
+      "target": "data_0211be10",
+      "target_module": "main",
+      "target_address": 34717200,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Language_GetResourceCode",
+      "source_module": "main",
+      "site": 33674940,
+      "word": "0x211be14",
+      "kind": "load",
+      "target": "data_0211be14",
+      "target_module": "main",
+      "target_address": 34717204,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707248,
+      "word": "0xeb002bf0",
+      "kind": "arm_call",
+      "target": "Mem_SetAllocMode",
+      "target_module": "main",
+      "target_address": 33752248,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707264,
+      "word": "0xebff9023",
+      "kind": "arm_call",
+      "target": "MI_CpuFill8",
+      "target_module": "main",
+      "target_address": 33592724,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707296,
+      "word": "0xeb0008ec",
+      "kind": "arm_call",
+      "target": "Efx_CreateResourceGroup",
+      "target_module": "main",
+      "target_address": 33716440,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707316,
+      "word": "0xeb009342",
+      "kind": "arm_call",
+      "target": "Efx_GetLoadBuffer",
+      "target_module": "main",
+      "target_address": 33858116,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707328,
+      "word": "0xeb002be5",
+      "kind": "arm_call",
+      "target": "Efx_ParseResource",
+      "target_module": "main",
+      "target_address": 33752284,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707348,
+      "word": "0xeb00933e",
+      "kind": "arm_call",
+      "target": "Efx_ResetLoadRequest",
+      "target_module": "main",
+      "target_address": 33858132,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707368,
+      "word": "0xeb002bd6",
+      "kind": "arm_call",
+      "target": "Mem_ResetAllocMode",
+      "target_module": "main",
+      "target_address": 33752264,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707412,
+      "word": "0xeb00932e",
+      "kind": "arm_call",
+      "target": "Efx_ResetLoadRequest",
+      "target_module": "main",
+      "target_address": 33858132,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707672,
+      "word": "0xebffbaf4",
+      "kind": "arm_call",
+      "target": "strstr",
+      "target_module": "main",
+      "target_address": 33636976,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707692,
+      "word": "0xebffbaef",
+      "kind": "arm_call",
+      "target": "strstr",
+      "target_module": "main",
+      "target_address": 33636976,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707712,
+      "word": "0xebffbaea",
+      "kind": "arm_call",
+      "target": "strstr",
+      "target_module": "main",
+      "target_address": 33636976,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707732,
+      "word": "0xebffba85",
+      "kind": "arm_call",
+      "target": "strcat",
+      "target_module": "main",
+      "target_address": 33636592,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707748,
+      "word": "0xeb000a6d",
+      "kind": "arm_call",
+      "target": "EfxAudio_RetainArchive",
+      "target_module": "main",
+      "target_address": 33718432,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707844,
+      "word": "0xeb002b5f",
+      "kind": "arm_call",
+      "target": "Mem_ResetAllocMode",
+      "target_module": "main",
+      "target_address": 33752264,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707856,
+      "word": "0x2128f34",
+      "kind": "load",
+      "target": "gEfxCurrentSequenceResourceTable",
+      "target_module": "main",
+      "target_address": 34770740,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707860,
+      "word": "0x211bf70",
+      "kind": "load",
+      "target": "data_0211bf70",
+      "target_module": "main",
+      "target_address": 34717552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707864,
+      "word": "0x211bf60",
+      "kind": "load",
+      "target": "data_0211bf60",
+      "target_module": "main",
+      "target_address": 34717536,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707868,
+      "word": "0x2119800",
+      "kind": "load",
+      "target": "data_02119800",
+      "target_module": "main",
+      "target_address": 34707456,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxPool_ImportLoadedResource",
+      "source_module": "main",
+      "site": 33707872,
+      "word": "0x211bf78",
+      "kind": "load",
+      "target": "data_0211bf78",
+      "target_module": "main",
+      "target_address": 34717560,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_RetainArchive",
+      "source_module": "main",
+      "site": 33718476,
+      "word": "0xebffb013",
+      "kind": "arm_call",
+      "target": "strcmp",
+      "target_module": "main",
+      "target_address": 33636640,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_RetainArchive",
+      "source_module": "main",
+      "site": 33718560,
+      "word": "0xebffaffe",
+      "kind": "arm_call",
+      "target": "strcmp",
+      "target_module": "main",
+      "target_address": 33636640,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_RetainArchive",
+      "source_module": "main",
+      "site": 33718588,
+      "word": "0xebffafa5",
+      "kind": "arm_call",
+      "target": "strcpy",
+      "target_module": "main",
+      "target_address": 33636312,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_RetainArchive",
+      "source_module": "main",
+      "site": 33718608,
+      "word": "0xeb0068e5",
+      "kind": "arm_call",
+      "target": "SndPlayer_LoadArchiveAuto",
+      "target_module": "main",
+      "target_address": 33826028,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_RetainArchive",
+      "source_module": "main",
+      "site": 33718672,
+      "word": "0x2128a3c",
+      "kind": "load",
+      "target": "gEfxAudioArchiveCache",
+      "target_module": "main",
+      "target_address": 34769468,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_RetainArchive",
+      "source_module": "main",
+      "site": 33718676,
+      "word": "0x211bf84",
+      "kind": "load",
+      "target": "data_0211bf84",
+      "target_module": "main",
+      "target_address": 34717572,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785520,
+      "word": "0xeb0026ec",
+      "kind": "arm_call",
+      "target": "SndPlayer_FinishArchiveLoad",
+      "target_module": "main",
+      "target_address": 33825384,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785556,
+      "word": "0xeb002796",
+      "kind": "arm_call",
+      "target": "SndPlayer_FadeVolume",
+      "target_module": "main",
+      "target_address": 33826100,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785572,
+      "word": "0xeb00275d",
+      "kind": "arm_call",
+      "target": "SndPlayer_Start",
+      "target_module": "main",
+      "target_address": 33825888,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785588,
+      "word": "0xebff6edd",
+      "kind": "arm_call",
+      "target": "strstr",
+      "target_module": "main",
+      "target_address": 33636976,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785616,
+      "word": "0xeb01a922",
+      "kind": "arm_call",
+      "target": "Sound_SetBattleEffectVolumePercent",
+      "target_module": "main",
+      "target_address": 34220960,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785628,
+      "word": "0xeb01a8fa",
+      "kind": "arm_call",
+      "target": "Sound_PlayBattleEffect",
+      "target_module": "main",
+      "target_address": 34220812,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785644,
+      "word": "0xebff6ecf",
+      "kind": "arm_call",
+      "target": "strstr",
+      "target_module": "main",
+      "target_address": 33636976,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785672,
+      "word": "0xeb01a90a",
+      "kind": "arm_call",
+      "target": "Sound_SetMenuEffectVolumePercent",
+      "target_module": "main",
+      "target_address": 34220920,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785684,
+      "word": "0xeb01a8e3",
+      "kind": "arm_call",
+      "target": "Sound_PlayMenuEffect",
+      "target_module": "main",
+      "target_address": 34220776,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785700,
+      "word": "0xebff6ec1",
+      "kind": "arm_call",
+      "target": "strstr",
+      "target_module": "main",
+      "target_address": 33636976,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785716,
+      "word": "0xeb016408",
+      "kind": "arm_call",
+      "target": "EventAudio_GetPlayer",
+      "target_module": "main",
+      "target_address": 34150300,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785736,
+      "word": "0xeb002734",
+      "kind": "arm_call",
+      "target": "SndPlayer_Start",
+      "target_module": "main",
+      "target_address": 33825888,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785752,
+      "word": "0xebff6eb4",
+      "kind": "arm_call",
+      "target": "strstr",
+      "target_module": "main",
+      "target_address": 33636976,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785764,
+      "word": "0xeb03050c",
+      "kind": "arm_call",
+      "target": "func_020f9bdc",
+      "target_module": "main",
+      "target_address": 34577372,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785792,
+      "word": "0xeb01a8f6",
+      "kind": "arm_call",
+      "target": "Sound_SetBattleEffectVolumePercent",
+      "target_module": "main",
+      "target_address": 34220960,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785796,
+      "word": "0xeb030504",
+      "kind": "arm_call",
+      "target": "func_020f9bdc",
+      "target_module": "main",
+      "target_address": 34577372,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785808,
+      "word": "0xeb002722",
+      "kind": "arm_call",
+      "target": "SndPlayer_Start",
+      "target_module": "main",
+      "target_address": 33825888,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785816,
+      "word": "0x211bfbc",
+      "kind": "load",
+      "target": "data_0211bfbc",
+      "target_module": "main",
+      "target_address": 34717628,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785820,
+      "word": "0x211bfd0",
+      "kind": "load",
+      "target": "data_0211bfd0",
+      "target_module": "main",
+      "target_address": 34717648,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785824,
+      "word": "0x211bfe4",
+      "kind": "load",
+      "target": "data_0211bfe4",
+      "target_module": "main",
+      "target_address": 34717668,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "EfxAudio_PlaySoundEvent",
+      "source_module": "main",
+      "site": 33785828,
+      "word": "0x211bfec",
+      "kind": "load",
+      "target": "data_0211bfec",
+      "target_module": "main",
+      "target_address": 34717676,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptVm_RunFunctionTask",
+      "source_module": "main",
+      "site": 33798132,
+      "word": "0xebfffc54",
+      "kind": "arm_call",
+      "target": "ScriptVm_PushArguments",
+      "target_module": "main",
+      "target_address": 33794380,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptVm_RunFunctionTask",
+      "source_module": "main",
+      "site": 33798148,
+      "word": "0xebfffc6e",
+      "kind": "arm_call",
+      "target": "ScriptVm_CallFunction",
+      "target_module": "main",
+      "target_address": 33794500,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptVm_RunFunctionTask",
+      "source_module": "main",
+      "site": 33798156,
+      "word": "0x211bff4",
+      "kind": "load",
+      "target": "data_0211bff4",
+      "target_module": "main",
+      "target_address": 34717684,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_GetAbsoluteValue",
+      "source_module": "main",
+      "site": 33798180,
+      "word": "0xebfef67b",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_GetAbsoluteValue",
+      "source_module": "main",
+      "site": 33798188,
+      "word": "0xebff5939",
+      "kind": "arm_call",
+      "target": "abs",
+      "target_module": "main",
+      "target_address": 33627416,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_GetAbsoluteValue",
+      "source_module": "main",
+      "site": 33798208,
+      "word": "0x211bff8",
+      "kind": "load",
+      "target": "data_0211bff8",
+      "target_module": "main",
+      "target_address": 34717688,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_GetSquareRoot",
+      "source_module": "main",
+      "site": 33798232,
+      "word": "0xebfef66e",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_GetSquareRoot",
+      "source_module": "main",
+      "site": 33798240,
+      "word": "0xebff77d9",
+      "kind": "arm_call",
+      "target": "_fsqrt",
+      "target_module": "main",
+      "target_address": 33658828,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_GetSquareRoot",
+      "source_module": "main",
+      "site": 33798260,
+      "word": "0x211bffc",
+      "kind": "load",
+      "target": "data_0211bffc",
+      "target_module": "main",
+      "target_address": 34717692,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_WaitFrames",
+      "source_module": "main",
+      "site": 33798284,
+      "word": "0xebfef661",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_WaitFrames",
+      "source_module": "main",
+      "site": 33798312,
+      "word": "0x211c000",
+      "kind": "load",
+      "target": "data_0211c000",
+      "target_module": "main",
+      "target_address": 34717696,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_TestAButton",
+      "source_module": "main",
+      "site": 33798660,
+      "word": "0xebfef603",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_TestAButton",
+      "source_module": "main",
+      "site": 33798696,
+      "word": "0xebff8c2a",
+      "kind": "arm_call",
+      "target": "Pad_GetPressed",
+      "target_module": "main",
+      "target_address": 33680088,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_TestAButton",
+      "source_module": "main",
+      "site": 33798720,
+      "word": "0xebff8c20",
+      "kind": "arm_call",
+      "target": "Pad_GetHeld",
+      "target_module": "main",
+      "target_address": 33680072,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_TestAButton",
+      "source_module": "main",
+      "site": 33798744,
+      "word": "0xebff8c22",
+      "kind": "arm_call",
+      "target": "Pad_GetRepeat",
+      "target_module": "main",
+      "target_address": 33680104,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_TestAButton",
+      "source_module": "main",
+      "site": 33798768,
+      "word": "0xebff8c20",
+      "kind": "arm_call",
+      "target": "Pad_GetReleased",
+      "target_module": "main",
+      "target_address": 33680120,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_TestAButton",
+      "source_module": "main",
+      "site": 33798800,
+      "word": "0x211c010",
+      "kind": "load",
+      "target": "data_0211c010",
+      "target_module": "main",
+      "target_address": 34717712,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_TestBButton",
+      "source_module": "main",
+      "site": 33798824,
+      "word": "0xebfef5da",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_TestBButton",
+      "source_module": "main",
+      "site": 33798860,
+      "word": "0xebff8c01",
+      "kind": "arm_call",
+      "target": "Pad_GetPressed",
+      "target_module": "main",
+      "target_address": 33680088,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_TestBButton",
+      "source_module": "main",
+      "site": 33798884,
+      "word": "0xebff8bf7",
+      "kind": "arm_call",
+      "target": "Pad_GetHeld",
+      "target_module": "main",
+      "target_address": 33680072,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_TestBButton",
+      "source_module": "main",
+      "site": 33798908,
+      "word": "0xebff8bf9",
+      "kind": "arm_call",
+      "target": "Pad_GetRepeat",
+      "target_module": "main",
+      "target_address": 33680104,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_TestBButton",
+      "source_module": "main",
+      "site": 33798932,
+      "word": "0xebff8bf7",
+      "kind": "arm_call",
+      "target": "Pad_GetReleased",
+      "target_module": "main",
+      "target_address": 33680120,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_TestBButton",
+      "source_module": "main",
+      "site": 33798964,
+      "word": "0x211c014",
+      "kind": "load",
+      "target": "data_0211c014",
+      "target_module": "main",
+      "target_address": 34717716,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_PlayMenuCue",
+      "source_module": "main",
+      "site": 33799152,
+      "word": "0xebfef588",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_PlayMenuCue",
+      "source_module": "main",
+      "site": 33799160,
+      "word": "0xebfffec0",
+      "kind": "arm_call",
+      "target": "func_0203b700",
+      "target_module": "main",
+      "target_address": 33797888,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_PlayMenuCue",
+      "source_module": "main",
+      "site": 33799172,
+      "word": "0x211c024",
+      "kind": "load",
+      "target": "data_0211c024",
+      "target_module": "main",
+      "target_address": 34717732,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_PlaySoundEffect",
+      "source_module": "main",
+      "site": 33799196,
+      "word": "0xebfef57d",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_PlaySoundEffect",
+      "source_module": "main",
+      "site": 33799228,
+      "word": "0xeb019ba9",
+      "kind": "arm_call",
+      "target": "Sound_PlayMenuEffect",
+      "target_module": "main",
+      "target_address": 34220776,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_PlaySoundEffect",
+      "source_module": "main",
+      "site": 33799240,
+      "word": "0xeb019baf",
+      "kind": "arm_call",
+      "target": "Sound_PlayBattleEffect",
+      "target_module": "main",
+      "target_address": 34220812,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_PlaySoundEffect",
+      "source_module": "main",
+      "site": 33799256,
+      "word": "0x211c028",
+      "kind": "load",
+      "target": "data_0211c028",
+      "target_module": "main",
+      "target_address": 34717736,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_ReadSaveFlag",
+      "source_module": "main",
+      "site": 33799432,
+      "word": "0xebfef542",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_ReadSaveFlag",
+      "source_module": "main",
+      "site": 33799448,
+      "word": "0xeb0253b6",
+      "kind": "arm_call",
+      "target": "SaveData_GetFlag",
+      "target_module": "main",
+      "target_address": 34409464,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_ReadSaveFlag",
+      "source_module": "main",
+      "site": 33799468,
+      "word": "0x211c048",
+      "kind": "load",
+      "target": "data_0211c048",
+      "target_module": "main",
+      "target_address": 34717768,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_WriteSaveFlag",
+      "source_module": "main",
+      "site": 33799512,
+      "word": "0xebfef52e",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_WriteSaveFlag",
+      "source_module": "main",
+      "site": 33799544,
+      "word": "0xeb0253a8",
+      "kind": "arm_call",
+      "target": "SaveData_SetFlag",
+      "target_module": "main",
+      "target_address": 34409504,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_WriteSaveFlag",
+      "source_module": "main",
+      "site": 33799560,
+      "word": "0x211c04c",
+      "kind": "load",
+      "target": "data_0211c04c",
+      "target_module": "main",
+      "target_address": 34717772,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_ReadSavedByte",
+      "source_module": "main",
+      "site": 33799584,
+      "word": "0xebfef51c",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_ReadSavedByte",
+      "source_module": "main",
+      "site": 33799600,
+      "word": "0xeb0253a6",
+      "kind": "arm_call",
+      "target": "SaveData_GetByteVariable",
+      "target_module": "main",
+      "target_address": 34409552,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_ReadSavedByte",
+      "source_module": "main",
+      "site": 33799620,
+      "word": "0x211c054",
+      "kind": "load",
+      "target": "data_0211c054",
+      "target_module": "main",
+      "target_address": 34717780,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_WriteSavedByte",
+      "source_module": "main",
+      "site": 33799664,
+      "word": "0xebfef508",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_WriteSavedByte",
+      "source_module": "main",
+      "site": 33799688,
+      "word": "0xeb02539a",
+      "kind": "arm_call",
+      "target": "SaveData_SetByteVariable",
+      "target_module": "main",
+      "target_address": 34409592,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_WriteSavedByte",
+      "source_module": "main",
+      "site": 33799704,
+      "word": "0x211c058",
+      "kind": "load",
+      "target": "data_0211c058",
+      "target_module": "main",
+      "target_address": 34717784,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_SetFunctionTaskEnabled",
+      "source_module": "main",
+      "site": 33799732,
+      "word": "0xebfef4f7",
+      "kind": "arm_call",
+      "target": "ScriptVm_ReadArguments",
+      "target_module": "itcm",
+      "target_address": 33526296,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_SetFunctionTaskEnabled",
+      "source_module": "main",
+      "site": 33799744,
+      "word": "0xeb0015f7",
+      "kind": "arm_call",
+      "target": "List_FindByKey",
+      "target_module": "main",
+      "target_address": 33822244,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_SetFunctionTaskEnabled",
+      "source_module": "main",
+      "site": 33799776,
+      "word": "0xebfffe46",
+      "kind": "arm_call",
+      "target": "ScriptVm_FindFreeFunctionTaskSlot",
+      "target_module": "main",
+      "target_address": 33798016,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_SetFunctionTaskEnabled",
+      "source_module": "main",
+      "site": 33799820,
+      "word": "0xebff8727",
+      "kind": "arm_call",
+      "target": "Task_Create",
+      "target_module": "main",
+      "target_address": 33676080,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_SetFunctionTaskEnabled",
+      "source_module": "main",
+      "site": 33799840,
+      "word": "0xeb0015cc",
+      "kind": "arm_call",
+      "target": "List_Prepend",
+      "target_module": "main",
+      "target_address": 33822168,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_SetFunctionTaskEnabled",
+      "source_module": "main",
+      "site": 33799864,
+      "word": "0xebff877e",
+      "kind": "arm_call",
+      "target": "Task_Kill",
+      "target_module": "main",
+      "target_address": 33676472,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_SetFunctionTaskEnabled",
+      "source_module": "main",
+      "site": 33799896,
+      "word": "0xeb0015d1",
+      "kind": "arm_call",
+      "target": "List_FindByKey",
+      "target_module": "main",
+      "target_address": 33822244,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_SetFunctionTaskEnabled",
+      "source_module": "main",
+      "site": 33799916,
+      "word": "0x211c060",
+      "kind": "load",
+      "target": "data_0211c060",
+      "target_module": "main",
+      "target_address": 34717792,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptBuiltin_SetFunctionTaskEnabled",
+      "source_module": "main",
+      "site": 33799920,
+      "word": "0x203b7bc",
+      "kind": "load",
+      "target": "ScriptVm_RunFunctionTask",
+      "target_module": "main",
+      "target_address": 33798076,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857112,
+      "word": "0xebff283f",
+      "kind": "arm_call",
+      "target": "sprintf",
+      "target_module": "main",
+      "target_address": 33636188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857124,
+      "word": "0xebff28a1",
+      "kind": "arm_call",
+      "target": "strcat",
+      "target_module": "main",
+      "target_address": 33636592,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857188,
+      "word": "0xebff282c",
+      "kind": "arm_call",
+      "target": "sprintf",
+      "target_module": "main",
+      "target_address": 33636188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857200,
+      "word": "0xebff288e",
+      "kind": "arm_call",
+      "target": "strcat",
+      "target_module": "main",
+      "target_address": 33636592,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857272,
+      "word": "0xebff2817",
+      "kind": "arm_call",
+      "target": "sprintf",
+      "target_module": "main",
+      "target_address": 33636188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857284,
+      "word": "0xebff2879",
+      "kind": "arm_call",
+      "target": "strcat",
+      "target_module": "main",
+      "target_address": 33636592,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857292,
+      "word": "0xebff4dd2",
+      "kind": "arm_call",
+      "target": "Language_GetResourceCode",
+      "target_module": "main",
+      "target_address": 33674844,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857308,
+      "word": "0xebfef331",
+      "kind": "arm_call",
+      "target": "OS_SPrintf",
+      "target_module": "main",
+      "target_address": 33582056,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857316,
+      "word": "0xebff4dcc",
+      "kind": "arm_call",
+      "target": "Language_GetResourceCode",
+      "target_module": "main",
+      "target_address": 33674844,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857332,
+      "word": "0xebfef32b",
+      "kind": "arm_call",
+      "target": "OS_SPrintf",
+      "target_module": "main",
+      "target_address": 33582056,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857388,
+      "word": "0xebff4dba",
+      "kind": "arm_call",
+      "target": "Language_GetResourceCode",
+      "target_module": "main",
+      "target_address": 33674844,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857404,
+      "word": "0xebfef319",
+      "kind": "arm_call",
+      "target": "OS_SPrintf",
+      "target_module": "main",
+      "target_address": 33582056,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857420,
+      "word": "0xebff27f2",
+      "kind": "arm_call",
+      "target": "sprintf",
+      "target_module": "main",
+      "target_address": 33636188,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857432,
+      "word": "0xebff2854",
+      "kind": "arm_call",
+      "target": "strcat",
+      "target_module": "main",
+      "target_address": 33636592,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857440,
+      "word": "0xebff57a4",
+      "kind": "arm_call",
+      "target": "FileEntry_Open",
+      "target_module": "main",
+      "target_address": 33685048,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857448,
+      "word": "0xebff57bc",
+      "kind": "arm_call",
+      "target": "FileEntry_GetSize",
+      "target_module": "main",
+      "target_address": 33685152,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857460,
+      "word": "0xebff580b",
+      "kind": "arm_call",
+      "target": "FileEntry_Close",
+      "target_module": "main",
+      "target_address": 33685480,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857476,
+      "word": "0x211c140",
+      "kind": "load",
+      "target": "data_0211c140",
+      "target_module": "main",
+      "target_address": 34718016,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857480,
+      "word": "0x211c158",
+      "kind": "load",
+      "target": "data_0211c158",
+      "target_module": "main",
+      "target_address": 34718040,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857484,
+      "word": "0x211c168",
+      "kind": "load",
+      "target": "data_0211c168",
+      "target_module": "main",
+      "target_address": 34718056,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857488,
+      "word": "0x211c174",
+      "kind": "load",
+      "target": "data_0211c174",
+      "target_module": "main",
+      "target_address": 34718068,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857492,
+      "word": "0x211c188",
+      "kind": "load",
+      "target": "data_0211c188",
+      "target_module": "main",
+      "target_address": 34718088,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857496,
+      "word": "0x211c194",
+      "kind": "load",
+      "target": "data_0211c194",
+      "target_module": "main",
+      "target_address": 34718100,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857500,
+      "word": "0x211c1a4",
+      "kind": "load",
+      "target": "data_0211c1a4",
+      "target_module": "main",
+      "target_address": 34718116,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857504,
+      "word": "0x211c1b0",
+      "kind": "load",
+      "target": "data_0211c1b0",
+      "target_module": "main",
+      "target_address": 34718128,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857508,
+      "word": "0x211c1d4",
+      "kind": "load",
+      "target": "data_0211c1d4",
+      "target_module": "main",
+      "target_address": 34718164,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857512,
+      "word": "0x211c1f8",
+      "kind": "load",
+      "target": "data_0211c1f8",
+      "target_module": "main",
+      "target_address": 34718200,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857516,
+      "word": "0x211c218",
+      "kind": "load",
+      "target": "data_0211c218",
+      "target_module": "main",
+      "target_address": 34718232,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "Efx_GetResourceFileSize",
+      "source_module": "main",
+      "site": 33857520,
+      "word": "0x211c230",
+      "kind": "load",
+      "target": "data_0211c230",
+      "target_module": "main",
+      "target_address": 34718256,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptVm_ReadArguments",
+      "source_module": "itcm",
+      "site": 33526344,
+      "word": "0xeb006bf9",
+      "kind": "arm_call",
+      "target": "strchr",
+      "target_module": "main",
+      "target_address": 33636916,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptVm_PushArguments",
+      "source_module": "main",
+      "site": 33794412,
+      "word": "0xebffffb1",
+      "kind": "arm_call",
+      "target": "ScriptVm_PushArgumentsV",
+      "target_module": "main",
+      "target_address": 33794104,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "__str2dec",
+      "source_module": "main",
+      "site": 33649676,
+      "word": "0xebffff21",
+      "kind": "arm_call",
+      "target": "MslDecimal_IncrementDigits",
+      "target_module": "main",
+      "target_address": 33648792,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "ScriptVm_PushArgumentsV",
+      "source_module": "main",
+      "site": 33794252,
+      "word": "0xebff7552",
+      "kind": "arm_call",
+      "target": "_d2f",
+      "target_module": "main",
+      "target_address": 33652252,
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "source": "FileEntry_Open",
+      "source_module": "main",
+      "site": 33685060,
+      "word": "0x201fc38",
+      "kind": "load",
+      "target": "FileEntry_Alloc",
+      "target_module": "main",
+      "target_address": 33684536,
+      "addend": 0,
+      "ambiguous": false
+    }
+  ],
+  "qualified_target_literals": [
+    {
+      "owner": "data_0211bde8",
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "module": "main",
+      "site": 33650556,
+      "word": "0x211bde8",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211bdec",
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "module": "main",
+      "site": 33650560,
+      "word": "0x211bdec",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211bdf0",
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "module": "main",
+      "site": 33650564,
+      "word": "0x211bdf0",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211bdf4",
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "module": "main",
+      "site": 33650568,
+      "word": "0x211bdf4",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211bdf8",
+      "source": "MslDecimal_ConvertPowerOfTwo",
+      "module": "main",
+      "site": 33650572,
+      "word": "0x211bdf8",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211be04",
+      "source": "Language_GetResourceCode",
+      "module": "main",
+      "site": 33674924,
+      "word": "0x211be04",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211be08",
+      "source": "Language_GetResourceCode",
+      "module": "main",
+      "site": 33674928,
+      "word": "0x211be08",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211be0c",
+      "source": "Language_GetResourceCode",
+      "module": "main",
+      "site": 33674932,
+      "word": "0x211be0c",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211be10",
+      "source": "Language_GetResourceCode",
+      "module": "main",
+      "site": 33674936,
+      "word": "0x211be10",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211be14",
+      "source": "Language_GetResourceCode",
+      "module": "main",
+      "site": 33674940,
+      "word": "0x211be14",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211bf60",
+      "source": "EfxPool_ImportLoadedResource",
+      "module": "main",
+      "site": 33707864,
+      "word": "0x211bf60",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211bf70",
+      "source": "EfxPool_ImportLoadedResource",
+      "module": "main",
+      "site": 33707860,
+      "word": "0x211bf70",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211bf78",
+      "source": "EfxPool_ImportLoadedResource",
+      "module": "main",
+      "site": 33707872,
+      "word": "0x211bf78",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211bf84",
+      "source": "EfxAudio_RetainArchive",
+      "module": "main",
+      "site": 33718676,
+      "word": "0x211bf84",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211bfbc",
+      "source": "EfxAudio_PlaySoundEvent",
+      "module": "main",
+      "site": 33785816,
+      "word": "0x211bfbc",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211bfd0",
+      "source": "EfxAudio_PlaySoundEvent",
+      "module": "main",
+      "site": 33785820,
+      "word": "0x211bfd0",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211bfe4",
+      "source": "EfxAudio_PlaySoundEvent",
+      "module": "main",
+      "site": 33785824,
+      "word": "0x211bfe4",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211bfec",
+      "source": "EfxAudio_PlaySoundEvent",
+      "module": "main",
+      "site": 33785828,
+      "word": "0x211bfec",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211bff4",
+      "source": "ScriptVm_RunFunctionTask",
+      "module": "main",
+      "site": 33798156,
+      "word": "0x211bff4",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211bff8",
+      "source": "ScriptBuiltin_GetAbsoluteValue",
+      "module": "main",
+      "site": 33798208,
+      "word": "0x211bff8",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211bffc",
+      "source": "ScriptBuiltin_GetSquareRoot",
+      "module": "main",
+      "site": 33798260,
+      "word": "0x211bffc",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211c000",
+      "source": "ScriptBuiltin_WaitFrames",
+      "module": "main",
+      "site": 33798312,
+      "word": "0x211c000",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211c010",
+      "source": "ScriptBuiltin_TestAButton",
+      "module": "main",
+      "site": 33798800,
+      "word": "0x211c010",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211c014",
+      "source": "ScriptBuiltin_TestBButton",
+      "module": "main",
+      "site": 33798964,
+      "word": "0x211c014",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211c024",
+      "source": "ScriptBuiltin_PlayMenuCue",
+      "module": "main",
+      "site": 33799172,
+      "word": "0x211c024",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211c028",
+      "source": "ScriptBuiltin_PlaySoundEffect",
+      "module": "main",
+      "site": 33799256,
+      "word": "0x211c028",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211c048",
+      "source": "ScriptBuiltin_ReadSaveFlag",
+      "module": "main",
+      "site": 33799468,
+      "word": "0x211c048",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211c04c",
+      "source": "ScriptBuiltin_WriteSaveFlag",
+      "module": "main",
+      "site": 33799560,
+      "word": "0x211c04c",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211c054",
+      "source": "ScriptBuiltin_ReadSavedByte",
+      "module": "main",
+      "site": 33799620,
+      "word": "0x211c054",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211c058",
+      "source": "ScriptBuiltin_WriteSavedByte",
+      "module": "main",
+      "site": 33799704,
+      "word": "0x211c058",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211c060",
+      "source": "ScriptBuiltin_SetFunctionTaskEnabled",
+      "module": "main",
+      "site": 33799916,
+      "word": "0x211c060",
+      "addend": 0,
+      "ambiguous": false
+    },
+    {
+      "owner": "data_0211c140",
+      "source": "Efx_GetResourceFileSize",
+      "module": "main",
+      "site": 33857476,
+      "word": "0x211c140",
+      "addend": 0,
+      "ambiguous": false
+    }
+  ],
+  "linked_baseline": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/linked_baseline_141d5291.json",
+    "sha256": "e6b02f41b385f802dccd3605a7bcc33c82c7f2434dc813d91da5dc9e3a9b0dda",
+    "bytes": 4988
+  },
+  "bounds": [
+    {
+      "owner": "data_0211bde8",
+      "module": "main",
+      "address": 34717160,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 2,
+      "unclassified_zero_remainder_bytes": 2,
+      "whole_storage_sha256": "77f906b94309dc84a1d71649eeac2d708182919f62d74580340943d6d8014bf9",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211bdec",
+      "module": "main",
+      "address": 34717164,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 2,
+      "unclassified_zero_remainder_bytes": 2,
+      "whole_storage_sha256": "6fea016a651b6460fdd05e8073e5114413e814d86781e4dc4e8c3592dc851128",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211bdf0",
+      "module": "main",
+      "address": 34717168,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "95c2bf42f5a48716d84821b18543ef1e09c7b64fe5917aadc105cef776b724e3",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211bdf4",
+      "module": "main",
+      "address": 34717172,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "e84539d6f2edcdbb2272ee018de1ee84cf31fab9354e5f6749da95825277ee24",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211bdf8",
+      "module": "main",
+      "address": 34717176,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "c1da10766624415c2acfe1c9a6e6e3e28b9476cdc6507116a046a14bdb046559",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211be04",
+      "module": "main",
+      "address": 34717188,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "c4c981648fd60e249196a18a47bb8f16df8aea7b559d1a601771ee35e98fec62",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211be08",
+      "module": "main",
+      "address": 34717192,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "65b27d781a65c021b2fb9b2a0bd515b824b4efcffa4aefa0d90d9df9b13aff2b",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211be0c",
+      "module": "main",
+      "address": 34717196,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "2f798ef79de64b36743e13faa39f941b6784c3db0f13143ed8151022f517c1a8",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211be10",
+      "module": "main",
+      "address": 34717200,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "93729014be46e32ec23afe458ae792059501583ed18e4972b5743e8ab04d372a",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211be14",
+      "module": "main",
+      "address": 34717204,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "c4c981648fd60e249196a18a47bb8f16df8aea7b559d1a601771ee35e98fec62",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211bf60",
+      "module": "main",
+      "address": 34717536,
+      "bytes": 16,
+      "logical_bytes_including_NUL": 13,
+      "unclassified_zero_remainder_bytes": 3,
+      "whole_storage_sha256": "b7ecd478fa6c999e922a23c4ee7d5b178cfc5d0a6bde4c20c803462ef3eaf388",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211bf70",
+      "module": "main",
+      "address": 34717552,
+      "bytes": 8,
+      "logical_bytes_including_NUL": 7,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "09ff0aa1a2274269c2dc9943bdd79f9e1c3c9289807f63cb4c666da53e23360b",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211bf78",
+      "module": "main",
+      "address": 34717560,
+      "bytes": 8,
+      "logical_bytes_including_NUL": 6,
+      "unclassified_zero_remainder_bytes": 2,
+      "whole_storage_sha256": "6dac4da51609a5586ec46f8e2fee7d41b28331ec9779c3a06bd8b0faca3fb012",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211bf84",
+      "module": "main",
+      "address": 34717572,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 1,
+      "unclassified_zero_remainder_bytes": 3,
+      "whole_storage_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211bfbc",
+      "module": "main",
+      "address": 34717628,
+      "bytes": 20,
+      "logical_bytes_including_NUL": 19,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "5e7431346afb27baa1a987192b52a959a7c114f21af6e59ced5871663b0f4581",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211bfd0",
+      "module": "main",
+      "address": 34717648,
+      "bytes": 20,
+      "logical_bytes_including_NUL": 17,
+      "unclassified_zero_remainder_bytes": 3,
+      "whole_storage_sha256": "6c9a322aba36a31e6fb6b99adae0c59c5d851436a71e8409f42bf13825ad8a81",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211bfe4",
+      "module": "main",
+      "address": 34717668,
+      "bytes": 8,
+      "logical_bytes_including_NUL": 7,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "09ff0aa1a2274269c2dc9943bdd79f9e1c3c9289807f63cb4c666da53e23360b",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211bfec",
+      "module": "main",
+      "address": 34717676,
+      "bytes": 8,
+      "logical_bytes_including_NUL": 6,
+      "unclassified_zero_remainder_bytes": 2,
+      "whole_storage_sha256": "6dac4da51609a5586ec46f8e2fee7d41b28331ec9779c3a06bd8b0faca3fb012",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211bff4",
+      "module": "main",
+      "address": 34717684,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 1,
+      "unclassified_zero_remainder_bytes": 3,
+      "whole_storage_sha256": "df3f619804a92fdb4057192dc43dd748ea778adc52bc498ce80524c014b81119",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211bff8",
+      "module": "main",
+      "address": 34717688,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211bffc",
+      "module": "main",
+      "address": 34717692,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "246be22112de803eda2ff41907bcb81ef99f4f3faa4aea710216f07e64d4ac34",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211c000",
+      "module": "main",
+      "address": 34717696,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211c010",
+      "module": "main",
+      "address": 34717712,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211c014",
+      "module": "main",
+      "address": 34717716,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211c024",
+      "module": "main",
+      "address": 34717732,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211c028",
+      "module": "main",
+      "address": 34717736,
+      "bytes": 8,
+      "logical_bytes_including_NUL": 5,
+      "unclassified_zero_remainder_bytes": 3,
+      "whole_storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211c048",
+      "module": "main",
+      "address": 34717768,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211c04c",
+      "module": "main",
+      "address": 34717772,
+      "bytes": 8,
+      "logical_bytes_including_NUL": 5,
+      "unclassified_zero_remainder_bytes": 3,
+      "whole_storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211c054",
+      "module": "main",
+      "address": 34717780,
+      "bytes": 4,
+      "logical_bytes_including_NUL": 3,
+      "unclassified_zero_remainder_bytes": 1,
+      "whole_storage_sha256": "876f0615b4ba02af6b66da0bd9dc12d705ee74346063cf6629255ad305b3e445",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211c058",
+      "module": "main",
+      "address": 34717784,
+      "bytes": 8,
+      "logical_bytes_including_NUL": 5,
+      "unclassified_zero_remainder_bytes": 3,
+      "whole_storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211c060",
+      "module": "main",
+      "address": 34717792,
+      "bytes": 8,
+      "logical_bytes_including_NUL": 5,
+      "unclassified_zero_remainder_bytes": 3,
+      "whole_storage_sha256": "a12940a5c765ef2b12cf0fd0cb2679f2cc8534c3758019c42e40d48a8a2282e1",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    },
+    {
+      "owner": "data_0211c140",
+      "module": "main",
+      "address": 34718016,
+      "bytes": 24,
+      "logical_bytes_including_NUL": 24,
+      "unclassified_zero_remainder_bytes": 0,
+      "whole_storage_sha256": "fc437b24b4d77176d4f82808247133d1e7e801f636e7bcddf7625149f436c94e",
+      "all_references_base_only": true,
+      "extent_type_section_labels_unchanged": true
+    }
+  ],
+  "source_projection": [
+    {
+      "original": {
+        "original": {
+          "path": "config/usa/arm9/symbols.txt",
+          "sha256": "1ad5ce844beadce381769620b7e57aca574469362cf65b41b0ab4a73c2aa0ddb",
+          "bytes": 479351
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/config/usa/arm9/symbols.txt",
+          "sha256": "1ad5ce844beadce381769620b7e57aca574469362cf65b41b0ab4a73c2aa0ddb",
+          "bytes": 479351
+        }
+      },
+      "projected_sha256": "fa723eb3b84ef480a2c8dc142e96e86a1d7a18701da793571e672c82cd66777f",
+      "edits": [
+        {
+          "offset": 407416,
+          "old": "data_0211be04",
+          "new": "gLanguageResourceCodeUs"
+        },
+        {
+          "offset": 407461,
+          "old": "data_0211be08",
+          "new": "gLanguageResourceCodeDe"
+        },
+        {
+          "offset": 407506,
+          "old": "data_0211be0c",
+          "new": "gLanguageResourceCodeEs"
+        },
+        {
+          "offset": 407551,
+          "old": "data_0211be10",
+          "new": "gLanguageResourceCodeFr"
+        },
+        {
+          "offset": 407596,
+          "old": "data_0211be14",
+          "new": "gLanguageFallbackResourceCodeUs"
+        },
+        {
+          "offset": 408369,
+          "old": "data_0211bf60",
+          "new": "gEfxAudioCommonArchiveSkipTag"
+        },
+        {
+          "offset": 408414,
+          "old": "data_0211bf70",
+          "new": "gEfxAudioEventArchiveSkipTag"
+        },
+        {
+          "offset": 408459,
+          "old": "data_0211bf78",
+          "new": "gEfxAudioSumnArchiveSkipTag"
+        },
+        {
+          "offset": 408549,
+          "old": "data_0211bf84",
+          "new": "gEfxAudioEmptyArchivePathSentinel"
+        },
+        {
+          "offset": 408993,
+          "old": "data_0211bfbc",
+          "new": "gEfxAudioBattleCommonArchiveTag"
+        },
+        {
+          "offset": 409038,
+          "old": "data_0211bfd0",
+          "new": "gEfxAudioMenuCommonArchiveTag"
+        },
+        {
+          "offset": 409083,
+          "old": "data_0211bfe4",
+          "new": "gEfxAudioEventArchivePlaybackTag"
+        },
+        {
+          "offset": 409128,
+          "old": "data_0211bfec",
+          "new": "gEfxAudioSumnArchivePlaybackTag"
+        },
+        {
+          "offset": 409173,
+          "old": "data_0211bff4",
+          "new": "gScriptFunctionTaskEmptyArgumentFormat"
+        },
+        {
+          "offset": 409218,
+          "old": "data_0211bff8",
+          "new": "gScriptBuiltinAbsArgumentFormat"
+        },
+        {
+          "offset": 409263,
+          "old": "data_0211bffc",
+          "new": "gScriptBuiltinSqrtArgumentFormat"
+        },
+        {
+          "offset": 409308,
+          "old": "data_0211c000",
+          "new": "gScriptBuiltinWaitFramesArgumentFormat"
+        },
+        {
+          "offset": 409443,
+          "old": "data_0211c010",
+          "new": "gScriptBuiltinAButtonQueryArgumentFormat"
+        },
+        {
+          "offset": 409488,
+          "old": "data_0211c014",
+          "new": "gScriptBuiltinBButtonQueryArgumentFormat"
+        },
+        {
+          "offset": 409623,
+          "old": "data_0211c024",
+          "new": "gScriptBuiltinMenuCueArgumentFormat"
+        },
+        {
+          "offset": 409668,
+          "old": "data_0211c028",
+          "new": "gScriptBuiltinSoundEfxArgumentFormat"
+        },
+        {
+          "offset": 409803,
+          "old": "data_0211c048",
+          "new": "gScriptBuiltinReadSaveFlagArgumentFormat"
+        },
+        {
+          "offset": 409848,
+          "old": "data_0211c04c",
+          "new": "gScriptBuiltinWriteSaveFlagArgumentFormat"
+        },
+        {
+          "offset": 409893,
+          "old": "data_0211c054",
+          "new": "gScriptBuiltinReadSavedByteArgumentFormat"
+        },
+        {
+          "offset": 409938,
+          "old": "data_0211c058",
+          "new": "gScriptBuiltinWriteSavedByteArgumentFormat"
+        },
+        {
+          "offset": 409983,
+          "old": "data_0211c060",
+          "new": "gScriptBuiltinFunctionTaskEnableArgumentFormat"
+        },
+        {
+          "offset": 410648,
+          "old": "data_0211c140",
+          "new": "gEfxCommonAllResourceFilePath"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/EfxAudio_PlaySoundEvent.c",
+          "sha256": "753fda4f108fa95c252686a1db54de42d269f927054d60b2d7358b8b33050729",
+          "bytes": 1877
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/EfxAudio_PlaySoundEvent.c",
+          "sha256": "753fda4f108fa95c252686a1db54de42d269f927054d60b2d7358b8b33050729",
+          "bytes": 1877
+        }
+      },
+      "projected_sha256": "38cb774d8d889f3f17f5384bb49966f11ad4410539a4717073275897573c0537",
+      "edits": [
+        {
+          "offset": 177,
+          "old": "data_0211bfbc",
+          "new": "gEfxAudioBattleCommonArchiveTag"
+        },
+        {
+          "offset": 194,
+          "old": "data_0211bfd0",
+          "new": "gEfxAudioMenuCommonArchiveTag"
+        },
+        {
+          "offset": 211,
+          "old": "data_0211bfe4",
+          "new": "gEfxAudioEventArchivePlaybackTag"
+        },
+        {
+          "offset": 228,
+          "old": "data_0211bfec",
+          "new": "gEfxAudioSumnArchivePlaybackTag"
+        },
+        {
+          "offset": 1018,
+          "old": "data_0211bfbc",
+          "new": "gEfxAudioBattleCommonArchiveTag"
+        },
+        {
+          "offset": 1234,
+          "old": "data_0211bfd0",
+          "new": "gEfxAudioMenuCommonArchiveTag"
+        },
+        {
+          "offset": 1446,
+          "old": "data_0211bfe4",
+          "new": "gEfxAudioEventArchivePlaybackTag"
+        },
+        {
+          "offset": 1675,
+          "old": "data_0211bfec",
+          "new": "gEfxAudioSumnArchivePlaybackTag"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/EfxAudio_RetainArchive.c",
+          "sha256": "f25006bf55cb3252afd2f5a2b98d3a6203715591f4430bfd3554e910d0b9ff07",
+          "bytes": 1353
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/EfxAudio_RetainArchive.c",
+          "sha256": "f25006bf55cb3252afd2f5a2b98d3a6203715591f4430bfd3554e910d0b9ff07",
+          "bytes": 1353
+        }
+      },
+      "projected_sha256": "76249cac2d91aa7b45815776457a6bd0cd7f27bc3fd81320aaa673e8c38ad8c3",
+      "edits": [
+        {
+          "offset": 177,
+          "old": "data_0211bf84",
+          "new": "gEfxAudioEmptyArchivePathSentinel"
+        },
+        {
+          "offset": 863,
+          "old": "data_0211bf84",
+          "new": "gEfxAudioEmptyArchivePathSentinel"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/EfxPool_ImportLoadedResource.c",
+          "sha256": "13af8f75cc9e9e5c323fe11ce4d8eb0299e925a8bf8870e245effb31a4e87f8f",
+          "bytes": 2967
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/EfxPool_ImportLoadedResource.c",
+          "sha256": "13af8f75cc9e9e5c323fe11ce4d8eb0299e925a8bf8870e245effb31a4e87f8f",
+          "bytes": 2967
+        }
+      },
+      "projected_sha256": "426fce5c8dd4b5aad07f9b6c97414ba921e2ba81e9b33729ec865e270fecf17c",
+      "edits": [
+        {
+          "offset": 937,
+          "old": "data_0211bf60",
+          "new": "gEfxAudioCommonArchiveSkipTag"
+        },
+        {
+          "offset": 964,
+          "old": "data_0211bf70",
+          "new": "gEfxAudioEventArchiveSkipTag"
+        },
+        {
+          "offset": 991,
+          "old": "data_0211bf78",
+          "new": "gEfxAudioSumnArchiveSkipTag"
+        },
+        {
+          "offset": 2441,
+          "old": "data_0211bf60",
+          "new": "gEfxAudioCommonArchiveSkipTag"
+        },
+        {
+          "offset": 2501,
+          "old": "data_0211bf70",
+          "new": "gEfxAudioEventArchiveSkipTag"
+        },
+        {
+          "offset": 2561,
+          "old": "data_0211bf78",
+          "new": "gEfxAudioSumnArchiveSkipTag"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/Efx_GetResourceFileSize.c",
+          "sha256": "2a4dd3a721af86ef2eca0579d1b556a9e3e69cf55122c529401aebc69e7d45e3",
+          "bytes": 2263
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/Efx_GetResourceFileSize.c",
+          "sha256": "2a4dd3a721af86ef2eca0579d1b556a9e3e69cf55122c529401aebc69e7d45e3",
+          "bytes": 2263
+        }
+      },
+      "projected_sha256": "7a86c11647d19c45deb94653575d04de4d883d8480300fa8831c7408fb0e824c",
+      "edits": [
+        {
+          "offset": 237,
+          "old": "data_0211c140",
+          "new": "gEfxCommonAllResourceFilePath"
+        },
+        {
+          "offset": 1024,
+          "old": "data_0211c140",
+          "new": "gEfxCommonAllResourceFilePath"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/Language_GetResourceCode.c",
+          "sha256": "5df6297c2a3708f59724df545489d71e014cbbe00bfcdba27d054c5e05aae468",
+          "bytes": 471
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/Language_GetResourceCode.c",
+          "sha256": "5df6297c2a3708f59724df545489d71e014cbbe00bfcdba27d054c5e05aae468",
+          "bytes": 471
+        }
+      },
+      "projected_sha256": "4db32bc2363dc85273272e5cbf2a34d51f913536de504cc3f689f23392bf0024",
+      "edits": [
+        {
+          "offset": 57,
+          "old": "data_0211be04",
+          "new": "gLanguageResourceCodeUs"
+        },
+        {
+          "offset": 84,
+          "old": "data_0211be08",
+          "new": "gLanguageResourceCodeDe"
+        },
+        {
+          "offset": 111,
+          "old": "data_0211be0c",
+          "new": "gLanguageResourceCodeEs"
+        },
+        {
+          "offset": 138,
+          "old": "data_0211be10",
+          "new": "gLanguageResourceCodeFr"
+        },
+        {
+          "offset": 165,
+          "old": "data_0211be14",
+          "new": "gLanguageFallbackResourceCodeUs"
+        },
+        {
+          "offset": 279,
+          "old": "data_0211be04",
+          "new": "gLanguageResourceCodeUs"
+        },
+        {
+          "offset": 321,
+          "old": "data_0211be08",
+          "new": "gLanguageResourceCodeDe"
+        },
+        {
+          "offset": 363,
+          "old": "data_0211be0c",
+          "new": "gLanguageResourceCodeEs"
+        },
+        {
+          "offset": 405,
+          "old": "data_0211be10",
+          "new": "gLanguageResourceCodeFr"
+        },
+        {
+          "offset": 448,
+          "old": "data_0211be14",
+          "new": "gLanguageFallbackResourceCodeUs"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_GetAbsoluteValue.c",
+          "sha256": "091a5a875c10600e25272497b5c9d43c196c5e678ff2359c832e03bdef06c28e",
+          "bytes": 352
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/ScriptBuiltin_GetAbsoluteValue.c",
+          "sha256": "091a5a875c10600e25272497b5c9d43c196c5e678ff2359c832e03bdef06c28e",
+          "bytes": 352
+        }
+      },
+      "projected_sha256": "2a3107d6df54df154c5e9e27a2a80f091b992dffb035a6db8d783d5a239ee8b5",
+      "edits": [
+        {
+          "offset": 89,
+          "old": "data_0211bff8",
+          "new": "gScriptBuiltinAbsArgumentFormat"
+        },
+        {
+          "offset": 280,
+          "old": "data_0211bff8",
+          "new": "gScriptBuiltinAbsArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_GetSquareRoot.c",
+          "sha256": "c61c0451f819115aa3b8829aa570a3b5c01207fbb1b437955b16f88a5ede02b7",
+          "bytes": 379
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/ScriptBuiltin_GetSquareRoot.c",
+          "sha256": "c61c0451f819115aa3b8829aa570a3b5c01207fbb1b437955b16f88a5ede02b7",
+          "bytes": 379
+        }
+      },
+      "projected_sha256": "74e19e880e39336f2c52babad56c315e00c52c5931ab3826d53ce728f791fd47",
+      "edits": [
+        {
+          "offset": 95,
+          "old": "data_0211bffc",
+          "new": "gScriptBuiltinSqrtArgumentFormat"
+        },
+        {
+          "offset": 290,
+          "old": "data_0211bffc",
+          "new": "gScriptBuiltinSqrtArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_PlayMenuCue.c",
+          "sha256": "517c3a58ba5bb2dc2b222ca6616fb31af13d24b5662bbfa1c0cc0de85b81addb",
+          "bytes": 367
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/ScriptBuiltin_PlayMenuCue.c",
+          "sha256": "517c3a58ba5bb2dc2b222ca6616fb31af13d24b5662bbfa1c0cc0de85b81addb",
+          "bytes": 367
+        }
+      },
+      "projected_sha256": "3c659fda50878273477ffa553159063ccc56c7a384b9f334b791fc9218b37384",
+      "edits": [
+        {
+          "offset": 181,
+          "old": "data_0211c024",
+          "new": "gScriptBuiltinMenuCueArgumentFormat"
+        },
+        {
+          "offset": 309,
+          "old": "data_0211c024",
+          "new": "gScriptBuiltinMenuCueArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_PlaySoundEffect.c",
+          "sha256": "5cdd447380c1e79ffed480a5a89bfc3f675d7faea2c1dc2e24b9c306dc4ceafa",
+          "bytes": 517
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/ScriptBuiltin_PlaySoundEffect.c",
+          "sha256": "5cdd447380c1e79ffed480a5a89bfc3f675d7faea2c1dc2e24b9c306dc4ceafa",
+          "bytes": 517
+        }
+      },
+      "projected_sha256": "650aee05a2be43058f34fd6f97df95b5fa03bb8989df3bf3a5b8894c98d22122",
+      "edits": [
+        {
+          "offset": 181,
+          "old": "data_0211c028",
+          "new": "gScriptBuiltinSoundEfxArgumentFormat"
+        },
+        {
+          "offset": 364,
+          "old": "data_0211c028",
+          "new": "gScriptBuiltinSoundEfxArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_ReadSaveFlag.c",
+          "sha256": "61eb655bcb45d129d780496baccae162410ff3210f4a59e910edf27a3a6f4413",
+          "bytes": 388
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/ScriptBuiltin_ReadSaveFlag.c",
+          "sha256": "61eb655bcb45d129d780496baccae162410ff3210f4a59e910edf27a3a6f4413",
+          "bytes": 388
+        }
+      },
+      "projected_sha256": "9984da42f3b5bc4690e03e3f1648e58f0ee777877bc3b7f00d1f6d5e5cb19d54",
+      "edits": [
+        {
+          "offset": 181,
+          "old": "data_0211c048",
+          "new": "gScriptBuiltinReadSaveFlagArgumentFormat"
+        },
+        {
+          "offset": 312,
+          "old": "data_0211c048",
+          "new": "gScriptBuiltinReadSaveFlagArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_ReadSavedByte.c",
+          "sha256": "0afb8a9ede1e1bce1e1a9b850800fe64e549faddbf2ccbbf716b9cc83e9c79d6",
+          "bytes": 405
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/ScriptBuiltin_ReadSavedByte.c",
+          "sha256": "0afb8a9ede1e1bce1e1a9b850800fe64e549faddbf2ccbbf716b9cc83e9c79d6",
+          "bytes": 405
+        }
+      },
+      "projected_sha256": "62198679839007aff1effb14ff314a950aa96baa956fb0a2264056d38afdde3f",
+      "edits": [
+        {
+          "offset": 181,
+          "old": "data_0211c054",
+          "new": "gScriptBuiltinReadSavedByteArgumentFormat"
+        },
+        {
+          "offset": 321,
+          "old": "data_0211c054",
+          "new": "gScriptBuiltinReadSavedByteArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_SetFunctionTaskEnabled.c",
+          "sha256": "c13b7842cc691a7aab63afd553d8a587c73e3277d7988cfd67c565f89f56f8a1",
+          "bytes": 1140
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/ScriptBuiltin_SetFunctionTaskEnabled.c",
+          "sha256": "c13b7842cc691a7aab63afd553d8a587c73e3277d7988cfd67c565f89f56f8a1",
+          "bytes": 1140
+        }
+      },
+      "projected_sha256": "2baf82b3e4de1fa2f221f5d6ecc502834c5ab41f73a014a1908a064f574c532a",
+      "edits": [
+        {
+          "offset": 160,
+          "old": "data_0211c060",
+          "new": "gScriptBuiltinFunctionTaskEnableArgumentFormat"
+        },
+        {
+          "offset": 612,
+          "old": "data_0211c060",
+          "new": "gScriptBuiltinFunctionTaskEnableArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_TestAButton.c",
+          "sha256": "20e568fd7383bd1e1444df987579e848b2bf6948fd9402a6e046ff2e3b8c8fbb",
+          "bytes": 725
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/ScriptBuiltin_TestAButton.c",
+          "sha256": "20e568fd7383bd1e1444df987579e848b2bf6948fd9402a6e046ff2e3b8c8fbb",
+          "bytes": 725
+        }
+      },
+      "projected_sha256": "59c5cee46d6fc7ac782130d0f8d9cc6f4bfe079dcc21e1bb56b1648d40028c33",
+      "edits": [
+        {
+          "offset": 84,
+          "old": "data_0211c010",
+          "new": "gScriptBuiltinAButtonQueryArgumentFormat"
+        },
+        {
+          "offset": 372,
+          "old": "data_0211c010",
+          "new": "gScriptBuiltinAButtonQueryArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_TestBButton.c",
+          "sha256": "29d44e3b1b0eea3ffbba3f6b8782f3e8897c02066c806accf92e414a076461ab",
+          "bytes": 725
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/ScriptBuiltin_TestBButton.c",
+          "sha256": "29d44e3b1b0eea3ffbba3f6b8782f3e8897c02066c806accf92e414a076461ab",
+          "bytes": 725
+        }
+      },
+      "projected_sha256": "a4ebb8f5b266dcec7a82c0734db61dbd7c73a842d68ef7a6d1994257da3a8fa8",
+      "edits": [
+        {
+          "offset": 84,
+          "old": "data_0211c014",
+          "new": "gScriptBuiltinBButtonQueryArgumentFormat"
+        },
+        {
+          "offset": 372,
+          "old": "data_0211c014",
+          "new": "gScriptBuiltinBButtonQueryArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_WaitFrames.c",
+          "sha256": "eb11058a818deedd88d9102a3357b7c2262b7a3533a01cfc5409be0c9713f689",
+          "bytes": 337
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/ScriptBuiltin_WaitFrames.c",
+          "sha256": "eb11058a818deedd88d9102a3357b7c2262b7a3533a01cfc5409be0c9713f689",
+          "bytes": 337
+        }
+      },
+      "projected_sha256": "bc8424dfe18d3cefd68081eefe15d23c47a03bd5604959cf83781534d02c1dcb",
+      "edits": [
+        {
+          "offset": 90,
+          "old": "data_0211c000",
+          "new": "gScriptBuiltinWaitFramesArgumentFormat"
+        },
+        {
+          "offset": 259,
+          "old": "data_0211c000",
+          "new": "gScriptBuiltinWaitFramesArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_WriteSaveFlag.c",
+          "sha256": "8e41480585db0d4847feb1ad7b555efe926dd13145b6facaa185d1c7876c6499",
+          "bytes": 437
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/ScriptBuiltin_WriteSaveFlag.c",
+          "sha256": "8e41480585db0d4847feb1ad7b555efe926dd13145b6facaa185d1c7876c6499",
+          "bytes": 437
+        }
+      },
+      "projected_sha256": "532e5beb1077d0b6bcbb87a2a0d9447a1dad9fc4080342ac8b6309ce5673e9be",
+      "edits": [
+        {
+          "offset": 181,
+          "old": "data_0211c04c",
+          "new": "gScriptBuiltinWriteSaveFlagArgumentFormat"
+        },
+        {
+          "offset": 359,
+          "old": "data_0211c04c",
+          "new": "gScriptBuiltinWriteSaveFlagArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/ScriptBuiltin_WriteSavedByte.c",
+          "sha256": "6697e8c19705ef9836ea8197bab3e462a9cd7b316d95019a655b376e97524f72",
+          "bytes": 453
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/ScriptBuiltin_WriteSavedByte.c",
+          "sha256": "6697e8c19705ef9836ea8197bab3e462a9cd7b316d95019a655b376e97524f72",
+          "bytes": 453
+        }
+      },
+      "projected_sha256": "2b11ea1458ffaf1c2fc96da7c9dcc0a9b8e92fa70d680f62d25fca0fc08ace98",
+      "edits": [
+        {
+          "offset": 181,
+          "old": "data_0211c058",
+          "new": "gScriptBuiltinWriteSavedByteArgumentFormat"
+        },
+        {
+          "offset": 368,
+          "old": "data_0211c058",
+          "new": "gScriptBuiltinWriteSavedByteArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    },
+    {
+      "original": {
+        "original": {
+          "path": "src/main/ScriptVm_RunFunctionTask.c",
+          "sha256": "340c42ef79b06ff1ae48f0c9b1650fb3c5f67a300a291141307c91380375366b",
+          "bytes": 613
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/effect_inputs/src/main/ScriptVm_RunFunctionTask.c",
+          "sha256": "340c42ef79b06ff1ae48f0c9b1650fb3c5f67a300a291141307c91380375366b",
+          "bytes": 613
+        }
+      },
+      "projected_sha256": "523b288caf64f6980acdcf1ded7e5e9d4cced0c620c629f916d0e370e62a123f",
+      "edits": [
+        {
+          "offset": 184,
+          "old": "data_0211bff4",
+          "new": "gScriptFunctionTaskEmptyArgumentFormat"
+        },
+        {
+          "offset": 556,
+          "old": "data_0211bff4",
+          "new": "gScriptFunctionTaskEmptyArgumentFormat"
+        }
+      ],
+      "inverse_exact": true
+    }
+  ],
+  "C_files": 18,
+  "C_tokens": 54,
+  "config_symbol_tokens": 27,
+  "moves": 0,
+  "actual_disjoint_stage": {
+    "original": {
+      "path": "build/research/names/naming-pass1/ov004_auction_helpers_09/root_apply/receipt.json",
+      "sha256": "1ee44effd9f47a2b05094acba028280bee510b8620439214e9d86ac2e4194f80",
+      "bytes": 14184
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_independent_review8/inputs/build/research/names/naming-pass1/ov004_auction_helpers_09/root_apply/receipt.json",
+      "sha256": "1ee44effd9f47a2b05094acba028280bee510b8620439214e9d86ac2e4194f80",
+      "bytes": 14184
+    }
+  },
+  "disjoint_deltas": [
+    {
+      "path": "config/usa/arm9/overlays/ov004/delinks.txt",
+      "current_path": "config/usa/arm9/overlays/ov004/delinks.txt",
+      "before": "c60fd6b4a3e4233c86f09d2bb5f1d37a49b9c72230c7cc0604db174433b04a2a",
+      "after": "94e0fdab526ffa0d3c69dfa77deab5f9cb6868044046ace0dec57f0ec2d0431a"
+    },
+    {
+      "path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "current_path": "config/usa/arm9/overlays/ov004/symbols.txt",
+      "before": "388549ff9764984f808654b0da156e2abff18c81b05360680bef10ace14cfbeb",
+      "after": "85ed60c5f3df6153de5bafe754d1a28760fb29ac870b26e0c6e9138fda2ec489"
+    },
+    {
+      "path": "src/ov004/Auction_HandleRoundExitChoiceInput.c",
+      "current_path": "src/ov004/Auction_HandleRoundExitChoiceInput.c",
+      "before": "7af6bb0767f431a5009f3ea24310a8e6149d2c2c2220db6d1a8feae2207f6160",
+      "after": "1b501b6b4a47d509f886b16cb5973d108e47a6de8e5d8a2106ba7a2751f464cb"
+    },
+    {
+      "path": "src/ov004/Auction_Main.c",
+      "current_path": "src/ov004/Auction_Main.c",
+      "before": "42920ea6059ce8de95072c13d8876ddedb5d0335182ef9c77fd2cfd5a08f2e5d",
+      "after": "7ae16f00dea876d58bc94e286108075c23f026556caa5d7f97c62829d31f4fac"
+    },
+    {
+      "path": "src/ov004/func_ov004_02134178.c",
+      "current_path": "src/ov004/Auction_WriteOrdinalAndCountGlyphs.c",
+      "before": "513e7f98b5d23d5ce22bd646014c4277af56e4aa5c2baa4bb7d56b65b11d370a",
+      "after": "7ea1bc4dab4ae370361f77fb670d3ac03dd369cee40f0bac6b49dbb1c6b07171"
+    },
+    {
+      "path": "src/ov004/func_ov004_02135920.c",
+      "current_path": "src/ov004/Auction_DrawSlotAtlasCell.c",
+      "before": "70dd6f3423d83372df1bc3ee220eac9a19585a50fef6f5f2804c214f1cd49a7f",
+      "after": "a82447954490496db2dd2c0fcaeb3453229aab2ce080046a9114c06a628784f1"
+    },
+    {
+      "path": "src/ov004/func_ov004_02135ca4.c",
+      "current_path": "src/ov004/Auction_HandleBidderDisplayMessage.c",
+      "before": "bb8baee91f41ffc694d6aa6e72b375f9c0e2522ddbf68ca0ded35b8353a74601",
+      "after": "f01868b5c37fdaba5da602119e501aeeb6d372d756f768d76b46f50ba6962383"
+    },
+    {
+      "path": "src/ov004/func_ov004_02136d70.c",
+      "current_path": "src/ov004/Auction_InitializeRuntimeResources.c",
+      "before": "8cac5ac4fc9ca8b763af3800dbe245bf415481bf2da9247fd01459623ec6fdaf",
+      "after": "13f744a4022c33389fd0b914db932202307dc39956be8e8f9380450f82d33dd8"
+    },
+    {
+      "path": "src/ov004/func_ov004_02137a78.c",
+      "current_path": "src/ov004/Auction_ProcessBidderSlotSelections.c",
+      "before": "f085da53cbba5968a931c3f94f369737adb2b253a08772fb6a21e2850ae18ce1",
+      "after": "68b8a4da529524938a1bad535c910afb0c7ec774e2bdd0ed33aaa7b86c607a2c"
+    },
+    {
+      "path": "src/ov004/func_ov004_02137c34.c",
+      "current_path": "src/ov004/Auction_HasPendingBidderNodeMotion.c",
+      "before": "aae0c425ce18a695fc0509913ac461c72dbc22f86e6011b6b7ad7803d8047009",
+      "after": "4d4a4434a1b4d5752b5bc67a602909d5ccfc5f9465b85b301d65c0eee3c6a690"
+    },
+    {
+      "path": "src/ov004/func_ov004_021390e0.c",
+      "current_path": "src/ov004/func_ov004_021390e0.c",
+      "before": "359917f786348914c0d5554065b3236014004ae54d8c4697e2b75f2685c02095",
+      "after": "cd97ef08796a5592e2ce59274d3d310b28f565f6493cc5c9a56f9e2ea2a24211"
+    },
+    {
+      "path": "src/ov004/func_ov004_02139198.c",
+      "current_path": "src/ov004/Auction_SetPresentBidderFlags.c",
+      "before": "afcfce3e03c86f2d93e2e9c57a32c2b976a4fa4d99e38612cd9289121e7f8765",
+      "after": "385aa943e850782eb086e5b59f16e011b7dca28949fb6ec9dec1c9878cd0f713"
+    },
+    {
+      "path": "src/ov004/func_ov004_0213932c.c",
+      "current_path": "src/ov004/func_ov004_0213932c.c",
+      "before": "f3c4c0d8a96f71de87c9d01bc084863a21c1690297aba003de384f3fc1bea1c3",
+      "after": "59f668a3bd5c97f673d737b9964511a9f0c62975f5b174f3026e329ac44ba3c0"
+    },
+    {
+      "path": "src/ov004/func_ov004_02139de4.c",
+      "current_path": "src/ov004/Auction_ShowRoundOpeningMessage.c",
+      "before": "d5d1f54fc9f128d69abe60e37c2459153ed7976889860ddcdceaf893eee4e0bc",
+      "after": "ca832cf74327c955145928c73a9309c013f46ff09a9332e3892e36507cc22af7"
+    },
+    {
+      "path": "src/ov004/func_ov004_0213a468.c",
+      "current_path": "src/ov004/Auction_WaitForBidderTaskListEmpty.c",
+      "before": "1e362a0d69d46825a672590fff0ff21ba93285880ffffdfc53e0dffcfa96c0ae",
+      "after": "19effa34ffcd441f355d75994aa3a9503f9b7d95ac6146d4e6368ba04424e367"
+    },
+    {
+      "path": "src/ov004/func_ov004_0213acc4.c",
+      "current_path": "src/ov004/Auction_ResetBidderSchedulingState.c",
+      "before": "35887f14f01dc71f03d4704cc96967d9481de9fa1b148f313fcf8efe0de683fb",
+      "after": "f7e060645e18d6594c06b4463991cf557c03c853ff2f7eae948bcc42d8858106"
+    },
+    {
+      "path": "src/ov004/func_ov004_0213c99c.c",
+      "current_path": "src/ov004/Auction_ShowRoundExitChoiceMessage.c",
+      "before": "87df10a91fa840966c85b9203cb9e1f01532d7e8c3f2e1c18dec627ec96c1589",
+      "after": "7594dedfbcf9bd876ea250b081461986ba55351a3156be783e0e5075a7cc26b7"
+    },
+    {
+      "path": "src/ov004/func_ov004_0213ce44.c",
+      "current_path": "src/ov004/func_ov004_0213ce44.c",
+      "before": "7f9edc8b5bb660fc32d309c2ee32492ad356b7914bcf8bbfe38cf8842ecdc02b",
+      "after": "75c47f5368dc39c775c3fb27941848cdba0bfe74d354602bfce98dea2484d94f"
+    },
+    {
+      "path": "src/ov004/func_ov004_0213cf50.c",
+      "current_path": "src/ov004/Auction_IsBidderOrderValueLimitReached.c",
+      "before": "f003d743b09f9065a606fabf718618e05c1856357fb1c53d75397ca6bde9548b",
+      "after": "16a46d4fad83d130a0f0a82c59f610dec44058aa56f582ae2e7e176896d94230"
+    },
+    {
+      "path": "src/ov004/func_ov004_0213d01c.c",
+      "current_path": "src/ov004/Auction_PlayRoundStartSoundTask.c",
+      "before": "b99c1df1486ddbf113b4ba6a8445cea9123c543535bfac3b6b00b1313422657f",
+      "after": "bf511682ff12fdd6a254996649374a9148a13f5067f03ce06d46947f0f5fa9e8"
+    },
+    {
+      "path": "src/ov004/func_ov004_0213d064.c",
+      "current_path": "src/ov004/Auction_PlayRoundEndSoundTask.c",
+      "before": "cd5d8166b69ddc22c56a721f76ef9bf88f85ad0be2b465e1cf43c6d8d27b0b6c",
+      "after": "984d7ff5c1e34ea73a21e1c69d05e7e24accb690f5250330e89de3fc6104d636"
+    }
+  ],
+  "history": {
+    "path": "build/research/names/naming-pass1/main_ranked_packs_01/002_author_sdk/prior_hold_rows.json",
+    "sha256": "2242db42e159a124a5a6564795865c568344a8fee0fad0d9977220729d33a868",
+    "bytes": 9775
+  },
+  "no_text_assets_or_storage_payload_bytes_emitted": true,
+  "no_compiler_native_Git_cache_or_production_actions": true
+}

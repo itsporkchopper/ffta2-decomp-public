@@ -316,3 +316,8 @@ function extents, and 230 linked data exports.
 records fourteen function names and one earlier hold. The
 [application receipt](ov004_auction_helpers_09_root_apply_receipt.json)
 verifies 50 identifier edits across 19 native-matched C files.
+
+[Main language, effect, and script storage](main_ranked_pack002_author_sdk_evidence.md)
+records 27 reviewed data names and five retained MSL holds. The
+[application receipt](main_ranked_pack002_root_apply_receipt.json)
+verifies 54 identifier edits across 18 native-matched C files.
