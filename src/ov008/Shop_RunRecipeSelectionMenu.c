@@ -5,58 +5,58 @@
 
 typedef struct {
     u8 pad[0xc];
-    void (*cb)(u32 a);
-} Obj;
+    void (*yieldCallback)(u32 a);
+} ShopRecipeTaskAccess;
 
 typedef struct {
     u8 pad[0x80];
-    u32 w80;
+    u32 helpWindow;
     u32 pad84;
-    u32 w88;
-} W;
+    u32 list;
+} ShopRecipeGroupWindowLinkAccess;
 
 typedef struct {
     u8 pad[0x84];
     u8 f84_0 : 1;
     u8 pad85[0x47];
-    u16 hcc;
-} V;
+    u16 itemId;
+} ShopItemHelpWindowAccess;
 
 typedef struct {
     u8 pad[0x7c];
-    u32 w7c;
+    u32 peerWindow;
     u32 w80;
-} V2;
+} ShopLinkedHelpWindowAccess;
 
 typedef struct {
-    u8 type;
+    u8 eventKind;
     u8 pad1;
-    u16 h2;
-    u16 h4;
+    u16 groupCode;
+    u16 itemId;
     u16 h6;
-} Ev;
+} ShopItemSelectionEventAccess;
 
 typedef struct {
-    u16 id;
+    u16 recipeGroupId;
     u16 pad;
     u32 w4;
-    s32 k[10];
-} Ent;
+    s32 optionStates[10];
+} ShopRecipeGroupRecordAccess;
 
 typedef struct {
     u32 state;
     u8 pad4[0x1714 - 4];
-    u8 n1714, selected1715, pad1716, flag1717;
+    u8 recipeGroupCount, selectedRecipeGroupIndex, pad1716, groupCloseRequested;
     u8 pad1718[0x18b2 - 0x1718];
-    u8 flag18b2, n18b3, selected18b4;
-    s8 group18b5;
-    u8 groups18b6[3];
+    u8 flag18b2, ingredientChoiceCount, selectedChoiceIndex;
+    s8 selectedIngredientSlot;
+    u8 ingredientGroupCodes[3];
     u8 pad18b9;
-    u16 pending18ba, previous18bc, pad18be;
-} D;
-extern D *gShop;
+    u16 pendingItemId, previousRecipeGroupId, pad18be;
+} ShopRecipeRuntimeAccess;
+extern ShopRecipeRuntimeAccess *gShop;
 #define G ((u8 *)gShop)
-#define ENT(i) ((Ent *)(G + 0x334))[i]
+#define ENT(i) ((ShopRecipeGroupRecordAccess *)(G + 0x334))[i]
 
 extern s32 Msg_LoadGroup(u32 a, s32 b, u32 c);
 extern u32 func_02084a08(void);
@@ -65,12 +65,12 @@ extern void Sound_RequestCommonBanks(u32 a);
 extern u32 Sound_FinishCommonBankLoads(u32 a);
 extern u8 *ResourceHeap_Alloc(u32 a, u32 b);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern W *UiObj_Create(u32 a, u32 b, void *fn, u32 d);
-extern void Shop_BuildRecipeGroupList(W *w);
+extern ShopRecipeGroupWindowLinkAccess *UiObj_Create(u32 a, u32 b, void *fn, u32 d);
+extern void Shop_BuildRecipeGroupList(ShopRecipeGroupWindowLinkAccess *w);
 extern u32 SaveData_GetFlag(u32 a);
-extern void MenuTransition_Start(u32 a, Obj *o);
+extern void MenuTransition_Start(u32 a, ShopRecipeTaskAccess *o);
 extern void Shop_SetPreviewRecipeGroup(u32 a);
-extern void MenuText_ShowModalMessage(Obj *o, u32 a, u32 b, u32 c, u32 d, u32 e);
+extern void MenuText_ShowModalMessage(ShopRecipeTaskAccess *o, u32 a, u32 b, u32 c, u32 d, u32 e);
 extern void UiObj_SetHitTestEnabled(u32 a, u32 b);
 extern u32 UiObj_TestRegistryAbsence(void *p);
 extern void UiObj_RequestDestroy(void *p);
@@ -87,13 +87,13 @@ extern void func_0210cd6c(void *p, u32 a);
 extern u32 func_0210cc30(void *p);
 extern void Shop_SetPreviewIngredientSlot(s32 a);
 extern u32 ItemSelect_TryConsumeResult(void *p, void *ev);
-extern void Shop_RequestWindowDestroyAndWait(void **p, Obj *o);
-extern u32 Shop_CloseItemSelector(Obj *o, void *h);
+extern void Shop_RequestWindowDestroyAndWait(void **p, ShopRecipeTaskAccess *o);
+extern u32 Shop_CloseItemSelector(ShopRecipeTaskAccess *o, void *h);
 extern void Shop_UpdateRecipeSelectionTextBrightness(void);
 extern u32 Shop_GetPreviewIngredientBySlot(u32 a);
 extern void Shop_SetPreviewIngredient(void *p, u32 a);
 extern u32 MenuText_OpenMessageWindow(u32 a, u32 b, u32 c, u32 d);
-extern u32 Shop_WaitForChoiceConfirmation(Obj *o, u32 h);
+extern u32 Shop_WaitForChoiceConfirmation(ShopRecipeTaskAccess *o, u32 h);
 extern u32 Obj_GetStateById(u32 h);
 extern void Obj_DestroyById(u32 *h);
 extern void SaveData_SetFlag(u32 a, u32 b);
@@ -108,8 +108,8 @@ extern void Text_SetPrimaryArgument(u32 a);
 extern void Sound_PlayMenuExtEffect(u32 a);
 extern void func_020535b4(u32 h, u32 a, u32 b);
 extern void func_02053e10(u32 h, u32 a);
-extern V *ItemMenu_CreateHelpPanel(void);
-extern V2 *func_02108430(void);
+extern ShopItemHelpWindowAccess *ItemMenu_CreateHelpPanel(void);
+extern ShopLinkedHelpWindowAccess *func_02108430(void);
 extern void UiObj_ShowTree(void *p);
 extern u32 func_02101b84(void);
 extern void func_0204bce8(u32 a);
@@ -119,121 +119,121 @@ extern u32 UiTextPanel_GetTouchStateById(u32 a);
 extern void Sound_PlayMenuEffect(u32 a);
 extern void MsgGroup_Unload(u32 a);
 extern void Sound_UnloadCommonBanks(u32 a);
-extern void Shop_RunRecipeMenuExitSequence(Obj *o);
+extern void Shop_RunRecipeMenuExitSequence(ShopRecipeTaskAccess *o);
 extern void ResourceHeap_Free(u32 a, u8 *p);
 extern void Shop_HandleRecipeGroupListMessage(void);
 extern void Shop_HandleRecipeGroupHelpMessage(void);
 extern void Shop_HandleRecipeSelectionTextMessage(void);
 
-void Shop_RunRecipeSelectionMenu(Obj *o, void *b, s32 i, void *a)
+void Shop_RunRecipeSelectionMenu(ShopRecipeTaskAccess *task, void *helpWindow, s32 i, void *a)
 {
     u8 buf[0x88];
-    void *p40;
-    Ev ev;
-    u32 h34;
-    u32 h30;
-    u32 h2c;
-    u32 sp14;
-    u32 sp10;
-    u32 sp0c;
+    void *selectionTextWindow;
+    ShopItemSelectionEventAccess selectionEvent;
+    u32 exitPromptWindowId;
+    u32 recipeConfirmationWindowId;
+    u32 itemMessageWindowId;
+    u32 initialTransitionPending;
+    u32 unloadCommonBankOnExit;
+    u32 confirmationPromptNeeded;
     u32 sp08;
-    s32 j;
+    s32 recipeOptionIndex;
     s32 t;
-    u32 x;
-    u32 y;
+    u32 touchFlags;
+    u32 pressedKeys;
     u32 flag;
-    V2 *v2;
-    u32 r10;
+    ShopLinkedHelpWindowAccess *linkedHelpWindow;
+    u32 selectionUpdatePerformed;
 
-    sp10 = 0;
-    sp14 = 1;
-    p40 = (void *)sp10;
+    unloadCommonBankOnExit = 0;
+    initialTransitionPending = 1;
+    selectionTextWindow = (void *)unloadCommonBankOnExit;
     Msg_LoadGroup(5, 0x35, 1);
     a = (void *)1;
     goto c0;
 b0:
-    o->cb((u32)a);
+    task->yieldCallback((u32)a);
 c0:
     if (func_02084a08() == 0) goto b0;
     if (Sound_HasCommonBank(8) == 0) {
-        sp10 = 1;
+        unloadCommonBankOnExit = 1;
         Sound_RequestCommonBanks(8);
         i = 1;
         a = (void *)8;
         goto c1;
 b1:
-        o->cb(i);
+        task->yieldCallback(i);
 c1:
         if (Sound_FinishCommonBankLoads((u32)a) == 0) goto b1;
     }
-    gShop = (D *)ResourceHeap_Alloc(4, 0x18c0);
+    gShop = (ShopRecipeRuntimeAccess *)ResourceHeap_Alloc(4, 0x18c0);
     MI_CpuFill8(G, 0, 0x18c0);
 top:
     a = UiObj_Create(0, 0x244, Shop_HandleRecipeGroupListMessage, 0);
-    b = UiObj_Create(0, 0x94, Shop_HandleRecipeGroupHelpMessage, 0);
-    ((W *)a)->w80 = (u32)b;
-    Shop_BuildRecipeGroupList((W *)a);
+    helpWindow = UiObj_Create(0, 0x94, Shop_HandleRecipeGroupHelpMessage, 0);
+    ((ShopRecipeGroupWindowLinkAccess *)a)->helpWindow = (u32)helpWindow;
+    Shop_BuildRecipeGroupList((ShopRecipeGroupWindowLinkAccess *)a);
     if (SaveData_GetFlag(0x30) == 0 && gShop->flag18b2 == 0) {
         flag = 1;
         i = 0;
         goto c2;
 b2:
-        j = 0;
+        recipeOptionIndex = 0;
         goto c3;
 b3:
-        if (*(s32 *)(G + i * 0x30 + j * 4 + 0x33c) == 2) {
+        if (*(s32 *)(G + i * 0x30 + recipeOptionIndex * 4 + 0x33c) == 2) {
             flag = 0;
             goto d3;
         }
-        j++;
+        recipeOptionIndex++;
 c3:
-        if (j < 10) goto b3;
+        if (recipeOptionIndex < 10) goto b3;
 d3:
-        if (j < 10) goto e2;
+        if (recipeOptionIndex < 10) goto e2;
         i++;
 c2:
-        if (i < ((volatile D *)gShop)->n1714) goto b2;
+        if (i < ((volatile ShopRecipeRuntimeAccess *)gShop)->recipeGroupCount) goto b2;
 e2:
         if (flag != 0) {
             gShop->flag18b2 = 1;
         }
     }
-    if (sp14 != 0) {
-        sp14 = 0;
-        MenuTransition_Start(10, o);
+    if (initialTransitionPending != 0) {
+        initialTransitionPending = 0;
+        MenuTransition_Start(10, task);
     } else {
-        Shop_SetPreviewRecipeGroup(ENT(gShop->selected1715).id);
+        Shop_SetPreviewRecipeGroup(ENT(gShop->selectedRecipeGroupIndex).recipeGroupId);
     }
     if (SaveData_GetFlag(0x45) == 0) {
-        o->cb(10);
-        MenuText_ShowModalMessage(o, ((W *)a)->w88, 0xc362, 1, 0, 0);
-        o->cb(10);
+        task->yieldCallback(10);
+        MenuText_ShowModalMessage(task, ((ShopRecipeGroupWindowLinkAccess *)a)->list, 0xc362, 1, 0, 0);
+        task->yieldCallback(10);
     }
-    UiObj_SetHitTestEnabled(((W *)a)->w88, 1);
+    UiObj_SetHitTestEnabled(((ShopRecipeGroupWindowLinkAccess *)a)->list, 1);
 loopA:
-    sp0c = 1;
-    if (UiObj_TestRegistryAbsence(a) != 0 && UiObj_TestRegistryAbsence(b) != 0) goto done;
+    confirmationPromptNeeded = 1;
+    if (UiObj_TestRegistryAbsence(a) != 0 && UiObj_TestRegistryAbsence(helpWindow) != 0) goto done;
     if (SaveData_GetFlag(0x30) != 0 || gShop->flag18b2 != 0) {
-        if (gShop->flag1717 != 0) {
+        if (gShop->groupCloseRequested != 0) {
             UiObj_RequestDestroy(a);
-            UiObj_RequestDestroy(b);
+            UiObj_RequestDestroy(helpWindow);
         }
     }
     if (gShop->state != 1) goto waitA;
     sp08 = 1;
     UiObj_RequestDestroy(a);
-    UiObj_RequestDestroy(b);
+    UiObj_RequestDestroy(helpWindow);
     do {
-        o->cb(1);
-    } while (UiObj_TestRegistryAbsence(a) == 0 || UiObj_TestRegistryAbsence(b) == 0);
+        task->yieldCallback(1);
+    } while (UiObj_TestRegistryAbsence(a) == 0 || UiObj_TestRegistryAbsence(helpWindow) == 0);
     Shop_BeginSubDisplayPreviewTransition(1);
 c5:
     if (Shop_IsPreviewScrollStopped() == 0) {
-        o->cb(1);
+        task->yieldCallback(1);
         goto c5;
     }
-    gShop->selected18b4 = 0;
-    gShop->group18b5 = 0;
+    gShop->selectedChoiceIndex = 0;
+    gShop->selectedIngredientSlot = 0;
     Shop_BuildRecipeIngredientChoices();
     func_0210cc20(0);
     MI_CpuFill8(buf, 0, 0x88);
@@ -241,7 +241,7 @@ c5:
     goto c6;
 b6:
     t = i + 1;
-    if (gShop->groups18b6[0] != t && gShop->groups18b6[1] != t && gShop->groups18b6[2] != t) {
+    if (gShop->ingredientGroupCodes[0] != t && gShop->ingredientGroupCodes[1] != t && gShop->ingredientGroupCodes[2] != t) {
         func_0210ce64(buf, (u8)t);
     } else {
         func_0210ce48(buf, (u8)t);
@@ -249,251 +249,251 @@ b6:
     i++;
 c6:
     if (i < 8) goto b6;
-    *(u16 *)buf = gShop->groups18b6[0];
+    *(u16 *)buf = gShop->ingredientGroupCodes[0];
     *(u16 *)(buf + 2) = 0;
     a = ItemSelect_CreateWindow(func_02107120(), buf);
     Shop_UpdateRecipeIngredientSelectability(a);
     func_0210cd6c(a, 0);
-    if (p40 == 0) {
-        p40 = UiObj_Create(0, 0x88, Shop_HandleRecipeSelectionTextMessage, 0);
+    if (selectionTextWindow == 0) {
+        selectionTextWindow = UiObj_Create(0, 0x88, Shop_HandleRecipeSelectionTextMessage, 0);
     }
     goto c7;
 b7:
-    o->cb(1);
+    task->yieldCallback(1);
 c7:
     if (func_0210cc30(a) == 0) goto b7;
     func_0210cd6c(a, 0);
-    Shop_SetPreviewIngredientSlot(gShop->group18b5);
+    Shop_SetPreviewIngredientSlot(gShop->selectedIngredientSlot);
     if (SaveData_GetFlag(0x45) == 0) {
-        o->cb(10);
-        MenuText_ShowModalMessage(o, 0, 0xc363, 1, 0, 0);
-        o->cb(10);
+        task->yieldCallback(10);
+        MenuText_ShowModalMessage(task, 0, 0xc363, 1, 0, 0);
+        task->yieldCallback(10);
     }
     func_0210cd6c(a, 1);
 mainloop:
     if (gShop->state == 0) {
-        Shop_RequestWindowDestroyAndWait(&p40, o);
+        Shop_RequestWindowDestroyAndWait(&selectionTextWindow, task);
         goto restart;
     }
-    r10 = 0;
-    if (ItemSelect_TryConsumeResult(a, &ev) != 0) {
-        switch (ev.type) {
+    selectionUpdatePerformed = 0;
+    if (ItemSelect_TryConsumeResult(a, &selectionEvent) != 0) {
+        switch (selectionEvent.eventKind) {
         case 1:
-            Shop_SetPreviewIngredient(a, *(u16 *)(G + 0x1700 + 0x1a + gShop->selected18b4 * 2));
+            Shop_SetPreviewIngredient(a, *(u16 *)(G + 0x1700 + 0x1a + gShop->selectedChoiceIndex * 2));
             if (sp08 != 0 && SaveData_GetFlag(0x45) == 0) {
-                sp08 = r10;
-                func_0210cd6c(a, r10);
-                o->cb(0x1e);
-                MenuText_ShowModalMessage(o, r10, 0xc365, 1, r10, r10);
-                o->cb(10);
+                sp08 = selectionUpdatePerformed;
+                func_0210cd6c(a, selectionUpdatePerformed);
+                task->yieldCallback(0x1e);
+                MenuText_ShowModalMessage(task, selectionUpdatePerformed, 0xc365, 1, selectionUpdatePerformed, selectionUpdatePerformed);
+                task->yieldCallback(10);
                 func_0210cd6c(a, 1);
             }
-            r10 = 1;
+            selectionUpdatePerformed = 1;
             break;
         case 2:
-            if (Shop_GetPreviewIngredientBySlot(r10) == 0 && Shop_GetPreviewIngredientBySlot(1) == 0 && Shop_GetPreviewIngredientBySlot(2) == 0) {
-                gShop->state = r10;
-                func_0210cd6c(a, r10);
+            if (Shop_GetPreviewIngredientBySlot(selectionUpdatePerformed) == 0 && Shop_GetPreviewIngredientBySlot(1) == 0 && Shop_GetPreviewIngredientBySlot(2) == 0) {
+                gShop->state = selectionUpdatePerformed;
+                func_0210cd6c(a, selectionUpdatePerformed);
                 break;
             }
             func_0210cd6c(a, 0);
-            h34 = MenuText_OpenMessageWindow(0xc364, 1, 0, 0);
-            if (Shop_WaitForChoiceConfirmation(o, h34) != 0) {
+            exitPromptWindowId = MenuText_OpenMessageWindow(0xc364, 1, 0, 0);
+            if (Shop_WaitForChoiceConfirmation(task, exitPromptWindowId) != 0) {
                 gShop->state = 0;
             }
             goto c8;
 b8:
-            o->cb(1);
+            task->yieldCallback(1);
 c8:
-            if (Obj_GetStateById(h34) != 5) goto b8;
-            Obj_DestroyById(&h34);
+            if (Obj_GetStateById(exitPromptWindowId) != 5) goto b8;
+            Obj_DestroyById(&exitPromptWindowId);
             func_0210cd6c(a, 1);
             break;
         case 3:
-            if (ev.h2 == gShop->groups18b6[0]) {
-                gShop->group18b5 = r10;
-            } else if (ev.h2 == gShop->groups18b6[1]) {
-                gShop->group18b5 = 1;
-            } else if (ev.h2 == gShop->groups18b6[2]) {
-                gShop->group18b5 = 2;
+            if (selectionEvent.groupCode == gShop->ingredientGroupCodes[0]) {
+                gShop->selectedIngredientSlot = selectionUpdatePerformed;
+            } else if (selectionEvent.groupCode == gShop->ingredientGroupCodes[1]) {
+                gShop->selectedIngredientSlot = 1;
+            } else if (selectionEvent.groupCode == gShop->ingredientGroupCodes[2]) {
+                gShop->selectedIngredientSlot = 2;
             }
             Shop_BuildRecipeIngredientChoices();
-            Shop_SetPreviewIngredientSlot(gShop->group18b5);
+            Shop_SetPreviewIngredientSlot(gShop->selectedIngredientSlot);
             Shop_UpdateRecipeIngredientSelectability(a);
-            gShop->selected18b4 = 0;
+            gShop->selectedChoiceIndex = 0;
             i = 0;
             goto c15;
 b15:
-            if (ev.h4 == *(u16 *)(G + 0x1700 + 0x1a + i * 2)) {
-                gShop->selected18b4 = i;
+            if (selectionEvent.itemId == *(u16 *)(G + 0x1700 + 0x1a + i * 2)) {
+                gShop->selectedChoiceIndex = i;
                 break;
             }
             i++;
 c15:
-            if (i < ((volatile D *)gShop)->n18b3) goto b15;
+            if (i < ((volatile ShopRecipeRuntimeAccess *)gShop)->ingredientChoiceCount) goto b15;
             i = 0;
             break;
         case 4:
-            i = r10;
+            i = selectionUpdatePerformed;
             goto c16;
 b16:
-            if (ev.h4 == *(u16 *)(G + 0x1700 + 0x1a + i * 2)) {
-                gShop->selected18b4 = i;
+            if (selectionEvent.itemId == *(u16 *)(G + 0x1700 + 0x1a + i * 2)) {
+                gShop->selectedChoiceIndex = i;
                 break;
             }
             i++;
 c16:
-            if (i < ((volatile D *)gShop)->n18b3) goto b16;
+            if (i < ((volatile ShopRecipeRuntimeAccess *)gShop)->ingredientChoiceCount) goto b16;
             i = 0;
             break;
         }
     } else {
-        x = Touch_GetFlags();
-        y = Pad_GetPressed();
-        if (x & 2) {
+        touchFlags = Touch_GetFlags();
+        pressedKeys = Pad_GetPressed();
+        if (touchFlags & 2) {
             if (UiTextPanel_GetTouchStateById(0x4b) == 3) {
-                y = 0x800;
+                pressedKeys = 0x800;
             }
         }
-        if (y & 0x800) {
+        if (pressedKeys & 0x800) {
             Shop_SetPreviewIngredient(a, 0);
         }
     }
     Shop_UpdateRecipeSelectionTextBrightness();
-    if (gShop->pending18ba == 0) {
-        sp0c = 1;
+    if (gShop->pendingItemId == 0) {
+        confirmationPromptNeeded = 1;
         goto endloop;
     }
     i = 0;
-    t = *(u16 *)(G + 0x1700 + 0x1a + gShop->selected18b4 * 2);
-    if (sp0c == 0 && r10 != 0) {
+    t = *(u16 *)(G + 0x1700 + 0x1a + gShop->selectedChoiceIndex * 2);
+    if (confirmationPromptNeeded == 0 && selectionUpdatePerformed != 0) {
         if (t == Shop_GetPreviewIngredientBySlot(i) || t == Shop_GetPreviewIngredientBySlot(1) || t == Shop_GetPreviewIngredientBySlot(2)) {
-            sp0c = 1;
+            confirmationPromptNeeded = 1;
         }
     }
-    if (sp0c != 0) {
+    if (confirmationPromptNeeded != 0) {
         func_0210cd6c(a, 0);
-        o->cb(10);
-        h30 = MenuText_OpenMessageWindow(0xc35d, 1, 0, 0);
-        i = Shop_WaitForChoiceConfirmation(o, h30);
+        task->yieldCallback(10);
+        recipeConfirmationWindowId = MenuText_OpenMessageWindow(0xc35d, 1, 0, 0);
+        i = Shop_WaitForChoiceConfirmation(task, recipeConfirmationWindowId);
         goto c9;
 b9:
-        o->cb(1);
+        task->yieldCallback(1);
 c9:
-        if (Obj_GetStateById(h30) != 5) goto b9;
-        Obj_DestroyById(&h30);
+        if (Obj_GetStateById(recipeConfirmationWindowId) != 5) goto b9;
+        Obj_DestroyById(&recipeConfirmationWindowId);
         func_0210cd6c(a, 1);
-        sp0c = 0;
+        confirmationPromptNeeded = 0;
     }
     if (i != 0) {
         i = 0;
         func_0210cd6c(a, i);
         SaveData_SetFlag(0x45, 1);
-        Shop_RequestWindowDestroyAndWait(&p40, o);
-        a = (void *)Shop_CloseItemSelector(o, a);
+        Shop_RequestWindowDestroyAndWait(&selectionTextWindow, task);
+        a = (void *)Shop_CloseItemSelector(task, a);
         func_02101ba0(1);
         func_02101bb0(i);
-        ItemInfo_SetItem(gShop->pending18ba);
-        MenuTransition_Start(0xc, (Obj *)i);
-        o->cb(0x3c);
+        ItemInfo_SetItem(gShop->pendingItemId);
+        MenuTransition_Start(0xc, (ShopRecipeTaskAccess *)i);
+        task->yieldCallback(0x3c);
         func_02101ba0(i);
-        func_020f2088(gShop->pending18ba, 1);
-        func_0210a534(gShop->pending18ba, 1);
+        func_020f2088(gShop->pendingItemId, 1);
+        func_0210a534(gShop->pendingItemId, 1);
         Shop_RequestSelectedIngredientDecrements();
-        if (gShop->pending18ba == 0xe5 || gShop->pending18ba == 0xe3) {
+        if (gShop->pendingItemId == 0xe5 || gShop->pendingItemId == 0xe3) {
             SaveData_SetFlag(0x2b, 1);
         }
         goto c10;
 b10:
-        o->cb(1);
+        task->yieldCallback(1);
 c10:
-        if (func_0204bb00(gShop->pending18ba, 0) == 0) goto b10;
-        Text_SetPrimaryArgument(gShop->pending18ba);
+        if (func_0204bb00(gShop->pendingItemId, 0) == 0) goto b10;
+        Text_SetPrimaryArgument(gShop->pendingItemId);
         Sound_PlayMenuExtEffect(0);
-        h2c = MenuText_OpenMessageWindow(0xc35e, 0, -1, 0);
-        func_020535b4(h2c, 0, -0x20);
-        func_02053e10(h2c, 1);
+        itemMessageWindowId = MenuText_OpenMessageWindow(0xc35e, 0, -1, 0);
+        func_020535b4(itemMessageWindowId, 0, -0x20);
+        func_02053e10(itemMessageWindowId, 1);
         goto c11;
 b11:
-        o->cb(1);
+        task->yieldCallback(1);
 c11:
-        if (Obj_GetStateById(h2c) != 2) goto b11;
-        b = ItemMenu_CreateHelpPanel();
-        ((V *)b)->f84_0 = 1;
-        ((V *)b)->hcc = gShop->pending18ba;
-        v2 = func_02108430();
-        *(u32 *)((u8 *)b + 0x80) = (u32)v2;
-        v2->w7c = (u32)b;
-        UiObj_ShowTree(b);
+        if (Obj_GetStateById(itemMessageWindowId) != 2) goto b11;
+        helpWindow = ItemMenu_CreateHelpPanel();
+        ((ShopItemHelpWindowAccess *)helpWindow)->f84_0 = 1;
+        ((ShopItemHelpWindowAccess *)helpWindow)->itemId = gShop->pendingItemId;
+        linkedHelpWindow = func_02108430();
+        *(u32 *)((u8 *)helpWindow + 0x80) = (u32)linkedHelpWindow;
+        linkedHelpWindow->peerWindow = (u32)helpWindow;
+        UiObj_ShowTree(helpWindow);
         goto c12;
 b12:
-        o->cb(1);
+        task->yieldCallback(1);
 c12:
         if (func_02101b84() == 0) goto b12;
-        func_02053e10(h2c, 0);
+        func_02053e10(itemMessageWindowId, 0);
         for (;;) {
-            if (Obj_GetStateById(h2c) == 5) {
+            if (Obj_GetStateById(itemMessageWindowId) == 5) {
                 func_0204bce8(0);
-                Obj_DestroyById(&h2c);
-                UiObj_RequestDestroy(b);
-                UiObj_RequestDestroy(v2);
+                Obj_DestroyById(&itemMessageWindowId);
+                UiObj_RequestDestroy(helpWindow);
+                UiObj_RequestDestroy(linkedHelpWindow);
                 goto c13;
 b13:
-                o->cb(1);
+                task->yieldCallback(1);
 c13:
-                if (UiObj_TestRegistryAbsence(b) == 0 || UiObj_TestRegistryAbsence(v2) == 0) goto b13;
-                b = 0;
+                if (UiObj_TestRegistryAbsence(helpWindow) == 0 || UiObj_TestRegistryAbsence(linkedHelpWindow) == 0) goto b13;
+                helpWindow = 0;
                 break;
             }
-            x = Touch_GetFlags();
-            y = Pad_GetPressed();
-            if (x & 2) {
+            touchFlags = Touch_GetFlags();
+            pressedKeys = Pad_GetPressed();
+            if (touchFlags & 2) {
                 if (UiTextPanel_GetTouchStateById(0x49) == 3) {
-                    y = 0x100;
+                    pressedKeys = 0x100;
                 }
             }
-            if (y & 0x300) {
+            if (pressedKeys & 0x300) {
                 Sound_PlayMenuEffect(0x10);
                 if (i == 0) {
                     i = 1;
-                    MenuTransition_Start(7, o);
+                    MenuTransition_Start(7, task);
                 } else {
                     i = 0;
-                    MenuTransition_Start(8, o);
+                    MenuTransition_Start(8, task);
                 }
             }
-            o->cb(1);
+            task->yieldCallback(1);
         }
         if (i == 0) {
-            MenuTransition_Start(0xd, o);
+            MenuTransition_Start(0xd, task);
         } else {
-            MenuTransition_Start(0xe, o);
+            MenuTransition_Start(0xe, task);
         }
         gShop->flag18b2 = 1;
         gShop->state = 0;
-        gShop->previous18bc = ENT(gShop->selected1715).id;
-        gShop->pending18ba = 0;
+        gShop->previousRecipeGroupId = ENT(gShop->selectedRecipeGroupIndex).recipeGroupId;
+        gShop->pendingItemId = 0;
     }
 endloop:
-    o->cb(1);
+    task->yieldCallback(1);
     goto mainloop;
 restart:
     Shop_BeginSubDisplayPreviewTransition(0);
-    Shop_CloseItemSelector(o, a);
+    Shop_CloseItemSelector(task, a);
 c14:
     if (Shop_IsPreviewScrollStopped() != 0) goto top;
-    o->cb(1);
+    task->yieldCallback(1);
     goto c14;
 waitA:
-    o->cb(1);
+    task->yieldCallback(1);
     goto loopA;
 done:
     MsgGroup_Unload(0x35);
-    if (sp10 != 0) {
+    if (unloadCommonBankOnExit != 0) {
         Sound_UnloadCommonBanks(8);
     }
-    MenuTransition_Start(0xb, o);
-    Shop_RunRecipeMenuExitSequence(o);
+    MenuTransition_Start(0xb, task);
+    Shop_RunRecipeMenuExitSequence(task);
     ResourceHeap_Free(4, G);
     gShop = 0;
 }

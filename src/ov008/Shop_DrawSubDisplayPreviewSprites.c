@@ -2,36 +2,36 @@
 
 typedef struct {
     u32 a;
-    u32 b;
-} E8;
+    u32 sprites;
+} ShopPreviewSpriteListAccess;
 
 typedef struct {
-    u16 h[3];
-    u16 f6;
-    u16 f8;
+    u16 selectedIngredientIds[3];
+    u16 recipeGroupId;
+    u16 matchedItemId;
     u8 pad_a[6];
     u8 f10;
-    u8 f11;
-    s8 f12;
-    u8 f13;
-    u8 f14;
+    u8 ingredientSlotCount;
+    s8 selectedIngredientSlot;
+    u8 matchedIndicatorGroup;
+    u8 indicatorGroupMask;
     u8 f15;
     u8 pad_16[0x48 - 0x16];
-    s16 f48;
+    s16 previewYOffset;
     u8 pad_4a[2];
     u8 f4c;
     u8 flag0 : 1;
-    u8 flag1 : 1;
-} S;
+    u8 showMatchIndicators : 1;
+} ShopRecipePreviewAccess;
 
 typedef struct {
-    u8 *p;
+    u8 *recipeRuntime;
     u8 pad[0xc];
-    u8 f10;
-} G;
+    u8 blinkPhase;
+} ShopPreviewGlobalAccess;
 
-extern S (data_ov008_02139b60);
-extern G (gShop);
+extern ShopRecipePreviewAccess (data_ov008_02139b60);
+extern ShopPreviewGlobalAccess (gShop);
 extern u32 (gShopSubDisplaySpriteLoad[10]);
 extern s16 (data_ov008_02139c6c[]);
 extern u8 (data_ov008_02139b6a[]);
@@ -46,7 +46,7 @@ extern u32 func_020cb60c(u32 v);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern u32 Shop_GetRecipeSlotIndicatorGroup(u32 a, u8 b);
 
-#define TAB ((E8 *)gShopSubDisplaySpriteLoad[3])
+#define TAB ((ShopPreviewSpriteListAccess *)gShopSubDisplaySpriteLoad[3])
 #define C data_ov008_02139c6c
 #define B data_ov008_02139b60
 #define G40 gShop
@@ -56,14 +56,14 @@ void Shop_DrawSubDisplayPreviewSprites(void)
 {
     s32 i;
     s32 j;
-    s32 t;
-    s32 k;
-    s32 m;
-    s32 idx;
-    s32 v;
+    s32 indicatorSpriteIndex;
+    s32 selectedSpriteIndexOffset;
+    s32 indicatorYOffset;
+    s32 slotSpriteIndex;
+    s32 paletteOverride;
     s32 ka;
-    s32 kb;
-    s32 mb;
+    s32 groupCode;
+    s32 groupIndex;
     s32 kc;
     u8 buf[8];
 
@@ -71,66 +71,66 @@ void Shop_DrawSubDisplayPreviewSprites(void)
     i = 0;
     goto c1;
 b1:
-    k = 0;
+    selectedSpriteIndexOffset = 0;
     MenuGraphics_DrawSubSprites(-1, &TAB[data_ov008_02139b6a[i] + 0x20], C[4], (s16)(C[6] * i + C[5]), 3, 0, -1, 0);
-    if (i == B.f12) {
-        k = 3;
+    if (i == B.selectedIngredientSlot) {
+        selectedSpriteIndexOffset = 3;
     }
-    idx = i + 7 + k;
-    MenuGraphics_DrawSubSpriteRange(&TAB[idx], 0, 0, 0x80, 0x60, 3, 0, -1);
-    if (B.flag1 == 1 && B.h[i] != 0) {
-        v = 3;
+    slotSpriteIndex = i + 7 + selectedSpriteIndexOffset;
+    MenuGraphics_DrawSubSpriteRange(&TAB[slotSpriteIndex], 0, 0, 0x80, 0x60, 3, 0, -1);
+    if (B.showMatchIndicators == 1 && B.selectedIngredientIds[i] != 0) {
+        paletteOverride = 3;
     } else {
-        v = 4;
+        paletteOverride = 4;
     }
-    MenuGraphics_DrawSubSpriteRange(&TAB[idx], 1, -1, 0x80, 0x60, 3, 0, v);
+    MenuGraphics_DrawSubSpriteRange(&TAB[slotSpriteIndex], 1, -1, 0x80, 0x60, 3, 0, paletteOverride);
     j = 0;
     goto c2;
 b2:
-    m = 0;
+    indicatorYOffset = 0;
     if (data_ov008_02139b6d[i] & (1 << j)) {
-        v = 3;
+        paletteOverride = 3;
     } else {
-        v = 4;
+        paletteOverride = 4;
     }
-    if (B.f8 != 0) {
-        if (B.f14 & (1 << j)) {
-            m = -3;
+    if (B.matchedItemId != 0) {
+        if (B.indicatorGroupMask & (1 << j)) {
+            indicatorYOffset = -3;
         }
     }
-    MenuGraphics_DrawSubSpriteRange(&TAB[i + 0xf], j, j, 0x80, m + 0x60, 1, 0, v);
+    MenuGraphics_DrawSubSpriteRange(&TAB[i + 0xf], j, j, 0x80, indicatorYOffset + 0x60, 1, 0, paletteOverride);
     j++;
 c2:
     if (j < 5) goto b2;
     i++;
 c1:
-    if (i < B.f11) goto b1;
-    if (B.flag1 == 1) {
+    if (i < B.ingredientSlotCount) goto b1;
+    if (B.showMatchIndicators == 1) {
         j = 0x12;
-        switch (B.f11) {
+        switch (B.ingredientSlotCount) {
         case 2:
-            if (B.f8 != 0) {
+            if (B.matchedItemId != 0) {
                 j = 0x13;
-            } else if (B.h[0] != 0) {
+            } else if (B.selectedIngredientIds[0] != 0) {
                 j = 0x1a;
-            } else if (B.h[1] != 0) {
+            } else if (B.selectedIngredientIds[1] != 0) {
                 j = 0x1b;
-            } else if (B.h[2] != 0) {
+            } else if (B.selectedIngredientIds[2] != 0) {
                 j = 0x1c;
             }
             break;
         case 3:
-            if (B.f8 == 0) {
-                if (B.h[0] != 0) {
-                    if (B.h[1] != 0) {
+            if (B.matchedItemId == 0) {
+                if (B.selectedIngredientIds[0] != 0) {
+                    if (B.selectedIngredientIds[1] != 0) {
                         j = 0x14;
-                    } else if (B.h[2] != 0) {
+                    } else if (B.selectedIngredientIds[2] != 0) {
                         j = 0x16;
                     } else {
                         j = 0x1a;
                     }
-                } else if (B.h[1] != 0) {
-                    if (B.h[2] != 0) {
+                } else if (B.selectedIngredientIds[1] != 0) {
+                    if (B.selectedIngredientIds[2] != 0) {
                         j = 0x15;
                     } else {
                         j = 0x1b;
@@ -143,7 +143,7 @@ c1:
         i = 0;
         goto c3;
 b3:
-        if (B.f14 & (1 << i)) {
+        if (B.indicatorGroupMask & (1 << i)) {
             MenuGraphics_DrawSubSprites(-1, &TAB[j], (s16)((u8)(C[15] * (4 - i)) + 0x80), 0x60, 2, 0, -1, 0);
         }
         i++;
@@ -151,12 +151,12 @@ c3:
         if (i < 5) goto b3;
     }
     if (B.f10 == 1) {
-        j = func_020cb60c(B.f6);
+        j = func_020cb60c(B.recipeGroupId);
         MI_CpuFill8(buf, 1, 5);
         i = 0;
         goto c4;
 b4:
-        switch (*(u32 *)(G40.p + G40.p[0x1715] * 0x30 + i * 4 + 0x33c)) {
+        switch (*(u32 *)(G40.recipeRuntime + G40.recipeRuntime[0x1715] * 0x30 + i * 4 + 0x33c)) {
         case 0:
             break;
         case 1:
@@ -167,13 +167,13 @@ b4:
             buf[ka] = 2;
             break;
         case 2:
-            kb = Shop_GetRecipeSlotIndicatorGroup(j, i);
-            if (B.f13 == kb) {
-                mb = kb - 1;
-                buf[mb] = 4;
+            groupCode = Shop_GetRecipeSlotIndicatorGroup(j, i);
+            if (B.matchedIndicatorGroup == groupCode) {
+                groupIndex = groupCode - 1;
+                buf[groupIndex] = 4;
             } else {
-                mb = kb - 1;
-                buf[mb] = 3;
+                groupIndex = groupCode - 1;
+                buf[groupIndex] = 3;
             }
             break;
         case 3:
@@ -192,40 +192,40 @@ b5:
         j = 0;
         switch (buf[i]) {
         default:
-            t = 4;
+            indicatorSpriteIndex = 4;
             break;
         case 1:
-            t = 5;
+            indicatorSpriteIndex = 5;
             break;
         case 2:
-            t = 2;
+            indicatorSpriteIndex = 2;
             break;
         case 3:
-            t = 1;
+            indicatorSpriteIndex = 1;
             break;
         case 4:
-            G40.f10++;
-            if (G40.f10 >= 4) {
-                G40.f10 = 0;
+            G40.blinkPhase++;
+            if (G40.blinkPhase >= 4) {
+                G40.blinkPhase = 0;
             }
-            if (G40.f10 / 2 > 0) {
-                t = 3;
+            if (G40.blinkPhase / 2 > 0) {
+                indicatorSpriteIndex = 3;
             } else {
-                t = 1;
+                indicatorSpriteIndex = 1;
             }
             j = -3;
             MenuGraphics_DrawSubSpriteRange(&TAB[14], i, i, 0x80, 0x5d, 1, 0, -1);
             break;
         }
-        MenuGraphics_DrawSubSprites(-1, &TAB[t], (s16)(C[13] - i * C[15]), (s16)(j + (C[14] + B.f48)), 1, 0, -1, 0);
+        MenuGraphics_DrawSubSprites(-1, &TAB[indicatorSpriteIndex], (s16)(C[13] - i * C[15]), (s16)(j + (C[14] + B.previewYOffset)), 1, 0, -1, 0);
         i++;
 c5:
         if (i < 5) goto b5;
         ((volatile u8 *)((u32 *)TAB)[13])[0x5d] = B.f4c;
-        MenuGraphics_DrawSubSprites(-1, &TAB[6], 0x80, (s16)(B.f48 + 0x60), 3, 0, -1, 0);
-        MenuGraphics_DrawSubSprites(-1, &TAB[14], 0x80, (s16)(B.f48 + 0x60), 2, 0, -1, 0);
+        MenuGraphics_DrawSubSprites(-1, &TAB[6], 0x80, (s16)(B.previewYOffset + 0x60), 3, 0, -1, 0);
+        MenuGraphics_DrawSubSprites(-1, &TAB[14], 0x80, (s16)(B.previewYOffset + 0x60), 2, 0, -1, 0);
     }
-    if (B.f8 != 0) {
+    if (B.matchedItemId != 0) {
         MenuGraphics_DrawSubSprites(-1, &TAB[B.f15 / 12 + 0x29], 0x80, 0x60, 3, 0, -1, 0);
     }
     MenuGraphics_QueueSubOam();
