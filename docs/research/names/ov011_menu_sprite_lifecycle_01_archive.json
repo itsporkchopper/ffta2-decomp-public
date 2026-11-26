@@ -1,0 +1,57 @@
+{
+  "ov011_menu_sprite_lifecycle_01_author_b1_ABI_and_lifecycle_limits.json": {
+    "original": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/ABI_and_lifecycle_limits.json",
+    "bytes": 4674,
+    "sha256": "8dd8514cd65921e0c963073cb62a056e1f83f421bd37e11b00bfcb2b6226e801"
+  },
+  "ov011_menu_sprite_lifecycle_01_author_b1_evidence.md": {
+    "original": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/evidence.md",
+    "bytes": 4405,
+    "sha256": "fb2c111d027a582f0bcd6beb98766965c6b42ea6595f6075b631f3bb69d64a3e"
+  },
+  "ov011_menu_sprite_lifecycle_01_author_b1_final_metadata.json": {
+    "original": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/final_metadata.json",
+    "bytes": 3074,
+    "sha256": "f5c84556a57c4755a6f0af74e000e6ebf757dc6b4739312d26ba283e3ff4c9bb"
+  },
+  "ov011_menu_sprite_lifecycle_01_author_b1_manager_clear_span_precision.json": {
+    "original": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/manager_clear_span_precision.json",
+    "bytes": 1269,
+    "sha256": "66b14124c7bf81810c560736134b44f543559a80f72315d8767562f170b9bb36"
+  },
+  "ov011_menu_sprite_lifecycle_01_author_b1_report.md": {
+    "original": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/report.md",
+    "bytes": 429,
+    "sha256": "a5f84bd79bf28ea9cf1766595a46a844eb579ee98227f7865fc150fc5911133a"
+  },
+  "ov011_menu_sprite_lifecycle_01_author_b1_unresolved.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/unresolved.tsv",
+    "bytes": 312,
+    "sha256": "12abf8f905543f23971fc4429a270d19c6d38fd254d9b9d9ccf4ed3c8216b7b2"
+  },
+  "ov011_menu_sprite_lifecycle_01_durable_requirements.json": {
+    "original": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/independent_sdk/durable_requirements.json",
+    "bytes": 2392,
+    "sha256": "f9a78b3f6be5ede02a9a42c8ddf06aa67045a33ff80b589fdfaf1434d8ff70ac"
+  },
+  "ov011_menu_sprite_lifecycle_01_proofs.json": {
+    "original": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/independent_sdk/proofs.json",
+    "bytes": 1428896,
+    "sha256": "37e5472aa5bce40259b2b5cdfeab32a842a1a2e50351c90135d44ca0924abb07"
+  },
+  "ov011_menu_sprite_lifecycle_01_report.md": {
+    "original": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/independent_sdk/report.md",
+    "bytes": 1399,
+    "sha256": "f3190569c6cd477dc06a36ccc7aa7eb68b3ef3e2050e8b87ece851a31ef4031c"
+  },
+  "ov011_menu_sprite_lifecycle_01_reviewed.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/independent_sdk/reviewed.tsv",
+    "bytes": 2641,
+    "sha256": "64b374b3f7db26325336e3c659d4c4b859dc10a0775aa52b0a1b06f76019b387"
+  },
+  "ov011_menu_sprite_lifecycle_01_verdict.json": {
+    "original": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/independent_sdk/verdict.json",
+    "bytes": 4792,
+    "sha256": "27aefa766da5dad100338815a179916f5d6bde4884ec56cca1802c7939562916"
+  }
+}

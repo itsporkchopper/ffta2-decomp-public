@@ -1,0 +1,22 @@
+{
+  "status": "MANDATORY_ADDITIVE_SPAN_QUALIFICATION_NO_NAME_SOURCE_CHANGE",
+  "frozen_primary": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/primary_proofs.json",
+    "sha256": "eff9a8624facc972934c0ece695318027734b71604c04b1471a9db570f539c3b",
+    "bytes": 238221
+  },
+  "qualified_field": "manager_span",
+  "effective_meaning": "[0x3dec,0x9db8) is only SpriteAnim_InitManager clearspan0x5fcc,not sizeof/a fully modeled payload.",
+  "actual_ARM_private_InitManager_C_view_bytes": 24520,
+  "callee_clear_bytes": 24524,
+  "unmodeled_final_clear_bytes": 4,
+  "unmodeled_absolute_span": [
+    40372,
+    40376
+  ],
+  "last_bytes_not_called_padding": true,
+  "getter": "Namesexactmanagerstart0x3decprovenbysameinitializer/free/draw/updatecallers;doesnotrecastwholelargerallocation.",
+  "same_context_request_and_child_handles": "Contextrequest0x9dc0 andhandlepositions9db8/9dbcareindependentsourcefacts,unchanged.",
+  "early_triage_precision": "Combinedreferencegrep initiallymisattributed42aec to43b98;fresh477b receipt/completebody establishesonly43b74queuepredicateedge. No table/proposal/proofvariant was emitted from the earlier informaledge.",
+  "all_name_count_type_layout_expression_ABI_source_bytes_unchanged": true
+}

@@ -1,0 +1,1264 @@
+{
+  "status": "PASS_FROZEN_READONLY_SOURCE_ROM_BOUNDARY_CAPTURE",
+  "models": [
+    {
+      "old_owner": "MenuSpritePalette_CopyBuffer",
+      "current_owner": "MenuSpritePalette_CopyBuffer",
+      "source": {
+        "original": {
+          "path": "src/ov011/MenuSpritePalette_CopyBuffer.c",
+          "sha256": "e14c88791c0a26d0df59dd074368cfaa47764080b424cfa6b55a0d261c82e260",
+          "bytes": 1135
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/MenuSpritePalette_CopyBuffer.c",
+          "sha256": "e14c88791c0a26d0df59dd074368cfaa47764080b424cfa6b55a0d261c82e260",
+          "bytes": 1135
+        }
+      },
+      "old_certified_source": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/MenuSpritePalette_CopyBuffer.c",
+        "sha256": "e14c88791c0a26d0df59dd074368cfaa47764080b424cfa6b55a0d261c82e260",
+        "bytes": 1135
+      },
+      "authority": {
+        "receipt": {
+          "path": "build/research/names/naming-pass1/ov011_party_recon_01/root_apply/receipt.json",
+          "sha256": "b692c1c2569d1a62b14be8d8f8ac29767aa19d5e8c1b66538a9d348d6bfaffba",
+          "bytes": 33639
+        },
+        "record": {
+          "owner": "MenuSpritePalette_CopyBuffer",
+          "path": "src/ov011/MenuSpritePalette_CopyBuffer.c",
+          "sha256": "e14c88791c0a26d0df59dd074368cfaa47764080b424cfa6b55a0d261c82e260",
+          "log_sha256": "7b2640bd708d5d2be064ff90c5b87f82725f892df8917972777dbfbfc06497e5",
+          "exit_code": 0
+        },
+        "log": {
+          "path": "build/research/names/naming-pass1/ov011_party_recon_01/root_apply/MenuSpritePalette_CopyBuffer.match.txt",
+          "sha256": "7b2640bd708d5d2be064ff90c5b87f82725f892df8917972777dbfbfc06497e5",
+          "bytes": 48
+        },
+        "log_copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_recon_01/root_apply/MenuSpritePalette_CopyBuffer.match.txt",
+          "sha256": "7b2640bd708d5d2be064ff90c5b87f82725f892df8917972777dbfbfc06497e5",
+          "bytes": 48
+        }
+      },
+      "bridge": "EXACT_GLOBAL_IDENTIFIER_PROJECTION",
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/MenuSpritePalette_CopyBuffer.bin",
+        "sha256": "33802c91f15298b31f3a17eed3792858653c493a2b19398ac4a1706f5340c5be",
+        "bytes": 208
+      },
+      "module": "ov011",
+      "address": 34876548,
+      "bytes": 208
+    },
+    {
+      "old_owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "current_owner": "MenuUnitSprite_CreateAnimationFromEntry",
+      "source": {
+        "original": {
+          "path": "src/ov011/MenuUnitSprite_CreateAnimationFromEntry.c",
+          "sha256": "211804ecfe45b5ecea35559f0cf120394207df4420048aa9b9c714ec422677b6",
+          "bytes": 1457
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/MenuUnitSprite_CreateAnimationFromEntry.c",
+          "sha256": "211804ecfe45b5ecea35559f0cf120394207df4420048aa9b9c714ec422677b6",
+          "bytes": 1457
+        }
+      },
+      "old_certified_source": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/MenuUnitSprite_CreateAnimationFromEntry.c",
+        "sha256": "b51f192ee0a63c74c8710f760516e08312448edbf467d4ee0847e480a83f8d07",
+        "bytes": 1050
+      },
+      "authority": {
+        "receipt": {
+          "path": "build/research/names/naming-pass1/ov011_party_recon_02/root_apply/receipt.json",
+          "sha256": "1a1cceecb96d123cb3eb28cdd63cbff41e3738bd17dff5c4e7a22c68a4562549",
+          "bytes": 29556
+        },
+        "record": {
+          "owner": "MenuUnitSprite_CreateAnimationFromEntry",
+          "path": "src/ov011/MenuUnitSprite_CreateAnimationFromEntry.c",
+          "sha256": "b51f192ee0a63c74c8710f760516e08312448edbf467d4ee0847e480a83f8d07",
+          "log_sha256": "733dacf4be68139fa53bf8dadd67cf7b3a7e55f25bbec11075acd40f83049ec6",
+          "exit_code": 0
+        },
+        "log": {
+          "path": "build/research/names/naming-pass1/ov011_party_recon_02/root_apply/MenuUnitSprite_CreateAnimationFromEntry.match.txt",
+          "sha256": "733dacf4be68139fa53bf8dadd67cf7b3a7e55f25bbec11075acd40f83049ec6",
+          "bytes": 59
+        },
+        "log_copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_recon_02/root_apply/MenuUnitSprite_CreateAnimationFromEntry.match.txt",
+          "sha256": "733dacf4be68139fa53bf8dadd67cf7b3a7e55f25bbec11075acd40f83049ec6",
+          "bytes": 59
+        }
+      },
+      "bridge": "EXACT_GLOBAL_PROJECTION_THEN_APPROVED_SCOPE97_SCRATCH",
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/MenuUnitSprite_CreateAnimationFromEntry.bin",
+        "sha256": "f5b0efd0757386ac9f9bad839ecb6ed764efc97796e0b6e7271745eea27bcfde",
+        "bytes": 184
+      },
+      "module": "ov011",
+      "address": 34876248,
+      "bytes": 184
+    },
+    {
+      "old_owner": "func_ov011_021427d4",
+      "current_owner": "MenuUnitList_GetSelectedIndex",
+      "source": {
+        "original": {
+          "path": "src/ov011/MenuUnitList_GetSelectedIndex.c",
+          "sha256": "c49b730eef2ce3f5c40c205e6472defa4d5dee1e4db9287d51fdd08b86d6155c",
+          "bytes": 201
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/MenuUnitList_GetSelectedIndex.c",
+          "sha256": "c49b730eef2ce3f5c40c205e6472defa4d5dee1e4db9287d51fdd08b86d6155c",
+          "bytes": 201
+        }
+      },
+      "old_certified_source": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/func_ov011_021427d4.c",
+        "sha256": "030cdf2e401f88a3c32e710c0eef5daa13f844d4ae67854eb6e71e6e7bf6f66c",
+        "bytes": 191
+      },
+      "authority": {
+        "receipt": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/receipt.json",
+          "sha256": "1f8fb1d15d7b4f8178fe2d358e1a96730737296dc0f8cad88bb0e89dbfd741a9",
+          "bytes": 3558
+        },
+        "record": {
+          "owner": "func_ov011_021427d4",
+          "source_path": "src/ov011/func_ov011_021427d4.c",
+          "sha256": "030cdf2e401f88a3c32e710c0eef5daa13f844d4ae67854eb6e71e6e7bf6f66c",
+          "log": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_021427d4.txt",
+          "log_sha256": "b63be5294ce86c1054904fc9f236d9ffa83fab835943b99096782dc93e604757",
+          "exit_code": 0,
+          "matched": true
+        },
+        "log": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_021427d4.txt",
+          "sha256": "b63be5294ce86c1054904fc9f236d9ffa83fab835943b99096782dc93e604757",
+          "bytes": 520
+        },
+        "log_copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_021427d4.txt",
+          "sha256": "b63be5294ce86c1054904fc9f236d9ffa83fab835943b99096782dc93e604757",
+          "bytes": 520
+        }
+      },
+      "bridge": "EXACT_GLOBAL_IDENTIFIER_PROJECTION",
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/func_ov011_021427d4.bin",
+        "sha256": "9b890998c2423f17511bffae21b2e3b300fcae8da0f6191aed2e7af7ed031e7a",
+        "bytes": 20
+      },
+      "module": "ov011",
+      "address": 34875348,
+      "bytes": 20
+    },
+    {
+      "old_owner": "func_ov011_021427e8",
+      "current_owner": "MenuUnitList_GetCount",
+      "source": {
+        "original": {
+          "path": "src/ov011/MenuUnitList_GetCount.c",
+          "sha256": "103ef14e31dcda625d17f241ff563aabf375d40ada5c54dca39fe06887071b45",
+          "bytes": 193
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/MenuUnitList_GetCount.c",
+          "sha256": "103ef14e31dcda625d17f241ff563aabf375d40ada5c54dca39fe06887071b45",
+          "bytes": 193
+        }
+      },
+      "old_certified_source": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/func_ov011_021427e8.c",
+        "sha256": "168cc3f59fd43d9b95cb9745e633b5f0810e0c3c3bd7b190a959c9fe1c74e290",
+        "bytes": 191
+      },
+      "authority": {
+        "receipt": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/receipt.json",
+          "sha256": "1f8fb1d15d7b4f8178fe2d358e1a96730737296dc0f8cad88bb0e89dbfd741a9",
+          "bytes": 3558
+        },
+        "record": {
+          "owner": "func_ov011_021427e8",
+          "source_path": "src/ov011/func_ov011_021427e8.c",
+          "sha256": "168cc3f59fd43d9b95cb9745e633b5f0810e0c3c3bd7b190a959c9fe1c74e290",
+          "log": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_021427e8.txt",
+          "log_sha256": "63c8d6cd360a786c52532d136b82ae952f203e2ce334ef30d16e9303e35e7c64",
+          "exit_code": 0,
+          "matched": true
+        },
+        "log": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_021427e8.txt",
+          "sha256": "63c8d6cd360a786c52532d136b82ae952f203e2ce334ef30d16e9303e35e7c64",
+          "bytes": 520
+        },
+        "log_copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_021427e8.txt",
+          "sha256": "63c8d6cd360a786c52532d136b82ae952f203e2ce334ef30d16e9303e35e7c64",
+          "bytes": 520
+        }
+      },
+      "bridge": "EXACT_GLOBAL_IDENTIFIER_PROJECTION",
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/func_ov011_021427e8.bin",
+        "sha256": "1b58d53fc5ac0a6d2fc084ad63fa8747f02c9ad38ea8cac8e64aabb451317056",
+        "bytes": 20
+      },
+      "module": "ov011",
+      "address": 34875368,
+      "bytes": 20
+    },
+    {
+      "old_owner": "func_ov011_021427fc",
+      "current_owner": "MenuUnitList_GetEntries",
+      "source": {
+        "original": {
+          "path": "src/ov011/MenuUnitList_GetEntries.c",
+          "sha256": "5fcc64003db0de1b6efc79c2507feb3a79f157d68cf12441089a4474758b64b6",
+          "bytes": 229
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/MenuUnitList_GetEntries.c",
+          "sha256": "5fcc64003db0de1b6efc79c2507feb3a79f157d68cf12441089a4474758b64b6",
+          "bytes": 229
+        }
+      },
+      "old_certified_source": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/func_ov011_021427fc.c",
+        "sha256": "fc6f5bb27bf1e668e81721f8eef3cff66c7b7d4c8d79f441944c61aa498b14a6",
+        "bytes": 225
+      },
+      "authority": {
+        "receipt": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/receipt.json",
+          "sha256": "1f8fb1d15d7b4f8178fe2d358e1a96730737296dc0f8cad88bb0e89dbfd741a9",
+          "bytes": 3558
+        },
+        "record": {
+          "owner": "func_ov011_021427fc",
+          "source_path": "src/ov011/func_ov011_021427fc.c",
+          "sha256": "fc6f5bb27bf1e668e81721f8eef3cff66c7b7d4c8d79f441944c61aa498b14a6",
+          "log": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_021427fc.txt",
+          "log_sha256": "7d2260eed688d6c57a3f90447281be485e00ededd856a31a7f5da9cde44d53f6",
+          "exit_code": 0,
+          "matched": true
+        },
+        "log": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_021427fc.txt",
+          "sha256": "7d2260eed688d6c57a3f90447281be485e00ededd856a31a7f5da9cde44d53f6",
+          "bytes": 518
+        },
+        "log_copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_021427fc.txt",
+          "sha256": "7d2260eed688d6c57a3f90447281be485e00ededd856a31a7f5da9cde44d53f6",
+          "bytes": 518
+        }
+      },
+      "bridge": "EXACT_GLOBAL_IDENTIFIER_PROJECTION",
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/func_ov011_021427fc.bin",
+        "sha256": "910223d1856d468dfaf350b3f61bb065fe082e11ad25ef4b5e7f80f2886f9151",
+        "bytes": 16
+      },
+      "module": "ov011",
+      "address": 34875388,
+      "bytes": 16
+    },
+    {
+      "old_owner": "func_ov011_0214280c",
+      "current_owner": "MenuUnitList_GetExtraEntry",
+      "source": {
+        "original": {
+          "path": "src/ov011/MenuUnitList_GetExtraEntry.c",
+          "sha256": "1f8f8b6639176d00f39a5ff4c6518f1ce6c2a7302dddacb5816888de12ed0d89",
+          "bytes": 232
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/MenuUnitList_GetExtraEntry.c",
+          "sha256": "1f8f8b6639176d00f39a5ff4c6518f1ce6c2a7302dddacb5816888de12ed0d89",
+          "bytes": 232
+        }
+      },
+      "old_certified_source": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/func_ov011_0214280c.c",
+        "sha256": "fddc0a01dfcee2ff62b2bf6d63d565e55cc7f5d43d800b61339f4c04c06885c6",
+        "bytes": 225
+      },
+      "authority": {
+        "receipt": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/receipt.json",
+          "sha256": "1f8fb1d15d7b4f8178fe2d358e1a96730737296dc0f8cad88bb0e89dbfd741a9",
+          "bytes": 3558
+        },
+        "record": {
+          "owner": "func_ov011_0214280c",
+          "source_path": "src/ov011/func_ov011_0214280c.c",
+          "sha256": "fddc0a01dfcee2ff62b2bf6d63d565e55cc7f5d43d800b61339f4c04c06885c6",
+          "log": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_0214280c.txt",
+          "log_sha256": "94013a402216dab0043f925b3998f6225dd37d5519207c6e125174d588f5b222",
+          "exit_code": 0,
+          "matched": true
+        },
+        "log": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_0214280c.txt",
+          "sha256": "94013a402216dab0043f925b3998f6225dd37d5519207c6e125174d588f5b222",
+          "bytes": 518
+        },
+        "log_copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_0214280c.txt",
+          "sha256": "94013a402216dab0043f925b3998f6225dd37d5519207c6e125174d588f5b222",
+          "bytes": 518
+        }
+      },
+      "bridge": "EXACT_GLOBAL_IDENTIFIER_PROJECTION",
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/func_ov011_0214280c.bin",
+        "sha256": "b45eff79d764a937fb94aa3c83dd3ed707332661f548adfabecb8d4d0e109cbc",
+        "bytes": 16
+      },
+      "module": "ov011",
+      "address": 34875404,
+      "bytes": 16
+    },
+    {
+      "old_owner": "func_ov011_0214281c",
+      "current_owner": "func_ov011_0214281c",
+      "source": {
+        "original": {
+          "path": "src/ov011/func_ov011_0214281c.c",
+          "sha256": "67219332bc9188fdcba70e39ebdc412e46237f51fea75db67aae6496b4ccd901",
+          "bytes": 227
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/func_ov011_0214281c.c",
+          "sha256": "67219332bc9188fdcba70e39ebdc412e46237f51fea75db67aae6496b4ccd901",
+          "bytes": 227
+        }
+      },
+      "old_certified_source": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/func_ov011_0214281c.c",
+        "sha256": "67219332bc9188fdcba70e39ebdc412e46237f51fea75db67aae6496b4ccd901",
+        "bytes": 227
+      },
+      "authority": {
+        "receipt": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/receipt.json",
+          "sha256": "1f8fb1d15d7b4f8178fe2d358e1a96730737296dc0f8cad88bb0e89dbfd741a9",
+          "bytes": 3558
+        },
+        "record": {
+          "owner": "func_ov011_0214281c",
+          "source_path": "src/ov011/func_ov011_0214281c.c",
+          "sha256": "67219332bc9188fdcba70e39ebdc412e46237f51fea75db67aae6496b4ccd901",
+          "log": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_0214281c.txt",
+          "log_sha256": "d2cb73bfa6215a59b7ec752d2985b3717e66cb23332c003d0c39948e90e0765c",
+          "exit_code": 0,
+          "matched": true
+        },
+        "log": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_0214281c.txt",
+          "sha256": "d2cb73bfa6215a59b7ec752d2985b3717e66cb23332c003d0c39948e90e0765c",
+          "bytes": 518
+        },
+        "log_copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_0214281c.txt",
+          "sha256": "d2cb73bfa6215a59b7ec752d2985b3717e66cb23332c003d0c39948e90e0765c",
+          "bytes": 518
+        }
+      },
+      "bridge": "EXACT_GLOBAL_IDENTIFIER_PROJECTION",
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/func_ov011_0214281c.bin",
+        "sha256": "a24d53fd8ed5ec1beba493c0119c3badce9515f99b60e54030ea40e0f43a9989",
+        "bytes": 16
+      },
+      "module": "ov011",
+      "address": 34875420,
+      "bytes": 16
+    },
+    {
+      "old_owner": "func_ov011_0214282c",
+      "current_owner": "MenuUnitSprite_CreateProjectedAnimation",
+      "source": {
+        "original": {
+          "path": "src/ov011/MenuUnitSprite_CreateProjectedAnimation.c",
+          "sha256": "f78b77b43ab7397b1d496b0ba3d472fa5b4eb8c0513e9c6a2d9c3fad890651f3",
+          "bytes": 1915
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/MenuUnitSprite_CreateProjectedAnimation.c",
+          "sha256": "f78b77b43ab7397b1d496b0ba3d472fa5b4eb8c0513e9c6a2d9c3fad890651f3",
+          "bytes": 1915
+        }
+      },
+      "old_certified_source": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/func_ov011_0214282c.c",
+        "sha256": "cd695c63826e3bf113518fd529d6e9c9fcd3d668871a514b2ea2fcf8af01a2c1",
+        "bytes": 1895
+      },
+      "authority": {
+        "receipt": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/receipt.json",
+          "sha256": "1f8fb1d15d7b4f8178fe2d358e1a96730737296dc0f8cad88bb0e89dbfd741a9",
+          "bytes": 3558
+        },
+        "record": {
+          "owner": "func_ov011_0214282c",
+          "source_path": "src/ov011/func_ov011_0214282c.c",
+          "sha256": "cd695c63826e3bf113518fd529d6e9c9fcd3d668871a514b2ea2fcf8af01a2c1",
+          "log": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_0214282c.txt",
+          "log_sha256": "993228ff60800a798ab21d92562ccbac2b95fb686709431152c775194d0131b7",
+          "exit_code": 0,
+          "matched": true
+        },
+        "log": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_0214282c.txt",
+          "sha256": "993228ff60800a798ab21d92562ccbac2b95fb686709431152c775194d0131b7",
+          "bytes": 511
+        },
+        "log_copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_briefs/func_ov011_0214282c.txt",
+          "sha256": "993228ff60800a798ab21d92562ccbac2b95fb686709431152c775194d0131b7",
+          "bytes": 511
+        }
+      },
+      "bridge": "EXACT_GLOBAL_IDENTIFIER_PROJECTION",
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/func_ov011_0214282c.bin",
+        "sha256": "16a9b52eaa5c895a3080276df44cacd1fa7e5fed7ed9caf35d25384657eca409",
+        "bytes": 416
+      },
+      "module": "ov011",
+      "address": 34875436,
+      "bytes": 416
+    },
+    {
+      "old_owner": "func_ov011_021429fc",
+      "current_owner": "func_ov011_021429fc",
+      "source": {
+        "original": {
+          "path": "src/ov011/func_ov011_021429fc.c",
+          "sha256": "0bb24b64734a1aa7c275c0c067f8c5bd03088f1979d45cb3b9891e86c623b9e1",
+          "bytes": 935
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/func_ov011_021429fc.c",
+          "sha256": "0bb24b64734a1aa7c275c0c067f8c5bd03088f1979d45cb3b9891e86c623b9e1",
+          "bytes": 935
+        }
+      },
+      "old_certified_source": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/func_ov011_021429fc.c",
+        "sha256": "0bb24b64734a1aa7c275c0c067f8c5bd03088f1979d45cb3b9891e86c623b9e1",
+        "bytes": 935
+      },
+      "authority": {
+        "receipt": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/receipt.json",
+          "sha256": "9230345bb3faef1dfccb970abbdbedb03152b04e323efffb11a3a0343e195f67",
+          "bytes": 2680
+        },
+        "record": {
+          "owner": "func_ov011_021429fc",
+          "source_path": "src/ov011/func_ov011_021429fc.c",
+          "sha256": "0bb24b64734a1aa7c275c0c067f8c5bd03088f1979d45cb3b9891e86c623b9e1",
+          "log": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_021429fc.txt",
+          "log_sha256": "ee0627bcd296f383d1bbaf440a47479d534c8d7c9c677bee6f31d96d097cdb30",
+          "exit_code": 0,
+          "matched": true
+        },
+        "log": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_021429fc.txt",
+          "sha256": "ee0627bcd296f383d1bbaf440a47479d534c8d7c9c677bee6f31d96d097cdb30",
+          "bytes": 518
+        },
+        "log_copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_021429fc.txt",
+          "sha256": "ee0627bcd296f383d1bbaf440a47479d534c8d7c9c677bee6f31d96d097cdb30",
+          "bytes": 518
+        }
+      },
+      "bridge": "EXACT_GLOBAL_IDENTIFIER_PROJECTION",
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/func_ov011_021429fc.bin",
+        "sha256": "a6364e18c0d741c400168100fc3c81ad108ff1fd7b97a3407d87ec4dcb8c6be3",
+        "bytes": 168
+      },
+      "module": "ov011",
+      "address": 34875900,
+      "bytes": 168
+    },
+    {
+      "old_owner": "func_ov011_02142c10",
+      "current_owner": "func_ov011_02142c10",
+      "source": {
+        "original": {
+          "path": "src/ov011/func_ov011_02142c10.c",
+          "sha256": "0e010c6110bcf8d12f25a53f543aa490129c8982a6e0004790c5cf523df982b0",
+          "bytes": 795
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/func_ov011_02142c10.c",
+          "sha256": "0e010c6110bcf8d12f25a53f543aa490129c8982a6e0004790c5cf523df982b0",
+          "bytes": 795
+        }
+      },
+      "old_certified_source": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/func_ov011_02142c10.c",
+        "sha256": "0e010c6110bcf8d12f25a53f543aa490129c8982a6e0004790c5cf523df982b0",
+        "bytes": 795
+      },
+      "authority": {
+        "receipt": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/receipt.json",
+          "sha256": "9230345bb3faef1dfccb970abbdbedb03152b04e323efffb11a3a0343e195f67",
+          "bytes": 2680
+        },
+        "record": {
+          "owner": "func_ov011_02142c10",
+          "source_path": "src/ov011/func_ov011_02142c10.c",
+          "sha256": "0e010c6110bcf8d12f25a53f543aa490129c8982a6e0004790c5cf523df982b0",
+          "log": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_02142c10.txt",
+          "log_sha256": "58419867d5c0679ce9a0e2bbfbd495928f197557b817cc86cb02296983c1916f",
+          "exit_code": 0,
+          "matched": true
+        },
+        "log": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_02142c10.txt",
+          "sha256": "58419867d5c0679ce9a0e2bbfbd495928f197557b817cc86cb02296983c1916f",
+          "bytes": 519
+        },
+        "log_copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_02142c10.txt",
+          "sha256": "58419867d5c0679ce9a0e2bbfbd495928f197557b817cc86cb02296983c1916f",
+          "bytes": 519
+        }
+      },
+      "bridge": "EXACT_GLOBAL_IDENTIFIER_PROJECTION",
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/func_ov011_02142c10.bin",
+        "sha256": "8470200d7329ab1460972026a8eeae048c366e57a27548c13f099ef3b9c00666",
+        "bytes": 116
+      },
+      "module": "ov011",
+      "address": 34876432,
+      "bytes": 116
+    },
+    {
+      "old_owner": "func_ov011_02142d54",
+      "current_owner": "func_ov011_02142d54",
+      "source": {
+        "original": {
+          "path": "src/ov011/func_ov011_02142d54.c",
+          "sha256": "db5d7ac02b6554b70231085fad2819dbd5281dbae754ce6be54b44c5d63bd906",
+          "bytes": 829
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/func_ov011_02142d54.c",
+          "sha256": "db5d7ac02b6554b70231085fad2819dbd5281dbae754ce6be54b44c5d63bd906",
+          "bytes": 829
+        }
+      },
+      "old_certified_source": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/func_ov011_02142d54.c",
+        "sha256": "db5d7ac02b6554b70231085fad2819dbd5281dbae754ce6be54b44c5d63bd906",
+        "bytes": 829
+      },
+      "authority": {
+        "receipt": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/receipt.json",
+          "sha256": "9230345bb3faef1dfccb970abbdbedb03152b04e323efffb11a3a0343e195f67",
+          "bytes": 2680
+        },
+        "record": {
+          "owner": "func_ov011_02142d54",
+          "source_path": "src/ov011/func_ov011_02142d54.c",
+          "sha256": "db5d7ac02b6554b70231085fad2819dbd5281dbae754ce6be54b44c5d63bd906",
+          "log": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_02142d54.txt",
+          "log_sha256": "8a7d1d50c9b6130be19dc85f60fff5283d72fa85e5f86c8ec4c6bcbcb81f18e6",
+          "exit_code": 0,
+          "matched": true
+        },
+        "log": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_02142d54.txt",
+          "sha256": "8a7d1d50c9b6130be19dc85f60fff5283d72fa85e5f86c8ec4c6bcbcb81f18e6",
+          "bytes": 545
+        },
+        "log_copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_02142d54.txt",
+          "sha256": "8a7d1d50c9b6130be19dc85f60fff5283d72fa85e5f86c8ec4c6bcbcb81f18e6",
+          "bytes": 545
+        }
+      },
+      "bridge": "EXACT_GLOBAL_IDENTIFIER_PROJECTION",
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/func_ov011_02142d54.bin",
+        "sha256": "cba9505edd3b024251eb747ab787804a6387262b06c8c6d61db9dcc5e5a0388f",
+        "bytes": 164
+      },
+      "module": "ov011",
+      "address": 34876756,
+      "bytes": 164
+    },
+    {
+      "old_owner": "func_ov011_02142df8",
+      "current_owner": "MenuUnitList_InitializeRuntime",
+      "source": {
+        "original": {
+          "path": "src/ov011/MenuUnitList_InitializeRuntime.c",
+          "sha256": "ca06230e488f2cc73686c35192a1317ac885d06b36a2eb21adad0193d594bfcb",
+          "bytes": 779
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/MenuUnitList_InitializeRuntime.c",
+          "sha256": "ca06230e488f2cc73686c35192a1317ac885d06b36a2eb21adad0193d594bfcb",
+          "bytes": 779
+        }
+      },
+      "old_certified_source": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/func_ov011_02142df8.c",
+        "sha256": "f36fefb0337238cda11870cfa7177c603994f5906cbd3c3b7b0b8c1d1fd531eb",
+        "bytes": 768
+      },
+      "authority": {
+        "receipt": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/receipt.json",
+          "sha256": "9230345bb3faef1dfccb970abbdbedb03152b04e323efffb11a3a0343e195f67",
+          "bytes": 2680
+        },
+        "record": {
+          "owner": "func_ov011_02142df8",
+          "source_path": "src/ov011/func_ov011_02142df8.c",
+          "sha256": "f36fefb0337238cda11870cfa7177c603994f5906cbd3c3b7b0b8c1d1fd531eb",
+          "log": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_02142df8.txt",
+          "log_sha256": "89b0ccb42432c09cff126b5a73acd0ee2429bc3fc4930e31a94f3e04f0eb219c",
+          "exit_code": 0,
+          "matched": true
+        },
+        "log": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_02142df8.txt",
+          "sha256": "89b0ccb42432c09cff126b5a73acd0ee2429bc3fc4930e31a94f3e04f0eb219c",
+          "bytes": 493
+        },
+        "log_copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_02142df8.txt",
+          "sha256": "89b0ccb42432c09cff126b5a73acd0ee2429bc3fc4930e31a94f3e04f0eb219c",
+          "bytes": 493
+        }
+      },
+      "bridge": "EXACT_GLOBAL_IDENTIFIER_PROJECTION",
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/func_ov011_02142df8.bin",
+        "sha256": "cdc4aa52a3cceb6813d48a711e06f8450e8f0d2774f632be4b7d1451223f4709",
+        "bytes": 140
+      },
+      "module": "ov011",
+      "address": 34876920,
+      "bytes": 140
+    },
+    {
+      "old_owner": "func_ov011_02142ffc",
+      "current_owner": "MenuUnitList_BuildEntries",
+      "source": {
+        "original": {
+          "path": "src/ov011/MenuUnitList_BuildEntries.c",
+          "sha256": "8b06489d9772c6839ed8f1cc8fe343f166758559a3188c8ca95cfcff914e0769",
+          "bytes": 2511
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/MenuUnitList_BuildEntries.c",
+          "sha256": "8b06489d9772c6839ed8f1cc8fe343f166758559a3188c8ca95cfcff914e0769",
+          "bytes": 2511
+        }
+      },
+      "old_certified_source": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/func_ov011_02142ffc.c",
+        "sha256": "ae32489eb48b28ded57428a5b1f7469a270b3d2626bb0f182d86c16080a040a0",
+        "bytes": 2505
+      },
+      "authority": {
+        "receipt": {
+          "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_receiver_briefs/receipt.json",
+          "sha256": "598cf16795e741440ec223697e0cce415d9c842683ea08cf2015480dea2e17c0",
+          "bytes": 6667
+        },
+        "record": {
+          "owner": "func_ov011_02142ffc",
+          "source_path": "src/ov011/func_ov011_02142ffc.c",
+          "sha256": "ae32489eb48b28ded57428a5b1f7469a270b3d2626bb0f182d86c16080a040a0",
+          "log": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_receiver_briefs/func_ov011_02142ffc.txt",
+          "log_sha256": "04d70fdac52e64ceac7285cda0552bba05027b2b9450a0398e3fbc3df0a24e02",
+          "exit_code": 0,
+          "matched": true
+        },
+        "log": {
+          "path": "build/research/names/naming-pass1/ov011_party_data_recon_01/c00_receiver_briefs/func_ov011_02142ffc.txt",
+          "sha256": "04d70fdac52e64ceac7285cda0552bba05027b2b9450a0398e3fbc3df0a24e02",
+          "bytes": 535
+        },
+        "log_copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_data_recon_01/c00_receiver_briefs/func_ov011_02142ffc.txt",
+          "sha256": "04d70fdac52e64ceac7285cda0552bba05027b2b9450a0398e3fbc3df0a24e02",
+          "bytes": 535
+        }
+      },
+      "bridge": "EXACT_GLOBAL_IDENTIFIER_PROJECTION",
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/func_ov011_02142ffc.bin",
+        "sha256": "9a8d431650b850f96712eefd80a9dea81b8ab91e98b7fde2394589d3b89a908e",
+        "bytes": 564
+      },
+      "module": "ov011",
+      "address": 34877436,
+      "bytes": 564
+    },
+    {
+      "old_owner": "func_ov011_02143230",
+      "current_owner": "MenuUnitList_ProcessSpriteCreationBatch",
+      "source": {
+        "original": {
+          "path": "src/ov011/MenuUnitList_ProcessSpriteCreationBatch.c",
+          "sha256": "fadc1a25a86e85137c89716ccd688d791769491d12a10865bb4b08a71a61aa84",
+          "bytes": 704
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/MenuUnitList_ProcessSpriteCreationBatch.c",
+          "sha256": "fadc1a25a86e85137c89716ccd688d791769491d12a10865bb4b08a71a61aa84",
+          "bytes": 704
+        }
+      },
+      "old_certified_source": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/func_ov011_02143230.c",
+        "sha256": "9672244fab14dffacd87f07fd6b68bdadc45f8ddec7d91a269ba964f47c86239",
+        "bytes": 644
+      },
+      "authority": {
+        "receipt": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/receipt.json",
+          "sha256": "9230345bb3faef1dfccb970abbdbedb03152b04e323efffb11a3a0343e195f67",
+          "bytes": 2680
+        },
+        "record": {
+          "owner": "func_ov011_02143230",
+          "source_path": "src/ov011/func_ov011_02143230.c",
+          "sha256": "9672244fab14dffacd87f07fd6b68bdadc45f8ddec7d91a269ba964f47c86239",
+          "log": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_02143230.txt",
+          "log_sha256": "1ee191a38b0b3a48cf02f6069be282198186b43d4862b9f8bb69aa100df186ea",
+          "exit_code": 0,
+          "matched": true
+        },
+        "log": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_02143230.txt",
+          "sha256": "1ee191a38b0b3a48cf02f6069be282198186b43d4862b9f8bb69aa100df186ea",
+          "bytes": 554
+        },
+        "log_copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_02143230.txt",
+          "sha256": "1ee191a38b0b3a48cf02f6069be282198186b43d4862b9f8bb69aa100df186ea",
+          "bytes": 554
+        }
+      },
+      "bridge": "EXACT_GLOBAL_IDENTIFIER_PROJECTION",
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/func_ov011_02143230.bin",
+        "sha256": "313dd3cad1314099505c21025d4fdd7236438c7025a6f779301b02fc4ed997f0",
+        "bytes": 124
+      },
+      "module": "ov011",
+      "address": 34878000,
+      "bytes": 124
+    },
+    {
+      "old_owner": "func_ov011_021432ac",
+      "current_owner": "func_ov011_021432ac",
+      "source": {
+        "original": {
+          "path": "src/ov011/func_ov011_021432ac.c",
+          "sha256": "5ddeb4f2159c7a0539becee889f4c356451fe842bcb47404d504a816dae59618",
+          "bytes": 654
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/func_ov011_021432ac.c",
+          "sha256": "5ddeb4f2159c7a0539becee889f4c356451fe842bcb47404d504a816dae59618",
+          "bytes": 654
+        }
+      },
+      "old_certified_source": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/func_ov011_021432ac.c",
+        "sha256": "5ddeb4f2159c7a0539becee889f4c356451fe842bcb47404d504a816dae59618",
+        "bytes": 654
+      },
+      "authority": {
+        "receipt": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/receipt.json",
+          "sha256": "9230345bb3faef1dfccb970abbdbedb03152b04e323efffb11a3a0343e195f67",
+          "bytes": 2680
+        },
+        "record": {
+          "owner": "func_ov011_021432ac",
+          "source_path": "src/ov011/func_ov011_021432ac.c",
+          "sha256": "5ddeb4f2159c7a0539becee889f4c356451fe842bcb47404d504a816dae59618",
+          "log": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_021432ac.txt",
+          "log_sha256": "026bfaea94409215f9f1eba3be9ba8a3449a1bf62c6ece23a9e954f505f49d34",
+          "exit_code": 0,
+          "matched": true
+        },
+        "log": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_021432ac.txt",
+          "sha256": "026bfaea94409215f9f1eba3be9ba8a3449a1bf62c6ece23a9e954f505f49d34",
+          "bytes": 547
+        },
+        "log_copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_ccc_coverage_01/current_ca8_roots/func_ov011_021432ac.txt",
+          "sha256": "026bfaea94409215f9f1eba3be9ba8a3449a1bf62c6ece23a9e954f505f49d34",
+          "bytes": 547
+        }
+      },
+      "bridge": "EXACT_GLOBAL_IDENTIFIER_PROJECTION",
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/func_ov011_021432ac.bin",
+        "sha256": "58c1059e2c995a9a4eb472924cffaf0f18fb194bd7df792737303e5416fafdf5",
+        "bytes": 108
+      },
+      "module": "ov011",
+      "address": 34878124,
+      "bytes": 108
+    },
+    {
+      "old_owner": "func_ov011_02143350",
+      "current_owner": "func_ov011_02143350",
+      "source": {
+        "original": {
+          "path": "src/ov011/func_ov011_02143350.c",
+          "sha256": "3adf55d44f3cebfc9d99b6d74078f74e1385ad28a6808b843ae8f2d1cff59bdd",
+          "bytes": 7180
+        },
+        "copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/src/ov011/func_ov011_02143350.c",
+          "sha256": "3adf55d44f3cebfc9d99b6d74078f74e1385ad28a6808b843ae8f2d1cff59bdd",
+          "bytes": 7180
+        }
+      },
+      "old_certified_source": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/src/ov011/func_ov011_02143350.c",
+        "sha256": "a7791849bf5da628b1c8ca582c2a8db2989f9bb8c00c595f6aa2f246ea25ff8d",
+        "bytes": 7076
+      },
+      "authority": {
+        "receipt": {
+          "path": "build/research/names/naming-pass1/ov011_party_data_recon_02/root_apply_v2/receipt.json",
+          "sha256": "546da92c4216781c200009b3dcbbdefe2e1569fa34cd7591140a8ddd48e7122a",
+          "bytes": 7042
+        },
+        "record": {
+          "owner": "func_ov011_02143350",
+          "path": "src/ov011/func_ov011_02143350.c",
+          "sha256": "a7791849bf5da628b1c8ca582c2a8db2989f9bb8c00c595f6aa2f246ea25ff8d",
+          "log_sha256": "e3e9adedebd22552c7a5f61967a7264067716c862e4f4aa27e6c5b217ba4621d",
+          "exit_code": 0
+        },
+        "log": {
+          "path": "build/research/names/naming-pass1/ov011_party_data_recon_02/root_apply_v2/func_ov011_02143350.match.txt",
+          "sha256": "e3e9adedebd22552c7a5f61967a7264067716c862e4f4aa27e6c5b217ba4621d",
+          "bytes": 40
+        },
+        "log_copy": {
+          "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/inputs/build/research/names/naming-pass1/ov011_party_data_recon_02/root_apply_v2/func_ov011_02143350.match.txt",
+          "sha256": "e3e9adedebd22552c7a5f61967a7264067716c862e4f4aa27e6c5b217ba4621d",
+          "bytes": 40
+        }
+      },
+      "bridge": "EXACT_GLOBAL_IDENTIFIER_PROJECTION",
+      "original_envelope": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/rom/ov011/func_ov011_02143350.bin",
+        "sha256": "05eba47ac2c3485a335f3bcdbf61c3540d7c26b9433f8de55dfac51dc6f78406",
+        "bytes": 1288
+      },
+      "module": "ov011",
+      "address": 34878288,
+      "bytes": 1288
+    }
+  ],
+  "model_count": 16,
+  "original21images": {
+    "main": {
+      "base": 33554432,
+      "bytes": 1173728,
+      "sha256": "35c0a8507eb0ec8fc8b0b91796fe5ace0f49fc6a743d8d355060ad0138434330"
+    },
+    "itcm": {
+      "base": 33521664,
+      "bytes": 11552,
+      "sha256": "0d2276891f77601158c940ffa5be9b19013a12eac3c98acc6b3d4267c62f0cfe"
+    },
+    "dtcm": {
+      "base": 41811968,
+      "bytes": 96,
+      "sha256": "205e955373a14ef11c4fa3d2410e93e13af7aa84a7aeecb9517042286bcfd3ce"
+    },
+    "ov000": {
+      "base": 33533216,
+      "bytes": 20608,
+      "sha256": "dfb9fcfe26ee0226f593c92e23edf9296cfdaf1de97fb6404fd6651d08568c3a"
+    },
+    "ov001": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov002": {
+      "base": 34811840,
+      "bytes": 416,
+      "sha256": "80370505c90378ee40bfd45fd26be246669efea698b91085d3b1fce71a600e9c"
+    },
+    "ov003": {
+      "base": 34811840,
+      "bytes": 49376,
+      "sha256": "c570d93c04c992570ce9f6aa268cd6587deacb27efadfef9a86af4107294d23f"
+    },
+    "ov004": {
+      "base": 34811840,
+      "bytes": 45312,
+      "sha256": "0ad1793fd56c4e3c10ff43d8cbc917ae03546e67e8c2a2b672d76c27238820d8"
+    },
+    "ov005": {
+      "base": 34811840,
+      "bytes": 24064,
+      "sha256": "86c7b7be8a18f7116959f67bdd6c3c1a03baea3bf23721d3c1924f05014279a5"
+    },
+    "ov006": {
+      "base": 34811840,
+      "bytes": 12864,
+      "sha256": "122cfe47c3195aaa7c137ebba0ebafb78c547c56dbb4c2cac5cf8dab50b508cc"
+    },
+    "ov007": {
+      "base": 34811840,
+      "bytes": 63904,
+      "sha256": "02d44a06317e25631cad5ae9f20a7053da0d309b31664aa9dc6aeee472677e94"
+    },
+    "ov008": {
+      "base": 34811840,
+      "bytes": 27520,
+      "sha256": "a1a7452b7ffc4b26a6cf34033b25921f3c13a846ad5314e017f30ec426013b61"
+    },
+    "ov009": {
+      "base": 34811840,
+      "bytes": 7840,
+      "sha256": "723021b45faed554a2b8d872d70edaf5a78491c6413a0abc69e49caceb10a6b3"
+    },
+    "ov010": {
+      "base": 34811840,
+      "bytes": 10208,
+      "sha256": "c3d3f5d4f2172dce97888deb1e46126f787da2b02430ba8d573adc821ca112b0"
+    },
+    "ov011": {
+      "base": 34811840,
+      "bytes": 68832,
+      "sha256": "1c3f3eba20b5f54d793afc85b929617636a1e3f34a7300418765f16675e5c764"
+    },
+    "ov012": {
+      "base": 34811840,
+      "bytes": 17920,
+      "sha256": "5a1ef054744b4f0640e4df1bb479495f7ccd9e780747aaa47ee0916ad8237478"
+    },
+    "ov013": {
+      "base": 34811840,
+      "bytes": 21024,
+      "sha256": "f3c20ccb1534e3e7db94506ae3d436b0a1b18b92ad01b1137f8addc97721d7e9"
+    },
+    "ov014": {
+      "base": 34811840,
+      "bytes": 1120,
+      "sha256": "3e8969da60831618f475eac4eb7cb33d0eb3dbc617e0a3c27fd5b06b24e1ae34"
+    },
+    "ov015": {
+      "base": 34811840,
+      "bytes": 1728,
+      "sha256": "d8470ec2429b4291dba4a8cefeac71921a990a2dffac1f8470e24b6cf6b5e45c"
+    },
+    "ov016": {
+      "base": 34811840,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    },
+    "ov017": {
+      "base": 34861248,
+      "bytes": 32,
+      "sha256": "66687aadf862bd776c8fc18b8e9f8e20089714856ee233b3902a591d0d5f2925"
+    }
+  },
+  "qualified_base_literals": [
+    {
+      "source": "MenuUnitList_GetSelectedIndex",
+      "module": "ov011",
+      "site": 34875364,
+      "kind": "load",
+      "target_module": "ov011",
+      "target": 34880680,
+      "addend": 0,
+      "word": "0x2143ca8"
+    },
+    {
+      "source": "MenuUnitList_GetCount",
+      "module": "ov011",
+      "site": 34875384,
+      "kind": "load",
+      "target_module": "ov011",
+      "target": 34880680,
+      "addend": 0,
+      "word": "0x2143ca8"
+    },
+    {
+      "source": "MenuUnitList_GetEntries",
+      "module": "ov011",
+      "site": 34875400,
+      "kind": "load",
+      "target_module": "ov011",
+      "target": 34880680,
+      "addend": 0,
+      "word": "0x2143ca8"
+    },
+    {
+      "source": "MenuUnitList_GetExtraEntry",
+      "module": "ov011",
+      "site": 34875416,
+      "kind": "load",
+      "target_module": "ov011",
+      "target": 34880680,
+      "addend": 0,
+      "word": "0x2143ca8"
+    },
+    {
+      "source": "func_ov011_0214281c",
+      "module": "ov011",
+      "site": 34875432,
+      "kind": "load",
+      "target_module": "ov011",
+      "target": 34880680,
+      "addend": 0,
+      "word": "0x2143ca8"
+    },
+    {
+      "source": "MenuUnitSprite_CreateProjectedAnimation",
+      "module": "ov011",
+      "site": 34875844,
+      "kind": "load",
+      "target_module": "ov011",
+      "target": 34880680,
+      "addend": 0,
+      "word": "0x2143ca8"
+    },
+    {
+      "source": "func_ov011_021429fc",
+      "module": "ov011",
+      "site": 34876064,
+      "kind": "load",
+      "target_module": "ov011",
+      "target": 34880680,
+      "addend": 0,
+      "word": "0x2143ca8"
+    },
+    {
+      "source": "MenuUnitSprite_CreateAnimationFromEntry",
+      "module": "ov011",
+      "site": 34876428,
+      "kind": "load",
+      "target_module": "ov011",
+      "target": 34880680,
+      "addend": 0,
+      "word": "0x2143ca8"
+    },
+    {
+      "source": "func_ov011_02142c10",
+      "module": "ov011",
+      "site": 34876544,
+      "kind": "load",
+      "target_module": "ov011",
+      "target": 34880680,
+      "addend": 0,
+      "word": "0x2143ca8"
+    },
+    {
+      "source": "MenuSpritePalette_CopyBuffer",
+      "module": "ov011",
+      "site": 34876752,
+      "kind": "load",
+      "target_module": "ov011",
+      "target": 34880680,
+      "addend": 0,
+      "word": "0x2143ca8"
+    },
+    {
+      "source": "func_ov011_02142d54",
+      "module": "ov011",
+      "site": 34876916,
+      "kind": "load",
+      "target_module": "ov011",
+      "target": 34880680,
+      "addend": 0,
+      "word": "0x2143ca8"
+    },
+    {
+      "source": "MenuUnitList_InitializeRuntime",
+      "module": "ov011",
+      "site": 34877056,
+      "kind": "load",
+      "target_module": "ov011",
+      "target": 34880680,
+      "addend": 0,
+      "word": "0x2143ca8"
+    },
+    {
+      "source": "MenuUnitList_BuildEntries",
+      "module": "ov011",
+      "site": 34877992,
+      "kind": "load",
+      "target_module": "ov011",
+      "target": 34880680,
+      "addend": 0,
+      "word": "0x2143ca8"
+    },
+    {
+      "source": "MenuUnitList_ProcessSpriteCreationBatch",
+      "module": "ov011",
+      "site": 34878120,
+      "kind": "load",
+      "target_module": "ov011",
+      "target": 34880680,
+      "addend": 0,
+      "word": "0x2143ca8"
+    },
+    {
+      "source": "func_ov011_021432ac",
+      "module": "ov011",
+      "site": 34878228,
+      "kind": "load",
+      "target_module": "ov011",
+      "target": 34880680,
+      "addend": 0,
+      "word": "0x2143ca8"
+    },
+    {
+      "source": "func_ov011_02143350",
+      "module": "ov011",
+      "site": 34879552,
+      "kind": "load",
+      "target_module": "ov011",
+      "target": 34880680,
+      "addend": 0,
+      "word": "0x2143ca8"
+    }
+  ],
+  "qualified_interior_targets": [],
+  "computed_or_indirect_accesses_not_implied_absent": true,
+  "linked_export": {
+    "original": {
+      "path": "build/research/names/naming-pass1/ov011_party_data_recon_02/linked_baseline_a14bc547.json",
+      "sha256": "cfb989818ca7e75278000b55d4a2b0b21a6fabe03c71db996cc02f64c4bbe426",
+      "bytes": 1936
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/build/research/names/naming-pass1/ov011_party_data_recon_02/linked_baseline_a14bc547.json",
+      "sha256": "cfb989818ca7e75278000b55d4a2b0b21a6fabe03c71db996cc02f64c4bbe426",
+      "bytes": 1936
+    }
+  },
+  "current_symbols": {
+    "original": {
+      "path": "config/usa/arm9/overlays/ov011/symbols.txt",
+      "sha256": "f546643fbc0935d2626044da19a6fc9eb3bb89570c5a9177adbf1830810337ce",
+      "bytes": 17586
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/config/usa/arm9/overlays/ov011/symbols.txt",
+      "sha256": "f546643fbc0935d2626044da19a6fc9eb3bb89570c5a9177adbf1830810337ce",
+      "bytes": 17586
+    }
+  },
+  "adjacent_symbol_rows": [
+    "data_ov011_02143ca8 kind:bss addr:0x02143ca8",
+    "gMenuConstructedUnit kind:bss addr:0x02143ccc",
+    "data_ov011_02143de8 kind:bss addr:0x02143de8",
+    "gMenuSpritesContext kind:bss addr:0x02143df8"
+  ],
+  "canonical": {
+    "original": {
+      "path": "docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "5c8d799b17fb885151cbd53a85ce60b12f5bab9e2ba54cb403f4c304e70a54da",
+      "bytes": 636439
+    },
+    "copy": {
+      "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/docs/research/names/verified-2026-11-23.tsv",
+      "sha256": "5c8d799b17fb885151cbd53a85ce60b12f5bab9e2ba54cb403f4c304e70a54da",
+      "bytes": 636439
+    }
+  },
+  "canonical_old_drops": [
+    {
+      "line": 207,
+      "raw": "func\tfunc_ov011_02143858\t\tdrop\tCallback drives separate bt_status transition context 02143ca8; trace dispatcher 0208aab4 and 02143350 before assigning PartyMenu domain.",
+      "row_sha256": "6b9abca8054ee732dab64bce26a89823e1e878cb321237e766fa4f754d4d1cf6"
+    },
+    {
+      "line": 346,
+      "raw": "data\tdata_ov011_02143ca8\t\tdrop\tThis is distinct bt_status lifecycle/list context rather than established hensei-menu singleton; trace 02143350/02142ffc to identify scene purpose.",
+      "row_sha256": "0a602445e64d0ee053732950ee69e9bd2606e2138c2ac5bd7f5016435c489a19"
+    }
+  ],
+  "root_native_receipts": [
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/root_apply_combined/receipt.json",
+        "sha256": "aeb8ab3a1be45ce7a690d36f8f686d8dda4fa5a69dc5d6c0229f7791621e5163",
+        "bytes": 9590
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/build/research/names/naming-pass1/ov011_party_ccc_coverage_01/root_apply_combined/receipt.json",
+        "sha256": "aeb8ab3a1be45ce7a690d36f8f686d8dda4fa5a69dc5d6c0229f7791621e5163",
+        "bytes": 9590
+      }
+    },
+    {
+      "original": {
+        "path": "build/research/names/naming-pass1/ov011_party_scope_02/root_apply/receipt.json",
+        "sha256": "b44faef0a36cee9079af76568bbe0cd1e6674f0971189406dda8996413d29a99",
+        "bytes": 4186
+      },
+      "copy": {
+        "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inputs/build/research/names/naming-pass1/ov011_party_scope_02/root_apply/receipt.json",
+        "sha256": "b44faef0a36cee9079af76568bbe0cd1e6674f0971189406dda8996413d29a99",
+        "bytes": 4186
+      }
+    }
+  ],
+  "prior_coverage": {
+    "path": "build/research/names/naming-pass1/ov011_party_ccc_coverage_01/review8/final_metadata.json",
+    "sha256": "664cc776f5de50ca02a28a5cfc9029f016c1f4165304b1a47d387fd9834a62e0",
+    "bytes": 2230
+  },
+  "prior_accessors": {
+    "path": "build/research/names/naming-pass1/ov011_party_accessors_01/independent_review8/verdict.json",
+    "sha256": "26b8e72ef856356c53b87b1fe794aca034d3cc6761f317fbf0f1b108343803fc",
+    "bytes": 3508
+  },
+  "scope97": {
+    "path": "build/research/names/naming-pass1/ov011_party_scope_02/independent_review8/verdict.json",
+    "sha256": "67a8bd116ac78ffdc97f4fc858362d27a69c7057dceb1f53acc6b6485a464c20",
+    "bytes": 2897
+  },
+  "root_stated_code_stage": "9f8c8273; actual per-file hashes are authority, no cleanHEAD inference",
+  "no_compiler_native_cache_Git_production_actions": true
+}

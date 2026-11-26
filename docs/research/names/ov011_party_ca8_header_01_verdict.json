@@ -1,0 +1,70 @@
+{
+  "status": "PASS",
+  "decision": "approve_exact_ordinary_36byte_header_alias_and_one_append_only_acceptance",
+  "author_metadata": {
+    "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/final_metadata.json",
+    "sha256": "4757927cb157717020772c2a41c342dfc66ce68d0b341240ed03cf0cf82fdc10",
+    "bytes": 3043
+  },
+  "author_inventory": {
+    "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inventory.tsv",
+    "sha256": "253edf95bcb7383a57ea8ea121fcf34e1aa2dea8d9d7500fed82811cca2c5921",
+    "bytes": 6645
+  },
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/independent_b1/reviewed.tsv",
+    "sha256": "809772098484e8a75d3ad125602b40dad0522f9900a9a25e6817af0fb12c9d37",
+    "bytes": 354
+  },
+  "proofs": {
+    "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/independent_b1/proofs.json",
+    "sha256": "a2e9d4a51b68a685120472587e6ffb1d9b546fcc81821d965996ad0aafce9932",
+    "bytes": 34703
+  },
+  "report": {
+    "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/independent_b1/report.md",
+    "sha256": "1fe96f42bb3b06a41b2a76698ce37210333fb2a1a44ca74438657983c4c24588",
+    "bytes": 2249
+  },
+  "historical_acceptance_authorization": {
+    "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/independent_b1/historical_acceptance_authorization.json",
+    "sha256": "9cde14c59972b3228ccd9fe1cb74bcf754efa0544267cce70f66c43bd0b51a35",
+    "bytes": 2543
+  },
+  "requirements": {
+    "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/independent_b1/requirements.json",
+    "sha256": "187220d471ad878c4af2c5525605099dbfe3204da3a7034b3eae6f8a32292d7b",
+    "bytes": 3346
+  },
+  "approved_aliases": 1,
+  "approved_whole_linked_bytes": 36,
+  "unknown_internal_bytes": 9,
+  "new_boundaries": 0,
+  "source_files": 16,
+  "source_identifier_edits": 57,
+  "source_moves": 0,
+  "old_data_drop_preserve": {
+    "symbol": "data_ov011_02143ca8",
+    "row": "data\tdata_ov011_02143ca8\t\tdrop\tThis is distinct bt_status lifecycle/list context rather than established hensei-menu singleton; trace 02143350/02142ffc to identify scene purpose.",
+    "sha256_without_LF": "0a602445e64d0ee053732950ee69e9bd2606e2138c2ac5bd7f5016435c489a19",
+    "sha256_with_LF": "28c7e5100906ad239f48f2311d58d890765ea71386f16d05dd59b6481764f0af"
+  },
+  "callback43858_drop_preserve": {
+    "symbol": "func_ov011_02143858",
+    "row": "func\tfunc_ov011_02143858\t\tdrop\tCallback drives separate bt_status transition context 02143ca8; trace dispatcher 0208aab4 and 02143350 before assigning PartyMenu domain.",
+    "sha256_without_LF": "6b9abca8054ee732dab64bce26a89823e1e878cb321237e766fa4f754d4d1cf6",
+    "sha256_with_LF": "9b1fcb297dd287bbf682da31564dc42ee6b937a37b5d9c437676b7a0b8736724"
+  },
+  "append_only_new_acceptance_authorized": true,
+  "old_scene_gap_closed": false,
+  "callback_resolution_authorized": false,
+  "name_or_reason_fixes": [],
+  "blockers": [],
+  "actual_independent_check_session": 29863,
+  "actual_exit_code": 0,
+  "runtime": {
+    "executable": "/Library/Developer/CommandLineTools/usr/bin/python3",
+    "version": "3.9.6 (default, Apr  7 2026, 02:38:40) \n[Clang 21.0.0 (clang-2100.0.123.102)]"
+  },
+  "compiler_native_DSD_Git_cache_production_actions": 0
+}

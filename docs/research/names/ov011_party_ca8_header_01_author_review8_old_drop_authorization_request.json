@@ -1,0 +1,31 @@
+{
+  "status": "REQUEST_EXPLICIT_ROOT_AUTHORIZATION_NOT_GRANTED",
+  "candidate_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/out.tsv",
+    "sha256": "809772098484e8a75d3ad125602b40dad0522f9900a9a25e6817af0fb12c9d37",
+    "bytes": 354
+  },
+  "requested_alias": {
+    "old": "data_ov011_02143ca8",
+    "new": "gMenuUnitListRuntimeHeader",
+    "module": "ov011",
+    "address": 34880680,
+    "bytes": 36
+  },
+  "old_data_drop": {
+    "line": 346,
+    "raw": "data\tdata_ov011_02143ca8\t\tdrop\tThis is distinct bt_status lifecycle/list context rather than established hensei-menu singleton; trace 02143350/02142ffc to identify scene purpose.",
+    "row_sha256": "0a602445e64d0ee053732950ee69e9bd2606e2138c2ac5bd7f5016435c489a19"
+  },
+  "separate_callback_drop": {
+    "line": 207,
+    "raw": "func\tfunc_ov011_02143858\t\tdrop\tCallback drives separate bt_status transition context 02143ca8; trace dispatcher 0208aab4 and 02143350 before assigning PartyMenu domain.",
+    "row_sha256": "6b9abca8054ee732dab64bce26a89823e1e878cb321237e766fa4f754d4d1cf6"
+  },
+  "request": "Authorize this exact neutral bounded-header acceptance as a new append-only canonical keep row with explicit resolution evidence; preserve the original drop byte-for-byte. This proposal does not assert the old scene-identity gap has closed.",
+  "authorization_needed_before_production_alias": true,
+  "independent_peer_review_required": true,
+  "canonical_mutation_performed": false,
+  "callback_resolution_requested": false,
+  "scene_claim_authorized": false
+}

@@ -1,0 +1,54 @@
+{
+  "status": "REQUIRED_IF_LANDED",
+  "copy_exact": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/independent_sdk/reviewed.tsv",
+      "sha256": "64b374b3f7db26325336e3c659d4c4b859dc10a0775aa52b0a1b06f76019b387",
+      "bytes": 2641
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/independent_sdk/proofs.json",
+      "sha256": "37e5472aa5bce40259b2b5cdfeab32a842a1a2e50351c90135d44ca0924abb07",
+      "bytes": 1428896
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/manager_clear_span_precision.json",
+      "sha256": "66b14124c7bf81810c560736134b44f543559a80f72315d8767562f170b9bb36",
+      "bytes": 1269
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/ABI_and_lifecycle_limits.json",
+      "sha256": "8dd8514cd65921e0c963073cb62a056e1f83f421bd37e11b00bfcb2b6226e801",
+      "bytes": 4674
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/unresolved.tsv",
+      "sha256": "12abf8f905543f23971fc4429a270d19c6d38fd254d9b9d9ccf4ed3c8216b7b2",
+      "bytes": 312
+    }
+  ],
+  "embed_full": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/evidence.md",
+      "sha256": "fb2c111d027a582f0bcd6beb98766965c6b42ea6595f6075b631f3bb69d64a3e",
+      "bytes": 4405
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/report.md",
+      "sha256": "a5f84bd79bf28ea9cf1766595a46a844eb579ee98227f7865fc150fc5911133a",
+      "bytes": 429
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/independent_sdk/report.md",
+      "sha256": "f3190569c6cd477dc06a36ccc7aa7eb68b3ef3e2050e8b87ece851a31ef4031c",
+      "bytes": 1399
+    }
+  ],
+  "preserve": [
+    "TaskKillmark/queryhead/requestvscomplete/pointer-onlypredicate distinctions and allrawtype/ABI/null/error quirks.",
+    "Mandatorymanager clear5fcc vsview5fc8 +unmodeled4bytes; no new global/suffix ownership.",
+    "Exactca8/43858canonicalholds, no wholedata/domain resolution.",
+    "Literaltransfer42aec/42af0 vsdata42af4; voidCphysicalr0 unchanged.",
+    "Prior20freshblind184words vs final24/208 and362allmetadata vs12selected incoming counts separate."
+  ]
+}

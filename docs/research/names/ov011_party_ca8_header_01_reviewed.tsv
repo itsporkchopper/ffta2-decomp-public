@@ -1,0 +1,1 @@
+bss	data_ov011_02143ca8	gMenuUnitListRuntimeHeader	keep	Exact existing36-byte runtime header for the menu-unit-list initialization, lifecycle, entry/sprite/palette and resource/audio operations. Internal9bytes remain unclassified, not padding; separately owned Unit284 and anonymous state16 are excluded. No scene/hensei identity or callback43858 claim.

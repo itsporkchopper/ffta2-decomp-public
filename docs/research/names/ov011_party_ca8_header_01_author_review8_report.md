@@ -1,0 +1,1 @@
+Propose one neutral ordinary alias: data_ov011_02143ca8 → gMenuUnitListRuntimeHeader, exact36bytes. Preserve9unclassified internalbytes, separateUnit284/state16, the original data drop and callback43858 hold. Independent peer review plus explicit append-only old-drop authorization are required. No production operation performed.

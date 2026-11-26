@@ -190,3 +190,8 @@ all 405 identifier edits and verified 38 field spans.
 The [OV011 comparators and scoped naming ROM gate](ov011_sort_and_scope_full_gate.json)
 passed at `9f8c8273` with 24 exact source hashes, two function bounds,
 and all 20 OV011 data exports.
+
+[OV011 sprite lifecycle](ov011_menu_sprite_lifecycle_01_evidence.md)
+and the [menu unit list runtime header](ov011_party_ca8_header_01_evidence.md)
+cover ten reviewed names. All 26 affected sources matched, with nine
+function moves and the existing 36-byte header extent.

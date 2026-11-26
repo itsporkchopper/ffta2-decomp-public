@@ -1,0 +1,66 @@
+{
+  "status": "FROZEN_AUTHOR_NINE_NAMES_PENDING_INDEPENDENT_REVIEW",
+  "core": {
+    "out.tsv": {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/out.tsv",
+      "sha256": "64b374b3f7db26325336e3c659d4c4b859dc10a0775aa52b0a1b06f76019b387",
+      "bytes": 2641
+    },
+    "early_component.json": {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/early_component.json",
+      "sha256": "69ecffc718389bb7727b2893d2057dee55c974e01a19a343e53c921812bb56ee",
+      "bytes": 1138
+    },
+    "primary_proofs.json": {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/primary_proofs.json",
+      "sha256": "eff9a8624facc972934c0ece695318027734b71604c04b1471a9db570f539c3b",
+      "bytes": 238221
+    },
+    "source_effects.json": {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/source_effects.json",
+      "sha256": "ef477452e6d17f6b88e1b2cb7a7cb903e9d31220e02733da02417df6ff3dc9b0",
+      "bytes": 42038
+    },
+    "manager_clear_span_precision.json": {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/manager_clear_span_precision.json",
+      "sha256": "66b14124c7bf81810c560736134b44f543559a80f72315d8767562f170b9bb36",
+      "bytes": 1269
+    },
+    "ABI_and_lifecycle_limits.json": {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/ABI_and_lifecycle_limits.json",
+      "sha256": "8dd8514cd65921e0c963073cb62a056e1f83f421bd37e11b00bfcb2b6226e801",
+      "bytes": 4674
+    },
+    "evidence.md": {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/evidence.md",
+      "sha256": "fb2c111d027a582f0bcd6beb98766965c6b42ea6595f6075b631f3bb69d64a3e",
+      "bytes": 4405
+    },
+    "report.md": {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/report.md",
+      "sha256": "a5f84bd79bf28ea9cf1766595a46a844eb579ee98227f7865fc150fc5911133a",
+      "bytes": 429
+    },
+    "unresolved.tsv": {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/unresolved.tsv",
+      "sha256": "12abf8f905543f23971fc4429a270d19c6d38fd254d9b9d9ccf4ed3c8216b7b2",
+      "bytes": 312
+    },
+    "validation.json": {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/validation.json",
+      "sha256": "2bd73e9bfe4371af53b979afacd6334d773314368df8b23aa6f674b4ae63a7f5",
+      "bytes": 1859
+    },
+    "requirements.json": {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/requirements.json",
+      "sha256": "1d9ba7c4ff57834469a89f394d3df6061555b66512c7c9442d7f6d562d34de4c",
+      "bytes": 3035
+    }
+  },
+  "inventory": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/inventory.tsv",
+    "sha256": "0824244889d1f72959f4a0322afde3cca2019e470ed322f41838ce9b8c18a2de",
+    "bytes": 34858
+  },
+  "artifacts": 178
+}

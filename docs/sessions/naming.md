@@ -16,11 +16,14 @@ Coverage is 3688/9961 named symbols, 3663 registry entries, 3278
 canonical rows (3183 accepts and 95 drops), and 8572 scoped
 bindings across 51 maps.
 
-Nine sprite-context, task, heap and queue function names passed
-independent review (27aefa76). The existing 36-byte runtime
-header at 02143ca8 is in independent review. Its separate callback
-and scene identity remain held. Scope03 current briefs and deeper
-comparator-key research are underway.
+Nine sprite lifecycle names and gMenuUnitListRuntimeHeader await
+the full ROM gate. The exact 26-source projection matched natively
+(2a523f89). The header occupies its original 36 bytes. The old
+scene and callback holds stay in the ledger.
+
+Expected after landing: 3698/9961 symbols, 3673 registry entries,
+3288 canonical rows (3193 accepts and 95 drops), and 8572 scoped
+bindings across 51 maps. Scope03 and sort-key research continue.
 
 All 7626 functions and 1508502 code bytes match latest main.
 Original ROM SHA-1 7ec7646c527be6af87e3c7ab0ed454f952842001.

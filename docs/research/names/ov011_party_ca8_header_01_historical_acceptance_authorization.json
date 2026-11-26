@@ -1,0 +1,44 @@
+{
+  "status": "PASS_EXPLICIT_INDEPENDENT_APPEND_ONLY_ACCEPTANCE_AUTHORIZATION",
+  "reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/independent_b1/reviewed.tsv",
+    "sha256": "809772098484e8a75d3ad125602b40dad0522f9900a9a25e6817af0fb12c9d37",
+    "bytes": 354
+  },
+  "approved_alias": {
+    "old": "data_ov011_02143ca8",
+    "new": "gMenuUnitListRuntimeHeader",
+    "module": "ov011",
+    "kind": "bss",
+    "start": 34880680,
+    "end": 34880716,
+    "bytes": 36
+  },
+  "old_rows_preserve_exact": [
+    {
+      "symbol": "data_ov011_02143ca8",
+      "row": "data\tdata_ov011_02143ca8\t\tdrop\tThis is distinct bt_status lifecycle/list context rather than established hensei-menu singleton; trace 02143350/02142ffc to identify scene purpose.",
+      "sha256_without_LF": "0a602445e64d0ee053732950ee69e9bd2606e2138c2ac5bd7f5016435c489a19",
+      "sha256_with_LF": "28c7e5100906ad239f48f2311d58d890765ea71386f16d05dd59b6481764f0af"
+    },
+    {
+      "symbol": "func_ov011_02143858",
+      "row": "func\tfunc_ov011_02143858\t\tdrop\tCallback drives separate bt_status transition context 02143ca8; trace dispatcher 0208aab4 and 02143350 before assigning PartyMenu domain.",
+      "sha256_without_LF": "6b9abca8054ee732dab64bce26a89823e1e878cb321237e766fa4f754d4d1cf6",
+      "sha256_with_LF": "9b1fcb297dd287bbf682da31564dc42ee6b937a37b5d9c437676b7a0b8736724"
+    }
+  ],
+  "canonical_current_prefix": {
+    "path": "docs/research/names/verified-2026-11-23.tsv",
+    "sha256": "5c8d799b17fb885151cbd53a85ce60b12f5bab9e2ba54cb403f4c304e70a54da",
+    "bytes": 636439
+  },
+  "append_one_exact_acceptance_row": "bss\tdata_ov011_02143ca8\tgMenuUnitListRuntimeHeader\tkeep\tExact existing36-byte runtime header for the menu-unit-list initialization, lifecycle, entry/sprite/palette and resource/audio operations. Internal9bytes remain unclassified, not padding; separately owned Unit284 and anonymous state16 are excluded. No scene/hensei identity or callback43858 claim.",
+  "append_one_row_with_LF_sha256": "809772098484e8a75d3ad125602b40dad0522f9900a9a25e6817af0fb12c9d37",
+  "basis": "Allactual36bytesformtheboundedcontrol/list/resourceheaderincluding9unclassifiedinternalbytes. Neutralroleisprovedwithoutsceneidentityanddoesnotnamebeyondlinkedextent.",
+  "old_scene_identity_gap_resolved": false,
+  "callback43858_resolution_authorized": false,
+  "original_data_drop_rewrite_authorized": false,
+  "new_boundary_or_size_type_change_authorized": false,
+  "production_or_canonical_edits_performed": false
+}

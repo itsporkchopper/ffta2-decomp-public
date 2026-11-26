@@ -1,0 +1,51 @@
+{
+  "status": "PASS_ADDITIVE_CANONICAL_SCHEMA_ONLY_ACCEPTANCE_PIN",
+  "previous_independent_verdict": {
+    "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/independent_b1/verdict.json",
+    "sha256": "81b67a9a98f73d419c1abbd01922c138d04159a86757fd7423cda7a448ed8d3b",
+    "bytes": 3345
+  },
+  "physical_bss_reviewed_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/independent_b1/reviewed.tsv",
+    "sha256": "809772098484e8a75d3ad125602b40dad0522f9900a9a25e6817af0fb12c9d37",
+    "bytes": 354
+  },
+  "canonical_data_acceptance_table": {
+    "path": "build/research/names/naming-pass1/ov011_party_ca8_header_01/canonical_acceptance_precision_b1/accepted_data.tsv",
+    "sha256": "69c3746a43b26aec2be2e4df3652033ef9b622e2188fec4599b7f244727ca140",
+    "bytes": 355
+  },
+  "exact_only_change": {
+    "column": 1,
+    "before": "bss",
+    "after": "data",
+    "reason": "Repository canonical ledger schema func/data;standard applicator normalizes explicitly reviewed BSS physicalkind todata."
+  },
+  "all_remaining_fields_and_LF_exact": true,
+  "physical_kind_unchanged": "bss",
+  "approved_alias": {
+    "old": "data_ov011_02143ca8",
+    "new": "gMenuUnitListRuntimeHeader",
+    "module": "ov011",
+    "start": 34880680,
+    "end": 34880716,
+    "bytes": 36
+  },
+  "old_data_drop_preserve_exact": {
+    "symbol": "data_ov011_02143ca8",
+    "row": "data\tdata_ov011_02143ca8\t\tdrop\tThis is distinct bt_status lifecycle/list context rather than established hensei-menu singleton; trace 02143350/02142ffc to identify scene purpose.",
+    "sha256_without_LF": "0a602445e64d0ee053732950ee69e9bd2606e2138c2ac5bd7f5016435c489a19",
+    "sha256_with_LF": "28c7e5100906ad239f48f2311d58d890765ea71386f16d05dd59b6481764f0af"
+  },
+  "callback43858_drop_preserve_exact": {
+    "symbol": "func_ov011_02143858",
+    "row": "func\tfunc_ov011_02143858\t\tdrop\tCallback drives separate bt_status transition context 02143ca8; trace dispatcher 0208aab4 and 02143350 before assigning PartyMenu domain.",
+    "sha256_without_LF": "6b9abca8054ee732dab64bce26a89823e1e878cb321237e766fa4f754d4d1cf6",
+    "sha256_with_LF": "9b1fcb297dd287bbf682da31564dc42ee6b937a37b5d9c437676b7a0b8736724"
+  },
+  "append_only_one_acceptance_authorized": true,
+  "semantic_scope_or_reason_change": false,
+  "physical_table_or_prior_enclosure_modified": false,
+  "new_evidence_or_replay": false,
+  "production_writes": 0
+}

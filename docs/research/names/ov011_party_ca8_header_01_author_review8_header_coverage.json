@@ -1,0 +1,99 @@
+{
+  "status": "SUPPORTED_NEUTRAL_BOUNDED_HEADER_WITH_INTERNAL_UNCLASSIFIED_BYTES",
+  "address": 34880680,
+  "bytes": 36,
+  "end_exclusive": 34880716,
+  "fields": [
+    {
+      "offset": 0,
+      "address": 34880680,
+      "bytes": 2,
+      "role": "RAW_S16_LIFECYCLE_STATE",
+      "evidence": "MenuUnitList_InitializeRuntime writes1 after widerclear;43350 dispatches/updates raw states1..20."
+    },
+    {
+      "offset": 2,
+      "address": 34880682,
+      "bytes": 2,
+      "role": "UNCLASSIFIED_CLEAR_ONLY",
+      "evidence": "No classified read/write beyond widerclear in the complete16 direct roots. Not padding."
+    },
+    {
+      "offset": 4,
+      "address": 34880684,
+      "bytes": 1,
+      "role": "RAW_COMMON_BANK_POLL_OPERAND",
+      "evidence": "43350 case16 passes this byte to Sound_FinishCommonBankLoads; explicit writer here only widerclear, no enum inferred."
+    },
+    {
+      "offset": 5,
+      "address": 34880685,
+      "bytes": 3,
+      "role": "UNCLASSIFIED_CLEAR_ONLY",
+      "evidence": "Internal bytes have no independently classified semantic operation beyond widerclear; not padding."
+    },
+    {
+      "offset": 8,
+      "address": 34880688,
+      "bytes": 4,
+      "role": "ENTRY_ARRAY_BASE_POINTER",
+      "evidence": "BuildEntries allocates/clears70stride records; getters/palette/sprite/batch/cleanup consume samebase; cleanup frees/zeros."
+    },
+    {
+      "offset": 12,
+      "address": 34880692,
+      "bytes": 4,
+      "role": "OPTIONAL_EXTRA_ENTRY_POINTER",
+      "evidence": "BuildEntries zeros thenmode1 points to appended constructed-Unit entry; GetExtraEntry returnsrawu32 carrier."
+    },
+    {
+      "offset": 16,
+      "address": 34880696,
+      "bytes": 4,
+      "role": "ANIMATION_MANAGER_ARGUMENT_POINTER",
+      "evidence": "BuildEntries obtains getter result; SpriteAnim_Create/Release/GetPaletteData and existing register/replace calls use as first operand. No pointee extent claim."
+    },
+    {
+      "offset": 20,
+      "address": 34880700,
+      "bytes": 4,
+      "role": "UNCLASSIFIED_CLEAR_ONLY",
+      "evidence": "Existing gap in all views that access neighboring manager/buffer; no independently classified access beyond widerclear. Not padding."
+    },
+    {
+      "offset": 24,
+      "address": 34880704,
+      "bytes": 4,
+      "role": "OWNED_TEMPORARY_PALETTE_BUFFER_POINTER",
+      "evidence": "CopyBuffer frees/reallocates/copies and forwards palette data; fadecleanup/listcleanup free/zero. No allocation success/size-validity guarantee."
+    },
+    {
+      "offset": 28,
+      "address": 34880708,
+      "bytes": 4,
+      "role": "RESOURCE_BANK_ALLOCATION_CARRIER",
+      "evidence": "43350 case9 ResourceHeap_Alloc(0,18000),three8000 bank regions; case15 frees/zeros. Signeds32 carrier is unchanged."
+    },
+    {
+      "offset": 32,
+      "address": 34880712,
+      "bytes": 4,
+      "role": "LOADED_SOUND_PLAYER_POINTER",
+      "evidence": "43350 EventAudio_LoadMidi stores result; completion/start/fade/unload calls and+b0 raw check consume pointer; null/error/voidC physicalr0 quirks retained."
+    }
+  ],
+  "classified_operand_bytes": 27,
+  "unclassified_internal_bytes": 9,
+  "unknowns_are_not_padding_or_unused": true,
+  "whole_view": "Existing physical36-byte linked OBJECT header only; source-local G views may cross into separately owned Unit284 and anonymous state16. No source type/extent/declaration repair.",
+  "runtime_family": "Actual shared initialization/43350 lifecycle,BuildEntries producer,sprite/palette/entry consumers and cleanup establish neutral menu-unit-list runtime operation family.",
+  "scene_identity": "NOT_PROVED; DSLbasename does not identify scene or hensei/PartyMenu singleton.",
+  "callback_43858": "SEPARATE_CANONICAL_HOLD_UNCHANGED; neutral header interpretation does not assign callback a scene role or name.",
+  "body_coverage": "All16 qualified direct address roots are complete, previously certified and current by explicit bridges; no fresh body needed for this bounded recommendation.",
+  "evidence_limits": [
+    "Broad14c clear covers header+Unit+part of state; clear size is not header ownership or aggregate-object end.",
+    "Unknown internal9bytes remain unclassified; complete36-byte existing owner can carry neutral aggregate label without assigning those fields meanings.",
+    "Only exact qualified relocation targets are exhaustively screened; computed accesses are not declared absent.",
+    "No original source struct/class/TU or game scene/menu category is claimed."
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "status": "PRESERVE_ALL_ORIGINAL_RUNTIME_AND_ABI_EDGES",
+  "original_disassembly": [
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/ROM/ov011/func_ov011_02143900.disasm.txt",
+      "sha256": "1488edbe980da8f5d6ebb5404cf04a69fb8aca724c0229a038ec0c493bee0876",
+      "bytes": 680
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/ROM/ov011/func_ov011_02143984.disasm.txt",
+      "sha256": "f6947247b06119ba81be9dedda3e38988f853b2edb7bf4bfd61bcbb72695369c",
+      "bytes": 2367
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/ROM/ov011/func_ov011_02143a50.disasm.txt",
+      "sha256": "db9d13db2d373b73917ae895b4f69792553f106a013c3b13093b0acae4073005",
+      "bytes": 1632
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/ROM/ov011/func_ov011_02143ae0.disasm.txt",
+      "sha256": "3ad5cc20b2752fa9af4f9b52fdb44a252fc66052cdf7de85e1de9dfdbfd92d31",
+      "bytes": 753
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/ROM/ov011/func_ov011_02143b14.disasm.txt",
+      "sha256": "00a40676f54d2de764ab710fd9fb0125f9c1c063db5796d81f874b1f0caea2e4",
+      "bytes": 489
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/ROM/ov011/func_ov011_02143b30.disasm.txt",
+      "sha256": "3ffd4e258fe109a2c64fc130e86370c4138e8401fdc446587c822c4257c24ce7",
+      "bytes": 489
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/ROM/ov011/func_ov011_02143b4c.disasm.txt",
+      "sha256": "1067585ec2f5509ed4fd37f9416e8c158ad967c7621562d7c3aedd8dc237f633",
+      "bytes": 679
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/ROM/ov011/func_ov011_02143b74.disasm.txt",
+      "sha256": "ce417d5512d399eb0bca34c321ee789fe8bee8977e6e2373c801a6fed317381a",
+      "bytes": 585
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/ROM/ov011/func_ov011_02143b98.disasm.txt",
+      "sha256": "72f10a0aa41e2659165d05310a0b510be7e2c81b7a8f9139cc74e440c464600a",
+      "bytes": 485
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/ROM/main/Task_Kill.disasm.txt",
+      "sha256": "277c9fe38c564310185f41e07b717d55f1a0b1629423ad3b509e1d341dcad315",
+      "bytes": 314
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/ROM/ov011/func_ov011_02142aec.disasm.txt",
+      "sha256": "c2d37abce16f51daef89d90eedb20c140f9c116ab3fd8812b6b51e37cca1a9d3",
+      "bytes": 355
+    },
+    {
+      "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/ROM/main/Task_Create.disasm.txt",
+      "sha256": "cb30b3b24f6bbd4df64078447364851a334a6a25f8c1dd849da3c05631f964b3",
+      "bytes": 4030
+    }
+  ],
+  "allocator": "ThirdMemAllocliteral4unused;fourthsignselects+/-0x20. Signedsize/zero/INT_MINoriginalarithmeticretained,notguaranteedabs/success.",
+  "heap_id": "Task+8rawbitscopiedthroughvoid*/s32/u32views. HeapIDdoesnotresetondestructionandno validity/ownership guaranteeisadded.",
+  "factory_vs_callbacks": "Startwrappersrequeststacktasks;callbacksallocate/freecontext. Stack0x1000/0x2000 arerequests,notexacttotalTaskallocations.",
+  "creation": "ClearsglobalbeforeTaskCreate;doesnotfreepreviouscontext;originaluncheckedreturnsandpossibleNULLdereferencesremain. Publicationoccursaftercache/manager/twochildtasksetup,notallfutureloads.",
+  "destruction": "Whileheadnonnull,calltask+c functionwith1withoutaddedtimeout/meaning. FreeManager/FreeCachethenTask_Killchildrenonlymarksbyte+2;MemFreecontextthenNULLglobal. No immediateTaskstoragefreeclaim.",
+  "predicates": "HasContextandIsContextMissingonlycomparepublishedpointer. QueueEmptydereferencescontextandcomparesheadwithNULL;no all-success/filescomplete/residencyclaim.",
+  "getter": "Returncontext+0x3decwithnoNULLguard;notNULL-safe orwholeallocationtypeconversion.",
+  "prototype_omissions": "Create/destroycallbackexternsvoid(void)vsactualSelf*;QueueEmptyBOOLtargetvsvoidextern/voidwrapper42aec;FreeManageru32definitionvsvoidcaller;heapIDmixedviews unchanged.",
+  "mandatory_span_precision": {
+    "path": "build/research/names/naming-pass1/ov011_menu_sprite_lifecycle_01/author_b1/manager_clear_span_precision.json",
+    "sha256": "66b14124c7bf81810c560736134b44f543559a80f72315d8767562f170b9bb36",
+    "bytes": 1269
+  },
+  "no_source_fixes": true
+}

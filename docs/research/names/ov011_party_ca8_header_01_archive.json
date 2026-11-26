@@ -1,0 +1,77 @@
+{
+  "ov011_party_ca8_header_01_author_review8_current_capture.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/current_capture.json",
+    "bytes": 54023,
+    "sha256": "b2b12a8b77ec6e3cf8fc7e98114c635fc01422e5bb1e58b998871d29fd6799c0"
+  },
+  "ov011_party_ca8_header_01_author_review8_evidence.md": {
+    "original": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/evidence.md",
+    "bytes": 3538,
+    "sha256": "655a59f4bfd66934d9c2bcde2f838f46f3da4427f25a8f52bf25523752e1d864"
+  },
+  "ov011_party_ca8_header_01_author_review8_final_metadata.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/final_metadata.json",
+    "bytes": 3043,
+    "sha256": "4757927cb157717020772c2a41c342dfc66ce68d0b341240ed03cf0cf82fdc10"
+  },
+  "ov011_party_ca8_header_01_author_review8_header_coverage.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/header_coverage.json",
+    "bytes": 4509,
+    "sha256": "bd125d35411369a43dddaf2f3cf8836dd67f8fc4c7bb0766e80d7253f2931ea4"
+  },
+  "ov011_party_ca8_header_01_author_review8_inventory.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/inventory.tsv",
+    "bytes": 6645,
+    "sha256": "253edf95bcb7383a57ea8ea121fcf34e1aa2dea8d9d7500fed82811cca2c5921"
+  },
+  "ov011_party_ca8_header_01_author_review8_old_drop_authorization_request.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/old_drop_authorization_request.json",
+    "bytes": 1582,
+    "sha256": "1c370b908b3b5b7db2bcca758db5490e60dbb4422a4ec152019043754afd1d5d"
+  },
+  "ov011_party_ca8_header_01_author_review8_report.md": {
+    "original": "build/research/names/naming-pass1/ov011_party_ca8_header_01/author_review8/report.md",
+    "bytes": 333,
+    "sha256": "5b1f270429a51302e66686f3ff69dc7ff43f99908258d2ea0ce5d9a42eac9ddf"
+  },
+  "ov011_party_ca8_header_01_historical_acceptance_authorization.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_ca8_header_01/independent_b1/historical_acceptance_authorization.json",
+    "bytes": 2543,
+    "sha256": "9cde14c59972b3228ccd9fe1cb74bcf754efa0544267cce70f66c43bd0b51a35"
+  },
+  "ov011_party_ca8_header_01_initial_observations.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_ca8_header_01/independent_b1/initial_observations.json",
+    "bytes": 12324,
+    "sha256": "30440d57164baff55c4e7fb523fe0a602ddb69446595fc82f31a204bb11c1dce"
+  },
+  "ov011_party_ca8_header_01_proofs.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_ca8_header_01/independent_b1/proofs.json",
+    "bytes": 34703,
+    "sha256": "a2e9d4a51b68a685120472587e6ffb1d9b546fcc81821d965996ad0aafce9932"
+  },
+  "ov011_party_ca8_header_01_report.md": {
+    "original": "build/research/names/naming-pass1/ov011_party_ca8_header_01/independent_b1/report.md",
+    "bytes": 2249,
+    "sha256": "1fe96f42bb3b06a41b2a76698ce37210333fb2a1a44ca74438657983c4c24588"
+  },
+  "ov011_party_ca8_header_01_requirements.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_ca8_header_01/independent_b1/requirements.json",
+    "bytes": 3346,
+    "sha256": "187220d471ad878c4af2c5525605099dbfe3204da3a7034b3eae6f8a32292d7b"
+  },
+  "ov011_party_ca8_header_01_reviewed.tsv": {
+    "original": "build/research/names/naming-pass1/ov011_party_ca8_header_01/independent_b1/reviewed.tsv",
+    "bytes": 354,
+    "sha256": "809772098484e8a75d3ad125602b40dad0522f9900a9a25e6817af0fb12c9d37"
+  },
+  "ov011_party_ca8_header_01_verdict.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_ca8_header_01/independent_b1/verdict.json",
+    "bytes": 3345,
+    "sha256": "81b67a9a98f73d419c1abbd01922c138d04159a86757fd7423cda7a448ed8d3b"
+  },
+  "ov011_party_ca8_header_01_ov011_party_ca8_header_01_root_lifecycle_header_combined_projection.json": {
+    "original": "build/research/names/naming-pass1/ov011_party_ca8_header_01/root_lifecycle_header_combined_projection.json",
+    "bytes": 9269,
+    "sha256": "e0f630feff8524ab200610622fd34c4d220d757a2184159bb8bbd127f500e4f8"
+  }
+}
