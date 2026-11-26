@@ -56,7 +56,7 @@ extern B data_ov007_02142612;
 #define G(id) UiElement_FindById((u8 *)a + 0x24, id)
 
 #pragma opt_strength_reduction off
-u32 func_ov007_0213921c(A *a, u32 *m)
+u32 MenuWidget_HandleContentPanelMessage(A *a, u32 *m)
 {
     switch (m[0]) {
     case 1: {

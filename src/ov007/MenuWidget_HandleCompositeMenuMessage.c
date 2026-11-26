@@ -78,12 +78,12 @@ extern void func_ov007_0213c610(void *o);
 extern void MenuWidget_CloseTree(void *a);
 extern void *MenuWidget_PollClosedObject(void *a);
 extern void UiObj_HideTree(void *o);
-extern void func_ov007_0213c774(void *o);
+extern void MenuWidget_HandleCompositeMenuInput(void *o);
 extern void UiObj_Destroy(void *o);
 extern void ResourceLoad_RequestDestroy(void *a);
 extern u32 Stub_ReturnZero(void *o, u32 a);
 
-u32 func_ov007_0213cc28(O *o, Ev *ev)
+u32 MenuWidget_HandleCompositeMenuMessage(O *o, Ev *ev)
 {
     switch (ev->f0) {
     case 1: {
@@ -218,7 +218,7 @@ u32 func_ov007_0213cc28(O *o, Ev *ev)
         break;
     case 12:
         if (o->fc_2 && !o->fc_1 && !o->fc_4 && o->fd4 == 0) {
-            func_ov007_0213c774(o);
+            MenuWidget_HandleCompositeMenuInput(o);
         }
         break;
     case 16:

@@ -7,7 +7,7 @@
 typedef struct {
     u8 a, b, c;
 } E;
-extern E data_ov007_02142340[];
+extern E gMenuWidgetImageStyleMappings[];
 extern u8 *func_020cb344(u32 a);
 extern void UiImage_SetTextureRectIndex(u32 a, u32 b);
 extern void UiImage_SetPaletteIndex(u32 a, u32 b);
@@ -21,7 +21,7 @@ void func_ov007_02136964(u32 a, u32 b, u32 i)
         return;
     }
     i = 0;
-    t = data_ov007_02142340;
+    t = gMenuWidgetImageStyleMappings;
     goto cond;
 body:
     {

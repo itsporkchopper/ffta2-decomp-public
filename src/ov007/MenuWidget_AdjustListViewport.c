@@ -10,7 +10,7 @@ extern void *func_020f86fc(void);
 extern void *func_0210649c(void);
 extern void *ClanPub_GetResource(void);
 extern u8 *UiResource_FindLayoutById(void *p, u32 v);
-extern u8 data_ov007_0214230c[];
+extern u8 gMenuWidgetListRowVisibilityGroup0Storage[];
 extern u8 data_ov007_02142970[];
 
 void MenuWidget_AdjustListViewport(u8 *p)
@@ -23,12 +23,12 @@ void MenuWidget_AdjustListViewport(u8 *p)
     u8 *r;
     s32 d;
     r = 0;
-    a[0] = data_ov007_0214230c[0x2ec];
-    a[1] = data_ov007_0214230c[0x2ed];
-    a[2] = data_ov007_0214230c[0x2ee];
-    b[0] = data_ov007_0214230c[0x2ef];
-    b[1] = data_ov007_0214230c[0x2f0];
-    b[2] = data_ov007_0214230c[0x2f1];
+    a[0] = gMenuWidgetListRowVisibilityGroup0Storage[0x2ec];
+    a[1] = gMenuWidgetListRowVisibilityGroup0Storage[0x2ed];
+    a[2] = gMenuWidgetListRowVisibilityGroup0Storage[0x2ee];
+    b[0] = gMenuWidgetListRowVisibilityGroup0Storage[0x2ef];
+    b[1] = gMenuWidgetListRowVisibilityGroup0Storage[0x2f0];
+    b[2] = gMenuWidgetListRowVisibilityGroup0Storage[0x2f1];
     switch (p[0x84]) {
     case 0:
     case 3:

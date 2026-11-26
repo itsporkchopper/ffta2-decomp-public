@@ -2,7 +2,7 @@
 
 extern void MI_CpuFill8(void *, int, int);
 extern void UiObj_Create(int, int, void *, void *);
-extern void func_ov007_0213b45c(void);
+extern void MenuWidget_HandleContentListsMessage(void);
 
 typedef struct {
     u8 f0;
@@ -36,5 +36,5 @@ void func_ov007_0213bb5c(u8 a, u8 b, u16 c, u32 d, u32 e, u8 f, u32 g, u32 h, u3
     m.f18 = h;
     m.f1c = i;
     w.p = &m;
-    UiObj_Create(0, 0x408, func_ov007_0213b45c, &w);
+    UiObj_Create(0, 0x408, MenuWidget_HandleContentListsMessage, &w);
 }

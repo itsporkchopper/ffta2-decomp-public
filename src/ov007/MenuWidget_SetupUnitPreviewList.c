@@ -44,7 +44,7 @@ extern void MI_CpuFill8(void *a, u32 b, u32 c);
 extern u32 func_020e5260(u32 a, u32 b);
 extern u32 UnitActor_GetRenderInstanceByUnit(u32 a);
 extern void func_02040720(u32 a, u32 b);
-extern u32 func_ov007_0213a70c(void);
+extern u32 MenuWidget_DrawUnitPreviewListRow(void);
 
 #pragma opt_strength_reduction off
 void MenuWidget_SetupUnitPreviewList(MenuWidgetUnitPreviewListView *window) {
@@ -66,7 +66,7 @@ void MenuWidget_SetupUnitPreviewList(MenuWidgetUnitPreviewListView *window) {
     if (childWindow != 0) {
         func_020b18dc(childWindow + 0x24, 0x3e);
     }
-    UiList_SetItemDrawCallback(window->listState, func_ov007_0213a70c);
+    UiList_SetItemDrawCallback(window->listState, MenuWidget_DrawUnitPreviewListRow);
     Map_GetViewPosition(&window->mapViewX, &window->mapViewY);
     window->previewCount = MenuWidget_CollectEntryPreviews(window->f88, window->previewEntries, 4);
     MI_CpuFill8(window->runtimeUnits, 0, 0x10);

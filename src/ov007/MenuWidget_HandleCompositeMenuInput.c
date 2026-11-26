@@ -32,7 +32,7 @@ extern void MenuWidget_UpdateNumberRowImage(void *, u32);
 extern void Sound_PlayMenuEffect(u32);
 extern void MenuWidget_HandleListScrollInput(void *);
 
-void func_ov007_0213c774(O *o)
+void MenuWidget_HandleCompositeMenuInput(O *o)
 {
     u32 b;
     u32 t;

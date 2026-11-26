@@ -5,7 +5,7 @@ extern u32 Unit_GetProperty(u32 a, u32 b);
 extern u32 _u32_div_f(u32 a, u32 b);
 
 #pragma opt_strength_reduction off
-u8 func_ov007_021339c4(E12 *a)
+u8 ClanPub_CalculateAverageSlotGrowthStage(E12 *a)
 {
     u32 sum;
     u8 n;

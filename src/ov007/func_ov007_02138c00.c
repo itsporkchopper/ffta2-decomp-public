@@ -18,7 +18,7 @@ extern void UiImage_SetTextureRectIndex(O *o, u32 a);
 extern void UiImage_SetPaletteIndex(O *o, u32 a);
 extern void func_ov007_0213622c(u8 *a, u8 *b, u32 c, u32 d);
 extern u32 func_ov007_0213e2a4(u32 a);
-extern u8 (data_ov007_02142383)[];
+extern u8 (gMenuWidgetPanelImagePresets)[];
 extern u8 (gMenuWidgetPanelImageElementIds)[];
 extern Q (data_ov007_021424d0)[][3];
 extern u8 (data_ov007_02142770)[];
@@ -53,7 +53,7 @@ void func_ov007_02138c00(u8 *a, s32 b)
     t = gMenuWidgetPanelImageElementIds;
     goto c1;
 b1:
-    p9 = (s32)(data_ov007_02142383 + r5 * 4);
+    p9 = (s32)(gMenuWidgetPanelImagePresets + r5 * 4);
     o = G(t[i]);
     if (b != 0) {
         u32 x = *(u8 *)(i + p9);

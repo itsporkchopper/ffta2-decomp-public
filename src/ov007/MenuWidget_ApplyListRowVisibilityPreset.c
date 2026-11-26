@@ -5,13 +5,13 @@ typedef struct { u8 elementCount; u8 pad; u16 ids[1]; } MenuWidgetElementIdListV
 typedef struct { u32 visibilityValue; MenuWidgetElementIdListView *elementList; } MenuWidgetVisibilityGroup;
 typedef struct { MenuWidgetVisibilityGroup groups[3]; } MenuWidgetVisibilityPreset;
 extern MenuWidgetVisibilityElementView *UiElement_FindById(void *p, u32 i);
-extern MenuWidgetVisibilityPreset data_ov007_021423e0[];
+extern MenuWidgetVisibilityPreset gMenuWidgetListRowVisibilityPresets[];
 void MenuWidget_ApplyListRowVisibilityPreset(void *elements, u32 presetIndex)
 {
     s32 groupIndex;
     s32 elementIndex;
     MenuWidgetVisibilityPreset *preset;
-    preset = data_ov007_021423e0 + presetIndex;
+    preset = gMenuWidgetListRowVisibilityPresets + presetIndex;
     groupIndex = 0;
     goto c1;
 b1:

@@ -21,7 +21,7 @@ typedef struct {
     B b[4];
 } P;
 
-extern u8 data_ov007_0214230c[];
+extern u8 gMenuWidgetListRowVisibilityGroup0Storage[];
 extern u8 *func_020bd270(void);
 extern s32 func_ov007_0213df14(u32 a);
 
@@ -32,12 +32,12 @@ u32 func_ov007_02136304(P *p)
     u8 t1[6];
     enum { I_MIN = -2147483647, I_MAX = 2147483647 } i;
     u32 n;
-    t1[0] = data_ov007_0214230c[0x2b4];
-    t1[1] = data_ov007_0214230c[0x2b5];
-    t1[2] = data_ov007_0214230c[0x2b6];
-    t1[3] = data_ov007_0214230c[0x2b7];
-    t1[4] = data_ov007_0214230c[0x2b8];
-    t1[5] = data_ov007_0214230c[0x2b9];
+    t1[0] = gMenuWidgetListRowVisibilityGroup0Storage[0x2b4];
+    t1[1] = gMenuWidgetListRowVisibilityGroup0Storage[0x2b5];
+    t1[2] = gMenuWidgetListRowVisibilityGroup0Storage[0x2b6];
+    t1[3] = gMenuWidgetListRowVisibilityGroup0Storage[0x2b7];
+    t1[4] = gMenuWidgetListRowVisibilityGroup0Storage[0x2b8];
+    t1[5] = gMenuWidgetListRowVisibilityGroup0Storage[0x2b9];
     if (p->mode == 1) {
         i = *(u16 *)(func_020bd270() + 0x25e0);
     } else {

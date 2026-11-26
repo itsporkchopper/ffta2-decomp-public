@@ -66,7 +66,7 @@ typedef struct L {
 } L;
 
 extern u8 data_ov007_0214260c[];
-extern u8 data_ov007_0214230c[];
+extern u8 gMenuWidgetListRowVisibilityGroup0Storage[];
 extern u8 data_ov007_02142970[];
 extern u16 data_ov007_021426dc[];
 
@@ -110,7 +110,7 @@ extern u32 Stub_ReturnZero(void *, u32);
 static inline void fr(void *p) { if (p != 0) Mem_Free(p); }
 
 #pragma opt_strength_reduction off
-u32 func_ov007_0213b45c(O *o, Ev *ev)
+u32 MenuWidget_HandleContentListsMessage(O *o, Ev *ev)
 {
     struct { u8 a; u8 b; u8 pad[2]; u32 w; } m[4];
     struct { u8 a; u8 b; u8 pad[2]; u32 w; } buf[4];
@@ -126,8 +126,8 @@ u32 func_ov007_0213b45c(O *o, Ev *ev)
         u8 cnt;
         lh[0] = *(u16 *)(data_ov007_0214260c + 0xca);
         lh[1] = *(u16 *)(data_ov007_0214260c + 0xcc);
-        lb[0] = data_ov007_0214230c[0x3ce];
-        lb[1] = data_ov007_0214230c[0x3cf];
+        lb[0] = gMenuWidgetListRowVisibilityGroup0Storage[0x3ce];
+        lb[1] = gMenuWidgetListRowVisibilityGroup0Storage[0x3cf];
         cnt = 0;
         d = (D *)ev->f4;
         MI_CpuFill8((u8 *)o + 0x3e4, cnt, 0x10);

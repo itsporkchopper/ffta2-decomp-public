@@ -26,7 +26,7 @@ extern void UiObj_Destroy(u8 *p);
 extern void UiObj_HideTree(u8 *p);
 extern s32 Stub_ReturnZero(u8 *p, u32 v);
 
-s32 func_ov007_0213f578(u8 *p, u32 *m)
+s32 MenuWidget_HandleItemIconTextListMessage(u8 *p, u32 *m)
 {
     Fl *fl = (Fl *)(p + 0x80);
     switch (m[0]) {

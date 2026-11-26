@@ -87,7 +87,7 @@ extern u16 func_ov007_02137c24(void *p);
 extern void UiObj_Destroy(void *p);
 extern u32 Stub_ReturnZero(A *a, u32 b);
 
-u32 func_ov007_021383fc(A *a, u32 *m)
+u32 MenuWidget_HandleListSelectionMessage(A *a, u32 *m)
 {
     S *s;
     u32 r4;

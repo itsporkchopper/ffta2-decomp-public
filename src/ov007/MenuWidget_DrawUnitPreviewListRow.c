@@ -79,7 +79,7 @@ extern void func_0204acf4(void *a, u32 b, u32 c);
 extern void UiText_SetString(void *a, u32 b, u32 c);
 extern void UiImage_SetTextureRectIndex(void *a, u32 b);
 
-u32 func_ov007_0213a70c(S *a, void *b, u32 c, s32 d) {
+u32 MenuWidget_DrawUnitPreviewListRow(S *a, void *b, u32 c, s32 d) {
     Ob *sp4;
     Ob *sp0;
     u32 sp8;

@@ -3,7 +3,7 @@
 
 extern u8 *func_020cb288(u32 id);
 extern void MI_CpuFill8(void *p, u32 v, u32 n);
-extern u32 func_ov007_021339c4(u8 *e);
+extern u32 ClanPub_CalculateAverageSlotGrowthStage(u8 *e);
 extern BOOL func_ov007_02133120(u16 *p, s32 a, s32 lim);
 extern u32 _ffltu(u32 v);
 extern u32 _fdiv(u32 a, u32 b);
@@ -25,7 +25,7 @@ typedef struct Item {
 } Item;
 
 #pragma opt_strength_reduction off
-void func_ov007_02133a28(u8 *out, u32 id, u8 *ent, Item *arr, u8 cnt)
+void ClanPub_BuildEntryEvaluationSummary(u8 *out, u32 id, u8 *ent, Item *arr, u8 cnt)
 {
     u8 *p;
     s32 i;
@@ -36,7 +36,7 @@ void func_ov007_02133a28(u8 *out, u32 id, u8 *ent, Item *arr, u8 cnt)
     u8 *e;
     p = func_020cb288(id);
     MI_CpuFill8(out, 0, 6);
-    out[2] = func_ov007_02133120((u16 *)(ent + 0x4c), *(u16 *)(ent + 0x4a), func_ov007_021339c4(ent)) ? 2 : 4;
+    out[2] = func_ov007_02133120((u16 *)(ent + 0x4c), *(u16 *)(ent + 0x4a), ClanPub_CalculateAverageSlotGrowthStage(ent)) ? 2 : 4;
     flag = 0;
     if (arr != 0 && cnt != 0) {
         i = 0;

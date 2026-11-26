@@ -13,7 +13,7 @@ extern void MI_CpuFill8(void *p, u32 v, u32 n);
 extern void func_ov007_02133708(u8 *r, u32 id, u32 *ptrs, u32 cnt);
 extern u8 *func_020cbac8(void);
 extern u8 *func_020cbab8(void);
-extern void func_ov007_02133a28(u8 *out, u32 id, u8 *ent, u8 *arr, u32 cnt);
+extern void ClanPub_BuildEntryEvaluationSummary(u8 *out, u32 id, u8 *ent, u8 *arr, u32 cnt);
 
 void func_ov007_021341d4(u8 *a, s32 idx)
 {
@@ -43,5 +43,5 @@ void func_ov007_021341d4(u8 *a, s32 idx)
     }
     t = func_020cbac8();
     q = func_020cbab8();
-    func_ov007_02133a28(a + off, e->id, r, t, q != 0 ? q[1] : 0);
+    ClanPub_BuildEntryEvaluationSummary(a + off, e->id, r, t, q != 0 ? q[1] : 0);
 }
